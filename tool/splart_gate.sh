@@ -6,11 +6,13 @@
 # Usage: tool/splart_gate.sh <release-tag>     e.g. tool/splart_gate.sh 3.13.7-1 (tags splart-3.13.7-1)
 #   SPLART_MONOREPO   SplitClub monorepo checkout; its pure-Dart packages are tested (required)
 #   SPLART_PUSH=1     push splart/main and the tag to origin when green
+#   SPLART_JOBS       ninja and tools/test.py parallelism (default: half the cores)
 set -euo pipefail
 tag="${1:?usage: $0 <release-tag>}"
 root="$(cd "$(dirname "$0")/.." && pwd)"; cd "$root"
 branch="$(git rev-parse --abbrev-ref HEAD)"
 log_dir="$root/../splart-gate-logs/$tag"; mkdir -p "$log_dir"
+jobs="${SPLART_JOBS:-$(( $(sysctl -n hw.ncpu 2>/dev/null || nproc) / 2 ))}"
 fail() { echo "SPLART GATE FAILED: $*" >&2; echo "splart/main is unchanged." >&2; exit 1; }
 [[ -z "$(git status --porcelain --untracked-files=no)" ]] || fail "uncommitted changes"
 git merge-base --is-ancestor splart/main HEAD || fail "$branch does not contain splart/main"
@@ -20,7 +22,7 @@ out="$root/xcodebuild/ReleaseARM64"
 # The SDK hash: version.cc is regenerated per build, the snapshots' copy only
 # when gn regenerates; refresh both for this HEAD or kernels fail to load.
 rm -f "$out/gen/runtime/version.cc"; touch "$out/args.gn"
-buildtools/ninja/ninja -C "$out" create_sdk runtime > "$log_dir/build.log" 2>&1 || fail "build (see $log_dir/build.log)"
+buildtools/ninja/ninja -j "$jobs" -C "$out" create_sdk runtime > "$log_dir/build.log" 2>&1 || fail "build (see $log_dir/build.log)"
 sdk="$out/dart-sdk"
 
 echo "== patch guards"
@@ -28,17 +30,21 @@ tool/splart_check_alias.sh "$sdk" > "$log_dir/guard-SP-001.log" 2>&1 || fail "SP
 tool/splart_check_data_classes.sh "$sdk" > "$log_dir/guard-SP-004.log" 2>&1 || fail "SP-004 guard"
 while read -r id selector; do
   [[ -z "$id" || "$id" == \#* ]] && continue
-  for cfg in "-c dartk -r vm" "-c dartkp -r dart_precompiled"; do
+  # Language selectors: dartk runs them; fasta and dart2analyzer check the
+  # static-error tests' expectations (dartk skips those). AOT is the guard's.
+  for cfg in "-c dartk -r vm" "-c dartkp -r dart_precompiled" "-c fasta -r none" "-c dart2analyzer -r none"; do
     [[ "$selector" == language/* && "$cfg" == *dartkp* ]] && continue
-    python3 tools/test.py -m release -a arm64 $cfg --progress line "$selector" \
-      > "$log_dir/test-$id-${cfg:3:6}.log" 2>&1 || fail "$id $selector ($cfg)"
+    [[ "$selector" != language/* && ( "$cfg" == *fasta* || "$cfg" == *dart2analyzer* ) ]] && continue
+    c="${cfg#-c }"; c="${c%% *}"
+    python3 tools/test.py -m release -a arm64 -j "$jobs" $cfg --progress line "$selector" \
+      > "$log_dir/test-$id-$c.log" 2>&1 || fail "$id $selector ($cfg)"
   done
 done < tool/splart_gates.txt
 
 echo "== vm/dart (JIT and AOT); only tool/splart_known_failures.txt may fail"
 for cfg in "dartk vm" "dartkp dart_precompiled"; do
   set -- $cfg
-  python3 tools/test.py -m release -a arm64 -c "$1" -r "$2" --progress line vm/dart > "$log_dir/vm-$1.log" 2>&1 || true
+  python3 tools/test.py -m release -a arm64 -j "$jobs" -c "$1" -r "$2" --progress line vm/dart > "$log_dir/vm-$1.log" 2>&1 || true
   grep -q "tests passed" "$log_dir/vm-$1.log" || fail "vm/dart $1 did not finish (see $log_dir/vm-$1.log)"
   unexpected="$({ grep '^FAILED:' "$log_dir/vm-$1.log" || true; } | awk '{print $NF}' | while read -r t; do
     grep -q "^$1 $t " tool/splart_known_failures.txt || echo "$t"; done)"
