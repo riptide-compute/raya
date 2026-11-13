@@ -34,5 +34,15 @@ for t in "$tests"/*_test.dart; do
   fi
   n=$((n + 1))
 done
+# A data class in one package, used from another: both enable the experiment in their own analysis_options.yaml.
+# The analyzer must parse the dependency's file with it too (it would otherwise see no copyWith).
+mkdir -p "$work/xp/a/lib" "$work/xp/b/bin"
+for p in a b; do printf "analyzer:\n  enable-experiment:\n    - sc-data-classes\n" > "$work/xp/$p/analysis_options.yaml"; done
+printf 'name: a\nenvironment:\n  sdk: ^3.13.0\n' > "$work/xp/a/pubspec.yaml"
+printf 'data class const P(final int x);\n' > "$work/xp/a/lib/a.dart"
+printf 'name: b\nenvironment:\n  sdk: ^3.13.0\ndependencies:\n  a:\n    path: ../a\n' > "$work/xp/b/pubspec.yaml"
+printf "import 'package:a/a.dart';\n\nvoid main() {\n  if (const P(1).copyWith(x: 2) != P(2)) throw 'copyWith';\n}\n" > "$work/xp/b/bin/b.dart"
+(cd "$work/xp/b" && "$sdk/bin/dart" pub get --offline >/dev/null && "$sdk/bin/dart" analyze --fatal-infos bin/b.dart \
+  && "$sdk/bin/dart" run $flag bin/b.dart)
 [[ $n -ge 2 ]] || { echo "FAIL: expected at least 2 runtime tests in $tests, found $n" >&2; exit 1; }
-echo "OK: data classes, $n tests (JIT, AOT, analyzer; rejected without the flag)"
+echo "OK: data classes, $n tests (JIT, AOT, analyzer; rejected without the flag), and across packages"

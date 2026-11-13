@@ -178,6 +178,21 @@ class ExperimentStatus with _CurrentState implements FeatureSet {
   bool isEnabled(covariant ExperimentalFeature feature) =>
       _flags[feature.index];
 
+  // Splart (SP-004): the same status with [feature] also enabled, for a
+  // package that enables it in its own analysis_options.yaml.
+  ExperimentStatus scWithEnabled(ExperimentalFeature feature) {
+    if (_flags[feature.index]) return this;
+    var enabled = List<bool>.of(_explicitEnabledFlags)..[feature.index] = true;
+    var disabled = List<bool>.of(_explicitDisabledFlags)
+      ..[feature.index] = false;
+    return ExperimentStatus._(
+      _sdkLanguageVersion,
+      enabled,
+      disabled,
+      List<bool>.of(_flags)..[feature.index] = true,
+    );
+  }
+
   @override
   FeatureSet restrictToVersion(Version version) {
     return ExperimentStatus._(
