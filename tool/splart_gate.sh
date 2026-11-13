@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# Splart: the guard suite for in-tree patches (tool/splart_sync.sh steps 5a–5c,
+# without the upstream rebase). Run on a candidate branch that merges patch
+# branches into splart/main; fast-forwards splart/main only when green.
+#
+# Usage: tool/splart_gate.sh <release-tag>     e.g. tool/splart_gate.sh 3.13.7-1 (tags splart-3.13.7-1)
+#   SPLART_MONOREPO   SplitClub monorepo checkout; its pure-Dart packages are tested (required)
+#   SPLART_PUSH=1     push splart/main and the tag to origin when green
+set -euo pipefail
+tag="${1:?usage: $0 <release-tag>}"
+root="$(cd "$(dirname "$0")/.." && pwd)"; cd "$root"
+branch="$(git rev-parse --abbrev-ref HEAD)"
+log_dir="$root/../splart-gate-logs/$tag"; mkdir -p "$log_dir"
+fail() { echo "SPLART GATE FAILED: $*" >&2; echo "splart/main is unchanged." >&2; exit 1; }
+[[ -z "$(git status --porcelain --untracked-files=no)" ]] || fail "uncommitted changes"
+git merge-base --is-ancestor splart/main HEAD || fail "$branch does not contain splart/main"
+
+echo "== build $branch @ $(git rev-parse --short HEAD)"
+out="$root/xcodebuild/ReleaseARM64"
+# The SDK hash: version.cc is regenerated per build, the snapshots' copy only
+# when gn regenerates; refresh both for this HEAD or kernels fail to load.
+rm -f "$out/gen/runtime/version.cc"; touch "$out/args.gn"
+buildtools/ninja/ninja -C "$out" create_sdk runtime > "$log_dir/build.log" 2>&1 || fail "build (see $log_dir/build.log)"
+sdk="$out/dart-sdk"
+
+echo "== patch guards"
+tool/splart_check_alias.sh "$sdk" > "$log_dir/guard-SP-001.log" 2>&1 || fail "SP-001 guard"
+tool/splart_check_data_classes.sh "$sdk" > "$log_dir/guard-SP-004.log" 2>&1 || fail "SP-004 guard"
+while read -r id selector; do
+  [[ -z "$id" || "$id" == \#* ]] && continue
+  for cfg in "-c dartk -r vm" "-c dartkp -r dart_precompiled"; do
+    [[ "$selector" == language/* && "$cfg" == *dartkp* ]] && continue
+    python3 tools/test.py -m release -a arm64 $cfg --progress line "$selector" \
+      > "$log_dir/test-$id-${cfg:3:6}.log" 2>&1 || fail "$id $selector ($cfg)"
+  done
+done < tool/splart_gates.txt
+
+echo "== vm/dart (JIT and AOT); only tool/splart_known_failures.txt may fail"
+for cfg in "dartk vm" "dartkp dart_precompiled"; do
+  set -- $cfg
+  python3 tools/test.py -m release -a arm64 -c "$1" -r "$2" --progress line vm/dart > "$log_dir/vm-$1.log" 2>&1 || true
+  grep -q "tests passed" "$log_dir/vm-$1.log" || fail "vm/dart $1 did not finish (see $log_dir/vm-$1.log)"
+  unexpected="$(grep '^FAILED:' "$log_dir/vm-$1.log" | awk '{print $NF}' | while read -r t; do
+    grep -q "^$1 $t " tool/splart_known_failures.txt || echo "$t"; done)"
+  [[ -z "$unexpected" ]] || fail "vm/dart $1: $(echo $unexpected)"
+  echo "   $1: $(grep -o '[0-9]* tests passed.*' "$log_dir/vm-$1.log")"
+done
+
+echo "== monorepo pure-Dart packages"
+mono="${SPLART_MONOREPO:?set SPLART_MONOREPO}"
+for pub in "$mono"/packages/*/pubspec.yaml; do
+  pkg="$(dirname "$pub")"; [[ -d "$pkg/test" ]] || continue
+  grep -q 'sdk: flutter' "$pub" && continue
+  (cd "$pkg" && "$sdk/bin/dart" pub get && "$sdk/bin/dart" test) > "$log_dir/mono-$(basename "$pkg").log" 2>&1 \
+    || fail "monorepo $(basename "$pkg")"
+done
+# Flutter suites are not run here: SP-002/003 change only the standalone VM and
+# SP-004 is behind an experiment flag. tool/splart_sync.sh runs them on syncs.
+
+echo "== green: fast-forward splart/main and tag splart-$tag"
+git checkout -q splart/main && git merge -q --ff-only "$branch"
+git tag -a "splart-$tag" -m "Splart $tag"
+if [[ "${SPLART_PUSH:-0}" == 1 ]]; then
+  git remote get-url origin | grep -q 's7vcengineering/splart' || fail "origin is not the private Splart repo"
+  git push -q origin splart/main "splart-$tag"
+fi
+echo "OK splart/main = $(git rev-parse --short HEAD), tag splart-$tag"
