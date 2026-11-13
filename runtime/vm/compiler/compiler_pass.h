@@ -47,6 +47,7 @@ namespace dart {
   V(ReorderBlocks)                                                             \
   V(SelectRepresentations)                                                     \
   V(SelectRepresentations_Final)                                               \
+  V(ScValuePhiSplitting)                                                       \
   V(SetOuterInliningId)                                                        \
   V(TryCatchOptimization)                                                      \
   V(TryOptimizePatterns)                                                       \
