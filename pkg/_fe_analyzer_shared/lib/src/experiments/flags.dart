@@ -266,6 +266,14 @@ enum ExperimentalFlag {
     experimentReleasedVersion: const Version(3, 0),
   ),
 
+  scDataClasses(
+    name: 'sc-data-classes',
+    isEnabledByDefault: false,
+    isExpired: false,
+    experimentEnabledVersion: defaultLanguageVersion,
+    experimentReleasedVersion: defaultLanguageVersion,
+  ),
+
   sealedClass(
     name: 'sealed-class',
     isEnabledByDefault: true,

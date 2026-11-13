@@ -53,6 +53,7 @@ final _knownFeatures = <String, ExperimentalFeature>{
       ExperimentalFeatures.private_named_parameters,
   EnableString.record_use: ExperimentalFeatures.record_use,
   EnableString.records: ExperimentalFeatures.records,
+  EnableString.sc_data_classes: ExperimentalFeatures.sc_data_classes,
   EnableString.sealed_class: ExperimentalFeatures.sealed_class,
   EnableString.set_literals: ExperimentalFeatures.set_literals,
   EnableString.sound_flow_analysis: ExperimentalFeatures.sound_flow_analysis,
@@ -124,6 +125,7 @@ Feature fromSharedExperimentalFlags(
     ExperimentalFeatures.private_named_parameters,
   shared.ExperimentalFlag.recordUse => ExperimentalFeatures.record_use,
   shared.ExperimentalFlag.records => ExperimentalFeatures.records,
+  shared.ExperimentalFlag.scDataClasses => ExperimentalFeatures.sc_data_classes,
   shared.ExperimentalFlag.sealedClass => ExperimentalFeatures.sealed_class,
   shared.ExperimentalFlag.setLiterals => ExperimentalFeatures.set_literals,
   shared.ExperimentalFlag.soundFlowAnalysis =>
@@ -245,6 +247,9 @@ class EnableString {
 
   /// String to enable the experiment "records"
   static const String records = 'records';
+
+  /// String to enable the experiment "sc-data-classes"
+  static const String sc_data_classes = 'sc-data-classes';
 
   /// String to enable the experiment "sealed-class"
   static const String sealed_class = 'sealed-class';
@@ -647,8 +652,20 @@ class ExperimentalFeatures {
     channels: ["stable", "beta", "dev", "main"],
   );
 
-  static final sealed_class = ExperimentalFeature(
+  static final sc_data_classes = ExperimentalFeature(
     index: 32,
+    enableString: EnableString.sc_data_classes,
+    isEnabledByDefault: IsEnabledByDefault.sc_data_classes,
+    isExpired: IsExpired.sc_data_classes,
+    documentation:
+        'Splart (SP-004): `data class` synthesizes ==, hashCode, toString and copyWith.',
+    experimentalReleaseVersion: null,
+    releaseVersion: null,
+    channels: ["stable", "beta", "dev", "main"],
+  );
+
+  static final sealed_class = ExperimentalFeature(
+    index: 33,
     enableString: EnableString.sealed_class,
     isEnabledByDefault: IsEnabledByDefault.sealed_class,
     isExpired: IsExpired.sealed_class,
@@ -659,7 +676,7 @@ class ExperimentalFeatures {
   );
 
   static final set_literals = ExperimentalFeature(
-    index: 33,
+    index: 34,
     enableString: EnableString.set_literals,
     isEnabledByDefault: IsEnabledByDefault.set_literals,
     isExpired: IsExpired.set_literals,
@@ -670,7 +687,7 @@ class ExperimentalFeatures {
   );
 
   static final sound_flow_analysis = ExperimentalFeature(
-    index: 34,
+    index: 35,
     enableString: EnableString.sound_flow_analysis,
     isEnabledByDefault: IsEnabledByDefault.sound_flow_analysis,
     isExpired: IsExpired.sound_flow_analysis,
@@ -682,7 +699,7 @@ class ExperimentalFeatures {
   );
 
   static final spread_collections = ExperimentalFeature(
-    index: 35,
+    index: 36,
     enableString: EnableString.spread_collections,
     isEnabledByDefault: IsEnabledByDefault.spread_collections,
     isExpired: IsExpired.spread_collections,
@@ -693,7 +710,7 @@ class ExperimentalFeatures {
   );
 
   static final static_extensions = ExperimentalFeature(
-    index: 36,
+    index: 37,
     enableString: EnableString.static_extensions,
     isEnabledByDefault: IsEnabledByDefault.static_extensions,
     isExpired: IsExpired.static_extensions,
@@ -704,7 +721,7 @@ class ExperimentalFeatures {
   );
 
   static final super_parameters = ExperimentalFeature(
-    index: 37,
+    index: 38,
     enableString: EnableString.super_parameters,
     isEnabledByDefault: IsEnabledByDefault.super_parameters,
     isExpired: IsExpired.super_parameters,
@@ -715,7 +732,7 @@ class ExperimentalFeatures {
   );
 
   static final test_experiment = ExperimentalFeature(
-    index: 38,
+    index: 39,
     enableString: EnableString.test_experiment,
     isEnabledByDefault: IsEnabledByDefault.test_experiment,
     isExpired: IsExpired.test_experiment,
@@ -727,7 +744,7 @@ class ExperimentalFeatures {
   );
 
   static final this_promotion = ExperimentalFeature(
-    index: 39,
+    index: 40,
     enableString: EnableString.this_promotion,
     isEnabledByDefault: IsEnabledByDefault.this_promotion,
     isExpired: IsExpired.this_promotion,
@@ -738,7 +755,7 @@ class ExperimentalFeatures {
   );
 
   static final triple_shift = ExperimentalFeature(
-    index: 40,
+    index: 41,
     enableString: EnableString.triple_shift,
     isEnabledByDefault: IsEnabledByDefault.triple_shift,
     isExpired: IsExpired.triple_shift,
@@ -749,7 +766,7 @@ class ExperimentalFeatures {
   );
 
   static final unnamed_libraries = ExperimentalFeature(
-    index: 41,
+    index: 42,
     enableString: EnableString.unnamed_libraries,
     isEnabledByDefault: IsEnabledByDefault.unnamed_libraries,
     isExpired: IsExpired.unnamed_libraries,
@@ -760,7 +777,7 @@ class ExperimentalFeatures {
   );
 
   static final unquoted_imports = ExperimentalFeature(
-    index: 42,
+    index: 43,
     enableString: EnableString.unquoted_imports,
     isEnabledByDefault: IsEnabledByDefault.unquoted_imports,
     isExpired: IsExpired.unquoted_imports,
@@ -771,7 +788,7 @@ class ExperimentalFeatures {
   );
 
   static final variance = ExperimentalFeature(
-    index: 43,
+    index: 44,
     enableString: EnableString.variance,
     isEnabledByDefault: IsEnabledByDefault.variance,
     isExpired: IsExpired.variance,
@@ -782,7 +799,7 @@ class ExperimentalFeatures {
   );
 
   static final wildcard_variables = ExperimentalFeature(
-    index: 44,
+    index: 45,
     enableString: EnableString.wildcard_variables,
     isEnabledByDefault: IsEnabledByDefault.wildcard_variables,
     isExpired: IsExpired.wildcard_variables,
@@ -892,6 +909,9 @@ class IsEnabledByDefault {
 
   /// Default state of the experiment "records"
   static const bool records = true;
+
+  /// Default state of the experiment "sc-data-classes"
+  static const bool sc_data_classes = false;
 
   /// Default state of the experiment "sealed-class"
   static const bool sealed_class = true;
@@ -1032,6 +1052,9 @@ class IsExpired {
 
   /// Expiration status of the experiment "records"
   static const bool records = true;
+
+  /// Expiration status of the experiment "sc-data-classes"
+  static const bool sc_data_classes = false;
 
   /// Expiration status of the experiment "sealed-class"
   static const bool sealed_class = true;
@@ -1185,6 +1208,9 @@ mixin _CurrentState {
 
   /// Current state for the flag "records"
   bool get records => isEnabled(ExperimentalFeatures.records);
+
+  /// Current state for the flag "sc-data-classes"
+  bool get sc_data_classes => isEnabled(ExperimentalFeatures.sc_data_classes);
 
   /// Current state for the flag "sealed-class"
   bool get sealed_class => isEnabled(ExperimentalFeatures.sealed_class);
