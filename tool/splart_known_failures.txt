@@ -4,3 +4,5 @@ dartkp vm/dart/use_dwarf_stack_traces_flag_test macOS 27 dyld rejects the test's
 dartkp vm/dart/use_dwarf_stack_traces_flag_deferred_test upstream: deferred loading not implemented for Mach-O
 dartkp vm/dart/regress_flutter169921_test upstream: deferred loading not implemented for Mach-O
 dartkp vm/dart/incompatible_loading_unit_test upstream: deferred loading not implemented for Mach-O
+dartkp vm/dart/isolates/fast_object_copy_timeline_test/0 flaky upstream: fails 7/10 runs on unpatched splart/main too (timeline event order)
+dartkp vm/dart/isolates/fast_object_copy_timeline_test/1 flaky upstream: same test, other VMOptions
