@@ -5,6 +5,7 @@
 import 'package:_fe_analyzer_shared/src/sdk/allowed_experiments.dart';
 import 'package:analyzer/dart/analysis/features.dart';
 import 'package:analyzer/file_system/file_system.dart';
+import 'package:analyzer/src/dart/analysis/experiments.dart'; // Splart (SP-004)
 import 'package:analyzer/src/context/packages.dart';
 import 'package:analyzer/src/generated/sdk.dart';
 import 'package:analyzer/src/generated/source.dart';
@@ -65,12 +66,44 @@ class FeatureSetProvider {
     if (package != null) {
       var experiments = _allowedExperiments.forPackage(package.name);
       if (experiments != null) {
-        return featureSetForExperiments(experiments);
+        return _scPackageFeatures(package, featureSetForExperiments(experiments));
       }
-      return contextFeatures;
+      return _scPackageFeatures(package, contextFeatures);
     }
 
     return nonPackageFeatureSet;
+  }
+
+  // Splart (SP-004): a package whose own analysis_options.yaml enables
+  // sc-data-classes has its files parsed with it wherever they are analyzed,
+  // e.g. as a dependency of an app (the app's options don't reach them). The
+  // front end compiles the whole program with the flag, so both agree.
+  final Map<String, bool> _scDataClassPackages = {};
+
+  FeatureSet _scPackageFeatures(Package package, FeatureSet features) {
+    if (features is! ExperimentStatus ||
+        features.isEnabled(ExperimentalFeatures.sc_data_classes)) {
+      return features;
+    }
+    var root = package.rootFolder;
+    var enabled = _scDataClassPackages[root.path] ??= () {
+      try {
+        var text = root
+            .getChildAssumingFile('analysis_options.yaml')
+            .readAsStringSync();
+        var block = RegExp(
+          r'^\s*enable-experiment:\s*\n((?:\s+-\s*[\w-]+[^\S\n]*\n?)+)',
+          multiLine: true,
+        ).firstMatch(text);
+        return block != null &&
+            RegExp(r'-\s*sc-data-classes\b').hasMatch(block.group(1)!);
+      } catch (_) {
+        return false;
+      }
+    }();
+    return enabled
+        ? features.scWithEnabled(ExperimentalFeatures.sc_data_classes)
+        : features;
   }
 
   /// Return the language version for the package that contains the file.
