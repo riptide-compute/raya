@@ -45,6 +45,9 @@ echo "== 3. gclient sync"
 (cd "$root/.." && gclient sync -D --no-history) > "$log_dir/gclient.log" 2>&1 || fail "gclient sync (see $log_dir/gclient.log)"
 
 echo "== 4. build create_sdk"
+# The VM's SDK hash is generated once into version.cc and not refreshed by ninja after a commit; a stale one makes
+# every kernel load fail with "Invalid SDK hash". Regenerate it for the rebased HEAD.
+rm -f "$root"/xcodebuild/ReleaseARM64/gen/runtime/version.cc "$root"/out/ReleaseARM64/gen/runtime/version.cc
 gn_args=()
 [[ "$(uname)" == Darwin ]] && gn_args=(--gn-args="mac_sdk_path=\"$mac_sdk\"")
 ./tools/build.py --mode release --arch arm64 "${gn_args[@]}" create_sdk runtime > "$log_dir/build.log" 2>&1 \
