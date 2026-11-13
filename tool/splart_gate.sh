@@ -40,7 +40,7 @@ for cfg in "dartk vm" "dartkp dart_precompiled"; do
   set -- $cfg
   python3 tools/test.py -m release -a arm64 -c "$1" -r "$2" --progress line vm/dart > "$log_dir/vm-$1.log" 2>&1 || true
   grep -q "tests passed" "$log_dir/vm-$1.log" || fail "vm/dart $1 did not finish (see $log_dir/vm-$1.log)"
-  unexpected="$(grep '^FAILED:' "$log_dir/vm-$1.log" | awk '{print $NF}' | while read -r t; do
+  unexpected="$({ grep '^FAILED:' "$log_dir/vm-$1.log" || true; } | awk '{print $NF}' | while read -r t; do
     grep -q "^$1 $t " tool/splart_known_failures.txt || echo "$t"; done)"
   [[ -z "$unexpected" ]] || fail "vm/dart $1: $(echo $unexpected)"
   echo "   $1: $(grep -o '[0-9]* tests passed.*' "$log_dir/vm-$1.log")"
