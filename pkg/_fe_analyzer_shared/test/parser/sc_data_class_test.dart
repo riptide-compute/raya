@@ -56,6 +56,38 @@ void main() {
     expect(run('void f(); data class P { final int x = 1; }').$1, isFalse);
   });
 
+  test('data class const keeps a const primary constructor', () {
+    var (changed, out) = run('void f(); data class const P(final int x, {final String? y});');
+    expect(changed, isTrue);
+    expect(out, contains('class const P ( final int x'));
+    expect(out, isNot(contains('data')));
+    expect(out, contains('bool operator == ( Object other )'));
+    expect(out, contains('P copyWith ( { Object ? x = _scDataAbsent , Object ? y = _scDataAbsent } )'));
+  });
+
+  test('a parameter that is not a final field is reported and the class is left plain', () {
+    for (var (src, bad) in [
+      ('void f(); data class P(final int x, var int y);', 'var'),
+      ('void f(); data class const P(int x);', 'int'),
+      ('void f(); data class P({required String y});', 'String'),
+    ]) {
+      Token first = scanString(src).tokens;
+      Token data = first;
+      while (data.lexeme != 'data') {
+        data = data.next!;
+      }
+      Token? reported;
+      expect(desugarScDataClass(data, onNotFinal: (t) => reported = t), isTrue, reason: src);
+      expect(reported?.lexeme, bad, reason: src);
+      StringBuffer out = StringBuffer();
+      for (Token t = first; !t.isEof; t = t.next!) {
+        out.write('${t.lexeme} ');
+      }
+      expect(out.toString(), isNot(contains('data')), reason: src);
+      expect(out.toString(), isNot(contains('copyWith')), reason: src);
+    }
+  });
+
   test('synthesized tokens sit past the end of the file, distinct per class', () {
     var src = 'void f(); data class P(final int x); data class Q(final int y);';
     Token first = scanString(src).tokens;

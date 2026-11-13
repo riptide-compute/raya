@@ -10,9 +10,18 @@
 // tokens or with another data class's members); a diagnostic inside a
 // synthesized member therefore points at the end of the file.
 //
-// Shapes not supported in phase 1 (named primary constructors, a primary
-// constructor parameter that isn't a `final` field, no primary constructor)
-// leave the token stream untouched, so `data` is reported as a syntax error.
+// `data class const Point(...)` gives the class a `const` primary
+// constructor (the primary-constructor syntax, `class const Point(...)`).
+// Every field of a data class is `final`, so the only other rules are the
+// language's own: a field the body declares must be `final` with a constant
+// initializer, and a superclass needs a `const` constructor; the front end
+// and the analyzer report those at the user's own tokens.
+//
+// A primary constructor parameter that isn't a `final` field is reported at
+// that parameter (EXPECTED_TOKEN, "Expected 'final'") and the class is parsed as
+// an ordinary class. Other shapes not supported yet (named primary
+// constructors, no primary constructor) leave the token stream untouched, so
+// `data` is reported as a syntax error.
 //
 // copyWith: every parameter is `Object?` and defaults to a private sentinel,
 // so leaving a parameter out keeps the field and an explicit `null` clears a
@@ -50,11 +59,17 @@ int _angleDelta(Token t) {
 
 /// Desugars the `data class` that starts at [dataToken] (lexeme `data`,
 /// followed by `class`). Returns false, changing nothing, when the
-/// declaration has a shape phase 1 doesn't support.
-bool desugarScDataClass(Token dataToken) {
+/// declaration has a shape that isn't supported.
+///
+/// When a primary constructor parameter isn't a `final` field, calls
+/// [onNotFinal] with its first token, removes `data` (so the class is parsed
+/// as an ordinary class, with no synthesized members) and returns true.
+bool desugarScDataClass(Token dataToken, {void Function(Token)? onNotFinal}) {
   Token classToken = dataToken.next!;
   if (!classToken.isA(Keyword.CLASS)) return false;
   Token nameToken = classToken.next!;
+  // `data class const Name(...)`: a const primary constructor.
+  if (nameToken.isA(Keyword.CONST)) nameToken = nameToken.next!;
   if (!nameToken.isIdentifier) return false;
   String className = nameToken.lexeme;
 
@@ -95,8 +110,15 @@ bool desugarScDataClass(Token dataToken) {
   Token? close = open.endGroup;
   if (close == null) return false;
 
-  List<_ScField>? fields = _parseFields(open, close);
-  if (fields == null) return false;
+  Token? notFinal;
+  List<_ScField>? fields = _parseFields(open, close, (t) => notFinal ??= t);
+  if (fields == null) {
+    Token? bad = notFinal;
+    if (bad == null || onNotFinal == null) return false;
+    onNotFinal(bad);
+    _remove(dataToken);
+    return true;
+  }
 
   // Find the body: `;` or `{ ... }` after the header.
   Token u = close.next!;
@@ -183,8 +205,12 @@ Token? _scan(String source, Token eof) {
 }
 
 /// The fields of the primary constructor between [open] and [close], or null
-/// when a parameter isn't a `final` field.
-List<_ScField>? _parseFields(BeginToken open, Token close) {
+/// when a parameter isn't a `final` field ([notFinal] gets its first token).
+List<_ScField>? _parseFields(
+  BeginToken open,
+  Token close,
+  void Function(Token) notFinal,
+) {
   List<_ScField> fields = <_ScField>[];
   List<Token> current = <Token>[];
   bool named = false;
@@ -192,7 +218,7 @@ List<_ScField>? _parseFields(BeginToken open, Token close) {
 
   void flush() {
     if (current.isEmpty) return;
-    _ScField? f = _parseOne(current, named);
+    _ScField? f = _parseOne(current, named, notFinal);
     if (f == null) ok = false;
     else fields.add(f);
     current = <Token>[];
@@ -244,7 +270,11 @@ List<_ScField>? _parseFields(BeginToken open, Token close) {
   return ok ? fields : null;
 }
 
-_ScField? _parseOne(List<Token> tokens, bool named) {
+_ScField? _parseOne(
+  List<Token> tokens,
+  bool named,
+  void Function(Token) notFinal,
+) {
   int i = 0;
   // Metadata on the parameter.
   while (i < tokens.length && tokens[i].type == TokenType.AT) {
@@ -264,7 +294,11 @@ _ScField? _parseOne(List<Token> tokens, bool named) {
       (tokens[i].lexeme == 'required' || tokens[i].lexeme == 'covariant')) {
     i++;
   }
-  if (i >= tokens.length || !tokens[i].isA(Keyword.FINAL)) return null;
+  if (i >= tokens.length) return null;
+  if (!tokens[i].isA(Keyword.FINAL)) {
+    notFinal(tokens[i]);
+    return null;
+  }
   i++;
   // Up to `=` / `:` (default value).
   int end = tokens.length;

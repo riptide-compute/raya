@@ -52,4 +52,30 @@ data class Point(final int x, final int y, {final String? label}) {
     );
     expect(result.errors, isNotEmpty);
   });
+
+  test('data class const has a const primary constructor and the members', () {
+    var result = parseString(
+      content: 'data class const P(final int x, {final String? y});',
+      featureSet: _features(['sc-data-classes']),
+      throwIfDiagnostics: false,
+    );
+    expect(result.errors, isEmpty);
+    var cls = result.unit.declarations.single as ClassDeclaration;
+    expect(cls.toSource(), startsWith('class const P(final int x, {final String? y})'));
+    expect(cls.toSource(), contains('copyWith'));
+  });
+
+  test('a parameter that is not a final field is an expected-final error at it', () {
+    const src = 'data class const P(final int x, var int y);';
+    var result = parseString(
+      content: src,
+      featureSet: _features(['sc-data-classes']),
+      throwIfDiagnostics: false,
+    );
+    expect(result.errors.map((e) => (e.offset, e.message)), [
+      (src.indexOf('var'), "Expected to find 'final'."), // CFE: "Expected 'final' before this."
+    ]);
+    var cls = result.unit.declarations.single as ClassDeclaration;
+    expect(cls.toSource(), isNot(contains('copyWith')));
+  });
 }
