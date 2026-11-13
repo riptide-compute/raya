@@ -315,6 +315,14 @@ class ExperimentalFlag {
     experimentReleasedVersion: const Version(3, 0),
   );
 
+  static const ExperimentalFlag scDataClasses = const ExperimentalFlag(
+    name: 'sc-data-classes',
+    isEnabledByDefault: false,
+    isExpired: false,
+    experimentEnabledVersion: defaultLanguageVersion,
+    experimentReleasedVersion: defaultLanguageVersion,
+  );
+
   static const ExperimentalFlag sealedClass = const ExperimentalFlag(
     name: 'sealed-class',
     isEnabledByDefault: true,
@@ -617,6 +625,10 @@ class GlobalFeatures {
   GlobalFeature? _records;
   GlobalFeature get records =>
       _records ??= _computeGlobalFeature(ExperimentalFlag.records);
+
+  GlobalFeature? _scDataClasses;
+  GlobalFeature get scDataClasses =>
+      _scDataClasses ??= _computeGlobalFeature(ExperimentalFlag.scDataClasses);
 
   GlobalFeature? _sealedClass;
   GlobalFeature get sealedClass =>
@@ -946,6 +958,14 @@ class LibraryFeatures {
         libraryVersion,
       );
 
+  LibraryFeature? _scDataClasses;
+  LibraryFeature get scDataClasses =>
+      _scDataClasses ??= globalFeatures._computeLibraryFeature(
+        ExperimentalFlag.scDataClasses,
+        canonicalUri,
+        libraryVersion,
+      );
+
   LibraryFeature? _sealedClass;
   LibraryFeature get sealedClass =>
       _sealedClass ??= globalFeatures._computeLibraryFeature(
@@ -1119,6 +1139,8 @@ class LibraryFeatures {
         return recordUse;
       case shared.ExperimentalFlag.records:
         return records;
+      case shared.ExperimentalFlag.scDataClasses:
+        return scDataClasses;
       case shared.ExperimentalFlag.sealedClass:
         return sealedClass;
       case shared.ExperimentalFlag.setLiterals:
@@ -1217,6 +1239,8 @@ ExperimentalFlag? parseExperimentalFlag(String flag) {
       return ExperimentalFlag.recordUse;
     case "records":
       return ExperimentalFlag.records;
+    case "sc-data-classes":
+      return ExperimentalFlag.scDataClasses;
     case "sealed-class":
       return ExperimentalFlag.sealedClass;
     case "set-literals":
@@ -1307,6 +1331,8 @@ final Map<ExperimentalFlag, bool> defaultExperimentalFlags = {
       ExperimentalFlag.privateNamedParameters.isEnabledByDefault,
   ExperimentalFlag.recordUse: ExperimentalFlag.recordUse.isEnabledByDefault,
   ExperimentalFlag.records: ExperimentalFlag.records.isEnabledByDefault,
+  ExperimentalFlag.scDataClasses:
+      ExperimentalFlag.scDataClasses.isEnabledByDefault,
   ExperimentalFlag.sealedClass: ExperimentalFlag.sealedClass.isEnabledByDefault,
   ExperimentalFlag.setLiterals: ExperimentalFlag.setLiterals.isEnabledByDefault,
   ExperimentalFlag.soundFlowAnalysis:
@@ -1383,6 +1409,7 @@ ExperimentalFlag fromSharedExperimentalFlag(
     ExperimentalFlag.privateNamedParameters,
   shared.ExperimentalFlag.recordUse => ExperimentalFlag.recordUse,
   shared.ExperimentalFlag.records => ExperimentalFlag.records,
+  shared.ExperimentalFlag.scDataClasses => ExperimentalFlag.scDataClasses,
   shared.ExperimentalFlag.sealedClass => ExperimentalFlag.sealedClass,
   shared.ExperimentalFlag.setLiterals => ExperimentalFlag.setLiterals,
   shared.ExperimentalFlag.soundFlowAnalysis =>
