@@ -1,32 +1,44 @@
 # Splart SP-004: data classes (#1065)
 
-Guarding tests for `data class`, enabled with `--enable-experiment=sc-data-classes`.
-
-Design (builds on primary constructors, shipped in Dart 3.13):
+`data class`, enabled with `--enable-experiment=sc-data-classes`. Builds on
+primary constructors (Dart 3.13):
 
 ```dart
 data class Point(final int x, final int y, {final String? label});
 ```
 
 - Fields and constructor come from the primary constructor (stock Dart).
-- The `data` modifier synthesizes, unless the class declares them itself:
-  - `operator ==`: same runtime type and every field `==`;
-  - `hashCode`: `Object.hash` of the fields (`Object.hashAll` above 20);
+- `data` synthesizes, unless the class declares them itself:
+  - `operator ==`: identical, or same runtime type and every field `==`;
+  - `hashCode`: `Object.hash(runtimeType, fields…)` (`Object.hashAll` above 20);
   - `toString`: `Point(x: 1, y: 2, label: null)`;
-  - `copyWith({Object? x = _absent, …})`: a parameter left out keeps the
-    field, an explicit `null` clears a nullable field (the sentinel default
-    tells the two apart); types are checked at the call through the
-    parameter's declared type in the analyzer.
-- Restrictions (compile-time errors): every field final; no `extends` of a
-  non-data class with fields; not `abstract`, `mixin` or `enum`.
+  - `copyWith({Object? x = _scDataAbsent, …})`.
+- copyWith semantics (the choice): a parameter left out keeps the field; an
+  explicit `null` clears a nullable field (a private sentinel default tells
+  the two apart, unlike freezed's generated subclass trick). Parameters are
+  `Object?` and the value is cast to the field's type, so a wrong type is a
+  `TypeError` at run time, not a compile error. Phase 2: typed parameters.
 
-Work items, in order:
-1. Parser: `data` as a built-in class modifier (like `sealed`), gated by the
-   experiment (`pkg/_fe_analyzer_shared/lib/src/parser/`).
-2. CFE: synthesize the four members in `SourceClassBuilder` (next to enum
-   member synthesis); testcases in this folder with `.expect` files.
-3. Analyzer: the modifier on `ClassDeclaration` and synthetic elements for
-   the members (`pkg/analyzer/lib/src/summary2/`), so the IDE sees them.
-4. Formatter: `pkg/dart_style` (vendored) keeps `data` in modifier order.
-5. Migration proof: `packages/sc_aws` `AwsCredentials` off freezed; baseline
-   build_runner cost 34–60 s cold, 1.1 s incremental, 276 generated lines.
+How (phase 1): the shared parser (`pkg/_fe_analyzer_shared/lib/src/parser/
+sc_data_class.dart`, hooked in `parser_impl.dart`) rewrites the token stream
+before the declaration is parsed, so the CFE, the VM/AOT compilers and the
+analyzer all see an ordinary class with ordinary members; resolution,
+diagnostics and IDE completion of `copyWith` work with no analyzer changes.
+Synthesized tokens get offsets past the end of the file, unique per class
+(the CFE matches members by name and offset), so a diagnostic inside a
+synthesized member points at the end of the file.
+
+Not supported in phase 1 (the declaration is left alone and `data` is a
+syntax error): named primary constructors, a primary-constructor parameter
+that isn't a `final` field, no primary constructor.
+
+Formatter: dart_style parses through the analyzer, sees the expanded members,
+its own output check fails ("formatter produced unexpected output") and it
+leaves the file unchanged. Phase 2: teach dart_style the modifier.
+
+Guarding tests:
+- `tests/language/sc_data_classes/data_class_test.dart` (run by
+  `tool/splart_check_data_classes.sh <sdk>`: JIT, AOT, `dart analyze`, and
+  rejected without the flag);
+- `pkg/_fe_analyzer_shared/test/parser/sc_data_class_test.dart`;
+- `pkg/analyzer/test/src/splart/sc_data_class_test.dart`.

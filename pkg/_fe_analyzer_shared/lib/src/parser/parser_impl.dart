@@ -13,6 +13,7 @@ import '../experiments/flags.dart';
 import '../messages/codes.dart' as codes;
 
 import '../scanner/scanner.dart' show ErrorToken, Token;
+import 'sc_data_class.dart' show desugarScDataClass; // Splart (SP-004)
 
 import '../scanner/token.dart'
     show
@@ -330,6 +331,9 @@ class Parser {
   /// `true` if the 'primary-constructors' feature is enabled.
   final bool isPrimaryConstructorsFeatureEnabled;
 
+  // Splart (SP-004): `data class`.
+  final bool _isScDataClassesFeatureEnabled;
+
   /// `true` if the 'anonymous-methods' feature is enabled.
   final bool _isAnonymousMethodsFeatureEnabled;
 
@@ -361,6 +365,8 @@ class Parser {
            .isExperimentEnabled(ExperimentalFlag.enhancedParts),
        isPrimaryConstructorsFeatureEnabled = experimentalFeatures
            .isExperimentEnabled(ExperimentalFlag.primaryConstructors),
+       _isScDataClassesFeatureEnabled = experimentalFeatures
+           .isExperimentEnabled(ExperimentalFlag.scDataClasses),
        _isAnonymousMethodsFeatureEnabled = experimentalFeatures
            .isExperimentEnabled(ExperimentalFlag.anonymousMethods),
        isAugmentationsFeatureEnabled = experimentalFeatures.isExperimentEnabled(
@@ -558,6 +564,14 @@ class Parser {
   ) {
     token = parseMetadataStar(token);
     Token next = token.next!;
+    // Splart (SP-004): `data class` is desugared before it is parsed.
+    if (_isScDataClassesFeatureEnabled &&
+        next.isIdentifier &&
+        next.lexeme == 'data' &&
+        next.next!.isA(Keyword.CLASS) &&
+        desugarScDataClass(next)) {
+      next = token.next!;
+    }
     if (next.isTopLevelKeyword) {
       return parseTopLevelKeywordDeclaration(
         /* beginToken = */ token.next!,
