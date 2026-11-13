@@ -6,6 +6,7 @@
 #include "vm/compiler/backend/il.h"
 #include "vm/compiler/compiler_state.h"
 #include "vm/object.h"
+#include "vm/resolver.h"
 #include "vm/symbols.h"
 
 namespace dart {
@@ -14,6 +15,11 @@ DEFINE_FLAG(bool,
             sc_value_phi_splitting,
             true,
             "Split phis of @pragma('sc:value') instances into field phis.");
+DEFINE_FLAG(bool,
+            sc_value_rematerialize,
+            true,
+            "Split @pragma('sc:value') phis that escape, re-allocating the "
+            "instance where it escapes.");
 DEFINE_FLAG(bool,
             trace_sc_value,
             false,
@@ -111,6 +117,8 @@ class Splitter : public ValueObject {
     GrowableArray<Definition*> inputs;
     GrowableArray<LoadFieldInstr*> loads;
     GrowableArray<const Slot*> slots;
+    // Uses that need the instance itself (calls, stores, identical, ...).
+    GrowableArray<Value*> escapes;
     intptr_t cid = kIllegalCid;
     bool ok = true;
 
@@ -154,6 +162,10 @@ class Splitter : public ValueObject {
           if (!seen) slots.Add(&load->slot());
           continue;
         }
+        if (FLAG_sc_value_rematerialize && !user->GetBlock()->InsideTryBlock()) {
+          escapes.Add(use);
+          continue;
+        }
         ok = false;
       }
       for (Value* use = phi->env_use_list(); use != nullptr && ok;
@@ -168,6 +180,16 @@ class Splitter : public ValueObject {
     }
     for (PhiInstr* phi : web) done_.Insert(phi);
     if (!ok || cid == kIllegalCid || !IsValueClass(cid)) return false;
+    cid_of_web_ = cid;
+    if (escapes.length() > 0) {
+      // Re-allocating needs every field, not only the loaded ones.
+      if (!CanRematerialize(cid)) return false;
+      for (const Slot* slot : all_fields_) {
+        bool seen = false;
+        for (const Slot* s : slots) seen = seen || s == slot;
+        if (!seen) slots.Add(slot);
+      }
+    }
 
     // Every loaded field must be known for every input.
     for (Definition* input : inputs) {
@@ -182,8 +204,8 @@ class Splitter : public ValueObject {
 
     if (FLAG_trace_sc_value) {
       THR_Print("sc:value: splitting %" Pd " phis, %" Pd " fields, %" Pd
-                " loads in %s\n",
-                web.length(), slots.length(), loads.length(),
+                " loads, %" Pd " escapes in %s\n",
+                web.length(), slots.length(), loads.length(), escapes.length(),
                 flow_graph_->function().ToFullyQualifiedCString());
     }
 
@@ -233,6 +255,28 @@ class Splitter : public ValueObject {
       load->RemoveFromGraph();
     }
 
+    // Where the instance escapes, allocate it from the field phis: once per
+    // web phi and block, before the first escaping use in that block.
+    GrowableArray<intptr_t> done_keys;  // w * block_count + block id
+    GrowableArray<Definition*> done_allocs;
+    const intptr_t block_count = flow_graph_->max_block_id() + 1;
+    for (Value* use : escapes) {
+      PhiInstr* phi = use->definition()->AsPhi();
+      const intptr_t w = index_of(phi);
+      BlockEntryInstr* block = use->instruction()->GetBlock();
+      const intptr_t key = w * block_count + block->block_id();
+      Definition* alloc = nullptr;
+      for (intptr_t i = 0; i < done_keys.length(); i++) {
+        if (done_keys[i] == key) alloc = done_allocs[i];
+      }
+      if (alloc == nullptr) {
+        alloc = Rematerialize(block, w, n, phi, split, slots, escapes);
+        done_keys.Add(key);
+        done_allocs.Add(alloc);
+      }
+      use->BindTo(alloc);
+    }
+
     // The web phis are now used only by each other and by environments that
     // EliminateEnvironments removes; bind those to null and drop the phis.
     for (PhiInstr* phi : web) {
@@ -244,6 +288,75 @@ class Splitter : public ValueObject {
     for (PhiInstr* phi : web) phi->UnuseAllInputs();
     for (PhiInstr* phi : web) phi->block()->RemovePhi(phi);
     return true;
+  }
+
+  // A class can be re-allocated at an escape when the transformation can't be
+  // observed through `==`: it declares its own `operator ==` (identity is
+  // unspecified for value classes, as for numbers), it isn't generic, it
+  // extends Object, and every field is final and not late.
+  bool CanRematerialize(intptr_t cid) {
+    cls_ = flow_graph_->isolate_group()->class_table()->At(cid);
+    if (cls_.NumTypeArguments() > 0) return false;
+    const Class& super = Class::Handle(zone_, cls_.SuperClass());
+    if (super.IsNull() || !super.IsObjectClass()) return false;
+    const Function& eq = Function::Handle(
+        zone_, Resolver::ResolveDynamicAnyArgs(zone_, cls_,
+                                               Symbols::EqualOperator(),
+                                               /*allow_add=*/false));
+    if (eq.IsNull() || Class::Handle(zone_, eq.Owner()).IsObjectClass()) {
+      return false;
+    }
+    all_fields_.Clear();
+    const Array& fields = Array::Handle(zone_, cls_.fields());
+    Field& field = Field::Handle(zone_);
+    for (intptr_t i = 0; i < fields.Length(); i++) {
+      field ^= fields.At(i);
+      if (field.is_static()) continue;
+      if (!field.is_final() || field.is_late()) return false;
+      all_fields_.Add(&Slot::Get(field, &flow_graph_->parsed_function()));
+    }
+    return true;
+  }
+
+  // Allocates the instance of web phi [w] in [block], before the first use
+  // in [escapes] there.
+  Definition* Rematerialize(BlockEntryInstr* block,
+                            intptr_t w,
+                            intptr_t n,
+                            PhiInstr* phi,
+                            const GrowableArray<PhiInstr*>& split,
+                            const GrowableArray<const Slot*>& slots,
+                            const GrowableArray<Value*>& escapes) {
+    Instruction* first = nullptr;
+    for (ForwardInstructionIterator it(block); !it.Done() && first == nullptr;
+         it.Advance()) {
+      for (Value* use : escapes) {
+        if (use->definition() == phi && use->instruction() == it.Current()) {
+          first = it.Current();
+          break;
+        }
+      }
+    }
+    ASSERT(first != nullptr);
+    const Class& cls = Class::ZoneHandle(
+        zone_, flow_graph_->isolate_group()->class_table()->At(cid_of_web_));
+    auto* alloc = new (zone_) AllocateObjectInstr(
+        InstructionSource(), cls, thread_->compiler_state().GetNextDeoptId());
+    flow_graph_->InsertBefore(first, alloc, first->env(), FlowGraph::kValue);
+    Instruction* prev = alloc;
+    for (intptr_t s = 0; s < n; s++) {
+      auto* store = new (zone_) StoreFieldInstr(
+          *slots[s], new (zone_) Value(alloc),
+          new (zone_) Value(split[w * n + s]), kEmitStoreBarrier,
+          InstructionSource(), StoreFieldInstr::Kind::kInitializing);
+      flow_graph_->InsertAfter(prev, store, nullptr, FlowGraph::kEffect);
+      prev = store;
+    }
+    if (FLAG_trace_sc_value) {
+      THR_Print("sc:value: re-allocating %s before %s\n", cls.ToCString(),
+                first->ToCString());
+    }
+    return alloc;
   }
 
   struct CidValue {
@@ -266,6 +379,8 @@ class Splitter : public ValueObject {
   const String& pragma_name_;
   Class& cls_;
   PhiSet done_;
+  GrowableArray<const Slot*> all_fields_;
+  intptr_t cid_of_web_ = kIllegalCid;
   DirectChainedHashMap<CidTrait> value_class_cache_;
 };
 

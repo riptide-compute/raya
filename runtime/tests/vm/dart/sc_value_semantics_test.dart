@@ -10,6 +10,60 @@ final class P2 {
   P2 operator +(P2 o) => P2(x + o.x, y + o.y);
 }
 
+// A value class with its own `==`: escaping phis are split and the instance
+// re-allocated where it escapes. `==` must be unaffected; `identical` is
+// unspecified for value classes (like numbers) and is not tested here.
+@pragma('sc:value')
+final class Q {
+  const Q(this.a, this.b);
+  final int a;
+  final String b;
+  Q next() => Q(a + 1, b);
+  @override
+  bool operator ==(Object o) => o is Q && o.a == a && o.b == b;
+  @override
+  int get hashCode => Object.hash(a, b);
+}
+
+// No `==` of its own: identity is its equality, so escaping phis are left
+// alone.
+@pragma('sc:value')
+final class NoEq {
+  const NoEq(this.a);
+  final int a;
+}
+
+@pragma('vm:never-inline')
+Q escapesEveryIteration(int n) {
+  var q = const Q(0, 'q');
+  for (var i = 0; i < n; i++) {
+    escape(q); // The loop-carried phi escapes here.
+    q = q.next();
+  }
+  escape(q);
+  escape(q); // Same block: one re-allocation shared by both uses.
+  return q;
+}
+
+@pragma('vm:never-inline')
+NoEq noEq(int n) {
+  var p = const NoEq(7);
+  for (var i = 0; i < n; i++) {
+    if (i == n) p = NoEq(p.a + 1); // Never taken.
+  }
+  return p;
+}
+
+@pragma('vm:never-inline')
+bool sameKeyInMap(int n) {
+  final map = <Q, int>{};
+  var q = const Q(0, 'k');
+  for (var i = 0; i < n; i++) {
+    map[q] = i; // Escapes into a map; `==`/`hashCode` find the same key.
+  }
+  return map.length == 1 && map[const Q(0, 'k')] == n - 1;
+}
+
 final class Plain {
   const Plain(this.x);
   final double x;
@@ -73,4 +127,16 @@ void main() {
   Expect.equals(3.0, (sink.single as P2).x);
   Expect.equals(7.0, inTry(7));
   Expect.equals(9.0, notValue(9));
+
+  sink.clear();
+  final q = escapesEveryIteration(3);
+  Expect.equals(const Q(3, 'q'), q);
+  Expect.listEquals(
+      [Q(0, 'q'), Q(1, 'q'), Q(2, 'q'), Q(3, 'q'), Q(3, 'q')], sink);
+  Expect.identical(sink[3], sink[4]); // One allocation per block.
+
+  // Without its own `==`, identity is kept: the phi isn't split.
+  Expect.identical(const NoEq(7), noEq(5));
+
+  Expect.isTrue(sameKeyInMap(4));
 }
