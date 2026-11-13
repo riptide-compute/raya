@@ -104,12 +104,17 @@ DEFINE_FLAG(bool,
             "Generate Dart code compatible with Thread Sanitizer");
 #endif
 
+// Splart (SP-003).
+static constexpr bool kSplartAllowSharedDataOnStable = true;
+
 static bool IsMainOrDevChannel() {
   return strstr("|main|dev|", Version::Channel()) != nullptr;
 }
 
 static void EnableExperimentSharedData(bool value) {
-  if (value && !IsMainOrDevChannel()) {
+  // Splart (SP-003): shared data is allowed on stable builds too (#1100).
+  // Set kSplartAllowSharedDataOnStable to false to restore upstream's check.
+  if (value && !kSplartAllowSharedDataOnStable && !IsMainOrDevChannel()) {
     FATAL(
         "Shared memory multithreading in only available for "
         "experimentation in dev or main");
