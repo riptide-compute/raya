@@ -23,10 +23,15 @@ namespace dart {
 //     final field of the class, or an environment that EliminateEnvironments
 //     will drop (no uses inside try blocks).
 //
-// Because the fields are final, the transformation cannot be observed even
-// without value semantics; the pragma opts the class in and promises that
-// identity does not matter, which later phases rely on to re-materialize at
-// escapes. The allocations left with only initializing stores are removed by
+// A web whose instance escapes (a call, a store, `identical`, a return) is
+// split too when the class declares its own `operator ==`, isn't generic,
+// extends Object and has only final, non-late fields: the instance is
+// re-allocated from the field phis before the first escaping use in each
+// block (--sc-value-rematerialize). Semantics: `==` is always the class's own,
+// so it can't change; `identical` on value-class instances is unspecified (a
+// re-allocated value may not be identical to the one that flowed in), as for
+// numbers. A class without its own `==` keeps identity: escaping webs of it
+// are left alone. The allocations left with only initializing stores are removed by
 // CSE (load forwarding) and AllocationSinking.
 //
 // AOT only for now: in JIT the phi may be needed by a deoptimization

@@ -40,6 +40,40 @@ double branches(int n) {
   return p.x + p.y + p.z;
 }
 
+// A value class with its own `==` may be re-allocated where it escapes.
+@pragma('sc:value')
+final class E2 {
+  const E2(this.x, this.y);
+  final double x, y;
+  E2 operator +(E2 o) => E2(x + o.x, y + o.y);
+  @override
+  bool operator ==(Object o) => o is E2 && o.x == x && o.y == y;
+  @override
+  int get hashCode => Object.hash(x, y);
+}
+
+// The loop-carried value escapes only through the return: one allocation,
+// after the loop.
+@pragma('vm:never-inline')
+@pragma('vm:testing:print-flow-graph')
+E2 escapesAfterLoop(int n) {
+  var p = const E2(0, 0);
+  for (var i = 0; i < n; i++) {
+    p = p + const E2(1, 2);
+  }
+  return p;
+}
+
+void matchIL$escapesAfterLoop(FlowGraph graph) {
+  var allocations = 0;
+  for (var block in graph.blocks()) {
+    for (var instr in block['is']) {
+      if (instr['o'] == 'AllocateObject') allocations++;
+    }
+  }
+  if (allocations != 1) throw 'Expected one AllocateObject, found $allocations';
+}
+
 void matchIL$integrate(FlowGraph graph) => _checkNoV3Allocation(graph);
 void matchIL$branches(FlowGraph graph) => _checkNoV3Allocation(graph);
 
@@ -68,4 +102,6 @@ void main() {
     }
   }
   Expect.equals(x + y + z, branches(7));
+  Expect.equals(const E2(4, 8), escapesAfterLoop(4));
+  Expect.equals(const E2(0, 0), escapesAfterLoop(0));
 }
