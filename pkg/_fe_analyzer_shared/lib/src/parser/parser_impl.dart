@@ -569,7 +569,13 @@ class Parser {
         next.isIdentifier &&
         next.lexeme == 'data' &&
         next.next!.isA(Keyword.CLASS) &&
-        desugarScDataClass(next)) {
+        desugarScDataClass(
+          next,
+          onNotFinal: (Token parameter) => reportRecoverableError(
+            parameter,
+            diag.expectedButGot.withArguments(expected: 'final'),
+          ),
+        )) {
       next = token.next!;
     }
     if (next.isTopLevelKeyword) {
