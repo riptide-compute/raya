@@ -14,6 +14,7 @@
 #include "vm/compiler/backend/linearscan.h"
 #include "vm/compiler/backend/range_analysis.h"
 #include "vm/compiler/backend/redundancy_elimination.h"
+#include "vm/compiler/backend/sc_value.h"
 #include "vm/compiler/backend/type_propagator.h"
 #include "vm/compiler/call_specializer.h"
 #include "vm/compiler/compiler_timings.h"
@@ -306,6 +307,8 @@ FlowGraph* CompilerPass::RunPipeline(PipelineMode mode,
   INVOKE_PASS(IfConvert);
   INVOKE_PASS(Canonicalize);
   INVOKE_PASS(ConstantPropagation);
+  // Splart (SP-002): split phis of @pragma('sc:value') instances.
+  INVOKE_PASS_AOT(ScValuePhiSplitting);
   INVOKE_PASS(OptimisticallySpecializeSmiPhis);
   INVOKE_PASS(TypePropagation);
   // The extra call specialization pass in AOT is able to specialize more
@@ -397,6 +400,13 @@ COMPILER_PASS(EliminateStackOverflowChecks, {
 COMPILER_PASS(Canonicalize, {
   // Do optimizations that depend on the propagated type information.
   if (flow_graph->Canonicalize()) {
+    flow_graph->Canonicalize();
+  }
+});
+
+// Splart (SP-002).
+COMPILER_PASS(ScValuePhiSplitting, {
+  if (ScValuePhiSplitting::Optimize(flow_graph)) {
     flow_graph->Canonicalize();
   }
 });

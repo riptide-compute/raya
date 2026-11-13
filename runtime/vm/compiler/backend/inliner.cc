@@ -2493,7 +2493,23 @@ bool FlowGraphInliner::FunctionHasAlwaysConsiderInliningPragma(
                              /*multiple=*/false, &options);
 }
 
+// Splart (SP-002): members of @pragma('sc:value') classes are always inlined,
+// so their allocations become visible to ScValuePhiSplitting and sinking.
+static bool IsScValueMember(const Function& function) {
+  if (function.IsStaticFunction() && !function.IsFactory()) return false;
+  const Class& owner = Class::Handle(function.Owner());
+  if (owner.IsNull() || !owner.has_pragma()) return false;
+  Thread* thread = dart::Thread::Current();
+  const String& name = String::Handle(Symbols::New(thread, "sc:value"));
+  return Library::FindPragma(thread, /*only_core=*/false, owner, name);
+}
+
 bool FlowGraphInliner::AlwaysInline(const Function& function) {
+  if (IsScValueMember(function)) {
+    TRACE_INLINING(
+        THR_Print("sc:value member %s\n", function.ToCString()));
+    return true;
+  }
   if (FunctionHasPreferInlinePragma(function)) {
     TRACE_INLINING(
         THR_Print("vm:prefer-inline pragma for %s\n", function.ToCString()));
