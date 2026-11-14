@@ -6,6 +6,7 @@
 # Usage: tool/splart_gate.sh <release-tag>     e.g. tool/splart_gate.sh 3.13.7-1 (tags splart-3.13.7-1)
 #   SPLART_MONOREPO   SplitClub monorepo checkout; its pure-Dart packages are tested (required)
 #   SPLART_PUSH=1     push splart/main and the tag to origin when green
+#   SPLART_TAG=0      fast-forward splart/main but don't tag (a patch landing between releases; the release flow tags)
 #   SPLART_JOBS       ninja and tools/test.py parallelism (default: half the cores)
 set -euo pipefail
 tag="${1:?usage: $0 <release-tag>}"
@@ -40,6 +41,21 @@ while read -r id selector; do
       > "$log_dir/test-$id-$c.log" 2>&1 || fail "$id $selector ($cfg)"
   done
 done < tool/splart_gates.txt
+
+echo "== SP-009 Splorbird: dynamic-modules build (xcodebuild/ReleaseARM64DM) and guard"
+# iOS code push needs the interpreter (dart_dynamic_modules=true), which the main build leaves out. Same args as the
+# main build otherwise; built once, then incremental.
+dm="$root/xcodebuild/ReleaseARM64DM"
+if [[ ! -f "$dm/args.gn" ]] || ! cmp -s <(sed 's/^dart_dynamic_modules = .*/dart_dynamic_modules = true/' "$out/args.gn") "$dm/args.gn"; then
+  mkdir -p "$dm"; sed 's/^dart_dynamic_modules = .*/dart_dynamic_modules = true/' "$out/args.gn" > "$dm/args.gn"
+  buildtools/gn gen "$dm" > "$log_dir/build-dm-gn.log" 2>&1 || fail "gn gen $dm (see $log_dir/build-dm-gn.log)"
+fi
+rm -f "$dm/gen/runtime/version.cc"; touch "$dm/args.gn"
+buildtools/ninja/ninja -j "$jobs" -C "$dm" dart dartaotruntime_product gen_snapshot_product vm_platform.dill \
+  gen/gen_kernel_aot.dart.snapshot gen/dart2bytecode.dart.snapshot > "$log_dir/build-dm.log" 2>&1 \
+  || fail "dynamic-modules build (see $log_dir/build-dm.log)"
+tool/splart_check_splorbird.sh "$dm" > "$log_dir/guard-SP-009.log" 2>&1 || fail "SP-009 guard (see $log_dir/guard-SP-009.log)"
+sed 's/^/   /' "$log_dir/guard-SP-009.log" | grep 'OK:'
 
 echo "== vm/dart (JIT and AOT); only tool/splart_known_failures.txt may fail"
 for cfg in "dartk vm" "dartkp dart_precompiled"; do
@@ -82,11 +98,12 @@ rm -rf "$(dirname "$copy")"
 # Flutter suites are not run here: SP-002/003 change only the standalone VM and
 # SP-004 is behind an experiment flag. tool/splart_sync.sh runs them on syncs.
 
-echo "== green: fast-forward splart/main and tag splart-$tag"
+tagging="${SPLART_TAG:-1}"
+echo "== green: fast-forward splart/main$([[ "$tagging" == 1 ]] && echo " and tag splart-$tag")"
 git checkout -q splart/main && git merge -q --ff-only "$branch"
-git tag -a "splart-$tag" -m "Splart $tag"
+[[ "$tagging" == 1 ]] && git tag -a "splart-$tag" -m "Splart $tag"
 if [[ "${SPLART_PUSH:-0}" == 1 ]]; then
   git remote get-url origin | grep -q 's7vcengineering/splart' || fail "origin is not the private Splart repo"
-  git push -q origin splart/main "splart-$tag"
+  git push -q origin splart/main $([[ "$tagging" == 1 ]] && echo "splart-$tag")
 fi
-echo "OK splart/main = $(git rev-parse --short HEAD), tag splart-$tag"
+echo "OK splart/main = $(git rev-parse --short HEAD)$([[ "$tagging" == 1 ]] && echo ", tag splart-$tag")"

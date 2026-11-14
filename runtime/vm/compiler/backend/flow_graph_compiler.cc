@@ -63,6 +63,20 @@ DEFINE_FLAG(bool,
             false,
             "Do not emit PC relative calls.");
 
+// Splart (SP-009, Splorbird): iOS code push. In a release built with
+// --splorbird-patchable-calls, static calls to app functions go through the
+// target's Function object, so a patch can point that Function at the
+// interpreter (InterpretCall stub) without changing any machine code.
+DEFINE_FLAG(bool,
+            splorbird_patchable_calls,
+            false,
+            "AOT: call app functions through their Function object so a "
+            "Splorbird patch can replace them with bytecode.");
+DEFINE_FLAG(bool,
+            trace_splorbird,
+            false,
+            "Print each Splorbird patchable call site.");
+
 DECLARE_FLAG(charp, deoptimize_filter);
 DECLARE_FLAG(bool, intrinsify);
 DECLARE_FLAG(int, regexp_optimization_counter_threshold);
@@ -3513,6 +3527,39 @@ void FlowGraphCompiler::EmitMoveConst(const compiler::ffi::NativeLocation& dst,
     }
   }
   return;
+}
+
+// Splart (SP-009): see FLAG_splorbird_patchable_calls.
+bool FlowGraphCompiler::IsSplorbirdPatchableCall(const Function& target) const {
+  if (!FLAG_precompiled_mode || !FLAG_splorbird_patchable_calls) return false;
+  if (target.IsClosureFunction() || target.is_native() ||
+      target.IsFfiCallbackTrampoline() || target.is_intrinsic() ||
+      target.recognized_kind() != MethodRecognizer::kUnknown) {
+    return false;
+  }
+  switch (target.kind()) {
+    case UntaggedFunction::kRegularFunction:
+    case UntaggedFunction::kGetterFunction:
+    case UntaggedFunction::kSetterFunction:
+    case UntaggedFunction::kConstructor:
+      break;
+    default:
+      return false;
+  }
+  // The interpreter takes and returns boxed values; a function with an
+  // unboxed calling convention keeps its direct call (the linker interprets
+  // its callers instead, docs/engine/splorbird-ios.md).
+  if (target.HasUnboxedParameters() || target.HasUnboxedReturnValue()) {
+    return false;
+  }
+  const auto& lib = Library::Handle(zone(), Class::Handle(zone(), target.Owner()).library());
+  if (lib.IsNull() || lib.is_dart_scheme()) return false;
+  if (FLAG_trace_splorbird) {
+    THR_Print("splorbird: patchable call %s -> %s\n",
+              parsed_function().function().ToFullyQualifiedCString(),
+              target.ToFullyQualifiedCString());
+  }
+  return true;
 }
 
 bool FlowGraphCompiler::CanPcRelativeCall(const Function& target) const {

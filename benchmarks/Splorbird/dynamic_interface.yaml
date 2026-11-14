@@ -1,0 +1,5 @@
+callable:
+  - library: 'dart:core'
+  - library: 'dart:math'
+  - library: 'dart:typed_data'
+  - library: 'kernels.dart'

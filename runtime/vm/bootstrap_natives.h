@@ -277,6 +277,7 @@ namespace dart {
   V(Internal_prependTypeArguments, 4)                                          \
   V(Internal_instantiateClosure, 2)                                            \
   V(Internal_loadDynamicModule, 1)                                             \
+  V(Internal_splorbirdRedirect, 1)                                             \
   V(Internal_allocateOneByteString, 1)                                         \
   V(Internal_allocateTwoByteString, 1)                                         \
   V(Internal_writeIntoOneByteString, 3)                                        \
