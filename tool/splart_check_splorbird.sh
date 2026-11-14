@@ -32,5 +32,10 @@ diff -u release.expected release.txt
 diff -u patched.expected patched.txt
 echo "OK: Splorbird guard, release and patched outputs as expected ($(wc -c < patch.bytecode | tr -d ' ') byte patch)"
 cd "$root"
-"$OUT/dart" pkg/dynamic_modules/test/runner/main.dart -r jit > "$w/dynmod.log" 2>&1 || { tail -40 "$w/dynmod.log" >&2; echo "FAIL: dynamic modules suite (jit)" >&2; exit 1; }
-echo "OK: dynamic modules suite (jit): $(grep -c -i 'pass' "$w/dynmod.log" || true) lines passing"
+# JIT: the suite's AOT mode maps ELF snapshots executable, which macOS kills unless they are signed.
+mkdir -p "$w/dynmod"
+"$OUT/dart" pkg/dynamic_modules/test/runner/main.dart -r jit -n splart-dynmod-jit --output-directory "$w/dynmod" \
+  > "$w/dynmod.log" 2>&1 || { tail -40 "$w/dynmod.log" >&2; echo "FAIL: dynamic modules suite (jit)" >&2; exit 1; }
+! grep -q 'Status\.' "$w/dynmod.log" || ! grep 'Status\.' "$w/dynmod.log" | grep -qv 'Status.pass' \
+  || { grep 'Status\.' "$w/dynmod.log" | grep -v 'Status.pass' >&2; echo "FAIL: dynamic modules suite (jit)" >&2; exit 1; }
+echo "OK: dynamic modules suite (jit): $(grep -c 'Status.pass' "$w/dynmod.log") tests passed"
