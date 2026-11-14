@@ -1,0 +1,10 @@
+version release
+reveal 31
+areas 16750.000
+names circle,square,circle,square
+scale 1.000000
+mix 14836
+counter 20 twice 40 Counter(20)
+dot 14.0
+greet hello ada
+safe 1 2

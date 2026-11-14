@@ -338,6 +338,12 @@ Interpreter::Interpreter()
   fp_ = reinterpret_cast<ObjectPtr*>(stack_base_);
 
   last_setjmp_buffer_ = nullptr;
+  double_tags_ = Object::NewSpaceHeaderTags(kDoubleCid, Double::InstanceSize());
+  mint_tags_ = Object::NewSpaceHeaderTags(kMintCid, Mint::InstanceSize());
+  float32x4_tags_ =
+      Object::NewSpaceHeaderTags(kFloat32x4Cid, Float32x4::InstanceSize());
+  float64x2_tags_ =
+      Object::NewSpaceHeaderTags(kFloat64x2Cid, Float64x2::InstanceSize());
 
   DEBUG_ONLY(icount_ = 0);
 
@@ -732,13 +738,16 @@ DART_NOINLINE bool Interpreter::InvokeCompiled(Thread* thread,
   }
 #endif
   // On success, returns a RawInstance.  On failure, a RawError.
-  invokestub volatile entrypoint = reinterpret_cast<invokestub>(
+  invokestub entrypoint = reinterpret_cast<invokestub>(
       StubCode::InvokeDartCodeFromBytecode().EntryPoint());
   ObjectPtr result;
   Exit(thread, *FP, call_top + 1, *pc);
+  // Splart (SP-014): no setjmp per call into AOT code. An exception thrown
+  // there and caught by a frame of this interpreter activation longjmps to the
+  // activation's entry buffer (Interpreter::Run), which resumes at the handler
+  // that JumpToFrame set, exactly as returning false from here did.
   {
-    InterpreterSetjmpBuffer buffer(this);
-    if (!DART_SETJMP(buffer.buffer_)) {
+    if (true) {
 #if defined(DART_INCLUDE_SIMULATOR)
       if (FLAG_use_simulator) {
         // We need to beware that bouncing between the interpreter and the
@@ -772,8 +781,6 @@ DART_NOINLINE bool Interpreter::InvokeCompiled(Thread* thread,
       ASSERT(thread->vm_tag() == VMTag::kDartInterpretedTagId);
       ASSERT(thread->execution_state() == Thread::kThreadInGenerated);
       Unexit(thread);
-    } else {
-      return false;
     }
   }
   // Pop args and push result.
@@ -1018,8 +1025,12 @@ DART_FORCE_INLINE bool Interpreter::InstanceCall(Thread* thread,
   intptr_t receiver_cid = call_base[receiver_idx]->GetClassId();
 
   FunctionPtr target;
+  // Splart (SP-014): insert into the lookup cache after a miss only (it used
+  // to be rewritten on every hit).
+  bool missed = false;
   if (!lookup_cache_.Lookup(receiver_cid, target_name, argdesc_, &target))
       [[unlikely]] {
+    missed = true;
     // Table lookup miss.
     top[0] = null_value;  // Clean up slot as it may be visited by GC.
     top[1] = call_base[receiver_idx];
@@ -1041,7 +1052,9 @@ DART_FORCE_INLINE bool Interpreter::InstanceCall(Thread* thread,
   }
 
   if (target != Function::null()) {
-    lookup_cache_.Insert(receiver_cid, target_name, argdesc_, target);
+    if (missed) {
+      lookup_cache_.Insert(receiver_cid, target_name, argdesc_, target);
+    }
 
     if (check_dynamic_call) {
       // Ensure the function can be called dynamically from a dynamic module.
@@ -1727,8 +1740,8 @@ DART_NOINLINE bool Interpreter::AllocateMint(Thread* thread,
                                              ObjectPtr* SP) {
   ASSERT(!Smi::IsValid(value));
   MintPtr result;
-  if (TryAllocate(thread, kMintCid, Mint::InstanceSize(),
-                  reinterpret_cast<ObjectPtr*>(&result))) {
+  if (TryAllocateBox(thread, kMintCid, Mint::InstanceSize(), mint_tags_,
+                     reinterpret_cast<ObjectPtr*>(&result))) {
     result->untag()->value_ = value;
     SP[0] = result;
     return true;
@@ -1755,8 +1768,8 @@ DART_NOINLINE bool Interpreter::AllocateDouble(Thread* thread,
                                                ObjectPtr* FP,
                                                ObjectPtr* SP) {
   DoublePtr result;
-  if (TryAllocate(thread, kDoubleCid, Double::InstanceSize(),
-                  reinterpret_cast<ObjectPtr*>(&result))) {
+  if (TryAllocateBox(thread, kDoubleCid, Double::InstanceSize(), double_tags_,
+                     reinterpret_cast<ObjectPtr*>(&result))) {
     result->untag()->value_ = value;
     SP[0] = result;
     return true;
@@ -1782,8 +1795,8 @@ DART_NOINLINE bool Interpreter::AllocateFloat32x4(Thread* thread,
                                                   ObjectPtr* FP,
                                                   ObjectPtr* SP) {
   Float32x4Ptr result;
-  if (TryAllocate(thread, kFloat32x4Cid, Float32x4::InstanceSize(),
-                  reinterpret_cast<ObjectPtr*>(&result))) {
+  if (TryAllocateBox(thread, kFloat32x4Cid, Float32x4::InstanceSize(), float32x4_tags_,
+                     reinterpret_cast<ObjectPtr*>(&result))) {
     value.writeTo(result->untag()->value_);
     SP[0] = result;
     return true;
@@ -1809,8 +1822,8 @@ DART_NOINLINE bool Interpreter::AllocateFloat64x2(Thread* thread,
                                                   ObjectPtr* FP,
                                                   ObjectPtr* SP) {
   Float64x2Ptr result;
-  if (TryAllocate(thread, kFloat64x2Cid, Float64x2::InstanceSize(),
-                  reinterpret_cast<ObjectPtr*>(&result))) {
+  if (TryAllocateBox(thread, kFloat64x2Cid, Float64x2::InstanceSize(), float64x2_tags_,
+                     reinterpret_cast<ObjectPtr*>(&result))) {
     value.writeTo(result->untag()->value_);
     SP[0] = result;
     return true;
@@ -2140,9 +2153,29 @@ BytecodePtr Interpreter::GetSuspendedLocation(const SuspendState& suspend_state,
   return Function::GetBytecode(function);
 }
 
+// Splart (SP-014): one setjmp per interpreter activation instead of one per
+// call into AOT code (see InvokeCompiled). Kept out of RunLoop: setjmp
+// (returns_twice) would pessimize the dispatch loop's register allocation.
 ObjectPtr Interpreter::Run(Thread* thread,
                            ObjectPtr* sp,
                            bool rethrow_exception) {
+  const uword vm_tag = thread->vm_tag();
+  StackResource* const top_resource = thread->top_resource();
+  InterpreterSetjmpBuffer buffer(this);
+  if (DART_SETJMP(buffer.buffer_) != 0) {
+    // JumpToFrame: a frame of this activation catches an exception thrown in
+    // AOT code it called. fp_/pc_ point at the handler.
+    return RunLoop(thread, sp, kRunResumeHandler, vm_tag, top_resource);
+  }
+  return RunLoop(thread, sp, rethrow_exception ? kRunRethrow : kRunStart,
+                 vm_tag, top_resource);
+}
+
+ObjectPtr Interpreter::RunLoop(Thread* thread,
+                               ObjectPtr* sp,
+                               RunMode mode,
+                               uword vm_tag,
+                               StackResource* top_resource) {
   // Interpreter state (see constants_kbc.h for high-level overview).
   const KBCInstr* pc =
       pc_;              // Program Counter: points to the next op to execute.
@@ -2155,14 +2188,10 @@ ObjectPtr Interpreter::Run(Thread* thread,
   uint32_t single_stepping_offset = CALCULATE_SINGLE_STEPPING_OFFSET;
 #endif
 
-  // Save current VM tag and mark thread as executing Dart code. For the
-  // profiler, do this *after* setting up the entry frame (compare the machine
-  // code entry stubs).
-  const uword vm_tag = thread->vm_tag();
+  // Mark thread as executing Dart code. For the profiler, do this *after*
+  // setting up the entry frame (compare the machine code entry stubs). The
+  // caller saved the previous tag and top stack resource.
   thread->set_vm_tag(VMTag::kDartInterpretedTagId);
-
-  // Save current top stack resource and reset the list.
-  StackResource* top_resource = thread->top_resource();
   thread->set_top_resource(nullptr);
 
   // Cache some frequently used values in the frame.
@@ -2170,8 +2199,11 @@ ObjectPtr Interpreter::Run(Thread* thread,
   BoolPtr false_value = Bool::False().ptr();
   ObjectPtr null_value = Object::null();
 
-  if (rethrow_exception) {
+  if (mode == kRunRethrow) {
     goto RethrowException;
+  }
+  if (mode == kRunResumeHandler) {
+    goto HandleException;
   }
 
 #if defined(DART_HAS_COMPUTED_GOTO)

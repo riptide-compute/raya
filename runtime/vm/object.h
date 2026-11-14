@@ -951,6 +951,31 @@ class Object {
     reinterpret_cast<UntaggedObject*>(address)->tags_ = tags;
   }
 
+  // Splart (SP-014): the header InitializeHeader writes for a new-space
+  // object, to be computed once per class and written with
+  // InitializeHeaderWithTags.
+  static uword NewSpaceHeaderTags(intptr_t class_id, intptr_t instance_size) {
+    uword tags = 0;
+    tags = UntaggedObject::ClassIdTag::update(class_id, tags);
+    tags = UntaggedObject::SizeTag::update(instance_size, tags);
+    tags = UntaggedObject::AlwaysSetBit::update(true, tags);
+    tags = UntaggedObject::NotMarkedBit::update(true, tags);
+    tags = UntaggedObject::OldAndNotRememberedBit::update(false, tags);
+    tags = UntaggedObject::NewOrEvacuationCandidateBit::update(true, tags);
+    tags = UntaggedObject::ShallowImmutableBit::update(
+        Object::ShouldHaveShallowImmutabilityBitSet(class_id), tags);
+    tags = UntaggedObject::DeeplyImmutableBit::update(
+        Object::ShouldHaveDeeplyImmutabilityBitSet(class_id), tags);
+#if defined(HASH_IN_OBJECT_HEADER)
+    tags = UntaggedObject::HashTag::update(0, tags);
+#endif
+    return tags;
+  }
+  DART_FORCE_INLINE static void InitializeHeaderWithTags(uword address,
+                                                         uword tags) {
+    reinterpret_cast<UntaggedObject*>(address)->tags_ = tags;
+  }
+
   static void InitializeObject(uword address,
                                intptr_t id,
                                intptr_t size,
@@ -3215,7 +3240,14 @@ class Function : public Object {
   // Splart (SP-009, Splorbird): runs [replacement]'s bytecode whenever this
   // (AOT-compiled) function is called through its entry point. The bytecode
   // keeps [replacement] as its owner (source positions, stack traces).
-  void SplorbirdRedirectTo(const Function& replacement) const;
+  void SplorbirdRedirectTo(const Function& replacement,
+                           bool unboxed_convention = false) const;
+  // Splart (SP-011): the entry points this function had before a redirect
+  // (what the dispatch table holds for it).
+  uword SplorbirdEntryPoint() const { return untag()->entry_point_; }
+  uword SplorbirdUncheckedEntryPoint() const {
+    return untag()->unchecked_entry_point_;
+  }
   inline BytecodePtr GetBytecode() const;
   static inline BytecodePtr GetBytecode(FunctionPtr function);
   inline bool HasBytecode() const;
@@ -4223,6 +4255,7 @@ class Function : public Object {
   static bool is_visible(FunctionPtr f) {
     return f.untag()->kind_tag_.Read<VisibleBit>();
   }
+
 
 #define DEFINE_ACCESSORS(name, accessor_name)                                  \
   void set_##accessor_name(bool value) const {                                 \

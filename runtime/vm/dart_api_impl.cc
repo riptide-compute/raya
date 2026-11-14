@@ -4,6 +4,7 @@
 
 #include "include/dart_api.h"
 #include "include/dart_native_api.h"
+#include "include/dart_splorbird.h"
 
 #include <cstring>
 #include <memory>
@@ -57,6 +58,7 @@
 #include "vm/service.h"
 #include "vm/service_event.h"
 #include "vm/service_isolate.h"
+#include "vm/splorbird.h"
 #include "vm/stack_frame.h"
 #include "vm/symbols.h"
 #include "vm/tags.h"
@@ -74,6 +76,10 @@ namespace dart {
 #define Z (T->zone())
 
 DECLARE_FLAG(bool, print_class_table);
+DEFINE_FLAG(bool,
+            trace_splorbird_patch,
+            false,
+            "Splart (SP-013): print what Dart_SplorbirdApplyPatch did.");
 #if defined(DEBUG) && !defined(DART_PRECOMPILED_RUNTIME)
 DEFINE_FLAG(bool,
             check_function_fingerprints,
@@ -5953,6 +5959,52 @@ static Dart_Handle LoadLibrary(Thread* T, const ExternalTypedData& td) {
   return Api::NewHandle(T, result.ptr());
 }
 #endif  // !defined(DART_PRECOMPILED_RUNTIME)
+
+// Splart (SP-013, Splorbird).
+DART_EXPORT bool Dart_SplorbirdApplyPatch(const uint8_t* bytes,
+                                          intptr_t length,
+                                          intptr_t* replaced,
+                                          char** error) {
+  if (replaced != nullptr) *replaced = 0;
+  if (error != nullptr) *error = nullptr;
+  Thread* T = Thread::Current();
+  if (T == nullptr || T->isolate() == nullptr || bytes == nullptr ||
+      length <= 0) {
+    if (error != nullptr) {
+      *error = Utils::StrDup("Splorbird: no current isolate or empty patch");
+    }
+    return false;
+  }
+  TransitionNativeToVM transition(T);
+  StackZone zone(T);
+  HANDLESCOPE(T);
+  // The loader keeps views into the bytes; give it a copy the heap owns.
+  uint8_t* copy = reinterpret_cast<uint8_t*>(malloc(length));
+  memmove(copy, bytes, length);
+  const auto& data = ExternalTypedData::Handle(
+      ExternalTypedData::New(kExternalTypedDataUint8ArrayCid, copy, length,
+                             Heap::kOld));
+  data.AddFinalizer(
+      copy, [](void* /*isolate_data*/, void* peer) { free(peer); }, length);
+  Splorbird::Result result;
+  const auto& err =
+      Error::Handle(Splorbird::ApplyPatch(T, data, &result));
+  if (!err.IsNull()) {
+    if (error != nullptr) *error = Utils::StrDup(err.ToErrorCString());
+    return false;
+  }
+  if (replaced != nullptr) *replaced = result.replaced;
+  if (FLAG_trace_splorbird_patch) {
+    OS::PrintErr("Splorbird: %" Pd " replaced, %" Pd " added, %" Pd
+                 " table entries, %" Pd " unboxed adapters, %" Pd
+                 " calls bound to boxed entries, %" Pd
+                 " bytecodes verified, %" Pd64 " us\n",
+                 result.replaced, result.added, result.table_entries,
+                 result.unboxed_adapted, result.calls_rebound,
+                 result.verified_bytecodes, result.micros);
+  }
+  return true;
+}
 
 DART_EXPORT Dart_Handle Dart_LoadLibraryFromKernel(const uint8_t* buffer,
                                                    intptr_t buffer_size) {

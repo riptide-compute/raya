@@ -24,7 +24,9 @@
 #include "vm/longjump.h"
 #include "vm/object.h"
 #include "vm/object_store.h"
+#include "vm/os.h"
 #include "vm/resolver.h"
+#include "vm/report.h"
 #include "vm/reusable_handles.h"
 #include "vm/scopes.h"
 #include "vm/stack_frame_kbc.h"
@@ -33,6 +35,18 @@
 
 #define Z (zone_)
 #define IG (thread_->isolate_group())
+
+// Splart (SP-011, Splorbird): while a patch loads, a reference the release
+// can't resolve fails the patch (the release keeps running) instead of
+// aborting the process.
+#define BYTECODE_FATAL(...)                                                    \
+  do {                                                                         \
+    BytecodeLoader* const _l = Thread::Current()->bytecode_loader();           \
+    if (_l != nullptr && _l->splorbird_patch_mode()) {                         \
+      BytecodeLoader::SplorbirdFail(__VA_ARGS__);                              \
+    }                                                                          \
+    FATAL(__VA_ARGS__);                                                        \
+  } while (0)
 
 namespace dart {
 
@@ -81,7 +95,12 @@ BytecodeLoader::BytecodeLoader(Thread* thread, const TypedDataBase& binary)
                                                    GrowableObjectArray::New())),
       bytecode_offsets_map_(
           Array::Handle(thread->zone(),
-                        HashTables::New<BytecodeOffsetsMap>(16))) {
+                        HashTables::New<BytecodeOffsetsMap>(16))),
+      splorbird_pairs_(GrowableObjectArray::Handle(thread->zone(),
+                                                   GrowableObjectArray::New())),
+      splorbird_functions_(
+          GrowableObjectArray::Handle(thread->zone(),
+                                      GrowableObjectArray::New())) {
   ASSERT(thread_ == Thread::Current());
   ASSERT(thread_->bytecode_loader() == nullptr);
   thread_->set_bytecode_loader(this);
@@ -110,6 +129,21 @@ FunctionPtr BytecodeLoader::LoadBytecode(bool load_code) {
   bytecode_reader.ReadLibraryDeclarations(bytecode_component.GetNumLibraries(),
                                           pending_objects_, load_code);
 
+  // Splart (SP-011): code of the functions a patch merges into release classes.
+  if (splorbird_patch_mode_ && load_code) {
+    auto& function = Function::Handle(thread_->zone());
+    for (intptr_t i = 0; i < splorbird_functions_.Length(); ++i) {
+      function ^= splorbird_functions_.At(i);
+      if (!function.is_abstract() && !function.HasBytecode()) {
+        if (!HasOffset(function)) {
+          SplorbirdFail("no bytecode for %s",
+                        function.ToFullyQualifiedCString());
+        }
+        bytecode_reader.ReadCode(function, GetOffset(function));
+      }
+    }
+  }
+
   if (bytecode_component.GetMainOffset() == 0) {
     return Function::null();
   }
@@ -117,6 +151,30 @@ FunctionPtr BytecodeLoader::LoadBytecode(bool load_code) {
   AlternativeReadingScope alt2(&bytecode_reader.reader(),
                                bytecode_component.GetMainOffset());
   return Function::RawCast(bytecode_reader.ReadObject());
+}
+
+void BytecodeLoader::SetSplorbirdPatchMode() {
+  splorbird_patch_mode_ = true;
+}
+
+void BytecodeLoader::SplorbirdFail(const char* format, ...) {
+  va_list args;
+  va_start(args, format);
+  char* message = OS::VSCreate(Thread::Current()->zone(), format, args);
+  va_end(args);
+  const auto& msg = String::Handle(
+      String::NewFormatted("Splorbird: patch rejected: %s", message));
+  Report::LongJump(ApiError::Handle(ApiError::New(msg)));
+}
+
+void Reader::OutOfBounds(intptr_t offset, intptr_t size) {
+  BytecodeLoader* const loader = Thread::Current()->bytecode_loader();
+  if (loader != nullptr && loader->splorbird_patch_mode()) {
+    BytecodeLoader::SplorbirdFail("read at %" Pd " outside the %" Pd
+                                  " byte patch",
+                                  offset, size);
+  }
+  FATAL("Dart bytecode: read at %" Pd " outside %" Pd " bytes", offset, size);
 }
 
 void BytecodeLoader::LoadPendingCode() {
@@ -206,7 +264,7 @@ void BytecodeReaderHelper::ReadCode(const Function& function,
   ASSERT(!function.IsImplicitGetterFunction() &&
          !function.IsImplicitSetterFunction());
   if (code_offset == 0) {
-    FATAL("Function %s (kind %s) doesn't have bytecode",
+    BYTECODE_FATAL("Function %s (kind %s) doesn't have bytecode",
           function.ToFullyQualifiedCString(),
           Function::KindToCString(function.kind()));
   }
@@ -945,12 +1003,12 @@ ArrayPtr BytecodeReaderHelper::ReadBytecodeComponent() {
 
   intptr_t magic = reader_.ReadUInt32();
   if (magic != KernelBytecode::kMagicValue) {
-    FATAL("Unexpected Dart bytecode magic %" Px, magic);
+    BYTECODE_FATAL("Unexpected Dart bytecode magic %" Px, magic);
   }
 
   const intptr_t version = reader_.ReadUInt32();
   if (version != KernelBytecode::kBytecodeFormatVersion) {
-    FATAL("Unsupported Dart bytecode format version %" Pd
+    BYTECODE_FATAL("Unsupported Dart bytecode format version %" Pd
           ". "
           "This version of Dart VM supports bytecode format version %" Pd ".",
           version, KernelBytecode::kBytecodeFormatVersion);
@@ -1144,7 +1202,7 @@ ObjectPtr BytecodeReaderHelper::ReadObjectContents(uint32_t header) {
         if (uri.ptr() == Symbols::EvalSourceUri().ptr()) {
           return thread_->bytecode_loader()->GetExpressionEvaluationLibrary();
         }
-        FATAL("Unable to find library %s", uri.ToCString());
+        BYTECODE_FATAL("Unable to find library %s", uri.ToCString());
       }
       return library;
     }
@@ -1155,7 +1213,7 @@ ObjectPtr BytecodeReaderHelper::ReadObjectContents(uint32_t header) {
         NoSafepointScope no_safepoint_scope(thread_);
         ClassPtr cls = library.toplevel_class();
         if (cls == Class::null()) {
-          FATAL("Unable to find toplevel class %s", library.ToCString());
+          BYTECODE_FATAL("Unable to find toplevel class %s", library.ToCString());
         }
         return cls;
       }
@@ -1169,7 +1227,7 @@ ObjectPtr BytecodeReaderHelper::ReadObjectContents(uint32_t header) {
                  library.ptr());
           return thread_->bytecode_loader()->GetExpressionEvaluationRealClass();
         }
-        FATAL("Unable to find class %s in %s", class_name.ToCString(),
+        BYTECODE_FATAL("Unable to find class %s in %s", class_name.ToCString(),
               library.ToCString());
       }
       return cls;
@@ -1180,7 +1238,7 @@ ObjectPtr BytecodeReaderHelper::ReadObjectContents(uint32_t header) {
       if ((flags & kFlagIsField) != 0) {
         FieldPtr field = cls.LookupField(name);
         if (field == Field::null()) {
-          FATAL("Unable to find field %s in %s", name.ToCString(),
+          BYTECODE_FATAL("Unable to find field %s in %s", name.ToCString(),
                 cls.ToCString());
         }
         return field;
@@ -1206,7 +1264,7 @@ ObjectPtr BytecodeReaderHelper::ReadObjectContents(uint32_t header) {
                                     ? cls.EnsureIsAllocateFinalized(thread_)
                                     : cls.EnsureIsFinalized(thread_);
         if (finalize_err != Error::null()) {
-          FATAL("Unable to finalize class %s%s: %s", cls.ToCString(),
+          BYTECODE_FATAL("Unable to finalize class %s%s: %s", cls.ToCString(),
                 is_constructor ? "" : " for allocation",
                 Error::Handle(Z, finalize_err).ToErrorCString());
         }
@@ -1224,7 +1282,23 @@ ObjectPtr BytecodeReaderHelper::ReadObjectContents(uint32_t header) {
               }
             }
           }
-          FATAL("Unable to find function %s in %s", name.ToCString(),
+          // Splart (SP-011): a patch names an interface member the release
+          // didn't keep (abstract members aren't kept in AOT). Interface
+          // calls only read its name; the verifier refuses direct calls to it.
+          if (thread_->bytecode_loader()->splorbird_patch_mode() &&
+              !is_constructor) {
+            const bool is_getter = Field::IsGetterName(name);
+            const bool is_setter = Field::IsSetterName(name);
+            return Function::New(
+                FunctionType::Handle(Z, FunctionType::New()), name,
+                is_getter   ? UntaggedFunction::kGetterFunction
+                : is_setter ? UntaggedFunction::kSetterFunction
+                            : UntaggedFunction::kRegularFunction,
+                /*is_static=*/false, /*is_const=*/false, /*is_abstract=*/true,
+                /*is_external=*/false, /*is_native=*/false, cls,
+                TokenPosition::kNoSource);
+          }
+          BYTECODE_FATAL("Unable to find function %s in %s", name.ToCString(),
                 cls.ToCString());
         }
         return function;
@@ -1553,6 +1627,10 @@ ObjectPtr BytecodeReaderHelper::ReadType(intptr_t tag,
       const intptr_t index_in_parent = reader_.ReadUInt();
       auto& type = TypeParameter::Handle(Z);
       if (parent.IsClass()) {
+        if (index_in_parent >= Class::Cast(parent).NumTypeParameters()) {
+          BYTECODE_FATAL("type parameter %" Pd " of %s", index_in_parent,
+                         Class::Cast(parent).ToCString());
+        }
         type =
             Class::Cast(parent).TypeParameterAt(index_in_parent, nullability);
       } else if (parent.IsFunction()) {
@@ -2314,6 +2392,13 @@ void BytecodeReaderHelper::ReadFunctionDeclarations(const Class& cls) {
     functions_->SetAt(function_index_++, function);
   }
 
+  // Splart (SP-011): functions of a release class named by a patch.
+  if (splorbird_patch_class_) {
+    SplorbirdMergeFunctions(cls);
+    functions_ = nullptr;
+    return;
+  }
+
   {
     Thread* thread = Thread::Current();
     SafepointWriteRwLocker ml(thread, thread->isolate_group()->program_lock());
@@ -2529,6 +2614,129 @@ void BytecodeReaderHelper::ReadLibraryDeclaration(const Library& library,
   library.SetLoaded();
 }
 
+// Splart (SP-011, Splorbird): an existing library named by a patch. Classes the
+// release has are matched by name and get the patch's functions; new classes
+// are declared as in a dynamic module.
+void BytecodeReaderHelper::ReadLibraryDeclarationForPatch(
+    const Library& library) {
+  reader_.ReadUInt();  // Flags.
+  ReadObject();        // Name.
+  const auto& script = Script::CheckedHandle(Z, ReadObject());
+  const intptr_t num_classes = reader_.ReadUInt();
+  if (num_classes <= 0) {
+    BytecodeLoader::SplorbirdFail("library %s has no classes",
+                                  library.ToCString());
+  }
+  auto& name = String::Handle(Z);
+  auto& cls = Class::Handle(Z);
+  BytecodeLoader* loader = thread_->bytecode_loader();
+  for (intptr_t i = 0; i < num_classes; ++i) {
+    name ^= ReadObject();
+    const intptr_t class_offset =
+        bytecode_component_->GetClassesOffset() + reader_.ReadUInt();
+    if (i == 0) {
+      cls = library.toplevel_class();
+    } else {
+      cls = library.LookupClassAllowPrivate(name);
+    }
+    if (!cls.IsNull()) {
+      ReadPatchClass(cls, class_offset);
+      continue;
+    }
+    if (i == 0) {
+      BytecodeLoader::SplorbirdFail("library %s has no top-level class",
+                                    library.ToCString());
+    }
+    cls = Class::New(library, name, script, TokenPosition::kNoSource,
+                     /*register_class=*/true);
+    cls.set_is_declared_in_bytecode(true);
+    library.AddClass(cls);
+    loader->AddPendingObject(cls, class_offset);
+  }
+}
+
+// Splart (SP-011): reads a patch's declaration of release class [cls] without
+// changing it (its layout is the release's; the linker refuses layout
+// changes), then its functions.
+void BytecodeReaderHelper::ReadPatchClass(const Class& cls,
+                                          intptr_t class_offset) {
+  const int kHasTypeParamsFlag = 1 << 2;
+  const int kHasTypeArgumentsFlag = 1 << 3;
+  const int kHasSourcePositionsFlag = 1 << 5;
+  const int kHasAnnotationsFlag = 1 << 6;
+  AlternativeReadingScope alt(&reader_, class_offset);
+  const intptr_t flags = reader_.ReadUInt();
+  ReadObject();  // Script.
+  if ((flags & kHasSourcePositionsFlag) != 0) {
+    reader_.ReadPosition();
+    reader_.ReadPosition();
+  }
+  if ((flags & kHasTypeArgumentsFlag) != 0) {
+    if (static_cast<intptr_t>(reader_.ReadUInt()) != cls.NumTypeArguments()) {
+      BytecodeLoader::SplorbirdFail("%s: type arguments differ",
+                                    cls.ToCString());
+    }
+  }
+  if ((flags & kHasTypeParamsFlag) != 0) {
+    const intptr_t n = reader_.ReadUInt();
+    if (n != cls.NumTypeParameters()) {
+      BytecodeLoader::SplorbirdFail("%s: type parameters differ",
+                                    cls.ToCString());
+    }
+    for (intptr_t i = 0; i < n; ++i) ReadObject();  // Names.
+    for (intptr_t i = 0; i < n; ++i) {
+      ReadObject();  // Bound.
+      ReadObject();  // Default.
+    }
+  }
+  ReadObject();  // Supertype.
+  const intptr_t num_interfaces = reader_.ReadUInt();
+  for (intptr_t i = 0; i < num_interfaces; ++i) ReadObject();
+  if ((flags & kHasAnnotationsFlag) != 0) {
+    reader_.ReadUInt();  // Annotations offset.
+  }
+  const intptr_t members_offset =
+      reader_.ReadUInt() + bytecode_component_->GetMembersOffset();
+  AlternativeReadingScope alt2(&reader_, members_offset);
+  const intptr_t num_functions = reader_.ReadUInt();
+  const intptr_t num_fields = reader_.ReadListLength();
+  if (num_fields != 0) {
+    BytecodeLoader::SplorbirdFail(
+        "%s: the patch declares fields of a release class (ship a release)",
+        cls.ToCString());
+  }
+  functions_ = &Array::Handle(Z, Array::New(num_functions, Heap::kOld));
+  function_index_ = 0;
+  splorbird_patch_class_ = true;
+  ReadFunctionDeclarations(cls);
+  splorbird_patch_class_ = false;
+}
+
+// Splart (SP-011): functions of a patched release class. One that has the name
+// of a release function replaces it (redirect after loading); others are
+// added to the class.
+void BytecodeReaderHelper::SplorbirdMergeFunctions(const Class& cls) {
+  BytecodeLoader* loader = thread_->bytecode_loader();
+  auto& function = Function::Handle(Z);
+  auto& original = Function::Handle(Z);
+  auto& name = String::Handle(Z);
+  const auto& library = Library::Handle(Z, cls.library());
+  for (intptr_t i = 0, n = functions_->Length(); i < n; ++i) {
+    function ^= functions_->At(i);
+    name = function.name();
+    original = cls.LookupFunctionAllowPrivate(name);
+    loader->AddSplorbirdFunction(function);
+    if (!original.IsNull()) {
+      loader->AddSplorbirdPair(original, function);
+      continue;
+    }
+    cls.AddFunction(function);
+    if (cls.IsTopLevel()) {
+      library.AddObject(function, name);
+    }
+  }
+}
+
 void BytecodeReaderHelper::ReadLibraryDeclarations(
     intptr_t num_libraries,
     const GrowableObjectArray& pending_objects,
@@ -2544,7 +2752,8 @@ void BytecodeReaderHelper::ReadLibraryDeclarations(
       reader_.ReadUInt();  // Skip library offset.
 
       library = Library::LookupLibrary(thread_, uri);
-      if (!library.IsNull()) {
+      // Splart (SP-011): a Splorbird patch merges into release libraries.
+      if (!library.IsNull() && !thread_->bytecode_loader()->splorbird_patch_mode()) {
         const String& msg = String::Handle(String::NewFormatted(
             "Unable to load dynamic module: library \'%s\' is already loaded",
             uri.ToCString()));
@@ -2557,6 +2766,20 @@ void BytecodeReaderHelper::ReadLibraryDeclarations(
     uri ^= ReadObject();
     const intptr_t library_offset =
         bytecode_component_->GetLibrariesOffset() + reader_.ReadUInt();
+
+    // Splart (SP-011): an existing library in a Splorbird patch.
+    if (thread_->bytecode_loader()->splorbird_patch_mode()) {
+      library = Library::LookupLibrary(thread_, uri);
+      if (!library.IsNull()) {
+        if (library.is_dart_scheme()) {
+          BytecodeLoader::SplorbirdFail("the patch changes %s",
+                                        uri.ToCString());
+        }
+        AlternativeReadingScope alt(&reader_, library_offset);
+        ReadLibraryDeclarationForPatch(library);
+        continue;
+      }
+    }
 
     bool register_classes = true;
     library = Library::New(uri);

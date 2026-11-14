@@ -11,10 +11,22 @@
 
 namespace dart {
 
+class ObjectPointerVisitor;
+
 class DispatchTable {
  public:
+  // Splart (SP-011, Splorbird): the allocation starts with kSplorbirdSlots
+  // (Function, arguments descriptor or 0) pairs, read by the
+  // SplorbirdTrampolines stub at a fixed negative offset from the dispatch
+  // table register. A patch points the table entries of a replaced instance
+  // method at trampoline i, whose slot holds the method.
+  static constexpr intptr_t kSplorbirdSlots = 512;
+  static constexpr intptr_t kSplorbirdSlotWords = 2 * kSplorbirdSlots;
+
   explicit DispatchTable(intptr_t length)
-      : length_(length), array_(new uword[length]()) {}
+      : length_(length),
+        storage_(new uword[kSplorbirdSlotWords + length]()),
+        array_(storage_.get() + kSplorbirdSlotWords) {}
 
   intptr_t length() const { return length_; }
 
@@ -62,11 +74,27 @@ class DispatchTable {
   // Dispatch table array pointer to put into the dispatch table register.
   const uword* ArrayOrigin() const;
 
+  // Splart (SP-011): byte offset of slot 0 from the dispatch table register.
+  static constexpr intptr_t SplorbirdSlotsOffsetFromOrigin() {
+    return -static_cast<intptr_t>(sizeof(uword)) *
+           (kOriginElement + kSplorbirdSlotWords);
+  }
+  // Points every entry equal to [old_entry_a] or [old_entry_b] at
+  // [new_entry]. Returns the number of entries changed.
+  intptr_t SplorbirdReplaceEntries(uword old_entry_a,
+                                   uword old_entry_b,
+                                   uword new_entry);
+  // Takes the next free slot; -1 when all are used.
+  intptr_t SplorbirdAllocateSlot(uword function, uword argdesc_or_zero);
+  void VisitSplorbirdSlots(ObjectPointerVisitor* visitor);
+
  private:
-  uword* array() { return array_.get(); }
+  uword* array() { return array_; }
 
   intptr_t length_;
-  std::unique_ptr<uword[]> array_;
+  std::unique_ptr<uword[]> storage_;
+  uword* array_;
+  intptr_t splorbird_slots_used_ = 0;
 
   friend class Deserializer;  // For non-const array().
   DISALLOW_COPY_AND_ASSIGN(DispatchTable);

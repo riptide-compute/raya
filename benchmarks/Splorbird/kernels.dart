@@ -514,3 +514,64 @@ double hashMap() {
 // Changed by the patch: proves which version runs.
 @pragma('vm:never-inline')
 String version() => 'release';
+
+// Call-heavy kernels (SP-014 measurements): where the cost is calls, not arithmetic. `calls/static` measures the
+// patchable-call sequence on hot app calls (AOT vs AOT with --splorbird-patchable-calls); interpreted, the cost of
+// bytecode calling bytecode and of bytecode calling AOT.
+const kCallN = 200000;
+
+@pragma('vm:never-inline')
+int callLeaf(int a, int b) => (a ^ b) + 1;
+
+@pragma('vm:never-inline')
+int callMid(int a) => callLeaf(a, a >> 1) + callLeaf(a >> 2, 3);
+
+double callsStatic() {
+  var s = 0;
+  for (var i = 0; i < kCallN; i++) {
+    s = (s + callMid(i)) & 0xffffff;
+  }
+  return s.toDouble();
+}
+
+abstract class CallShape {
+  @pragma('vm:never-inline')
+  int area(int k);
+}
+
+class CallSq extends CallShape {
+  final int s;
+  CallSq(this.s);
+  @override
+  @pragma('vm:never-inline')
+  int area(int k) => s * s + k;
+}
+
+class CallRect extends CallShape {
+  final int w, h;
+  CallRect(this.w, this.h);
+  @override
+  @pragma('vm:never-inline')
+  int area(int k) => w * h - k;
+}
+
+final kCallShapes = <CallShape>[CallSq(3), CallRect(2, 5), CallSq(4), CallRect(1, 7)];
+
+double callsVirtual() {
+  var s = 0;
+  final shapes = kCallShapes;
+  for (var i = 0; i < kCallN; i++) {
+    s = (s + shapes[i & 3].area(i)) & 0xffffff;
+  }
+  return s.toDouble();
+}
+
+double callsClosure() {
+  var s = 0;
+  int f(int x) => x * 3 + 1;
+  final g = f;
+  for (var i = 0; i < kCallN; i++) {
+    s = (s + g(i)) & 0xffffff;
+  }
+  return s.toDouble();
+}

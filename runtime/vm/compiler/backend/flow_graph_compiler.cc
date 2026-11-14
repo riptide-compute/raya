@@ -3546,10 +3546,15 @@ bool FlowGraphCompiler::IsSplorbirdPatchableCall(const Function& target) const {
     default:
       return false;
   }
-  // The interpreter takes and returns boxed values; a function with an
-  // unboxed calling convention keeps its direct call (the linker interprets
-  // its callers instead, docs/engine/splorbird-ios.md).
-  if (target.HasUnboxedParameters() || target.HasUnboxedReturnValue()) {
+  // Splart (SP-011): unboxed conventions are patchable too: a redirected
+  // function enters the interpreter through InterpretCall, which boxes the
+  // raw arguments and unboxes the result (int64 in R0, double in V0) by the
+  // convention recorded in the snapshot. Unboxed record returns (several
+  // registers) and very long parameter lists keep their direct call; the
+  // linker interprets their callers instead.
+  if (target.has_unboxed_record_return() ||
+      ((target.HasUnboxedParameters() || target.HasUnboxedReturnValue()) &&
+       target.NumParameters() >= 30)) {
     return false;
   }
   const auto& lib = Library::Handle(zone(), Class::Handle(zone(), target.Owner()).library());

@@ -64,6 +64,18 @@ import 'source_positions.dart'
 // exception.
 const String symbolForTypeCast = ' in type cast';
 
+/// Splart (SP-010, Splorbird): what a patch emits. Libraries and classes the
+/// release already has are written with only the selected members (and no
+/// fields: a patch never changes a release class's layout); the VM's patch-mode
+/// loader merges them into the release's. Everything else is written whole.
+class SplorbirdPatchFilter {
+  final Set<Library> releaseLibraries;
+  final Set<Class> releaseClasses;
+  final Set<Member> members;
+
+  SplorbirdPatchFilter(this.releaseLibraries, this.releaseClasses, this.members);
+}
+
 void generateBytecode(
   ast.Component component,
   Sink<List<int>> sink, {
@@ -73,6 +85,7 @@ void generateBytecode(
   required ClassHierarchy hierarchy,
   required Target target,
   required Set<Library> extraLoadedLibraries,
+  SplorbirdPatchFilter? splorbird,
 }) {
   Timeline.timeSync("generateBytecode", () {
     verifyBytecodeInstructionDeclarations();
@@ -88,7 +101,7 @@ void generateBytecode(
       pragmaParser,
       libraries: libraries,
       extraLoadedLibraries: extraLoadedLibraries,
-    );
+    )..splorbird = splorbird;
     for (Library library in libraries) {
       bytecodeGenerator.visitLibrary(library);
     }
@@ -96,7 +109,9 @@ void generateBytecode(
     final bytecodeComponent = bytecodeGenerator.bytecodeComponent;
 
     final mainMethod = component.mainMethod;
-    if (mainMethod != null && bytecodeComponent.dynModuleEntryPoint == null) {
+    if (splorbird == null &&
+        mainMethod != null &&
+        bytecodeComponent.dynModuleEntryPoint == null) {
       bytecodeComponent.dynModuleEntryPoint = bytecodeComponent.objectTable
           .getHandle(mainMethod);
     }
@@ -165,6 +180,9 @@ class BytecodeGenerator extends RecursiveVisitor {
 
   bool isInDeeplyImmutableClass = false;
 
+  /// Splart (SP-010): set when generating a Splorbird patch.
+  SplorbirdPatchFilter? splorbird;
+
   late final Set<Library> allLibraries = {
     ...libraries,
     ...extraLoadedLibraries,
@@ -220,8 +238,16 @@ class BytecodeGenerator extends RecursiveVisitor {
     staticTypeContext.enterLibrary(node);
 
     startMembers();
-    visitList(node.procedures, this);
-    visitList(node.fields, this);
+    final patch = splorbird;
+    if (patch != null && patch.releaseLibraries.contains(node)) {
+      visitList(
+        node.procedures.where(patch.members.contains).toList(),
+        this,
+      );
+    } else {
+      visitList(node.procedures, this);
+      visitList(node.fields, this);
+    }
     final members = endMembers(node);
 
     classDeclarations = <ClassDeclaration>[
@@ -242,6 +268,20 @@ class BytecodeGenerator extends RecursiveVisitor {
     isInDeeplyImmutableClass = pragmaParser
         .parsedPragmas<ParsedVmDeeplyImmutablePragma>(node.annotations)
         .isNotEmpty;
+    final patch = splorbird;
+    if (patch != null && patch.releaseClasses.contains(node)) {
+      final constructors = node.constructors
+          .where(patch.members.contains)
+          .toList();
+      final procedures = node.procedures.where(patch.members.contains).toList();
+      if (constructors.isEmpty && procedures.isEmpty) return;
+      startMembers();
+      visitList(constructors, this);
+      visitList(procedures, this);
+      final members = endMembers(node);
+      classDeclarations.add(getClassDeclaration(node, members));
+      return;
+    }
     startMembers();
     visitList(node.constructors, this);
     visitList(node.procedures, this);

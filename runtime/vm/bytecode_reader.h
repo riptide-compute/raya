@@ -23,6 +23,39 @@ class BytecodeLoader {
   BytecodeLoader(Thread* thread, const TypedDataBase& binary);
   ~BytecodeLoader();
 
+  // Splart (SP-011, Splorbird): patch mode. Libraries the patch names that
+  // the release already has are merged: existing classes keep their layout
+  // and get the patch's functions, which replace release functions of the
+  // same name (SplorbirdPairs) or are added (new helpers); private names
+  // resolve with the release library's key because the patch uses its URI.
+  // Anything that doesn't resolve is an error (a LongJump), never a FATAL.
+  void SetSplorbirdPatchMode();
+  bool splorbird_patch_mode() const { return splorbird_patch_mode_; }
+  // [release function, replacement] pairs, after LoadBytecode.
+  const GrowableObjectArray& splorbird_pairs() const {
+    return splorbird_pairs_;
+  }
+  void AddSplorbirdPair(const Function& original,
+                        const Function& replacement) {
+    splorbird_pairs_.Add(original);
+    splorbird_pairs_.Add(replacement);
+  }
+  // Every function the patch declares (replacements and additions); their
+  // code is read by LoadBytecode.
+  const GrowableObjectArray& splorbird_functions() const {
+    return splorbird_functions_;
+  }
+  void AddSplorbirdFunction(const Function& function) {
+    splorbird_functions_.Add(function);
+  }
+  // Classes (new in the patch) whose members were loaded.
+  const GrowableObjectArray& pending_objects() const {
+    return pending_objects_;
+  }
+  // Fails the patch being loaded (LongJump to SplorbirdApplyPatch).
+  DART_NORETURN static void SplorbirdFail(const char* format, ...)
+      PRINTF_ATTRIBUTE(1, 2);
+
   FunctionPtr LoadBytecode(bool load_code = true);
   void LoadPendingCode();
 
@@ -82,6 +115,9 @@ class BytecodeLoader {
   Library* expression_evaluation_library_ = nullptr;
   Class* expression_evaluation_real_classs_ = nullptr;
   Function* expression_evaluation_function_ = nullptr;
+  bool splorbird_patch_mode_ = false;
+  const GrowableObjectArray& splorbird_pairs_;
+  const GrowableObjectArray& splorbird_functions_;
 
   DISALLOW_COPY_AND_ASSIGN(BytecodeLoader);
 };
@@ -92,8 +128,17 @@ class Reader : public ValueObject {
     Init();
   }
 
+  // Splart (SP-011): bounds are checked in every build; a bad Splorbird patch
+  // fails to load instead of reading out of bounds.
+  DART_NORETURN static void OutOfBounds(intptr_t offset, intptr_t size);
+  DART_FORCE_INLINE void Check(intptr_t offset, intptr_t n) const {
+    if ((offset < 0) || (n > size_) || (offset > size_ - n)) [[unlikely]] {
+      OutOfBounds(offset, size_);
+    }
+  }
+
   uint32_t ReadUInt32At(intptr_t offset) const {
-    ASSERT((size_ >= 4) && (offset >= 0) && (offset <= size_ - 4));
+    Check(offset, 4);
     uint32_t value =
         LoadUnaligned(reinterpret_cast<const uint32_t*>(raw_buffer_ + offset));
     // All supported platforms are little-endian, so there is no need to
@@ -108,7 +153,7 @@ class Reader : public ValueObject {
   }
 
   uint32_t ReadUInt() {
-    ASSERT((size_ >= 1) && (offset_ >= 0) && (offset_ <= size_ - 1));
+    Check(offset_, 1);
 
     const uint8_t* buffer = raw_buffer_;
     uword byte0 = buffer[offset_];
@@ -118,14 +163,14 @@ class Reader : public ValueObject {
       return byte0;
     } else if ((byte0 & 0xc0) == 0x80) {
       // 10...
-      ASSERT((size_ >= 2) && (offset_ >= 0) && (offset_ <= size_ - 2));
+      Check(offset_, 2);
       uint32_t value =
           ((byte0 & ~static_cast<uword>(0x80)) << 8) | (buffer[offset_ + 1]);
       offset_ += 2;
       return value;
     } else {
       // 11...
-      ASSERT((size_ >= 4) && (offset_ >= 0) && (offset_ <= size_ - 4));
+      Check(offset_, 4);
       uint32_t value = ((byte0 & ~static_cast<uword>(0xc0)) << 24) |
                        (buffer[offset_ + 1] << 16) |
                        (buffer[offset_ + 2] << 8) | (buffer[offset_ + 3] << 0);
@@ -161,9 +206,15 @@ class Reader : public ValueObject {
 
   intptr_t ReadListLength() { return ReadUInt(); }
 
-  uint8_t ReadByte() { return raw_buffer_[offset_++]; }
+  uint8_t ReadByte() {
+    Check(offset_, 1);
+    return raw_buffer_[offset_++];
+  }
 
-  uint8_t PeekByte() { return raw_buffer_[offset_]; }
+  uint8_t PeekByte() {
+    Check(offset_, 1);
+    return raw_buffer_[offset_];
+  }
 
   void ReadBytes(uint8_t* buffer, uint8_t size) {
     for (int i = 0; i < size; i++) {
@@ -175,17 +226,18 @@ class Reader : public ValueObject {
 
   intptr_t offset() const { return offset_; }
   void set_offset(intptr_t offset) {
-    ASSERT(offset <= size_);
+    Check(offset, 0);
     offset_ = offset;
   }
   intptr_t size() const { return size_; }
 
   TypedDataViewPtr ViewFromTo(intptr_t start, intptr_t end) {
+    Check(start, end - start);
     return typed_data_->ViewFromTo(start, end, Heap::kOld);
   }
 
   const uint8_t* BufferAt(intptr_t offset) {
-    ASSERT((offset >= 0) && (offset < size_));
+    Check(offset, 1);
     return &raw_buffer_[offset];
   }
 
@@ -215,6 +267,7 @@ class AlternativeReadingScope {
  public:
   AlternativeReadingScope(Reader* reader, intptr_t new_position)
       : reader_(reader), saved_offset_(reader_->offset_) {
+    reader_->Check(new_position, 0);
     reader_->offset_ = new_position;
   }
 
@@ -246,6 +299,10 @@ class BytecodeReaderHelper : public ValueObject {
   void ReadFieldDeclarations(const Class& cls, bool discard_fields);
   void ReadFunctionDeclarations(const Class& cls);
   void ReadClassDeclaration(const Class& cls);
+  // Splart (SP-011): patch mode, see BytecodeLoader::SetSplorbirdPatchMode.
+  void ReadLibraryDeclarationForPatch(const Library& library);
+  void ReadPatchClass(const Class& cls, intptr_t class_offset);
+  void SplorbirdMergeFunctions(const Class& cls);
   void ReadLibraryDeclaration(const Library& library, bool register_classes);
   void ReadLibraryDeclarations(intptr_t num_libraries,
                                const GrowableObjectArray& pending_objects,
@@ -418,6 +475,8 @@ class BytecodeReaderHelper : public ValueObject {
 
   Reader reader_;
   Thread* const thread_;
+  // Splart (SP-011): reading the functions of a release class from a patch.
+  bool splorbird_patch_class_ = false;
   Zone* const zone_;
   BytecodeComponentData* bytecode_component_;
   Array* closures_ = nullptr;

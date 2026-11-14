@@ -60,6 +60,9 @@ Future<void> main(List<String> args) async {
     'skin/simd': () => skinSimd(),
     'hash/open': () => hashOpen(),
     'hash/map': () => hashMap(),
+    'calls/static': () => callsStatic(),
+    'calls/virtual': () => callsVirtual(),
+    'calls/closure': () => callsClosure(),
   };
   if (patch != null) {
     final bytes = File(patch).readAsBytesSync();
@@ -101,4 +104,7 @@ Future<void> main(List<String> args) async {
   run('skin/simd', kVN * kVPasses, kSkinInit);
   run('hash/open', 2 * kHN, () {});
   run('hash/map', 2 * kHN, () {});
+  run('calls/static', 3 * kCallN, () {});
+  run('calls/virtual', kCallN, () {});
+  run('calls/closure', kCallN, () {});
 }

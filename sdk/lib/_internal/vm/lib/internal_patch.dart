@@ -467,6 +467,12 @@ int splorbirdRedirect(List<Object?> pairs) =>
 @pragma("vm:external-name", "Internal_splorbirdRedirect")
 external int _splorbirdRedirect(List<Object?> pairs);
 
+// Splart (SP-011, Splorbird): applies a patch (bytecode from splorbird_link);
+// returns the number of replaced release functions, throws StateError when the
+// patch is rejected (nothing changes then).
+@pragma("vm:external-name", "Internal_splorbirdApplyPatch")
+external int splorbirdApplyPatch(Uint8List bytes);
+
 @patch
 @pragma("vm:entry-point")
 abstract interface class IsolateGroup {

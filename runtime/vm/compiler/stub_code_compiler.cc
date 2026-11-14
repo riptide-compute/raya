@@ -18,6 +18,7 @@
 #include "vm/compiler/assembler/assembler.h"
 #include "vm/compiler/backend/locations.h"
 #include "vm/stack_frame.h"
+#include "vm/dispatch_table.h"
 
 #define __ assembler->
 
@@ -3500,6 +3501,49 @@ void StubCodeCompiler::GenerateSubtype6TestCacheStub() {
 // See comment on [GenerateSubtypeNTestCacheStub].
 void StubCodeCompiler::GenerateSubtype7TestCacheStub() {
   GenerateSubtypeNTestCacheStub(assembler, 7);
+}
+
+// Splart (SP-011, Splorbird): dispatch-table trampolines for patched instance
+// methods (iOS code push; no machine code is ever created at run time, so the
+// release ships these). Entry i (8 bytes) loads slot i's Function into R0 and,
+// if the slot has one, its arguments descriptor into R4 (table calls to
+// fixed-arity methods don't pass one), then jumps to the Function's entry
+// point: the InterpretCall stub. The slots sit right before the dispatch table
+// (DispatchTable::kSplorbirdSlots); the table register points into it.
+// Splart (SP-012): the InterpretCall stub under another name. A redirected
+// release function with an unboxed calling convention gets this one, which
+// tells InterpretCall (runtime_entry.cc) to box the raw arguments and return
+// the result raw; on arm64 the stub also copies R0 to V0 for double results.
+void StubCodeCompiler::GenerateSplorbirdInterpretCallUnboxedStub() {
+  GenerateInterpretCallStub();
+}
+
+void StubCodeCompiler::GenerateSplorbirdTrampolinesStub() {
+#if defined(DART_DYNAMIC_MODULES) && defined(TARGET_ARCH_ARM64) &&             \
+    defined(DART_PRECOMPILER)
+  Label common;
+  for (intptr_t i = 0; i < DispatchTable::kSplorbirdSlots; i++) {
+    const intptr_t start = __ CodeSize();
+    __ movz(TMP2, Immediate(i), 0);
+    __ b(&common);
+    RELEASE_ASSERT(__ CodeSize() - start == 2 * Instr::kInstrSize);
+  }
+  __ Bind(&common);
+  __ AddImmediate(TMP, DISPATCH_TABLE_REG,
+                  DispatchTable::SplorbirdSlotsOffsetFromOrigin());
+  __ add(TMP, TMP, Operand(TMP2, LSL, 4));
+  __ ldr(FUNCTION_REG, Address(TMP, 0));
+  __ ldr(TMP2, Address(TMP, target::kWordSize));
+  Label keep_args_desc;
+  __ cbz(&keep_args_desc, TMP2);
+  __ mov(ARGS_DESC_REG, TMP2);
+  __ Bind(&keep_args_desc);
+  __ LoadFieldFromOffset(TMP, FUNCTION_REG,
+                         target::Function::entry_point_offset());
+  __ br(TMP);
+#else
+  __ Stop("Splorbird trampolines need dynamic modules on arm64 AOT");
+#endif
 }
 
 #ifndef DART_TARGET_SUPPORTS_PROBE_POINTS
