@@ -8893,6 +8893,16 @@ bool SimdOpInstr::HasMask() const {
   return simd_op_information[kind()].has_mask;
 }
 
+// Splart (SP-008): kind names for IL tests.
+const char* SimdOpInstr::KindName() const {
+  static const char* const kNames[] = {
+#define CASE(Arity, Mask, Name, ...) #Name,
+      SIMD_OP_LIST(CASE, CASE)
+#undef CASE
+  };
+  return kNames[kind()];
+}
+
 Definition* SimdOpInstr::Canonicalize(FlowGraph* flow_graph) {
   if ((kind() == SimdOpInstr::kFloat64x2FromDoubles) &&
       InputAt(0)->BindsToConstant() && InputAt(1)->BindsToConstant()) {

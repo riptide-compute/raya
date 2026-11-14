@@ -6,3 +6,4 @@ SP-004 language/sc_data_classes
 SP-005 vm/dart/sc_(struct|value_inline)
 SP-006 vm/dart/sc_checks
 SP-007 vm/dart/sc_value_(escape|loops)
+SP-008 vm/dart/sc_simd

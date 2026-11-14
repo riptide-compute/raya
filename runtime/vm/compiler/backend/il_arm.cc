@@ -5309,6 +5309,7 @@ LocationSummary* SimdOpInstr::MakeLocationSummary(Zone* zone, bool opt) const {
 #undef CASE
 #undef EMIT
 #undef SIMPLE
+    default:  // Splart (SP-008): the Sc* kinds are arm64-only.
     case kIllegalSimdOp:
       UNREACHABLE();
       break;
@@ -5328,6 +5329,7 @@ void SimdOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
 #undef CASE
 #undef EMIT
 #undef SIMPLE
+    default:  // Splart (SP-008): the Sc* kinds are arm64-only.
     case kIllegalSimdOp:
       UNREACHABLE();
       break;

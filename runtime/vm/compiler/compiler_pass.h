@@ -49,6 +49,7 @@ namespace dart {
   V(SelectRepresentations_Final)                                               \
   V(ScValuePhiSplitting)                                                       \
   V(ScChecks)                                                                  \
+  V(ScSimd)                                                                    \
   V(SetOuterInliningId)                                                        \
   V(TryCatchOptimization)                                                      \
   V(TryOptimizePatterns)                                                       \

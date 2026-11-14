@@ -88,6 +88,8 @@ compiler_sources = [
   "backend/redundancy_elimination.h",
   "backend/sc_checks.cc",
   "backend/sc_checks.h",
+  "backend/sc_simd.cc",
+  "backend/sc_simd.h",
   "backend/sc_value.cc",
   "backend/sc_value.h",
   "backend/slot.cc",
