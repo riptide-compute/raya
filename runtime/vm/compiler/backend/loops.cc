@@ -561,6 +561,16 @@ InductionVar* InductionVarAnalysis::TransferBinary(LoopInfo* loop,
       return Sub(x, y);
     case Token::kMUL:
       return Mul(x, y);
+    // Splart (SP-006): x << c is x * 2^c (the canonicalizer turns i * 16 into
+    // i << 4), with the same wrap-around as Mul.
+    case Token::kSHL: {
+      int64_t shift = 0;
+      if (InductionVar::IsConstant(y, &shift) && 0 <= shift && shift < 31) {
+        return Mul(new (zone_) InductionVar(static_cast<int64_t>(1) << shift),
+                   x);
+      }
+      return nullptr;
+    }
     default:
       return nullptr;
   }

@@ -86,6 +86,8 @@ compiler_sources = [
   "backend/range_analysis.h",
   "backend/redundancy_elimination.cc",
   "backend/redundancy_elimination.h",
+  "backend/sc_checks.cc",
+  "backend/sc_checks.h",
   "backend/sc_value.cc",
   "backend/sc_value.h",
   "backend/slot.cc",

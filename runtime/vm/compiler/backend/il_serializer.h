@@ -160,6 +160,10 @@ class FlowGraphSerializer : public ValueObject {
   void WriteFlowGraph(const FlowGraph& flow_graph,
                       const ZoneGrowableArray<Definition*>& detached_defs);
 
+  // Splart (SP-006): writes [blocks] (a region of a flow graph, without
+  // environments) so that FlowGraphDeserializer::ReadBlocks can clone it.
+  void WriteBlocks(const GrowableArray<BlockEntryInstr*>& blocks);
+
   // Implementation of 'Write' method, specialized for a particular type.
   // This struct is used for the partial template instantiations below.
   //
@@ -367,6 +371,14 @@ class FlowGraphDeserializer : public ValueObject {
   }
 
   FlowGraph* ReadFlowGraph();
+
+  // Splart (SP-006): reads blocks written by FlowGraphSerializer::WriteBlocks.
+  // [defs] (by SSA temp index) and [blocks] (by block id) hold everything
+  // outside the region and are null for the region's own definitions and
+  // blocks; on return those slots hold the copies, which still carry the
+  // original SSA indices and block ids (the caller renumbers them).
+  void ReadBlocks(GrowableArray<Definition*>* defs,
+                  GrowableArray<BlockEntryInstr*>* blocks);
 
   // Implementation of 'Read' method, specialized for a particular type.
   // This struct is used for the partial template instantiations below.
