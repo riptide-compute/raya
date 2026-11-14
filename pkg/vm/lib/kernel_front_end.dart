@@ -67,6 +67,8 @@ import 'transformations/no_dynamic_invocations_annotator.dart'
 import 'transformations/obfuscation_prohibitions_annotator.dart'
     as obfuscationProhibitions;
 import 'transformations/record_use/record_use.dart' as record_use;
+// Splart (SP-005): inline struct layout for StructList<value class>.
+import 'transformations/sc_struct.dart' as sc_struct;
 import 'transformations/to_string_transformer.dart' as to_string_transformer;
 import 'transformations/type_flow/transformer.dart'
     as globalTypeFlow
@@ -803,6 +805,10 @@ Future runGlobalTransformations(
   // At least, in addition to VM/AOT case we should run this transformation
   // when building a platform dill file for VM/JIT case.
   mixin_deduplication.transformComponent(component, coreTypes, target);
+
+  // Splart (SP-005): StructList<C> of a value class C stores C's fields inline.
+  // Before TFA, so the generated classes are analysed like user code.
+  sc_struct.transformComponent(component, coreTypes);
 
   // Perform unreachable code elimination, which should be performed before
   // type flow analysis so TFA won't take unreachable code into account.
