@@ -8152,6 +8152,16 @@ void Function::AttachBytecode(const Bytecode& value) const {
   SetInstructions(StubCode::InterpretCall());
 }
 
+// Splart (SP-009, Splorbird).
+void Function::SplorbirdRedirectTo(const Function& replacement) const {
+  ASSERT(IsolateGroup::Current()->program_lock()->IsCurrentThreadWriter());
+  ASSERT(replacement.HasBytecode());
+  untag()->set_ic_data_array_or_bytecode(replacement.GetBytecode());
+  // No machine code changes: only this Function's entry points move to the
+  // InterpretCall stub, which is part of the release binary.
+  SetInstructionsSafe(StubCode::InterpretCall());
+}
+
 void Function::ClearBytecode() const {
   ASSERT(HasBytecode());
   untag()->set_ic_data_array_or_bytecode(Object::null());

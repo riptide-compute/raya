@@ -556,6 +556,80 @@ DEFINE_NATIVE_ENTRY(Internal_instantiateClosure, 0, 2) {
   return closure.ptr();
 }
 
+// Splart (SP-009, Splorbird): iOS code push. [pairs] holds (release function,
+// replacement) tear-offs of static functions, the replacement loaded from a
+// patch (bytecode). Each release function then runs the replacement's bytecode
+// in the interpreter when called through its Function: from AOT call sites
+// compiled with --splorbird-patchable-calls, closures, the runtime and other
+// bytecode. No machine code is created or changed. Returns the count.
+#if defined(DART_DYNAMIC_MODULES)
+static FunctionPtr SplorbirdTarget(Zone* zone, const Object& obj) {
+  if (!obj.IsClosure()) return Function::null();
+  auto& f = Function::Handle(zone, Closure::Cast(obj).function());
+  if (f.IsImplicitClosureFunction()) f = f.parent_function();
+  return f.ptr();
+}
+
+static void SplorbirdCheck(bool ok, const Function& f, const char* why) {
+  if (ok) return;
+  const auto& msg = String::Handle(String::NewFormatted(
+      "Splorbird: can't replace %s: %s",
+      f.IsNull() ? "<not a static function tear-off>"
+                 : f.ToFullyQualifiedCString(),
+      why));
+  Exceptions::ThrowArgumentError(msg);
+}
+#endif  // defined(DART_DYNAMIC_MODULES)
+
+DEFINE_NATIVE_ENTRY(Internal_splorbirdRedirect, 0, 1) {
+#if defined(DART_DYNAMIC_MODULES)
+  GET_NON_NULL_NATIVE_ARGUMENT(Array, pairs, arguments->NativeArgAt(0));
+  const intptr_t n = pairs.Length() / 2;
+  const auto& originals = Array::Handle(zone, Array::New(n));
+  const auto& replacements = Array::Handle(zone, Array::New(n));
+  auto& obj = Object::Handle(zone);
+  auto& original = Function::Handle(zone);
+  auto& replacement = Function::Handle(zone);
+  for (intptr_t i = 0; i < n; i++) {
+    obj = pairs.At(2 * i);
+    original = SplorbirdTarget(zone, obj);
+    obj = pairs.At(2 * i + 1);
+    replacement = SplorbirdTarget(zone, obj);
+    SplorbirdCheck(!original.IsNull() && !replacement.IsNull(), original,
+                   "expected (release, replacement) static tear-offs");
+    SplorbirdCheck(original.is_static() && replacement.is_static(), original,
+                   "only static functions are replaceable in this prototype");
+    SplorbirdCheck(!original.is_declared_in_bytecode() &&
+                       !original.HasBytecode() && original.HasCode(),
+                   original, "not an AOT-compiled release function");
+    SplorbirdCheck(replacement.HasBytecode(), original,
+                   "the replacement has no bytecode");
+    SplorbirdCheck(
+        original.num_fixed_parameters() == replacement.num_fixed_parameters() &&
+            original.NumOptionalPositionalParameters() ==
+                replacement.NumOptionalPositionalParameters() &&
+            original.NumOptionalNamedParameters() ==
+                replacement.NumOptionalNamedParameters() &&
+            original.NumTypeParameters() == replacement.NumTypeParameters(),
+        original, "the replacement's parameters differ");
+    originals.SetAt(i, original);
+    replacements.SetAt(i, replacement);
+  }
+  {
+    SafepointWriteRwLocker ml(thread, thread->isolate_group()->program_lock());
+    for (intptr_t i = 0; i < n; i++) {
+      original ^= originals.At(i);
+      replacement ^= replacements.At(i);
+      original.SplorbirdRedirectTo(replacement);
+    }
+  }
+  return Smi::New(n);
+#else
+  Exceptions::ThrowUnsupportedError("Splorbird needs dynamic modules support.");
+  return Object::null();
+#endif  // defined(DART_DYNAMIC_MODULES)
+}
+
 DEFINE_NATIVE_ENTRY(Internal_loadDynamicModule, 0, 1) {
 #if defined(DART_DYNAMIC_MODULES)
   GET_NON_NULL_NATIVE_ARGUMENT(TypedDataBase, module_bytes,

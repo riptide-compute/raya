@@ -601,6 +601,23 @@ void FlowGraphCompiler::EmitOptimizedStaticCall(
     Code::EntryKind entry_kind) {
   ASSERT(CanCallDart());
   ASSERT(!function.IsClosureFunction());
+  // Splart (SP-009, Splorbird): call through Function::entry_point so a patch
+  // can redirect it to the InterpretCall stub (R0: Function, R4: arguments
+  // descriptor). Unpatched, the entry point is the function's own AOT code.
+  if (IsSplorbirdPatchableCall(function)) {
+    __ LoadObject(ARGS_DESC_REG, arguments_descriptor);
+    __ LoadObject(FUNCTION_REG, function);
+    CLOBBERS_LR({
+      __ LoadFieldFromOffset(
+          LR, FUNCTION_REG,
+          compiler::target::Function::entry_point_offset(entry_kind));
+      __ blr(LR);
+    });
+    EmitCallsiteMetadata(source, deopt_id, UntaggedPcDescriptors::kOther, locs,
+                         pending_deoptimization_env_);
+    EmitDropArguments(size_with_type_args);
+    return;
+  }
   if (function.PrologueNeedsArgumentsDescriptor()) {
     __ LoadObject(ARGS_DESC_REG, arguments_descriptor);
   } else {

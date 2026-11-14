@@ -3212,6 +3212,10 @@ class Function : public Object {
 #if defined(DART_DYNAMIC_MODULES)
   void AttachBytecode(const Bytecode& bytecode) const;
   void ClearBytecode() const;
+  // Splart (SP-009, Splorbird): runs [replacement]'s bytecode whenever this
+  // (AOT-compiled) function is called through its entry point. The bytecode
+  // keeps [replacement] as its owner (source positions, stack traces).
+  void SplorbirdRedirectTo(const Function& replacement) const;
   inline BytecodePtr GetBytecode() const;
   static inline BytecodePtr GetBytecode(FunctionPtr function);
   inline bool HasBytecode() const;

@@ -877,6 +877,131 @@ DART_FORCE_INLINE bool Interpreter::Invoke(Thread* thread,
   }
 }
 
+// Splart (SP-009, Splorbird): `[]` and `[]=` on internal typed data (the
+// final _TypedList subclasses, never views or external data) run inside the
+// interpreter instead of a call into AOT code. Anything unusual (out of range,
+// non-Smi index, a value that would need a Mint, clamped lists, SIMD lists)
+// returns kNo and takes the normal call, which throws or boxes as AOT does.
+enum class SplorbirdIndexed { kNo, kDone, kDouble };
+
+static DART_FORCE_INLINE SplorbirdIndexed
+SplorbirdTypedDataIndexed(StringPtr name,
+                          uint32_t argc,
+                          ObjectPtr* call_base,
+                          double* double_result) {
+  const bool is_load = argc == 2 && name == Symbols::IndexToken().ptr();
+  const bool is_store = argc == 3 && name == Symbols::AssignIndexToken().ptr();
+  if (!is_load && !is_store) return SplorbirdIndexed::kNo;
+  const ObjectPtr receiver = call_base[0];
+  const ObjectPtr index_obj = call_base[1];
+  if (!receiver->IsHeapObject() || index_obj->IsHeapObject()) {
+    return SplorbirdIndexed::kNo;
+  }
+  const intptr_t cid = receiver->GetClassId();
+  if (!IsTypedDataClassId(cid)) return SplorbirdIndexed::kNo;
+  const TypedDataPtr array = TypedData::RawCast(receiver);
+  const intptr_t index = Smi::Value(Smi::RawCast(index_obj));
+  if (index < 0 || index >= Smi::Value(array->untag()->length())) {
+    return SplorbirdIndexed::kNo;
+  }
+  uint8_t* const data = reinterpret_cast<uint8_t*>(
+      UntaggedObject::ToAddr(array) + UntaggedTypedData::payload_offset());
+  if (is_load) {
+    int64_t v;
+    switch (cid) {
+      case kTypedDataFloat32ArrayCid:
+        *double_result = reinterpret_cast<float*>(data)[index];
+        return SplorbirdIndexed::kDouble;
+      case kTypedDataFloat64ArrayCid:
+        *double_result = reinterpret_cast<double*>(data)[index];
+        return SplorbirdIndexed::kDouble;
+      case kTypedDataInt8ArrayCid:
+        v = reinterpret_cast<int8_t*>(data)[index];
+        break;
+      case kTypedDataUint8ArrayCid:
+      case kTypedDataUint8ClampedArrayCid:
+        v = data[index];
+        break;
+      case kTypedDataInt16ArrayCid:
+        v = reinterpret_cast<int16_t*>(data)[index];
+        break;
+      case kTypedDataUint16ArrayCid:
+        v = reinterpret_cast<uint16_t*>(data)[index];
+        break;
+      case kTypedDataInt32ArrayCid:
+        v = reinterpret_cast<int32_t*>(data)[index];
+        break;
+      case kTypedDataUint32ArrayCid:
+        v = reinterpret_cast<uint32_t*>(data)[index];
+        break;
+      case kTypedDataInt64ArrayCid:
+      case kTypedDataUint64ArrayCid:
+        v = reinterpret_cast<int64_t*>(data)[index];
+        break;
+      default:
+        return SplorbirdIndexed::kNo;
+    }
+    if (!Smi::IsValid(v)) return SplorbirdIndexed::kNo;
+    call_base[0] = Smi::New(v);
+    return SplorbirdIndexed::kDone;
+  }
+  const ObjectPtr value = call_base[2];
+  switch (cid) {
+    case kTypedDataFloat32ArrayCid:
+    case kTypedDataFloat64ArrayCid: {
+      if (!value->IsHeapObject() || value->GetClassId() != kDoubleCid) {
+        return SplorbirdIndexed::kNo;
+      }
+      const double d = Double::Value(Double::RawCast(value));
+      if (cid == kTypedDataFloat32ArrayCid) {
+        reinterpret_cast<float*>(data)[index] = static_cast<float>(d);
+      } else {
+        reinterpret_cast<double*>(data)[index] = d;
+      }
+      break;
+    }
+    case kTypedDataInt8ArrayCid:
+    case kTypedDataUint8ArrayCid:
+    case kTypedDataInt16ArrayCid:
+    case kTypedDataUint16ArrayCid:
+    case kTypedDataInt32ArrayCid:
+    case kTypedDataUint32ArrayCid:
+    case kTypedDataInt64ArrayCid:
+    case kTypedDataUint64ArrayCid: {
+      int64_t v;
+      if (!value->IsHeapObject()) {
+        v = Smi::Value(Smi::RawCast(value));
+      } else if (value->GetClassId() == kMintCid) {
+        v = Mint::Value(Mint::RawCast(value));
+      } else {
+        return SplorbirdIndexed::kNo;
+      }
+      switch (cid) {
+        case kTypedDataInt8ArrayCid:
+        case kTypedDataUint8ArrayCid:
+          data[index] = static_cast<uint8_t>(v);
+          break;
+        case kTypedDataInt16ArrayCid:
+        case kTypedDataUint16ArrayCid:
+          reinterpret_cast<uint16_t*>(data)[index] = static_cast<uint16_t>(v);
+          break;
+        case kTypedDataInt32ArrayCid:
+        case kTypedDataUint32ArrayCid:
+          reinterpret_cast<uint32_t*>(data)[index] = static_cast<uint32_t>(v);
+          break;
+        default:
+          reinterpret_cast<int64_t*>(data)[index] = v;
+          break;
+      }
+      break;
+    }
+    default:
+      return SplorbirdIndexed::kNo;
+  }
+  call_base[0] = Object::null();
+  return SplorbirdIndexed::kDone;
+}
+
 DART_FORCE_INLINE bool Interpreter::InstanceCall(Thread* thread,
                                                  StringPtr target_name,
                                                  ObjectPtr* call_base,
@@ -2410,6 +2535,21 @@ SwitchDispatchNoSingleStep:
       StringPtr target_name =
           static_cast<FunctionPtr>(LOAD_CONSTANT(kidx))->untag()->name();
       argdesc_ = static_cast<ArrayPtr>(LOAD_CONSTANT(kidx + 1));
+      // Splart (SP-009): typed data element access stays in the interpreter.
+      {
+        double d;
+        switch (SplorbirdTypedDataIndexed(target_name, argc, call_base, &d)) {
+          case SplorbirdIndexed::kDone:
+            SP = call_base;
+            DISPATCH();
+          case SplorbirdIndexed::kDouble:
+            SP = call_base;
+            BOX_DOUBLE_RESULT(d);
+            DISPATCH();
+          case SplorbirdIndexed::kNo:
+            break;
+        }
+      }
       if (!InstanceCall(thread, target_name, call_base, call_top, &pc, &FP,
                         &SP)) {
         HANDLE_EXCEPTION;
@@ -2485,6 +2625,21 @@ SwitchDispatchNoSingleStep:
       StringPtr target_name =
           static_cast<FunctionPtr>(LOAD_CONSTANT(kidx))->untag()->name();
       argdesc_ = static_cast<ArrayPtr>(LOAD_CONSTANT(kidx + 1));
+      // Splart (SP-009): typed data element access stays in the interpreter.
+      {
+        double d;
+        switch (SplorbirdTypedDataIndexed(target_name, argc, call_base, &d)) {
+          case SplorbirdIndexed::kDone:
+            SP = call_base;
+            DISPATCH();
+          case SplorbirdIndexed::kDouble:
+            SP = call_base;
+            BOX_DOUBLE_RESULT(d);
+            DISPATCH();
+          case SplorbirdIndexed::kNo:
+            break;
+        }
+      }
       if (!InstanceCall(thread, target_name, call_base, call_top, &pc, &FP,
                         &SP)) {
         HANDLE_EXCEPTION;

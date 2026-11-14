@@ -1,0 +1,13 @@
+version release
+fib 6765
+usesFib 56
+tear-off 610
+caught release 3 at throwsIn
+throwsIn ok
+allocate 20000988890
+callBack 1498500
+typedData [-56, 0, 0, 0] [0, 44, 255, 0] [255, 0, 0, 0] [-25536, 0] [0, 65534] [1, 0] [0, 4294967295] [9223372036854775807, -9223372036854775808] [-1, 0] 0.10000000149011612 0.1 range -9223372036854775808 -12
+withOptional 6.0 9.0 11.0
+withNamed xb xy
+asyncAdd 42
+gen [0, 1, 4, 9, 16, 25]
