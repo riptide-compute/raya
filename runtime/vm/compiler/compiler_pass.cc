@@ -14,6 +14,7 @@
 #include "vm/compiler/backend/linearscan.h"
 #include "vm/compiler/backend/range_analysis.h"
 #include "vm/compiler/backend/redundancy_elimination.h"
+#include "vm/compiler/backend/sc_checks.h"
 #include "vm/compiler/backend/sc_value.h"
 #include "vm/compiler/backend/type_propagator.h"
 #include "vm/compiler/call_specializer.h"
@@ -329,6 +330,8 @@ FlowGraph* CompilerPass::RunPipeline(PipelineMode mode,
   INVOKE_PASS(TypePropagation);
   INVOKE_PASS(TryCatchOptimization);
   INVOKE_PASS(EliminateEnvironments);
+  // Splart (SP-006): loop versioning and check combining for bounds checks.
+  INVOKE_PASS_AOT(ScChecks);
   INVOKE_PASS(EliminateDeadPhis);
   // Currently DCE assumes that EliminateEnvironments has already been run,
   // so it should not be lifted earlier than that pass.
@@ -410,6 +413,9 @@ COMPILER_PASS(ScValuePhiSplitting, {
     flow_graph->Canonicalize();
   }
 });
+
+// Splart (SP-006).
+COMPILER_PASS(ScChecks, { ScChecks::Optimize(flow_graph); });
 
 COMPILER_PASS(BranchSimplify, { BranchSimplifier::Simplify(flow_graph); });
 

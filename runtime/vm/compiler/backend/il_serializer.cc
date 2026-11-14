@@ -731,6 +731,63 @@ void FlowGraphSerializer::WriteFlowGraph(
   }
 }
 
+// Splart (SP-006): region cloning for loop versioning (sc_checks.cc).
+void FlowGraphSerializer::WriteBlocks(
+    const GrowableArray<BlockEntryInstr*>& blocks) {
+  for (auto block : blocks) {
+    Write<Instruction*>(block);
+    for (auto current : block->instructions()) {
+      ASSERT(current->env() == nullptr);
+      Write<Instruction*>(current);
+    }
+  }
+  Write<Instruction*>(nullptr);
+  can_write_refs_ = true;
+  for (auto block : blocks) {
+    block->WriteExtra(this);
+    for (auto current : block->instructions()) {
+      current->WriteExtra(this);
+    }
+  }
+}
+
+void FlowGraphDeserializer::ReadBlocks(
+    GrowableArray<Definition*>* defs,
+    GrowableArray<BlockEntryInstr*>* blocks) {
+  definitions_.Clear();
+  for (intptr_t i = 0; i < defs->length(); ++i) {
+    definitions_.Add((*defs)[i]);
+  }
+  blocks_.Clear();
+  for (intptr_t i = 0; i < blocks->length(); ++i) {
+    blocks_.Add((*blocks)[i]);
+  }
+  ZoneGrowableArray<Instruction*> instructions(16);
+  BlockEntryInstr* block = nullptr;
+  Instruction* prev = nullptr;
+  while (Instruction* instr = Read<Instruction*>()) {
+    instructions.Add(instr);
+    if (instr->IsBlockEntry()) {
+      if (block != nullptr) block->set_last_instruction(prev);
+      block = instr->AsBlockEntry();
+    } else {
+      ASSERT(prev != nullptr);
+      prev->LinkTo(instr);
+    }
+    prev = instr;
+  }
+  if (block != nullptr) block->set_last_instruction(prev);
+  for (Instruction* instr : instructions) {
+    instr->ReadExtra(this);
+  }
+  for (intptr_t i = 0; i < defs->length(); ++i) {
+    (*defs)[i] = definitions_[i];
+  }
+  for (intptr_t i = 0; i < blocks->length(); ++i) {
+    (*blocks)[i] = blocks_[i];
+  }
+}
+
 FlowGraph* FlowGraphDeserializer::ReadFlowGraph() {
   const intptr_t current_ssa_temp_index = Read<intptr_t>();
   const intptr_t max_block_id = Read<intptr_t>();
