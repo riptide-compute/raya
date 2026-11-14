@@ -2972,6 +2972,12 @@ void Class::set_is_deeply_immutable(bool value) const {
   set_state_bits(IsDeeplyImmutableBit::update(value, state_bits()));
 }
 
+// Splart (SP-002).
+void Class::set_is_sc_value_class(bool value) const {
+  ASSERT(IsolateGroup::Current()->program_lock()->IsCurrentThreadWriter());
+  set_state_bits(IsScValueClassBit::update(value, state_bits()));
+}
+
 void Class::set_is_future_subtype(bool value) const {
   ASSERT(IsolateGroup::Current()->program_lock()->IsCurrentThreadWriter());
   set_state_bits(IsFutureSubtypeBit::update(value, state_bits()));

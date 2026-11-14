@@ -2498,10 +2498,7 @@ bool FlowGraphInliner::FunctionHasAlwaysConsiderInliningPragma(
 static bool IsScValueMember(const Function& function) {
   if (function.IsStaticFunction() && !function.IsFactory()) return false;
   const Class& owner = Class::Handle(function.Owner());
-  if (owner.IsNull() || !owner.has_pragma()) return false;
-  Thread* thread = dart::Thread::Current();
-  const String& name = String::Handle(Symbols::New(thread, "sc:value"));
-  return Library::FindPragma(thread, /*only_core=*/false, owner, name);
+  return !owner.IsNull() && owner.is_sc_value_class();
 }
 
 bool FlowGraphInliner::AlwaysInline(const Function& function) {
