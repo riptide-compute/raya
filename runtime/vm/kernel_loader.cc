@@ -1324,6 +1324,10 @@ void KernelLoader::LoadClass(const Library& library,
     ASSERT(out_class->id() >= kNumPredefinedCids ||
            IsDeeplyImmutableCid(out_class->id()));
   }
+  // Splart (SP-002): the class bit ScValuePhiSplitting and the inliner read.
+  if (ScValuePragma::decode(pragma_bits)) {
+    out_class->set_is_sc_value_class(true);
+  }
   if (HasPragma::decode(pragma_bits)) {
     out_class->set_has_pragma(true);
   }
@@ -1740,6 +1744,10 @@ void KernelLoader::ReadVMAnnotations(const Library& library,
         if (constant_reader.IsStringConstant(name_index,
                                              "vm:deeply-immutable")) {
           *pragma_bits = DeeplyImmutablePragma::update(true, *pragma_bits);
+        }
+        // Splart (SP-002).
+        if (constant_reader.IsStringConstant(name_index, "sc:value")) {
+          *pragma_bits = ScValuePragma::update(true, *pragma_bits);
         }
         if (constant_reader.IsStringConstant(name_index, "vm:ffi:native")) {
           *pragma_bits = FfiNativePragma::update(true, *pragma_bits);

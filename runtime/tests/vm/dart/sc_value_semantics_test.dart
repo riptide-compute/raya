@@ -25,8 +25,8 @@ final class Q {
   int get hashCode => Object.hash(a, b);
 }
 
-// No `==` of its own: identity is its equality, so escaping phis are left
-// alone.
+// No `==` of its own: the front end generates a field-wise `==` and
+// `hashCode` (B3), so it is split and re-allocated like Q.
 @pragma('sc:value')
 final class NoEq {
   const NoEq(this.a);
@@ -92,7 +92,7 @@ P2 escapes(int n) {
   var p = const P2(0, 0);
   for (var i = 0; i < n; i++) {
     p = p + const P2(1, 1);
-    if (i == 2) escape(p); // The phi escapes: must not be split.
+    if (i == 2) escape(p); // Escapes: re-allocated at the escape.
   }
   return p;
 }
@@ -135,8 +135,12 @@ void main() {
       [Q(0, 'q'), Q(1, 'q'), Q(2, 'q'), Q(3, 'q'), Q(3, 'q')], sink);
   Expect.identical(sink[3], sink[4]); // One allocation per block.
 
-  // Without its own `==`, identity is kept: the phi isn't split.
-  Expect.identical(const NoEq(7), noEq(5));
+  // The generated `==`: field-wise. `identical` with a value class static
+  // type is compiled as `==` (B3), so it holds wherever the VM allocated.
+  final noEq7 = noEq(5);
+  Expect.equals(const NoEq(7), noEq7);
+  Expect.isTrue(identical(const NoEq(7), noEq7));
+  Expect.equals(const NoEq(7).hashCode, noEq7.hashCode);
 
   Expect.isTrue(sameKeyInMap(4));
 }

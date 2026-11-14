@@ -13,6 +13,8 @@ import 'package:kernel/transformations/track_widget_constructor_locations.dart';
 
 import '../transformations/call_site_annotator.dart' as callSiteAnnotator;
 import '../transformations/deeply_immutable.dart' as deeply_immutable;
+// Splart (SP-002).
+import '../transformations/sc_value.dart' as sc_value;
 import '../transformations/lowering.dart'
     as lowering
     show transformLibraries, transformProcedure;
@@ -251,6 +253,16 @@ class VmTarget extends Target {
       diagnosticReporter,
     );
     logger?.call("Validated deeply immutable");
+
+    // Splart (SP-002): check @pragma('sc:value') classes, generate their
+    // field-wise ==/hashCode, compile identical() on them as ==.
+    sc_value.transformLibraries(
+      libraries,
+      coreTypes,
+      hierarchy,
+      diagnosticReporter,
+    );
+    logger?.call("Transformed sc:value classes");
 
     bool productMode = environmentDefines!["dart.vm.product"] == "true";
     lowering.transformLibraries(
