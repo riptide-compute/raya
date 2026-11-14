@@ -54,21 +54,30 @@ done
 
 echo "== monorepo pure-Dart packages"
 mono="${SPLART_MONOREPO:?set SPLART_MONOREPO}"
-# The monorepo is a pub workspace whose other members need Flutter, so each pure-Dart package resolves on its own, in
-# an APFS clone of packages/ with `resolution: workspace` dropped (as tools/forks/engine_release.sh does); the other
-# top-level entries are symlinked for tests that read repo files. The checkout itself is untouched.
+# An APFS clone of packages/ with the other top-level entries symlinked (for tests that read repo files); the checkout
+# itself is untouched. Splart (SP-001): the copy is a pub workspace of the monorepo's pure-Dart members
+# (tool/splart_gate_workspace.py), so members that reach each other through the workspace resolve as in the monorepo.
+# If that workspace doesn't resolve, each package resolves on its own with `resolution: workspace` dropped, as before.
 copy="$(mktemp -d)/mono"; mkdir -p "$copy"; cp -c -R "$mono/packages" "$copy/"
 for e in "$mono"/* "$mono"/.[!.]*; do
   case "$(basename "$e")" in packages|pubspec.yaml|pubspec.lock|.dart_tool|.git) continue ;; esac
   [ -e "$e" ] && ln -s "$e" "$copy/$(basename "$e")"
 done
-for pub in "$copy"/packages/*/pubspec.yaml; do
-  pkg="$(dirname "$pub")"; [[ -d "$pkg/test" ]] || continue
-  grep -q 'sdk: flutter' "$pub" && continue
-  sed -i '' '/^resolution: *workspace/d' "$pub"; rm -rf "$pkg/.dart_tool" "$pkg/pubspec.lock"
-  (cd "$pkg" && "$sdk/bin/dart" pub get && "$sdk/bin/dart" test -j "$jobs") > "$log_dir/mono-$(basename "$pkg").log" 2>&1 \
-    || fail "monorepo $(basename "$pkg")"
-done
+pkgs="$(python3 -I "$root/tool/splart_gate_workspace.py" "$mono" "$copy")"
+if (cd "$copy" && "$sdk/bin/dart" pub get --no-example) > "$log_dir/mono-workspace.log" 2>&1; then
+  for pkg in $pkgs; do
+    (cd "$pkg" && "$sdk/bin/dart" test -j "$jobs") > "$log_dir/mono-$(basename "$pkg").log" 2>&1 \
+      || fail "monorepo $(basename "$pkg")"
+  done
+else
+  echo "   pure-Dart workspace didn't resolve (see $log_dir/mono-workspace.log); resolving packages one by one"
+  for pkg in $pkgs; do
+    sed -i '' '/^resolution: *workspace/d' "$pkg/pubspec.yaml"; rm -rf "$pkg/.dart_tool" "$pkg/pubspec.lock"
+    (cd "$pkg" && "$sdk/bin/dart" pub get && "$sdk/bin/dart" test -j "$jobs") > "$log_dir/mono-$(basename "$pkg").log" 2>&1 \
+      || fail "monorepo $(basename "$pkg")"
+  done
+fi
+echo "   $(echo $pkgs | wc -w | tr -d ' ') packages"
 rm -rf "$(dirname "$copy")"
 # Flutter suites are not run here: SP-002/003 change only the standalone VM and
 # SP-004 is behind an experiment flag. tool/splart_sync.sh runs them on syncs.
