@@ -33,6 +33,7 @@
 #include "include/bin/dart_io_api.h"
 #include "include/bin/native_assets_api.h"
 #include "include/dart_api.h"
+#include "include/dart_splorbird.h"
 #include "include/dart_embedder_api.h"
 #include "include/dart_tools_api.h"
 #include "platform/assert.h"
@@ -1046,6 +1047,33 @@ void RunMainIsolate(const char* script_name,
   if (Dart_IsNull(root_lib)) {
     ErrorExit(kErrorExitCode, "Unable to find root library for '%s'\n",
               script_name);
+  }
+
+  // Splart (SP-013, Splorbird): apply a patch before any Dart code runs, as the
+  // engine does on iOS. A rejected patch leaves the release running.
+  if (Options::splorbird_patch_filename() != nullptr) {
+    uint8_t* bytes = nullptr;
+    intptr_t length = 0;
+    void* file = DartUtils::OpenFile(Options::splorbird_patch_filename(),
+                                     /*write=*/false);
+    if (file != nullptr) {
+      DartUtils::ReadFile(&bytes, &length, file);
+      DartUtils::CloseFile(file);
+    }
+    if (bytes == nullptr) {
+      Syslog::PrintErr("Splorbird: can't read %s\n",
+                       Options::splorbird_patch_filename());
+    } else {
+      intptr_t replaced = 0;
+      char* error = nullptr;
+      if (Dart_SplorbirdApplyPatch(bytes, length, &replaced, &error)) {
+        Syslog::PrintErr("Splorbird: %" Pd " functions replaced\n", replaced);
+      } else {
+        Syslog::PrintErr("%s; running the release\n", error);
+        free(error);
+      }
+      free(bytes);
+    }
   }
 
   // Create a closure for the main entry point which is in the exported

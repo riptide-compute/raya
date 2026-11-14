@@ -6,6 +6,7 @@
 
 #include <memory>
 
+#include "platform/text_buffer.h"
 #include "platform/unicode.h"
 #include "platform/utils.h"
 #include "vm/canonical_tables.h"
@@ -79,6 +80,18 @@ DEFINE_FLAG(charp,
             nullptr,
             "Print reasons for retaining objects to the given file");
 
+// Splart (SP-010, Splorbird): the release record the linker reads.
+DEFINE_FLAG(charp,
+            splorbird_record,
+            nullptr,
+            "With --splorbird-patchable-calls: write the Splorbird release "
+            "record (JSON: per app function its inlined callees, devirtualized "
+            "selectors, unboxed convention and shape; per app class its id and "
+            "fields) to this file.");
+DECLARE_FLAG(bool, splorbird_patchable_calls);
+void SplorbirdRecordFunction(Zone* zone,
+                             const Function& function,
+                             FlowGraph* flow_graph);
 DECLARE_FLAG(bool, print_flow_graph);
 DECLARE_FLAG(bool, print_flow_graph_optimized);
 DECLARE_FLAG(bool, trace_compiler);
@@ -575,6 +588,7 @@ void Precompiler::DoCompileAll() {
         PRECOMPILER_TIMER_SCOPE(this, TraceForRetainedFunctions);
         TraceForRetainedFunctions();
       }
+      RetainSplorbirdFunctions();
 
       FinalizeDispatchTable();
       ReplaceFunctionStaticCallEntries();
@@ -639,6 +653,8 @@ void Precompiler::DoCompileAll() {
     }
 
     PruneDictionaries();
+
+    WriteSplorbirdRecord();
 
     if (retained_reasons_writer_ != nullptr) {
       reasons_writer.Write();
@@ -764,6 +780,7 @@ void Precompiler::Iterate() {
 
     CheckForNewDynamicFunctions();
     CollectCallbackFields();
+    AddSplorbirdAccessors();
   }
   phase_ = Phase::kDone;
 }
@@ -2140,6 +2157,401 @@ void Precompiler::ReplaceFunctionStaticCallEntries() {
   ProgramVisitor::WalkProgram(Z, IG, &visitor);
 }
 
+// Splart (SP-010/SP-011, Splorbird: iOS code push). A release built with
+// --splorbird-patchable-calls keeps what a patch needs to find and call at run
+// time: every compiled app function (and its signature) stays in its class,
+// implicit getters and setters of allocated app classes' instance fields are
+// compiled (bytecode reads fields through them), and functions with an unboxed
+// convention are listed (with their convention) in the object store.
+static bool IsSplorbirdAppFunction(Zone* zone, const Function& function) {
+  if (function.IsNull() || function.is_abstract()) return false;
+  const auto& owner = Object::Handle(zone, function.RawOwner());
+  if (owner.IsNull()) return false;
+  const auto& cls = Class::Handle(zone, function.Owner());
+  if (cls.IsNull()) return false;
+  const auto& lib = Library::Handle(zone, cls.library());
+  return !lib.IsNull() && !lib.is_dart_scheme();
+}
+
+void Precompiler::AddSplorbirdAccessors() {
+  if (!FLAG_splorbird_patchable_calls) return;
+  auto& selector = String::Handle(Z);
+  auto& forwarder = Function::Handle(Z);
+  auto& lib = Library::Handle(Z);
+  auto& cls = Class::Handle(Z);
+  auto& functions = Array::Handle(Z);
+  auto& function = Function::Handle(Z);
+  auto& field = Field::Handle(Z);
+  for (intptr_t i = 0; i < libraries_.Length(); i++) {
+    lib ^= libraries_.At(i);
+    if (lib.is_dart_scheme()) continue;
+    ClassDictionaryIterator it(lib, ClassDictionaryIterator::kIteratePrivate);
+    while (it.HasNext()) {
+      cls = it.GetNextClass();
+      if (!cls.is_allocated()) continue;
+      functions = cls.current_functions();
+      for (intptr_t j = 0; j < functions.Length(); j++) {
+        function ^= functions.At(j);
+        // SP-012: interpreted code calls an instance method with an unboxed
+        // convention through its boxed dyn:* forwarder.
+        if (!function.is_static() && !function.is_abstract() &&
+            (function.kind() == UntaggedFunction::kRegularFunction ||
+             function.kind() == UntaggedFunction::kGetterFunction ||
+             function.kind() == UntaggedFunction::kSetterFunction ||
+             function.kind() == UntaggedFunction::kImplicitGetter ||
+             function.kind() == UntaggedFunction::kImplicitSetter) &&
+            (function.HasUnboxedParameters() ||
+             function.HasUnboxedReturnValue()) &&
+            !function.has_unboxed_record_return() &&
+            seen_functions_.ContainsKey(function)) {
+          selector = Function::CreateDynamicInvocationForwarderName(
+              String::Handle(Z, function.name()));
+          forwarder = function.GetDynamicInvocationForwarder(selector);
+          if (!seen_functions_.ContainsKey(forwarder)) {
+            AddFunction(forwarder, "splorbird boxed entry");
+            functions_called_dynamically_.Insert(forwarder);
+          }
+        }
+        if (!function.IsImplicitGetterFunction() &&
+            !function.IsImplicitSetterFunction()) {
+          continue;
+        }
+        field = function.accessor_field();
+        if (field.IsNull() || field.is_static()) continue;
+        if (seen_functions_.ContainsKey(function)) continue;
+        AddFunction(function, "splorbird field accessor");
+      }
+    }
+  }
+}
+
+void Precompiler::RetainSplorbirdFunctions() {
+  if (!FLAG_splorbird_patchable_calls) return;
+  auto& lib = Library::Handle(Z);
+  auto& cls = Class::Handle(Z);
+  auto& functions = Array::Handle(Z);
+  auto& function = Function::Handle(Z);
+  auto& fields = Array::Handle(Z);
+  auto& field = Field::Handle(Z);
+  const auto& unboxed =
+      GrowableObjectArray::Handle(Z, GrowableObjectArray::New());
+  auto& mask = Smi::Handle(Z);
+  auto keep_class = [&](const Class& cls) {
+    bool any = false;
+    functions = cls.current_functions();
+    for (intptr_t j = 0; j < functions.Length(); j++) {
+      function ^= functions.At(j);
+      if (function.is_abstract() || !function.HasCode()) continue;
+      switch (function.kind()) {
+        case UntaggedFunction::kRegularFunction:
+        case UntaggedFunction::kGetterFunction:
+        case UntaggedFunction::kSetterFunction:
+        case UntaggedFunction::kConstructor:
+        case UntaggedFunction::kImplicitGetter:
+        case UntaggedFunction::kImplicitSetter:
+          break;
+        default:
+          continue;
+      }
+      any = true;
+      if (!functions_to_retain_.ContainsKey(function)) {
+        functions_to_retain_.Insert(function);
+      }
+      // Kept in the class and library dictionaries (PruneDictionaries), so
+      // a patch finds it by name.
+      AddApiUse(function);
+      if (function.HasUnboxedParameters() ||
+          function.HasUnboxedReturnValue()) {
+        // 2 bits per position: 0 boxed, 1 int64, 2 double; position 0 is the
+        // return value, position i + 1 parameter i (receiver included).
+        intptr_t bits = function.has_unboxed_integer_return()  ? 1
+                        : function.has_unboxed_double_return() ? 2
+                        : function.has_unboxed_record_return() ? 3
+                                                               : 0;
+        const intptr_t n = function.NumParameters();
+        bool fits = bits != 3 && n < 30;
+        for (intptr_t k = 0; fits && k < n; k++) {
+          if (function.is_unboxed_integer_parameter_at(k)) {
+            bits |= intptr_t{1} << (2 * (k + 1));
+          } else if (function.is_unboxed_double_parameter_at(k)) {
+            bits |= intptr_t{2} << (2 * (k + 1));
+          }
+        }
+        // -2: unboxed, but not adaptable (record return, too many
+        // parameters); a patch can't replace it or call it directly.
+        mask = Smi::New(fits ? bits : -2);
+        unboxed.Add(function);
+        unboxed.Add(mask);
+      }
+    }
+    // Instance fields keep their Field objects (patched constructors store
+    // into them by offset; the linker checks the record's list).
+    fields = cls.fields();
+    for (intptr_t j = 0; j < fields.Length(); j++) {
+      field ^= fields.At(j);
+      if (field.is_static()) continue;
+      const Field& handle = Field::ZoneHandle(Z, field.ptr());
+      if (!fields_to_retain_.HasKey(&handle)) {
+        fields_to_retain_.Insert(&handle);
+      }
+      AddApiUse(field);
+    }
+    if (any || cls.is_allocated()) AddApiUse(cls);
+  };
+  for (intptr_t i = 0; i < libraries_.Length(); i++) {
+    lib ^= libraries_.At(i);
+    if (lib.is_dart_scheme()) continue;
+    AddApiUse(lib);
+    cls = lib.toplevel_class();
+    if (!cls.IsNull()) keep_class(cls);
+    ClassDictionaryIterator it(lib, ClassDictionaryIterator::kIteratePrivate);
+    while (it.HasNext()) {
+      cls = it.GetNextClass();
+      keep_class(cls);
+    }
+  }
+  IG->object_store()->set_splorbird_unboxed_conventions(
+      Array::Handle(Z, Array::MakeFixedLength(unboxed)));
+}
+
+// The record (one JSON object per line after the header) is written at the end
+// of compilation: classes and fields are final, functions carry what
+// FinalizeCompilation collected (SplorbirdRecordFunction).
+static TextBuffer* SplorbirdRecordBuffer() {
+  static TextBuffer buffer(64 * KB);
+  return &buffer;
+}
+
+// Library-private names without their "@<key>" suffixes (keys differ between
+// the release and a patch's kernel; the library URI disambiguates).
+static void SplorbirdAddName(TextBuffer* out, const String& name) {
+  const char* c = name.ToCString();
+  char* copy = Thread::Current()->zone()->MakeCopyOfString(c);
+  intptr_t j = 0;
+  for (intptr_t i = 0; c[i] != 0; i++) {
+    if (c[i] == '@' && c[i + 1] >= '0' && c[i + 1] <= '9') {
+      i++;
+      while (c[i + 1] >= '0' && c[i + 1] <= '9') i++;
+      continue;
+    }
+    copy[j++] = c[i];
+  }
+  copy[j] = 0;
+  out->AddEscapedString(copy);
+}
+
+static void SplorbirdWriteId(TextBuffer* out,
+                             Zone* zone,
+                             const Function& function) {
+  // A closure is part of its enclosing member's body: name that member.
+  const Function& f =
+      function.IsClosureFunction()
+          ? Function::Handle(zone, function.GetOutermostFunction())
+          : function;
+  const auto& cls = Class::Handle(zone, f.Owner());
+  const auto& lib = Library::Handle(zone, cls.library());
+  out->AddString("\"");
+  out->AddEscapedString(String::Handle(zone, lib.url()).ToCString());
+  out->AddString("::");
+  if (!cls.IsTopLevel()) {
+    SplorbirdAddName(out, String::Handle(zone, cls.Name()));
+  }
+  out->AddString("::");
+  const char* kind = "";
+  auto& name = String::Handle(zone, f.name());
+  switch (f.kind()) {
+    case UntaggedFunction::kGetterFunction:
+    case UntaggedFunction::kImplicitGetter:
+      kind = "get:";
+      name = Field::NameFromGetter(name);
+      break;
+    case UntaggedFunction::kSetterFunction:
+    case UntaggedFunction::kImplicitSetter:
+      kind = "set:";
+      name = Field::NameFromSetter(name);
+      break;
+    case UntaggedFunction::kConstructor: {
+      kind = "new:";
+      // VM constructor names are "Class." or "Class.named".
+      const char* full = name.ToCString();
+      const char* dot = strchr(full, '.');
+      name = String::New(dot == nullptr ? "" : dot + 1);
+      break;
+    }
+    default:
+      break;
+  }
+  out->AddString(kind);
+  SplorbirdAddName(out, name);
+  out->AddString("\"");
+}
+
+void SplorbirdRecordFunction(Zone* zone,
+                             const Function& function,
+                             FlowGraph* flow_graph) {
+  if (FLAG_splorbird_record == nullptr || !FLAG_splorbird_patchable_calls) {
+    return;
+  }
+  if (!IsSplorbirdAppFunction(zone, function)) return;
+  TextBuffer* out = SplorbirdRecordBuffer();
+  out->AddString("{\"id\":");
+  SplorbirdWriteId(out, zone, function);
+  out->Printf(",\"kind\":\"%s\",\"static\":%s,\"params\":%" Pd
+              ",\"optional\":%" Pd ",\"named\":%s,\"typeParams\":%" Pd,
+              Function::KindToCString(function.kind()),
+              function.is_static() ? "true" : "false",
+              function.NumParameters(), function.NumOptionalParameters(),
+              function.HasOptionalNamedParameters() ? "true" : "false",
+              function.NumTypeParameters());
+  intptr_t unboxed = 0;
+  if (function.HasUnboxedReturnValue()) {
+    unboxed |= function.has_unboxed_record_return() ? 4 : 1;
+  }
+  if (function.HasUnboxedParameters()) unboxed |= 2;
+  out->Printf(",\"unboxed\":%" Pd, unboxed);
+  // Functions inlined into this one: a patch that changes them must
+  // interpret this function too.
+  out->AddString(",\"inlined\":[");
+  const auto& inlined = flow_graph->inlining_info().inline_id_to_function;
+  bool first = true;
+  for (intptr_t i = 1; i < inlined.length(); i++) {
+    if (!IsSplorbirdAppFunction(zone, *inlined[i])) continue;
+    if (!first) out->AddString(",");
+    first = false;
+    SplorbirdWriteId(out, zone, *inlined[i]);
+  }
+  // Instance members this code calls directly or has inlined (devirtualized
+  // by TFA / CHA): a new override of one of these selectors breaks the
+  // assumption, so the linker interprets this function.
+  out->AddString("],\"devirtualized\":[");
+  first = true;
+  auto add_selector = [&](const Function& target) {
+    if (target.is_static() || target.IsGenerativeConstructor()) return;
+    if (!first) out->AddString(",");
+    first = false;
+    out->AddString("\"");
+    SplorbirdAddName(out, String::Handle(zone, target.name()));
+    out->AddString("\"");
+  };
+  for (intptr_t i = 1; i < inlined.length(); i++) add_selector(*inlined[i]);
+  // Direct calls the release made without going through the Function (so a
+  // redirect doesn't reach them): their targets.
+  auto& target = Function::Handle(zone);
+  for (BlockIterator block_it = flow_graph->reverse_postorder_iterator();
+       !block_it.Done(); block_it.Advance()) {
+    for (ForwardInstructionIterator it(block_it.Current()); !it.Done();
+         it.Advance()) {
+      if (auto* call = it.Current()->AsStaticCall()) {
+        target = call->function().ptr();
+        add_selector(target);
+      } else if (auto* call = it.Current()->AsPolymorphicInstanceCall()) {
+        for (intptr_t k = 0; k < call->targets().length(); k++) {
+          target = call->targets().TargetAt(k)->target->ptr();
+          add_selector(target);
+        }
+      }
+    }
+  }
+  out->AddString("]}\n");
+}
+
+void Precompiler::WriteSplorbirdRecord() {
+  if (FLAG_splorbird_record == nullptr || !FLAG_splorbird_patchable_calls) {
+    return;
+  }
+  const auto file_open = Dart::file_open_callback();
+  const auto file_write = Dart::file_write_callback();
+  const auto file_close = Dart::file_close_callback();
+  if (file_open == nullptr || file_write == nullptr || file_close == nullptr) {
+    return;
+  }
+  TextBuffer out(256 * KB);
+  out.AddString("{\"splorbird\":1,\"version\":\"");
+  out.AddEscapedString(Version::String());
+  out.AddString("\"}\n");
+  out.AddString(SplorbirdRecordBuffer()->buffer());
+  // Classes: id, cid, superclass and instance fields (layout).
+  auto* class_table = IG->class_table();
+  auto& cls = Class::Handle(Z);
+  auto& lib = Library::Handle(Z);
+  auto& fields = Array::Handle(Z);
+  auto& field = Field::Handle(Z);
+  auto& super = Class::Handle(Z);
+  auto& functions = Array::Handle(Z);
+  auto& function = Function::Handle(Z);
+  for (intptr_t cid = kNumPredefinedCids; cid < class_table->NumCids(); cid++) {
+    if (!class_table->HasValidClassAt(cid)) continue;
+    cls = class_table->At(cid);
+    lib = cls.library();
+    if (lib.IsNull() || lib.is_dart_scheme() || cls.IsTopLevel()) continue;
+    out.AddString("{\"class\":\"");
+    out.AddEscapedString(String::Handle(Z, lib.url()).ToCString());
+    out.AddString("::");
+    SplorbirdAddName(&out, String::Handle(Z, cls.Name()));
+    out.Printf("\",\"cid\":%" Pd ",\"allocated\":%s", cid,
+               cls.is_allocated() ? "true" : "false");
+    super = cls.SuperClass();
+    if (!super.IsNull()) {
+      out.AddString(",\"super\":\"");
+      lib = super.library();
+      out.AddEscapedString(String::Handle(Z, lib.url()).ToCString());
+      out.AddString("::");
+      SplorbirdAddName(&out, String::Handle(Z, super.Name()));
+      out.AddString("\"");
+    }
+    out.AddString(",\"fields\":[");
+    fields = cls.fields();
+    bool first = true;
+    for (intptr_t i = 0; i < fields.Length(); i++) {
+      field ^= fields.At(i);
+      if (field.is_static()) continue;
+      if (!first) out.AddString(",");
+      first = false;
+      out.AddString("{\"name\":\"");
+      SplorbirdAddName(&out, String::Handle(Z, field.name()));
+      out.Printf("\",\"offset\":%" Pd ",\"unboxed\":%s,\"final\":%s}",
+                 field.HostOffset(), field.is_unboxed() ? "true" : "false",
+                 field.is_final() ? "true" : "false");
+    }
+    // Retained functions (what a patch can name and replace).
+    out.AddString("],\"functions\":[");
+    functions = cls.current_functions();
+    first = true;
+    for (intptr_t i = 0; i < functions.Length(); i++) {
+      function ^= functions.At(i);
+      if (!first) out.AddString(",");
+      first = false;
+      SplorbirdWriteId(&out, Z, function);
+    }
+    out.AddString("]}\n");
+  }
+  // Top-level functions per app library.
+  for (intptr_t i = 0; i < libraries_.Length(); i++) {
+    lib ^= libraries_.At(i);
+    if (lib.is_dart_scheme()) continue;
+    cls = lib.toplevel_class();
+    if (cls.IsNull()) continue;
+    out.AddString("{\"library\":\"");
+    out.AddEscapedString(String::Handle(Z, lib.url()).ToCString());
+    out.AddString("\",\"functions\":[");
+    functions = cls.current_functions();
+    for (intptr_t j = 0; j < functions.Length(); j++) {
+      function ^= functions.At(j);
+      if (j > 0) out.AddString(",");
+      SplorbirdWriteId(&out, Z, function);
+    }
+    out.AddString("]}\n");
+  }
+  void* file = file_open(FLAG_splorbird_record, /*write=*/true);
+  if (file == nullptr) {
+    OS::PrintErr("Splorbird: can't write %s\n", FLAG_splorbird_record);
+    return;
+  }
+  file_write(out.buffer(), out.length(), file);
+  file_close(file);
+  SplorbirdRecordBuffer()->Clear();
+}
+
 void Precompiler::DropFunctions() {
   HANDLESCOPE(T);
   Library& lib = Library::Handle(Z);
@@ -2204,6 +2616,10 @@ void Precompiler::DropFunctions() {
     }
     if (StackTraceUtils::IsNeededForAsyncAwareUnwinding(function)) {
       return AddRetainReason(sig, RetainReasons::kAsyncStackUnwinding);
+    }
+    // Splart (SP-011): a patch checks the shape of what it replaces.
+    if (FLAG_splorbird_patchable_calls && IsSplorbirdAppFunction(Z, function)) {
+      return AddRetainReason(sig, "splorbird patchable");
     }
     if (FLAG_trace_precompiler) {
       THR_Print("Clearing signature for function %s\n",
@@ -3442,6 +3858,7 @@ void PrecompileParsedFunctionHelper::FinalizeCompilation(
   graph_compiler->FinalizeCatchEntryMovesMap(code);
   graph_compiler->FinalizeStaticCallTargetsTable(code);
   graph_compiler->FinalizeCodeSourceMap(code);
+  SplorbirdRecordFunction(zone, function, flow_graph);
 
   // Installs code while at safepoint.
   ASSERT(thread()->IsDartMutatorThread());

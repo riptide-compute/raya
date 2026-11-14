@@ -31,6 +31,8 @@ namespace bin {
   V(executable_name, executable_name)                                          \
   V(resolved_executable_name, resolved_executable_name)                        \
   V(load_module_snapshot, load_module_snapshot)                                \
+  /* Splart (SP-013): apply this Splorbird patch before main. */               \
+  V(splorbird_patch, splorbird_patch_filename)                                 \
   V(script_uri_override, script_uri_override)                                  \
   /* The purpose of these flags is documented in */                            \
   /* pkg/dartdev/lib/src/commands/compilation_server.dart. */                  \

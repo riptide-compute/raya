@@ -414,6 +414,7 @@ void ProgramVisitor::BindStaticCalls(Thread* thread) {
 }
 
 DECLARE_FLAG(charp, trace_precompiler_to);
+DECLARE_FLAG(bool, splorbird_patchable_calls);
 DECLARE_FLAG(charp, write_v8_snapshot_profile_to);
 
 void ProgramVisitor::ShareMegamorphicBuckets(Thread* thread) {
@@ -1402,7 +1403,9 @@ void ProgramVisitor::Dedup(Thread* thread) {
   DedupLists(thread);
 
   // Reduces binary size but obfuscates profiler results.
-  if (FLAG_dedup_instructions) {
+  // Splart (SP-011, Splorbird): a patch finds a replaced method's dispatch
+  // table entries by its entry point, so no two functions may share one.
+  if (FLAG_dedup_instructions && !FLAG_splorbird_patchable_calls) {
     DedupInstructions(thread);
   }
 }

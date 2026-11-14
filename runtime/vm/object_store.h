@@ -215,12 +215,18 @@ class ObjectPointerVisitor;
   RW(GrowableObjectArray, ffi_callback_code)                                   \
   ARW_AR(Class, typed_data_class)                                              \
   RW(Array, ffi_callback_functions)                                            \
+  /* Splart (SP-011, Splorbird): [Function, Smi mask, ...] for app      */     \
+  /* functions with an unboxed calling convention (see                  */     \
+  /* SplorbirdUnboxedMask in object.cc).                                */     \
+  RW(Array, splorbird_unboxed_conventions)                                     \
   /* Roots for JIT/AOT snapshots are up until here (see to_snapshot() below)*/ \
   RW(Array, dispatch_table_code_entries)                                       \
   RW(GrowableObjectArray, instructions_tables)                                 \
   RW(GrowableObjectArray, tag_table)                                           \
   RW(Array, obfuscation_map)                                                   \
   RW(Array, loading_unit_uris)                                                 \
+  /* Splart (SP-011): redirected functions with an unboxed convention.  */     \
+  RW(Array, splorbird_unboxed_redirects)                                       \
   // Please remember the last entry must be referred in the 'to' function below.
 
 #define ISOLATE_OBJECT_STORE_FIELD_LIST(R_, RW)                                \
@@ -428,14 +434,16 @@ class ObjectStore {
 #undef DECLARE_OBJECT_STORE_FIELD
 #undef DECLARE_ATOMIC_OBJECT_STORE_FIELD
 #undef DECLARE_LAZY_OBJECT_STORE_FIELD
-  ObjectPtr* to() { return reinterpret_cast<ObjectPtr*>(&loading_unit_uris_); }
+  ObjectPtr* to() {
+    return reinterpret_cast<ObjectPtr*>(&splorbird_unboxed_redirects_);
+  }
   ObjectPtr* to_snapshot(Snapshot::Kind kind) {
     switch (kind) {
       case Snapshot::kFull:
         return reinterpret_cast<ObjectPtr*>(&global_object_pool_);
       case Snapshot::kFullJIT:
       case Snapshot::kFullAOT:
-        return reinterpret_cast<ObjectPtr*>(&ffi_callback_functions_);
+        return reinterpret_cast<ObjectPtr*>(&splorbird_unboxed_conventions_);
       case Snapshot::kModule:
       case Snapshot::kInvalid:
         break;

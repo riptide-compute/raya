@@ -334,6 +334,8 @@ main() {
     "Dart_ShouldPauseOnStart",
     "Dart_ShutdownIsolate",
     "Dart_SortClasses",
+    // Splart (SP-013, Splorbird): include/dart_splorbird.h.
+    "Dart_SplorbirdApplyPatch",
     "Dart_StartProfiling",
     "Dart_StopProfiling",
     "Dart_StringGetProperties",

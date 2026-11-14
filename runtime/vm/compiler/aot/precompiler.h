@@ -334,6 +334,10 @@ class Precompiler : public ValueObject {
   void ProcessFunction(const Function& function);
   void CheckForNewDynamicFunctions();
   void CollectCallbackFields();
+  // Splart (SP-010/011, Splorbird): see precompiler.cc.
+  void AddSplorbirdAccessors();
+  void RetainSplorbirdFunctions();
+  void WriteSplorbirdRecord();
 
   void AttachOptimizedTypeTestingStub();
 

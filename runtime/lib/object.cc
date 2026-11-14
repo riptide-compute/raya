@@ -14,6 +14,7 @@
 #include "vm/native_entry.h"
 #include "vm/object.h"
 #include "vm/object_store.h"
+#include "vm/splorbird.h"
 #include "vm/resolver.h"
 #include "vm/runtime_entry.h"
 #include "vm/stack_frame.h"
@@ -624,6 +625,38 @@ DEFINE_NATIVE_ENTRY(Internal_splorbirdRedirect, 0, 1) {
     }
   }
   return Smi::New(n);
+#else
+  Exceptions::ThrowUnsupportedError("Splorbird needs dynamic modules support.");
+  return Object::null();
+#endif  // defined(DART_DYNAMIC_MODULES)
+}
+
+// Splart (SP-011, Splorbird): applies a patch (patch-mode bytecode from
+// splorbird_link) in [bytes]; returns the number of replaced functions or
+// throws a StateError with the reason it was rejected. Tests use this; the
+// engine calls Dart_SplorbirdApplyPatch before main.
+DEFINE_NATIVE_ENTRY(Internal_splorbirdApplyPatch, 0, 1) {
+#if defined(DART_DYNAMIC_MODULES)
+  GET_NON_NULL_NATIVE_ARGUMENT(TypedDataBase, bytes, arguments->NativeArgAt(0));
+  const intptr_t length = bytes.LengthInBytes();
+  uint8_t* copy = reinterpret_cast<uint8_t*>(malloc(length));
+  {
+    NoSafepointScope no_safepoint;
+    memmove(copy, bytes.DataAddr(0), length);
+  }
+  const auto& data = ExternalTypedData::Handle(
+      zone, ExternalTypedData::New(kExternalTypedDataUint8ArrayCid, copy,
+                                   length, Heap::kOld));
+  data.AddFinalizer(
+      copy, [](void* /*isolate_data*/, void* peer) { free(peer); }, length);
+  Splorbird::Result result;
+  const auto& error =
+      Error::Handle(zone, Splorbird::ApplyPatch(thread, data, &result));
+  if (!error.IsNull()) {
+    Exceptions::ThrowStateError(
+        String::Handle(zone, String::New(error.ToErrorCString())));
+  }
+  return Smi::New(result.replaced);
 #else
   Exceptions::ThrowUnsupportedError("Splorbird needs dynamic modules support.");
   return Object::null();

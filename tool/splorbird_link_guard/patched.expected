@@ -1,0 +1,10 @@
+version patch 2
+reveal 301
+areas 19062.500
+names circle,square!,circle,square!
+scale 1.500000
+mix 4652
+counter 30 twice 60 Counter#30
+dot 15.0
+greet hi ada!
+safe -1 84

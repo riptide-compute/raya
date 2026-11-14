@@ -316,6 +316,40 @@ double hashMap() {
   return sum.toDouble();
 }
 
+const kCallN = 200000;
+
+int callLeaf(int a, int b) => (a ^ b) + 1;
+
+int callMid(int a) => callLeaf(a, a >> 1) + callLeaf(a >> 2, 3);
+
+double callsStatic() {
+  var s = 0;
+  for (var i = 0; i < kCallN; i++) {
+    s = (s + callMid(i)) & 0xffffff;
+  }
+  return s.toDouble();
+}
+
+// Bytecode calling AOT instance methods through the dispatch path.
+double callsVirtual() {
+  var s = 0;
+  final shapes = release.kCallShapes;
+  for (var i = 0; i < kCallN; i++) {
+    s = (s + shapes[i & 3].area(i)) & 0xffffff;
+  }
+  return s.toDouble();
+}
+
+double callsClosure() {
+  var s = 0;
+  int f(int x) => x * 3 + 1;
+  final g = f;
+  for (var i = 0; i < kCallN; i++) {
+    s = (s + g(i)) & 0xffffff;
+  }
+  return s.toDouble();
+}
+
 String version() => 'patch 1';
 
 /// Entry point: [name, release function, replacement] triples.
@@ -335,4 +369,7 @@ List<Object> main() => [
   'skin/simd', release.skinSimd, skinSimd,
   'hash/open', release.hashOpen, hashOpen,
   'hash/map', release.hashMap, hashMap,
+  'calls/static', release.callsStatic, callsStatic,
+  'calls/virtual', release.callsVirtual, callsVirtual,
+  'calls/closure', release.callsClosure, callsClosure,
 ];

@@ -35,6 +35,7 @@
 #include "vm/parser.h"
 #include "vm/resolver.h"
 #include "vm/service_isolate.h"
+#include "vm/splorbird.h"
 #include "vm/stack_frame.h"
 #include "vm/symbols.h"
 #include "vm/thread.h"
@@ -3700,6 +3701,13 @@ DEFINE_RUNTIME_ENTRY(InterpretedInstanceCallMissHandler, 3) {
   // TODO(regis): In order to substitute 'simple_instance_of_function', the 2nd
   // arg to the call, the type, is needed.
 
+#if defined(DART_PRECOMPILED_RUNTIME)
+  // Splart (SP-012, Splorbird): never call AOT code with an unboxed calling
+  // convention with boxed arguments: use the boxed forwarder the release kept.
+  if (!target_function.IsNull()) {
+    target_function = Splorbird::BoxedTarget(zone, target_function);
+  }
+#endif
   if (target_function.IsNull()) {
     target_function =
         InlineCacheMissHelper(receiver_class, arg_desc, target_name);
@@ -5052,6 +5060,12 @@ extern "C" uword /*ObjectPtr*/ InterpretCall(uword /*FunctionPtr*/ function_in,
                                              Thread* thread) {
   FunctionPtr function = static_cast<FunctionPtr>(function_in);
   ArrayPtr argdesc = static_cast<ArrayPtr>(argdesc_in);
+  // Splart (SP-012, Splorbird): a redirected release function with an unboxed
+  // calling convention (raw int64/double arguments on the stack, raw result).
+  if (function->untag()->code() ==
+      StubCode::SplorbirdInterpretCallUnboxed().ptr()) [[unlikely]] {
+    return Splorbird::InterpretUnboxed(function, argdesc, argc, argv, thread);
+  }
   Interpreter* interpreter = Interpreter::Current();
 #if defined(DEBUG)
   uword exit_fp = thread->top_exit_frame_info();

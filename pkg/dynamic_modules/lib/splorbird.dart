@@ -16,8 +16,17 @@ library;
 import 'dart:typed_data' show Uint8List;
 import 'dart:_internal' as internal;
 
-/// Loads the patch in [bytes] and applies it. Returns the number of functions
-/// replaced.
+/// Applies a Splorbird patch built by Splart's `splorbird_link` (patch-mode
+/// bytecode: merged into the release's libraries, verified, then every
+/// replaced function, static or instance, runs its bytecode). Returns the
+/// number of replaced functions; throws [StateError] if the patch is rejected,
+/// in which case nothing changed. Apps get patches from the engine before
+/// `main` (`Dart_SplorbirdApplyPatch`); this is for tests.
+int applySplorbirdPatch(Uint8List bytes) => internal.splorbirdApplyPatch(bytes);
+
+/// Phase 1 (SP-009): loads a dynamic module whose entry point returns
+/// `[name, release, replacement, ...]` static tear-offs and redirects each
+/// release function. Returns the number of functions replaced.
 Future<int> applyPatch(Uint8List bytes) async {
   final triples = await internal.loadDynamicModule(bytes: bytes) as List;
   final pairs = <Object?>[];

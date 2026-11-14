@@ -2961,6 +2961,12 @@ void IsolateGroup::VisitSharedPointers(ObjectPointerVisitor* visitor,
     case kObjectStore:
       object_store()->VisitObjectPointers(visitor);
       roots()->VisitObjectPointers(visitor);
+#if defined(DART_DYNAMIC_MODULES)
+      // Splart (SP-011, Splorbird): Functions in the trampoline slots.
+      if (dispatch_table() != nullptr) {
+        dispatch_table()->VisitSplorbirdSlots(visitor);
+      }
+#endif
       break;
     case kInitialFieldTable:
       initial_field_table()->VisitObjectPointers(visitor);

@@ -8153,13 +8153,18 @@ void Function::AttachBytecode(const Bytecode& value) const {
 }
 
 // Splart (SP-009, Splorbird).
-void Function::SplorbirdRedirectTo(const Function& replacement) const {
+void Function::SplorbirdRedirectTo(const Function& replacement,
+                                   bool unboxed_convention) const {
   ASSERT(IsolateGroup::Current()->program_lock()->IsCurrentThreadWriter());
   ASSERT(replacement.HasBytecode());
   untag()->set_ic_data_array_or_bytecode(replacement.GetBytecode());
   // No machine code changes: only this Function's entry points move to the
-  // InterpretCall stub, which is part of the release binary.
-  SetInstructionsSafe(StubCode::InterpretCall());
+  // InterpretCall stub, which is part of the release binary. SP-012: a
+  // function with an unboxed convention gets the identical stub under another
+  // name, which tells InterpretCall to box and unbox.
+  SetInstructionsSafe(unboxed_convention
+                          ? StubCode::SplorbirdInterpretCallUnboxed()
+                          : StubCode::InterpretCall());
 }
 
 void Function::ClearBytecode() const {
@@ -8169,7 +8174,9 @@ void Function::ClearBytecode() const {
 }
 
 bool Function::IsInterpreted(FunctionPtr function) {
-  return function->untag()->code() == StubCode::InterpretCall().ptr();
+  const CodePtr code = function->untag()->code();
+  return code == StubCode::InterpretCall().ptr() ||
+         code == StubCode::SplorbirdInterpretCallUnboxed().ptr();
 }
 
 #endif  // defined(DART_DYNAMIC_MODULES)
@@ -11794,7 +11801,10 @@ bool Function::HasDynamicCallers(Zone* zone) const {
 bool Function::PrologueNeedsArgumentsDescriptor() const {
 #if defined(DART_DYNAMIC_MODULES)
   // Entering interpreter needs arguments descriptor.
-  if (is_declared_in_bytecode()) {
+  // Splart (SP-011): so does a release function a Splorbird patch redirected
+  // to bytecode (switchable calls then go through the IC stubs, which pass the
+  // Function and the arguments descriptor, never monomorphic to the stub).
+  if (is_declared_in_bytecode() || IsInterpreted(ptr())) {
     return true;
   }
 #endif

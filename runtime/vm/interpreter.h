@@ -22,6 +22,7 @@
 namespace dart {
 
 class InterpreterSetjmpBuffer;
+class StackResource;
 
 class LookupCache : public ValueObject {
  public:
@@ -145,6 +146,11 @@ class Interpreter {
   ObjectPtr special_[KernelBytecode::kSpecialIndexCount];
 
   LookupCache lookup_cache_;
+  // Splart (SP-014): new-space headers of the box classes.
+  uword double_tags_ = 0;
+  uword mint_tags_ = 0;
+  uword float32x4_tags_ = 0;
+  uword float64x2_tags_ = 0;
 
   void Exit(Thread* thread,
             ObjectPtr* base,
@@ -253,6 +259,36 @@ class Interpreter {
   void SetupEntryFrame(Thread* thread);
 
   ObjectPtr Run(Thread* thread, ObjectPtr* sp, bool rethrow_exception);
+  // Splart (SP-014).
+  enum RunMode { kRunStart, kRunRethrow, kRunResumeHandler };
+  ObjectPtr RunLoop(Thread* thread,
+                    ObjectPtr* sp,
+                    RunMode mode,
+                    uword vm_tag,
+                    StackResource* top_resource);
+
+  // Splart (SP-014): boxes (Double, Mint, Float32x4, Float64x2) get a header
+  // computed once instead of per allocation.
+  DART_FORCE_INLINE static bool TryAllocateBox(Thread* thread,
+                                               intptr_t class_id,
+                                               intptr_t instance_size,
+                                               uword tags,
+                                               ObjectPtr* result) {
+#if !defined(PRODUCT)
+    auto* const class_table = thread->isolate_group()->class_table();
+    if (class_table->ShouldTraceAllocationFor(class_id)) [[unlikely]] {
+      return false;
+    }
+#endif  // !defined(PRODUCT)
+    const uword top = thread->top();
+    if (thread->end() - top >= static_cast<uword>(instance_size)) [[likely]] {
+      thread->set_top(top + instance_size);
+      Object::InitializeHeaderWithTags(top, tags);
+      *result = UntaggedObject::FromAddr(top);
+      return true;
+    }
+    return false;
+  }
 
   DART_FORCE_INLINE static bool TryAllocate(Thread* thread,
                                             intptr_t class_id,

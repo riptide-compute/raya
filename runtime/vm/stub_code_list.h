@@ -81,6 +81,8 @@ namespace dart {
   V(CallToRuntime)                                                             \
   V(LazyCompile)                                                               \
   V(InterpretCall)                                                             \
+  V(SplorbirdTrampolines)                                                      \
+  V(SplorbirdInterpretCallUnboxed)                                             \
   V(ResumeInterpreter)                                                         \
   V(CallBootstrapNative)                                                       \
   V(CallNoScopeNative)                                                         \

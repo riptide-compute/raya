@@ -309,6 +309,8 @@ vm_sources = [
   "so_writer.h",
   "source_report.cc",
   "source_report.h",
+  "splorbird.cc",
+  "splorbird.h",
   "stack_frame.cc",
   "stack_frame.h",
   "stack_frame_arm.h",

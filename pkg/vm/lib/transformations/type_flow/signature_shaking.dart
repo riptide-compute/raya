@@ -48,6 +48,10 @@ import '../../metadata/procedure_attributes.dart';
 /// 4. All named parameters that are not always passed and can't be
 ///    eliminated, as named parameters in alphabetical order.
 class SignatureShaker {
+  /// Splart (SP-010, Splorbird): leave the signatures of app (non-dart:)
+  /// functions alone, so iOS code-push patches can replace and call them.
+  static bool keepAppSignatures = false;
+
   final TypeFlowAnalysis typeFlowAnalysis;
   final TableSelectorAssigner tableSelectorAssigner;
   final Constant Function(Constant) treeShakeConstant;
@@ -68,13 +72,19 @@ class SignatureShaker {
         member is Constructor)) {
       return null;
     }
+    final _ProcedureInfo info;
     if (member.isInstanceMember) {
       final selectorId = tableSelectorAssigner.methodOrSetterSelectorId(member);
       assert(selectorId != ProcedureAttributesMetadata.kInvalidSelectorId);
-      return _selectorInfo.putIfAbsent(selectorId, () => _ProcedureInfo());
+      info = _selectorInfo.putIfAbsent(selectorId, () => _ProcedureInfo());
     } else {
-      return _memberInfo.putIfAbsent(member, () => _ProcedureInfo());
+      info = _memberInfo.putIfAbsent(member, () => _ProcedureInfo());
     }
+    if (keepAppSignatures &&
+        !member.enclosingLibrary.importUri.isScheme('dart')) {
+      info.eligible = false;
+    }
+    return info;
   }
 
   void transformComponent(Component component) {

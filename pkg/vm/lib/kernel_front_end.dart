@@ -70,6 +70,8 @@ import 'transformations/record_use/record_use.dart' as record_use;
 // Splart (SP-005): inline struct layout for StructList<value class>.
 import 'transformations/sc_struct.dart' as sc_struct;
 import 'transformations/to_string_transformer.dart' as to_string_transformer;
+import 'transformations/type_flow/signature_shaking.dart'
+    show SignatureShaker;
 import 'transformations/type_flow/transformer.dart'
     as globalTypeFlow
     show transformComponent;
@@ -128,6 +130,14 @@ void declareCompilerOptions(ArgParser args) {
   args.addFlag(
     'minimal-kernel',
     help: 'Produce minimal tree-shaken kernel file.',
+    defaultsTo: false,
+  );
+  // Splart (SP-010, Splorbird): an iOS code-push release. TFA keeps the
+  // declared parameters of app (non-dart:) functions, so a patch's bytecode
+  // and the release's AOT code agree on every function's shape.
+  args.addFlag(
+    'splorbird-release',
+    help: 'AOT: keep app functions\' parameter lists (iOS code push).',
     defaultsTo: false,
   );
   args.addFlag(
@@ -336,6 +346,7 @@ Future<int> runCompiler(ArgResults options, String usage) async {
   final bool? supportMirrors = options['support-mirrors'];
 
   final bool minimalKernel = options['minimal-kernel'];
+  SignatureShaker.keepAppSignatures = options['splorbird-release'];
   final bool treeShakeWriteOnlyFields = options['tree-shake-write-only-fields'];
   final List<String>? experimentalFlags = options['enable-experiment'];
   final Map<String, String> environmentDefines = {};
