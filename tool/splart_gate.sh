@@ -51,7 +51,7 @@ if [[ ! -f "$dm/args.gn" ]] || ! cmp -s <(sed 's/^dart_dynamic_modules = .*/dart
   buildtools/gn gen "$dm" > "$log_dir/build-dm-gn.log" 2>&1 || fail "gn gen $dm (see $log_dir/build-dm-gn.log)"
 fi
 rm -f "$dm/gen/runtime/version.cc"; touch "$dm/args.gn"
-buildtools/ninja/ninja -j "$jobs" -C "$dm" dart dartaotruntime_product gen_snapshot_product vm_platform.dill \
+buildtools/ninja/ninja -j "$jobs" -C "$dm" dart dartvm dartaotruntime_product gen_snapshot_product vm_platform.dill \
   gen/gen_kernel_aot.dart.snapshot gen/dart2bytecode.dart.snapshot > "$log_dir/build-dm.log" 2>&1 \
   || fail "dynamic-modules build (see $log_dir/build-dm.log)"
 tool/splart_check_splorbird.sh "$dm" > "$log_dir/guard-SP-009.log" 2>&1 || fail "SP-009 guard (see $log_dir/guard-SP-009.log)"
