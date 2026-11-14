@@ -13,6 +13,7 @@
 #include "vm/compiler/backend/il_printer.h"
 #include "vm/compiler/backend/type_propagator.h"
 #include "vm/compiler/compiler_pass.h"
+#include "vm/compiler/compiler_state.h"
 #include "vm/compiler/compiler_timings.h"
 #include "vm/compiler/frontend/flow_graph_builder.h"
 #include "vm/compiler/frontend/kernel_to_il.h"
@@ -2501,10 +2502,56 @@ static bool IsScValueMember(const Function& function) {
   return !owner.IsNull() && owner.is_sc_value_class();
 }
 
+DEFINE_FLAG(bool,
+            sc_value_inline_carriers,
+            true,
+            "Always inline small functions that take or return a "
+            "@pragma('sc:value') instance (AOT).");
+DEFINE_FLAG(int,
+            sc_value_carrier_max_source,
+            1500,
+            "Source size limit (characters) for --sc-value-inline-carriers.");
+
+static bool IsScValueType(const AbstractType& type) {
+  if (!type.IsType() || type.IsNullable()) return false;
+  const Class& cls = Class::Handle(type.type_class());
+  return !cls.IsNull() && cls.is_sc_value_class();
+}
+
+// Splart (SP-002): a small function that takes or returns a value is inlined,
+// so the value doesn't have to be allocated to cross the call: once inlined,
+// ScValuePhiSplitting and AllocationSinking remove it. AOT only, regular
+// functions and methods with source (not closures, not recursive ones, which
+// the inliner's depth limit stops anyway).
+static bool IsScValueCarrier(const Function& function) {
+  if (!FLAG_sc_value_inline_carriers ||
+      !CompilerState::Current().is_aot() ||
+      function.kind() != UntaggedFunction::kRegularFunction ||
+      !function.token_pos().IsReal() || !function.end_token_pos().IsReal()) {
+    return false;
+  }
+  const intptr_t size =
+      function.end_token_pos().Pos() - function.token_pos().Pos();
+  if (size > FLAG_sc_value_carrier_max_source) return false;
+  AbstractType& type = AbstractType::Handle(function.result_type());
+  if (IsScValueType(type)) return true;
+  for (intptr_t i = function.NumImplicitParameters();
+       i < function.NumParameters(); i++) {
+    type = function.ParameterTypeAt(i);
+    if (IsScValueType(type)) return true;
+  }
+  return false;
+}
+
 bool FlowGraphInliner::AlwaysInline(const Function& function) {
   if (IsScValueMember(function)) {
     TRACE_INLINING(
         THR_Print("sc:value member %s\n", function.ToCString()));
+    return true;
+  }
+  if (IsScValueCarrier(function)) {
+    TRACE_INLINING(
+        THR_Print("sc:value carrier %s\n", function.ToCString()));
     return true;
   }
   if (FunctionHasPreferInlinePragma(function)) {
