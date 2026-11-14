@@ -9,6 +9,7 @@
 #error "AOT runtime should not use compiler sources (including header files)"
 #endif  // defined(DART_PRECOMPILED_RUNTIME)
 
+#include <initializer_list>  // Splart (SP-008)
 #include <memory>
 #include <tuple>
 #include <type_traits>
@@ -11221,7 +11222,49 @@ class LoadThreadInstr : public TemplateDefinition<0, NoThrow, Pure> {
   SIMD_CONVERSION(M, Float32x4, Int32x4)                                       \
   SIMD_CONVERSION(M, Int32x4, Float32x4)                                       \
   SIMD_CONVERSION(M, Float32x4, Float64x2)                                     \
-  SIMD_CONVERSION(M, Float64x2, Float32x4)
+  SIMD_CONVERSION(M, Float64x2, Float32x4)                                     \
+  SC_SIMD_OP_LIST(BINARY_OP)
+
+// Splart (SP-008): SIMD ops that are not dart:typed_data methods. They come
+// from the ScSimd pass (runtime/vm/compiler/backend/sc_simd.cc): fused
+// shuffles, @pragma('sc:simd') intrinsics and the loop vectoriser. Only arm64
+// lowers them; the pass creates them only when targeting arm64.
+#define SC_SIMD_OP_LIST(OP)                                                    \
+  OP(2, MASK, ScFloat32x4MulLane, (Float32x4, Float32x4), Float32x4)           \
+  OP(2, MASK, ScFloat64x2MulLane, (Float64x2, Float64x2), Float64x2)           \
+  OP(3, _, ScFloat32x4Fma, (Float32x4, Float32x4, Float32x4), Float32x4)       \
+  OP(3, _, ScFloat64x2Fma, (Float64x2, Float64x2, Float64x2), Float64x2)       \
+  OP(3, _, ScFloat64x2Select, (Int32x4, Float64x2, Float64x2), Float64x2)      \
+  OP(2, _, ScFloat32x4Dot, (Float32x4, Float32x4), Double)                     \
+  OP(2, _, ScFloat64x2Dot, (Float64x2, Float64x2), Double)                     \
+  OP(1, _, ScFloat32x4Sum, (Float32x4), Double)                                \
+  OP(1, _, ScFloat64x2Sum, (Float64x2), Double)                                \
+  OP(1, _, ScFloat32x4MinLane, (Float32x4), Double)                            \
+  OP(1, _, ScFloat32x4MaxLane, (Float32x4), Double)                            \
+  OP(1, _, ScFloat32x4Floor, (Float32x4), Float32x4)                           \
+  OP(1, _, ScFloat32x4Ceil, (Float32x4), Float32x4)                            \
+  OP(1, _, ScFloat32x4Truncate, (Float32x4), Float32x4)                        \
+  OP(1, _, ScFloat32x4Round, (Float32x4), Float32x4)                           \
+  OP(1, _, ScFloat64x2Floor, (Float64x2), Float64x2)                           \
+  OP(1, _, ScFloat64x2Ceil, (Float64x2), Float64x2)                            \
+  OP(1, _, ScFloat64x2Truncate, (Float64x2), Float64x2)                        \
+  OP(1, _, ScFloat64x2Round, (Float64x2), Float64x2)                           \
+  OP(1, _, ScFloat32x4ToInt32x4Truncated, (Float32x4), Int32x4)                \
+  OP(1, _, ScInt32x4ToFloat32x4Value, (Int32x4), Float32x4)                    \
+  OP(1, _, ScFloat32x4HighToFloat64x2, (Float32x4), Float64x2)                 \
+  OP(2, _, ScFloat64x2PairToFloat32x4, (Float64x2, Float64x2), Float32x4)      \
+  OP(2, _, ScInt32x4Mul, (Int32x4, Int32x4), Int32x4)                          \
+  OP(2, _, ScInt32x4Equal, (Int32x4, Int32x4), Int32x4)                        \
+  OP(2, _, ScInt32x4GreaterThan, (Int32x4, Int32x4), Int32x4)                  \
+  OP(1, MASK, ScInt32x4ShiftLeft, (Int32x4), Int32x4)                          \
+  OP(1, MASK, ScInt32x4ShiftRightArithmetic, (Int32x4), Int32x4)               \
+  OP(1, MASK, ScInt32x4ShiftRightLogical, (Int32x4), Int32x4)                  \
+  OP(2, _, ScFloat64x2Equal, (Float64x2, Float64x2), Int32x4)                  \
+  OP(2, _, ScFloat64x2NotEqual, (Float64x2, Float64x2), Int32x4)               \
+  OP(2, _, ScFloat64x2GreaterThan, (Float64x2, Float64x2), Int32x4)            \
+  OP(2, _, ScFloat64x2GreaterThanOrEqual, (Float64x2, Float64x2), Int32x4)     \
+  OP(2, _, ScFloat64x2LessThan, (Float64x2, Float64x2), Int32x4)               \
+  OP(2, _, ScFloat64x2LessThanOrEqual, (Float64x2, Float64x2), Int32x4)
 
 class SimdOpInstr : public Definition {
  public:
@@ -11258,6 +11301,22 @@ class SimdOpInstr : public Definition {
                              Value* right,
                              intptr_t deopt_id) {
     return new SimdOpInstr(KindForMethod(kind), left, right, deopt_id);
+  }
+
+  // Splart (SP-008): any SimdOp from its input definitions.
+  static SimdOpInstr* CreateSc(Zone* zone,
+                               Kind kind,
+                               std::initializer_list<Definition*> inputs,
+                               intptr_t mask = 0,
+                               intptr_t deopt_id = DeoptId::kNone) {
+    auto* op = new (zone) SimdOpInstr(kind, deopt_id);
+    intptr_t i = 0;
+    for (Definition* d : inputs) {
+      op->SetInputAt(i++, new (zone) Value(d));
+    }
+    ASSERT(i == op->InputCount());
+    op->set_mask(op->HasMask() ? mask : 0);
+    return op;
   }
 
   // Create a unary SimdOp.
@@ -11314,6 +11373,9 @@ class SimdOpInstr : public Definition {
 
   DECLARE_INSTRUCTION(SimdOp)
   PRINT_OPERANDS_TO_SUPPORT
+  // Splart (SP-008): the kind's name, for IL tests (il_matchers).
+  const char* KindName() const;
+  DECLARE_ATTRIBUTE(KindName())
 
 #define FIELD_LIST(F)                                                          \
   F(const Kind, kind_)                                                         \

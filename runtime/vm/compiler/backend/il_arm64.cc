@@ -3974,6 +3974,88 @@ Condition DoubleTestOpInstr::EmitConditionCode(FlowGraphCompiler* compiler,
   V(Float32x4GreaterThan, vcgts)                                               \
   V(Float32x4GreaterThanOrEqual, vcges)
 
+// Splart (SP-008): single-instruction shuffles. Lanes are taken from the mask
+// two bits at a time, X first (the dart:typed_data encoding).
+static bool EmitScShuffle(FlowGraphCompiler* compiler,
+                          VRegister result,
+                          VRegister value,
+                          intptr_t mask) {
+  switch (mask) {
+    case 0xE4:  // xyzw
+      __ vmov(result, value);
+      return true;
+    case 0xB1:  // yxwz
+      __ vrev64s(result, value);
+      return true;
+    case 0x4E:  // zwxy
+      __ vext(result, value, value, 8);
+      return true;
+    case 0x39:  // yzwx
+      __ vext(result, value, value, 4);
+      return true;
+    case 0x93:  // wxyz
+      __ vext(result, value, value, 12);
+      return true;
+    case 0x50:  // xxyy
+      __ vzip1s(result, value, value);
+      return true;
+    case 0xFA:  // zzww
+      __ vzip2s(result, value, value);
+      return true;
+    case 0x88:  // xzxz
+      __ vuzp1s(result, value, value);
+      return true;
+    case 0xDD:  // ywyw
+      __ vuzp2s(result, value, value);
+      return true;
+    case 0xA0:  // xxzz
+      __ vtrn1s(result, value, value);
+      return true;
+    case 0xF5:  // yyww
+      __ vtrn2s(result, value, value);
+      return true;
+    case 0x44:  // xyxy
+      __ vdupd(result, value, 0);
+      return true;
+    case 0xEE:  // zwzw
+      __ vdupd(result, value, 1);
+      return true;
+    default:
+      return false;
+  }
+}
+
+// Lanes X and Y come from [left], Z and W from [right].
+static bool EmitScShuffleMix(FlowGraphCompiler* compiler,
+                             VRegister result,
+                             VRegister left,
+                             VRegister right,
+                             intptr_t mask) {
+  switch (mask) {
+    case 0x44:  // left.xy, right.xy
+      __ vzip1d(result, left, right);
+      return true;
+    case 0xEE:  // left.zw, right.zw
+      __ vzip2d(result, left, right);
+      return true;
+    case 0x4E:  // left.zw, right.xy
+      __ vext(result, left, right, 8);
+      return true;
+    case 0x88:  // left.xz, right.xz
+      __ vuzp1s(result, left, right);
+      return true;
+    case 0xDD:  // left.yw, right.yw
+      __ vuzp2s(result, left, right);
+      return true;
+    case 0xE4:  // left.xy, right.zw
+      __ vmov(result, left);
+      __ vinsd(result, 1, right, 1);
+      return true;
+    default:
+      return false;
+  }
+}
+
 DEFINE_EMIT(SimdBinaryOp, (VRegister result, VRegister left, VRegister right)) {
   switch (instr->kind()) {
 #define EMIT(Name, op)                                                         \
@@ -3985,6 +4067,8 @@ DEFINE_EMIT(SimdBinaryOp, (VRegister result, VRegister left, VRegister right)) {
     case SimdOpInstr::kFloat32x4ShuffleMix:
     case SimdOpInstr::kInt32x4ShuffleMix: {
       const intptr_t mask = instr->mask();
+      // Splart (SP-008): one instruction for the common two-source patterns.
+      if (EmitScShuffleMix(compiler, result, left, right, mask)) break;
       __ vinss(result, 0, left, (mask >> 0) & 0x3);
       __ vinss(result, 1, left, (mask >> 2) & 0x3);
       __ vinss(result, 2, right, (mask >> 4) & 0x3);
@@ -4003,17 +4087,65 @@ DEFINE_EMIT(SimdBinaryOp, (VRegister result, VRegister left, VRegister right)) {
       __ vcges(result, right, left);
       break;
     case SimdOpInstr::kFloat32x4Scale:
+      // Splart (SP-008): multiply by element instead of dup + multiply.
       __ fcvtsd(VTMP, left);
-      __ vdups(result, VTMP, 0);
-      __ vmuls(result, result, right);
+      __ vmulslane(result, right, VTMP, 0);
       break;
     case SimdOpInstr::kFloat64x2FromDoubles:
       __ vinsd(result, 0, left, 0);
       __ vinsd(result, 1, right, 0);
       break;
     case SimdOpInstr::kFloat64x2Scale:
-      __ vdupd(VTMP, right, 0);
-      __ vmuld(result, left, VTMP);
+      __ vmuldlane(result, left, right, 0);  // Splart (SP-008)
+      break;
+    // Splart (SP-008).
+    case SimdOpInstr::kScFloat32x4MulLane:
+      __ vmulslane(result, left, right, instr->mask());
+      break;
+    case SimdOpInstr::kScFloat64x2MulLane:
+      __ vmuldlane(result, left, right, instr->mask());
+      break;
+    case SimdOpInstr::kScFloat32x4Dot:
+      __ vmuls(VTMP, left, right);
+      __ vfaddps(VTMP, VTMP, VTMP);
+      __ faddps(VTMP, VTMP);
+      __ fcvtds(result, VTMP);
+      break;
+    case SimdOpInstr::kScFloat64x2Dot:
+      __ vmuld(VTMP, left, right);
+      __ faddpd(result, VTMP);
+      break;
+    case SimdOpInstr::kScFloat64x2PairToFloat32x4:
+      __ vfcvtn(result, left);
+      __ vfcvtn2(result, right);
+      break;
+    case SimdOpInstr::kScInt32x4Mul:
+      __ vmulw(result, left, right);
+      break;
+    case SimdOpInstr::kScInt32x4Equal:
+      __ vcmeqw(result, left, right);
+      break;
+    case SimdOpInstr::kScInt32x4GreaterThan:
+      __ vcmgtw(result, left, right);
+      break;
+    case SimdOpInstr::kScFloat64x2Equal:
+      __ vfcmeqd(result, left, right);
+      break;
+    case SimdOpInstr::kScFloat64x2NotEqual:
+      __ vfcmeqd(result, left, right);
+      __ vnot(result, result);
+      break;
+    case SimdOpInstr::kScFloat64x2GreaterThan:
+      __ vfcmgtd(result, left, right);
+      break;
+    case SimdOpInstr::kScFloat64x2GreaterThanOrEqual:
+      __ vfcmged(result, left, right);
+      break;
+    case SimdOpInstr::kScFloat64x2LessThan:
+      __ vfcmgtd(result, right, left);
+      break;
+    case SimdOpInstr::kScFloat64x2LessThanOrEqual:
+      __ vfcmged(result, right, left);
       break;
     default:
       UNREACHABLE();
@@ -4062,6 +4194,8 @@ DEFINE_EMIT(SimdUnaryOp, (VRegister result, VRegister value)) {
         __ vdups(result, value, 2);
       } else if (mask == 0xFF) {
         __ vdups(result, value, 3);
+      } else if (EmitScShuffle(compiler, result, value, mask)) {
+        // Splart (SP-008): one instruction for the common patterns.
       } else {
         for (intptr_t i = 0; i < 4; i++) {
           __ vinss(result, i, value, (mask >> (2 * i)) & 0x3);
@@ -4085,26 +4219,82 @@ DEFINE_EMIT(SimdUnaryOp, (VRegister result, VRegister value)) {
       __ vdupd(result, value, 0);
       break;
     case SimdOpInstr::kFloat64x2ToFloat32x4:
-      // Zero register.
-      __ veor(result, result, result);
-      // Set X lane.
-      __ vinsd(VTMP, 0, value, 0);
-      __ fcvtsd(VTMP, VTMP);
-      __ vinss(result, 0, VTMP, 0);
-      // Set Y lane.
-      __ vinsd(VTMP, 0, value, 1);
-      __ fcvtsd(VTMP, VTMP);
-      __ vinss(result, 1, VTMP, 0);
+      // Splart (SP-008): FCVTN narrows both lanes and zeroes Z and W.
+      __ vfcvtn(result, value);
       break;
     case SimdOpInstr::kFloat32x4ToFloat64x2:
-      // Set X.
-      __ vinss(VTMP, 0, value, 0);
-      __ fcvtds(VTMP, VTMP);
-      __ vinsd(result, 0, VTMP, 0);
-      // Set Y.
-      __ vinss(VTMP, 0, value, 1);
-      __ fcvtds(VTMP, VTMP);
-      __ vinsd(result, 1, VTMP, 0);
+      __ vfcvtl(result, value);  // Splart (SP-008)
+      break;
+    // Splart (SP-008).
+    case SimdOpInstr::kScFloat32x4Sum:
+      __ vfaddps(VTMP, value, value);
+      __ faddps(VTMP, VTMP);
+      __ fcvtds(result, VTMP);
+      break;
+    case SimdOpInstr::kScFloat64x2Sum:
+      __ faddpd(result, value);
+      break;
+    case SimdOpInstr::kScFloat32x4MinLane:
+      __ vfminvs(VTMP, value);
+      __ fcvtds(result, VTMP);
+      break;
+    case SimdOpInstr::kScFloat32x4MaxLane:
+      __ vfmaxvs(VTMP, value);
+      __ fcvtds(result, VTMP);
+      break;
+    case SimdOpInstr::kScFloat32x4Floor:
+      __ vfrintms(result, value);
+      break;
+    case SimdOpInstr::kScFloat32x4Ceil:
+      __ vfrintps(result, value);
+      break;
+    case SimdOpInstr::kScFloat32x4Truncate:
+      __ vfrintzs(result, value);
+      break;
+    case SimdOpInstr::kScFloat32x4Round:
+      __ vfrintas(result, value);
+      break;
+    case SimdOpInstr::kScFloat64x2Floor:
+      __ vfrintmd(result, value);
+      break;
+    case SimdOpInstr::kScFloat64x2Ceil:
+      __ vfrintpd(result, value);
+      break;
+    case SimdOpInstr::kScFloat64x2Truncate:
+      __ vfrintzd(result, value);
+      break;
+    case SimdOpInstr::kScFloat64x2Round:
+      __ vfrintad(result, value);
+      break;
+    case SimdOpInstr::kScFloat32x4ToInt32x4Truncated:
+      __ vfcvtzss(result, value);
+      break;
+    case SimdOpInstr::kScInt32x4ToFloat32x4Value:
+      __ vscvtfs(result, value);
+      break;
+    case SimdOpInstr::kScFloat32x4HighToFloat64x2:
+      __ vfcvtl2(result, value);
+      break;
+    case SimdOpInstr::kScInt32x4ShiftLeft:
+      if (instr->mask() == 0) {
+        __ vmov(result, value);
+      } else {
+        __ vshlw(result, value, instr->mask());
+      }
+      break;
+    case SimdOpInstr::kScInt32x4ShiftRightArithmetic:
+      if (instr->mask() == 0) {
+        __ vmov(result, value);
+      } else {
+        __ vsshrw(result, value, instr->mask());
+      }
+      break;
+    case SimdOpInstr::kScInt32x4ShiftRightLogical:
+      if (instr->mask() == 0) {
+        __ vmov(result, value);
+      } else {
+        __ vushrw(result, value, instr->mask());
+      }
       break;
     default:
       UNREACHABLE();
@@ -4112,35 +4302,31 @@ DEFINE_EMIT(SimdUnaryOp, (VRegister result, VRegister value)) {
 }
 
 DEFINE_EMIT(Simd32x4GetSignMask,
-            (Register out, VRegister value, Temp<Register> temp)) {
-  // X lane.
-  __ vmovrs(out, value, 0);
-  __ LsrImmediate(out, out, 31);
-  // Y lane.
-  __ vmovrs(temp, value, 1);
-  __ LsrImmediate(temp, temp, 31);
-  __ orr(out, out, compiler::Operand(temp, LSL, 1));
-  // Z lane.
-  __ vmovrs(temp, value, 2);
-  __ LsrImmediate(temp, temp, 31);
-  __ orr(out, out, compiler::Operand(temp, LSL, 2));
-  // W lane.
-  __ vmovrs(temp, value, 3);
-  __ LsrImmediate(temp, temp, 31);
-  __ orr(out, out, compiler::Operand(temp, LSL, 3));
+            (Register out, VRegister value, Temp<VRegister> temp)) {
+  // Splart (SP-008): lanes with the sign bit set become all ones, keep their
+  // lane weight (1, 2, 4, 8) and are summed across the vector.
+  simd128_value_t weights;
+  weights.int_storage[0] = 1;
+  weights.int_storage[1] = 2;
+  weights.int_storage[2] = 4;
+  weights.int_storage[3] = 8;
+  __ LoadQImmediate(VTMP, weights);
+  __ vcmltzw(temp, value);
+  __ vand(temp, temp, VTMP);
+  __ vaddvw(temp, temp);
+  __ vmovrs(out, temp, 0);
 }
 
 DEFINE_EMIT(
     Float32x4FromDoubles,
     (VRegister r, VRegister v0, VRegister v1, VRegister v2, VRegister v3)) {
-  __ fcvtsd(VTMP, v0);
-  __ vinss(r, 0, VTMP, 0);
-  __ fcvtsd(VTMP, v1);
-  __ vinss(r, 1, VTMP, 0);
-  __ fcvtsd(VTMP, v2);
-  __ vinss(r, 2, VTMP, 0);
-  __ fcvtsd(VTMP, v3);
-  __ vinss(r, 3, VTMP, 0);
+  // Splart (SP-008): pair the doubles and narrow two lanes at a time.
+  __ vinsd(VTMP, 0, v0, 0);
+  __ vinsd(VTMP, 1, v1, 0);
+  __ vfcvtn(r, VTMP);
+  __ vinsd(VTMP, 0, v2, 0);
+  __ vinsd(VTMP, 1, v3, 0);
+  __ vfcvtn2(r, VTMP);
 }
 
 DEFINE_EMIT(
@@ -4289,20 +4475,21 @@ DEFINE_EMIT(Int32x4GetFlag, (Register result, VRegister value)) {
 }
 
 DEFINE_EMIT(Int32x4Select,
-            (VRegister out,
+            (SameAsFirstInput,
              VRegister mask,
              VRegister trueValue,
-             VRegister falseValue,
-             Temp<VRegister> temp1,
-             Temp<VRegister> temp2)) {
-  // temp2 = ~mask.
-  __ vnot(temp2, mask);
-  // temp1 = mask & trueValue.
-  __ vand(temp1, mask, trueValue);
-  // temp2 = (~mask) & falseValue.
-  __ vand(temp2, temp2, falseValue);
-  // out = temp1 | temp2.
-  __ vorr(out, temp1, temp2);
+             VRegister falseValue)) {
+  // Splart (SP-008): one BSL; the result replaces the mask.
+  __ vbsl(mask, trueValue, falseValue);
+}
+
+// Splart (SP-008): fused multiply-add, acc + a * b with one rounding.
+DEFINE_EMIT(ScFma, (SameAsFirstInput, VRegister acc, VRegister a, VRegister b)) {
+  if (instr->kind() == SimdOpInstr::kScFloat32x4Fma) {
+    __ vfmlas(acc, a, b);
+  } else {
+    __ vfmlad(acc, a, b);
+  }
 }
 
 DEFINE_EMIT(Int32x4WithFlag,
@@ -4345,6 +4532,20 @@ DEFINE_EMIT(Int32x4WithFlag,
   CASE(Float32x4Scale)                                                         \
   CASE(Float64x2FromDoubles)                                                   \
   CASE(Float64x2Scale)                                                         \
+  CASE(ScFloat32x4MulLane)                                                     \
+  CASE(ScFloat64x2MulLane)                                                     \
+  CASE(ScFloat32x4Dot)                                                         \
+  CASE(ScFloat64x2Dot)                                                         \
+  CASE(ScFloat64x2PairToFloat32x4)                                             \
+  CASE(ScInt32x4Mul)                                                           \
+  CASE(ScInt32x4Equal)                                                         \
+  CASE(ScInt32x4GreaterThan)                                                   \
+  CASE(ScFloat64x2Equal)                                                       \
+  CASE(ScFloat64x2NotEqual)                                                    \
+  CASE(ScFloat64x2GreaterThan)                                                 \
+  CASE(ScFloat64x2GreaterThanOrEqual)                                          \
+  CASE(ScFloat64x2LessThan)                                                    \
+  CASE(ScFloat64x2LessThanOrEqual)                                             \
   ____(SimdBinaryOp)                                                           \
   SIMD_OP_SIMPLE_UNARY(CASE)                                                   \
   CASE(Float32x4GetX)                                                          \
@@ -4359,6 +4560,24 @@ DEFINE_EMIT(Int32x4WithFlag,
   CASE(Float64x2Splat)                                                         \
   CASE(Float64x2ToFloat32x4)                                                   \
   CASE(Float32x4ToFloat64x2)                                                   \
+  CASE(ScFloat32x4Sum)                                                         \
+  CASE(ScFloat64x2Sum)                                                         \
+  CASE(ScFloat32x4MinLane)                                                     \
+  CASE(ScFloat32x4MaxLane)                                                     \
+  CASE(ScFloat32x4Floor)                                                       \
+  CASE(ScFloat32x4Ceil)                                                        \
+  CASE(ScFloat32x4Truncate)                                                    \
+  CASE(ScFloat32x4Round)                                                       \
+  CASE(ScFloat64x2Floor)                                                       \
+  CASE(ScFloat64x2Ceil)                                                        \
+  CASE(ScFloat64x2Truncate)                                                    \
+  CASE(ScFloat64x2Round)                                                       \
+  CASE(ScFloat32x4ToInt32x4Truncated)                                          \
+  CASE(ScInt32x4ToFloat32x4Value)                                              \
+  CASE(ScFloat32x4HighToFloat64x2)                                             \
+  CASE(ScInt32x4ShiftLeft)                                                     \
+  CASE(ScInt32x4ShiftRightArithmetic)                                          \
+  CASE(ScInt32x4ShiftRightLogical)                                             \
   ____(SimdUnaryOp)                                                            \
   CASE(Float32x4GetSignMask)                                                   \
   CASE(Int32x4GetSignMask)                                                     \
@@ -4401,6 +4620,11 @@ DEFINE_EMIT(Int32x4WithFlag,
   ____(Int32x4GetFlag)                                                         \
   CASE(Int32x4Select)                                                          \
   ____(Int32x4Select)                                                          \
+  CASE(ScFloat64x2Select)                                                      \
+  ____(Int32x4Select)                                                          \
+  CASE(ScFloat32x4Fma)                                                         \
+  CASE(ScFloat64x2Fma)                                                         \
+  ____(ScFma)                                                                  \
   CASE(Int32x4WithFlagX)                                                       \
   CASE(Int32x4WithFlagY)                                                       \
   CASE(Int32x4WithFlagZ)                                                       \

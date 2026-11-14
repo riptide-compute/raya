@@ -1491,6 +1491,124 @@ class Assembler : public AssemblerBase {
                              (static_cast<int32_t>(vd) << kVdShift);
     Emit(encoding);
   }
+  // Splart (SP-008): NEON instructions for the SIMD lowerings and
+  // sc_simd intrinsics. Encodings checked against clang's assembler
+  // (runtime/tests/vm/dart/sc_simd_*_test.dart exercise every one).
+  void EmitScNeon(int32_t base, VRegister vd, VRegister vn, VRegister vm) {
+    Emit(base | (static_cast<int32_t>(vm) << kVmShift) |
+         (static_cast<int32_t>(vn) << kVnShift) |
+         (static_cast<int32_t>(vd) << kVdShift));
+  }
+  void EmitScNeon(int32_t base, VRegister vd, VRegister vn) {
+    EmitScNeon(base, vd, vn, V0);
+  }
+  // Vd = Vd + Vn * Vm (fused).
+  void vfmlas(VRegister vd, VRegister vn, VRegister vm) {
+    EmitScNeon(0x4E20CC00, vd, vn, vm);
+  }
+  void vfmlad(VRegister vd, VRegister vn, VRegister vm) {
+    EmitScNeon(0x4E60CC00, vd, vn, vm);
+  }
+  // Vd = (Vd & Vn) | (~Vd & Vm).
+  void vbsl(VRegister vd, VRegister vn, VRegister vm) {
+    EmitScNeon(0x6E601C00, vd, vn, vm);
+  }
+  void vzip1s(VRegister vd, VRegister vn, VRegister vm) {
+    EmitScNeon(0x4E803800, vd, vn, vm);
+  }
+  void vzip2s(VRegister vd, VRegister vn, VRegister vm) {
+    EmitScNeon(0x4E807800, vd, vn, vm);
+  }
+  void vuzp1s(VRegister vd, VRegister vn, VRegister vm) {
+    EmitScNeon(0x4E801800, vd, vn, vm);
+  }
+  void vuzp2s(VRegister vd, VRegister vn, VRegister vm) {
+    EmitScNeon(0x4E805800, vd, vn, vm);
+  }
+  void vtrn1s(VRegister vd, VRegister vn, VRegister vm) {
+    EmitScNeon(0x4E802800, vd, vn, vm);
+  }
+  void vtrn2s(VRegister vd, VRegister vn, VRegister vm) {
+    EmitScNeon(0x4E806800, vd, vn, vm);
+  }
+  void vzip1d(VRegister vd, VRegister vn, VRegister vm) {
+    EmitScNeon(0x4EC03800, vd, vn, vm);
+  }
+  void vzip2d(VRegister vd, VRegister vn, VRegister vm) {
+    EmitScNeon(0x4EC07800, vd, vn, vm);
+  }
+  // EXT Vd.16B, Vn.16B, Vm.16B, #bytes.
+  void vext(VRegister vd, VRegister vn, VRegister vm, int32_t bytes) {
+    ASSERT(0 <= bytes && bytes < 16);
+    EmitScNeon(0x6E000000 | (bytes << 11), vd, vn, vm);
+  }
+  void vrev64s(VRegister vd, VRegister vn) { EmitScNeon(0x4EA00800, vd, vn); }
+  // FMUL Vd.4S, Vn.4S, Vm.S[lane].
+  void vmulslane(VRegister vd, VRegister vn, VRegister vm, int32_t lane) {
+    ASSERT(0 <= lane && lane < 4);
+    EmitScNeon(0x4F809000 | ((lane & 1) << 21) | ((lane >> 1) << 11), vd, vn,
+               vm);
+  }
+  // FMUL Vd.2D, Vn.2D, Vm.D[lane].
+  void vmuldlane(VRegister vd, VRegister vn, VRegister vm, int32_t lane) {
+    ASSERT(0 <= lane && lane < 2);
+    EmitScNeon(0x4FC09000 | (lane << 11), vd, vn, vm);
+  }
+  void vfaddps(VRegister vd, VRegister vn, VRegister vm) {
+    EmitScNeon(0x6E20D400, vd, vn, vm);
+  }
+  // FADDP Sd, Vn.2S / FADDP Dd, Vn.2D (scalar pairwise).
+  void faddps(VRegister vd, VRegister vn) { EmitScNeon(0x7E30D800, vd, vn); }
+  void faddpd(VRegister vd, VRegister vn) { EmitScNeon(0x7E70D800, vd, vn); }
+  void vfmaxvs(VRegister vd, VRegister vn) { EmitScNeon(0x6E30F800, vd, vn); }
+  void vfminvs(VRegister vd, VRegister vn) { EmitScNeon(0x6EB0F800, vd, vn); }
+  void vfcvtl(VRegister vd, VRegister vn) { EmitScNeon(0x0E617800, vd, vn); }
+  void vfcvtl2(VRegister vd, VRegister vn) { EmitScNeon(0x4E617800, vd, vn); }
+  void vfcvtn(VRegister vd, VRegister vn) { EmitScNeon(0x0E616800, vd, vn); }
+  void vfcvtn2(VRegister vd, VRegister vn) { EmitScNeon(0x4E616800, vd, vn); }
+  void vfrintms(VRegister vd, VRegister vn) { EmitScNeon(0x4E219800, vd, vn); }
+  void vfrintmd(VRegister vd, VRegister vn) { EmitScNeon(0x4E619800, vd, vn); }
+  void vfrintps(VRegister vd, VRegister vn) { EmitScNeon(0x4EA18800, vd, vn); }
+  void vfrintpd(VRegister vd, VRegister vn) { EmitScNeon(0x4EE18800, vd, vn); }
+  void vfrintzs(VRegister vd, VRegister vn) { EmitScNeon(0x4EA19800, vd, vn); }
+  void vfrintzd(VRegister vd, VRegister vn) { EmitScNeon(0x4EE19800, vd, vn); }
+  void vfrintas(VRegister vd, VRegister vn) { EmitScNeon(0x6E218800, vd, vn); }
+  void vfrintad(VRegister vd, VRegister vn) { EmitScNeon(0x6E618800, vd, vn); }
+  void vfcvtzss(VRegister vd, VRegister vn) { EmitScNeon(0x4EA1B800, vd, vn); }
+  void vscvtfs(VRegister vd, VRegister vn) { EmitScNeon(0x4E21D800, vd, vn); }
+  void vmulw(VRegister vd, VRegister vn, VRegister vm) {
+    EmitScNeon(0x4EA09C00, vd, vn, vm);
+  }
+  void vcmeqw(VRegister vd, VRegister vn, VRegister vm) {
+    EmitScNeon(0x6EA08C00, vd, vn, vm);
+  }
+  void vcmgtw(VRegister vd, VRegister vn, VRegister vm) {
+    EmitScNeon(0x4EA03400, vd, vn, vm);
+  }
+  void vfcmeqd(VRegister vd, VRegister vn, VRegister vm) {
+    EmitScNeon(0x4E60E400, vd, vn, vm);
+  }
+  void vfcmgtd(VRegister vd, VRegister vn, VRegister vm) {
+    EmitScNeon(0x6EE0E400, vd, vn, vm);
+  }
+  void vfcmged(VRegister vd, VRegister vn, VRegister vm) {
+    EmitScNeon(0x6E60E400, vd, vn, vm);
+  }
+  void vshlw(VRegister vd, VRegister vn, int32_t shift) {
+    ASSERT(0 <= shift && shift < 32);
+    EmitScNeon(0x4F005400 | ((32 + shift) << 16), vd, vn);
+  }
+  void vsshrw(VRegister vd, VRegister vn, int32_t shift) {
+    ASSERT(1 <= shift && shift <= 32);
+    EmitScNeon(0x4F000400 | ((64 - shift) << 16), vd, vn);
+  }
+  void vushrw(VRegister vd, VRegister vn, int32_t shift) {
+    ASSERT(1 <= shift && shift <= 32);
+    EmitScNeon(0x6F000400 | ((64 - shift) << 16), vd, vn);
+  }
+  void vcmltzw(VRegister vd, VRegister vn) { EmitScNeon(0x4EA0A800, vd, vn); }
+  void vaddvw(VRegister vd, VRegister vn) { EmitScNeon(0x4EB1B800, vd, vn); }
+  // End Splart (SP-008).
   void vdupw(VRegister vd, Register rn) {
     const VRegister vn = static_cast<VRegister>(rn);
     EmitSIMDCopyOp(VDUPI, vd, vn, kFourBytes, 0, 0);

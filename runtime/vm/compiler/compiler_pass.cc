@@ -15,6 +15,7 @@
 #include "vm/compiler/backend/range_analysis.h"
 #include "vm/compiler/backend/redundancy_elimination.h"
 #include "vm/compiler/backend/sc_checks.h"
+#include "vm/compiler/backend/sc_simd.h"  // Splart (SP-008)
 #include "vm/compiler/backend/sc_value.h"
 #include "vm/compiler/backend/type_propagator.h"
 #include "vm/compiler/call_specializer.h"
@@ -336,6 +337,9 @@ FlowGraph* CompilerPass::RunPipeline(PipelineMode mode,
   // Currently DCE assumes that EliminateEnvironments has already been run,
   // so it should not be lifted earlier than that pass.
   INVOKE_PASS(DCE);
+  // Splart (SP-008): shuffle fusion and (AOT) loop vectorisation, on unboxed
+  // values, after LICM and range analysis.
+  INVOKE_PASS(ScSimd);
   INVOKE_PASS(Canonicalize);
   INVOKE_PASS_AOT(DelayAllocations);
   // Repeat branches optimization after DCE, as it could make more
@@ -406,6 +410,9 @@ COMPILER_PASS(Canonicalize, {
     flow_graph->Canonicalize();
   }
 });
+
+// Splart (SP-008).
+COMPILER_PASS(ScSimd, { ScSimd::Optimize(flow_graph); });
 
 // Splart (SP-002).
 COMPILER_PASS(ScValuePhiSplitting, {
