@@ -1,4 +1,4 @@
-// Splart (SP-002): value classes, `@pragma('sc:value')`.
+// Splart (SP-002): value classes, `@pragma('sc:value')`, and records.
 // Splart is SplitClub's fork of the Dart SDK; see SPLART_PATCHES.md.
 
 #ifndef RUNTIME_VM_COMPILER_BACKEND_SC_VALUE_H_
@@ -12,27 +12,39 @@
 
 namespace dart {
 
-// Splits phis that merge instances of an `@pragma('sc:value')` class into one
-// phi per loaded field, so that loop-carried values stop forcing an
-// allocation per iteration.
+// Removes the allocations of identity-free values from hot paths. A value is
+// an instance of an `@pragma('sc:value')` class (Class::is_sc_value_class) or
+// a record (records have no identity in the language: `identical` on them is
+// unspecified, `==` is field-wise).
 //
-// A web of phis (phis connected through their inputs) qualifies when:
-//   - every non-phi input is an AllocateObject of the class, with an
-//     initializing store for every loaded field, or a constant instance of it;
-//   - every use of a phi in the web is another phi of the web, a LoadField of a
-//     final field of the class, or an environment that EliminateEnvironments
-//     will drop (no uses inside try blocks).
+// 1. Phi splitting. A web of phis (phis connected through their inputs) of
+//    one value kind (the same value class, or records of the same shape) is
+//    replaced by one phi per field when:
+//      - every non-phi input is an allocation of that kind with an
+//        initializing store (or input) for every field, or a constant of it;
+//      - every use of a phi in the web is another phi of the web, a load of a
+//        field, an environment that EliminateEnvironments will drop (no uses
+//        inside try blocks), or an escape (a call, a store, a return, ...).
+//    Where the instance escapes it is re-allocated from the field phis before
+//    the first escaping use in each block (--sc-value-rematerialize; value
+//    classes only when they can be re-allocated unobservably: their own `==`,
+//    not generic, extending Object, final non-late fields, which the front
+//    end guarantees for `@pragma('sc:value')`). Splitting repeats until no web
+//    is left, so values of values (a field phi that merges instances) split
+//    too (--sc-value-max-rounds).
 //
-// A web whose instance escapes (a call, a store, `identical`, a return) is
-// split too when the class declares its own `operator ==`, isn't generic,
-// extends Object and has only final, non-late fields: the instance is
-// re-allocated from the field phis before the first escaping use in each
-// block (--sc-value-rematerialize). Semantics: `==` is always the class's own,
-// so it can't change; `identical` on value-class instances is unspecified (a
-// re-allocated value may not be identical to the one that flowed in), as for
-// numbers. A class without its own `==` keeps identity: escaping webs of it
-// are left alone. The allocations left with only initializing stores are removed by
-// CSE (load forwarding) and AllocationSinking.
+// 2. Escape sinking (--sc-value-sink-escapes). An allocation of a value whose
+//    uses are its initializing stores, field loads and escapes in blocks other
+//    than its own is re-allocated at those escapes instead, when no escaping
+//    block can reach another (or itself) without passing the allocation
+//    again: a path never allocates more than before, and the paths that don't
+//    escape (typically the hot one) no longer allocate. The original
+//    allocation then has only initializing stores and loads, and
+//    AllocationSinking removes it.
+//
+// Semantics: `==` is always the value's own, so neither step can change it;
+// `identical` on a value is unspecified (a re-allocated value may not be
+// identical to the one that flowed in), as for numbers and records.
 //
 // AOT only for now: in JIT the phi may be needed by a deoptimization
 // environment, which would need a MaterializeObject.

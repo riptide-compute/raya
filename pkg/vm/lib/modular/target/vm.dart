@@ -15,6 +15,8 @@ import '../transformations/call_site_annotator.dart' as callSiteAnnotator;
 import '../transformations/deeply_immutable.dart' as deeply_immutable;
 // Splart (SP-002).
 import '../transformations/sc_value.dart' as sc_value;
+// Splart (SP-007).
+import '../transformations/sc_loops.dart' as sc_loops;
 import '../transformations/lowering.dart'
     as lowering
     show transformLibraries, transformProcedure;
@@ -263,6 +265,14 @@ class VmTarget extends Target {
       diagnosticReporter,
     );
     logger?.call("Transformed sc:value classes");
+
+    // Splart (SP-007): for-in and forEach over typed-data lists become indexed
+    // loops (no iterator, no boxed element). The upstream for-in lowering keeps
+    // them when closure context lowering is on.
+    if (!flags.isClosureContextLoweringEnabled) {
+      sc_loops.transformLibraries(libraries, coreTypes, hierarchy);
+      logger?.call("Transformed sc loops");
+    }
 
     bool productMode = environmentDefines!["dart.vm.product"] == "true";
     lowering.transformLibraries(
