@@ -560,7 +560,8 @@ COMPILER_PASS(FinalizeGraph, {
                                      /*constants_count*/ 0,
                                      /*force*/ true, &instruction_count,
                                      &call_site_count);
-  flow_graph->function().set_inlining_depth(state->inlining_depth);
+  InliningHeuristics::SetInliningDepth(flow_graph->function(),
+                                       state->inlining_depth);
   // Remove redefinitions for the rest of the pipeline.
   flow_graph->RemoveRedefinitions();
 });
