@@ -161,7 +161,7 @@ class FlowGraphSerializer : public ValueObject {
   void WriteFlowGraph(const FlowGraph& flow_graph,
                       const ZoneGrowableArray<Definition*>& detached_defs);
 
-  // Splart (SP-006): writes [blocks] (a region of a flow graph, without
+  // Raya (SP-006): writes [blocks] (a region of a flow graph, without
   // environments) so that FlowGraphDeserializer::ReadBlocks can clone it.
   void WriteBlocks(const GrowableArray<BlockEntryInstr*>& blocks);
 
@@ -312,7 +312,7 @@ class FlowGraphSerializer : public ValueObject {
   Heap* heap() const { return heap_; }
   bool can_write_refs() const { return can_write_refs_; }
 
-  // Splart (SP-015): object ids of the objects written so far. Each
+  // Raya (SP-015): object ids of the objects written so far. Each
   // serializer has its own table rather than the heap's, so that parallel AOT
   // workers can serialize concurrently. Nothing is allocated while
   // serializing, so objects do not move.
@@ -385,7 +385,7 @@ class FlowGraphDeserializer : public ValueObject {
 
   FlowGraph* ReadFlowGraph();
 
-  // Splart (SP-006): reads blocks written by FlowGraphSerializer::WriteBlocks.
+  // Raya (SP-006): reads blocks written by FlowGraphSerializer::WriteBlocks.
   // [defs] (by SSA temp index) and [blocks] (by block id) hold everything
   // outside the region and are null for the region's own definitions and
   // blocks; on return those slots hold the copies, which still carry the

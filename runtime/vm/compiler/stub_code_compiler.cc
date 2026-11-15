@@ -3503,14 +3503,14 @@ void StubCodeCompiler::GenerateSubtype7TestCacheStub() {
   GenerateSubtypeNTestCacheStub(assembler, 7);
 }
 
-// Splart (SP-011, Splorbird): dispatch-table trampolines for patched instance
+// Raya (SP-011, Splorbird): dispatch-table trampolines for patched instance
 // methods (iOS code push; no machine code is ever created at run time, so the
 // release ships these). Entry i (8 bytes) loads slot i's Function into R0 and,
 // if the slot has one, its arguments descriptor into R4 (table calls to
 // fixed-arity methods don't pass one), then jumps to the Function's entry
 // point: the InterpretCall stub. The slots sit right before the dispatch table
 // (DispatchTable::kSplorbirdSlots); the table register points into it.
-// Splart (SP-012): the InterpretCall stub under another name. A redirected
+// Raya (SP-012): the InterpretCall stub under another name. A redirected
 // release function with an unboxed calling convention gets this one, which
 // tells InterpretCall (runtime_entry.cc) to box the raw arguments and return
 // the result raw; on arm64 the stub also copies R0 to V0 for double results.

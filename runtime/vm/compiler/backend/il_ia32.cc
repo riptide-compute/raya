@@ -4405,7 +4405,7 @@ LocationSummary* SimdOpInstr::MakeLocationSummary(Zone* zone, bool opt) const {
 #undef SIMPLE
     case SimdOpInstr::kFloat32x4GreaterThan:
     case SimdOpInstr::kFloat32x4GreaterThanOrEqual:
-    default:  // Splart (SP-008): the Sc* kinds are arm64-only.
+    default:  // Raya (SP-008): the Sc* kinds are arm64-only.
     case kIllegalSimdOp:
       UNREACHABLE();
       break;
@@ -4427,7 +4427,7 @@ void SimdOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
 #undef SIMPLE
     case SimdOpInstr::kFloat32x4GreaterThan:
     case SimdOpInstr::kFloat32x4GreaterThanOrEqual:
-    default:  // Splart (SP-008): the Sc* kinds are arm64-only.
+    default:  // Raya (SP-008): the Sc* kinds are arm64-only.
     case kIllegalSimdOp:
       UNREACHABLE();
       break;

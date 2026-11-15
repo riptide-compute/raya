@@ -8,7 +8,7 @@
 #      Dart_SplorbirdApplyPatch (--splorbird-patch): output must match patched.expected.
 #   2. layout/: a field added to a release class: the linker must refuse ("Ship a release").
 #   3. A truncated and a bit-flipped patch: the verifier rejects them, the release runs unchanged.
-# Usage: tool/splart_check_splorbird_link.sh <out-dir>
+# Usage: tool/raya_check_splorbird_link.sh <out-dir>
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$(cd "${1:?usage: $0 <out dir built with dart_dynamic_modules=true>}" && pwd)"

@@ -1,4 +1,4 @@
-// Splart (SP-004): the analyzer sees a `data class`'s synthesized members, so
+// Raya (SP-004): the analyzer sees a `data class`'s synthesized members, so
 // they resolve and IDE completion offers them.
 
 import 'package:analyzer/dart/analysis/features.dart';

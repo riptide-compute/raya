@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # SP-009 (Splorbird, iOS code push) guard. Needs an out dir built with dart_dynamic_modules=true
-# (tool/splart_gate.sh builds xcodebuild/ReleaseARM64DM).
+# (tool/raya_gate.sh builds xcodebuild/ReleaseARM64DM).
 #   1. tool/splorbird_guard: a release AOT-compiled with --splorbird-patchable-calls (Mach-O dylib, ad-hoc signed,
 #      as on iOS no JIT and no unsigned executable memory), then the same release with a bytecode patch applied. Every
 #      replaced function (recursion, tear-offs, callers inside the release library, exceptions and stack traces, GC,
 #      callbacks into AOT, typed data edge cases, optional/named parameters, async, sync*) must print the patch's
 #      result, and the unpatched release the release's.
 #   2. The upstream dynamic-modules suite on the JIT VM of that out dir (covers the interpreter changes).
-# Usage: tool/splart_check_splorbird.sh <out-dir>
+# Usage: tool/raya_check_splorbird.sh <out-dir>
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$(cd "${1:?usage: $0 <out dir built with dart_dynamic_modules=true>}" && pwd)"
@@ -34,7 +34,7 @@ echo "OK: Splorbird guard, release and patched outputs as expected ($(wc -c < pa
 cd "$root"
 # JIT: the suite's AOT mode maps ELF snapshots executable, which macOS kills unless they are signed.
 mkdir -p "$w/dynmod"
-"$OUT/dart" pkg/dynamic_modules/test/runner/main.dart -r jit -n splart-dynmod-jit --output-directory "$w/dynmod" \
+"$OUT/dart" pkg/dynamic_modules/test/runner/main.dart -r jit -n raya-dynmod-jit --output-directory "$w/dynmod" \
   > "$w/dynmod.log" 2>&1 || { tail -40 "$w/dynmod.log" >&2; echo "FAIL: dynamic modules suite (jit)" >&2; exit 1; }
 ! grep -q 'Status\.' "$w/dynmod.log" || ! grep 'Status\.' "$w/dynmod.log" | grep -qv 'Status.pass' \
   || { grep 'Status\.' "$w/dynmod.log" | grep -v 'Status.pass' >&2; echo "FAIL: dynamic modules suite (jit)" >&2; exit 1; }

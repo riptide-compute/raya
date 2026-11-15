@@ -79,7 +79,7 @@ DECLARE_FLAG(bool, print_class_table);
 DEFINE_FLAG(bool,
             trace_splorbird_patch,
             false,
-            "Splart (SP-013): print what Dart_SplorbirdApplyPatch did.");
+            "Raya (SP-013): print what Dart_SplorbirdApplyPatch did.");
 #if defined(DEBUG) && !defined(DART_PRECOMPILED_RUNTIME)
 DEFINE_FLAG(bool,
             check_function_fingerprints,
@@ -5960,7 +5960,7 @@ static Dart_Handle LoadLibrary(Thread* T, const ExternalTypedData& td) {
 }
 #endif  // !defined(DART_PRECOMPILED_RUNTIME)
 
-// Splart (SP-013, Splorbird).
+// Raya (SP-013, Splorbird).
 DART_EXPORT bool Dart_SplorbirdApplyPatch(const uint8_t* bytes,
                                           intptr_t length,
                                           intptr_t* replaced,

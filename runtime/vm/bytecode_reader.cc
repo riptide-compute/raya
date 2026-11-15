@@ -36,7 +36,7 @@
 #define Z (zone_)
 #define IG (thread_->isolate_group())
 
-// Splart (SP-011, Splorbird): while a patch loads, a reference the release
+// Raya (SP-011, Splorbird): while a patch loads, a reference the release
 // can't resolve fails the patch (the release keeps running) instead of
 // aborting the process.
 #define BYTECODE_FATAL(...)                                                    \
@@ -129,7 +129,7 @@ FunctionPtr BytecodeLoader::LoadBytecode(bool load_code) {
   bytecode_reader.ReadLibraryDeclarations(bytecode_component.GetNumLibraries(),
                                           pending_objects_, load_code);
 
-  // Splart (SP-011): code of the functions a patch merges into release classes.
+  // Raya (SP-011): code of the functions a patch merges into release classes.
   if (splorbird_patch_mode_ && load_code) {
     auto& function = Function::Handle(thread_->zone());
     for (intptr_t i = 0; i < splorbird_functions_.Length(); ++i) {
@@ -1282,7 +1282,7 @@ ObjectPtr BytecodeReaderHelper::ReadObjectContents(uint32_t header) {
               }
             }
           }
-          // Splart (SP-011): a patch names an interface member the release
+          // Raya (SP-011): a patch names an interface member the release
           // didn't keep (abstract members aren't kept in AOT). Interface
           // calls only read its name; the verifier refuses direct calls to it.
           if (thread_->bytecode_loader()->splorbird_patch_mode() &&
@@ -2392,7 +2392,7 @@ void BytecodeReaderHelper::ReadFunctionDeclarations(const Class& cls) {
     functions_->SetAt(function_index_++, function);
   }
 
-  // Splart (SP-011): functions of a release class named by a patch.
+  // Raya (SP-011): functions of a release class named by a patch.
   if (splorbird_patch_class_) {
     SplorbirdMergeFunctions(cls);
     functions_ = nullptr;
@@ -2614,7 +2614,7 @@ void BytecodeReaderHelper::ReadLibraryDeclaration(const Library& library,
   library.SetLoaded();
 }
 
-// Splart (SP-011, Splorbird): an existing library named by a patch. Classes the
+// Raya (SP-011, Splorbird): an existing library named by a patch. Classes the
 // release has are matched by name and get the patch's functions; new classes
 // are declared as in a dynamic module.
 void BytecodeReaderHelper::ReadLibraryDeclarationForPatch(
@@ -2655,7 +2655,7 @@ void BytecodeReaderHelper::ReadLibraryDeclarationForPatch(
   }
 }
 
-// Splart (SP-011): reads a patch's declaration of release class [cls] without
+// Raya (SP-011): reads a patch's declaration of release class [cls] without
 // changing it (its layout is the release's; the linker refuses layout
 // changes), then its functions.
 void BytecodeReaderHelper::ReadPatchClass(const Class& cls,
@@ -2712,7 +2712,7 @@ void BytecodeReaderHelper::ReadPatchClass(const Class& cls,
   splorbird_patch_class_ = false;
 }
 
-// Splart (SP-011): functions of a patched release class. One that has the name
+// Raya (SP-011): functions of a patched release class. One that has the name
 // of a release function replaces it (redirect after loading); others are
 // added to the class.
 void BytecodeReaderHelper::SplorbirdMergeFunctions(const Class& cls) {
@@ -2752,7 +2752,7 @@ void BytecodeReaderHelper::ReadLibraryDeclarations(
       reader_.ReadUInt();  // Skip library offset.
 
       library = Library::LookupLibrary(thread_, uri);
-      // Splart (SP-011): a Splorbird patch merges into release libraries.
+      // Raya (SP-011): a Splorbird patch merges into release libraries.
       if (!library.IsNull() && !thread_->bytecode_loader()->splorbird_patch_mode()) {
         const String& msg = String::Handle(String::NewFormatted(
             "Unable to load dynamic module: library \'%s\' is already loaded",
@@ -2767,7 +2767,7 @@ void BytecodeReaderHelper::ReadLibraryDeclarations(
     const intptr_t library_offset =
         bytecode_component_->GetLibrariesOffset() + reader_.ReadUInt();
 
-    // Splart (SP-011): an existing library in a Splorbird patch.
+    // Raya (SP-011): an existing library in a Splorbird patch.
     if (thread_->bytecode_loader()->splorbird_patch_mode()) {
       library = Library::LookupLibrary(thread_, uri);
       if (!library.IsNull()) {

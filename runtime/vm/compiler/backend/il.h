@@ -9,7 +9,7 @@
 #error "AOT runtime should not use compiler sources (including header files)"
 #endif  // defined(DART_PRECOMPILED_RUNTIME)
 
-#include <initializer_list>  // Splart (SP-008)
+#include <initializer_list>  // Raya (SP-008)
 #include <memory>
 #include <tuple>
 #include <type_traits>
@@ -11225,7 +11225,7 @@ class LoadThreadInstr : public TemplateDefinition<0, NoThrow, Pure> {
   SIMD_CONVERSION(M, Float64x2, Float32x4)                                     \
   SC_SIMD_OP_LIST(BINARY_OP)
 
-// Splart (SP-008): SIMD ops that are not dart:typed_data methods. They come
+// Raya (SP-008): SIMD ops that are not dart:typed_data methods. They come
 // from the ScSimd pass (runtime/vm/compiler/backend/sc_simd.cc): fused
 // shuffles, @pragma('sc:simd') intrinsics and the loop vectoriser. Only arm64
 // lowers them; the pass creates them only when targeting arm64.
@@ -11303,7 +11303,7 @@ class SimdOpInstr : public Definition {
     return new SimdOpInstr(KindForMethod(kind), left, right, deopt_id);
   }
 
-  // Splart (SP-008): any SimdOp from its input definitions.
+  // Raya (SP-008): any SimdOp from its input definitions.
   static SimdOpInstr* CreateSc(Zone* zone,
                                Kind kind,
                                std::initializer_list<Definition*> inputs,
@@ -11373,7 +11373,7 @@ class SimdOpInstr : public Definition {
 
   DECLARE_INSTRUCTION(SimdOp)
   PRINT_OPERANDS_TO_SUPPORT
-  // Splart (SP-008): the kind's name, for IL tests (il_matchers).
+  // Raya (SP-008): the kind's name, for IL tests (il_matchers).
   const char* KindName() const;
   DECLARE_ATTRIBUTE(KindName())
 

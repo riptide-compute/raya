@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
-# Splart (memory lane): time and scavenges per kernel of benchmarks/ScMemory.
+# Raya (memory lane): time and scavenges per kernel of benchmarks/ScMemory.
 #
-# Usage: tool/splart_bench_memory.sh [out-dir] [kernel|all] [-- extra gen_snapshot flags]
+# Usage: tool/raya_bench_memory.sh [out-dir] [kernel|all] [-- extra gen_snapshot flags]
 #   out-dir defaults to xcodebuild/ReleaseARM64. Compiles the benchmark AOT
 #   (gen_kernel --aot, then the non-product gen_snapshot as a Mach-O dylib:
 #   macOS 27 kills dartaotruntime loading an ELF snapshot), then runs each
 #   kernel in its own non-product dartaotruntime process with --verbose-gc and
 #   prints "<kernel>\t<ns/op>\t<scavenges>\t<checksum>". Scavenges cover the
 #   warm-up and every timed run (6 runs of the kernel).
-#   SPLART_BENCH_SDK=<checkout>/sdk compiles and runs with another checkout's
-#   gen_kernel and build (e.g. splart/main, for the before numbers).
+#   RAYA_BENCH_SDK=<checkout>/sdk compiles and runs with another checkout's
+#   gen_kernel and build (e.g. raya/main, for the before numbers).
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"; cd "$root"
 src="$root/benchmarks/ScMemory/dart/ScMemory.dart"
-cd "${SPLART_BENCH_SDK:-$root}"
+cd "${RAYA_BENCH_SDK:-$root}"
 out="${1:-xcodebuild/ReleaseARM64}"; shift || true
 only="${1:-all}"; shift || true
 [[ "${1:-}" == "--" ]] && shift

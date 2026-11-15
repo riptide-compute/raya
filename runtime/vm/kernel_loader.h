@@ -247,7 +247,7 @@ class KernelLoader : public ValueObject {
       BitField<uint32_t,
                bool,
                DynModuleCanBeOverriddenImplicitlyPragma::kNextBit>;
-  // Splart (SP-002): `@pragma('sc:value')` (B1, #1095).
+  // Raya (SP-002): `@pragma('sc:value')` (B1, #1095).
   using ScValuePragma =
       BitField<uint32_t, bool, DynModuleDynamicallyCallablePragma::kNextBit>;
 

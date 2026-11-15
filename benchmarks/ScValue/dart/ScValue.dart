@@ -1,8 +1,8 @@
-// Splart (SP-002) benchmark: a loop-carried 3-double value. With
+// Raya (SP-002) benchmark: a loop-carried 3-double value. With
 // @pragma('sc:value') the loop must not allocate (0 scavenges under
 // dartaotruntime --verbose-gc); without it, stock Dart allocates per step.
 //
-// Splart 3.13.7, AOT, Apple M-series, 50M steps (2026-11-13):
+// Raya 3.13.7, AOT, Apple M-series, 50M steps (2026-11-13):
 //   plain final class (stock)            1526 scavenges  ~900 ms
 //   sc:value, --no-sc-value-phi-splitting 763 scavenges  ~350 ms (inlining only)
 //   sc:value (SP-002)                       0 scavenges   ~45 ms

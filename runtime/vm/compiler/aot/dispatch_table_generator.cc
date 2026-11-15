@@ -364,7 +364,7 @@ intptr_t RowFitter::FitInFreeSlot(const Interval range, intptr_t slot_index) {
 
 int32_t SelectorMap::SelectorId(const Function& interface_target) const {
   kernel::ProcedureAttributesMetadata metadata;
-  // Splart (SP-015): the current thread's zone; parallel AOT workers ask too.
+  // Raya (SP-015): the current thread's zone; parallel AOT workers ask too.
   metadata = kernel::ProcedureAttributesOf(interface_target,
                                            Thread::Current()->zone());
   return interface_target.IsGetterFunction() ||

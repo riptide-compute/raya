@@ -1,6 +1,6 @@
-// Splart (SP-003, #1100): shared statics across isolates vs. message passing.
+// Raya (SP-003, #1100): shared statics across isolates vs. message passing.
 //
-//   dart --experimental-shared-data tool/splart_bench_shared_data.dart
+//   dart --experimental-shared-data tool/raya_bench_shared_data.dart
 //
 // 1. Read: N isolates each read a 1 MiB table. Shared: the table is a
 //    `vm:shared` static, read in place. Copy: the table is sent to each

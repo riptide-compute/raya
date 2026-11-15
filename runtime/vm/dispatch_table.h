@@ -15,7 +15,7 @@ class ObjectPointerVisitor;
 
 class DispatchTable {
  public:
-  // Splart (SP-011, Splorbird): the allocation starts with kSplorbirdSlots
+  // Raya (SP-011, Splorbird): the allocation starts with kSplorbirdSlots
   // (Function, arguments descriptor or 0) pairs, read by the
   // SplorbirdTrampolines stub at a fixed negative offset from the dispatch
   // table register. A patch points the table entries of a replaced instance
@@ -74,7 +74,7 @@ class DispatchTable {
   // Dispatch table array pointer to put into the dispatch table register.
   const uword* ArrayOrigin() const;
 
-  // Splart (SP-011): byte offset of slot 0 from the dispatch table register.
+  // Raya (SP-011): byte offset of slot 0 from the dispatch table register.
   static constexpr intptr_t SplorbirdSlotsOffsetFromOrigin() {
     return -static_cast<intptr_t>(sizeof(uword)) *
            (kOriginElement + kSplorbirdSlotWords);

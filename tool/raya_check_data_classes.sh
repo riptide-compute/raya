@@ -3,8 +3,8 @@
 # (`data class`, `data class const`) compiles, runs (JIT and AOT) and analyzes
 # cleanly with --enable-experiment=sc-data-classes, and is rejected without it.
 # The *_error_test.dart files are static-error tests, run by tools/test.py
-# (fasta, dart2analyzer) from tool/splart_gate.sh.
-# Usage: tool/splart_check_data_classes.sh <path-to-dart-sdk>
+# (fasta, dart2analyzer) from tool/raya_gate.sh.
+# Usage: tool/raya_check_data_classes.sh <path-to-dart-sdk>
 set -euo pipefail
 sdk="${1:?usage: $0 <dart-sdk>}"
 here="$(cd "$(dirname "$0")/.." && pwd)"

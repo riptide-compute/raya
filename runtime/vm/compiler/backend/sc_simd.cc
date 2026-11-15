@@ -1,4 +1,4 @@
-// Splart (SP-008): native SIMD on arm64. See sc_simd.h.
+// Raya (SP-008): native SIMD on arm64. See sc_simd.h.
 
 #include "vm/compiler/backend/sc_simd.h"
 
@@ -14,12 +14,12 @@ namespace dart {
 DEFINE_FLAG(bool,
             sc_simd,
             true,
-            "Splart: @pragma('sc:simd') intrinsics and shuffle fusion (arm64).");
+            "Raya: @pragma('sc:simd') intrinsics and shuffle fusion (arm64).");
 DEFINE_FLAG(bool,
             sc_simd_vectorize,
             true,
-            "Splart: vectorise element-wise typed-data loops (AOT, arm64).");
-DEFINE_FLAG(bool, trace_sc_simd, false, "Splart: trace the ScSimd pass.");
+            "Raya: vectorise element-wise typed-data loops (AOT, arm64).");
+DEFINE_FLAG(bool, trace_sc_simd, false, "Raya: trace the ScSimd pass.");
 
 #if defined(TARGET_ARCH_ARM64)
 

@@ -1,4 +1,4 @@
-# SDK test selectors run by tool/splart_sync.sh, one per line: <patch-id> <tools/test.py selector>
+# SDK test selectors run by tool/raya_sync.sh, one per line: <patch-id> <tools/test.py selector>
 # Each patch adds the suites for the areas it touches.
 SP-002 vm/dart/sc_value
 SP-003 vm/dart/sc_shared_data

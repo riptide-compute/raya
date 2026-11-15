@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Splart: SplitClub's fork of the Dart SDK. `splart` is an alias for `dart`:
+# Raya: SplitClub's fork of the Dart SDK. `raya` is an alias for `dart`:
 # the same CLI, the same dart: libraries, the same arguments.
 
 function follow_links() {

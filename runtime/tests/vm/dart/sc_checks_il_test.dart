@@ -1,4 +1,4 @@
-// Splart (SP-006) guarding test: AOT bounds-check elimination by loop
+// Raya (SP-006) guarding test: AOT bounds-check elimination by loop
 // versioning and check combining.
 //
 // For each kernel the optimized graph must contain a loop (a strongly

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Splart (SP-008): SIMD kernels vs C. Usage:
-#   tool/splart_bench_simd.sh [--out file.tsv] name=/path/to/dart-sdk ...
+# Raya (SP-008): SIMD kernels vs C. Usage:
+#   tool/raya_bench_simd.sh [--out file.tsv] name=/path/to/dart-sdk ...
 # Builds benchmarks/ScSimd/c/sc_simd.c with clang -O2 ("c": auto-vectorised,
 # plus hand-written NEON kernels) and -O2 -fno-vectorize -fno-slp-vectorize
 # ("c-novec"), compiles benchmarks/ScSimd/dart/ScSimd.dart AOT with each SDK and

@@ -3974,7 +3974,7 @@ Condition DoubleTestOpInstr::EmitConditionCode(FlowGraphCompiler* compiler,
   V(Float32x4GreaterThan, vcgts)                                               \
   V(Float32x4GreaterThanOrEqual, vcges)
 
-// Splart (SP-008): single-instruction shuffles. Lanes are taken from the mask
+// Raya (SP-008): single-instruction shuffles. Lanes are taken from the mask
 // two bits at a time, X first (the dart:typed_data encoding).
 static bool EmitScShuffle(FlowGraphCompiler* compiler,
                           VRegister result,
@@ -4067,7 +4067,7 @@ DEFINE_EMIT(SimdBinaryOp, (VRegister result, VRegister left, VRegister right)) {
     case SimdOpInstr::kFloat32x4ShuffleMix:
     case SimdOpInstr::kInt32x4ShuffleMix: {
       const intptr_t mask = instr->mask();
-      // Splart (SP-008): one instruction for the common two-source patterns.
+      // Raya (SP-008): one instruction for the common two-source patterns.
       if (EmitScShuffleMix(compiler, result, left, right, mask)) break;
       __ vinss(result, 0, left, (mask >> 0) & 0x3);
       __ vinss(result, 1, left, (mask >> 2) & 0x3);
@@ -4087,7 +4087,7 @@ DEFINE_EMIT(SimdBinaryOp, (VRegister result, VRegister left, VRegister right)) {
       __ vcges(result, right, left);
       break;
     case SimdOpInstr::kFloat32x4Scale:
-      // Splart (SP-008): multiply by element instead of dup + multiply.
+      // Raya (SP-008): multiply by element instead of dup + multiply.
       __ fcvtsd(VTMP, left);
       __ vmulslane(result, right, VTMP, 0);
       break;
@@ -4096,9 +4096,9 @@ DEFINE_EMIT(SimdBinaryOp, (VRegister result, VRegister left, VRegister right)) {
       __ vinsd(result, 1, right, 0);
       break;
     case SimdOpInstr::kFloat64x2Scale:
-      __ vmuldlane(result, left, right, 0);  // Splart (SP-008)
+      __ vmuldlane(result, left, right, 0);  // Raya (SP-008)
       break;
-    // Splart (SP-008).
+    // Raya (SP-008).
     case SimdOpInstr::kScFloat32x4MulLane:
       __ vmulslane(result, left, right, instr->mask());
       break;
@@ -4195,7 +4195,7 @@ DEFINE_EMIT(SimdUnaryOp, (VRegister result, VRegister value)) {
       } else if (mask == 0xFF) {
         __ vdups(result, value, 3);
       } else if (EmitScShuffle(compiler, result, value, mask)) {
-        // Splart (SP-008): one instruction for the common patterns.
+        // Raya (SP-008): one instruction for the common patterns.
       } else {
         for (intptr_t i = 0; i < 4; i++) {
           __ vinss(result, i, value, (mask >> (2 * i)) & 0x3);
@@ -4219,13 +4219,13 @@ DEFINE_EMIT(SimdUnaryOp, (VRegister result, VRegister value)) {
       __ vdupd(result, value, 0);
       break;
     case SimdOpInstr::kFloat64x2ToFloat32x4:
-      // Splart (SP-008): FCVTN narrows both lanes and zeroes Z and W.
+      // Raya (SP-008): FCVTN narrows both lanes and zeroes Z and W.
       __ vfcvtn(result, value);
       break;
     case SimdOpInstr::kFloat32x4ToFloat64x2:
-      __ vfcvtl(result, value);  // Splart (SP-008)
+      __ vfcvtl(result, value);  // Raya (SP-008)
       break;
-    // Splart (SP-008).
+    // Raya (SP-008).
     case SimdOpInstr::kScFloat32x4Sum:
       __ vfaddps(VTMP, value, value);
       __ faddps(VTMP, VTMP);
@@ -4303,7 +4303,7 @@ DEFINE_EMIT(SimdUnaryOp, (VRegister result, VRegister value)) {
 
 DEFINE_EMIT(Simd32x4GetSignMask,
             (Register out, VRegister value, Temp<VRegister> temp)) {
-  // Splart (SP-008): lanes with the sign bit set become all ones, keep their
+  // Raya (SP-008): lanes with the sign bit set become all ones, keep their
   // lane weight (1, 2, 4, 8) and are summed across the vector.
   simd128_value_t weights;
   weights.int_storage[0] = 1;
@@ -4320,7 +4320,7 @@ DEFINE_EMIT(Simd32x4GetSignMask,
 DEFINE_EMIT(
     Float32x4FromDoubles,
     (VRegister r, VRegister v0, VRegister v1, VRegister v2, VRegister v3)) {
-  // Splart (SP-008): pair the doubles and narrow two lanes at a time.
+  // Raya (SP-008): pair the doubles and narrow two lanes at a time.
   __ vinsd(VTMP, 0, v0, 0);
   __ vinsd(VTMP, 1, v1, 0);
   __ vfcvtn(r, VTMP);
@@ -4479,11 +4479,11 @@ DEFINE_EMIT(Int32x4Select,
              VRegister mask,
              VRegister trueValue,
              VRegister falseValue)) {
-  // Splart (SP-008): one BSL; the result replaces the mask.
+  // Raya (SP-008): one BSL; the result replaces the mask.
   __ vbsl(mask, trueValue, falseValue);
 }
 
-// Splart (SP-008): fused multiply-add, acc + a * b with one rounding.
+// Raya (SP-008): fused multiply-add, acc + a * b with one rounding.
 DEFINE_EMIT(ScFma, (SameAsFirstInput, VRegister acc, VRegister a, VRegister b)) {
   if (instr->kind() == SimdOpInstr::kScFloat32x4Fma) {
     __ vfmlas(acc, a, b);

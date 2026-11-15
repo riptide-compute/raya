@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// Splart (SP-009, Splorbird): iOS code push prototype.
+/// Raya (SP-009, Splorbird): iOS code push prototype.
 ///
 /// A patch is a dynamic module (bytecode, built by dart2bytecode against the
 /// release's kernel) whose entry point returns `[name, release, replacement,
@@ -16,7 +16,7 @@ library;
 import 'dart:typed_data' show Uint8List;
 import 'dart:_internal' as internal;
 
-/// Applies a Splorbird patch built by Splart's `splorbird_link` (patch-mode
+/// Applies a Splorbird patch built by Raya's `splorbird_link` (patch-mode
 /// bytecode: merged into the release's libraries, verified, then every
 /// replaced function, static or instance, runs its bytecode). Returns the
 /// number of replaced functions; throws [StateError] if the patch is rejected,

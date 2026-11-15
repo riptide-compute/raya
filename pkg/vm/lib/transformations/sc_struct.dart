@@ -1,8 +1,8 @@
-// Copyright (c) 2026, the Splart project authors. Please see the AUTHORS file
+// Copyright (c) 2026, the Raya project authors. Please see the AUTHORS file
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// Splart (SP-005): inline struct layout for `@pragma('sc:value')` classes.
+/// Raya (SP-005): inline struct layout for `@pragma('sc:value')` classes.
 ///
 /// **Inline fields.** An instance field of value-class type `C` in an ordinary
 /// class is replaced by one field per scalar slot of `C` (nested value classes
