@@ -312,10 +312,10 @@ class FlowGraphSerializer : public ValueObject {
   Heap* heap() const { return heap_; }
   bool can_write_refs() const { return can_write_refs_; }
 
-  // Object ids of the objects written so far. Each serializer has its own
-  // table rather than the heap's, so that parallel AOT workers can serialize
-  // concurrently (Splart, #2033). Nothing is allocated while serializing, so
-  // objects do not move.
+  // Splart (SP-015): object ids of the objects written so far. Each
+  // serializer has its own table rather than the heap's, so that parallel AOT
+  // workers can serialize concurrently. Nothing is allocated while
+  // serializing, so objects do not move.
   intptr_t GetObjectId(ObjectPtr obj) {
     return object_ids_.GetValueExclusive(obj);
   }

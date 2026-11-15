@@ -123,7 +123,7 @@ Precompiler* Precompiler::singleton_ = nullptr;
 
 #if defined(DART_PRECOMPILER) && !defined(TARGET_ARCH_IA32)
 
-// Splart (#2033): parallel AOT compilation.
+// Splart (SP-015, #2033): parallel AOT compilation.
 //
 // gen_snapshot compiles every reachable function one after another, from a
 // worklist that compiling each function fills. With --parallel-aot-workers=N
@@ -623,8 +623,8 @@ static void Jump(const Error& error) {
   Thread::Current()->long_jump_base()->Jump(1, error);
 }
 
-// Splart (#2033): the workers and the main thread's side of parallel AOT
-// compilation (see AotSpeculation above).
+// Splart (SP-015, #2033): the workers and the main thread's side of parallel
+// AOT compilation (see AotSpeculation above).
 //
 // The main thread pops the worklist as before. Every function waiting on the
 // worklist is offered to the workers; the main thread compiles the one on top
@@ -5506,7 +5506,8 @@ const char** Obfuscator::SerializeMap(Thread* thread) {
 
 #elif defined(DART_PRECOMPILER)
 
-// Splart (#2033): no parallel AOT compilation for IA32, so no speculation.
+// Splart (SP-015, #2033): no parallel AOT compilation for IA32, so no
+// speculation.
 void AotSpeculationAfterAllocate(Thread* thread, ObjectPtr object) {
   UNREACHABLE();
 }
