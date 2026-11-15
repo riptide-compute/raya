@@ -37,6 +37,30 @@
 
 namespace dart {
 
+// A parallel AOT worker's speculative compilation must not change the heap
+// (see AotSpeculation in compiler/aot/precompiler.cc). Checked before the store.
+#if defined(DART_PRECOMPILER)
+// Storing the value a slot already holds changes nothing.
+template <typename A, typename V>
+DART_FORCE_INLINE bool AotSpeculationSameValue(A const* addr, V value) {
+  const A expected = static_cast<A>(value);
+  return memcmp(addr, &expected, sizeof(A)) == 0;
+}
+#define AOT_SPECULATION_STORE_HOOK(thread)                                     \
+  do {                                                                         \
+    Thread* hook_thread = (thread);                                            \
+    if (UNLIKELY(hook_thread->aot_speculation() != nullptr) &&                 \
+        !AotSpeculationSameValue(addr, value)) {                               \
+      AotSpeculationOnHeapStore(hook_thread, static_cast<ObjectPtr>(this),     \
+                                reinterpret_cast<uword>(addr));                \
+    }                                                                          \
+  } while (0)
+#else
+#define AOT_SPECULATION_STORE_HOOK(thread)                                     \
+  do {                                                                         \
+  } while (0)
+#endif  // defined(DART_PRECOMPILER)
+
 // Forward declarations.
 class Isolate;
 class IsolateGroup;
@@ -654,6 +678,7 @@ class UntaggedObject {
 
   template <typename type>
   void StorePointer(type const* addr, type value) {
+    AOT_SPECULATION_STORE_HOOK(Thread::Current());
     *const_cast<type*>(addr) = value;
     if (value.IsHeapObject()) {
       CheckHeapPointerStore(value, Thread::Current());
@@ -661,6 +686,7 @@ class UntaggedObject {
   }
   template <typename type, std::memory_order order>
   void StorePointer(type const* addr, type value) {
+    AOT_SPECULATION_STORE_HOOK(Thread::Current());
     std::atomic_ref<type>(*const_cast<type*>(addr)).store(value, order);
     if (value.IsHeapObject()) {
       CheckHeapPointerStore(value, Thread::Current());
@@ -669,6 +695,7 @@ class UntaggedObject {
 
   template <typename type, typename compressed_type>
   void StoreCompressedPointer(compressed_type const* addr, type value) {
+    AOT_SPECULATION_STORE_HOOK(Thread::Current());
     *const_cast<compressed_type*>(addr) = value;
     if (value.IsHeapObject()) {
       CheckHeapPointerStore(value, Thread::Current());
@@ -676,6 +703,7 @@ class UntaggedObject {
   }
   template <typename type, typename compressed_type, std::memory_order order>
   void StoreCompressedPointer(compressed_type const* addr, type value) {
+    AOT_SPECULATION_STORE_HOOK(Thread::Current());
     std::atomic_ref<compressed_type>(*const_cast<compressed_type*>(addr))
         .store(static_cast<compressed_type>(value), order);
     if (value.IsHeapObject()) {
@@ -685,6 +713,7 @@ class UntaggedObject {
 
   template <typename type>
   void StorePointer(type const* addr, type value, Thread* thread) {
+    AOT_SPECULATION_STORE_HOOK(thread);
     *const_cast<type*>(addr) = value;
     if (value.IsHeapObject()) {
       CheckHeapPointerStore(value, thread);
@@ -695,6 +724,7 @@ class UntaggedObject {
   void StoreCompressedPointer(compressed_type const* addr,
                               type value,
                               Thread* thread) {
+    AOT_SPECULATION_STORE_HOOK(thread);
     *const_cast<compressed_type*>(addr) = value;
     if (value.IsHeapObject()) {
       CheckHeapPointerStore(value, thread);
@@ -703,6 +733,7 @@ class UntaggedObject {
 
   template <typename type>
   void StorePointerUnaligned(type const* addr, type value, Thread* thread) {
+    AOT_SPECULATION_STORE_HOOK(thread);
     StoreUnaligned(const_cast<type*>(addr), value);
     if (value->IsHeapObject()) {
       CheckHeapPointerStore(value, thread);
@@ -712,6 +743,7 @@ class UntaggedObject {
   // Note: StoreArrayPointer won't work if value_type is a compressed pointer.
   template <typename type, typename value_type = type>
   void StoreArrayPointer(type const* addr, value_type value) {
+    AOT_SPECULATION_STORE_HOOK(Thread::Current());
     *const_cast<type*>(addr) = type(value);
     if (value->IsHeapObject()) {
       CheckArrayPointerStore(addr, value, Thread::Current());
@@ -719,6 +751,7 @@ class UntaggedObject {
   }
   template <typename type, std::memory_order order, typename value_type = type>
   void StoreArrayPointer(type const* addr, value_type value) {
+    AOT_SPECULATION_STORE_HOOK(Thread::Current());
     std::atomic_ref<type>(*const_cast<type*>(addr)).store(type(value), order);
     if (value->IsHeapObject()) {
       CheckArrayPointerStore(addr, value, Thread::Current());
@@ -727,6 +760,7 @@ class UntaggedObject {
 
   template <typename type, typename value_type = type>
   void StoreArrayPointer(type const* addr, value_type value, Thread* thread) {
+    AOT_SPECULATION_STORE_HOOK(thread);
     *const_cast<type*>(addr) = value;
     if (value->IsHeapObject()) {
       CheckArrayPointerStore(addr, value, thread);
@@ -735,6 +769,7 @@ class UntaggedObject {
 
   template <typename type, typename compressed_type>
   void StoreCompressedArrayPointer(compressed_type const* addr, type value) {
+    AOT_SPECULATION_STORE_HOOK(Thread::Current());
     *const_cast<compressed_type*>(addr) = static_cast<compressed_type>(value);
     if (value->IsHeapObject()) {
       CheckArrayPointerStore(addr, value, Thread::Current());
@@ -742,6 +777,7 @@ class UntaggedObject {
   }
   template <typename type, typename compressed_type, std::memory_order order>
   void StoreCompressedArrayPointer(compressed_type const* addr, type value) {
+    AOT_SPECULATION_STORE_HOOK(Thread::Current());
     std::atomic_ref<compressed_type>(*const_cast<compressed_type*>(addr))
         .store(static_cast<compressed_type>(value), order);
     if (value->IsHeapObject()) {
@@ -753,6 +789,7 @@ class UntaggedObject {
   void StoreCompressedArrayPointer(compressed_type const* addr,
                                    type value,
                                    Thread* thread) {
+    AOT_SPECULATION_STORE_HOOK(thread);
     std::atomic_ref<compressed_type>(*const_cast<compressed_type*>(addr))
         .store(static_cast<compressed_type>(value), order);
     if (value->IsHeapObject()) {
@@ -764,6 +801,7 @@ class UntaggedObject {
   void StoreCompressedArrayPointer(compressed_type const* addr,
                                    type value,
                                    Thread* thread) {
+    AOT_SPECULATION_STORE_HOOK(thread);
     *const_cast<compressed_type*>(addr) = value;
     if (value->IsHeapObject()) {
       CheckArrayPointerStore(addr, value, thread);
@@ -774,6 +812,7 @@ class UntaggedObject {
             typename compressed_type,
             std::memory_order order = std::memory_order_relaxed>
   type ExchangeCompressedPointer(compressed_type const* addr, type value) {
+    AOT_SPECULATION_STORE_HOOK(Thread::Current());
     compressed_type previous_value =
         std::atomic_ref<compressed_type>(*const_cast<compressed_type*>(addr))
             .exchange(static_cast<compressed_type>(value), order);
@@ -806,17 +845,21 @@ class UntaggedObject {
   // (i.e., both the previous and new value are Smis).
   template <typename type>
   void StoreSmi(type const* addr, type value) {
+    AOT_SPECULATION_STORE_HOOK(Thread::Current());
     *const_cast<type*>(addr) = value;
   }
   template <typename type, std::memory_order order>
   void StoreSmi(type const* addr, type value) {
+    AOT_SPECULATION_STORE_HOOK(Thread::Current());
     std::atomic_ref<type>(*const_cast<type*>(addr)).store(value, order);
   }
   void StoreCompressedSmi(CompressedSmiPtr const* addr, SmiPtr value) {
+    AOT_SPECULATION_STORE_HOOK(Thread::Current());
     *const_cast<CompressedSmiPtr*>(addr) = value;
   }
   template <std::memory_order order>
   void StoreCompressedSmi(CompressedSmiPtr const* addr, SmiPtr value) {
+    AOT_SPECULATION_STORE_HOOK(Thread::Current());
     std::atomic_ref<CompressedSmiPtr>(*const_cast<CompressedSmiPtr*>(addr))
         .store(static_cast<CompressedSmiPtr>(value), order);
   }

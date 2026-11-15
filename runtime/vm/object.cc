@@ -2653,6 +2653,11 @@ ObjectPtr Object::Allocate(intptr_t cls_id,
     Profiler::SampleAllocation(thread, cls_id, hash);
   }
 #endif  // !defined(PRODUCT)
+#if defined(DART_PRECOMPILER)
+  if (UNLIKELY(thread->aot_speculation() != nullptr)) {
+    AotSpeculationAfterAllocate(thread, raw_obj);
+  }
+#endif  // defined(DART_PRECOMPILER)
   return raw_obj;
 }
 
@@ -10662,6 +10667,13 @@ FunctionPtr Function::ImplicitClosureFunction() const {
 #else
   ASSERT(!IsClosureFunction());
   Thread* thread = Thread::Current();
+#if defined(DART_PRECOMPILER)
+  // Creating it creates a closure function, whose order matters: a parallel
+  // AOT worker waits for its turn here (see AotSpeculation).
+  if (thread->aot_speculation() != nullptr) {
+    AotSpeculationBeforeOrderedWrite(thread);
+  }
+#endif  // defined(DART_PRECOMPILER)
   SafepointWriteRwLocker ml(thread, thread->isolate_group()->program_lock());
 
   if (implicit_closure_function() != Function::null()) {

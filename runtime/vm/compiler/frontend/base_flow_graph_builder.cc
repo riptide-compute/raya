@@ -6,6 +6,7 @@
 
 #include <utility>
 
+#include "vm/compiler/backend/inliner.h"              // For InliningHeuristics.
 #include "vm/compiler/backend/range_analysis.h"       // For Range.
 #include "vm/compiler/frontend/flow_graph_builder.h"  // For InlineExitCollector.
 #include "vm/compiler/frontend/kernel_to_il.h"        // For FlowGraphBuilder.
@@ -339,7 +340,7 @@ Fragment BaseFlowGraphBuilder::TailCall(const Code& code) {
 
 void BaseFlowGraphBuilder::InlineBailout(const char* reason) {
   if (IsInlining()) {
-    parsed_function_->function().set_is_inlinable(false);
+    InliningHeuristics::SetNotInlinable(parsed_function_->function());
     parsed_function_->Bailout("kernel::BaseFlowGraphBuilder", reason);
   }
 }

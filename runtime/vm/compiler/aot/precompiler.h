@@ -239,6 +239,8 @@ class InstanceKeyValueTrait {
 
 typedef DirectChainedHashMap<InstanceKeyValueTrait> InstanceSet;
 
+class ParallelAotCompiler;
+
 class Precompiler : public ValueObject {
  public:
   static ErrorPtr CompileAll();
@@ -281,6 +283,10 @@ class Precompiler : public ValueObject {
 
  private:
   static Precompiler* singleton_;
+
+  // Splart (#2033): see precompiler.cc.
+  friend class ParallelAotCompiler;
+  ParallelAotCompiler* parallel_ = nullptr;
 
   // Scope which activates machine readable precompiler tracing if tracer
   // is available.
