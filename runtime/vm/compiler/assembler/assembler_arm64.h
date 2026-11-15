@@ -1491,7 +1491,7 @@ class Assembler : public AssemblerBase {
                              (static_cast<int32_t>(vd) << kVdShift);
     Emit(encoding);
   }
-  // Splart (SP-008): NEON instructions for the SIMD lowerings and
+  // Raya (SP-008): NEON instructions for the SIMD lowerings and
   // sc_simd intrinsics. Encodings checked against clang's assembler
   // (runtime/tests/vm/dart/sc_simd_*_test.dart exercise every one).
   void EmitScNeon(int32_t base, VRegister vd, VRegister vn, VRegister vm) {
@@ -1608,7 +1608,7 @@ class Assembler : public AssemblerBase {
   }
   void vcmltzw(VRegister vd, VRegister vn) { EmitScNeon(0x4EA0A800, vd, vn); }
   void vaddvw(VRegister vd, VRegister vn) { EmitScNeon(0x4EB1B800, vd, vn); }
-  // End Splart (SP-008).
+  // End Raya (SP-008).
   void vdupw(VRegister vd, Register rn) {
     const VRegister vn = static_cast<VRegister>(rn);
     EmitSIMDCopyOp(VDUPI, vd, vn, kFourBytes, 0, 0);

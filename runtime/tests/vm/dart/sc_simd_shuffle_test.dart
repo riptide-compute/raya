@@ -1,6 +1,6 @@
-// Splart (SP-008) guarding test: every Float32x4/Int32x4 shuffle and shuffleMix
+// Raya (SP-008) guarding test: every Float32x4/Int32x4 shuffle and shuffleMix
 // mask (256 each, constant at the call site so the VM lowers them) equals the
-// lane-by-lane reference, bit for bit. Generated; see SPLART_PATCHES.md.
+// lane-by-lane reference, bit for bit. Generated; see RAYA_PATCHES.md.
 
 import 'dart:typed_data';
 

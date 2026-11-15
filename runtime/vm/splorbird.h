@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Splart (SP-011/SP-012/SP-013, Splorbird): iOS code push. A patch is
-// bytecode (dart2bytecode in patch mode, from Splart's splorbird_link) whose
+// Raya (SP-011/SP-012/SP-013, Splorbird): iOS code push. A patch is
+// bytecode (dart2bytecode in patch mode, from Raya's splorbird_link) whose
 // functions replace release functions; they run in the dynamic-modules
 // interpreter. No machine code is created or changed. See
 // docs/engine/splorbird-ios.md in the SplitClub monorepo.

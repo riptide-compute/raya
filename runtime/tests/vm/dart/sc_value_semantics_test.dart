@@ -1,4 +1,4 @@
-// Splart (SP-002) guarding test: phi splitting for @pragma('sc:value')
+// Raya (SP-002) guarding test: phi splitting for @pragma('sc:value')
 // classes keeps results identical in every shape it must handle or refuse.
 
 import 'package:expect/expect.dart';

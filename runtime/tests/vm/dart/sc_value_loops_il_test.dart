@@ -1,4 +1,4 @@
-// Splart (memory lane) guarding test: engine-style loops over typed data
+// Raya (memory lane) guarding test: engine-style loops over typed data
 // allocate nothing in AOT: for-in (lowered to an indexed loop by the front
 // end: no iterator object, no boxed element), forEach with a closure literal
 // (lowered too, so the closure is inlined: no closure, context or boxed
@@ -6,7 +6,7 @@
 // built from Float64List elements. main() checks the lowering keeps
 // semantics (break, continue, captured loop variables, int and SIMD lists,
 // tear-offs), in JIT and AOT. Measured by
-// benchmarks/ScMemory (tool/splart_bench_memory.sh); this pins the IL.
+// benchmarks/ScMemory (tool/raya_bench_memory.sh); this pins the IL.
 
 import 'dart:typed_data';
 

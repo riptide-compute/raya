@@ -78,7 +78,7 @@ class TypeParameter;
 class TypeUsageInfo;
 
 #if defined(DART_PRECOMPILER)
-// Splart (SP-015): a function body that a parallel AOT worker compiles
+// Raya (SP-015): a function body that a parallel AOT worker compiles
 // speculatively (compiler/aot/precompiler.cc). While a thread has one, the
 // hooks below see every object it allocates and every pointer or Smi it is
 // about to store into a heap object: it may write the objects it allocated

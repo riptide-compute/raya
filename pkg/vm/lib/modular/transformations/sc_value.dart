@@ -1,5 +1,5 @@
-// Copyright (c) 2026, SplitClub. Splart (SP-002): `@pragma('sc:value')`.
-// Splart is SplitClub's fork of the Dart SDK; see SPLART_PATCHES.md.
+// Copyright (c) 2026, SplitClub. Raya (SP-002): `@pragma('sc:value')`.
+// Raya is SplitClub's fork of the Dart SDK; see RAYA_PATCHES.md.
 //
 // Value classes have no identity. This transformation makes that a property
 // of the program instead of a hope (B1, #1095; B3, #1097):
@@ -130,7 +130,7 @@ class _ScValueTransformer extends Transformer {
         _scValueClassCode,
         problemMessage: message,
         correctionMessage:
-            "See SPLART_PATCHES.md (SP-002) for what a value class may hold.",
+            "See RAYA_PATCHES.md (SP-002) for what a value class may hold.",
       ),
       offset,
       1,

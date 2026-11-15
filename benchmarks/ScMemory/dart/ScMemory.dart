@@ -1,8 +1,8 @@
-// Splart (memory lane): allocation-shaped kernels for engine code in AOT.
+// Raya (memory lane): allocation-shaped kernels for engine code in AOT.
 //
 // Each kernel is a hot loop that idiomatic engine Dart writes and that
-// allocates on stock 3.13.7 AOT (or would, without Splart). Run with
-// tool/splart_bench_memory.sh, which compiles this file AOT with the
+// allocates on stock 3.13.7 AOT (or would, without Raya). Run with
+// tool/raya_bench_memory.sh, which compiles this file AOT with the
 // non-product gen_snapshot and runs each kernel in its own process under
 // --verbose-gc, so the scavenge count is per kernel.
 //
@@ -130,7 +130,7 @@ double valueEscapeRare() {
 }
 
 // 4b. A value passed to and returned from a function too big for the
-// default inlining heuristics (Splart inlines small value carriers).
+// default inlining heuristics (Raya inlines small value carriers).
 V3 _integrate(V3 p, V3 v, double t) {
   // Normalised interpolation towards v (slerp-shaped: calls into dart:math).
   final dot = p.dot(v);

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Splart (SP-009, Splorbird): with --splorbird-patchable-calls, AOT static
+// Raya (SP-009, Splorbird): with --splorbird-patchable-calls, AOT static
 // calls to app functions go through the target's Function object (so an iOS
 // code-push patch can redirect them to the interpreter). Without a patch the
 // program must behave exactly as with direct calls: every call shape here.

@@ -1,7 +1,7 @@
-// Splart (SP-008) benchmark: SIMD kernels the monorepo's dart_vs_c suite
+// Raya (SP-008) benchmark: SIMD kernels the monorepo's dart_vs_c suite
 // doesn't cover (dot products, colour conversion, an element-wise loop), the
-// twin of ../c/sc_simd.c. tool/splart_bench_simd.sh compiles it AOT with a
-// stock and a Splart SDK and runs it next to the C binaries.
+// twin of ../c/sc_simd.c. tool/raya_bench_simd.sh compiles it AOT with a
+// stock and a Raya SDK and runs it next to the C binaries.
 // Variants: scalar (typed data, one element at a time; the vectoriser's
 // input), simd (dart:typed_data Float32x4), scsimd (the package:sc_simd
 // intrinsics, declared here with the same pragmas and bodies).
@@ -193,7 +193,7 @@ double packScSimd() {
   return _sampleRgba();
 }
 
-// 5. axpy (element-wise; Splart vectorises the scalar loop).
+// 5. axpy (element-wise; Raya vectorises the scalar loop).
 @pragma('vm:never-inline')
 double axpyScalar() {
   final xs = _xs, ys = _ys;

@@ -1183,7 +1183,7 @@ class FlowGraphCompiler : public ValueObject {
 #endif
 
   bool CanPcRelativeCall(const Function& target) const;
-  // Splart (SP-009): AOT static call through the target's Function object.
+  // Raya (SP-009): AOT static call through the target's Function object.
   bool IsSplorbirdPatchableCall(const Function& target) const;
   bool CanPcRelativeCall(const Code& target) const;
   bool CanPcRelativeCall(const AbstractType& target) const;

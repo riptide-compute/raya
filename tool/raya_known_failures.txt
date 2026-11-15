@@ -1,8 +1,8 @@
-# vm/dart tests that fail on this host for reasons outside Splart, checked by
-# tool/splart_gate.sh: any other failure stops the gate. <config> <test> <reason>
+# vm/dart tests that fail on this host for reasons outside Raya, checked by
+# tool/raya_gate.sh: any other failure stops the gate. <config> <test> <reason>
 dartkp vm/dart/use_dwarf_stack_traces_flag_test macOS 27 dyld rejects the test's -nostdlib dylib (missing LC_LOAD_DYLIB)
 dartkp vm/dart/use_dwarf_stack_traces_flag_deferred_test upstream: deferred loading not implemented for Mach-O
 dartkp vm/dart/regress_flutter169921_test upstream: deferred loading not implemented for Mach-O
 dartkp vm/dart/incompatible_loading_unit_test upstream: deferred loading not implemented for Mach-O
-dartkp vm/dart/isolates/fast_object_copy_timeline_test/0 flaky upstream: fails 7/10 runs on unpatched splart/main too (timeline event order)
+dartkp vm/dart/isolates/fast_object_copy_timeline_test/0 flaky upstream: fails 7/10 runs on unpatched raya/main too (timeline event order)
 dartkp vm/dart/isolates/fast_object_copy_timeline_test/1 flaky upstream: same test, other VMOptions

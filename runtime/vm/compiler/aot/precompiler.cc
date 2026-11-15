@@ -90,7 +90,7 @@ DEFINE_FLAG(charp,
             nullptr,
             "Print reasons for retaining objects to the given file");
 
-// Splart (SP-010, Splorbird): the release record the linker reads.
+// Raya (SP-010, Splorbird): the release record the linker reads.
 DEFINE_FLAG(charp,
             splorbird_record,
             nullptr,
@@ -123,7 +123,7 @@ Precompiler* Precompiler::singleton_ = nullptr;
 
 #if defined(DART_PRECOMPILER) && !defined(TARGET_ARCH_IA32)
 
-// Splart (SP-015, #2033): parallel AOT compilation.
+// Raya (SP-015, #2033): parallel AOT compilation.
 //
 // gen_snapshot compiles every reachable function one after another, from a
 // worklist that compiling each function fills. With --parallel-aot-workers=N
@@ -623,7 +623,7 @@ static void Jump(const Error& error) {
   Thread::Current()->long_jump_base()->Jump(1, error);
 }
 
-// Splart (SP-015, #2033): the workers and the main thread's side of parallel
+// Raya (SP-015, #2033): the workers and the main thread's side of parallel
 // AOT compilation (see AotSpeculation above).
 //
 // The main thread pops the worklist as before. Every function waiting on the
@@ -3139,7 +3139,7 @@ void Precompiler::ReplaceFunctionStaticCallEntries() {
   ProgramVisitor::WalkProgram(Z, IG, &visitor);
 }
 
-// Splart (SP-010/SP-011, Splorbird: iOS code push). A release built with
+// Raya (SP-010/SP-011, Splorbird: iOS code push). A release built with
 // --splorbird-patchable-calls keeps what a patch needs to find and call at run
 // time: every compiled app function (and its signature) stays in its class,
 // implicit getters and setters of allocated app classes' instance fields are
@@ -3599,7 +3599,7 @@ void Precompiler::DropFunctions() {
     if (StackTraceUtils::IsNeededForAsyncAwareUnwinding(function)) {
       return AddRetainReason(sig, RetainReasons::kAsyncStackUnwinding);
     }
-    // Splart (SP-011): a patch checks the shape of what it replaces.
+    // Raya (SP-011): a patch checks the shape of what it replaces.
     if (FLAG_splorbird_patchable_calls && IsSplorbirdAppFunction(Z, function)) {
       return AddRetainReason(sig, "splorbird patchable");
     }
@@ -5506,7 +5506,7 @@ const char** Obfuscator::SerializeMap(Thread* thread) {
 
 #elif defined(DART_PRECOMPILER)
 
-// Splart (SP-015, #2033): no parallel AOT compilation for IA32, so no
+// Raya (SP-015, #2033): no parallel AOT compilation for IA32, so no
 // speculation.
 void AotSpeculationAfterAllocate(Thread* thread, ObjectPtr object) {
   UNREACHABLE();

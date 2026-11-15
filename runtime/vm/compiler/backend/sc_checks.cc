@@ -1,6 +1,6 @@
-// Splart (SP-006): bounds-check elimination by loop versioning and check
-// combining (AOT). Splart is SplitClub's fork of the Dart SDK; see
-// SPLART_PATCHES.md and sc_checks.h.
+// Raya (SP-006): bounds-check elimination by loop versioning and check
+// combining (AOT). Raya is SplitClub's fork of the Dart SDK; see
+// RAYA_PATCHES.md and sc_checks.h.
 
 #include "vm/compiler/backend/sc_checks.h"
 
@@ -17,28 +17,28 @@ namespace dart {
 DEFINE_FLAG(bool,
             sc_loop_versioning,
             true,
-            "Splart: clone loops behind a bounds guard and drop the checks the "
+            "Raya: clone loops behind a bounds guard and drop the checks the "
             "guard proves (AOT).");
 DEFINE_FLAG(bool,
             sc_check_combining,
             true,
-            "Splart: replace bounds checks on base+c indices in one block by "
+            "Raya: replace bounds checks on base+c indices in one block by "
             "one guard with an exact slow path (AOT).");
-DEFINE_FLAG(bool, trace_sc_checks, false, "Splart: trace SP-006.");
+DEFINE_FLAG(bool, trace_sc_checks, false, "Raya: trace SP-006.");
 DEFINE_FLAG(int,
             sc_small_loop_max_trips,
             64,
-            "Splart: an innermost call-free loop with at most this many "
+            "Raya: an innermost call-free loop with at most this many "
             "(constant) iterations has no interrupt check of its own; 0 "
             "disables (AOT).");
 DEFINE_FLAG(int,
             sc_loop_versioning_max_size,
             2000,
-            "Splart: most instructions cloned by loop versioning per function.");
+            "Raya: most instructions cloned by loop versioning per function.");
 DEFINE_FLAG(int,
             sc_loop_versioning_max_loops,
             4,
-            "Splart: most loops versioned per function.");
+            "Raya: most loops versioned per function.");
 
 namespace {
 

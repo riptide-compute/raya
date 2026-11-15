@@ -2962,7 +2962,7 @@ void IsolateGroup::VisitSharedPointers(ObjectPointerVisitor* visitor,
       object_store()->VisitObjectPointers(visitor);
       roots()->VisitObjectPointers(visitor);
 #if defined(DART_DYNAMIC_MODULES)
-      // Splart (SP-011, Splorbird): Functions in the trampoline slots.
+      // Raya (SP-011, Splorbird): Functions in the trampoline slots.
       if (dispatch_table() != nullptr) {
         dispatch_table()->VisitSplorbirdSlots(visitor);
       }

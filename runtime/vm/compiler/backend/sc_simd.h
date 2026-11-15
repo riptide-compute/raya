@@ -1,5 +1,5 @@
-// Splart (SP-008): native SIMD on arm64. Splart is SplitClub's fork of the
-// Dart SDK; see SPLART_PATCHES.md.
+// Raya (SP-008): native SIMD on arm64. Raya is SplitClub's fork of the
+// Dart SDK; see RAYA_PATCHES.md.
 
 #ifndef RUNTIME_VM_COMPILER_BACKEND_SC_SIMD_H_
 #define RUNTIME_VM_COMPILER_BACKEND_SC_SIMD_H_

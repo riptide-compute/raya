@@ -729,7 +729,7 @@ void FlowGraphSerializer::WriteFlowGraph(
   }
 }
 
-// Splart (SP-006): region cloning for loop versioning (sc_checks.cc).
+// Raya (SP-006): region cloning for loop versioning (sc_checks.cc).
 void FlowGraphSerializer::WriteBlocks(
     const GrowableArray<BlockEntryInstr*>& blocks) {
   for (auto block : blocks) {

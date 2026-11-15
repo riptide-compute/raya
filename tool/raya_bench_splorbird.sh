@@ -2,7 +2,7 @@
 # SP-009 benchmark: the monorepo's dart_vs_c kernels (benchmarks/Splorbird) as plain AOT, AOT with
 # --splorbird-patchable-calls, and with every kernel replaced by bytecode from a patch (interpreted).
 # Interleaved, best of N (default 3). Writes a TSV to stdout.
-# Usage: tool/splart_bench_splorbird.sh <out dir built with dart_dynamic_modules=true> [N]
+# Usage: tool/raya_bench_splorbird.sh <out dir built with dart_dynamic_modules=true> [N]
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$(cd "${1:?usage: $0 <out dir> [N]}" && pwd)"; N="${2:-3}"

@@ -1,5 +1,5 @@
-// Splart (SP-008) benchmark, C side: the twins of ../dart/ScSimd.dart.
-// Built by tool/splart_bench_simd.sh with clang -O2 (auto-vectorised) and
+// Raya (SP-008) benchmark, C side: the twins of ../dart/ScSimd.dart.
+// Built by tool/raya_bench_simd.sh with clang -O2 (auto-vectorised) and
 // -O2 -fno-vectorize -fno-slp-vectorize; the *_neon kernels use arm_neon.h.
 // Output: "<kernel>/<variant>\t<ns per element>\t<checksum>", best of 7 runs.
 #include <math.h>

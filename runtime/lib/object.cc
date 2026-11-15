@@ -557,7 +557,7 @@ DEFINE_NATIVE_ENTRY(Internal_instantiateClosure, 0, 2) {
   return closure.ptr();
 }
 
-// Splart (SP-009, Splorbird): iOS code push. [pairs] holds (release function,
+// Raya (SP-009, Splorbird): iOS code push. [pairs] holds (release function,
 // replacement) tear-offs of static functions, the replacement loaded from a
 // patch (bytecode). Each release function then runs the replacement's bytecode
 // in the interpreter when called through its Function: from AOT call sites
@@ -631,7 +631,7 @@ DEFINE_NATIVE_ENTRY(Internal_splorbirdRedirect, 0, 1) {
 #endif  // defined(DART_DYNAMIC_MODULES)
 }
 
-// Splart (SP-011, Splorbird): applies a patch (patch-mode bytecode from
+// Raya (SP-011, Splorbird): applies a patch (patch-mode bytecode from
 // splorbird_link) in [bytes]; returns the number of replaced functions or
 // throws a StateError with the reason it was rejected. Tests use this; the
 // engine calls Dart_SplorbirdApplyPatch before main.

@@ -2596,7 +2596,7 @@ bool FlowGraphInliner::FunctionHasAlwaysConsiderInliningPragma(
                              /*multiple=*/false, &options);
 }
 
-// Splart (SP-002): members of @pragma('sc:value') classes are always inlined,
+// Raya (SP-002): members of @pragma('sc:value') classes are always inlined,
 // so their allocations become visible to ScValuePhiSplitting and sinking.
 static bool IsScValueMember(const Function& function) {
   if (function.IsStaticFunction() && !function.IsFactory()) return false;
@@ -2620,7 +2620,7 @@ static bool IsScValueType(const AbstractType& type) {
   return !cls.IsNull() && cls.is_sc_value_class();
 }
 
-// Splart (SP-002): a small function that takes or returns a value is inlined,
+// Raya (SP-002): a small function that takes or returns a value is inlined,
 // so the value doesn't have to be allocated to cross the call: once inlined,
 // ScValuePhiSplitting and AllocationSinking remove it. AOT only, regular
 // functions and methods with source (not closures, not recursive ones, which

@@ -1,6 +1,6 @@
-// Splart (SP-008) guarding test: @pragma('sc:simd') intrinsics. Each extension
+// Raya (SP-008) guarding test: @pragma('sc:simd') intrinsics. Each extension
 // member below is the one package:sc_simd ships (same pragma, same Dart body).
-// On arm64 Splart replaces calls with one SIMD instruction; elsewhere the body
+// On arm64 Raya replaces calls with one SIMD instruction; elsewhere the body
 // runs. Either way the result must equal the scalar reference: bit for bit,
 // except fma, whose fallback rounds twice (documented in package:sc_simd).
 

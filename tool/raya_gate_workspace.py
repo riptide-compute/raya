@@ -1,10 +1,10 @@
-# Splart (SP-001): builds the gate's monorepo copy as a pub workspace of only the pure-Dart members, so packages that
-# reach other members through the workspace (splart_native's golden test compiles kernels in splart_native/fixtures,
+# Raya (SP-001): builds the gate's monorepo copy as a pub workspace of only the pure-Dart members, so packages that
+# reach other members through the workspace (raya_native's golden test compiles kernels in raya_native/fixtures,
 # splame_particles_native and tools/benchmarks/dart_vs_c/native) resolve as they do in the monorepo. Flutter members
 # are left out (`dart pub get` can't resolve them). Members outside packages/ are APFS-cloned into the copy; nothing in
 # the checkout is written.
 #
-# Usage: python3 -I tool/splart_gate_workspace.py <monorepo> <copy>   (copy holds packages/ and symlinks to the rest)
+# Usage: python3 -I tool/raya_gate_workspace.py <monorepo> <copy>   (copy holds packages/ and symlinks to the rest)
 # Prints the pure-Dart packages/<name> directories that have a test/ directory, one per line.
 import os
 import re
@@ -71,7 +71,7 @@ for m in keep:
 
 env = re.search(r'^environment:\n((?:[ \t]+.*\n)+)', root + '\n', re.M)
 with open(os.path.join(copy, 'pubspec.yaml'), 'w') as f:
-    f.write('name: _splart_gate_workspace\npublish_to: none\n')
+    f.write('name: _raya_gate_workspace\npublish_to: none\n')
     f.write('environment:\n' + (env.group(1) if env else '  sdk: ">=3.10.0 <4.0.1"\n'))
     f.write('workspace:\n' + ''.join(f'  - {m}\n' for m in keep))
 lock = os.path.join(mono, 'pubspec.lock')

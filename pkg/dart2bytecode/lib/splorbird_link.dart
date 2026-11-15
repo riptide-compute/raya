@@ -2,12 +2,12 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// Splart (SP-010, Splorbird): the iOS code-push linker.
+/// Raya (SP-010, Splorbird): the iOS code-push linker.
 ///
 /// Input: the release's kernel (the program the App Store binary was built
 /// from, before TFA), the release record gen_snapshot wrote
 /// (`--splorbird-patchable-calls --splorbird-record=<file>`), and the new
-/// program's kernel, both built by the same Splart. Output: a patch (bytecode
+/// program's kernel, both built by the same Raya. Output: a patch (bytecode
 /// in patch mode, see `SplorbirdPatchFilter`) and a report.
 ///
 /// 1. Match members by stable id (library URI, class, kind, name) and compare

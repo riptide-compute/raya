@@ -1049,7 +1049,7 @@ void RunMainIsolate(const char* script_name,
               script_name);
   }
 
-  // Splart (SP-013, Splorbird): apply a patch before any Dart code runs, as the
+  // Raya (SP-013, Splorbird): apply a patch before any Dart code runs, as the
   // engine does on iOS. A rejected patch leaves the release running.
   if (Options::splorbird_patch_filename() != nullptr) {
     uint8_t* bytes = nullptr;

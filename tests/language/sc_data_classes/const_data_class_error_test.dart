@@ -1,4 +1,4 @@
-// Splart (SP-004): errors for `data class const`. They are the language's own
+// Raya (SP-004): errors for `data class const`. They are the language's own
 // const-constructor and const-collection errors, at the user's tokens; a
 // primary constructor parameter that isn't a `final` field is an
 // expected-`final` error at that parameter.

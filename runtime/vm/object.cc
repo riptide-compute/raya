@@ -2654,7 +2654,7 @@ ObjectPtr Object::Allocate(intptr_t cls_id,
   }
 #endif  // !defined(PRODUCT)
 #if defined(DART_PRECOMPILER)
-  // Splart (SP-015): see AotSpeculation in compiler/aot/precompiler.cc.
+  // Raya (SP-015): see AotSpeculation in compiler/aot/precompiler.cc.
   if (UNLIKELY(thread->aot_speculation() != nullptr)) {
     AotSpeculationAfterAllocate(thread, raw_obj);
   }
@@ -2978,7 +2978,7 @@ void Class::set_is_deeply_immutable(bool value) const {
   set_state_bits(IsDeeplyImmutableBit::update(value, state_bits()));
 }
 
-// Splart (SP-002).
+// Raya (SP-002).
 void Class::set_is_sc_value_class(bool value) const {
   ASSERT(IsolateGroup::Current()->program_lock()->IsCurrentThreadWriter());
   set_state_bits(IsScValueClassBit::update(value, state_bits()));
@@ -8158,7 +8158,7 @@ void Function::AttachBytecode(const Bytecode& value) const {
   SetInstructions(StubCode::InterpretCall());
 }
 
-// Splart (SP-009, Splorbird).
+// Raya (SP-009, Splorbird).
 void Function::SplorbirdRedirectTo(const Function& replacement,
                                    bool unboxed_convention) const {
   ASSERT(IsolateGroup::Current()->program_lock()->IsCurrentThreadWriter());
@@ -10669,7 +10669,7 @@ FunctionPtr Function::ImplicitClosureFunction() const {
   ASSERT(!IsClosureFunction());
   Thread* thread = Thread::Current();
 #if defined(DART_PRECOMPILER)
-  // Splart (SP-015): creating it creates a closure function, whose order
+  // Raya (SP-015): creating it creates a closure function, whose order
   // matters: a parallel AOT worker waits for its turn here (AotSpeculation).
   if (thread->aot_speculation() != nullptr) {
     AotSpeculationBeforeOrderedWrite(thread);
@@ -11814,7 +11814,7 @@ bool Function::HasDynamicCallers(Zone* zone) const {
 bool Function::PrologueNeedsArgumentsDescriptor() const {
 #if defined(DART_DYNAMIC_MODULES)
   // Entering interpreter needs arguments descriptor.
-  // Splart (SP-011): so does a release function a Splorbird patch redirected
+  // Raya (SP-011): so does a release function a Splorbird patch redirected
   // to bytecode (switchable calls then go through the IC stubs, which pass the
   // Function and the arguments descriptor, never monomorphic to the stub).
   if (is_declared_in_bytecode() || IsInterpreted(ptr())) {

@@ -215,7 +215,7 @@ class ObjectPointerVisitor;
   RW(GrowableObjectArray, ffi_callback_code)                                   \
   ARW_AR(Class, typed_data_class)                                              \
   RW(Array, ffi_callback_functions)                                            \
-  /* Splart (SP-011, Splorbird): [Function, Smi mask, ...] for app      */     \
+  /* Raya (SP-011, Splorbird): [Function, Smi mask, ...] for app      */     \
   /* functions with an unboxed calling convention (see                  */     \
   /* SplorbirdUnboxedMask in object.cc).                                */     \
   RW(Array, splorbird_unboxed_conventions)                                     \
@@ -225,7 +225,7 @@ class ObjectPointerVisitor;
   RW(GrowableObjectArray, tag_table)                                           \
   RW(Array, obfuscation_map)                                                   \
   RW(Array, loading_unit_uris)                                                 \
-  /* Splart (SP-011): redirected functions with an unboxed convention.  */     \
+  /* Raya (SP-011): redirected functions with an unboxed convention.  */     \
   RW(Array, splorbird_unboxed_redirects)                                       \
   // Please remember the last entry must be referred in the 'to' function below.
 

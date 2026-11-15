@@ -13,7 +13,7 @@ const uword* DispatchTable::ArrayOrigin() const {
   return &array_[kOriginElement];
 }
 
-// Splart (SP-011, Splorbird).
+// Raya (SP-011, Splorbird).
 intptr_t DispatchTable::SplorbirdReplaceEntries(uword old_entry_a,
                                                 uword old_entry_b,
                                                 uword new_entry) {

@@ -1,4 +1,4 @@
-// Splart (SP-005) guarding test: StructList<C> of a @pragma('sc:value') class
+// Raya (SP-005) guarding test: StructList<C> of a @pragma('sc:value') class
 // stores the fields inline in C layout in AOT (and is a List of objects in
 // JIT); reads, writes, nesting, float32 fields, bounds, FFI memory.
 

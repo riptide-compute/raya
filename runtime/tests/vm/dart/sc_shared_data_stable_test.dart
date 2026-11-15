@@ -1,6 +1,6 @@
-// Copyright (c) 2026, SplitClub. Splart (SP-003, #1100).
+// Copyright (c) 2026, SplitClub. Raya (SP-003, #1100).
 //
-// --experimental-shared-data works on Splart's stable channel (upstream
+// --experimental-shared-data works on Raya's stable channel (upstream
 // FATALs outside dev/main): a `vm:shared` static written by one isolate is
 // seen by others, and dart:concurrent loads.
 //

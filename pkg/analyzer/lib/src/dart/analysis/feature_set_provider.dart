@@ -5,7 +5,7 @@
 import 'package:_fe_analyzer_shared/src/sdk/allowed_experiments.dart';
 import 'package:analyzer/dart/analysis/features.dart';
 import 'package:analyzer/file_system/file_system.dart';
-import 'package:analyzer/src/dart/analysis/experiments.dart'; // Splart (SP-004)
+import 'package:analyzer/src/dart/analysis/experiments.dart'; // Raya (SP-004)
 import 'package:analyzer/src/context/packages.dart';
 import 'package:analyzer/src/generated/sdk.dart';
 import 'package:analyzer/src/generated/source.dart';
@@ -74,7 +74,7 @@ class FeatureSetProvider {
     return nonPackageFeatureSet;
   }
 
-  // Splart (SP-004): a package whose own analysis_options.yaml enables
+  // Raya (SP-004): a package whose own analysis_options.yaml enables
   // sc-data-classes has its files parsed with it wherever they are analyzed,
   // e.g. as a dependency of an app (the app's options don't reach them). The
   // front end compiles the whole program with the flag, so both agree.

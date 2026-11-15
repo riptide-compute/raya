@@ -284,7 +284,7 @@ class Precompiler : public ValueObject {
  private:
   static Precompiler* singleton_;
 
-  // Splart (SP-015, #2033): see precompiler.cc.
+  // Raya (SP-015, #2033): see precompiler.cc.
   friend class ParallelAotCompiler;
   ParallelAotCompiler* parallel_ = nullptr;
 
@@ -340,7 +340,7 @@ class Precompiler : public ValueObject {
   void ProcessFunction(const Function& function);
   void CheckForNewDynamicFunctions();
   void CollectCallbackFields();
-  // Splart (SP-010/011, Splorbird): see precompiler.cc.
+  // Raya (SP-010/011, Splorbird): see precompiler.cc.
   void AddSplorbirdAccessors();
   void RetainSplorbirdFunctions();
   void WriteSplorbirdRecord();
