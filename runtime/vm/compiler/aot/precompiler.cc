@@ -4,7 +4,17 @@
 
 #include "vm/compiler/aot/precompiler.h"
 
+#include <algorithm>
+#include <functional>
+#include <map>
 #include <memory>
+#include <unordered_set>
+#include <vector>
+
+#if !defined(DART_HOST_OS_WINDOWS)
+#include <pthread.h>
+#include <unistd.h>
+#endif
 
 #include "platform/text_buffer.h"
 #include "platform/unicode.h"
@@ -112,6 +122,228 @@ DECLARE_FLAG(bool, print_instruction_stats);
 Precompiler* Precompiler::singleton_ = nullptr;
 
 #if defined(DART_PRECOMPILER) && !defined(TARGET_ARCH_IA32)
+
+// Splart (SP-015, #2033): parallel AOT compilation.
+//
+// gen_snapshot compiles every reachable function one after another, from a
+// worklist that compiling each function fills. With --parallel-aot-workers=N
+// (N > 1), N worker threads compile the flow graphs and optimization passes of
+// the functions waiting on the worklist speculatively, while the main thread
+// keeps the sequential algorithm: it pops functions in the same order as
+// before, and for each one either generates the code from a worker's result
+// or compiles the function itself. The VM changes only in the sequential
+// order, so the snapshot is the sequential one, byte for byte:
+//
+//  * A speculative compilation may allocate objects and write the objects it
+//    allocated. It must not change anything else (the AotSpeculation hooks in
+//    Object::Allocate and the write barrier); if it would, it is abandoned and
+//    the main thread compiles the function when its turn comes. Two kinds of
+//    change are allowed because the snapshot does not depend on their order:
+//    interning symbols and canonicalizing types (the snapshot writer rebuilds
+//    the symbol table and the canonical type tables from the objects it
+//    writes, see ProgramSerializationRoots).
+//  * Before a change whose order does matter and that is made holding no lock
+//    (creating a closure function, which fixes its index), the worker waits
+//    for the function's turn and then continues for real
+//    (AotSpeculationBeforeOrderedWrite).
+//  * The inlining heuristics stored on Function do change as functions are
+//    compiled. A speculative compilation logs what it read and defers what it
+//    wrote (InliningHeuristics); its result is used only if every value it
+//    read is still the same when the function's turn comes, and the deferred
+//    writes are applied then.
+//
+// --parallel-aot-workers=1 runs the sequential compiler, unchanged.
+
+DEFINE_FLAG(int,
+            parallel_aot_workers,
+            0,
+            "Threads that compile function bodies speculatively, in parallel, "
+            "during AOT compilation (0: the number of cores; 1: compile "
+            "sequentially). The snapshot is the same for every value.");
+DEFINE_FLAG(int,
+            parallel_aot_debug,
+            0,
+            "Testing parallel AOT compilation: 1 drops every speculation, 2 "
+            "abandons speculations that intern or canonicalize, 4 compiles "
+            "every committed function again and checks the flow graph.");
+DEFINE_FLAG(bool,
+            trace_parallel_aot,
+            false,
+            "Print what the parallel AOT compiler did.");
+
+// What a speculative compilation did to the VM.
+class AotSpeculation {
+ public:
+  explicit AotSpeculation(Zone* zone) : zone_(zone) {}
+
+  // Heap writes (see the hooks below). Objects are recognized by address,
+  // which a collection may change: after one, the objects allocated before it
+  // count as shared (writing them abandons the speculation).
+  bool IsPrivate(Thread* thread, ObjectPtr object) {
+    SyncWithCollections(thread);
+    return allocated_.find(UntaggedObject::ToAddr(object)) != allocated_.end();
+  }
+  void OnAllocated(Thread* thread, ObjectPtr object) {
+    SyncWithCollections(thread);
+    allocated_.insert(UntaggedObject::ToAddr(object));
+  }
+  [[noreturn]] void Abandon(Thread* thread, ObjectPtr target, uword addr) {
+    // A null target: abandoned at an ordered write (see Pause).
+    abandoned_cid_ = target == Object::null() ? -1 : target->GetClassId();
+    abandoned_offset_ =
+        target == Object::null() ? 0 : addr - UntaggedObject::ToAddr(target);
+    thread->long_jump_base()->Jump(1, Object::background_compilation_error());
+    UNREACHABLE();
+  }
+  // At a change whose order matters (AotSpeculationBeforeOrderedWrite): the
+  // worker waits for the function's turn. Returns true if the main thread
+  // granted it (the compilation continues for real).
+  void set_pause(bool (*pause)(void*), void* context) {
+    pause_ = pause;
+    pause_context_ = context;
+  }
+  bool Pause() { return pause_ != nullptr && pause_(pause_context_); }
+
+  intptr_t abandoned_cid() const { return abandoned_cid_; }
+  intptr_t abandoned_offset() const { return abandoned_offset_; }
+
+  // Inlining heuristics.
+  intptr_t Read(const Function& function, InliningHeuristics::Kind kind) {
+    Access* access = Find(function, kind);
+    if (access != nullptr) {
+      return access->written ? access->written_value : access->read_value;
+    }
+    const intptr_t value = InliningHeuristics::Get(function, kind);
+    accesses_.Add(Access{&Function::ZoneHandle(zone_, function.ptr()), kind,
+                         /*read=*/true, value, /*written=*/false, 0});
+    return value;
+  }
+  void Write(const Function& function,
+             InliningHeuristics::Kind kind,
+             intptr_t value) {
+    Access* access = Find(function, kind);
+    if (access == nullptr) {
+      accesses_.Add(Access{&Function::ZoneHandle(zone_, function.ptr()), kind,
+                           /*read=*/false, 0, /*written=*/true, value});
+      return;
+    }
+    access->written = true;
+    access->written_value = value;
+  }
+  // On the main thread, when the function's turn comes.
+  bool StillValid() const {
+    for (const Access& access : accesses_) {
+      if (access.read &&
+          InliningHeuristics::Get(*access.function, access.kind) !=
+              access.read_value) {
+        return false;
+      }
+    }
+    return true;
+  }
+  void ApplyWrites() const {
+    for (const Access& access : accesses_) {
+      if (access.written) {
+        InliningHeuristics::Set(*access.function, access.kind,
+                                access.written_value);
+      }
+    }
+  }
+
+ private:
+  struct Access {
+    const Function* function;
+    InliningHeuristics::Kind kind;
+    bool read;
+    intptr_t read_value;
+    bool written;
+    intptr_t written_value;
+  };
+
+  Access* Find(const Function& function, InliningHeuristics::Kind kind) {
+    // A compilation reads few functions' heuristics: search linearly.
+    for (Access& access : accesses_) {
+      if (access.kind == kind && access.function->ptr() == function.ptr()) {
+        return &access;
+      }
+    }
+    return nullptr;
+  }
+
+  static intptr_t Collections(Thread* thread) {
+    Heap* heap = thread->heap();
+    return heap->new_space()->collections() + heap->old_space()->collections();
+  }
+  void SyncWithCollections(Thread* thread) {
+    const intptr_t collections = Collections(thread);
+    if (collections != collections_) {
+      allocated_.clear();
+      collections_ = collections;
+    }
+  }
+
+  Zone* const zone_;
+  bool (*pause_)(void*) = nullptr;
+  void* pause_context_ = nullptr;
+  intptr_t collections_ = -1;
+  std::unordered_set<uword> allocated_;
+  MallocGrowableArray<Access> accesses_;
+  intptr_t abandoned_cid_ = -1;
+  intptr_t abandoned_offset_ = -1;
+};
+
+// Objects are allocated where the caller asks: the compiler treats new-space
+// objects differently (it embeds only old-space constants).
+void AotSpeculationAfterAllocate(Thread* thread, ObjectPtr object) {
+  thread->aot_speculation()->OnAllocated(thread, object);
+}
+
+// Writes whose order the snapshot does not depend on (see the comment at the
+// top). The tables are guarded by the symbols mutex, the type canonicalization
+// mutex and the program lock, as for the JIT's background compiler.
+static bool IsOrderFreeTable(Thread* thread, ObjectPtr target) {
+  if ((FLAG_parallel_aot_debug & 2) != 0) return false;
+  ObjectStore* store = thread->isolate_group()->object_store();
+  if (target == store->symbol_table() || target == store->canonical_types() ||
+      target == store->canonical_function_types() ||
+      target == store->canonical_record_types() ||
+      target == store->canonical_type_arguments() ||
+      target == store->canonical_type_parameters()) {
+    return true;
+  }
+  return false;
+}
+
+void AotSpeculationOnHeapStore(Thread* thread, ObjectPtr target, uword addr) {
+  AotSpeculation* speculation = thread->aot_speculation();
+  if (speculation->IsPrivate(thread, target) ||
+      IsOrderFreeTable(thread, target)) {
+    return;
+  }
+  speculation->Abandon(thread, target, addr);
+}
+
+void AotSpeculationBeforeOrderedWrite(Thread* thread) {
+  AotSpeculation* speculation = thread->aot_speculation();
+  if (speculation->Pause()) {
+    thread->set_aot_speculation(nullptr);
+    return;
+  }
+  speculation->Abandon(thread, Object::null(), 0);
+}
+
+intptr_t AotSpeculationRead(Thread* thread,
+                            const Function& function,
+                            InliningHeuristics::Kind kind) {
+  return thread->aot_speculation()->Read(function, kind);
+}
+
+void AotSpeculationWrite(Thread* thread,
+                         const Function& function,
+                         InliningHeuristics::Kind kind,
+                         intptr_t value) {
+  thread->aot_speculation()->Write(function, kind, value);
+}
 
 // Reasons for retaining a given object.
 struct RetainReasons : public AllStatic {
@@ -341,15 +573,30 @@ class RetainedReasonsWriter : public StackResource {
   void* file_;
 };
 
-class PrecompileParsedFunctionHelper : public ValueObject {
+class PrecompileParsedFunctionHelper : public ZoneObject {
  public:
+  // With |defer_precompiler| (a parallel AOT worker), code generation records
+  // the fields and selectors it would add to the precompiler, and the main
+  // thread adds them (ApplyDeferredPrecompilerUpdates).
   PrecompileParsedFunctionHelper(Precompiler* precompiler,
-                                 ParsedFunction* parsed_function)
+                                 ParsedFunction* parsed_function,
+                                 bool defer_precompiler = false)
       : precompiler_(precompiler),
         parsed_function_(parsed_function),
-        thread_(Thread::Current()) {}
+        thread_(Thread::Current()),
+        defer_precompiler_(defer_precompiler) {}
 
   bool Compile();
+
+  // Compile() in two parts, with a CompilerState in place: the flow graph and
+  // the optimization passes, then the code.
+  FlowGraph* BuildAndOptimize();
+  bool Finish(FlowGraph* flow_graph);
+
+  void ApplyDeferredPrecompilerUpdates();
+
+  // The thread that finishes the compilation (see ParallelAotCompiler).
+  void set_thread(Thread* thread) { thread_ = thread; }
 
  private:
   ParsedFunction* parsed_function() const { return parsed_function_; }
@@ -364,13 +611,735 @@ class PrecompileParsedFunctionHelper : public ValueObject {
 
   Precompiler* precompiler_;
   ParsedFunction* parsed_function_;
-  Thread* const thread_;
+  Thread* thread_;
+  const bool defer_precompiler_;
+  GrowableArray<const Field*> deferred_fields_;
+  GrowableArray<const compiler::TableSelector*> deferred_selectors_;
 
   DISALLOW_COPY_AND_ASSIGN(PrecompileParsedFunctionHelper);
 };
 
 static void Jump(const Error& error) {
   Thread::Current()->long_jump_base()->Jump(1, error);
+}
+
+// Splart (SP-015, #2033): the workers and the main thread's side of parallel
+// AOT compilation (see AotSpeculation above).
+//
+// The main thread pops the worklist as before. Every function waiting on the
+// worklist is offered to the workers; the main thread compiles the one on top
+// itself when no worker has started it, waits when one is compiling it, and
+// commits a worker's finished speculation (the worker generates the code
+// while the main thread waits). Workers keep speculating while the main
+// thread compiles and commits; what that changes, they only read through
+// locks, as the JIT's background compiler does, and every value a speculation
+// read that its result depends on (the inlining heuristics) is checked when
+// it is committed.
+//
+// A worker keeps each speculation it finished on its own stack (zone,
+// CompilerState, flow graph) until the main thread commits or drops it. The
+// main thread consumes the worklist from the top, so a worker only starts a
+// function that lies above every function it holds: it then always holds them
+// in the order they will be consumed, innermost first.
+static const char* GraphText(Zone* zone, FlowGraph* flow_graph);
+
+class ParallelAotCompiler {
+ public:
+  ParallelAotCompiler(Precompiler* precompiler, intptr_t num_workers);
+  ~ParallelAotCompiler();
+
+  // Before the main thread pops the function on top of the worklist.
+  void PrepareTop();
+
+  // After it popped |function| from |position|: true if a worker compiled it.
+  bool TryCommit(const Function& function, intptr_t position);
+
+  void PrintStats();
+
+  // Time the main thread spent compiling a function itself, by why it did.
+  void AddSerialTime(int64_t us) { serial_us_[last_reason_] += us; }
+
+  // The running instance, if any (a compile-time error leaves Iterate by a
+  // long jump; Precompiler::CompileAll then stops the workers).
+  static ParallelAotCompiler* active() { return active_; }
+
+ private:
+  class Worker;
+
+  static ParallelAotCompiler* active_;
+
+  struct Item {
+    const Function* function;  // A handle in the precompiler's zone.
+    intptr_t position;         // Its index in the worklist.
+    // kPaused: the worker waits at an ordered write (AotSpeculation::Pause).
+    enum State { kQueued, kRunning, kPaused, kReady, kFailed, kTaken } state;
+    // The main thread let a paused compilation continue for real.
+    bool granted;
+    Worker* worker;
+    // Set by the worker while it holds the item (kReady).
+    AotSpeculation* speculation;
+    PrecompileParsedFunctionHelper* helper;
+    CompilerState* compiler_state;
+    FlowGraph* flow_graph;
+    const char* graph_text;  // --parallel-aot-debug=4.
+  };
+
+  enum class Command { kNone, kGrant, kAbandon, kRelease, kExit };
+
+  // A sleeping thread and its wake-up flag.
+  class Waiter {
+   public:
+    void Wait() {
+      SafepointMonitorLocker ml(&monitor_);
+      while (!signaled_) {
+        ml.Wait();
+      }
+      signaled_ = false;
+    }
+    void Wake() {
+      // Safepoint-aware: a waiter holds the monitor while it waits for a
+      // safepoint operation to end.
+      SafepointMonitorLocker ml(&monitor_);
+      signaled_ = true;
+      ml.Notify();
+    }
+
+   private:
+    Monitor monitor_;
+    bool signaled_ = false;
+  };
+
+  class Worker {
+   public:
+    explicit Worker(ParallelAotCompiler* owner) : owner_(owner) {}
+
+    void Start();
+    void Join();
+
+   private:
+    friend class ParallelAotCompiler;
+
+    static void* ThreadMain(void* worker);
+    void Run();
+    // Speculates while there is work, until it gets a command for |held| (the
+    // item this level of the stack holds; nullptr at the bottom).
+    Command Serve(Item* held);
+    // Returns false if the worker must exit.
+    bool Speculate(Item* item);
+    // AotSpeculation::Pause for |item|.
+    bool Pause(Item* item);
+    static bool PauseCallback(void* context);
+    Item* pausing_item_ = nullptr;
+
+    ParallelAotCompiler* const owner_;
+#if !defined(DART_HOST_OS_WINDOWS)
+    pthread_t thread_;
+#endif
+    Waiter waiter_;
+    // Guarded by owner_->mutex_.
+    Command command_ = Command::kNone;
+    intptr_t depth_ = 0;
+    intptr_t top_position_ = -1;
+    bool idle_ = false;
+    bool exited_ = false;
+  };
+
+  Item* SlotAt(intptr_t position, const Function& function);
+  Item* TakeCandidate(Worker* worker);
+  void Offer(intptr_t top_position);
+  void WakeIdleWorkers(intptr_t count);
+  void Send(Worker* worker, Command command);
+  void WaitUntil(const std::function<bool()>& condition);
+  void Verify(Item* item);
+
+  static constexpr intptr_t kMaxDepth = 32;
+
+  Precompiler* const precompiler_;
+  Zone* const zone_;
+  const intptr_t window_;
+  GrowableArray<Worker*> workers_;
+  GrowableArray<Item*> slots_;        // By worklist position (main thread).
+  MallocGrowableArray<Item*> items_;  // All of them, to delete.
+  Waiter main_waiter_;
+  Mutex mutex_;
+  // Guarded by mutex_.
+  GrowableArray<Item*> queue_;  // Offered and not started, deepest first.
+  bool exit_ = false;
+  // The main thread is waiting (mutex_).
+  bool main_waiting_ = false;
+
+  // Statistics (main thread, except abandon_reasons_: mutex_).
+  intptr_t offered_ = 0;
+  intptr_t committed_ = 0;
+  intptr_t abandoned_ = 0;
+  intptr_t stale_ = 0;
+  intptr_t taken_ = 0;
+  intptr_t waited_ = 0;
+  int64_t wait_us_ = 0;
+  int64_t commit_us_ = 0;
+  intptr_t granted_ = 0;
+  int64_t granted_us_ = 0;
+  enum Reason { kTakenReason, kAbandonedReason, kStaleReason, kNumReasons };
+  Reason last_reason_ = kTakenReason;
+  int64_t serial_us_[kNumReasons] = {};
+  std::map<std::pair<intptr_t, intptr_t>, intptr_t> abandon_reasons_;
+};
+
+ParallelAotCompiler* ParallelAotCompiler::active_ = nullptr;
+
+ParallelAotCompiler::ParallelAotCompiler(Precompiler* precompiler,
+                                         intptr_t num_workers)
+    : precompiler_(precompiler),
+      zone_(precompiler->zone()),
+      window_(8 * num_workers) {
+  active_ = this;
+  for (intptr_t i = 0; i < num_workers; i++) {
+    workers_.Add(new Worker(this));
+  }
+  for (Worker* worker : workers_) {
+    worker->Start();
+  }
+}
+
+ParallelAotCompiler::~ParallelAotCompiler() {
+  // After a compile-time error workers may still hold speculations; exiting
+  // unwinds them without touching their items, which were in the
+  // precompiler's zone.
+  {
+    MutexLocker ml(&mutex_);
+    exit_ = true;
+    queue_.Clear();
+  }
+  for (Worker* worker : workers_) {
+    Send(worker, Command::kExit);
+  }
+  WaitUntil([&]() {
+    for (Worker* worker : workers_) {
+      if (!worker->exited_) return false;
+    }
+    return true;
+  });
+  for (Worker* worker : workers_) {
+    worker->Join();
+    delete worker;
+  }
+  for (Item* item : items_) {
+    delete item;
+  }
+  active_ = nullptr;
+}
+
+void ParallelAotCompiler::Worker::Start() {
+#if !defined(DART_HOST_OS_WINDOWS)
+  pthread_attr_t attr;
+  RELEASE_ASSERT(pthread_attr_init(&attr) == 0);
+  // Compiling deeply nested code recurses deeply, and a worker holds up to
+  // kMaxDepth compilations on its stack. The main thread has 8 MB.
+  RELEASE_ASSERT(pthread_attr_setstacksize(&attr, 512 * MB) == 0);
+  RELEASE_ASSERT(pthread_create(&thread_, &attr, &ThreadMain, this) == 0);
+  pthread_attr_destroy(&attr);
+#else
+  UNREACHABLE();
+#endif
+}
+
+void ParallelAotCompiler::Worker::Join() {
+#if !defined(DART_HOST_OS_WINDOWS)
+  pthread_join(thread_, nullptr);
+#endif
+}
+
+void* ParallelAotCompiler::Worker::ThreadMain(void* worker) {
+  reinterpret_cast<Worker*>(worker)->Run();
+  return nullptr;
+}
+
+void ParallelAotCompiler::Worker::Run() {
+  IsolateGroup* isolate_group = owner_->precompiler_->thread()->isolate_group();
+  Thread::EnterIsolateGroupAsHelper(isolate_group, Thread::kCompilerTask,
+                                    /*bypass_safepoint=*/false);
+  Thread* thread = Thread::Current();
+  // The thread may be one created while the isolate group was bootstrapping
+  // (the registry reuses threads), which lacks the VM constants and the
+  // reusable handles that compiling needs.
+  thread->InitVMConstants();
+  {
+    StackZone stack_zone(thread);
+    HANDLESCOPE(thread);
+    // Per thread, like the main thread's (Precompiler::DoCompileAll).
+    HierarchyInfo hierarchy_info(thread);
+    Command command = Serve(nullptr);
+    RELEASE_ASSERT(command == Command::kExit);
+  }
+  Thread::ExitIsolateGroupAsHelper(/*bypass_safepoint=*/false);
+  {
+    MutexLocker ml(&owner_->mutex_);
+    exited_ = true;
+  }
+  owner_->main_waiter_.Wake();
+}
+
+ParallelAotCompiler::Command ParallelAotCompiler::Worker::Serve(Item* held) {
+  for (;;) {
+    Item* next = nullptr;
+    Command command = Command::kNone;
+    {
+      MutexLocker ml(&owner_->mutex_);
+      if (command_ != Command::kNone) {
+        command = command_;
+        command_ = Command::kNone;
+      } else {
+        next = owner_->TakeCandidate(this);
+        idle_ = (next == nullptr);
+      }
+    }
+    if (command != Command::kNone) {
+      RELEASE_ASSERT(held != nullptr || command == Command::kExit);
+      return command;
+    }
+    if (next != nullptr) {
+      if (!Speculate(next)) return Command::kExit;
+      continue;
+    }
+    waiter_.Wait();
+  }
+}
+
+bool ParallelAotCompiler::Worker::PauseCallback(void* context) {
+  Worker* worker = reinterpret_cast<Worker*>(context);
+  return worker->Pause(worker->pausing_item_);
+}
+
+bool ParallelAotCompiler::Worker::Pause(Item* item) {
+  bool wake_main;
+  {
+    MutexLocker ml(&owner_->mutex_);
+    item->state = Item::kPaused;
+    wake_main = owner_->main_waiting_;
+  }
+  if (wake_main) owner_->main_waiter_.Wake();
+  for (;;) {
+    {
+      MutexLocker ml(&owner_->mutex_);
+      const Command command = command_;
+      if (command == Command::kGrant || command == Command::kAbandon) {
+        command_ = Command::kNone;
+        item->state = Item::kRunning;
+        return command == Command::kGrant;
+      }
+      if (command == Command::kExit) {
+        // Leave the command for Serve.
+        item->state = Item::kRunning;
+        return false;
+      }
+    }
+    waiter_.Wait();
+  }
+}
+
+bool ParallelAotCompiler::Worker::Speculate(Item* item) {
+  Thread* thread = Thread::Current();
+  StackZone stack_zone(thread);
+  Zone* const zone = stack_zone.GetZone();
+  HANDLESCOPE(thread);
+  const Function& function = Function::ZoneHandle(zone, item->function->ptr());
+
+  // As in PrecompileParsedFunctionHelper::Compile.
+  CompilerState compiler_state(thread, /*is_aot=*/true, /*is_optimizing=*/true,
+                               CompilerState::ShouldTrace(function));
+  compiler_state.set_function(function);
+
+  AotSpeculation speculation(zone);
+  pausing_item_ = item;
+  speculation.set_pause(&PauseCallback, this);
+  {
+    // The main thread reads it once the item is paused or ready.
+    MutexLocker ml(&owner_->mutex_);
+    item->speculation = &speculation;
+  }
+  PrecompileParsedFunctionHelper* volatile helper = nullptr;
+  FlowGraph* volatile flow_graph = nullptr;
+  {
+    LongJumpScope jump(thread);
+    thread->set_aot_speculation(&speculation);
+    if (DART_SETJMP(*jump.Set()) == 0) {
+      ParsedFunction* parsed_function =
+          new (zone) ParsedFunction(thread, function);
+      helper = new (zone) PrecompileParsedFunctionHelper(
+          owner_->precompiler_, parsed_function, /*defer_precompiler=*/true);
+      flow_graph = helper->BuildAndOptimize();
+    } else {
+      // Abandoned (or a compile-time error, which the main thread reports
+      // when it compiles the function).
+      thread->ClearStickyError();
+      flow_graph = nullptr;
+    }
+    thread->set_aot_speculation(nullptr);
+  }
+
+  if (flow_graph == nullptr) {
+    bool wake_main;
+    {
+      MutexLocker ml(&owner_->mutex_);
+      item->state = Item::kFailed;
+      owner_->abandon_reasons_[{speculation.abandoned_cid(),
+                                speculation.abandoned_offset()}]++;
+      wake_main = owner_->main_waiting_;
+    }
+    if (wake_main) owner_->main_waiter_.Wake();
+    return true;
+  }
+
+  // Printed here: printing reads this compilation's CompilerState.
+  const char* graph_text = (FLAG_parallel_aot_debug & 4) != 0
+                               ? GraphText(zone, flow_graph)
+                               : nullptr;
+  const intptr_t outer_top_position = top_position_;
+  bool wake_main;
+  {
+    MutexLocker ml(&owner_->mutex_);
+    item->speculation = &speculation;
+    item->helper = helper;
+    item->compiler_state = &compiler_state;
+    item->flow_graph = flow_graph;
+    item->graph_text = graph_text;
+    item->state = Item::kReady;
+    depth_++;
+    top_position_ = item->position;
+    wake_main = owner_->main_waiting_;
+  }
+  if (wake_main) owner_->main_waiter_.Wake();
+
+  // The main thread generates the code from this level's flow graph and
+  // CompilerState (or drops it), then releases it.
+  const Command command = Serve(item);
+  {
+    MutexLocker ml(&owner_->mutex_);
+    depth_--;
+    top_position_ = outer_top_position;
+  }
+  owner_->main_waiter_.Wake();
+  return command != Command::kExit;
+}
+
+ParallelAotCompiler::Item* ParallelAotCompiler::SlotAt(
+    intptr_t position,
+    const Function& function) {
+  if (position >= slots_.length()) return nullptr;
+  Item* item = slots_[position];
+  if (item == nullptr || item->function->ptr() != function.ptr()) {
+    return nullptr;
+  }
+  return item;
+}
+
+// mutex_ is held.
+ParallelAotCompiler::Item* ParallelAotCompiler::TakeCandidate(Worker* worker) {
+  if (exit_ || worker->depth_ >= kMaxDepth) return nullptr;
+  for (intptr_t i = 0; i < queue_.length(); i++) {
+    Item* item = queue_[i];
+    if (item->position > worker->top_position_) {
+      queue_.RemoveAt(i);
+      item->state = Item::kRunning;
+      item->worker = worker;
+      return item;
+    }
+  }
+  return nullptr;
+}
+
+void ParallelAotCompiler::WakeIdleWorkers(intptr_t count) {
+  GrowableArray<Worker*> to_wake;
+  {
+    MutexLocker ml(&mutex_);
+    for (Worker* worker : workers_) {
+      if (to_wake.length() >= count) break;
+      if (worker->idle_ && worker->depth_ < kMaxDepth) {
+        worker->idle_ = false;
+        to_wake.Add(worker);
+      }
+    }
+  }
+  for (Worker* worker : to_wake) {
+    worker->waiter_.Wake();
+  }
+}
+
+void ParallelAotCompiler::Send(Worker* worker, Command command) {
+  {
+    MutexLocker ml(&mutex_);
+    worker->command_ = command;
+  }
+  worker->waiter_.Wake();
+}
+
+void ParallelAotCompiler::WaitUntil(const std::function<bool()>& condition) {
+  for (;;) {
+    {
+      MutexLocker ml(&mutex_);
+      if (condition()) {
+        main_waiting_ = false;
+        return;
+      }
+      main_waiting_ = true;
+    }
+    main_waiter_.Wait();
+  }
+}
+
+// Offers the functions in the window below |top_position| that have not been
+// offered yet.
+void ParallelAotCompiler::Offer(intptr_t top_position) {
+  const GrowableObjectArray& pending = precompiler_->pending_functions_;
+  if (slots_.length() <= top_position) {
+    slots_.FillWith(nullptr, slots_.length(),
+                    top_position + 1 - slots_.length());
+  }
+  auto& function = Function::Handle(zone_);
+  GrowableArray<Item*> fresh;
+  for (intptr_t position =
+           Utils::Maximum<intptr_t>(0, top_position - window_ + 1);
+       position <= top_position; position++) {
+    function ^= pending.At(position);
+    if (SlotAt(position, function) != nullptr) continue;
+    Item* item = new Item();
+    items_.Add(item);
+    item->function = &Function::ZoneHandle(zone_, function.ptr());
+    item->position = position;
+    item->state = Item::kQueued;
+    item->worker = nullptr;
+    item->speculation = nullptr;
+    item->helper = nullptr;
+    item->granted = false;
+    item->compiler_state = nullptr;
+    item->flow_graph = nullptr;
+    item->graph_text = nullptr;
+    slots_[position] = item;
+    fresh.Add(item);
+  }
+  if (fresh.is_empty()) return;
+  offered_ += fresh.length();
+  {
+    MutexLocker ml(&mutex_);
+    // Keep the queue sorted by position, deepest first.
+    for (Item* item : fresh) {
+      intptr_t i = queue_.length();
+      queue_.Add(item);
+      while (i > 0 && queue_[i - 1]->position > item->position) {
+        queue_[i] = queue_[i - 1];
+        i--;
+      }
+      queue_[i] = item;
+    }
+  }
+  WakeIdleWorkers(fresh.length());
+}
+
+void ParallelAotCompiler::PrepareTop() {
+  HANDLESCOPE(precompiler_->thread());
+  const GrowableObjectArray& pending = precompiler_->pending_functions_;
+  Offer(pending.Length() - 1);
+}
+
+bool ParallelAotCompiler::TryCommit(const Function& function,
+                                    intptr_t position) {
+  Item* item = SlotAt(position, function);
+  RELEASE_ASSERT(item != nullptr);
+  slots_[position] = nullptr;
+  Item::State state;
+  {
+    MutexLocker ml(&mutex_);
+    state = item->state;
+    if (state == Item::kQueued) {
+      // Not started: compiling it here is no slower than waiting.
+      for (intptr_t i = 0; i < queue_.length(); i++) {
+        if (queue_[i] == item) {
+          queue_.RemoveAt(i);
+          break;
+        }
+      }
+      item->state = Item::kTaken;
+    }
+  }
+  if (state == Item::kQueued) {
+    taken_++;
+    last_reason_ = kTakenReason;
+    return false;
+  }
+  if (state == Item::kRunning) {
+    const int64_t start = OS::GetCurrentMonotonicMicros();
+    waited_++;
+    WaitUntil([&]() { return item->state != Item::kRunning; });
+    wait_us_ += OS::GetCurrentMonotonicMicros() - start;
+  }
+  if (item->state == Item::kPaused) {
+    // The worker waits at an ordered write, in this item's compilation (its
+    // innermost one). It is this function's turn: check what it read, and let
+    // it continue for real.
+    const int64_t start = OS::GetCurrentMonotonicMicros();
+    Worker* worker = item->worker;
+    if ((FLAG_parallel_aot_debug & 1) != 0 ||
+        !item->speculation->StillValid()) {
+      Send(worker, Command::kAbandon);
+      WaitUntil([&]() { return item->state == Item::kFailed; });
+      stale_++;
+      last_reason_ = kStaleReason;
+      commit_us_ += OS::GetCurrentMonotonicMicros() - start;
+      return false;
+    }
+    item->speculation->ApplyWrites();
+    item->granted = true;
+    granted_++;
+    Send(worker, Command::kGrant);
+    WaitUntil([&]() {
+      return item->state == Item::kReady || item->state == Item::kFailed;
+    });
+    granted_us_ += OS::GetCurrentMonotonicMicros() - start;
+    if (item->state == Item::kFailed) {
+      // A bailout after the turn; compile it here, as before.
+      abandoned_++;
+      last_reason_ = kAbandonedReason;
+      return false;
+    }
+  }
+  if (item->state == Item::kFailed) {
+    abandoned_++;
+    last_reason_ = kAbandonedReason;
+    return false;
+  }
+  ASSERT(item->state == Item::kReady);
+  const int64_t start = OS::GetCurrentMonotonicMicros();
+  Worker* worker = item->worker;
+  // The worker holds it innermost (see the comment at the top); it may still
+  // be releasing the function it held before.
+  WaitUntil([&]() { return worker->top_position_ == item->position; });
+  if (!item->granted) {
+    if ((FLAG_parallel_aot_debug & 1) != 0 ||
+        !item->speculation->StillValid()) {
+      stale_++;
+      last_reason_ = kStaleReason;
+      Send(worker, Command::kRelease);
+      commit_us_ += OS::GetCurrentMonotonicMicros() - start;
+      return false;
+    }
+    if ((FLAG_parallel_aot_debug & 4) != 0) Verify(item);
+    item->speculation->ApplyWrites();
+  }
+
+  // Generate the code here, from the worker's flow graph and CompilerState,
+  // while the worker waits (it holds them on its stack until released).
+  Thread* const thread = precompiler_->thread();
+  CompilerState* const outer_state =
+      CompilerState::Borrow(thread, item->compiler_state);
+  item->helper->set_thread(thread);
+  volatile bool compiled = false;
+  {
+    LongJumpScope jump(thread);
+    if (DART_SETJMP(*jump.Set()) == 0) {
+      compiled = item->helper->Finish(item->flow_graph);
+    }
+  }
+  CompilerState::Borrow(thread, outer_state);
+  if (!compiled) {
+    const Error& error = Error::Handle(zone_, thread->StealStickyError());
+    Send(worker, Command::kRelease);
+    ASSERT(error.IsLanguageError() &&
+           LanguageError::Cast(error).kind() != Report::kBailout);
+    Jump(error);
+  }
+  item->helper->ApplyDeferredPrecompilerUpdates();
+  Send(worker, Command::kRelease);
+  committed_++;
+  commit_us_ += OS::GetCurrentMonotonicMicros() - start;
+  return true;
+}
+
+static const char* GraphText(Zone* zone, FlowGraph* flow_graph) {
+  ZoneTextBuffer buffer(zone);
+  for (BlockEntryInstr* block : flow_graph->reverse_postorder()) {
+    for (ForwardInstructionIterator it(block); !it.Done(); it.Advance()) {
+      it.Current()->PrintTo(&buffer);
+      buffer.AddString("\n");
+    }
+  }
+  return buffer.buffer();
+}
+
+// Testing (--parallel-aot-debug=4): compiles the function again on the main
+// thread, now that its turn has come, and checks that the worker's flow graph
+// is the same.
+void ParallelAotCompiler::Verify(Item* item) {
+  Thread* thread = precompiler_->thread();
+  StackZone stack_zone(thread);
+  Zone* const zone = stack_zone.GetZone();
+  HANDLESCOPE(thread);
+  const Function& function = Function::ZoneHandle(zone, item->function->ptr());
+  CompilerState compiler_state(thread, /*is_aot=*/true, /*is_optimizing=*/true,
+                               CompilerState::ShouldTrace(function));
+  compiler_state.set_function(function);
+  AotSpeculation speculation(zone);
+  FlowGraph* volatile flow_graph = nullptr;
+  {
+    LongJumpScope jump(thread);
+    thread->set_aot_speculation(&speculation);
+    if (DART_SETJMP(*jump.Set()) == 0) {
+      ParsedFunction* parsed_function =
+          new (zone) ParsedFunction(thread, function);
+      PrecompileParsedFunctionHelper helper(precompiler_, parsed_function,
+                                            /*defer_precompiler=*/true);
+      flow_graph = helper.BuildAndOptimize();
+    } else {
+      thread->ClearStickyError();
+    }
+    thread->set_aot_speculation(nullptr);
+  }
+  if (flow_graph == nullptr) return;
+  const char* expected = GraphText(zone, flow_graph);
+  if (strcmp(expected, item->graph_text) != 0) {
+    OS::PrintErr(
+        "parallel-aot: speculation differs for %s\n--- sequential\n%s\n--- "
+        "speculative\n%s\n",
+        function.ToFullyQualifiedCString(), expected, item->graph_text);
+    FATAL("parallel-aot verification failed");
+  }
+}
+
+void ParallelAotCompiler::PrintStats() {
+  OS::PrintErr(
+      "parallel-aot: %" Pd " workers; %" Pd " functions offered: %" Pd
+      " committed, %" Pd " abandoned (they would change the VM), %" Pd
+      " stale (heuristics changed), %" Pd
+      " compiled by the main thread before a worker started them; waited for "
+      "a worker %" Pd
+      " times (%.2f s), commits %.2f s; compiled on the main "
+      "thread: %.2f s not started, %.2f s abandoned, %.2f s stale; %" Pd
+      " continued past an ordered write (%.2f s)\n",
+      workers_.length(), offered_, committed_, abandoned_, stale_, taken_,
+      waited_, wait_us_ / 1e6, commit_us_ / 1e6, serial_us_[kTakenReason] / 1e6,
+      serial_us_[kAbandonedReason] / 1e6, serial_us_[kStaleReason] / 1e6,
+      granted_, granted_us_ / 1e6);
+  std::vector<std::pair<intptr_t, std::pair<intptr_t, intptr_t>>> reasons;
+  for (auto& entry : abandon_reasons_) {
+    reasons.push_back({entry.second, entry.first});
+  }
+  std::sort(reasons.rbegin(), reasons.rend());
+  for (size_t i = 0; i < reasons.size() && i < 10; i++) {
+    const intptr_t cid = reasons[i].second.first;
+    OS::PrintErr("  abandoned at a store into %s+%" Pd ": %" Pd "\n",
+                 cid < 0                    ? "(ordered write or error)"
+                 : cid < kNumPredefinedCids ? kClassIdNames[cid]
+                                            : "instance",
+                 reasons[i].second.second, reasons[i].first);
+  }
+}
+
+static intptr_t ParallelAotWorkers() {
+#if defined(DART_HOST_OS_WINDOWS)
+  return 1;
+#else
+  if (FLAG_parallel_aot_workers > 0) return FLAG_parallel_aot_workers;
+  return Utils::Maximum<intptr_t>(1, sysconf(_SC_NPROCESSORS_ONLN));
+#endif
 }
 
 ErrorPtr Precompiler::CompileAll() {
@@ -382,6 +1351,7 @@ ErrorPtr Precompiler::CompileAll() {
     precompiler.ReportStats();
     return Error::null();
   } else {
+    delete ParallelAotCompiler::active();
     return thread->StealStickyError();
   }
 }
@@ -769,11 +1739,17 @@ void Precompiler::Iterate() {
 
   Function& function = Function::Handle(Z);
 
+  const intptr_t workers = ParallelAotWorkers();
+  if (workers > 1) {
+    parallel_ = new ParallelAotCompiler(this, workers);
+  }
+
   phase_ = Phase::kFixpointCodeGeneration;
   while (changed_) {
     changed_ = false;
 
     while (pending_functions_.Length() > 0) {
+      if (parallel_ != nullptr) parallel_->PrepareTop();
       function ^= pending_functions_.RemoveLast();
       ProcessFunction(function);
     }
@@ -783,6 +1759,12 @@ void Precompiler::Iterate() {
     AddSplorbirdAccessors();
   }
   phase_ = Phase::kDone;
+
+  if (parallel_ != nullptr) {
+    if (FLAG_trace_parallel_aot) parallel_->PrintStats();
+    delete parallel_;
+    parallel_ = nullptr;
+  }
 }
 
 void Precompiler::CollectCallbackFields() {
@@ -3861,7 +4843,7 @@ void PrecompileParsedFunctionHelper::FinalizeCompilation(
   SplorbirdRecordFunction(zone, function, flow_graph);
 
   // Installs code while at safepoint.
-  ASSERT(thread()->IsDartMutatorThread());
+  ASSERT(thread()->IsDartMutatorThread() || defer_precompiler_);
   function.InstallOptimizedCode(code);
 
   if (function.IsFfiCallbackTrampoline()) {
@@ -3928,7 +4910,7 @@ bool PrecompileParsedFunctionHelper::GenerateCode(FlowGraph* flow_graph) {
       {
         COMPILER_TIMINGS_TIMER_SCOPE(thread(), FinalizeCode);
         TIMELINE_DURATION(thread(), CompilerVerbose, "FinalizeCompilation");
-        ASSERT(thread()->IsDartMutatorThread());
+        ASSERT(thread()->IsDartMutatorThread() || defer_precompiler_);
         FinalizeCompilation(&assembler, &graph_compiler, flow_graph,
                             function_stats);
       }
@@ -3937,13 +4919,21 @@ bool PrecompileParsedFunctionHelper::GenerateCode(FlowGraph* flow_graph) {
           Precompiler::Phase::kFixpointCodeGeneration) {
         for (intptr_t i = 0; i < graph_compiler.used_static_fields().length();
              i++) {
-          precompiler_->AddField(*graph_compiler.used_static_fields().At(i));
+          if (defer_precompiler_) {
+            deferred_fields_.Add(graph_compiler.used_static_fields().At(i));
+          } else {
+            precompiler_->AddField(*graph_compiler.used_static_fields().At(i));
+          }
         }
 
         const GrowableArray<const compiler::TableSelector*>& call_selectors =
             graph_compiler.dispatch_table_call_targets();
         for (intptr_t i = 0; i < call_selectors.length(); i++) {
-          precompiler_->AddTableSelector(call_selectors[i]);
+          if (defer_precompiler_) {
+            deferred_selectors_.Add(call_selectors[i]);
+          } else {
+            precompiler_->AddTableSelector(call_selectors[i]);
+          }
         }
       } else {
         // We should not be generating code outside of these two specific
@@ -4004,10 +4994,8 @@ bool PrecompileParsedFunctionHelper::GenerateCode(FlowGraph* flow_graph) {
 // Return false if bailed out.
 bool PrecompileParsedFunctionHelper::Compile() {
   ASSERT(CompilerState::Current().is_aot());
-  Zone* const zone = thread()->zone();
   HANDLESCOPE(thread());
 
-  FlowGraph* flow_graph = nullptr;
   const Function& function = parsed_function()->function();
   ASSERT(!function.IsIrregexpFunction());
   ASSERT(function.IsOptimizable());
@@ -4017,6 +5005,14 @@ bool PrecompileParsedFunctionHelper::Compile() {
                                CompilerState::ShouldTrace(function));
   compiler_state.set_function(function);
 
+  FlowGraph* flow_graph = BuildAndOptimize();
+  return Finish(flow_graph);
+}
+
+FlowGraph* PrecompileParsedFunctionHelper::BuildAndOptimize() {
+  Zone* const zone = thread()->zone();
+  FlowGraph* flow_graph = nullptr;
+  const Function& function = parsed_function()->function();
   {
     ZoneGrowableArray<const ICData*>* ic_data_array =
         new (zone) ZoneGrowableArray<const ICData*>();
@@ -4043,7 +5039,10 @@ bool PrecompileParsedFunctionHelper::Compile() {
 
     flow_graph = CompilerPass::RunPipeline(CompilerPass::kAOT, &pass_state);
   }
+  return flow_graph;
+}
 
+bool PrecompileParsedFunctionHelper::Finish(FlowGraph* flow_graph) {
   ASSERT(precompiler_ != nullptr);
 
   // When generating code in bare instruction mode all code objects
@@ -4057,6 +5056,15 @@ bool PrecompileParsedFunctionHelper::Compile() {
   GenerateNecessaryAllocationStubs(flow_graph);
 
   return GenerateCode(flow_graph);
+}
+
+void PrecompileParsedFunctionHelper::ApplyDeferredPrecompilerUpdates() {
+  for (const Field* field : deferred_fields_) {
+    precompiler_->AddField(*field);
+  }
+  for (const compiler::TableSelector* selector : deferred_selectors_) {
+    precompiler_->AddTableSelector(selector);
+  }
 }
 
 void Precompiler::CompileFunction(Precompiler* precompiler,
@@ -4083,8 +5091,6 @@ void Precompiler::CompileFunction(Precompiler* precompiler,
   Timer per_compile_timer;
   per_compile_timer.Start();
 
-  ParsedFunction* parsed_function = new (zone)
-      ParsedFunction(thread, Function::ZoneHandle(zone, function.ptr()));
   if (trace_compiler) {
     THR_Print("Precompiling optimized function: '%s' @ token %" Pd ", size %" Pd
               "\n",
@@ -4092,14 +5098,26 @@ void Precompiler::CompileFunction(Precompiler* precompiler,
               (function.end_token_pos().Pos() - function.token_pos().Pos()));
   }
 
-  PrecompileParsedFunctionHelper helper(precompiler, parsed_function);
-  const bool success = helper.Compile();
-  if (!success) {
-    // We got an error during compilation.
-    const Error& error = Error::Handle(thread->StealStickyError());
-    ASSERT(error.IsLanguageError() &&
-           LanguageError::Cast(error).kind() != Report::kBailout);
-    Jump(error);
+  if (precompiler->parallel_ == nullptr ||
+      !precompiler->parallel_->TryCommit(
+          function, precompiler->pending_functions_.Length())) {
+    const int64_t serial_start =
+        precompiler->parallel_ != nullptr ? OS::GetCurrentMonotonicMicros() : 0;
+    ParsedFunction* parsed_function = new (zone)
+        ParsedFunction(thread, Function::ZoneHandle(zone, function.ptr()));
+    PrecompileParsedFunctionHelper helper(precompiler, parsed_function);
+    const bool success = helper.Compile();
+    if (!success) {
+      // We got an error during compilation.
+      const Error& error = Error::Handle(thread->StealStickyError());
+      ASSERT(error.IsLanguageError() &&
+             LanguageError::Cast(error).kind() != Report::kBailout);
+      Jump(error);
+    }
+    if (precompiler->parallel_ != nullptr) {
+      precompiler->parallel_->AddSerialTime(OS::GetCurrentMonotonicMicros() -
+                                            serial_start);
+    }
   }
 
   per_compile_timer.Stop();
@@ -4484,6 +5502,31 @@ const char** Obfuscator::SerializeMap(Thread* thread) {
   renames_map.Release();
 
   return result;
+}
+
+#elif defined(DART_PRECOMPILER)
+
+// Splart (SP-015, #2033): no parallel AOT compilation for IA32, so no
+// speculation.
+void AotSpeculationAfterAllocate(Thread* thread, ObjectPtr object) {
+  UNREACHABLE();
+}
+void AotSpeculationOnHeapStore(Thread* thread, ObjectPtr target, uword addr) {
+  UNREACHABLE();
+}
+void AotSpeculationBeforeOrderedWrite(Thread* thread) {
+  UNREACHABLE();
+}
+intptr_t AotSpeculationRead(Thread* thread,
+                            const Function& function,
+                            InliningHeuristics::Kind kind) {
+  UNREACHABLE();
+}
+void AotSpeculationWrite(Thread* thread,
+                         const Function& function,
+                         InliningHeuristics::Kind kind,
+                         intptr_t value) {
+  UNREACHABLE();
 }
 
 #endif  // defined(DART_PRECOMPILER) && !defined(TARGET_ARCH_IA32)

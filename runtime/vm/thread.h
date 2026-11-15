@@ -76,6 +76,23 @@ class TimelineStream;
 class TypeArguments;
 class TypeParameter;
 class TypeUsageInfo;
+
+#if defined(DART_PRECOMPILER)
+// Splart (SP-015): a function body that a parallel AOT worker compiles
+// speculatively (compiler/aot/precompiler.cc). While a thread has one, the
+// hooks below see every object it allocates and every pointer or Smi it is
+// about to store into a heap object: it may write the objects it allocated
+// itself, and nothing else.
+class AotSpeculation;
+// After an allocation.
+void AotSpeculationAfterAllocate(Thread* thread, ObjectPtr object);
+// Before a store into |target| at |addr|.
+void AotSpeculationOnHeapStore(Thread* thread, ObjectPtr target, uword addr);
+// Before a change whose order matters, made holding no lock: waits until the
+// main thread lets the compilation continue for real, or abandons it.
+void AotSpeculationBeforeOrderedWrite(Thread* thread);
+#endif  // defined(DART_PRECOMPILER)
+
 class WeakTable;
 class Zone;
 
@@ -663,6 +680,11 @@ class Thread : public ThreadState, public IntrusiveDListEntry<Thread> {
   }
 
   CompilerTimings* compiler_timings() const { return compiler_timings_; }
+
+#if defined(DART_PRECOMPILER)
+  AotSpeculation* aot_speculation() const { return aot_speculation_; }
+  void set_aot_speculation(AotSpeculation* value) { aot_speculation_ = value; }
+#endif  // defined(DART_PRECOMPILER)
 
   void set_compiler_timings(CompilerTimings* stats) {
     compiler_timings_ = stats;
@@ -1658,6 +1680,11 @@ class Thread : public ThreadState, public IntrusiveDListEntry<Thread> {
   std::unique_ptr<WeakTable> forward_table_old_;
 
   MallocGrowableArray<ObjectPtr> pointers_to_verify_at_exit_;
+
+#if defined(DART_PRECOMPILER)
+  // Last, so that it moves no field whose offset the compiler uses.
+  AotSpeculation* aot_speculation_ = nullptr;
+#endif  // defined(DART_PRECOMPILER)
 
   explicit Thread(bool is_bootstrapping);
 

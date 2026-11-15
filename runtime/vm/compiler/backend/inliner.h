@@ -29,6 +29,49 @@ struct InstructionSource;
 class Precompiler;
 class StaticCallInstr;
 class TargetEntryInstr;
+class Thread;
+
+// Splart (SP-015, #2033): the inlining heuristics kept on Function (instruction
+// and call site counts, inlining depth, inlinable) change as functions are
+// compiled, so a compilation's result depends on which functions were compiled
+// before it. Compilations read and write them through here: a parallel AOT
+// worker's speculative compilation logs what it read and defers what it wrote
+// (compiler/aot/precompiler.cc), and anything else uses Function directly.
+class InliningHeuristics : public AllStatic {
+ public:
+  enum Kind {
+    kInstructionCount,
+    kCallSiteCount,
+    kInliningDepth,
+    kInlinable,
+  };
+
+  static intptr_t InstructionCount(const Function& function);
+  static intptr_t CallSiteCount(const Function& function);
+  static intptr_t InliningDepth(const Function& function);
+  static bool CanBeInlined(const Function& function);
+
+  static void SetCountsClamped(const Function& function,
+                               intptr_t instruction_count,
+                               intptr_t call_site_count);
+  static void SetInliningDepth(const Function& function, intptr_t depth);
+  static void SetNotInlinable(const Function& function);
+
+  // Reads and writes Function directly.
+  static intptr_t Get(const Function& function, Kind kind);
+  static void Set(const Function& function, Kind kind, intptr_t value);
+};
+
+#if defined(DART_PRECOMPILER)
+// Defined in precompiler.cc; used while Thread::aot_speculation() is set.
+intptr_t AotSpeculationRead(Thread* thread,
+                            const Function& function,
+                            InliningHeuristics::Kind kind);
+void AotSpeculationWrite(Thread* thread,
+                         const Function& function,
+                         InliningHeuristics::Kind kind,
+                         intptr_t value);
+#endif  // defined(DART_PRECOMPILER)
 
 class FlowGraphInliner : ValueObject {
  public:

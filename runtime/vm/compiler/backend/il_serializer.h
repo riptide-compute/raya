@@ -14,6 +14,7 @@
 #include "platform/globals.h"
 #include "vm/allocation.h"
 #include "vm/compiler/backend/locations.h"
+#include "vm/heap/weak_table.h"
 
 namespace dart {
 
@@ -311,6 +312,17 @@ class FlowGraphSerializer : public ValueObject {
   Heap* heap() const { return heap_; }
   bool can_write_refs() const { return can_write_refs_; }
 
+  // Splart (SP-015): object ids of the objects written so far. Each
+  // serializer has its own table rather than the heap's, so that parallel AOT
+  // workers can serialize concurrently. Nothing is allocated while
+  // serializing, so objects do not move.
+  intptr_t GetObjectId(ObjectPtr obj) {
+    return object_ids_.GetValueExclusive(obj);
+  }
+  void SetObjectId(ObjectPtr obj, intptr_t id) {
+    object_ids_.SetValueExclusive(obj, id);
+  }
+
  private:
   void AddBaseObject(const Object& x);
   void WriteObjectImpl(const Object& x, intptr_t cid, intptr_t object_index);
@@ -325,6 +337,7 @@ class FlowGraphSerializer : public ValueObject {
   Thread* thread_;
   IsolateGroup* isolate_group_;
   Heap* heap_;
+  WeakTable object_ids_;
   intptr_t object_counter_ = 0;
   bool can_write_refs_ = false;
   intptr_t num_free_fun_type_params_ = kMaxInt;
