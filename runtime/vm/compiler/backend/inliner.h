@@ -31,8 +31,8 @@ class StaticCallInstr;
 class TargetEntryInstr;
 class Thread;
 
-// Splart (#2033): the inlining heuristics kept on Function (instruction and
-// call site counts, inlining depth, inlinable) change as functions are
+// Splart (SP-015, #2033): the inlining heuristics kept on Function (instruction
+// and call site counts, inlining depth, inlinable) change as functions are
 // compiled, so a compilation's result depends on which functions were compiled
 // before it. Compilations read and write them through here: a parallel AOT
 // worker's speculative compilation logs what it read and defers what it wrote

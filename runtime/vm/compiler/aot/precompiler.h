@@ -284,7 +284,7 @@ class Precompiler : public ValueObject {
  private:
   static Precompiler* singleton_;
 
-  // Splart (#2033): see precompiler.cc.
+  // Splart (SP-015, #2033): see precompiler.cc.
   friend class ParallelAotCompiler;
   ParallelAotCompiler* parallel_ = nullptr;
 

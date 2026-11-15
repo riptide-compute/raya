@@ -78,11 +78,11 @@ class TypeParameter;
 class TypeUsageInfo;
 
 #if defined(DART_PRECOMPILER)
-// A function body that a parallel AOT worker compiles speculatively
-// (compiler/aot/precompiler.cc). While a thread has one, the hooks below see
-// every object it allocates and every pointer or Smi it is about to store into
-// a heap object: it may write the objects it allocated itself, and nothing
-// else.
+// Splart (SP-015): a function body that a parallel AOT worker compiles
+// speculatively (compiler/aot/precompiler.cc). While a thread has one, the
+// hooks below see every object it allocates and every pointer or Smi it is
+// about to store into a heap object: it may write the objects it allocated
+// itself, and nothing else.
 class AotSpeculation;
 // After an allocation.
 void AotSpeculationAfterAllocate(Thread* thread, ObjectPtr object);

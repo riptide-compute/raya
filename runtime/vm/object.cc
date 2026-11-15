@@ -2654,6 +2654,7 @@ ObjectPtr Object::Allocate(intptr_t cls_id,
   }
 #endif  // !defined(PRODUCT)
 #if defined(DART_PRECOMPILER)
+  // Splart (SP-015): see AotSpeculation in compiler/aot/precompiler.cc.
   if (UNLIKELY(thread->aot_speculation() != nullptr)) {
     AotSpeculationAfterAllocate(thread, raw_obj);
   }
@@ -10668,8 +10669,8 @@ FunctionPtr Function::ImplicitClosureFunction() const {
   ASSERT(!IsClosureFunction());
   Thread* thread = Thread::Current();
 #if defined(DART_PRECOMPILER)
-  // Creating it creates a closure function, whose order matters: a parallel
-  // AOT worker waits for its turn here (see AotSpeculation).
+  // Splart (SP-015): creating it creates a closure function, whose order
+  // matters: a parallel AOT worker waits for its turn here (AotSpeculation).
   if (thread->aot_speculation() != nullptr) {
     AotSpeculationBeforeOrderedWrite(thread);
   }

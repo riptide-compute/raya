@@ -71,10 +71,10 @@ class CompilerState : public ThreadStackResource {
     thread()->SetCompilerState(previous_);
   }
 
-  // Splart (#2033): makes |state|, which belongs to a compilation started on
-  // another thread, the current one of |thread| (or restores the previous
-  // one), so that |thread| can finish that compilation while the other thread
-  // waits. Returns the state it replaces.
+  // Splart (SP-015, #2033): makes |state|, which belongs to a compilation
+  // started on another thread, the current one of |thread| (or restores the
+  // previous one), so that |thread| can finish that compilation while the other
+  // thread waits. Returns the state it replaces.
   static CompilerState* Borrow(Thread* thread, CompilerState* state) {
     return thread->SetCompilerState(state);
   }

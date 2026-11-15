@@ -2367,8 +2367,8 @@ FunctionPtr KernelLoader::GetClosureFunction(Thread* thread,
   KernelLoader kernel_loader(kernel_info, library_kernel_data,
                              library_kernel_offset);
 #if defined(DART_PRECOMPILER)
-  // The order closure functions are created in fixes their indices: a
-  // parallel AOT worker waits for its turn here (holding no lock).
+  // Splart (SP-015): the order closure functions are created in fixes their
+  // indices: a parallel AOT worker waits for its turn here (holding no lock).
   if (thread->aot_speculation() != nullptr) {
     AotSpeculationBeforeOrderedWrite(thread);
   }

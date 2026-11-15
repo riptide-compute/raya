@@ -37,8 +37,9 @@
 
 namespace dart {
 
-// A parallel AOT worker's speculative compilation must not change the heap
-// (see AotSpeculation in compiler/aot/precompiler.cc). Checked before the store.
+// Splart (SP-015): a parallel AOT worker's speculative compilation must not
+// change the heap (see AotSpeculation in compiler/aot/precompiler.cc). Checked
+// before the store.
 #if defined(DART_PRECOMPILER)
 // Storing the value a slot already holds changes nothing.
 template <typename A, typename V>
