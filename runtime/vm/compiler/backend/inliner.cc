@@ -29,6 +29,105 @@
 
 namespace dart {
 
+intptr_t InliningHeuristics::Get(const Function& function, Kind kind) {
+  switch (kind) {
+    case kInstructionCount:
+      return function.optimized_instruction_count();
+    case kCallSiteCount:
+      return function.optimized_call_site_count();
+    case kInliningDepth:
+      return function.inlining_depth();
+    case kInlinable:
+      return function.is_inlinable() ? 1 : 0;
+  }
+  UNREACHABLE();
+  return 0;
+}
+
+void InliningHeuristics::Set(const Function& function,
+                             Kind kind,
+                             intptr_t value) {
+  switch (kind) {
+    case kInstructionCount:
+      function.SetOptimizedInstructionCountClamped(value);
+      return;
+    case kCallSiteCount:
+      function.SetOptimizedCallSiteCountClamped(value);
+      return;
+    case kInliningDepth:
+      function.set_inlining_depth(value);
+      return;
+    case kInlinable:
+      function.set_is_inlinable(value != 0);
+      return;
+  }
+  UNREACHABLE();
+}
+
+static intptr_t ReadHeuristic(const Function& function,
+                              InliningHeuristics::Kind kind) {
+#if defined(DART_PRECOMPILER)
+  Thread* thread = Thread::Current();
+  if (UNLIKELY(thread->aot_speculation() != nullptr)) {
+    return AotSpeculationRead(thread, function, kind);
+  }
+#endif  // defined(DART_PRECOMPILER)
+  return InliningHeuristics::Get(function, kind);
+}
+
+static void WriteHeuristic(const Function& function,
+                           InliningHeuristics::Kind kind,
+                           intptr_t value) {
+#if defined(DART_PRECOMPILER)
+  Thread* thread = Thread::Current();
+  if (UNLIKELY(thread->aot_speculation() != nullptr)) {
+    AotSpeculationWrite(thread, function, kind, value);
+    return;
+  }
+#endif  // defined(DART_PRECOMPILER)
+  InliningHeuristics::Set(function, kind, value);
+}
+
+intptr_t InliningHeuristics::InstructionCount(const Function& function) {
+  return ReadHeuristic(function, kInstructionCount);
+}
+
+intptr_t InliningHeuristics::CallSiteCount(const Function& function) {
+  return ReadHeuristic(function, kCallSiteCount);
+}
+
+intptr_t InliningHeuristics::InliningDepth(const Function& function) {
+  return ReadHeuristic(function, kInliningDepth);
+}
+
+bool InliningHeuristics::CanBeInlined(const Function& function) {
+  // Function::CanBeInlined, with is_inlinable() read through here.
+  if (function.ForceOptimize() || function.HasBreakpoint()) {
+    return function.CanBeInlined();
+  }
+  return ReadHeuristic(function, kInlinable) != 0;
+}
+
+void InliningHeuristics::SetCountsClamped(const Function& function,
+                                          intptr_t instruction_count,
+                                          intptr_t call_site_count) {
+  WriteHeuristic(
+      function, kInstructionCount,
+      Utils::Minimum(instruction_count, Function::kMaxInstructionCount));
+  WriteHeuristic(
+      function, kCallSiteCount,
+      Utils::Minimum(call_site_count, Function::kMaxInstructionCount));
+}
+
+void InliningHeuristics::SetInliningDepth(const Function& function,
+                                          intptr_t depth) {
+  WriteHeuristic(function, kInliningDepth, depth);
+}
+
+void InliningHeuristics::SetNotInlinable(const Function& function) {
+  WriteHeuristic(function, kInlinable, 0);
+}
+
 DEFINE_FLAG(int,
             deoptimization_counter_inlining_threshold,
             12,
@@ -677,7 +776,8 @@ static bool IsSmallLeafOrReduction(int inlining_depth,
       }
       if (current->IsStaticCall()) {
         const Function& function = current->AsStaticCall()->function();
-        const intptr_t inl_size = function.optimized_instruction_count();
+        const intptr_t inl_size =
+            InliningHeuristics::InstructionCount(function);
         const bool always_inline =
             FlowGraphInliner::FunctionHasPreferInlinePragma(function);
         // Accept a static call that is always inlined in some way and add the
@@ -1035,7 +1135,7 @@ class CallSiteInliner : public ValueObject {
       return InliningDecision::No("--inlining-callee-size-threshold");
     }
     // Inlining depth.
-    const int callee_inlining_depth = callee.inlining_depth();
+    const int callee_inlining_depth = InliningHeuristics::InliningDepth(callee);
     if (callee_inlining_depth > 0 &&
         ((callee_inlining_depth + inlining_depth_) >
          FLAG_inlining_depth_threshold)) {
@@ -1168,7 +1268,7 @@ class CallSiteInliner : public ValueObject {
     }
 
     // Abort if the inlinable bit on the function is low.
-    if (!function.CanBeInlined()) {
+    if (!InliningHeuristics::CanBeInlined(function)) {
       TRACE_INLINING(THR_Print(
           "     Bailout: not inlinable due to !function.CanBeInlined()\n"));
       PRINT_INLINING_TREE("Not inlinable", &call_data->caller, &function,
@@ -1215,7 +1315,7 @@ class CallSiteInliner : public ValueObject {
     // Abort if this function has deoptimized too much.
     if (function.deoptimization_counter() >=
         FLAG_max_deoptimization_counter_threshold) {
-      function.set_is_inlinable(false);
+      InliningHeuristics::SetNotInlinable(function);
       TRACE_INLINING(THR_Print("     Bailout: deoptimization threshold\n"));
       PRINT_INLINING_TREE("Deoptimization threshold exceeded",
                           &call_data->caller, &function, call_data->call);
@@ -1230,9 +1330,11 @@ class CallSiteInliner : public ValueObject {
     GrowableArray<Value*>* arguments = call_data->arguments;
     const intptr_t constant_arg_count = CountConstants(*arguments);
     const intptr_t instruction_count =
-        constant_arg_count == 0 ? function.optimized_instruction_count() : 0;
+        constant_arg_count == 0 ? InliningHeuristics::InstructionCount(function)
+                                : 0;
     const intptr_t call_site_count =
-        constant_arg_count == 0 ? function.optimized_call_site_count() : 0;
+        constant_arg_count == 0 ? InliningHeuristics::CallSiteCount(function)
+                                : 0;
     volatile InliningDecision decision =
         ShouldWeInline(function, instruction_count, call_site_count);
     if (!decision.value) {
@@ -1383,7 +1485,7 @@ class CallSiteInliner : public ValueObject {
           if (!AdjustForOptionalParameters(
                   *parsed_function, first_actual_param_index, argument_names,
                   arguments, param_stubs, callee_graph)) {
-            function.set_is_inlinable(false);
+            InliningHeuristics::SetNotInlinable(function);
             TRACE_INLINING(THR_Print("     Bailout: optional arg mismatch\n"));
             PRINT_INLINING_TREE("Optional arg mismatch", &call_data->caller,
                                 &function, call_data->call);
@@ -1476,7 +1578,7 @@ class CallSiteInliner : public ValueObject {
               // specialized based on argument types.
               if (!FlowGraphInliner::FunctionHasAlwaysConsiderInliningPragma(
                       function)) {
-                function.set_is_inlinable(false);
+                InliningHeuristics::SetNotInlinable(function);
                 TRACE_INLINING(THR_Print("     Mark not inlinable\n"));
               }
             }
@@ -2318,7 +2420,7 @@ bool PolymorphicInliner::Inline() {
     const bool try_harder = (var_idx >= variants_.length() - 2) &&
                             non_inlined_variants_->length() == 0;
 
-    intptr_t size = target.optimized_instruction_count();
+    intptr_t size = InliningHeuristics::InstructionCount(target);
     bool small = (size != 0 && size < FLAG_inlining_size_threshold);
 
     // If it's less than 3% of the dispatches, we won't even consider
@@ -2415,14 +2517,14 @@ void FlowGraphInliner::CollectGraphInfo(FlowGraph* flow_graph,
   }
   // Non-specialized case: unless forced, only recompute on a cache miss.
   ASSERT(constants_count == 0);
-  if (force || (function.optimized_instruction_count() == 0)) {
+  if (force || (InliningHeuristics::InstructionCount(function) == 0)) {
     GraphInfoCollector info;
     info.Collect(*flow_graph);
-    function.SetOptimizedInstructionCountClamped(info.instruction_count());
-    function.SetOptimizedCallSiteCountClamped(info.call_site_count());
+    InliningHeuristics::SetCountsClamped(function, info.instruction_count(),
+                                         info.call_site_count());
   }
-  *instruction_count = function.optimized_instruction_count();
-  *call_site_count = function.optimized_call_site_count();
+  *instruction_count = InliningHeuristics::InstructionCount(function);
+  *call_site_count = InliningHeuristics::CallSiteCount(function);
 }
 
 void FlowGraphInliner::SetInliningIdAndTryIndex(FlowGraph* flow_graph,
@@ -2584,7 +2686,7 @@ bool FlowGraphInliner::AlwaysInline(const Function& function) {
   if (function.IsGetterFunction() || function.IsSetterFunction() ||
       IsInlineableOperator(function) ||
       (function.kind() == UntaggedFunction::kConstructor)) {
-    const intptr_t count = function.optimized_instruction_count();
+    const intptr_t count = InliningHeuristics::InstructionCount(function);
     if ((count != 0) && (count < FLAG_inline_getters_setters_smaller_than)) {
       return true;
     }
