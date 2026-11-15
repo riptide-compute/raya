@@ -57,7 +57,26 @@ def materialize(rel):
         subprocess.run(['cp', '-c', '-R', os.path.join(mono, rel), c], check=True)
 
 
-keep = [m for m in members if pure(m)]
+def path_deps(member):
+    """The members this member reaches through `path:` dependencies (any section of its pubspec)."""
+    p = os.path.join(mono, member, 'pubspec.yaml')
+    if not os.path.exists(p):
+        return set()
+    here = os.path.join(mono, member)
+    found = {os.path.relpath(os.path.normpath(os.path.join(here, d)), mono)
+             for d in re.findall(r'^\s+path:\s*[\'"]?([^\s\'"]+)', read(p), re.M)}
+    return found & set(members)
+# A member that reaches a Flutter member through path dependencies needs Flutter too (human_models_tools ->
+# splitos_render): iterate to a fixed point.
+flutter = {m for m in members if not pure(m)}
+changed = True
+while changed:
+    changed = False
+    for m in members:
+        if m not in flutter and path_deps(m) & flutter:
+            flutter.add(m)
+            changed = True
+keep = [m for m in members if m not in flutter]
 for m in keep:
     if not m.startswith('packages/'):
         materialize(m)
