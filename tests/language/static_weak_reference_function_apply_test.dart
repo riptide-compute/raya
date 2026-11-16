@@ -5,6 +5,7 @@
 // Test 'weak-tearoff-reference' pragma on tear-offs,
 // which results are passed to Function.apply.
 
+import "package:expect/config.dart";
 import "package:expect/expect.dart";
 
 typedef FF = int Function({int x, int y});
@@ -35,6 +36,11 @@ main() {
   Expect.equals(202020, Function.apply(f2!(), [], {#x: 200000}));
 
   final f3 = weakRef(foo3);
-  Expect.isNull(f3);
-  if (f3 != null) print(Function.apply(f3(), [], {#x: 300000}));
+  if (isVmJitConfiguration) {
+    // Raya (SP-017): the JIT keeps every function (there is no whole-program
+    // tree shaking), so a weak reference to an unused one still resolves.
+    Expect.equals(303030, Function.apply(f3!(), [], {#x: 300000}));
+  } else {
+    Expect.isNull(f3);
+  }
 }

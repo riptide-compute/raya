@@ -1,27 +1,3 @@
-language	closure/minify_closure_variable_collision_test	SkipByDesign	JIT+AOT	tests/language/language_dart2js.status	[$compiler != dart2js]	Regression test for dart2js
-language	const/const2_test	Skip	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Incompatible flag: --compile_all
-language	const/evaluation_test	SkipByDesign	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	
-language	export/ambiguous_main_test	Skip	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Issue 29895 Fail Issue 14763
-language	export/double_same_main_test	Skip	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Issue 29895 Crash Issue 29895
-language	field/increment_bailout_test	SkipByDesign	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	
-language	function_type/*	Skip	JIT+AOT	tests/language/language.status	[$compiler != dart2js && !$checked]	Needs checked mode.
-language	identifier/built_in_type_annotation_test/*	SkipByDesign	JIT+AOT	tests/language/language.status	[$compiler != dart2analyzer && $compiler != fasta]	Analyzer/CFE only tests.
-language	main/no_main_test/01	Skip	JIT	tests/language/language_kernel.status	[$compiler == dartk && $runtime == vm]	
-language	main/no_main_test/01	Skip	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	
-language	main/not_a_function_test	Skip	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	
-language	mixin/illegal_super_use_test	Skip	JIT	tests/language/language_kernel.status	[$compiler == dartk && $runtime == vm]	Issues 24478 and 23773
-language	mixin/illegal_super_use_test	Skip	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Issues 24478 and 23773
-language	mixin/illegal_superclass_test	Skip	JIT	tests/language/language_kernel.status	[$compiler == dartk && $runtime == vm]	Issues 24478 and 23773
-language	mixin/illegal_superclass_test	Skip	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Issues 24478 and 23773
-language	mixin/mixin2_test	Skip	AOT	tests/language/language_precompiled.status	[$compiler != dart2analyzer && $runtime == dart_precompiled]	
-language	optimize/deopt_inlined_function_lazy_test	Skip	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Incompatible flag: --deoptimize-alot
-language	static_weak_reference_*	SkipByDesign	JIT	tests/language/language.status	[$compiler != dart2js && $compiler != dart2wasm && $compiler != dartkp && $compiler != fasta]	'weak-tearoff-reference' pragma is supported by AOT, dart2js and dart2wasm
-language	superinterface_variance/*	Skip	JIT+AOT	tests/language/language_vm.status	[$runtime == dart_precompiled || $runtime == vm]	Issue dart-lang/language#113
-language	unsorted/disassemble_test	Skip	AOT	tests/language/language.status	[$runtime != vm]	VM only test
-language	unsorted/disassemble_test	SkipByDesign	AOT	tests/language/language_kernel.status	[$compiler == dartkp]	JIT only test
-language	unsorted/hello_dart_test	Skip	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Incompatible flag: --compile_all
-language	unsorted/invocation_mirror2_test	SkipByDesign	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	
-language	value_class/*	Skip	JIT+AOT	tests/language/language.status	[$compiler != fasta]	Internship, jlcontreras
 vm	cc/DebuggerAPI_InterruptIsolate	SkipSlow	JIT	runtime/tests/vm/vm.status	[$compiler == dartk && $runtime == vm]	
 vm	cc/Debugger_Rewind_Optimized	SkipSlow	JIT	runtime/tests/vm/vm.status	[$compiler == dartk && $runtime == vm]	
 vm	cc/IsolateReload_KernelIncrementalCompile	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	

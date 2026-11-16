@@ -3,9 +3,6 @@
 # BSD-style license that can be found in the LICENSE file.
 # Sections in this file should start with "$runtime == dart_precompiled".
 
-[ $compiler != dart2analyzer && $runtime == dart_precompiled ]
-mixin/mixin2_test: Skip
-
 [ $runtime == dart_precompiled && $minified ]
 enum/duplicate_test/*: Skip # Uses Enum.toString()
 enum/enum_test: Skip # Uses Enum.toString()

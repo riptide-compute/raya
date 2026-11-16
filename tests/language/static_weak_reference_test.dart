@@ -4,6 +4,7 @@
 
 // Test 'weak-tearoff-reference' pragma.
 
+import "package:expect/config.dart";
 import "package:expect/expect.dart";
 
 @pragma('weak-tearoff-reference')
@@ -18,6 +19,10 @@ void test(int expectedResult, bool isUsed, Function? ref) {
   print(ref);
   if (isUsed) {
     Expect.isNotNull(ref);
+    Expect.equals(expectedResult, ref!());
+  } else if (isVmJitConfiguration) {
+    // Raya (SP-017): the JIT keeps every function (there is no whole-program
+    // tree shaking), so a weak reference to an unused one still resolves.
     Expect.equals(expectedResult, ref!());
   } else {
     Expect.isNull(ref);
