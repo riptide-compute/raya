@@ -8,3 +8,4 @@ SP-006 vm/dart/sc_checks
 SP-007 vm/dart/sc_value_(escape|loops)
 SP-008 vm/dart/sc_simd
 SP-009 vm/dart/sc_splorbird
+SP-015 vm/dart/sc_parallel_aot
