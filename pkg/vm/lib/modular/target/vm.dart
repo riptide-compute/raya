@@ -17,6 +17,8 @@ import '../transformations/deeply_immutable.dart' as deeply_immutable;
 import '../transformations/sc_value.dart' as sc_value;
 // Raya (SP-007).
 import '../transformations/sc_loops.dart' as sc_loops;
+// Raya (#2154).
+import '../transformations/sc_async_return.dart' as sc_async_return;
 import '../transformations/lowering.dart'
     as lowering
     show transformLibraries, transformProcedure;
@@ -273,6 +275,11 @@ class VmTarget extends Target {
       sc_loops.transformLibraries(libraries, coreTypes, hierarchy);
       logger?.call("Transformed sc loops");
     }
+
+    // Raya (#2154): inside `try`, an async `return` awaits a returned future,
+    // so the `try` sees its error and a `finally` runs after it.
+    sc_async_return.transformLibraries(libraries, coreTypes, hierarchy);
+    logger?.call("Transformed sc async returns");
 
     bool productMode = environmentDefines!["dart.vm.product"] == "true";
     lowering.transformLibraries(
