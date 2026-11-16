@@ -2,6 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
+// Requirements=tsan
+// Raya (SP-017): runs in TSan builds (`--sanitizer=tsan`); see Feature.tsan in
+// pkg/test_runner.
+
 // VMOptions=--experimental-shared-data --no-osr --no-background-compilation
 
 import "dart:ffi";
@@ -15,9 +19,18 @@ class Box {
   int foo = 0;
 }
 
+// Raya (SP-017): shared fields must be final now; `main` sets this one with
+// UnsafeSetSharedTo before anything reads it, so the (lazy) initializer never
+// runs. Its result isn't known at compile time (the AOT compiler would
+// otherwise fold `box!`).
 @pragma("vm:entry-point")
 @pragma("vm:shared")
-Box? box;
+final Box? box = _setByMain();
+
+@pragma("vm:never-inline")
+Box? _setByMain() => int.parse("1") == 0
+    ? Box()
+    : throw StateError("box read before main set it");
 
 @pragma("vm:never-inline")
 dataRaceFromMain() {

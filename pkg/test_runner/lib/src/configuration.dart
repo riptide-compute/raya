@@ -452,6 +452,9 @@ class TestConfiguration {
       // Compile-only configurations (runtime none) still check such tests'
       // static errors.
       if (runtime == Runtime.vm || runtime == Runtime.none) Feature.jit,
+
+      if (sanitizer == Sanitizer.asan) Feature.asan,
+      if (sanitizer == Sanitizer.tsan) Feature.tsan,
     };
   }
 

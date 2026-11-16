@@ -1,6 +1,0 @@
-vm	dart/asan/*	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$sanitizer != asan]	
-vm	dart/asan/read_test/none	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[(all)]	
-vm	dart/asan/write_test/none	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[(all)]	
-vm	dart/msan/*	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$sanitizer != msan]	
-vm	dart/msan/read_test/none	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[(all)]	
-vm	dart/tsan/*	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$sanitizer != tsan]	
