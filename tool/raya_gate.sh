@@ -8,6 +8,7 @@
 #   RAYA_PUSH=1     push raya/main and the tag to origin when green
 #   RAYA_TAG=0      fast-forward raya/main but don't tag (a patch landing between releases; the release flow tags)
 #   RAYA_JOBS       ninja and tools/test.py parallelism (default: half the cores)
+# Every test must pass: Raya keeps no known-failures list (#2154).
 set -euo pipefail
 tag="${1:?usage: $0 <release-tag>}"
 root="$(cd "$(dirname "$0")/.." && pwd)"; cd "$root"
@@ -61,15 +62,17 @@ tool/raya_check_splorbird_link.sh "$dm" > "$log_dir/guard-SP-010.log" 2>&1 \
 cat "$log_dir/guard-SP-010.log" >> "$log_dir/guard-SP-009.log"
 sed 's/^/   /' "$log_dir/guard-SP-009.log" | grep 'OK:'
 
-echo "== vm/dart (JIT and AOT); only tool/raya_known_failures.txt may fail"
-for cfg in "dartk vm" "dartkp dart_precompiled"; do
-  set -- $cfg
-  python3 tools/test.py -m release -a arm64 -j "$jobs" -c "$1" -r "$2" --progress line vm/dart > "$log_dir/vm-$1.log" 2>&1 || true
-  grep -q "tests passed" "$log_dir/vm-$1.log" || fail "vm/dart $1 did not finish (see $log_dir/vm-$1.log)"
-  unexpected="$({ grep '^FAILED:' "$log_dir/vm-$1.log" || true; } | awk '{print $NF}' | while read -r t; do
-    grep -q "^$1 $t " tool/raya_known_failures.txt || echo "$t"; done)"
-  [[ -z "$unexpected" ]] || fail "vm/dart $1: $(echo $unexpected)"
-  echo "   $1: $(grep -o '[0-9]* tests passed.*' "$log_dir/vm-$1.log")"
+echo "== vm/dart (JIT and AOT), language and standalone (AOT); every test must pass"
+# Raya (#2154): no known-failures list; a failing test stops the gate.
+for run in "dartk vm vm/dart" "dartkp dart_precompiled vm/dart" "dartkp dart_precompiled language" \
+           "dartkp dart_precompiled standalone"; do
+  set -- $run
+  log="$log_dir/${3%%/*}-$1.log"  # vm-dartk.log, vm-dartkp.log, language-dartkp.log, standalone-dartkp.log
+  python3 tools/test.py -m release -a arm64 -j "$jobs" -c "$1" -r "$2" --progress line "$3" > "$log" 2>&1 || true
+  grep -q "tests\{0,1\} passed" "$log" || fail "$3 $1 did not finish (see $log)"
+  failed="$({ grep '^FAILED:' "$log" || true; } | awk '{print $NF}')"
+  [[ -z "$failed" ]] || fail "$3 $1: $(echo $failed) (see $log)"
+  echo "   $3 $1: $(grep -o '[0-9]* tests\{0,1\} passed.*\|All [0-9]* tests\{0,1\} passed' "$log" | tail -1)"
 done
 
 echo "== monorepo pure-Dart packages"
