@@ -381,6 +381,13 @@ bool File::Create(Namespace* namespc, const char* name, bool exclusive) {
 bool File::CreateLink(Namespace* namespc,
                       const char* name,
                       const char* target) {
+  // Raya (SP-016): XNU's symlink() accepts an empty target and makes a link
+  // that resolves nowhere; Linux and Android refuse it with ENOENT. Refuse it
+  // here too, so `Link.create('')` throws on every platform.
+  if (target[0] == '\0') {
+    errno = ENOENT;
+    return false;
+  }
   int status = NO_RETRY_EXPECTED(symlink(target, name));
   return (status == 0);
 }
