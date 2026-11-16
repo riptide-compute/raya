@@ -65,7 +65,7 @@ sed 's/^/   /' "$log_dir/guard-SP-009.log" | grep 'OK:'
 echo "== vm/dart (JIT and AOT), language and standalone (AOT); every test must pass"
 # Raya (#2154): no known-failures list; a failing test stops the gate.
 for run in "dartk vm vm/dart" "dartkp dart_precompiled vm/dart" "dartkp dart_precompiled language" \
-           "dartkp dart_precompiled standalone"; do
+           "dartk vm standalone" "dartkp dart_precompiled standalone"; do
   set -- $run
   log="$log_dir/${3%%/*}-$1.log"  # vm-dartk.log, vm-dartkp.log, language-dartkp.log, standalone-dartkp.log
   python3 tools/test.py -m release -a arm64 -j "$jobs" -c "$1" -r "$2" --progress line "$3" > "$log" 2>&1 || true
