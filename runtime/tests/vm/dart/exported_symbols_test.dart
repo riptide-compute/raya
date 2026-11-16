@@ -77,6 +77,8 @@ main() {
     "Dart_CreateAppAOTSnapshotAsElf",
     "Dart_CreateAppAOTSnapshotAsElfs",
     "Dart_CreateAppAOTSnapshotAsBinary",
+    // Raya (#2154): deferred loading units as Mach-O dylibs.
+    "Dart_CreateAppAOTSnapshotAsMachODylibs",
     "Dart_CreateAppJITSnapshotAsBlobs",
     "Dart_CreateIsolateGroup",
     "Dart_CreateIsolateGroupFromKernel",

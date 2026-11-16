@@ -640,6 +640,16 @@ static void NextElfCallback(void* callback_data,
                   write_debug_callback_data, elf_filename, "so");
 }
 
+// Raya (#2154): Mach-O loading units, named like the ELF ones so the
+// embedder's deferred-load handler finds "<snapshot>-<id>.part.so".
+static void NextMachOCallback(void* callback_data,
+                              intptr_t loading_unit_id,
+                              void** write_callback_data,
+                              void** write_debug_callback_data) {
+  NextLoadingUnit(callback_data, loading_unit_id, write_callback_data,
+                  write_debug_callback_data, macho_filename, "so");
+}
+
 static void CreateAndWritePrecompiledSnapshot() {
   ASSERT(IsSnapshottingForPrecompilation());
 
@@ -676,11 +686,13 @@ static void CreateAndWritePrecompiledSnapshot() {
       filename = macho_filename;
       object_filename = macho_object_filename;
       format = Dart_AotBinaryFormat_MachO_Dylib;
-      // Not currently implemented.
-      next_callback = nullptr;
-      create_multiple_callback = nullptr;
-      if (loading_unit_manifest_filename != nullptr) {
-        PrintErrAndExit("error: deferred loading not implemented for Mach-O");
+      next_callback = NextMachOCallback;
+      create_multiple_callback = Dart_CreateAppAOTSnapshotAsMachODylibs;
+      if (loading_unit_manifest_filename != nullptr &&
+          macho_object_filename != nullptr) {
+        PrintErrAndExit(
+            "error: --macho-object can't be combined with "
+            "--loading-unit-manifest");
       }
       break;
     case kAppAOTPECoffObj:
