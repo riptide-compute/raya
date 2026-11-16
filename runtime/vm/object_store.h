@@ -146,11 +146,13 @@ class ObjectPointerVisitor;
   RW(Class, ffi_native_type_class)                                             \
   ARW_AR(WeakArray, symbol_table)                                              \
   ARW_AR(WeakArray, regexp_table)                                              \
-  RW(Array, canonical_types)                                                   \
-  RW(Array, canonical_function_types)                                          \
-  RW(Array, canonical_record_types)                                            \
-  RW(Array, canonical_type_parameters)                                         \
-  RW(Array, canonical_type_arguments)                                          \
+  /* Raya (SP-015): relaxed atomics, read by parallel AOT workers that do */  \
+  /* not hold the table's lock (IsOrderFreeTable in precompiler.cc). */        \
+  ARW_RELAXED(Array, canonical_types)                                          \
+  ARW_RELAXED(Array, canonical_function_types)                                 \
+  ARW_RELAXED(Array, canonical_record_types)                                   \
+  ARW_RELAXED(Array, canonical_type_parameters)                                \
+  ARW_RELAXED(Array, canonical_type_arguments)                                 \
   RW(Library, async_library)                                                   \
   RW(Library, core_library)                                                    \
   RW(Library, _compact_hash_library)                                           \
