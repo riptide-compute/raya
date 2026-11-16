@@ -34,9 +34,9 @@ void runServerProcess() {
     });
 
     var sw = new Stopwatch()..start();
-    var script = Platform.script
-        .resolve('http_client_stays_alive_test.dart')
-        .toFilePath();
+    // Raya (SP-017): the child is this test's own program (the source in JIT,
+    // the AOT snapshot in AOT).
+    var script = Platform.script.toFilePath();
     var arguments = <String>[]
       ..addAll(Platform.executableArguments)
       ..add(script)

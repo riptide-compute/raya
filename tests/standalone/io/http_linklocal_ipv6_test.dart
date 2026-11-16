@@ -1,68 +1,65 @@
 // Copyright (c) 2019, the Dart project authors.  Please see the AUTHORS file
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
-import 'dart:async';
+
+// Raya (SP-017): serves HTTP on a link-local IPv6 address with a zone id
+// (`fe80::...%<interface>`) and fetches from it. Upstream needed a hand-made
+// tap0 interface; this uses the link-local address the host already has,
+// preferring the loopback's (macOS always gives lo0 `fe80::1%lo0`).
 import 'dart:io';
 
-import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';
 
-void main() {
-  // A virtual tun/tap interface should be created with following instructions:
-  // Create an interface with name [tap0],
-  //    sudo ip tuntap add name [tap0] mode tap
-  // Assign an ipv6 address [fe80:1::1],
-  //    sudo ip -6 addr add dev [tap0] [fe80:1::1] scope link nodad
-  // Check for virtual interface with ipv6 set,
-  //    ip address show
-  asyncStart();
+Future<InternetAddress> linkLocalAddress() async {
+  final interfaces = await NetworkInterface.list(
+    includeLoopback: true,
+    includeLinkLocal: true,
+    type: InternetAddressType.IPv6,
+  );
+  InternetAddress? any;
+  for (final interface in interfaces) {
+    for (final address in interface.addresses) {
+      if (!address.isLinkLocal) continue;
+      if (interface.name.startsWith('lo')) return address;
+      any ??= address;
+    }
+  }
+  Expect.isNotNull(any, 'the host has no link-local IPv6 address');
+  return any!;
+}
+
+Future<void> main() async {
+  final address = await linkLocalAddress();
+  final zone = address.address.indexOf('%');
+  Expect.isTrue(zone > 0, 'link-local address without a zone id: $address');
+  // The address parses back to itself, zone id included.
+  Expect.equals(address.address, InternetAddress(address.address).address);
+
+  final server = await HttpServer.bind(address.address, 0);
+  server.listen((request) {
+    request.response.write('link-local');
+    request.response.close();
+  });
   try {
-    // Make sure the address here is the same as what it shows in
-    // "ip address show"
-    var ipv6 = 'fe80:1::1%tap0';
-
-    // Parses a Link-local address on Linux and Windows will throw an exception.
-    InternetAddress(ipv6);
-
-    HttpServer.bind(ipv6, 0).then((server) {
-      server.listen((request) {
-        var timer = new Timer.periodic(const Duration(milliseconds: 0), (_) {
-          request.response.write(
-            'data:${new DateTime.now().millisecondsSinceEpoch}\n\n',
-          );
-        });
-        request.response.done
-            .whenComplete(() {
-              timer.cancel();
-            })
-            .catchError((_) {});
-      });
-
-      var client = new HttpClient();
-      client
-          .getUrl(Uri.parse("http://[${ipv6}]:${server.port}"))
-          .then((request) => request.close())
-          .then((response) {
-            print(
-              'response: status code: ${response.statusCode}, reason: ${response.reasonPhrase}',
-            );
-            int bytes = 0;
-            response.listen(
-              (data) {
-                bytes += data.length;
-                if (bytes > 100) {
-                  client.close(force: true);
-                }
-              },
-              onError: (error) {
-                server.close();
-              },
-            );
-          });
-      asyncEnd();
-    });
-  } catch (e) {
-    Expect.fail('SocketException: $e');
-    asyncEnd();
+    // RFC 6874: the zone id's `%` is written `%25` in a URI.
+    final host =
+        '${address.address.substring(0, zone)}%25${address.address.substring(zone + 1)}';
+    final client = HttpClient();
+    try {
+      final request = await client.getUrl(
+        Uri.parse('http://[$host]:${server.port}/'),
+      );
+      final response = await request.close();
+      Expect.equals(HttpStatus.ok, response.statusCode);
+      final body = await response
+          .cast<List<int>>()
+          .transform(const SystemEncoding().decoder)
+          .join();
+      Expect.equals('link-local', body);
+    } finally {
+      client.close(force: true);
+    }
+  } finally {
+    await server.close();
   }
 }

@@ -5,8 +5,6 @@
 # Tests using the multitest feature where failure is expected should *also* be
 # listed in tests/lib/analyzer/analyze_tests.status without the "standalone"
 # prefix.
-io/http_close_stack_overflow_test: Skip # The test is heavy loaded. Should be used for manual test.
-io/http_linklocal_ipv6_test: SkipByDesign # This needs manual test.
 io/large_file_read_small_file_test: Slow, Pass # Test reads small file 1M times
 io/many_pending_secure_sockets_test: Slow, Pass # Creates many TLS connections.
 io/non_utf8_directory_test: Skip # Issue 33519. Temp files causing bots to go purple.
@@ -23,9 +21,6 @@ stack_trace/rethrow_error_test/none: SkipByDesign # Relies on symbolic stack tra
 stack_trace/rethrow_error_test/withtraceparameter: SkipByDesign # Relies on symbolic stack traces.
 stack_trace/rethrow_nonerror_test: SkipByDesign # Relies on symbolic stack traces.
 stack_trace/stack_trace_test: SkipByDesign # Relies on symbolic stack traces.
-
-[ $builder_tag != dwarf ]
-io/socket_connect_dwarf_stacktrace_test: SkipByDesign # Is set up to decode dwarf stack traces
 
 [ $builder_tag == no_ipv6 ]
 io/http_ipv6_test: SkipByDesign
@@ -45,10 +40,6 @@ io/socket_sigpipe_test: SkipByDesign # Spawns server process using Platform.exec
 [ $compiler == dart2analyzer ]
 deferred_transitive_import_error_test: Skip
 
-[ $compiler == dart2bytecode ]
-io/http_redirect_test: SkipByDesign # dart:mirrors is not supported.
-io/issue_46436_test: SkipByDesign # dart:mirrors is not supported.
-
 [ $compiler == dartkp ]
 lazy_async_stack_test: Skip # Flaky.
 
@@ -63,11 +54,8 @@ no_support_timeline_test: SkipByDesign
 verbose_gc_to_bmu_test: SkipByDesign # No verbose_gc in product mode
 
 [ $runtime == dart_precompiled ]
-http_launch_test: Skip
 io/addlatexhash_test: Skip
-io/issue_46436_test: SkipByDesign # Uses mirrors.
 io/print_test: SkipByDesign # Attempts to spawn dart using Platform.executable
-io/socket_sigpipe_test: SkipByDesign # Spawns server process using Platform.executable
 verbose_gc_to_bmu_test: Skip # Attempts to spawn dart using Platform.executable
 
 [ $sanitizer == asan ]
@@ -98,9 +86,6 @@ dwarf_stack_trace_test: SkipByDesign # Due to instruction canonicalization we ca
 
 [ $runtime == vm && $system == linux ]
 io/http_basic_test: Slow, Pass # Issue 28046, These tests might be slow on an opt counter threshold bot. They also time out on the bot occasionally => flaky test issue 28046
-
-[ $system == macos && ($runtime == dart_precompiled || $runtime == vm) ]
-io/socket_many_connections_test: Skip # This test fails with "Too many open files" on the Mac OS buildbot. This is expected as MacOS by default runs with a very low number of allowed open files ('ulimit -n' says something like 256).
 
 [ $compiler == dart2js || $compiler == dart2wasm || $compiler == ddc ]
 *: SkipByDesign

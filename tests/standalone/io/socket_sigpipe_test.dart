@@ -3,6 +3,8 @@
 // BSD-style license that can be found in the LICENSE file.
 //
 // Tests that SIGPIPE won't terminate websocket client dart app.
+//
+// OtherResources=socket_sigpipe_test_server.dart
 
 import 'dart:async';
 import 'dart:convert';
@@ -15,6 +17,7 @@ import 'package:ffi/ffi.dart';
 import 'package:path/path.dart' as p;
 
 import '../../../tests/ffi/dylib_utils.dart';
+import '../child_dart.dart';
 
 final class Isolate extends Opaque {}
 
@@ -34,7 +37,7 @@ abstract class FfiBindings {
 Future<void> main() async {
   asyncStart();
 
-  final server = await Process.start(Platform.executable, <String>[
+  final server = await Process.start(dartExecutable, <String>[
     p.join(
       p.dirname(Platform.script.toFilePath()),
       "socket_sigpipe_test_server.dart",

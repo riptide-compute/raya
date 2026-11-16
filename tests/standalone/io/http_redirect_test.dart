@@ -7,7 +7,7 @@ import "package:expect/expect.dart";
 
 import "dart:async";
 import "dart:io";
-import "dart:mirrors";
+import "dart:_http" show TestingClass$_HttpClient;
 
 Future<HttpServer> setupServer({Uri? targetServer}) {
   final completer = new Completer<HttpServer>();
@@ -493,25 +493,17 @@ void testAutoRedirectWithHeaders() {
 }
 
 void testShouldCopyHeadersOnRedirect() {
-  final clientClass = reflect(HttpClient()).type;
-  final fnName = Symbol("shouldCopyHeaderOnRedirect");
-
+  // Raya (SP-017): through the testing alias instead of dart:mirrors, so the
+  // test runs in AOT too.
   shouldCopyHeaderOnRedirect(
     String headerKey,
     Uri originalUrl,
     Uri redirectUrl,
-  ) =>
-      clientClass
-              .invoke(
-                fnName,
-                [headerKey],
-                {
-                  Symbol("originalUrl"): originalUrl,
-                  Symbol("redirectUrl"): redirectUrl,
-                },
-              )
-              .reflectee
-          as bool;
+  ) => TestingClass$_HttpClient.shouldCopyHeaderOnRedirect(
+    headerKey,
+    originalUrl: originalUrl,
+    redirectUrl: redirectUrl,
+  );
 
   checkShouldCopyHeader(
     String headerKey,
