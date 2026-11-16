@@ -98,6 +98,12 @@ class TestCase {
 
   Expectation get result => lastCommandOutput.result(this);
   Expectation get realExpected {
+    // Raya (#2154): a test that deliberately writes non-UTF-8 output can't say
+    // so with a marker in its source; the status file is the only place that
+    // records it, so honor that one outcome from there.
+    if (expectedOutcomes.contains(Expectation.nonUtf8Error)) {
+      return Expectation.nonUtf8Error;
+    }
     if (hasCrash) {
       return Expectation.crash;
     }
