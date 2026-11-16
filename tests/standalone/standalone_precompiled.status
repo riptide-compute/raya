@@ -37,7 +37,6 @@ io/process_stderr_test: Skip
 io/process_stdin_transform_unsubscribe_test: Skip
 io/process_stdout_test: Skip
 io/process_sync_test: Skip
-io/raw_datagram_socket_test: Skip
 io/regress_7191_test: Skip
 io/regress_7679_test: Skip
 io/secure_unauthorized_test: Skip
