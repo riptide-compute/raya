@@ -6823,6 +6823,31 @@ mixinApplicationNoConcreteMemberContext:
   problemMessage: "This is the super-access that doesn't have a concrete target."
   severity: CONTEXT
 
+# Raya (#2154): the concrete member a mixin's super-invocation reaches must be a
+# valid override of the member the mixin invokes.
+mixinApplicationConcreteSuperInvokedMemberType:
+  parameters:
+    Name memberName: The name of the super-invoked member.
+    Type mixinMemberType: The type of the member the mixin super-invokes.
+    Type concreteMemberType: The type of the concrete member in the superclass.
+  problemMessage: "The super-invoked member '#memberName' has the type '#mixinMemberType', and the concrete member in the class has the type '#concreteMemberType'."
+  script: |
+    abstract class OptionalArgument {
+      num foo([num x]);
+    }
+    class Base {
+      num foo(num x) => x;
+    }
+    abstract class Super extends Base implements OptionalArgument {
+      num foo([num x]);
+    }
+    mixin Mixin on OptionalArgument {
+      num bar() => super.foo();
+    }
+    class Class extends Super with Mixin {
+      num foo([num x = 0]) => x;
+    }
+
 indexOutOfBoundInRecordIndexGet:
   parameters:
     int index: The index that was used.
