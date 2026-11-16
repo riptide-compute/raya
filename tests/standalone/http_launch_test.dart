@@ -25,8 +25,10 @@ import 'dart:io';
 
 import 'package:expect/expect.dart';
 
-String pathToExecutable = Platform.executable;
-List<String> executableArguments = Platform.executableArguments
+import 'child_dart.dart';
+
+String pathToExecutable = dartExecutable;
+List<String> executableArguments = dartExecutableArguments
     .where((arg) => !arg.startsWith('--packages='))
     .toList();
 Uri pathOfData = Platform.script.resolve('http_launch_data/');

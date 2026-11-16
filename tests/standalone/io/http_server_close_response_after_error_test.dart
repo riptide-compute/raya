@@ -11,6 +11,8 @@
 import 'dart:async';
 import 'dart:io';
 
+import '../child_dart.dart';
+
 const CLIENT_SCRIPT = "http_server_close_response_after_error_client.dart";
 
 void main() {
@@ -25,9 +27,9 @@ void main() {
       );
     });
     Process.run(
-      Platform.executable,
+      dartExecutable,
       []
-        ..addAll(Platform.executableArguments)
+        ..addAll(dartExecutableArguments)
         ..addAll([
           Platform.script.resolve(CLIENT_SCRIPT).toString(),
           server.port.toString(),

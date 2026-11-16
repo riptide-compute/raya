@@ -33,12 +33,26 @@ class SocketManyConnectionsTest {
       }
     }
 
-    for (int i = 0; i < connectionsCount; i++) {
+    // Raya (SP-017): at most [inFlight] connects pending at a time, below the
+    // listen backlog (SOMAXCONN, 128 on macOS): when the server isolate is
+    // slow to accept under load, a full accept queue makes macOS reset new
+    // connections. All [connectionsCount] connections still end up open at
+    // once.
+    const inFlight = 64;
+    int next = 0;
+    void connectNext() {
+      if (next == connectionsCount) return;
+      final i = next++;
       Socket.connect(TestingServer.HOST, _port).then((socket) {
         Expect.isNotNull(socket);
         _sockets[i] = socket;
         connectHandler();
+        connectNext();
       });
+    }
+
+    for (int i = 0; i < inFlight; i++) {
+      connectNext();
     }
   }
 
