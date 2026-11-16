@@ -75,6 +75,32 @@ for run in "dartk vm vm/dart" "dartkp dart_precompiled vm/dart" "dartkp dart_pre
   echo "   $3 $1: $(grep -o '[0-9]* tests\{0,1\} passed.*\|All [0-9]* tests\{0,1\} passed' "$log" | tail -1)"
 done
 
+echo "== sanitizers: vm/dart/asan and vm/dart/tsan in ASan and TSan builds (JIT and AOT)"
+# Raya (SP-017): the sanitizer tests (`Requirements=asan`/`tsan`) run here instead of being skipped. Same args as the
+# main build plus is_asan/is_tsan, without codesigning_identity: an ad-hoc signature with the hardened runtime makes
+# dyld refuse clang's sanitizer runtime dylib (different Team IDs). Built once, then incremental.
+for san in asan tsan; do
+  sd="$root/xcodebuild/Release$(echo "$san" | tr a-z A-Z)ARM64"
+  want="$(sed -e "s/^is_$san = .*/is_$san = true/" -e '/^codesigning_identity/d' "$out/args.gn")"
+  if [[ ! -f "$sd/args.gn" ]] || [[ "$want" != "$(cat "$sd/args.gn")" ]]; then
+    mkdir -p "$sd"; echo "$want" > "$sd/args.gn"
+    buildtools/gn gen "$sd" > "$log_dir/build-$san-gn.log" 2>&1 || fail "gn gen $sd (see $log_dir/build-$san-gn.log)"
+  fi
+  rm -f "$sd/gen/runtime/version.cc"; touch "$sd/args.gn"
+  buildtools/ninja/ninja -j "$jobs" -C "$sd" dart dartvm dartaotruntime gen_snapshot vm_platform.dill run_vm_tests \
+    ffi_test_functions > "$log_dir/build-$san.log" 2>&1 || fail "$san build (see $log_dir/build-$san.log)"
+  for run in "dartk vm" "dartkp dart_precompiled"; do
+    set -- $run
+    log="$log_dir/vm-$san-$1.log"
+    python3 tools/test.py -m release -a arm64 --sanitizer="$san" -j "$jobs" -c "$1" -r "$2" --progress line \
+      "vm/dart/$san/.*" > "$log" 2>&1 || true
+    grep -q "tests\{0,1\} passed" "$log" || fail "vm/dart/$san $1 did not finish (see $log)"
+    failed="$({ grep '^FAILED:' "$log" || true; } | awk '{print $NF}')"
+    [[ -z "$failed" ]] || fail "vm/dart/$san $1: $(echo $failed) (see $log)"
+    echo "   vm/dart/$san $1: $(grep -o '[0-9]* tests\{0,1\} passed.*\|All [0-9]* tests\{0,1\} passed' "$log" | tail -1)"
+  done
+done
+
 echo "== monorepo pure-Dart packages"
 mono="${RAYA_MONOREPO:?set RAYA_MONOREPO}"
 # An APFS clone of packages/ with the other top-level entries symlinked (for tests that read repo files); the checkout

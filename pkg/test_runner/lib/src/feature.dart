@@ -48,7 +48,14 @@ class Feature {
   /// `Requirements=jit` instead of a status-file skip for AOT.
   static const jit = Feature._("jit");
 
+  /// An AddressSanitizer build (`--sanitizer=asan`). Raya (SP-017).
+  static const asan = Feature._("asan");
+
+  /// A ThreadSanitizer build (`--sanitizer=tsan`). Raya (SP-017).
+  static const tsan = Feature._("tsan");
+
   static const all = [
+    asan,
     checkedExplicitCasts,
     checkedImplicitDowncasts,
     checkedParameters,
@@ -56,6 +63,7 @@ class Feature {
     jsNumbers,
     nativeNumbers,
     readableTypeStrings,
+    tsan,
   ];
 
   final String name;

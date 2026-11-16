@@ -2,8 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Formatting can break multitests.
-// dart format off
+// Requirements=asan
+// Raya (SP-017): runs in ASan builds (`--sanitizer=asan`); see Feature.asan in
+// pkg/test_runner. Was a multitest with one section per element type, whose
+// "none" section had no `p` and couldn't compile; the parent now runs the
+// testee once per type.
 
 import "dart:ffi";
 import "dart:io";
@@ -14,55 +17,93 @@ external Pointer malloc(int size);
 @Native<Void Function(Pointer)>(symbol: 'free')
 external void free(Pointer ptr);
 
+// Element type, allocation size and access size of each case.
+const cases = <String, int>{
+  "int8": 1,
+  "uint8": 1,
+  "int16": 2,
+  "uint16": 2,
+  "int32": 4,
+  "uint32": 4,
+  "int64": 8,
+  "uint64": 8,
+  "float32": 4,
+  "float64": 8,
+};
+
 @pragma("vm:never-inline")
-expectedFunction() {
-  var p = malloc(1).cast<Int8>();   //# int8: ok
-  var p = malloc(1).cast<Uint8>();  //# uint8: ok
-  var p = malloc(2).cast<Int16>();  //# int16: ok
-  var p = malloc(2).cast<Uint16>(); //# uint16: ok
-  var p = malloc(4).cast<Int32>();  //# int32: ok
-  var p = malloc(4).cast<Uint32>(); //# uint32: ok
-  var p = malloc(8).cast<Int64>();  //# int64: ok
-  var p = malloc(8).cast<Uint64>(); //# uint64: ok
-  var p = malloc(4).cast<Float>();  //# float32: ok
-  var p = malloc(8).cast<Double>(); //# float64: ok
-  free(p);
-  p[0] = 0;  // ASAN: heap-use-after-free
+expectedFunction(String type) {
+  switch (type) {
+    case "int8":
+      var p = malloc(1).cast<Int8>();
+      free(p);
+      p[0] = 0;  // ASAN: heap-use-after-free
+    case "uint8":
+      var p = malloc(1).cast<Uint8>();
+      free(p);
+      p[0] = 0;  // ASAN: heap-use-after-free
+    case "int16":
+      var p = malloc(2).cast<Int16>();
+      free(p);
+      p[0] = 0;  // ASAN: heap-use-after-free
+    case "uint16":
+      var p = malloc(2).cast<Uint16>();
+      free(p);
+      p[0] = 0;  // ASAN: heap-use-after-free
+    case "int32":
+      var p = malloc(4).cast<Int32>();
+      free(p);
+      p[0] = 0;  // ASAN: heap-use-after-free
+    case "uint32":
+      var p = malloc(4).cast<Uint32>();
+      free(p);
+      p[0] = 0;  // ASAN: heap-use-after-free
+    case "int64":
+      var p = malloc(8).cast<Int64>();
+      free(p);
+      p[0] = 0;  // ASAN: heap-use-after-free
+    case "uint64":
+      var p = malloc(8).cast<Uint64>();
+      free(p);
+      p[0] = 0;  // ASAN: heap-use-after-free
+    case "float32":
+      var p = malloc(4).cast<Float>();
+      free(p);
+      p[0] = 0;  // ASAN: heap-use-after-free
+    case "float64":
+      var p = malloc(8).cast<Double>();
+      free(p);
+      p[0] = 0;  // ASAN: heap-use-after-free
+  }
 }
 
 main(List<String> arguments) {
-  if (arguments.contains("--testee")) {
-    expectedFunction();
+  if (arguments.length == 2 && arguments[0] == "--testee") {
+    expectedFunction(arguments[1]);
     return;
   }
 
-  var exec = Platform.executable;
-  var args = [
-    ...Platform.executableArguments,
-    Platform.script.toFilePath(),
-    "--testee",
-  ];
-  print("+ $exec ${args.join(' ')}");
+  for (final MapEntry(key: type, value: size) in cases.entries) {
+    var exec = Platform.executable;
+    var args = [
+      ...Platform.executableArguments,
+      Platform.script.toFilePath(),
+      "--testee",
+      type,
+    ];
+    print("+ $exec ${args.join(' ')}");
 
-  var result = Process.runSync(exec, args);
-  print("Command stdout:");
-  print(result.stdout);
-  print("Command stderr:");
-  print(result.stderr);
+    var result = Process.runSync(exec, args);
+    print("Command stdout:");
+    print(result.stdout);
+    print("Command stderr:");
+    print(result.stderr);
 
-  Expect.notEquals(0, result.exitCode);
-  Expect.contains("AddressSanitizer: heap-use-after-free", result.stderr);
-  Expect.contains("WRITE of size 1", result.stderr);  //# int8: ok
-  Expect.contains("WRITE of size 1", result.stderr);  //# uint8: ok
-  Expect.contains("WRITE of size 2", result.stderr);  //# int16: ok
-  Expect.contains("WRITE of size 2", result.stderr);  //# uint16: ok
-  Expect.contains("WRITE of size 4", result.stderr);  //# int32: ok
-  Expect.contains("WRITE of size 4", result.stderr);  //# uint32: ok
-  Expect.contains("WRITE of size 8", result.stderr);  //# int64: ok
-  Expect.contains("WRITE of size 8", result.stderr);  //# uint64: ok
-  Expect.contains("WRITE of size 4", result.stderr);  //# float32: ok
-  Expect.contains("WRITE of size 8", result.stderr);  //# float64: ok
-  if (Platform.executable.contains("aotruntime") && !Platform.isWindows) {
-    Expect.contains("expectedFunction", result.stderr);
+    Expect.notEquals(0, result.exitCode, type);
+    Expect.contains("AddressSanitizer: heap-use-after-free", result.stderr);
+    Expect.contains("WRITE of size $size", result.stderr);
+    if (Platform.executable.contains("aotruntime") && !Platform.isWindows) {
+      Expect.contains("expectedFunction", result.stderr);
+    }
   }
 }

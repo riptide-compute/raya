@@ -17,8 +17,6 @@ cc/MutatorMarkerRace_ReleaseHeader: Pass, Fail # Comparison to demonstrate race,
 cc/TTS_STC_ManyAsserts: Pass, Slow # Generates 10k classes that are put into an STC via assert checks.
 cc/TypeArguments_Cache_ManyInstantiations: Pass, Slow
 dart/analyze_snapshot_binary_test: Pass, Slow # Runs various subprocesses for testing AOT.
-dart/asan/read_test/none: SkipByDesign
-dart/asan/write_test/none: SkipByDesign
 dart/async_igoto_threshold_flag_test: Pass, Slow
 dart/b162922506_test: Pass, Slow # Generated very large program
 dart/boxmint_test: Pass, Slow # Uses slow path
@@ -33,7 +31,6 @@ dart/incompatible_loading_unit_test: Pass, Slow # Spawns several subprocesses
 dart/isolates/*: Pass, Slow # Tests use many isolates and take a longer time.
 dart/isolates/fast_object_copy_test: Pass, Slow # Slow due to doing a lot of transitive object copies.
 dart/minimal_kernel_test: Pass, Slow # Spawns several subprocesses
-dart/msan/read_test/none: SkipByDesign
 dart/print_object_layout_test: Pass, Slow # Spawns several subprocesses
 dart/regress32619_test: Pass, Slow
 dart/sc_parallel_aot_test: Pass, Slow # Raya (SP-015): runs gen_snapshot 10 times, three with a 1 MB new space.
@@ -152,12 +149,6 @@ dart/symbolized_dart_crash_test: Skip # Stack dump code excluded from product mo
 [ $sanitizer == asan ]
 dart/transferable_throws_oom_test: SkipByDesign # This test tries to allocate too much memory on purpose. Still dartbug.com/37188
 
-[ $sanitizer != asan ]
-dart/asan/*: SkipByDesign
-
-[ $sanitizer != msan ]
-dart/msan/*: SkipByDesign
-
 [ $sanitizer != none ]
 cc/AllocationSinking_Arrays: SkipByDesign # Sanitizers build different flow graphs
 cc/AllocationSinking_Records: SkipByDesign # Sanitizers build different flow graphs
@@ -192,9 +183,6 @@ dart/trigger_gc_in_native_test: Skip # This test crashes on the bot, but not loc
 dart/unobfuscated_static_symbols_test: Pass, Slow # Test includes creating several snapshots in both ELF and assembly modes.
 dart/use_strip_flag_test: Pass, Slow # This test can take a longer time to complete.
 dart/v8_snapshot_profile_writer_test: SkipSlow
-
-[ $sanitizer != tsan ]
-dart/tsan/*: SkipByDesign
 
 [ $system == android ]
 dart/isolates/dart_api_create_lightweight_isolate_test: SkipByDesign # On android this test does not work due to not being able to identify library uri.
