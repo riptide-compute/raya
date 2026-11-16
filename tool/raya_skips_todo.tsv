@@ -1,46 +1,20 @@
-vm	cc/DebuggerAPI_InterruptIsolate	SkipSlow	JIT	runtime/tests/vm/vm.status	[$compiler == dartk && $runtime == vm]	
-vm	cc/Debugger_Rewind_Optimized	SkipSlow	JIT	runtime/tests/vm/vm.status	[$compiler == dartk && $runtime == vm]	
-vm	cc/IsolateReload_KernelIncrementalCompile	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	
-vm	cc/IsolateReload_KernelIncrementalCompileAppAndLib	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	
-vm	cc/IsolateReload_KernelIncrementalCompileExpression	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	
-vm	cc/IsolateReload_KernelIncrementalCompileGenerics	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	
-vm	cc/Mixin_PrivateSuperResolution	Skip	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	
-vm	cc/Mixin_PrivateSuperResolutionCrossLibraryShouldFail	Skip	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	
 vm	dart/appjit*	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	Test needs to run from source
 vm	dart/asan/*	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$sanitizer != asan]	
 vm	dart/asan/read_test/none	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[(all)]	
 vm	dart/asan/write_test/none	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[(all)]	
 vm	dart/await_type_check_with_dynamic_loading_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler == dartkp]	Uses dart:mirrors.
 vm	dart/b162922506_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	Only run in JIT
-vm	dart/base_il_serialization	SkipByDesign	JIT	runtime/tests/vm/vm.status	[$compiler != dartkp]	Serialization currently supported only when compiling with --aot.
-vm	dart/ctrlc_handling_test	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$system != windows]	
-vm	dart/data_uri_import_test/none	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[(all)]	
 vm	dart/data_uri_spawn_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$runtime == dart_precompiled || $runtime == vm && $simulator]	Isolate.spawnUri
-vm	dart/disassemble_aot_test	SkipByDesign	JIT	runtime/tests/vm/vm.status	[$compiler != dartkp]	runs gen snapshot.
-vm	dart/emit_aot_size_info_flag_test	SkipByDesign	JIT	runtime/tests/vm/vm.status	[$mode == debug || $runtime != dart_precompiled || $system == android]	This test is for VM AOT only and is quite slow (so we don't run it in debug mode).
-vm	dart/entrypoints/aot/*	SkipByDesign	JIT	runtime/tests/vm/vm.status	[$compiler != dartkp]	These tests should only run on AOT.
 vm	dart/entrypoints/jit/*	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	These tests should only run on JIT.
-vm	dart/entrypoints_verification_test	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$arch != x64 || $system != linux || $hot_reload || $compiler != dartk && $compiler != dartkp]	Enough to test on x64 Linux.
 vm	dart/finalizer/finalizer_isolate_groups_run_gc_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler == dartkp]	Isolate.spawnUri is not supported in AOT.
 vm	dart/finalizer/finalizer_isolate_groups_run_gc_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$runtime == dart_precompiled || $runtime == vm && $simulator]	uses spawnUri.
-vm	dart/isolates/send_object_to_spawn_uri_isolate_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$runtime == dart_precompiled || $runtime == vm && $simulator]	uses spawnUri
 vm	dart/issue32950_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$runtime == dart_precompiled || $runtime == vm && $simulator]	uses spawnUri.
 vm	dart/kernel_determinism_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	Test needs to run from source
-vm	dart/language/closure_memory_retention_test	Skip	JIT	runtime/tests/vm/vm.status	[$compiler == dartk && $runtime == vm]	KernelVM bug: Hits OOM
-vm	dart/language/regress_29145_test	Skip	JIT	runtime/tests/vm/vm.status	[$compiler == dartk && $runtime == vm]	Issue 29145
 vm	dart/minimal_kernel_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	Test needs to run from source
 vm	dart/msan/*	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$sanitizer != msan]	
 vm	dart/msan/read_test/none	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[(all)]	
 vm	dart/redirection_type_shuffling_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler == dartkp]	Uses dart:mirrors.
-vm	dart/run_appended_aot_snapshot_test	SkipByDesign	JIT	runtime/tests/vm/vm.status	[$builder_tag == crossword || $builder_tag == crossword_ast || $compiler != dartkp || $system != linux && $system != macos && $system != windows]	Tests the precompiled runtime.
-vm	dart/snapshot_depfile_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	Test needs to run from source
 vm	dart/snapshot_version_test	Skip	JIT+AOT	runtime/tests/vm/vm.status	[(all)]	This test is a Dart1 test (script snapshot)
-vm	dart/spawn_shutdown_test	SkipSlow	JIT	runtime/tests/vm/vm.status	[$compiler == dartk && $runtime == vm]	
-vm	dart/spawn_shutdown_test	SkipSlow	AOT	runtime/tests/vm/vm.status	[$compiler == dartkp && ($runtime == dart_precompiled || $runtime == vm)]	
-vm	dart/split_aot_kernel_generation2_test	SkipByDesign	JIT	runtime/tests/vm/vm.status	[$mode == debug || $runtime != dart_precompiled || $system == android]	This test is for VM AOT only and is quite slow (so we don't run it in debug mode).
-vm	dart/split_aot_kernel_generation_test	SkipByDesign	JIT	runtime/tests/vm/vm.status	[$mode == debug || $runtime != dart_precompiled || $system == android]	This test is for VM AOT only and is quite slow (so we don't run it in debug mode).
-vm	dart/thread_priority_linux_test	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$simulator || $system != android && $system != linux]	
 vm	dart/thread_priority_windows_test	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$system != windows || $simulator]	
-vm	dart/transferable_throws_oom_test	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$system == macos]	Allocating too much memory to cause OOM doesn't work on mac
 vm	dart/tsan/*	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$sanitizer != tsan]	
 vm	dart/v8_snapshot_profile_writer_test	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$arch == arm || $arch == arm64 || $builder_tag == crossword || $builder_tag == crossword_ast || $compiler != dartkp || $system == linux && $simulator]	Only relevant for AOT. Doesn't work in cross-compilation (has to run on the host). On Linux/simarm64 and Linux/simarm this test requires buildtools/clang which is not always available on testing shards.
