@@ -12,3 +12,5 @@ SP-015 vm/dart/sc_parallel_aot
 SP-016 language/async/sc_return_await_in_try
 SP-016 standalone/io/sc_ipv4_leading_zero
 SP-016 language/string/sc_interpolation_order
+SP-016 standalone/io/(sc_socket_bool_options|raw_datagram_socket|empty_path)
+SP-016 standalone/package/scenarios/invalid
