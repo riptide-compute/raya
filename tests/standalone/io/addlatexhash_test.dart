@@ -11,6 +11,7 @@ import 'dart:io';
 import 'package:path/path.dart' as path;
 
 import '../../../tools/addlatexhash.dart';
+import '../child_dart.dart' as child;
 
 final execDir = path.dirname(Platform.resolvedExecutable);
 final dartRootDir = path.dirname(path.dirname(execDir));
@@ -87,12 +88,12 @@ testSameHash(String tmpDirPath) {
   final listPath = path.join(tmpDirPath, listFileName);
 
   // dart executable
-  final dartExecutable = Platform.executable;
+  final dartExecutable = child.dartExecutable; // Raya (SP-017): JIT in AOT too
   if (dartExecutable == "") throw "dart executable not available";
 
   // actions to take
   runAddHash() {
-    var args = <String>[]..addAll(Platform.executableArguments);
+    var args = <String>[]..addAll(child.dartExecutableArguments);
     args.addAll([
       path.join(dartRootPath, "tools", "addlatexhash.dart"),
       tmpPar8timesPath,
@@ -157,7 +158,7 @@ testSameDVI(String tmpDirPath) {
   final listPath = path.join(tmpDirPath, listFileName);
 
   // dart executable
-  final dartExecutable = Platform.executable;
+  final dartExecutable = child.dartExecutable; // Raya (SP-017): JIT in AOT too
   if (dartExecutable == "") throw "dart executable not available";
 
   // actions to take; rely on having latex and dvi2tty in PATH

@@ -14,6 +14,7 @@ import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 
 import "process_test_util.dart";
+import "../child_dart.dart";
 
 main() {
   asyncStart();
@@ -24,9 +25,9 @@ main() {
       .resolve('process_inherit_stdio_script.dart')
       .toFilePath();
   var future = Process.start(
-    Platform.executable,
+    dartExecutable,
     []
-      ..addAll(Platform.executableArguments)
+      ..addAll(dartExecutableArguments)
       ..addAll([script, "foo"]),
   );
   Completer<String> s = new Completer();

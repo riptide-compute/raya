@@ -11,6 +11,7 @@ import 'dart:io';
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
+import "../child_dart.dart";
 
 void test() {
   asyncStart();
@@ -18,9 +19,9 @@ void test() {
       .resolve('process_detached_script.dart')
       .toFilePath();
   var future = Process.start(
-    Platform.executable,
+    dartExecutable,
     []
-      ..addAll(Platform.executableArguments)
+      ..addAll(dartExecutableArguments)
       ..add('--verbosity=warning')
       ..add(script),
     mode: ProcessStartMode.detached,
@@ -46,9 +47,9 @@ void testWithStdio() {
       .resolve('process_detached_script.dart')
       .toFilePath();
   var future = Process.start(
-    Platform.executable,
+    dartExecutable,
     []
-      ..addAll(Platform.executableArguments)
+      ..addAll(dartExecutableArguments)
       ..add('--verbosity=warning')
       ..addAll([script, 'echo']),
     mode: ProcessStartMode.detachedWithStdio,

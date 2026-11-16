@@ -32,6 +32,17 @@ void checkFileContent(String fileName, String content) {
   pipeOut.closeSync();
 }
 
+// Raya (SP-017): an executable that runs Dart source: in AOT the JIT `dart`
+// beside `dartaotruntime` (see ../child_dart.dart; a multitest can't import it).
+String get dartExecutable {
+  final executable = Platform.executable;
+  final slash = executable.lastIndexOf(Platform.pathSeparator);
+  final name = executable.substring(slash + 1);
+  if (!name.startsWith('dartaotruntime')) return executable;
+  return '${executable.substring(0, slash + 1)}dart'
+      '${name.substring('dartaotruntime'.length)}';
+}
+
 void test(String shellScript, String dartScript, String type, bool devNull) {
   Directory dir = Directory.systemTemp.createTempSync('dart_dart_std_io_pipe');
 
@@ -40,7 +51,7 @@ void test(String shellScript, String dartScript, String type, bool devNull) {
   String pipeOutFile = "${dir.path}/pipe";
   if (devNull) pipeOutFile = "/dev/null";
   String redirectOutFile = "${dir.path}/redirect";
-  String executable = Platform.executable;
+  String executable = dartExecutable;
   List<String> args = [
     ([executable]
         ..addAll(Platform.executableArguments)

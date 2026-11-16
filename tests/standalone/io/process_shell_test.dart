@@ -10,15 +10,16 @@ import "dart:isolate";
 
 import "package:path/path.dart";
 import "package:expect/async_helper.dart";
+import "../child_dart.dart";
 
 void testRunShell() {
   test(args) {
     asyncStart();
     var script = Platform.script.resolve("process_echo_util.dart").toFilePath();
     Process.run(
-      Platform.executable,
+      dartExecutable,
       []
-        ..addAll(Platform.executableArguments)
+        ..addAll(dartExecutableArguments)
         ..add('--verbosity=warning')
         ..add(script)
         ..addAll(args),

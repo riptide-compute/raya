@@ -12,16 +12,17 @@ import "dart:io";
 
 import "package:expect/expect.dart";
 import "package:path/path.dart";
+import "../child_dart.dart";
 
 main() {
-  var executable = Platform.executable;
+  var executable = dartExecutable;
   var exitCodeScript = Platform.script
       .resolve('process_set_exit_code_script.dart')
       .toFilePath();
   Process.run(
     executable,
     []
-      ..addAll(Platform.executableArguments)
+      ..addAll(dartExecutableArguments)
       ..add('--verbosity=warning')
       ..add(exitCodeScript),
   ).then((result) {

@@ -11,6 +11,7 @@ import "dart:convert";
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
+import "../child_dart.dart";
 
 void testSignals(
   int usr1Expect,
@@ -23,9 +24,9 @@ void testSignals(
   if (usr2Send == null) usr2Send = usr2Expect;
   asyncStart();
   Process.start(
-    Platform.executable,
+    dartExecutable,
     []
-      ..addAll(Platform.executableArguments)
+      ..addAll(dartExecutableArguments)
       ..add('--verbosity=warning')
       ..addAll([
         Platform.script.resolve('signals_test_script.dart').toFilePath(),
@@ -58,9 +59,9 @@ void testSignals(
 void testSignal(ProcessSignal signal) {
   asyncStart();
   Process.start(
-    Platform.executable,
+    dartExecutable,
     []
-      ..addAll(Platform.executableArguments)
+      ..addAll(dartExecutableArguments)
       ..add('--verbosity=warning')
       ..addAll([
         Platform.script.resolve('signal_test_script.dart').toFilePath(),
@@ -95,9 +96,9 @@ void testMultipleSignals(List<ProcessSignal> signals) {
   for (var signal in signals) {
     asyncStart();
     Process.start(
-      Platform.executable,
+      dartExecutable,
       []
-        ..addAll(Platform.executableArguments)
+        ..addAll(dartExecutableArguments)
         ..add('--verbosity=warning')
         ..add(Platform.script.resolve('signal_test_script.dart').toFilePath())
         ..addAll(signals.map((s) => s.toString())),
