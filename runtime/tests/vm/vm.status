@@ -126,11 +126,7 @@ dart/regress_52703_test: Pass, Slow
 cc/IsolateReload_LibraryLookup: Fail, Crash # Issue 32190
 
 [ $compiler != dartk ]
-dart/appjit*: SkipByDesign # Test needs to run from source
-dart/b162922506_test: SkipByDesign # Only run in JIT
 dart/entrypoints/jit/*: SkipByDesign # These tests should only run on JIT.
-dart/kernel_determinism_test: SkipByDesign # Test needs to run from source
-dart/minimal_kernel_test: SkipByDesign # Test needs to run from source
 
 [ $compiler == dartkp ]
 dart/await_type_check_with_dynamic_loading_test: SkipByDesign # Uses dart:mirrors.

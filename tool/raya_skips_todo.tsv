@@ -1,16 +1,12 @@
-vm	dart/appjit*	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	Test needs to run from source
 vm	dart/asan/*	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$sanitizer != asan]	
 vm	dart/asan/read_test/none	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[(all)]	
 vm	dart/asan/write_test/none	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[(all)]	
 vm	dart/await_type_check_with_dynamic_loading_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler == dartkp]	Uses dart:mirrors.
-vm	dart/b162922506_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	Only run in JIT
 vm	dart/data_uri_spawn_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$runtime == dart_precompiled || $runtime == vm && $simulator]	Isolate.spawnUri
 vm	dart/entrypoints/jit/*	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	These tests should only run on JIT.
 vm	dart/finalizer/finalizer_isolate_groups_run_gc_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler == dartkp]	Isolate.spawnUri is not supported in AOT.
 vm	dart/finalizer/finalizer_isolate_groups_run_gc_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$runtime == dart_precompiled || $runtime == vm && $simulator]	uses spawnUri.
 vm	dart/issue32950_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$runtime == dart_precompiled || $runtime == vm && $simulator]	uses spawnUri.
-vm	dart/kernel_determinism_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	Test needs to run from source
-vm	dart/minimal_kernel_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	Test needs to run from source
 vm	dart/msan/*	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$sanitizer != msan]	
 vm	dart/msan/read_test/none	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[(all)]	
 vm	dart/redirection_type_shuffling_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler == dartkp]	Uses dart:mirrors.
