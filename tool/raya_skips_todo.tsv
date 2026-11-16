@@ -1,0 +1,157 @@
+language	closure/minify_closure_variable_collision_test	SkipByDesign	JIT+AOT	tests/language/language_dart2js.status	[$compiler != dart2js]	Regression test for dart2js
+language	const/const2_test	Skip	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Incompatible flag: --compile_all
+language	const/evaluation_test	SkipByDesign	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	
+language	export/ambiguous_main_test	Skip	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Issue 29895 Fail Issue 14763
+language	export/double_same_main_test	Skip	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Issue 29895 Crash Issue 29895
+language	field/increment_bailout_test	SkipByDesign	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	
+language	function_type/*	Skip	JIT+AOT	tests/language/language.status	[$compiler != dart2js && !$checked]	Needs checked mode.
+language	identifier/built_in_type_annotation_test/*	SkipByDesign	JIT+AOT	tests/language/language.status	[$compiler != dart2analyzer && $compiler != fasta]	Analyzer/CFE only tests.
+language	main/no_main_test/01	Skip	JIT	tests/language/language_kernel.status	[$compiler == dartk && $runtime == vm]	
+language	main/no_main_test/01	Skip	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	
+language	main/not_a_function_test	Skip	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	
+language	mixin/illegal_super_use_test	Skip	JIT	tests/language/language_kernel.status	[$compiler == dartk && $runtime == vm]	Issues 24478 and 23773
+language	mixin/illegal_super_use_test	Skip	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Issues 24478 and 23773
+language	mixin/illegal_superclass_test	Skip	JIT	tests/language/language_kernel.status	[$compiler == dartk && $runtime == vm]	Issues 24478 and 23773
+language	mixin/illegal_superclass_test	Skip	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Issues 24478 and 23773
+language	mixin/mixin2_test	Skip	AOT	tests/language/language_precompiled.status	[$compiler != dart2analyzer && $runtime == dart_precompiled]	
+language	optimize/deopt_inlined_function_lazy_test	Skip	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Incompatible flag: --deoptimize-alot
+language	static_weak_reference_*	SkipByDesign	JIT	tests/language/language.status	[$compiler != dart2js && $compiler != dart2wasm && $compiler != dartkp && $compiler != fasta]	'weak-tearoff-reference' pragma is supported by AOT, dart2js and dart2wasm
+language	superinterface_variance/*	Skip	JIT+AOT	tests/language/language_vm.status	[$runtime == dart_precompiled || $runtime == vm]	Issue dart-lang/language#113
+language	unsorted/disassemble_test	Skip	AOT	tests/language/language.status	[$runtime != vm]	VM only test
+language	unsorted/disassemble_test	SkipByDesign	AOT	tests/language/language_kernel.status	[$compiler == dartkp]	JIT only test
+language	unsorted/hello_dart_test	Skip	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Incompatible flag: --compile_all
+language	unsorted/invocation_mirror2_test	SkipByDesign	AOT	tests/language/language_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	
+language	value_class/*	Skip	JIT+AOT	tests/language/language.status	[$compiler != fasta]	Internship, jlcontreras
+standalone	check_for_aot_snapshot_jit_test	SkipByDesign	AOT	tests/standalone/standalone_kernel.status	[$compiler != dartk || $runtime != vm]	Test relies on paths, requires JIT test environment.
+standalone	check_for_aot_snapshot_jit_test	SkipByDesign	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	deferred_transitive_import_error_test	Skip	JIT+AOT	tests/standalone/standalone.status	[$runtime == dart_precompiled || $runtime == vm]	
+standalone	http_launch_test	Skip	AOT	tests/standalone/standalone.status	[$runtime == dart_precompiled]	
+standalone	http_launch_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/addlatexhash_test	Skip	AOT	tests/standalone/standalone.status	[$runtime == dart_precompiled]	
+standalone	io/addlatexhash_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/compile_all_test	Skip	AOT	tests/standalone/standalone_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	We do not support --compile-all for precompilation
+standalone	io/dart_std_io_pipe_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/directory_list_sync_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	Expects to find the test directory relative to the script.
+standalone	io/file_blocking_lock_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/file_lock_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/file_read_special_device_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/http_client_connect_test	Skip	AOT	tests/standalone/standalone_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Flaky.
+standalone	io/http_client_stays_alive_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/http_close_stack_overflow_test	Skip	JIT+AOT	tests/standalone/standalone.status	[(all)]	The test is heavy loaded. Should be used for manual test.
+standalone	io/http_content_length_test	Skip	AOT	tests/standalone/standalone_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Flaky.
+standalone	io/http_linklocal_ipv6_test	SkipByDesign	JIT+AOT	tests/standalone/standalone.status	[(all)]	This needs manual test.
+standalone	io/http_proxy_advanced_test	Skip	AOT	tests/standalone/standalone_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Flaky
+standalone	io/http_proxy_test	Skip	AOT	tests/standalone/standalone_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Flaky.
+standalone	io/http_redirect_test	SkipByDesign	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	Requires dart:mirrors
+standalone	io/http_response_deadline_test	Skip	AOT	tests/standalone/standalone_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Flaky.
+standalone	io/http_response_deadline_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/http_reuse_server_port_test	Skip	AOT	tests/standalone/standalone_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Flaky.
+standalone	io/http_server_close_response_after_error_test	Skip	AOT	tests/standalone/standalone_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Flaky.
+standalone	io/http_server_close_response_after_error_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/http_shutdown_test	Skip	AOT	tests/standalone/standalone_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Flaky.
+standalone	io/https_unauthorized_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/issue_46436_test	SkipByDesign	AOT	tests/standalone/standalone.status	[$runtime == dart_precompiled]	Uses mirrors.
+standalone	io/named_pipe_operations_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/named_pipe_script_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/named_pipe_script_test	Skip	JIT	tests/standalone/standalone_vm.status	[$runtime == vm && $system == macos]	Issue 28737
+standalone	io/named_pipe_type_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/namespace_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	Issue 33168
+standalone	io/non_utf8_directory_test	Skip	JIT+AOT	tests/standalone/standalone.status	[(all)]	Issue 33519. Temp files causing bots to go purple.
+standalone	io/non_utf8_file_test	Skip	JIT+AOT	tests/standalone/standalone.status	[(all)]	Issue 33519. Temp files causing bots to go purple.
+standalone	io/non_utf8_link_test	Skip	JIT+AOT	tests/standalone/standalone.status	[(all)]	Issue 33519. Temp files causing bots to go purple.
+standalone	io/platform_executable_test	Skip	AOT	tests/standalone/standalone_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	The test assumes a JIT invocation.
+standalone	io/platform_resolved_executable_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/print_sync_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/print_test	SkipByDesign	AOT	tests/standalone/standalone.status	[$runtime == dart_precompiled]	Attempts to spawn dart using Platform.executable
+standalone	io/process_check_arguments_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/process_child_test	Skip	AOT	tests/standalone/standalone_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	The test does not exercise the exec path on AOT
+standalone	io/process_detached_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/process_environment_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/process_inherit_stdio_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/process_non_ascii_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/process_run_output_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/process_set_exit_code_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/process_shell_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/process_stderr_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/process_stdin_transform_unsubscribe_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/process_stdout_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/process_sync_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/raw_secure_server_closing_test	Skip	AOT	tests/standalone/standalone_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Flaky
+standalone	io/regress_7191_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/regress_7679_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/secure_multiple_client_server_test	Skip	AOT	tests/standalone/standalone_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Flaky.
+standalone	io/secure_server_closing_test	Skip	AOT	tests/standalone/standalone_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Flaky.
+standalone	io/secure_server_socket_test	Skip	AOT	tests/standalone/standalone_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Flaky.
+standalone	io/secure_unauthorized_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/signals_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/socket_connect_dwarf_stacktrace_test	SkipByDesign	JIT+AOT	tests/standalone/standalone.status	[$builder_tag != dwarf]	Is set up to decode dwarf stack traces
+standalone	io/socket_many_connections_test	Skip	JIT+AOT	tests/standalone/standalone.status	[$system == macos && ($runtime == dart_precompiled || $runtime == vm)]	This test fails with "Too many open files" on the Mac OS buildbot. This is expected as MacOS by default runs with a very low number of allowed open files ('ulimit -n' says something like 256).
+standalone	io/socket_many_connections_test	Skip	AOT	tests/standalone/standalone_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Flaky
+standalone	io/socket_sigpipe_test	SkipByDesign	AOT	tests/standalone/standalone.status	[$runtime == dart_precompiled]	Spawns server process using Platform.executable
+standalone	io/stdin_sync_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/stdio_implicit_close_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/stdio_nonblocking_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/stdout_stderr_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	io/web_socket_error_test	Skip	AOT	tests/standalone/standalone_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Flaky
+standalone	io/web_socket_ping_test	Skip	AOT	tests/standalone/standalone_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Flaky.
+standalone	io/windows_environment_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	lazy_async_stack_test	Skip	AOT	tests/standalone/standalone.status	[$compiler == dartkp]	Flaky.
+standalone	map_insert_remove_oom_test	Skip	AOT	tests/standalone/standalone_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	Heap limit too low.
+standalone	no_support_debugger_test	Skip	JIT	tests/standalone/standalone_kernel.status	[$compiler == dartk && $runtime == vm]	kernel-service snapshot not compatible with flag disabled
+standalone	no_support_debugger_test	Skip	AOT	tests/standalone/standalone_kernel.status	[$compiler == dartkp && $runtime == dart_precompiled]	kernel-service snapshot not compatible with flag disabled
+standalone	package/scenarios/empty_packages_file/empty_packages_file_noimports_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	package/scenarios/invalid/invalid_utf8_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	package/scenarios/invalid/non_existent_packages_file_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	package/scenarios/invalid/same_package_twice_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	package/scenarios/packages_file_strange_formatting/empty_lines_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	package/scenarios/packages_file_strange_formatting/mixed_line_ends_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	package/scenarios/packages_option_only/packages_option_only_noimports_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	package/scenarios/packages_option_only/packages_option_only_test	Skip	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	
+standalone	regress_41329_*	SkipByDesign	AOT	tests/standalone/standalone_precompiled.status	[$runtime == dart_precompiled]	Expects to find the test directory relative to the script.
+standalone	verbose_gc_to_bmu_test	Skip	AOT	tests/standalone/standalone.status	[$runtime == dart_precompiled]	Attempts to spawn dart using Platform.executable
+vm	cc/DebuggerAPI_InterruptIsolate	SkipSlow	JIT	runtime/tests/vm/vm.status	[$compiler == dartk && $runtime == vm]	
+vm	cc/Debugger_Rewind_Optimized	SkipSlow	JIT	runtime/tests/vm/vm.status	[$compiler == dartk && $runtime == vm]	
+vm	cc/IsolateReload_KernelIncrementalCompile	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	
+vm	cc/IsolateReload_KernelIncrementalCompileAppAndLib	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	
+vm	cc/IsolateReload_KernelIncrementalCompileExpression	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	
+vm	cc/IsolateReload_KernelIncrementalCompileGenerics	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	
+vm	cc/Mixin_PrivateSuperResolution	Skip	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	
+vm	cc/Mixin_PrivateSuperResolutionCrossLibraryShouldFail	Skip	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	
+vm	dart/appjit*	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	Test needs to run from source
+vm	dart/asan/*	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$sanitizer != asan]	
+vm	dart/asan/read_test/none	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[(all)]	
+vm	dart/asan/write_test/none	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[(all)]	
+vm	dart/await_type_check_with_dynamic_loading_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler == dartkp]	Uses dart:mirrors.
+vm	dart/b162922506_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	Only run in JIT
+vm	dart/base_il_serialization	SkipByDesign	JIT	runtime/tests/vm/vm.status	[$compiler != dartkp]	Serialization currently supported only when compiling with --aot.
+vm	dart/ctrlc_handling_test	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$system != windows]	
+vm	dart/data_uri_import_test/none	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[(all)]	
+vm	dart/data_uri_spawn_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$runtime == dart_precompiled || $runtime == vm && $simulator]	Isolate.spawnUri
+vm	dart/disassemble_aot_test	SkipByDesign	JIT	runtime/tests/vm/vm.status	[$compiler != dartkp]	runs gen snapshot.
+vm	dart/emit_aot_size_info_flag_test	SkipByDesign	JIT	runtime/tests/vm/vm.status	[$mode == debug || $runtime != dart_precompiled || $system == android]	This test is for VM AOT only and is quite slow (so we don't run it in debug mode).
+vm	dart/entrypoints/aot/*	SkipByDesign	JIT	runtime/tests/vm/vm.status	[$compiler != dartkp]	These tests should only run on AOT.
+vm	dart/entrypoints/jit/*	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	These tests should only run on JIT.
+vm	dart/entrypoints_verification_test	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$arch != x64 || $system != linux || $hot_reload || $compiler != dartk && $compiler != dartkp]	Enough to test on x64 Linux.
+vm	dart/finalizer/finalizer_isolate_groups_run_gc_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler == dartkp]	Isolate.spawnUri is not supported in AOT.
+vm	dart/finalizer/finalizer_isolate_groups_run_gc_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$runtime == dart_precompiled || $runtime == vm && $simulator]	uses spawnUri.
+vm	dart/isolates/send_object_to_spawn_uri_isolate_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$runtime == dart_precompiled || $runtime == vm && $simulator]	uses spawnUri
+vm	dart/issue32950_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$runtime == dart_precompiled || $runtime == vm && $simulator]	uses spawnUri.
+vm	dart/kernel_determinism_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	Test needs to run from source
+vm	dart/language/closure_memory_retention_test	Skip	JIT	runtime/tests/vm/vm.status	[$compiler == dartk && $runtime == vm]	KernelVM bug: Hits OOM
+vm	dart/language/regress_29145_test	Skip	JIT	runtime/tests/vm/vm.status	[$compiler == dartk && $runtime == vm]	Issue 29145
+vm	dart/minimal_kernel_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	Test needs to run from source
+vm	dart/msan/*	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$sanitizer != msan]	
+vm	dart/msan/read_test/none	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[(all)]	
+vm	dart/redirection_type_shuffling_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler == dartkp]	Uses dart:mirrors.
+vm	dart/run_appended_aot_snapshot_test	SkipByDesign	JIT	runtime/tests/vm/vm.status	[$builder_tag == crossword || $builder_tag == crossword_ast || $compiler != dartkp || $system != linux && $system != macos && $system != windows]	Tests the precompiled runtime.
+vm	dart/snapshot_depfile_test	SkipByDesign	AOT	runtime/tests/vm/vm.status	[$compiler != dartk]	Test needs to run from source
+vm	dart/snapshot_version_test	Skip	JIT+AOT	runtime/tests/vm/vm.status	[(all)]	This test is a Dart1 test (script snapshot)
+vm	dart/spawn_shutdown_test	SkipSlow	JIT	runtime/tests/vm/vm.status	[$compiler == dartk && $runtime == vm]	
+vm	dart/spawn_shutdown_test	SkipSlow	AOT	runtime/tests/vm/vm.status	[$compiler == dartkp && ($runtime == dart_precompiled || $runtime == vm)]	
+vm	dart/split_aot_kernel_generation2_test	SkipByDesign	JIT	runtime/tests/vm/vm.status	[$mode == debug || $runtime != dart_precompiled || $system == android]	This test is for VM AOT only and is quite slow (so we don't run it in debug mode).
+vm	dart/split_aot_kernel_generation_test	SkipByDesign	JIT	runtime/tests/vm/vm.status	[$mode == debug || $runtime != dart_precompiled || $system == android]	This test is for VM AOT only and is quite slow (so we don't run it in debug mode).
+vm	dart/thread_priority_linux_test	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$simulator || $system != android && $system != linux]	
+vm	dart/thread_priority_windows_test	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$system != windows || $simulator]	
+vm	dart/transferable_throws_oom_test	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$system == macos]	Allocating too much memory to cause OOM doesn't work on mac
+vm	dart/tsan/*	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$sanitizer != tsan]	
+vm	dart/v8_snapshot_profile_writer_test	SkipByDesign	JIT+AOT	runtime/tests/vm/vm.status	[$arch == arm || $arch == arm64 || $builder_tag == crossword || $builder_tag == crossword_ast || $compiler != dartkp || $system == linux && $simulator]	Only relevant for AOT. Doesn't work in cross-compilation (has to run on the host). On Linux/simarm64 and Linux/simarm this test requires buildtools/clang which is not always available on testing shards.
