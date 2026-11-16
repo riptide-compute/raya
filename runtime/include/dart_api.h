@@ -4109,6 +4109,18 @@ Dart_CreateAppAOTSnapshotAsElfs(Dart_CreateLoadingUnitCallback next_callback,
                                 Dart_StreamingWriteCallback write_callback,
                                 Dart_StreamingCloseCallback close_callback);
 
+/**
+ * Raya (#2154): like Dart_CreateAppAOTSnapshotAsElfs, but writes each loading
+ * unit as a Mach-O dynamic library (deferred loading on macOS and iOS).
+ */
+DART_EXPORT DART_API_WARN_UNUSED_RESULT Dart_Handle
+Dart_CreateAppAOTSnapshotAsMachODylibs(
+    Dart_CreateLoadingUnitCallback next_callback,
+    void* next_callback_data,
+    bool stripped,
+    Dart_StreamingWriteCallback write_callback,
+    Dart_StreamingCloseCallback close_callback);
+
 typedef enum {
   Dart_AotBinaryFormat_Elf = 0,
   Dart_AotBinaryFormat_Assembly = 1,
