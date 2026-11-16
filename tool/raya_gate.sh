@@ -69,6 +69,8 @@ for run in "dartk vm vm/dart" "dartkp dart_precompiled vm/dart" "dartkp dart_pre
   set -- $run
   log="$log_dir/${3%%/*}-$1.log"  # vm-dartk.log, vm-dartkp.log, language-dartkp.log, standalone-dartkp.log
   python3 tools/test.py -m release -a arm64 -j "$jobs" -c "$1" -r "$2" --progress line "$3" > "$log" 2>&1 || true
+  # Raya (SP-017): each run leaves every test's compilation output behind (~6 GB for language AOT).
+  rm -rf "$out/generated_compilations"
   grep -q "tests\{0,1\} passed" "$log" || fail "$3 $1 did not finish (see $log)"
   failed="$({ grep '^FAILED:' "$log" || true; } | awk '{print $NF}')"
   [[ -z "$failed" ]] || fail "$3 $1: $(echo $failed) (see $log)"
@@ -94,6 +96,7 @@ for san in asan tsan; do
     log="$log_dir/vm-$san-$1.log"
     python3 tools/test.py -m release -a arm64 --sanitizer="$san" -j "$jobs" -c "$1" -r "$2" --progress line \
       "vm/dart/$san/.*" > "$log" 2>&1 || true
+    rm -rf "$sd/generated_compilations"
     grep -q "tests\{0,1\} passed" "$log" || fail "vm/dart/$san $1 did not finish (see $log)"
     failed="$({ grep '^FAILED:' "$log" || true; } | awk '{print $NF}')"
     [[ -z "$failed" ]] || fail "vm/dart/$san $1: $(echo $failed) (see $log)"
