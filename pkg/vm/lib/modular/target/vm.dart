@@ -19,6 +19,8 @@ import '../transformations/sc_value.dart' as sc_value;
 import '../transformations/sc_loops.dart' as sc_loops;
 // Raya (#2154).
 import '../transformations/sc_async_return.dart' as sc_async_return;
+import '../transformations/sc_string_interpolation.dart'
+    as sc_string_interpolation;
 import '../transformations/lowering.dart'
     as lowering
     show transformLibraries, transformProcedure;
@@ -280,6 +282,11 @@ class VmTarget extends Target {
     // so the `try` sees its error and a `finally` runs after it.
     sc_async_return.transformLibraries(libraries, coreTypes, hierarchy);
     logger?.call("Transformed sc async returns");
+
+    // Raya (#2154): each interpolated part is converted to a string before
+    // the next part is evaluated.
+    sc_string_interpolation.transformLibraries(libraries, coreTypes, hierarchy);
+    logger?.call("Transformed sc string interpolations");
 
     bool productMode = environmentDefines!["dart.vm.product"] == "true";
     lowering.transformLibraries(
