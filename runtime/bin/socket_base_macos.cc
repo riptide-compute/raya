@@ -64,7 +64,8 @@ AddressList<SocketAddress>* SocketBase::LookupAddress(const char* host,
   // Check if host is valid dotted-quad IPv4 address or valid IPv6 address.
   struct in_addr ipv4_bin;
   struct in6_addr ipv6_bin;
-  if (inet_pton(AF_INET, host, &ipv4_bin) == 1) {
+  if (inet_pton(AF_INET, host, &ipv4_bin) == 1 &&
+      !SocketBase::HasLeadingZeroIPv4Octet(host)) {
     // If it is a valid strict IPv4, parse it safely as a numeric host.
     hints.ai_family = AF_INET;
     hints.ai_flags |= AI_NUMERICHOST;  // Safe local parsing
