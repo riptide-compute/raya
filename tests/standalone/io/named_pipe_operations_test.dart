@@ -9,6 +9,7 @@ import "dart:io";
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 import "package:path/path.dart";
+import "../child_dart.dart";
 
 final String stdinPipePath = '/dev/fd/0';
 
@@ -17,9 +18,9 @@ startProcess(Directory dir, String fname, String script, String result) async {
   file.writeAsStringSync(script);
   StringBuffer output = new StringBuffer();
   Process process = await Process.start(
-    Platform.executable,
+    dartExecutable,
     []
-      ..addAll(Platform.executableArguments)
+      ..addAll(dartExecutableArguments)
       ..add('--sound-null-safety')
       ..add('--verbosity=warning')
       ..add(file.path),

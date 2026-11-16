@@ -9,14 +9,15 @@ import "dart:io";
 
 import "package:path/path.dart";
 import "package:expect/expect.dart";
+import "../child_dart.dart";
 
 void testReadByte() {
   void test(String line, List<String> expected) {
     var script = Platform.script.resolve("stdin_sync_script.dart").toFilePath();
     Process.start(
-      Platform.executable,
+      dartExecutable,
       []
-        ..addAll(Platform.executableArguments)
+        ..addAll(dartExecutableArguments)
         ..add('--verbosity=warning')
         ..add(script)
         ..addAll(expected.map(json.encode)),

@@ -10,16 +10,15 @@ import "package:expect/expect.dart";
 
 // The simple script to be run in a child process.
 // It prints both executable paths to standard output.
-const String _testScriptContent = """
-import "dart:io";
-
-void main() {
-  print(Platform.executable);
-  print(Platform.resolvedExecutable);
-}
-""";
-
-void main() {
+// Raya (SP-017): the child is this test's own program run through a symlink to
+// the running VM (the source with `dart` in JIT, the snapshot with
+// `dartaotruntime` in AOT), so both runtimes are checked.
+void main(List<String> args) {
+  if (args.contains('--child')) {
+    print(Platform.executable);
+    print(Platform.resolvedExecutable);
+    return;
+  }
   if (!Platform.isLinux && !Platform.isMacOS) return;
 
   // 1. Get the absolute path to the current Dart executable.
@@ -28,20 +27,19 @@ void main() {
   // 2. Create a temporary directory and the necessary files.
   final tempDir = Directory.systemTemp.createTempSync("dart_symlink_test_");
   final symlinkPath = "${tempDir.path}${Platform.pathSeparator}dart_symlink";
-  final childScriptPath =
-      "${tempDir.path}${Platform.pathSeparator}child_script.dart";
 
   try {
     // Create the symbolic link.
     Link(symlinkPath).createSync(dartExecutablePath, recursive: true);
 
-    // Write the child script to a file.
-    File(childScriptPath).writeAsStringSync(_testScriptContent);
-
     // 3. Execute the child script using the symlink.
     final result = Process.runSync(
       symlinkPath, // This is the key: use the symlink path
-      [childScriptPath],
+      [
+        ...Platform.executableArguments,
+        Platform.script.toFilePath(),
+        '--child',
+      ],
       runInShell: true,
     );
 

@@ -10,6 +10,7 @@ import 'package:path/path.dart';
 
 import 'dart:io';
 import 'dart:convert';
+import '../child_dart.dart';
 
 Future<void> main(List<String> args) async {
   // Get the Dart script file for the child process and start the child
@@ -18,7 +19,7 @@ Future<void> main(List<String> args) async {
     Platform.script.resolve("process_child_script.dart").toFilePath(),
   );
   var args = <String>[]..addAll([scriptFile.path, 'child']);
-  var process = await Process.start(Platform.executable, args);
+  var process = await Process.start(dartExecutable, args);
 
   // Listen to the child's stdout to get the relayed port number of
   // the grand child process.

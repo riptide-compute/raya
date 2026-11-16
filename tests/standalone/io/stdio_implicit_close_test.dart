@@ -8,19 +8,20 @@ import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 
 import "dart:io";
+import "../child_dart.dart";
 
 void test({required bool closeStdout, required bool closeStderr}) {
   var scriptFile = "stdio_implicit_close_script.dart";
   var script = Platform.script.resolve(scriptFile).toFilePath();
 
   var arguments = <String>[]
-    ..addAll(Platform.executableArguments)
+    ..addAll(dartExecutableArguments)
     ..add(script);
   if (closeStdout) arguments.add("stdout");
   if (closeStderr) arguments.add("stderr");
 
   asyncStart();
-  Process.run(Platform.executable, arguments).then((result) {
+  Process.run(dartExecutable, arguments).then((result) {
     print(result.stdout);
     print(result.stderr);
     Expect.equals(0, result.exitCode);

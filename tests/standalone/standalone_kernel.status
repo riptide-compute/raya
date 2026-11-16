@@ -40,9 +40,6 @@ io/socket_info_ipv6_test: Crash
 io/socket_port_test: Crash
 
 [ $compiler == dartkp && $runtime == dart_precompiled ]
-io/compile_all_test: Skip # We do not support --compile-all for precompilation
-io/platform_executable_test: Skip # The test assumes a JIT invocation.
-io/process_child_test: Skip # The test does not exercise the exec path on AOT
 io/raw_socket_test: Crash
 map_insert_remove_oom_test: Skip # Heap limit too low.
 no_support_debugger_test: Skip # kernel-service snapshot not compatible with flag disabled

@@ -7,9 +7,11 @@ import 'dart:io';
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 
+import '../child_dart.dart';
+
 main() {
   asyncStart();
-  var executable = new File(Platform.executable).resolveSymbolicLinksSync();
+  var executable = new File(dartExecutable).resolveSymbolicLinksSync();
   var tempDir = Directory.systemTemp.createTempSync('dart_process_non_ascii');
   var nonAsciiDir = new Directory('${tempDir.path}/æøå');
   nonAsciiDir.createSync();
@@ -31,7 +33,7 @@ main() {
   Process.run(
     executable,
     []
-      ..addAll(Platform.executableArguments)
+      ..addAll(dartExecutableArguments)
       ..add("--packages=" + Platform.packageConfig!)
       ..add(script),
     workingDirectory: nonAsciiDir.path,

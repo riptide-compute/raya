@@ -10,20 +10,21 @@ import 'dart:io';
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 import "package:path/path.dart";
+import "../child_dart.dart";
 
 // Check whether the file is locked or not.
 check(String path, int start, int end, FileLock mode, {required bool locked}) {
   // Client process returns either 'LOCK FAILED' or 'LOCK SUCCEEDED'.
   var expected = locked ? 'LOCK FAILED' : 'LOCK SUCCEEDED';
   var arguments = <String>[]
-    ..addAll(Platform.executableArguments)
+    ..addAll(dartExecutableArguments)
     ..add(Platform.script.resolve('file_lock_script.dart').toFilePath())
     ..add(path)
     ..add(mode == FileLock.exclusive ? 'EXCLUSIVE' : 'SHARED')
     ..add('$start')
     ..add('$end');
   var stacktrace = StackTrace.current;
-  return Process.run(Platform.executable, arguments).then((
+  return Process.run(dartExecutable, arguments).then((
     ProcessResult result,
   ) {
     if (result.exitCode != 0 || !result.stdout.contains(expected)) {

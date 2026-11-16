@@ -7,12 +7,13 @@ import "package:expect/expect.dart";
 import "dart:io";
 
 import "process_test_util.dart";
+import "../child_dart.dart";
 
 test(args) {
   var future = Process.start(
-    Platform.executable,
+    dartExecutable,
     []
-      ..addAll(Platform.executableArguments)
+      ..addAll(dartExecutableArguments)
       ..addAll(args),
   );
   future.then((process) {

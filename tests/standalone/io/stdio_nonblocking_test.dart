@@ -8,15 +8,16 @@ import "dart:convert";
 import "dart:io";
 
 import "package:expect/expect.dart";
+import "../child_dart.dart";
 
 void main() {
   var script = Platform.script
       .resolve("stdio_nonblocking_script.dart")
       .toFilePath();
   Process.run(
-    Platform.executable,
+    dartExecutable,
     []
-      ..addAll(Platform.executableArguments)
+      ..addAll(dartExecutableArguments)
       ..add('--verbosity=warning')
       ..add(script),
     stdoutEncoding: ascii,

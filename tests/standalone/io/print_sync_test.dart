@@ -8,13 +8,14 @@ import 'dart:io';
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
+import "../child_dart.dart";
 
 void main() {
   asyncStart();
   Process.run(
-    Platform.executable,
+    dartExecutable,
     []
-      ..addAll(Platform.executableArguments)
+      ..addAll(dartExecutableArguments)
       ..add('--verbosity=warning')
       ..add(Platform.script.resolve('print_sync_script.dart').toFilePath()),
   ).then((out) {

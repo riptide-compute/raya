@@ -16,6 +16,7 @@ import 'dart:io';
 import 'dart:math';
 
 import "process_test_util.dart";
+import "../child_dart.dart";
 
 void test(Future<Process> future, int expectedExitCode) {
   future.then((process) {
@@ -72,8 +73,8 @@ main() {
   }
   Expect.isTrue(scriptFile.existsSync());
   test(
-    Process.start(Platform.executable, [
-      ...Platform.executableArguments,
+    Process.start(dartExecutable, [
+      ...dartExecutableArguments,
       "--verbosity=warning", // CFE info/hints pollute the stderr we are trying to test
       scriptFile.path,
       "1",
