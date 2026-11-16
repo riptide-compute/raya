@@ -7,9 +7,6 @@
 # prefix.
 io/large_file_read_small_file_test: Slow, Pass # Test reads small file 1M times
 io/many_pending_secure_sockets_test: Slow, Pass # Creates many TLS connections.
-io/non_utf8_directory_test: Skip # Issue 33519. Temp files causing bots to go purple.
-io/non_utf8_file_test: Skip # Issue 33519. Temp files causing bots to go purple.
-io/non_utf8_link_test: Skip # Issue 33519. Temp files causing bots to go purple.
 io/stdout_stderr_test: Pass, Slow # Spawns many subprocesses
 
 [ $builder_tag == dwarf ]
@@ -37,12 +34,6 @@ no_such_method_error_with_invocation_test: SkipByDesign # Checks the member name
 [ $compiler == app_jitk ]
 io/socket_sigpipe_test: SkipByDesign # Spawns server process using Platform.executable
 
-[ $compiler == dart2analyzer ]
-deferred_transitive_import_error_test: Skip
-
-[ $compiler == dartkp ]
-lazy_async_stack_test: Skip # Flaky.
-
 [ $mode == product ]
 io/stdio_implicit_close_test: Skip # SkipByDesign
 no_profiler_test: SkipByDesign
@@ -52,9 +43,6 @@ no_support_il_printer_test: SkipByDesign
 no_support_service_test: SkipByDesign
 no_support_timeline_test: SkipByDesign
 verbose_gc_to_bmu_test: SkipByDesign # No verbose_gc in product mode
-
-[ $runtime == dart_precompiled ]
-verbose_gc_to_bmu_test: Skip # Attempts to spawn dart using Platform.executable
 
 [ $sanitizer == asan ]
 io/process_detached_test: Slow, Pass
@@ -87,9 +75,6 @@ io/http_basic_test: Slow, Pass # Issue 28046, These tests might be slow on an op
 
 [ $compiler == dart2js || $compiler == dart2wasm || $compiler == ddc ]
 *: SkipByDesign
-
-[ $runtime == dart_precompiled || $runtime == vm ]
-deferred_transitive_import_error_test: Skip
 
 [ $hot_reload || $hot_reload_rollback ]
 package/*: SkipByDesign # Launches VMs in interesting ways.

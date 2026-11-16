@@ -2,10 +2,12 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 //
-// VMOptions=--old_gen_heap_size=12
+// VMOptions=--old_gen_heap_size=16
 //
-// Notice we set the old gen heap size to 12 MB, which seems to be the minimum
-// (in debug mode) to not cause us run OOM during isolate initialization.  The
+// Notice we set the old gen heap size to 16 MB. Upstream used 12 MB, the
+// minimum (in debug mode) to not cause us run OOM during isolate
+// initialization; Raya (SP-017): AOT needs 14 MB to start, and a map that is
+// never compacted (1M inserts without removes) still runs out of 16 MB.  The
 // problem here is that we pre-allocate certain exceptions, e.g. NullThrownError
 // during isolate initialization, but if we have an allocation failure before
 // that, we end up running into a recursive allocate/throw loop.
