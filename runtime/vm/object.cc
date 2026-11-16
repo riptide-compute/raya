@@ -21912,8 +21912,22 @@ AbstractTypePtr AbstractType::NormalizeFutureOrType(Heap::Space space) const {
       ASSERT(object_store->nullable_future_null_type() != Type::null());
       return object_store->nullable_future_null_type();
     }
-    if (IsNullable() && unwrapped_type.IsNullable()) {
-      return Type::Cast(*this).ToNullability(Nullability::kNonNullable, space);
+    // Raya (#2154): NORM(FutureOr<T>?) is FutureOr<T> when T itself is
+    // nullable. T is the direct argument: FutureOr<FutureOr<String>?>? is
+    // FutureOr<FutureOr<String>?> although the innermost String isn't
+    // nullable (type_object/futureor_tostring_test).
+    if (IsNullable()) {
+      bool argument_is_nullable = unwrapped_type.IsNullable();
+      if (!argument_is_nullable && arguments() != TypeArguments::null()) {
+        argument_is_nullable =
+            AbstractType::Handle(zone, TypeArguments::Handle(zone, arguments())
+                                           .TypeAt(0))
+                .IsNullable();
+      }
+      if (argument_is_nullable) {
+        return Type::Cast(*this).ToNullability(Nullability::kNonNullable,
+                                               space);
+      }
     }
   }
   return ptr();
