@@ -25,9 +25,7 @@ testDatagramBroadcastOptions() {
     RawDatagramSocket.bind(address, 0).then((socket) {
       Expect.isFalse(socket.broadcastEnabled);
       socket.broadcastEnabled = true;
-      if (!Platform.isMacOS) {
-        Expect.isTrue(socket.broadcastEnabled);
-      }
+      Expect.isTrue(socket.broadcastEnabled);
       socket.broadcastEnabled = false;
       Expect.isFalse(socket.broadcastEnabled);
       asyncEnd();
@@ -172,6 +170,20 @@ testDatagramSocketMulticastIf() {
   test(InternetAddress.anyIPv6);
 }
 
+// Raya (SP-016): the OS may refuse limited broadcast (255.255.255.255) and
+// multicast on the external interface: macOS 27 returns EHOSTUNREACH for both
+// on Wi-Fi, whatever SO_BROADCAST says (any process, not only Raya's). Such a
+// refusal reaches the sender's error stream; the test used to leave that
+// stream unheard and waited for a datagram forever.
+bool _isNoRoute(Object e) {
+  if (e is! SocketException) return false;
+  final code = e.osError?.errorCode;
+  if (Platform.isMacOS) return code == 65 || code == 51; // EHOSTUNREACH, ENETUNREACH
+  if (Platform.isLinux || Platform.isAndroid) return code == 113 || code == 101;
+  if (Platform.isWindows) return code == 10065 || code == 10051;
+  return false;
+}
+
 testBroadcast() {
   test(bindAddress, broadcastAddress, enabled) {
     asyncStart();
@@ -179,25 +191,48 @@ testBroadcast() {
       RawDatagramSocket.bind(bindAddress, 0, reuseAddress: false),
       RawDatagramSocket.bind(bindAddress, 0, reuseAddress: false),
     ]).then((values) {
-      var broadcastTimer;
+      late Timer broadcastTimer;
       var sender = values[0];
       var receiver = values[1];
+      var done = false;
+      void finish() {
+        if (done) return;
+        done = true;
+        sender.close();
+        receiver.close();
+        broadcastTimer.cancel();
+        asyncEnd();
+      }
+
       // On Windows at least the receiver needs to have broadcast
       // enabled whereas on Linux at least the sender needs to.
       receiver.broadcastEnabled = enabled;
       sender.broadcastEnabled = enabled;
+      Expect.equals(enabled, sender.broadcastEnabled);
       receiver.listen((event) {
         if (event == RawSocketEvent.read) {
-          Expect.isTrue(enabled);
-          sender.close();
-          receiver.close();
-          broadcastTimer.cancel();
-          asyncEnd();
+          Expect.isTrue(enabled, "broadcast received with broadcastEnabled false");
+          finish();
         }
+      }, onError: (e) => Expect.fail("receiver: $e"));
+      sender.listen((_) {}, onError: (e) {
+        if (enabled) {
+          // The host has no route for limited broadcast: delivery can't be
+          // observed with it (the directed broadcasts below check delivery),
+          // but the refusal must reach the socket's errors.
+          Expect.isTrue(
+            broadcastAddress.address == "255.255.255.255" && _isNoRoute(e),
+            "sender: $e",
+          );
+          finish();
+        }
+        // Disabled: the kernel refuses the send (EACCES, or no route on a
+        // host without one); the check is that nothing arrives.
       });
 
       int sendCount = 0;
       send(_) {
+        if (done) return;
         int bytes = sender.send(
           new Uint8List(1),
           broadcastAddress,
@@ -205,12 +240,9 @@ testBroadcast() {
         );
         Expect.isTrue(bytes == 0 || bytes == 1);
         sendCount++;
-        if (!enabled && sendCount == 50) {
-          sender.close();
-          receiver.close();
-          broadcastTimer.cancel();
-          asyncEnd();
-        }
+        if (!enabled && sendCount == 50) finish();
+        // Enabled: a datagram or a no-route error within 5 seconds.
+        if (enabled && sendCount == 500) Expect.fail("no broadcast and no error");
       }
 
       broadcastTimer = new Timer.periodic(new Duration(milliseconds: 10), send);
@@ -220,63 +252,111 @@ testBroadcast() {
   var broadcast = new InternetAddress("255.255.255.255");
   test(InternetAddress.anyIPv4, broadcast, false);
   test(InternetAddress.anyIPv4, broadcast, true);
+
+  // Raya (SP-016): delivery is checked on each IPv4 network's own broadcast
+  // address (192.168.1.255 for 192.168.1.0/24), which the OS routes to the
+  // interface even where it refuses limited broadcast.
+  asyncStart();
+  NetworkInterface.list(type: InternetAddressType.IPv4).then((interfaces) {
+    for (final interface in interfaces) {
+      for (final address in interface.addresses) {
+        final directed = (address as InterfaceAddress).broadcast;
+        if (directed == null) continue;
+        test(InternetAddress.anyIPv4, directed, false);
+        test(InternetAddress.anyIPv4, directed, true);
+      }
+    }
+    asyncEnd();
+  });
+}
+
+// Raya (SP-016): multicast runs on the loopback interface (IP_MULTICAST_IF and
+// the group membership both name it), so it checks delivery on every host,
+// independent of what the external network allows.
+Future<NetworkInterface> _loopbackInterface(InternetAddressType type) async {
+  final interfaces = await NetworkInterface.list(
+    includeLoopback: true,
+    type: type,
+  );
+  return interfaces.firstWhere(
+    (i) => i.addresses.any((a) => a.isLoopback && a.type == type),
+  );
 }
 
 testLoopbackMulticast() {
-  test(bindAddress, multicastAddress, enabled) {
+  test(bindAddress, multicastAddress, enabled) async {
     asyncStart();
-    Future.wait([
+    final loopback = await _loopbackInterface(multicastAddress.type);
+    final values = await Future.wait([
       RawDatagramSocket.bind(bindAddress, 0, reuseAddress: false),
       RawDatagramSocket.bind(bindAddress, 0, reuseAddress: false),
-    ]).then((values) {
-      var senderTimer;
-      var sender = values[0];
-      var receiver = values[1];
+    ]);
+    late Timer senderTimer;
+    var sender = values[0];
+    var receiver = values[1];
+    var done = false;
+    void finish() {
+      if (done) return;
+      done = true;
+      sender.close();
+      receiver.close();
+      senderTimer.cancel();
+      asyncEnd();
+    }
 
-      sender.joinMulticast(multicastAddress);
-      receiver.joinMulticast(multicastAddress);
-      // On Windows at least the receiver needs to have multicast
-      // loop enabled whereas on Linux at least the sender needs to.
-      receiver.multicastLoopback = enabled;
-      sender.multicastLoopback = enabled;
+    final outgoing = multicastAddress.type == InternetAddressType.IPv4
+        ? RawSocketOption(
+            RawSocketOption.levelIPv4,
+            RawSocketOption.IPv4MulticastInterface,
+            InternetAddress.loopbackIPv4.rawAddress,
+          )
+        : RawSocketOption.fromInt(
+            RawSocketOption.levelIPv6,
+            RawSocketOption.IPv6MulticastInterface,
+            loopback.index,
+          );
+    sender.setRawOption(outgoing);
+    receiver.setRawOption(outgoing);
+    sender.joinMulticast(multicastAddress, loopback);
+    receiver.joinMulticast(multicastAddress, loopback);
+    // On Windows at least the receiver needs to have multicast
+    // loop enabled whereas on Linux at least the sender needs to.
+    receiver.multicastLoopback = enabled;
+    sender.multicastLoopback = enabled;
+    Expect.equals(enabled, sender.multicastLoopback);
 
-      receiver.listen((event) {
-        if (event == RawSocketEvent.read) {
-          if (!enabled) {
-            var data = receiver.receive()!;
-            print(data.port);
-            print(data.address);
-          }
-          Expect.isTrue(enabled);
-          sender.close();
-          receiver.close();
-          senderTimer.cancel();
-          asyncEnd();
-        }
-      });
-
-      int sendCount = 0;
-      send(_) {
-        int bytes = sender.send(
-          new Uint8List(1),
-          multicastAddress,
-          receiver.port,
+    receiver.listen((event) {
+      if (event == RawSocketEvent.read) {
+        var data = receiver.receive();
+        Expect.isTrue(
+          enabled,
+          "multicast received with multicastLoopback false: "
+          "${data?.address}:${data?.port}",
         );
-        Expect.isTrue(bytes == 0 || bytes == 1);
-        sendCount++;
-        if (!enabled && sendCount == 50) {
-          sender.close();
-          receiver.close();
-          senderTimer.cancel();
-          asyncEnd();
-        }
+        finish();
       }
+    }, onError: (e) => Expect.fail("receiver: $e"));
+    sender.listen((_) {}, onError: (e) => Expect.fail("sender: $e"));
 
-      senderTimer = new Timer.periodic(new Duration(milliseconds: 10), send);
-    });
+    int sendCount = 0;
+    send(_) {
+      if (done) return;
+      int bytes = sender.send(
+        new Uint8List(1),
+        multicastAddress,
+        receiver.port,
+      );
+      Expect.isTrue(bytes == 0 || bytes == 1);
+      sendCount++;
+      if (!enabled && sendCount == 50) finish();
+      if (enabled && sendCount == 500) Expect.fail("no multicast received");
+    }
+
+    senderTimer = new Timer.periodic(new Duration(milliseconds: 10), send);
   }
 
   test(InternetAddress.anyIPv4, new InternetAddress("228.0.0.4"), true);
+  test(InternetAddress.anyIPv4, new InternetAddress("228.0.0.4"), false);
   test(InternetAddress.anyIPv4, new InternetAddress("224.0.0.0"), false);
   // TODO(30306): Reenable for Linux
   if (!Platform.isMacOS && !Platform.isLinux) {
