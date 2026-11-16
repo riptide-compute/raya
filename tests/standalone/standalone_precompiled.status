@@ -5,18 +5,6 @@
 [ $builder_tag == obfuscated ]
 dwarf_stack_trace_test: Pass, RuntimeError # Issue 35563
 
-[ $runtime == dart_precompiled ]
-check_for_aot_snapshot_jit_test: SkipByDesign
-package/scenarios/empty_packages_file/empty_packages_file_noimports_test: Skip
-package/scenarios/invalid/invalid_utf8_test: Skip
-package/scenarios/invalid/non_existent_packages_file_test: Skip
-package/scenarios/invalid/same_package_twice_test: Skip
-package/scenarios/packages_file_strange_formatting/empty_lines_test: Skip
-package/scenarios/packages_file_strange_formatting/mixed_line_ends_test: Skip
-package/scenarios/packages_option_only/packages_option_only_noimports_test: Skip
-package/scenarios/packages_option_only/packages_option_only_test: Skip
-regress_41329_*: SkipByDesign # Expects to find the test directory relative to the script.
-
 [ $arch == arm && $mode == release && $runtime == dart_precompiled && $system == android ]
 io/socket_cancel_connect_test: RuntimeError # Issue 34142
 io/stdout_stderr_non_blocking_test: Pass, Timeout # Issue 28426

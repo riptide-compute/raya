@@ -8,6 +8,8 @@ import 'dart:io';
 
 import 'package:expect/expect.dart';
 
+import '../../../child_dart.dart';
+
 /// Runs a program that prints a marker with `--packages=[config]` and checks
 /// that the VM rejects it with a compile-time error (exit code 254) before the
 /// program runs. Returns the VM's stderr.
@@ -16,7 +18,7 @@ String expectPackagesError(String config) {
   try {
     final script = File('${dir.path}/main.dart')
       ..writeAsStringSync("main() { print('ran'); }\n");
-    final result = Process.runSync(Platform.executable, [
+    final result = Process.runSync(dartExecutable, [
       '--packages=$config',
       script.path,
     ]);

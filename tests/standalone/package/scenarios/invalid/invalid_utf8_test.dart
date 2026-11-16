@@ -7,6 +7,8 @@
 // config itself (`// Packages=invalid_utf8.packages`), so the error was its
 // outcome and only a status-file entry made it count; it now runs the VM with
 // the config and checks the error.
+//
+// OtherResources=invalid_utf8.packages
 
 import 'dart:io';
 
