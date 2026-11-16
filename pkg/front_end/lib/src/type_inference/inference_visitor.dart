@@ -59,6 +59,8 @@ import '../kernel/hierarchy/class_member.dart';
 import '../kernel/internal_ast.dart';
 import '../kernel/late_lowering.dart' as late_lowering;
 import '../source/check_helper.dart';
+import '../source/redirecting_factory_body.dart'
+    show redirectsThroughDeferredImport; // Raya (#2154)
 import '../source/source_library_builder.dart';
 import '../util/expression_evaluation_helpers.dart';
 import '../util/helpers.dart';
@@ -2832,7 +2834,10 @@ class InferenceVisitorImpl extends InferenceVisitorBase
 
     RedirectingFactoryTarget? redirectingFactoryTarget =
         resolvedTarget.function?.redirectingFactoryTarget;
-    if (redirectingFactoryTarget != null) {
+    // Raya (#2154): a factory that redirects through a deferred import is
+    // called itself; its body checks that the library is loaded.
+    if (redirectingFactoryTarget != null &&
+        !redirectsThroughDeferredImport(resolvedTarget)) {
       // If the redirection target is itself a redirecting factory, it means
       // that it is unresolved.
       assert(redirectingFactoryTarget.isError);
@@ -3026,7 +3031,9 @@ class InferenceVisitorImpl extends InferenceVisitorBase
       RedirectingFactoryTarget? redirectingFactoryTarget =
           target.function?.redirectingFactoryTarget;
       if (redirectingFactoryTarget == null ||
-          redirectingFactoryTarget.isError) {
+          redirectingFactoryTarget.isError ||
+          // Raya (#2154).
+          redirectsThroughDeferredImport(target)) {
         return new _RedirectionTarget(target, typeArguments);
       }
       Member nextMember = redirectingFactoryTarget.target!;
