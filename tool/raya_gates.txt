@@ -11,3 +11,4 @@ SP-009 vm/dart/sc_splorbird
 SP-015 vm/dart/sc_parallel_aot
 SP-016 language/async/sc_return_await_in_try
 SP-016 standalone/io/sc_ipv4_leading_zero
+SP-016 language/string/sc_interpolation_order
