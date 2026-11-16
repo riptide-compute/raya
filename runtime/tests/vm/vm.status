@@ -38,13 +38,13 @@ dart/print_object_layout_test: Pass, Slow # Spawns several subprocesses
 dart/regress32619_test: Pass, Slow
 dart/sc_parallel_aot_test: Pass, Slow # Raya (SP-015): runs gen_snapshot 10 times, three with a 1 MB new space.
 dart/slow_path_shared_stub_test: Pass, Slow # Uses --shared-slow-path-triggers-gc flag.
-dart/snapshot_version_test: Skip # This test is a Dart1 test (script snapshot)
 dart/spawn_uri_aot_test: Pass, Slow # Runs various subprocesses for testing AOT.
 dart/split_aot_kernel_generation_test: Pass, Slow # Spawns several subprocesses
 dart/stack_overflow_shared_test: Pass, Slow # Uses --shared-slow-path-triggers-gc flag.
 dart/timeline_recorder_file_test: Pass, Slow
 dart/use_dwarf_stack_traces_flag_deferred_test: Pass, Slow # Spawns several subprocesses
 dart/use_dwarf_stack_traces_flag_test: Pass, Slow # Spawns several subprocesses
+dart/v8_snapshot_profile_writer_test: Pass, Slow # Raya (SP-017): builds several AOT snapshots; timed out at -j 4 under load
 
 [ $arch == ia32 ]
 dart/cachable_idempotent_test: Skip # CachableIdempotent calls are not supported in ia32 because it has no object pool.
@@ -125,13 +125,7 @@ dart/regress_52703_test: Pass, Slow
 [ $compiler == dartk ]
 cc/IsolateReload_LibraryLookup: Fail, Crash # Issue 32190
 
-[ $compiler != dartk ]
-dart/entrypoints/jit/*: SkipByDesign # These tests should only run on JIT.
-
 [ $compiler == dartkp ]
-dart/await_type_check_with_dynamic_loading_test: SkipByDesign # Uses dart:mirrors.
-dart/finalizer/finalizer_isolate_groups_run_gc_test: SkipByDesign # Isolate.spawnUri is not supported in AOT.
-dart/redirection_type_shuffling_test: SkipByDesign # Uses dart:mirrors.
 dart/v8_snapshot_profile_writer_test: Pass, Slow # Can be slow due to re-invoking the precompiler.
 
 [ $mode == debug ]
@@ -391,9 +385,6 @@ dart/optimized_stacktrace_line_test: Skip
 dart/*: SkipByDesign # VM specific tests
 dart/catch_entry_state: SkipByDesign
 
-[ $arch == arm || $arch == arm64 || $builder_tag == crossword || $builder_tag == crossword_ast || $compiler != dartkp || $system == linux && $simulator ]
-dart/v8_snapshot_profile_writer_test: SkipByDesign # Only relevant for AOT. Doesn't work in cross-compilation (has to run on the host). On Linux/simarm64 and Linux/simarm this test requires buildtools/clang which is not always available on testing shards.
-
 [ $builder_tag == crossword || $builder_tag == crossword_ast ]
 dart/emit_aot_size_info_flag_test: SkipByDesign # The test itself cannot determine the location of gen_snapshot (only tools/test.py knows where it is).
 dart/gen_snapshot_include_resolved_urls_test: SkipByDesign # The test doesn't know location of cross-platform gen_snapshot.
@@ -421,16 +412,8 @@ dart/generated/*: SkipSlow
 # as that would involve running CFE (the front end) in simulator mode
 # to compile the URI file specified in spawnURI code.
 # These Isolate tests that use spawnURI are hence skipped on purpose.
-[ $runtime == dart_precompiled || $runtime == vm && $simulator ]
-dart/data_uri_spawn_test: SkipByDesign # Isolate.spawnUri
-dart/finalizer/finalizer_isolate_groups_run_gc_test: SkipByDesign # uses spawnUri.
-dart/issue32950_test: SkipByDesign # uses spawnUri.
-
 [ $system != macos || $simulator ]
 dart/thread_priority_macos_test: SkipByDesign
-
-[ $system != windows || $simulator ]
-dart/thread_priority_windows_test: SkipByDesign
 
 [ $hot_reload || $hot_reload_rollback ]
 dart/appjit*: SkipByDesign # Cannot reload with URI pointing to app snapshot.
