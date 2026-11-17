@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:test/test.dart';
 import 'package:test_core/src/util/exit_codes.dart' as exit_codes;
@@ -52,7 +52,7 @@ void main() {
       ['test.dart'],
       environment: {'DART_TEST_CONFIG': 'global_test.yaml'},
     );
-    expect(test.stdout, emitsThrough(contains('dart:async')));
+    expect(test.stdout, emitsThrough(contains('raya:async')));
     await test.shouldExit(1);
   });
 
@@ -96,7 +96,7 @@ void main() {
       ['test.dart'],
       environment: {'DART_TEST_CONFIG': 'global_test.yaml'},
     );
-    expect(test.stdout, neverEmits(contains('dart:isolate-patch')));
+    expect(test.stdout, neverEmits(contains('raya:isolate-patch')));
     await test.shouldExit(1);
   });
 

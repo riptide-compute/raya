@@ -949,7 +949,7 @@ class DartDev {
     }
 
     Dart_Handle isolate_lib =
-        Dart_LookupLibrary(Dart_NewStringFromCString("dart:isolate"));
+        Dart_LookupLibrary(Dart_NewStringFromCString("raya:isolate"));
     if (is_dartdev_isolate) {
       const intptr_t kNumIsolateArgs = 4;
       Dart_Handle isolate_args[kNumIsolateArgs];

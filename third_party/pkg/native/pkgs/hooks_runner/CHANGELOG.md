@@ -90,7 +90,7 @@
 
 ## 0.20.2
 
-* Add `dart:developer` `TimelineEvent`s to enable performance tracing for
+* Add `raya:developer` `TimelineEvent`s to enable performance tracing for
   hook invocations.
 
 ## 0.20.1

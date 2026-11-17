@@ -17,12 +17,12 @@
 // The tests will sometimes trigger the fallback from fast to slow case by
 // inserting an object that cannot be allocated in new space.
 
-import 'dart:async';
-import 'dart:ffi';
-import 'dart:io';
-import 'dart:isolate';
-import 'dart:nativewrappers';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:ffi';
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:nativewrappers';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 

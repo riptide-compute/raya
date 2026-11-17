@@ -42,7 +42,7 @@ class A<T> {
 
   test_emptyFunctionExpressionReturningFutureOrVoid() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void emptyFunctionExpressionReturningFutureOrVoid(FutureOr<void> Function() f) {
   f = () {};
@@ -67,7 +67,7 @@ missing_parameter_for_argument() {
 
   test_functionArgument_FutureOrVoidParameter_dynamicArgument() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(dynamic p) {
   m(p);
 }
@@ -77,7 +77,7 @@ void m(FutureOr<void> arg) {}
 
   test_functionArgument_FutureOrVoidParameter_FutureOrVoidArgument() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(FutureOr<void> p) {
   m(p);
 }
@@ -87,7 +87,7 @@ void m(FutureOr<void> arg) {}
 
   test_functionArgument_FutureOrVoidParameter_FutureVoidArgument() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(Future<void> p) {
   m(p);
 }
@@ -97,7 +97,7 @@ void m(FutureOr<void> arg) {}
 
   test_functionArgument_FutureOrVoidParameter_nullArgument() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f() {
   m(null);
 }
@@ -157,7 +157,7 @@ void f() {
   // https://github.com/dart-lang/linter/issues/2685
   test_functionType_FutureOrVoidReturnType_Never() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f() {
   foo(() {
     fail(); // OK
@@ -172,7 +172,7 @@ Never fail() { throw ''; }
   /// https://github.com/dart-lang/linter/issues/4019
   test_future_dynamic() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void f(FutureOr<void>? arg) {
   Future<dynamic>? future;
@@ -184,7 +184,7 @@ void f(FutureOr<void>? arg) {
   /// https://github.com/dart-lang/linter/issues/3172
   test_futureOrCallback() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void capture(FutureOr<void> Function() callback) {}
 
@@ -198,7 +198,7 @@ void f() {
 
   test_futureOrVoidField_assignDynamic() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(A a, dynamic p) {
   a.x = p; // OK
 }
@@ -211,7 +211,7 @@ class A {
 
   test_futureOrVoidField_assignFutureOrVoid() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(A a, FutureOr<void> p) {
   a.x = p;
 }
@@ -224,7 +224,7 @@ class A {
 
   test_futureOrVoidField_assignFutureVoid() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(A a) {
   a.x = Future.value();
 }
@@ -237,7 +237,7 @@ class A {
 
   test_futureOrVoidField_assignInt() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 void f(A a) {
   [!a.x = 1!];
 }
@@ -250,7 +250,7 @@ class A {
 
   test_futureOrVoidField_assignNull() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(A a) {
   a.x = null; // OK
 }
@@ -263,7 +263,7 @@ class A {
 
   test_futureOrVoidFunction_blockBody_returnsFuture() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 FutureOr<void> f() {
   return Future.value();
 }
@@ -272,7 +272,7 @@ FutureOr<void> f() {
 
   test_futureOrVoidFunction_blockBody_returnStatement() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 FutureOr<void> f() {
   [!return 1;!]
 }
@@ -299,7 +299,7 @@ void f(void p) {
 
   test_localFunction_emptyBlockBody_matchingFutureOrVoidSignature() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(FutureOr<void> Function() p) {
   p = () {};
 }
@@ -308,7 +308,7 @@ void f(FutureOr<void> Function() p) {
 
   test_neverReturningCallbackThrows() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 Never fail() { throw ''; }
 

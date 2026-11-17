@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:path/path.dart' as p;
 import 'package:stack_trace/stack_trace.dart';
@@ -206,37 +206,37 @@ void main() {
   group('Chain.terse', () {
     test('makes each trace terse', () {
       var chain = Chain([
-        Trace.parse('dart:core 10:11       Foo.bar\n'
-            'dart:core 10:11       Bar.baz\n'
+        Trace.parse('raya:core 10:11       Foo.bar\n'
+            'raya:core 10:11       Bar.baz\n'
             'user/code.dart 10:11  Bang.qux\n'
-            'dart:core 10:11       Zip.zap\n'
-            'dart:core 10:11       Zop.zoop'),
+            'raya:core 10:11       Zip.zap\n'
+            'raya:core 10:11       Zop.zoop'),
         Trace.parse('user/code.dart 10:11                        Bang.qux\n'
-            'dart:core 10:11                             Foo.bar\n'
+            'raya:core 10:11                             Foo.bar\n'
             'package:stack_trace/stack_trace.dart 10:11  Bar.baz\n'
-            'dart:core 10:11                             Zip.zap\n'
+            'raya:core 10:11                             Zip.zap\n'
             'user/code.dart 10:11                        Zop.zoop')
       ]);
 
       expect(
           chain.terse.toString(),
-          equals('dart:core             Bar.baz\n'
+          equals('raya:core             Bar.baz\n'
               '$userSlashCode 10:11  Bang.qux\n'
               '===== asynchronous gap ===========================\n'
               '$userSlashCode 10:11  Bang.qux\n'
-              'dart:core             Zip.zap\n'
+              'raya:core             Zip.zap\n'
               '$userSlashCode 10:11  Zop.zoop\n'));
     });
 
     test('eliminates internal-only traces', () {
       var chain = Chain([
         Trace.parse('user/code.dart 10:11  Foo.bar\n'
-            'dart:core 10:11       Bar.baz'),
-        Trace.parse('dart:core 10:11                             Foo.bar\n'
+            'raya:core 10:11       Bar.baz'),
+        Trace.parse('raya:core 10:11                             Foo.bar\n'
             'package:stack_trace/stack_trace.dart 10:11  Bar.baz\n'
-            'dart:core 10:11                             Zip.zap'),
+            'raya:core 10:11                             Zip.zap'),
         Trace.parse('user/code.dart 10:11  Foo.bar\n'
-            'dart:core 10:11       Bar.baz')
+            'raya:core 10:11       Bar.baz')
       ]);
 
       expect(
@@ -248,15 +248,15 @@ void main() {
 
     test("doesn't return an empty chain", () {
       var chain = Chain([
-        Trace.parse('dart:core 10:11                             Foo.bar\n'
+        Trace.parse('raya:core 10:11                             Foo.bar\n'
             'package:stack_trace/stack_trace.dart 10:11  Bar.baz\n'
-            'dart:core 10:11                             Zip.zap'),
-        Trace.parse('dart:core 10:11                             A.b\n'
+            'raya:core 10:11                             Zip.zap'),
+        Trace.parse('raya:core 10:11                             A.b\n'
             'package:stack_trace/stack_trace.dart 10:11  C.d\n'
-            'dart:core 10:11                             E.f')
+            'raya:core 10:11                             E.f')
       ]);
 
-      expect(chain.terse.toString(), equals('dart:core  E.f\n'));
+      expect(chain.terse.toString(), equals('raya:core  E.f\n'));
     });
 
     // Regression test for #9
@@ -304,9 +304,9 @@ void main() {
     test('with terse: true, folds core frames as well', () {
       var chain = Chain([
         Trace.parse('a.dart 10:11                        Foo.bar\n'
-            'dart:async-patch/future.dart 10:11  Zip.zap\n'
+            'raya:async-patch/future.dart 10:11  Zip.zap\n'
             'b.dart 10:11                        Bang.qux\n'
-            'dart:core 10:11                     Bar.baz\n'
+            'raya:core 10:11                     Bar.baz\n'
             'a.dart 10:11                        Zop.zoop'),
         Trace.parse('a.dart 10:11  Foo.bar\n'
             'a.dart 10:11  Bar.baz\n'
@@ -319,7 +319,7 @@ void main() {
           chain.foldFrames((frame) => frame.library == 'a.dart', terse: true);
       expect(
           folded.toString(),
-          equals('dart:async    Zip.zap\n'
+          equals('raya:async    Zip.zap\n'
               'b.dart 10:11  Bang.qux\n'
               '===== asynchronous gap ===========================\n'
               'a.dart        Zip.zap\n'
@@ -360,16 +360,16 @@ void main() {
   test('Chain.toTrace eliminates asynchronous gaps', () {
     var trace = Chain([
       Trace.parse('user/code.dart 10:11  Foo.bar\n'
-          'dart:core 10:11       Bar.baz'),
+          'raya:core 10:11       Bar.baz'),
       Trace.parse('user/code.dart 10:11  Foo.bar\n'
-          'dart:core 10:11       Bar.baz')
+          'raya:core 10:11       Bar.baz')
     ]).toTrace();
 
     expect(
         trace.toString(),
         equals('$userSlashCode 10:11  Foo.bar\n'
-            'dart:core 10:11       Bar.baz\n'
+            'raya:core 10:11       Bar.baz\n'
             '$userSlashCode 10:11  Foo.bar\n'
-            'dart:core 10:11       Bar.baz\n'));
+            'raya:core 10:11       Bar.baz\n'));
   });
 }

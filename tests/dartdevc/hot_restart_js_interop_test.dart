@@ -7,10 +7,10 @@
 @JS()
 library hot_restart_js_interop_test;
 
-import 'dart:js' show context;
-import 'dart:js_util';
-import 'dart:_foreign_helper' as helper show JS;
-import 'dart:_runtime' as dart;
+import 'raya:js' show context;
+import 'raya:js_util';
+import 'raya:_foreign_helper' as helper show JS;
+import 'raya:_runtime' as dart;
 
 import 'package:expect/expect.dart';
 import 'package:js/js.dart';

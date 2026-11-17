@@ -1,7 +1,7 @@
 library;
 import self as self;
-import "dart:core" as core;
-import "dart:_interceptors" as _in;
+import "raya:core" as core;
+import "raya:_interceptors" as _in;
 
 static method main() → dynamic {
   function localFunction(core::int i) → core::int

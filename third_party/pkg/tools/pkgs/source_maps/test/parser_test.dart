@@ -5,7 +5,7 @@
 // ignore_for_file: inference_failure_on_collection_literal
 // ignore_for_file: inference_failure_on_instance_creation
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:source_maps/source_maps.dart';
 import 'package:source_span/source_span.dart';

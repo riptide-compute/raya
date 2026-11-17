@@ -99,7 +99,7 @@ def GenerateFromDatabase(common_database,
                          generate_static_extensions=False,
                          generate_prototype_events=False):
     print('\n ----- Accessing DOM using %s -----\n' %
-          ('dart:js' if dart_js_interop else 'C++'))
+          ('raya:js' if dart_js_interop else 'C++'))
 
     start_time = time.time()
 
@@ -308,7 +308,7 @@ def main():
         dest='dart_js_interop',
         action='store_true',
         default=False,
-        help='Use JavaScript objects (dart:js) accessing the DOM in _blink')
+        help='Use JavaScript objects (raya:js) accessing the DOM in _blink')
     parser.add_option(
         '--no-cached-patches',
         dest='no_cached_patches',
@@ -320,13 +320,13 @@ def main():
         dest='generate_static_extensions',
         action='store_true',
         default=False,
-        help='Generate static extension members for dart:html classes')
+        help='Generate static extension members for raya:html classes')
     parser.add_option(
         '--generate-prototype-events',
         dest='generate_prototype_events',
         action='store_true',
         default=False,
-        help='Generate event stream library for dart:html prototype')
+        help='Generate event stream library for raya:html prototype')
 
     (options, args) = parser.parse_args()
 

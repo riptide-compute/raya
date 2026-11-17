@@ -117,13 +117,13 @@ message ProgramInfoPB {
   /** True if Object.runtimeType is used. */
   bool is_runtime_type_used = 9;
 
-  /** True if dart:isolate library is used. */
+  /** True if raya:isolate library is used. */
   bool is_isolate_used = 10;
 
   /** True if Function.apply is used. */
   bool is_function_apply_used = 11;
 
-  /** True if dart:mirrors features are used. */
+  /** True if raya:mirrors features are used. */
   bool is_mirrors_used = 12;
 
   /** Whether the resulting dart2js binary is minified. */

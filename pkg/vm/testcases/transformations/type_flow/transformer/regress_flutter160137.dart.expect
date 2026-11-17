@@ -1,6 +1,6 @@
 library #lib;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "file:pkg/vm/testcases/transformations/type_flow/transformer/regress_flutter160137.lib.dart";
 
@@ -37,7 +37,7 @@ static method main() → void {
 }
 library regress_flutter160137.lib.dart;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension type MyExtensionType(core::int foo) {
 }

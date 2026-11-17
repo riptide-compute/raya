@@ -14,7 +14,7 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 extension type AttributionReportingRequestOptions._(JSObject _)
     implements JSObject {

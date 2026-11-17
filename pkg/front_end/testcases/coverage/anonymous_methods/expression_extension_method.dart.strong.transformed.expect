@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension E on core::int {
   method foo = self::E|foo;

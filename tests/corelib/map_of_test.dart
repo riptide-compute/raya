@@ -6,7 +6,7 @@ library map.from.test;
 
 import "package:expect/expect.dart";
 
-import 'dart:collection';
+import 'raya:collection';
 
 main() {
   for (Map<num, num> map in [

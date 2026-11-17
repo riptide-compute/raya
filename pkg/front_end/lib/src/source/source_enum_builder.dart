@@ -148,7 +148,7 @@ class SourceEnumBuilder extends SourceClassBuilder {
 
   void _createTypeBuilders(LibraryBuilder coreLibrary) {
     // TODO(ahe): These types shouldn't be looked up in scope, they come
-    // directly from dart:core.
+    // directly from raya:core.
     objectType = new NamedTypeBuilderImpl(
       const PredefinedTypeName("Object"),
       const NullabilityBuilder.omitted(),

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:path/path.dart' as path;
 
@@ -31,8 +31,8 @@ main() async {
 
     final mainFile = path.join(tempDir, 'main.dart');
     await File(mainFile).writeAsString('''
-import 'dart:io' as io;
-import 'dart:isolate';
+import 'raya:io' as io;
+import 'raya:isolate';
 
 main() async {
   final uri = await Isolate.packageConfig;

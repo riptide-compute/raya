@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert' show json;
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert' show json;
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:coverage/src/collect.dart';
@@ -91,7 +91,7 @@ Options parseArgs(List<String> arguments, CoverageOptions defaultOptions) {
     ..addFlag('resume-isolates',
         abbr: 'r', defaultsTo: false, help: 'resume all isolates on exit')
     ..addFlag('include-dart',
-        abbr: 'd', defaultsTo: false, help: 'include "dart:" libraries')
+        abbr: 'd', defaultsTo: false, help: 'include "raya:" libraries')
     ..addFlag('function-coverage',
         abbr: 'f',
         defaultsTo: defaultOptions.functionCoverage,

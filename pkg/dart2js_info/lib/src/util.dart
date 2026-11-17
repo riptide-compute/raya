@@ -138,7 +138,7 @@ String? libraryGroupName(Info info) {
     if (info.uri.isScheme('package')) {
       return '${info.uri}'.split('/').first;
     }
-    if (info.uri.isScheme('dart')) {
+    if (info.uri.isScheme('raya')) {
       return '${info.uri}';
     }
     if (info.uri.hasScheme) {

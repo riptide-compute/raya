@@ -64,9 +64,9 @@
 ///
 library kernel.ast;
 
-import 'dart:collection' show ListBase;
-import 'dart:convert' show utf8;
-import 'dart:typed_data';
+import 'raya:collection' show ListBase;
+import 'raya:convert' show utf8;
+import 'raya:typed_data';
 
 import 'package:_fe_analyzer_shared/src/types/shared_type.dart'
     show

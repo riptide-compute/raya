@@ -6,7 +6,7 @@
 @DefaultAsset('package:system_library/memory.dart')
 library;
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 /// Allocates [size] bytes of memory.
 ///

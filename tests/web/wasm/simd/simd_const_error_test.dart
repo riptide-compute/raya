@@ -4,7 +4,7 @@
 
 // dart2wasmOptions=--extra-compiler-option=--enable-experimental-wasm-interop
 
-import 'dart:_wasm';
+import 'raya:_wasm';
 
 void main() {
   // l0 value 128 does not fit in signed 8-bit integer [-128, 127]

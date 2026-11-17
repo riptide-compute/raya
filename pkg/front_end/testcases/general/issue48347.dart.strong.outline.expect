@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "dart:async" as asy;
+import "raya:async" as asy;
 
-import "dart:async";
+import "raya:async";
 
 static method test(asy::StreamController<void> _eventStreamController) → dynamic async 
   ;

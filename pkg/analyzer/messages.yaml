@@ -3726,7 +3726,7 @@ CompileTimeErrorCode:
       `const` instance of a class from a deferred library:
 
       ```dart
-      import 'dart:convert' deferred as convert;
+      import 'raya:convert' deferred as convert;
 
       const json2 = [!convert.JsonCodec!]();
       ```
@@ -3737,7 +3737,7 @@ CompileTimeErrorCode:
       a non-constant instance is created:
 
       ```dart
-      import 'dart:convert' deferred as convert;
+      import 'raya:convert' deferred as convert;
 
       final json2 = convert.JsonCodec();
       ```
@@ -3746,7 +3746,7 @@ CompileTimeErrorCode:
       directive:
 
       ```dart
-      import 'dart:convert' as convert;
+      import 'raya:convert' as convert;
 
       const json2 = convert.JsonCodec();
       ```
@@ -3934,10 +3934,10 @@ CompileTimeErrorCode:
 
       The following code produces this diagnostic because the variable `pi` is
       being initialized using the constant `math.pi` from the library
-      `dart:math`, and `dart:math` is imported as a deferred library:
+      `raya:math`, and `raya:math` is imported as a deferred library:
 
       ```dart
-      import 'dart:math' deferred as math;
+      import 'raya:math' deferred as math;
 
       const pi = math.[!pi!];
       ```
@@ -3948,7 +3948,7 @@ CompileTimeErrorCode:
       library, then remove the keyword `deferred`:
 
       ```dart
-      import 'dart:math' as math;
+      import 'raya:math' as math;
 
       const pi = math.pi;
       ```
@@ -6063,7 +6063,7 @@ CompileTimeErrorCode:
 
       ```dart
       %ignore=uri_does_not_exist
-      [!export 'dart:_interceptors';!]
+      [!export 'raya:_interceptors';!]
       ```
 
       #### Common fixes
@@ -8659,7 +8659,7 @@ CompileTimeErrorCode:
 
       ```dart
       %ignore=uri_does_not_exist
-      import [!'dart:_interceptors'!];
+      import [!'raya:_interceptors'!];
       ```
 
       #### Common fixes
@@ -9516,7 +9516,7 @@ CompileTimeErrorCode:
       library that defines it is being imported as a deferred library:
 
       ```dart
-      import 'dart:math' deferred as math;
+      import 'raya:math' deferred as math;
 
       class C {
         const C(double d);
@@ -9532,7 +9532,7 @@ CompileTimeErrorCode:
       keyword:
 
       ```dart
-      import 'dart:math' as math;
+      import 'raya:math' as math;
 
       class C {
         const C(double d);
@@ -9565,11 +9565,11 @@ CompileTimeErrorCode:
       #### Example
 
       The following code produces this diagnostic because the constant `pi` is
-      being used as an annotation when the library `dart:math` is imported as
+      being used as an annotation when the library `raya:math` is imported as
       `deferred`:
 
       ```dart
-      import 'dart:math' deferred as math;
+      import 'raya:math' deferred as math;
 
       @[!math.pi!]
       void f() {}
@@ -9581,7 +9581,7 @@ CompileTimeErrorCode:
       keyword `deferred` from the import:
 
       ```dart
-      import 'dart:math' as math;
+      import 'raya:math' as math;
 
       @math.pi
       void f() {}
@@ -12176,7 +12176,7 @@ CompileTimeErrorCode:
       constraint of `math.Random` is imported from a deferred library:
 
       ```dart
-      import 'dart:async' deferred as async;
+      import 'raya:async' deferred as async;
 
       mixin M<T> on [!async.Stream<T>!] {}
       ```
@@ -12187,7 +12187,7 @@ CompileTimeErrorCode:
       keyword:
 
       ```dart
-      import 'dart:async' as async;
+      import 'raya:async' as async;
 
       mixin M<T> on async.Stream<T> {}
       ```
@@ -15243,7 +15243,7 @@ CompileTimeErrorCode:
 
       ```dart
       %ignore=undefined_method,unused_import
-      import 'dart:math' as [!f!];
+      import 'raya:math' as [!f!];
 
       int f() => f.min(0, 1);
       ```
@@ -15254,7 +15254,7 @@ CompileTimeErrorCode:
       top-level declaration:
 
       ```dart
-      import 'dart:math' as f;
+      import 'raya:math' as f;
 
       int g() => f.min(0, 1);
       ```
@@ -15263,7 +15263,7 @@ CompileTimeErrorCode:
       import prefix:
 
       ```dart
-      import 'dart:math' as math;
+      import 'raya:math' as math;
 
       int f() => math.min(0, 1);
       ```
@@ -15288,7 +15288,7 @@ CompileTimeErrorCode:
       being used as if it were a variable:
 
       ```dart
-      import 'dart:math' as math;
+      import 'raya:math' as math;
 
       void f() {
         print([!math!]);
@@ -15301,7 +15301,7 @@ CompileTimeErrorCode:
       associated with the prefix:
 
       ```dart
-      import 'dart:math' as math;
+      import 'raya:math' as math;
 
       void f() {
         print(math.pi);
@@ -15330,7 +15330,7 @@ CompileTimeErrorCode:
       shadowed by the parameter `a`:
 
       ```dart
-      import 'dart:async' as a;
+      import 'raya:async' as a;
 
       a.Future? f(int a) {
         [!a!].Future? x;
@@ -15343,7 +15343,7 @@ CompileTimeErrorCode:
       Rename either the prefix:
 
       ```dart
-      import 'dart:async' as p;
+      import 'raya:async' as p;
 
       p.Future? f(int a) {
         p.Future? x;
@@ -15354,7 +15354,7 @@ CompileTimeErrorCode:
       Or rename the local variable:
 
       ```dart
-      import 'dart:async' as a;
+      import 'raya:async' as a;
 
       a.Future? f(int p) {
         a.Future? x;
@@ -16877,8 +16877,8 @@ CompileTimeErrorCode:
       as the prefix for a deferred import and is also used for one other import:
 
       ```dart
-      import 'dart:math' [!deferred!] as x;
-      import 'dart:convert' as x;
+      import 'raya:math' [!deferred!] as x;
+      import 'raya:convert' as x;
 
       var y = x.json.encode(x.min(0, 1));
       ```
@@ -16888,8 +16888,8 @@ CompileTimeErrorCode:
       If you can use a different name for the deferred import, then do so:
 
       ```dart
-      import 'dart:math' deferred as math;
-      import 'dart:convert' as x;
+      import 'raya:math' deferred as math;
+      import 'raya:convert' as x;
 
       var y = x.json.encode(math.min(0, 1));
       ```
@@ -16897,8 +16897,8 @@ CompileTimeErrorCode:
       If you can use a different name for the other imports, then do so:
 
       ```dart
-      import 'dart:math' deferred as x;
-      import 'dart:convert' as convert;
+      import 'raya:math' deferred as x;
+      import 'raya:convert' as convert;
 
       var y = convert.json.encode(x.min(0, 1));
       ```
@@ -17906,7 +17906,7 @@ CompileTimeErrorCode:
       parameter `f` is imported from a deferred library:
 
       ```dart
-      import 'dart:io' deferred as io;
+      import 'raya:io' deferred as io;
 
       void f([!io.File!] f) {}
       ```
@@ -17917,7 +17917,7 @@ CompileTimeErrorCode:
       keyword:
 
       ```dart
-      import 'dart:io' as io;
+      import 'raya:io' as io;
 
       void f(io.File f) {}
       ```
@@ -19244,11 +19244,11 @@ CompileTimeErrorCode:
 
       #### Example
 
-      The following code produces this diagnostic because `dart:core` doesn't
+      The following code produces this diagnostic because `raya:core` doesn't
       define anything named `a`:
 
       ```dart
-      import 'dart:core' as p;
+      import 'raya:core' as p;
 
       void f() {
         p.[!a!];
@@ -19588,7 +19588,7 @@ CompileTimeErrorCode:
       `import` directive contains an interpolation:
 
       ```dart
-      import [!'dart:$m'!];
+      import [!'raya:$m'!];
 
       const m = 'math';
       ```
@@ -19598,7 +19598,7 @@ CompileTimeErrorCode:
       Remove the interpolation from the URI:
 
       ```dart
-      import 'dart:math';
+      import 'raya:math';
 
       var zero = min(0, 0);
       ```
@@ -19606,7 +19606,7 @@ CompileTimeErrorCode:
     type: compileTimeError
     parameters: none
     problemMessage: Dart native extensions are deprecated and aren't available in Dart 2.15.
-    correctionMessage: "Try using dart:ffi for C interop."
+    correctionMessage: "Try using raya:ffi for C interop."
     hasPublishedDocs: true
     documentation: |-
       #### Description
@@ -19625,7 +19625,7 @@ CompileTimeErrorCode:
 
       #### Common fixes
 
-      Rewrite the code to use `dart:ffi` as a way of invoking the contents of the
+      Rewrite the code to use `raya:ffi` as a way of invoking the contents of the
       native library.
   useOfPrivateParameterName:
     type: compileTimeError
@@ -20247,7 +20247,7 @@ FfiCode:
       define a const constructor:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @AbiSpecificIntegerMapping({Abi.macosX64: Int8()})
       final class [!C!] extends AbiSpecificInteger {}
@@ -20257,7 +20257,7 @@ FfiCode:
       a `const` constructor:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @AbiSpecificIntegerMapping({Abi.macosX64: Int8()})
       final class [!C!] extends AbiSpecificInteger {
@@ -20269,7 +20269,7 @@ FfiCode:
       multiple constructors:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @AbiSpecificIntegerMapping({Abi.macosX64: Int8()})
       final class [!C!] extends AbiSpecificInteger {
@@ -20282,7 +20282,7 @@ FfiCode:
       a field:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @AbiSpecificIntegerMapping({Abi.macosX64: Int8()})
       final class [!C!] extends AbiSpecificInteger {
@@ -20296,7 +20296,7 @@ FfiCode:
       type parameter:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @AbiSpecificIntegerMapping({Abi.macosX64: Int8()})
       // type parameters
@@ -20311,7 +20311,7 @@ FfiCode:
       parameters and a single member that is a `const` constructor:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @AbiSpecificIntegerMapping({Abi.macosX64: Int8()})
       final class C extends AbiSpecificInteger {
@@ -20337,7 +20337,7 @@ FfiCode:
       `AbiSpecificIntegerMapping` annotations on the class `C`:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @AbiSpecificIntegerMapping({Abi.macosX64: Int8()})
       @[!AbiSpecificIntegerMapping!]({Abi.linuxX64: Uint16()})
@@ -20352,7 +20352,7 @@ FfiCode:
       appropriate:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @AbiSpecificIntegerMapping({Abi.macosX64: Int8(), Abi.linuxX64: Uint16()})
       final class C extends AbiSpecificInteger {
@@ -20378,7 +20378,7 @@ FfiCode:
       `AbiSpecificIntegerMapping` annotation on the class `C`:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class [!C!] extends AbiSpecificInteger {
         const C();
@@ -20390,7 +20390,7 @@ FfiCode:
       Add an `AbiSpecificIntegerMapping` annotation to the class:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @AbiSpecificIntegerMapping({Abi.macosX64: Int8()})
       final class C extends AbiSpecificInteger {
@@ -20425,7 +20425,7 @@ FfiCode:
       entry is `Array<Uint8>`, which isn't a valid integer type:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @AbiSpecificIntegerMapping({Abi.macosX64: [!Array<Uint8>(4)!]})
       final class C extends AbiSpecificInteger {
@@ -20438,7 +20438,7 @@ FfiCode:
       Use one of the valid types as a value in the map:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @AbiSpecificIntegerMapping({Abi.macosX64: Int8()})
       final class C extends AbiSpecificInteger {
@@ -20463,8 +20463,8 @@ FfiCode:
       incorrectly:
 
       ```dart
-      import 'dart:ffi';
-      import 'dart:typed_data';
+      import 'raya:ffi';
+      import 'raya:typed_data';
 
       @Native<Void Function(Pointer<Uint8>)>()
       external void nonLeafCall(Pointer<Uint8> ptr);
@@ -20484,8 +20484,8 @@ FfiCode:
       `isLeaf: true` set in its annotation.
 
       ```dart
-      import 'dart:ffi';
-      import 'dart:typed_data';
+      import 'raya:ffi';
+      import 'raya:typed_data';
 
       @Native<Void Function(Pointer<Uint8>)>(isLeaf: true)
       external void leafCall(Pointer<Uint8> ptr);
@@ -20514,7 +20514,7 @@ FfiCode:
       The receiver of `.address` must be one of the following:
       - A concrete `TypedData` instance (e.g., `Uint8List`).
       - An element of a concrete `TypedData` instance accessed via `[]`.
-      - An `Array<T>` instance (from `dart:ffi`).
+      - An `Array<T>` instance (from `raya:ffi`).
       - An element of an `Array<T>` instance accessed via `[]`.
       - A field of a `Struct` or `Union` subclass, if that field's type is `Array<T>`, a nested `Struct`, or a nested `Union`.
       - A `Struct` or `Union` instance.
@@ -20524,7 +20524,7 @@ FfiCode:
       The following code produces this diagnostic for various incorrect receivers:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class MyStruct extends Struct {
         @Uint8()
@@ -20553,7 +20553,7 @@ FfiCode:
       fields/elements thereof.
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @Native<Void Function(Pointer)>(isLeaf: true)
       external void nativeLeafCall(Pointer ptr);
@@ -20585,7 +20585,7 @@ FfiCode:
       subclass of `Struct` and has the type `Pointer` also has an annotation
       associated with it.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -20594,7 +20594,7 @@ FfiCode:
       annotation `@Double()`:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         [!@Double()!]
@@ -20607,7 +20607,7 @@ FfiCode:
       Remove the annotations from the field:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         external Pointer<Int8> p;
@@ -20631,7 +20631,7 @@ FfiCode:
       `Pointer.fromFunction` or `NativeCallable.isolateLocal` has an
       `exceptionalReturn` argument whose value isn't a constant expression.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -20639,7 +20639,7 @@ FfiCode:
       `isLeaf` argument is a parameter, and hence isn't a constant:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       int Function(int) fromPointer(
         Pointer<NativeFunction<Int8 Function(Int8)>> p,
@@ -20655,7 +20655,7 @@ FfiCode:
       with a constant:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       const isLeaf = false;
 
@@ -20668,7 +20668,7 @@ FfiCode:
       boolean literal:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       int Function(int) fromPointer(Pointer<NativeFunction<Int8 Function(Int8)>> p) {
         return p.asFunction(isLeaf: true);
@@ -20692,7 +20692,7 @@ FfiCode:
       `addressOf` is a string, not a field, and strings can't be annotated:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @Native<Void Function()>()
       external void f();
@@ -20706,7 +20706,7 @@ FfiCode:
       being passed to `addressOf` but isn't annotated as being `Native`:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       external void f();
 
@@ -20721,7 +20721,7 @@ FfiCode:
       argument with a field or function that's annotated with `Native`:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @Native<Void Function()>()
       external void f();
@@ -20735,7 +20735,7 @@ FfiCode:
       of function with `Native`:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @Native<Void Function()>()
       external void f();
@@ -20767,7 +20767,7 @@ FfiCode:
       Handles are unsupported because there is no way to transparently load and
       store Dart objects into pointers.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -20775,7 +20775,7 @@ FfiCode:
       an unsupported native type, `NativeFunction`:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @Native<NativeFunction<Void Function()>>()
       external void Function() [!free!];
@@ -20787,7 +20787,7 @@ FfiCode:
       `NativeFunction` field, use `@Native` methods instead:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @Native<Void Function(Pointer<Void>)>()
       external void free(Pointer<Void> ptr);
@@ -20797,7 +20797,7 @@ FfiCode:
       for the Dart field:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @Native()
       external Pointer<NativeFunction<Void Function(Pointer<Void>)>> free;
@@ -20826,7 +20826,7 @@ FfiCode:
       explicit type parameter on the `Native` annotation:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @Native()
       external int [!f!];
@@ -20840,13 +20840,13 @@ FfiCode:
       the Dart field should be declared as:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @Native<Uint8>()
       external int f;
       ```
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
   nativeFieldNotStatic:
     type: compileTimeError
     parameters: none
@@ -20862,7 +20862,7 @@ FfiCode:
       languages, whereas instance fields in Dart are specific to an instance of
       that class. Hence, native fields must be static.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -20870,7 +20870,7 @@ FfiCode:
       class `C` is `@Native`, but not `static`:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       class C {
         @Native<Int>()
@@ -20883,7 +20883,7 @@ FfiCode:
       Either make the field static:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       class C {
         @Native<Int>()
@@ -20895,7 +20895,7 @@ FfiCode:
       required:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       class C {}
 
@@ -20907,7 +20907,7 @@ FfiCode:
       struct, omit the `@Native` annotation:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         @Int()
@@ -20931,7 +20931,7 @@ FfiCode:
       to generate correct bindings and call instructions for the function, an
       explicit type must be given.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -20940,7 +20940,7 @@ FfiCode:
       `Native` annotation:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @Native()
       external int [!f!]();
@@ -20953,7 +20953,7 @@ FfiCode:
       as:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @Native<Int32 Function()>()
       external int f();
@@ -20971,7 +20971,7 @@ FfiCode:
       The analyzer produces this diagnostic when a subclass of either `Struct`
       or `Union` implements `Finalizable`.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -20979,7 +20979,7 @@ FfiCode:
       implements `Finalizable`:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class [!S!] extends Struct implements Finalizable {
         external Pointer notEmpty;
@@ -20991,7 +20991,7 @@ FfiCode:
       Try removing the implements clause from the class:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class S extends Struct {
         external Pointer notEmpty;
@@ -21009,7 +21009,7 @@ FfiCode:
       The analyzer produces this diagnostic when a subclass of either `Struct`
       or `Union` is instantiated using a generative constructor.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -21017,7 +21017,7 @@ FfiCode:
       instantiated using a generative constructor:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         @Int32()
@@ -21035,7 +21035,7 @@ FfiCode:
       `ffi` package to do so:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
       import 'package:ffi/ffi.dart';
 
       final class C extends Struct {
@@ -21065,7 +21065,7 @@ FfiCode:
       `Union` doesn't have any fields. Having an empty `Struct` or `Union`
       isn't supported.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -21073,7 +21073,7 @@ FfiCode:
       extends `Struct`, doesn't declare any fields:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class [!C!] extends Struct {}
       ```
@@ -21083,7 +21083,7 @@ FfiCode:
       If the class is intended to be a struct, then declare one or more fields:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         @Int32()
@@ -21095,7 +21095,7 @@ FfiCode:
       make it a subclass of `Opaque`:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Opaque {}
       ```
@@ -21119,7 +21119,7 @@ FfiCode:
       `Struct` has more than one annotation describing the native type of the
       field.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -21127,7 +21127,7 @@ FfiCode:
       annotations describing the native type of the field:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         @Int32()
@@ -21141,7 +21141,7 @@ FfiCode:
       Remove all but one of the annotations:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         @Int32()
@@ -21161,7 +21161,7 @@ FfiCode:
       `Struct` has more than one annotation describing the size of the native
       array.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -21169,7 +21169,7 @@ FfiCode:
       annotations that specify the size of the native array:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         @Array(4)
@@ -21183,7 +21183,7 @@ FfiCode:
       Remove all but one of the annotations:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         @Array(8)
@@ -21208,7 +21208,7 @@ FfiCode:
       annotated as being `@Native`, but the function isn't marked as `external`:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @Native<Void Function(Pointer<Void>)>()
       void [!free!](Pointer<Void> ptr) {}
@@ -21220,7 +21220,7 @@ FfiCode:
       before the return type:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @Native<Void Function(Pointer<Void>)>()
       external void free(Pointer<Void> ptr);
@@ -21247,7 +21247,7 @@ FfiCode:
       `process` method indicates the receiver should be passed as a `Pointer<Void>`:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       // MyService does not extend NativeFieldWrapperClass1
       class MyService {
@@ -21263,7 +21263,7 @@ FfiCode:
           correct approach if the Dart class instance has a corresponding native
           object whose pointer should be passed.
           ```dart
-          import 'dart:ffi';
+          import 'raya:ffi';
 
           class MyService extends NativeFieldWrapperClass1 {
             @Native<Void Function(Pointer<Void>, Int8)>(symbol: 'MyService_process')
@@ -21277,7 +21277,7 @@ FfiCode:
           reference to the Dart object itself, which native code can interact
           with using the Dart C API.
           ```dart
-          import 'dart:ffi';
+          import 'raya:ffi';
 
           class MyService {
             @Native<Void Function(Handle, Int8)>(symbol: 'MyService_process')
@@ -21307,7 +21307,7 @@ FfiCode:
       (`void f(double, double)`) has two arguments:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @Native<Void Function(Double)>(symbol: 'f')
       external void [!f!](double x, double y);
@@ -21319,7 +21319,7 @@ FfiCode:
       `@Native` annotation to match:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @Native<Void Function(Double, Double)>(symbol: 'f')
       external void f(double x, double y);
@@ -21329,7 +21329,7 @@ FfiCode:
       the annotated function to match:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @Native<Void Function(Double)>(symbol: 'f')
       external void f(double x);
@@ -21357,7 +21357,7 @@ FfiCode:
       for the receiver of the method:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       class C {
         @Native<Void Function(Double)>()
@@ -21371,7 +21371,7 @@ FfiCode:
       native method is being declared:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       class C {
         @Native<Void Function(C, Double)>()
@@ -21400,7 +21400,7 @@ FfiCode:
       @[!DefaultAsset!]('b')
       library;
 
-      import 'dart:ffi';
+      import 'raya:ffi';
       ```
 
       #### Common fixes
@@ -21411,7 +21411,7 @@ FfiCode:
       @DefaultAsset('a')
       library;
 
-      import 'dart:ffi';
+      import 'raya:ffi';
       ```
   ffiNativeInvalidMultipleAnnotations:
     type: compileTimeError
@@ -21431,7 +21431,7 @@ FfiCode:
       two `Native` annotations associated with it:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @Native<Int32 Function(Int32)>()
       @[!Native!]<Int32 Function(Int32)>(isLeaf: true)
@@ -21443,7 +21443,7 @@ FfiCode:
       Remove all but one of the annotations:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @Native<Int32 Function(Int32)>(isLeaf: true)
       external int f(int v);
@@ -21461,7 +21461,7 @@ FfiCode:
       The analyzer produces this diagnostic when a constructor in a subclass of
       either `Struct` or `Union` has one or more field initializers.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -21470,7 +21470,7 @@ FfiCode:
 
       ```dart
       // @dart = 2.9
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         @Int32()
@@ -21486,7 +21486,7 @@ FfiCode:
 
       ```dart
       // @dart = 2.9
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         @Int32()
@@ -21508,7 +21508,7 @@ FfiCode:
       The analyzer produces this diagnostic when a field in a subclass of
       `Struct` has an initializer.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -21517,7 +21517,7 @@ FfiCode:
 
       ```dart
       // @dart = 2.9
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         Pointer [!p!] = nullptr;
@@ -21530,7 +21530,7 @@ FfiCode:
 
       ```dart
       // @dart = 2.9
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         Pointer p;
@@ -21548,7 +21548,7 @@ FfiCode:
       The analyzer produces this diagnostic when a field in a subclass of either
       `Struct` or `Union` isn't marked as being `external`.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -21556,7 +21556,7 @@ FfiCode:
       marked as being `external`:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         @Int16()
@@ -21569,7 +21569,7 @@ FfiCode:
       Add the required `external` modifier:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         @Int16()
@@ -21589,7 +21589,7 @@ FfiCode:
       The analyzer produces this diagnostic when a subclass of either `Struct`
       or `Union` has a type parameter.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -21597,7 +21597,7 @@ FfiCode:
       the type parameter `T`:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class [!S!]<T> extends Struct {
         external Pointer notEmpty;
@@ -21609,7 +21609,7 @@ FfiCode:
       Remove the type parameters from the class:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class S extends Struct {
         external Pointer notEmpty;
@@ -21631,7 +21631,7 @@ FfiCode:
       value) and the type to be returned from the invocation is either `void`,
       `Handle` or `Pointer`.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -21639,7 +21639,7 @@ FfiCode:
       provided when the return type of `f` is `void`:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       typedef T = Void Function(Int8);
 
@@ -21655,7 +21655,7 @@ FfiCode:
       Remove the exception value:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       typedef T = Void Function(Int8);
 
@@ -21679,7 +21679,7 @@ FfiCode:
       `Struct` has a type other than `int`, `double`, `Array`, `Pointer`, or
       subtype of `Struct` or `Union`.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -21688,7 +21688,7 @@ FfiCode:
       subclass of `Struct`:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         external [!String!] s;
@@ -21703,7 +21703,7 @@ FfiCode:
       Use one of the allowed types for the field:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
       import 'package:ffi/ffi.dart';
 
       final class C extends Struct {
@@ -21734,7 +21734,7 @@ FfiCode:
       In all of these cases, leaf calls are only supported for the types `bool`,
       `int`, `float`, `double`, and, as a return type `void`.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -21742,7 +21742,7 @@ FfiCode:
       returns a `Handle`, but the `isLeaf` argument is `true`:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       void f(Pointer<NativeFunction<Handle Function()>> p) {
         p.[!asFunction!]<Object Function()>(isLeaf: true);
@@ -21754,7 +21754,7 @@ FfiCode:
       If the function returns a handle, then remove the `isLeaf` argument:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       void f(Pointer<NativeFunction<Handle Function()>> p) {
         p.asFunction<Object Function()>();
@@ -21765,7 +21765,7 @@ FfiCode:
       information:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       void f(Pointer<NativeFunction<Int32 Function()>> p) {
         p.asFunction<int Function()>(isLeaf: true);
@@ -21785,7 +21785,7 @@ FfiCode:
       `DynamicLibrary.lookupFunction` is `true` and the function that would be
       returned would have a parameter of type `Handle`.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -21793,7 +21793,7 @@ FfiCode:
       parameter of type `Handle`, but the `isLeaf` argument is `true`:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       void f(Pointer<NativeFunction<Void Function(Handle)>> p) {
         p.[!asFunction!]<void Function(Object)>(isLeaf: true);
@@ -21806,7 +21806,7 @@ FfiCode:
       the `isLeaf` argument:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       void f(Pointer<NativeFunction<Void Function(Handle)>> p) {
         p.asFunction<void Function(Object)>();
@@ -21817,7 +21817,7 @@ FfiCode:
       information:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       void f(Pointer<NativeFunction<Void Function(Int8)>> p) {
         p.asFunction<void Function(int)>(isLeaf: true);
@@ -21835,7 +21835,7 @@ FfiCode:
       The analyzer produces this diagnostic when the annotation on a field in a
       subclass of `Struct` or `Union` doesn't match the Dart type of the field.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -21843,7 +21843,7 @@ FfiCode:
       `Double` doesn't match the Dart type `int`:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         [!@Double()!]
@@ -21856,7 +21856,7 @@ FfiCode:
       If the type of the field is correct, then change the annotation to match:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         @Int32()
@@ -21867,7 +21867,7 @@ FfiCode:
       If the annotation is correct, then change the type of the field to match:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         @Double()
@@ -21891,7 +21891,7 @@ FfiCode:
       C types, and the annotation specifies which of the compatible C types the
       field represents.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -21899,7 +21899,7 @@ FfiCode:
       have an annotation indicating the underlying width of the integer value:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         external [!int!] x;
@@ -21911,7 +21911,7 @@ FfiCode:
       Add an appropriate annotation to the field:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         @Int64()
@@ -21934,7 +21934,7 @@ FfiCode:
       return value) when the type to be returned from the invocation is neither
       `void`, `Handle`, nor `Pointer`.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -21943,7 +21943,7 @@ FfiCode:
       doesn't include an exceptional return argument:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       int f(int i) => i * 2;
 
@@ -21957,7 +21957,7 @@ FfiCode:
       Add an exceptional return type:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       int f(int i) => i * 2;
 
@@ -21979,7 +21979,7 @@ FfiCode:
       an explicit type, and the type must either be `int`, `double`, `Pointer`,
       or a subclass of either `Struct` or `Union`.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -21987,7 +21987,7 @@ FfiCode:
       doesn't have a type annotation:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         external var [!str!];
@@ -22002,7 +22002,7 @@ FfiCode:
       Explicitly specify the type of the field:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
       import 'package:ffi/ffi.dart';
 
       final class C extends Struct {
@@ -22025,7 +22025,7 @@ FfiCode:
       `Struct` or `Union` has a type of `Array` but doesn't have a single
       `Array` annotation indicating the dimensions of the array.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -22033,7 +22033,7 @@ FfiCode:
       have an `Array` annotation:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         external [!Array<Uint8>!] a0;
@@ -22045,7 +22045,7 @@ FfiCode:
       Ensure that there's exactly one `Array` annotation on the field:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         @Array(8)
@@ -22055,10 +22055,10 @@ FfiCode:
   mustBeANativeFunctionType:
     type: compileTimeError
     parameters:
-      Type type: the type that should be a valid dart:ffi native type.
+      Type type: the type that should be a valid raya:ffi native type.
       String functionName: the name of the function whose invocation depends on this relationship
-    problemMessage: "The type '#type' given to '#functionName' must be a valid 'dart:ffi' native function type."
-    correctionMessage: "Try changing the type to only use members for 'dart:ffi'."
+    problemMessage: "The type '#type' given to '#functionName' must be a valid 'raya:ffi' native function type."
+    correctionMessage: "Try changing the type to only use members for 'raya:ffi'."
     hasPublishedDocs: true
     documentation: |-
       #### Description
@@ -22068,7 +22068,7 @@ FfiCode:
       or a `NativeCallable` constructor, has a type
       argument(whether explicit or inferred) that isn't a native function type.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -22077,7 +22077,7 @@ FfiCode:
       required to be a native function type:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       int f(int i) => i * 2;
 
@@ -22093,7 +22093,7 @@ FfiCode:
       Use a native function type as the type argument to the invocation:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       int f(int i) => i * 2;
 
@@ -22123,7 +22123,7 @@ FfiCode:
       - In an invocation of `DynamicLibrary.lookupFunction` where the first type
         argument isn't a supertype of the second type argument.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -22132,7 +22132,7 @@ FfiCode:
       argument `T` (`Int8 Function(Int8)`):
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       typedef T = Int8 Function(Int8);
 
@@ -22148,7 +22148,7 @@ FfiCode:
       If the function is correct, then change the type argument to match:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       typedef T = Float Function(Float);
 
@@ -22162,7 +22162,7 @@ FfiCode:
       If the type argument is correct, then change the function to match:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       typedef T = Int8 Function(Int8);
 
@@ -22190,7 +22190,7 @@ FfiCode:
       back to the isolate that created the callable, and doesn't wait for a
       response. So it isn't possible to return a result from the callable.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -22198,7 +22198,7 @@ FfiCode:
       `f` returns `int` rather than `void`.
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       int f(int i) => i * 2;
 
@@ -22212,7 +22212,7 @@ FfiCode:
       Change the return type of the function to `void`.
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       void f(int i) => print(i * 2);
 
@@ -22239,7 +22239,7 @@ FfiCode:
       `Array.variableMulti` annotation is negative. The variable dimension is
       specified in the `variableDimension` argument of the annotation.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Examples
 
@@ -22248,7 +22248,7 @@ FfiCode:
       annotation:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class MyStruct extends Struct {
         @Array.variableWithVariableDimension([!-1!])
@@ -22260,7 +22260,7 @@ FfiCode:
       of `-1` was provided in the `Array.variableMulti` annotation:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class MyStruct2 extends Struct {
         @Array.variableMulti(variableDimension: [!-1!], [1, 2])
@@ -22273,7 +22273,7 @@ FfiCode:
       Change the variable dimension with zero (`0`) or a positive number:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class MyStruct extends Struct {
         @Array.variableWithVariableDimension(1)
@@ -22284,7 +22284,7 @@ FfiCode:
       Change the variable dimension with zero (`0`) or a positive number:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class MyStruct2 extends Struct {
         @Array.variableMulti(variableDimension: 1, [1, 2])
@@ -22305,7 +22305,7 @@ FfiCode:
       are required to be known at compile time, but a type parameter, whose
       value can't be known at compile time, is used as a type argument.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -22315,7 +22315,7 @@ FfiCode:
       argument:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       typedef T = int Function(int);
 
@@ -22331,7 +22331,7 @@ FfiCode:
       Remove any uses of type parameters:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       class C {
         void m(Pointer<NativeFunction<Int64 Function(Int64)>> p) {
@@ -22342,7 +22342,7 @@ FfiCode:
   nonNativeFunctionTypeArgumentToPointer:
     type: compileTimeError
     parameters:
-      Type type: the type that should be a valid dart:ffi native type.
+      Type type: the type that should be a valid raya:ffi native type.
     problemMessage: "Can't invoke 'asFunction' because the function signature '#type' for the pointer isn't a valid C function signature."
     correctionMessage: "Try changing the function argument in 'NativeFunction' to only use NativeTypes."
     hasPublishedDocs: true
@@ -22353,7 +22353,7 @@ FfiCode:
       invoked on a pointer to a native function, but the signature of the native
       function isn't a valid C function signature.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -22362,7 +22362,7 @@ FfiCode:
       signature:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       typedef FNative = int Function(int);
       typedef F = int Function(int);
@@ -22379,7 +22379,7 @@ FfiCode:
       Make the `NativeFunction` signature a valid C signature:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       typedef FNative = Int8 Function(Int8);
       typedef F = int Function(int);
@@ -22402,7 +22402,7 @@ FfiCode:
       The analyzer produces this diagnostic when a dimension given in an `Array`
       annotation is less than or equal to zero (`0`).
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -22410,7 +22410,7 @@ FfiCode:
       `-8` was provided:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class MyStruct extends Struct {
         @Array([!-8!])
@@ -22423,7 +22423,7 @@ FfiCode:
       Change the dimension to be a positive integer:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class MyStruct extends Struct {
         @Array(8)
@@ -22435,7 +22435,7 @@ FfiCode:
       `Array.variable()`:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class MyStruct extends Struct {
         @Array.variable()
@@ -22458,7 +22458,7 @@ FfiCode:
       `Double`, `Pointer`, or subtype of `Struct`, `Union`, or
       `AbiSpecificInteger`.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -22466,7 +22466,7 @@ FfiCode:
       `Array` is `Void`, and `Void` isn't one of the valid types:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         @Array(8)
@@ -22479,7 +22479,7 @@ FfiCode:
       Change the type argument to one of the valid types:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         @Array(8)
@@ -22498,7 +22498,7 @@ FfiCode:
       The analyzer produces this diagnostic when a subclass of `Struct` has more
       than one `Packed` annotation.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -22506,7 +22506,7 @@ FfiCode:
       is a subclass of `Struct`, has two `Packed` annotations:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @Packed(1)
       [!@Packed(1)!]
@@ -22520,7 +22520,7 @@ FfiCode:
       Remove all but one of the annotations:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @Packed(1)
       final class C extends Struct {
@@ -22539,7 +22539,7 @@ FfiCode:
       The analyzer produces this diagnostic when the argument to the `Packed`
       annotation isn't one of the allowed values: 1, 2, 4, 8, or 16.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -22547,7 +22547,7 @@ FfiCode:
       `Packed` annotation (`3`) isn't one of the allowed values:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @Packed([!3!])
       final class C extends Struct {
@@ -22560,7 +22560,7 @@ FfiCode:
       Change the alignment to be one of the allowed values:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       @Packed(4)
       final class C extends Struct {
@@ -22579,7 +22579,7 @@ FfiCode:
       The analyzer produces this diagnostic when a variable length inline `Array`
       is not the last member of a `Struct`.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -22588,7 +22588,7 @@ FfiCode:
       `Array` annotation:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         [!@Array.variable()!]
@@ -22604,7 +22604,7 @@ FfiCode:
       Move the variable length inline `Array` to be the last field in the struct.
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         @Uint8()
@@ -22618,7 +22618,7 @@ FfiCode:
       If the inline array has a fixed size, annotate it with the size:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         @Array(10)
@@ -22641,7 +22641,7 @@ FfiCode:
       specified in an `Array` annotation doesn't match the number of nested
       arrays specified by the type of a field.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -22650,7 +22650,7 @@ FfiCode:
       `Array` annotation:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         [!@Array(8, 8)!]
@@ -22664,7 +22664,7 @@ FfiCode:
       required number of dimensions:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         @Array(8, 8, 4)
@@ -22675,7 +22675,7 @@ FfiCode:
       If the type of the field is wrong, then fix the type of the field:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         @Array(8, 8)
@@ -22700,7 +22700,7 @@ FfiCode:
       `Struct` and `Union` are the only FFI classes that can be subtyped, and
       then only by extending them.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -22708,7 +22708,7 @@ FfiCode:
       `Double`:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends [!Double!] {}
       ```
@@ -22719,7 +22719,7 @@ FfiCode:
       declaration of the class:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class C extends Struct {
         @Int32()
@@ -22769,7 +22769,7 @@ FfiCode:
       mixes in a class that extends either `Struct` or `Union`. Classes can only
       extend either `Struct` or `Union` directly.
 
-      For more information about FFI, see [C interop using dart:ffi][ffi].
+      For more information about FFI, see [C interop using raya:ffi][ffi].
 
       #### Example
 
@@ -22777,7 +22777,7 @@ FfiCode:
       `S`, and `S` extends `Struct`:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class S extends Struct {
         external Pointer f;
@@ -22795,7 +22795,7 @@ FfiCode:
       directly and copy the shared fields:
 
       ```dart
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class S extends Struct {
         external Pointer f;
@@ -26410,7 +26410,7 @@ WarningCode:
       import has an `if` clause:
 
       ```dart
-      /// @docImport 'package:meta/meta.dart' [!if (dart.library.io) 'dart:io'!];
+      /// @docImport 'package:meta/meta.dart' [!if (dart.library.io) 'raya:io'!];
       library;
       ```
 
@@ -26504,7 +26504,7 @@ WarningCode:
       hidden more than once:
 
       ```dart
-      import 'dart:math' hide min, [!min!];
+      import 'raya:math' hide min, [!min!];
 
       var x = pi;
       ```
@@ -26515,7 +26515,7 @@ WarningCode:
       names:
 
       ```dart
-      import 'dart:math' hide max, min;
+      import 'raya:math' hide max, min;
 
       var x = pi;
       ```
@@ -26524,7 +26524,7 @@ WarningCode:
       list:
 
       ```dart
-      import 'dart:math' hide min;
+      import 'raya:math' hide min;
 
       var x = pi;
       ```
@@ -26633,7 +26633,7 @@ WarningCode:
       more than once:
 
       ```dart
-      import 'dart:math' show min, [!min!];
+      import 'raya:math' show min, [!min!];
 
       var x = min(2, min(0, 1));
       ```
@@ -26644,7 +26644,7 @@ WarningCode:
       names:
 
       ```dart
-      import 'dart:math' show max, min;
+      import 'raya:math' show max, min;
 
       var x = max(2, min(0, 1));
       ```
@@ -26653,7 +26653,7 @@ WarningCode:
       list:
 
       ```dart
-      import 'dart:math' show min;
+      import 'raya:math' show min;
 
       var x = min(2, min(0, 1));
       ```
@@ -29492,16 +29492,16 @@ WarningCode:
     parameters:
       String p0: the name of the class
     removedIn: "3.2"
-    problemMessage: "The class '#p0' wasn't exported from 'dart:core' until version 2.1, but this code is required to be able to run on earlier versions."
-    correctionMessage: "Try either importing 'dart:async' or updating the SDK constraints."
+    problemMessage: "The class '#p0' wasn't exported from 'raya:core' until version 2.1, but this code is required to be able to run on earlier versions."
+    correctionMessage: "Try either importing 'raya:async' or updating the SDK constraints."
     hasPublishedDocs: true
     documentation: |-
       #### Description
 
       The analyzer produces this diagnostic when either the class `Future` or
-      `Stream` is referenced in a library that doesn't import `dart:async` in
+      `Stream` is referenced in a library that doesn't import `raya:async` in
       code that has an SDK constraint whose lower bound is less than 2.1.0. In
-      earlier versions, these classes weren't defined in `dart:core`, so the
+      earlier versions, these classes weren't defined in `raya:core`, so the
       import was necessary.
 
       #### Example
@@ -29533,10 +29533,10 @@ WarningCode:
       ```
 
       If you need to support older versions of the SDK, then import the
-      `dart:async` library.
+      `raya:async` library.
 
       ```dart
-      import 'dart:async';
+      import 'raya:async';
 
       void f(Future f) {}
       ```
@@ -30379,11 +30379,11 @@ WarningCode:
 
       #### Example
 
-      The following code produces this diagnostic because `dart:math` doesn't
+      The following code produces this diagnostic because `raya:math` doesn't
       define the name `String`:
 
       ```dart
-      import 'dart:math' hide [!String!], max;
+      import 'raya:math' hide [!String!], max;
 
       var x = min(0, 1);
       ```
@@ -30394,7 +30394,7 @@ WarningCode:
       remove the name from the list:
 
       ```dart
-      import 'dart:math' hide max;
+      import 'raya:math' hide max;
 
       var x = min(0, 1);
       ```
@@ -30451,11 +30451,11 @@ WarningCode:
 
       #### Example
 
-      The following code produces this diagnostic because `dart:math` doesn't
+      The following code produces this diagnostic because `raya:math` doesn't
       define the name `String`:
 
       ```dart
-      import 'dart:math' show min, [!String!];
+      import 'raya:math' show min, [!String!];
 
       var x = min(0, 1);
       ```
@@ -30466,7 +30466,7 @@ WarningCode:
       remove the name from the list:
 
       ```dart
-      import 'dart:math' show min;
+      import 'raya:math' show min;
 
       var x = min(0, 1);
       ```
@@ -31282,10 +31282,10 @@ WarningCode:
       #### Example
 
       The following code produces this diagnostic because nothing defined in
-      `dart:async` is referenced in the library:
+      `raya:async` is referenced in the library:
 
       ```dart
-      import [!'dart:async'!];
+      import [!'raya:async'!];
 
       void main() {}
       ```
@@ -31367,7 +31367,7 @@ WarningCode:
       combinator hides `List` and `int`:
 
       ```dart
-      import 'dart:core' [!show Future, List, int show Future!];
+      import 'raya:core' [!show Future, List, int show Future!];
 
       var x = Future.value(1);
       ```
@@ -31376,7 +31376,7 @@ WarningCode:
       the second `hide` combinator is redundant:
 
       ```dart
-      import 'dart:math' [!hide Random, max, min hide min!];
+      import 'raya:math' [!hide Random, max, min hide min!];
 
       var x = pi;
       ```
@@ -31385,7 +31385,7 @@ WarningCode:
       the `hide` combinator is redundant:
 
       ```dart
-      import 'dart:math' [!show Random, max hide min!];
+      import 'raya:math' [!show Random, max hide min!];
 
       var x = max(0, 1);
       var r = Random();
@@ -31396,7 +31396,7 @@ WarningCode:
       so the `hide` combinator is redundant:
 
       ```dart
-      import 'dart:math' [!hide Random, max show min!];
+      import 'raya:math' [!hide Random, max show min!];
 
       var x = min(0, 1);
       ```
@@ -31407,7 +31407,7 @@ WarningCode:
       then use a single `show` combinator:
 
       ```dart
-      import 'dart:math' show min;
+      import 'raya:math' show min;
 
       var x = min(0, 1);
       ```
@@ -31416,7 +31416,7 @@ WarningCode:
       then use a single `hide` combinator:
 
       ```dart
-      import 'dart:math' hide Random, max, min;
+      import 'raya:math' hide Random, max, min;
 
       var x = pi;
       ```
@@ -31556,7 +31556,7 @@ WarningCode:
       isn't used:
 
       ```dart
-      import 'dart:math' show min, [!max!];
+      import 'raya:math' show min, [!max!];
 
       var x = min(0, 1);
       ```
@@ -31566,7 +31566,7 @@ WarningCode:
       Either use the name or remove it:
 
       ```dart
-      import 'dart:math' show min;
+      import 'raya:math' show min;
 
       var x = min(0, 1);
       ```

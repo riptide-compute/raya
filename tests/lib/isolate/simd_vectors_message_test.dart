@@ -4,9 +4,9 @@
 
 // See https://github.com/dart-lang/sdk/issues/46793
 
-import "dart:async";
-import "dart:isolate";
-import "dart:typed_data";
+import "raya:async";
+import "raya:isolate";
+import "raya:typed_data";
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

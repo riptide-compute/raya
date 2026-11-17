@@ -5,7 +5,7 @@
 /// Reformats the status file(s) at the given path.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:status_file/status_file.dart';
 

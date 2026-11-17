@@ -15,7 +15,7 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'fileapi.dart';
 import 'hr_time.dart';

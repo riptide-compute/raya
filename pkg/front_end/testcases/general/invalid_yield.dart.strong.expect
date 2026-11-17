@@ -35,7 +35,7 @@ library;
 //   ^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method method1(dynamic a) → dynamic {
   invalid-expression "pkg/front_end/testcases/general/invalid_yield.dart:6:3: Error: 'yield' can only be used in 'sync*' or 'async*' methods.

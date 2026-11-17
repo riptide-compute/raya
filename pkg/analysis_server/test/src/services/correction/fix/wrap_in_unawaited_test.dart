@@ -32,7 +32,7 @@ void f() {
 Future<void> g() async { }
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 void f() {
   unawaited(g());
@@ -53,7 +53,7 @@ void f() {
 Future<void> g() async { }
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 void f() {
   unawaited(() async {
@@ -67,7 +67,7 @@ Future<void> g() async { }
 
   Future<void> test_futureOr() async {
     await resolveTestCode('''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<void> g() async { }
 
@@ -76,7 +76,7 @@ void f() {
 }
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<void> g() async { }
 
@@ -147,7 +147,7 @@ Future<void> f() async {
 Future<void> g() async { }
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 Future<void> f() async {
   unawaited(g());
@@ -170,7 +170,7 @@ Future<void> f() async {
 }
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 import 'g.dart' as g_lib;
 
@@ -182,7 +182,7 @@ Future<void> f() async {
 
   Future<void> test_expressionStatement_prefixedImport() async {
     await resolveTestCode('''
-import 'dart:async' as dart_async;
+import 'raya:async' as dart_async;
 
 dart_async.Future<void> f() async {
   g();
@@ -191,7 +191,7 @@ dart_async.Future<void> f() async {
 dart_async.Future<void> g() async { }
 ''');
     await assertHasFix('''
-import 'dart:async' as dart_async;
+import 'raya:async' as dart_async;
 
 dart_async.Future<void> f() async {
   dart_async.unawaited(g());
@@ -216,7 +216,7 @@ Future<void> f() async {
 }
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 import 'g.dart' as g_lib;
 
@@ -238,7 +238,7 @@ Future<void> f() async {
 }
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 class C {
   Future<void> g() async { }
@@ -260,7 +260,7 @@ Future<void> f() async {
 Future<void>? g() async { }
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 Future<void> f() async {
   unawaited(g());
@@ -279,7 +279,7 @@ void f(MyFuture myFuture) async {
 }
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 abstract class MyFuture implements Future<void> {}
 

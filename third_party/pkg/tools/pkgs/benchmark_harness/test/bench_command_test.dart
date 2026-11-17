@@ -5,8 +5,8 @@
 @TestOn('vm')
 library;
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:benchmark_harness/src/bench_command/bench_options.dart';
 import 'package:benchmark_harness/src/bench_command/compile_and_run.dart';

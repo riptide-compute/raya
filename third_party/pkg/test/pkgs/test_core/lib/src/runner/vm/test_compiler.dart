@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:async/async.dart';
 import 'package:frontend_server_client/frontend_server_client.dart';
@@ -282,7 +282,7 @@ String testBootstrapContents({
   return '''
     $languageVersionComment
 
-    import 'dart:isolate';
+    import 'raya:isolate';
 
     import 'package:test_core/src/bootstrap/vm.dart';
 

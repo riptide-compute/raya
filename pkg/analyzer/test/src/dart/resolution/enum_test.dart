@@ -168,7 +168,7 @@ CompilationUnit
             modifierKeyword: static
             returnType: NamedType
               name: int
-              element: dart:core::@class::int
+              element: raya:core::@class::int
               type: int
             propertyKeyword: get
             name: values
@@ -275,7 +275,7 @@ GenericFunctionType
     parameter: RegularFormalParameter
       type: NamedType
         name: double
-        element: dart:core::@class::double
+        element: raya:core::@class::double
         type: double
       declaredFragment: <testLibraryFragment> null@null
         element: isPrivate
@@ -377,7 +377,7 @@ EnumConstantDeclaration
       arguments
         NamedType
           name: double
-          element: dart:core::@class::double
+          element: raya:core::@class::double
           type: double
       rightBracket: >
     constructorSelector: ConstructorSelector
@@ -743,7 +743,7 @@ enum E<T> {
 MethodDeclaration
   returnType: NamedType
     name: int
-    element: dart:core::@class::int
+    element: raya:core::@class::int
     type: int
   name: foo
   typeParameters: TypeParameterList
@@ -800,7 +800,7 @@ enum E {
 MethodDeclaration
   returnType: NamedType
     name: String
-    element: dart:core::@class::String
+    element: raya:core::@class::String
     type: String
   name: toString
   parameters: FormalParameterList
@@ -858,7 +858,7 @@ WithClause
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: <testLibrary>::@mixin::M1
@@ -889,7 +889,7 @@ EnumDeclaration
           extendsKeyword: extends
           bound: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           declaredFragment: <testLibraryFragment> T@7
             defaultType: int
@@ -949,7 +949,7 @@ EnumDeclaration
         constFinalOrVarKeyword: final
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         defaultClause: FormalParameterDefaultClause
@@ -1009,7 +1009,7 @@ EnumDeclaration
         constFinalOrVarKeyword: final
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         declaredFragment: <testLibraryFragment> a@27
@@ -1063,7 +1063,7 @@ EnumDeclaration
         constFinalOrVarKeyword: final
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         functionTypedSuffix: FunctionTypedFormalParameterSuffix
@@ -1072,7 +1072,7 @@ EnumDeclaration
             parameter: RegularFormalParameter
               type: NamedType
                 name: String
-                element: dart:core::@class::String
+                element: raya:core::@class::String
                 type: String
               name: x
               declaredFragment: <testLibraryFragment> x@26
@@ -1126,7 +1126,7 @@ EnumDeclaration
         constFinalOrVarKeyword: final
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         declaredFragment: <testLibraryFragment> a@17
@@ -1177,7 +1177,7 @@ EnumDeclaration
       parameter: FieldFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         thisKeyword: this
         period: .
@@ -1213,7 +1213,7 @@ EnumDeclaration
           keyword: final
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           variables
             VariableDeclaration
@@ -1252,7 +1252,7 @@ PrimaryConstructorDeclaration
           element: <testLibrary>::@enum::A::@getter::foo
       type: NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
       name: x
       declaredFragment: <testLibraryFragment> x@31
@@ -1443,7 +1443,7 @@ EnumDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         declaredFragment: <testLibraryFragment> a@17
@@ -1496,7 +1496,7 @@ EnumDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         declaredFragment: <testLibraryFragment> a@11
@@ -1570,7 +1570,7 @@ PrimaryConstructorDeclaration
           element: <testLibrary>::@enum::A::@getter::foo
       type: NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
       name: x
       defaultClause: FormalParameterDefaultClause
@@ -1618,7 +1618,7 @@ PrimaryConstructorDeclaration
         extendsKeyword: extends
         bound: NamedType
           name: num
-          element: dart:core::@class::num
+          element: raya:core::@class::num
           type: num
         declaredFragment: <testLibraryFragment> U@20
           defaultType: num
@@ -1678,7 +1678,7 @@ EnumDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: bool
-          element: dart:core::@class::bool
+          element: raya:core::@class::bool
           type: bool
         name: x
         declaredFragment: <testLibraryFragment> x@12
@@ -1687,7 +1687,7 @@ EnumDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: bool
-          element: dart:core::@class::bool
+          element: raya:core::@class::bool
           type: bool
         name: y
         declaredFragment: <testLibraryFragment> y@20
@@ -1795,9 +1795,9 @@ PrimaryConstructorBody
       atSign: @
       name: SimpleIdentifier
         token: deprecated
-        element: dart:core::@getter::deprecated
+        element: raya:core::@getter::deprecated
         staticType: null
-      element: dart:core::@getter::deprecated
+      element: raya:core::@getter::deprecated
   thisKeyword: this
   body: EmptyFunctionBody
     semicolon: ;
@@ -1823,9 +1823,9 @@ PrimaryConstructorBody
       atSign: @
       name: SimpleIdentifier
         token: deprecated
-        element: dart:core::@getter::deprecated
+        element: raya:core::@getter::deprecated
         staticType: null
-      element: dart:core::@getter::deprecated
+      element: raya:core::@getter::deprecated
   thisKeyword: this
   body: EmptyFunctionBody
     semicolon: ;
@@ -2138,7 +2138,7 @@ PropertyAccess
   operator: .
   propertyName: SimpleIdentifier
     token: index
-    element: dart:core::@class::Enum::@getter::index
+    element: raya:core::@class::Enum::@getter::index
     staticType: int
   staticType: int
 ''');

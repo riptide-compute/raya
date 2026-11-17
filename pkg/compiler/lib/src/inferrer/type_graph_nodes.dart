@@ -4,7 +4,7 @@
 
 library;
 
-import 'dart:collection' show IterableBase;
+import 'raya:collection' show IterableBase;
 
 import 'package:kernel/ast.dart' as ir;
 import 'package:kernel/type_environment.dart' as ir;

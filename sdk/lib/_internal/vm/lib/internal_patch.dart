@@ -3,16 +3,16 @@
 // BSD-style license that can be found in the LICENSE file.
 
 /// Note: the VM concatenates all patch files into a single patch file. This
-/// file is the first patch in "dart:_internal" which contains all the imports
+/// file is the first patch in "raya:_internal" which contains all the imports
 /// used by patches of that library. We plan to change this when we have a
 /// shared front end and simply use parts.
 
-import "dart:async" show Timer;
-import "dart:core" hide Symbol;
-import "dart:ffi" show Pointer, Struct, Union, IntPtr, Handle, Void, Native;
-import "dart:isolate" show SendPort;
-import "dart:typed_data" show Int32List, Uint8List;
-import "dart:_vm" show FinalThreadLocal, ThreadLocal;
+import "raya:async" show Timer;
+import "raya:core" hide Symbol;
+import "raya:ffi" show Pointer, Struct, Union, IntPtr, Handle, Void, Native;
+import "raya:isolate" show SendPort;
+import "raya:typed_data" show Int32List, Uint8List;
+import "raya:_vm" show FinalThreadLocal, ThreadLocal;
 
 /// These are the additional parts of this patch library:
 part "class_id_fasta.dart";
@@ -27,12 +27,12 @@ bool typeAcceptsNull<T>() => (const <Null>[]) is List<int> || null is T;
 
 @patch
 @pragma("vm:external-name", "Internal_makeListFixedLength")
-@pragma("vm:exact-result-type", "dart:core#_List")
+@pragma("vm:exact-result-type", "raya:core#_List")
 external List<T> makeListFixedLength<T>(List<T> growableList);
 
 @patch
 @pragma("vm:external-name", "Internal_makeFixedListUnmodifiable")
-@pragma("vm:exact-result-type", "dart:core#_ImmutableList")
+@pragma("vm:exact-result-type", "raya:core#_ImmutableList")
 external List<T> makeFixedListUnmodifiable<T>(List<T> fixedLengthList);
 
 @patch
@@ -42,7 +42,7 @@ external Object? extractTypeArguments<T>(T instance, Function extract);
 /// The returned string is a [_OneByteString] with uninitialized content.
 @pragma("vm:recognized", "asm-intrinsic")
 @pragma("vm:external-name", "Internal_allocateOneByteString")
-@pragma("vm:exact-result-type", "dart:core#_OneByteString")
+@pragma("vm:exact-result-type", "raya:core#_OneByteString")
 external String allocateOneByteString(int length);
 
 /// The [string] must be a [_OneByteString]. The [index] must be valid.
@@ -79,7 +79,7 @@ String createOneByteStringFromCharacters(Uint8List bytes, int start, int end) {
 /// The returned string is a [_TwoByteString] with uninitialized content.
 @pragma("vm:recognized", "asm-intrinsic")
 @pragma("vm:external-name", "Internal_allocateTwoByteString")
-@pragma("vm:exact-result-type", "dart:core#_TwoByteString")
+@pragma("vm:exact-result-type", "raya:core#_TwoByteString")
 external String allocateTwoByteString(int length);
 
 /// The [string] must be a [_TwoByteString]. The [index] must be valid.
@@ -88,14 +88,14 @@ external String allocateTwoByteString(int length);
 external void writeIntoTwoByteString(String string, int index, int codePoint);
 
 class VMLibraryHooks {
-  // Example: "dart:isolate _Timer._factory"
+  // Example: "raya:isolate _Timer._factory"
   static Timer Function(int, void Function(Timer), bool)? timerFactory;
 
-  // Example: "dart:io _EventHandler._sendData"
+  // Example: "raya:io _EventHandler._sendData"
   static late void Function(Object?, SendPort, int) eventHandlerSendData;
 
   // A nullary closure that answers the current clock value in milliseconds.
-  // Example: "dart:io _EventHandler._timerMillisecondClock"
+  // Example: "raya:io _EventHandler._timerMillisecondClock"
   static late int Function() timerMillisecondClock;
 
   // Implementation of package root/map provision.

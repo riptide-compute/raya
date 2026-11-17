@@ -2767,7 +2767,7 @@ void MessageSerializer::Trace(const Object& root, Object* object) {
       ILLEGAL(WeakReference)
       ILLEGAL(WeakArray)
 
-      // From "dart:ffi" we handle only Pointer/DynamicLibrary specially, since
+      // From "raya:ffi" we handle only Pointer/DynamicLibrary specially, since
       // those are the only non-abstract classes (so we avoid checking more cids
       // here that cannot happen in reality)
       ILLEGAL(DynamicLibrary)

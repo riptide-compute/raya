@@ -7,7 +7,7 @@
 import 'package:expect/expect.dart';
 import 'package:expect/variations.dart';
 
-import 'dart:_foreign_helper' show JS_GET_FLAG;
+import 'raya:_foreign_helper' show JS_GET_FLAG;
 
 class Class<T> {
   Class();

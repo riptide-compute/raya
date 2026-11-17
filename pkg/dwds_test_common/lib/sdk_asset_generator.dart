@@ -1,5 +1,5 @@
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:dwds/expression_compiler.dart';
 import 'package:file/file.dart';
@@ -106,7 +106,7 @@ class SdkAssetGenerator {
         'org-dartlang-sdk:///lib/libraries.json',
         '--modules',
         ddcModuleFormat.name,
-        'dart:core',
+        'raya:core',
         '-o',
         jsPath,
         if (canaryFeatures) '--canary',

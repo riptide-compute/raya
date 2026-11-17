@@ -236,7 +236,7 @@ class Expect {
   /// Checks that the expected and actual values are identical
   /// (using `identical`).
   // TODO(lrn): Rename to `same`, to match package:test, and to not
-  // shadow `identical` from `dart:core`. (And `allIdentical` to `allSame`.)
+  // shadow `identical` from `raya:core`. (And `allIdentical` to `allSame`.)
   static void identical(
     dynamic expected,
     dynamic actual, [

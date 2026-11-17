@@ -659,7 +659,7 @@ abstract mixin class ExpressionEmitter
         expression.keyType!.accept(this, out);
         out.write(', ');
         if (expression.valueType == null) {
-          const Reference('dynamic', 'dart:core').accept(this, out);
+          const Reference('dynamic', 'raya:core').accept(this, out);
         } else {
           expression.valueType!.accept(this, out);
         }

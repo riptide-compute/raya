@@ -5,7 +5,7 @@
 @OnPlatform({'mac-os': Timeout.factor(2), 'windows': Timeout.factor(10)})
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:test/test.dart';
 

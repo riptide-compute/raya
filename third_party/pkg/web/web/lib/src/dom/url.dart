@@ -14,7 +14,7 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 /// The **`URL`** interface is used to parse, construct, normalize, and encode .
 /// It works by providing properties which allow you to easily read and modify

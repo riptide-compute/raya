@@ -11,11 +11,11 @@
 
 import 'package:intl/intl.dart';
 import 'package:intl/message_lookup_by_library.dart';
-import 'dart:convert';
+import 'raya:convert';
 
 import 'code_map_messages_all.dart' show evaluateJsonTemplate;
 
-import 'dart:collection';
+import 'raya:collection';
 
 final messages = MessageLookup();
 

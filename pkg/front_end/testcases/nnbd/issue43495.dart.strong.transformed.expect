@@ -23,7 +23,7 @@ library;
 //                   ^
 //
 // pkg/front_end/testcases/nnbd/issue43495.dart:18:19: Error: Unexpected type 'List<int>?' of a map spread entry.  Expected 'dynamic' or a Map.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 //     <int, int>{...a}, // Error.
 //                   ^
 //
@@ -32,7 +32,7 @@ library;
 //              ^
 //
 // pkg/front_end/testcases/nnbd/issue43495.dart:19:14: Error: Unexpected type 'Map<int, int>?' of a spread.  Expected 'dynamic' or an Iterable.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //     <int>{...d}, // Error.
 //              ^
 //
@@ -165,9 +165,9 @@ library;
 //                                      ^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:collection" as col;
-import "dart:_compact_hash" as _co;
+import "raya:core" as core;
+import "raya:collection" as col;
+import "raya:_compact_hash" as _co;
 
 static method foo(core::bool condition, core::Iterable<dynamic> iterable, core::List<core::int>? a, core::Set<core::int>? b, core::Iterable<core::int>? c, core::Map<core::int, core::int>? d) → dynamic {
   return <core::Object>[ block {
@@ -185,12 +185,12 @@ static method foo(core::bool condition, core::Iterable<dynamic> iterable, core::
   } =>#t3, <core::int, core::int>{invalid-expression "pkg/front_end/testcases/nnbd/issue43495.dart:17:9: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
     {...d}, // Error.
         ^": null}, <core::int, core::int>{invalid-expression "pkg/front_end/testcases/nnbd/issue43495.dart:18:19: Error: Unexpected type 'List<int>?' of a map spread entry.  Expected 'dynamic' or a Map.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
     <int, int>{...a}, // Error.
                   ^": null}, block {
     final core::Set<core::int> #t4 = new _co::_Set::•<core::int>();
     #t4.{core::Set::add}{Invariant}(invalid-expression "pkg/front_end/testcases/nnbd/issue43495.dart:19:14: Error: Unexpected type 'Map<int, int>?' of a spread.  Expected 'dynamic' or an Iterable.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
     <int>{...d}, // Error.
              ^"){(core::int) → core::bool};
   } =>#t4, block {

@@ -6,8 +6,8 @@
 // https://github.com/flutter/flutter/issues/89584.
 // Verifies a Field::RecordStore is not done before all fields populated.
 
-import 'dart:isolate';
-import 'dart:typed_data';
+import 'raya:isolate';
+import 'raya:typed_data';
 
 void main() async {
   final receivePort = ReceivePort();

@@ -5,7 +5,7 @@
 // Test that stream cancellation is checked immediately after delivering the
 // event, and before continuing after the yield.
 
-import "dart:async";
+import "raya:async";
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

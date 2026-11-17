@@ -6,7 +6,7 @@
 // `Set` and `Map` is identity. This transformation makes those fields compare
 // by content: in `==`, a comparison of such a field becomes
 // `dataEquals(a, b)`; in `hashCode`, the field becomes `dataHash(field)`
-// (both in dart:_internal: lists in order, sets and maps in any order,
+// (both in raya:_internal: lists in order, sets and maps in any order,
 // recursively). Fields of type `Object`, `dynamic` or a type parameter can
 // hold collections, so they get the same treatment. Other fields keep `==`.
 
@@ -18,7 +18,7 @@ const String dataPragmaName = 'raya:data';
 void transformLibraries(List<Library> libraries, CoreTypes coreTypes) {
   final transformer = _DataEquality(coreTypes);
   for (final library in libraries) {
-    if (library.importUri.isScheme('dart')) continue;
+    if (library.importUri.isScheme('raya')) continue;
     for (final cls in library.classes) {
       for (final p in cls.procedures) {
         if (!_hasPragma(p, coreTypes)) continue;
@@ -52,14 +52,14 @@ class _DataEquality extends Transformer {
   _DataEquality(this.coreTypes);
 
   late final Procedure _equals = coreTypes.index.getTopLevelProcedure(
-    'dart:_internal',
+    'raya:_internal',
     'dataEquals',
   );
   late final Procedure _hash = coreTypes.index.getTopLevelProcedure(
-    'dart:_internal',
+    'raya:_internal',
     'dataHash',
   );
-  late final Class _setClass = coreTypes.index.getClass('dart:core', 'Set');
+  late final Class _setClass = coreTypes.index.getClass('raya:core', 'Set');
 
   /// Whether a field of [type] can hold a collection.
   bool _deep(DartType type) {

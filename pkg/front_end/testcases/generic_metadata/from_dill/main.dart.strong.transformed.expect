@@ -1,7 +1,7 @@
 library;
 import self as self;
 import "main_lib.dart" as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///main_lib.dart";
 
@@ -22,7 +22,7 @@ static method main() → dynamic {
 
 library;
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef exp1 = <T extends core::Object? = dynamic>(T%) → T%;
 typedef exp2 = <T extends core::Object? = dynamic>() → void;

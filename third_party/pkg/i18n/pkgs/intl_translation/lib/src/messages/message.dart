@@ -34,7 +34,7 @@
 
 library;
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:analyzer/dart/ast/ast.dart';
 // ignore: implementation_imports

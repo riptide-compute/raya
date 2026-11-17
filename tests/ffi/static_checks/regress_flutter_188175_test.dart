@@ -4,7 +4,7 @@
 
 // Repro for https://github.com/flutter/flutter/issues/188175.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 abstract class MyInterface {
   void myMethod();

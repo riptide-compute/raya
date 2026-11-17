@@ -319,7 +319,7 @@
 
 ## 0.11.3
 
-* Deprecate `escapeHtml`. This code exists in `dart:convert`.
+* Deprecate `escapeHtml`. This code exists in `raya:convert`.
 
 ## 0.11.2
 

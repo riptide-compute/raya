@@ -46,7 +46,7 @@ class OperatingSystem {
     orElse: () => none,
   );
 
-  /// Finds an operating system by the return value from `dart:io`'s
+  /// Finds an operating system by the return value from `raya:io`'s
   /// `Platform.operatingSystem`.
   ///
   /// If no operating system is found, returns [none].

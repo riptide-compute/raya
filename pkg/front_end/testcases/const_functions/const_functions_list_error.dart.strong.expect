@@ -3,7 +3,7 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/const_functions/const_functions_list_error.dart:36:12: Error: The getter 'invalidProperty' isn't defined for the type 'List<int>'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named 'invalidProperty'.
 //   return x.invalidProperty;
 //            ^^^^^^^^^^^^^^^
@@ -62,7 +62,7 @@ library;
 //     ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "package:expect/expect.dart";
 
@@ -71,7 +71,7 @@ static const field core::int lastException = invalid-expression "Unhandled core 
 static const field core::int singleException = invalid-expression "Unhandled core exception: Bad state: No element";
 static const field core::int singleExceptionMulti = invalid-expression "Unhandled core exception: Bad state: Too many elements";
 static const field core::int invalidProperty = invalid-expression "pkg/front_end/testcases/const_functions/const_functions_list_error.dart:36:12: Error: The getter 'invalidProperty' isn't defined for the type 'List<int>'.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'invalidProperty'.
   return x.invalidProperty;
            ^^^^^^^^^^^^^^^";
@@ -100,7 +100,7 @@ static method singleExceptionMultiFn() → core::int {
 static method invalidPropertyFn() → core::int {
   const core::List<core::int> x = #C4;
   return invalid-expression "pkg/front_end/testcases/const_functions/const_functions_list_error.dart:36:12: Error: The getter 'invalidProperty' isn't defined for the type 'List<int>'.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'invalidProperty'.
   return x.invalidProperty;
            ^^^^^^^^^^^^^^^" in #C4{<unresolved>}.invalidProperty as{TypeError,ForDynamic} core::int;

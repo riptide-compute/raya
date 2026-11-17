@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:typed_data';
 
 import 'package:meta/meta.dart';
 
@@ -36,8 +36,8 @@ import 'streamed_response.dart';
 abstract interface class Client {
   /// Creates a new platform appropriate client.
   ///
-  /// Creates an `IOClient` if `dart:io` is available and a `BrowserClient` if
-  /// `dart:js_interop` is available, otherwise it will throw an unsupported
+  /// Creates an `IOClient` if `raya:io` is available and a `BrowserClient` if
+  /// `raya:js_interop` is available, otherwise it will throw an unsupported
   /// error.
   factory Client() => zoneClient ?? createClient();
 
@@ -200,7 +200,7 @@ Client? get zoneClient {
 /// returns `Client()` then the default [Client] is used.
 ///
 /// Only fresh `Client` instances using the default constructor are impacted.
-/// HTTP requests made using `dart:io` or `package:web` APIs,
+/// HTTP requests made using `raya:io` or `package:web` APIs,
 /// or using specifically instantiated client implementations, are not affected.
 ///
 /// If [runWithClient] is used and the environment defines

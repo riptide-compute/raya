@@ -20,8 +20,8 @@
 /// change in the future.
 library _js_types;
 
-import 'dart:_native_typed_data' as typed_data;
-import 'dart:_interceptors' as interceptors;
+import 'raya:_native_typed_data' as typed_data;
+import 'raya:_interceptors' as interceptors;
 
 extension type JSAnyType(Object _jsAnyType) implements Object {}
 

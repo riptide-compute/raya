@@ -69,7 +69,7 @@ Call the `summarizePackage` function to generate a package's public API
 representation:
 
 ```dart
-import 'dart:io';
+import 'raya:io';
 import 'package:api_summary/api_summary.dart';
 
 void main() async {
@@ -124,7 +124,7 @@ Below is an example of such a test (available in the
 [test/app_test.dart](test/app_test.dart) file):
 
 ```dart
-import 'dart:io';
+import 'raya:io';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 import 'package:api_summary/api_summary.dart';

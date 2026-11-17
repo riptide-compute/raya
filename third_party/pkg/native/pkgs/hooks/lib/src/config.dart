@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert' hide json;
-import 'dart:io';
+import 'raya:convert' hide json;
+import 'raya:io';
 
 import 'package:collection/collection.dart';
 import 'package:crypto/crypto.dart' show sha256;
@@ -174,7 +174,7 @@ sealed class HookInput {
   /// In `hook/build.dart`:
   /// <!-- file://./../../example/api/config_snippet_6.dart -->
   /// ```dart
-  /// import 'dart:io';
+  /// import 'raya:io';
   /// import 'package:hooks/hooks.dart';
   ///
   /// void main(List<String> args) async {

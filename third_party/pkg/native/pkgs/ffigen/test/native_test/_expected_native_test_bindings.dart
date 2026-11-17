@@ -5,7 +5,7 @@
 @ffi.DefaultAsset('package:ffigen/native_test')
 library;
 
-import 'dart:ffi' as ffi;
+import 'raya:ffi' as ffi;
 
 @ffi.Native<ffi.Bool Function(ffi.Bool)>()
 external bool Function1Bool(bool x);

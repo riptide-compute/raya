@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:kernel/core_types.dart' show CoreTypes;
 import 'package:kernel/target/targets.dart';
@@ -33,7 +33,7 @@ runTestCase(Uri source) async {
       .where(
         (l) =>
             l.importUri.path.contains('testcases') ||
-            (l.importUri.scheme == 'dart' &&
+            (l.importUri.scheme == 'raya' &&
                 l.importUri.path.startsWith('mixin_deduplication')),
       )
       .map(kernelLibraryToString)

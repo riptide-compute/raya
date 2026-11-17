@@ -2,12 +2,12 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 //
-// Dart test program for testing dart:ffi primitive data pointers.
+// Dart test program for testing raya:ffi primitive data pointers.
 //
 // These callocs trigger an asan alarm, so these tests are in a separate file
 // which is excluded in asan mode.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import "package:ffi/ffi.dart";
 import "package:expect/expect.dart";

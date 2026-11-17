@@ -20,7 +20,7 @@ library;
 //     ^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Null extends core::Object {
   synthetic constructor •() → self::Null

@@ -5,8 +5,8 @@
 @TestOn('vm')
 library;
 
-import 'dart:async';
-import 'dart:convert';
+import 'raya:async';
+import 'raya:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:test/test.dart';

@@ -108,15 +108,15 @@ class C {}
   test_docComment_onFirstDirective() async {
     await assertDiagnosticsFromMarkup(r'''
 [!/// Doc comment.!]
-export 'dart:math';
+export 'raya:math';
 ''');
   }
 
   test_docComment_onLaterDirective() async {
     await assertNoDiagnostics(r'''
-export 'dart:math';
+export 'raya:math';
 /// Doc comment for some reason.
-export 'dart:io';
+export 'raya:io';
 ''');
   }
 

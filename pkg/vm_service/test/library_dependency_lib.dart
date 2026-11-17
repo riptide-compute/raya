@@ -3,12 +3,12 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // ignore: unused_import, multiple_combinators
-import 'dart:isolate' show Isolate, SendPort hide Capability;
+import 'raya:isolate' show Isolate, SendPort hide Capability;
 
 import 'common/test_helper.dart';
 
 // ignore: multiple_combinators
-export 'dart:io' show Socket hide SecureSocket;
+export 'raya:io' show Socket hide SecureSocket;
 
 void testMain() {}
 

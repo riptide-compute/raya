@@ -6,7 +6,7 @@
 # but if the alternative is to give an error we should use it anyway.
 
 sources: |
-  import "dart:developer";
+  import "raya:developer";
 
   class Foo {
     int _bar;
@@ -22,7 +22,7 @@ sources: |
   }
 
 definitions: ["bar"]
-definition_types: ["dart:core", "_Smi", "1", "0"]
+definition_types: ["raya:core", "_Smi", "1", "0"]
 type_definitions: []
 type_bounds: []
 type_defaults: []

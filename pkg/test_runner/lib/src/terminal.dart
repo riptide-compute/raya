@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 // TODO(rnystrom): Move all print calls to go through this. Unify with DebugLog.
 /// Interface for the test runner printing output to the user.

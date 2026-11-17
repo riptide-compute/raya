@@ -7,7 +7,7 @@ library intrinsified_methods_test;
 
 import "package:expect/expect.dart";
 
-import 'dart:math';
+import 'raya:math';
 
 testIsNegative() {
   Expect.isFalse((12.0).isNegative);

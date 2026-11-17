@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
@@ -26,7 +26,7 @@ import '../utils.dart';
 late Loader _loader;
 
 final _tests = '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 

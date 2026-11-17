@@ -7,9 +7,9 @@
 // VMOptions=--short_socket_write
 // VMOptions=--short_socket_read --short_socket_write
 
-import "dart:async";
-import "dart:isolate";
-import "dart:io";
+import "raya:async";
+import "raya:isolate";
+import "raya:io";
 
 import "package:expect/expect.dart";
 

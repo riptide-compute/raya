@@ -195,7 +195,7 @@ g() { N.FOO; }
 class StreamController {}
 ''');
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async'; // ignore: unused_import
+import 'raya:async'; // ignore: unused_import
 import 'a.dart';
 
 StreamController s = StreamController();
@@ -204,11 +204,11 @@ StreamController s = StreamController();
 
   test_systemLibrary_systemLibrary() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:html';
-import 'dart:io';
+import 'raya:html';
+import 'raya:io';
 g(File f) {}
 //^^^^
-// [diag.ambiguousImport] The name 'File' is defined in the libraries 'dart:html' and 'dart:io'.
+// [diag.ambiguousImport] The name 'File' is defined in the libraries 'raya:html' and 'raya:io'.
 ''');
   }
 

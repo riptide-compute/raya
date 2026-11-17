@@ -27,7 +27,7 @@ library;
 //           ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef A<unrelated X extends core::int> = core::String;
 typedef B<unrelated X extends core::int> = core::String;

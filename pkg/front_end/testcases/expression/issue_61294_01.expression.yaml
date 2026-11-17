@@ -13,7 +13,7 @@
 # and then issuing the expression compilation.
 
 sources: |
-  import "dart:developer";
+  import "raya:developer";
 
   extension on String? {
     bool get isNullOrEmpty {
@@ -29,7 +29,7 @@ sources: |
   }
 
 definitions: ["#this", "str"]
-definition_types: ["dart:core", "_OneByteString", "1", "0", "dart:core", "_OneByteString", "1", "0"]
+definition_types: ["raya:core", "_OneByteString", "1", "0", "raya:core", "_OneByteString", "1", "0"]
 type_definitions: []
 type_bounds: []
 type_defaults: []

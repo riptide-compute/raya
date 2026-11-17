@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:pub/src/lock_file.dart';
 import 'package:pub/src/path.dart';

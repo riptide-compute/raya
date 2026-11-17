@@ -9,7 +9,7 @@
 @ffi.DefaultAsset('test')
 library;
 
-import 'dart:ffi' as ffi;
+import 'raya:ffi' as ffi;
 
 /// A function with isLeaf: true
 @ffi.Native<ffi.Int32 Function(ffi.Int32)>(isLeaf: true)

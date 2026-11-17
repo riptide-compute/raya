@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:ffi';
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:ffi';
+import 'raya:io';
+import 'raya:isolate';
 
 // Add an unused import to see that we're using actually the package config.
 // Note, this will also succeed when using the dart-sdk package config.

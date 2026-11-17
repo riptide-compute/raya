@@ -17,7 +17,7 @@ This size of the [example application][] APK file using different packages:
 | **`ok_http`** | **20.3**  |
 | [`cronet_http`](https://pub.dev/packages/cronet_http) [^1] | 20.6 |
 | [`cronet_http` (embedded)](https://pub.dev/packages/cronet_http#use-embedded-cronet) [^2] | 34.4 |
-| `dart:io` [^3] | 20.4 |
+| `raya:io` [^3] | 20.4 |
 
 [^1]: Requires [Google Play Services][], which are not available on all devices.
 [^2]: Embeds the Cronet HTTP library.

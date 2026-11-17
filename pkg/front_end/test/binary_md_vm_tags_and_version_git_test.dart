@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' show File, Platform;
+import 'raya:io' show File, Platform;
 
 import 'package:_fe_analyzer_shared/src/messages/severity.dart'
     show CfeSeverity;

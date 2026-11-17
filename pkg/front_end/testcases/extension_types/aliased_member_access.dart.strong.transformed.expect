@@ -27,7 +27,7 @@ library;
 //         ^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef A = self::B% /* erasure=core::int, declared=! */;
 typedef C<X extends core::num> = self::D<X>% /* erasure=X, declared=! */;

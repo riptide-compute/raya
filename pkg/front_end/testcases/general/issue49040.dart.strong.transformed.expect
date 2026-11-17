@@ -8,7 +8,7 @@ library;
 //     ^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method bar(core::int i) → dynamic {
   let final core::int #t1 = 0 in invalid-expression "pkg/front_end/testcases/general/issue49040.dart:6:5: Error: The method 'foo' isn't defined for the type 'int'.

@@ -59,7 +59,7 @@ class CodegenCommonVisitor extends CodegenProtocolVisitor {
 
   @override
   void emitImports() {
-    writeln("import 'dart:convert' hide JsonDecoder;");
+    writeln("import 'raya:convert' hide JsonDecoder;");
     writeln();
     writeln("import 'package:collection/collection.dart' show QueueList;");
     writeln();

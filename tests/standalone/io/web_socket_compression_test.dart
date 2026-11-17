@@ -7,11 +7,11 @@
 // VMOptions=--short_socket_write
 // VMOptions=--short_socket_read --short_socket_write
 
-import "dart:async";
-import "dart:convert";
-import "dart:io";
-import "dart:math";
-import "dart:typed_data";
+import "raya:async";
+import "raya:convert";
+import "raya:io";
+import "raya:math";
+import "raya:typed_data";
 
 import "package:crypto/crypto.dart";
 import "package:expect/async_helper.dart";

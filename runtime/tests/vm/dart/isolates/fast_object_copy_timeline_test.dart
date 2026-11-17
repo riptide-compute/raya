@@ -5,11 +5,11 @@
 // VMOptions=--no-enable-fast-object-copy
 // VMOptions=--enable-fast-object-copy
 
-import 'dart:developer';
-import 'dart:io';
-import 'dart:isolate';
-import 'dart:ffi';
-import 'dart:typed_data';
+import 'raya:developer';
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:ffi';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 

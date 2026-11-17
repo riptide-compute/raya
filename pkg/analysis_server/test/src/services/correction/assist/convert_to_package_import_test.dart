@@ -54,7 +54,7 @@ import ':[^invalidUri]';
     newFile('$testPackageLibPath/foo.dart', '');
     testFilePath = convertPath('$testPackageLibPath/src/test.dart');
     await resolveTestCode('''
-/*0*/import '/*1*/dart:core';
+/*0*/import '/*1*/raya:core';
 ''');
 
     await assertNoAssist();

@@ -1246,7 +1246,7 @@ f() => [for (var i = 0;; i++) throw ''];
 
   test_flowEnd_forElementParts_updaters_prefixedIdentifier() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as m;
+import 'raya:math' as m;
 
 f() => [for (;; m.Point) throw ''];
 //              ^^^^^^^
@@ -1421,7 +1421,7 @@ void f() {
 
   test_flowEnd_forParts_updaters_prefixedIdentifier() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as m;
+import 'raya:math' as m;
 
 void f() {
   for (;; m.Point) {

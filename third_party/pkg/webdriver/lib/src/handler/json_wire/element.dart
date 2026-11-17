@@ -1,4 +1,4 @@
-import 'dart:math';
+import 'raya:math';
 
 import '../../common/request.dart';
 import '../../common/webdriver_handler.dart';

@@ -5,8 +5,8 @@
 /// Utilities to locate the Dart SDK.
 library;
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:path/path.dart' as path;
 

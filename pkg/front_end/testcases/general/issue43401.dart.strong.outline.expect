@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension Test<S extends core::Object? = dynamic, T extends core::Object? = dynamic> on S% {
   operator >> = self::Test|>>;

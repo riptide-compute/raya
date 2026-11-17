@@ -5,8 +5,8 @@
 // Simple binary which continuously does some busy work and generates
 // timeline events.
 
-import 'dart:async';
-import 'dart:developer';
+import 'raya:async';
+import 'raya:developer';
 
 import 'package:perf_witness/server.dart';
 import 'package:perf_witness/src/async_span.dart';

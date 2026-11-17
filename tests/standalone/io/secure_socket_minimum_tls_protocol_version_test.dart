@@ -8,9 +8,9 @@
 //
 // This test does not verify that the value set in `minimumTlsProtocolVersion`
 // appears in the supported versions extension as defined in RPC-8446 4.2.1.
-import "dart:async";
-import 'dart:convert';
-import "dart:io";
+import "raya:async";
+import 'raya:convert';
+import "raya:io";
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

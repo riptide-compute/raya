@@ -5,7 +5,7 @@
 // This test emits non-UTF-8 formatted data.
 // It should have the test expectation: NonUtf8Output.
 
-import 'dart:io';
+import 'raya:io';
 
 main() async {
   String german = "German characters: aäbcdefghijklmnoöpqrsßtuüvwxyz";

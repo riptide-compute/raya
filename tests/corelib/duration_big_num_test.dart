@@ -4,7 +4,7 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:math';
+import 'raya:math';
 
 main() {
   Duration d, d1;

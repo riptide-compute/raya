@@ -33,64 +33,64 @@ abstract class CommonElements {
 
   CommonElements(this.dartTypes, this._env);
 
-  /// The `Object` class defined in 'dart:core'.
+  /// The `Object` class defined in 'raya:core'.
   late final ClassEntity objectClass = _findClass(coreLibrary, 'Object');
 
-  /// The `bool` class defined in 'dart:core'.
+  /// The `bool` class defined in 'raya:core'.
   late final ClassEntity boolClass = _findClass(coreLibrary, 'bool');
 
-  /// The `num` class defined in 'dart:core'.
+  /// The `num` class defined in 'raya:core'.
   late final ClassEntity numClass = _findClass(coreLibrary, 'num');
 
-  /// The `int` class defined in 'dart:core'.
+  /// The `int` class defined in 'raya:core'.
   late final ClassEntity intClass = _findClass(coreLibrary, 'int');
 
-  /// The `double` class defined in 'dart:core'.
+  /// The `double` class defined in 'raya:core'.
   late final ClassEntity doubleClass = _findClass(coreLibrary, 'double');
 
-  /// The `String` class defined in 'dart:core'.
+  /// The `String` class defined in 'raya:core'.
   late final ClassEntity stringClass = _findClass(coreLibrary, 'String');
 
-  /// The `Function` class defined in 'dart:core'.
+  /// The `Function` class defined in 'raya:core'.
   late final ClassEntity functionClass = _findClass(coreLibrary, 'Function');
 
-  /// The `Record` class defined in 'dart:core'.
+  /// The `Record` class defined in 'raya:core'.
   late final ClassEntity recordClass = _findClass(coreLibrary, 'Record');
 
-  /// The `Resource` class defined in 'dart:core'.
+  /// The `Resource` class defined in 'raya:core'.
   late final ClassEntity resourceClass = _findClass(coreLibrary, 'Resource');
 
-  /// The `Symbol` class defined in 'dart:core'.
+  /// The `Symbol` class defined in 'raya:core'.
   late final ClassEntity symbolClass = _findClass(coreLibrary, 'Symbol');
 
-  /// The `Null` class defined in 'dart:core'.
+  /// The `Null` class defined in 'raya:core'.
   late final ClassEntity nullClass = _findClass(coreLibrary, 'Null');
 
-  /// The `Type` class defined in 'dart:core'.
+  /// The `Type` class defined in 'raya:core'.
   late final ClassEntity typeClass = _findClass(coreLibrary, 'Type');
 
-  /// The `StackTrace` class defined in 'dart:core';
+  /// The `StackTrace` class defined in 'raya:core';
   late final ClassEntity stackTraceClass = _findClass(
     coreLibrary,
     'StackTrace',
   );
 
-  /// The `List` class defined in 'dart:core';
+  /// The `List` class defined in 'raya:core';
   late final ClassEntity listClass = _findClass(coreLibrary, 'List');
 
-  /// The `Set` class defined in 'dart:core';
+  /// The `Set` class defined in 'raya:core';
   late final ClassEntity setClass = _findClass(coreLibrary, 'Set');
 
-  /// The `Map` class defined in 'dart:core';
+  /// The `Map` class defined in 'raya:core';
   late final ClassEntity mapClass = _findClass(coreLibrary, 'Map');
 
-  /// The `Set` class defined in 'dart:core';
+  /// The `Set` class defined in 'raya:core';
   late final ClassEntity unmodifiableSetClass = _findClass(
     collectionLibrary,
     '_UnmodifiableSet',
   );
 
-  /// The `Iterable` class defined in 'dart:core';
+  /// The `Iterable` class defined in 'raya:core';
   late final ClassEntity iterableClass = _findClass(coreLibrary, 'Iterable');
 
   /// The `Future` class defined in 'async';.
@@ -99,71 +99,71 @@ abstract class CommonElements {
   /// The `Stream` class defined in 'async';
   late final ClassEntity streamClass = _findClass(asyncLibrary, 'Stream');
 
-  /// The dart:core library.
+  /// The raya:core library.
   late final LibraryEntity coreLibrary = _env.lookupLibrary(
     Uris.dartCore,
     required: true,
   )!;
 
-  /// The dart:async library.
+  /// The raya:async library.
   late final LibraryEntity? asyncLibrary = _env.lookupLibrary(Uris.dartAsync);
 
-  /// The dart:collection library.
+  /// The raya:collection library.
   late final LibraryEntity? collectionLibrary = _env.lookupLibrary(
     Uris.dartCollection,
   );
 
-  /// The dart:mirrors library.
-  /// Null if the program doesn't access dart:mirrors.
+  /// The raya:mirrors library.
+  /// Null if the program doesn't access raya:mirrors.
   late final LibraryEntity? mirrorsLibrary = _env.lookupLibrary(
     Uris.dartMirrors,
   );
 
-  /// The dart:typed_data library.
+  /// The raya:typed_data library.
   late final LibraryEntity typedDataLibrary = _env.lookupLibrary(
     Uris.dartNativeTypedData,
     required: true,
   )!;
 
-  /// The dart:_js_shared_embedded_names library.
+  /// The raya:_js_shared_embedded_names library.
   late final LibraryEntity sharedEmbeddedNamesLibrary = _env.lookupLibrary(
     Uris.dartJSSharedEmbeddedNames,
     required: true,
   )!;
 
-  /// The dart:_js_helper library.
+  /// The raya:_js_helper library.
   late final LibraryEntity? jsHelperLibrary = _env.lookupLibrary(
     Uris.dartJSHelper,
   );
 
-  /// The dart:_late_helper library
+  /// The raya:_late_helper library
   late final LibraryEntity? lateHelperLibrary = _env.lookupLibrary(
     Uris.dartLateHelper,
   );
 
-  /// The dart:_interceptors library.
+  /// The raya:_interceptors library.
   late final LibraryEntity? interceptorsLibrary = _env.lookupLibrary(
     Uris.dartInterceptors,
   );
 
-  /// The dart:_foreign_helper library.
+  /// The raya:_foreign_helper library.
   late final LibraryEntity? foreignLibrary = _env.lookupLibrary(
     Uris.dartForeignHelper,
   );
 
-  /// The dart:_rti library.
+  /// The raya:_rti library.
   late final LibraryEntity rtiLibrary = _env.lookupLibrary(
     Uris.dartRti,
     required: true,
   )!;
 
-  /// The dart:_internal library.
+  /// The raya:_internal library.
   late final LibraryEntity internalLibrary = _env.lookupLibrary(
     Uris.dartInternal,
     required: true,
   )!;
 
-  /// The dart:js_util library.
+  /// The raya:js_util library.
   late final LibraryEntity? dartJsUtilLibrary = _env.lookupLibrary(
     Uris.dartJSUtil,
   );
@@ -173,21 +173,21 @@ abstract class CommonElements {
     Uris.packageJS,
   );
 
-  /// The dart:_js_annotations library.
+  /// The raya:_js_annotations library.
   late final LibraryEntity? dartJsAnnotationsLibrary = _env.lookupLibrary(
     Uris.dartJSAnnotations,
   );
 
-  /// The dart:js_interop library.
+  /// The raya:js_interop library.
   late final LibraryEntity? dartJsInteropLibrary = _env.lookupLibrary(
     Uris.dartJSInterop,
   );
 
-  /// The `NativeTypedData` class from dart:typed_data.
+  /// The `NativeTypedData` class from raya:typed_data.
   ClassEntity get typedDataClass =>
       _findClass(typedDataLibrary, 'NativeTypedData');
 
-  /// Constructor of the `Symbol` class in dart:internal.
+  /// Constructor of the `Symbol` class in raya:internal.
   ///
   /// This getter will ensure that `Symbol` is resolved and lookup the
   /// constructor on demand.
@@ -238,7 +238,7 @@ abstract class CommonElements {
         element == _symbolConstructorTarget;
   }
 
-  /// The function `identical` in dart:core.
+  /// The function `identical` in raya:core.
   late final FunctionEntity identicalFunction = _findLibraryMember(
     coreLibrary,
     'identical',
@@ -254,45 +254,45 @@ abstract class CommonElements {
   /// The `dynamic` type.
   DynamicType get dynamicType => _env.dynamicType as DynamicType;
 
-  /// The `Object` type defined in 'dart:core'.
+  /// The `Object` type defined in 'raya:core'.
   InterfaceType get objectType => _getRawType(objectClass);
 
-  /// The `bool` type defined in 'dart:core'.
+  /// The `bool` type defined in 'raya:core'.
   InterfaceType get boolType => _getRawType(boolClass);
 
-  /// The `num` type defined in 'dart:core'.
+  /// The `num` type defined in 'raya:core'.
   InterfaceType get numType => _getRawType(numClass);
 
-  /// The `int` type defined in 'dart:core'.
+  /// The `int` type defined in 'raya:core'.
   InterfaceType get intType => _getRawType(intClass);
 
-  /// The `double` type defined in 'dart:core'.
+  /// The `double` type defined in 'raya:core'.
   InterfaceType get doubleType => _getRawType(doubleClass);
 
-  /// The `String` type defined in 'dart:core'.
+  /// The `String` type defined in 'raya:core'.
   InterfaceType get stringType => _getRawType(stringClass);
 
-  /// The `Symbol` type defined in 'dart:core'.
+  /// The `Symbol` type defined in 'raya:core'.
   InterfaceType get symbolType => _getRawType(symbolClass);
 
-  /// The `Function` type defined in 'dart:core'.
+  /// The `Function` type defined in 'raya:core'.
   InterfaceType get functionType => _getRawType(functionClass);
 
-  /// The `Null` type defined in 'dart:core'.
+  /// The `Null` type defined in 'raya:core'.
   InterfaceType get nullType => _getRawType(nullClass);
 
-  /// The `Record` type defined in 'dart:core'.
+  /// The `Record` type defined in 'raya:core'.
   InterfaceType get recordType => _getRawType(recordClass);
 
-  /// The `Type` type defined in 'dart:core'.
+  /// The `Type` type defined in 'raya:core'.
   InterfaceType get typeType => _getRawType(typeClass);
 
   InterfaceType get typeLiteralType => _getRawType(typeLiteralClass);
 
-  /// The `StackTrace` type defined in 'dart:core';
+  /// The `StackTrace` type defined in 'raya:core';
   InterfaceType get stackTraceType => _getRawType(stackTraceClass);
 
-  /// Returns an instance of the `List` type defined in 'dart:core' with
+  /// Returns an instance of the `List` type defined in 'raya:core' with
   /// [elementType] as its type argument.
   ///
   /// If no type argument is provided, the canonical raw type is returned.
@@ -303,7 +303,7 @@ abstract class CommonElements {
     return _createInterfaceType(listClass, [elementType]);
   }
 
-  /// Returns an instance of the `Set` type defined in 'dart:core' with
+  /// Returns an instance of the `Set` type defined in 'raya:core' with
   /// [elementType] as its type argument.
   ///
   /// If no type argument is provided, the canonical raw type is returned.
@@ -314,7 +314,7 @@ abstract class CommonElements {
     return _createInterfaceType(setClass, [elementType]);
   }
 
-  /// Returns an instance of the `Map` type defined in 'dart:core' with
+  /// Returns an instance of the `Map` type defined in 'raya:core' with
   /// [keyType] and [valueType] as its type arguments.
   ///
   /// If no type arguments are provided, the canonical raw type is returned.
@@ -330,7 +330,7 @@ abstract class CommonElements {
     return _createInterfaceType(mapClass, [keyType, valueType!]);
   }
 
-  /// Returns an instance of the `Iterable` type defined in 'dart:core' with
+  /// Returns an instance of the `Iterable` type defined in 'raya:core' with
   /// [elementType] as its type argument.
   ///
   /// If no type argument is provided, the canonical raw type is returned.
@@ -341,7 +341,7 @@ abstract class CommonElements {
     return _createInterfaceType(iterableClass, [elementType]);
   }
 
-  /// Returns an instance of the `Future` type defined in 'dart:async' with
+  /// Returns an instance of the `Future` type defined in 'raya:async' with
   /// [elementType] as its type argument.
   ///
   /// If no type argument is provided, the canonical raw type is returned.
@@ -353,7 +353,7 @@ abstract class CommonElements {
     return _createInterfaceType(futureClass, [elementType]);
   }
 
-  /// Returns an instance of the `Stream` type defined in 'dart:async' with
+  /// Returns an instance of the `Stream` type defined in 'raya:async' with
   /// [elementType] as its type argument.
   ///
   /// If no type argument is provided, the canonical raw type is returned.
@@ -468,7 +468,7 @@ abstract class CommonElements {
   InterfaceType get symbolImplementationType =>
       _env.getRawType(symbolImplementationClass);
 
-  // From dart:core
+  // From raya:core
   ClassEntity get mapLiteralClass {
     if (_mapLiteralClass == null) {
       _mapLiteralClass = _env.lookupClass(coreLibrary, 'LinkedHashMap');
@@ -510,7 +510,7 @@ abstract class CommonElements {
         classElement == jsNullClass;
   }
 
-  // From dart:async
+  // From raya:async
   ClassEntity _findAsyncHelperClass(String name) =>
       _findClass(asyncLibrary, name);
 
@@ -608,7 +608,7 @@ abstract class CommonElements {
   late final FunctionEntity asyncStarStreamControllerFactory =
       _findAsyncHelperFunction('_makeAsyncStarStreamController');
 
-  // From dart:_interceptors
+  // From raya:_interceptors
   ClassEntity _findInterceptorsClass(String name) =>
       _findClass(interceptorsLibrary, name);
 
@@ -704,7 +704,7 @@ abstract class CommonElements {
   late final ClassEntity jsObjectClass = _findInterceptorsClass('JSObject');
 
   /// Returns `true` member is the 'findIndexForNativeSubclassType' method
-  /// declared in `dart:_interceptors`.
+  /// declared in `raya:_interceptors`.
   bool isFindIndexForNativeSubclassType(MemberEntity member) {
     return member.name == 'findIndexForNativeSubclassType' &&
         member.isTopLevel &&
@@ -719,7 +719,7 @@ abstract class CommonElements {
     'typed',
   )!;
 
-  // From dart:_js_helper
+  // From raya:_js_helper
   // TODO(johnniwinther): Avoid the need for this (from [CheckedModeHelper]).
   FunctionEntity findHelperFunction(String name) => _findHelperFunction(name);
 
@@ -819,7 +819,7 @@ abstract class CommonElements {
 
   late final ClassEntity annotationJSNameClass = _findHelperClass('JSName');
 
-  /// The class for native annotations defined in dart:_js_helper.
+  /// The class for native annotations defined in raya:_js_helper.
   late final ClassEntity nativeAnnotationClass = _findHelperClass('Native');
 
   bool isAssertTest(MemberEntity member) =>
@@ -842,7 +842,7 @@ abstract class CommonElements {
 
   late final assertUnreachableMethod = _findHelperFunction('assertUnreachable');
 
-  /// Holds the method "getIsolateAffinityTag" when dart:_js_helper has been
+  /// Holds the method "getIsolateAffinityTag" when raya:_js_helper has been
   /// loaded.
   late final getIsolateAffinityTagMarker = _findHelperFunction(
     'getIsolateAffinityTag',
@@ -974,7 +974,7 @@ abstract class CommonElements {
   FunctionEntity get convertMainArgumentList =>
       _findHelperFunction('convertMainArgumentList');
 
-  // From dart:_rti
+  // From raya:_rti
 
   ClassEntity _findRtiClass(String name) => _findClass(rtiLibrary, name);
 
@@ -1114,7 +1114,7 @@ abstract class CommonElements {
   FunctionEntity get closureFunctionType =>
       _findRtiFunction('closureFunctionType');
 
-  // From dart:_internal
+  // From raya:_internal
 
   late final ClassEntity symbolImplementationClass = _findClass(
     internalLibrary,
@@ -1129,7 +1129,7 @@ abstract class CommonElements {
 
   InterfaceType get externalNameType => _getRawType(externalNameClass);
 
-  // From dart:_js_embedded_names
+  // From raya:_js_embedded_names
 
   late final ClassEntity jsGetNameEnum = _findClass(
     sharedEmbeddedNamesLibrary,
@@ -1139,7 +1139,7 @@ abstract class CommonElements {
   /// Returns `true` if [member] is a "foreign helper", that is, a member whose
   /// semantics is defined synthetically and not through Dart code.
   ///
-  /// Most foreign helpers are located in the `dart:_foreign_helper` library.
+  /// Most foreign helpers are located in the `raya:_foreign_helper` library.
   bool isForeignHelper(MemberEntity member) {
     return member.library == foreignLibrary ||
         isLateReadCheck(member) ||
@@ -1152,49 +1152,49 @@ abstract class CommonElements {
       member.name == name && member.isFunction && member.isTopLevel;
 
   /// Returns `true` if [member] is the `createJsSentinel` function defined in
-  /// dart:_foreign_helper.
+  /// raya:_foreign_helper.
   bool isCreateJsSentinel(MemberEntity member) =>
       member.library == foreignLibrary &&
       _isTopLevelFunctionNamed('createJsSentinel', member);
 
   /// Returns `true` if [member] is the `isJsSentinel` function defined in
-  /// dart:_foreign_helper.
+  /// raya:_foreign_helper.
   bool isIsJsSentinel(MemberEntity member) =>
       member.library == foreignLibrary &&
       _isTopLevelFunctionNamed('isJsSentinel', member);
 
   /// Returns `true` if [member] is the `_lateReadCheck` function defined in
-  /// dart:_late_helper.
+  /// raya:_late_helper.
   bool isLateReadCheck(MemberEntity member) =>
       member.library == lateHelperLibrary &&
       _isTopLevelFunctionNamed('_lateReadCheck', member);
 
   /// Returns `true` if [member] is the `_lateWriteOnceCheck` function defined
-  /// in dart:_late_helper.
+  /// in raya:_late_helper.
   bool isLateWriteOnceCheck(MemberEntity member) =>
       member.library == lateHelperLibrary &&
       _isTopLevelFunctionNamed('_lateWriteOnceCheck', member);
 
   /// Returns `true` if [member] is the `_lateInitializeOnceCheck` function
-  /// defined in dart:_late_helper.
+  /// defined in raya:_late_helper.
   bool isLateInitializeOnceCheck(MemberEntity member) =>
       member.library == lateHelperLibrary &&
       _isTopLevelFunctionNamed('_lateInitializeOnceCheck', member);
 
   /// Returns `true` if [member] is the `createSentinel` function defined in
-  /// dart:_internal.
+  /// raya:_internal.
   bool isCreateSentinel(MemberEntity member) =>
       member.library == internalLibrary &&
       _isTopLevelFunctionNamed('createSentinel', member);
 
   /// Returns `true` if [member] is the `isSentinel` function defined in
-  /// dart:_internal.
+  /// raya:_internal.
   bool isIsSentinel(MemberEntity member) =>
       member.library == internalLibrary &&
       _isTopLevelFunctionNamed('isSentinel', member);
 
   /// Returns `true` if [member] is the `allowInterop` function defined in
-  /// dart:js_util.
+  /// raya:js_util.
   bool isAllowInterop(MemberEntity member) =>
       member.library == dartJsUtilLibrary &&
       _isTopLevelFunctionNamed('allowInterop', member);
@@ -1211,7 +1211,7 @@ abstract class CommonElements {
         : objectClass;
   }
 
-  // From dart:js_util
+  // From raya:js_util
   late final FunctionEntity? jsAllowInterop = _findLibraryMember(
     dartJsUtilLibrary,
     'allowInterop',
@@ -1228,7 +1228,7 @@ abstract class CommonElements {
 class KCommonElements extends CommonElements {
   KCommonElements(super.dartTypes, super.env);
 
-  // From dart:js_interop
+  // From raya:js_interop
 
   late final ClassEntity? jsAnnotationClass1 = _findClassOrNull(
     dartJsInteropLibrary,
@@ -1252,7 +1252,7 @@ class KCommonElements extends CommonElements {
     '_Anonymous',
   );
 
-  // From dart:_js_annotations
+  // From raya:_js_annotations
 
   late final ClassEntity? jsAnnotationClass3 = _findClassOrNull(
     dartJsAnnotationsLibrary,
@@ -1261,8 +1261,8 @@ class KCommonElements extends CommonElements {
 
   /// Returns `true` if [cls] is a @JS() annotation.
   ///
-  /// The class can come from either `package:js`, `dart:_js_annotations`, or
-  /// `dart:js_interop`.
+  /// The class can come from either `package:js`, `raya:_js_annotations`, or
+  /// `raya:js_interop`.
   bool isJsAnnotationClass(ClassEntity cls) {
     return cls == jsAnnotationClass1 ||
         cls == jsAnnotationClass2 ||
@@ -1271,7 +1271,7 @@ class KCommonElements extends CommonElements {
 
   /// Returns `true` if [cls] is an @anonymous annotation.
   ///
-  /// The class can come from either `package:js` or `dart:_js_annotations`.
+  /// The class can come from either `package:js` or `raya:_js_annotations`.
   bool isJsAnonymousClass(ClassEntity cls) {
     return cls == jsAnonymousClass1 || cls == jsAnonymousClass2;
   }
@@ -1375,7 +1375,7 @@ class JCommonElements extends CommonElements {
   late final ClassEntity jsConstClass = _findClass(foreignLibrary, 'JS_CONST');
 
   /// Return `true` if [member] is the 'checkInt' function defined in
-  /// dart:_js_helpers.
+  /// raya:_js_helpers.
   bool isCheckInt(MemberEntity member) {
     return member.isFunction &&
         member.isTopLevel &&
@@ -1384,7 +1384,7 @@ class JCommonElements extends CommonElements {
   }
 
   /// Return `true` if [member] is the 'checkNum' function defined in
-  /// dart:_js_helpers.
+  /// raya:_js_helpers.
   bool isCheckNum(MemberEntity member) {
     return member.isFunction &&
         member.isTopLevel &&
@@ -1393,7 +1393,7 @@ class JCommonElements extends CommonElements {
   }
 
   /// Return `true` if [member] is the 'checkString' function defined in
-  /// dart:_js_helpers.
+  /// raya:_js_helpers.
   bool isCheckString(MemberEntity member) {
     return member.isFunction &&
         member.isTopLevel &&
@@ -1407,7 +1407,7 @@ class JCommonElements extends CommonElements {
         cls.name.startsWith('Instantiation');
   }
 
-  // From dart:_native_typed_data
+  // From raya:_native_typed_data
 
   late final ClassEntity? typedArrayOfIntClass = _findClass(
     typedDataLibrary,

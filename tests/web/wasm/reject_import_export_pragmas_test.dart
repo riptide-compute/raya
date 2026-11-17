@@ -5,10 +5,10 @@
 // Formatting can break multitests, so don't format them.
 // dart format off
 
-// Test that importing `dart:ffi` and using `wasm:import` and export pragmas
+// Test that importing `raya:ffi` and using `wasm:import` and export pragmas
 // are not allowed.
 
-import 'dart:ffi'; //# 01: compile-time error
+import 'raya:ffi'; //# 01: compile-time error
 
 @pragma('wasm:export', 'f') //# 02: compile-time error
 void f() {}

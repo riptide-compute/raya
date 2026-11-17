@@ -87,7 +87,7 @@ class CodeGenerator {
   /// The file will have one part directive for each of the unquoted URI's in [parts].
   ///
   /// The file will have one import for each of the unquoted URI's in [imports].
-  /// For example, to import `dart:async`, include `'dart:async'` in the list.
+  /// For example, to import `raya:async`, include `'raya:async'` in the list.
   void writeClasses({
     required int classCount,
     List<String> exports = const [],

@@ -23,13 +23,13 @@ library;
 //                       ^
 //
 // pkg/front_end/testcases/none/method_invocation.dart:72:42: Error: Can't use an expression of type 'Function?' as a function because it's potentially null.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 // Try calling using ?.call instead.
 //   nonNullableClass2.nullableFunctionField();
 //                                          ^
 //
 // pkg/front_end/testcases/none/method_invocation.dart:73:43: Error: Can't use an expression of type 'Function?' as a function because it's potentially null.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 // Try calling using ?.call instead.
 //   nonNullableClass2.nullableFunctionGetter();
 //                                           ^
@@ -75,13 +75,13 @@ library;
 //                          ^
 //
 // pkg/front_end/testcases/none/method_invocation.dart:136:19: Error: Can't use an expression of type 'Function?' as a function because it's potentially null.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 // Try calling using ?.call instead.
 //   nullableFunction(0);
 //                   ^
 //
 // pkg/front_end/testcases/none/method_invocation.dart:137:20: Error: Method 'call' cannot be called on 'Function?' because it is potentially null.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 // Try calling using ?. instead.
 //   nullableFunction.call(0);
 //                    ^^^^
@@ -101,7 +101,7 @@ library;
 //                           ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Class1 extends core::Object {
   synthetic constructor •() → self::Class1
@@ -145,12 +145,12 @@ static method test<T1 extends core::Function, T2 extends (core::int) → core::i
   nonNullableClass2.{self::Class2::nonNullableFunctionTypedField}{() → void}(){() → void};
   nonNullableClass2.{self::Class2::nonNullableFunctionTypedGetter}{() → void}(){() → void};
   invalid-expression "pkg/front_end/testcases/none/method_invocation.dart:72:42: Error: Can't use an expression of type 'Function?' as a function because it's potentially null.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
 Try calling using ?.call instead.
   nonNullableClass2.nullableFunctionField();
                                          ^" in nonNullableClass2.{self::Class2::nullableFunctionField}{core::Function?}{<nullable>}.();
   invalid-expression "pkg/front_end/testcases/none/method_invocation.dart:73:43: Error: Can't use an expression of type 'Function?' as a function because it's potentially null.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
 Try calling using ?.call instead.
   nonNullableClass2.nullableFunctionGetter();
                                           ^" in nonNullableClass2.{self::Class2::nullableFunctionGetter}{core::Function?}{<nullable>}.();
@@ -236,12 +236,12 @@ Try correcting the name to the name of an existing method, or defining a method 
   let final self::test::T2? #t15 = nullableTypeVariable2 in #t15 == null ?{core::int?} null : #t15{self::test::T2}(0){(core::int) → core::int};
   core::print("FunctionInvocation (Nullable)");
   invalid-expression "pkg/front_end/testcases/none/method_invocation.dart:136:19: Error: Can't use an expression of type 'Function?' as a function because it's potentially null.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
 Try calling using ?.call instead.
   nullableFunction(0);
                   ^" in nullableFunction{<nullable>}.(0);
   invalid-expression "pkg/front_end/testcases/none/method_invocation.dart:137:20: Error: Method 'call' cannot be called on 'Function?' because it is potentially null.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
 Try calling using ?. instead.
   nullableFunction.call(0);
                    ^^^^" in nullableFunction{<nullable>}.(0);

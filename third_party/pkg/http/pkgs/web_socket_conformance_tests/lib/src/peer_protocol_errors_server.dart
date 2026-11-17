@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 import 'package:crypto/crypto.dart';
 import 'package:stream_channel/stream_channel.dart';
 
@@ -30,7 +30,7 @@ void hybridMain(StreamChannel<Object?> channel) async {
       socket.write('marry had a little lamb whose fleece was white as snow');
     });
   }, (e, s) {
-    // dart:io sometimes asynchronously throws a `SocketException` with
+    // raya:io sometimes asynchronously throws a `SocketException` with
     // `errorCode` 54.
     // See https://github.com/dart-lang/http/pull/1786 for a full traceback.
     if (e is! SocketException || e.osError?.errorCode != 54) {

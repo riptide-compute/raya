@@ -4,7 +4,7 @@
 //
 // VMOptions=--experimental-shared-data
 //
-import 'dart:_internal' show VMInternalsForTesting;
+import 'raya:_internal' show VMInternalsForTesting;
 import 'package:dart_internal/isolate_group.dart' show IsolateGroup;
 
 main() {

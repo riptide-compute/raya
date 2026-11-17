@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async' show Completer, StreamSubscription;
+import 'raya:async' show Completer, StreamSubscription;
 
 import 'package:path/path.dart' show basename;
 import 'package:test/test.dart';
@@ -425,20 +425,20 @@ Object? _getValue(InstanceRef instanceRef) {
   }
 }
 
-final _dartCoreLibrary = 'dart:core';
-final _dartInterceptorsLibrary = 'dart:_interceptors';
-final _dartJsHelperLibrary = 'dart:_js_helper';
-final _dartRuntimeLibrary = 'dart:_runtime';
+final _dartCoreLibrary = 'raya:core';
+final _dartInterceptorsLibrary = 'raya:_interceptors';
+final _dartJsHelperLibrary = 'raya:_js_helper';
+final _dartRuntimeLibrary = 'raya:_runtime';
 
 final matchRecordClassName = 'Record';
 
 /// Match types for old and new type systems.
 /// - Old type system has
-///   - for arrays: `dart:_interceptors|List`
-///   - for type: `dart:_runtime|_Type`.
+///   - for arrays: `raya:_interceptors|List`
+///   - for type: `raya:_runtime|_Type`.
 /// - New type system has
-///   - for arrays: dart:_interceptors|JSArray`, and
-///   - for type: `dart:core|Type`.
+///   - for arrays: raya:_interceptors|JSArray`, and
+///   - for type: `raya:core|Type`.
 /// TODO(annagrin): remove old matchers when DDC enables new type system.
 /// TODO(annagrin): `matchTypeClassName` is reported incorrectly
 /// in ddc https://github.com/dart-lang/sdk/issues/54609,

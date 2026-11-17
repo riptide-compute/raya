@@ -1,7 +1,7 @@
 // Splorbird prototype: the dart_vs_c kernels (tools/benchmarks/dart_vs_c in the monorepo), scalar + SIMD + objects.
 // The release library: everything public so the patch module can reach it (a real patch loads into this library).
-import 'dart:math' as math;
-import 'dart:typed_data';
+import 'raya:math' as math;
+import 'raya:typed_data';
 
 int kS32 = 0;
 double kRnd() {

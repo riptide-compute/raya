@@ -59,7 +59,7 @@
 ## 0.1.7
 
 - Update documentation comments.
-- Remove `@MirrorsUsed` annotation on `dart:mirrors`.
+- Remove `@MirrorsUsed` annotation on `raya:mirrors`.
 
 ## 0.1.6
 

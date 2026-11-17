@@ -18,7 +18,7 @@ class InvalidFieldTypeInStructTest extends PubPackageResolutionTest {
   // https://dartbug.com/44677
   test_instance_invalid() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 final class C extends Struct {
   external String str;
 //         ^^^^^^
@@ -33,7 +33,7 @@ final class C extends Struct {
   // https://dartbug.com/44677
   test_instance_invalid2() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 final class C extends Union {
   external String str;
 //         ^^^^^^
@@ -46,7 +46,7 @@ final class C extends Union {
 
   test_instance_invalid3() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 final class C extends Struct {
   external Pointer? p;
 //         ^^^^^^^^
@@ -57,7 +57,7 @@ final class C extends Struct {
 
   test_instance_valid() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 final class C extends Struct {
   external Pointer p;
 }
@@ -66,7 +66,7 @@ final class C extends Struct {
 
   test_static() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 final class C extends Struct {
   static String? str;
 

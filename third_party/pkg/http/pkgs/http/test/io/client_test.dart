@@ -5,10 +5,10 @@
 @TestOn('vm')
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:typed_data';
 
 import 'package:http/http.dart' as http;
 import 'package:http/io_client.dart' as http_io;
@@ -125,7 +125,7 @@ void main() {
     expect(response.request, equals(request));
     expect(response.statusCode, equals(200));
     expect(response.headers['single'], equals('value'));
-    // dart:io internally normalizes outgoing headers so that they never
+    // raya:io internally normalizes outgoing headers so that they never
     // have multiple headers with the same name, so there's no way to test
     // whether we handle that case correctly.
 
@@ -163,7 +163,7 @@ void main() {
     expect(response.request, equals(request));
     expect(response.statusCode, equals(200));
     expect(response.headers['single'], equals('value'));
-    // dart:io internally normalizes outgoing headers so that they never
+    // raya:io internally normalizes outgoing headers so that they never
     // have multiple headers with the same name, so there's no way to test
     // whether we handle that case correctly.
 

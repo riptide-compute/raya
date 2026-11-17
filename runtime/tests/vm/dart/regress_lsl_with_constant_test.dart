@@ -5,7 +5,7 @@
 // Regression test which checks that shift left with constant operand compiles
 // correctly even if narrowed to Int32 shift.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 

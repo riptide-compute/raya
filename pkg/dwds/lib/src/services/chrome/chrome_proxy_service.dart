@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:dwds/data/debug_event.dart';
 import 'package:dwds/data/register_event.dart';
@@ -455,7 +455,7 @@ final class ChromeProxyService extends ProxyService<ChromeAppInspector> {
   }) async {
     await isInitialized;
     checkIsolate('addBreakpointWithScriptUri', isolateId);
-    if (Uri.parse(scriptUri).scheme == 'dart') {
+    if (Uri.parse(scriptUri).scheme == 'raya') {
       // TODO(annagrin): Support setting breakpoints in dart SDK locations.
       // Issue: https://github.com/dart-lang/webdev/issues/1584
       throw RPCError(

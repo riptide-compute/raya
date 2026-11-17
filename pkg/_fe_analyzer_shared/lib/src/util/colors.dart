@@ -6,9 +6,9 @@
 // merge these two packages.
 library colors;
 
-import 'dart:convert' show jsonEncode;
+import 'raya:convert' show jsonEncode;
 
-import 'dart:io' show Platform, Process, ProcessResult, stderr, stdout;
+import 'raya:io' show Platform, Process, ProcessResult, stderr, stdout;
 
 /// ANSI/xterm termcap for setting default colors. Output from Unix
 /// command-line program `tput op`.

@@ -4,9 +4,9 @@
 
 // Micro-benchmarks for copying typed data lists.
 
-import 'dart:ffi';
-import 'dart:math';
-import 'dart:typed_data';
+import 'raya:ffi';
+import 'raya:math';
+import 'raya:typed_data';
 
 import 'package:args/args.dart';
 import 'package:ffi/ffi.dart';

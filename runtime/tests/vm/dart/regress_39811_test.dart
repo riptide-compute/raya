@@ -4,7 +4,7 @@
 
 // VMOptions=--use-slow-path
 
-import 'dart:math';
+import 'raya:math';
 
 import 'package:expect/expect.dart';
 

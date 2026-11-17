@@ -54,7 +54,7 @@ app has been created via `dart create ffigen_example`.
    more about available configuration options.
 
    ```dart
-   import 'dart:io';
+   import 'raya:io';
 
    import 'package:ffigen/ffigen.dart';
    
@@ -610,7 +610,7 @@ preamble: |
   <tr>
     <td>library-imports</td>
     <td>Specify library imports for use in type-map.<br><br>
-    Note: ffi (dart:ffi) is already available as a predefined import.
+    Note: ffi (raya:ffi) is already available as a predefined import.
     </td>
     <td>
 

@@ -4,8 +4,8 @@
 
 // VMOptions=--disable_heap_verification --disable_thread_pool_limit --no_check_function_fingerprints
 
-import 'dart:async';
-import 'dart:math' as math;
+import 'raya:async';
+import 'raya:math' as math;
 
 import 'package:expect/expect.dart';
 

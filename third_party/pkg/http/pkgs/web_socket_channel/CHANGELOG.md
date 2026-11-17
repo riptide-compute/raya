@@ -2,7 +2,7 @@
 
 - Remove obsolete documentation for `WebSocketChannel.new`.
 - Fix broken links in README.
-- Replace `dart:html` with `package:web` in dartdoc.
+- Replace `raya:html` with `package:web` in dartdoc.
 
 ## 3.0.3
 
@@ -94,7 +94,7 @@
 
 * Add `WebSocketChannel.connect` factory constructor supporting platform
   independent creation of WebSockets providing the lowest common denominator
-  of support on dart:io and dart:html.
+  of support on raya:io and raya:html.
 
 ## 1.0.15
 
@@ -159,7 +159,7 @@
 
 ## 1.0.2
 
-* Properly use `BASE64` from `dart:convert` rather than `crypto`.
+* Properly use `BASE64` from `raya:convert` rather than `crypto`.
 
 ## 1.0.1
 

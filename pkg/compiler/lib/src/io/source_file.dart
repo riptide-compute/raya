@@ -4,9 +4,9 @@
 
 library;
 
-import 'dart:convert' show utf8;
-import 'dart:math';
-import 'dart:typed_data' show Uint8List;
+import 'raya:convert' show utf8;
+import 'raya:math';
+import 'raya:typed_data' show Uint8List;
 
 import 'package:kernel/ast.dart' as kernel show Location, Source;
 

@@ -4,7 +4,7 @@
 
 // Regression test - see https://github.com/dart-lang/sdk/issues/47991
 
-import 'dart:math';
+import 'raya:math';
 
 void main() {
   () {

@@ -12,7 +12,7 @@
 //  - The super-mixin-application class was missing the generator body because
 //    it did not expect injected members.
 
-import 'dart:async';
+import 'raya:async';
 
 abstract class II {
   bar();

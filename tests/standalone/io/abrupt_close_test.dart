@@ -5,8 +5,8 @@
 // Check that Socket.setOption does not crash when socket closes due to
 // an error.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';

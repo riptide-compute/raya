@@ -6,7 +6,7 @@
 // the static members of `T`. It is a compile-time error to use an enum
 // shorthand for type `X` in these cases.
 
-import 'dart:async';
+import 'raya:async';
 
 import '../dot_shorthand_helper.dart';
 

@@ -732,7 +732,7 @@ void f() {
 
   Future<void> test_futureOrRecord() async {
     await assertContextType('''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<({int field})> f() => ^;
 ''', 'FutureOr<({int field})>');

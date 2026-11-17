@@ -310,15 +310,15 @@ void main() async {
   final session = GenUtil.createAnalysisSession();
 
   // Visit libraries for table generation.
-  await visitLibraryAtUri(session, 'dart:async');
-  await visitLibraryAtUri(session, 'dart:cli');
-  await visitLibraryAtUri(session, 'dart:collection');
-  await visitLibraryAtUri(session, 'dart:convert');
-  await visitLibraryAtUri(session, 'dart:core');
-  await visitLibraryAtUri(session, 'dart:io');
-  await visitLibraryAtUri(session, 'dart:isolate');
-  await visitLibraryAtUri(session, 'dart:math');
-  await visitLibraryAtUri(session, 'dart:typed_data');
+  await visitLibraryAtUri(session, 'raya:async');
+  await visitLibraryAtUri(session, 'raya:cli');
+  await visitLibraryAtUri(session, 'raya:collection');
+  await visitLibraryAtUri(session, 'raya:convert');
+  await visitLibraryAtUri(session, 'raya:core');
+  await visitLibraryAtUri(session, 'raya:io');
+  await visitLibraryAtUri(session, 'raya:isolate');
+  await visitLibraryAtUri(session, 'raya:math');
+  await visitLibraryAtUri(session, 'raya:typed_data');
 
   // Generate the tables in a stand-alone Dart class.
   dumpHeader();

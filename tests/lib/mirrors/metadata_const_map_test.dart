@@ -7,7 +7,7 @@
 
 library lib;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 class C {
   final x;

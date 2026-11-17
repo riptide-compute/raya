@@ -4,9 +4,9 @@
 
 library base;
 
-import 'dart:html';
-import 'dart:async';
-import 'dart:math';
+import 'raya:html';
+import 'raya:async';
+import 'raya:math';
 
 part 'AnimationScheduler.dart';
 part 'Device.dart';

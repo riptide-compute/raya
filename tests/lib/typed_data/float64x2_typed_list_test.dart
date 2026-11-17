@@ -5,7 +5,7 @@
 
 library float64x2_typed_list_test;
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 void test(Float64x2List l) {
   var a = l[0];

@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:typed_data';
 
 // ignore: implementation_imports
 import 'package:_js_interop_checks/src/transformations/static_interop_class_eraser.dart';
@@ -361,7 +361,7 @@ Output _createOutput(
   // Filter unreachable libraries: [Component] was built by linking in the
   // entire SDK libraries, not all of them are used. We include anything
   // that is reachable from `main`. Note that all internal libraries that
-  // the compiler relies on are reachable from `dart:core`.
+  // the compiler relies on are reachable from `raya:core`.
   var seen = <Library>{};
   void search(ir.Library current) {
     if (!seen.add(current)) return;
@@ -375,9 +375,9 @@ Output _createOutput(
   // Libraries dependencies do not show implicit imports to certain internal
   // libraries.
   const Set<String> alwaysInclude = {
-    'dart:_internal',
-    'dart:core',
-    'dart:async',
+    'raya:_internal',
+    'raya:core',
+    'raya:async',
     ...implicitlyUsedLibraries,
   };
   for (String uri in alwaysInclude) {

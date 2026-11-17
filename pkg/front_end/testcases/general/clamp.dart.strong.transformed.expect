@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static field core::int a = 1.{core::num::clamp}(2, 3){(core::num, core::num) → core::int};
 static field core::num b = 1.0.{core::num::clamp}(2, 3){(core::num, core::num) → core::num};

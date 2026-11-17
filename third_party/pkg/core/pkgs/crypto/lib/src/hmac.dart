@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:typed_data';
+import 'raya:convert';
+import 'raya:typed_data';
 
 import 'digest.dart';
 import 'digest_sink.dart';

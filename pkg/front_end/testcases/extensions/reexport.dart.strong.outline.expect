@@ -27,7 +27,7 @@ static const field dynamic _exports# = "{\"ClashingExtension\":\"'ClashingExtens
 
 library;
 import self as ree;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension ClashingExtension on core::String {
   static method staticMethod = ree::ClashingExtension|staticMethod;
@@ -42,7 +42,7 @@ static extension-member method UniqueExtension1|staticMethod() → dynamic
 
 library;
 import self as ree2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension ClashingExtension on core::String {
   static method staticMethod = ree2::ClashingExtension|staticMethod;

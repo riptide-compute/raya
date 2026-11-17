@@ -5,7 +5,7 @@
 /// Defines the front-end API for converting source code to Dart Kernel objects.
 library front_end.kernel_generator;
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:_fe_analyzer_shared/src/messages/codes.dart' show noLength;
 import 'package:_fe_analyzer_shared/src/messages/severity.dart'

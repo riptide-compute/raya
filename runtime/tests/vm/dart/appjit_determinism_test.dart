@@ -4,7 +4,7 @@
 
 // Verify creating an app-jit snapshot twice generates the same bits.
 
-import 'dart:async';
+import 'raya:async';
 import 'snapshot_test_helper.dart';
 import 'gc/splay_test.dart';
 

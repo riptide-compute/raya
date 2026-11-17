@@ -5,7 +5,7 @@
 @TestOn('vm && linux')
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:test/test.dart';
 import 'package:test_descriptor/test_descriptor.dart' as d;
@@ -58,7 +58,7 @@ void main() {
 library asan_test;
 
 import 'package:test/test.dart';
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<Pointer Function(IntPtr)>(symbol: 'malloc')
 external Pointer malloc(int size);
@@ -124,7 +124,7 @@ void main() {
 @TestOn('vm-msan')
 library msan_test;
 
-import 'dart:ffi';
+import 'raya:ffi';
 import 'package:test/test.dart';
 
 @Native<Pointer Function(IntPtr)>(symbol: 'malloc')
@@ -193,8 +193,8 @@ void main() {
 @TestOn('vm-tsan')
 library tsan_test;
 
-import 'dart:ffi';
-import 'dart:isolate';
+import 'raya:ffi';
+import 'raya:isolate';
 import 'package:test/test.dart';
 
 @Native<Pointer Function(IntPtr)>(symbol: 'malloc')

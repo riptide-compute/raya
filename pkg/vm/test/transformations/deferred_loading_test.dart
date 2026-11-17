@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:kernel/target/targets.dart';
 import 'package:kernel/ast.dart';
@@ -34,7 +34,7 @@ runTestCase(Uri source) async {
 
   // Remove core libraries so the expected output isn't enormous and broken by
   // core libraries changes.
-  component.libraries.removeWhere((lib) => lib.importUri.isScheme("dart"));
+  component.libraries.removeWhere((lib) => lib.importUri.isScheme("raya"));
 
   String actual = kernelComponentToString(component);
 

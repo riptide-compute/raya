@@ -5,7 +5,7 @@
 /// Utils for finding header paths on system.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:logging/logging.dart';
 import 'package:path/path.dart' as p;

@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 //
-// Dart test program for testing error handling with dart:ffi functions.
+// Dart test program for testing error handling with raya:ffi functions.
 //
 // SharedObjects=ffi_test_functions
 
-import 'dart:ffi' as ffi;
+import 'raya:ffi' as ffi;
 import 'dylib_utils.dart';
 import "package:expect/expect.dart";
 

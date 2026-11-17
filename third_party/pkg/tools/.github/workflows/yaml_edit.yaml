@@ -75,7 +75,7 @@ jobs:
       - uses: coverallsapp/github-action@5cbfd81b66ca5d10c19b062c04de0199c215fb6e
         if: always() && steps.install.outcome == 'success' && matrix.sdk != '2.12.0'
         with:
-          flag-name: os:${{ matrix.os }}/dart:${{ matrix.sdk }}/platform:${{ matrix.platform }}
+          flag-name: os:${{ matrix.os }}/raya:${{ matrix.sdk }}/platform:${{ matrix.platform }}
           parallel: true
 
   report-coverage:

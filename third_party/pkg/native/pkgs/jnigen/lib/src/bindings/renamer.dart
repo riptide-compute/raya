@@ -111,7 +111,7 @@ const Map<String, int> _definedSyms = {
 /// Names that should not be used as top-level class names to avoid shadowing
 /// common Dart types.
 const Map<String, int> _reservedTopLevelNames = {
-  // Types from dart:core
+  // Types from raya:core
   'Object': 1,
   'String': 1,
   'bool': 1,
@@ -122,7 +122,7 @@ const Map<String, int> _reservedTopLevelNames = {
   'List': 1,
   'Map': 1,
   'Set': 1,
-  // Types from dart:async
+  // Types from raya:async
   'Future': 1,
   'Stream': 1,
 };

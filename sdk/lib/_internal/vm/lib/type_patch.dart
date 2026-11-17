@@ -11,7 +11,7 @@ abstract class _AbstractType implements Type {
   external String toString();
 
   @pragma("vm:recognized", "asm-intrinsic")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:external-name", "AbstractType_getHashCode")
   external int get hashCode;
 

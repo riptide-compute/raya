@@ -68,7 +68,7 @@ library;
 //                    ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension type ET0(core::Object? a) {
   abstract extension-type-member representation-field get a() → core::Object?;

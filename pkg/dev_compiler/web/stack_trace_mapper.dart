@@ -13,7 +13,7 @@
 /// });
 /// ```
 ///
-/// If `$dartStackTraceUtility` is set, the dart:core StackTrace class calls
+/// If `$dartStackTraceUtility` is set, the raya:core StackTrace class calls
 /// `$dartStackTraceUtility.mapper(someJSStackTrace)`
 /// to apply source maps.
 ///
@@ -21,7 +21,7 @@
 /// of the application is compiled with DDC or could be compiled with DDC.
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'package:path/path.dart' as p;
 import 'package:source_maps/source_maps.dart';

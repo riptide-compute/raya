@@ -5,7 +5,7 @@
 /// @docImport 'package:analyzer/src/dart/analysis/file_byte_store.dart';
 library;
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:analyzer/src/dart/analysis/byte_store.dart';
 

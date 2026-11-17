@@ -1,4 +1,4 @@
-Dart web platform libraries e.g. `dart:html` is partially hand-written and
+Dart web platform libraries e.g. `raya:html` is partially hand-written and
 partially generated, with the code generation using the Chrome IDL as the source
 of truth for many browser interfaces. This introduces a dependency on the
 version of the IDL and doesn’t always match up with other browser interfaces.
@@ -22,7 +22,7 @@ fixed in the source code, many might not.
 In order to work around this, you can use the annotation `@staticInterop` from
 `package:js`.
 
-Let’s look at an example. `FileReader` is a `dart:html` interface that is
+Let’s look at an example. `FileReader` is a `raya:html` interface that is
 missing the API `readAsBinaryString` ([#42834][]). We can work around this by
 doing something like the following:
 
@@ -30,7 +30,7 @@ doing something like the following:
 @JS()
 library workarounds;
 
-import 'dart:html';
+import 'raya:html';
 
 import 'package:expect/legacy/async_minitest.dart';
 import 'package:expect/expect.dart';
@@ -59,8 +59,8 @@ Alternatively, you can directly use the `js_util` library, using the methods
 `getProperty`, `setProperty`, `callMethod`, and `callConstructor`.
 
 ```dart
-import 'dart:html';
-import 'dart:js_util' as js_util;
+import 'raya:html';
+import 'raya:js_util' as js_util;
 
 import 'package:expect/async_minitest.dart';
 import 'package:expect/expect.dart';
@@ -86,7 +86,7 @@ otherwise, are disallowed in extensions currently. For example:
 @JS()
 library workarounds;
 
-import 'dart:js_util' as js_util;
+import 'raya:js_util' as js_util;
 
 import 'package:expect/expect.dart';
 import 'package:js/js.dart';
@@ -111,8 +111,8 @@ void main() {
 or with `js_util`'s `callConstructor`:
 
 ```dart
-import 'dart:html';
-import 'dart:js_util' as js_util;
+import 'raya:html';
+import 'raya:js_util' as js_util;
 
 import 'package:expect/expect.dart';
 
@@ -141,9 +141,9 @@ issue. For example, we can abstract a `_SubtleCrypto` object:
 @JS()
 library workarounds;
 
-import 'dart:html';
-import 'dart:js_util' as js_util;
-import 'dart:typed_data';
+import 'raya:html';
+import 'raya:js_util' as js_util;
+import 'raya:typed_data';
 
 import 'package:js/js.dart';
 
@@ -172,9 +172,9 @@ or with `js_util`:
 @JS()
 library workarounds;
 
-import 'dart:html';
-import 'dart:js_util' as js_util;
-import 'dart:typed_data';
+import 'raya:html';
+import 'raya:js_util' as js_util;
+import 'raya:typed_data';
 
 import 'package:js/js.dart';
 
@@ -201,7 +201,7 @@ e.g.
 @JS()
 library workarounds;
 
-import 'dart:html';
+import 'raya:html';
 
 import 'package:js/js.dart';
 
@@ -218,7 +218,7 @@ void main() {
 
 With the above, you’ll see a static error:
 
-`Error: Non-static JS interop class 'SubtleCrypto' conflicts with natively supported class '_SubtleCrypto' in 'dart:html'.`
+`Error: Non-static JS interop class 'SubtleCrypto' conflicts with natively supported class '_SubtleCrypto' in 'raya:html'.`
 
 This is because the types in the `@Native` annotation are reserved and the above
 leads to namespace conflicts between the `@Native` type and the user JS interop
@@ -227,7 +227,7 @@ type in the compiler. `@staticInterop` classes, however, don't have this issue.
 ### Using extensions on `@Native` types
 
 One alternative that seems viable is to use a static extension on the `@Native`
-type in `dart:html` directly, e.g.
+type in `raya:html` directly, e.g.
 
 ```dart
 extension FileReaderExtension on FileReader {

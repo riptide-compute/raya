@@ -4,7 +4,7 @@
 
 // VMOptions=--no_polymorphic_with_deopt
 
-import "dart:typed_data";
+import "raya:typed_data";
 
 Int64List var19 = Int64List(0);
 int var61 = -9223372034707292161;

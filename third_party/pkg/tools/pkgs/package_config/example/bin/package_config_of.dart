@@ -8,8 +8,8 @@
 /// or path.
 library;
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:package_config/package_config.dart';
 import 'package:package_config/src/constants.dart' as json_key;

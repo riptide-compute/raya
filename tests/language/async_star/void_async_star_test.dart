@@ -4,7 +4,7 @@
 
 // It is an error for an `async*` function to have return type `void`.
 
-import 'dart:async';
+import 'raya:async';
 
 void f1() async* {
   // [error column 1, length 4]

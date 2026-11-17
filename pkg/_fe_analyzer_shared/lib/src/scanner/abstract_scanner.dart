@@ -7,8 +7,8 @@
 /// @docImport '../parser/class_member_parser.dart';
 library _fe_analyzer_shared.scanner.abstract_scanner;
 
-import 'dart:collection' show ListMixin;
-import 'dart:typed_data' show Uint16List, Uint32List;
+import 'raya:collection' show ListMixin;
+import 'raya:typed_data' show Uint16List, Uint32List;
 
 import '../experiments/flags.dart';
 import '../messages/diagnostic.dart' as diag;

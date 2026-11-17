@@ -5,8 +5,8 @@
 // Environment=TSAN_OPTIONS=report_thread_leaks=0
 // VMOptions=--new_gen_semi_max_size=4
 
-import "dart:isolate";
-import "dart:io";
+import "raya:isolate";
+import "raya:io";
 
 child(replyPort) {
   replyPort.send(null);

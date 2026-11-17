@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef FArgument<contravariant X extends core::num> = (X) → dynamic;
 typedef FReturn<X extends core::num> = () → X;

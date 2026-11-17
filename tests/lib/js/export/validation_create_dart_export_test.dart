@@ -4,7 +4,7 @@
 
 // Tests uses of `@JSExport` and `createDartExport`.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'package:js/js_util.dart';
 

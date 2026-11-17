@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:isolate' as isolate;
+import 'raya:async';
+import 'raya:io';
+import 'raya:isolate' as isolate;
 
 import 'package:dart_runtime_service/dart_runtime_service.dart';
 import 'package:test/test.dart';

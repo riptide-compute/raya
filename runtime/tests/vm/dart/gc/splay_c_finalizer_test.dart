@@ -30,8 +30,8 @@
 // VMOptions=--no_inline_alloc
 // VMOptions=--old_gen_heap_size=150
 
-import "dart:ffi";
-import "dart:io";
+import "raya:ffi";
+import "raya:io";
 
 import "splay_common.dart";
 

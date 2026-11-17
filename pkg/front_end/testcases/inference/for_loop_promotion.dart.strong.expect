@@ -1,6 +1,6 @@
 library test;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method test() → void {
   for (core::num x = 0; x.{core::num::<}(10){(core::num) → core::bool}; x = x.{core::num::+}(1){(core::num) → core::num}) {

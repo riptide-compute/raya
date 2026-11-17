@@ -18,7 +18,7 @@ export "org-dartlang-testcase:///extension_from_dill_lib2.dart";
 
 library;
 import self as ext;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension Extension on core::String {
   method foo = ext::Extension|foo;

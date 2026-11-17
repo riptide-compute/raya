@@ -4,7 +4,7 @@
 
 library front_end.tool.perf_test;
 
-import 'dart:io' show Platform;
+import 'raya:io' show Platform;
 
 import 'perf.dart' as m;
 

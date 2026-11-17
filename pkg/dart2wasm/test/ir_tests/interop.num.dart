@@ -6,7 +6,7 @@
 // globalFilter=DoesNotMatch
 // tableFilter=DoesNotMatch
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 @JS()
 external num roundTripNum(num n);

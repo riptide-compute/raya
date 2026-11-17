@@ -11,7 +11,7 @@
 /// libraries. See the class comments for more details.
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'src/global_state.dart' as global_state;
 import 'src/intl/date_format.dart' show DateFormat;

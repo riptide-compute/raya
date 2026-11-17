@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:_vmservice";
+part of "raya:_vmservice";
 
 final class _CompileExpressionErrorDetails {
   final String details;
@@ -178,7 +178,7 @@ class RunningIsolates implements MessageRouter {
 
 // NOTE: The following class is a duplicate of one in
 // 'package:frontend_server/resident_frontend_server_utils.dart'. We are forced
-// to duplicate it because `dart:_vmservice` is not allowed to import
+// to duplicate it because `raya:_vmservice` is not allowed to import
 // `package:frontend_server`.
 
 final class _ResidentCompilerInfo {
@@ -225,7 +225,7 @@ final class _ResidentCompilerInfo {
 
 // NOTE: The following function is a duplicate of one in
 // 'package:frontend_server/resident_frontend_server_utils.dart'. We are
-// forced to duplicate it because `dart:_vmservice` is not allowed to import
+// forced to duplicate it because `raya:_vmservice` is not allowed to import
 // `package:frontend_server`.
 
 /// Sends a compilation [request] to the resident frontend compiler associated

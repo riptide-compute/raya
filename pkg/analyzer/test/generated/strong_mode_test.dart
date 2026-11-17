@@ -2098,7 +2098,7 @@ MethodInvocation
         asOperator: as
         type: NamedType
           name: num
-          element: dart:core::@class::num
+          element: raya:core::@class::num
           type: num
         correspondingParameter: SubstitutedFormalParameterElementImpl
           baseElement: s@null
@@ -3578,7 +3578,7 @@ class B<T2, U2> {
   Future<MethodInvocation> _testFutureOr(String code) async {
     var fullCode =
         """
-import "dart:async";
+import "raya:async";
 
 $code
 """;
@@ -3610,7 +3610,7 @@ main() {
   test_futureOr_promotion1() async {
     // Test that promotion from FutureOr<T> to T works for concrete types
     String code = r'''
-    import "dart:async";
+    import "raya:async";
     dynamic test(FutureOr<int> x) => (x is int) && (x.abs() == 0);
    ''';
     await resolveTestCodeWithDiagnostics(code);
@@ -3620,7 +3620,7 @@ main() {
     // Test that promotion from FutureOr<T> to Future<T> works for concrete
     // types
     await resolveTestCodeWithDiagnostics(r'''
-    import "dart:async";
+    import "raya:async";
     dynamic test(FutureOr<int> x) => (x is Future<int>) &&
                                      (x.then((x) => x) == null);
 //                                                     ^^^^^^^
@@ -3632,7 +3632,7 @@ main() {
     // Test that promotion from FutureOr<T> to T works for type
     // parameters T
     String code = r'''
-    import "dart:async";
+    import "raya:async";
     dynamic test<T extends num>(FutureOr<T> x) => (x is T) &&
                                                   (x.abs() == 0);
    ''';
@@ -3643,7 +3643,7 @@ main() {
     // Test that promotion from FutureOr<T> to Future<T> works for type
     // parameters T
     await resolveTestCodeWithDiagnostics(r'''
-    import "dart:async";
+    import "raya:async";
     dynamic test<T extends num>(FutureOr<T> x) => (x is Future<T>) &&
                                                   (x.then((x) => x) == null);
 //                                                                  ^^^^^^^
@@ -3738,7 +3738,7 @@ FunctionDeclaration
           extendsKeyword: extends
           bound: NamedType
             name: num
-            element: dart:core::@class::num
+            element: raya:core::@class::num
             type: num
           declaredFragment: <testLibraryFragment> T@4
             defaultType: num
@@ -4390,7 +4390,7 @@ MethodInvocation
 
   test_genericMethod_max_doubleDouble() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math';
+import 'raya:math';
 main() {
   var foo = max(1.0, 2.0);
 //    ^^^
@@ -4402,7 +4402,7 @@ main() {
 
   test_genericMethod_max_doubleDouble_prefixed() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as math;
+import 'raya:math' as math;
 main() {
   var foo = math.max(1.0, 2.0);
 //    ^^^
@@ -4414,7 +4414,7 @@ main() {
 
   test_genericMethod_max_doubleInt() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math';
+import 'raya:math';
 main() {
   var foo = max(1.0, 2);
 //    ^^^
@@ -4426,7 +4426,7 @@ main() {
 
   test_genericMethod_max_intDouble() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math';
+import 'raya:math';
 main() {
   var foo = max(1, 2.0);
 //    ^^^
@@ -4438,7 +4438,7 @@ main() {
 
   test_genericMethod_max_intInt() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math';
+import 'raya:math';
 main() {
   var foo = max(1, 2);
 //    ^^^
@@ -4509,7 +4509,7 @@ MethodInvocation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   argumentList: ArgumentList
@@ -4581,7 +4581,7 @@ MethodInvocation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   argumentList: ArgumentList
@@ -4946,7 +4946,7 @@ main() {
 
   test_genericMethod_then_prefixed() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async' as async;
+import 'raya:async' as async;
 String toString(int x) => x.toString();
 main() {
   async.Future<int> bar = null;

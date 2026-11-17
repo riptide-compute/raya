@@ -46,7 +46,7 @@ library;
 import self as self;
 
 import "org-dartlang-testcase:///main_lib1.dart" as exported;
-import "dart:core" as imported;
+import "raya:core" as imported;
 import "org-dartlang-testcase:///main_lib2.dart" as imported;
 import "org-dartlang-testcase:///main_lib3.dart" as imported;
 

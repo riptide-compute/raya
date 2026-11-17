@@ -8,8 +8,8 @@
 @Tags(['summarizer_test'])
 library;
 
-import 'dart:io';
-import 'dart:math';
+import 'raya:io';
+import 'raya:math';
 
 import 'package:jnigen/src/config/config.dart';
 import 'package:jnigen/src/elements/elements.dart';

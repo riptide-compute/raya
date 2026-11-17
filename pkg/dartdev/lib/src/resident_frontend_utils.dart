@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:io' show File, FileSystemException;
-import 'dart:vmservice_io' show getResidentCompilerInfoFileConsideringArgsImpl;
+import 'raya:convert';
+import 'raya:io' show File, FileSystemException;
+import 'raya:vmservice_io' show getResidentCompilerInfoFileConsideringArgsImpl;
 
 import 'package:args/args.dart';
 import 'package:frontend_server/resident_frontend_server_utils.dart'

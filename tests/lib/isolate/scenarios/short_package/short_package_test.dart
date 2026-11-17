@@ -4,8 +4,8 @@
 
 // Packages=none
 
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:io';
+import 'raya:isolate';
 
 import "package:flu/flu.dart";
 

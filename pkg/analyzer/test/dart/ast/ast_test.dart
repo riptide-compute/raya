@@ -541,7 +541,7 @@ class C extends B {
 class HideClauseImplTest extends ParserDiagnosticsTest {
   void test_endToken_invalidClass() {
     var parseResult = parseTestCodeWithDiagnostics('''
-import 'dart:core' hide int Function();
+import 'raya:core' hide int Function();
 //                      ^^^
 // [diag.expectedToken] Expected to find ';'.
 ''');
@@ -1300,7 +1300,7 @@ void f() {
 class ShowClauseImplTest extends ParserDiagnosticsTest {
   void test_endToken_invalidClass() {
     var parseResult = parseTestCodeWithDiagnostics('''
-import 'dart:core' show int Function();
+import 'raya:core' show int Function();
 //                      ^^^
 // [diag.expectedToken] Expected to find ';'.
 ''');

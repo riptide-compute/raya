@@ -180,8 +180,8 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/nnbd/export_main_declaration_method_wrong_parameter_type_lib.dart: Error: The type 'Set<String>' of the first parameter of the exported 'main' method is not a supertype of 'List<String>'.
-//  - 'Set' is from 'dart:core'.
-//  - 'List' is from 'dart:core'.
+//  - 'Set' is from 'raya:core'.
+//  - 'List' is from 'raya:core'.
 // pkg/front_end/testcases/nnbd/main_declaration_method_wrong_parameter_type_lib.dart:5:6: Context: This is exported 'main' declaration.
 // void main(Set<String> args) /* error */ {}
 //      ^^^^
@@ -256,7 +256,7 @@ library;
 //       ^
 //
 import self as mai2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class main extends core::Object {
   synthetic constructor •() → mai2::main
@@ -273,7 +273,7 @@ library;
 //           ^
 //
 import self as mai3;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension main on core::Object {
 }
@@ -305,31 +305,31 @@ static get main() → () → void
 
 library;
 import self as mai6;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method main(core::List<core::String> args, dynamic other, [dynamic extra = #C1]) → void {}
 
 library;
 import self as mai7;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method main({core::List<core::String> args = #C2}) → void {}
 
 library;
 import self as mai8;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method main([core::List<core::String>? args = #C1]) → void {}
 
 library;
 import self as mai9;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method main(core::List<core::String> args) → void {}
 
 library;
 import self as mai10;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method main(core::List<core::String> args, [dynamic other = #C1]) → void {}
 
@@ -342,7 +342,7 @@ library;
 //      ^^^^
 //
 import self as mai11;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method main({required core::List<core::String> args}) → void {}
 
@@ -355,19 +355,19 @@ library;
 //      ^^^^
 //
 import self as mai12;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method main(core::List<core::String> args, dynamic a, dynamic b) → void {}
 
 library;
 import self as mai13;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method main([core::List<core::String> args = #C2, dynamic other = #C1]) → void {}
 
 library;
 import self as mai14;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method main(core::List<core::String> args, dynamic other) → void {}
 
@@ -376,13 +376,13 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/nnbd/main_declaration_method_wrong_parameter_type_lib.dart:5:6: Error: The type 'Set<String>' of the first parameter of the 'main' method is not a supertype of 'List<String>'.
-//  - 'Set' is from 'dart:core'.
-//  - 'List' is from 'dart:core'.
+//  - 'Set' is from 'raya:core'.
+//  - 'List' is from 'raya:core'.
 // void main(Set<String> args) /* error */ {}
 //      ^^^^
 //
 import self as mai15;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method main(core::Set<core::String> args) → void {}
 

@@ -10,7 +10,7 @@
 namespace dart {
 
 const char* kScriptChars = R"(
-import "dart:math";
+import "raya:math";
 
 class Node {
   Node(this.key, this.value) { attach(); }

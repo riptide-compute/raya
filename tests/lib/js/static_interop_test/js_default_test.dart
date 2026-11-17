@@ -3,12 +3,12 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // Test that optional parameters are not passed if the invocation does not pass
-// them when using dart:js_interop. We check for declarations both in the
+// them when using raya:js_interop. We check for declarations both in the
 // current library and another library.
 
 library js_default_test;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'package:expect/expect.dart';
 

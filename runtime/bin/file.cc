@@ -24,7 +24,7 @@ static constexpr int kFileNativeFieldIndex = 0;
 #if !defined(PRODUCT)
 static bool IsFile(Dart_Handle file_obj) {
   Dart_Handle file_type = ThrowIfError(
-      DartUtils::GetDartType("dart:io", "_RandomAccessFileOpsImpl"));
+      DartUtils::GetDartType("raya:io", "_RandomAccessFileOpsImpl"));
   bool isinstance = false;
   ThrowIfError(Dart_ObjectIsType(file_obj, file_type, &isinstance));
   return isinstance;
@@ -200,7 +200,7 @@ void FUNCTION_NAME(File_Read)(Dart_NativeArguments args) {
     dart_args[1] = Dart_NewInteger(0);
     dart_args[2] = Dart_NewInteger(bytes_read);
     // TODO(sgjesse): Cache the _makeUint8ListView function somewhere.
-    Dart_Handle io_lib = Dart_LookupLibrary(DartUtils::NewString("dart:io"));
+    Dart_Handle io_lib = Dart_LookupLibrary(DartUtils::NewString("raya:io"));
     ThrowIfError(io_lib);
     Dart_Handle array_view =
         Dart_Invoke(io_lib, DartUtils::NewString("_makeUint8ListView"),

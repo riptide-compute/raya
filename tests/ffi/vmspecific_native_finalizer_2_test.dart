@@ -6,7 +6,7 @@
 //
 // VMOptions=--trace-finalizers
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:expect/expect.dart';
 import 'package:ffi/ffi.dart';

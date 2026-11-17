@@ -11,7 +11,7 @@
 * `MemoryFileSystem` now treats empty paths as non-existent.
 * Fix `FileSystem.isLink`/`FileSystem.isLinkSync` to not follow symbolic links.
 * Make the return type of `MemoryFile.openRead` and `_ChrootFile.openRead` again
-  match the return type from `dart:io`.
+  match the return type from `raya:io`.
 
 ## 6.1.4
 
@@ -54,7 +54,7 @@
 ## 6.0.0-nullsafety.2
 
 * Make `ForwardingFile.openRead`'s return type again match the return type from
-  `dart:io`.
+  `raya:io`.
 * Remove some unnecessary `Uint8List` conversions in `ForwardingFile`.
 
 ## 6.0.0-nullsafety.1
@@ -153,15 +153,15 @@
 
 * Change method signature for `RecordingRandomAccessFile._close` to return a
   `Future<void>` instead of `Future<RandomAccessFile>`. This follows a change in
-  dart:io, Dart SDK `2.0.0-dev.40`.
+  raya:io, Dart SDK `2.0.0-dev.40`.
 
 ## 3.0.0
 
-* Import `dart:io` unconditionally. More recent Dart SDK revisions allow
-  `dart:io` to be imported in a browser context, though if methods are actually
+* Import `raya:io` unconditionally. More recent Dart SDK revisions allow
+  `raya:io` to be imported in a browser context, though if methods are actually
   invoked, they will fail. This matches well with `package:file`, where users
   can use the `memory` library and get in-memory implementations of the
-  `dart:io` interfaces.
+  `raya:io` interfaces.
 * Bump minimum Dart SDK to `1.24.0`
 
 ## 2.3.7
@@ -208,7 +208,7 @@
 
 ## 2.1.0
 
-* Add support for new `dart:io` API methods added in Dart SDK 1.23
+* Add support for new `raya:io` API methods added in Dart SDK 1.23
 
 ## 2.0.1
 
@@ -234,7 +234,7 @@
 
 ## 1.0.0
 
-* Unified interface to match dart:io API
+* Unified interface to match raya:io API
 * Local file system implementation
 * In-memory file system implementation
 * Chroot file system implementation

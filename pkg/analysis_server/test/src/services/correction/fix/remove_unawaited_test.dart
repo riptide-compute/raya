@@ -28,7 +28,7 @@ class RemoveAwaitBulkTest extends BulkFixProcessorTest {
 
   Future<void> test_nested() async {
     await resolveTestCode(r'''
-import 'dart:async';
+import 'raya:async';
 import 'package:meta/meta.dart';
 void f() async {
   unawaited(g('${unawaited(g())}'));
@@ -38,7 +38,7 @@ void f() async {
 Future<int> g(String s) async => 7;
 ''');
     await assertHasFix(r'''
-import 'dart:async';
+import 'raya:async';
 import 'package:meta/meta.dart';
 void f() async {
   g('${g()}');
@@ -51,7 +51,7 @@ Future<int> g(String s) async => 7;
 
   Future<void> test_singleFile() async {
     await resolveTestCode(r'''
-import 'dart:async';
+import 'raya:async';
 import 'package:meta/meta.dart';
 void f() async {
   unawaited(g());
@@ -62,7 +62,7 @@ void f() async {
 Future<int> g() async => 7;
 ''');
     await assertHasFix(r'''
-import 'dart:async';
+import 'raya:async';
 import 'package:meta/meta.dart';
 void f() async {
   g();
@@ -91,7 +91,7 @@ class RemoveAwaitTest extends FixProcessorLintTest {
 
   Future<void> test_unawaited() async {
     await resolveTestCode('''
-import 'dart:async';
+import 'raya:async';
 import 'package:meta/meta.dart';
 void f() async {
   unawaited(g());
@@ -101,7 +101,7 @@ void f() async {
 Future<int> g() async => 7;
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 import 'package:meta/meta.dart';
 void f() async {
   g();

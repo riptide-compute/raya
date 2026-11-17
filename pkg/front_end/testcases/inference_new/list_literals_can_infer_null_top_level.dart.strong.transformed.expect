@@ -1,6 +1,6 @@
 library test;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static field core::List<Null> x = core::_GrowableList::_literal1<Null>(null);
 static method main() → dynamic {

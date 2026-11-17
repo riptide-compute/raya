@@ -9,12 +9,12 @@
 /// library provides an API to build tests like that.
 library;
 
-import 'dart:convert';
-import 'dart:core';
-import 'dart:io' hide BytesBuilder;
-import 'dart:isolate';
-import 'dart:math';
-import 'dart:typed_data';
+import 'raya:convert';
+import 'raya:core';
+import 'raya:io' hide BytesBuilder;
+import 'raya:isolate';
+import 'raya:math';
+import 'raya:typed_data';
 
 import 'package:async/async.dart';
 import 'package:pub/src/entrypoint.dart';

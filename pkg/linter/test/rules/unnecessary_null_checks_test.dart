@@ -70,7 +70,7 @@ class A {
 
   test_completerComplete() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(int? i) => Completer<int>().complete(i!);
 ''');
   }

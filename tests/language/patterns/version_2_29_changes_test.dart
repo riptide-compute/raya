@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // This test captures the changes introduced in 2.29 of the patterns proposal.
-import 'dart:collection';
+import 'raya:collection';
 
 import "package:expect/expect.dart";
 

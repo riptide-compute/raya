@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:isolate';
-import 'dart:vmservice_io' show getResidentCompilerInfoFileConsideringArgsImpl;
+import 'raya:async';
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:vmservice_io' show getResidentCompilerInfoFileConsideringArgsImpl;
 
 import 'package:dart_runtime_service/dart_runtime_service.dart';
 import 'package:dart_runtime_service_vm/dart_runtime_service_vm.dart';

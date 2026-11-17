@@ -5,8 +5,8 @@
 // SharedObjects=ffi_test_functions
 // VMOptions=--disable_heap_verification --no_check_function_fingerprints
 
-import 'dart:async';
-import 'dart:ffi';
+import 'raya:async';
+import 'raya:ffi';
 
 import 'package:expect/expect.dart';
 

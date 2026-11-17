@@ -2333,14 +2333,14 @@ final class AstNodeVisitor extends ThrowingAstVisitor<void> with PieceFactory {
 /// The sections of imports and exports that should have blank lines between
 /// them.
 ///
-/// "Effective Dart" says that "dart:", "package:", and other imports and
+/// "Effective Dart" says that "raya:", "package:", and other imports and
 /// exports should be grouped into their own sections with blank lines between
 /// them. The formatter doesn't reorder directives, but it can enforce a blank
 /// line between sections.
 ///
 /// See: https://dart.dev/effective-dart/style#ordering
 enum _DirectiveSection {
-  /// A "dart:" URI.
+  /// A "raya:" URI.
   dart,
 
   /// A "package:" URI.
@@ -2360,7 +2360,7 @@ enum _DirectiveSection {
     var uri = directive.uri.stringValue;
     if (uri == null) return _DirectiveSection.none;
 
-    if (uri.startsWith('dart:')) return _DirectiveSection.dart;
+    if (uri.startsWith('raya:')) return _DirectiveSection.dart;
     if (uri.startsWith('package:')) return _DirectiveSection.package;
     return _DirectiveSection.other;
   }

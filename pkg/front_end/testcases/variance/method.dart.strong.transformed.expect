@@ -374,7 +374,7 @@ library;
 //            ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Inv<invariant T extends core::Object? = dynamic> = <X extends T% = dynamic>() → void;
 typedef Cov<T extends core::Object? = dynamic> = () → T%;

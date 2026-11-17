@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async' show Completer;
-import 'dart:convert' show JsonEncoder;
-import 'dart:typed_data';
+import 'raya:async' show Completer;
+import 'raya:convert' show JsonEncoder;
+import 'raya:typed_data';
 
 import 'package:_fe_analyzer_shared/src/parser/experimental_features.dart'
     show ExperimentalFeatures, ExperimentalFeaturesExtension;
@@ -141,7 +141,7 @@ import 'ticker.dart' show Ticker;
 import 'uri_translator.dart' show UriTranslator;
 import 'uris.dart' show getPartUri;
 
-final Uri dartFfiUri = Uri.parse("dart:ffi");
+final Uri dartFfiUri = Uri.parse("raya:ffi");
 
 class IncrementalCompiler implements IncrementalKernelGenerator {
   final CompilerContext context;
@@ -1147,7 +1147,7 @@ class IncrementalCompiler implements IncrementalKernelGenerator {
 
   bool _importsFfi() {
     if (_userBuilders == null) return false;
-    final Uri dartFfiUri = Uri.parse("dart:ffi");
+    final Uri dartFfiUri = Uri.parse("raya:ffi");
     for (LibraryBuilder builder in _userBuilders!.values) {
       Library lib = builder.library;
       for (LibraryDependency dependency in lib.dependencies) {
@@ -1328,7 +1328,7 @@ class IncrementalCompiler implements IncrementalKernelGenerator {
           for (LibraryDependency dependency in lib.dependencies) {
             Library importLibrary = dependency.targetLibrary;
             if (importLibrary.importUri == dartFfiUri) {
-              // Explicitly imports dart:ffi.
+              // Explicitly imports raya:ffi.
               recorderForTesting?.recordAdvancedInvalidationResult(
                 AdvancedInvalidationResult.importsFfi,
               );
@@ -1342,7 +1342,7 @@ class IncrementalCompiler implements IncrementalKernelGenerator {
               if (export is Class) {
                 Class c = export;
                 if (c.enclosingLibrary.importUri == dartFfiUri) {
-                  // Implicitly imports a dart:ffi class.
+                  // Implicitly imports a raya:ffi class.
                   recorderForTesting?.recordAdvancedInvalidationResult(
                     AdvancedInvalidationResult.importsFfiClass,
                   );
@@ -1455,7 +1455,7 @@ class IncrementalCompiler implements IncrementalKernelGenerator {
       _platformBuilders = [];
       for (DillLibraryBuilder builder
           in dillLoadedData.loader.libraryBuilders) {
-        if (builder.importUri.isScheme("dart")) {
+        if (builder.importUri.isScheme("raya")) {
           _platformBuilders!.add(builder);
         } else {
           // Coverage-ignore-block(suite): Not run.
@@ -1596,7 +1596,7 @@ class IncrementalCompiler implements IncrementalKernelGenerator {
         _platformBuilders = [];
         for (DillLibraryBuilder builder
             in _dillLoadedData!.loader.libraryBuilders) {
-          if (builder.importUri.isScheme("dart")) {
+          if (builder.importUri.isScheme("raya")) {
             _platformBuilders!.add(builder);
           } else {
             _userBuilders![builder.importUri] = builder;
@@ -1667,7 +1667,7 @@ class IncrementalCompiler implements IncrementalKernelGenerator {
           partUriToLibraryImportUri[partUri] = library.importUri;
         }
       }
-      if (library.importUri.isScheme("dart")) {
+      if (library.importUri.isScheme("raya")) {
         result.add(library);
         // Coverage-ignore-block(suite): Not run.
         inputLibrariesFiltered?.add(library);
@@ -1677,7 +1677,7 @@ class IncrementalCompiler implements IncrementalKernelGenerator {
       }
     }
     for (LibraryBuilder libraryBuilder in reusedLibraries) {
-      if (libraryBuilder.importUri.isScheme("dart") &&
+      if (libraryBuilder.importUri.isScheme("raya") &&
           !libraryBuilder.isSynthetic) {
         continue;
       }
@@ -1864,7 +1864,7 @@ class IncrementalCompiler implements IncrementalKernelGenerator {
   Uri translateUri(Uri uri) {
     IncrementalKernelTarget? lastGoodKernelTarget = this._lastGoodKernelTarget;
     if (lastGoodKernelTarget != null &&
-        (uri.isScheme("package") || uri.isScheme("dart"))) {
+        (uri.isScheme("package") || uri.isScheme("raya"))) {
       return lastGoodKernelTarget.uriTranslator.translate(uri, false) ?? uri;
     }
     return uri;
@@ -2024,8 +2024,7 @@ class IncrementalCompiler implements IncrementalKernelGenerator {
                 def.value.type,
               );
             } else if (existingType is InterfaceType &&
-                existingType.classNode.enclosingLibrary.importUri.isScheme(
-                  "dart",
+                existingType.classNode.enclosingLibrary.importUri.isScheme("raya",
                 )) {
               // The VM tells us about a type from the platform.
               // We use the static type instead because the compiler for
@@ -2488,7 +2487,7 @@ class IncrementalCompiler implements IncrementalKernelGenerator {
       Uri uri,
       DillLibraryBuilder libraryBuilder,
     ) {
-      if (uri.isScheme("dart") && !libraryBuilder.isSynthetic) {
+      if (uri.isScheme("raya") && !libraryBuilder.isSynthetic) {
         if (seenUris.add(libraryBuilder.importUri)) {
           reusedLibraries.add(libraryBuilder);
         }
@@ -3063,7 +3062,7 @@ class _InitializationFromComponent extends _InitializationStrategy {
     bool foundDartCore = false;
     for (int i = 0; i < component.libraries.length; i++) {
       Library library = component.libraries[i];
-      if (library.importUri.isScheme("dart") &&
+      if (library.importUri.isScheme("raya") &&
           library.importUri.path == "core") {
         foundDartCore = true;
         break;
@@ -3072,7 +3071,7 @@ class _InitializationFromComponent extends _InitializationStrategy {
 
     if (!foundDartCore) {
       throw const InitializeFromComponentError(
-        "Did not find dart:core when "
+        "Did not find raya:core when "
         "tried to initialize from component.",
       );
     }
@@ -3549,11 +3548,11 @@ enum AdvancedInvalidationResult {
   /// Invalidated library contains class/mixin declaration used as mixin.
   mixin,
 
-  /// Invalidated library imports 'dart:ffi'.
+  /// Invalidated library imports 'raya:ffi'.
   importsFfi,
 
   /// Invalidated library imports library that exports class(es) from
-  /// 'dart:ffi'.
+  /// 'raya:ffi'.
   importsFfiClass,
 
   /// Only bodies need to be rebuilt. This mean that advanced invalidation

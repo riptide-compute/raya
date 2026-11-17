@@ -4,9 +4,9 @@
 
 // Issue https://github.com/dart-lang/sdk/issues/50537
 
-import "dart:async";
-import "dart:ffi";
-import "dart:io";
+import "raya:async";
+import "raya:ffi";
+import "raya:io";
 
 final libc = DynamicLibrary.process();
 typedef MallocForeign = Pointer<Void> Function(IntPtr size);

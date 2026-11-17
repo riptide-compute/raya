@@ -11,6 +11,6 @@ can-be-overridden:
     member: 'toString'
 
 callable:
-  - library: 'dart:core'
+  - library: 'raya:core'
   - library: 'shared/shared.dart'
     class: 'Other'

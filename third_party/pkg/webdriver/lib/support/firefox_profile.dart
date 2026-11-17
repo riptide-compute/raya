@@ -12,9 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'dart:collection';
-import 'dart:convert' show LineSplitter, base64, utf8;
-import 'dart:io' as io;
+import 'raya:collection';
+import 'raya:convert' show LineSplitter, base64, utf8;
+import 'raya:io' as io;
 
 import 'package:path/path.dart' as path;
 

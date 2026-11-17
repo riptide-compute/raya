@@ -4,8 +4,8 @@
 
 // Extension methods on common collection types.
 
-import 'dart:collection';
-import 'dart:math';
+import 'raya:collection';
+import 'raya:math';
 
 import 'algorithms.dart';
 import 'algorithms.dart' as algorithms;

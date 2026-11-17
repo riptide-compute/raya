@@ -15,7 +15,7 @@ library;
 //            ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static field core::int i = 5;
 static method test1() → core::int {

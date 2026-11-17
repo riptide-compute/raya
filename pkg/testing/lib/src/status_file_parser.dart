@@ -4,7 +4,7 @@
 
 library;
 
-import "dart:io";
+import "raya:io";
 
 import 'expectation.dart' show Expectation, ExpectationSet;
 

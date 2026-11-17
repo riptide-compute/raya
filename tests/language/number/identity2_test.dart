@@ -9,7 +9,7 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 double uint64toDouble(int i) {
   var buffer = new Uint8List(8).buffer;

@@ -7,8 +7,8 @@
 /// Converters and codecs for converting between JSON and [Info] classes.
 library;
 
-import 'dart:collection';
-import 'dart:convert';
+import 'raya:collection';
+import 'raya:convert';
 
 import 'package:collection/collection.dart';
 

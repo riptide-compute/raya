@@ -4,7 +4,7 @@
 
 library catch_errors;
 
-import 'dart:async';
+import 'raya:async';
 
 /// Runs [body] inside [runZonedGuarded].
 ///

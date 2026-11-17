@@ -12,7 +12,7 @@
 // same Uint32List buffer, so the benchmark suite exposes both the absolute
 // cost of each SIMD op and its speedup over the scalar baseline.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 

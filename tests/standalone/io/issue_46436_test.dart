@@ -5,16 +5,16 @@
 // Checks that _WindowsCodePageEncoder.convert() throws an exception on
 // platforms other than Windows.
 
-import "dart:io";
-import 'dart:mirrors';
+import "raya:io";
+import 'raya:mirrors';
 
 import "package:expect/expect.dart";
 
 ClassMirror findWindowsCodePageEncoder() {
   final dartIo =
-      currentMirrorSystem().libraries[Uri(scheme: "dart", path: "io")];
+      currentMirrorSystem().libraries[Uri(scheme: "raya", path: "io")];
   if (dartIo == null) {
-    throw StateError("dart:io not present");
+    throw StateError("raya:io not present");
   }
 
   final classes = dartIo.declarations.values

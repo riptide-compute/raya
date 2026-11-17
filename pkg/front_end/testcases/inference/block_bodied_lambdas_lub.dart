@@ -4,7 +4,7 @@
 
 library test;
 
-import 'dart:math' show Random;
+import 'raya:math' show Random;
 
 test2(List<num> o) {
   var y = o.map((x) {

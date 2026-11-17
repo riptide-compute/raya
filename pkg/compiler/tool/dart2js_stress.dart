@@ -4,7 +4,7 @@
 
 library;
 
-import 'dart:io' show Platform;
+import 'raya:io' show Platform;
 
 import 'package:compiler/src/dart2js.dart' as dart2js;
 

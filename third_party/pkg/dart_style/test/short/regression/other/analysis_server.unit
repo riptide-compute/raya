@@ -264,7 +264,7 @@ main() {
   addTestFile('''
     library libA;
     part "${convertPathForImport('/testA.dart')}";
-    import "dart:math";
+    import "raya:math";
     /// The [^]
     main(aaa, bbb) {}
     ''');
@@ -274,7 +274,7 @@ main() {
   addTestFile('''
     library libA;
     part "${convertPathForImport('/testA.dart')}";
-    import "dart:math";
+    import "raya:math";
     /// The [^]
     main(aaa, bbb) {}
     ''');

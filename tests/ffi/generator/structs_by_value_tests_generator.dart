@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:ffi';
-import 'dart:io';
+import 'raya:ffi';
+import 'raya:io';
 
 import 'c_types.dart';
 import 'structs_by_value_tests_configuration.dart';
@@ -1275,7 +1275,7 @@ headerDartCompound({required int copyrightYear}) =>
     """
 ${headerCommon(copyrightYear: copyrightYear, generatorPath: generatorPath)}
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 """;
 
@@ -1339,7 +1339,7 @@ ${headerCommon(copyrightYear: copyrightYear, generatorPath: generatorPath)}
 // VMOptions=$vmFlags--use-slow-path
 // VMOptions=$vmFlags--use-slow-path --stacktrace-every=100
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:expect/expect.dart';
 // ignore: unused_import
@@ -1431,7 +1431,7 @@ ${headerCommon(copyrightYear: copyrightYear, generatorPath: generatorPath)}
 // VMOptions=$vmFlags--use-slow-path
 // VMOptions=$vmFlags--use-slow-path --stacktrace-every=100
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:expect/expect.dart';
 // ignore: unused_import
@@ -1514,8 +1514,8 @@ ${headerCommon(copyrightYear: 2023, generatorPath: generatorPath)}
 // VMOptions=$vmFlags--use-slow-path
 // VMOptions=$vmFlags--use-slow-path --stacktrace-every=100
 
-import 'dart:async';
-import 'dart:ffi';
+import 'raya:async';
+import 'raya:ffi';
 
 import 'package:expect/expect.dart';
 // ignore: unused_import

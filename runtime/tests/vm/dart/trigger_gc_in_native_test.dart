@@ -11,7 +11,7 @@
 // VMOptions=--concurrent_mark --use_compactor
 // VMOptions=--concurrent_mark --use_compactor --force_evacuation
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 main() {
   final List<List?> arrays = [];

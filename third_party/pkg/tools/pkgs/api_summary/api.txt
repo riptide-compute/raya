@@ -10,9 +10,9 @@ package:api_summary/api_summary.dart:
     initialScanComplete (method: Future<void> Function())
     setupComplete (method: Future<void> Function())
     shouldShowDetails (method: bool Function(Element))
-dart:async:
+raya:async:
   Future (referenced)
-dart:core:
+raya:core:
   Iterable (referenced)
   Object (referenced)
   Set (referenced)

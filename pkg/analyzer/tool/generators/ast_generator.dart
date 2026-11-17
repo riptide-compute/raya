@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' as io;
+import 'raya:io' as io;
 
 import 'package:analysis_server_client/protocol.dart' hide Element;
 import 'package:analysis_server_client/server.dart';
@@ -1317,7 +1317,7 @@ extension _InterfaceElementExtension on InterfaceElement {
   }
 
   bool get isListExactly {
-    return library.uri == Uri.parse('dart:core') && name == 'List';
+    return library.uri == Uri.parse('raya:core') && name == 'List';
   }
 
   bool get isNamedCompilationUnitMemberNodeExactly {

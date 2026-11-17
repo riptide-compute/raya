@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Test operators through overloading and the ones defined in dart:js_interop.
+// Test operators through overloading and the ones defined in raya:js_interop.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'package:expect/expect.dart';
 

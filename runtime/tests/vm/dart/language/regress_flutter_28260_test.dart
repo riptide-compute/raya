@@ -6,7 +6,7 @@
 
 // Bug cid ranges (https://github.com/flutter/flutter/issues/28260).
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import "package:expect/expect.dart";
 

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:analysis_server/protocol/protocol.dart';
 import 'package:analysis_server/protocol/protocol_generated.dart';
@@ -1075,7 +1075,7 @@ test() {}
 
   Future<void> test_rename_hasElement_importElement_directive() {
     return assertHasRenameRefactoring('''
-import 'dart:math' as math;
+import 'raya:math' as math;
 void f() {
   math.PI;
 }
@@ -1084,7 +1084,7 @@ void f() {
 
   Future<void> test_rename_hasElement_importElement_prefixDecl() {
     return assertHasRenameRefactoring('''
-import 'dart:math' as math;
+import 'raya:math' as math;
 void f() {
   math.PI;
 }
@@ -1093,8 +1093,8 @@ void f() {
 
   Future<void> test_rename_hasElement_importElement_prefixRef() {
     return assertHasRenameRefactoring('''
-import 'dart:async' as test;
-import 'dart:math' as test;
+import 'raya:async' as test;
+import 'raya:math' as test;
 void f() {
   test.pi;
 }
@@ -1455,7 +1455,7 @@ class MoveFileTest extends _AbstractGetRefactoring_Test {
   Future<void> test_file_OK() {
     newFile('$testPackageLibPath/a.dart', '');
     addTestFile('''
-import 'dart:math';
+import 'raya:math';
 import 'a.dart';
 ''');
     _setOptions('$testPackageRootPath/test.dart');
@@ -1464,7 +1464,7 @@ import 'a.dart';
         return _sendMoveRequest(testFile.path);
       },
       '''
-import 'dart:math';
+import 'raya:math';
 import 'lib/a.dart';
 ''',
     );
@@ -1473,7 +1473,7 @@ import 'lib/a.dart';
   Future<void> test_folder_cancel() {
     newFile('$testPackageLibPath/original_folder/file.dart', '');
     addTestFile('''
-import 'dart:math';
+import 'raya:math';
 import 'original_folder/file.dart';
 ''');
     _setOptions('$testPackageLibPath/new_folder');
@@ -1487,7 +1487,7 @@ import 'original_folder/file.dart';
   Future<void> test_folder_OK() {
     newFile('$testPackageLibPath/original_folder/file.dart', '');
     addTestFile('''
-import 'dart:math';
+import 'raya:math';
 import 'original_folder/file.dart';
 ''');
     _setOptions('$testPackageLibPath/new_folder');
@@ -1498,7 +1498,7 @@ import 'original_folder/file.dart';
         );
       },
       '''
-import 'dart:math';
+import 'raya:math';
 import 'new_folder/file.dart';
 ''',
     );
@@ -2642,8 +2642,8 @@ void f() {
 
   Future<void> test_importPrefix_add() {
     addTestFile('''
-import 'dart:math';
-import 'dart:async';
+import 'raya:math';
+import 'raya:async';
 void f() {
   Random r;
   Future f;
@@ -2651,11 +2651,11 @@ void f() {
 ''');
     return assertSuccessfulRefactoring(
       () {
-        return sendRenameRequest("import 'dart:async';", 'new_name');
+        return sendRenameRequest("import 'raya:async';", 'new_name');
       },
       '''
-import 'dart:math';
-import 'dart:async' as new_name;
+import 'raya:math';
+import 'raya:async' as new_name;
 void f() {
   Random r;
   new_name.Future f;
@@ -2671,8 +2671,8 @@ void f() {
 
   Future<void> test_importPrefix_remove() {
     addTestFile('''
-import 'dart:math' as test;
-import 'dart:async' as [!test!];
+import 'raya:math' as test;
+import 'raya:async' as [!test!];
 void f() {
   test.Random r;
   test.Future f;
@@ -2680,11 +2680,11 @@ void f() {
 ''');
     return assertSuccessfulRefactoring(
       () {
-        return sendRenameRequest("import 'dart:async' as test;", '');
+        return sendRenameRequest("import 'raya:async' as test;", '');
       },
       '''
-import 'dart:math' as test;
-import 'dart:async';
+import 'raya:math' as test;
+import 'raya:async';
 void f() {
   test.Random r;
   Future f;

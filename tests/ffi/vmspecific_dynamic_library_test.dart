@@ -2,12 +2,12 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 //
-// Dart test program for testing dart:ffi dynamic library loading.
+// Dart test program for testing raya:ffi dynamic library loading.
 //
 // SharedObjects=ffi_test_dynamic_library ffi_test_functions
 
-import 'dart:io';
-import 'dart:ffi';
+import 'raya:io';
+import 'raya:ffi';
 
 import 'package:expect/expect.dart';
 

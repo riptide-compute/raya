@@ -1065,7 +1065,7 @@ class SourceClassBuilder extends ClassBuilderImpl
             this.fileUri,
           );
         } else if (interface.cls.name == "FutureOr" &&
-            interface.cls.enclosingLibrary.importUri.isScheme("dart") &&
+            interface.cls.enclosingLibrary.importUri.isScheme("raya") &&
             interface.cls.enclosingLibrary.importUri.path == "async") {
           libraryBuilder.addProblem(
             diag.implementsFutureOr,
@@ -2373,8 +2373,8 @@ class SourceClassBuilder extends ClassBuilderImpl
 ///
 /// This is needed for the current encoding of some JavaScript implementation
 /// classes that are not valid Dart. For instance `JSInt` in
-/// 'dart:_interceptors' that implements both `int` and `double`, and `JsArray`
-/// in `dart:js` that implement both `ListMixin` and `JsObject`.
+/// 'raya:_interceptors' that implements both `int` and `double`, and `JsArray`
+/// in `raya:js` that implement both `ListMixin` and `JsObject`.
 bool shouldOverrideProblemBeOverlooked(ClassBuilder classBuilder) {
   return getOverlookedOverrideProblemChoice(classBuilder) != null;
 }
@@ -2384,15 +2384,15 @@ bool shouldOverrideProblemBeOverlooked(ClassBuilder classBuilder) {
 ///
 /// This is needed for the current encoding of some JavaScript implementation
 /// classes that are not valid Dart. For instance `JSInt` in
-/// 'dart:_interceptors' that implements both `int` and `double`, and `JsArray`
-/// in `dart:js` that implement both `ListMixin` and `JsObject`.
+/// 'raya:_interceptors' that implements both `int` and `double`, and `JsArray`
+/// in `raya:js` that implement both `ListMixin` and `JsObject`.
 int? getOverlookedOverrideProblemChoice(DeclarationBuilder declarationBuilder) {
   String uri = '${declarationBuilder.libraryBuilder.importUri}';
-  if (uri == 'dart:js' &&
+  if (uri == 'raya:js' &&
       // Coverage-ignore(suite): Not run.
       declarationBuilder.fileUri.pathSegments.last == 'js.dart') {
     return 0;
-  } else if (uri == 'dart:_interceptors' &&
+  } else if (uri == 'raya:_interceptors' &&
       // Coverage-ignore(suite): Not run.
       declarationBuilder.fileUri.pathSegments.last == 'js_number.dart') {
     return 1;

@@ -5,7 +5,7 @@
 /// @docImport 'isolate_channel.dart';
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import '../stream_channel.dart';
 

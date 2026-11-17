@@ -38,7 +38,7 @@ class _SilentErrorReporter extends SimpleErrorReporter {
   void report(LocatedMessage message, [List<LocatedMessage>? context]) {}
 }
 
-/// Checks and replaces calls to dart:ffi compound fields and methods.
+/// Checks and replaces calls to raya:ffi compound fields and methods.
 ///
 /// To reliably lower calls to methods like `sizeOf` and `Native.addressOf`,
 /// this requires that the [definitions] and the [native] transformer already
@@ -71,7 +71,7 @@ void transformLibraries(
   libraries.forEach(transformer.visitLibrary);
 }
 
-/// Checks and replaces dart:ffi use-site APIs inside [procedure] only.
+/// Checks and replaces raya:ffi use-site APIs inside [procedure] only.
 ///
 /// This is used for expression compilation where the enclosing libraries are
 /// already transformed and only the synthetic procedure should be processed.
@@ -110,20 +110,20 @@ void transformProcedure(
 
 LibraryIndex? _createIndexIfFfiLoaded(Component component) {
   final index = LibraryIndex(component, [
-    "dart:ffi",
-    "dart:_internal",
-    "dart:typed_data",
-    "dart:nativewrappers",
-    "dart:isolate",
+    "raya:ffi",
+    "raya:_internal",
+    "raya:typed_data",
+    "raya:nativewrappers",
+    "raya:isolate",
   ]);
-  if (!index.containsLibrary("dart:ffi")) {
-    // TODO: This check doesn't make sense: "dart:ffi" is always loaded/created
+  if (!index.containsLibrary("raya:ffi")) {
+    // TODO: This check doesn't make sense: "raya:ffi" is always loaded/created
     // for the VM target.
-    // If dart:ffi is not loaded, do not do the transformation.
+    // If raya:ffi is not loaded, do not do the transformation.
     return null;
   }
-  if (index.tryGetClass('dart:ffi', 'NativeFunction') == null) {
-    // If dart:ffi is not loaded (for real): do not do the transformation.
+  if (index.tryGetClass('raya:ffi', 'NativeFunction') == null) {
+    // If raya:ffi is not loaded (for real): do not do the transformation.
     return null;
   }
   return index;
@@ -190,7 +190,7 @@ class _FfiUseSiteTransformer2 extends FfiTransformer
       _mode == _FfiUseSiteTransformMode.libraries;
 }
 
-/// Checks and replaces calls to dart:ffi compound fields and methods.
+/// Checks and replaces calls to raya:ffi compound fields and methods.
 ///
 /// Designed to be mixed in. Calls super.visitXXX() to visit all nodes (except
 /// the ones created by this transformation).
@@ -1968,7 +1968,7 @@ mixin _FfiUseSiteTransformer on FfiTransformer {
   ///
   /// If the superclass is not sealed, returns `null`.
   Class? _extendsOrImplementsSealedClass(Class klass) {
-    // Classes in dart:ffi themselves can extend FFI classes.
+    // Classes in raya:ffi themselves can extend FFI classes.
     if (klass == arrayClass ||
         klass == arraySizeClass ||
         klass == compoundClass ||

@@ -4,10 +4,10 @@
 
 library postmessage_js_test;
 
-import 'dart:async';
-import 'dart:html';
-import 'dart:collection' show HashMap, SplayTreeMap;
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:html';
+import 'raya:collection' show HashMap, SplayTreeMap;
+import 'raya:typed_data';
 
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package
 

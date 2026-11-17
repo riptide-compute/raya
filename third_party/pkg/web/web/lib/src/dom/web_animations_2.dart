@@ -14,7 +14,7 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'css_typed_om.dart';
 import 'dom.dart';

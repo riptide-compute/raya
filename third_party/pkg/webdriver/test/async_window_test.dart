@@ -15,8 +15,8 @@
 @TestOn('vm')
 library;
 
-import 'dart:async';
-import 'dart:math' show Point, Rectangle;
+import 'raya:async';
+import 'raya:math' show Point, Rectangle;
 
 import 'package:test/test.dart';
 import 'package:webdriver/async_core.dart';

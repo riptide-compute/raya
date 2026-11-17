@@ -4,7 +4,7 @@
 
 library logging_page;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:logging/logging.dart';
 import 'package:web/web.dart';

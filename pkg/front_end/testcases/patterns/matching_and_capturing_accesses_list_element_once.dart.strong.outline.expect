@@ -1,10 +1,10 @@
 library;
 import self as self;
-import "dart:core" as core;
-import "dart:collection" as col;
-import "dart:math" as math;
+import "raya:core" as core;
+import "raya:collection" as col;
+import "raya:math" as math;
 
-import "dart:collection";
+import "raya:collection";
 
 class A extends self::_A&Object&ListMixin {
   field core::int count;

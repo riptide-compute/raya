@@ -21,7 +21,7 @@ abstract class Allocator {
   ///
   /// This implementation is not optimized for any particular code generation
   /// style and instead takes a conservative approach of prefixing _every_
-  /// import except references to `dart:core` (which are considered always
+  /// import except references to `raya:core` (which are considered always
   /// imported).
   ///
   /// The prefixes are not guaranteed to be stable and cannot be expected to
@@ -32,7 +32,7 @@ abstract class Allocator {
   ///
   /// For example, a no-op implementation:
   /// ```dart
-  /// allocate(const Reference('List', 'dart:core')); // Returns 'List'.
+  /// allocate(const Reference('List', 'raya:core')); // Returns 'List'.
   /// ```
   ///
   /// Where-as an implementation that prefixes imports might output:
@@ -78,7 +78,7 @@ class _NullAllocator implements Allocator {
 }
 
 class _PrefixedAllocator implements Allocator {
-  static const _doNotPrefix = ['dart:core'];
+  static const _doNotPrefix = ['raya:core'];
 
   final _imports = <String, int>{};
   var _keys = 1;

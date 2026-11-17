@@ -1,5 +1,5 @@
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:pub_semver/pub_semver.dart';
 

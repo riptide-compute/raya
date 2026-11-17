@@ -4,7 +4,7 @@
 
 // dart format off
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:ffi/ffi.dart';
 

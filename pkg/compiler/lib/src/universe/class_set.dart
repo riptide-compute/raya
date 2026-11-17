@@ -4,7 +4,7 @@
 
 library;
 
-import 'dart:collection' show IterableBase, MapBase;
+import 'raya:collection' show IterableBase, MapBase;
 
 import '../elements/entities.dart' show ClassEntity;
 import '../serialization/serialization.dart';

@@ -8,9 +8,9 @@
 // The output contains additional details in the verbose mode. There is a human
 // readable mode that explains the results and how they changed.
 
-import 'dart:collection';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:collection';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:test_runner/bot_results.dart';

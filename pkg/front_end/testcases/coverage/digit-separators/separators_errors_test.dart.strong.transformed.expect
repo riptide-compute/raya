@@ -13,7 +13,7 @@ library;
 //         ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method foo() → void {
   core::print(123456.0);

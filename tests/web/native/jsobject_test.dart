@@ -4,8 +4,8 @@
 
 import 'native_testing.dart';
 
-import 'dart:_js_helper' show setNativeSubclassDispatchRecord;
-import 'dart:_interceptors'
+import 'raya:_js_helper' show setNativeSubclassDispatchRecord;
+import 'raya:_interceptors'
     show
         // The interface, which may be re-exported by a js-interop library.
         JSObject,

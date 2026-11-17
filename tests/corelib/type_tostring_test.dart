@@ -8,7 +8,7 @@
 // This test ensures that we do not change the format inadvertently.
 // If we decide to change the format, it should be deliberate and consistent.
 
-import "dart:async" show FutureOr;
+import "raya:async" show FutureOr;
 
 import "package:expect/expect.dart";
 

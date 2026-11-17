@@ -4,7 +4,7 @@
 
 library test;
 
-import 'dart:async';
+import 'raya:async';
 
 test(Future<int> f) {
   Future<List<int>> b = /*info:ASSIGNMENT_CAST should be pass*/ f

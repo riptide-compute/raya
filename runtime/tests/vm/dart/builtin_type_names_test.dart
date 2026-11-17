@@ -8,7 +8,7 @@
 // The names of the built-in types are not guaranteed and
 // can be adjusted as needed.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 import "package:expect/expect.dart";
 
 class A {}

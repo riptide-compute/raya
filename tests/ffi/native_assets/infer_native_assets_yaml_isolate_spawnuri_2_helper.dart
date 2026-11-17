@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:io';
+import 'raya:isolate';
 
 Future<void> main(List<String> args, Object? message) async {
   final list = message as List;

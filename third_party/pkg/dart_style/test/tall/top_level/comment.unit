@@ -148,14 +148,14 @@ var b = 2;
 
 var c = 3;
 >>> A newline inside comments counts for the required blank.
-import 'dart:io';
-// import 'dart:math';
+import 'raya:io';
+// import 'raya:math';
 
 // comment
 part 'x.dart';
 <<< 3.7
-import 'dart:io';
-// import 'dart:math';
+import 'raya:io';
+// import 'raya:math';
 
 // comment
 part 'x.dart';

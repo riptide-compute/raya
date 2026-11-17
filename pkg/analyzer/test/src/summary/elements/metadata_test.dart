@@ -2989,9 +2989,9 @@ library
       atSign: @ @0
       name: SimpleIdentifier
         token: deprecated @1
-        element: dart:core::@getter::deprecated
+        element: raya:core::@getter::deprecated
         staticType: null
-      element: dart:core::@getter::deprecated
+      element: raya:core::@getter::deprecated
   fragments
     #F0 <testLibraryFragment>
       element: <testLibrary>
@@ -3005,9 +3005,9 @@ library
               atSign: @ @0
               name: SimpleIdentifier
                 token: deprecated @1
-                element: dart:core::@getter::deprecated
+                element: raya:core::@getter::deprecated
                 staticType: null
-              element: dart:core::@getter::deprecated
+              element: raya:core::@getter::deprecated
           unit: #F1
     #F1 package:test/a.dart
       element: <testLibrary>
@@ -3020,7 +3020,7 @@ library
   test_metadata_library_part_notPart() async {
     var library = await buildLibrary(r'''
 @deprecated
-part 'dart:math';
+part 'raya:math';
 ''');
     checkElementText(library, r'''
 library
@@ -3030,24 +3030,24 @@ library
       atSign: @ @0
       name: SimpleIdentifier
         token: deprecated @1
-        element: dart:core::@getter::deprecated
+        element: raya:core::@getter::deprecated
         staticType: null
-      element: dart:core::@getter::deprecated
+      element: raya:core::@getter::deprecated
   fragments
     #F0 <testLibraryFragment>
       element: <testLibrary>
       parts
         part_0
-          uri: source 'dart:math'
+          uri: source 'raya:math'
           partKeywordOffset: 12
           metadata
             Annotation
               atSign: @ @0
               name: SimpleIdentifier
                 token: deprecated @1
-                element: dart:core::@getter::deprecated
+                element: raya:core::@getter::deprecated
                 staticType: null
-              element: dart:core::@getter::deprecated
+              element: raya:core::@getter::deprecated
 ''');
   }
 
@@ -4573,7 +4573,7 @@ library
         isConst isOriginImplicitDefault new
           reference: <testLibrary>::@enum::E::@constructor::new
           firstFragment: #F10
-          superConstructor: dart:core::@class::Enum::@constructor::new
+          superConstructor: raya:core::@class::Enum::@constructor::new
       getters
         isOriginVariable isStatic e1
           reference: <testLibrary>::@enum::E::@getter::e1
@@ -4668,7 +4668,7 @@ library
                 staticType: null
               element: <testLibrary>::@getter::foo
       extendedType: List<T>
-      onDeclaration: dart:core::@class::List
+      onDeclaration: raya:core::@class::List
   topLevelVariables
     hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer foo
       reference: <testLibrary>::@topLevelVariable::foo
@@ -5925,7 +5925,7 @@ library
     newFile('$testPackageLibPath/a.dart', r'''
 part of 'test.dart';
 @deprecated
-export 'dart:math';
+export 'raya:math';
 ''');
     var library = await buildLibrary(r'''
 part 'a.dart';
@@ -5947,15 +5947,15 @@ library
       enclosingFragment: #F0
       previousFragment: #F0
       libraryExports
-        dart:math
+        raya:math
           metadata
             Annotation
               atSign: @ @21
               name: SimpleIdentifier
                 token: deprecated @22
-                element: dart:core::@getter::deprecated
+                element: raya:core::@getter::deprecated
                 staticType: null
-              element: dart:core::@getter::deprecated
+              element: raya:core::@getter::deprecated
 ''');
   }
 
@@ -5963,7 +5963,7 @@ library
     newFile('$testPackageLibPath/a.dart', r'''
 part of 'test.dart';
 @deprecated
-import 'dart:math';
+import 'raya:math';
 ''');
     var library = await buildLibrary(r'''
 part 'a.dart';
@@ -5985,15 +5985,15 @@ library
       enclosingFragment: #F0
       previousFragment: #F0
       libraryImports
-        dart:math
+        raya:math
           metadata
             Annotation
               atSign: @ @21
               name: SimpleIdentifier
                 token: deprecated @22
-                element: dart:core::@getter::deprecated
+                element: raya:core::@getter::deprecated
                 staticType: null
-              element: dart:core::@getter::deprecated
+              element: raya:core::@getter::deprecated
 ''');
   }
 
@@ -6038,9 +6038,9 @@ library
               atSign: @ @21
               name: SimpleIdentifier
                 token: deprecated @22
-                element: dart:core::@getter::deprecated
+                element: raya:core::@getter::deprecated
                 staticType: null
-              element: dart:core::@getter::deprecated
+              element: raya:core::@getter::deprecated
           unit: #F2
     #F2 package:test/a.dart
       element: <testLibrary>
@@ -7281,7 +7281,7 @@ library
         isConst isOriginImplicitDefault new
           reference: <testLibrary>::@enum::E::@constructor::new
           firstFragment: #F12
-          superConstructor: dart:core::@class::Enum::@constructor::new
+          superConstructor: raya:core::@class::Enum::@constructor::new
       getters
         isOriginVariable isStatic a
           reference: <testLibrary>::@enum::E::@getter::a
@@ -7356,7 +7356,7 @@ library
       reference: <testLibrary>::@extension::E
       firstFragment: #F3
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer x
           reference: <testLibrary>::@extension::E::@field::x
@@ -7416,7 +7416,7 @@ library
       reference: <testLibrary>::@extension::#0
       firstFragment: #F1
       extendedType: Object
-      onDeclaration: dart:core::@class::Object
+      onDeclaration: raya:core::@class::Object
       fields
         hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer foo
           reference: <testLibrary>::@extension::#0::@field::foo
@@ -7681,7 +7681,7 @@ library
 
   test_unresolved_annotation_prefixedIdentifier_noDeclaration() async {
     var library = await buildLibrary(r'''
-import "dart:async" as foo;
+import "raya:async" as foo;
 
 @foo.bar
 class C {}
@@ -7693,7 +7693,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async as foo (nameOffset:23) (firstTokenOffset:<null>) (offset:23)
+        raya:async as foo (nameOffset:23) (firstTokenOffset:<null>) (offset:23)
       prefixes
         <testLibraryFragment>::@prefix::foo
           fragments: @23
@@ -7746,7 +7746,7 @@ library
 
   test_unresolved_annotation_prefixedNamedConstructorCall_noClass() async {
     var library = await buildLibrary(r'''
-import "dart:async" as foo;
+import "raya:async" as foo;
 
 @foo.bar.baz()
 class C {}
@@ -7758,7 +7758,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async as foo (nameOffset:23) (firstTokenOffset:<null>) (offset:23)
+        raya:async as foo (nameOffset:23) (firstTokenOffset:<null>) (offset:23)
       prefixes
         <testLibraryFragment>::@prefix::foo
           fragments: @23
@@ -7782,7 +7782,7 @@ library
 
   test_unresolved_annotation_prefixedNamedConstructorCall_noConstructor() async {
     var library = await buildLibrary(r'''
-import "dart:async" as foo;
+import "raya:async" as foo;
 
 @foo.Future.bar()
 class C {}
@@ -7794,7 +7794,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async as foo (nameOffset:23) (firstTokenOffset:<null>) (offset:23)
+        raya:async as foo (nameOffset:23) (firstTokenOffset:<null>) (offset:23)
       prefixes
         <testLibraryFragment>::@prefix::foo
           fragments: @23
@@ -7847,7 +7847,7 @@ library
 
   test_unresolved_annotation_prefixedUnnamedConstructorCall_noClass() async {
     var library = await buildLibrary(r'''
-import "dart:async" as foo;
+import "raya:async" as foo;
 
 @foo.bar()
 class C {}
@@ -7859,7 +7859,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async as foo (nameOffset:23) (firstTokenOffset:<null>) (offset:23)
+        raya:async as foo (nameOffset:23) (firstTokenOffset:<null>) (offset:23)
       prefixes
         <testLibraryFragment>::@prefix::foo
           fragments: @23

@@ -91,10 +91,10 @@ library;
 //   ^^^^^^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:_internal" as _in;
+import "raya:core" as core;
+import "raya:_internal" as _in;
 
-import "dart:async";
+import "raya:async";
 
 static field <T extends core::Object? = dynamic>(T%) → Null fieldDirect = <T extends core::Object? = dynamic>(T% value) → Null {
   T% local1;

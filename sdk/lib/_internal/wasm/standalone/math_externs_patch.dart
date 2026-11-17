@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:_error_utils";
-import 'dart:_embedder' as embedder;
-import "dart:_internal" show patch;
-import "dart:_wasm";
+import "raya:_error_utils";
+import 'raya:_embedder' as embedder;
+import "raya:_internal" show patch;
+import "raya:_wasm";
 
 @patch
 double atan2(num a, num b) => embedder

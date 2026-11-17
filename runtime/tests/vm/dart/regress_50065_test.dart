@@ -6,7 +6,7 @@
 // Runs tests/language/generic/function_bounds_test.dart in multiple isolates
 // in order to stress-test concurrent canonicalization of types.
 
-import 'dart:isolate';
+import 'raya:isolate';
 
 import '../../../../tests/language/generic/function_bounds_test.dart'
     as function_bounds_test;

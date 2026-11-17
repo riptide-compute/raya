@@ -7,8 +7,8 @@
 //
 // VMOptions=--experimental-shared-data
 
-import 'dart:async';
-import 'dart:ffi';
+import 'raya:async';
+import 'raya:ffi';
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

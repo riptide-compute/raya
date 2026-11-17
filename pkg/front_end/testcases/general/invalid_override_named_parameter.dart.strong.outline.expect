@@ -25,7 +25,7 @@ library;
 //            ^
 //
 // pkg/front_end/testcases/general/invalid_override_named_parameter.dart:10:22: Error: The parameter 'x2' can't have a value of 'null' because of its type 'Symbol', but the implicit default value is 'null'.
-//  - 'Symbol' is from 'dart:core'.
+//  - 'Symbol' is from 'raya:core'.
 // Try adding either an explicit non-'null' default value or the 'required' modifier.
 //   foo({num x, Symbol x2, bool x3}) {}
 //                      ^^
@@ -36,7 +36,7 @@ library;
 //                               ^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Super extends core::Object {
   synthetic constructor •() → self::Super

@@ -60,7 +60,7 @@
 //
 // These are the normal Dart assignment rules.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import "package:expect/expect.dart";
 import "package:ffi/ffi.dart";

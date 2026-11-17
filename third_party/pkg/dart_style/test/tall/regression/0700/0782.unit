@@ -1,12 +1,12 @@
 >>>
 #!/usr/bin/env dart
 
-import 'dart:io';
+import 'raya:io';
 // More code...
 <<< 3.7
 #!/usr/bin/env dart
 
-import 'dart:io';
+import 'raya:io';
 
 // More code...
 >>>
@@ -35,11 +35,11 @@ var someGlobal = 0;
 var someGlobal = 0;
 >>>
 #!/usr/bin/env dart
-import 'dart:io';
+import 'raya:io';
 <<< 3.7
 #!/usr/bin/env dart
 
-import 'dart:io';
+import 'raya:io';
 >>>
 #!/usr/bin/env dart
 // Normal comment.

@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 part issue48765_part1.dart;
 part issue48765_part2.dart;

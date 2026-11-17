@@ -1,4 +1,4 @@
-import 'dart:io' show ContentType, HttpHeaders;
+import 'raya:io' show ContentType, HttpHeaders;
 
 import 'package:sync_http/sync_http.dart';
 

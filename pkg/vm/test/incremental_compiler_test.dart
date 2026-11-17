@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:collection/collection.dart' show IterableExtension;
 import 'package:front_end/src/api_unstable/vm.dart'
@@ -173,7 +173,7 @@ main() {
     test('compile expression applies ffi use-site transformation', () async {
       final libUri = Uri.file('${mytest.path}/lib.dart');
       File.fromUri(libUri).writeAsStringSync("""
-        import 'dart:ffi';
+        import 'raya:ffi';
 
         final class Coordinate extends Struct {
           @Double()
@@ -181,7 +181,7 @@ main() {
         }
       """);
       main.writeAsStringSync("""
-        import 'dart:ffi';
+        import 'raya:ffi';
         import 'lib.dart';
         main() {
           print(sizeOf<Coordinate>());
@@ -220,7 +220,7 @@ main() {
     test('compile expression reports ffi-specific errors', () async {
       final libUri = Uri.file('${mytest.path}/lib.dart');
       File.fromUri(libUri).writeAsStringSync("""
-        import 'dart:ffi';
+        import 'raya:ffi';
 
         final class Coordinate extends Struct {
           @Double()
@@ -282,7 +282,7 @@ main() {
       () async {
         final libUri = Uri.file('${mytest.path}/lib.dart');
         File.fromUri(libUri).writeAsStringSync("""
-          import 'dart:ffi';
+          import 'raya:ffi';
 
           int plus1(int value) => value + 1;
         """);
@@ -1175,7 +1175,7 @@ main() {
 
       var fileBaz = new File('${mytest.path}/baz.dart')..createSync();
       fileBaz.writeAsStringSync(
-        "import 'dart:isolate';\n"
+        "import 'raya:isolate';\n"
         "openReceivePortSoWeWontDie() { new RawReceivePort(); }\n",
       );
 
@@ -1311,7 +1311,7 @@ main() {
 
       var bazUri = Uri.file('${mytest.path}/lib/baz.dart');
       new File(bazUri.toFilePath()).writeAsStringSync(
-        "import 'dart:isolate';\n"
+        "import 'raya:isolate';\n"
         "openReceivePortSoWeWontDie() { new RawReceivePort(); }\n",
       );
 
@@ -1516,7 +1516,7 @@ main() {
       'compile, recompile with new entry, reject, expression compilation',
       () async {
         var v1Uri = Uri.file('${mytest.path}/v1.dart');
-        new File(v1Uri.toFilePath()).writeAsStringSync("""import 'dart:isolate';
+        new File(v1Uri.toFilePath()).writeAsStringSync("""import 'raya:isolate';
           test() => 'apple';
           main() {
             RawReceivePort keepAlive = new RawReceivePort();
@@ -1525,7 +1525,7 @@ main() {
           """);
 
         var v2Uri = Uri.file('${mytest.path}/v2.dart');
-        new File(v2Uri.toFilePath()).writeAsStringSync("""import 'dart:isolate';
+        new File(v2Uri.toFilePath()).writeAsStringSync("""import 'raya:isolate';
           import 'library_isnt_here_man';
 
           test() => 'apple';
@@ -1772,7 +1772,7 @@ main() {
       Directory dir = mytest.createTempSync();
       File mainFile = new File.fromUri(dir.uri.resolve("main.dart"));
       mainFile.writeAsStringSync(r"""
-        import 'dart:async';
+        import 'raya:async';
         import 'helper.dart';
         main() {
           int latestReloadTime = -1;
@@ -2125,7 +2125,7 @@ class LibraryReferenceCollector extends RecursiveVisitor {
 
   void defaultMemberReference(Member node) {
     Library lib = node.enclosingLibrary;
-    if (!lib.importUri.isScheme("dart")) {
+    if (!lib.importUri.isScheme("raya")) {
       librariesReferenced.add(lib);
     }
     return super.defaultMemberReference(node);

@@ -7,7 +7,7 @@
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 
-import "dart:io";
+import "raya:io";
 
 void test({required bool closeStdout, required bool closeStderr}) {
   var scriptFile = "stdio_implicit_close_script.dart";

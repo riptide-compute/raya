@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:_internal"
+import "raya:_internal"
     show
         ClassID,
         CodeUnits,
@@ -24,12 +24,12 @@ import "dart:_internal"
         unsafeCast,
         WasmTypedDataBase;
 
-import 'dart:_error_utils';
-import "dart:_internal" as _internal;
+import 'raya:_error_utils';
+import "raya:_internal" as _internal;
 
-import 'dart:_list';
+import 'raya:_list';
 
-import "dart:collection"
+import "raya:collection"
     show
         HashMap,
         LinkedHashMap,
@@ -41,15 +41,15 @@ import "dart:collection"
         UnmodifiableMapBase,
         UnmodifiableMapView;
 
-import 'dart:convert' show Encoding, utf8;
+import 'raya:convert' show Encoding, utf8;
 
-import 'dart:math' show Random;
+import 'raya:math' show Random;
 
-import "dart:typed_data";
+import "raya:typed_data";
 
-import 'dart:_object_helper';
+import 'raya:_object_helper';
 
-import 'dart:_wasm';
+import 'raya:_wasm';
 
 part "closure.dart";
 part "errors_patch.dart";

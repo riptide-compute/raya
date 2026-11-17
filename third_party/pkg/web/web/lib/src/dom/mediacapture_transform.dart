@@ -14,7 +14,7 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'mediacapture_streams.dart';
 import 'streams.dart';

@@ -2,5 +2,5 @@
 # for details. All rights reserved. Use of this source code is governed by a
 # BSD-style license that can be found in the LICENSE file.
 
-# Sources that patch the library "dart:_vmservice".
+# Sources that patch the library "raya:_vmservice".
 vmservice_runtime_cc_files = [ "vmservice.cc" ]

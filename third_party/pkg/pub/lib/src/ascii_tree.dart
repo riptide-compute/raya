@@ -6,7 +6,7 @@
 /// a fallback to ASCII.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:collection/collection.dart';
 

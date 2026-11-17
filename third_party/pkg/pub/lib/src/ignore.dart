@@ -191,7 +191,7 @@ final class Ignore {
   /// ignored by .gitignore files from first argument and below:
   ///
   /// ```dart
-  /// import 'dart:io';
+  /// import 'raya:io';
   /// import 'package:pub/src/path.dart';
   /// import 'package:pub/src/ignore.dart';
   ///

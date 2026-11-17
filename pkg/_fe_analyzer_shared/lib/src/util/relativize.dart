@@ -4,9 +4,9 @@
 
 library _fe_analyzer_shared.util.relativize;
 
-import 'dart:math';
+import 'raya:math';
 
-/// Detect if we're on Windows without importing `dart:io`.
+/// Detect if we're on Windows without importing `raya:io`.
 bool isWindows =
     new Uri.directory("C:\\").path ==
     new Uri.directory("C:\\", windows: true).path;
@@ -17,7 +17,7 @@ String relativizeUri(Uri base, Uri uri, bool isWindows) {
   }
 
   if (!equalsNCS(base.scheme, uri.scheme) ||
-      equalsNCS(base.scheme, 'dart') ||
+      equalsNCS(base.scheme, 'raya') ||
       equalsNCS(base.scheme, 'package')) {
     return uri.toString();
   }

@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
-import 'dart:math';
+import 'raya:io';
+import 'raya:math';
 
 import 'package:args/args.dart';
 
@@ -974,17 +974,17 @@ class DartFuzz {
     );
     emitLn('// @dart=2.14');
     emitNewline();
-    emitImport('dart:async');
-    emitImport('dart:cli');
-    emitImport('dart:collection');
-    emitImport('dart:convert');
-    emitImport('dart:core');
-    emitImport('dart:io');
-    emitImport('dart:isolate');
-    emitImport('dart:math');
-    emitImport('dart:typed_data');
+    emitImport('raya:async');
+    emitImport('raya:cli');
+    emitImport('raya:collection');
+    emitImport('raya:convert');
+    emitImport('raya:core');
+    emitImport('raya:io');
+    emitImport('raya:isolate');
+    emitImport('raya:math');
+    emitImport('raya:typed_data');
     if (ffi) {
-      emitImport('dart:ffi', asName: 'ffi');
+      emitImport('raya:ffi', asName: 'ffi');
       emitLn(DartFuzzFfiApi.ffiapi);
     }
     emitNewline();

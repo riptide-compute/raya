@@ -22,7 +22,7 @@ class UnnecessaryUnawaitedTest extends LintRuleTest {
 
   test_binaryOperator_annotated() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 import 'package:meta/meta.dart';
 void f(C c) {
   [!unawaited!](c + c);
@@ -36,7 +36,7 @@ class C {
 
   test_binaryOperator_notAnnotated() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(C c) {
   unawaited(c + c);
 }
@@ -48,7 +48,7 @@ class C {
 
   test_function_annotated() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 import 'package:meta/meta.dart';
 void f() {
   [!unawaited!](f2());
@@ -60,7 +60,7 @@ Future<void> f2() => Future.value();
 
   test_function_notAnnotated() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f() {
   unawaited(f2());
 }
@@ -70,7 +70,7 @@ Future<void> f2() => Future.value();
 
   test_method_annotated() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 import 'package:meta/meta.dart';
 void f(C c) {
   [!unawaited!](c.m());
@@ -84,7 +84,7 @@ class C {
 
   test_method_notAnnotated() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(C c) {
   unawaited(c.m());
 }
@@ -96,7 +96,7 @@ class C {
 
   test_topLevelVariable_annotated() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 import 'package:meta/meta.dart';
 void f() {
   [!unawaited!](f2);
@@ -108,7 +108,7 @@ Future<void> f2 = Future.value();
 
   test_topLevelVariable_notAnnotated() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f() {
   unawaited(f2);
 }
@@ -118,7 +118,7 @@ Future<void> f2 = Future.value();
 
   test_unaryOperator_annotated() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 import 'package:meta/meta.dart';
 void f(C c) {
   [!unawaited!](-c);
@@ -132,7 +132,7 @@ class C {
 
   test_unaryOperator_notAnnotated() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(C c) {
   unawaited(-c);
 }

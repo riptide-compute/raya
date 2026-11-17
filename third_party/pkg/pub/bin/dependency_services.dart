@@ -7,7 +7,7 @@
 /// For now this is not a finalized interface. Don't rely on this.
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:args/args.dart';
 import 'package:args/command_runner.dart';

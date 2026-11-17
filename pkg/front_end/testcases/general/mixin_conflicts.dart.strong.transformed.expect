@@ -29,7 +29,7 @@ library;
 //   ^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class M extends core::Object /*isMixinDeclaration*/  {
   method foo() → dynamic {}

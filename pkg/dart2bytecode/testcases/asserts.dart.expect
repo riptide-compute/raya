@@ -8,7 +8,7 @@ Class '', script = 'DART_SDK/pkg/dart2bytecode/testcases/asserts.dart'
 
 
 Function 'test1', static, reflectable, debuggable
-    parameters [dart:core::bool 'condition'] (required: 1)
+    parameters [raya:core::bool 'condition'] (required: 1)
     return-type void
 
 Bytecode {
@@ -22,7 +22,7 @@ ConstantPool {
 
 
 Function 'test2', static, reflectable, debuggable
-    parameters [FunctionType () -> dart:core::bool 'condition', FunctionType () -> dart:core::String 'message'] (required: 2)
+    parameters [FunctionType () -> raya:core::bool 'condition', FunctionType () -> raya:core::String 'message'] (required: 2)
     return-type void
 
 Bytecode {

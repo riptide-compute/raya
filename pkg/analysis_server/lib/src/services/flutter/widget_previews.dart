@@ -205,7 +205,7 @@ final class LibraryPreviewNode {
 
 /// Tracks imports and assigns namespaces to each unique library URL.
 class NamespaceAllocator {
-  static const _doNotPrefix = ['dart:core'];
+  static const _doNotPrefix = ['raya:core'];
 
   final _imports = <String, int>{};
   var _keys = 1;

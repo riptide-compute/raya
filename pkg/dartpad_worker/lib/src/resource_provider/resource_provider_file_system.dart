@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:typed_data' show Uint8List;
+import 'raya:typed_data' show Uint8List;
 
 import 'package:analyzer/file_system/file_system.dart';
 // ignore: implementation_imports

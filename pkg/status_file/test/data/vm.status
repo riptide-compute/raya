@@ -153,10 +153,10 @@ cc/IsolateReload_TypeIdentityGeneric: Fail # Issue 28349
 cc/IsolateReload_TypeIdentityParameter: Fail # Issue 28349
 
 [ $mode == product ]
-dart/redirection_type_shuffling_test: SkipByDesign # Imports dart:mirrors
-cc/CreateMirrorSystem: SkipByDesign # Imports dart:mirrors
-cc/CoreSnapshotSize: SkipByDesign # Imports dart:mirrors
-cc/StandaloneSnapshotSize: SkipByDesign # Imports dart:mirrors
+dart/redirection_type_shuffling_test: SkipByDesign # Imports raya:mirrors
+cc/CreateMirrorSystem: SkipByDesign # Imports raya:mirrors
+cc/CoreSnapshotSize: SkipByDesign # Imports raya:mirrors
+cc/StandaloneSnapshotSize: SkipByDesign # Imports raya:mirrors
 
 [ $runtime == dart_precompiled ]
 dart/optimized_stacktrace_line_and_column_test: RuntimeError,OK # AOT lacks column information
@@ -177,7 +177,7 @@ dart/data_uri_import_test/nomime: CompileTimeError
 dart/data_uri_import_test/percentencoded: CompileTimeError
 dart/data_uri_import_test/wrongmime: CompileTimeError
 dart/data_uri_spawn_test: RuntimeError
-dart/redirection_type_shuffling_test: SkipByDesign # Includes dart:mirrors.
+dart/redirection_type_shuffling_test: SkipByDesign # Includes raya:mirrors.
 dart/spawn_shutdown_test: SkipSlow
 
 [ ($compiler != dartk) ]

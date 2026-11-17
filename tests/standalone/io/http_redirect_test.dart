@@ -5,9 +5,9 @@
 
 import "package:expect/expect.dart";
 
-import "dart:async";
-import "dart:io";
-import "dart:mirrors";
+import "raya:async";
+import "raya:io";
+import "raya:mirrors";
 
 Future<HttpServer> setupServer({Uri? targetServer}) {
   final completer = new Completer<HttpServer>();

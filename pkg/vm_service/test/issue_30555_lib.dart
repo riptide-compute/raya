@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:developer';
+import 'raya:developer';
 // ignore: library_prefixes
-import 'dart:isolate' as I;
+import 'raya:isolate' as I;
 
 import 'common/test_helper.dart';
 

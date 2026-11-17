@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///inherited_representation_field_lib.dart";
 
@@ -83,7 +83,7 @@ static method expect(dynamic expected, dynamic actual) → dynamic
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///inherited_representation_field.dart";
 

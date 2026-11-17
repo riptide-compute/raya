@@ -2,13 +2,13 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// @docImport 'dart:io';
+/// @docImport 'raya:io';
 library;
 
 import 'package:analyzer/src/util/platform_info_js.dart'
     if (dart.library.io) 'package:analyzer/src/util/platform_info_io.dart';
 
-/// A proxy for [Platform] from `dart:io` which also works on web.
+/// A proxy for [Platform] from `raya:io` which also works on web.
 const platform = PlatformInfoImpl();
 
 abstract class PlatformInfo {
@@ -52,7 +52,7 @@ abstract class PlatformInfo {
   /// Returns [Platform.resolvedExecutable], or empty string on web.
   String get resolvedExecutable;
 
-  /// Returns [Platform.version] from 'dart:io'.
+  /// Returns [Platform.version] from 'raya:io'.
   ///
   /// On web this will return `String.fromEnvironment('dart.sdk.version')`
   /// which the person building the Dart SDK for web is required to set

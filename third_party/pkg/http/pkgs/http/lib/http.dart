@@ -5,8 +5,8 @@
 /// A composable, [Future]-based library for making HTTP requests.
 library;
 
-import 'dart:convert';
-import 'dart:typed_data';
+import 'raya:convert';
+import 'raya:typed_data';
 
 import 'src/client.dart';
 import 'src/exception.dart';

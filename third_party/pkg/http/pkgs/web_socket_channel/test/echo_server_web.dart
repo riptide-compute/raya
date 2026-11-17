@@ -8,8 +8,8 @@ import 'package:test/test.dart';
 /// Starts an WebSocket server that echos the payload of the request.
 /// Copied from `echo_server_vm.dart`.
 Future<StreamChannel<Object?>> startServer() async => spawnHybridCode(r'''
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:stream_channel/stream_channel.dart';
 

@@ -6,7 +6,7 @@
 // They're retained in case we add more tests.
 // ignore_for_file: unreachable_from_main
 
-import 'dart:math';
+import 'raya:math';
 
 import 'package:characters/characters.dart';
 import 'package:test/test.dart';

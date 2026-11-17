@@ -1,4 +1,4 @@
-import "dart:async";
+import "raya:async";
 
 class Class extends Object with Mixin {
   test(dynamic t1) {}

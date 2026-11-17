@@ -3,9 +3,9 @@
 // BSD-style license that can be found in the LICENSE file.
 //
 // Helper for vmspecific_enable_ffi_test.dart.
-// This file imports dart:ffi and should fail to load when --enable-ffi=false.
+// This file imports raya:ffi and should fail to load when --enable-ffi=false.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:ffi/ffi.dart';
 

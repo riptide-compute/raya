@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:shelf/shelf.dart';
 import 'package:web_socket_channel/io.dart';
@@ -88,7 +88,7 @@ class WebSocketHandler {
       sink.add('\r\n');
 
       if (channel.sink is! Socket) {
-        throw ArgumentError('channel.sink must be a dart:io `Socket`.');
+        throw ArgumentError('channel.sink must be a raya:io `Socket`.');
       }
 
       final webSocket = WebSocket.fromUpgradedSocket(channel.sink as Socket,

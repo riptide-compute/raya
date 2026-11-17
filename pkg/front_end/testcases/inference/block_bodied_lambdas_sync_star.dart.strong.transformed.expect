@@ -1,6 +1,6 @@
 library test;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method test() → dynamic {
   () → core::Iterable<core::num> f = () → core::Iterable<core::num> sync* /* emittedValueType= core::num */ {

@@ -22,7 +22,7 @@ Bytecode {
 }
 ConstantPool {
   [0] = ObjectRef 'Hello, Dart Bytecode!'
-  [1] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [1] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [2] = Reserved
 }
 

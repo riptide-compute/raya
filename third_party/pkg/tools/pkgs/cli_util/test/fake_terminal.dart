@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 /// A simple fake terminal that interprets a subset of ANSI escape sequences
 /// to maintain a virtual screen buffer.

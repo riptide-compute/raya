@@ -6,8 +6,8 @@
 @OnPlatform({'windows': Skip('https://github.com/dart-lang/test/issues/1613')})
 library;
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:test/test.dart';
 import 'package:test_descriptor/test_descriptor.dart' as d;
@@ -272,7 +272,7 @@ void main() {
 
   test('disables timeouts', () async {
     await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 

@@ -437,7 +437,7 @@ class C {
 
   test_libraryAfterImport() async {
     await _assertCanBeResolved(r'''
-import 'dart:async';
+import 'raya:async';
 @foo
 library my;
 ''');
@@ -456,7 +456,7 @@ void foo() {
 
   test_syntheticImportPrefix() async {
     await _assertCanBeResolved('''
-import 'dart:math' as;
+import 'raya:math' as;
 ''');
   }
 

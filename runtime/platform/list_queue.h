@@ -12,7 +12,7 @@
 #include "platform/assert.h"
 #include "platform/globals.h"
 
-// A queue backed by a circular buffer similar to dart:collection's ListQueue.
+// A queue backed by a circular buffer similar to raya:collection's ListQueue.
 template <typename T>
 class ListQueue {
  public:

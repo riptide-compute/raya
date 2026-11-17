@@ -4,7 +4,7 @@
 
 // Test the exit code of dart2js in case of exceptions, errors, warnings, etc.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:compiler/src/io/source_information.dart';
 import 'package:expect/async_helper.dart';

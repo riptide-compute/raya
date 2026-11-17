@@ -107,7 +107,7 @@ class C {
   "code": "",
   "type": "dynamic"
 }],
-   holding=[{"id":"function/dart:_late_helper::throwLateFieldADI"}]
+   holding=[{"id":"function/raya:_late_helper::throwLateFieldADI"}]
   */
   final value;
   /*member: C.counter:function=[{
@@ -139,7 +139,7 @@ class C {
    holding=[
     {"id":"field/memory:sdk/tests/web/native/main.dart::C.counter"},
     {"id":"field/memory:sdk/tests/web/native/main.dart::C.counter"},
-    {"id":"function/dart:_late_helper::throwLateFieldADI"},
+    {"id":"function/raya:_late_helper::throwLateFieldADI"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::C.compute","mask":"inlined"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::C.compute"}]
   */
@@ -234,7 +234,7 @@ class C {
   "functionKind": 3
 }],
    holding=[
-    {"id":"function/dart:core::Error.Error","mask":"inlined"},
+    {"id":"function/raya:core::Error.Error","mask":"inlined"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::C.C._default","mask":"inlined"}]
   */
   factory C.create(object) {
@@ -374,14 +374,14 @@ final constList = const [const A()];
 }],
  holding=[
   {"id":"field/memory:sdk/tests/web/native/main.dart::C.y"},
-  {"id":"function/dart:_internal::printToConsole"},
-  {"id":"function/dart:_internal::printToZone"},
-  {"id":"function/dart:_js_helper::S"},
-  {"id":"function/dart:_js_primitives::printString"},
-  {"id":"function/dart:_rti::findType"},
-  {"id":"function/dart:core::Error.Error"},
-  {"id":"function/dart:core::print","mask":"inlined"},
-  {"id":"function/dart:core::print"},
+  {"id":"function/raya:_internal::printToConsole"},
+  {"id":"function/raya:_internal::printToZone"},
+  {"id":"function/raya:_js_helper::S"},
+  {"id":"function/raya:_js_primitives::printString"},
+  {"id":"function/raya:_rti::findType"},
+  {"id":"function/raya:core::Error.Error"},
+  {"id":"function/raya:core::print","mask":"inlined"},
+  {"id":"function/raya:core::print"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::A.A","mask":"inlined"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::A.A"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::C.C._default"},

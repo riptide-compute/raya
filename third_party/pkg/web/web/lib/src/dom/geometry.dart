@@ -14,7 +14,7 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 /// The **`DOMPointReadOnly`** interface specifies the coordinate and
 /// perspective fields used by [DOMPoint] to define a 2D or 3D point in a

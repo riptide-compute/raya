@@ -2,8 +2,8 @@
 // stores the fields inline in C layout in AOT (and is a List of objects in
 // JIT); reads, writes, nesting, float32 fields, bounds, FFI memory.
 
-import 'dart:ffi';
-import 'dart:typed_data';
+import 'raya:ffi';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 import 'package:ffi/ffi.dart';

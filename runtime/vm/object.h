@@ -1638,7 +1638,7 @@ class Class : public Object {
   intptr_t FindFieldIndex(const Field& needle) const;
   FieldPtr FieldFromIndex(intptr_t idx) const;
 
-  // If this is a dart:internal.ClassID class, then inject our own const
+  // If this is a raya:internal.ClassID class, then inject our own const
   // fields. Returns true if synthetic fields are injected and regular
   // field declarations should be ignored.
   bool InjectCIDFields() const;
@@ -5273,7 +5273,7 @@ class Library : public Object {
   FunctionPtr LookupFunctionAllowPrivate(const String& name) const;
 
   // Look up a Script based on a url. If 'useResolvedUri' is not provided or is
-  // false, 'url' should have a 'dart:' scheme for Dart core libraries,
+  // false, 'url' should have a 'raya:' scheme for Dart core libraries,
   // a 'package:' scheme for packages, and 'file:' scheme otherwise.
   //
   // If 'useResolvedUri' is true, 'url' should have a 'org-dartlang-sdk:' scheme
@@ -5392,7 +5392,7 @@ class Library : public Object {
     set_flags(UntaggedLibrary::DartSchemeBit::update(value, untag()->flags_));
   }
 
-  // Includes 'dart:async', 'dart:typed_data', etc.
+  // Includes 'raya:async', 'raya:typed_data', etc.
   bool IsAnyCoreLibrary() const;
 
   inline intptr_t UrlHash() const;
@@ -9598,7 +9598,7 @@ class AbstractType : public Instance {
   // Check if this type represents the Dart 'Record' type.
   bool IsDartRecordType() const;
 
-  // Check if this type represents the 'Pointer' type from "dart:ffi".
+  // Check if this type represents the 'Pointer' type from "raya:ffi".
   bool IsFfiPointerType() const;
 
   // Check if this type represents the 'FutureOr' type.
@@ -12457,10 +12457,10 @@ class ImmutableLinkedHashBase : public AllStatic {
 };
 
 // Corresponds to
-// - _Map in dart:_compact_hash
+// - _Map in raya:_compact_hash
 // - "new Map()",
 // - non-const map literals, and
-// - the default constructor of LinkedHashMap in dart:collection.
+// - the default constructor of LinkedHashMap in raya:collection.
 class Map : public LinkedHashBase {
  public:
   static intptr_t InstanceSize() {
@@ -12530,7 +12530,7 @@ class Map : public LinkedHashBase {
 };
 
 // Corresponds to
-// - _ConstMap in dart:_compact_hash
+// - _ConstMap in raya:_compact_hash
 // - const map literals
 class ConstMap : public AllStatic {
  public:
@@ -12560,10 +12560,10 @@ class ConstMap : public AllStatic {
 };
 
 // Corresponds to
-// - _Set in dart:_compact_hash,
+// - _Set in raya:_compact_hash,
 // - "new Set()",
 // - non-const set literals, and
-// - the default constructor of LinkedHashSet in dart:collection.
+// - the default constructor of LinkedHashSet in raya:collection.
 class Set : public LinkedHashBase {
  public:
   static intptr_t InstanceSize() {
@@ -12631,7 +12631,7 @@ class Set : public LinkedHashBase {
 };
 
 // Corresponds to
-// - _ConstSet in dart:_compact_hash
+// - _ConstSet in raya:_compact_hash
 // - const set literals
 class ConstSet : public AllStatic {
  public:
@@ -12897,7 +12897,7 @@ class Closure : public Instance {
   friend class Class;
 };
 
-// Corresponds to _Capability in dart:isolate.
+// Corresponds to _Capability in raya:isolate.
 class Capability : public Instance {
  public:
   uint64_t Id() const { return untag()->id_; }
@@ -12912,7 +12912,7 @@ class Capability : public Instance {
   friend class Class;
 };
 
-// Corresponds to _RawReceivePort in dart:isolate.
+// Corresponds to _RawReceivePort in raya:isolate.
 class ReceivePort : public Instance {
  public:
   SendPortPtr send_port() const { return untag()->send_port(); }
@@ -12969,7 +12969,7 @@ class ReceivePort : public Instance {
   friend class Class;
 };
 
-// Corresponds to _SendPort in dart:isolate.
+// Corresponds to _SendPort in raya:isolate.
 class SendPort : public Instance {
  public:
   Dart_Port Id() const { return untag()->id_; }
@@ -13292,7 +13292,7 @@ class RegExp : public Instance {
   friend class Class;
 };
 
-// Corresponds to _WeakProperty in dart:core.
+// Corresponds to _WeakProperty in raya:core.
 class WeakProperty : public Instance {
  public:
   ObjectPtr key() const { return untag()->key(); }
@@ -13316,7 +13316,7 @@ class WeakProperty : public Instance {
   friend class Class;
 };
 
-// Corresponds to _WeakReference in dart:core.
+// Corresponds to _WeakReference in raya:core.
 class WeakReference : public Instance {
  public:
   ObjectPtr target() const { return untag()->target(); }
@@ -13569,7 +13569,7 @@ class UserTag : public Instance {
   friend class Class;
 };
 
-// Represents abstract FutureOr class in dart:async.
+// Represents abstract FutureOr class in raya:async.
 class FutureOr : public Instance {
  public:
   static intptr_t InstanceSize() {

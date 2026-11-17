@@ -1,5 +1,5 @@
-import 'dart:async';
-import 'dart:js_interop';
+import 'raya:async';
+import 'raya:js_interop';
 
 import 'package:web/web.dart' as web;
 
@@ -8,7 +8,7 @@ import '../../support/async.dart';
 import '../common/request.dart';
 import '../common/request_client.dart';
 
-/// Async request client using `dart:js_interop` through `package:web`.
+/// Async request client using `raya:js_interop` through `package:web`.
 ///
 /// On the low level, it's using XMLHttpRequest object (XHR).
 class AsyncXhrRequestClient extends AsyncRequestClient {

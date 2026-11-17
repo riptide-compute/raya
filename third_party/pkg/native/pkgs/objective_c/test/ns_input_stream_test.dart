@@ -6,12 +6,12 @@
 @TestOn('mac-os')
 library;
 
-import 'dart:async';
-import 'dart:ffi';
-import 'dart:io';
-import 'dart:isolate';
-import 'dart:math';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:ffi';
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:math';
+import 'raya:typed_data';
 
 import 'package:ffi/ffi.dart';
 import 'package:objective_c/objective_c.dart';

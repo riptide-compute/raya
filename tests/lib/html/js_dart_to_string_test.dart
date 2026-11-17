@@ -5,7 +5,7 @@
 @JS()
 library js_dart_to_string_test;
 
-import 'dart:html';
+import 'raya:html';
 
 import 'package:js/js.dart';
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package

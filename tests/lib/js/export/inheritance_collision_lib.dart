@@ -4,7 +4,7 @@
 
 // Tests collisions of `@JSExport` members using inheritance.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 // Overridden members do not count as an export name collision.
 @JSExport()

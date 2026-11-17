@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:pub/src/exit_codes.dart';
 import 'package:pub/src/io.dart' show EnvironmentKeys;
@@ -108,7 +108,7 @@ Future<void> main() async {
       d.appPubspec(),
       d.dir('bin', [
         d.file('main.dart', '''
-import 'dart:io';
+import 'raya:io';
 main() {
   print('Hi');
   exit(123);

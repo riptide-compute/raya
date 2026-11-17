@@ -53,8 +53,8 @@ StackTrace mapStackTrace(
       for (var root in roots) {
         if (root != null && p.url.isWithin(root, sourceUrl)) {
           var relative = p.url.relative(sourceUrl, from: root);
-          if (relative.contains('dart:')) {
-            sourceUrl = relative.substring(relative.indexOf('dart:'));
+          if (relative.contains('raya:')) {
+            sourceUrl = relative.substring(relative.indexOf('raya:'));
             break;
           }
           var packageRoot = '$root/packages';
@@ -66,13 +66,13 @@ StackTrace mapStackTrace(
         }
       }
 
-      if (!sourceUrl.startsWith('dart:') &&
+      if (!sourceUrl.startsWith('raya:') &&
           !sourceUrl.startsWith('package:') &&
           sourceUrl.contains('dart_sdk')) {
         // This compresses the long dart_sdk URLs if SDK source maps are missing.
         // It's no longer linkable, but neither are the properly mapped ones
         // above.
-        sourceUrl = 'dart:sdk_internal';
+        sourceUrl = 'raya:sdk_internal';
       }
 
       return Frame(

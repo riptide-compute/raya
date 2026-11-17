@@ -8,8 +8,8 @@
 // Verify that app-jit snapshot contains dependencies between fields and
 // field-guard optimized code.
 
-import 'dart:async';
-import 'dart:io' show Platform;
+import 'raya:async';
+import 'raya:io' show Platform;
 
 import 'snapshot_test_helper.dart';
 

@@ -5,7 +5,7 @@
 /// Contains the top-level function to parse source maps version 3.
 library;
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:source_span/source_span.dart';
 

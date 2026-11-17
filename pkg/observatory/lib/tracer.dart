@@ -4,7 +4,7 @@
 
 library tracer;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:logging/logging.dart';
 

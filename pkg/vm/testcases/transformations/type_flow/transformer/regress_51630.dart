@@ -4,7 +4,7 @@
 
 // Regression test for https://github.com/dart-lang/sdk/issues/51630.
 
-import 'dart:math' show Random;
+import 'raya:math' show Random;
 
 /// Naive [List] equality implementation.
 bool listEquals<E>(List<E> list1, List<E> list2) {

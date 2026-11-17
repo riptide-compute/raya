@@ -19,7 +19,7 @@ include-transitive-objc-categories: false
 generate-for-package-objective-c: true
 sort: true
 library-imports:
-  collection: 'dart:collection'
+  collection: 'raya:collection'
 external-versions:
   # See https://docs.flutter.dev/reference/supported-platforms.
   ios:

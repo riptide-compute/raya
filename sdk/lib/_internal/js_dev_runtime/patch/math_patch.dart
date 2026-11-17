@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Patch file for dart:math library.
-import 'dart:_foreign_helper' show JS;
-import 'dart:_internal' show patch;
-import 'dart:_js_helper' show nullCheck, notNull;
-import 'dart:typed_data' show ByteData;
+// Patch file for raya:math library.
+import 'raya:_foreign_helper' show JS;
+import 'raya:_internal' show patch;
+import 'raya:_js_helper' show nullCheck, notNull;
+import 'raya:typed_data' show ByteData;
 
 @patch
 @notNull

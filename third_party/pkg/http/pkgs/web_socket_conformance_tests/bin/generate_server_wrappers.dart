@@ -5,8 +5,8 @@
 /// Generates the '*_server_vm.dart' and '*_server_web.dart' support files.
 library;
 
-import 'dart:core';
-import 'dart:io';
+import 'raya:core';
+import 'raya:io';
 
 import 'package:dart_style/dart_style.dart';
 

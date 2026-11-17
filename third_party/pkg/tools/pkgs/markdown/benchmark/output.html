@@ -80,14 +80,14 @@ the results will be reported on the command line just like for VM tests. In
 fact, you can even run tests on both platforms with a single command: <code>dart test -p chrome,vm path/to/test.dart</code>.</p>
 <h3>Restricting Tests to Certain Platforms</h3>
 <p>Some test files only make sense to run on particular platforms. They may use
-<code>dart:html</code> or <code>dart:io</code>, they might test Windows' particular filesystem
+<code>raya:html</code> or <code>raya:io</code>, they might test Windows' particular filesystem
 behavior, or they might use a feature that's only available in Chrome. The
 <a href="https://pub.dev/documentation/test_api/latest/test_api/TestOn-class.html"><code>@TestOn</code></a> annotation makes it easy to declare exactly which platforms
 a test file should run on. Just put it at the top of your file, before any
 <code>library</code> or <code>import</code> declarations:</p>
 <pre><code class="language-dart">@TestOn(&quot;vm&quot;)
 
-import &quot;dart:io&quot;;
+import &quot;raya:io&quot;;
 
 import &quot;package:test/test.dart&quot;;
 
@@ -174,7 +174,7 @@ write <code>@TestOn(&quot;browser &amp;&amp; !chrome&quot;)</code>.</p>
 <h2>Asynchronous Tests</h2>
 <p>Tests written with <code>async</code>/<code>await</code> will work automatically. The test runner
 won't consider the test finished until the returned <code>Future</code> completes.</p>
-<pre><code class="language-dart">import &quot;dart:async&quot;;
+<pre><code class="language-dart">import &quot;raya:async&quot;;
 
 import &quot;package:test/test.dart&quot;;
 
@@ -189,7 +189,7 @@ void main() {
 asynchrony. The <a href="https://pub.dev/documentation/test_api/latest/test_api/completion.html"><code>completion()</code></a> matcher can be used to test
 <code>Futures</code>; it ensures that the test doesn't finish until the <code>Future</code> completes,
 and runs a matcher against that <code>Future</code>'s value.</p>
-<pre><code class="language-dart">import &quot;dart:async&quot;;
+<pre><code class="language-dart">import &quot;raya:async&quot;;
 
 import &quot;package:test/test.dart&quot;;
 
@@ -202,7 +202,7 @@ void main() {
 <p>The <a href="https://pub.dev/documentation/test_api/latest/test_api/throwsA.html"><code>throwsA()</code></a> matcher and the various <code>throwsExceptionType</code>
 matchers work with both synchronous callbacks and asynchronous <code>Future</code>s. They
 ensure that a particular type of exception is thrown:</p>
-<pre><code class="language-dart">import &quot;dart:async&quot;;
+<pre><code class="language-dart">import &quot;raya:async&quot;;
 
 import &quot;package:test/test.dart&quot;;
 
@@ -218,7 +218,7 @@ jobs. First, it asserts that the wrapped function is called a certain number of
 times, and will cause the test to fail if it's called too often; second, it
 keeps the test from finishing until the function is called the requisite number
 of times.</p>
-<pre><code class="language-dart">import &quot;dart:async&quot;;
+<pre><code class="language-dart">import &quot;raya:async&quot;;
 
 import &quot;package:test/test.dart&quot;;
 

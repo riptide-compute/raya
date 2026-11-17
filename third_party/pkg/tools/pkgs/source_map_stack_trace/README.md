@@ -37,14 +37,14 @@ expect_async_test.dart.browser_test.dart.js 7031:147  dart._Future.static._Futur
 to:
 
 ```
-dart:_internal/compiler/js_lib/js_helper.dart 1210:1          wrapException
+raya:_internal/compiler/js_lib/js_helper.dart 1210:1          wrapException
 test/frontend/expect_async_test.dart 24:5                     main.<fn>.<fn>
 package:test/src/backend/declarer.dart 45:48                  Declarer.test.<fn>.<fn>
 package:stack_trace/src/stack_zone_specification.dart 134:30  StackZoneSpecification.registerUnaryCallback.<fn>.<fn>
 package:stack_trace/src/stack_zone_specification.dart 210:7   StackZoneSpecification._run
 package:stack_trace/src/stack_zone_specification.dart 135:5   StackZoneSpecification.registerUnaryCallback.<fn>
-dart:async/zone.dart 904:14                                   _rootRunUnary
-dart:async/zone.dart 806:3                                    _CustomZone.runUnary
-dart:async/future_impl.dart 486:13                            _Future._propagateToListeners.handleValueCallback
-dart:async/future_impl.dart 567:32                            _Future._propagateToListeners
+raya:async/zone.dart 904:14                                   _rootRunUnary
+raya:async/zone.dart 806:3                                    _CustomZone.runUnary
+raya:async/future_impl.dart 486:13                            _Future._propagateToListeners.handleValueCallback
+raya:async/future_impl.dart 567:32                            _Future._propagateToListeners
 ```

@@ -4,7 +4,7 @@
 
 // Tests that annotating a non-static field fails.
 
-import 'dart:io';
+import 'raya:io';
 
 class A {
   @pragma("vm:platform-const")

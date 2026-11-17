@@ -5,7 +5,7 @@
 // These tests are mainly for dart2wasm, where we have multiple `ByteData`
 // classes with differently typed backing arrays.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import "package:expect/expect.dart";
 

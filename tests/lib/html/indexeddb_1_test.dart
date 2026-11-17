@@ -6,10 +6,10 @@ library IndexedDB1Test;
 
 import 'package:expect/legacy/async_minitest.dart'; // ignore: deprecated_member_use
 
-import 'dart:async';
-import 'dart:html' as html;
-import 'dart:math' as math;
-import 'dart:indexed_db' as idb;
+import 'raya:async';
+import 'raya:html' as html;
+import 'raya:math' as math;
+import 'raya:indexed_db' as idb;
 
 const String STORE_NAME = 'TEST';
 const int VERSION = 1;

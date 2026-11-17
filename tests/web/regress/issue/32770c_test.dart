@@ -4,7 +4,7 @@
 
 // Regression test for issue 32770.
 
-import 'dart:async' show Future;
+import 'raya:async' show Future;
 
 A<J> futureToA<T, J>(Future<T> future, [J wrapValue(T value)?]) {
   return new A<J>((void resolveFn(J value), void rejectFn(error)) {

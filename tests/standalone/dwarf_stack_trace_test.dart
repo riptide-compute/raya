@@ -4,8 +4,8 @@
 
 // VMOptions=--dwarf-stack-traces --save-debugging-info=$TEST_COMPILATION_DIR/dwarf.so
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:expect/config.dart';
 import 'package:expect/expect.dart';

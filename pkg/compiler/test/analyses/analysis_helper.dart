@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection' show SplayTreeMap;
-import 'dart:convert' as json;
-import 'dart:io';
+import 'raya:collection' show SplayTreeMap;
+import 'raya:convert' as json;
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:compiler/src/common.dart';
@@ -36,7 +36,7 @@ main(List<String> args) {
   run(
     entryPoint,
     null,
-    analyzedUrisFilter: (Uri uri) => !uri.isScheme('dart'),
+    analyzedUrisFilter: (Uri uri) => !uri.isScheme('raya'),
     librariesSpecificationUri: librariesSpecificationUri,
     packageConfig: packageConfig,
     options: options,

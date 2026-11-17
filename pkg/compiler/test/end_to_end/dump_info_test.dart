@@ -4,7 +4,7 @@
 
 // Test that dump-info has no effect on the compiler output.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:path/path.dart' as path;
 import 'package:expect/expect.dart';

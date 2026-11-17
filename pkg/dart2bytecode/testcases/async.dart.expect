@@ -6,7 +6,7 @@ Library 'DART_SDK/pkg/dart2bytecode/testcases/async.dart'
 
 Class '', script = 'DART_SDK/pkg/dart2bytecode/testcases/async.dart'
 
-Field 'asyncInFieldInitializer', type = FunctionType (dart:async::Future < dart:core::int >) -> dart:async::Future < Null >, getter = 'get:asyncInFieldInitializer', reflectable, static, is-late, has-initializer
+Field 'asyncInFieldInitializer', type = FunctionType (raya:async::Future < raya:core::int >) -> raya:async::Future < Null >, getter = 'get:asyncInFieldInitializer', reflectable, static, is-late, has-initializer
     initializer
 Bytecode {
   Entry                2
@@ -19,24 +19,24 @@ Bytecode {
 }
 ConstantPool {
   [0] = ClosureFunction 0
-  [1] = Type dart:async::Future < dart:core::int >
+  [1] = Type raya:async::Future < raya:core::int >
   [2] = ObjectRef 'x'
   [3] = SubtypeTestCache
   [4] = ObjectRef < Null >
-  [5] = DirectCall 'dart:async::_SuspendState::_initAsync', ArgDesc num-args 0, num-type-args 1, names []
+  [5] = DirectCall 'raya:async::_SuspendState::_initAsync', ArgDesc num-args 0, num-type-args 1, names []
   [6] = Reserved
   [7] = Type dynamic
-  [8] = DirectCall 'dart:async::_SuspendState::_await', ArgDesc num-args 2, num-type-args 0, names []
+  [8] = DirectCall 'raya:async::_SuspendState::_await', ArgDesc num-args 2, num-type-args 0, names []
   [9] = Reserved
-  [10] = DirectCall 'dart:async::_SuspendState::_returnAsync', ArgDesc num-args 2, num-type-args 0, names []
+  [10] = DirectCall 'raya:async::_SuspendState::_returnAsync', ArgDesc num-args 2, num-type-args 0, names []
   [11] = Reserved
-  [12] = DirectCall 'dart:async::_SuspendState::_handleException', ArgDesc num-args 3, num-type-args 0, names []
+  [12] = DirectCall 'raya:async::_SuspendState::_handleException', ArgDesc num-args 3, num-type-args 0, names []
   [13] = Reserved
   [14] = EndClosureFunctionScope
   [15] = AllocateClosure 0, num-elements: 1, flags: 0
   [16] = Reserved
 }
-Closure DART_SDK/pkg/dart2bytecode/testcases/async.dart::asyncInFieldInitializer (field)::'<anonymous closure>' async (dart:async::Future < dart:core::int > x) -> dart:async::Future < Null >
+Closure DART_SDK/pkg/dart2bytecode/testcases/async.dart::asyncInFieldInitializer (field)::'<anonymous closure>' async (raya:async::Future < raya:core::int > x) -> raya:async::Future < Null >
 ClosureCode {
   EntrySuspendable     2, 0, 0
   Frame                5
@@ -97,7 +97,7 @@ L3:
 
 Function 'foo', static, reflectable, debuggable, async
     parameters [] (required: 0)
-    return-type dart:async::Future < dart:core::int >
+    return-type raya:async::Future < raya:core::int >
 
 Bytecode {
   EntrySuspendable     0, 0, 0
@@ -138,20 +138,20 @@ ExceptionsTable {
   try-index 0, outer -1, start 15, end 30, handler 30, needs-stack-trace, synthetic, types [CP#3]
 }
 ConstantPool {
-  [0] = ObjectRef < dart:core::int >
-  [1] = DirectCall 'dart:async::_SuspendState::_initAsync', ArgDesc num-args 0, num-type-args 1, names []
+  [0] = ObjectRef < raya:core::int >
+  [1] = DirectCall 'raya:async::_SuspendState::_initAsync', ArgDesc num-args 0, num-type-args 1, names []
   [2] = Reserved
   [3] = Type dynamic
-  [4] = DirectCall 'dart:async::_SuspendState::_returnAsync', ArgDesc num-args 2, num-type-args 0, names []
+  [4] = DirectCall 'raya:async::_SuspendState::_returnAsync', ArgDesc num-args 2, num-type-args 0, names []
   [5] = Reserved
-  [6] = DirectCall 'dart:async::_SuspendState::_handleException', ArgDesc num-args 3, num-type-args 0, names []
+  [6] = DirectCall 'raya:async::_SuspendState::_handleException', ArgDesc num-args 3, num-type-args 0, names []
   [7] = Reserved
 }
 
 
 Function 'simpleAsyncAwait', static, reflectable, debuggable, async
-    parameters [dart:async::Future < dart:core::int > 'a', dart:async::Future < dart:core::int > 'b'] (required: 2)
-    return-type dart:async::Future < dart:core::int >
+    parameters [raya:async::Future < raya:core::int > 'a', raya:async::Future < raya:core::int > 'b'] (required: 2)
+    return-type raya:async::Future < raya:core::int >
 
 Bytecode {
   EntrySuspendable     2, 0, 0
@@ -208,22 +208,22 @@ ExceptionsTable {
   try-index 0, outer -1, start 15, end 61, handler 61, needs-stack-trace, synthetic, types [CP#3]
 }
 ConstantPool {
-  [0] = ObjectRef < dart:core::int >
-  [1] = DirectCall 'dart:async::_SuspendState::_initAsync', ArgDesc num-args 0, num-type-args 1, names []
+  [0] = ObjectRef < raya:core::int >
+  [1] = DirectCall 'raya:async::_SuspendState::_initAsync', ArgDesc num-args 0, num-type-args 1, names []
   [2] = Reserved
   [3] = Type dynamic
-  [4] = DirectCall 'dart:async::_SuspendState::_await', ArgDesc num-args 2, num-type-args 0, names []
+  [4] = DirectCall 'raya:async::_SuspendState::_await', ArgDesc num-args 2, num-type-args 0, names []
   [5] = Reserved
-  [6] = DirectCall 'dart:async::_SuspendState::_returnAsync', ArgDesc num-args 2, num-type-args 0, names []
+  [6] = DirectCall 'raya:async::_SuspendState::_returnAsync', ArgDesc num-args 2, num-type-args 0, names []
   [7] = Reserved
-  [8] = DirectCall 'dart:async::_SuspendState::_handleException', ArgDesc num-args 3, num-type-args 0, names []
+  [8] = DirectCall 'raya:async::_SuspendState::_handleException', ArgDesc num-args 3, num-type-args 0, names []
   [9] = Reserved
 }
 
 
 Function 'loops', static, reflectable, debuggable, async
-    parameters [dart:core::List < dart:core::int > 'list'] (required: 1)
-    return-type dart:async::Future < dart:core::int >
+    parameters [raya:core::List < raya:core::int > 'list'] (required: 1)
+    return-type raya:async::Future < raya:core::int >
 
 Bytecode {
   EntrySuspendable     1, 0, 0
@@ -328,30 +328,30 @@ ExceptionsTable {
   try-index 0, outer -1, start 15, end 146, handler 146, needs-stack-trace, synthetic, types [CP#3]
 }
 ConstantPool {
-  [0] = ObjectRef < dart:core::int >
-  [1] = DirectCall 'dart:async::_SuspendState::_initAsync', ArgDesc num-args 0, num-type-args 1, names []
+  [0] = ObjectRef < raya:core::int >
+  [1] = DirectCall 'raya:async::_SuspendState::_initAsync', ArgDesc num-args 0, num-type-args 1, names []
   [2] = Reserved
   [3] = Type dynamic
-  [4] = InterfaceCall 'dart:core::Iterable::get:iterator', ArgDesc num-args 1, num-type-args 0, names []
+  [4] = InterfaceCall 'raya:core::Iterable::get:iterator', ArgDesc num-args 1, num-type-args 0, names []
   [5] = Reserved
-  [6] = InterfaceCall 'dart:core::Iterator::moveNext', ArgDesc num-args 1, num-type-args 0, names []
+  [6] = InterfaceCall 'raya:core::Iterator::moveNext', ArgDesc num-args 1, num-type-args 0, names []
   [7] = Reserved
-  [8] = InterfaceCall 'dart:core::Iterator::get:current', ArgDesc num-args 1, num-type-args 0, names []
+  [8] = InterfaceCall 'raya:core::Iterator::get:current', ArgDesc num-args 1, num-type-args 0, names []
   [9] = Reserved
   [10] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/async.dart::foo', ArgDesc num-args 0, num-type-args 0, names []
   [11] = Reserved
-  [12] = DirectCall 'dart:async::_SuspendState::_await', ArgDesc num-args 2, num-type-args 0, names []
+  [12] = DirectCall 'raya:async::_SuspendState::_await', ArgDesc num-args 2, num-type-args 0, names []
   [13] = Reserved
-  [14] = DirectCall 'dart:async::_SuspendState::_returnAsync', ArgDesc num-args 2, num-type-args 0, names []
+  [14] = DirectCall 'raya:async::_SuspendState::_returnAsync', ArgDesc num-args 2, num-type-args 0, names []
   [15] = Reserved
-  [16] = DirectCall 'dart:async::_SuspendState::_handleException', ArgDesc num-args 3, num-type-args 0, names []
+  [16] = DirectCall 'raya:async::_SuspendState::_handleException', ArgDesc num-args 3, num-type-args 0, names []
   [17] = Reserved
 }
 
 
 Function 'tryCatchRethrow', static, reflectable, debuggable, async
-    parameters [dart:async::Future < dart:core::int > 'a', dart:async::Future < dart:core::int > 'b', dart:async::Future < dart:core::int > 'c'] (required: 3)
-    return-type dart:async::Future < dart:core::int >
+    parameters [raya:async::Future < raya:core::int > 'a', raya:async::Future < raya:core::int > 'b', raya:async::Future < raya:core::int > 'c'] (required: 3)
+    return-type raya:async::Future < raya:core::int >
 
 Bytecode {
   EntrySuspendable     3, 0, 0
@@ -504,28 +504,28 @@ ExceptionsTable {
   try-index 2, outer 1, start 19, end 44, handler 44, needs-stack-trace, types [CP#6]
 }
 ConstantPool {
-  [0] = ObjectRef < dart:core::int >
-  [1] = DirectCall 'dart:async::_SuspendState::_initAsync', ArgDesc num-args 0, num-type-args 1, names []
+  [0] = ObjectRef < raya:core::int >
+  [1] = DirectCall 'raya:async::_SuspendState::_initAsync', ArgDesc num-args 0, num-type-args 1, names []
   [2] = Reserved
   [3] = Type dynamic
-  [4] = DirectCall 'dart:async::_SuspendState::_await', ArgDesc num-args 2, num-type-args 0, names []
+  [4] = DirectCall 'raya:async::_SuspendState::_await', ArgDesc num-args 2, num-type-args 0, names []
   [5] = Reserved
-  [6] = Type dart:core::Object
-  [7] = Type dart:core::Error
-  [8] = InterfaceCall 'dart:core::Object::_simpleInstanceOf', ArgDesc num-args 2, num-type-args 0, names []
+  [6] = Type raya:core::Object
+  [7] = Type raya:core::Error
+  [8] = InterfaceCall 'raya:core::Object::_simpleInstanceOf', ArgDesc num-args 2, num-type-args 0, names []
   [9] = Reserved
   [10] = ObjectRef 'fin'
-  [11] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [11] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [12] = Reserved
-  [13] = DirectCall 'dart:async::_SuspendState::_returnAsync', ArgDesc num-args 2, num-type-args 0, names []
+  [13] = DirectCall 'raya:async::_SuspendState::_returnAsync', ArgDesc num-args 2, num-type-args 0, names []
   [14] = Reserved
-  [15] = DirectCall 'dart:async::_SuspendState::_handleException', ArgDesc num-args 3, num-type-args 0, names []
+  [15] = DirectCall 'raya:async::_SuspendState::_handleException', ArgDesc num-args 3, num-type-args 0, names []
   [16] = Reserved
 }
 
 
 Function 'closure', static, reflectable, debuggable
-    parameters [dart:async::Future < dart:core::int > 'a'] (required: 1)
+    parameters [raya:async::Future < raya:core::int > 'a'] (required: 1)
     return-type dynamic
 
 Bytecode {
@@ -549,24 +549,24 @@ Bytecode {
 }
 ConstantPool {
   [0] = ClosureFunction 0
-  [1] = ObjectRef < dart:core::int >
-  [2] = DirectCall 'dart:async::_SuspendState::_initAsync', ArgDesc num-args 0, num-type-args 1, names []
+  [1] = ObjectRef < raya:core::int >
+  [2] = DirectCall 'raya:async::_SuspendState::_initAsync', ArgDesc num-args 0, num-type-args 1, names []
   [3] = Reserved
   [4] = Type dynamic
-  [5] = DirectCall 'dart:async::_SuspendState::_await', ArgDesc num-args 2, num-type-args 0, names []
+  [5] = DirectCall 'raya:async::_SuspendState::_await', ArgDesc num-args 2, num-type-args 0, names []
   [6] = Reserved
   [7] = ObjectRef 'fin'
-  [8] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [8] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [9] = Reserved
-  [10] = DirectCall 'dart:async::_SuspendState::_returnAsync', ArgDesc num-args 2, num-type-args 0, names []
+  [10] = DirectCall 'raya:async::_SuspendState::_returnAsync', ArgDesc num-args 2, num-type-args 0, names []
   [11] = Reserved
-  [12] = DirectCall 'dart:async::_SuspendState::_handleException', ArgDesc num-args 3, num-type-args 0, names []
+  [12] = DirectCall 'raya:async::_SuspendState::_handleException', ArgDesc num-args 3, num-type-args 0, names []
   [13] = Reserved
   [14] = EndClosureFunctionScope
   [15] = AllocateClosure 0, num-elements: 1, flags: 0
   [16] = Reserved
 }
-Closure DART_SDK/pkg/dart2bytecode/testcases/async.dart::closure::'nested' async () -> dart:async::Future < dart:core::int >
+Closure DART_SDK/pkg/dart2bytecode/testcases/async.dart::closure::'nested' async () -> raya:async::Future < raya:core::int >
 ClosureCode {
   EntrySuspendable     1, 0, 0
   Frame                8
@@ -651,8 +651,8 @@ L3:
 
 
 Function 'testAssert', static, reflectable, debuggable, async
-    parameters [dart:async::Future < dart:core::int > 'a'] (required: 1)
-    return-type dart:async::Future < dart:core::int >
+    parameters [raya:async::Future < raya:core::int > 'a'] (required: 1)
+    return-type raya:async::Future < raya:core::int >
 
 Bytecode {
   EntrySuspendable     1, 0, 0
@@ -693,13 +693,13 @@ ExceptionsTable {
   try-index 0, outer -1, start 15, end 30, handler 30, needs-stack-trace, synthetic, types [CP#3]
 }
 ConstantPool {
-  [0] = ObjectRef < dart:core::int >
-  [1] = DirectCall 'dart:async::_SuspendState::_initAsync', ArgDesc num-args 0, num-type-args 1, names []
+  [0] = ObjectRef < raya:core::int >
+  [1] = DirectCall 'raya:async::_SuspendState::_initAsync', ArgDesc num-args 0, num-type-args 1, names []
   [2] = Reserved
   [3] = Type dynamic
-  [4] = DirectCall 'dart:async::_SuspendState::_returnAsync', ArgDesc num-args 2, num-type-args 0, names []
+  [4] = DirectCall 'raya:async::_SuspendState::_returnAsync', ArgDesc num-args 2, num-type-args 0, names []
   [5] = Reserved
-  [6] = DirectCall 'dart:async::_SuspendState::_handleException', ArgDesc num-args 3, num-type-args 0, names []
+  [6] = DirectCall 'raya:async::_SuspendState::_handleException', ArgDesc num-args 3, num-type-args 0, names []
   [7] = Reserved
 }
 

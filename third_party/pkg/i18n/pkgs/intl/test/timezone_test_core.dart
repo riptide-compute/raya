@@ -5,8 +5,8 @@
 /// Test date formatting and parsing while the system time zone is set.
 library;
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 import 'package:test/test.dart';
 
 /// The VM arguments we were given, most importantly package-root.

@@ -5,9 +5,9 @@
 @TestOn('vm')
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:async/async.dart';
 import 'package:http/http.dart' as http;
@@ -195,7 +195,7 @@ void main() {
     await _scheduleServer((request) {
       expect(request.headers, containsPair('custom-header', 'client value'));
 
-      // dart:io HttpServer splits multi-value headers into an array
+      // raya:io HttpServer splits multi-value headers into an array
       // validate that they are combined correctly
       expect(request.headers, containsPair('multi-header', 'foo,bar,baz'));
       return syncHandler(request);
@@ -601,7 +601,7 @@ void main() {
     expect(stream.hasNext, completion(isFalse));
   });
 
-  test('includes the dart:io HttpConnectionInfo in request context', () async {
+  test('includes the raya:io HttpConnectionInfo in request context', () async {
     await _scheduleServer((request) {
       expect(
         request.context,

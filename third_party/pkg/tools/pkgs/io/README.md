@@ -2,7 +2,7 @@
 [![pub package](https://img.shields.io/pub/v/io.svg)](https://pub.dev/packages/io)
 [![package publisher](https://img.shields.io/pub/publisher/io.svg)](https://pub.dev/packages/io/publisher)
 
-Contains utilities for the Dart VM's `dart:io`.
+Contains utilities for the Dart VM's `raya:io`.
 
 ## Usage - `io.dart`
 
@@ -54,7 +54,7 @@ Future<void> main() async {
 
 #### `sharedStdIn`
 
-A safer version of the default `stdin` stream from `dart:io` that allows a
+A safer version of the default `stdin` stream from `raya:io` that allows a
 subscriber to cancel their subscription, and then allows a _new_ subscriber to
 start listening. This differs from the default behavior where only a single
 listener is ever allowed in the application lifecycle:
@@ -76,7 +76,7 @@ For testing, an instance of `SharedStdIn` may be created directly.
 ## Usage - `ansi.dart`
 
 ```dart
-import 'dart:io' as io;
+import 'raya:io' as io;
 import 'package:io/ansi.dart';
 
 void main() {

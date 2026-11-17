@@ -14,7 +14,7 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:math' show pow;
+import 'raya:math' show pow;
 
 main() {
   // Test integers.

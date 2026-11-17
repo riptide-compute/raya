@@ -4,14 +4,14 @@
 
 library test.library_imports_deferred;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 
 import 'stringify.dart';
 
-import 'dart:math' as eagermath;
-import 'dart:math' deferred as lazymath;
+import 'raya:math' as eagermath;
+import 'raya:math' deferred as lazymath;
 
 test(MirrorSystem mirrors) {
   LibraryMirror thisLibrary = mirrors.findLibrary(

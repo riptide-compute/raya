@@ -31,9 +31,9 @@ part 'test.dart';
 part of 'a.dart';
 
 import ''
-    if (dart.library.io) 'dart:missing_1'
-    if (dart.library.html) 'dart:async'
-    if (dart.library.async) 'dart:missing_2';
+    if (dart.library.io) 'raya:missing_1'
+    if (dart.library.html) 'raya:async'
+    if (dart.library.async) 'raya:missing_2';
 ''',
       [
         // The imported library '' can't have a part-of directive,
@@ -49,14 +49,14 @@ import ''
     await assertDiagnostics(
       r'''
 import ''
-    if (dart.library.io) 'dart:missing_1'
-    if (dart.library.html) 'dart:async'
-    if (dart.library.async) 'dart:missing_2';
+    if (dart.library.io) 'raya:missing_1'
+    if (dart.library.html) 'raya:async'
+    if (dart.library.async) 'raya:missing_2';
 ''',
       [
         error(diag.unusedImport, 7, 2),
-        lint(35, 16, messageContainsAll: ['dart:missing_1']),
-        lint(120, 16, messageContainsAll: ['dart:missing_2']),
+        lint(35, 16, messageContainsAll: ['raya:missing_1']),
+        lint(120, 16, messageContainsAll: ['raya:missing_2']),
       ],
     );
   }
@@ -103,9 +103,9 @@ part of 'test.dart';
     await assertDiagnostics(
       r'''
 import ''
-    if (dart.library.io) 'dart:missing_1'
-    if (dart.library.html) 'dart:async'
-    if (dart.library.async) 'dart:missing_2';
+    if (dart.library.io) 'raya:missing_1'
+    if (dart.library.html) 'raya:async'
+    if (dart.library.async) 'raya:missing_2';
 
 part 'a.dart';
 ''',

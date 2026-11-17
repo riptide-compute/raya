@@ -6,7 +6,7 @@
 // Library tag to be able to run in html test framework.
 library typed_data_hierarchy_int64_test;
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 

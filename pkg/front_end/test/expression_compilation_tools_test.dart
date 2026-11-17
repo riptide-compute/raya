@@ -20,10 +20,10 @@ void main() {
     [
       [
         // String, kNonNullable, 0 arguments.
-        "dart:core", "_OneByteString", "1", "0",
+        "raya:core", "_OneByteString", "1", "0",
       ],
     ],
-    [new ParsedType.interface("dart:core", "_OneByteString", 1)],
+    [new ParsedType.interface("raya:core", "_OneByteString", 1)],
   );
 
   // List<something it can't represent which thus becomes an explicit
@@ -32,13 +32,13 @@ void main() {
     [
       [
         // List, kNonNullable, 1 argument
-        "dart:core", "List", "1", "1",
+        "raya:core", "List", "1", "1",
         // we don't know what.
         "null",
       ],
     ],
     [
-      new ParsedType.interface("dart:core", "List", 1)
+      new ParsedType.interface("raya:core", "List", 1)
         ..arguments!.add(new ParsedType.nullType()),
     ],
   );
@@ -48,14 +48,14 @@ void main() {
     [
       [
         // List, kNonNullable, 1 argument
-        "dart:core", "_GrowableList", "1", "1",
+        "raya:core", "_GrowableList", "1", "1",
         // int, kNonNullable, 0 arguments
-        "dart:core", "int", "1", "0",
+        "raya:core", "int", "1", "0",
       ],
     ],
     [
-      new ParsedType.interface("dart:core", "_GrowableList", 1)
-        ..arguments!.add(new ParsedType.interface("dart:core", "int", 1)),
+      new ParsedType.interface("raya:core", "_GrowableList", 1)
+        ..arguments!.add(new ParsedType.interface("raya:core", "int", 1)),
     ],
   );
 
@@ -64,17 +64,17 @@ void main() {
     [
       [
         // Map, kNonNullable, 2 arguments
-        "dart:core", "Map", "1", "2",
+        "raya:core", "Map", "1", "2",
         // int, kNonNullable, 0 arguments
-        "dart:core", "int", "1", "0",
+        "raya:core", "int", "1", "0",
         // int, kNonNullable, 0 arguments
-        "dart:core", "int", "1", "0",
+        "raya:core", "int", "1", "0",
       ],
     ],
     [
-      new ParsedType.interface("dart:core", "Map", 1)
-        ..arguments!.add(new ParsedType.interface("dart:core", "int", 1))
-        ..arguments!.add(new ParsedType.interface("dart:core", "int", 1)),
+      new ParsedType.interface("raya:core", "Map", 1)
+        ..arguments!.add(new ParsedType.interface("raya:core", "int", 1))
+        ..arguments!.add(new ParsedType.interface("raya:core", "int", 1)),
     ],
   );
 
@@ -85,29 +85,29 @@ void main() {
     [
       [
         // String, kNonNullable, no arguments
-        "dart:core", "_OneByteString", "1", "0",
+        "raya:core", "_OneByteString", "1", "0",
       ],
       [
         // List, kNonNullable, 1 argument
-        "dart:core", "_GrowableList", "1", "1",
+        "raya:core", "_GrowableList", "1", "1",
         //  -> String, kNonNullable (i.e. the above is List<String>)
-        /**/ "dart:core", "String", "1", "0",
+        /**/ "raya:core", "String", "1", "0",
       ],
       [
         // Int, kNonNullable, no arguments
-        "dart:core", "_Smi", "1", "0",
+        "raya:core", "_Smi", "1", "0",
       ],
     ],
     <ParsedType>[
       // String
-      new ParsedType.interface("dart:core", "_OneByteString", 1),
+      new ParsedType.interface("raya:core", "_OneByteString", 1),
       // List<String>
-      new ParsedType.interface("dart:core", "_GrowableList", 1)
+      new ParsedType.interface("raya:core", "_GrowableList", 1)
         ..arguments!.addAll([
-          new ParsedType.interface("dart:core", "String", 1),
+          new ParsedType.interface("raya:core", "String", 1),
         ]),
       // int
-      new ParsedType.interface("dart:core", "_Smi", 1),
+      new ParsedType.interface("raya:core", "_Smi", 1),
     ],
   );
 
@@ -121,17 +121,17 @@ void main() {
     [
       [
         // String, kNonNullable, no arguments
-        "dart:core", "_OneByteString", "1", "0",
+        "raya:core", "_OneByteString", "1", "0",
       ],
       [
         // Int, kNonNullable, no arguments
-        "dart:core", "_Smi", "1", "0",
+        "raya:core", "_Smi", "1", "0",
       ],
       [
         // List, kNonNullable, 1 argument
-        "dart:core", "_GrowableList", "1", "1",
+        "raya:core", "_GrowableList", "1", "1",
         //  -> String, kNonNullable (i.e. the above is List<String>)
-        /**/ "dart:core", "String", "1", "0",
+        /**/ "raya:core", "String", "1", "0",
       ],
       [
         // "Bar", kNonNullable, no arguments
@@ -143,49 +143,49 @@ void main() {
       ],
       [
         // HashMap, kNonNullable, 2 arguments
-        "dart:collection", "_InternalLinkedHashMap", "1", "2",
+        "raya:collection", "_InternalLinkedHashMap", "1", "2",
         //   -> Map, kNonNullable, 2 arguments
-        /**/ "dart:core", "Map", "1", "2",
+        /**/ "raya:core", "Map", "1", "2",
         //   -> -> int, kNonNullable, no arguments
-        /*/**/*/ "dart:core", "int", "1", "0",
+        /*/**/*/ "raya:core", "int", "1", "0",
         //   -> -> List, kNonNullable, 1 argument
-        /*/**/*/ "dart:core", "List", "1", "1",
+        /*/**/*/ "raya:core", "List", "1", "1",
         //   -> -> -> int, kNonNullable, no arguments
-        /*/*/**/*/*/ "dart:core", "int", "1", "0",
+        /*/*/**/*/*/ "raya:core", "int", "1", "0",
         //   -> List, kNonNullable, 1 argument
-        "dart:core", "List", "1", "1",
+        "raya:core", "List", "1", "1",
         //   -> -> String, kNonNullable, no arguments
-        "dart:core", "String", "1", "0",
+        "raya:core", "String", "1", "0",
       ],
     ],
     <ParsedType>[
       // String
-      new ParsedType.interface("dart:core", "_OneByteString", 1),
+      new ParsedType.interface("raya:core", "_OneByteString", 1),
       // int
-      new ParsedType.interface("dart:core", "_Smi", 1),
+      new ParsedType.interface("raya:core", "_Smi", 1),
       // List<String>
-      new ParsedType.interface("dart:core", "_GrowableList", 1)
+      new ParsedType.interface("raya:core", "_GrowableList", 1)
         ..arguments!.addAll([
-          new ParsedType.interface("dart:core", "String", 1),
+          new ParsedType.interface("raya:core", "String", 1),
         ]),
       // Bar
       new ParsedType.interface("file://wherever/t.dart", "Bar", 1),
       // null value
       new ParsedType.nullType(),
       // HashMap<Map<int, List<int>>, List<String>>
-      new ParsedType.interface("dart:collection", "_InternalLinkedHashMap", 1)
+      new ParsedType.interface("raya:collection", "_InternalLinkedHashMap", 1)
         ..arguments!.addAll([
-          new ParsedType.interface("dart:core", "Map", 1)
+          new ParsedType.interface("raya:core", "Map", 1)
             ..arguments!.addAll([
-              new ParsedType.interface("dart:core", "int", 1),
-              new ParsedType.interface("dart:core", "List", 1)
+              new ParsedType.interface("raya:core", "int", 1),
+              new ParsedType.interface("raya:core", "List", 1)
                 ..arguments!.addAll([
-                  new ParsedType.interface("dart:core", "int", 1),
+                  new ParsedType.interface("raya:core", "int", 1),
                 ]),
             ]),
-          new ParsedType.interface("dart:core", "List", 1)
+          new ParsedType.interface("raya:core", "List", 1)
             ..arguments!.addAll([
-              new ParsedType.interface("dart:core", "String", 1),
+              new ParsedType.interface("raya:core", "String", 1),
             ]),
         ]),
     ],
@@ -196,18 +196,18 @@ void main() {
     [
       [
         //
-        /**/ "dart:_compact_hash", "_Set", "1", "1",
+        /**/ "raya:_compact_hash", "_Set", "1", "1",
         /*  */ "record", "1", "2", "1", "foo",
-        /*    */ "dart:core", "int", "1", "0",
-        /*    */ "dart:core", "int", "1", "0",
+        /*    */ "raya:core", "int", "1", "0",
+        /*    */ "raya:core", "int", "1", "0",
       ],
     ],
     [
-      new ParsedType.interface("dart:_compact_hash", "_Set", 1)
+      new ParsedType.interface("raya:_compact_hash", "_Set", 1)
         ..arguments!.add(
           new ParsedType.record(1, [null, "foo"])
-            ..arguments!.add(new ParsedType.interface("dart:core", "int", 1))
-            ..arguments!.add(new ParsedType.interface("dart:core", "int", 1)),
+            ..arguments!.add(new ParsedType.interface("raya:core", "int", 1))
+            ..arguments!.add(new ParsedType.interface("raya:core", "int", 1)),
         ),
     ],
   );

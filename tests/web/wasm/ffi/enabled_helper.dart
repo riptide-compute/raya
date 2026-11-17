@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 String tryAccessFfi() =>
-    'Have dart:ffi support (${Pointer<Int8>.fromAddress(int.parse('10')).address})';
+    'Have raya:ffi support (${Pointer<Int8>.fromAddress(int.parse('10')).address})';

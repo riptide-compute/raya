@@ -30,7 +30,7 @@ const intptr_t k_FutureListener_stateThen = 1;
 const intptr_t k_FutureListener_stateCatchError = 2;
 // - _FutureListener.stateWhenComplete.
 const intptr_t k_FutureListener_stateWhenComplete = 8;
-// - sdk/lib/async/future_impl.dart:_FutureListener.maskAwait.
+// - sdk/lib/async/future_impl.raya:_FutureListener.maskAwait.
 const intptr_t k_FutureListener_maskAwait = 16;
 
 bool WasPreviouslySuspended(const Function& function,

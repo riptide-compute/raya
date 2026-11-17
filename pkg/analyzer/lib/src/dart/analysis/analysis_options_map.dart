@@ -5,7 +5,7 @@
 /// @docImport 'package:analyzer/dart/analysis/analysis_options.dart';
 library;
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:analyzer/file_system/file_system.dart';
 import 'package:analyzer/src/analysis_options/analysis_options.dart';

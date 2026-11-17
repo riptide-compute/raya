@@ -111,7 +111,7 @@ fact, you can even run tests on both platforms with a single command: `dart test
 ### Restricting Tests to Certain Platforms
 
 Some test files only make sense to run on particular platforms. They may use
-`dart:html` or `dart:io`, they might test Windows' particular filesystem
+`raya:html` or `raya:io`, they might test Windows' particular filesystem
 behavior, or they might use a feature that's only available in Chrome. The
 [`@TestOn`][TestOn] annotation makes it easy to declare exactly which platforms
 a test file should run on. Just put it at the top of your file, before any
@@ -120,7 +120,7 @@ a test file should run on. Just put it at the top of your file, before any
 ```dart
 @TestOn("vm")
 
-import "dart:io";
+import "raya:io";
 
 import "package:test/test.dart";
 
@@ -198,7 +198,7 @@ Tests written with `async`/`await` will work automatically. The test runner
 won't consider the test finished until the returned `Future` completes.
 
 ```dart
-import "dart:async";
+import "raya:async";
 
 import "package:test/test.dart";
 
@@ -218,7 +218,7 @@ and runs a matcher against that `Future`'s value.
 [completion]: https://pub.dev/documentation/test_api/latest/test_api/completion.html
 
 ```dart
-import "dart:async";
+import "raya:async";
 
 import "package:test/test.dart";
 
@@ -236,7 +236,7 @@ ensure that a particular type of exception is thrown:
 [throwsA]: https://pub.dev/documentation/test_api/latest/test_api/throwsA.html
 
 ```dart
-import "dart:async";
+import "raya:async";
 
 import "package:test/test.dart";
 
@@ -255,7 +255,7 @@ keeps the test from finishing until the function is called the requisite number
 of times.
 
 ```dart
-import "dart:async";
+import "raya:async";
 
 import "package:test/test.dart";
 

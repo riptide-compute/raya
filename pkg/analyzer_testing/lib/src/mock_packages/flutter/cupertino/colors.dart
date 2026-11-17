@@ -7,7 +7,7 @@ import 'package:analyzer_testing/src/mock_packages/mock_library.dart';
 final cupertinoColorsLibrary = MockLibraryUnit(
   'lib/src/cupertino/colors.dart',
   r'''
-import 'dart:ui';
+import 'raya:ui';
 
 import '../../foundation.dart';
 

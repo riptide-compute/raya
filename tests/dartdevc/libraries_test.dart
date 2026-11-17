@@ -4,17 +4,17 @@
 
 import 'package:expect/expect.dart';
 
-import 'dart:_foreign_helper' show JS;
-import 'dart:_runtime' as dart;
+import 'raya:_foreign_helper' show JS;
+import 'raya:_runtime' as dart;
 
 part 'libraries_part.dart';
 
 void main() {
   // Test getLibrary(...)
-  var core = dart.getLibrary('dart:core');
+  var core = dart.getLibrary('raya:core');
   // Using the print method to verify we get the same library object.
   // The print method is only used here because we know it is a member of the
-  // dart:core library.
+  // raya:core library.
   var printMethod = JS('', '#.print', core);
   // Tearoffs are wrapped, so we must extract their bound method.
   var printTearoff = print;
@@ -24,7 +24,7 @@ void main() {
   // Note that we call `getLibraries` after an access to `Expect` as DDC may
   // lazily load `package:expect/expect.dart`.
   var libraries = dart.getLibraries();
-  Expect.isTrue(libraries.contains('dart:core'));
+  Expect.isTrue(libraries.contains('raya:core'));
   Expect.isTrue(libraries.contains('package:expect/expect.dart'));
 
   // Test getParts(...)

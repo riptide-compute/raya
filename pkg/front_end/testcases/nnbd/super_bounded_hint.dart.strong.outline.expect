@@ -28,7 +28,7 @@ library;
 //           ^
 // pkg/front_end/testcases/nnbd/super_bounded_hint.dart:14:17: Context: If you want 'F<A<dynamic>, A<Never>>' to be a super-bounded type, note that the inverted type 'F<A<Never>, A<Object?>>' must then satisfy its bounds, which it does not.
 //  - 'A' is from 'pkg/front_end/testcases/nnbd/super_bounded_hint.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // foo2a<X extends F<A<dynamic>, A<Never>>>() {}
 //                 ^
 //
@@ -42,7 +42,7 @@ library;
 //           ^
 // pkg/front_end/testcases/nnbd/super_bounded_hint.dart:15:17: Context: If you want 'F<A<dynamic>, A<Never>>' to be a super-bounded type, note that the inverted type 'F<A<Never>, A<Object?>>' must then satisfy its bounds, which it does not.
 //  - 'A' is from 'pkg/front_end/testcases/nnbd/super_bounded_hint.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // foo2b<X extends F>() {}
 //                 ^
 //
@@ -56,7 +56,7 @@ library;
 //           ^
 // pkg/front_end/testcases/nnbd/super_bounded_hint.dart:17:23: Context: If you want 'F<A<dynamic>, A<Never>>' to be a super-bounded type, note that the inverted type 'F<A<Never>, A<Object?>>' must then satisfy its bounds, which it does not.
 //  - 'A' is from 'pkg/front_end/testcases/nnbd/super_bounded_hint.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // class Foo3a<X extends F<A<dynamic>, A<Never>>> {}
 //                       ^
 //
@@ -70,7 +70,7 @@ library;
 //           ^
 // pkg/front_end/testcases/nnbd/super_bounded_hint.dart:19:23: Context: If you want 'F<A<dynamic>, A<Never>>' to be a super-bounded type, note that the inverted type 'F<A<Never>, A<Object?>>' must then satisfy its bounds, which it does not.
 //  - 'A' is from 'pkg/front_end/testcases/nnbd/super_bounded_hint.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // class Foo3b<X extends F> {}
 //                       ^
 //
@@ -100,7 +100,7 @@ library;
 //           ^
 // pkg/front_end/testcases/nnbd/super_bounded_hint.dart:11:7: Context: If you want 'F<A<dynamic>, A<Never>>' to be a super-bounded type, note that the inverted type 'F<A<Never>, A<Object?>>' must then satisfy its bounds, which it does not.
 //  - 'A' is from 'pkg/front_end/testcases/nnbd/super_bounded_hint.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // foo1a(F<A<dynamic>, A<Never>> x) {}
 //       ^
 //
@@ -114,7 +114,7 @@ library;
 //           ^
 // pkg/front_end/testcases/nnbd/super_bounded_hint.dart:12:7: Context: If you want 'F<A<dynamic>, A<Never>>' to be a super-bounded type, note that the inverted type 'F<A<Never>, A<Object?>>' must then satisfy its bounds, which it does not.
 //  - 'A' is from 'pkg/front_end/testcases/nnbd/super_bounded_hint.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // foo1b(F x) {}
 //       ^
 //
@@ -128,7 +128,7 @@ library;
 //           ^
 // pkg/front_end/testcases/nnbd/super_bounded_hint.dart:21:1: Context: If you want 'F<A<dynamic>, A<Never>>' to be a super-bounded type, note that the inverted type 'F<A<Never>, A<Object?>>' must then satisfy its bounds, which it does not.
 //  - 'A' is from 'pkg/front_end/testcases/nnbd/super_bounded_hint.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // F<A<dynamic>, A<Never>> foo4a() => throw 42;
 // ^
 //
@@ -142,7 +142,7 @@ library;
 //           ^
 // pkg/front_end/testcases/nnbd/super_bounded_hint.dart:22:1: Context: If you want 'F<A<dynamic>, A<Never>>' to be a super-bounded type, note that the inverted type 'F<A<Never>, A<Object?>>' must then satisfy its bounds, which it does not.
 //  - 'A' is from 'pkg/front_end/testcases/nnbd/super_bounded_hint.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // F foo4b() => throw 42;
 // ^
 //
@@ -156,7 +156,7 @@ library;
 //           ^
 // pkg/front_end/testcases/nnbd/super_bounded_hint.dart:24:17: Context: If you want 'F<A<dynamic>, A<Never>>' to be a super-bounded type, note that the inverted type 'F<A<Never>, A<Object?>>' must then satisfy its bounds, which it does not.
 //  - 'A' is from 'pkg/front_end/testcases/nnbd/super_bounded_hint.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // foo5a({required F<A<dynamic>, A<Never>> x}) {}
 //                 ^
 //
@@ -170,7 +170,7 @@ library;
 //           ^
 // pkg/front_end/testcases/nnbd/super_bounded_hint.dart:25:17: Context: If you want 'F<A<dynamic>, A<Never>>' to be a super-bounded type, note that the inverted type 'F<A<Never>, A<Object?>>' must then satisfy its bounds, which it does not.
 //  - 'A' is from 'pkg/front_end/testcases/nnbd/super_bounded_hint.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // foo5b({required F x}) {}
 //                 ^
 //
@@ -184,7 +184,7 @@ library;
 //           ^
 // pkg/front_end/testcases/nnbd/super_bounded_hint.dart:47:8: Context: If you want 'F<A<dynamic>, A<Never>>?' to be a super-bounded type, note that the inverted type 'F<A<Never>, A<Object?>>?' must then satisfy its bounds, which it does not.
 //  - 'A' is from 'pkg/front_end/testcases/nnbd/super_bounded_hint.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // foo7a([F<A<dynamic>, A<Never>>? x]) {}
 //        ^
 //
@@ -198,7 +198,7 @@ library;
 //           ^
 // pkg/front_end/testcases/nnbd/super_bounded_hint.dart:48:8: Context: If you want 'F<A<dynamic>, A<Never>>?' to be a super-bounded type, note that the inverted type 'F<A<Never>, A<Object?>>?' must then satisfy its bounds, which it does not.
 //  - 'A' is from 'pkg/front_end/testcases/nnbd/super_bounded_hint.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // foo7b([F? x]) {}
 //        ^
 //
@@ -243,7 +243,7 @@ library;
 //         ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef F<X extends self::A<X> = self::A<dynamic>, contravariant Y extends self::A<Y> = self::A<Never>> = (Y) → X;
 class A<X extends core::Object? = dynamic> extends core::Object {

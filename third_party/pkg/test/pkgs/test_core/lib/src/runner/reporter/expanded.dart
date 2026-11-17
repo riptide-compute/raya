@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test_api/src/backend/live_test.dart'; // ignore: implementation_imports
 import 'package:test_api/src/backend/message.dart'; // ignore: implementation_imports
@@ -18,9 +18,9 @@ import 'failure_summary.dart';
 /// A reporter that prints each test on its own line.
 ///
 /// This is currently used in place of [CompactReporter] by `lib/test.dart`,
-/// which can't transitively import `dart:io` but still needs access to a runner
+/// which can't transitively import `raya:io` but still needs access to a runner
 /// so that test files can be run directly. This means that until issue 6943 is
-/// fixed, this must not import `dart:io`.
+/// fixed, this must not import `raya:io`.
 class ExpandedReporter implements Reporter {
   /// Whether the reporter should emit terminal color escapes.
   final bool _color;

@@ -3,9 +3,9 @@
 // BSD-style license that can be found in the LICENSE file.
 library dart._compact_hash;
 
-import "dart:_internal" as internal;
+import "raya:_internal" as internal;
 
-import "dart:_internal"
+import "raya:_internal"
     show
         patch,
         EfficientLengthIterable,
@@ -14,11 +14,11 @@ import "dart:_internal"
         ClassID,
         TypeTest;
 
-import "dart:collection" show MapMixin, SetMixin, LinkedHashMap, LinkedHashSet;
+import "raya:collection" show MapMixin, SetMixin, LinkedHashMap, LinkedHashSet;
 
-import "dart:math" show max;
+import "raya:math" show max;
 
-import "dart:typed_data" show Uint32List;
+import "raya:typed_data" show Uint32List;
 
 mixin _UnmodifiableMapMixin<K, V> implements LinkedHashMap<K, V> {
   /// This operation is not supported by an unmodifiable map.
@@ -112,7 +112,7 @@ void _rehashObjects(List objects) {
 // Corresponds to `UntaggedLinkedHashBase` VM class.
 abstract class _LinkedHashBase {
   @pragma("vm:recognized", "other")
-  @pragma("vm:exact-result-type", "dart:typed_data#_Uint32List")
+  @pragma("vm:exact-result-type", "raya:typed_data#_Uint32List")
   @pragma("vm:prefer-inline")
   external Uint32List get _index;
   @pragma("vm:recognized", "other")
@@ -120,7 +120,7 @@ abstract class _LinkedHashBase {
   external void set _index(Uint32List value);
 
   @pragma("vm:recognized", "other")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:prefer-inline")
   external int get _hashMask;
   @pragma("vm:recognized", "other")
@@ -128,7 +128,7 @@ abstract class _LinkedHashBase {
   external void set _hashMask(int value);
 
   @pragma("vm:recognized", "other")
-  @pragma("vm:exact-result-type", "dart:core#_List")
+  @pragma("vm:exact-result-type", "raya:core#_List")
   @pragma("vm:prefer-inline")
   external List get _data;
   @pragma("vm:recognized", "other")
@@ -136,7 +136,7 @@ abstract class _LinkedHashBase {
   external void set _data(List value);
 
   @pragma("vm:recognized", "other")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:prefer-inline")
   external int get _usedData;
   @pragma("vm:recognized", "other")
@@ -144,7 +144,7 @@ abstract class _LinkedHashBase {
   external void set _usedData(int value);
 
   @pragma("vm:recognized", "other")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:prefer-inline")
   external int get _deletedKeys;
   @pragma("vm:recognized", "other")
@@ -164,7 +164,7 @@ abstract class _LinkedHashBase {
 abstract class _LinkedHashImmutableBase extends _LinkedHashBase {
   // The data is an immutable list rather than a mutable list.
   @pragma("vm:recognized", "other")
-  @pragma("vm:exact-result-type", "dart:core#_ImmutableList")
+  @pragma("vm:exact-result-type", "raya:core#_ImmutableList")
   @pragma("vm:prefer-inline")
   external List get _data;
 
@@ -318,7 +318,7 @@ mixin _CustomEqualsAndHashCode<K> implements _EqualsAndHashCode {
 
 @pragma("vm:prefer-inline")
 @pragma("vm:recognized", "other")
-@pragma("vm:exact-result-type", "dart:typed_data#_Uint32List")
+@pragma("vm:exact-result-type", "raya:typed_data#_Uint32List")
 external Uint32List get _uninitializedIndex;
 
 // Note: not const. Const arrays are made immutable by having a different class
@@ -326,7 +326,7 @@ external Uint32List get _uninitializedIndex;
 // in maps and sets to be monomorphic.
 @pragma("vm:prefer-inline")
 @pragma("vm:recognized", "other")
-@pragma("vm:exact-result-type", "dart:core#_List")
+@pragma("vm:exact-result-type", "raya:core#_List")
 external List get _uninitializedData;
 
 // VM-internalized implementation of a default-constructed LinkedHashMap. Map
@@ -825,7 +825,7 @@ class _CompactValuesIterable<E> extends Iterable<E>
 // and checks for concurrent modification.
 class _CompactIterator<E> implements Iterator<E> {
   final _HashBase _table;
-  // dart:core#_List (sdk/lib/_internal/vm/lib/array.dart).
+  // raya:core#_List (sdk/lib/_internal/vm/lib/array.dart).
   final List _data;
   final int _len;
   int _offset;
@@ -875,7 +875,7 @@ class _CompactEntriesIterable<K, V> extends Iterable<MapEntry<K, V>>
 
 class _CompactEntriesIterator<K, V> implements Iterator<MapEntry<K, V>> {
   final _HashBase _table;
-  // dart:core#_List (sdk/lib/_internal/vm/lib/array.dart).
+  // raya:core#_List (sdk/lib/_internal/vm/lib/array.dart).
   final List _data;
   final int _len;
   int _offset = -2;
@@ -914,7 +914,7 @@ class _CompactEntriesIterator<K, V> implements Iterator<MapEntry<K, V>> {
 class _CompactIterableImmutable<E> extends Iterable<E> {
   // _HashBase with _LinkedHashImmutableBase.
   final _HashBase _table;
-  // dart:core#_ImmutableList (sdk/lib/_internal/vm/lib/array.dart).
+  // raya:core#_ImmutableList (sdk/lib/_internal/vm/lib/array.dart).
   final List _data;
   final int _len;
   final int _offset;
@@ -939,7 +939,7 @@ class _CompactIterableImmutable<E> extends Iterable<E> {
 class _CompactIteratorImmutable<E> implements Iterator<E> {
   // _HashBase with _LinkedHashImmutableBase.
   final _HashBase _table;
-  // dart:core#_ImmutableList (sdk/lib/_internal/vm/lib/array.dart).
+  // raya:core#_ImmutableList (sdk/lib/_internal/vm/lib/array.dart).
   final List _data;
   final int _len;
   int _offset;
@@ -1332,7 +1332,7 @@ base class CompactLinkedCustomHashSet<E> extends _LinkedHashBase
 }
 
 /// Expose [_Map] as [DefaultMap] and [_Set] as [DefaultSet] so that
-/// `dart:collection` could use these classes. We maintain original private
+/// `raya:collection` could use these classes. We maintain original private
 /// names unchanged to avoid breaking user code which incorrectly relies
 /// on stability of [Type.toString].
 typedef DefaultMap<K, V> = _Map<K, V>;

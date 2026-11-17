@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
-import 'dart:convert';
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:collection';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:isolate';
 import 'package:analyzer/dart/analysis/analysis_context_collection.dart';
 import 'package:analyzer/dart/analysis/results.dart';
 import 'package:analyzer/dart/element/element.dart';
@@ -131,7 +131,7 @@ Future<File> createJsTypeSupertypeContext() async {
     p.join(bindingsGeneratorPath, '_js_supertypes_src.dart'),
   ).create();
   await contextFile.writeAsString('''
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 @JS()
 external JSPromise get promise;
@@ -139,29 +139,29 @@ external JSPromise get promise;
   return contextFile;
 }
 
-/// Generates a map of the JS type hierarchy defined in `dart:js_interop` that's
+/// Generates a map of the JS type hierarchy defined in `raya:js_interop` that's
 /// used by both translators.
-/// Computes the JS type hierarchy defined in `dart:js_interop` as a Dart
+/// Computes the JS type hierarchy defined in `raya:js_interop` as a Dart
 /// script.
 Future<String> computeJsTypeSupertypes() async {
   final contextFile = await createJsTypeSupertypeContext();
   try {
-    // Use a file that uses `dart:js_interop` for analysis.
+    // Use a file that uses `raya:js_interop` for analysis.
     final contextCollection = AnalysisContextCollection(
       includedPaths: [contextFile.path],
     );
     final session = contextCollection.contexts.single.currentSession;
-    final result = await session.getLibraryByUri('dart:js_interop');
+    final result = await session.getLibraryByUri('raya:js_interop');
     final dartJsInterop = (result as LibraryElementResult).element;
     final definedNames = dartJsInterop.exportNamespace.definedNames2;
-    // `SplayTreeMap` to avoid moving types around in `dart:js_interop`
+    // `SplayTreeMap` to avoid moving types around in `raya:js_interop`
     // affecting the code generation.
     final jsTypeSupertypes = SplayTreeMap<String, String?>();
     for (final name in definedNames.keys) {
       final element = definedNames[name];
       if (element is ExtensionTypeElement) {
         // JS types are any extension type that starts with 'JS' in
-        // `dart:js_interop`.
+        // `raya:js_interop`.
         bool isJSType(InterfaceElement element) =>
             element is ExtensionTypeElement &&
             element.library == dartJsInterop &&

@@ -4,8 +4,8 @@
 
 // @dart=2.16
 
-import 'dart:ffi';
-import 'dart:io';
+import 'raya:ffi';
+import 'raya:io';
 
 typedef Free = NativeFunction<Void Function(Pointer)>;
 final free = DynamicLibrary.process().lookup<Free>('free');

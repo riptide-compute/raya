@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:js_interop';
+import 'raya:convert';
+import 'raya:js_interop';
 
 import 'package:code_builder/code_builder.dart';
 import 'package:dart_style/dart_style.dart';
@@ -219,7 +219,7 @@ class TransformResult {
           l.annotations.add(
             refer(
               'JS',
-              'dart:js_interop',
+              'raya:js_interop',
             ).call([literalString(moduleAnnotation)]),
           );
         }

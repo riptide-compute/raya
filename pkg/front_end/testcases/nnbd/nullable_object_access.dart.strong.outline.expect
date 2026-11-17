@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class CustomType extends core::Object implements core::Type {
   synthetic constructor •() → self::CustomType

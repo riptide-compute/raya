@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
-/// Large sample struct for dart:ffi library.
+/// Large sample struct for raya:ffi library.
 final class VeryLargeStruct extends Struct {
   @Int8()
   external int a;

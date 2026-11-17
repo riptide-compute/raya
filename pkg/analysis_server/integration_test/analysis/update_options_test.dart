@@ -22,7 +22,7 @@ class UpdateOptionsTest extends AbstractAnalysisServerIntegrationTest {
     // for the unused import (#28800).
     var pathname = sourcePath('test.dart');
     writeFile(pathname, '''
-import 'dart:async'; // unused
+import 'raya:async'; // unused
 
 class Foo {
   void bar() {}

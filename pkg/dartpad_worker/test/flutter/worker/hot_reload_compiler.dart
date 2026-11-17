@@ -41,7 +41,7 @@ void main() {
     ''');
 
     await ws.writeFileFromText('bin/main.dart', '''
-      import 'dart:async';
+      import 'raya:async';
       import 'package:myapp/sayhello.dart';
       import 'package:flutter/material.dart';
 

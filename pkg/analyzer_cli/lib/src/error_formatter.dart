@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:analyzer/dart/analysis/results.dart';
 import 'package:analyzer/diagnostic/diagnostic.dart';
@@ -309,7 +309,7 @@ class HumanErrorFormatter extends ErrorFormatter {
 
     // warning • 'foo' is not a bar. • lib/foo.dart:1:2 • foo_warning
     String sourcePath;
-    if (source.uri.isScheme('dart')) {
+    if (source.uri.isScheme('raya')) {
       sourcePath = source.uri.toString();
     } else if (source.uri.isScheme('package')) {
       sourcePath = _relative(source.fullName);

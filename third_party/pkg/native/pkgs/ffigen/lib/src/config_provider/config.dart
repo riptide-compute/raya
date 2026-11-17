@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:logging/logging.dart';
 import 'package:meta/meta.dart';
@@ -11,7 +11,7 @@ import '../code_generator.dart';
 import '../ffigen.dart';
 import 'config_types.dart';
 
-/// The generator that generates bindings for `dart:ffi` from C and Objective-C
+/// The generator that generates bindings for `raya:ffi` from C and Objective-C
 /// headers.
 // TODO: Add a code snippet example.
 final class FfiGenerator {
@@ -727,7 +727,7 @@ final class Output {
   });
 }
 
-/// The style of `dart:ffi` bindings to generate.
+/// The style of `raya:ffi` bindings to generate.
 ///
 /// Either static bindings ([NativeExternalBindings]) or dynamic bindings
 /// ([DynamicLibraryBindings]).

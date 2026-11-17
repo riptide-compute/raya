@@ -1282,8 +1282,7 @@ abstract class InferenceVisitorBase implements InferenceVisitor {
           onType,
           onTypeInstantiateToBounds,
           target,
-          isPlatform: extensionBuilder.libraryBuilder.importUri.isScheme(
-            'dart',
+          isPlatform: extensionBuilder.libraryBuilder.importUri.isScheme('raya',
           ),
         );
         if (noneMoreSpecific.isNotEmpty) {

@@ -5,8 +5,8 @@
 // VMOptions=--worker-thread-priority=-1
 // A priority of -1 means THREAD_PRIORITY_BELOW_NORMAL on windows
 
-import 'dart:ffi';
-import 'dart:io';
+import 'raya:ffi';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 

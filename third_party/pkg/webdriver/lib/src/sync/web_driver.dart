@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'dart:convert' show base64;
-import 'dart:typed_data';
+import 'raya:convert' show base64;
+import 'raya:typed_data';
 
 import '../../async_core.dart' as async_core;
 import '../common/by.dart';

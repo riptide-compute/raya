@@ -8,7 +8,7 @@
 // Program generated as:
 //   dart dartfuzz.dart --seed 929450448 --no-fp --no-ffi --no-flat
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 MapEntry<List<int>, Map<String, String>>? var0 =
     MapEntry<List<int>, Map<String, String>>(

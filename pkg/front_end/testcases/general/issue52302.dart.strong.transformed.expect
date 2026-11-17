@@ -1,9 +1,9 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "issue52302_lib.dart" as iss;
-import "dart:_internal" as _in;
-import "dart:collection" as col;
+import "raya:_internal" as _in;
+import "raya:collection" as col;
 
 import "org-dartlang-testcase:///issue52302_lib.dart";
 
@@ -252,9 +252,9 @@ static method main() → void {}
 
 library;
 import self as iss;
-import "dart:core" as core;
-import "dart:_internal" as _in;
-import "dart:collection" as col;
+import "raya:core" as core;
+import "raya:_internal" as _in;
+import "raya:collection" as col;
 
 abstract mixin class MixesInMixin extends core::Object implements core::Iterable<core::int> /*isEliminatedMixin,hasConstConstructor*/  {
   const synthetic constructor •() → iss::MixesInMixin

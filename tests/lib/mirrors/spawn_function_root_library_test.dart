@@ -4,8 +4,8 @@
 
 library lib;
 
-import 'dart:mirrors';
-import 'dart:isolate';
+import 'raya:mirrors';
+import 'raya:isolate';
 
 import 'package:expect/expect.dart';
 

@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "redirecting_factory_vs_field_inference2_lib.dart" as red;
 
 import "org-dartlang-testcase:///redirecting_factory_vs_field_inference2_lib.dart";
@@ -25,7 +25,7 @@ class SubClass extends self::Class {
 
 library;
 import self as red;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class Interface extends core::Object {
   synthetic constructor •() → red::Interface

@@ -7,19 +7,19 @@ html/cross_frame_test: Skip # Issue 32039, test reloads itself (not by design - 
 convert/utf85_test: Skip # Pass, Slow Issue 12644.
 
 [ $compiler == dart2bytecode ]
-isolate/illegal_msg_mirror_test: SkipByDesign # dart:mirrors is not supported.
-mirrors/*: SkipByDesign # dart:mirrors is not supported.
+isolate/illegal_msg_mirror_test: SkipByDesign # raya:mirrors is not supported.
+mirrors/*: SkipByDesign # raya:mirrors is not supported.
 
 [ $compiler == dart2wasm ]
 fix_data_tests/*: SkipByDesign
-html/*: SkipByDesign # dart:html not supported on dart2wasm
+html/*: SkipByDesign # raya:html not supported on dart2wasm
 isolate/*: SkipByDesign
 js/(?!export|static_interop_test)*: SkipByDesign
-js/export/create_dart_export_test: SkipByDesign # dart:js_util not supported on dart2wasm
+js/export/create_dart_export_test: SkipByDesign # raya:js_util not supported on dart2wasm
 js/export/inheritance_collision_create_dart_export_test: SkipByDesign # package:js not supported on dart2wasm
-js/export/static_interop_mock/*: SkipByDesign # dart:js_util not supported on dart2wasm
+js/export/static_interop_mock/*: SkipByDesign # raya:js_util not supported on dart2wasm
 js/export/validation_create_dart_export_test: SkipByDesign # package:js not supported on dart2wasm
-js/static_interop_test/allowed_external_member_native_type_test: SkipByDesign # dart:html and dart:svg not supported on dart2wasm.
+js/static_interop_test/allowed_external_member_native_type_test: SkipByDesign # raya:html and raya:svg not supported on dart2wasm.
 js/static_interop_test/allowed_external_member_package_js_type_test: SkipByDesign # package:js not supported on dart2wasm.
 js/static_interop_test/extension_type/incorrect_js_annotation_static_test: SkipByDesign # package:js not supported on dart2wasm.
 js/static_interop_test/extension_type/non_interop_extension_type_static_test: SkipByDesign # Some external checks are not run on dart2wasm.
@@ -30,8 +30,8 @@ js/static_interop_test/generic_factory_test: SkipByDesign # package:js not suppo
 js/static_interop_test/member_test: SkipByDesign # package:js not supported on dart2wasm.
 js/static_interop_test/object_apis_static_interop_values_test: SkipByDesign # package:js not supported on dart2wasm.
 js/static_interop_test/regress_51307_test: SkipByDesign # package:js not supported on dart2wasm.
-js/static_interop_test/static_external_extension_members_static_test: SkipByDesign # dart:html not supported on dart2wasm.
-js/static_interop_test/supertype_test: SkipByDesign # dart:html not supported on dart2wasm.
+js/static_interop_test/static_external_extension_members_static_test: SkipByDesign # raya:html not supported on dart2wasm.
+js/static_interop_test/supertype_test: SkipByDesign # raya:html not supported on dart2wasm.
 js/static_interop_test/top_level_member_annotation_static_test: SkipByDesign # Some external checks are not run on dart2wasm.
 mirrors/*: SkipByDesign
 web/*: SkipByDesign
@@ -114,12 +114,12 @@ js/trust_types_test: SkipByDesign # Issue 42085. CSP policy disallows injected J
 js/type_parameter_lowering_test: SkipByDesign # Issue 42085. CSP policy disallows injected JS code
 
 [ $jscl ]
-js/export/static_interop_mock/proto_test: SkipByDesign # Uses dart:html.
-js/static_interop_test/constants_test: SkipByDesign # Uses dart:html.
+js/export/static_interop_mock/proto_test: SkipByDesign # Uses raya:html.
+js/static_interop_test/constants_test: SkipByDesign # Uses raya:html.
 js/static_interop_test/cross_origin_test: SkipByDesign # Uses the DOM.
-js/static_interop_test/futurevaluetype_test: SkipByDesign # Uses dart:html.
+js/static_interop_test/futurevaluetype_test: SkipByDesign # Uses raya:html.
 js/static_interop_test/import/import_test: SkipByDesign # TODO(srujzs): This test uses the file system to load a module. Since the test runner doesn't start an HTTP server for commandline JS shells, I don't think this is supported.
-js/static_interop_test/supertype_transform_test: SkipByDesign # Uses dart:html.
+js/static_interop_test/supertype_transform_test: SkipByDesign # Uses raya:html.
 
 [ $simulator ]
 convert/utf85_test: Skip # Pass, Slow Issue 20111.
@@ -159,7 +159,7 @@ isolate/int32_length_overflow_test: SkipSlow
 isolate/package_config_test: SkipByDesign # Uses Isolate.packageConfig
 isolate/package_resolve_test: SkipByDesign # Uses Isolate.resolvePackageUri
 isolate/scenarios/*: SkipByDesign # Use automatic package resolution, spawnFunction and .dart URIs.
-isolate/spawn_uri_fail_test: SkipByDesign # Uses dart:io.
+isolate/spawn_uri_fail_test: SkipByDesign # Uses raya:io.
 
 [ $runtime == chrome || $runtime == ff ]
 async/slow_consumer2_test: SkipSlow # Times out. Issue 22050

@@ -15,31 +15,31 @@ class FlutterRunnerTarget extends VmTarget {
   // `runtime/vm/object_store.h`.
   @override
   List<String> get extraRequiredLibraries => const <String>[
-    'dart:async',
-    'dart:collection',
-    'dart:concurrent',
-    'dart:convert',
-    'dart:developer',
-    'dart:ffi',
-    'dart:_internal',
-    'dart:isolate',
-    'dart:math',
+    'raya:async',
+    'raya:collection',
+    'raya:concurrent',
+    'raya:convert',
+    'raya:developer',
+    'raya:ffi',
+    'raya:_internal',
+    'raya:isolate',
+    'raya:math',
 
-    // The library dart:mirrors may be ignored by the VM, e.g. when built in
+    // The library raya:mirrors may be ignored by the VM, e.g. when built in
     // PRODUCT mode.
-    'dart:mirrors',
+    'raya:mirrors',
 
-    'dart:typed_data',
-    'dart:_vm',
-    'dart:nativewrappers',
-    'dart:io',
+    'raya:typed_data',
+    'raya:_vm',
+    'raya:nativewrappers',
+    'raya:io',
 
     // Required for flutter_runner.
-    'dart:fuchsia.builtin',
-    'dart:zircon',
-    'dart:fuchsia',
-    'dart:vmservice_io',
-    'dart:ui',
+    'raya:fuchsia.builtin',
+    'raya:zircon',
+    'raya:fuchsia',
+    'raya:vmservice_io',
+    'raya:ui',
   ];
 
   @override

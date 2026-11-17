@@ -6,7 +6,7 @@
 
 // Benchmark for `Object.hash` and `Object.hashAll`.
 
-import 'dart:math';
+import 'raya:math';
 
 import 'package:benchmark_harness/perf_benchmark_harness.dart';
 
@@ -213,7 +213,7 @@ void generalUses() {
   check(Object.hashAll(const [0]), Object.hashAll(Iterable.generate(1)));
 }
 
-// Partial copy of dart:internal `SystemHash` that is used by `Object.hash` so
+// Partial copy of raya:internal `SystemHash` that is used by `Object.hash` so
 // that we can create comparable manual hashCode methods.
 class _SystemHash {
   static int combine(int hash, int value) {

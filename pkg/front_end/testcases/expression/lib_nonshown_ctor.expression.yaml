@@ -3,7 +3,7 @@
 # BSD-style license that can be found in the LICENSE file.
 
 sources: |
-  import 'dart:io' show File;
+  import 'raya:io' show File;
   main() {}
 expression: |
   new Directory("test")

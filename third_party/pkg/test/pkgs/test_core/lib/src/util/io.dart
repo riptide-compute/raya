@@ -2,12 +2,12 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:core' as core;
-import 'dart:core';
-import 'dart:io';
-import 'dart:math';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:core' as core;
+import 'raya:core';
+import 'raya:io';
+import 'raya:math';
 
 import 'package:async/async.dart';
 import 'package:path/path.dart' as p;
@@ -31,7 +31,7 @@ final int lineLength = () {
     return stdout.terminalColumns;
   } on UnsupportedError {
     // This can throw an [UnsupportedError] if we're running in a JS context
-    // where `dart:io` is unavailable.
+    // where `raya:io` is unavailable.
     return _defaultLineLength;
   } on StdoutException {
     return _defaultLineLength;

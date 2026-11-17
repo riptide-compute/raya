@@ -1,6 +1,6 @@
-import 'dart:async' show FutureOr;
+import 'raya:async' show FutureOr;
 
-import 'dart:collection' show LinkedHashMap, LinkedHashSet;
+import 'raya:collection' show LinkedHashMap, LinkedHashSet;
 
 main() async {}
 

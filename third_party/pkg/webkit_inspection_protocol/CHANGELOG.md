@@ -98,11 +98,11 @@
 
 ## 0.3.4
 - Several fixes for strong mode at runtime issues
-- Rename uses of deprecated dart:io constants
+- Rename uses of deprecated raya:io constants
 
 ## 0.3.3
 - Upgrade the Dart SDK minimum to 2.0.0-dev
-- Rename uses of deprecated dart:convert constants
+- Rename uses of deprecated raya:convert constants
 
 ## 0.3.2
 - Analysis fixes for strong mode

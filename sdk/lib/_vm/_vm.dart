@@ -4,7 +4,7 @@
 
 library dart._vm;
 
-import "dart:_internal" show unsafeCast;
+import "raya:_internal" show unsafeCast;
 
 @pragma("vm:deeply-immutable")
 @pragma('vm:entry-point')

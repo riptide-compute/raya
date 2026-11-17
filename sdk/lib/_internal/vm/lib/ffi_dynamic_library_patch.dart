@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:_internal" show patch;
-import 'dart:typed_data';
-import 'dart:isolate';
-import 'dart:typed_data';
+import "raya:_internal" show patch;
+import 'raya:typed_data';
+import 'raya:isolate';
+import 'raya:typed_data';
 
 @pragma("vm:external-name", "Ffi_dl_open")
 external DynamicLibrary _open(String path);

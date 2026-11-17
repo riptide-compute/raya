@@ -6,7 +6,7 @@
 // separate phrases.
 // ignore_for_file: non_constant_identifier_names
 
-import 'dart:math';
+import 'raya:math';
 
 import 'package:analysis_server/src/protocol_server.dart' hide Element;
 import 'package:analysis_server/src/services/correction/source_buffer.dart';

@@ -78,9 +78,9 @@
 /// suite.
 library;
 
-import 'dart:convert';
-import 'dart:math' show min;
-import 'dart:typed_data';
+import 'raya:convert';
+import 'raya:math' show min;
+import 'raya:typed_data';
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 import 'package:expect/expect.dart';

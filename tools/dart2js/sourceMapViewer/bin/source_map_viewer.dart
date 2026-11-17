@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 import 'package:http_server/http_server.dart' as http_server;
 import 'package:route/server.dart';
 import 'package:path/path.dart';

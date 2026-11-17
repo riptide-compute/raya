@@ -40,21 +40,21 @@ class UriTranslatorImplTest {
       return translator.isPlatformImplementation(uri);
     }
 
-    expect(isPlatform('dart:core/string.dart'), isTrue);
-    expect(isPlatform('dart:core'), isFalse);
-    expect(isPlatform('dart:_builtin'), isTrue);
+    expect(isPlatform('raya:core/string.dart'), isTrue);
+    expect(isPlatform('raya:core'), isFalse);
+    expect(isPlatform('raya:_builtin'), isTrue);
     expect(isPlatform('org-dartlang-test:///sdk/math/math.dart'), isFalse);
   }
 
   void test_translate_dart() {
     expect(
-      translator.translate(Uri.parse('dart:core')),
+      translator.translate(Uri.parse('raya:core')),
       Uri.parse('org-dartlang-test:///sdk/core/core.dart'),
     );
-    expect(translator.translate(Uri.parse('dart:core/string.dart')), null);
+    expect(translator.translate(Uri.parse('raya:core/string.dart')), null);
 
     expect(
-      translator.translate(Uri.parse('dart:math')),
+      translator.translate(Uri.parse('raya:math')),
       Uri.parse('org-dartlang-test:///sdk/math/math.dart'),
     );
   }

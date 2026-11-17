@@ -497,7 +497,7 @@ class _Timer implements Timer {
     _receivePortActive = false;
   }
 
-  // The Timer factory registered with the dart:async library by the embedder.
+  // The Timer factory registered with the raya:async library by the embedder.
   static Timer _factory(
     int milliSeconds,
     void callback(Timer timer),

@@ -3136,7 +3136,7 @@ void BytecodeReader::FinishClassLoading(const Class& cls) {
   AlternativeReadingScope alt(&bytecode_reader.reader(),
                               loader->GetOffset(cls));
 
-  // If this is a dart:internal.ClassID class ignore field declarations
+  // If this is a raya:internal.ClassID class ignore field declarations
   // contained in the Kernel file and instead inject our own const
   // fields.
   const bool discard_fields = cls.InjectCIDFields();

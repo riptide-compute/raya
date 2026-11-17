@@ -3,15 +3,15 @@ library test;
 // Problems in library:
 //
 // pkg/front_end/testcases/inference/generic_methods_infer_js_builtin.dart:8:8: Error: Can't access platform private library.
-// import 'dart:_foreign_helper' show JS; // error
+// import 'raya:_foreign_helper' show JS; // error
 //        ^
 //
-// pkg/front_end/testcases/inference/generic_methods_infer_js_builtin.dart:8:8: Error: Dart library 'dart:_foreign_helper' is not available on this platform.
-// import 'dart:_foreign_helper' show JS; // error
+// pkg/front_end/testcases/inference/generic_methods_infer_js_builtin.dart:8:8: Error: Dart library 'raya:_foreign_helper' is not available on this platform.
+// import 'raya:_foreign_helper' show JS; // error
 //        ^
-// Context: The unavailable library 'dart:_foreign_helper' is imported through these paths:
+// Context: The unavailable library 'raya:_foreign_helper' is imported through these paths:
 //
-//     generic_methods_infer_js_builtin.dart => dart:_foreign_helper
+//     generic_methods_infer_js_builtin.dart => raya:_foreign_helper
 //
 //
 // pkg/front_end/testcases/inference/generic_methods_infer_js_builtin.dart:11:14: Error: Method not found: 'JS'.
@@ -23,9 +23,9 @@ library test;
 //           ^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
-import "dart:_foreign_helper" show JS;
+import "raya:_foreign_helper" show JS;
 
 static method test() → dynamic {
   core::String x = invalid-expression "pkg/front_end/testcases/inference/generic_methods_infer_js_builtin.dart:11:14: Error: Method not found: 'JS'.

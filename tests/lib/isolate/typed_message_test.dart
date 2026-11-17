@@ -7,12 +7,12 @@
 
 library TypedMessageTest;
 
-import "dart:async";
+import "raya:async";
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 
-import "dart:isolate";
+import "raya:isolate";
 
 void logMessages(SendPort replyTo) {
   print("Starting log server.");

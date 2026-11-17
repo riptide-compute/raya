@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
@@ -18,7 +18,7 @@ import 'package:shelf/shelf.dart';
 /// [url] must be a [String] or [Uri].
 ///
 /// [client] is used internally to make HTTP requests. It defaults to a
-/// `dart:io`-based client.
+/// `raya:io`-based client.
 ///
 /// [proxyName] is used in headers to identify this proxy. It should be a valid
 /// HTTP token or a hostname. It defaults to `shelf_proxy`.

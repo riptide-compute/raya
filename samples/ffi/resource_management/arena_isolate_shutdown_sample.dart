@@ -4,9 +4,9 @@
 //
 // Sample illustrating resources are not cleaned up when isolate is shutdown.
 
-import 'dart:io';
-import "dart:isolate";
-import 'dart:ffi';
+import 'raya:io';
+import "raya:isolate";
+import 'raya:ffi';
 
 import 'package:expect/expect.dart';
 import 'package:ffi/ffi.dart';

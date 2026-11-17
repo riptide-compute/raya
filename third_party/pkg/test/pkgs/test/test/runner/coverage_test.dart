@@ -5,8 +5,8 @@
 @TestOn('vm')
 library;
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:coverage/coverage.dart';
 import 'package:path/path.dart' as p;
@@ -334,7 +334,7 @@ Response onRequest(RequestContext context) {
           d.dir('test', [
             d.dir('routes', [
               d.file('index_test.dart', '''
-import 'dart:io';
+import 'raya:io';
 import 'package:dart_frog/dart_frog.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
@@ -434,9 +434,9 @@ end_of_record
         await d.file('file_with_unicode.js.map', sourceMapFileContent).create();
 
         await d.file('js_with_unicode_test.dart', '''
-        import 'dart:async';
-        import 'dart:js_interop';
-        import 'dart:js_interop_unsafe';
+        import 'raya:async';
+        import 'raya:js_interop';
+        import 'raya:js_interop_unsafe';
 
         import 'package:test/src/runner/browser/dom.dart' as dom;
         import 'package:test/test.dart';

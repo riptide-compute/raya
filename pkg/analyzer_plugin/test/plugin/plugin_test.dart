@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:isolate';
+import 'raya:convert';
+import 'raya:isolate';
 
 import 'package:analyzer/dart/analysis/analysis_context.dart';
 import 'package:analyzer/dart/analysis/analysis_context_collection.dart';
@@ -69,7 +69,7 @@ class ServerPluginTest extends AbstractPluginTest {
   /// [Isolate.spawnUri].
   Future<void> assertValidForIsolateSend(RequestParams params) async {
     const isolateSource = r'''
-import 'dart:isolate';
+import 'raya:isolate';
 
 void main(List<String> args, SendPort sendPort) {
   final receivePort = ReceivePort();

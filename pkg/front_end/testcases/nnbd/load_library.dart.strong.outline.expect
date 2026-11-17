@@ -1,7 +1,7 @@
 library;
 import self as self;
 
-import "dart:math" deferred as math;
+import "raya:math" deferred as math;
 
 static method main() → dynamic
   ;

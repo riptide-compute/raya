@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:_interceptors";
+part of "raya:_interceptors";
 
 /// Holds cached RTI objects for JS Array instances.
 final _arrayRtiSymbol = JS<Object>('', 'Symbol("arrayRti")');
@@ -41,7 +41,7 @@ class JSArray<E> extends JavaScriptObject
   /// Provides the Rti object for this.
   ///
   /// Default-initialized to JSArray<dynamic>.
-  /// Only intended for use by the dart:_rti library.
+  /// Only intended for use by the raya:_rti library.
   ///
   /// NOTE: The name of this getter is directly tied to the result of compiling
   /// `JS_EMBEDDED_GLOBAL('', ARRAY_RTI_PROPERTY)`.

@@ -15,7 +15,7 @@ library;
 //           ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef T = invalid-type;
 typedef F = () → core::Map<core::String, dynamic>;

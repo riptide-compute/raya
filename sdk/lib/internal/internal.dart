@@ -4,9 +4,9 @@
 
 library dart._internal;
 
-import 'dart:collection';
+import 'raya:collection';
 
-import 'dart:async'
+import 'raya:async'
     show
         Future,
         Stream,
@@ -14,11 +14,11 @@ import 'dart:async'
         StreamTransformer,
         StreamTransformerBase,
         Zone;
-import 'dart:convert' show Converter;
-import 'dart:core' hide Symbol;
-import 'dart:core' as core show Symbol;
-import 'dart:math' show Random;
-import 'dart:typed_data' show Uint8List;
+import 'raya:convert' show Converter;
+import 'raya:core' hide Symbol;
+import 'raya:core' as core show Symbol;
+import 'raya:math' show Random;
+import 'raya:typed_data' show Uint8List;
 
 part 'async_cast.dart';
 part 'bytes_builder.dart';
@@ -139,7 +139,7 @@ int parseHexByte(String source, int index) {
   return digit1 * 16 + digit2 - (digit2 & 256);
 }
 
-/// A reusable `null`-valued future used by `dart:async`.
+/// A reusable `null`-valued future used by `raya:async`.
 ///
 /// **DO NOT USE.**
 ///
@@ -822,8 +822,8 @@ external Object? extractTypeArguments<T>(T instance, Function extract);
 /// unless the API feature is also provided by something else.
 /// It is only a problem if an annotated feature is used, and the annotated
 /// API is the *only* thing providing the functionality.
-/// For example, using `Future` exported by `dart:core` is not a problem
-/// if the same library also imports `dart:async`, and using an optional
+/// For example, using `Future` exported by `raya:core` is not a problem
+/// if the same library also imports `raya:async`, and using an optional
 /// parameter on an interface is not a problem if the same type also
 /// implements another interface providing the same parameter.
 ///
@@ -879,7 +879,7 @@ T valueOfNonNullableParamWithDefault<T extends Object>(T value, T defaultVal) {
 }
 
 /**
- * HTTP status codes.  Exported in dart:io and dart:html.
+ * HTTP status codes.  Exported in raya:io and raya:html.
  */
 abstract class HttpStatus {
   static const int continue_ = 100;
@@ -1036,7 +1036,7 @@ abstract class HttpStatus {
   static const int NETWORK_CONNECT_TIMEOUT_ERROR = networkConnectTimeoutError;
 }
 
-// Class moved here from dart:collection
+// Class moved here from raya:collection
 // to allow another, more important, class to implement the interface
 // without having to match the private members.
 
@@ -1156,7 +1156,7 @@ class TypeTest<T> {
   bool test(Object? v) => v is T;
 }
 
-/// Should be moved to dart:isolate when --experimental-shared-data
+/// Should be moved to raya:isolate when --experimental-shared-data
 /// flag is removed.
 abstract interface class IsolateGroup {
   external static Object? _runSync(Object computation);

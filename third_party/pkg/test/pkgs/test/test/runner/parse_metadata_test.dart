@@ -159,7 +159,7 @@ main(){}
     seconds: 3,
     milliseconds: 4,
     microseconds: 5))
-import 'dart:core' as core;
+import 'raya:core' as core;
 main(){}
 ''', {});
       expect(

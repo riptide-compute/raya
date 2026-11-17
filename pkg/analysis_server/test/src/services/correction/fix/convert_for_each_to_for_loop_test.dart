@@ -239,7 +239,7 @@ void f(List<String> list) {
       ],
     );
     await resolveTestCode('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 
 void f(core.List<core.Set<core.String>> list) {
   list.forEach((e) {
@@ -249,7 +249,7 @@ void f(core.List<core.Set<core.String>> list) {
 ''');
     await assertHasFix(
       '''
-import 'dart:core' as core;
+import 'raya:core' as core;
 
 void f(core.List<core.Set<core.String>> list) {
   for (core.Set<core.String> e in list) {

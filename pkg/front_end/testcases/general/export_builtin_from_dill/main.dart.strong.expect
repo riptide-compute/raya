@@ -70,7 +70,7 @@ library;
 // ^
 //
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 export "org-dartlang-testcase:///main_lib2.dart";
 export "org-dartlang-testcase:///main_lib3.dart";
@@ -86,7 +86,7 @@ library;
 //       ^^^^^^^
 //
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Never extends core::Object {
   synthetic constructor •() → mai::Never
@@ -108,7 +108,7 @@ library;
 //       ^^^^^^^
 //
 import self as mai2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Never extends core::Object {
   synthetic constructor •() → mai2::Never

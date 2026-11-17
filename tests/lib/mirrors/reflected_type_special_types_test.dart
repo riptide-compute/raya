@@ -4,7 +4,7 @@
 
 library test.reflected_type_special_types;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'reflected_type_helper.dart';
 

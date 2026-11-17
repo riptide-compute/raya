@@ -6,7 +6,7 @@
 
 // ignore_for_file: unused_local_variable
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 Future<int> doSomething() async => 3;
 

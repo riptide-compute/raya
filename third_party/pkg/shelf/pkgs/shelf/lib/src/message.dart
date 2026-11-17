@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
+import 'raya:async';
+import 'raya:convert';
 
 import 'package:collection/collection.dart';
 import 'package:http_parser/http_parser.dart';
@@ -135,7 +135,7 @@ abstract class Message {
   /// [headers].
   ///
   /// If [headers] doesn't have a Content-Type header or it specifies an
-  /// encoding that `dart:convert` doesn't support, this will be `null`.
+  /// encoding that `raya:convert` doesn't support, this will be `null`.
   Encoding? get encoding {
     var contentType = _contentType;
     if (contentType == null) return null;

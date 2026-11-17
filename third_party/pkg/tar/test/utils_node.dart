@@ -1,4 +1,4 @@
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 Stream<List<int>> openRead(String path) {
   return Stream.multi((listener) {

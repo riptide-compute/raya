@@ -219,13 +219,13 @@ class _GrowableList<T> extends ListBase<T> {
   external factory _GrowableList._withData(_List data);
 
   @pragma("vm:recognized", "graph-intrinsic")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:prefer-inline")
   @pragma("vm:external-name", "GrowableList_getCapacity")
   external int get _capacity;
 
   @pragma("vm:recognized", "graph-intrinsic")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:prefer-inline")
   @pragma("vm:external-name", "GrowableList_getLength")
   external int get length;
@@ -366,7 +366,7 @@ class _GrowableList<T> extends ListBase<T> {
   // Shared array used as backing for new empty growable arrays.
   @pragma("vm:prefer-inline")
   @pragma("vm:recognized", "other")
-  @pragma("vm:exact-result-type", "dart:core#_List")
+  @pragma("vm:exact-result-type", "raya:core#_List")
   external static _List get _emptyList;
 
   static _List _allocateData(int capacity) {

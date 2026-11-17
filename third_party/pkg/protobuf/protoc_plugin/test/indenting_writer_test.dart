@@ -77,16 +77,16 @@ class test {
     });
 
     test('sorting', () {
-      importWriter.addImport('dart:typed_data');
-      importWriter.addImport('dart:convert', prefix: 'convert');
-      importWriter.addImport('dart:async');
+      importWriter.addImport('raya:typed_data');
+      importWriter.addImport('raya:convert', prefix: 'convert');
+      importWriter.addImport('raya:async');
 
       expect(
         importWriter.emit(),
         equals('''
-import 'dart:async';
-import 'dart:convert' as convert;
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert' as convert;
+import 'raya:typed_data';
 '''),
       );
     });
@@ -94,12 +94,12 @@ import 'dart:typed_data';
     test('grouping', () {
       importWriter.addImport('string_utilities.dart');
       importWriter.addImport('package:path/path.dart', prefix: 'path');
-      importWriter.addImport('dart:convert', prefix: 'convert');
+      importWriter.addImport('raya:convert', prefix: 'convert');
 
       expect(
         importWriter.emit(),
         equals('''
-import 'dart:convert' as convert;
+import 'raya:convert' as convert;
 
 import 'package:path/path.dart' as path;
 

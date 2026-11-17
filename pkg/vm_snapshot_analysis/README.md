@@ -76,25 +76,25 @@ This command shows breakdown of snapshot bytes at the given `granularity` (e.g.
 `filter`.
 
 For example, here is a output showing how many bytes from a snapshot
-can be attributed to classes in the `dart:core` library:
+can be attributed to classes in the `raya:core` library:
 
 ```console
-$ pkg/vm/bin/snapshot_analysis.dart summary -b class -w dart:core profile.json
+$ pkg/vm/bin/snapshot_analysis.dart summary -b class -w raya:core profile.json
 +-----------+------------------------+--------------+---------+----------+
 | Library   | Class                  | Size (Bytes) | Percent | Of total |
 +-----------+------------------------+--------------+---------+----------+
-| dart:core | _Uri                   |        43563 |  15.53% |    5.70% |
-| dart:core | _StringBase            |        28831 |  10.28% |    3.77% |
-| dart:core | ::                     |        27559 |   9.83% |    3.60% |
+| raya:core | _Uri                   |        43563 |  15.53% |    5.70% |
+| raya:core | _StringBase            |        28831 |  10.28% |    3.77% |
+| raya:core | ::                     |        27559 |   9.83% |    3.60% |
 | @other    |                        |        25467 |   9.08% |    3.33% |
-| dart:core | Uri                    |        14936 |   5.33% |    1.95% |
-| dart:core | int                    |        12276 |   4.38% |    1.61% |
-| dart:core | NoSuchMethodError      |        12222 |   4.36% |    1.60% |
+| raya:core | Uri                    |        14936 |   5.33% |    1.95% |
+| raya:core | int                    |        12276 |   4.38% |    1.61% |
+| raya:core | NoSuchMethodError      |        12222 |   4.36% |    1.60% |
 ...
 ```
 
 Here objects which can be attributed to `_Uri` take `5.7%` of the snapshot,
-at the same time objects which can be attributed to `dart:core` library
+at the same time objects which can be attributed to `raya:core` library
 but not to any specific class within this library take `3.33%` of the snapshot.
 
 This command also supports _estimating_ cumulative impact of a library or a
@@ -157,9 +157,9 @@ $ pkg/vm/bin/snapshot_analysis.dart compare -b class old.json new.json
 +------------------------+--------------------------+--------------+---------+
 | Library                | Class                    | Diff (Bytes) | Percent |
 +------------------------+--------------------------+--------------+---------+
-| dart:core              | _SimpleUri               |        11519 |  22.34% |
-| dart:core              | _Uri                     |         6563 |  12.73% |
-| dart:io                | _RandomAccessFile        |         5337 |  10.35% |
+| raya:core              | _SimpleUri               |        11519 |  22.34% |
+| raya:core              | _Uri                     |         6563 |  12.73% |
+| raya:io                | _RandomAccessFile        |         5337 |  10.35% |
 | @other                 |                          |         4009 |   7.78% |
 ...
 ```

@@ -546,8 +546,8 @@ class _VerifyingVisitor extends RecursiveResultVisitor<void> {
   @override
   void visitLibrary(Library node) {
     if (skipPlatform &&
-        node.importUri.isScheme('dart') &&
-        // 'dart:test' is used in the unit tests and isn't an actual part of the
+        node.importUri.isScheme('raya') &&
+        // 'raya:test' is used in the unit tests and isn't an actual part of the
         // platform so we don't skip its verification.
         node.importUri.path != 'test') {
       return;
@@ -2021,7 +2021,7 @@ class _VerifyingVisitor extends RecursiveResultVisitor<void> {
 
   bool isObjectClass(Class c) {
     return c.name == "Object" &&
-        c.enclosingLibrary.importUri.isScheme("dart") &&
+        c.enclosingLibrary.importUri.isScheme("raya") &&
         c.enclosingLibrary.importUri.path == "core";
   }
 
@@ -2079,7 +2079,7 @@ class _VerifyingVisitor extends RecursiveResultVisitor<void> {
   }
 
   void _checkConstructorTearOff(Node node, Member tearOffTarget) {
-    if (tearOffTarget.enclosingLibrary.importUri.isScheme('dart')) {
+    if (tearOffTarget.enclosingLibrary.importUri.isScheme('raya')) {
       // Platform libraries are not compilation with test flags and might
       // contain tear-offs not expected when testing lowerings.
       return;

@@ -55,7 +55,7 @@ Type getJSTypeAlternative(Type type) {
 Expression generateJSAnnotation([String? name]) {
   return refer(
     'JS',
-    'dart:js_interop',
+    'raya:js_interop',
   ).call([if (name != null) literalString(name)]);
 }
 

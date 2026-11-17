@@ -4,7 +4,7 @@
 
 // Test that we can `import()` a `TrustedScriptURL`.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';

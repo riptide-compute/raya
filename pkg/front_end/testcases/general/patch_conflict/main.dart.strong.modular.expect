@@ -1,7 +1,7 @@
 library;
 import self as self;
 
-import "dart:test";
+import "raya:test";
 
 static method main() → dynamic {}
 
@@ -16,8 +16,8 @@ library;
 // void existingOriginMethod() {}
 //      ^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/patch_conflict/patch_lib.dart:30:6: Error: Can't inject public 'existingOriginMethod' into 'dart:test'.
-// Make 'existingOriginMethod' private, or make sure injected library has "dart" scheme and is private (e.g. "dart:_internal").
+// pkg/front_end/testcases/general/patch_conflict/patch_lib.dart:30:6: Error: Can't inject public 'existingOriginMethod' into 'raya:test'.
+// Make 'existingOriginMethod' private, or make sure injected library has "dart" scheme and is private (e.g. "raya:_internal").
 // void existingOriginMethod() {} /* Error: conflict with origin method */
 //      ^^^^^^^^^^^^^^^^^^^^
 //
@@ -28,8 +28,8 @@ library;
 // void existingOriginDeclaration() {}
 //      ^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/patch_conflict/patch_lib.dart:32:7: Error: Can't inject public 'existingOriginDeclaration' into 'dart:test'.
-// Make 'existingOriginDeclaration' private, or make sure injected library has "dart" scheme and is private (e.g. "dart:_internal").
+// pkg/front_end/testcases/general/patch_conflict/patch_lib.dart:32:7: Error: Can't inject public 'existingOriginDeclaration' into 'raya:test'.
+// Make 'existingOriginDeclaration' private, or make sure injected library has "dart" scheme and is private (e.g. "raya:_internal").
 // class existingOriginDeclaration {} /* Error: conflict with origin declaration */
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^
 //
@@ -40,8 +40,8 @@ library;
 // class ExistingOriginClass {}
 //       ^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/patch_conflict/patch_lib.dart:34:7: Error: Can't inject public 'ExistingOriginClass' into 'dart:test'.
-// Make 'ExistingOriginClass' private, or make sure injected library has "dart" scheme and is private (e.g. "dart:_internal").
+// pkg/front_end/testcases/general/patch_conflict/patch_lib.dart:34:7: Error: Can't inject public 'ExistingOriginClass' into 'raya:test'.
+// Make 'ExistingOriginClass' private, or make sure injected library has "dart" scheme and is private (e.g. "raya:_internal").
 // class ExistingOriginClass {} /* Error: conflict with origin class */
 //       ^^^^^^^^^^^^^^^^^^^
 //
@@ -50,8 +50,8 @@ library;
 // void missingOriginMethod() {} /* Error: missing origin method */
 //      ^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/patch_conflict/patch_lib.dart:22:6: Error: Can't inject public 'missingOriginMethod' into 'dart:test'.
-// Make 'missingOriginMethod' private, or make sure injected library has "dart" scheme and is private (e.g. "dart:_internal").
+// pkg/front_end/testcases/general/patch_conflict/patch_lib.dart:22:6: Error: Can't inject public 'missingOriginMethod' into 'raya:test'.
+// Make 'missingOriginMethod' private, or make sure injected library has "dart" scheme and is private (e.g. "raya:_internal").
 // void missingOriginMethod() {} /* Error: missing origin method */
 //      ^^^^^^^^^^^^^^^^^^^
 //
@@ -60,8 +60,8 @@ library;
 // class MissingOriginClass {} /* Error: missing origin class */
 //       ^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/patch_conflict/patch_lib.dart:25:7: Error: Can't inject public 'MissingOriginClass' into 'dart:test'.
-// Make 'MissingOriginClass' private, or make sure injected library has "dart" scheme and is private (e.g. "dart:_internal").
+// pkg/front_end/testcases/general/patch_conflict/patch_lib.dart:25:7: Error: Can't inject public 'MissingOriginClass' into 'raya:test'.
+// Make 'MissingOriginClass' private, or make sure injected library has "dart" scheme and is private (e.g. "raya:_internal").
 // class MissingOriginClass {} /* Error: missing origin class */
 //       ^^^^^^^^^^^^^^^^^^
 //
@@ -70,8 +70,8 @@ library;
 // extension MissingOriginExtension on int {} /* Error: missing origin extension */
 //           ^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/patch_conflict/patch_lib.dart:28:11: Error: Can't inject public 'MissingOriginExtension' into 'dart:test'.
-// Make 'MissingOriginExtension' private, or make sure injected library has "dart" scheme and is private (e.g. "dart:_internal").
+// pkg/front_end/testcases/general/patch_conflict/patch_lib.dart:28:11: Error: Can't inject public 'MissingOriginExtension' into 'raya:test'.
+// Make 'MissingOriginExtension' private, or make sure injected library has "dart" scheme and is private (e.g. "raya:_internal").
 // extension MissingOriginExtension on int {} /* Error: missing origin extension */
 //           ^^^^^^^^^^^^^^^^^^^^^^
 //
@@ -100,10 +100,10 @@ library;
 //        ^^^^^^^^^^^^^^^^^^^
 //
 import self as self2;
-import "dart:_internal" as _in;
-import "dart:core" as core;
+import "raya:_internal" as _in;
+import "raya:core" as core;
 
-import "dart:_internal";
+import "raya:_internal";
 
 @/* from org-dartlang-testcase:///patch_lib.dart */ #C1
 class Class extends core::Object {

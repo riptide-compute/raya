@@ -5,7 +5,7 @@
 // This script benchmarks the issues listed in tool/bench.md using the current
 // issue triage prompt and writes the results back into bench.md.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:github/github.dart';
 import 'package:google_generative_ai/google_generative_ai.dart';

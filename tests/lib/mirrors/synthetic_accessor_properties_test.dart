@@ -4,7 +4,7 @@
 
 library test.synthetic_accessor_properties;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

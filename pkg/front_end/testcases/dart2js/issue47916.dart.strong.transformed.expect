@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class A extends core::Object {
   static const factory •() → self::A /* redirection-target: self::B::• */

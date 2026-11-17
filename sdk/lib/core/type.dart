@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:core";
+part of "raya:core";
 
 /// Runtime representation of a type.
 ///
@@ -13,9 +13,9 @@ part of "dart:core";
 ///   or a type variable occurring as an expression, like `Type type = T;`.
 /// * By reading the run-time type of an object,
 ///   like `Type type = o.runtimeType;`.
-/// * Through `dart:mirrors`.
+/// * Through `raya:mirrors`.
 ///
-/// A type object is intended as an entry point for using `dart:mirrors`.
+/// A type object is intended as an entry point for using `raya:mirrors`.
 /// The only operations supported are comparing to other type objects
 /// for equality, and converting it to a string for debugging.
 abstract interface class Type {
@@ -45,6 +45,6 @@ abstract interface class Type {
   /// returns the same string throughout a program execution.
   /// The string may or may not contain parts corresponding to the
   /// source name of declaration of the type, if the type has a source name
-  /// at all (some types reachable through `dart:mirrors` may not).
+  /// at all (some types reachable through `raya:mirrors` may not).
   String toString();
 }

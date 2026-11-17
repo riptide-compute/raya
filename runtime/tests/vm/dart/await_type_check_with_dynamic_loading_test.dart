@@ -8,8 +8,8 @@
 
 // VMOptions=--optimization-counter-threshold=100 --deterministic
 
-import 'dart:async';
-import 'dart:mirrors';
+import 'raya:async';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

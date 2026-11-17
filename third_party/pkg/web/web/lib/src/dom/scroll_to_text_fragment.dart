@@ -14,7 +14,7 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 /// The **`FragmentDirective`** interface is an object exposed to allow code to
 /// check whether or not a browser supports

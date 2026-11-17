@@ -26,7 +26,7 @@
 // VMOptions=---runtime_allocate_spill_tlab
 // VMOptions=---no_inline_alloc
 
-import "dart:isolate";
+import "raya:isolate";
 import "splay_test.dart" as test;
 
 void main() {

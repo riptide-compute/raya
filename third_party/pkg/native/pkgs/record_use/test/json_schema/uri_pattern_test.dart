@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:json_schema/json_schema.dart';
 import 'package:native_test_helpers/native_test_helpers.dart';
@@ -30,7 +30,7 @@ void main() {
       // Modify the first definition's URI to be invalid.
       final definitions = json['definitions'] as List;
       final definition = definitions[0] as Map;
-      definition['uri'] = 'dart:core'; // Should start with package:
+      definition['uri'] = 'raya:core'; // Should start with package:
 
       final result = schema.validate(json);
       expect(result.isValid, isFalse);

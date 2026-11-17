@@ -6,7 +6,7 @@
 // using a trimmed version of runtime/tools/heapsnapshot/lib/src/analysis.dart.
 // See dartbug.com/53513.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 import 'package:vm/testing/il_matchers.dart';

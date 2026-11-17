@@ -11,7 +11,7 @@ library;
 //         ^
 //
 import self as self;
-import "dart:async" as asy;
+import "raya:async" as asy;
 
 static method returnFutureOfVoid() → asy::Future<void> async /* emittedValueType= void */ {}
 static method returnVoid() → void {}

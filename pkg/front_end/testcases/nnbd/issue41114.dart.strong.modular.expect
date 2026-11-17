@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method main() → dynamic async /* emittedValueType= dynamic */ {
   core::List<core::String>? a = <core::String>[] as core::List<core::String>?;

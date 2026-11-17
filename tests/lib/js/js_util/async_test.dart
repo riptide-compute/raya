@@ -5,7 +5,7 @@
 @JS()
 library js_util_async_test;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:js/js.dart';
 import 'package:js/js_util.dart' as js_util;

@@ -33,7 +33,7 @@ class _VisibleOutsideTemplate {
   static void addFfiPackageFiles(Folder rootFolder) {
     var libFolder = rootFolder.getFolder('lib');
     libFolder.getFile('ffi.dart').writeAsStringSync(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 const Allocator calloc = _CallocAllocator();
 
@@ -63,7 +63,7 @@ class _CallocAllocator implements Allocator {
 library js;
 
 // ignore: EXPORT_INTERNAL_LIBRARY
-export 'dart:_js_annotations' show JS, staticInterop;
+export 'raya:_js_annotations' show JS, staticInterop;
 ''');
   }
 

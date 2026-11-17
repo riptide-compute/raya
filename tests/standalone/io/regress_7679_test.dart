@@ -4,13 +4,13 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:io';
+import 'raya:io';
 
 main() {
   Directory temp = Directory.systemTemp.createTempSync('dart_regress_7679');
   File script = new File('${temp.path}/script.dart');
   script.writeAsStringSync("""
-import 'dart:io';
+import 'raya:io';
 
 class Expect {
   static void isTrue(x) {

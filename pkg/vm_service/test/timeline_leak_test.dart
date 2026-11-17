@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 // VMOptions=--timeline-recorder=ring --timeline-streams=Dart
 
-import 'dart:developer';
+import 'raya:developer';
 
 void main() {
   for (int i = 0; i < 100000; i++) {

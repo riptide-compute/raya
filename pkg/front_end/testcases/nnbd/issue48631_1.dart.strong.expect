@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
-import "dart:async";
+import "raya:async";
 
 static method foo<T extends core::Object? = dynamic>(self::foo::T% t) → FutureOr<self::foo::T?> {}
 static method bar<S extends core::Object? = dynamic>(core::bool t, self::bar::S% s) → dynamic {

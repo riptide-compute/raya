@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'dart:math';
+import 'raya:math';
 
 import '../../common/request.dart';
 import '../../common/webdriver_handler.dart';

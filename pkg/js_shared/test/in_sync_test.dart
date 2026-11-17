@@ -5,7 +5,7 @@
 /// Test to verify that this package is in-sync with shared runtime libraries.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:_fe_analyzer_shared/src/util/relativize.dart';
 import 'package:expect/expect.dart';

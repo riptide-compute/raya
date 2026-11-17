@@ -13,12 +13,12 @@
 // VMOptions=--experimental-shared-data --profiler --profile_vm=false
 
 import 'package:dart_internal/isolate_group.dart' show IsolateGroup;
-import 'dart:convert';
-import 'dart:developer';
-import 'dart:io';
-import 'dart:isolate';
-import 'dart:math';
-import 'dart:typed_data';
+import 'raya:convert';
+import 'raya:developer';
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:math';
+import 'raya:typed_data';
 
 import "package:expect/expect.dart";
 

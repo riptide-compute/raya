@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "mixin_library.dart" as mix;
 
 import "org-dartlang-testcase:///mixin_library.dart" show Mixin;
@@ -170,7 +170,7 @@ library test.mixin_library;
 //                  ^^^
 //
 import self as mix;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class Mixin<T extends core::Object? = dynamic> extends core::Object /*isMixinDeclaration*/  {
   field dynamic x = mix::f();

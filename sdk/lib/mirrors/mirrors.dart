@@ -47,16 +47,16 @@
 ///
 /// ## Status: Unstable
 ///
-/// The dart:mirrors library is unstable and its API might change slightly as a
+/// The raya:mirrors library is unstable and its API might change slightly as a
 /// result of user feedback. This library is only supported by the Dart VM and
 /// only available on some platforms.
 ///
 /// {@category VM}
 library dart.mirrors;
 
-import "dart:core";
-import 'dart:async' show Future;
-import "dart:_internal" show Since;
+import "raya:core";
+import 'raya:async' show Future;
+import "raya:_internal" show Since;
 
 /// Error thrown when trying to instantiate an abstract class.
 class AbstractClassInstantiationError extends Error {

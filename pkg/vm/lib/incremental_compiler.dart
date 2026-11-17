@@ -6,8 +6,8 @@
 /// the flow, where incremental deltas can be rejected by VM.
 library;
 
-import 'dart:async';
-import 'dart:developer';
+import 'raya:async';
+import 'raya:developer';
 
 import 'package:front_end/src/api_unstable/vm.dart';
 import 'package:kernel/class_hierarchy.dart' show ClassHierarchy;
@@ -112,7 +112,7 @@ class IncrementalCompiler {
       uriToSource.addAll(delta.uriToSource);
       for (Library library in delta.libraries) {
         bool isPlatform =
-            library.importUri.isScheme("dart") && !library.isSynthetic;
+            library.importUri.isScheme("raya") && !library.isSynthetic;
         if (!includePlatform && isPlatform) {
           neededDillLibraries.add(library);
           continue;

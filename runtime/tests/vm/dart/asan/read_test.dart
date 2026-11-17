@@ -5,8 +5,8 @@
 // Formatting can break multitests.
 // dart format off
 
-import "dart:ffi";
-import "dart:io";
+import "raya:ffi";
+import "raya:io";
 import "package:expect/expect.dart";
 
 @Native<Pointer Function(IntPtr)>(symbol: 'malloc')

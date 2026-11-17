@@ -34,7 +34,7 @@ class A extends double {}
 
   test_class_FutureOr() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class A extends FutureOr {}
 //              ^^^^^^^^
 // [diag.extendsDisallowedClass] Classes can't extend 'FutureOr<dynamic>'.
@@ -43,7 +43,7 @@ class A extends FutureOr {}
 
   test_class_FutureOr_typeArgument() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class A extends FutureOr<int> {}
 //              ^^^^^^^^^^^^^
 // [diag.extendsDisallowedClass] Classes can't extend 'FutureOr<int>'.
@@ -52,7 +52,7 @@ class A extends FutureOr<int> {}
 
   test_class_FutureOr_typedef() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 typedef F = FutureOr<void>;
 class A extends F {}
 //              ^
@@ -62,7 +62,7 @@ class A extends F {}
 
   test_class_FutureOr_typeVariable() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class A<T> extends FutureOr<T> {}
 //                 ^^^^^^^^^^^
 // [diag.extendsDisallowedClass] Classes can't extend 'FutureOr<T>'.
@@ -137,7 +137,7 @@ class C = double with M;
 
   test_classTypeAlias_FutureOr() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class M {}
 class C = FutureOr with M;
 //        ^^^^^^^^

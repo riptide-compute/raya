@@ -1,9 +1,9 @@
 library #lib;
 import self as self;
-import "dart:core" as core;
-import "dart:math" as math;
+import "raya:core" as core;
+import "raya:math" as math;
 
-import "dart:math" show Random;
+import "raya:math" show Random;
 
 
 [@vm.inferred-return-type.metadata=dart.core::bool]

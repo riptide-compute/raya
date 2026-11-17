@@ -103,7 +103,7 @@ You should see the logging printed in the first terminal:
 ''';
 
 final String _main = r'''
-import 'dart:io';
+import 'raya:io';
 
 import 'package:shelf/shelf.dart';
 import 'package:shelf/shelf_io.dart';
@@ -141,7 +141,7 @@ void main(List<String> args) async {
 
 final String _dockerfile = r'''
 # Use latest stable channel SDK.
-FROM dart:stable AS build
+FROM raya:stable AS build
 
 # Resolve app dependencies.
 WORKDIR /app
@@ -176,7 +176,7 @@ build/
 ''';
 
 final String _test = r'''
-import 'dart:io';
+import 'raya:io';
 
 import 'package:http/http.dart';
 import 'package:test/test.dart';

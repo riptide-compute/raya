@@ -9,8 +9,8 @@
 // RawSecureSocket correctly updates readEventsEnabled on the underlying
 // RawSocket.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:async_helper/async_helper.dart';
 import 'package:expect/expect.dart';

@@ -6,7 +6,7 @@ library json_tests;
 
 import 'package:expect/expect.dart';
 
-import 'dart:convert';
+import 'raya:convert';
 
 class A {
   final x;

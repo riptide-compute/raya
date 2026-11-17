@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:analyzer/file_system/file_system.dart';
 import 'package:analyzer/src/dart/analysis/experiments.dart';
@@ -13,8 +13,8 @@ final _asyncLibrary = MockSdkLibrary('async', [
   MockSdkLibraryUnit('async/async.dart', r'''
 library dart.async;
 
-import 'dart:_internal' show Since;
-import 'dart:math';
+import 'raya:_internal' show Since;
+import 'raya:math';
 
 part 'stream.dart';
 
@@ -128,7 +128,7 @@ final _collectionLibrary = MockSdkLibrary('collection', [
   MockSdkLibraryUnit('collection/collection.dart', r'''
 library dart.collection;
 
-import 'dart:_internal';
+import 'raya:_internal';
 
 abstract final class HashMap<K, V> implements Map<K, V> {
   external factory HashMap({
@@ -227,7 +227,7 @@ final _convertLibrary = MockSdkLibrary('convert', [
   MockSdkLibraryUnit('convert/convert.dart', r'''
 library dart.convert;
 
-import 'dart:async';
+import 'raya:async';
 
 abstract mixin class Converter<S, T> implements StreamTransformerBase<S, T> {}
 
@@ -262,12 +262,12 @@ final _coreLibrary = MockSdkLibrary('core', [
   MockSdkLibraryUnit('core/core.dart', r'''
 library dart.core;
 
-import "dart:collection";
-import "dart:_internal" hide Symbol;
-import "dart:_internal" as internal show Symbol;
+import "raya:collection";
+import "raya:_internal" hide Symbol;
+import "raya:_internal" as internal show Symbol;
 
 @Since("2.1")
-export 'dart:async' show Future, Stream;
+export 'raya:async' show Future, Stream;
 
 const Deprecated deprecated = Deprecated("next release");
 
@@ -929,7 +929,7 @@ final _ffiLibrary = MockSdkLibrary('ffi', [
 @Since('2.6')
 library dart.ffi;
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 @Since('2.12')
 abstract class Allocator {
@@ -1321,7 +1321,7 @@ final _htmlDart2jsLibrary = MockSdkLibrary('html', [
   MockSdkLibraryUnit('html/dart2js/html_dart2js.dart', r'''
 library dart.dom.html;
 
-import 'dart:async';
+import 'raya:async';
 
 class ClipboardEvent extends Event {}
 
@@ -1552,8 +1552,8 @@ final _internalLibrary = MockSdkLibrary('_internal', [
   MockSdkLibraryUnit('_internal/internal.dart', r'''
 library dart._internal;
 
-import 'dart:core' hide Symbol;
-import 'dart:core' as core show Symbol;
+import 'raya:core' hide Symbol;
+import 'raya:core' as core show Symbol;
 
 abstract class EfficientLengthIterable<T> extends Iterable<T> {}
 
@@ -1598,9 +1598,9 @@ final _ioLibrary = MockSdkLibrary('io', [
   MockSdkLibraryUnit('io/io.dart', r'''
 library dart.io;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:typed_data';
 
 Never exit(int code) => throw code;
 
@@ -1750,7 +1750,7 @@ final MockSdkLibrary _jsAnnotationsLibrary = MockSdkLibrary('_js_annotations', [
   MockSdkLibraryUnit('js/_js_annotations.dart', r'''
 library _js_annotations;
 
-export 'dart:js_interop' show staticInterop;
+export 'raya:js_interop' show staticInterop;
 
 class JS {
   final String? name;
@@ -1763,7 +1763,7 @@ final _jsInteropLibrary = MockSdkLibrary('js_interop', [
   MockSdkLibraryUnit('js/js_interop.dart', r'''
 library;
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 class JS {
   final String? name;
@@ -1975,13 +1975,13 @@ class MockSdkLibrary implements SdkLibrary {
   bool get isImplementation => throw UnimplementedError();
 
   @override
-  bool get isInternal => shortName.startsWith('dart:_');
+  bool get isInternal => shortName.startsWith('raya:_');
 
   @override
   String get path => units[0].path;
 
   @override
-  String get shortName => 'dart:$name';
+  String get shortName => 'raya:$name';
 }
 
 class MockSdkLibraryUnit {

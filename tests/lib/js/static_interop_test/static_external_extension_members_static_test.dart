@@ -7,8 +7,8 @@
 
 library static_external_extension_members_static_test;
 
-import 'dart:html';
-import 'dart:js_interop';
+import 'raya:html';
+import 'raya:js_interop';
 
 import 'package:js/js.dart' as pkgJs;
 

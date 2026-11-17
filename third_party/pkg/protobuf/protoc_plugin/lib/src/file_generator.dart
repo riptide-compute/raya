@@ -6,17 +6,17 @@ part of '../protoc.dart';
 
 final RegExp _dartIdentifier = RegExp(r'^\w+$');
 
-const String _asyncImportUrl = 'dart:async';
+const String _asyncImportUrl = 'raya:async';
 
 const String _convertImportPrefix = r'$convert';
-const String _convertImportUrl = 'dart:convert';
+const String _convertImportUrl = 'raya:convert';
 
-const String _coreImportUrl = 'dart:core';
+const String _coreImportUrl = 'raya:core';
 const String _grpcImportUrl = 'package:grpc/service_api.dart';
 const String _protobufImportUrl = 'package:protobuf/protobuf.dart';
 
 const String _typedDataImportPrefix = r'$typed_data';
-const String _typedDataImportUrl = 'dart:typed_data';
+const String _typedDataImportUrl = 'raya:typed_data';
 
 /// Generates the Dart output files for one .proto input file.
 ///
@@ -289,7 +289,7 @@ class FileGenerator extends ProtobufContainer {
   ]) {
     final importWriter = ImportWriter();
 
-    // We only add the dart:async import if there are generic client API
+    // We only add the raya:async import if there are generic client API
     // generators for services in the FileDescriptorProto.
     if (clientApiGenerators.isNotEmpty) {
       importWriter.addImport(_asyncImportUrl, prefix: asyncImportPrefix);
@@ -424,7 +424,7 @@ class FileGenerator extends ProtobufContainer {
     final importWriter = ImportWriter();
 
     if (hasEnums) {
-      // Make sure any other symbols in dart:core don't cause name conflicts
+      // Make sure any other symbols in raya:core don't cause name conflicts
       // with enums that have the same name.
       importWriter.addImport(_coreImportUrl, prefix: coreImportPrefix);
       importWriter.addImport(_protobufImportUrl, prefix: protobufImportPrefix);

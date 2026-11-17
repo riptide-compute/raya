@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:io/ansi.dart';
 import 'package:test/test.dart';
@@ -16,7 +16,7 @@ const sampleInput = 'sample input';
 
 void main() {
   group('ansiOutputEnabled', () {
-    test('default value matches dart:io', () {
+    test('default value matches raya:io', () {
       expect(ansiOutputEnabled,
           stdout.supportsAnsiEscapes && stderr.supportsAnsiEscapes);
     });

@@ -74,7 +74,7 @@ class InstantiationInfo {
   ///
   /// For instance
   ///
-  ///    import 'dart:html';
+  ///    import 'raya:html';
   ///
   ///    abstract class AbstractClass<S> {
   ///      factory AbstractClass.a() = Class<S>.a;

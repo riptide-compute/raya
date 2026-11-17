@@ -352,7 +352,7 @@
 
 ## 1.2.1
 
-- Fixed a bug by adding an import of dart:async so that the code really is
+- Fixed a bug by adding an import of raya:async so that the code really is
   compatible with the lower bound of the SDK constraints.
 
 ## 1.2.0

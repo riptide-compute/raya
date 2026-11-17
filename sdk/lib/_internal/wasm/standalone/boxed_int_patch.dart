@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_embedder' show i64ToString;
-import 'dart:_error_utils';
-import 'dart:_internal';
-import 'dart:_string';
-import 'dart:_wasm';
+import 'raya:_embedder' show i64ToString;
+import 'raya:_error_utils';
+import 'raya:_internal';
+import 'raya:_string';
+import 'raya:_wasm';
 
 @patch
 class BoxedInt {

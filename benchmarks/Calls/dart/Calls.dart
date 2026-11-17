@@ -4,7 +4,7 @@
 
 // Micro-benchmarks for sync/sync*/async/async* functionality.
 
-import 'dart:async';
+import 'raya:async';
 
 const int iterationLimitAsync = 200;
 const int sumOfIterationLimitAsync =

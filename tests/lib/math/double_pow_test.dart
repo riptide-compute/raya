@@ -7,7 +7,7 @@ library math_test;
 
 import "package:expect/expect.dart";
 
-import 'dart:math';
+import 'raya:math';
 
 void checkVeryClose(double a, num b) {
   // We find a ulp (unit in the last place) by shifting the original number

@@ -18,7 +18,7 @@ main() {
 class MismatchedAnnotationOnStructFieldTest extends PubPackageResolutionTest {
   test_double_on_int() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 final class C extends Struct {
   @Double()
 //^^^^^^^^^
@@ -30,7 +30,7 @@ final class C extends Struct {
 
   test_int32_on_double() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 final class C extends Struct {
   @Int32()
 //^^^^^^^^

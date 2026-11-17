@@ -98,7 +98,7 @@ class AnalysisGetImportElementsIntegrationTest
       <ImportedElements>[
         ImportedElements(mathPath, '', <String>['Random']),
       ],
-      [SourceEdit(0, 0, "import 'dart:math';$eol$eol")],
+      [SourceEdit(0, 0, "import 'raya:math';$eol$eol")],
     );
   }
 
@@ -136,7 +136,7 @@ class C {}
       <ImportedElements>[
         ImportedElements(mathPath, '', <String>['Random']),
       ],
-      [SourceEdit(0, 0, "import 'dart:math';\n\n")],
+      [SourceEdit(0, 0, "import 'raya:math';\n\n")],
       expectedFile: libName,
     );
   }

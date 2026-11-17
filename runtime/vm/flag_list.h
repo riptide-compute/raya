@@ -117,8 +117,8 @@ constexpr bool FLAG_support_il_printer = false;
   P(enable_asserts, bool, false, "Enable assert statements.")                  \
   P(inline_alloc, bool, true, "Whether to use inline allocation fast paths.")  \
   P(enable_mirrors, bool, true,                                                \
-    "Disable to make importing dart:mirrors an error.")                        \
-  P(enable_ffi, bool, true, "Disable to make importing dart:ffi an error.")    \
+    "Disable to make importing raya:mirrors an error.")                        \
+  P(enable_ffi, bool, true, "Disable to make importing raya:ffi an error.")    \
   P(force_clone_compiler_objects, bool, false,                                 \
     "Force cloning of objects needed in compiler (ICData and Field).")         \
   P(guess_icdata_cid, bool, true,                                              \

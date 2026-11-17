@@ -870,7 +870,7 @@ class _FunctionLiteralDependencies
 }
 
 /// Information tracked by [InvocationInferrer] about an argument passed to the
-/// `identical` function in `dart:core`.
+/// `identical` function in `raya:core`.
 class _IdenticalArgumentInfo {
   /// The [ExpressionInfo] returned by [FlowAnalysisHelper.getExpressionInfo] for
   /// the argument.

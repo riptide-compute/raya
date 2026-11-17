@@ -1,9 +1,9 @@
 @TestOn('vm')
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:typed_data';
 
 import 'package:tar/tar.dart' as tar;
 import 'package:test/test.dart';

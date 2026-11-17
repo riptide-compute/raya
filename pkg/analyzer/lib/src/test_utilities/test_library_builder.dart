@@ -426,8 +426,8 @@ class _FormalParameterDeclarations {
 /// 2. Resolve the parsed type representations in scope and write them into the
 ///    created fragments and elements.
 ///
-/// This allows inter-library dependencies and cycles (e.g., `dart:core` and
-/// `dart:async` referencing each other).
+/// This allows inter-library dependencies and cycles (e.g., `raya:core` and
+/// `raya:async` referencing each other).
 class _LibraryBuilder {
   final RootReference rootReference;
   final engine.AnalysisContext analysisContext;

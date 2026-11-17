@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 //
-// Dart test program for testing dart:ffi bools.
+// Dart test program for testing raya:ffi bools.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import "package:expect/expect.dart";
 import "package:ffi/ffi.dart";

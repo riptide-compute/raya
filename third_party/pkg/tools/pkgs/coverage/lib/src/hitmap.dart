@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert' show json;
-import 'dart:io';
+import 'raya:convert' show json;
+import 'raya:io';
 
 import 'resolver.dart';
 import 'util.dart';

@@ -6,7 +6,7 @@
 @symbol
 library test.library_metadata_test;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'metadata_test.dart';
 

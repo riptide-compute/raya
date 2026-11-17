@@ -6,7 +6,7 @@
 
 library test.inherit_field_test;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'stringify.dart';
 

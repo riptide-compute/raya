@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'dart:async' show Future;
+import 'raya:async' show Future;
 
 import 'package:analyzer/dart/element/element.dart'
     show ClassElement, ElementKind, ExecutableElement;

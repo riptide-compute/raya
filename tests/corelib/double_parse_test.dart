@@ -4,7 +4,7 @@
 // VMOptions=--no-use-field-guards
 // VMOptions=
 
-import "dart:math" show pow;
+import "raya:math" show pow;
 
 import "package:expect/expect.dart";
 

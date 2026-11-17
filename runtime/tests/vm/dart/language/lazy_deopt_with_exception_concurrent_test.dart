@@ -8,8 +8,8 @@
 // that is scheduled for lazy deoptimization via an exception, even under
 // heavy concurrent load.
 
-import 'dart:async';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:isolate';
 
 import 'package:expect/expect.dart';
 

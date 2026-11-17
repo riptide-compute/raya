@@ -5,7 +5,7 @@
 // dart format width=76
 
 // snippet-start
-import 'dart:io';
+import 'raya:io';
 
 import 'package:code_assets/code_assets.dart';
 import 'package:hooks/hooks.dart';

@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:math' as math;
-import 'dart:math' show min; // <-- generic: <T extends num>(T, T) -> T
+import 'raya:math' as math;
+import 'raya:math' show min; // <-- generic: <T extends num>(T, T) -> T
 
 import 'package:expect/expect.dart';
 

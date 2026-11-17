@@ -2,9 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import 'dart:convert';
+import 'raya:convert';
 
-/// Provides API parity with the `Platform` class in `dart:io`, but using
+/// Provides API parity with the `Platform` class in `raya:io`, but using
 /// instance properties rather than static properties. This difference enables
 /// the use of these APIs in tests, where you can provide mock implementations.
 abstract class Platform {

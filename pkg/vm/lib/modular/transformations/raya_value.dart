@@ -73,7 +73,7 @@ void transformLibraries(
   if (changed.isNotEmpty) hierarchy.applyMemberChanges(changed);
   for (final library in libraries) {
     // Value classes are user code; `dart:` libraries don't compare them.
-    if (library.importUri.isScheme('dart')) continue;
+    if (library.importUri.isScheme('raya')) continue;
     transformer.visitLibrary(library);
   }
 }
@@ -90,34 +90,34 @@ class _RayaValueTransformer extends Transformer {
     : typeEnvironment = TypeEnvironment(coreTypes, hierarchy);
 
   late final Procedure _identical = coreTypes.index.getTopLevelProcedure(
-    'dart:core',
+    'raya:core',
     'identical',
   );
   late final Procedure _objectHash = coreTypes.index.getProcedure(
-    'dart:core',
+    'raya:core',
     'Object',
     'hash',
   );
   late final Procedure _objectHashAll = coreTypes.index.getProcedure(
-    'dart:core',
+    'raya:core',
     'Object',
     'hashAll',
   );
   late final Procedure _objectHashCode = coreTypes.index.getProcedure(
-    'dart:core',
+    'raya:core',
     'Object',
     'get:hashCode',
   );
   late final Class _float32x4 = coreTypes.index.getClass(
-    'dart:typed_data',
+    'raya:typed_data',
     'Float32x4',
   );
   late final Class _float64x2 = coreTypes.index.getClass(
-    'dart:typed_data',
+    'raya:typed_data',
     'Float64x2',
   );
   late final Class _int32x4 = coreTypes.index.getClass(
-    'dart:typed_data',
+    'raya:typed_data',
     'Int32x4',
   );
 
@@ -268,7 +268,7 @@ class _RayaValueTransformer extends Transformer {
   List<Procedure>? _lanes(Class cls) {
     List<Procedure> get(String c, List<String> names) => [
       for (final n in names)
-        coreTypes.index.getProcedure('dart:typed_data', c, 'get:$n'),
+        coreTypes.index.getProcedure('raya:typed_data', c, 'get:$n'),
     ];
     if (cls == _float32x4) return get('Float32x4', ['x', 'y', 'z', 'w']);
     if (cls == _float64x2) return get('Float64x2', ['x', 'y']);

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:http/http.dart' as http;
 import 'package:shelf/shelf.dart';
@@ -20,7 +20,7 @@ Map<String, String> get _handshakeHeaders => {
     };
 
 void main() {
-  test('can communicate with a dart:io WebSocket client', () async {
+  test('can communicate with a raya:io WebSocket client', () async {
     final server = await shelf_io.serve(webSocketHandler((webSocket, _) {
       webSocket.sink.add('hello!');
       webSocket.stream.first.then((request) {

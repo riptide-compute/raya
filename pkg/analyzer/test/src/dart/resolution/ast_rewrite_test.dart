@@ -51,7 +51,7 @@ ImplicitCallReference
       index: IntegerLiteral
         literal: 1
         correspondingParameter: SubstitutedFormalParameterElementImpl
-          baseElement: dart:core::@class::Map::@method::[]=::@formalParameter::key
+          baseElement: raya:core::@class::Map::@method::[]=::@formalParameter::key
           substitution: {K: int, V: C}
         staticType: int
       rightBracket: ]
@@ -61,14 +61,14 @@ ImplicitCallReference
     rightHandSide: SimpleIdentifier
       token: c
       correspondingParameter: SubstitutedFormalParameterElementImpl
-        baseElement: dart:core::@class::Map::@method::[]=::@formalParameter::value
+        baseElement: raya:core::@class::Map::@method::[]=::@formalParameter::value
         substitution: {K: int, V: C}
       element: <testLibrary>::@function::foo::@formalParameter::c
       staticType: C
     readElement: <null>
     readType: null
     writeElement: SubstitutedMethodElementImpl
-      baseElement: dart:core::@class::Map::@method::[]=
+      baseElement: raya:core::@class::Map::@method::[]=
       substitution: {K: int, V: C}
     writeType: C
     element: <null>
@@ -166,7 +166,7 @@ ImplicitCallReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: <testLibrary>::@class::C::@method::call
@@ -702,11 +702,11 @@ InstanceCreationExpression
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           NamedType
             name: String
-            element: dart:core::@class::String
+            element: raya:core::@class::String
             type: String
         rightBracket: >
       element: <testLibrary>::@class::A
@@ -749,7 +749,7 @@ ExtensionOverride
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   argumentList: ArgumentList
@@ -789,11 +789,11 @@ MethodInvocation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
       NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
     rightBracket: >
   argumentList: ArgumentList
@@ -837,11 +837,11 @@ InstanceCreationExpression
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           NamedType
             name: String
-            element: dart:core::@class::String
+            element: raya:core::@class::String
             type: String
         rightBracket: >
       element: <testLibrary>::@typeAlias::X
@@ -958,7 +958,7 @@ InstanceCreationExpression
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: package:test/a.dart::@class::A
@@ -1018,7 +1018,7 @@ InstanceCreationExpression
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: package:test/a.dart::@class::A
@@ -1228,11 +1228,11 @@ InstanceCreationExpression
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
       NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
     rightBracket: >
   argumentList: ArgumentList
@@ -1286,11 +1286,11 @@ InstanceCreationExpression
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
       NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
     rightBracket: >
   argumentList: ArgumentList
@@ -1371,11 +1371,11 @@ InstanceCreationExpression
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           NamedType
             name: String
-            element: dart:core::@class::String
+            element: raya:core::@class::String
             type: String
         rightBracket: >
       element: package:test/a.dart::@class::A
@@ -1426,7 +1426,7 @@ ExtensionOverride
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   argumentList: ArgumentList
@@ -1476,11 +1476,11 @@ MethodInvocation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
       NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
     rightBracket: >
   argumentList: ArgumentList

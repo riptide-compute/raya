@@ -81,7 +81,7 @@ void f() {
       ImportedElements(convertPath('/sdk/lib/math/math.dart'), '', ['Random']),
     ]);
     assertChanges('''
-import "dart:math";
+import "raya:math";
 
 void f() {
   // paste here
@@ -99,7 +99,7 @@ void f() {
       ImportedElements(convertPath('/sdk/lib/math/math.dart'), '', ['Random']),
     ]);
     assertChanges('''
-import 'dart:math';
+import 'raya:math';
 
 void f() {
   // paste here

@@ -188,10 +188,10 @@ import 'lib.dart' deferred as lib;
   "functionKind": 2
 }],
  holding=[
-  {"id":"function/dart:_js_helper::loadDeferredLibrary"},
-  {"id":"function/dart:_rti::_setArrayType"},
-  {"id":"function/dart:_rti::findType"},
-  {"id":"function/dart:async::_Future.then","mask":"[exact=_Future|powerset={N}{O}{N}]"},
+  {"id":"function/raya:_js_helper::loadDeferredLibrary"},
+  {"id":"function/raya:_rti::_setArrayType"},
+  {"id":"function/raya:_rti::findType"},
+  {"id":"function/raya:async::_Future.then","mask":"[exact=_Future|powerset={N}{O}{N}]"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::main.main_closure.call"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::main.main_closure.call"}]
 */

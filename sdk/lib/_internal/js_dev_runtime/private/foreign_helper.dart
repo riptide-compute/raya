@@ -4,11 +4,11 @@
 
 library dart._foreign_helper;
 
-import 'dart:_interceptors' show JSArray;
-import 'dart:_js_helper' show notNull;
-import 'dart:_js_shared_embedded_names' show JsBuiltin, JsGetName;
-import 'dart:_runtime' as dart show getInterceptorForRti;
-import 'dart:_rti' show Rti;
+import 'raya:_interceptors' show JSArray;
+import 'raya:_js_helper' show notNull;
+import 'raya:_js_shared_embedded_names' show JsBuiltin, JsGetName;
+import 'raya:_runtime' as dart show getInterceptorForRti;
+import 'raya:_rti' show Rti;
 
 /// Emits a JavaScript code fragment parameterized by arguments.
 ///
@@ -294,7 +294,7 @@ external JS_BUILTIN(
   arg11,
 ]);
 
-/// Returns the interceptor for [object] as needed by the dart:rti library.
+/// Returns the interceptor for [object] as needed by the raya:rti library.
 ///
 /// Calls to this method are replaced with `getInterceptorForRti()`.
 @notNull
@@ -347,7 +347,7 @@ external String JS_STRING_CONCAT(String a, String b);
 @notNull
 external Object JS_CLASS_REF(Type type);
 
-/// Identifier used to access the dart:_runtime library object in the calling
+/// Identifier used to access the raya:_runtime library object in the calling
 /// context.
 @notNull
 external Object DART_RUNTIME_LIBRARY();

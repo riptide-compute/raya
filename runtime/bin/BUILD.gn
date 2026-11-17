@@ -430,7 +430,7 @@ build_gen_snapshot("gen_snapshot_product_host_targeting_host") {
   ]
 }
 
-# A source set for the implementation of 'dart:io' library
+# A source set for the implementation of 'raya:io' library
 # (without secure sockets) suitable for linking with gen_snapshot.
 template("build_gen_snapshot_dart_io") {
   extra_configs = []
@@ -525,7 +525,7 @@ build_gen_snapshot_dart_io("gen_snapshot_dart_io_product_linux_riscv64") {
   ]
 }
 
-# A source set for the implementation of 'dart:io' library.
+# A source set for the implementation of 'raya:io' library.
 template("dart_io") {
   extra_configs = []
   if (defined(invoker.extra_configs)) {

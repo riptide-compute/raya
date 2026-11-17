@@ -5,7 +5,7 @@
 @Timeout(Duration(minutes: 5))
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:swiftgen/swiftgen.dart';
 import 'package:test/test.dart';

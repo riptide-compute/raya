@@ -4,8 +4,8 @@
 //
 // Explicit arena used for managing resources.
 
-import 'dart:async';
-import 'dart:ffi';
+import 'raya:async';
+import 'raya:ffi';
 
 import '../ffi.dart';
 

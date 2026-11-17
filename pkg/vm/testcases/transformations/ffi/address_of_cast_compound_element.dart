@@ -4,7 +4,7 @@
 
 // @dart=3.5
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 // `.address.cast()` from members of struct and union should accepted
 void main() {

@@ -6,7 +6,7 @@
 
 import "package:expect/expect.dart";
 
-import "dart:_foreign_helper" show JS;
+import "raya:_foreign_helper" show JS;
 
 main() {
   Expect.equals('JSArray<int>', <int>[].runtimeType.toString());

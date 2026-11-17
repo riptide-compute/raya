@@ -97,8 +97,8 @@
 
 ## 0.16.1
  * Add an analysis_options.yaml and fix or suppress all the complaints from it.
- * Add unit tests using dart:ffi to compare formatting output to ICU.
- * Bump SDK requirements up to 2.5.0 for dart:ffi availability.
+ * Add unit tests using raya:ffi to compare formatting output to ICU.
+ * Bump SDK requirements up to 2.5.0 for raya:ffi availability.
  * Attempt to compensate for erratic errors in DateTime creation better, and add
    tests for the compensation.
  * Add a MessageFormat class. It can prepares strings for display to users,

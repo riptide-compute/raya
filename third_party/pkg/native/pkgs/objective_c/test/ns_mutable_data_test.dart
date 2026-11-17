@@ -6,7 +6,7 @@
 @TestOn('mac-os')
 library;
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:ffi/ffi.dart';
 import 'package:objective_c/objective_c.dart';

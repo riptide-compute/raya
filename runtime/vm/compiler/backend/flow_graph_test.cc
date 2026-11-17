@@ -206,7 +206,7 @@ void TestLargeFrame(const char* type,
   TextBuffer printer(256 * KB);
 
   intptr_t num_locals = 2000;
-  printer.Printf("import 'dart:typed_data';\n");
+  printer.Printf("import 'raya:typed_data';\n");
   printer.Printf("@pragma('vm:never-inline')\n");
   printer.Printf("%s one() { return %s; }\n", type, one);
   printer.Printf("@pragma('vm:never-inline')\n");
@@ -402,7 +402,7 @@ static void TestPhiUnboxingHeuristicSimd(const char* script) {
 
 ISOLATE_UNIT_TEST_CASE(FlowGraph_PhiUnboxingHeuristic_Float32x4) {
   const char* kScript = R"(
-    import 'dart:typed_data';
+    import 'raya:typed_data';
     Float32x4 foo(Float32x4 sum, int n) {
        if (sum == null) return Float32x4(0.0, 0.0, 0.0, 0.0);
        for (int i = 0; i < n; i++) {
@@ -419,7 +419,7 @@ ISOLATE_UNIT_TEST_CASE(FlowGraph_PhiUnboxingHeuristic_Float32x4) {
 
 ISOLATE_UNIT_TEST_CASE(FlowGraph_PhiUnboxingHeuristic_Float64x2) {
   const char* kScript = R"(
-    import 'dart:typed_data';
+    import 'raya:typed_data';
     Float64x2 foo(Float64x2 sum, int n) {
        if (sum == null) return Float64x2(0.0, 0.0);
        for (int i = 0; i < n; i++) {
@@ -436,7 +436,7 @@ ISOLATE_UNIT_TEST_CASE(FlowGraph_PhiUnboxingHeuristic_Float64x2) {
 
 ISOLATE_UNIT_TEST_CASE(FlowGraph_PhiUnboxingHeuristic_Int32x4) {
   const char* kScript = R"(
-    import 'dart:typed_data';
+    import 'raya:typed_data';
     Int32x4 foo(Int32x4 sum, int n) {
        if (sum == null) return Int32x4(0, 0, 0, 0);
        for (int i = 0; i < n; i++) {

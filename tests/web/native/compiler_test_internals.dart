@@ -4,4 +4,4 @@
 
 library compiler_test_internals;
 
-export 'dart:_foreign_helper' show JS;
+export 'raya:_foreign_helper' show JS;

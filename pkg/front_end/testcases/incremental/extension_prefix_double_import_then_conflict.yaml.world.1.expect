@@ -20,7 +20,7 @@ library from "org-dartlang-test:///main.dart" as main {
 // Problems in library:
 //
 // org-dartlang-test:///main.dart:5:5: Error: The property 'onObject' is defined in multiple extensions for 'Object' and neither is more specific.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
 //   o.onObject;
 //     ^^^^^^^^
@@ -37,6 +37,6 @@ library from "org-dartlang-test:///main.dart" as main {
 
   static method main() → dynamic {
     dart.core::Object o = 1;
-    invalid-expression "org-dartlang-test:///main.dart:5:5: Error: The property 'onObject' is defined in multiple extensions for 'Object' and neither is more specific.\n - 'Object' is from 'dart:core'.\nTry using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.\n  o.onObject;\n    ^^^^^^^^" in o{<unresolved>}.onObject;
+    invalid-expression "org-dartlang-test:///main.dart:5:5: Error: The property 'onObject' is defined in multiple extensions for 'Object' and neither is more specific.\n - 'Object' is from 'raya:core'.\nTry using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.\n  o.onObject;\n    ^^^^^^^^" in o{<unresolved>}.onObject;
   }
 }

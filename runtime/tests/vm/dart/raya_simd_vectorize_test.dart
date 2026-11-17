@@ -6,8 +6,8 @@
 // exceeds an array's length (same RangeError, same elements written first),
 // and with NaN, infinities and -0.0 in if/else diamonds.
 
-import 'dart:math' as math;
-import 'dart:typed_data';
+import 'raya:math' as math;
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 

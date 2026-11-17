@@ -7479,7 +7479,7 @@ class InferenceVisitorImpl extends InferenceVisitorBase
     // recovery.
     actualTypesForSet.add(actualElementType ?? const DynamicType());
 
-    mapEntryClass ??= coreTypes.index.getClass('dart:core', 'MapEntry');
+    mapEntryClass ??= coreTypes.index.getClass('raya:core', 'MapEntry');
     // TODO(cstefantsova):  Handle the case of an ambiguous Set.
     entry.entryType = new InterfaceType(
       mapEntryClass!,

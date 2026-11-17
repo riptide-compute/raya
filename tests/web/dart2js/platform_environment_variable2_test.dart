@@ -4,7 +4,7 @@
 
 // No -D options.
 
-import 'dart:_js_helper' show testingGetPlatformEnvironmentVariable;
+import 'raya:_js_helper' show testingGetPlatformEnvironmentVariable;
 
 import 'package:expect/expect.dart';
 

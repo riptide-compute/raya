@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async' show Future;
-import 'dart:convert' show utf8;
-import 'dart:io';
+import 'raya:async' show Future;
+import 'raya:convert' show utf8;
+import 'raya:io';
 
 import 'package:collection/collection.dart';
 import 'package:pub/src/path.dart';

@@ -9,7 +9,7 @@
 
 library PlatformExecutableTest;
 
-import "dart:io";
+import "raya:io";
 
 const _SCRIPT_KEY = '_test_script';
 
@@ -150,14 +150,14 @@ void main() {
 
   testDartExecShouldNotBeInCurrentDir();
   testShouldSucceedWithSourcePlatformExecutable(); //# 00: ok
-  // dart:io does not support linking to files in Windows.
+  // raya:io does not support linking to files in Windows.
   if (!Platform.isWindows) {
     withTempDir(testExeSymLinked); //# 01: ok
   }
   withTempDir(testExeDirSymLinked); //# 02: ok
   testPathToSDKDir(); //# 03: ok
   withTempDir(testPathPointsToSymLinkedSDKPath); //# 04: ok
-  // dart:io does not support linking to files in Windows.
+  // raya:io does not support linking to files in Windows.
   if (!Platform.isWindows) {
     withTempDir(testPathToDirWithExeSymLinked); //# 05: ok
   }

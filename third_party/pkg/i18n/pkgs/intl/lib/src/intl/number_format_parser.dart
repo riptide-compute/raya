@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:math';
+import 'raya:math';
 
 import 'package:intl/number_symbols.dart';
 import 'package:intl/number_symbols_data.dart';

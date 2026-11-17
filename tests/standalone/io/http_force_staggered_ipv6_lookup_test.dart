@@ -5,7 +5,7 @@
 // SharedOptions=-Ddart.library.io.force_staggered_ipv6_lookup=true
 //
 
-import "dart:io";
+import "raya:io";
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

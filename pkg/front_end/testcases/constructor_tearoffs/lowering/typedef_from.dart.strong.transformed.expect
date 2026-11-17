@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///typedef_from_lib.dart";
 
@@ -95,7 +95,7 @@ static synthetic method _#B#redirect#tearOff<S extends core::Object? = dynamic>(
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 import "typedef_from.dart" as self;
 
 import "org-dartlang-testcase:///typedef_from.dart";

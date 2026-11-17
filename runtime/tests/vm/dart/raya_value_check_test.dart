@@ -2,7 +2,7 @@
 // `@pragma('raya:value')` class that could have identity or mutable state, and
 // accepts a valid one. Compiles each case with gen_kernel.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 import 'package:path/path.dart' as path;
@@ -45,7 +45,7 @@ final class C { const C(this.x); final List<int> x; }
 final class C { const C(this.x); final Object x; }
 ''',
   'nullable simd': '''
-import 'dart:typed_data';
+import 'raya:typed_data';
 @pragma('raya:value')
 final class C { const C(this.x); final Float32x4? x; }
 ''',
@@ -74,7 +74,7 @@ const _messages = <String, String>{
 };
 
 const _valid = '''
-import 'dart:typed_data';
+import 'raya:typed_data';
 @pragma('raya:value')
 final class V {
   const V(this.i, this.d, this.s, this.f, this.w, this.n);
@@ -123,11 +123,11 @@ Future<void> main() async {
   await withTempDir('raya-value-check', (dir) async {
     // Every invalid case in one library (one compile; the classes are renamed
     // C0, C1, ... so they don't clash), each error reported at its class.
-    final invalid = StringBuffer("import 'dart:typed_data';\n");
+    final invalid = StringBuffer("import 'raya:typed_data';\n");
     var k = 0;
     for (final source in _cases.values) {
       final renamed = source
-          .replaceAll("import 'dart:typed_data';\n", '')
+          .replaceAll("import 'raya:typed_data';\n", '')
           .replaceAllMapped(RegExp(r'\b([BCD])\b'), (m) => '${m[1]}$k');
       invalid.writeln(renamed);
       k++;

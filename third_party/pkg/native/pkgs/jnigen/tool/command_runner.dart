@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'raya:io';
 
 const ansiRed = '\x1b[31m';
 const ansiDefault = '\x1b[39;49m';

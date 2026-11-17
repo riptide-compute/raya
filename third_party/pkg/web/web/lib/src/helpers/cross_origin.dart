@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import '../dom.dart' show HTMLIFrameElement, Location, Window;
 import 'equivalence.dart';
@@ -43,7 +43,7 @@ extension type _CrossOriginLocation(JSAny? any) {
 /// provide a type for or null-assert the cross-origin window. To safely
 /// interact with the cross-origin window, use this wrapper instead.
 ///
-/// The `dart:html` equivalent is `_DOMWindowCrossFrame`.
+/// The `raya:html` equivalent is `_DOMWindowCrossFrame`.
 ///
 /// Only includes allowed APIs from the W3 spec located here:
 /// https://html.spec.whatwg.org/multipage/nav-history-apis.html#crossoriginproperties-(-o-)
@@ -124,7 +124,7 @@ class CrossOriginWindow {
 /// provide a type for or null-assert the cross-origin location. To safely
 /// interact with the cross-origin location, use this wrapper instead.
 ///
-/// The `dart:html` equivalent is `_LocationCrossFrame`.
+/// The `raya:html` equivalent is `_LocationCrossFrame`.
 ///
 /// Only includes allowed APIs from the W3 spec located here:
 /// https://html.spec.whatwg.org/multipage/nav-history-apis.html#crossoriginproperties-(-o-)

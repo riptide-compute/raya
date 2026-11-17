@@ -59,7 +59,7 @@ Future<int> foo() async {
 
   Future<void> test_futureOr() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 
 Future<int> foo(FutureOr<int> v) async {
   try {
@@ -74,7 +74,7 @@ Future<int> foo(FutureOr<int> v) async {
 
   Future<void> test_futureOr_returnType() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<int> foo() async {
   try {
@@ -242,7 +242,7 @@ Future<int> foo() {
 
   Future<void> test_stream() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 
 Stream<int> foo() async* {
   try {

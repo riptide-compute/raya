@@ -5,8 +5,8 @@
 // spawns multiple isolates and sends unresolved ports between them.
 library unresolved_ports;
 
-import 'dart:async';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:isolate';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';

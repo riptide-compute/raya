@@ -5,10 +5,10 @@
 /// An example of using the libraries provided by `package:vm_service`.
 library;
 
-import 'dart:async';
-import 'dart:collection';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:collection';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:path/path.dart' as path;
 import 'package:test/test.dart';

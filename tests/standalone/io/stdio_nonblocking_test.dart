@@ -4,8 +4,8 @@
 
 // OtherResources=stdio_nonblocking_script.dart
 
-import "dart:convert";
-import "dart:io";
+import "raya:convert";
+import "raya:io";
 
 import "package:expect/expect.dart";
 

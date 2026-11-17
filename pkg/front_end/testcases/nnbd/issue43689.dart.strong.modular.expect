@@ -24,7 +24,7 @@ library;
 //       ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 late static final [setter] field core::int y;
 static method test() → dynamic {

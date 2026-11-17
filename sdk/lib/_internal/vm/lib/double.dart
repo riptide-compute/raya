@@ -147,7 +147,7 @@ final class _Double implements double {
   }
 
   @pragma("vm:recognized", "asm-intrinsic")
-  @pragma("vm:exact-result-type", "dart:core#_Double")
+  @pragma("vm:exact-result-type", "raya:core#_Double")
   double _mulFromInteger(int other) {
     return _Double.fromInteger(other)._mul(this);
   }

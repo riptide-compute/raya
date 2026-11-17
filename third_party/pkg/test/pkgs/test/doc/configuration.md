@@ -214,7 +214,7 @@ tries to run the tests on an unsupported platform, the runner will print a
 warning and skip that platform.
 
 ```yaml
-# This package uses dart:io.
+# This package uses raya:io.
 test_on: vm
 ```
 
@@ -539,10 +539,10 @@ and `package:stream_channel`:
 ```
 test/sample_test.dart 7:5   main.<fn>
 ===== asynchronous gap ===========================
-dart:async                  _Completer.completeError
+raya:async                  _Completer.completeError
 test/sample_test.dart 8:3   main.<fn>
 ===== asynchronous gap ===========================
-dart:async                  _asyncThenWrapperHelper
+raya:async                  _asyncThenWrapperHelper
 test/sample_test.dart 5:27  main.<fn>
 ```
 

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' show File;
+import 'raya:io' show File;
 
 import '../test/binary_md_dill_reader.dart' show DillComparer;
 import '../test/utils/io_utils.dart' show computeRepoDir;

@@ -8,7 +8,7 @@ library;
 //             ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method main() → dynamic {
   for (core::int i in <core::int>[1, 2, 3]) {

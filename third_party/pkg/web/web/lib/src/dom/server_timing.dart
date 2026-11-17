@@ -14,7 +14,7 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 /// The **`PerformanceServerTiming`** interface surfaces server metrics that are
 /// sent with the response in the  HTTP header.

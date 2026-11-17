@@ -4,9 +4,9 @@
 
 // @skip_package_deps_validation
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:build_daemon/client.dart';
 import 'package:build_daemon/data/build_status.dart';
@@ -740,7 +740,7 @@ class TestContext {
   // as the entry file, but this function doesn't allow that. Potentially
   // support that.
   Future<void> makeEdits(List<Edit> edits) async {
-    // `dart:io`'s `stat` on Windows does not have millisecond precision so we
+    // `raya:io`'s `stat` on Windows does not have millisecond precision so we
     // need to make sure we wait long enough that modifications result in a
     // timestamp that is guaranteed to be after the previous compile.
     // TODO(https://github.com/dart-lang/sdk/issues/51937): Remove once this bug

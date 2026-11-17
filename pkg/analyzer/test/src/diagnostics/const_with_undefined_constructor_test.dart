@@ -29,7 +29,7 @@ f() {
 
   test_class_named_prefixed() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async' as a;
+import 'raya:async' as a;
 f() {
   return const a.Future.noSuchConstructor();
 //                      ^^^^^^^^^^^^^^^^^

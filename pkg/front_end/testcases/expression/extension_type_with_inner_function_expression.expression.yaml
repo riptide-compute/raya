@@ -13,7 +13,7 @@
 # Paused inside a function expression inside an extension type.
 
 sources: |
-  import 'dart:developer';
+  import 'raya:developer';
 
   extension type Foo(int value) {
     void foo() {
@@ -32,7 +32,7 @@ sources: |
   }
 
 definitions: ["#this"]
-definition_types: ["dart:core", "_Smi", "1", "0"]
+definition_types: ["raya:core", "_Smi", "1", "0"]
 type_definitions: []
 type_bounds: []
 type_defaults: []

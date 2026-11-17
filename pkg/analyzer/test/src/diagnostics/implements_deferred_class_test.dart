@@ -165,7 +165,7 @@ ImplementsClause
 
   test_mixin() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' deferred as math;
+import 'raya:math' deferred as math;
 mixin M implements math.Random {}
 //                 ^^^^^^^^^^^
 // [diag.implementsDeferredClass] Classes and mixins can't implement deferred classes.
@@ -182,7 +182,7 @@ ImplementsClause
         period: .
         element: <testLibraryFragment>::@prefix::math
       name: Random
-      element: dart:math::@class::Random
+      element: raya:math::@class::Random
       type: Random
 ''');
   }

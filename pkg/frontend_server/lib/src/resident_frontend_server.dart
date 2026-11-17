@@ -9,11 +9,11 @@
 // replace api used below. This api was made private in an effort to discourage
 // further use.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io'
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io'
     show exit, File, InternetAddress, ProcessSignal, ServerSocket, Socket;
-import 'dart:typed_data' show Uint8List;
+import 'raya:typed_data' show Uint8List;
 
 import 'package:args/args.dart';
 import 'package:front_end/src/api_unstable/vm.dart';
@@ -528,11 +528,11 @@ class ResidentFrontendServer {
   ) async {
     final String canonicalizedLibraryPath;
     try {
-      if ((request[_libraryUriString] as String).startsWith('dart:')) {
+      if ((request[_libraryUriString] as String).startsWith('raya:')) {
         // An argument to the [entrypoint] parameter of
         // [FrontendCompiler.compile] is mandatory, and
         // [canonicalizedLibraryPath] is what we will use as that argument, so
-        // if the library URI provided in the request begins with 'dart:', then
+        // if the library URI provided in the request begins with 'raya:', then
         // we use the URI of the root library of the isolate group in which the
         // evaluation is taking place to compute [canonicalizedLibraryPath]
         // instead.

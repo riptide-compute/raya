@@ -331,11 +331,11 @@ package:analysis_server_plugin/registry.dart:
     new (constructor: PluginRegistry Function())
     registerAssist (method: void Function(CorrectionProducer<ParsedUnitResult> Function({required CorrectionProducerContext context})))
     registerFixForRule (method: void Function(DiagnosticCode, CorrectionProducer<ParsedUnitResult> Function({required CorrectionProducerContext context})))
-dart:async:
+raya:async:
   Future (referenced)
   FutureOr (referenced)
   Stream (referenced)
-dart:core:
+raya:core:
   Invocation (referenced)
   Iterable (referenced)
   List (referenced)

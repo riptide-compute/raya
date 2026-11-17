@@ -6,20 +6,20 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 // Found by DartFuzzing: would sometimes crash on OSR
 // https://github.com/dart-lang/sdk/issues/38231
 
-import 'dart:async';
-import 'dart:cli';
-import 'dart:collection';
-import 'dart:convert';
-import 'dart:core';
-import 'dart:io';
-import 'dart:isolate';
-import 'dart:math';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:cli';
+import 'raya:collection';
+import 'raya:convert';
+import 'raya:core';
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:math';
+import 'raya:typed_data';
 
 Map<int, String> var0 = {
   41: 'V\u2665Y\u2665#Xs',

@@ -4,7 +4,7 @@
 // ignore_for_file: unnecessary_ignore, unnecessary_parenthesis
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'dart:js_interop' as _i1;
+import 'raya:js_interop' as _i1;
 
 import 'package:meta/meta.dart' as _i3;
 import 'package:web/web.dart' as _i4;

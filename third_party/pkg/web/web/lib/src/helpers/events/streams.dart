@@ -2,16 +2,16 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:js_interop';
+import 'raya:async';
+import 'raya:js_interop';
 
 import '../../dom.dart' as html;
 
 /// Helper class used to create streams abstracting DOM events. This is a
 /// piece of the helper layer directly derived from a similar feature in
-/// `dart:html`.
+/// `raya:html`.
 ///
-/// A few differences compared to `dart:html`:
+/// A few differences compared to `raya:html`:
 ///   * The helper layer doesn't have `ElementList` APIs, so this
 ///     provider omits APIs related to them.
 ///
@@ -19,7 +19,7 @@ import '../../dom.dart' as html;
 ///     callbacks execute is sometimes different when using stream to future APIs
 ///     like `.first`. In particular, when using synchronous browser APIs like
 ///     `dispatchEvent`, the Dart callbacks that would have executed
-///     synchronously in `dart:html`, may now execute asynchronously. This only
+///     synchronously in `raya:html`, may now execute asynchronously. This only
 ///     breaks code that relied on specific timing details of the
 ///     implementation, but at an API level, the change is non breaking.
 class EventStreamProvider<T extends html.Event> {
@@ -85,7 +85,7 @@ class EventStreamProvider<T extends html.Event> {
 
 /// A stream that allows capturing events on a parent element.
 ///
-/// Note, unlike `dart:html`'s `ElementStream`, this implementation doesn't
+/// Note, unlike `raya:html`'s `ElementStream`, this implementation doesn't
 /// provide the jquery style `matches` filtering functionality.
 abstract class ElementStream<T extends html.Event> implements Stream<T> {
   /// Adds a capturing subscription to this stream.
@@ -164,10 +164,10 @@ class _EventStreamSubscription<T extends html.Event>
   Future<void> cancel() {
     // Note: the use of `emptyFuture` here has an indirect effect. The timing of
     // when stream listeners get dispatched is different from that of
-    // `dart:html`.
+    // `raya:html`.
     //
     // For example, the following program prints 1, 2, 3, 4, but with
-    // `dart:html` it would have printed 1, 2, 4, 3
+    // `raya:html` it would have printed 1, 2, 4, 3
     //
     // ```dart
     // import 'package:web/web.dart';

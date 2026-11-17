@@ -65,7 +65,7 @@ static method test() → void {
 
 library;
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Public_C = mai::_C;
 typedef Public_Const = mai::_Const;

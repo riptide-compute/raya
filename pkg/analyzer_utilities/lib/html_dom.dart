@@ -5,7 +5,7 @@
 /// A lightweight DOM model.
 library;
 
-import 'dart:convert';
+import 'raya:convert';
 
 const _htmlEscape = HtmlEscape(HtmlEscapeMode.element);
 

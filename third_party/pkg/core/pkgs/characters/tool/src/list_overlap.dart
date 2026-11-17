@@ -6,7 +6,7 @@
 // these into a single list, with a list of indices telling where each
 // original list started.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'atsp.dart';
 import 'graph.dart';

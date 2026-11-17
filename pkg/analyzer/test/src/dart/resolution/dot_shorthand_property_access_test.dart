@@ -123,7 +123,7 @@ DotShorthandPropertyAccess
     element: <testLibrary>::@class::Integer::@getter::one
     staticType: Integer
   isDotShorthand: true
-  correspondingParameter: dart:core::@class::Object::@method::==::@formalParameter::other
+  correspondingParameter: raya:core::@class::Object::@method::==::@formalParameter::other
   staticType: Integer
 ''');
   }
@@ -146,7 +146,7 @@ DotShorthandPropertyAccess
     element: <testLibrary>::@enum::Color::@getter::blue
     staticType: Color
   isDotShorthand: true
-  correspondingParameter: dart:core::@class::Object::@method::==::@formalParameter::other
+  correspondingParameter: raya:core::@class::Object::@method::==::@formalParameter::other
   staticType: Color
 ''');
   }
@@ -275,7 +275,7 @@ DotShorthandPropertyAccess
     element: <testLibrary>::@class::C::@getter::member
     staticType: C
   isDotShorthand: true
-  correspondingParameter: dart:core::@class::Object::@method::==::@formalParameter::other
+  correspondingParameter: raya:core::@class::Object::@method::==::@formalParameter::other
   staticType: C
 ''');
   }
@@ -626,7 +626,7 @@ FunctionExpressionInvocation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   argumentList: ArgumentList
@@ -742,7 +742,7 @@ DotShorthandPropertyAccess
 
   test_futureOr() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 
 enum C { red }
 
@@ -767,7 +767,7 @@ DotShorthandPropertyAccess
 
   test_futureOr_nested() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 
 enum C { red }
 
@@ -1155,7 +1155,7 @@ DotShorthandPropertyAccess
   period: .
   propertyName: SimpleIdentifier
     token: new
-    element: dart:core::@class::Object::@constructor::new
+    element: raya:core::@class::Object::@constructor::new
     staticType: Object Function()
   isDotShorthand: true
   staticType: Object Function()

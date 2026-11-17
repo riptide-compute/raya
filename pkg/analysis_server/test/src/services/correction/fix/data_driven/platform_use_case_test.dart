@@ -190,7 +190,7 @@ main() {
 @reflectiveTest
 class SdkFixIoTest extends AbstractSdkFixTest {
   @override
-  String importUri = 'dart:io';
+  String importUri = 'raya:io';
 
   Future<void> test_platform_dartIo_localHostname_deprecated() async {
     newFile('$workspaceRootPath/p/lib/native.dart', '''

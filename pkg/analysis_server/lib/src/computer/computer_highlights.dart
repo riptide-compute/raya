@@ -6,7 +6,7 @@
 // separate phrases.
 // ignore_for_file: non_constant_identifier_names
 
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 import 'package:_fe_analyzer_shared/src/parser/quote.dart'
     show analyzeQuote, Quote, firstQuoteLength, lastQuoteLength;

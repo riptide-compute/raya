@@ -9,7 +9,7 @@ Method _main() => Method((b) => b
       ..types.add(refer('String')))))
   ..optionalParameters.add(Parameter((b) => b
     ..name = 'sendPort'
-    ..type = refer('SendPort', 'dart:isolate')))
+    ..type = refer('SendPort', 'raya:isolate')))
   ..body = Block.of([
     refer('run', 'package:build_runner/build_runner.dart')
         .call([refer('args'), refer('_builders')])
@@ -19,7 +19,7 @@ Method _main() => Method((b) => b
     refer('sendPort')
         .nullSafeProperty('send')
         .call([refer('result')]).statement,
-    refer('exitCode', 'dart:io').assign(refer('result')).statement,
+    refer('exitCode', 'raya:io').assign(refer('result')).statement,
   ]));
 <<< 3.7
 Method _main() => Method(
@@ -45,7 +45,7 @@ Method _main() => Method(
             (b) =>
                 b
                   ..name = 'sendPort'
-                  ..type = refer('SendPort', 'dart:isolate'),
+                  ..type = refer('SendPort', 'raya:isolate'),
           ),
         )
         ..body = Block.of([
@@ -57,7 +57,7 @@ Method _main() => Method(
           refer(
             'sendPort',
           ).nullSafeProperty('send').call([refer('result')]).statement,
-          refer('exitCode', 'dart:io').assign(refer('result')).statement,
+          refer('exitCode', 'raya:io').assign(refer('result')).statement,
         ]),
 );
 <<< 3.8
@@ -80,7 +80,7 @@ Method _main() => Method(
       Parameter(
         (b) => b
           ..name = 'sendPort'
-          ..type = refer('SendPort', 'dart:isolate'),
+          ..type = refer('SendPort', 'raya:isolate'),
       ),
     )
     ..body = Block.of([
@@ -92,7 +92,7 @@ Method _main() => Method(
       refer(
         'sendPort',
       ).nullSafeProperty('send').call([refer('result')]).statement,
-      refer('exitCode', 'dart:io').assign(refer('result')).statement,
+      refer('exitCode', 'raya:io').assign(refer('result')).statement,
     ]),
 );
 <<< 3.13
@@ -115,7 +115,7 @@ Method _main() => Method(
       Parameter(
         (b) => b
           ..name = 'sendPort'
-          ..type = refer('SendPort', 'dart:isolate'),
+          ..type = refer('SendPort', 'raya:isolate'),
       ),
     )
     ..body = Block.of([
@@ -128,6 +128,6 @@ Method _main() => Method(
           .nullSafeProperty('send')
           .call([refer('result')])
           .statement,
-      refer('exitCode', 'dart:io').assign(refer('result')).statement,
+      refer('exitCode', 'raya:io').assign(refer('result')).statement,
     ]),
 );

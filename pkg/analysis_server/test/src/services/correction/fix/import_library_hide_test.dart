@@ -205,7 +205,7 @@ void f() {
 
   Future<void> test_sdk() async {
     await resolveTestCode(r'''
-import 'dart:collection' hide IterableMixin, LinkedHashMap;
+import 'raya:collection' hide IterableMixin, LinkedHashMap;
 void f() {
   HashMap? s = null;
   IterableMixin? i = null;
@@ -215,7 +215,7 @@ void f() {
 ''');
     await assertHasFix(
       r'''
-import 'dart:collection';
+import 'raya:collection';
 void f() {
   HashMap? s = null;
   IterableMixin? i = null;
@@ -466,7 +466,7 @@ void f() {
 
   Future<void> test_fromSdkLibrary() async {
     await resolveTestCode(r'''
-import 'dart:collection' hide LinkedHashMap;
+import 'raya:collection' hide LinkedHashMap;
 void f() {
   HashMap? s = null;
   LinkedHashMap? f = null;
@@ -474,7 +474,7 @@ void f() {
 }
 ''');
     await assertHasFix(r'''
-import 'dart:collection';
+import 'raya:collection';
 void f() {
   HashMap? s = null;
   LinkedHashMap? f = null;

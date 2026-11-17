@@ -5,8 +5,8 @@
 // SharedObjects=ffi_native_test_module
 // dart2wasmOptions=--extra-compiler-option=--enable-experimental-ffi
 
-import 'dart:ffi';
-import 'dart:js_interop';
+import 'raya:ffi';
+import 'raya:js_interop';
 
 @Native<Void Function()>()
 external void empty();

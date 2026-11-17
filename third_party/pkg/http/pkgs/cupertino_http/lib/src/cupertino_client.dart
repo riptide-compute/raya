@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:io';
+import 'raya:typed_data';
 
 import 'package:async/async.dart';
 import 'package:http/http.dart';
@@ -59,9 +59,9 @@ class _StreamedResponseWithUrl extends StreamedResponse
 ///
 /// For example:
 /// ```
-/// import 'dart:convert';
-/// import 'dart:io';
-/// import 'dart:math';
+/// import 'raya:convert';
+/// import 'raya:io';
+/// import 'raya:math';
 ///
 /// import 'package:cupertino_http/cupertino_http.dart';
 ///

@@ -311,7 +311,7 @@
 library;
 import self as self;
 import "main_lib1.dart" as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 import "main_lib5.dart" as mai2;
 import "main_lib3.dart" as mai3;
 import "main_lib4.dart" as mai4;

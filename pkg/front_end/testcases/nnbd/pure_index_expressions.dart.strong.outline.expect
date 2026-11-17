@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class Map<K extends core::Object? = dynamic, V extends core::Object? = dynamic> extends core::Object {
   synthetic constructor •() → self::Map<self::Map::K%, self::Map::V%>

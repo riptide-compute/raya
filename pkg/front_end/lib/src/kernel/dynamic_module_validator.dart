@@ -104,7 +104,7 @@ class DynamicInterfaceYamlFile {
 
   // Coverage-ignore(suite): Not run.
   Iterable<Uri> getUserLibraryUris(Uri baseUri) => libraries
-      .where((String lib) => !lib.startsWith('dart:'))
+      .where((String lib) => !lib.startsWith('raya:'))
       .map((String lib) => baseUri.resolve(lib));
 }
 
@@ -393,7 +393,7 @@ class DynamicInterfaceLanguageImplPragmas {
   final CoreTypes coreTypes;
   new(this.coreTypes);
 
-  bool isPlatformLibrary(Library library) => library.importUri.isScheme('dart');
+  bool isPlatformLibrary(Library library) => library.importUri.isScheme('raya');
 
   bool isExtendable(Class node) =>
       isPlatformLibrary(node.enclosingLibrary) &&

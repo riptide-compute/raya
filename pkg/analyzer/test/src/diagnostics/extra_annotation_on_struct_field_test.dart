@@ -16,7 +16,7 @@ main() {
 class ExtraAnnotationOnStructFieldTest extends PubPackageResolutionTest {
   test_one() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 final class C extends Struct {
   @Int32()
   external int x;
@@ -26,7 +26,7 @@ final class C extends Struct {
 
   test_two() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 final class C extends Struct {
   @Int32()
   @Int16()

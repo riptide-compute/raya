@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:dev_compiler/dev_compiler.dart' show Compiler;
 import 'package:frontend_server/src/javascript_bundle.dart';
@@ -15,35 +15,35 @@ import 'package:test/test.dart';
 
 /// Additional indexed types required by the dev_compiler's NativeTypeSet.
 final Map<String, Map<String, List<String>>> additionalRequiredClasses = {
-  'dart:core': {'Comparable': []},
-  'dart:async': {
+  'raya:core': {'Comparable': []},
+  'raya:async': {
     'StreamIterator': ['get:current', 'moveNext', 'cancel', ''],
     '_SyncStarIterator': ['_current', '_datum', '_yieldStar'],
     '_IterationMarker': ['yieldSingle', 'yieldStar'],
   },
-  'dart:_interceptors': {
+  'raya:_interceptors': {
     'JSBool': [],
     'JSNumber': [],
     'JSArray': [],
     'JSString': [],
     'LegacyJavaScriptObject': [],
   },
-  'dart:_native_typed_data': {},
-  'dart:collection': {
+  'raya:_native_typed_data': {},
+  'raya:collection': {
     'ListBase': [],
     'MapBase': [],
     'LinkedHashSet': [],
     '_HashSet': [],
     '_IdentityHashSet': [],
   },
-  'dart:math': {'Rectangle': []},
-  'dart:html': {},
-  'dart:_rti': {'Rti': [], '_Universe': []},
-  'dart:indexed_db': {},
-  'dart:svg': {},
-  'dart:web_audio': {},
-  'dart:web_gl': {},
-  'dart:_js_helper': {
+  'raya:math': {'Rectangle': []},
+  'raya:html': {},
+  'raya:_rti': {'Rti': [], '_Universe': []},
+  'raya:indexed_db': {},
+  'raya:svg': {},
+  'raya:web_audio': {},
+  'raya:web_gl': {},
+  'raya:_js_helper': {
     'PrivateSymbol': [],
     'LinkedMap': [],
     'IdentityMap': [],
@@ -55,8 +55,8 @@ final Map<String, Map<String, List<String>>> additionalRequiredClasses = {
 
 /// Additional indexed top level methods required by the dev_compiler.
 final Map<String, List<String>> requiredTopLevels = {
-  'dart:_runtime': ['assertInterop'],
-  'dart:async': [
+  'raya:_runtime': ['assertInterop'],
+  'raya:async': [
     '_asyncAwait',
     '_asyncReturn',
     '_asyncRethrow',
@@ -69,7 +69,7 @@ final Map<String, List<String>> requiredTopLevels = {
     '_streamOfController',
     '_wrapJsFunctionForAsync',
   ],
-  'dart:_rti': [
+  'raya:_rti': [
     '_asBool',
     '_asDouble',
     '_asInt',

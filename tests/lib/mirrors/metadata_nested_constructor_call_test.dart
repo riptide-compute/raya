@@ -4,7 +4,7 @@
 
 // Regression test for Issue 17141.
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 class Box {
   final contents;

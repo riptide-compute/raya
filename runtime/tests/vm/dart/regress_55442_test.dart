@@ -7,8 +7,8 @@
 // after entering catch block.
 // Regression test for https://github.com/dart-lang/sdk/issues/55442.
 
-import "dart:io";
-import "dart:isolate";
+import "raya:io";
+import "raya:isolate";
 
 class ExpectException {
   final String message;

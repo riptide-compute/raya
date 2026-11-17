@@ -9,7 +9,7 @@ library lib;
 
 import "package:expect/expect.dart";
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 class A {
   static const int _STATE_INITIAL = 0;

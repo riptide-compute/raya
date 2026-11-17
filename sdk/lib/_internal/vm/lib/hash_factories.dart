@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:_compact_hash"
+import "raya:_compact_hash"
     show
         DefaultMap,
         DefaultSet,
@@ -11,9 +11,9 @@ import "dart:_compact_hash"
         CompactLinkedCustomHashMap,
         CompactLinkedIdentityHashMap;
 
-import "dart:_internal" show patch;
+import "raya:_internal" show patch;
 
-import "dart:typed_data" show Uint32List;
+import "raya:typed_data" show Uint32List;
 
 // The [LinkedHashMap] and [LinkedHashSet] factory constructors return different
 // internal implementations depending on the supplied callback functions.

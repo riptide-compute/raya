@@ -517,7 +517,7 @@ enum IsSetEncoding {
   /// Use `null` as sentinel value to signal an uninitialized field/locals.
   useNull,
 
-  /// Use `createSentinel`and `isSentinel` from `dart:_internal` to generate
+  /// Use `createSentinel`and `isSentinel` from `raya:_internal` to generate
   /// and check a sentinel value to signal an uninitialized field/local.
   useSentinel,
 }
@@ -528,7 +528,7 @@ enum IsSetStrategy {
   /// been initialized.
   forceUseIsSetField,
 
-  /// Always use `createSentinel`and `isSentinel` from `dart:_internal` to
+  /// Always use `createSentinel`and `isSentinel` from `raya:_internal` to
   /// generate and check a sentinel value to signal an uninitialized
   /// field/local.
   forceUseSentinel,
@@ -543,7 +543,7 @@ enum IsSetStrategy {
   useIsSetFieldOrNull,
 
   /// For potentially nullable fields/locals use `createSentinel`and
-  /// `isSentinel` from `dart:_internal` to generate and check a sentinel value
+  /// `isSentinel` from `raya:_internal` to generate and check a sentinel value
   /// to signal an uninitialized field/local. Otherwise use `null` as
   /// sentinel value to signal an uninitialized field/local.
   useSentinelOrNull,

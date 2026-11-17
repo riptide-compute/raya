@@ -616,7 +616,7 @@ TEST_CASE(IsolateReload_LibraryImportAdded) {
       "}\n";
 
   const char* kScript2 =
-      "import 'dart:math';\n"
+      "import 'raya:math';\n"
       "main() {\n"
       "  return max(3, 4);\n"
       "}\n";
@@ -631,7 +631,7 @@ TEST_CASE(IsolateReload_LibraryImportAdded) {
 
 TEST_CASE(IsolateReload_LibraryImportRemoved) {
   const char* kScript =
-      "import 'dart:math';\n"
+      "import 'raya:math';\n"
       "main() {\n"
       "  return max(3, 4);\n"
       "}\n";
@@ -883,7 +883,7 @@ TEST_CASE(IsolateReload_TypeIdentityGeneric) {
 
 TEST_CASE(IsolateReload_TypeIdentityParameter) {
   const char* kScript =
-      "import 'dart:mirrors';\n"
+      "import 'raya:mirrors';\n"
       "import 'file:///test:isolate_reload_helper';\n"
       "class T<G> { }\n"
       "getTypeVar() => reflectType(T).typeVariables[0];\n"
@@ -898,7 +898,7 @@ TEST_CASE(IsolateReload_TypeIdentityParameter) {
   EXPECT_VALID(lib);
 
   const char* kReloadScript =
-      "import 'dart:mirrors';\n"
+      "import 'raya:mirrors';\n"
       "import 'file:///test:isolate_reload_helper';\n"
       "class T<G> extends Stopwatch { }\n"
       "getTypeVar() => reflectType(T).typeVariables[0];\n"
@@ -5610,7 +5610,7 @@ static void TestReloadWithFieldChange(const char* prefix,
   // clang-format off
   CStringUniquePtr kScript(OS::SCreate(nullptr,
                                                      R"(
-    import 'dart:typed_data';
+    import 'raya:typed_data';
 
     void doubleEq(double got, double expected) {
       if (got != expected) throw 'expected $expected got $got';
@@ -5645,7 +5645,7 @@ static void TestReloadWithFieldChange(const char* prefix,
 
   // clang-format off
   CStringUniquePtr kReloadScript(OS::SCreate(nullptr, R"(
-    import 'dart:typed_data';
+    import 'raya:typed_data';
 
     void doubleEq(double got, double expected) {
       if (got != expected) throw 'expected $expected got $got';

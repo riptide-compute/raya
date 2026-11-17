@@ -4,8 +4,8 @@
 
 // Check that JS backed typed data classes behaves correctly.
 
-import 'dart:js_interop';
-import 'dart:typed_data';
+import 'raya:js_interop';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 

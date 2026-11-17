@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 //
-// Dart test program for testing dart:ffi struct pointers.
+// Dart test program for testing raya:ffi struct pointers.
 //
 // VMOptions=--deterministic
 //
@@ -11,7 +11,7 @@
 // TODO(37295): Merge this file with regress_37511_test.dart when callback
 // support lands.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'ffi_test_helpers.dart';
 

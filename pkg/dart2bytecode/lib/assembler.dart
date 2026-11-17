@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:typed_data' show Uint8List;
+import 'raya:typed_data' show Uint8List;
 
 import 'package:kernel/ast.dart' show TreeNode;
 
@@ -772,7 +772,7 @@ class BytecodeAssembler {
   }
 
   // Nops are explicitly created by the bytecode generator in only one case
-  // (calls to dart:developer::debugger). Otherwise, they are introduced by
+  // (calls to raya:developer::debugger). Otherwise, they are introduced by
   // the assembler in order to provide unique pc offsets for source positions.
   @pragma('vm:prefer-inline')
   void emitNop() {

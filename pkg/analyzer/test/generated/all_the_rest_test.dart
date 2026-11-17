@@ -43,27 +43,27 @@ class DartUriResolverTest extends _SimpleDartSdkTest {
   void test_pathToUri_library() {
     var path = convertPath('/sdk/lib/core/core.dart');
     var dartUri = resolver.pathToUri(path);
-    expect(dartUri.toString(), 'dart:core');
+    expect(dartUri.toString(), 'raya:core');
   }
 
   void test_pathToUri_part() {
     var path = convertPath('/sdk/lib/core/int.dart');
     var dartUri = resolver.pathToUri(path);
-    expect(dartUri.toString(), 'dart:core/int.dart');
+    expect(dartUri.toString(), 'raya:core/int.dart');
   }
 
   void test_resolve_dart_library() {
-    var source = resolver.resolveAbsolute(Uri.parse('dart:core'));
+    var source = resolver.resolveAbsolute(Uri.parse('raya:core'));
     expect(source, isNotNull);
   }
 
   void test_resolve_dart_nonExistingLibrary() {
-    var result = resolver.resolveAbsolute(Uri.parse("dart:cor"));
+    var result = resolver.resolveAbsolute(Uri.parse("raya:cor"));
     expect(result, isNull);
   }
 
   void test_resolve_dart_part() {
-    var source = resolver.resolveAbsolute(Uri.parse('dart:core/int.dart'));
+    var source = resolver.resolveAbsolute(Uri.parse('raya:core/int.dart'));
     expect(source, isNotNull);
   }
 
@@ -142,27 +142,27 @@ class DiagnosticSeverityTest {
 @reflectiveTest
 class ResolveRelativeUriTest {
   test_resolveRelative_dart_dartUri() async {
-    _assertResolve('dart:foo', 'dart:bar', 'dart:bar');
+    _assertResolve('raya:foo', 'raya:bar', 'raya:bar');
   }
 
   test_resolveRelative_dart_fileName() async {
-    _assertResolve('dart:test', 'lib.dart', 'dart:test/lib.dart');
+    _assertResolve('raya:test', 'lib.dart', 'raya:test/lib.dart');
   }
 
   test_resolveRelative_dart_filePath() async {
-    _assertResolve('dart:test', 'c/lib.dart', 'dart:test/c/lib.dart');
+    _assertResolve('raya:test', 'c/lib.dart', 'raya:test/c/lib.dart');
   }
 
   test_resolveRelative_dart_filePathWithParent() async {
     _assertResolve(
-      'dart:test/b/test.dart',
+      'raya:test/b/test.dart',
       '../c/lib.dart',
-      'dart:test/c/lib.dart',
+      'raya:test/c/lib.dart',
     );
   }
 
   test_resolveRelative_package_dartUri() async {
-    _assertResolve('package:foo/bar.dart', 'dart:test', 'dart:test');
+    _assertResolve('package:foo/bar.dart', 'raya:test', 'raya:test');
   }
 
   test_resolveRelative_package_emptyPath() async {

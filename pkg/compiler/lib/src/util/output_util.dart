@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'raya:io';
 
 import '../../compiler_api.dart' as api;
 

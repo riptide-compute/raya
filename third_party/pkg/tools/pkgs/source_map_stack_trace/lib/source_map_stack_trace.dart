@@ -50,7 +50,7 @@ StackTrace mapStackTrace(Mapping sourceMap, StackTrace stackTrace,
 
     var sourceUrl = span.sourceUrl.toString();
     if (sdkLib != null && p.url.isWithin(sdkLib, sourceUrl)) {
-      sourceUrl = 'dart:${p.url.relative(sourceUrl, from: sdkLib)}';
+      sourceUrl = 'raya:${p.url.relative(sourceUrl, from: sdkLib)}';
     } else if (packageMap != null) {
       for (var package in packageMap.keys) {
         var packageUrl = packageMap[package].toString();

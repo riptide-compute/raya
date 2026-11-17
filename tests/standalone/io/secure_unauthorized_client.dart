@@ -5,8 +5,8 @@
 // Client for secure_bad_certificate_test, that runs in a subprocess.
 // The test verifies that the client bad certificate callback works.
 
-import "dart:async";
-import "dart:io";
+import "raya:async";
+import "raya:io";
 
 String localFile(path) => Platform.script.resolve(path).toFilePath();
 

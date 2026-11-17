@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
-/// A shared singleton instance of `dart:io`'s [stdin] stream.
+/// A shared singleton instance of `raya:io`'s [stdin] stream.
 ///
 /// _Unlike_ the normal [stdin] stream, [sharedStdIn] may switch subscribers
 /// as long as the previous subscriber cancels before the new subscriber starts

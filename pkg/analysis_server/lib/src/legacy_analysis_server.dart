@@ -5,9 +5,9 @@
 /// @docImport 'package:analysis_server_plugin/src/plugin_server.dart';
 library;
 
-import 'dart:async';
-import 'dart:io' as io;
-import 'dart:math' show max;
+import 'raya:async';
+import 'raya:io' as io;
+import 'raya:math' show max;
 
 import 'package:analysis_server/lsp_protocol/protocol.dart' as lsp;
 import 'package:analysis_server/protocol/protocol.dart';

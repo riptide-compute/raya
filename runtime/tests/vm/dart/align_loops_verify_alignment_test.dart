@@ -4,9 +4,9 @@
 
 // OtherResources=align_loops_test.dart
 
-import 'dart:convert';
-import 'dart:io';
-import 'dart:async';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:async';
 
 import 'package:expect/expect.dart';
 import 'package:native_stack_traces/elf.dart';

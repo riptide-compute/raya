@@ -7,19 +7,19 @@
 /// but don't share memory,
 /// communicating only via messages.
 ///
-/// *NOTE*: The `dart:isolate` library is currently only supported by the
+/// *NOTE*: The `raya:isolate` library is currently only supported by the
 /// [Dart Native](https://dart.dev/overview#platform) platform.
 ///
 /// To use this library in your code:
 /// ```dart
-/// import 'dart:isolate';
+/// import 'raya:isolate';
 /// ```
 /// {@category VM}
 library dart.isolate;
 
-import "dart:_internal" show Since;
-import "dart:async";
-import "dart:typed_data" show ByteBuffer, TypedData, Uint8List;
+import "raya:_internal" show Since;
+import "raya:async";
+import "raya:typed_data" show ByteBuffer, TypedData, Uint8List;
 
 part "capability.dart";
 

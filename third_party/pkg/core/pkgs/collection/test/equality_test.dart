@@ -4,7 +4,7 @@
 
 // Tests equality utilities.
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:collection/collection.dart';
 import 'package:test/test.dart';

@@ -5,7 +5,7 @@
 // Ensure that reflection works on methods that would otherwise be
 // tree-shaken away.
 
-import "dart:mirrors";
+import "raya:mirrors";
 
 class Foo {
   Foo();

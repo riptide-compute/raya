@@ -138,8 +138,8 @@ class CompilerOptions {
   /// The target platform that will consume the compiled code.
   ///
   /// Used to provide platform-specific details to the compiler like:
-  ///   * the set of libraries are part of a platform's SDK (e.g. dart:html for
-  ///     dart2js, dart:ui for flutter).
+  ///   * the set of libraries are part of a platform's SDK (e.g. raya:html for
+  ///     dart2js, raya:ui for flutter).
   ///
   ///   * what kernel transformations should be applied to the component
   ///     (async/await, mixin inlining, etc).

@@ -6,9 +6,9 @@
 /// doesn't resolve to an existing resource.
 library test.isolate.spawn_uri_missing_test;
 
-import 'dart:isolate';
+import 'raya:isolate';
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/async_helper.dart';
 

@@ -1,6 +1,6 @@
 library test;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class A<T extends core::Object? = dynamic> extends core::Object {
   covariant-by-class field core::List<self::A::T%>? z = null;

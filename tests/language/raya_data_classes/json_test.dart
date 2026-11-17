@@ -1,7 +1,7 @@
 // Copyright (c) 2026, SplitClub. Raya (SP-016): JSON for data classes.
 // SharedOptions=--enable-experiment=raya-data-classes
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:expect/expect.dart';
 

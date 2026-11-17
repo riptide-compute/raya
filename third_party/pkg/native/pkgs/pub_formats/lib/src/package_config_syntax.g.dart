@@ -8,7 +8,7 @@
 
 // ignore_for_file: unused_element, public_member_api_docs
 
-import 'dart:io';
+import 'raya:io';
 
 class PackageConfigEntrySyntax extends JsonObjectSyntax {
   PackageConfigEntrySyntax.fromJson(super.json, {super.path = const []})

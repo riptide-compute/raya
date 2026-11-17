@@ -192,7 +192,7 @@ of code.
   (which need to be specified using `compiler-opts` in config).
 - `WARNING` logs are something *you can ignore*, but should probably look into.
   These are mostly indications of declarations FFIgen couldn't generate due
-  to limitations of `dart:ffi`, private declarations (which can be resolved
+  to limitations of `raya:ffi`, private declarations (which can be resolved
   by renaming them via FFIgen's config) or other minor issues in the config
   file itself.
 - Everything else can be safely ignored. Its purpose is to simply let you know

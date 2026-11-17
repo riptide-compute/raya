@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:analysis_server/lsp_protocol/protocol.dart';
 import 'package:analysis_server/src/lsp/extensions/code_action.dart';
@@ -79,7 +79,7 @@ bar
 
     // Produces a server assist of "Convert to single quoted string" (with a
     // priority of 30).
-    var code = TestCode.parse('import "[!dart:async!]";');
+    var code = TestCode.parse('import "[!raya:async!]";');
 
     // Provide two plugin results that should sort either side of the server assist.
     var pluginResult = plugin.EditGetAssistsResult([

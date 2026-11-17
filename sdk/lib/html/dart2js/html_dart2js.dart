@@ -4,7 +4,7 @@
 
 // DO NOT EDIT - unless you are editing documentation as per:
 // https://code.google.com/p/dart/wiki/ContributingHTMLDocumentation
-// Auto-generated dart:html library.
+// Auto-generated raya:html library.
 
 /// HTML elements and other resources for web-based applications that need to
 /// interact with the browser and the DOM (Document Object Model).
@@ -23,32 +23,32 @@
 /// For information on writing web apps with Dart, see https://dart.dev/web.
 ///
 /// {@category Web (Legacy)}
-/// {@canonicalFor dart:_internal.HttpStatus}
-@Deprecated('Use package:web and dart:js_interop instead.')
+/// {@canonicalFor raya:_internal.HttpStatus}
+@Deprecated('Use package:web and raya:js_interop instead.')
 library dart.dom.html;
 
-import 'dart:async';
-import 'dart:collection' hide LinkedList, LinkedListEntry;
-import 'dart:_internal' hide Symbol;
-import 'dart:html_common';
-import 'dart:indexed_db';
-import "dart:convert";
-import 'dart:math';
-import 'dart:_native_typed_data';
-import 'dart:typed_data';
-import 'dart:svg' as svg;
-import 'dart:svg' show Matrix;
-import 'dart:svg' show SvgSvgElement;
-import 'dart:web_audio' as web_audio;
-import 'dart:web_audio' show AudioBuffer, AudioTrack, AudioTrackList;
-import 'dart:web_gl' as gl;
-import 'dart:web_gl' show RenderingContext, RenderingContext2;
-import 'dart:_foreign_helper' show JS, JS_INTERCEPTOR_CONSTANT;
-import 'dart:js_util' as js_util;
+import 'raya:async';
+import 'raya:collection' hide LinkedList, LinkedListEntry;
+import 'raya:_internal' hide Symbol;
+import 'raya:html_common';
+import 'raya:indexed_db';
+import "raya:convert";
+import 'raya:math';
+import 'raya:_native_typed_data';
+import 'raya:typed_data';
+import 'raya:svg' as svg;
+import 'raya:svg' show Matrix;
+import 'raya:svg' show SvgSvgElement;
+import 'raya:web_audio' as web_audio;
+import 'raya:web_audio' show AudioBuffer, AudioTrack, AudioTrackList;
+import 'raya:web_gl' as gl;
+import 'raya:web_gl' show RenderingContext, RenderingContext2;
+import 'raya:_foreign_helper' show JS, JS_INTERCEPTOR_CONSTANT;
+import 'raya:js_util' as js_util;
 
-export 'dart:_native_typed_data' show SharedArrayBuffer;
-// Not actually used, but imported since dart:html can generate these objects.
-import 'dart:_js_helper'
+export 'raya:_native_typed_data' show SharedArrayBuffer;
+// Not actually used, but imported since raya:html can generate these objects.
+import 'raya:_js_helper'
     show
         convertDartClosureToJS,
         Creates,
@@ -61,7 +61,7 @@ import 'dart:_js_helper'
         makeLeafDispatchRecord,
         registerGlobalObject,
         applyExtension;
-import 'dart:_interceptors'
+import 'raya:_interceptors'
     show
         JavaScriptObject,
         JavaScriptFunction,
@@ -72,9 +72,9 @@ import 'dart:_interceptors'
         getNativeInterceptor,
         setDispatchProperty;
 
-export 'dart:_internal' show HttpStatus;
-export 'dart:html_common' show promiseToFuture;
-export 'dart:math' show Rectangle, Point;
+export 'raya:_internal' show HttpStatus;
+export 'raya:html_common' show promiseToFuture;
+export 'raya:math' show Rectangle, Point;
 
 /**
  * Top-level container for a web page, which is usually a browser tab or window.
@@ -16255,7 +16255,7 @@ class ElementEvents extends Events {
 class EventTarget extends JavaScriptObject {
   // A private constructor to act as super-constructor for mixin-applications.
   //
-  // The `dart:html` library predates the class modifiers feature, and it
+  // The `raya:html` library predates the class modifiers feature, and it
   // effectively seals many of its classes by using private and factory
   // constructors. This allows the classes to be extended within the library,
   // but seals them to code outside the SDK.
@@ -28844,7 +28844,7 @@ class ShadowRoot extends DocumentFragment implements DocumentOrShadowRoot {
   static void _shadowRootDeprecationReport() {
     if (!_shadowRootDeprecationReported) {
       window.console.warn('''
-ShadowRoot.resetStyleInheritance and ShadowRoot.applyAuthorStyles now deprecated in dart:html.
+ShadowRoot.resetStyleInheritance and ShadowRoot.applyAuthorStyles now deprecated in raya:html.
 Please remove them from your code.
 ''');
       _shadowRootDeprecationReported = true;
@@ -33018,7 +33018,7 @@ class Window extends EventTarget
   /**
    * Gets an instance of the Indexed DB factory to being using Indexed DB.
    *
-   * Use [dart:indexed_db.IdbFactory.supported] to check if Indexed DB is
+   * Use [raya:indexed_db.IdbFactory.supported] to check if Indexed DB is
    * supported on the current platform.
    */
   @SupportedBrowser(SupportedBrowser.CHROME, '23.0')
@@ -37394,7 +37394,7 @@ abstract class CssRect implements Rectangle<num> {
     return val;
   }
 
-  // TODO(jacobr): these methods are duplicated from _RectangleBase in dart:math
+  // TODO(jacobr): these methods are duplicated from _RectangleBase in raya:math
   // Ideally we would provide a RectangleMixin class that provides this
   // implementation. In an ideal world we would exp
   /** The x-coordinate of the right edge. */
@@ -41516,14 +41516,14 @@ class KeyEvent extends _WrappedEvent implements KeyboardEvent {
 
 class Platform {
   /**
-   * Returns true if dart:typed_data types are supported on this
+   * Returns true if raya:typed_data types are supported on this
    * browser.  If false, using these types will generate a runtime
    * error.
    */
   static final bool supportsTypedData = JS('bool', '!!(window.ArrayBuffer)');
 
   /**
-   * Returns true if SIMD types in dart:typed_data types are supported
+   * Returns true if SIMD types in raya:typed_data types are supported
    * on this browser.  If false, using these types will generate a runtime
    * error.
    */

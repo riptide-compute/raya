@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async' show Future;
-import 'dart:convert' show LineSplitter, utf8;
-import 'dart:io' show File, Platform, Process, ProcessResult;
+import 'raya:async' show Future;
+import 'raya:convert' show LineSplitter, utf8;
+import 'raya:io' show File, Platform, Process, ProcessResult;
 
 // Temporarily disable because the weekly bot fails - maybe because of this?
 const bool doCoverage = false;

@@ -5,7 +5,7 @@
 /// Functionality shared by scripts in `tool/`.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:pub_semver/pub_semver.dart';
 import 'package:yaml/yaml.dart';

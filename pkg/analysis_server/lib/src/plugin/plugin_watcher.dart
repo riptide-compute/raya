@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:analysis_server/src/plugin/plugin_locator.dart';
 import 'package:analysis_server/src/plugin/plugin_manager.dart';
@@ -167,14 +167,14 @@ class PluginWatcher implements DriverWatcher {
   /// Return the path to the root of the SDK being used by the given analysis
   /// [driver].
   String _getSdkPath(AnalysisDriver driver) {
-    var coreSource = driver.sourceFactory.forUri('dart:core');
+    var coreSource = driver.sourceFactory.forUri('raya:core');
 
     // TODO(scheglov): Debug for https://github.com/dart-lang/sdk/issues/35226
     if (coreSource == null) {
       var sdk = driver.sourceFactory.dartSdk;
       if (sdk is AbstractDartSdk) {
         var sdkJson = JsonEncoder.withIndent('  ').convert(sdk.debugInfo());
-        throw StateError('No dart:core, sdk: $sdkJson');
+        throw StateError('No raya:core, sdk: $sdkJson');
       }
     }
 

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:analyzer/dart/analysis/declared_variables.dart';
 import 'package:analyzer/dart/element/element.dart';
@@ -89,7 +89,7 @@ class Linker {
   RootReference get rootReference => elementFactory.rootReference;
 
   bool get _isLinkingDartCore {
-    var dartCoreUri = uriCache.parse('dart:core');
+    var dartCoreUri = uriCache.parse('raya:core');
     return builders.containsKey(dartCoreUri);
   }
 
@@ -348,7 +348,7 @@ class Linker {
 
   /// To resolve macro annotations we need to access exported namespaces of
   /// imported (and already linked) libraries. While computing it we might
-  /// need `Null` from `dart:core` (to convert null safe types to legacy).
+  /// need `Null` from `raya:core` (to convert null safe types to legacy).
   void _createTypeSystemIfNotLinkingDartCore() {
     if (!_isLinkingDartCore) {
       _createTypeSystem();

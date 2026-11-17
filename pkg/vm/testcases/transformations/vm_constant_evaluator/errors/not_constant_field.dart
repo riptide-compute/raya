@@ -4,7 +4,7 @@
 
 // Tests that annotating a field that cannot be evaluated to a constant fails.
 
-import 'dart:io';
+import 'raya:io';
 
 @pragma("vm:platform-const")
 bool notConstant = Platform.environment["TEST"] != null;

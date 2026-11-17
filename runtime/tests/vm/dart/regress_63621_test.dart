@@ -6,7 +6,7 @@
 
 // VMOptions=--deterministic
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 const int n = 8;
 

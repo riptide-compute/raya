@@ -7,7 +7,7 @@
 @Timeout(Duration(minutes: 5))
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:dwds/dwds.dart';
 import 'package:dwds/expression_compiler.dart';

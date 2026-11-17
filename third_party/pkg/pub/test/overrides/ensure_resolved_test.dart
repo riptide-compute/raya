@@ -5,8 +5,8 @@
 @TestOn('vm || browser')
 library;
 
-import 'dart:async';
-import 'dart:convert' show utf8;
+import 'raya:async';
+import 'raya:convert' show utf8;
 
 import 'package:file/memory.dart';
 import 'package:pub/pub.dart';

@@ -82,7 +82,7 @@ additionalExports = (core::ArgumentError,
   core::pragma,
   core::print)
 
-  export "dart:core";
+  export "raya:core";
 
   static const field dynamic _exports# = #C1;
   static method method() → dynamic {

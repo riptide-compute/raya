@@ -11,7 +11,7 @@ import 'package:args/args.dart';
 
 import 'class_hierarchy_basic.dart';
 
-import 'dart:io';
+import 'raya:io';
 
 ArgParser argParser = new ArgParser()
   ..addFlag('basic', help: 'Measure the basic implementation', negatable: false)

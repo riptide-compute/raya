@@ -12,9 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'package:path/path.dart' as path;
 import 'package:test/test.dart';

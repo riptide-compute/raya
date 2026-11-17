@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 import 'package:test_descriptor/test_descriptor.dart' as d;
@@ -79,7 +79,7 @@ void main() {
 
   test('includes the full stack trace with --verbose-trace', () async {
     await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -92,7 +92,7 @@ void main() {
       '--verbose-trace',
       'test.dart',
     ], reporter: 'github');
-    expect(test.stdout, emitsThrough(contains('dart:async')));
+    expect(test.stdout, emitsThrough(contains('raya:async')));
     await test.shouldExit(1);
   });
 
@@ -432,7 +432,7 @@ Future<void> _expectReportLines(
 /// All the output lines from running [tests].
 Future<List<String>> _reportLines(String tests, List<String> args) async {
   await d.file('test.dart', '''
-    import 'dart:async';
+    import 'raya:async';
 
     import 'package:test/test.dart';
 

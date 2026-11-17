@@ -79,7 +79,7 @@ worlds:
           eval('''function JSClass() {}''');
         }
       js/lib/js.dart: |
-        export 'dart:_js_annotations' show JS, staticInterop;
+        export 'raya:_js_annotations' show JS, staticInterop;
       .dart_tool/package_config.json: |
         {
           "configVersion": 2,

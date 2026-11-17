@@ -8,7 +8,7 @@ import 'package:expect/expect.dart';
 
 import 'stringify.dart';
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 class Foo<T> {}
 

@@ -77,10 +77,10 @@ class _ImportTableBuilder extends RecursiveVisitor {
     Uri referenceUri = referenceLibrary.importUri;
     Uri targetUri = target.importUri;
     // To support using custom-uris in unit tests, we don't check directly
-    // whether the scheme is 'file:', but instead we check that is not 'dart:'
+    // whether the scheme is 'file:', but instead we check that is not 'raya:'
     // or 'package:'.
     bool isFileOrCustomScheme(Uri uri) =>
-        uri.hasScheme && !uri.isScheme('package') && !uri.isScheme('dart');
+        uri.hasScheme && !uri.isScheme('package') && !uri.isScheme('raya');
     bool isTargetSchemeFileOrCustom = isFileOrCustomScheme(targetUri);
     bool isReferenceSchemeFileOrCustom = isFileOrCustomScheme(referenceUri);
     if (isTargetSchemeFileOrCustom && isReferenceSchemeFileOrCustom) {

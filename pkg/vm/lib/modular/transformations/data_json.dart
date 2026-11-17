@@ -38,7 +38,7 @@ const String jsonKeyPragmaName = 'raya:json-key';
 void transformLibraries(List<Library> libraries, CoreTypes coreTypes) {
   final transformer = _DataJson(coreTypes);
   for (final library in libraries) {
-    if (library.importUri.isScheme('dart')) continue;
+    if (library.importUri.isScheme('raya')) continue;
     for (final cls in library.classes) {
       transformer.transformClass(cls);
     }
@@ -62,7 +62,7 @@ class _DataJson {
   int _offset = TreeNode.noOffset;
 
   Procedure _internal(String name) =>
-      coreTypes.index.getTopLevelProcedure('dart:_internal', name);
+      coreTypes.index.getTopLevelProcedure('raya:_internal', name);
 
   late final Procedure _get = _internal('jsonGet');
   late final Procedure _has = _internal('jsonHas');
@@ -80,12 +80,12 @@ class _DataJson {
   late final Procedure _encodeMap = _internal('jsonEncodeMap');
 
   late final Class _dateTimeClass = coreTypes.index.getClass(
-    'dart:core',
+    'raya:core',
     'DateTime',
   );
-  late final Class _setClass = coreTypes.index.getClass('dart:core', 'Set');
+  late final Class _setClass = coreTypes.index.getClass('raya:core', 'Set');
   late final Constructor _unsupportedError = coreTypes.index.getConstructor(
-    'dart:core',
+    'raya:core',
     'UnsupportedError',
     '',
   );

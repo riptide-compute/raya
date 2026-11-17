@@ -24,7 +24,7 @@
 @Deprecated("Use the 'Expect' class directly")
 library expect.minitest;
 
-import 'dart:async';
+import 'raya:async';
 
 import '../expect.dart';
 

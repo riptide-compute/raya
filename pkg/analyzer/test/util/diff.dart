@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:math';
+import 'raya:math';
 
 /// Generates a "focused" unified diff, showing only the changed lines
 /// plus a few lines of context around them.

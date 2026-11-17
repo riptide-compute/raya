@@ -8,7 +8,7 @@
 // Program generated as:
 //   dart dartfuzz.dart --seed 316265767 --no-fp --no-ffi --flat
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 Int16List? foo0_0(int par4) {
   if (par4 >= 36) {

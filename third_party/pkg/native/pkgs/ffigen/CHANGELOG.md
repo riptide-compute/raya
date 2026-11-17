@@ -376,7 +376,7 @@ must be passed to change this behaviour.
 
 ## 10.0.0
 
-- Stable release targeting Dart 3.2 using new `dart:ffi` features available
+- Stable release targeting Dart 3.2 using new `raya:ffi` features available
   in Dart 3.2 and later.
 - Add support for ObjC Blocks that can be invoked from any thread, using
   NativeCallable.listener.
@@ -428,11 +428,11 @@ must be passed to change this behaviour.
 
 - Adds `final` class modifier to generated sub types `Struct`, `Union` and
   `Opaque`. A class modifier is required in Dart 3.0 because the classes
-  `dart:ffi` as marked `base`.
+  `raya:ffi` as marked `base`.
   When migrating a package that uses FFIgen, _and_ exposes the generated code in
   the public API of the package, to Dart 3.0, that package does not
   need a major version bump. Sub typing `Struct`, `Union` and
-  `Opaque` sub types is already disallowed by `dart:ffi` pre 3.0, so adding the
+  `Opaque` sub types is already disallowed by `raya:ffi` pre 3.0, so adding the
   `final` keyword is not a breaking change.
 - Bumps SDK lowerbound to 3.0.
 ## 7.2.11

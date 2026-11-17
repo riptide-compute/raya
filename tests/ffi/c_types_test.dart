@@ -6,8 +6,8 @@
 //
 // SharedObjects=ffi_test_functions
 
-import 'dart:ffi';
-import 'dart:io' show Platform;
+import 'raya:ffi';
+import 'raya:io' show Platform;
 
 import 'package:expect/expect.dart';
 import 'package:ffi/ffi.dart';

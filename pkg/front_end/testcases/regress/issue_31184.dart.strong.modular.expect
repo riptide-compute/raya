@@ -19,7 +19,7 @@ library;
 //                     ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method bad() → dynamic {
   for (core::int i = 0, core::int i = invalid-expression "pkg/front_end/testcases/regress/issue_31184.dart:6:19: Error: 'i' is already declared in this scope.

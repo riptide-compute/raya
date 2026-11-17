@@ -7,7 +7,7 @@
 import 'package:expect/expect.dart';
 import 'package:path/path.dart';
 
-import 'dart:io';
+import 'raya:io';
 
 void openAndWriteScript(String script) {
   script = Platform.script.resolve(script).toFilePath();

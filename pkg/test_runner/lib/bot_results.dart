@@ -5,10 +5,10 @@
 /// Parses results.json and flaky.json.
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-import 'dart:math' as math;
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:math' as math;
 
 import 'package:pool/pool.dart';
 

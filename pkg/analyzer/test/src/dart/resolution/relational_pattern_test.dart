@@ -59,7 +59,7 @@ RelationalPattern
   operand: IntegerLiteral
     literal: 0
     staticType: int
-  element: dart:core::@class::Object::@method::==
+  element: raya:core::@class::Object::@method::==
   matchedValueType: A
 ''');
   }
@@ -437,7 +437,7 @@ RelationalPattern
   operand: IntegerLiteral
     literal: 0
     staticType: int
-  element: dart:core::@class::Object::@method::==
+  element: raya:core::@class::Object::@method::==
   matchedValueType: A
 ''');
   }
@@ -468,7 +468,7 @@ RelationalPattern
     element: <null>
     staticInvokeType: int Function()
     staticType: int
-  element: dart:core::@class::Object::@method::==
+  element: raya:core::@class::Object::@method::==
   matchedValueType: dynamic
 ''');
   }

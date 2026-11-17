@@ -15,8 +15,8 @@
 @TestOn('vm')
 library;
 
-import 'dart:io';
-import 'dart:math' show Rectangle;
+import 'raya:io';
+import 'raya:math' show Rectangle;
 
 import 'package:test/test.dart';
 import 'package:webdriver/sync_core.dart';

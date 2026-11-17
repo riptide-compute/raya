@@ -5,7 +5,7 @@
 @JS()
 library developer_events_test;
 
-import 'dart:developer'
+import 'raya:developer'
     show postEvent, registerExtension, ServiceExtensionResponse;
 
 import 'package:js/js.dart';
@@ -91,9 +91,9 @@ void testRegisterExtensionWarningMessage() {
     registerExtension('ext.method0', testHandler);
 
     // A warning message was issued about calling `registerExtension()` from
-    // dart:developer.
+    // raya:developer.
     expect(
-      consoleWarnLog.single.contains('registerExtension() from dart:developer'),
+      consoleWarnLog.single.contains('registerExtension() from raya:developer'),
       true,
     );
 

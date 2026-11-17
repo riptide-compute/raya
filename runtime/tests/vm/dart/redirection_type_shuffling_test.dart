@@ -5,7 +5,7 @@
 // Formatting can break multitests.
 // dart format off
 
-import "dart:mirrors";
+import "raya:mirrors";
 import "package:expect/expect.dart";
 
 class G<A extends int, B extends String> {

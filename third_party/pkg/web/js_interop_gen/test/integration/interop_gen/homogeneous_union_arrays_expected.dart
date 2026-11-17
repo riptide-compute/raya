@@ -4,7 +4,7 @@
 // ignore_for_file: unnecessary_ignore, unnecessary_parenthesis
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'dart:js_interop' as _i1;
+import 'raya:js_interop' as _i1;
 
 extension type Container._(_i1.JSObject _) implements _i1.JSObject {
   external AnonymousUnion_3057876 arrayUnion;

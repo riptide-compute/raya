@@ -8,7 +8,7 @@ library splay_tree_test;
 import "package:expect/expect.dart";
 import "package:expect/variations.dart";
 
-import 'dart:collection';
+import 'raya:collection';
 
 main() {
   // Simple tests.

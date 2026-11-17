@@ -2,14 +2,14 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import '../shelf_io.dart';
 import 'handler.dart';
 import 'server.dart';
 
-/// A [Server] backed by a `dart:io` [HttpServer].
+/// A [Server] backed by a `raya:io` [HttpServer].
 class IOServer implements Server {
   /// The underlying [HttpServer].
   final HttpServer server;

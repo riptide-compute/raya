@@ -1138,7 +1138,7 @@ lsp.CompletionItemKind? suggestionKindToCompletionItemKind(
         return const [lsp.CompletionItemKind.Variable];
       case server.CompletionSuggestionKind.IMPORT:
         // For package/relative URIs, we can send File/Folder kinds for better icons.
-        if (!label.startsWith('dart:')) {
+        if (!label.startsWith('raya:')) {
           return label.endsWith('.dart')
               ? const [
                   lsp.CompletionItemKind.File,

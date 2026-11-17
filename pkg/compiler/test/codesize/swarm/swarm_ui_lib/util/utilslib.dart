@@ -4,7 +4,7 @@
 
 library utilslib;
 
-import 'dart:math' as Math;
+import 'raya:math' as Math;
 
 import '../observable/observable.dart';
 

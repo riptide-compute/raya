@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Originally pulled from dart:_vmservice.
+// Originally pulled from raya:_vmservice.
 
-import 'dart:collection';
+import 'raya:collection';
 
 /// [Set]-like containers which automatically generate [String] IDs for its
 /// items.

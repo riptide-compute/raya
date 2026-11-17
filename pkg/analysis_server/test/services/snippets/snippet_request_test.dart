@@ -342,7 +342,7 @@ foo() {
 
   Future<void> test_importPrefixMember() async {
     await testRequest(r'''
-import 'dart:async' as a;
+import 'raya:async' as a;
 
 void f() {
   a.[!^!]

@@ -317,7 +317,7 @@ instance and connect it to a web socket URI.
   `enabled` property.
 
 ## 6.2.0
-- Added support for `getHttpProfile` and `clearHttpProfile` `dart:io` service extensions.
+- Added support for `getHttpProfile` and `clearHttpProfile` `raya:io` service extensions.
 
 ## 6.1.1
 - Callsite `StackTrace`s are now attached to `RPCError`s and `SentinelException`s.
@@ -386,7 +386,7 @@ instance and connect it to a web socket URI.
 - Rename `State` class to `_State` to avoid class name conflicts with Flutter.
 
 ## 5.3.0
-- Added support for `dart:io` extensions version 1.5.
+- Added support for `raya:io` extensions version 1.5.
 - Added combination getter/setter `socketProfilingEnabled`.
 - Deprecated `startSocketProfiling` and `pauseSocketProfiling`.
 - Update to version `3.40.0` of the spec.
@@ -394,12 +394,12 @@ instance and connect it to a web socket URI.
 - Added `isolateFlags` property to `Isolate`.
 
 ## 5.2.0
-- Added support for `dart:io` extensions version 1.3.
+- Added support for `raya:io` extensions version 1.3.
 - Added combination getter/setter `httpEnableTimelineLogging`.
 - Deprecated `getHttpEnableTimelineLogging` and `setHttpEnableTimelineLogging`.
 
 ## 5.1.0
-- Added support for `dart:io` extensions version 1.2.
+- Added support for `raya:io` extensions version 1.2.
 - Added `getOpenFiles`, `getOpenFileById`, `getSpawnedProcesses`, and `getSpawnedProcessById` RPCs.
 - Added `OpenFileList`, `OpenFileRef`, `OpenFile`, `SpawnedProcessList`, `SpawnedProcessRef`, and `SpawnedProcess` objects.
 
@@ -467,7 +467,7 @@ instance and connect it to a web socket URI.
 - Added `ClientName` class.
 
 ## 2.3.1
-- Fixed issue where `dart:io` extensions were not being exported.
+- Fixed issue where `raya:io` extensions were not being exported.
 
 ## 2.3.0
 - Added `getHttpEnableTimelineLogging` and `setHttpEnableTimelineLogging` methods.
@@ -477,7 +477,7 @@ instance and connect it to a web socket URI.
 - Fixed issue where `TimelineEvent.toJson` always returned an empty map.
 
 ## 2.2.0
-- Added support for interacting with dart:io service extensions.
+- Added support for interacting with raya:io service extensions.
 - Bumped minimum SDK requirement to 2.6.0.
 
 ## 2.1.4
@@ -600,7 +600,7 @@ instance and connect it to a web socket URI.
 - Add support for automatically delegating service extension requests to the
   client which registered them.
   - This is only for services that are registered via the vm service protocol,
-    services registered through `dart:developer` should be handled by the
+    services registered through `raya:developer` should be handled by the
     `VmServiceInterface` implementation (which should invoke the registered
     callback directly).
 - Added a `ServiceExtensionRegistry` class, which tracks which clients have
@@ -663,7 +663,7 @@ instance and connect it to a web socket URI.
 - ensure the library works with Dart 2
 - regenerate the library based on the 3.8-dev spec
 - now require a minimum of a 2.0.0-dev Dart SDK
-- update to not use deprecated dart:convert constants
+- update to not use deprecated raya:convert constants
 
 ## 0.3.6
 - workaround for an issue with the type of @Library refs for VM objects

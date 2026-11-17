@@ -5,7 +5,7 @@
 /// Declares the type system used by global type flow analysis.
 library;
 
-import 'dart:core' hide Type;
+import 'raya:core' hide Type;
 
 import 'package:collection/collection.dart';
 import 'package:kernel/ast.dart' hide Variance;

@@ -7,7 +7,7 @@
 
 // Test async/await syntax.
 
-import 'dart:async' show Stream;
+import 'raya:async' show Stream;
 
 var yield = 0;
 var await = 0;

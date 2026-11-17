@@ -7,10 +7,10 @@
 // VMOptions=--short_socket_write
 // VMOptions=--short_socket_read --short_socket_write
 
-import "dart:convert";
-import "dart:io";
+import "raya:convert";
+import "raya:io";
 // ignore: IMPORT_INTERNAL_LIBRARY
-import "dart:_http"
+import "raya:_http"
     show
         TestingClass$_SHA1,
         TestingClass$_WebSocketImpl,

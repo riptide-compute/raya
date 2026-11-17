@@ -4,9 +4,9 @@
 
 library test_helper;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io' as io;
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io' as io;
 
 import 'package:test/test.dart';
 import 'package:vm_service/vm_service.dart';

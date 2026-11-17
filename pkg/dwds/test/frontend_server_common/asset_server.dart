@@ -4,10 +4,10 @@
 
 // Note: this is a copy from flutter tools, updated to work with dwds tests
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:typed_data';
 
 import 'package:dwds/asset_reader.dart';
 import 'package:dwds/config.dart';

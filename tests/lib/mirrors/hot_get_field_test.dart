@@ -4,7 +4,7 @@
 
 library test.hot_get_field;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

@@ -5,9 +5,9 @@
 /// Find extensions with [findExtensions].
 library;
 
-import 'dart:collection' show UnmodifiableListView;
-import 'dart:io' show File, IOException;
-import 'dart:isolate' show Isolate;
+import 'raya:collection' show UnmodifiableListView;
+import 'raya:io' show File, IOException;
+import 'raya:isolate' show Isolate;
 
 import 'src/io.dart';
 import 'src/package_config.dart';

@@ -1,9 +1,9 @@
 library #lib;
 import self as self;
-import "dart:core" as core;
-import "dart:io" as io;
+import "raya:core" as core;
+import "raya:io" as io;
 
-import "dart:io";
+import "raya:io";
 
 class TestPlatform extends core::_Enum /*isEnum*/  {
   enum-element static const field self::TestPlatform android = #C3;

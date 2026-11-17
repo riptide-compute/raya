@@ -14,7 +14,7 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 typedef AacBitstreamFormat = String;
 extension type AacEncoderConfig._(JSObject _) implements JSObject {

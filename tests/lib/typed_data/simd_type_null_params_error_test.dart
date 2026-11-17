@@ -7,7 +7,7 @@
 // redundant, because it involves a built-in type and methods subject to
 // patching, and patching could introduce bugs in this area.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 main() {
   // Float32x4

@@ -8,9 +8,9 @@
 
 // OtherResources=use_save_debugging_info_flag_program.dart
 
-import "dart:io";
-import "dart:math";
-import "dart:typed_data";
+import "raya:io";
+import "raya:math";
+import "raya:typed_data";
 
 import 'package:expect/expect.dart';
 import 'package:native_stack_traces/elf.dart';

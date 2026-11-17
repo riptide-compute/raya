@@ -6,7 +6,7 @@
 /// protobufs.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 void main(List<String> args) async {
   final cacheDir = Directory('.dart_tool/protoc_plugin');

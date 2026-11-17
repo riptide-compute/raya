@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import 'dart:io';
-import 'dart:math' show Random;
+import 'raya:io';
+import 'raya:math' show Random;
 
 import 'package:path/path.dart' as p;
 

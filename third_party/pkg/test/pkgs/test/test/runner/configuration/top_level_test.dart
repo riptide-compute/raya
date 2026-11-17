@@ -5,8 +5,8 @@
 @TestOn('vm')
 library;
 
-import 'dart:async';
-import 'dart:convert';
+import 'raya:async';
+import 'raya:convert';
 
 import 'package:test/test.dart';
 import 'package:test_core/src/util/io.dart';
@@ -147,7 +147,7 @@ void main() {
     ''').create();
 
     var test = await runTest(['test.dart']);
-    expect(test.stdout, emitsThrough(contains('dart:async')));
+    expect(test.stdout, emitsThrough(contains('raya:async')));
     await test.shouldExit(1);
   });
 
@@ -159,7 +159,7 @@ void main() {
           .create();
 
       await d.file('test.dart', '''
-         import 'dart:async';
+         import 'raya:async';
 
          import 'package:test/test.dart';
 
@@ -207,7 +207,7 @@ void main() {
       ]);
       expect(test.stdoutStream(), neverEmits(endsWith(' main.<fn>')));
       expect(test.stdoutStream(), neverEmits(contains('package:test')));
-      expect(test.stdoutStream(), neverEmits(contains('dart:async/zone.dart')));
+      expect(test.stdoutStream(), neverEmits(contains('raya:async/zone.dart')));
       expect(test.stdout, emitsThrough(contains('-1: Some tests failed.')));
       await test.shouldExit(1);
     },
@@ -219,7 +219,7 @@ void main() {
 
     await d.file('test.dart', '''
       import 'package:test/test.dart';
-      import 'dart:async';
+      import 'raya:async';
 
       var attempt = 0;
       void main() {
@@ -428,7 +428,7 @@ void main() {
     await d.file('dart_test.yaml', jsonEncode({'timeout': '0s'})).create();
 
     await d.file('test.dart', '''
-      import 'dart:async';
+      import 'raya:async';
 
       import 'package:test/test.dart';
 
@@ -454,7 +454,7 @@ void main() {
         .create();
 
     await d.file('test.dart', '''
-      import 'dart:async';
+      import 'raya:async';
 
       import 'package:test/test.dart';
 
@@ -506,7 +506,7 @@ void main() {
     await d.file('dart_test.yaml', jsonEncode({'timeout': '0s'})).create();
 
     await d.file('test.dart', '''
-      import 'dart:async';
+      import 'raya:async';
 
       import 'package:test/test.dart';
 

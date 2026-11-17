@@ -4,10 +4,10 @@
 
 library vmservice_io;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-import 'dart:_vmservice';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:_vmservice';
 
 part 'resident_compiler_utils.dart';
 part 'vmservice_server.dart';

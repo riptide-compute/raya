@@ -5,7 +5,7 @@
 /// Declares classes which describe a call: selectors and arguments.
 library;
 
-import 'dart:core' hide Type;
+import 'raya:core' hide Type;
 
 import 'package:kernel/ast.dart';
 

@@ -4,7 +4,7 @@
 
 library test;
 
-import 'dart:async';
+import 'raya:async';
 
 Future<int> make(int x) => (new Future(() => x));
 

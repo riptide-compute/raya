@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:io' as io;
+import 'raya:io' as io;
 
 import 'package:path/path.dart' as path;
 import 'package:test/test.dart';
@@ -114,7 +114,7 @@ void main() {
 /// Runs [body] in a zone with a local current working directory.
 ///
 /// Avoids clobbering the current working directory of the entire process
-/// when writing to it and reading it back through `dart:io` functions.
+/// when writing to it and reading it back through `raya:io` functions.
 R Function() withLocalCurrentDirectory<R>(R Function() body) {
   var savedCurrentDirectory = io.Directory.current;
   return () => io.IOOverrides.runZoned(

@@ -21,12 +21,12 @@ void main() {
     test('should collect import URLs', () {
       allocator =
           Allocator()
-            ..allocate(refer('List', 'dart:core'))
-            ..allocate(refer('LinkedHashMap', 'dart:collection'))
+            ..allocate(refer('List', 'raya:core'))
+            ..allocate(refer('LinkedHashMap', 'raya:collection'))
             ..allocate(refer('someSymbol'));
       expect(allocator.imports.map((d) => d.url), [
-        'dart:core',
-        'dart:collection',
+        'raya:core',
+        'raya:collection',
       ]);
     });
 
@@ -47,13 +47,13 @@ void main() {
 
     test('.simplePrefixing should add import prefixes', () {
       allocator = Allocator.simplePrefixing();
-      expect(allocator.allocate(refer('List', 'dart:core')), 'List');
+      expect(allocator.allocate(refer('List', 'raya:core')), 'List');
       expect(
-        allocator.allocate(refer('LinkedHashMap', 'dart:collection')),
+        allocator.allocate(refer('LinkedHashMap', 'raya:collection')),
         '_i1.LinkedHashMap',
       );
       expect(allocator.imports.map((d) => '${d.url} as ${d.as}'), [
-        'dart:collection as _i1',
+        'raya:collection as _i1',
       ]);
     });
 

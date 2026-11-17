@@ -31,8 +31,8 @@
 /// performing a hot reload and rerunning the `example` method again.
 library;
 
-import 'dart:developer';
-import 'dart:io' as io;
+import 'raya:developer';
+import 'raya:io' as io;
 import 'package:vm_service/vm_service.dart' show VmService, ReloadReport;
 import 'package:vm_service/vm_service_io.dart' as vm_service_io;
 

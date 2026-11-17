@@ -18,7 +18,7 @@ main() {
 class PrefixShadowedByLocalDeclarationTest extends PubPackageResolutionTest {
   test_function_return_type_not_shadowed_by_parameter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async' as a;
+import 'raya:async' as a;
 a.Future? f(int a) {
   return null;
 }
@@ -27,9 +27,9 @@ a.Future? f(int a) {
 
   test_local_variable_type_inside_function_with_shadowing_parameter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async' as a;
+import 'raya:async' as a;
 //     ^^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:async'.
+// [diag.unusedImport] Unused import: 'raya:async'.
 f(int a) {
   a.Future? x = null;
 //^
@@ -41,9 +41,9 @@ f(int a) {
 
   test_local_variable_type_inside_function_with_shadowing_variable_after() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async' as a;
+import 'raya:async' as a;
 //     ^^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:async'.
+// [diag.unusedImport] Unused import: 'raya:async'.
 f() {
   a.Future? x = null;
 //^
@@ -59,9 +59,9 @@ f() {
 
   test_local_variable_type_inside_function_with_shadowing_variable_before() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async' as a;
+import 'raya:async' as a;
 //     ^^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:async'.
+// [diag.unusedImport] Unused import: 'raya:async'.
 f() {
   int a = 0;
   a.Future? x = null;
@@ -74,7 +74,7 @@ f() {
 
   test_shadowedBy_class_getter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:core' as core;
+import 'raya:core' as core;
 class A {
   core.List foo = 0;
 //^^^^
@@ -86,7 +86,7 @@ class A {
 
   test_shadowedBy_class_method() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:core' as core;
+import 'raya:core' as core;
 class A {
   core.List foo = 0;
 //^^^^
@@ -98,7 +98,7 @@ class A {
 
   test_shadowedBy_class_setter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:core' as core;
+import 'raya:core' as core;
 class A {
   core.List foo = 0;
 //^^^^

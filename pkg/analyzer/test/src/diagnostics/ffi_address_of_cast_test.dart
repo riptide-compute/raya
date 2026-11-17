@@ -16,7 +16,7 @@ main() {
 class FfiAddressOfCast extends PubPackageResolutionTest {
   test_struct_error_1() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<Void Function(Pointer<Void>)>()
 external void myNonLeafNative(Pointer<Void> buffer);
@@ -39,7 +39,7 @@ final class MyStruct extends Struct {
 
   test_struct_error_2() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<Void Function(Pointer<Void>)>()
 external void myNonLeafNative(Pointer<Void> buffer);
@@ -62,7 +62,7 @@ final class MyStruct extends Struct {
 
   test_struct_no_error() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<Void Function(Pointer<Void>)>(isLeaf: true)
 external void myNative(Pointer<Void> buffer);
@@ -84,8 +84,8 @@ final class MyStruct extends Struct {
 
   test_typed_data_error() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
-import 'dart:typed_data';
+import 'raya:ffi';
+import 'raya:typed_data';
 
 @Native<Void Function(Pointer<Void>)>()
 external void myNonLeafNative(Pointer<Void> buffer);
@@ -101,8 +101,8 @@ main() {
 
   test_typed_data_no_error() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
-import 'dart:typed_data';
+import 'raya:ffi';
+import 'raya:typed_data';
 
 @Native<Void Function(Pointer<Void>)>(isLeaf: true)
 external void myNative(Pointer<Void> buffer);
@@ -116,7 +116,7 @@ main() {
 
   test_union_error_1() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<Void Function(Pointer<Void>)>()
 external void myNonLeafNative(Pointer<Void> buffer);
@@ -139,7 +139,7 @@ final class MyUnion extends Union {
 
   test_union_error_2() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<Void Function(Pointer<Void>)>()
 external void myNonLeafNative(Pointer<Void> buffer);
@@ -161,7 +161,7 @@ final class MyUnion extends Union {
 
   test_union_no_error() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<Void Function(Pointer<Void>)>(isLeaf: true)
 external void myNative(Pointer<Void> buffer);

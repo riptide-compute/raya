@@ -94,7 +94,7 @@ class NativeEmitter {
         return;
       }
       // Native classes may inherit either `Interceptor` e.g. `JSBool` or
-      // `JavaScriptObject` e.g. `dart:html` classes.
+      // `JavaScriptObject` e.g. `raya:html` classes.
       if (cls.element == _commonElements.jsJavaScriptObjectClass) {
         jsJavaScriptObjectClass = cls;
       }

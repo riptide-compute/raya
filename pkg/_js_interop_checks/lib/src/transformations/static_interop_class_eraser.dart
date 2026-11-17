@@ -17,7 +17,7 @@ InterfaceType eraseStaticInteropTypesForJSCompilers(
   CoreTypes coreTypes,
   InterfaceType staticInteropType,
 ) => InterfaceType(
-  coreTypes.index.getClass('dart:_interceptors', 'JavaScriptObject'),
+  coreTypes.index.getClass('raya:_interceptors', 'JavaScriptObject'),
   staticInteropType.declaredNullability,
 );
 
@@ -122,7 +122,7 @@ class StaticInteropClassEraser extends Transformer {
 
   @override
   TreeNode visitLibrary(Library node) {
-    if (node.importUri.isScheme('dart') &&
+    if (node.importUri.isScheme('raya') &&
         !_erasableCoreLibraries.contains(node.importUri.path)) {
       return node;
     }

@@ -162,7 +162,7 @@ MethodInvocation
         operator: .
         methodName: SimpleIdentifier
           token: clamp
-          element: dart:core::@class::num::@method::clamp
+          element: raya:core::@class::num::@method::clamp
           staticType: num Function(num, num)
         argumentList: ArgumentList
           leftParenthesis: (
@@ -175,7 +175,7 @@ MethodInvocation
               argumentList: ArgumentList
                 leftParenthesis: (
                 rightParenthesis: )
-              correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::lowerLimit
+              correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::lowerLimit
               staticInvokeType: double Function()
               staticType: double
               typeArgumentTypes
@@ -188,7 +188,7 @@ MethodInvocation
               argumentList: ArgumentList
                 leftParenthesis: (
                 rightParenthesis: )
-              correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::upperLimit
+              correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::upperLimit
               staticInvokeType: double Function()
               staticType: double
               typeArgumentTypes
@@ -232,7 +232,7 @@ MethodInvocation
         operator: .
         methodName: SimpleIdentifier
           token: clamp
-          element: dart:core::@class::num::@method::clamp
+          element: raya:core::@class::num::@method::clamp
           staticType: num Function(num, num)
         argumentList: ArgumentList
           leftParenthesis: (
@@ -245,7 +245,7 @@ MethodInvocation
               argumentList: ArgumentList
                 leftParenthesis: (
                 rightParenthesis: )
-              correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::lowerLimit
+              correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::lowerLimit
               staticInvokeType: num Function()
               staticType: num
               typeArgumentTypes
@@ -258,7 +258,7 @@ MethodInvocation
               argumentList: ArgumentList
                 leftParenthesis: (
                 rightParenthesis: )
-              correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::upperLimit
+              correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::upperLimit
               staticInvokeType: num Function()
               staticType: num
               typeArgumentTypes
@@ -291,7 +291,7 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: clamp
-    element: dart:core::@class::num::@method::clamp
+    element: raya:core::@class::num::@method::clamp
     staticType: num Function(num, num)
   argumentList: ArgumentList
     leftParenthesis: (
@@ -304,7 +304,7 @@ MethodInvocation
         argumentList: ArgumentList
           leftParenthesis: (
           rightParenthesis: )
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::lowerLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::lowerLimit
         staticInvokeType: num Function()
         staticType: num
         typeArgumentTypes
@@ -317,7 +317,7 @@ MethodInvocation
         argumentList: ArgumentList
           leftParenthesis: (
           rightParenthesis: )
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::upperLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::upperLimit
         staticInvokeType: num Function()
         staticType: num
         typeArgumentTypes
@@ -345,19 +345,19 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: clamp
-    element: dart:core::@class::num::@method::clamp
+    element: raya:core::@class::num::@method::clamp
     staticType: num Function(num, num)
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       SimpleIdentifier
         token: b
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::lowerLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::lowerLimit
         element: <testLibrary>::@function::f::@formalParameter::b
         staticType: double
       SimpleIdentifier
         token: c
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::upperLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::upperLimit
         element: <testLibrary>::@function::f::@formalParameter::c
         staticType: double
     rightParenthesis: )
@@ -383,19 +383,19 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: clamp
-    element: dart:core::@class::num::@method::clamp
+    element: raya:core::@class::num::@method::clamp
     staticType: num Function(num, num)
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       SimpleIdentifier
         token: b
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::lowerLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::lowerLimit
         element: <testLibrary>::@function::f::@formalParameter::b
         staticType: double
       SimpleIdentifier
         token: c
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::upperLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::upperLimit
         element: <testLibrary>::@function::f::@formalParameter::c
         staticType: int
     rightParenthesis: )
@@ -421,19 +421,19 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: clamp
-    element: dart:core::@class::num::@method::clamp
+    element: raya:core::@class::num::@method::clamp
     staticType: num Function(num, num)
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       SimpleIdentifier
         token: b
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::lowerLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::lowerLimit
         element: <testLibrary>::@function::f::@formalParameter::b
         staticType: int
       SimpleIdentifier
         token: c
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::upperLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::upperLimit
         element: <testLibrary>::@function::f::@formalParameter::c
         staticType: double
     rightParenthesis: )
@@ -459,19 +459,19 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: clamp
-    element: dart:core::@class::num::@method::clamp
+    element: raya:core::@class::num::@method::clamp
     staticType: num Function(num, num)
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       SimpleIdentifier
         token: b
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::lowerLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::lowerLimit
         element: <testLibrary>::@function::f::@formalParameter::b
         staticType: int
       SimpleIdentifier
         token: c
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::upperLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::upperLimit
         element: <testLibrary>::@function::f::@formalParameter::c
         staticType: int
     rightParenthesis: )
@@ -509,7 +509,7 @@ MethodInvocation
         operator: .
         methodName: SimpleIdentifier
           token: clamp
-          element: dart:core::@class::num::@method::clamp
+          element: raya:core::@class::num::@method::clamp
           staticType: num Function(num, num)
         argumentList: ArgumentList
           leftParenthesis: (
@@ -522,7 +522,7 @@ MethodInvocation
               argumentList: ArgumentList
                 leftParenthesis: (
                 rightParenthesis: )
-              correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::lowerLimit
+              correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::lowerLimit
               staticInvokeType: num Function()
               staticType: num
               typeArgumentTypes
@@ -535,7 +535,7 @@ MethodInvocation
               argumentList: ArgumentList
                 leftParenthesis: (
                 rightParenthesis: )
-              correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::upperLimit
+              correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::upperLimit
               staticInvokeType: num Function()
               staticType: num
               typeArgumentTypes
@@ -577,7 +577,7 @@ MethodInvocation
         operator: .
         methodName: SimpleIdentifier
           token: clamp
-          element: dart:core::@class::num::@method::clamp
+          element: raya:core::@class::num::@method::clamp
           staticType: num Function(num, num)
         argumentList: ArgumentList
           leftParenthesis: (
@@ -590,7 +590,7 @@ MethodInvocation
               argumentList: ArgumentList
                 leftParenthesis: (
                 rightParenthesis: )
-              correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::lowerLimit
+              correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::lowerLimit
               staticInvokeType: int Function()
               staticType: int
               typeArgumentTypes
@@ -603,7 +603,7 @@ MethodInvocation
               argumentList: ArgumentList
                 leftParenthesis: (
                 rightParenthesis: )
-              correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::upperLimit
+              correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::upperLimit
               staticInvokeType: int Function()
               staticType: int
               typeArgumentTypes
@@ -636,7 +636,7 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: clamp
-    element: dart:core::@class::num::@method::clamp
+    element: raya:core::@class::num::@method::clamp
     staticType: num Function(num, num)
   argumentList: ArgumentList
     leftParenthesis: (
@@ -649,7 +649,7 @@ MethodInvocation
         argumentList: ArgumentList
           leftParenthesis: (
           rightParenthesis: )
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::lowerLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::lowerLimit
         staticInvokeType: num Function()
         staticType: num
         typeArgumentTypes
@@ -662,7 +662,7 @@ MethodInvocation
         argumentList: ArgumentList
           leftParenthesis: (
           rightParenthesis: )
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::upperLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::upperLimit
         staticInvokeType: num Function()
         staticType: num
         typeArgumentTypes
@@ -690,19 +690,19 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: clamp
-    element: dart:core::@class::num::@method::clamp
+    element: raya:core::@class::num::@method::clamp
     staticType: num Function(num, num)
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       SimpleIdentifier
         token: b
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::lowerLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::lowerLimit
         element: <testLibrary>::@function::f::@formalParameter::b
         staticType: double
       SimpleIdentifier
         token: c
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::upperLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::upperLimit
         element: <testLibrary>::@function::f::@formalParameter::c
         staticType: double
     rightParenthesis: )
@@ -728,19 +728,19 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: clamp
-    element: dart:core::@class::num::@method::clamp
+    element: raya:core::@class::num::@method::clamp
     staticType: num Function(num, num)
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       SimpleIdentifier
         token: b
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::lowerLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::lowerLimit
         element: <testLibrary>::@function::f::@formalParameter::b
         staticType: double
       SimpleIdentifier
         token: c
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::upperLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::upperLimit
         element: <testLibrary>::@function::f::@formalParameter::c
         staticType: dynamic
     rightParenthesis: )
@@ -766,19 +766,19 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: clamp
-    element: dart:core::@class::num::@method::clamp
+    element: raya:core::@class::num::@method::clamp
     staticType: num Function(num, num)
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       SimpleIdentifier
         token: b
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::lowerLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::lowerLimit
         element: <testLibrary>::@function::f::@formalParameter::b
         staticType: double
       SimpleIdentifier
         token: c
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::upperLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::upperLimit
         element: <testLibrary>::@function::f::@formalParameter::c
         staticType: int
     rightParenthesis: )
@@ -804,19 +804,19 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: clamp
-    element: dart:core::@class::num::@method::clamp
+    element: raya:core::@class::num::@method::clamp
     staticType: num Function(num, num)
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       SimpleIdentifier
         token: b
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::lowerLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::lowerLimit
         element: <testLibrary>::@function::f::@formalParameter::b
         staticType: dynamic
       SimpleIdentifier
         token: c
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::upperLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::upperLimit
         element: <testLibrary>::@function::f::@formalParameter::c
         staticType: double
     rightParenthesis: )
@@ -842,19 +842,19 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: clamp
-    element: dart:core::@class::num::@method::clamp
+    element: raya:core::@class::num::@method::clamp
     staticType: num Function(num, num)
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       SimpleIdentifier
         token: b
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::lowerLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::lowerLimit
         element: <testLibrary>::@function::f::@formalParameter::b
         staticType: dynamic
       SimpleIdentifier
         token: c
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::upperLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::upperLimit
         element: <testLibrary>::@function::f::@formalParameter::c
         staticType: int
     rightParenthesis: )
@@ -880,19 +880,19 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: clamp
-    element: dart:core::@class::num::@method::clamp
+    element: raya:core::@class::num::@method::clamp
     staticType: num Function(num, num)
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       SimpleIdentifier
         token: b
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::lowerLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::lowerLimit
         element: <testLibrary>::@function::f::@formalParameter::b
         staticType: int
       SimpleIdentifier
         token: c
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::upperLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::upperLimit
         element: <testLibrary>::@function::f::@formalParameter::c
         staticType: double
     rightParenthesis: )
@@ -918,19 +918,19 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: clamp
-    element: dart:core::@class::num::@method::clamp
+    element: raya:core::@class::num::@method::clamp
     staticType: num Function(num, num)
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       SimpleIdentifier
         token: b
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::lowerLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::lowerLimit
         element: <testLibrary>::@function::f::@formalParameter::b
         staticType: int
       SimpleIdentifier
         token: c
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::upperLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::upperLimit
         element: <testLibrary>::@function::f::@formalParameter::c
         staticType: dynamic
     rightParenthesis: )
@@ -956,19 +956,19 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: clamp
-    element: dart:core::@class::num::@method::clamp
+    element: raya:core::@class::num::@method::clamp
     staticType: num Function(num, num)
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       SimpleIdentifier
         token: b
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::lowerLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::lowerLimit
         element: <testLibrary>::@function::f::@formalParameter::b
         staticType: int
       SimpleIdentifier
         token: c
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::upperLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::upperLimit
         element: <testLibrary>::@function::f::@formalParameter::c
         staticType: int
     rightParenthesis: )
@@ -990,19 +990,19 @@ MethodInvocation
   operator: ..
   methodName: SimpleIdentifier
     token: clamp
-    element: dart:core::@class::num::@method::clamp
+    element: raya:core::@class::num::@method::clamp
     staticType: num Function(num, num)
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       SimpleIdentifier
         token: b
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::lowerLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::lowerLimit
         element: <testLibrary>::@function::f::@formalParameter::b
         staticType: int
       SimpleIdentifier
         token: c
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::upperLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::upperLimit
         element: <testLibrary>::@function::f::@formalParameter::c
         staticType: int
     rightParenthesis: )
@@ -1079,19 +1079,19 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: clamp
-    element: dart:core::@class::num::@method::clamp
+    element: raya:core::@class::num::@method::clamp
     staticType: num Function(num, num)
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       SimpleIdentifier
         token: b
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::lowerLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::lowerLimit
         element: <testLibrary>::@function::f::@formalParameter::b
         staticType: int
       SimpleIdentifier
         token: c
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::upperLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::upperLimit
         element: <testLibrary>::@function::f::@formalParameter::c
         staticType: Never
     rightParenthesis: )
@@ -1119,19 +1119,19 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: clamp
-    element: dart:core::@class::num::@method::clamp
+    element: raya:core::@class::num::@method::clamp
     staticType: num Function(num, num)
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       SimpleIdentifier
         token: b
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::lowerLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::lowerLimit
         element: <testLibrary>::@function::f::@formalParameter::b
         staticType: Never
       SimpleIdentifier
         token: c
-        correspondingParameter: dart:core::@class::num::@method::clamp::@formalParameter::upperLimit
+        correspondingParameter: raya:core::@class::num::@method::clamp::@formalParameter::upperLimit
         element: <testLibrary>::@function::f::@formalParameter::c
         staticType: int
     rightParenthesis: )
@@ -1972,7 +1972,7 @@ MethodInvocation
 
   test_error_prefixIdentifierNotFollowedByDot_deferred() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' deferred as math;
+import 'raya:math' deferred as math;
 
 main() {
   math?.loadLibrary();
@@ -1991,7 +1991,7 @@ MethodInvocation
   operator: ?.
   methodName: SimpleIdentifier
     token: loadLibrary
-    element: dart:math::@function::loadLibrary
+    element: raya:math::@function::loadLibrary
     staticType: Future<dynamic> Function()
   argumentList: ArgumentList
     leftParenthesis: (
@@ -2003,7 +2003,7 @@ MethodInvocation
 
   test_error_prefixIdentifierNotFollowedByDot_invoke() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as foo;
+import 'raya:math' as foo;
 
 main() {
   foo();
@@ -2058,7 +2058,7 @@ MethodInvocation
 
   test_error_undefinedFunction_hasTarget_importPrefix() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 main() {
   math.foo(0);
@@ -2267,7 +2267,7 @@ MethodInvocation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   argumentList: ArgumentList
@@ -2881,7 +2881,7 @@ MethodInvocation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   argumentList: ArgumentList
@@ -2915,7 +2915,7 @@ MethodInvocation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   argumentList: ArgumentList
@@ -3130,9 +3130,9 @@ MethodInvocation
 
   test_hasReceiver_deferredImportPrefix_loadLibrary() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' deferred as math;
+import 'raya:math' deferred as math;
 //     ^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:math'.
+// [diag.unusedImport] Unused import: 'raya:math'.
 
 main() {
   math.loadLibrary();
@@ -3149,7 +3149,7 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: loadLibrary
-    element: dart:math::@function::loadLibrary
+    element: raya:math::@function::loadLibrary
     staticType: Future<dynamic> Function()
   argumentList: ArgumentList
     leftParenthesis: (
@@ -3161,9 +3161,9 @@ MethodInvocation
 
   test_hasReceiver_deferredImportPrefix_loadLibrary_extraArgument() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' deferred as math;
+import 'raya:math' deferred as math;
 //     ^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:math'.
+// [diag.unusedImport] Unused import: 'raya:math'.
 
 main() {
   math.loadLibrary(1 + 2);
@@ -3182,7 +3182,7 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: loadLibrary
-    element: dart:math::@function::loadLibrary
+    element: raya:math::@function::loadLibrary
     staticType: Future<dynamic> Function()
   argumentList: ArgumentList
     leftParenthesis: (
@@ -3194,10 +3194,10 @@ MethodInvocation
         operator: +
         rightOperand: IntegerLiteral
           literal: 2
-          correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+          correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
           staticType: int
         correspondingParameter: <null>
-        element: dart:core::@class::num::@method::+
+        element: raya:core::@class::num::@method::+
         staticInvokeType: num Function(num)
         staticType: int
     rightParenthesis: )
@@ -4444,7 +4444,7 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: toString
-    element: dart:core::@class::int::@method::toString
+    element: raya:core::@class::int::@method::toString
     staticType: String Function()
   argumentList: ArgumentList
     leftParenthesis: (
@@ -5321,7 +5321,7 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: abs
-    element: dart:core::@class::int::@method::abs
+    element: raya:core::@class::int::@method::abs
     staticType: int Function()
   argumentList: ArgumentList
     leftParenthesis: (
@@ -5836,14 +5836,14 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: codeUnitAt
-    element: dart:core::@class::String::@method::codeUnitAt
+    element: raya:core::@class::String::@method::codeUnitAt
     staticType: int Function(int)
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       SimpleIdentifier
         token: a
-        correspondingParameter: dart:core::@class::String::@method::codeUnitAt::@formalParameter::index
+        correspondingParameter: raya:core::@class::String::@method::codeUnitAt::@formalParameter::index
         element: <testLibrary>::@getter::a
         staticType: int
     rightParenthesis: )
@@ -6232,7 +6232,7 @@ FunctionExpressionInvocation
 
   test_noReceiver_importPrefix() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 main() {
   math();
@@ -6720,7 +6720,7 @@ CascadeExpression
       operator: ?.
       methodName: SimpleIdentifier
         token: abs
-        element: dart:core::@class::int::@method::abs
+        element: raya:core::@class::int::@method::abs
         staticType: int Function()
       argumentList: ArgumentList
         leftParenthesis: (
@@ -6781,7 +6781,7 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: toString
-    element: dart:core::@class::Object::@method::toString
+    element: raya:core::@class::Object::@method::toString
     staticType: String Function()
   argumentList: ArgumentList
     leftParenthesis: (
@@ -6810,7 +6810,7 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: toString
-    element: dart:core::@class::Object::@method::toString
+    element: raya:core::@class::Object::@method::toString
     staticType: String Function()
   argumentList: ArgumentList
     leftParenthesis: (
@@ -6856,7 +6856,7 @@ MethodInvocation
   argumentList: ArgumentList
     leftParenthesis: (
     rightParenthesis: )
-  correspondingParameter: dart:core::@class::num::@method::remainder::@formalParameter::other
+  correspondingParameter: raya:core::@class::num::@method::remainder::@formalParameter::other
   staticInvokeType: num Function()
   staticType: num
   typeArgumentTypes
@@ -6883,7 +6883,7 @@ MethodInvocation
   argumentList: ArgumentList
     leftParenthesis: (
     rightParenthesis: )
-  correspondingParameter: dart:core::@class::num::@method::remainder::@formalParameter::other
+  correspondingParameter: raya:core::@class::num::@method::remainder::@formalParameter::other
   staticInvokeType: int Function()
   staticType: int
   typeArgumentTypes
@@ -6910,7 +6910,7 @@ MethodInvocation
   argumentList: ArgumentList
     leftParenthesis: (
     rightParenthesis: )
-  correspondingParameter: dart:core::@class::num::@method::remainder::@formalParameter::other
+  correspondingParameter: raya:core::@class::num::@method::remainder::@formalParameter::other
   staticInvokeType: int Function()
   staticType: int
   typeArgumentTypes
@@ -6968,7 +6968,7 @@ MethodInvocation
   argumentList: ArgumentList
     leftParenthesis: (
     rightParenthesis: )
-  correspondingParameter: dart:core::@class::num::@method::remainder::@formalParameter::other
+  correspondingParameter: raya:core::@class::num::@method::remainder::@formalParameter::other
   staticInvokeType: num Function()
   staticType: num
   typeArgumentTypes
@@ -6993,14 +6993,14 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: remainder
-    element: dart:core::@class::num::@method::remainder
+    element: raya:core::@class::num::@method::remainder
     staticType: num Function(num)
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       SimpleIdentifier
         token: b
-        correspondingParameter: dart:core::@class::num::@method::remainder::@formalParameter::other
+        correspondingParameter: raya:core::@class::num::@method::remainder::@formalParameter::other
         element: <testLibrary>::@function::f::@formalParameter::b
         staticType: double
     rightParenthesis: )
@@ -7026,14 +7026,14 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: remainder
-    element: dart:core::@class::num::@method::remainder
+    element: raya:core::@class::num::@method::remainder
     staticType: num Function(num)
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       SimpleIdentifier
         token: b
-        correspondingParameter: dart:core::@class::num::@method::remainder::@formalParameter::other
+        correspondingParameter: raya:core::@class::num::@method::remainder::@formalParameter::other
         element: <testLibrary>::@function::f::@formalParameter::b
         staticType: int
     rightParenthesis: )
@@ -7066,14 +7066,14 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: remainder
-    element: dart:core::@class::num::@method::remainder
+    element: raya:core::@class::num::@method::remainder
     staticType: num Function(num)
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       SimpleIdentifier
         token: b
-        correspondingParameter: dart:core::@class::num::@method::remainder::@formalParameter::other
+        correspondingParameter: raya:core::@class::num::@method::remainder::@formalParameter::other
         element: <testLibrary>::@function::f::@formalParameter::b
         staticType: int
     rightParenthesis: )
@@ -7224,7 +7224,7 @@ FunctionExpressionInvocation
     propertyName: SimpleIdentifier
       token: first
       element: SubstitutedGetterElementImpl
-        baseElement: dart:core::@class::Iterable::@getter::first
+        baseElement: raya:core::@class::Iterable::@getter::first
         substitution: {E: T}
       staticType: T
     staticType: T
@@ -7252,7 +7252,7 @@ FunctionExpressionInvocation
   function: SimpleIdentifier
     token: first
     element: SubstitutedGetterElementImpl
-      baseElement: dart:core::@class::Iterable::@getter::first
+      baseElement: raya:core::@class::Iterable::@getter::first
       substitution: {E: T}
     staticType: T
   argumentList: ArgumentList
@@ -7438,10 +7438,10 @@ MethodInvocation
         operator: +
         rightOperand: IntegerLiteral
           literal: 2
-          correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+          correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
           staticType: int
         correspondingParameter: <null>
-        element: dart:core::@class::num::@method::+
+        element: raya:core::@class::num::@method::+
         staticInvokeType: num Function(num)
         staticType: int
       ListLiteral
@@ -7651,7 +7651,7 @@ MethodInvocation
     arguments
       NamedType
         name: bool
-        element: dart:core::@class::bool
+        element: raya:core::@class::bool
         type: bool
     rightBracket: >
   argumentList: ArgumentList
@@ -7687,11 +7687,11 @@ MethodInvocation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
       NamedType
         name: double
-        element: dart:core::@class::double
+        element: raya:core::@class::double
         type: double
     rightBracket: >
   argumentList: ArgumentList

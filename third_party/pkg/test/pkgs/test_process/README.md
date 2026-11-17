@@ -4,7 +4,7 @@
 
 A package for testing subprocesses.
 
-This exposes a [`TestProcess`][TestProcess] class that wraps `dart:io`'s
+This exposes a [`TestProcess`][TestProcess] class that wraps `raya:io`'s
 [`Process`][Process] class and makes it easy to read standard output
 line-by-line. `TestProcess` works the same as `Process` in many ways, but there
 are a few major differences.
@@ -31,7 +31,7 @@ import 'package:test_process/test_process.dart';
 
 void main() {
   test('pub get gets dependencies', () async {
-    // TestProcess.start() works just like Process.start() from dart:io.
+    // TestProcess.start() works just like Process.start() from raya:io.
     var process = await TestProcess.start('dart', ['pub', 'get']);
 
     // StreamQueue.next returns the next line emitted on standard out.
@@ -89,7 +89,7 @@ from the beginning, regardless of what's already been produced by `stdout`,
 
 ## Signals and Termination
 
-The way signaling works is different from `dart:io` as well. `TestProcess` still
+The way signaling works is different from `raya:io` as well. `TestProcess` still
 has a [`kill()`][kill] method, but it defaults to `SIGKILL` on Mac OS and Linux
 to ensure (as best as possible) that processes die without leaving behind
 zombies. If you want to send a particular signal (which is unsupported on
@@ -98,7 +98,7 @@ Windows), you can do so by explicitly calling [`signal()`][signal].
 [kill]: https://pub.dev/documentation/test_process/latest/test_process/TestProcess/kill.html
 [signal]: https://pub.dev/documentation/test_process/latest/test_process/TestProcess/signal.html
 
-In addition to [`exitCode`][exitCode], which works the same as in `dart:io`,
+In addition to [`exitCode`][exitCode], which works the same as in `raya:io`,
 `TestProcess` also adds a new method named [`shouldExit()`][shouldExit]. This
 lets tests wait for a process to exit, and (if desired) assert what particular
 exit code it produced.

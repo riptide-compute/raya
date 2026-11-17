@@ -4,9 +4,9 @@
 
 // coverage:ignore-file
 
-import 'dart:async';
-import 'dart:developer';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:developer';
+import 'raya:isolate';
 
 import 'package:coverage/src/util.dart';
 

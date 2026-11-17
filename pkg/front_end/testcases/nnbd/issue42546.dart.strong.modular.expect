@@ -4,21 +4,21 @@ library;
 //
 // pkg/front_end/testcases/nnbd/issue42546.dart:14:58: Error: A value of type 'Divergent<int>' can't be returned from an async function with return type 'Future<Divergent<Divergent<Divergent<int>>>>'.
 //  - 'Divergent' is from 'pkg/front_end/testcases/nnbd/issue42546.dart'.
-//  - 'Future' is from 'dart:async'.
+//  - 'Future' is from 'raya:async'.
 //   Future<Divergent<Divergent<int>>> x = (() async => new Divergent<int>())();
 //                                                          ^
 //
 // pkg/front_end/testcases/nnbd/issue42546.dart:14:75: Error: A value of type 'Future<Divergent<Divergent<Divergent<int>>>>' can't be assigned to a variable of type 'Future<Divergent<Divergent<int>>>'.
-//  - 'Future' is from 'dart:async'.
+//  - 'Future' is from 'raya:async'.
 //  - 'Divergent' is from 'pkg/front_end/testcases/nnbd/issue42546.dart'.
 //   Future<Divergent<Divergent<int>>> x = (() async => new Divergent<int>())();
 //                                                                           ^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:async" as asy;
+import "raya:core" as core;
+import "raya:async" as asy;
 
-import "dart:async";
+import "raya:async";
 
 class Divergent<T extends core::Object? = dynamic> extends core::Object implements asy::Future<self::Divergent<self::Divergent<self::Divergent::T%>>> {
   synthetic constructor •() → self::Divergent<self::Divergent::T%>
@@ -39,12 +39,12 @@ class Divergent<T extends core::Object? = dynamic> extends core::Object implemen
 }
 static method test() → dynamic async /* emittedValueType= dynamic */ {
   asy::Future<self::Divergent<self::Divergent<core::int>>> x = invalid-expression "pkg/front_end/testcases/nnbd/issue42546.dart:14:75: Error: A value of type 'Future<Divergent<Divergent<Divergent<int>>>>' can't be assigned to a variable of type 'Future<Divergent<Divergent<int>>>'.
- - 'Future' is from 'dart:async'.
+ - 'Future' is from 'raya:async'.
  - 'Divergent' is from 'pkg/front_end/testcases/nnbd/issue42546.dart'.
   Future<Divergent<Divergent<int>>> x = (() async => new Divergent<int>())();
                                                                           ^" in (() → asy::Future<self::Divergent<self::Divergent<self::Divergent<core::int>>>> async /* emittedValueType= self::Divergent<self::Divergent<self::Divergent<core::int>>> */ => invalid-expression "pkg/front_end/testcases/nnbd/issue42546.dart:14:58: Error: A value of type 'Divergent<int>' can't be returned from an async function with return type 'Future<Divergent<Divergent<Divergent<int>>>>'.
  - 'Divergent' is from 'pkg/front_end/testcases/nnbd/issue42546.dart'.
- - 'Future' is from 'dart:async'.
+ - 'Future' is from 'raya:async'.
   Future<Divergent<Divergent<int>>> x = (() async => new Divergent<int>())();
                                                          ^" in new self::Divergent::•<core::int>() as{TypeError} self::Divergent<self::Divergent<self::Divergent<core::int>>>)(){() → asy::Future<self::Divergent<self::Divergent<self::Divergent<core::int>>>>} as{TypeError} asy::Future<self::Divergent<self::Divergent<core::int>>>;
 }

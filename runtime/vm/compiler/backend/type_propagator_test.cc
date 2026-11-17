@@ -401,7 +401,7 @@ ISOLATE_UNIT_TEST_CASE(CompileType_CanBeSmi) {
   CompilerState S(thread, /*is_aot=*/false, /*is_optimizing=*/true);
 
   const char* script_chars = R"(
-import 'dart:async';
+import 'raya:async';
 
 class G<T> {}
 

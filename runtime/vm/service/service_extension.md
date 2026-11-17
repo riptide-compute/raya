@@ -5,12 +5,12 @@ the Dart core libraries, but are not part of the core
 [Dart VM Service Protocol](service.md). Service extension methods are
 invoked by prepending the service extension name (e.g.,
 "ext.dart.libraryName") to the RPC to be invoked. For example, the
-`getSocketProfile` RPC exposed through dart:io can be executed by invoking
+`getSocketProfile` RPC exposed through raya:io can be executed by invoking
 `ext.dart.io.getSocketProfile`.
 
-## dart:io Extensions
+## raya:io Extensions
 
-This section describes _version 4.0_ of the dart:io service protocol extensions.
+This section describes _version 4.0_ of the raya:io service protocol extensions.
 
 ### getVersion
 
@@ -18,7 +18,7 @@ This section describes _version 4.0_ of the dart:io service protocol extensions.
 Version getVersion(string isolateId)
 ```
 
-The _getVersion_ RPC returns the available version of the dart:io service protocol extensions.
+The _getVersion_ RPC returns the available version of the raya:io service protocol extensions.
 
 See [Version](#version).
 
@@ -64,7 +64,7 @@ OpenFile getOpenFileById(string isolateId, int id);
 ```
 
 The _getOpenFileById_ RPC is used to retrieve information about files currently
-opened by `dart:io` from a given isolate.
+opened by `raya:io` from a given isolate.
 
 See [getOpenFiles](#getopenfiles) and [File](#file).
 
@@ -75,7 +75,7 @@ FileList getOpenFiles(string isolateId);
 ```
 
 The _getOpenFiles_ RPC is used to retrieve the list of files currently opened
-files by `dart:io` from a given isolate.
+files by `raya:io` from a given isolate.
 
 See [FileList](#filelist) and [File](#file).
 
@@ -86,7 +86,7 @@ SpawnedProcess getSpawnedProcessById(string isolateId, int id);
 ```
 
 The _getSpawnedProcessById_ RPC is used to retrieve information about a process spawned
-by `dart:io` from a given isolate.
+by `raya:io` from a given isolate.
 
 See [getSpawnedProcesses](#getspawnedprocesses) and [SpawnedProcess](#spawnedprocess).
 
@@ -97,7 +97,7 @@ SpawnedProcessList getSpawnedProcesses(string isolateId);
 ```
 
 The _getSpawnedProcesses_ RPC is used to retrieve the list of processed opened by
-`dart:io` from a given isolate.
+`raya:io` from a given isolate.
 
 See [SpawnedProcessList](#spawnedprocesslist) and [SpawnedProcess](#spawnedprocess).
 
@@ -124,7 +124,7 @@ HttpProfile getHttpProfile(string isolateId, int updatedSince [optional])
 ```
 
 The `getHttpProfile` RPC is used to retrieve HTTP profiling information
-for requests made via `dart:io`'s `HttpClient`.
+for requests made via `raya:io`'s `HttpClient`.
 
 The returned `HttpProfile` will only include requests issued after
 `httpTimelineLogging` has been enabled or after the last
@@ -211,7 +211,7 @@ A _OpenFile_ contains information about reads and writes to a currently opened f
 
 ```
 class OpenFileList extends Response {
-  // A list of all files opened through dart:io.
+  // A list of all files opened through raya:io.
   @OpenFile[] files;
 }
 ```
@@ -491,7 +491,7 @@ A _Process_ contains startup information of a spawned process.
 
 ```
 class SpawnedProcessList extends Response {
-  // A list of processes spawned through dart:io on a given isolate.
+  // A list of processes spawned through raya:io on a given isolate.
   @SpawnedProcess[] processes;
 }
 ```

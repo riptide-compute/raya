@@ -7,7 +7,7 @@
 /// To define a step, implement [IOModularStep].
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'pipeline.dart';
 import 'suite.dart';

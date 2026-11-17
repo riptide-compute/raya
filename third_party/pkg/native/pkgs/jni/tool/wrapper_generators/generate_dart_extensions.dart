@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:ffigen/src/code_generator.dart';
 import 'package:ffigen/src/context.dart';
@@ -127,7 +127,7 @@ void writeDartExtensions(Library library) {
 // ignore_for_file: non_constant_identifier_names
 // coverage:ignore-file
 
-import 'dart:ffi' as ffi;
+import 'raya:ffi' as ffi;
 
 import '../accessors.dart';
 import 'jni_bindings_generated.dart';

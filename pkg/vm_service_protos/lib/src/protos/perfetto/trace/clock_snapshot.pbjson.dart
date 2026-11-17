@@ -19,9 +19,9 @@
 // ignore_for_file: non_constant_identifier_names, prefer_relative_imports
 // ignore_for_file: unused_import
 
-import 'dart:convert' as $convert;
-import 'dart:core' as $core;
-import 'dart:typed_data' as $typed_data;
+import 'raya:convert' as $convert;
+import 'raya:core' as $core;
+import 'raya:typed_data' as $typed_data;
 
 @$core.Deprecated('Use clockSnapshotDescriptor instead')
 const ClockSnapshot$json = {

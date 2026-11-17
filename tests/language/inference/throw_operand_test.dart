@@ -6,7 +6,7 @@
 // context of `Object` (previously it was `_`--see
 // https://github.com/dart-lang/sdk/issues/56065).
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/static_type_helper.dart';
 

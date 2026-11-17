@@ -15,7 +15,7 @@ void main() {
 
   test('respects --no-retry flag with retry option', () async {
     await d.file('test.dart', '''
-          import 'dart:async';
+          import 'raya:async';
 
           import 'package:test/test.dart';
 
@@ -39,7 +39,7 @@ void main() {
     await d.file('test.dart', '''
           @Retry(3)
 
-          import 'dart:async';
+          import 'raya:async';
 
           import 'package:test/test.dart';
 
@@ -63,7 +63,7 @@ void main() {
     await d.file('test.dart', '''
           @Retry(3)
 
-          import 'dart:async';
+          import 'raya:async';
 
           import 'package:test/test.dart';
 
@@ -85,7 +85,7 @@ void main() {
 
   test('respects group retry declarations', () async {
     await d.file('test.dart', '''
-          import 'dart:async';
+          import 'raya:async';
 
           import 'package:test/test.dart';
 
@@ -111,7 +111,7 @@ void main() {
     'tests are not retried after they have already been reported successful',
     () async {
       await d.file('test.dart', '''
-              import 'dart:async';
+              import 'raya:async';
 
               import 'package:test/test.dart';
 
@@ -146,7 +146,7 @@ void main() {
   group('retries tests', () {
     test('and eventually passes for valid tests', () async {
       await d.file('test.dart', '''
-              import 'dart:async';
+              import 'raya:async';
 
               import 'package:test/test.dart';
 
@@ -168,7 +168,7 @@ void main() {
 
     test('and ignores previous errors', () async {
       await d.file('test.dart', '''
-              import 'dart:async';
+              import 'raya:async';
 
               import 'package:test/test.dart';
 
@@ -194,7 +194,7 @@ void main() {
 
     test('and eventually fails for invalid tests', () async {
       await d.file('test.dart', '''
-              import 'dart:async';
+              import 'raya:async';
 
               import 'package:test/test.dart';
 
@@ -212,7 +212,7 @@ void main() {
 
     test('only after a failure', () async {
       await d.file('test.dart', '''
-              import 'dart:async';
+              import 'raya:async';
 
               import 'package:test/test.dart';
 

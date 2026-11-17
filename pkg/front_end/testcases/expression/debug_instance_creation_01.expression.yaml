@@ -3,7 +3,7 @@
 # BSD-style license that can be found in the LICENSE file.
 
 sources: |
-  import 'dart:developer';
+  import 'raya:developer';
 
   class C {
     final String _s;
@@ -18,7 +18,7 @@ sources: |
 
 definitions: ["s"]
 # String
-definition_types: ["dart:core", "_OneByteString", "1", "0"]
+definition_types: ["raya:core", "_OneByteString", "1", "0"]
 type_definitions: []
 type_bounds: []
 type_defaults: []

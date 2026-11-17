@@ -50,11 +50,11 @@ ExceptionsTable {
 }
 ConstantPool {
   [0] = ObjectRef 'danger!'
-  [1] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [1] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [2] = Reserved
-  [3] = Type dart:core::Object
+  [3] = Type raya:core::Object
   [4] = ObjectRef 'caught '
-  [5] = DirectCall 'dart:core::_StringBase::_interpolate', ArgDesc num-args 1, num-type-args 0, names []
+  [5] = DirectCall 'raya:core::_StringBase::_interpolate', ArgDesc num-args 1, num-type-args 0, names []
   [6] = Reserved
 }
 
@@ -175,20 +175,20 @@ ExceptionsTable {
 }
 ConstantPool {
   [0] = ObjectRef 'danger!'
-  [1] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [1] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [2] = Reserved
-  [3] = Type dart:core::TypeError
-  [4] = InterfaceCall 'dart:core::Object::_simpleInstanceOf', ArgDesc num-args 2, num-type-args 0, names []
+  [3] = Type raya:core::TypeError
+  [4] = InterfaceCall 'raya:core::Object::_simpleInstanceOf', ArgDesc num-args 2, num-type-args 0, names []
   [5] = Reserved
   [6] = ObjectRef 'caught type error'
-  [7] = Type dart:core::AssertionError
+  [7] = Type raya:core::AssertionError
   [8] = ObjectRef 'caught assertion error '
-  [9] = DirectCall 'dart:core::_StringBase::_interpolate', ArgDesc num-args 1, num-type-args 0, names []
+  [9] = DirectCall 'raya:core::_StringBase::_interpolate', ArgDesc num-args 1, num-type-args 0, names []
   [10] = Reserved
-  [11] = Type dart:core::Error
+  [11] = Type raya:core::Error
   [12] = ObjectRef 'caught error '
   [13] = ObjectRef ' '
-  [14] = Type dart:core::Object
+  [14] = Type raya:core::Object
   [15] = ObjectRef 'caught something '
 }
 
@@ -280,21 +280,21 @@ ExceptionsTable {
 ConstantPool {
   [0] = ClosureFunction 0
   [1] = ObjectRef 'danger foo'
-  [2] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [2] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [3] = Reserved
-  [4] = Type dart:core::Object
+  [4] = Type raya:core::Object
   [5] = EndClosureFunctionScope
   [6] = AllocateClosure 0, num-elements: 1, flags: 0
   [7] = Reserved
   [8] = ObjectRef ArgDesc num-args 1, num-type-args 0, names []
   [9] = ObjectRef 'caught '
   [10] = ObjectRef ' '
-  [11] = DirectCall 'dart:core::_StringBase::_interpolate', ArgDesc num-args 1, num-type-args 0, names []
+  [11] = DirectCall 'raya:core::_StringBase::_interpolate', ArgDesc num-args 1, num-type-args 0, names []
   [12] = Reserved
   [13] = ClosureFunction 1
   [14] = ObjectRef 'danger bar'
-  [15] = Type dart:core::Error
-  [16] = InterfaceCall 'dart:core::Object::_simpleInstanceOf', ArgDesc num-args 2, num-type-args 0, names []
+  [15] = Type raya:core::Error
+  [16] = InterfaceCall 'raya:core::Object::_simpleInstanceOf', ArgDesc num-args 2, num-type-args 0, names []
   [17] = Reserved
   [18] = ObjectRef 'error '
   [19] = ObjectRef ', captured stack trace: '
@@ -400,7 +400,7 @@ L1:
 
 
 Function 'testRethrow', static, reflectable, debuggable
-    parameters [dart:core::bool 'cond'] (required: 1)
+    parameters [raya:core::bool 'cond'] (required: 1)
     return-type dynamic
 
 Bytecode {
@@ -472,9 +472,9 @@ ExceptionsTable {
 }
 ConstantPool {
   [0] = ObjectRef 'try 1 > try 2'
-  [1] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [1] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [2] = Reserved
-  [3] = Type dart:core::Object
+  [3] = Type raya:core::Object
   [4] = ObjectRef 'try 1 > catch 2 > try 3'
   [5] = ObjectRef 'try 1 > catch 2 > catch 3'
   [6] = ObjectRef 'catch 1'
@@ -539,13 +539,13 @@ ExceptionsTable {
 }
 ConstantPool {
   [0] = Type dynamic
-  [1] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [1] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [2] = Reserved
 }
 
 
 Function 'testTryFinally2', static, reflectable, debuggable
-    parameters [dart:core::int 'x'] (required: 1)
+    parameters [raya:core::int 'x'] (required: 1)
     return-type dynamic
 
 Bytecode {
@@ -648,10 +648,10 @@ ExceptionsTable {
   try-index 1, outer 0, start 70, end 97, handler 97, needs-stack-trace, synthetic, types [CP#11]
 }
 ConstantPool {
-  [0] = InterfaceCall 'dart:core::Object::==', ArgDesc num-args 2, num-type-args 0, names []
+  [0] = InterfaceCall 'raya:core::Object::==', ArgDesc num-args 2, num-type-args 0, names []
   [1] = Reserved
   [2] = ObjectRef 'before try 1'
-  [3] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [3] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [4] = Reserved
   [5] = ObjectRef 'try'
   [6] = ClosureFunction 0
@@ -746,7 +746,7 @@ ExceptionsTable {
 }
 ConstantPool {
   [0] = ClosureFunction 0
-  [1] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [1] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [2] = Reserved
   [3] = ObjectRef 'try 1'
   [4] = Type dynamic
@@ -757,7 +757,7 @@ ConstantPool {
   [9] = DynamicCall 'implicit:call', ArgDesc num-args 1, num-type-args 0, names []
   [10] = Reserved
 }
-Closure DART_SDK/pkg/dart2bytecode/testcases/try_blocks.dart::testTryFinally3::'<anonymous closure>' () -> dart:core::int
+Closure DART_SDK/pkg/dart2bytecode/testcases/try_blocks.dart::testTryFinally3::'<anonymous closure>' () -> raya:core::int
 ClosureCode {
   Entry                6
   Push                 FP[-5]
@@ -898,9 +898,9 @@ ExceptionsTable {
 }
 ConstantPool {
   [0] = ObjectRef 'try'
-  [1] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [1] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [2] = Reserved
-  [3] = Type dart:core::Object
+  [3] = Type raya:core::Object
   [4] = ObjectRef 'catch'
   [5] = Type dynamic
   [6] = ObjectRef 'finally'

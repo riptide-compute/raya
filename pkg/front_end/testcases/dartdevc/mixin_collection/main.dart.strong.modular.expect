@@ -8,7 +8,7 @@ static field mai::C c = new mai::C::•();
 
 library;
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 import "main_lib2.dart" as mai2;
 
 import "org-dartlang-testcase:///main_lib2.dart";
@@ -32,7 +32,7 @@ abstract class _C&Object&M = core::Object with mai2::M /*isAnonymousMixin,hasCon
 
 library;
 import self as mai2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class M extends core::Object /*isMixinDeclaration*/  {
   method m1() → core::String {

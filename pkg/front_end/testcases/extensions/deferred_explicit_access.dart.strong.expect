@@ -9,7 +9,7 @@ library;
 //
 import self as self;
 import "deferred_explicit_access_lib.dart" as def;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///deferred_explicit_access_lib.dart" deferred as prefix;
 
@@ -31,7 +31,7 @@ static method expect(dynamic expected, dynamic actual) → dynamic {
 
 library;
 import self as def;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension Extension on core::int {
   static field staticField = def::Extension|staticField;

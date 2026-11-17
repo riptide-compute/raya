@@ -5,8 +5,8 @@
 @JS()
 library js_typed_interop_anonymous_unreachable_test;
 
-import 'dart:html';
-import 'dart:js' as js;
+import 'raya:html';
+import 'raya:js' as js;
 
 import 'package:js/js.dart';
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package

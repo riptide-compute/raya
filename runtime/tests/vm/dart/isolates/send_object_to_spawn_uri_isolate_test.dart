@@ -5,9 +5,9 @@
 // This test ensures that one can't send user dart objects to
 // an isolate spawned via spawnUri.
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'package:expect/expect.dart';
 

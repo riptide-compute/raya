@@ -18,7 +18,7 @@
 /// ```
 library;
 
-import 'dart:core';
+import 'raya:core';
 
 /// The purpose for which the connection was established has been fulfilled.
 const normalClosure = 1000;

@@ -117,7 +117,7 @@ would use 2.0.0 as a lower bound should use 0.9.2 instead—for example, `crypto
 ## 1.1.0
 
 * `Hmac` and `Hash` now extend the new `ChunkedConverter` class from
-  `dart:convert`.
+  `raya:convert`.
 
 * Fix all strong mode warnings.
 
@@ -163,16 +163,16 @@ would use 2.0.0 as a lower bound should use 0.9.2 instead—for example, `crypto
 
 * `Base64Codec`, `Base64Encoder`, `Base64Decoder`, `Base64EncoderSink`,
   `Base64DecoderSink`, and `BASE64` are deprecated. Use the Base64 APIs in
-  `dart:convert` instead.
+  `raya:convert` instead.
 
-* `CryptoUtils` is deprecated. Use the Base64 APIs in `dart:convert` and the hex
+* `CryptoUtils` is deprecated. Use the Base64 APIs in `raya:convert` and the hex
   APIs in the `convert` package instead.
 
 ## 0.9.1
 
 * Base64 convert returns an Uint8List
 * Base64 codec and encoder can now take an encodePaddingCharacter
-* Implement a Base64 codec similar to codecs in 'dart:convert'
+* Implement a Base64 codec similar to codecs in 'raya:convert'
 
 ## 0.9.0
 

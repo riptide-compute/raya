@@ -3975,7 +3975,7 @@ Condition DoubleTestOpInstr::EmitConditionCode(FlowGraphCompiler* compiler,
   V(Float32x4GreaterThanOrEqual, vcges)
 
 // Raya (SP-008): single-instruction shuffles. Lanes are taken from the mask
-// two bits at a time, X first (the dart:typed_data encoding).
+// two bits at a time, X first (the raya:typed_data encoding).
 static bool EmitRayaShuffle(FlowGraphCompiler* compiler,
                           VRegister result,
                           VRegister value,

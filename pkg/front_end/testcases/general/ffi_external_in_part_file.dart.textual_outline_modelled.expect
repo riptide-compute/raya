@@ -1,4 +1,4 @@
-import 'dart:ffi';
+import 'raya:ffi';
 
 part "ffi_external_in_part_lib.dart";
 

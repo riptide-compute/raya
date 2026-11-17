@@ -28,7 +28,7 @@ sources:
     }
 definitions: ["i"]
 # int
-definition_types: ["dart:core", "int", "1", "0"]
+definition_types: ["raya:core", "int", "1", "0"]
 type_definitions: []
 type_bounds: []
 type_defaults: []

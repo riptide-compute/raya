@@ -1,8 +1,8 @@
 library test;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
-import "dart:async";
+import "raya:async";
 
 class B extends core::Object {
   synthetic constructor •() → self::B

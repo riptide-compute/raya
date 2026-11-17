@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
+import 'raya:collection';
 import '../../web.dart';
 
-// Common `Map` types that were exposed through `dart:html`.
+// Common `Map` types that were exposed through `raya:html`.
 
 class StorageMap with MapMixin<String, String> implements Map<String, String> {
   final Storage _storage;

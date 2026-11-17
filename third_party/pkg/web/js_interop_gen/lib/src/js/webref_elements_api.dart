@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 // Namespace URIs that are needed to construct non-HTML elements.
 // https://developer.mozilla.org/en-US/docs/Web/API/Document/createElementNS#important_namespace_uris

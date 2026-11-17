@@ -5,10 +5,10 @@
 /// Message logging.
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-import 'dart:math';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:math';
 
 import 'package:args/command_runner.dart';
 import 'package:source_span/source_span.dart';

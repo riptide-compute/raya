@@ -252,7 +252,7 @@ suggestions
     allowedIdentifiers = const {'async'};
     await computeSuggestions('''
 /// This doc should suggest the commented import prefix name [asy^].
-import 'dart:async' as async;
+import 'raya:async' as async;
 ''');
     assertResponse(r'''
 replacement

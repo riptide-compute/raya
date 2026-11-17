@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:core";
+part of "raya:core";
 
 /// A collection of values, or "elements", that can be accessed sequentially.
 ///
@@ -41,7 +41,7 @@ part of "dart:core";
 /// }
 /// ```
 /// The [List] and [Set] classes are both `Iterable`,
-/// as are most classes in the `dart:collection` library.
+/// as are most classes in the `raya:collection` library.
 ///
 /// Some [Iterable] collections can be modified.
 /// Adding an element to a `List` or `Set` will change which elements it

@@ -3,13 +3,13 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/nnbd/issue42579_2.dart:19:32: Error: The method 'unknown' isn't defined for the type 'Object'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // Try correcting the name to the name of an existing method, or defining a method named 'unknown'.
 //   wrap2(() => foo()..property?.unknown());
 //                                ^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class A<T extends core::Object? = dynamic> extends core::Object {
   synthetic constructor •() → self::A<self::A::T%>
@@ -30,7 +30,7 @@ static method bar() → dynamic {
   } =>#t1);
   self::wrap2<core::Object?>(() → self::A<core::Object?> => let final self::A<core::Object?> #t2 = self::foo<self::A<core::Object?>>() in block {
     let final core::Object? #t3 = #t2.{self::A::property}{core::Object?} in #t3 == null ?{dynamic} null : invalid-expression "pkg/front_end/testcases/nnbd/issue42579_2.dart:19:32: Error: The method 'unknown' isn't defined for the type 'Object'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
 Try correcting the name to the name of an existing method, or defining a method named 'unknown'.
   wrap2(() => foo()..property?.unknown());
                                ^^^^^^^" in #t3{core::Object}{<unresolved>}.unknown();

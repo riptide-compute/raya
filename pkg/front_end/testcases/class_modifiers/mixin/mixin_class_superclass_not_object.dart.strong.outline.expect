@@ -15,7 +15,7 @@ library;
 //             ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 mixin class NotObject extends core::Object {
   synthetic constructor •() → self::NotObject

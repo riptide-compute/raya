@@ -4,7 +4,7 @@
 
 // Note: This test relies on LF line endings in the source file.
 
-import "dart:mirrors";
+import "raya:mirrors";
 
 import "package:expect/expect.dart";
 

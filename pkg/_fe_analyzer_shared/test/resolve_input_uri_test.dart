@@ -10,7 +10,7 @@ test() {
   expect('data', resolveInputUri('data:,foo').scheme);
 
   // Custom Dart schemes are recognized by default.
-  expect('dart', resolveInputUri('dart:foo').scheme);
+  expect('dart', resolveInputUri('raya:foo').scheme);
   expect('package', resolveInputUri('package:foo').scheme);
 
   // Unknown schemes are recognized by default.

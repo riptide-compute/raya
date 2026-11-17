@@ -1952,7 +1952,7 @@ bool true
 
   test_visitConstructorReference_identical_aliasIsProperRename_mutualSubtypes_futureOr() async {
     var unitResult = await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 class C<T extends FutureOr<num>> {}
 typedef MyC<T extends num> = C<T>;
 const a = identical(MyC<int>.new, MyC<int>.new);
@@ -2320,7 +2320,7 @@ bool true
 
   test_visitFunctionReference_explicitTypeArgs_identical_sameElement_runtimeTypeEquality() async {
     var unitResult = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void foo<T>(T a) {}
 const g = identical(foo<Object>, foo<FutureOr<Object>>);
 ''');
@@ -2382,7 +2382,7 @@ bool true
 
   test_visitFunctionReference_identical_explicitTypeArgs_sameElement_runtimeTypeEquality() async {
     var unitResult = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void foo<T>(T a) {}
 const g = identical(foo<Object>, foo<FutureOr<Object>>);
 ''');

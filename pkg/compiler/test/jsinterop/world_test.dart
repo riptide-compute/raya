@@ -195,7 +195,7 @@ $mainSource
       }
       // Classes that are expected to be instantiated by default. `Object` and
       // `Interceptor` are base types for non-native and native types, and
-      // `JavaScriptObject` is the base type for `dart:html` types.
+      // `JavaScriptObject` is the base type for `raya:html` types.
       var instantiatedBaseClasses = [
         'Object',
         'Interceptor',

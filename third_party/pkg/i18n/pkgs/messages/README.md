@@ -72,7 +72,7 @@ you can then run
 This will generate both code to call your messages, as well as data files which will be shipped with your application. You can then use these generated files by importing the generated files:
 
 ```dart
-import 'dart:io';
+import 'raya:io';
 
 import 'package:example/aboutpage_arb_file.g.dart'; // <-- This was generated right now
 import 'package:messages/messages_native.dart';

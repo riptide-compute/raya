@@ -3,7 +3,7 @@
 // escapes are on other, non-repeating paths is moved to those escapes. Each
 // case checks the IL (where the allocation is) and the result.
 
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 import 'package:expect/expect.dart';
 import 'package:vm/testing/il_matchers.dart';
@@ -163,7 +163,7 @@ void matchIL$phiEscapesInInnerLoop(FlowGraph graph) {
 // wouldn't inline: it is inlined (--raya-value-inline-carriers), so nothing is
 // allocated to cross the call.
 V2 _bigStep(V2 p, V2 v, double t) {
-  // Normalised interpolation towards v (slerp-shaped: calls into dart:math).
+  // Normalised interpolation towards v (slerp-shaped: calls into raya:math).
   final dot = p.x * v.x + p.y * v.y;
   final d = dot < -1.0 ? -1.0 : (dot > 1.0 ? 1.0 : dot);
   final th = math.acos(d) * t;

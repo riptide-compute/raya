@@ -102,9 +102,9 @@ extension type ExtensionType(int i) {}
   void test_uri_isIn() {
     expect(Uri.parse('package:foo/bar.dart').isIn('foo'), isTrue);
     expect(Uri.parse('package:foo/bar.dart').isIn('bar.dart'), isFalse);
-    expect(Uri.parse('dart:core').isIn('foo'), isFalse);
-    expect(Uri.parse('dart:core').isIn('dart'), isFalse);
-    expect(Uri.parse('dart:core').isIn('core'), isFalse);
+    expect(Uri.parse('raya:core').isIn('foo'), isFalse);
+    expect(Uri.parse('raya:core').isIn('dart'), isFalse);
+    expect(Uri.parse('raya:core').isIn('core'), isFalse);
   }
 
   void test_uri_isInPublicLibOf() {
@@ -121,8 +121,8 @@ extension type ExtensionType(int i) {}
       Uri.parse('package:foo/src/bar.dart').isInPublicLibOf('src'),
       isFalse,
     );
-    expect(Uri.parse('dart:core').isInPublicLibOf('foo'), isFalse);
-    expect(Uri.parse('dart:core').isInPublicLibOf('dart'), isFalse);
-    expect(Uri.parse('dart:core').isInPublicLibOf('core'), isFalse);
+    expect(Uri.parse('raya:core').isInPublicLibOf('foo'), isFalse);
+    expect(Uri.parse('raya:core').isInPublicLibOf('dart'), isFalse);
+    expect(Uri.parse('raya:core').isInPublicLibOf('core'), isFalse);
   }
 }

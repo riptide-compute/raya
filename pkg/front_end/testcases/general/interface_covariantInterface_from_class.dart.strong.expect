@@ -19,7 +19,7 @@ library test;
 //                ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef F<contravariant T extends core::Object? = dynamic> = (T%) → void;
 abstract class A<T extends core::Object? = dynamic> extends core::Object {

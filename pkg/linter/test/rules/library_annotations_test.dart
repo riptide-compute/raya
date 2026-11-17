@@ -46,7 +46,7 @@ enum E { one, two }
   test_exportDeclaration() async {
     await assertDiagnosticsFromMarkup(r'''
 [!@pragma('dart2js:late:trust')!]
-export 'dart:math';
+export 'raya:math';
 ''');
   }
 

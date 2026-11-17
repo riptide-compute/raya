@@ -17,7 +17,7 @@
 /// metric we can track overtime and use to detect improvements and regressions.
 library;
 
-import 'dart:developer';
+import 'raya:developer';
 import 'package:vm_service/vm_service_io.dart' as vm_service_io;
 
 Future<int?> _currentHeapCapacity() async {

@@ -4,7 +4,7 @@
 
 import "package:expect/expect.dart";
 
-import "dart:io";
+import "raya:io";
 
 const SERVER_ADDRESS = "127.0.0.1";
 

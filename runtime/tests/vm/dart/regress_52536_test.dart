@@ -6,7 +6,7 @@
 // is taken into account in the FutureOr type checks.
 // Regression test for https://github.com/dart-lang/sdk/issues/52536.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/expect.dart';
 

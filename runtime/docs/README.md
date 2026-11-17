@@ -235,11 +235,11 @@ At this point enough information is loaded from Kernel binary for runtime to suc
 >     $ dart pkg/vm/bin/dump_kernel.dart hello.dill hello.kernel.txt
 >     ```
 >
-> When you try using `gen_kernel.dart` you will notice that it requires something called *platform*, a Kernel binary containing AST for all core libraries (`dart:core`, `dart:async`, etc). If you have Dart SDK build configured then you can just use platform file from the `out` directory, e.g. `out/ReleaseX64/vm_platform.dill`. Alternatively you can use [`pkg/front_end/tool/compile_platform.dart`][] to generate the platform:
+> When you try using `gen_kernel.dart` you will notice that it requires something called *platform*, a Kernel binary containing AST for all core libraries (`raya:core`, `raya:async`, etc). If you have Dart SDK build configured then you can just use platform file from the `out` directory, e.g. `out/ReleaseX64/vm_platform.dill`. Alternatively you can use [`pkg/front_end/tool/compile_platform.dart`][] to generate the platform:
 >
 > ```console
 > $ dart pkg/front_end/tool/compile_platform.dart \
->        dart:core                                       \
+>        raya:core                                       \
 >        sdk/lib/libraries.json                          \
 >        vm_outline.dill vm_platform.dill vm_outline.dill
 > ```

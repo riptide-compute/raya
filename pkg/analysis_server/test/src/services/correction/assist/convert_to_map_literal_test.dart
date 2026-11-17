@@ -30,11 +30,11 @@ Map m = {};
 
   Future<void> test_default_linkedHashMap() async {
     await resolveTestCode('''
-import 'dart:collection';
+import 'raya:collection';
 var m = LinkedHashMa^p();
 ''');
     await assertHasAssist('''
-import 'dart:collection';
+import 'raya:collection';
 var m = {};
 ''');
   }

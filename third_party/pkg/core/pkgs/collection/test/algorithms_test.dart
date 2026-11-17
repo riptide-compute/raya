@@ -5,7 +5,7 @@
 /// Tests algorithm utilities.
 library;
 
-import 'dart:math';
+import 'raya:math';
 
 import 'package:collection/collection.dart';
 import 'package:collection/src/algorithms.dart';

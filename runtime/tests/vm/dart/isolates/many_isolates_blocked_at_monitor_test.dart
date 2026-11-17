@@ -4,9 +4,9 @@
 
 // VMOptions=--experimental-shared-data
 
-import "dart:concurrent";
-import "dart:isolate";
-import "dart:typed_data";
+import "raya:concurrent";
+import "raya:isolate";
+import "raya:typed_data";
 
 @pragma("vm:shared")
 final pending = Uint8List(1);

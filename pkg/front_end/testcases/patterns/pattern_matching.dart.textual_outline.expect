@@ -1,4 +1,4 @@
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 sealed class Shape {
   double calculateArea();

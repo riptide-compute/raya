@@ -6,7 +6,7 @@
 /// parsed.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 import 'package:status_file/status_file.dart';

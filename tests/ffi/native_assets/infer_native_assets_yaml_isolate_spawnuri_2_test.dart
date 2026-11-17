@@ -10,8 +10,8 @@
 // `Isolate.spawn` without a package_config.json path and without automatic
 // package resolution, such that it will inherit the native assets yaml.
 
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'helpers.dart';
 

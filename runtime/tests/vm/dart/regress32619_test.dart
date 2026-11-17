@@ -7,7 +7,7 @@
 // VMOptions=--optimization-counter-threshold=90 --no-background-compilation
 
 import "package:expect/expect.dart";
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 const int _digitBits = 32;
 const int _digitMask = (1 << _digitBits) - 1;

@@ -22,7 +22,7 @@ sources: |
 
 definitions: ["foo"]
 # We pretend like the VM shadowed it by a user-provided scope of type int
-definition_types: ["viaScope", "dart:core", "_Smi", "1", "0"]
+definition_types: ["viaScope", "raya:core", "_Smi", "1", "0"]
 type_definitions: []
 type_bounds: []
 type_defaults: []

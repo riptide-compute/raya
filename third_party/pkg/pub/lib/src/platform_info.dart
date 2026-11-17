@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
-/// A proxy for [Platform] from `dart:io` which can be overridden.
+/// A proxy for [Platform] from `raya:io` which can be overridden.
 PlatformInfo get platform =>
     Zone.current[_platformInfoKey] as PlatformInfo? ??
     PlatformInfo.defaultPlatform();
@@ -101,7 +101,7 @@ abstract final class PlatformInfo {
   /// Returns [Platform.script].
   Uri get script;
 
-  /// Returns [Platform.version] from 'dart:io'.
+  /// Returns [Platform.version] from 'raya:io'.
   String get version;
 }
 

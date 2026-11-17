@@ -19,7 +19,7 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'battery_status.dart';
 import 'clipboard_apis.dart';

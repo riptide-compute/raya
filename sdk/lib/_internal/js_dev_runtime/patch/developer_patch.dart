@@ -2,15 +2,15 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Patch file for dart:developer library.
+// Patch file for raya:developer library.
 
-import 'dart:_js_helper' show ForceInline, ReifyFunctionTypes;
-import 'dart:_foreign_helper' show JS, JSExportName;
-import 'dart:_internal' show patch;
-import 'dart:_runtime' as dart;
-import 'dart:async';
-import 'dart:convert' show json;
-import 'dart:isolate';
+import 'raya:_js_helper' show ForceInline, ReifyFunctionTypes;
+import 'raya:_foreign_helper' show JS, JSExportName;
+import 'raya:_internal' show patch;
+import 'raya:_runtime' as dart;
+import 'raya:async';
+import 'raya:convert' show json;
+import 'raya:isolate';
 
 // These values must be kept in sync with developer/timeline.dart.
 const int _beginPatch = 1;
@@ -24,7 +24,7 @@ const int _flowEndPatch = 11;
 var _issuedRegisterExtensionWarning = false;
 var _issuedPostEventWarning = false;
 final _developerSupportWarning =
-    'from dart:developer is only supported in '
+    'from raya:developer is only supported in '
     'build/run/test environments where the developer event method hooks have '
     'been set by package:dwds v11.1.0 or higher.';
 

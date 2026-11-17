@@ -4,7 +4,7 @@
 
 library test.private_types;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

@@ -4,8 +4,8 @@
 
 // Regression test for http://dartbug.com/37494
 
-import 'dart:collection';
-import 'dart:typed_data';
+import 'raya:collection';
+import 'raya:typed_data';
 
 void main() {
   final u8 = Uint8List(10);

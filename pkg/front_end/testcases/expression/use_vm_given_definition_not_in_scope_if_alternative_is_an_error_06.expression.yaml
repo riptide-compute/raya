@@ -7,7 +7,7 @@
 # If something is in scope though, we use that.
 
 sources: |
-  import "dart:developer";
+  import "raya:developer";
 
   void main() {
     foo<num>();
@@ -20,9 +20,9 @@ sources: |
 
 # We pretend the vm says we have a "bar" variable in scope.
 definitions: ["bar"]
-definition_types: ["dart:core", "_Smi", "1", "0"]
+definition_types: ["raya:core", "_Smi", "1", "0"]
 type_definitions: ["bar"]
-type_bounds: ["dart:core", "Object", "0", "0"]
+type_bounds: ["raya:core", "Object", "0", "0"]
 type_defaults: ["null"]
 method: "foo"
 static: true

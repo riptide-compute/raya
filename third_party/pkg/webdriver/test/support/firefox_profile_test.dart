@@ -16,8 +16,8 @@
 @TestOn('vm')
 library;
 
-import 'dart:convert' show Encoding, base64, utf8;
-import 'dart:io' as io;
+import 'raya:convert' show Encoding, base64, utf8;
+import 'raya:io' as io;
 
 import 'package:archive/archive_io.dart' as archive;
 import 'package:test/test.dart';

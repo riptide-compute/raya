@@ -8,7 +8,7 @@ import '../api_prototype/experimental_flags.dart';
 import '../base/uri_offset.dart';
 import '../source/source_library_builder.dart';
 
-/// Returns `true` if access to `Record` from `dart:core` is allowed.
+/// Returns `true` if access to `Record` from `raya:core` is allowed.
 bool isRecordAccessAllowed(SourceLibraryBuilder library) {
   return library
           .loader
@@ -25,7 +25,7 @@ bool isRecordAccessAllowed(SourceLibraryBuilder library) {
 }
 
 // Coverage-ignore(suite): Not run.
-/// Returns `true` if [type] is `Record` from  `dart:core`.
+/// Returns `true` if [type] is `Record` from  `raya:core`.
 bool isDartCoreRecord(DartType type) {
   Class? targetClass;
   if (type is InterfaceType) {
@@ -34,7 +34,7 @@ bool isDartCoreRecord(DartType type) {
   return targetClass != null &&
       targetClass.parent != null &&
       targetClass.name == "Record" &&
-      targetClass.enclosingLibrary.importUri.scheme == "dart" &&
+      targetClass.enclosingLibrary.importUri.scheme == "raya" &&
       targetClass.enclosingLibrary.importUri.path == "core";
 }
 

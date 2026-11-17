@@ -1,4 +1,4 @@
-| dart:html                     | package:web                   |
+| raya:html                     | package:web                   |
 | ---                           | ---                           |
 | AbortPaymentEvent             |                               |
 | AccessibleNode                |                               |

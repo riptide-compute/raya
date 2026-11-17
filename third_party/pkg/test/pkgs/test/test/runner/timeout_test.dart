@@ -17,7 +17,7 @@ void main() {
     await d.file('test.dart', '''
 @Timeout(const Duration(seconds: 0))
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -41,7 +41,7 @@ void main() {
 
   test('respects the --timeout flag', () async {
     await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -65,7 +65,7 @@ void main() {
 
   test('timeout is reset with each retry', () async {
     await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -94,7 +94,7 @@ void main() {
 
   test('the --timeout flag applies on top of the default 30s timeout', () async {
     await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -124,7 +124,7 @@ void main() {
 
   test('times out teardown callbacks', () async {
     await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -152,7 +152,7 @@ void main() {
 
   test('times out after failing test', () async {
     await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -182,7 +182,7 @@ void main() {
     await d.file('test.dart', '''
 @Timeout(const Duration(seconds: 0))
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 

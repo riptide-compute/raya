@@ -10,9 +10,9 @@
 @Since('2.6')
 library dart.ffi;
 
-import 'dart:_internal' show Since;
-import 'dart:isolate';
-import 'dart:typed_data';
+import 'raya:_internal' show Since;
+import 'raya:isolate';
+import 'raya:typed_data';
 
 part 'abi.dart';
 part 'abi_specific.dart';
@@ -139,7 +139,7 @@ final class Array<T extends NativeType> extends _Compound {
   /// required number of bytes manually.
   ///
   /// ```dart
-  /// import 'dart:ffi';
+  /// import 'raya:ffi';
   /// import 'package:ffi/ffi.dart';
   ///
   /// final class MyStruct extends Struct {
@@ -165,7 +165,7 @@ final class Array<T extends NativeType> extends _Compound {
   /// The variable length is always the outermost dimension of the array.
   ///
   /// ```dart
-  /// import 'dart:ffi';
+  /// import 'raya:ffi';
   /// import 'package:ffi/ffi.dart';
   ///
   /// final class MyStruct extends Struct {
@@ -210,7 +210,7 @@ final class Array<T extends NativeType> extends _Compound {
   /// length arrays are defined to have an initial dimension of one (`1`).
   ///
   /// ```dart
-  /// import 'dart:ffi';
+  /// import 'raya:ffi';
   /// import 'package:ffi/ffi.dart';
   ///
   /// final class MyStruct extends Struct {
@@ -450,8 +450,8 @@ abstract final class NativeCallable<T extends Function> {
   /// For example:
   ///
   /// ```dart
-  /// import 'dart:async';
-  /// import 'dart:ffi';
+  /// import 'raya:async';
+  /// import 'raya:ffi';
   /// import 'package:ffi/ffi.dart';
   ///
   /// // Processes a simple HTTP GET request using a native HTTP library that
@@ -2742,7 +2742,7 @@ final class Native<T> {
   /// @DefaultAsset('package:a/a.dart')
   /// library a;
   ///
-  /// import 'dart:ffi';
+  /// import 'raya:ffi';
   ///
   /// @Native<Int64 Function(Int64, Int64)>()
   /// external int sum(int a, int b);
@@ -2803,7 +2803,7 @@ final class Native<T> {
   /// extracts the address of the native `sum` implementation:
   ///
   /// ```dart
-  /// import 'dart:ffi';
+  /// import 'raya:ffi';
   ///
   /// typedef NativeAdd = Int64 Function(Int64, Int64);
   ///
@@ -2825,7 +2825,7 @@ final class Native<T> {
   /// extracts the address of the underlying native field:
   ///
   /// ```dart
-  /// import 'dart:ffi';
+  /// import 'raya:ffi';
   ///
   /// @Native()
   /// external Pointer<Char> myString;
@@ -2874,7 +2874,7 @@ final class Native<T> {
 /// @DefaultAsset('package:a/a.dart')
 /// library a;
 ///
-/// import 'dart:ffi';
+/// import 'raya:ffi';
 ///
 /// @Native<Int64 Function(Int64, Int64)>()
 /// external int sum(int a, int b);

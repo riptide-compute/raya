@@ -9,7 +9,7 @@
 
 // VMOptions=--optimization_counter_threshold=1 --use-slow-path --deterministic
 
-import "dart:typed_data";
+import "raya:typed_data";
 
 Uint8ClampedList var9 = Uint8ClampedList(40);
 bool var109 = true;

@@ -4,9 +4,9 @@
 
 // Run tests like on the given builder and/or named configuration.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:smith/smith.dart';

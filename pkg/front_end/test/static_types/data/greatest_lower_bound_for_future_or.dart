@@ -5,7 +5,7 @@
 // This test checks that the greatest lower bound between two types is
 // calculated correctly, in case one of them is a FutureOr.
 
-import 'dart:async';
+import 'raya:async';
 
 class Foo {}
 

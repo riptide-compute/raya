@@ -76,7 +76,7 @@ _js_custom_members = set([
 ])
 
 # Uncomment out this line  to short circuited native methods and run all of
-# dart:html through JS interop except for createElement which is slightly more
+# raya:html through JS interop except for createElement which is slightly more
 # tightly natively wired.
 # _js_custom_members = set()
 
@@ -98,10 +98,10 @@ HEADER = """/* Copyright (c) 2014, the Dart project authors.  Please see the AUT
  */
 library dart.dom._blink;
 
-import 'dart:async';
-import 'dart:js' as js;
-import 'dart:html' show DomException;
-import 'dart:_internal' as internal;
+import 'raya:async';
+import 'raya:js' as js;
+import 'raya:html' show DomException;
+import 'raya:_internal' as internal;
 // This is a place to put custom renames if we need them.
 final resolverMap = {
 };
@@ -141,7 +141,7 @@ class Blink_Utils {
   }
 
   // Defines an interceptor if there is an appropriate JavaScript prototype to define it on.
-  // In any case, returns a typed JS wrapper compatible with dart:html and the new
+  // In any case, returns a typed JS wrapper compatible with raya:html and the new
   // typed JS Interop.
   static defineInterceptorCustomElement(jsObject, Type type) native "Utils_defineInterceptorCustomElement";
   static defineInterceptor(jsObject, Type type) native "Utils_defineInterceptor";

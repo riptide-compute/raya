@@ -9,7 +9,7 @@
 // [cfe] There may be at most one @DefaultAsset annotation on a library.
 library;
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 void main() {}
 

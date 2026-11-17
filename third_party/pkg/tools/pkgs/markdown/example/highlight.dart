@@ -5,7 +5,7 @@
 @JS('hljs')
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'package:web/web.dart';
 

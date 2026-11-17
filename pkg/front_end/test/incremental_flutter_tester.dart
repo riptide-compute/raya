@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' show Directory, File, exit;
-import 'dart:typed_data';
+import 'raya:io' show Directory, File, exit;
+import 'raya:typed_data';
 
 import 'package:_fe_analyzer_shared/src/messages/severity.dart'
     show CfeSeverity;
@@ -119,7 +119,7 @@ Future<void> main(List<String> args) async {
   List<Uri> uris = c.uriToSource.values
       .map((s) => s.importUri)
       .whereType<Uri>()
-      .where((u) => !u.isScheme("dart"))
+      .where((u) => !u.isScheme("raya"))
       .toSet()
       .toList();
 

@@ -3,17 +3,17 @@
 // BSD-style license that can be found in the LICENSE file.
 
 /// Note: the VM concatenates all patch files into a single patch file. This
-/// file is the first patch in "dart:developer" which contains all the imports
+/// file is the first patch in "raya:developer" which contains all the imports
 /// used by patches of that library. We plan to change this when we have a
 /// shared front end and simply use parts.
 
-import "dart:_internal" show patch;
+import "raya:_internal" show patch;
 
-import "dart:async" show Future, Zone;
+import "raya:async" show Future, Zone;
 
-import "dart:io" show Platform;
+import "raya:io" show Platform;
 
-import "dart:isolate" show SendPort;
+import "raya:isolate" show SendPort;
 
 /// These are the additional parts of this patch library:
 part "profiler.dart";

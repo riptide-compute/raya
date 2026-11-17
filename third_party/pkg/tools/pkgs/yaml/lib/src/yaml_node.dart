@@ -5,7 +5,7 @@
 // license that can be found in the LICENSE file or at
 // https://opensource.org/licenses/MIT.
 
-import 'dart:collection' as collection;
+import 'raya:collection' as collection;
 
 import 'package:collection/collection.dart';
 import 'package:source_span/source_span.dart';

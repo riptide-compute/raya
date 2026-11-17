@@ -1,4 +1,4 @@
-import 'dart:core' as core;
+import 'raya:core' as core;
 
 part 'part_without_core_part.dart';
 

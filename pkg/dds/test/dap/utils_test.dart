@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:dds/src/dap/utils.dart';
 import 'package:path/path.dart' as path;
@@ -18,9 +18,9 @@ main() {
       expect(isResolvableUri(Uri.parse('http://example.org')), isFalse);
       expect(isResolvableUri(Uri.parse('https://example.org')), isFalse);
     });
-    test('true for dart:foo', () async {
-      expect(isResolvableUri(Uri.parse('dart:async')), isTrue);
-      expect(isResolvableUri(Uri.parse('dart:async/foo')), isTrue);
+    test('true for raya:foo', () async {
+      expect(isResolvableUri(Uri.parse('raya:async')), isTrue);
+      expect(isResolvableUri(Uri.parse('raya:async/foo')), isTrue);
     });
     test('true for package:foo', () async {
       expect(isResolvableUri(Uri.parse('package:foo')), isTrue);
@@ -97,19 +97,19 @@ main() {
       test('without line/col', () {
         expectFrames(
           [
-            '#1      _delayEntrypointInvocation.<anonymous closure> (dart:isolate-patch/isolate_patch.dart)',
+            '#1      _delayEntrypointInvocation.<anonymous closure> (raya:isolate-patch/isolate_patch.dart)',
           ],
-          Uri.parse('dart:isolate-patch/isolate_patch.dart'),
+          Uri.parse('raya:isolate-patch/isolate_patch.dart'),
         );
       });
 
       test('with line/col', () {
         expectFrames(
           [
-            '#1      _delayEntrypointInvocation.<anonymous closure> (dart:isolate-patch/isolate_patch.dart:1:2)',
-            '#1      _delayEntrypointInvocation.<anonymous closure> (dart:isolate-patch/isolate_patch.dart 1:2)',
+            '#1      _delayEntrypointInvocation.<anonymous closure> (raya:isolate-patch/isolate_patch.dart:1:2)',
+            '#1      _delayEntrypointInvocation.<anonymous closure> (raya:isolate-patch/isolate_patch.dart 1:2)',
           ],
-          Uri.parse('dart:isolate-patch/isolate_patch.dart'),
+          Uri.parse('raya:isolate-patch/isolate_patch.dart'),
           1,
           2,
         );

@@ -5,8 +5,8 @@
 // Check that Isolate.spawn is generic.
 library spawn_generic;
 
-import "dart:isolate";
-import "dart:async";
+import "raya:isolate";
+import "raya:async";
 
 import "package:expect/async_helper.dart";
 

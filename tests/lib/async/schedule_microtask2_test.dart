@@ -7,7 +7,7 @@ library run_async_test;
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';
 
-import 'dart:async';
+import 'raya:async';
 
 main() {
   int lastCallback = -1;

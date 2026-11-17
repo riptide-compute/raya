@@ -10,7 +10,7 @@ worlds:
   - entry: main.dart
     sources:
       main.dart: |
-        import 'dart:collection' show ListMixin;
+        import 'raya:collection' show ListMixin;
         class WithListMixin extends Object with ListMixin<int> {
           int length = 2;
           int operator [](int index) => index;
@@ -24,7 +24,7 @@ worlds:
       - main.dart
     sources:
       main.dart: |
-        import 'dart:collection' show ListMixin;
+        import 'raya:collection' show ListMixin;
         class WithListMixin extends Object with ListMixin<int> {
           int length = 2;
           int operator [](int index) => index;

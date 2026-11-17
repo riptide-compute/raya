@@ -5,9 +5,9 @@
 // Tests that exports are handled for libraries loaded prior to the entry point
 // library.
 //
-// This test uses the fact that dart2js loads dart:core before the
+// This test uses the fact that dart2js loads raya:core before the
 // reexport_core_helper and reexport_core_test libraries and the exports of
-// dart:core is therefore computed before the exports of reexport_core_helper.
+// raya:core is therefore computed before the exports of reexport_core_helper.
 
 library reexport_core_test;
 

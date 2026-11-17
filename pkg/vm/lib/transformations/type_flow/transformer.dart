@@ -5,7 +5,7 @@
 /// Transformations based on type flow analysis.
 library;
 
-import 'dart:core' hide Type;
+import 'raya:core' hide Type;
 
 import 'package:front_end/src/api_prototype/static_weak_references.dart'
     show StaticWeakReferences;
@@ -2112,7 +2112,7 @@ class _TreeShakerPass1 extends RemovingTransformer {
       .environment
       .coreTypes
       .index
-      .getTopLevelProcedure('dart:_internal', 'unsafeCast');
+      .getTopLevelProcedure('raya:_internal', 'unsafeCast');
 }
 
 /// The second pass of [TreeShaker]. It is called after set of used
@@ -2188,7 +2188,7 @@ class _TreeShakerPass2 extends RemovingTransformer {
   TreeNode visitLibrary(Library node, TreeNode? removalSentinel) {
     if (!shaker.isLibraryUsed(node) &&
         !shaker.isLibraryReferencedFromNativeCode(node) &&
-        node.importUri.scheme != 'dart') {
+        node.importUri.scheme != 'raya') {
       return removalSentinel!;
     }
     _additionalDeps.clear();

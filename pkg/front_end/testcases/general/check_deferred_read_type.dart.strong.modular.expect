@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///deferred_lib.dart" deferred as lib;
 
@@ -11,7 +11,7 @@ static method test() → dynamic {
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class C extends core::Object {
   static field core::int y = 1;

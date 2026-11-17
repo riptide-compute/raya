@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:dartdev/src/resident_frontend_constants.dart';
 import 'package:dartdev/src/resident_frontend_utils.dart';
@@ -44,7 +44,7 @@ void main() async {
 ''';
 
 final ffiScript = r'''
-import "dart:ffi";
+import "raya:ffi";
 
 void main() {
   print('ffi native callback test!');
@@ -192,7 +192,7 @@ void run() {
     'experiments are enabled correctly',
     () async {
       // TODO(bkonyi): find a more robust way to test experiments by exposing
-      // enabled experiments for an isolate (e.g., through dart:developer or the
+      // enabled experiments for an isolate (e.g., through raya:developer or the
       // VM service).
       //
       // See https://github.com/dart-lang/sdk/issues/50230
@@ -434,7 +434,7 @@ void main(List<String> args) => print("$b $args");
   test('with accepted VM flags related to the timeline', () async {
     p = project(
       mainSrc:
-          'import "dart:developer";'
+          'import "raya:developer";'
           'void main() {'
           'Timeline.startSync("sync");'
           'Timeline.finishSync();'
@@ -950,7 +950,7 @@ dependencies:
   path: ^1.9.0
 ''');
     p.file('bin/main.dart', r'''
-import 'dart:isolate';
+import 'raya:isolate';
 Future<void> main() async {
   print(await Isolate.resolvePackageUri(Uri.parse('package:path/')));
 }
@@ -982,8 +982,8 @@ environment:
   sdk: '>=2.12.0<3.0.0'
 ''');
       p.file('bin/script1.dart', r'''
-import "dart:io";
-import "dart:isolate";
+import "raya:io";
+import "raya:isolate";
 
 Future<void> main() async {
   print("Script1: ${Platform.script}");
@@ -1010,8 +1010,8 @@ void entryPoint(String arg) {
 }
 ''');
       p.file('bin/script2.dart', r'''
-import "dart:io";
-import "dart:isolate";
+import "raya:io";
+import "raya:isolate";
 
 Future<void> main() async {
   print("Script2: ${Platform.script}");

@@ -4,7 +4,7 @@
 
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:compiler/compiler_api.dart'
     as api

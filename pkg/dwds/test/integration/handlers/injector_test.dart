@@ -5,7 +5,7 @@
 @Timeout(Duration(minutes: 2))
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:dwds/src/handlers/injector.dart';
 import 'package:dwds/src/version.dart';

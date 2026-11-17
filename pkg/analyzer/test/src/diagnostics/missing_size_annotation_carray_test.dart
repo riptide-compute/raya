@@ -18,7 +18,7 @@ main() {
 class MissingSizeAnnotationArray extends PubPackageResolutionTest {
   test_one() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class C extends Struct {
   @Array(8)
@@ -29,7 +29,7 @@ final class C extends Struct {
 
   test_two() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class C extends Struct {
   external Array<Uint8> a0;

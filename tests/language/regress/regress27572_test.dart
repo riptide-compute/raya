@@ -7,7 +7,7 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:collection' as col;
+import 'raya:collection' as col;
 
 main() {
   col.foobar(1234567);

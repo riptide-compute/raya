@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "dart:core" as core;
-import "dart:collection" as col;
-import "dart:_compact_hash" as _co;
+import "raya:core" as core;
+import "raya:collection" as col;
+import "raya:_compact_hash" as _co;
 
 [222]static method [226] [1036] main([240, -1] core::List<core::String> args) → void {
 [262]  [262, 269] core::Set<core::String> fooSet = [271] [271] block {

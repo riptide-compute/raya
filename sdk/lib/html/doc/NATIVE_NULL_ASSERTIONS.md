@@ -2,7 +2,7 @@
 
 ## Overview
 
-In the Dart web platform libraries, e.g. `dart:html`, there are APIs that depend
+In the Dart web platform libraries, e.g. `raya:html`, there are APIs that depend
 on JS interoperability. With null-safety, the types returned from these interop
 procedures are not null-checked by default. In both DDC and dart2js, there
 exists a flag to turn on checks, or native null assertions, for these instances.

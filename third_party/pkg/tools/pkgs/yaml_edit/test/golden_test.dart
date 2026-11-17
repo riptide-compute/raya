@@ -5,8 +5,8 @@
 @TestOn('vm')
 library;
 
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'package:test/test.dart';
 

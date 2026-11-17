@@ -4175,7 +4175,7 @@ library
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
     isMixinApplication isSimplyBounded class C
       reference: <testLibrary>::@class::C
       firstFragment: #F7
@@ -4303,7 +4303,7 @@ library
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
     isSimplyBounded class Base
       reference: <testLibrary>::@class::Base
       firstFragment: #F10

@@ -6,7 +6,7 @@
 /// completion.
 library;
 
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 import 'package:analysis_server/src/protocol_server.dart'
     as protocol

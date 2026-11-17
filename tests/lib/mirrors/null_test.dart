@@ -4,7 +4,7 @@
 
 // VMOptions=--optimization-counter-threshold=90
 
-import "dart:mirrors";
+import "raya:mirrors";
 
 import "package:expect/expect.dart";
 import "package:expect/variations.dart";
@@ -69,7 +69,7 @@ void test() {
   Expect.equals(null, NullMirror.superclass!.superclass);
   Expect.listEquals([], NullMirror.superinterfaces);
   Map<Uri, LibraryMirror> libraries = currentMirrorSystem().libraries;
-  LibraryMirror? coreLibrary = libraries[Uri.parse('dart:core')];
+  LibraryMirror? coreLibrary = libraries[Uri.parse('raya:core')];
   if (coreLibrary == null) {
     // In minified mode we don't preserve the URIs.
     coreLibrary = libraries.values.firstWhere(

@@ -18,7 +18,7 @@ library;
 //                                         ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension type S1(core::num id) implements core::String {
   abstract extension-type-member representation-field get id() → core::num;

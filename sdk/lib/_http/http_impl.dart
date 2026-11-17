@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:_http";
+part of "raya:_http";
 
 abstract final class HttpProfiler {
   static final Map<String, _HttpProfileData> _profile = {};
@@ -23,7 +23,7 @@ abstract final class HttpProfiler {
   static void clear() => _profile.clear();
 
   /// Returns a list of Maps, where each map conforms to the @HttpProfileRequest
-  /// type defined in the dart:io service extension spec.
+  /// type defined in the raya:io service extension spec.
   static List<Map<String, dynamic>> serializeHttpProfileRequests(
     int? updatedSince,
   ) {
@@ -4132,5 +4132,5 @@ String _getHttpVersion() {
   // Only include major and minor version numbers.
   int index = version.indexOf('.', version.indexOf('.') + 1);
   version = version.substring(0, index);
-  return 'Dart/$version (dart:io)';
+  return 'Dart/$version (raya:io)';
 }

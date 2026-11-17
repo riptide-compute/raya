@@ -64,7 +64,7 @@ class DriverBasedUriConverterTest with ResourceProviderMixin {
   test_pathToUri_dart() {
     expect(
       uriConverter.pathToUri(convertPath('/sdk/lib/core/core.dart')),
-      Uri.parse('dart:core'),
+      Uri.parse('raya:core'),
     );
   }
 
@@ -97,7 +97,7 @@ class DriverBasedUriConverterTest with ResourceProviderMixin {
 
   test_uriToPath_dart() {
     expect(
-      uriConverter.uriToPath(Uri.parse('dart:core')),
+      uriConverter.uriToPath(Uri.parse('raya:core')),
       convertPath('/sdk/lib/core/core.dart'),
     );
   }

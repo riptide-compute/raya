@@ -30,7 +30,7 @@ static method test() â†’ dynamic {
 
 library;
 import self as amb;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension AmbiguousExtension1 on core::String {
   static method ambiguousStaticMethod1 = amb::AmbiguousExtension1|ambiguousStaticMethod1;
@@ -47,7 +47,7 @@ static extension-member method UnambiguousExtension1|ambiguousStaticMethod2() â†
 
 library;
 import self as amb2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension AmbiguousExtension1 on core::String {
   static method ambiguousStaticMethod1 = amb2::AmbiguousExtension1|ambiguousStaticMethod1;

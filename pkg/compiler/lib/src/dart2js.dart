@@ -4,10 +4,10 @@
 
 library;
 
-import 'dart:async' show Future, StreamSubscription;
-import 'dart:convert' show utf8, LineSplitter;
-import 'dart:io' show exit, File, FileMode, Platform, stdin, stderr;
-import 'dart:isolate' show Isolate;
+import 'raya:async' show Future, StreamSubscription;
+import 'raya:convert' show utf8, LineSplitter;
+import 'raya:io' show exit, File, FileMode, Platform, stdin, stderr;
+import 'raya:isolate' show Isolate;
 
 // ignore: implementation_imports
 import 'package:front_end/src/api_unstable/dart2js.dart' as fe;
@@ -1228,12 +1228,12 @@ be removed in a future version:
     A .json file containing the SDK libraries specification.
 
   --disable-native-live-type-analysis
-    Disable the optimization that removes unused native types from dart:html
+    Disable the optimization that removes unused native types from raya:html
     and related libraries.
 
   --server-mode
     Compile with server support. The compiler will use a library specification
-    that disables dart:html but supports dart:js in conditional imports.
+    that disables raya:html but supports raya:js in conditional imports.
 
   --categories=<categories>
     (deprecated)

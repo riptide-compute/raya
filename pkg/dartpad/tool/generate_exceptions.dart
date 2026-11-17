@@ -30,8 +30,8 @@
 /// source files.
 library;
 
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:io';
+import 'raya:isolate';
 import 'package:yaml/yaml.dart';
 
 void main() async {

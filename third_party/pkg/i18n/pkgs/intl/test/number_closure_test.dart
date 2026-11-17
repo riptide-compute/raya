@@ -5,7 +5,7 @@
 /// Tests based on the closure number formatting tests.
 library;
 
-import 'dart:async';
+import 'raya:async';
 import 'package:intl/intl.dart';
 import 'package:test/test.dart';
 

@@ -5,8 +5,8 @@
 // Check spawnUri accepts any program format that `dart` accepts. Currently this
 // is source, kernel, AppJIT (blob container) and AppAOT (ELF).
 
-import "dart:isolate";
-import "dart:io";
+import "raya:isolate";
+import "raya:io";
 
 import "package:expect/expect.dart";
 

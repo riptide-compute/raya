@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// Helper library used by `dart:js`.
+/// Helper library used by `raya:js`.
 ///
 /// This library hides any logic that is specific to the web, and allows us to
-/// support `dart:js` for compiling to javascript on the server (e.g. to target
+/// support `raya:js` for compiling to javascript on the server (e.g. to target
 /// nodejs).
 library dart._js;
 

@@ -4,8 +4,8 @@
 
 library RequestAnimationFrameTest;
 
-import 'dart:async';
-import 'dart:html';
+import 'raya:async';
+import 'raya:html';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';

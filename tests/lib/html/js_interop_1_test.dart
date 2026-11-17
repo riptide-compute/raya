@@ -6,8 +6,8 @@ library JsInterop1Test;
 
 import 'package:expect/async_helper.dart';
 
-import 'dart:async';
-import 'dart:html';
+import 'raya:async';
+import 'raya:html';
 
 injectSource(code) {
   final script = new ScriptElement();

@@ -46,7 +46,7 @@ library;
 import self as self;
 
 import "org-dartlang-testcase:///main_lib1.dart" as exported;
-import "dart:core" as imported;
+import "raya:core" as imported;
 import "org-dartlang-testcase:///main_lib2.dart" as imported;
 import "org-dartlang-testcase:///main_lib3.dart" as imported;
 
@@ -90,9 +90,9 @@ library;
 // ^
 //
 import self as self2;
-import "dart:core" as core;
-import "dart:async" as asy;
-import "dart:collection" as col;
+import "raya:core" as core;
+import "raya:async" as asy;
+import "raya:collection" as col;
 additionalExports = (core::Deprecated,
   core::pragma,
   core::BigInt,
@@ -175,7 +175,7 @@ additionalExports = (core::Deprecated,
   col::NullableIterableExtensions,
   col::IterableExtensions)
 
-export "dart:core";
+export "raya:core";
 export "org-dartlang-testcase:///main_lib2.dart";
 export "org-dartlang-testcase:///main_lib3.dart";
 
@@ -183,7 +183,7 @@ static const field dynamic _exports# = #C1;
 
 library;
 import self as self3;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Duplicate extends core::Object {
   synthetic constructor •() → self3::Duplicate
@@ -193,7 +193,7 @@ class Duplicate extends core::Object {
 
 library;
 import self as self4;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Duplicate extends core::Object {
   synthetic constructor •() → self4::Duplicate

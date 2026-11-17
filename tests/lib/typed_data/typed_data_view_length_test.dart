@@ -4,7 +4,7 @@
 //
 // Regression test for https://github.com/dart-lang/sdk/issues/43204
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import "package:expect/expect.dart";
 

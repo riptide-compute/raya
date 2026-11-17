@@ -4,8 +4,8 @@
 
 library dart._typed_data;
 
-import 'dart:_error_utils';
-import 'dart:_internal'
+import 'raya:_error_utils';
+import 'raya:_internal'
     show
         doubleToIntBits,
         ExpandIterable,
@@ -26,12 +26,12 @@ import 'dart:_internal'
         WasmTypedDataBase,
         WhereIterable,
         WhereTypeIterable;
-import 'dart:_simd';
-import 'dart:_wasm';
+import 'raya:_simd';
+import 'raya:_wasm';
 
-import 'dart:collection' show ListBase;
-import 'dart:math' show Random;
-import 'dart:typed_data';
+import 'raya:collection' show ListBase;
+import 'raya:math' show Random;
+import 'raya:typed_data';
 
 const int _maxWasmArrayLength = 2147483647; // max i32
 

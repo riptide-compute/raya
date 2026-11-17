@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'src/formatter.dart' as formatter;
 import 'src/gen/google/protobuf/descriptor.pb.dart';
@@ -224,7 +224,7 @@ class ImportWriter {
   void addImport(String url, {String? prefix}) {
     final directive =
         prefix == null ? "import '$url';" : "import '$url' as $prefix;";
-    if (url.startsWith('dart:')) {
+    if (url.startsWith('raya:')) {
       _dartImports.add(directive);
     } else if (url.startsWith('package:')) {
       _packageImports.add(directive);

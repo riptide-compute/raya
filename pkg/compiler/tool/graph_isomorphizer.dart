@@ -43,8 +43,8 @@ library;
 // * Emit some classes as const and some not
 // * Randomize what we emit as we walk the graph so it is more sparse.
 
-import 'dart:io';
-import 'dart:math';
+import 'raya:io';
+import 'raya:math';
 import 'package:dart_style/dart_style.dart' show DartFormatter;
 
 typedef NameFunc = String Function(List<int>, int);

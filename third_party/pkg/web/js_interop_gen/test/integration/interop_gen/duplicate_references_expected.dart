@@ -8,7 +8,7 @@
 @_i1.JS('vscode')
 library;
 
-import 'dart:js_interop' as _i1;
+import 'raya:js_interop' as _i1;
 
 extension type Thenable<T extends _i1.JSAny?>._(_i1.JSObject _)
     implements _i1.JSObject {

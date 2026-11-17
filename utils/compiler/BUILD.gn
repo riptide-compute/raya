@@ -119,7 +119,7 @@ compile_platform("dart2js_platform") {
   args = [
     "--target=dart2js",
     "--no-defines",
-    "dart:core",
+    "raya:core",
   ]
 }
 compile_platform("dart2js_server_platform") {
@@ -135,6 +135,6 @@ compile_platform("dart2js_server_platform") {
   args = [
     "--target=dart2js_server",
     "--no-defines",
-    "dart:core",
+    "raya:core",
   ]
 }

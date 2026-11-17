@@ -22,7 +22,7 @@ void main() {
         contents: [
           d.dir('bin', [
             d.file('script.dart', """
-import 'dart:isolate';
+import 'raya:isolate';
 
 main() async {
   print(await Isolate.packageConfig);
@@ -74,7 +74,7 @@ main() async {
         ),
         d.dir('bin', [
           d.file('script.dart', """
-import 'dart:isolate';
+import 'raya:isolate';
 
 main() async {
   print(await Isolate.packageConfig);

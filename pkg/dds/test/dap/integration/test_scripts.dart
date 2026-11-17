@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:test/test.dart';
 
@@ -27,9 +27,9 @@ const sdkStackFrameProgram = '''
 /// A simple Dart script that registers a simple service extension that returns
 /// its params and waits until it is called before exiting.
 const serviceExtensionProgram = '''
-  import 'dart:async';
-  import 'dart:convert';
-  import 'dart:developer';
+  import 'raya:async';
+  import 'raya:convert';
+  import 'raya:developer';
 
   void main(List<String> args) async {
     // Using a completer here causes the VM to quit when the extension is called
@@ -62,7 +62,7 @@ const simpleArgPrintingProgram = r'''
 String stackPrintingProgram(
     String outputKind, Uri fileUri, Uri packageUri, Uri dartUri) {
   return '''
-  import 'dart:io';
+  import 'raya:io';
   import '$packageUri';
 
   void main(List<String> args) async {
@@ -82,7 +82,7 @@ String stringPrintingProgram(String text) {
   // embedded in the string.
   final encodedTextString = jsonEncode(text);
   return '''
-  import 'dart:async';
+  import 'raya:async';
 
   main() async {
     Timer.periodic(Duration(milliseconds: 10), (_) => printSomething());
@@ -130,7 +130,7 @@ const globalEvaluationProgram = '''
 /// A simple async Dart script that when stopped at the line of '// BREAKPOINT'
 /// will contain multiple stack frames across some async boundaries.
 const simpleAsyncProgram = '''
-  import 'dart:async';
+  import 'raya:async';
 
   Future<void> main() async {
     await one();
@@ -193,7 +193,7 @@ const simpleMultiBreakpointProgram = '''
 
 /// A program that immediately pauses with `debugger()`.
 const debuggerPauseProgram = '''
-  import 'dart:developer';
+  import 'raya:developer';
 
   void main(List<String> args) async {
     debugger();
@@ -205,7 +205,7 @@ const debuggerPauseProgram = '''
 ///
 /// Used for verifying breaking and stepping behaviour.
 const debuggerPauseAndPrintManyProgram = '''
-  import 'dart:developer';
+  import 'raya:developer';
 
   void main(List<String> args) async {
     debugger();
@@ -228,8 +228,8 @@ final simpleBreakpointProgramWith50ExtraLines = '''
 /// a `debugger()` call after the isolate completes to ensure the app does not
 /// immediately exit.
 const isolateSpawningProgram = '''
-  import 'dart:developer';
-  import 'dart:isolate';
+  import 'raya:developer';
+  import 'raya:isolate';
 
   Future<void> main() async {
     await Isolate.run(_compute);
@@ -324,8 +324,8 @@ const simpleFailingTestProgram = '''
 ///
 /// Two different lines are marked '// BREAKPOINT 1' and '// BREAKPOINT 2'.
 const multiIsolateBreakpointResolutionProgram = '''
-import 'dart:developer';
-import 'dart:isolate';
+import 'raya:developer';
+import 'raya:isolate';
 
 Future<void> main() async {
   print('1'); // BREAKPOINT 1
@@ -411,7 +411,7 @@ const asyncExceptionProgram = r'''
 /// A simple Dart script that sends a `navigate` event to the `ToolEvent`
 /// stream.
 const simpleToolEventProgram = r'''
-  import 'dart:developer';
+  import 'raya:developer';
 
   void main(List<String> args) async {
     postEvent(
@@ -425,15 +425,15 @@ const simpleToolEventProgram = r'''
 ''';
 
 /// A simple Dart script that sends a `navigate` event to the `ToolEvent`
-/// stream using a dart:core URI.
+/// stream using a raya:core URI.
 const simpleToolEventWithDartCoreUriProgram = r'''
-  import 'dart:developer';
+  import 'raya:developer';
 
   void main(List<String> args) async {
     postEvent(
       'navigate',
       {
-        'uri': 'dart:core',
+        'uri': 'raya:core',
       },
       stream: 'ToolEvent',
     );

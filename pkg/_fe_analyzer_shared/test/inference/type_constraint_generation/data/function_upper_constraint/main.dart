@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // This test case exercises the code path in type constraint generation where a
-// function type is constrained by `Function` from `dart:core` from above.
+// function type is constrained by `Function` from `raya:core` from above.
 
 foo1a(Function x) {}
 Function(T) bar1a<T>() => (T _) {};

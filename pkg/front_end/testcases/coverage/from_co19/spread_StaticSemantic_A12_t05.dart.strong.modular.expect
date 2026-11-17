@@ -98,8 +98,8 @@ library;
 //            ^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:collection" as col;
+import "raya:core" as core;
+import "raya:collection" as col;
 
 static method foo() → void {
   core::Map<dynamic, dynamic> m1 = <dynamic, dynamic>{invalid-expression "pkg/front_end/testcases/coverage/from_co19/spread_StaticSemantic_A12_t05.dart:10:16: Error: Unexpected type 'invalid-type' of a map spread entry.  Expected 'dynamic' or a Map.

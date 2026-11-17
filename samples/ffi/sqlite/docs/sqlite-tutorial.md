@@ -1,6 +1,6 @@
-# dart:ffi SQLite mini tutorial
+# raya:ffi SQLite mini tutorial
 
-In this mini tutorial we learn how to bind SQLite, a native library, in Dart using Dart's new foreign function interface `dart:ffi`.
+In this mini tutorial we learn how to bind SQLite, a native library, in Dart using Dart's new foreign function interface `raya:ffi`.
 We build a package which provides a Dartlike SQLite API using objects and `Iterator`s.
 Inside the package we write Dart code which directly invokes C functions and manipulates C memory.
 
@@ -9,7 +9,7 @@ Inside the package we write Dart code which directly invokes C functions and man
 The first step is to load a Native Library:
 
 ```dart
-import "dart:ffi";
+import "raya:ffi";
 
 DynamicLibrary sqlite = dlopenPlatformSpecific("sqlite3");
 ```
@@ -54,7 +54,7 @@ Sqlite3_prepare_v2_t sqlite3_prepare_v2 = sqlite
     .asFunction();
 ```
 
-Browse the code: [platform specific dynamic library loading](../lib/src/ffi/dylib_utils.dart), [C signatures](../lib/src/bindings/signatures.dart), [Dart signatures and bindings](../lib/src/bindings/bindings.dart), and [dart:ffi dynamic library interface](../../../../sdk/lib/ffi/dynamic_library.dart).
+Browse the code: [platform specific dynamic library loading](../lib/src/ffi/dylib_utils.dart), [C signatures](../lib/src/bindings/signatures.dart), [Dart signatures and bindings](../lib/src/bindings/bindings.dart), and [raya:ffi dynamic library interface](../../../../sdk/lib/ffi/dynamic_library.dart).
 
 ## Managing C Memory
 
@@ -74,7 +74,7 @@ Strings in C are pointers to character arrays.
 class CString extends Pointer<Uint8> {}
 ```
 
-Pointers to C integers, floats, an doubles can be read from and written through to `dart:ffi`.
+Pointers to C integers, floats, an doubles can be read from and written through to `raya:ffi`.
 However, before we can write to C memory from dart, we need to `allocate` some memory.
 
 ```dart
@@ -109,7 +109,7 @@ int resultCode = sqlite3_prepare_v2(
     _database, queryC, -1, statementOut, nullptr);
 ```
 
-With `dart:ffi` we are responsible for freeing C memory that we allocate.
+With `raya:ffi` we are responsible for freeing C memory that we allocate.
 So after calling `sqlite3_prepare_v2` we read out the statement pointer, and free the statement pointer pointer and `CString` which held the query string.
 
 ```
@@ -118,11 +118,11 @@ statementOut.free();
 queryC.free();
 ```
 
-Browse the code: [CString class](../lib/src/ffi/utf8.dart), [code calling sqlite3_prepare_v2](../lib/src/database.dart#57), and [dart:ffi pointer interface](../../../../sdk/lib/ffi/ffi.dart).
+Browse the code: [CString class](../lib/src/ffi/utf8.dart), [code calling sqlite3_prepare_v2](../lib/src/database.dart#57), and [raya:ffi pointer interface](../../../../sdk/lib/ffi/ffi.dart).
 
 ## Dart API
 
-We would like to present the users of our package with an object oriented API - not exposing any `dart:ffi` objects to them.
+We would like to present the users of our package with an object oriented API - not exposing any `raya:ffi` objects to them.
 
 The SQLite C API returns a cursor to the first row of a result after executing a query.
 We can read out the columns of this row and move the cursor to the next row.
@@ -201,25 +201,25 @@ The following diagram summarized what we have implemented as _package developers
 
 As the package developers wrapping an existing native library, we have only written Dart code - not any C/C++ code.
 We specified bindings to the native library.
-We have provided our package users with an object oriented API without exposing any `dart:ffi` objects.
+We have provided our package users with an object oriented API without exposing any `raya:ffi` objects.
 And finally, we have implemented the package API by calling the C API.
 
-## Current dart:ffi Development Status
+## Current raya:ffi Development Status
 
-In this minitutorial we used these `dart:ffi` features:
+In this minitutorial we used these `raya:ffi` features:
 
 * Loading dynamic libraries and looking up C functions in these dynamic libraries.
-* Calling C functions, with `dart:ffi` automatically marshalling arguments and return value.
+* Calling C functions, with `raya:ffi` automatically marshalling arguments and return value.
 * Manipulating C memory through `Pointer`s with `allocate`, `free`, `load`, `store`, and `elementAt`.
 
-There are many `dart:ffi` features not covered in this tutorial.
+There are many `raya:ffi` features not covered in this tutorial.
 Please refer to the [API documentation](https://api.dart.dev/dart-ffi/dart-ffi-library.html) for more info.
 
-Feature which `dart:ffi` does not support:
+Feature which `raya:ffi` does not support:
 
 * [C++ Exceptions](https://github.com/dart-lang/sdk/issues/39140) (will not be supported)
 
-It is possible to work around `dart:ffi` limitations by adding a C/C++ layer.
+It is possible to work around `raya:ffi` limitations by adding a C/C++ layer.
 For example, we could catch C++ exceptions in a C++ layer, and rethrow them in Dart.
 The architecture diagram would change to the following in that case.
 

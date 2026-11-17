@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import '../../web.dart';
 
-// Console wrapper that exposes similar APIs as `dart:html` but with Strings for
+// Console wrapper that exposes similar APIs as `raya:html` but with Strings for
 // migration convenience.
 
 extension type StringConsole($Console _) implements JSObject {

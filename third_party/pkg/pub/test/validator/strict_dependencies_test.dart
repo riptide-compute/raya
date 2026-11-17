@@ -131,9 +131,9 @@ void main() {
 
     test('only uses dart: dependencies (not pub packages)', () async {
       await d.file(p.join(appPath, 'lib', 'library.dart'), r'''
-        import 'dart:async';
-        import 'dart:collection';
-        import 'dart:typed_data';
+        import 'raya:async';
+        import 'raya:collection';
+        import 'raya:typed_data';
       ''').create();
 
       await expectValidationDeprecated(strictDeps);
@@ -165,7 +165,7 @@ void main() {
 
     test('has a parse error preventing reading directives', () async {
       await d.file(p.join(appPath, 'lib', 'library.dart'), r'''
-        import not_supported_keyword 'dart:async';
+        import not_supported_keyword 'raya:async';
       ''').create();
 
       await expectValidationDeprecated(strictDeps);

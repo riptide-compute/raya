@@ -355,7 +355,7 @@ version | comments
 1.1 | Added `getDartDevelopmentServiceVersion` RPC.
 1.2 | Added `getStreamHistory` RPC.
 1.3 | Added `getAvailableCachedCpuSamples` and `getCachedCpuSamples` RPCs.
-1.4 | Added the ability to subscribe to custom streams (which can be specified when calling `dart:developer`'s `postEvent`).
+1.4 | Added the ability to subscribe to custom streams (which can be specified when calling `raya:developer`'s `postEvent`).
 1.5 | Added `getPerfettoCpuSamples` RPC.
 1.6 | Added `postEvent` RPC.
 2.1 | Deprecated `getAvailableCachedCpuSamples` and `getCachedCpuSamples` RPCs.

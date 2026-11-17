@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:test/src/runner/browser/default_settings.dart';
 import 'package:test/test.dart';

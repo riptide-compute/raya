@@ -7,7 +7,7 @@
 // ignore_for_file: prefer_const_constructors
 // ignore_for_file: avoid_function_literals_in_foreach_calls
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 

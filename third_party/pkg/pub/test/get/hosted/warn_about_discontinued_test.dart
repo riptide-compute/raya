@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:pub/src/io.dart';
 import 'package:pub/src/path.dart';

@@ -4,8 +4,8 @@
 
 // dart2jsOptions=--no-minify
 
-import 'dart:_rti' as rti;
-import 'dart:_foreign_helper' show JS;
+import 'raya:_rti' as rti;
+import 'raya:_foreign_helper' show JS;
 
 import "package:expect/expect.dart";
 

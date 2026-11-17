@@ -43,25 +43,25 @@ library;
 //                 ^
 //
 // pkg/front_end/testcases/generic_metadata/alias_from_opt_in.dart:18:3: Error: Generic function type 'List<void Function<T>(T)>' used as a type argument through typedef 'T3'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // Try providing a non-generic function type explicitly.
 //   T3 t3a, // Error
 //   ^
 //
 // pkg/front_end/testcases/generic_metadata/alias_from_opt_in.dart:19:8: Error: Generic function type 'List<void Function<T>(T)>' used as a type argument through typedef 'T3'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // Try providing a non-generic function type explicitly.
 //   List<T3> t3b, // Error
 //        ^
 //
 // pkg/front_end/testcases/generic_metadata/alias_from_opt_in.dart:20:17: Error: Generic function type 'List<void Function<T>(T)>' used as a type argument through typedef 'T3'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // Try providing a non-generic function type explicitly.
 //   void Function(T3) t3c, // Error
 //                 ^
 //
 // pkg/front_end/testcases/generic_metadata/alias_from_opt_in.dart:21:22: Error: Generic function type 'List<void Function<T>(T)>' used as a type argument through typedef 'T3'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // Try providing a non-generic function type explicitly.
 //   void Function(List<T3>) t3d, // Error
 //                      ^
@@ -87,79 +87,79 @@ library;
 //                      ^
 //
 // pkg/front_end/testcases/generic_metadata/alias_from_opt_in.dart:42:3: Error: Generic function type '(List<void Function<T>(T)>, int)' used as a type argument through typedef 'T9'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // Try providing a non-generic function type explicitly.
 //   T9 t9a, // Error,
 //   ^
 //
 // pkg/front_end/testcases/generic_metadata/alias_from_opt_in.dart:43:8: Error: Generic function type '(List<void Function<T>(T)>, int)' used as a type argument through typedef 'T9'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // Try providing a non-generic function type explicitly.
 //   List<T9> t9b, // Error,
 //        ^
 //
 // pkg/front_end/testcases/generic_metadata/alias_from_opt_in.dart:44:17: Error: Generic function type '(List<void Function<T>(T)>, int)' used as a type argument through typedef 'T9'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // Try providing a non-generic function type explicitly.
 //   void Function(T9) t9c, // Error
 //                 ^
 //
 // pkg/front_end/testcases/generic_metadata/alias_from_opt_in.dart:45:22: Error: Generic function type '(List<void Function<T>(T)>, int)' used as a type argument through typedef 'T9'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // Try providing a non-generic function type explicitly.
 //   void Function(List<T9>) t9d, // Error
 //                      ^
 //
 // pkg/front_end/testcases/generic_metadata/alias_from_opt_in.dart:46:3: Error: Generic function type '({List<void Function<T>(T)> a, int b})' used as a type argument through typedef 'T10'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // Try providing a non-generic function type explicitly.
 //   T10 t10a, // Error,
 //   ^
 //
 // pkg/front_end/testcases/generic_metadata/alias_from_opt_in.dart:47:8: Error: Generic function type '({List<void Function<T>(T)> a, int b})' used as a type argument through typedef 'T10'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // Try providing a non-generic function type explicitly.
 //   List<T10> t10b, // Error,
 //        ^
 //
 // pkg/front_end/testcases/generic_metadata/alias_from_opt_in.dart:48:17: Error: Generic function type '({List<void Function<T>(T)> a, int b})' used as a type argument through typedef 'T10'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // Try providing a non-generic function type explicitly.
 //   void Function(T10) t10c, // Error
 //                 ^
 //
 // pkg/front_end/testcases/generic_metadata/alias_from_opt_in.dart:49:22: Error: Generic function type '({List<void Function<T>(T)> a, int b})' used as a type argument through typedef 'T10'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // Try providing a non-generic function type explicitly.
 //   void Function(List<T10>) t10d, // Error
 //                      ^
 //
 // pkg/front_end/testcases/generic_metadata/alias_from_opt_in.dart:54:3: Error: Generic function type 'FutureOr<List<void Function<T>(T)>>' used as a type argument through typedef 'T12'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // Try providing a non-generic function type explicitly.
 //   T12 t12a, // Error,
 //   ^
 //
 // pkg/front_end/testcases/generic_metadata/alias_from_opt_in.dart:55:8: Error: Generic function type 'FutureOr<List<void Function<T>(T)>>' used as a type argument through typedef 'T12'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // Try providing a non-generic function type explicitly.
 //   List<T12> t12b, // Error,
 //        ^
 //
 // pkg/front_end/testcases/generic_metadata/alias_from_opt_in.dart:56:17: Error: Generic function type 'FutureOr<List<void Function<T>(T)>>' used as a type argument through typedef 'T12'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // Try providing a non-generic function type explicitly.
 //   void Function(T12) t12c, // Error
 //                 ^
 //
 // pkg/front_end/testcases/generic_metadata/alias_from_opt_in.dart:57:22: Error: Generic function type 'FutureOr<List<void Function<T>(T)>>' used as a type argument through typedef 'T12'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // Try providing a non-generic function type explicitly.
 //   void Function(List<T12>) t12d, // Error
 //                      ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "alias_from_opt_in_lib.dart" as ali;
 
 import "org-dartlang-testcase:///alias_from_opt_in_lib.dart";
@@ -171,9 +171,9 @@ static method main() → dynamic
 
 library;
 import self as ali;
-import "dart:core" as core;
+import "raya:core" as core;
 
-import "dart:async";
+import "raya:async";
 
 typedef T1 = <T extends core::Object? = dynamic>(T%) → void;
 typedef T2 = (<T extends core::Object? = dynamic>(T%) → void) → void;

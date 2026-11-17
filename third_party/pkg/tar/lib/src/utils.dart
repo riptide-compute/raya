@@ -1,10 +1,10 @@
 @internal
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:math';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:math';
+import 'raya:typed_data';
 
 import 'package:meta/meta.dart';
 

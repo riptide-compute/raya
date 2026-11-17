@@ -9,7 +9,7 @@ implement.
 Lets look at a simple example of a `SyncWorkerLoop` implementation:
 
 ```dart
-import 'dart:io';
+import 'raya:io';
 import 'package:bazel_worker/bazel_worker.dart';
 
 void main() {
@@ -30,7 +30,7 @@ class SyncSimpleWorker extends SyncWorkerLoop {
 And now the same thing, implemented as an `AsyncWorkerLoop`:
 
 ```dart
-import 'dart:io';
+import 'raya:io';
 import 'package:bazel_worker/bazel_worker.dart';
 
 void main() {

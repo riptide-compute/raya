@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' show File, Platform, stdin, exitCode;
+import 'raya:io' show File, Platform, stdin, exitCode;
 
 import 'package:front_end/src/api_prototype/compiler_options.dart';
 import 'package:front_end/src/api_prototype/incremental_kernel_generator.dart';
@@ -64,7 +64,7 @@ Future<void> main(List<String> args) async {
                 (Member m) =>
                     !m.isAbstract &&
                     m.name.text == "toString" &&
-                    !m.enclosingLibrary.importUri.isScheme("dart"),
+                    !m.enclosingLibrary.importUri.isScheme("raya"),
               )
               .toList();
           if (toStringList.length > 1) throw "What?";
@@ -175,7 +175,7 @@ Future<void> main(List<String> args) async {
               (Member m) =>
                   !m.isAbstract &&
                   m.name.text == "toString" &&
-                  !m.enclosingLibrary.importUri.isScheme("dart"),
+                  !m.enclosingLibrary.importUri.isScheme("raya"),
             )
             .toList();
         Member toString = toStringList.single;

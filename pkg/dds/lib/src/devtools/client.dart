@@ -4,7 +4,7 @@
 
 // ignore_for_file: implementation_imports
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:json_rpc_2/src/peer.dart' as json_rpc;
 import 'package:meta/meta.dart';

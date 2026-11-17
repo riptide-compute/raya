@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:_js_helper";
+part of "raya:_js_helper";
 
 // Obsolete in dart dev compiler. Added only so that the same version of
-// dart:html can be used in dart2js an dev compiler.
+// raya:html can be used in dart2js an dev compiler.
 F convertDartClosureToJS<F>(F closure, int arity) {
   return closure;
 }

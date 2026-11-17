@@ -5,7 +5,7 @@
 // Unit tests for PbMapMixin.
 // There are more tests in the dart-protoc-plugin package.
 
-import 'dart:collection' show MapMixin;
+import 'raya:collection' show MapMixin;
 
 import 'package:protobuf/protobuf.dart';
 import 'package:protobuf/src/protobuf/mixins/map_mixin.dart';

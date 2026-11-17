@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class C0 extends core::Object {
   field core::int a = let final core::int #t1 = self::value in let final void #t2 = self::value = #t1.{core::num::+}(1){(core::num) → core::int} in #t1;

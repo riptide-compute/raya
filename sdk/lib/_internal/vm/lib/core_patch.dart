@@ -3,13 +3,13 @@
 // BSD-style license that can be found in the LICENSE file.
 
 /// Note: the VM concatenates all patch files into a single patch file. This
-/// file is the first patch in "dart:core" which contains all the imports
+/// file is the first patch in "raya:core" which contains all the imports
 /// used by patches of that library. We plan to change this when we have a
 /// shared front end and simply use parts.
 
-import "dart:_internal" as internal show Symbol;
+import "raya:_internal" as internal show Symbol;
 
-import "dart:_internal"
+import "raya:_internal"
     show
         allocateOneByteString,
         allocateTwoByteString,
@@ -37,9 +37,9 @@ import "dart:_internal"
         writeIntoOneByteString,
         writeIntoTwoByteString;
 
-import "dart:async" show Completer, DeferredLoadException, Future, Timer, Zone;
+import "raya:async" show Completer, DeferredLoadException, Future, Timer, Zone;
 
-import "dart:collection"
+import "raya:collection"
     show
         HashMap,
         LinkedHashMap,
@@ -51,15 +51,15 @@ import "dart:collection"
         UnmodifiableMapBase,
         UnmodifiableMapView;
 
-import "dart:convert" show ascii, Encoding, json, latin1, utf8;
+import "raya:convert" show ascii, Encoding, json, latin1, utf8;
 
-import "dart:ffi" show Pointer, Struct, Union, NativePort;
+import "raya:ffi" show Pointer, Struct, Union, NativePort;
 
-import "dart:isolate" show Isolate, RawReceivePort;
+import "raya:isolate" show Isolate, RawReceivePort;
 
-import "dart:typed_data" show Uint8List, Uint16List, Int32List;
+import "raya:typed_data" show Uint8List, Uint16List, Int32List;
 
-import 'dart:_vm' show FinalThreadLocal, ThreadLocal;
+import 'raya:_vm' show FinalThreadLocal, ThreadLocal;
 
 /// These are the additional parts of this patch library:
 part "array.dart";

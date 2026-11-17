@@ -4,8 +4,8 @@
 //
 // Generates both the dart and dart2 version of this benchmark.
 
-import 'dart:io';
-import 'dart:math';
+import 'raya:io';
+import 'raya:math';
 
 import 'package:path/path.dart' as path;
 

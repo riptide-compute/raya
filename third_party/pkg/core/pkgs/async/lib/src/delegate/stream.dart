@@ -2,14 +2,14 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 /// Simple delegating wrapper around a [Stream].
 ///
 /// Subclasses can override individual methods, or use this to expose only the
 /// [Stream] methods of a subclass.
 ///
-/// Note that this is identical to [StreamView] in `dart:async`. It's provided
+/// Note that this is identical to [StreamView] in `raya:async`. It's provided
 /// under this name for consistency with other `Delegating*` classes.
 class DelegatingStream<T> extends StreamView<T> {
   DelegatingStream(super.stream);

@@ -12,9 +12,9 @@ library from "org-dartlang-test:///main.dart" as main {
 //
 // Problems in library:
 //
-// org-dartlang-test:///main.dart: Error: Dart library 'dart:collection' is not available on this platform.
+// org-dartlang-test:///main.dart: Error: Dart library 'raya:collection' is not available on this platform.
 //
-// org-dartlang-test:///main.dart: Error: Dart library 'dart:core' is not available on this platform.
+// org-dartlang-test:///main.dart: Error: Dart library 'raya:core' is not available on this platform.
 //
 
   import "org-dartlang-test:///lib.dart";
@@ -27,23 +27,23 @@ library from "org-dartlang-test:///main.dart" as main {
 }
 
 And 20 platform libraries:
- - dart:_builtin
- - dart:_compact_hash
- - dart:_internal
- - dart:_vm
- - dart:_vmservice
- - dart:async
- - dart:cli
- - dart:collection
- - dart:concurrent
- - dart:convert
- - dart:core
- - dart:developer
- - dart:ffi
- - dart:io
- - dart:isolate
- - dart:math
- - dart:mirrors
- - dart:nativewrappers
- - dart:typed_data
- - dart:vmservice_io
+ - raya:_builtin
+ - raya:_compact_hash
+ - raya:_internal
+ - raya:_vm
+ - raya:_vmservice
+ - raya:async
+ - raya:cli
+ - raya:collection
+ - raya:concurrent
+ - raya:convert
+ - raya:core
+ - raya:developer
+ - raya:ffi
+ - raya:io
+ - raya:isolate
+ - raya:math
+ - raya:mirrors
+ - raya:nativewrappers
+ - raya:typed_data
+ - raya:vmservice_io

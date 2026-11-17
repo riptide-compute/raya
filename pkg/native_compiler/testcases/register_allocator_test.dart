@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// From dart:_internal::SystemHash.
+// From raya:_internal::SystemHash.
 
 int combine(int hash, int argalue) {
   hash = 0x1fffffff & (hash + argalue);
@@ -61,13 +61,13 @@ int hash19(
   return finish(hash);
 }
 
-// dart:collection::ListBase._compareAny.
+// raya:collection::ListBase._compareAny.
 
 int compareAny(dynamic a, dynamic b) {
   return Comparable.compare(a as Comparable, b as Comparable);
 }
 
-// dart:async
+// raya:async
 
 class _Future<T> {}
 
@@ -198,7 +198,7 @@ R rootRunBinary<R, T1, T2>(
   }
 }
 
-// From dart:collection
+// From raya:collection
 
 class SplayTreeMap<K, V> {
   int Function(K, K)? compare;
@@ -225,7 +225,7 @@ class SplayTreeMap<K, V> {
   ]) => SplayTreeMap<K, V>(compare, isValidKey);
 }
 
-// dart:core::_StringBase.replaceAll
+// raya:core::_StringBase.replaceAll
 
 String replaceAll(String thisString, Pattern pattern, String replacement) {
   var startIndex = 0;
@@ -277,7 +277,7 @@ external String _joinReplaceAllResult(
   bool replacementStringsAreOneByte,
 );
 
-// dart:convert::_ChunkedJsonParser
+// raya:convert::_ChunkedJsonParser
 
 abstract class ChunkedJsonParser {
   static const int MINUS = 0x2d;
@@ -475,7 +475,7 @@ void closures(Object a1, [String a2 = ""]) {
 
 external void foo2(Object x, Object y);
 
-// dart:collection::LinkedList.forEach.
+// raya:collection::LinkedList.forEach.
 
 abstract class LinkedListEntry<E extends LinkedListEntry<E>> {
   E? _next;

@@ -32,7 +32,7 @@ void main() {
 // Make sure that deferred constants are not inlined into the main hunk.
 const Map<String, String> MEMORY_SOURCE_FILES = const {
   "main.dart": """
-import "dart:async";
+import "raya:async";
 
 import 'lib1.dart' deferred as lib1;
 

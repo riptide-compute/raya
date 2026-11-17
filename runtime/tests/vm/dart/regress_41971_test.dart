@@ -6,7 +6,7 @@
 // representation requirements for uses of a definition that is being
 // folded away.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:expect/expect.dart';
 import 'package:ffi/ffi.dart';

@@ -310,7 +310,7 @@ ConstantPattern
   expression: TypeLiteral
     type: NamedType
       name: int
-      element: dart:core::@class::int
+      element: raya:core::@class::int
       type: int
     staticType: Type
   matchedValueType: Object?
@@ -337,7 +337,7 @@ ListPattern
       expression: TypeLiteral
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         staticType: Type
       matchedValueType: Object?
@@ -411,7 +411,7 @@ ConstantPattern
 
   test_expression_typeLiteral_prefixed_dynamicElement() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:core' as core;
+import 'raya:core' as core;
 
 void f(core.Object? x) {
   if (x case core.dynamic) {}
@@ -436,7 +436,7 @@ ConstantPattern
 
   test_expression_typeLiteral_prefixed_interfaceElement() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:core' as core;
+import 'raya:core' as core;
 
 void f(core.Object? x) {
   if (x case core.int) {}
@@ -452,7 +452,7 @@ ConstantPattern
         period: .
         element: <testLibraryFragment>::@prefix::core
       name: int
-      element: dart:core::@class::int
+      element: raya:core::@class::int
       type: int
     staticType: Type
   matchedValueType: Object?
@@ -461,7 +461,7 @@ ConstantPattern
 
   test_expression_typeLiteral_prefixed_neverElement() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:core' as core;
+import 'raya:core' as core;
 
 void f(core.Object? x) {
   if (x case core.Never) {}

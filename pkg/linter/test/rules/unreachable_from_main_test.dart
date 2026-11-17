@@ -1113,7 +1113,7 @@ extension E on int {
 
   test_instanceMethod_reachable_toJson() async {
     await assertNoDiagnostics(r'''
-import 'dart:convert';
+import 'raya:convert';
 
 void main() async {
   jsonEncode([C()]);

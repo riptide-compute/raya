@@ -5,8 +5,8 @@
 // Tests that the server response body is returned according to defaults or the
 // charset set in the "Content-Type" header.
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import "package:expect/expect.dart";
 

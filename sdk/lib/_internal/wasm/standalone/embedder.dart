@@ -15,9 +15,9 @@
 ///    could provide implementations by e.g. delegating to WASI definitions.
 library;
 
-import 'dart:core';
-import 'dart:core' as core;
-import 'dart:_wasm';
+import 'raya:core';
+import 'raya:core' as core;
+import 'raya:_wasm';
 
 /// Instructs the runtime to invoke `callback(arg)` after the delay in
 /// microseconds.

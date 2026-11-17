@@ -9,7 +9,7 @@
 It provides a cross-platform
 [`WebSocketChannel`][WebSocketChannel] API, a cross-platform implementation of
 that API that communicates over an underlying [`StreamChannel`][stream_channel],
-[an implementation][IOWebSocketChannel] that wraps `dart:io`'s `WebSocket`
+[an implementation][IOWebSocketChannel] that wraps `raya:io`'s `WebSocket`
 class, and [a similar implementation][HtmlWebSocketChannel] that wraps
 `package:web`'s.
 

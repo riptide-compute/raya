@@ -15,7 +15,7 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'digital_credentials.dart';
 import 'dom.dart';

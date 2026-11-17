@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:typed_data' show BytesBuilder;
+import 'raya:convert';
+import 'raya:typed_data' show BytesBuilder;
 
 import 'package:dart2js_info/binary_serialization.dart' as binary;
 import 'package:dart2js_info/json_info_codec.dart';

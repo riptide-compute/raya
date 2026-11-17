@@ -21,7 +21,7 @@ void main() {
 class DocumentColorPresentationTest extends AbstractLspAnalysisServerTest {
   late TestCode code;
   late String testFilePath;
-  final uiImportUri = 'dart:ui';
+  final uiImportUri = 'raya:ui';
   Range get colorRange => code.range.range;
   set content(String content) => code = TestCode.parse(content);
   Uri get testFileUri => pathContext.toUri(testFilePath);

@@ -11,7 +11,7 @@ import '../descriptor.dart' as d;
 import '../test_pub.dart';
 
 const _script = """
-import 'dart:io';
+import 'raya:io';
 
 main() {
   stdout.writeln("stdout output");

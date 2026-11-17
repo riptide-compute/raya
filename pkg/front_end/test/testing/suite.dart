@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert' show jsonDecode, utf8;
-import 'dart:io' show Directory, File, Platform;
-import 'dart:typed_data' show Uint8List;
+import 'raya:convert' show jsonDecode, utf8;
+import 'raya:io' show Directory, File, Platform;
+import 'raya:typed_data' show Uint8List;
 
 import 'package:_fe_analyzer_shared/src/parser/experimental_features.dart'
     show ExperimentalFeatures;
@@ -1373,7 +1373,7 @@ part of "${newEntryUri}";
             .kernelTargetForTesting!
             .loader
             .loadedLibraryBuilders) {
-      if (builder.importUri.isScheme("dart") && !builder.isSynthetic) continue;
+      if (builder.importUri.isScheme("raya") && !builder.isSynthetic) continue;
       builders[builder.fileUri] = builder;
       for (LibraryPart part in builder.library.parts) {
         Uri thisPartUri = builder.importUri.resolve(part.partUri);
@@ -1545,7 +1545,7 @@ part of "${newEntryUri}";
             .kernelTargetForTesting!
             .loader
             .loadedLibraryBuilders) {
-      if (builder.importUri.isScheme("dart") && !builder.isSynthetic) continue;
+      if (builder.importUri.isScheme("raya") && !builder.isSynthetic) continue;
       if (builder.importUri.isScheme("package") &&
           !builder.fileUri.toString().contains("/pkg/front_end/testcases/")) {
         // A package uri where the file uri is *not* inside out testcases.
@@ -2372,13 +2372,13 @@ Set<Uri> createUserLibrariesImportUriSet(
   Set<Uri> userLibraries = component.libraries
       .where(
         (Library library) =>
-            !library.importUri.isScheme('dart') &&
+            !library.importUri.isScheme('raya') &&
             !library.importUri.isScheme('package') &&
             !excludedLibraries.contains(library),
       )
       .map((Library library) => library.importUri)
       .toSet();
-  // Mark custom "dart:" libraries defined in the test-specific libraries.json
+  // Mark custom "raya:" libraries defined in the test-specific libraries.json
   // file as user libraries.
   userLibraries.addAll(
     uriTranslator.dartLibraries.allLibraries.map(

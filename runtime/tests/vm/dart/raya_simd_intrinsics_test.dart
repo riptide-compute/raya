@@ -4,7 +4,7 @@
 // runs. Either way the result must equal the scalar reference: bit for bit,
 // except fma, whose fallback rounds twice (documented in package:raya_simd).
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:http_parser/http_parser.dart';
 
@@ -87,7 +87,7 @@ class MultipartFile {
   /// defaults to `application/octet-stream`, but in the future may be inferred
   /// from [filename].
   ///
-  /// Throws an [UnsupportedError] if `dart:io` isn't supported in this
+  /// Throws an [UnsupportedError] if `raya:io` isn't supported in this
   /// environment.
   static Future<MultipartFile> fromPath(String field, String filePath,
           {String? filename, MediaType? contentType}) =>

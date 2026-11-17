@@ -9,7 +9,7 @@
 // corner cases etc. However, we are mainly interested in exercising the
 // calling convention on Fuchsia.
 
-import "dart:async";
+import "raya:async";
 
 import "aliasing_test.dart" as main0;
 import "data_not_asan_test.dart" as main1;

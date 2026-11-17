@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 
 abstract class A<AT> {
   Object? method7a(Object? o, {Object? named}) {}

@@ -4,7 +4,7 @@
 
 // Tests for NativeFunctionPointer.asFunction transformation.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 testVoidNoArg() {
   final pointer = Pointer<NativeFunction<Void Function()>>.fromAddress(

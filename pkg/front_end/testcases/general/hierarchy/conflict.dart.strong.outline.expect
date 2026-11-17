@@ -146,7 +146,7 @@ library;
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Super extends core::Object {
   field core::int extendedFieldDeclaredMethod;

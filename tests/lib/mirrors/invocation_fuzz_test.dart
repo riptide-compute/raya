@@ -11,9 +11,9 @@
 // Library name is used by test.
 library test.invoke_natives;
 
-import 'dart:mirrors';
-import 'dart:async';
-import 'dart:io';
+import 'raya:mirrors';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:expect/async_helper.dart';
 
@@ -42,7 +42,7 @@ var denylist = [
   'dart.io.sleep',
   RegExp(r"Sync$"),
 
-  // Don't call private methods in `dart:async` as they may circumvent the zoned
+  // Don't call private methods in `raya:async` as they may circumvent the zoned
   // error handling below.
   RegExp(r"^dart\.async\._"),
 

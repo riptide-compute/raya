@@ -14,7 +14,7 @@ transforms:
   - title: "Rename to 'read'"
     date: 2021-01-25
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'READ'
       inClass: 'FileMode'
     changes:
@@ -24,7 +24,7 @@ transforms:
   - title: "Rename to 'write'"
     date: 2021-01-25
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'WRITE'
       inClass: 'FileMode'
     changes:
@@ -34,7 +34,7 @@ transforms:
   - title: "Rename to 'append'"
     date: 2021-01-25
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'APPEND'
       inClass: 'FileMode'
     changes:
@@ -44,7 +44,7 @@ transforms:
   - title: "Rename to 'writeOnly'"
     date: 2021-01-25
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'WRITE_ONLY'
       inClass: 'FileMode'
     changes:
@@ -54,7 +54,7 @@ transforms:
   - title: "Rename to 'writeOnlyAppend'"
     date: 2021-01-25
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'WRITE_ONLY_APPEND'
       inClass: 'FileMode'
     changes:
@@ -64,7 +64,7 @@ transforms:
   - title: "Rename to 'continue_'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'CONTINUE'
       inClass: 'HttpStatus'
     changes:
@@ -74,7 +74,7 @@ transforms:
   - title: "Rename to 'switchingProtocols'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'SWITCHING_PROTOCOLS'
       inClass: 'HttpStatus'
     changes:
@@ -84,7 +84,7 @@ transforms:
   - title: "Rename to 'ok'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'OK'
       inClass: 'HttpStatus'
     changes:
@@ -94,7 +94,7 @@ transforms:
   - title: "Rename to 'created'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'CREATED'
       inClass: 'HttpStatus'
     changes:
@@ -104,7 +104,7 @@ transforms:
   - title: "Rename to 'accepted'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'ACCEPTED'
       inClass: 'HttpStatus'
     changes:
@@ -114,7 +114,7 @@ transforms:
   - title: "Rename to 'nonAuthoritativeInformation'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'NON_AUTHORITATIVE_INFORMATION'
       inClass: 'HttpStatus'
     changes:
@@ -124,7 +124,7 @@ transforms:
   - title: "Rename to 'noContent'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'NO_CONTENT'
       inClass: 'HttpStatus'
     changes:
@@ -134,7 +134,7 @@ transforms:
   - title: "Rename to 'resetContent'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'RESET_CONTENT'
       inClass: 'HttpStatus'
     changes:
@@ -144,7 +144,7 @@ transforms:
   - title: "Rename to 'partialContent'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'PARTIAL_CONTENT'
       inClass: 'HttpStatus'
     changes:
@@ -154,7 +154,7 @@ transforms:
   - title: "Rename to 'multipleChoices'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'MULTIPLE_CHOICES'
       inClass: 'HttpStatus'
     changes:
@@ -164,7 +164,7 @@ transforms:
   - title: "Rename to 'movedPermanently'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'MOVED_PERMANENTLY'
       inClass: 'HttpStatus'
     changes:
@@ -174,7 +174,7 @@ transforms:
   - title: "Rename to 'found'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'FOUND'
       inClass: 'HttpStatus'
     changes:
@@ -184,7 +184,7 @@ transforms:
   - title: "Rename to 'movedTemporarily'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'MOVED_TEMPORARILY'
       inClass: 'HttpStatus'
     changes:
@@ -194,7 +194,7 @@ transforms:
   - title: "Rename to 'seeOther'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'SEE_OTHER'
       inClass: 'HttpStatus'
     changes:
@@ -204,7 +204,7 @@ transforms:
   - title: "Rename to 'notModified'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'NOT_MODIFIED'
       inClass: 'HttpStatus'
     changes:
@@ -214,7 +214,7 @@ transforms:
   - title: "Rename to 'useProxy'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'USE_PROXY'
       inClass: 'HttpStatus'
     changes:
@@ -224,7 +224,7 @@ transforms:
   - title: "Rename to 'temporaryRedirect'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'TEMPORARY_REDIRECT'
       inClass: 'HttpStatus'
     changes:
@@ -234,7 +234,7 @@ transforms:
   - title: "Rename to 'badRequest'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'BAD_REQUEST'
       inClass: 'HttpStatus'
     changes:
@@ -244,7 +244,7 @@ transforms:
   - title: "Rename to 'unauthorized'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'UNAUTHORIZED'
       inClass: 'HttpStatus'
     changes:
@@ -254,7 +254,7 @@ transforms:
   - title: "Rename to 'paymentRequired'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'PAYMENT_REQUIRED'
       inClass: 'HttpStatus'
     changes:
@@ -264,7 +264,7 @@ transforms:
   - title: "Rename to 'forbidden'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'FORBIDDEN'
       inClass: 'HttpStatus'
     changes:
@@ -274,7 +274,7 @@ transforms:
   - title: "Rename to 'notFound'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'NOT_FOUND'
       inClass: 'HttpStatus'
     changes:
@@ -284,7 +284,7 @@ transforms:
   - title: "Rename to 'methodNotAllowed'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'METHOD_NOT_ALLOWED'
       inClass: 'HttpStatus'
     changes:
@@ -294,7 +294,7 @@ transforms:
   - title: "Rename to 'notAcceptable'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'NOT_ACCEPTABLE'
       inClass: 'HttpStatus'
     changes:
@@ -304,7 +304,7 @@ transforms:
   - title: "Rename to 'proxyAuthenticationRequired'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'PROXY_AUTHENTICATION_REQUIRED'
       inClass: 'HttpStatus'
     changes:
@@ -314,7 +314,7 @@ transforms:
   - title: "Rename to 'requestTimeout'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'REQUEST_TIMEOUT'
       inClass: 'HttpStatus'
     changes:
@@ -324,7 +324,7 @@ transforms:
   - title: "Rename to 'conflict'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'CONFLICT'
       inClass: 'HttpStatus'
     changes:
@@ -334,7 +334,7 @@ transforms:
   - title: "Rename to 'gone'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'GONE'
       inClass: 'HttpStatus'
     changes:
@@ -344,7 +344,7 @@ transforms:
   - title: "Rename to 'lengthRequired'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'LENGTH_REQUIRED'
       inClass: 'HttpStatus'
     changes:
@@ -354,7 +354,7 @@ transforms:
   - title: "Rename to 'preconditionFailed'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'PRECONDITION_FAILED'
       inClass: 'HttpStatus'
     changes:
@@ -364,7 +364,7 @@ transforms:
   - title: "Rename to 'requestEntityTooLarge'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'REQUEST_ENTITY_TOO_LARGE'
       inClass: 'HttpStatus'
     changes:
@@ -374,7 +374,7 @@ transforms:
   - title: "Rename to 'requestUriTooLong'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'REQUEST_URI_TOO_LONG'
       inClass: 'HttpStatus'
     changes:
@@ -384,7 +384,7 @@ transforms:
   - title: "Rename to 'unsupportedMediaType'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'UNSUPPORTED_MEDIA_TYPE'
       inClass: 'HttpStatus'
     changes:
@@ -394,7 +394,7 @@ transforms:
   - title: "Rename to 'requestedRangeNotSatisfiable'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'REQUESTED_RANGE_NOT_SATISFIABLE'
       inClass: 'HttpStatus'
     changes:
@@ -403,7 +403,7 @@ transforms:
   - title: "Rename to 'expectationFailed'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'EXPECTATION_FAILED'
       inClass: 'HttpStatus'
     changes:
@@ -413,7 +413,7 @@ transforms:
   - title: "Rename to 'upgradeRequired'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'UPGRADE_REQUIRED'
       inClass: 'HttpStatus'
     changes:
@@ -423,7 +423,7 @@ transforms:
   - title: "Rename to 'internalServerError'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'INTERNAL_SERVER_ERROR'
       inClass: 'HttpStatus'
     changes:
@@ -433,7 +433,7 @@ transforms:
   - title: "Rename to 'notImplemented'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'NOT_IMPLEMENTED'
       inClass: 'HttpStatus'
     changes:
@@ -443,7 +443,7 @@ transforms:
   - title: "Rename to 'badGateway'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'BAD_GATEWAY'
       inClass: 'HttpStatus'
     changes:
@@ -453,7 +453,7 @@ transforms:
   - title: "Rename to 'serviceUnavailable'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'SERVICE_UNAVAILABLE'
       inClass: 'HttpStatus'
     changes:
@@ -463,7 +463,7 @@ transforms:
   - title: "Rename to 'gatewayTimeout'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'GATEWAY_TIMEOUT'
       inClass: 'HttpStatus'
     changes:
@@ -473,7 +473,7 @@ transforms:
   - title: "Rename to 'httpVersionNotSupported'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'HTTP_VERSION_NOT_SUPPORTED'
       inClass: 'HttpStatus'
     changes:
@@ -483,7 +483,7 @@ transforms:
   - title: "Rename to 'networkConnectTimeoutError'"
     date: 2021-06-15
     element:
-      uris: [ 'dart:io', 'dart:html' ]
+      uris: [ 'raya:io', 'raya:html' ]
       field: 'NETWORK_CONNECT_TIMEOUT_ERROR'
       inClass: 'HttpStatus'
     changes:
@@ -493,7 +493,7 @@ transforms:
   - title: "Rename to 'invalidParams'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:developer' ]
+      uris: [ 'raya:developer' ]
       field: 'kInvalidParams'
       inClass: 'ServiceExtensionResponse'
     changes:
@@ -503,7 +503,7 @@ transforms:
   - title: "Rename to 'extensionError'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:developer' ]
+      uris: [ 'raya:developer' ]
       field: 'kExtensionError'
       inClass: 'ServiceExtensionResponse'
     changes:
@@ -513,7 +513,7 @@ transforms:
   - title: "Rename to 'extensionErrorMax'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:developer' ]
+      uris: [ 'raya:developer' ]
       field: 'kExtensionErrorMax'
       inClass: 'ServiceExtensionResponse'
     changes:
@@ -523,7 +523,7 @@ transforms:
   - title: "Rename to 'extensionErrorMin'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:developer' ]
+      uris: [ 'raya:developer' ]
       field: 'kExtensionErrorMin'
       inClass: 'ServiceExtensionResponse'
     changes:
@@ -533,7 +533,7 @@ transforms:
   - title: "Rename to 'systemEncoding'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       variable: 'SYSTEM_ENCODING'
     changes:
       - kind: 'rename'
@@ -542,7 +542,7 @@ transforms:
   - title: "Rename to 'terminal'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'TERMINAL'
       inClass: 'StdioType'
     changes:
@@ -552,7 +552,7 @@ transforms:
   - title: "Rename to 'pipe'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'PIPE'
       inClass: 'StdioType'
     changes:
@@ -562,7 +562,7 @@ transforms:
   - title: "Rename to 'file'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'FILE'
       inClass: 'StdioType'
     changes:
@@ -572,7 +572,7 @@ transforms:
   - title: "Rename to 'other'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'OTHER'
       inClass: 'StdioType'
     changes:
@@ -582,7 +582,7 @@ transforms:
   - title: "Rename to 'normal'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'NORMAL'
       inClass: 'ProcessStartMode'
     changes:
@@ -592,7 +592,7 @@ transforms:
   - title: "Rename to 'inheritStdio'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'INHERIT_STDIO'
       inClass: 'ProcessStartMode'
     changes:
@@ -602,7 +602,7 @@ transforms:
   - title: "Rename to 'detached'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'DETACHED'
       inClass: 'ProcessStartMode'
     changes:
@@ -612,7 +612,7 @@ transforms:
   - title: "Rename to 'detachedWithStdio'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'DETACHED_WITH_STDIO'
       inClass: 'ProcessStartMode'
     changes:
@@ -622,7 +622,7 @@ transforms:
   - title: "Rename to 'sighup'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGHUP'
       inClass: 'ProcessSignal'
     changes:
@@ -632,7 +632,7 @@ transforms:
   - title: "Rename to 'sigint'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGINT'
       inClass: 'ProcessSignal'
     changes:
@@ -642,7 +642,7 @@ transforms:
   - title: "Rename to 'sigquit'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGQUIT'
       inClass: 'ProcessSignal'
     changes:
@@ -652,7 +652,7 @@ transforms:
   - title: "Rename to 'sigill'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGILL'
       inClass: 'ProcessSignal'
     changes:
@@ -662,7 +662,7 @@ transforms:
   - title: "Rename to 'sigtrap'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGTRAP'
       inClass: 'ProcessSignal'
     changes:
@@ -672,7 +672,7 @@ transforms:
   - title: "Rename to 'sigabrt'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGABRT'
       inClass: 'ProcessSignal'
     changes:
@@ -682,7 +682,7 @@ transforms:
   - title: "Rename to 'sigbus'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGBUS'
       inClass: 'ProcessSignal'
     changes:
@@ -692,7 +692,7 @@ transforms:
   - title: "Rename to 'sigfpe'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGFPE'
       inClass: 'ProcessSignal'
     changes:
@@ -702,7 +702,7 @@ transforms:
   - title: "Rename to 'sigkill'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGKILL'
       inClass: 'ProcessSignal'
     changes:
@@ -712,7 +712,7 @@ transforms:
   - title: "Rename to 'sigusr1'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGUSR1'
       inClass: 'ProcessSignal'
     changes:
@@ -722,7 +722,7 @@ transforms:
   - title: "Rename to 'sigsegv'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGSEGV'
       inClass: 'ProcessSignal'
     changes:
@@ -732,7 +732,7 @@ transforms:
   - title: "Rename to 'sigusr2'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGUSR2'
       inClass: 'ProcessSignal'
     changes:
@@ -742,7 +742,7 @@ transforms:
   - title: "Rename to 'sigpipe'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGPIPE'
       inClass: 'ProcessSignal'
     changes:
@@ -752,7 +752,7 @@ transforms:
   - title: "Rename to 'sigalrm'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGALRM'
       inClass: 'ProcessSignal'
     changes:
@@ -762,7 +762,7 @@ transforms:
   - title: "Rename to 'sigterm'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGTERM'
       inClass: 'ProcessSignal'
     changes:
@@ -772,7 +772,7 @@ transforms:
   - title: "Rename to 'sigchld'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGCHLD'
       inClass: 'ProcessSignal'
     changes:
@@ -782,7 +782,7 @@ transforms:
   - title: "Rename to 'sigcont'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGCONT'
       inClass: 'ProcessSignal'
     changes:
@@ -792,7 +792,7 @@ transforms:
   - title: "Rename to 'sigstop'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGSTOP'
       inClass: 'ProcessSignal'
     changes:
@@ -802,7 +802,7 @@ transforms:
   - title: "Rename to 'sigtstp'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGTSTP'
       inClass: 'ProcessSignal'
     changes:
@@ -812,7 +812,7 @@ transforms:
   - title: "Rename to 'sigttin'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGTTIN'
       inClass: 'ProcessSignal'
     changes:
@@ -822,7 +822,7 @@ transforms:
   - title: "Rename to 'sigttou'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGTTOU'
       inClass: 'ProcessSignal'
     changes:
@@ -832,7 +832,7 @@ transforms:
   - title: "Rename to 'sigurg'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGURG'
       inClass: 'ProcessSignal'
     changes:
@@ -842,7 +842,7 @@ transforms:
   - title: "Rename to 'sigxcpu'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGXCPU'
       inClass: 'ProcessSignal'
     changes:
@@ -852,7 +852,7 @@ transforms:
   - title: "Rename to 'sigxfsz'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGXFSZ'
       inClass: 'ProcessSignal'
     changes:
@@ -862,7 +862,7 @@ transforms:
   - title: "Rename to 'sigvtalrm'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGVTALRM'
       inClass: 'ProcessSignal'
     changes:
@@ -872,7 +872,7 @@ transforms:
   - title: "Rename to 'sigprof'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGPROF'
       inClass: 'ProcessSignal'
     changes:
@@ -882,7 +882,7 @@ transforms:
   - title: "Rename to 'sigwinch'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGWINCH'
       inClass: 'ProcessSignal'
     changes:
@@ -892,7 +892,7 @@ transforms:
   - title: "Rename to 'sigpoll'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGPOLL'
       inClass: 'ProcessSignal'
     changes:
@@ -902,7 +902,7 @@ transforms:
   - title: "Rename to 'sigsys'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SIGSYS'
       inClass: 'ProcessSignal'
     changes:
@@ -912,7 +912,7 @@ transforms:
   - title: "Rename to 'IPv4'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'IP_V4'
       inClass: 'InternetAddressType'
     changes:
@@ -922,7 +922,7 @@ transforms:
   - title: "Rename to 'IPv6'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'IP_V6'
       inClass: 'InternetAddressType'
     changes:
@@ -932,7 +932,7 @@ transforms:
   - title: "Rename to 'any'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'ANY'
       inClass: 'InternetAddressType'
     changes:
@@ -942,7 +942,7 @@ transforms:
   - title: "Rename to 'loopbackIPv4'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'LOOPBACK_IP_V4'
       inClass: 'InternetAddress'
     changes:
@@ -952,7 +952,7 @@ transforms:
   - title: "Rename to 'loopbackIPv6'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'LOOPBACK_IP_V6'
       inClass: 'InternetAddress'
     changes:
@@ -962,7 +962,7 @@ transforms:
   - title: "Rename to 'anyIPv4'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'ANY_IP_V4'
       inClass: 'InternetAddress'
     changes:
@@ -972,7 +972,7 @@ transforms:
   - title: "Rename to 'anyIPv6'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'ANY_IP_V6'
       inClass: 'InternetAddress'
     changes:
@@ -982,7 +982,7 @@ transforms:
   - title: "Rename to 'receive'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'RECEIVE'
       inClass: 'SocketDirection'
     changes:
@@ -992,7 +992,7 @@ transforms:
   - title: "Rename to 'send'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SEND'
       inClass: 'SocketDirection'
     changes:
@@ -1002,7 +1002,7 @@ transforms:
   - title: "Rename to 'both'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'BOTH'
       inClass: 'SocketDirection'
     changes:
@@ -1012,7 +1012,7 @@ transforms:
   - title: "Rename to 'tcpNoDelay'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'TCP_NODELAY'
       inClass: 'SocketOption'
     changes:
@@ -1022,7 +1022,7 @@ transforms:
   - title: "Rename to 'read'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'READ'
       inClass: 'RawSocketEvent'
     changes:
@@ -1032,7 +1032,7 @@ transforms:
   - title: "Rename to 'write'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'WRITE'
       inClass: 'RawSocketEvent'
     changes:
@@ -1042,7 +1042,7 @@ transforms:
   - title: "Rename to 'readClosed'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'READ_CLOSED'
       inClass: 'RawSocketEvent'
     changes:
@@ -1052,7 +1052,7 @@ transforms:
   - title: "Rename to 'closed'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'CLOSED'
       inClass: 'RawSocketEvent'
     changes:
@@ -1062,7 +1062,7 @@ transforms:
   - title: "Rename to 'file'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'FILE'
       inClass: 'FileSystemEntityType'
     changes:
@@ -1072,7 +1072,7 @@ transforms:
   - title: "Rename to 'directory'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'DIRECTORY'
       inClass: 'FileSystemEntityType'
     changes:
@@ -1082,7 +1082,7 @@ transforms:
   - title: "Rename to 'link'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'LINK'
       inClass: 'FileSystemEntityType'
     changes:
@@ -1092,7 +1092,7 @@ transforms:
   - title: "Rename to 'notFound'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'NOT_FOUND'
       inClass: 'FileSystemEntityType'
     changes:
@@ -1102,7 +1102,7 @@ transforms:
   - title: "Rename to 'create'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'CREATE'
       inClass: 'FileSystemEvent'
     changes:
@@ -1112,7 +1112,7 @@ transforms:
   - title: "Rename to 'modify'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'MODIFY'
       inClass: 'FileSystemEvent'
     changes:
@@ -1122,7 +1122,7 @@ transforms:
   - title: "Rename to 'delete'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'DELETE'
       inClass: 'FileSystemEvent'
     changes:
@@ -1132,7 +1132,7 @@ transforms:
   - title: "Rename to 'move'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'MOVE'
       inClass: 'FileSystemEvent'
     changes:
@@ -1142,7 +1142,7 @@ transforms:
   - title: "Rename to 'all'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'ALL'
       inClass: 'FileSystemEvent'
     changes:
@@ -1152,7 +1152,7 @@ transforms:
   - title: "Rename to 'minWindowBits'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'MIN_WINDOW_BITS'
       inClass: 'ZLibOption'
     changes:
@@ -1162,7 +1162,7 @@ transforms:
   - title: "Rename to 'maxWindowBits'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'MAX_WINDOW_BITS'
       inClass: 'ZLibOption'
     changes:
@@ -1172,7 +1172,7 @@ transforms:
   - title: "Rename to 'defaultWindowBits'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'DEFAULT_WINDOW_BITS'
       inClass: 'ZLibOption'
     changes:
@@ -1182,7 +1182,7 @@ transforms:
   - title: "Rename to 'minLevel'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'MIN_LEVEL'
       inClass: 'ZLibOption'
     changes:
@@ -1192,7 +1192,7 @@ transforms:
   - title: "Rename to 'maxLevel'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'MAX_LEVEL'
       inClass: 'ZLibOption'
     changes:
@@ -1202,7 +1202,7 @@ transforms:
   - title: "Rename to 'defaultLevel'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'DEFAULT_LEVEL'
       inClass: 'ZLibOption'
     changes:
@@ -1212,7 +1212,7 @@ transforms:
   - title: "Rename to 'minMemLevel'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'MIN_MEM_LEVEL'
       inClass: 'ZLibOption'
     changes:
@@ -1222,7 +1222,7 @@ transforms:
   - title: "Rename to 'maxMemLevel'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'MAX_MEM_LEVEL'
       inClass: 'ZLibOption'
     changes:
@@ -1232,7 +1232,7 @@ transforms:
   - title: "Rename to 'defaultMemLevel'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'DEFAULT_MEM_LEVEL'
       inClass: 'ZLibOption'
     changes:
@@ -1242,7 +1242,7 @@ transforms:
   - title: "Rename to 'strategyFiltered'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'STRATEGY_FILTERED'
       inClass: 'ZLibOption'
     changes:
@@ -1252,7 +1252,7 @@ transforms:
   - title: "Rename to 'strategyHuffmanOnly'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'STRATEGY_HUFFMAN_ONLY'
       inClass: 'ZLibOption'
     changes:
@@ -1262,7 +1262,7 @@ transforms:
   - title: "Rename to 'strategyRle'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'STRATEGY_RLE'
       inClass: 'ZLibOption'
     changes:
@@ -1272,7 +1272,7 @@ transforms:
   - title: "Rename to 'strategyFixed'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'STRATEGY_FIXED'
       inClass: 'ZLibOption'
     changes:
@@ -1282,7 +1282,7 @@ transforms:
   - title: "Rename to 'strategyDefault'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'STRATEGY_DEFAULT'
       inClass: 'ZLibOption'
     changes:
@@ -1292,7 +1292,7 @@ transforms:
   - title: "Rename to 'zlib'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       variable: 'ZLIB'
     changes:
       - kind: 'rename'
@@ -1301,7 +1301,7 @@ transforms:
   - title: "Rename to 'gzip'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       variable: 'GZIP'
     changes:
       - kind: 'rename'
@@ -1310,7 +1310,7 @@ transforms:
   - title: "Rename to 'shared'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SHARED'
       inClass: 'FileLock'
     changes:
@@ -1320,7 +1320,7 @@ transforms:
   - title: "Rename to 'exclusive'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'EXCLUSIVE'
       inClass: 'FileLock'
     changes:
@@ -1330,7 +1330,7 @@ transforms:
   - title: "Rename to 'blockingShared'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'BLOCKING_SHARED'
       inClass: 'FileLock'
     changes:
@@ -1340,7 +1340,7 @@ transforms:
   - title: "Rename to 'blockingExclusive'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'BLOCKING_EXCLUSIVE'
       inClass: 'FileLock'
     changes:
@@ -1350,7 +1350,7 @@ transforms:
   - title: "Rename to 'normalClosure'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'NORMAL_CLOSURE'
       inClass: 'WebSocketStatus'
     changes:
@@ -1360,7 +1360,7 @@ transforms:
   - title: "Rename to 'goingAway'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'GOING_AWAY'
       inClass: 'WebSocketStatus'
     changes:
@@ -1370,7 +1370,7 @@ transforms:
   - title: "Rename to 'protocolError'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'PROTOCOL_ERROR'
       inClass: 'WebSocketStatus'
     changes:
@@ -1380,7 +1380,7 @@ transforms:
   - title: "Rename to 'unsupportedData'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'UNSUPPORTED_DATA'
       inClass: 'WebSocketStatus'
     changes:
@@ -1390,7 +1390,7 @@ transforms:
   - title: "Rename to 'reserved1004'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'RESERVED_1004'
       inClass: 'WebSocketStatus'
     changes:
@@ -1400,7 +1400,7 @@ transforms:
   - title: "Rename to 'noStatusReceived'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'NO_STATUS_RECEIVED'
       inClass: 'WebSocketStatus'
     changes:
@@ -1410,7 +1410,7 @@ transforms:
   - title: "Rename to 'abnormalClosure'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'ABNORMAL_CLOSURE'
       inClass: 'WebSocketStatus'
     changes:
@@ -1420,7 +1420,7 @@ transforms:
   - title: "Rename to 'invalidFramePayloadData'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'INVALID_FRAME_PAYLOAD_DATA'
       inClass: 'WebSocketStatus'
     changes:
@@ -1430,7 +1430,7 @@ transforms:
   - title: "Rename to 'policyViolation'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'POLICY_VIOLATION'
       inClass: 'WebSocketStatus'
     changes:
@@ -1440,7 +1440,7 @@ transforms:
   - title: "Rename to 'messageTooBig'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'MESSAGE_TOO_BIG'
       inClass: 'WebSocketStatus'
     changes:
@@ -1450,7 +1450,7 @@ transforms:
   - title: "Rename to 'missingMandatoryExtension'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'MISSING_MANDATORY_EXTENSION'
       inClass: 'WebSocketStatus'
     changes:
@@ -1460,7 +1460,7 @@ transforms:
   - title: "Rename to 'internalServerError'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'INTERNAL_SERVER_ERROR'
       inClass: 'WebSocketStatus'
     changes:
@@ -1470,7 +1470,7 @@ transforms:
   - title: "Rename to 'reserved1015'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'RESERVED_1015'
       inClass: 'WebSocketStatus'
     changes:
@@ -1480,7 +1480,7 @@ transforms:
   - title: "Rename to 'compressionDefault'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'DEFAULT'
       inClass: 'CompressionOptions'
     changes:
@@ -1490,7 +1490,7 @@ transforms:
   - title: "Rename to 'compressionOff'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'OFF'
       inClass: 'CompressionOptions'
     changes:
@@ -1500,7 +1500,7 @@ transforms:
   - title: "Rename to 'connecting'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'CONNECTING'
       inClass: 'WebSocket'
     changes:
@@ -1510,7 +1510,7 @@ transforms:
   - title: "Rename to 'open'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'OPEN'
       inClass: 'WebSocket'
     changes:
@@ -1520,7 +1520,7 @@ transforms:
   - title: "Rename to 'closing'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'CLOSING'
       inClass: 'WebSocket'
     changes:
@@ -1530,7 +1530,7 @@ transforms:
   - title: "Rename to 'closed'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'CLOSED'
       inClass: 'WebSocket'
     changes:
@@ -1540,7 +1540,7 @@ transforms:
   - title: "Rename to 'acceptHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'ACCEPT'
       inClass: 'HttpHeaders'
     changes:
@@ -1550,7 +1550,7 @@ transforms:
   - title: "Rename to 'acceptCharsetHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'ACCEPT_CHARSET'
       inClass: 'HttpHeaders'
     changes:
@@ -1560,7 +1560,7 @@ transforms:
   - title: "Rename to 'acceptEncodingHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'ACCEPT_ENCODING'
       inClass: 'HttpHeaders'
     changes:
@@ -1570,7 +1570,7 @@ transforms:
   - title: "Rename to 'acceptLanguageHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'ACCEPT_LANGUAGE'
       inClass: 'HttpHeaders'
     changes:
@@ -1580,7 +1580,7 @@ transforms:
   - title: "Rename to 'acceptRangesHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'ACCEPT_RANGES'
       inClass: 'HttpHeaders'
     changes:
@@ -1590,7 +1590,7 @@ transforms:
   - title: "Rename to 'ageHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'AGE'
       inClass: 'HttpHeaders'
     changes:
@@ -1600,7 +1600,7 @@ transforms:
   - title: "Rename to 'allowHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'ALLOW'
       inClass: 'HttpHeaders'
     changes:
@@ -1610,7 +1610,7 @@ transforms:
   - title: "Rename to 'authorizationHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'AUTHORIZATION'
       inClass: 'HttpHeaders'
     changes:
@@ -1620,7 +1620,7 @@ transforms:
   - title: "Rename to 'cacheControlHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'CACHE_CONTROL'
       inClass: 'HttpHeaders'
     changes:
@@ -1630,7 +1630,7 @@ transforms:
   - title: "Rename to 'connectionHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'CONNECTION'
       inClass: 'HttpHeaders'
     changes:
@@ -1640,7 +1640,7 @@ transforms:
   - title: "Rename to 'contentEncodingHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'CONTENT_ENCODING'
       inClass: 'HttpHeaders'
     changes:
@@ -1650,7 +1650,7 @@ transforms:
   - title: "Rename to 'contentLanguageHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'CONTENT_LANGUAGE'
       inClass: 'HttpHeaders'
     changes:
@@ -1660,7 +1660,7 @@ transforms:
   - title: "Rename to 'contentLengthHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'CONTENT_LENGTH'
       inClass: 'HttpHeaders'
     changes:
@@ -1670,7 +1670,7 @@ transforms:
   - title: "Rename to 'contentLocationHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'CONTENT_LOCATION'
       inClass: 'HttpHeaders'
     changes:
@@ -1680,7 +1680,7 @@ transforms:
   - title: "Rename to 'contentMD5Header'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'CONTENT_MD5'
       inClass: 'HttpHeaders'
     changes:
@@ -1690,7 +1690,7 @@ transforms:
   - title: "Rename to 'contentRangeHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'CONTENT_RANGE'
       inClass: 'HttpHeaders'
     changes:
@@ -1700,7 +1700,7 @@ transforms:
   - title: "Rename to 'contentTypeHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'CONTENT_TYPE'
       inClass: 'HttpHeaders'
     changes:
@@ -1710,7 +1710,7 @@ transforms:
   - title: "Rename to 'dateHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'DATE'
       inClass: 'HttpHeaders'
     changes:
@@ -1720,7 +1720,7 @@ transforms:
   - title: "Rename to 'etagHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'ETAG'
       inClass: 'HttpHeaders'
     changes:
@@ -1730,7 +1730,7 @@ transforms:
   - title: "Rename to 'expectHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'EXPECT'
       inClass: 'HttpHeaders'
     changes:
@@ -1740,7 +1740,7 @@ transforms:
   - title: "Rename to 'expiresHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'EXPIRES'
       inClass: 'HttpHeaders'
     changes:
@@ -1750,7 +1750,7 @@ transforms:
   - title: "Rename to 'fromHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'FROM'
       inClass: 'HttpHeaders'
     changes:
@@ -1760,7 +1760,7 @@ transforms:
   - title: "Rename to 'hostHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'HOST'
       inClass: 'HttpHeaders'
     changes:
@@ -1770,7 +1770,7 @@ transforms:
   - title: "Rename to 'ifMatchHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'IF_MATCH'
       inClass: 'HttpHeaders'
     changes:
@@ -1780,7 +1780,7 @@ transforms:
   - title: "Rename to 'ifModifiedSinceHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'IF_MODIFIED_SINCE'
       inClass: 'HttpHeaders'
     changes:
@@ -1790,7 +1790,7 @@ transforms:
   - title: "Rename to 'ifNoneMatchHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'IF_NONE_MATCH'
       inClass: 'HttpHeaders'
     changes:
@@ -1800,7 +1800,7 @@ transforms:
   - title: "Rename to 'ifRangeHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'IF_RANGE'
       inClass: 'HttpHeaders'
     changes:
@@ -1810,7 +1810,7 @@ transforms:
   - title: "Rename to 'ifUnmodifiedSinceHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'IF_UNMODIFIED_SINCE'
       inClass: 'HttpHeaders'
     changes:
@@ -1820,7 +1820,7 @@ transforms:
   - title: "Rename to 'lastModifiedHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'LAST_MODIFIED'
       inClass: 'HttpHeaders'
     changes:
@@ -1830,7 +1830,7 @@ transforms:
   - title: "Rename to 'locationHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'LOCATION'
       inClass: 'HttpHeaders'
     changes:
@@ -1840,7 +1840,7 @@ transforms:
   - title: "Rename to 'maxForwardsHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'MAX_FORWARDS'
       inClass: 'HttpHeaders'
     changes:
@@ -1850,7 +1850,7 @@ transforms:
   - title: "Rename to 'pragmaHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'PRAGMA'
       inClass: 'HttpHeaders'
     changes:
@@ -1860,7 +1860,7 @@ transforms:
   - title: "Rename to 'proxyAuthenticateHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'PROXY_AUTHENTICATE'
       inClass: 'HttpHeaders'
     changes:
@@ -1870,7 +1870,7 @@ transforms:
   - title: "Rename to 'proxyAuthorizationHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'PROXY_AUTHORIZATION'
       inClass: 'HttpHeaders'
     changes:
@@ -1880,7 +1880,7 @@ transforms:
   - title: "Rename to 'rangeHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'RANGE'
       inClass: 'HttpHeaders'
     changes:
@@ -1890,7 +1890,7 @@ transforms:
   - title: "Rename to 'refererHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'REFERER'
       inClass: 'HttpHeaders'
     changes:
@@ -1900,7 +1900,7 @@ transforms:
   - title: "Rename to 'retryAfterHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'RETRY_AFTER'
       inClass: 'HttpHeaders'
     changes:
@@ -1910,7 +1910,7 @@ transforms:
   - title: "Rename to 'serverHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SERVER'
       inClass: 'HttpHeaders'
     changes:
@@ -1920,7 +1920,7 @@ transforms:
   - title: "Rename to 'teHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'TE'
       inClass: 'HttpHeaders'
     changes:
@@ -1930,7 +1930,7 @@ transforms:
   - title: "Rename to 'trailerHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'TRAILER'
       inClass: 'HttpHeaders'
     changes:
@@ -1940,7 +1940,7 @@ transforms:
   - title: "Rename to 'transferEncodingHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'TRANSFER_ENCODING'
       inClass: 'HttpHeaders'
     changes:
@@ -1950,7 +1950,7 @@ transforms:
   - title: "Rename to 'upgradeHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'UPGRADE'
       inClass: 'HttpHeaders'
     changes:
@@ -1960,7 +1960,7 @@ transforms:
   - title: "Rename to 'userAgentHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'USER_AGENT'
       inClass: 'HttpHeaders'
     changes:
@@ -1970,7 +1970,7 @@ transforms:
   - title: "Rename to 'varyHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'VARY'
       inClass: 'HttpHeaders'
     changes:
@@ -1980,7 +1980,7 @@ transforms:
   - title: "Rename to 'viaHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'VIA'
       inClass: 'HttpHeaders'
     changes:
@@ -1990,7 +1990,7 @@ transforms:
   - title: "Rename to 'warningHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'WARNING'
       inClass: 'HttpHeaders'
     changes:
@@ -2000,7 +2000,7 @@ transforms:
   - title: "Rename to 'wwwAuthenticateHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'WWW_AUTHENTICATE'
       inClass: 'HttpHeaders'
     changes:
@@ -2010,7 +2010,7 @@ transforms:
   - title: "Rename to 'cookieHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'COOKIE'
       inClass: 'HttpHeaders'
     changes:
@@ -2020,7 +2020,7 @@ transforms:
   - title: "Rename to 'setCookieHeader'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'SET_COOKIE'
       inClass: 'HttpHeaders'
     changes:
@@ -2030,7 +2030,7 @@ transforms:
   - title: "Rename to 'generalHeaders'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'GENERAL_HEADERS'
       inClass: 'HttpHeaders'
     changes:
@@ -2040,7 +2040,7 @@ transforms:
   - title: "Rename to 'entityHeaders'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'ENTITY_HEADERS'
       inClass: 'HttpHeaders'
     changes:
@@ -2050,7 +2050,7 @@ transforms:
   - title: "Rename to 'responseHeaders'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'RESPONSE_HEADERS'
       inClass: 'HttpHeaders'
     changes:
@@ -2060,7 +2060,7 @@ transforms:
   - title: "Rename to 'requestHeaders'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'REQUEST_HEADERS'
       inClass: 'HttpHeaders'
     changes:
@@ -2070,7 +2070,7 @@ transforms:
   - title: "Rename to 'text'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'TEXT'
       inClass: 'ContentType'
     changes:
@@ -2080,7 +2080,7 @@ transforms:
   - title: "Rename to 'html'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'HTML'
       inClass: 'ContentType'
     changes:
@@ -2090,7 +2090,7 @@ transforms:
   - title: "Rename to 'json'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'JSON'
       inClass: 'ContentType'
     changes:
@@ -2100,7 +2100,7 @@ transforms:
   - title: "Rename to 'binary'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'BINARY'
       inClass: 'ContentType'
     changes:
@@ -2110,7 +2110,7 @@ transforms:
   - title: "Rename to 'defaultHttpPort'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'DEFAULT_HTTP_PORT'
       inClass: 'HttpClient'
     changes:
@@ -2120,7 +2120,7 @@ transforms:
   - title: "Rename to 'defaultHttpsPort'"
     date: 2021-09-20
     element:
-      uris: [ 'dart:io' ]
+      uris: [ 'raya:io' ]
       field: 'DEFAULT_HTTPS_PORT'
       inClass: 'HttpClient'
     changes:

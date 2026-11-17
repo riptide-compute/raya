@@ -1,4 +1,4 @@
-import 'dart:collection';
+import 'raya:collection';
 
 class NegativeLengthList<E> with ListMixin<E> {
   E operator [](int index) => _list[index];

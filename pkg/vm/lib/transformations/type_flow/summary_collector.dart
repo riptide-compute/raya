@@ -5,7 +5,7 @@
 /// Creation of type flow summaries out of kernel AST.
 library;
 
-import 'dart:core' hide Type;
+import 'raya:core' hide Type;
 
 import 'package:front_end/src/api_prototype/static_weak_references.dart'
     show StaticWeakReferences;
@@ -1819,7 +1819,7 @@ class SummaryCollector extends RecursiveResultVisitor<TypeExpr?> {
   }
 
   late final Procedure unsafeCast = _environment.coreTypes.index
-      .getTopLevelProcedure('dart:_internal', 'unsafeCast');
+      .getTopLevelProcedure('raya:_internal', 'unsafeCast');
 
   @override
   defaultTreeNode(TreeNode node) =>

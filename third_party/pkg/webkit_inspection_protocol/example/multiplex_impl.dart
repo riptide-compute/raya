@@ -1,9 +1,9 @@
 // Copyright 2015 Google. All rights reserved. Use of this source code is
 // governed by a BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async' show Future;
-import 'dart:convert' show jsonEncode;
-import 'dart:io' show HttpServer, InternetAddress;
+import 'raya:async' show Future;
+import 'raya:convert' show jsonEncode;
+import 'raya:io' show HttpServer, InternetAddress;
 
 import 'package:logging/logging.dart' show Logger;
 import 'package:shelf/shelf.dart' as shelf;

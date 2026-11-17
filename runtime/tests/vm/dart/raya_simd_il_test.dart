@@ -7,8 +7,8 @@
 //  - no allocation for a loop-carried Float32x8 (@pragma('raya:value') pair).
 // On other targets the graphs are upstream's, so only arm64 is checked.
 
-import 'dart:ffi';
-import 'dart:typed_data';
+import 'raya:ffi';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 import 'package:vm/testing/il_matchers.dart';

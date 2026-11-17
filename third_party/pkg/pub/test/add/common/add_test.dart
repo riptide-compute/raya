@@ -5,8 +5,8 @@
 @TestOn('vm')
 library;
 
-import 'dart:convert';
-import 'dart:io' show File;
+import 'raya:convert';
+import 'raya:io' show File;
 
 import 'package:pub/src/exit_codes.dart' as exit_codes;
 import 'package:pub/src/path.dart';

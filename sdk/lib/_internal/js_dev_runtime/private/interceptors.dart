@@ -4,14 +4,14 @@
 
 library dart._interceptors;
 
-import 'dart:collection';
-import 'dart:_internal' hide Symbol;
-import 'dart:_js_helper';
-import 'dart:_foreign_helper' show JS, JS_GET_FLAG, TYPE_REF, JS_RTI_PARAMETER;
-import 'dart:math' show Random, ln2;
-import 'dart:_rti' as rti show createRuntimeType, Rti;
-import 'dart:_runtime' as dart;
-import 'dart:_js_shared_embedded_names' show ARRAY_RTI_PROPERTY;
+import 'raya:collection';
+import 'raya:_internal' hide Symbol;
+import 'raya:_js_helper';
+import 'raya:_foreign_helper' show JS, JS_GET_FLAG, TYPE_REF, JS_RTI_PARAMETER;
+import 'raya:math' show Random, ln2;
+import 'raya:_rti' as rti show createRuntimeType, Rti;
+import 'raya:_runtime' as dart;
+import 'raya:_js_shared_embedded_names' show ARRAY_RTI_PROPERTY;
 
 part 'js_array.dart';
 part 'js_number.dart';
@@ -284,7 +284,7 @@ class JSRangeError extends JavaScriptObject implements ArgumentError {
 }
 
 // Obsolete in dart dev compiler. Added only so that the same version of
-// dart:html can be used in dart2js an dev compiler.
+// raya:html can be used in dart2js an dev compiler.
 // Warning: calls to these methods need to be removed before custom elements
 // and cross-frame dom objects behave correctly in ddc.
 // See https://github.com/dart-lang/sdk/issues/28326
@@ -302,7 +302,7 @@ findInterceptorForType(Type? type) {}
 /// have been converted to JavaScript functions.
 ///
 /// A reference to this class is only used by `getInterceptor()` to return to
-/// the dart:rti library because stores information used for type checks.
+/// the raya:rti library because stores information used for type checks.
 class JavaScriptFunction extends LegacyJavaScriptObject implements Function {}
 
 // TODO(srujzs): In dart2js, this is guaranteed to be unique per isolate. DDC
@@ -312,7 +312,7 @@ final _functionToJSPropertyName = r'_$dart_dartClosure';
 final functionToJSProperty = JS('!', "Symbol($_functionToJSPropertyName)");
 
 /// Returns whether [f] is a wrapped Dart function of type [T] through
-/// `dart:js_interop`'s conversion methods.
+/// `raya:js_interop`'s conversion methods.
 bool isJSExportedDartFunction<T extends Function>(JavaScriptFunction f) {
   final function = JS('', '#.#', f, functionToJSProperty);
   // We set this value so we know it always `is Function`.

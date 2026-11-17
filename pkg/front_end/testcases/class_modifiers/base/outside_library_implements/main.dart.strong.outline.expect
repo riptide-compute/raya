@@ -39,7 +39,7 @@ library;
 //
 import self as self;
 import "main_lib.dart" as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///main_lib.dart";
 
@@ -70,7 +70,7 @@ base class BaseClassImplementsIndirectBase extends core::Object implements self:
 
 library;
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 base class A extends core::Object {
   synthetic constructor •() → mai::A

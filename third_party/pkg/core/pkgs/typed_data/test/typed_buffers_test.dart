@@ -5,7 +5,7 @@
 @TestOn('!vm')
 library;
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:test/test.dart';
 import 'package:typed_data/src/typed_buffer.dart';

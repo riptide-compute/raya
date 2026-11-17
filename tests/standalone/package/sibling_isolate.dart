@@ -6,7 +6,7 @@ library sibling_isolate;
 
 import 'package:shared/shared.dart' as shared;
 
-import 'dart:isolate';
+import 'raya:isolate';
 
 // This file is spawned from package_isolate_test.dart
 main(List<String> args, SendPort reply) {

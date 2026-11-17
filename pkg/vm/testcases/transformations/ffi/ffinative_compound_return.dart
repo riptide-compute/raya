@@ -5,7 +5,7 @@
 // The Struct1ByteInt code should not be shaken out if the only place instances
 // of this class are created is FFI call return values.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 void main() {
   final result = returnStruct1ByteIntNative(-1);

@@ -1,7 +1,7 @@
 main = <No Member>;
 library from "org-dartlang-test:///main.dart" as main {
 
-  import "dart:typed_data";
+  import "raya:typed_data";
 
   abstract class Foo extends dart.core::Object {
     synthetic constructor •() → main::Foo

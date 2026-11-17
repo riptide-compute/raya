@@ -18,7 +18,7 @@ library test;
 //     ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static field core::int intValue;
 static field core::num numValue;

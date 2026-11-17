@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'dart:async' show Future;
-import 'dart:io' show HttpServer;
+import 'raya:async' show Future;
+import 'raya:io' show HttpServer;
 
 import 'package:shelf/shelf_io.dart' as shelf_io;
 

@@ -10,10 +10,10 @@
 /// located in third_party/binary_size.
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'package:args/command_runner.dart';
 import 'package:path/path.dart' as p;

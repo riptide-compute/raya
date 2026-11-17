@@ -5,7 +5,7 @@
 @Timeout(Duration(minutes: 2))
 library;
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:test/test.dart';
 

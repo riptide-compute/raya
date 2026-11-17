@@ -164,7 +164,7 @@ void f() {
   Future<void> test_forExpression_instanceCreation() async {
     verifyNoTestUnitErrors = false;
     await resolveTestCode('''
-import 'dart:math' as p;
+import 'raya:math' as p;
 void f(p) {
   new NoSuchClass();
   new p.NoSuchClass();

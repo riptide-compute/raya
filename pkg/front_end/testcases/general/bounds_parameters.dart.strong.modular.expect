@@ -3,7 +3,7 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/general/bounds_parameters.dart:20:3: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_parameters.dart'.
 // Try changing type arguments so that they conform to the bounds.
 //   F<Object> t7, // Error
@@ -22,7 +22,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/bounds_parameters.dart:28:12: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_parameters.dart'.
 // Try changing type arguments so that they conform to the bounds.
 //   required G<Object> s7, // Error
@@ -41,7 +41,7 @@ library;
 //         ^
 //
 // pkg/front_end/testcases/general/bounds_parameters.dart:95:5: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_parameters.dart'.
 // Try changing type arguments so that they conform to the bounds.
 //     F<Object> t7, // Error
@@ -60,7 +60,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/bounds_parameters.dart:103:14: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_parameters.dart'.
 // Try changing type arguments so that they conform to the bounds.
 //     required G<Object> s7, // Error
@@ -79,7 +79,7 @@ library;
 //         ^
 //
 // pkg/front_end/testcases/general/bounds_parameters.dart:77:5: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_parameters.dart'.
 // Try changing type arguments so that they conform to the bounds.
 //     F<Object> t7, // Error
@@ -98,7 +98,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/bounds_parameters.dart:85:14: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_parameters.dart'.
 // Try changing type arguments so that they conform to the bounds.
 //     required G<Object> s7, // Error
@@ -117,7 +117,7 @@ library;
 //         ^
 //
 // pkg/front_end/testcases/general/bounds_parameters.dart:116:5: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_parameters.dart'.
 // Try changing type arguments so that they conform to the bounds.
 //     F<Object> t7, // Error
@@ -136,7 +136,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/bounds_parameters.dart:124:14: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_parameters.dart'.
 // Try changing type arguments so that they conform to the bounds.
 //     required G<Object> s7, // Error
@@ -155,7 +155,7 @@ library;
 //         ^
 //
 // pkg/front_end/testcases/general/bounds_parameters.dart:38:5: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_parameters.dart'.
 // Try changing type arguments so that they conform to the bounds.
 //     F<Object> t7, // Error
@@ -174,7 +174,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/bounds_parameters.dart:46:14: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_parameters.dart'.
 // Try changing type arguments so that they conform to the bounds.
 //     required G<Object> s7, // Error
@@ -193,7 +193,7 @@ library;
 //         ^
 //
 // pkg/front_end/testcases/general/bounds_parameters.dart:56:5: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_parameters.dart'.
 // Try changing type arguments so that they conform to the bounds.
 //     F<Object> t7, // Error
@@ -212,7 +212,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/bounds_parameters.dart:64:14: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_parameters.dart'.
 // Try changing type arguments so that they conform to the bounds.
 //     required G<Object> s7, // Error
@@ -231,7 +231,7 @@ library;
 //         ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef F<X extends self::Class<X> = self::Class<dynamic>> = X;
 class Class<T extends core::Object? = dynamic> extends core::Object {

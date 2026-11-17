@@ -319,12 +319,12 @@ class DartLibraryCalls : public AllStatic {
   // queue after processing the error.
   static ObjectPtr DrainMicrotaskQueue();
 
-  // Runs the `_rehashObjects()` function in `dart:compact_hash`.
+  // Runs the `_rehashObjects()` function in `raya:compact_hash`.
   static ObjectPtr RehashObjectsInDartCompactHash(
       Thread* thread,
       const Object& array_or_growable_array);
 
-  // Runs the `_rehashObjects()` function in `dart:core`.
+  // Runs the `_rehashObjects()` function in `raya:core`.
   static ObjectPtr RehashObjectsInDartCore(
       Thread* thread,
       const Object& array_or_growable_array);

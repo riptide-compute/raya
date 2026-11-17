@@ -9,8 +9,8 @@
 /// Used by `utils/bazel/kernel_worker.dart`.
 library;
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:build_integration/file_system/multi_root.dart';
@@ -474,7 +474,7 @@ Future<ComputeKernelResult> computeKernel(
     if (recordUsedInputs) {
       Set<Uri> usedOutlines = {};
       for (Library lib in incrementalCompilerResult.neededDillLibraries!) {
-        if (lib.importUri.isScheme("dart")) continue;
+        if (lib.importUri.isScheme("raya")) continue;
         Uri? uri = state.libraryToInputDill![lib.importUri];
         if (uri == null) {
           throw new StateError(

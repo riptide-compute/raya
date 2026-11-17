@@ -1,10 +1,10 @@
 @TestOn('linux && vm') // We currently use gnu tar to create test inputs
 library;
 
-import 'dart:io';
+import 'raya:io';
 
-import 'dart:math';
-import 'dart:typed_data';
+import 'raya:math';
+import 'raya:typed_data';
 
 import 'package:async/async.dart';
 import 'package:tar/src/sparse.dart';

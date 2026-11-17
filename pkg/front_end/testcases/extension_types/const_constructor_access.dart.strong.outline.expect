@@ -39,7 +39,7 @@ library;
 //                          ^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Typedef1<unrelated X extends core::Object? = dynamic> = self::ExtensionType1% /* erasure=core::int, declared=! */;
 typedef Typedef2<unrelated X extends core::Object? = dynamic> = self::ExtensionType2% /* erasure=core::int, declared=! */;

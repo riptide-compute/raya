@@ -3,8 +3,8 @@
 // BSD-style license that can be found in the LICENSE file.
 //
 
-import "dart:isolate";
-import "dart:io";
+import "raya:isolate";
+import "raya:io";
 
 import "package:expect/expect.dart";
 

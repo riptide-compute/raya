@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension Extension<T extends core::num> on core::List<T> {
   get field = self::Extension|get#field;

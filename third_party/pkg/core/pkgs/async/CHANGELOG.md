@@ -273,7 +273,7 @@
   parameter, and assert the types of values as they're accessed.
 
 * Add a `DelegatingStream` class. This is behaviorally identical to `StreamView`
-  from `dart:async`, but it follows this package's naming conventions and
+  from `raya:async`, but it follows this package's naming conventions and
   provides a `DelegatingStream.typed()` static method.
 
 * Fix all strong mode warnings and add generic method annotations.

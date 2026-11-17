@@ -5,10 +5,10 @@
 /// Helper functionality for invoking Git.
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:typed_data';
 
 import 'package:collection/collection.dart';
 import 'package:pub_semver/pub_semver.dart';

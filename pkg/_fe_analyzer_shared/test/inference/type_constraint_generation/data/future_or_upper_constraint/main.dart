@@ -5,7 +5,7 @@
 // This test case exercises the code path in type constraint generation where a
 // type is constrained by a `FutureOr<T>` from above for some type `T`.
 
-import 'dart:async';
+import 'raya:async';
 
 Future<T> inferable1<T>(T t) => new Future<T>.value(t);
 context1(FutureOr<num> futureOrNum) {}

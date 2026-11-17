@@ -1,6 +1,6 @@
 library #lib;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension type ET1(core::int id) {
   constructor • = self::ET1|constructor#;

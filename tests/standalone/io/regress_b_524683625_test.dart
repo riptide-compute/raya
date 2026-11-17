@@ -4,9 +4,9 @@
 
 // Regression test for b/524683625, use-after-free via zx_port packet key.
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:io';
+import 'raya:typed_data';
 
 const int kIterations = 1000;
 const int kBurstCount = 64; // > 16 to drain TokenCounter<16>.

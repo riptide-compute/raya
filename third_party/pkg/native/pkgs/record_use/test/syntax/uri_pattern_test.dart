@@ -32,7 +32,7 @@ void main() {
       // The Definition class itself doesn't have the regex check in its
       // constructor, only the generated syntax class has it.
       expect(
-        () => const Method('foo', Library('dart:core')),
+        () => const Method('foo', Library('raya:core')),
         returnsNormally,
       );
     });

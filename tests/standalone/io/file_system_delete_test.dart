@@ -4,8 +4,8 @@
 
 import "package:expect/expect.dart";
 
-import "dart:async";
-import "dart:io";
+import "raya:async";
+import "raya:io";
 
 Future throws(callback()) {
   return new Future.value().then((_) => callback()).then((_) {

@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:convert" show utf8;
-import "dart:io";
+import "raya:convert" show utf8;
+import "raya:io";
 // ignore: IMPORT_INTERNAL_LIBRARY
-import "dart:_http"
+import "raya:_http"
     show TestingClass$_HttpHeaders, TestingClass$_Cookie, Testing$_HttpHeaders;
 
 import "package:expect/expect.dart";

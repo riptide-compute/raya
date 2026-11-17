@@ -5,12 +5,12 @@
 /// Helper functionality to make working with IO easier.
 library;
 
-import 'dart:async';
-import 'dart:collection';
-import 'dart:convert';
-import 'dart:io' as io;
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:collection';
+import 'raya:convert';
+import 'raya:io' as io;
+import 'raya:io';
+import 'raya:typed_data';
 
 import 'package:async/async.dart';
 import 'package:cli_util/cli_util.dart'
@@ -43,7 +43,7 @@ class EnvironmentKeys {
   /// Overrides terminal detection for stdout.
   ///
   /// Supported values:
-  /// * missing or `''` (empty string): dart:io terminal detection is used.
+  /// * missing or `''` (empty string): raya:io terminal detection is used.
   /// * `"0"`: output as if no terminal is attached
   ///   - no animations
   ///   - no ANSI colors
@@ -377,7 +377,7 @@ String resolveSymlinksOfDir(String dir) {
 /// [allowed] is a list of hidden filenames to include even when
 /// [includeHidden] is `false`.
 ///
-/// Note that dart:io handles recursive symlinks in an unfortunate way. You
+/// Note that raya:io handles recursive symlinks in an unfortunate way. You
 /// end up with two copies of every entity that is within the recursive loop.
 /// We originally had our own directory list code that addressed that, but it
 /// had a noticeable performance impact. In the interest of speed, we'll just
@@ -993,9 +993,9 @@ class BytesProcessResult {
   bool get success => exitCode == exit_codes.SUCCESS;
 }
 
-/// A wrapper around [Process] that exposes `dart:async`-style APIs.
+/// A wrapper around [Process] that exposes `raya:async`-style APIs.
 class PubProcess {
-  /// The underlying `dart:io` [Process].
+  /// The underlying `raya:io` [Process].
   final Process _process;
 
   /// The sink used for passing data to the process's standard input stream.
@@ -1083,7 +1083,7 @@ class PubProcess {
   List<String> args, {
   String? workingDir,
 }) {
-  // TODO(rnystrom): Should dart:io just handle this?
+  // TODO(rnystrom): Should raya:io just handle this?
   // Spawning a process on Windows will not look for the executable in the
   // system path. So, if executable looks like it needs that (i.e. it doesn't
   // have any path separators in it), then spawn it through a shell.
@@ -1343,7 +1343,7 @@ final String? dartConfigDir = () {
       platform.environment.containsKey('_PUB_TEST_CONFIG_DIR')) {
     return p.join(platform.environment['_PUB_TEST_CONFIG_DIR']!, 'dart');
   }
-  // If `dart:io` is unavailable, typically that means we're running in
+  // If `raya:io` is unavailable, typically that means we're running in
   // dart2wasm or dart2js mode. Then we won't call into cli_util!
   if (!const bool.fromEnvironment('dart.library.io')) {
     final xdgConfigHome = platform.environment['XDG_CONFIG_HOME'];

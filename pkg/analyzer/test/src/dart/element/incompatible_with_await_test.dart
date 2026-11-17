@@ -32,7 +32,7 @@ class IsIncompatibleWithAwaitTest extends AbstractTypeSystemTest {
 
   test_extensionType_implementsFuture() {
     buildTestLibrary(
-      imports: ['dart:core', 'dart:async'],
+      imports: ['raya:core', 'raya:async'],
       extensionTypes: [
         ExtensionTypeSpec(
           'extension type A(Future<int> it) implements Future<int>',
@@ -44,7 +44,7 @@ class IsIncompatibleWithAwaitTest extends AbstractTypeSystemTest {
 
   test_extensionType_notImplementsFuture() {
     buildTestLibrary(
-      imports: ['dart:core', 'dart:async'],
+      imports: ['raya:core', 'raya:async'],
       extensionTypes: [ExtensionTypeSpec('extension type A(Future<int> it)')],
     );
     isIncompatible(parseInterfaceType('A'));
@@ -60,7 +60,7 @@ class IsIncompatibleWithAwaitTest extends AbstractTypeSystemTest {
 
   test_typeParameter_bound_extensionType_implementsFuture() {
     buildTestLibrary(
-      imports: ['dart:core', 'dart:async'],
+      imports: ['raya:core', 'raya:async'],
       extensionTypes: [
         ExtensionTypeSpec(
           'extension type A(Future<int> it) implements Future<int>',
@@ -74,7 +74,7 @@ class IsIncompatibleWithAwaitTest extends AbstractTypeSystemTest {
 
   test_typeParameter_bound_extensionType_notImplementsFuture() {
     buildTestLibrary(
-      imports: ['dart:core', 'dart:async'],
+      imports: ['raya:core', 'raya:async'],
       extensionTypes: [ExtensionTypeSpec('extension type A(Future<int> it)')],
     );
     withTypeParameterScope('T extends A', (scope) {
@@ -92,7 +92,7 @@ class IsIncompatibleWithAwaitTest extends AbstractTypeSystemTest {
     // Incompatible with `await`, used as a bound.
     // Does not matter, `T` is promoted to not incompatible.
     buildTestLibrary(
-      imports: ['dart:core', 'dart:async'],
+      imports: ['raya:core', 'raya:async'],
       extensionTypes: [
         ExtensionTypeSpec('extension type N(Future<int> it)'),
         ExtensionTypeSpec(
@@ -107,7 +107,7 @@ class IsIncompatibleWithAwaitTest extends AbstractTypeSystemTest {
 
   test_typeParameter_promotedBound_extensionType_notImplementsFuture() {
     buildTestLibrary(
-      imports: ['dart:core', 'dart:async'],
+      imports: ['raya:core', 'raya:async'],
       extensionTypes: [ExtensionTypeSpec('extension type A(Future<int> it)')],
     );
     withTypeParameterScope('T', (scope) {

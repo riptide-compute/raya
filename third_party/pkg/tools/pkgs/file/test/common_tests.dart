@@ -5,9 +5,9 @@
 @TestOn('vm')
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io' as io;
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io' as io;
 
 import 'package:file/file.dart';
 import 'package:file_testing/file_testing.dart';

@@ -4,8 +4,8 @@
 //
 // Utility script to echo stdin to stdout or stderr or both.
 
-import "dart:convert";
-import "dart:io";
+import "raya:convert";
+import "raya:io";
 
 main() {
   var subscription;

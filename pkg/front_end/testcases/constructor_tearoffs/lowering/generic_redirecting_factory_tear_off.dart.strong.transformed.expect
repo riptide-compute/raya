@@ -26,13 +26,13 @@ library;
 //
 // pkg/front_end/testcases/constructor_tearoffs/lowering/generic_redirecting_factory_tear_off.dart:110:18: Error: Inferred type argument 'Class4<Object?>' doesn't conform to the bound 'Class4<T>' of the type variable 'T' on 'call'.
 //  - 'Class4' is from 'pkg/front_end/testcases/constructor_tearoffs/lowering/generic_redirecting_factory_tear_off.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 //     var c4a = f4a(); // error
 //                  ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Class1<T extends core::Object? = dynamic> extends core::Object {
   constructor _() → self::Class1<self::Class1::T%>

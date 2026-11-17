@@ -6,7 +6,7 @@
 
 import "package:expect/expect.dart";
 
-import "dart:mirrors";
+import "raya:mirrors";
 
 main() {
   var s = "string";

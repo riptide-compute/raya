@@ -4,31 +4,31 @@
 
 // All three libraries have an HttpRequest class.
 import "conditional_import.dart"
-    if (dart.library.io) "dart:io"
-    if (dart.library.html) "dart:html"
+    if (dart.library.io) "raya:io"
+    if (dart.library.html) "raya:html"
     as a;
 
 // All three libraries have an HttpRequest class.
 import "conditional_import.dart"
-    if (dart.library.html) "dart:html"
-    if (dart.library.io) "dart:io"
+    if (dart.library.html) "raya:html"
+    if (dart.library.io) "raya:io"
     as b;
 
-import "conditional_import.dart" if (dart.library.foo) "dart:foo" as c;
+import "conditional_import.dart" if (dart.library.foo) "raya:foo" as c;
 
 class HttpRequest {}
 
 testA(a.HttpRequest request) {
-  request.certificate; // ok (from dart:io)
-  request.response; // ok (from dart:io and dart:html)
-  request.readyState; // error (from dart:html)
+  request.certificate; // ok (from raya:io)
+  request.response; // ok (from raya:io and raya:html)
+  request.readyState; // error (from raya:html)
   request.hashCode; // ok
 }
 
 testB(b.HttpRequest request) {
-  request.certificate; // ok (from dart:io)
-  request.response; // ok (from dart:io and dart:html)
-  request.readyState; // error (from dart:html)
+  request.certificate; // ok (from raya:io)
+  request.response; // ok (from raya:io and raya:html)
+  request.readyState; // error (from raya:html)
   request.hashCode; // ok
 }
 

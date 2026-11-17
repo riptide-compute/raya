@@ -12,7 +12,7 @@ import '../descriptor.dart' as d;
 import '../test_pub.dart';
 
 const _script = """
-  import 'dart:isolate';
+  import 'raya:isolate';
 
   main() async {
     print(await Isolate.packageConfig);

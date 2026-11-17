@@ -1,12 +1,12 @@
 // Copyright (c) 2013, the Dart project authors.  Please see the AUTHORS file
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
-import "dart:async";
-import "dart:collection";
-import "dart:convert" show LineSplitter, utf8;
-import "dart:core";
-import "dart:io";
-import "dart:math" as math;
+import "raya:async";
+import "raya:collection";
+import "raya:convert" show LineSplitter, utf8;
+import "raya:core";
+import "raya:io";
+import "raya:math" as math;
 
 import "path.dart";
 import "utils.dart";

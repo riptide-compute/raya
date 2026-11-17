@@ -6,7 +6,7 @@ library test.repeated_private_anon_mixin_app;
 
 // Regression test for symbol mangling.
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

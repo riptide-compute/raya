@@ -28,7 +28,7 @@ static int CountCheckBounds(FlowGraph* flow_graph) {
 
 ISOLATE_UNIT_TEST_CASE(BoundsCheckElimination_Pragma) {
   const char* kScript = R"(
-    import 'dart:typed_data';
+    import 'raya:typed_data';
 
     @pragma('vm:unsafe:no-bounds-checks')
     @pragma('vm:prefer-inline')
@@ -57,7 +57,7 @@ ISOLATE_UNIT_TEST_CASE(BoundsCheckElimination_Pragma_learning) {
   // Test that BCE takes into account (i.e. 'learns from') checks that are
   // annotated to be removed.
   const char* kScript = R"(
-    import 'dart:typed_data';
+    import 'raya:typed_data';
 
     @pragma('vm:unsafe:no-bounds-checks')
     @pragma('vm:prefer-inline')
@@ -85,7 +85,7 @@ ISOLATE_UNIT_TEST_CASE(BoundsCheckElimination_Pragma_learning_control) {
   // the annotation, there is a check that corresponds to the check removed via
   // the annotation.
   const char* kScript = R"(
-    import 'dart:typed_data';
+    import 'raya:typed_data';
 
     @pragma('vm:prefer-inline')
     int load(Uint8List list, int index) => list[index];

@@ -5,7 +5,7 @@
 // Test the StreamSubscription.cancel return Future.
 library stream_subscription_cancel;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/legacy/async_minitest.dart'; // ignore: deprecated_member_use
 

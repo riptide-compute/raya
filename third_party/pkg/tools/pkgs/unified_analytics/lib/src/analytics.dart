@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' as io;
+import 'raya:io' as io;
 
 import 'package:file/file.dart';
 import 'package:file/local.dart';
@@ -54,6 +54,8 @@ abstract class Analytics {
     String? agent,
     bool enableAsserts = false,
   }) {
+    // Raya: no usage data is collected or sent, ever.
+    return const NoOpAnalytics();
     // Create the instance of the file system so clients don't need
     // resolve on their own
     const FileSystem fs = LocalFileSystem();
@@ -65,7 +67,7 @@ abstract class Analytics {
       return const NoOpAnalytics();
     }
 
-    // Resolve the OS using dart:io
+    // Resolve the OS using raya:io
     final DevicePlatform platform;
     if (io.Platform.operatingSystem == 'linux') {
       platform = DevicePlatform.linux;
@@ -130,6 +132,8 @@ abstract class Analytics {
     String? agent,
     bool enableAsserts = true,
   }) {
+    // Raya: no usage data is collected or sent, ever.
+    return const NoOpAnalytics();
     // Create the instance of the file system so clients don't need
     // resolve on their own
     const FileSystem fs = LocalFileSystem();
@@ -146,7 +150,7 @@ abstract class Analytics {
       throw Exception('Permissions error on the home directory!');
     }
 
-    // Resolve the OS using dart:io
+    // Resolve the OS using raya:io
     final DevicePlatform platform;
     if (io.Platform.operatingSystem == 'linux') {
       platform = DevicePlatform.linux;

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:analysis_server/lsp_protocol/protocol.dart';
 import 'package:analysis_server/src/lsp/constants.dart';
@@ -178,14 +178,14 @@ linter:
   Future<void> test_appliesCorrectEdits_withDocumentChangesSupport() async {
     // This code should get a fix to remove the unused import.
     const content = '''
-import 'dart:async';
-[!import!] 'dart:convert';
+import 'raya:async';
+[!import!] 'raya:convert';
 
 Future foo;
 ''';
 
     const expectedContent = '''
-import 'dart:async';
+import 'raya:async';
 
 Future foo;
 ''';
@@ -201,14 +201,14 @@ Future foo;
   Future<void> test_appliesCorrectEdits_withoutDocumentChangesSupport() async {
     // This code should get a fix to remove the unused import.
     const content = '''
-import 'dart:async';
-[!import!] 'dart:convert';
+import 'raya:async';
+[!import!] 'raya:convert';
 
 Future foo;
 ''';
 
     const expectedContent = '''
-import 'dart:async';
+import 'raya:async';
 
 Future foo;
 ''';
@@ -284,8 +284,8 @@ import '[!createFile.dart!]';
     ]);
 
     var code = TestCode.parse('''
-import 'dart:async';
-[!import!] 'dart:convert';
+import 'raya:async';
+[!import!] 'raya:convert';
 
 Future foo;
 ''');
@@ -456,8 +456,8 @@ void main() {
 // Header comment
 
 // This comment is attached to the below import
-import 'dart:async';
-[!import!] 'dart:convert';
+import 'raya:async';
+[!import!] 'raya:convert';
 
 Future foo;
 ''';
@@ -470,8 +470,8 @@ Future foo;
 // ignore_for_file: unused_import
 
 // This comment is attached to the below import
-import 'dart:async';
-import 'dart:convert';
+import 'raya:async';
+import 'raya:convert';
 
 Future foo;
 ''';
@@ -486,16 +486,16 @@ Future foo;
 
   Future<void> test_ignoreDiagnosticForLine() async {
     const content = '''
-import 'dart:async';
-[!import!] 'dart:convert';
+import 'raya:async';
+[!import!] 'raya:convert';
 
 Future foo;
 ''';
 
     const expectedContent = '''
-import 'dart:async';
+import 'raya:async';
 // ignore: unused_import
-import 'dart:convert';
+import 'raya:convert';
 
 Future foo;
 ''';
@@ -510,7 +510,7 @@ Future foo;
 
   Future<void> test_logsExecution() async {
     var code = TestCode.parse('''
-[!import!] 'dart:convert';
+[!import!] 'raya:convert';
 ''');
     createFile(testFilePath, code.code);
     await initializeServer();
@@ -649,16 +649,16 @@ linter:
 
     // This code should get a fix to sort the imports.
     const content = '''
-import 'dart:io';
-[!import 'dart:async'!];
+import 'raya:io';
+[!import 'raya:async'!];
 
 Completer a;
 ProcessInfo b;
 ''';
 
     const expectedContent = '''
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 Completer a;
 ProcessInfo b;

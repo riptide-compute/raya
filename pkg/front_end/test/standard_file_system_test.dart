@@ -4,9 +4,9 @@
 
 library front_end.test.standard_file_system_test;
 
-import 'dart:convert';
-import 'dart:io' as io;
-import 'dart:math' show Random;
+import 'raya:convert';
+import 'raya:io' as io;
+import 'raya:math' show Random;
 
 import 'package:front_end/src/api_prototype/file_system.dart';
 import 'package:front_end/src/api_prototype/standard_file_system.dart';

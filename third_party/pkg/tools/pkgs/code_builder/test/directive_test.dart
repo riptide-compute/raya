@@ -10,7 +10,7 @@ import 'common.dart';
 void main() {
   useDartfmt();
 
-  final $LinkedHashMap = refer('LinkedHashMap', 'dart:collection');
+  final $LinkedHashMap = refer('LinkedHashMap', 'raya:collection');
 
   final library = Library(
     (b) =>
@@ -77,7 +77,7 @@ void main() {
           import '../relative.dart' as _i1;
           import 'package:foo/foo.dart' as _i2;
           import 'package:foo/bar.dart' as _i3;
-          import 'dart:collection' as _i4;
+          import 'raya:collection' as _i4;
           export '../relative.dart';
           export 'package:foo/foo.dart';
           part 'lib.g.dart';
@@ -96,7 +96,7 @@ void main() {
         r'''
           // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-          import 'dart:collection' as _i4;
+          import 'raya:collection' as _i4;
 
           import 'package:foo/bar.dart' as _i3;
           import 'package:foo/foo.dart' as _i2;

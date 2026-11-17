@@ -1,7 +1,7 @@
 library;
 import self as self;
-import "dart:async" as asy;
-import "dart:core" as core;
+import "raya:async" as asy;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///issue_39682_lib.dart" deferred as foo;
 
@@ -18,7 +18,7 @@ static method _#loadLibrary_foo() → asy::Future<dynamic>
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method foo() → dynamic {
   core::print("foo!");

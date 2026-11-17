@@ -4,12 +4,12 @@
 
 library dart._vmservice;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:isolate';
-import 'dart:io' show Directory, File, InternetAddress, Platform, Socket;
-import 'dart:math';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:isolate';
+import 'raya:io' show Directory, File, InternetAddress, Platform, Socket;
+import 'raya:math';
+import 'raya:typed_data';
 
 part 'client.dart';
 part 'devfs.dart';

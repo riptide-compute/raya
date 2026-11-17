@@ -4,7 +4,7 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:io';
+import 'raya:io';
 
 main() {
   Directory tempDir = Directory.systemTemp.createTempSync(

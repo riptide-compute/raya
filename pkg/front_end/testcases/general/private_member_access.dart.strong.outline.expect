@@ -9,7 +9,7 @@ static method method(pri::Class c) → dynamic
 
 library;
 import self as pri;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Class extends core::Object {
   field core::int _privateField;

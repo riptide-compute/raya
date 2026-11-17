@@ -79,7 +79,7 @@ class CodegenInttestMethodsVisitor extends DartCodegenVisitor
     writeln('/// Convenience methods for running integration tests.');
     writeln('library;');
     writeln();
-    writeln("import 'dart:async';");
+    writeln("import 'raya:async';");
     writeln();
     writeln("import 'package:$packageName/protocol/protocol_generated.dart';");
     writeln(

@@ -11,4 +11,4 @@ can-be-overridden:
     member: 'foo'
 
 callable:
-  - library: 'dart:core'
+  - library: 'raya:core'

@@ -1,6 +1,6 @@
 library test;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method optional_toplevel([core::List<core::int> x = #C1]) → void {}
 static method named_toplevel({core::List<core::int> x = #C1}) → void {}

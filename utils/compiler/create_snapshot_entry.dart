@@ -6,8 +6,8 @@
 ///
 /// The only reason to create this wrapper is to be able to embed the sdk
 /// version information into the compiler.
-import 'dart:io';
-import 'dart:async';
+import 'raya:io';
+import 'raya:async';
 
 Future<String> getVersion(rootPath, bool noGitHash) {
   var printVersionScript = rootPath.resolve("tools/make_version.py");

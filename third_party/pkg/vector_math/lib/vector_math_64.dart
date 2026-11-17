@@ -15,8 +15,8 @@
 /// [makePerspectiveMatrix], or [pickRay]).
 library;
 
-import 'dart:math' as math;
-import 'dart:typed_data';
+import 'raya:math' as math;
+import 'raya:typed_data';
 
 part 'src/vector_math_64/aabb2.dart';
 part 'src/vector_math_64/aabb3.dart';

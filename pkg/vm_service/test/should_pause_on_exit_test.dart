@@ -4,7 +4,7 @@
 //
 // OtherResources=should_pause_on_exit_lib.dart
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 import 'package:vm_service/vm_service.dart';

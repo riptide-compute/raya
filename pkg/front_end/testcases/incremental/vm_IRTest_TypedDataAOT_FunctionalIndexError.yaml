@@ -9,7 +9,7 @@ worlds:
   - entry: set-Uint8List.dart
     sources:
       set-Uint8List.dart: |
-        import 'dart:typed_data';
+        import 'raya:typed_data';
         void setUint8List(Uint8List list, int index, int value) {
           list[index] = value;
         }
@@ -23,7 +23,7 @@ worlds:
       - set-Int8List.dart
     sources:
       set-Int8List.dart: |
-        import 'dart:typed_data';
+        import 'raya:typed_data';
         void setInt8List(Int8List list, int index, int value) {
           list[index] = value;
         }
@@ -38,7 +38,7 @@ worlds:
       - set-Uint8List.dart
     sources:
       set-Uint8List.dart: |
-        import 'dart:typed_data';
+        import 'raya:typed_data';
         void setUint8List(Uint8List list, int index, int value) {
           list[index] = value;
         }

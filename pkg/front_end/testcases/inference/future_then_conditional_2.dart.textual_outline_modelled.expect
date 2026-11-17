@@ -1,6 +1,6 @@
 library test;
 
-import 'dart:async';
+import 'raya:async';
 
 class MyFuture<T> implements Future<T> {
   MyFuture() {}

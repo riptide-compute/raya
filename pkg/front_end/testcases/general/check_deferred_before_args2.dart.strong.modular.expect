@@ -11,7 +11,7 @@ static method test() → dynamic async /* emittedValueType= dynamic */ {
 
 library;
 import self as def;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class C extends core::Object {
   static field core::int y = 1;

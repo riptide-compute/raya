@@ -9,7 +9,7 @@ import '../helpers/compiler_helper.dart';
 import 'package:compiler/src/util/memory_compiler.dart';
 
 const String TEST_1 = r"""
-  import 'dart:_foreign_helper';
+  import 'raya:_foreign_helper';
   main() {
     // present: 'Moose'
     JS('', 'Moose');
@@ -29,7 +29,7 @@ const String TEST_1 = r"""
 """;
 
 const String TEST_2 = r"""
-  import 'dart:_foreign_helper';
+  import 'raya:_foreign_helper';
   main() {
     var w1 = JS('returns:int;depends:none;effects:none;throws:never',
         'foo(#)', 1);
@@ -44,7 +44,7 @@ const String TEST_2 = r"""
 """;
 
 const String TEST_3 = r"""
-  import 'dart:_foreign_helper';
+  import 'raya:_foreign_helper';
   main() {
     var s = JS('String|Null', '"Hello"');
     var s1 = JS('returns:String;depends:none;effects:none;throws:null(1)',
@@ -59,7 +59,7 @@ const String TEST_3 = r"""
 """;
 
 const String TEST_4 = r"""
-  import 'dart:_foreign_helper';
+  import 'raya:_foreign_helper';
   main() {
     var s = JS('String|Null', '"Hello"');
     var s1 = JS('returns:String;depends:none;effects:none;throws:null(1)',
@@ -72,7 +72,7 @@ const String TEST_4 = r"""
 """;
 
 const String TEST_5 = r"""
-  import 'dart:_foreign_helper';
+  import 'raya:_foreign_helper';
   main() {
     var s = JS('String', '"Hello"');
     var s1 = JS('returns:String;depends:none;effects:none;throws:null(1)',
@@ -86,7 +86,7 @@ const String TEST_5 = r"""
 """;
 
 const String TEST_6 = r"""
-  import 'dart:_foreign_helper';
+  import 'raya:_foreign_helper';
   main() {
     var s = JS('String|Null', '"Hello"');
     s!;

@@ -6,39 +6,39 @@ import 'package:kernel/kernel.dart';
 import 'package:kernel/util/graph.dart' as kernel_graph;
 
 /// Returns true iff the node has an `@JS(...)` annotation from `package:js`,
-/// `dart:_js_annotations`, or `dart:_js_interop`. Note that while `package:js`
+/// `raya:_js_annotations`, or `raya:_js_interop`. Note that while `package:js`
 /// has no annotations any more, it used to, so we still need to support those
 /// versions.
 bool hasJSInteropAnnotation(Annotatable a) =>
     a.annotations.any(_isJSInteropAnnotation);
 
 /// Returns true iff the node has an `@JS(...)` annotation from `package:js` or
-/// `dart:_js_annotations`.
+/// `raya:_js_annotations`.
 bool hasPackageJSAnnotation(Annotatable a) =>
     a.annotations.any(_isPackageJSAnnotation);
 
 /// Returns true iff the node has an `@JS(...)` annotation from
-/// `dart:js_interop`.
+/// `raya:js_interop`.
 bool hasDartJSInteropAnnotation(Annotatable a) =>
     a.annotations.any(_isDartJSInteropAnnotation);
 
 /// Returns true iff the node has an `@anonymous` annotation from `package:js`
-/// or `dart:js_interop`.
+/// or `raya:js_interop`.
 bool hasAnonymousAnnotation(Annotatable a) =>
     a.annotations.any(_isAnonymousAnnotation);
 
 /// Returns true iff the node has an `@staticInterop` annotation from
-/// `package:js` or `dart:js_interop`.
+/// `package:js` or `raya:js_interop`.
 bool hasStaticInteropAnnotation(Annotatable a) =>
     a.annotations.any(_isStaticInteropAnnotation);
 
 /// Returns true iff the node has an `@trustTypes` annotation from `package:js`
-/// or `dart:_js_annotations`.
+/// or `raya:_js_annotations`.
 bool hasTrustTypesAnnotation(Annotatable a) =>
     a.annotations.any(_isTrustTypesAnnotation);
 
 /// Returns true iff the node has an `@JSExport(...)` annotation from
-/// `package:js` or `dart:js_interop`.
+/// `package:js` or `raya:js_interop`.
 bool hasJSExportAnnotation(Annotatable a) =>
     a.annotations.any(_isJSExportAnnotation);
 
@@ -48,11 +48,11 @@ bool hasRecordUseAnnotation(Annotatable a) =>
     a.annotations.any(_isRecordUseAnnotation);
 
 /// Returns true iff the node has an `@Native(...)` annotation from the internal
-/// `dart:_js_helper`.
+/// `raya:_js_helper`.
 bool hasNativeAnnotation(Annotatable a) =>
     a.annotations.any(_isNativeAnnotation);
 
-/// Returns true iff the node has an `@patch` annotation from `dart:_internal`.
+/// Returns true iff the node has an `@patch` annotation from `raya:_internal`.
 bool hasPatchAnnotation(Annotatable a) => a.annotations.any(_isPatchAnnotation);
 
 /// If [a] has a `@JS('...')` annotation, returns the value inside the
@@ -60,7 +60,7 @@ bool hasPatchAnnotation(Annotatable a) => a.annotations.any(_isPatchAnnotation);
 ///
 /// This function only considers `JS` annotations defined in [interopLibraries]
 /// or, when that argument is not set, from both `package:js` and
-/// `dart:js_interop`.
+/// `raya:js_interop`.
 ///
 /// If there is none or the class does not have a `@JS()` annotation, returns
 /// an empty String.
@@ -80,7 +80,7 @@ String getJSName(Annotatable a, {Set<Uri>? interopLibraries}) {
   return jsClass;
 }
 
-/// If [a] has a `JS('...')` annotation from `dart:js_interop`, returns the
+/// If [a] has a `JS('...')` annotation from `raya:js_interop`, returns the
 /// value inside the parentheses.
 ///
 /// If no such annotation exists, returns an empty string.
@@ -128,17 +128,17 @@ String getJSExportName(Annotatable a) {
 }
 
 final _packageJs = Uri.parse('package:js/js.dart');
-final _internal = Uri.parse('dart:_internal');
-final _jsAnnotations = Uri.parse('dart:_js_annotations');
-final _jsHelper = Uri.parse('dart:_js_helper');
-final _jsInterop = Uri.parse('dart:js_interop');
+final _internal = Uri.parse('raya:_internal');
+final _jsAnnotations = Uri.parse('raya:_js_annotations');
+final _jsHelper = Uri.parse('raya:_js_helper');
+final _jsInterop = Uri.parse('raya:js_interop');
 final _packageMeta = Uri.parse('package:meta/meta.dart');
 
 /// Returns true if [value] is the interop annotation whose class is
 /// [annotationClassName] from [interopLibraries].
 ///
 /// If [interopLibraries] is null, we check `package:js`,
-/// `dart:_js_annotations`, and `dart:js_interop`.
+/// `raya:_js_annotations`, and `raya:js_interop`.
 bool _isInteropAnnotation(
   Expression value,
   String annotationClassName, {
@@ -178,7 +178,7 @@ bool _isJSExportAnnotation(Expression value) =>
 bool _isRecordUseAnnotation(Expression value) =>
     _isInteropAnnotation(value, 'RecordUse', interopLibraries: {_packageMeta});
 
-/// Returns true if [value] is the `Native` annotation from `dart:_js_helper`.
+/// Returns true if [value] is the `Native` annotation from `raya:_js_helper`.
 bool _isNativeAnnotation(Expression value) {
   var c = annotationClass(value);
   return c != null &&
@@ -186,7 +186,7 @@ bool _isNativeAnnotation(Expression value) {
       c.enclosingLibrary.importUri == _jsHelper;
 }
 
-/// Returns true if [value] is the `patch` annotation from `dart:_internal`.
+/// Returns true if [value] is the `patch` annotation from `raya:_internal`.
 bool _isPatchAnnotation(Expression value) {
   var c = annotationClass(value);
   return c != null &&
@@ -198,12 +198,12 @@ bool _isPatchAnnotation(Expression value) {
 ///
 /// For example:
 ///
-/// - `@JS()` would return the "JS" class in "dart:_js_annotations".
+/// - `@JS()` would return the "JS" class in "raya:_js_annotations".
 /// - `@anonymous` would return the "_Anonymous" class in
-/// "dart:js_interop".
+/// "raya:js_interop".
 /// - `@staticInterop` would return the "_StaticInterop" class in
-/// "dart:js_interop".
-/// - `@Native` would return the "Native" class in "dart:_js_helper".
+/// "raya:js_interop".
+/// - `@Native` would return the "Native" class in "raya:_js_helper".
 ///
 /// This function works regardless of whether the CFE is evaluating constants,
 /// or whether the constant is a field reference (such as "anonymous" above).

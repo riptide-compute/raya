@@ -1,13 +1,13 @@
 library #lib;
 import self as self;
-import "dart:ffi" as ffi;
-import "dart:core" as core;
-import "dart:_internal" as _in;
-import "dart:async" as asy;
-import "dart:io" as io;
+import "raya:ffi" as ffi;
+import "raya:core" as core;
+import "raya:_internal" as _in;
+import "raya:async" as asy;
+import "raya:io" as io;
 
-import "dart:ffi";
-import "dart:io";
+import "raya:ffi";
+import "raya:io";
 
 typedef Free = ffi::NativeFunction<(ffi::Pointer<ffi::NativeType>) → ffi::Void>;
 class A extends core::Object implements ffi::Finalizable {

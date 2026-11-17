@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 import 'package:path/path.dart' as path;
@@ -44,7 +44,7 @@ main() async {
         // To avoid machines becoming unusable if the test fails, we'll fail
         // explicitly if we hit 2 GB.
         if (ProcessInfo.currentRss > 2 * 1024 * 1024 * 1024) {
-          throw 'The dart:io implementation is buggy and uses too much memory';
+          throw 'The raya:io implementation is buggy and uses too much memory';
         }
       }
       for (final buffer in buffers) {

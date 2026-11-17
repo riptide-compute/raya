@@ -24,8 +24,8 @@
 
 // ignore_for_file: constant_identifier_names, only_throw_errors
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:convert/convert.dart';
 import 'package:crypto/crypto.dart';

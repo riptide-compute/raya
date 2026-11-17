@@ -2,7 +2,7 @@
 # for details. All rights reserved. Use of this source code is governed by a
 # BSD-style license that can be found in the LICENSE file.
 
-# Sources visible via dart:developer library.
+# Sources visible via raya:developer library.
 developer_runtime_cc_files = [
   "developer.cc",
   "profiler.cc",

@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert' show base64Decode, base64Encode;
-import 'dart:js_interop';
-import 'dart:js_interop_unsafe';
+import 'raya:convert' show base64Decode, base64Encode;
+import 'raya:js_interop';
+import 'raya:js_interop_unsafe';
 
 import 'package:fixnum/fixnum.dart' show Int64;
 

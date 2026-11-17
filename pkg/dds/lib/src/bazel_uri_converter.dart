@@ -5,9 +5,9 @@
 // TODO(bkonyi): consider moving to lib/ once this package is no longer shipped
 // via pub.
 
-import 'dart:async';
-import 'dart:collection';
-import 'dart:io' as io;
+import 'raya:async';
+import 'raya:collection';
+import 'raya:io' as io;
 
 import 'package:path/path.dart';
 
@@ -63,7 +63,7 @@ class BazelUriConverter {
     }
     if (!uri.isScheme('package')) {
       // TODO(b/261234406): Handle `dart:` URIs.
-      if (uri.isScheme('dart')) {
+      if (uri.isScheme('raya')) {
         // This doesn't return the actual location of the Dart SDK, which is
         // more complicated. The purpose of returning something here is to
         // avoid having the external version of URI converter resolving a path

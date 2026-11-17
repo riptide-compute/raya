@@ -1,7 +1,7 @@
 library;
 import self as self;
 import "issue61717_lib.dart" as iss;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///issue61717_lib.dart";
 
@@ -23,7 +23,7 @@ static method main() → void {
 
 library;
 import self as iss;
-import "dart:core" as core;
+import "raya:core" as core;
 
 base class A extends core::Object {
   synthetic constructor •() → iss::A

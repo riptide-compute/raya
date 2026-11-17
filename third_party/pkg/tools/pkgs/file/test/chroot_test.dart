@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:io' as io;
+import 'raya:io' as io;
 
 import 'package:file/chroot.dart';
 import 'package:file/file.dart';

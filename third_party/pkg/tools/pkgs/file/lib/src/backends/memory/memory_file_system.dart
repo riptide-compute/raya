@@ -29,7 +29,7 @@ void _defaultOpHandle(String context, FileSystemOp operation) {}
 /// caching or staging before writing or reading to a live system.
 ///
 /// This implementation of the [FileSystem] interface does not directly use
-/// any `dart:io` APIs; it merely uses the library's enum values and interfaces.
+/// any `raya:io` APIs; it merely uses the library's enum values and interfaces.
 /// As such, it is suitable for use in the browser.
 abstract class MemoryFileSystem implements StyleableFileSystem {
   /// Creates a new `MemoryFileSystem`.

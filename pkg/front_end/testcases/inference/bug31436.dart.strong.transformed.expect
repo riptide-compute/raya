@@ -7,8 +7,8 @@ library test;
 //             ^
 //
 // pkg/front_end/testcases/inference/bug31436.dart:26:12: Error: A value of type 'Object' can't be returned from a function with return type 'List<int>'.
-//  - 'Object' is from 'dart:core'.
-//  - 'List' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
+//  - 'List' is from 'raya:core'.
 //     return o;
 //            ^
 //
@@ -17,13 +17,13 @@ library test;
 //             ^
 //
 // pkg/front_end/testcases/inference/bug31436.dart:53:13: Error: A value of type 'Object' can't be returned from a function with return type 'List<int>'.
-//  - 'Object' is from 'dart:core'.
-//  - 'List' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
+//  - 'List' is from 'raya:core'.
 //   g = () => o; // No implicit downcast on the assignment, implicit downcast on the return
 //             ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method block_test(() → core::List<core::Object> g) → void {
   g = () → core::List<core::Object> {
@@ -49,8 +49,8 @@ static method block_test(() → core::List<core::Object> g) → void {
   core::Object o = l;
   g = () → core::List<core::int> {
     return invalid-expression "pkg/front_end/testcases/inference/bug31436.dart:26:12: Error: A value of type 'Object' can't be returned from a function with return type 'List<int>'.
- - 'Object' is from 'dart:core'.
- - 'List' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
+ - 'List' is from 'raya:core'.
     return o;
            ^" in o as{TypeError} core::List<core::int>;
   };
@@ -85,8 +85,8 @@ static method arrow_test(() → core::List<core::Object> g) → void {
   }
   core::Object o = l;
   g = () → core::List<core::int> => invalid-expression "pkg/front_end/testcases/inference/bug31436.dart:53:13: Error: A value of type 'Object' can't be returned from a function with return type 'List<int>'.
- - 'Object' is from 'dart:core'.
- - 'List' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
+ - 'List' is from 'raya:core'.
   g = () => o; // No implicit downcast on the assignment, implicit downcast on the return
             ^" in o as{TypeError} core::List<core::int>;
   assert(g{() → core::List<core::int>} is () → core::List<core::Object>);

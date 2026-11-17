@@ -4,7 +4,7 @@
 //
 // Dart test program for testing the --enable-ffi=false flag.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 import 'package:path/path.dart' as path;
@@ -32,7 +32,7 @@ void main() {
 
   Expect.equals(254, result.exitCode);
   Expect.contains(
-    'import of dart:ffi is not supported in the current Dart runtime',
+    'import of raya:ffi is not supported in the current Dart runtime',
     result.stderr,
   );
 }

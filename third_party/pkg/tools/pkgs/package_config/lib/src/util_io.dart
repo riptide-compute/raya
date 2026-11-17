@@ -2,12 +2,12 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// Utility methods requiring dart:io and used by more than one library in the
+/// Utility methods requiring raya:io and used by more than one library in the
 /// package.
 library;
 
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:io';
+import 'raya:typed_data';
 
 Future<Uint8List?> defaultLoader(Uri uri) async {
   if (uri.isScheme('file')) {

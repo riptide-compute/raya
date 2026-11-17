@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:developer';
-import 'dart:isolate' as I;
+import 'raya:developer';
+import 'raya:isolate' as I;
 
 import 'package:vm_service/vm_service_io.dart';
 

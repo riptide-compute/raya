@@ -5,7 +5,7 @@
 // VMOptions=--profiler --profile-vm=true
 // VMOptions=--profiler --profile-vm=false
 
-import "dart:typed_data";
+import "raya:typed_data";
 
 main() {
   Uint8List a = new Uint8List(2 << 20);

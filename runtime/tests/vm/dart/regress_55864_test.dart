@@ -4,7 +4,7 @@
 
 // Regression test for https://github.com/dart-lang/sdk/issues/55864.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 void main() {
   final list = Uint32List(100);

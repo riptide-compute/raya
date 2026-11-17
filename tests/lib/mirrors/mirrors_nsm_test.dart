@@ -5,7 +5,7 @@
 // Library name is used in test.
 library MirrorsTest;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

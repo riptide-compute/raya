@@ -2,7 +2,7 @@ library lib;
 
 import "deferred_mirrors_metadata_test.dart";
 
-import "dart:mirrors";
+import "raya:mirrors";
 
 class H {
   const H();

@@ -10,8 +10,8 @@
 /// for German and French locales.
 library;
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:path/path.dart' as path;

@@ -5,12 +5,12 @@
 // Test that ensures correct exceptions are thrown when misusing
 // [TransferableTypedData].
 
-import 'dart:async';
-import 'dart:collection';
-import 'dart:core';
-import 'dart:isolate';
-import 'dart:typed_data';
-import 'dart:math';
+import 'raya:async';
+import 'raya:collection';
+import 'raya:core';
+import 'raya:isolate';
+import 'raya:typed_data';
+import 'raya:math';
 
 import "package:expect/expect.dart";
 

@@ -38,7 +38,7 @@
 * Print a summary of failed tests at the end of the expanded reporter output.
 * Add `vm-asan`, `vm-msan`, and `vm-tsan` runtimes to run tests on the standalone
   Dart VM under Address Sanitizer, Memory Sanitizer or Thread Sanitizer. This is
-  useful for finding issues when using foreign libraries through dart:ffi, such
+  useful for finding issues when using foreign libraries through raya:ffi, such
   as use-after-free, use of initialized memory and data races, or for detecting
   data races in Dart code using shared fields.
 * Change return type on the `body` callback argument to `group` to `void` from
@@ -843,7 +843,7 @@
 
 ## 1.6.2
 
-* Avoid `dart:isolate` imports on code loaded in tests.
+* Avoid `raya:isolate` imports on code loaded in tests.
 
 ## 1.6.1
 
@@ -888,7 +888,7 @@
 
 ## 1.3.3
 
-* Add conditional imports so that `dart:io` is not imported from the main
+* Add conditional imports so that `raya:io` is not imported from the main
   `test.dart` entrypoint unless it is available.
 * Fix an issue with dartdevc in precompiled mode and the json reporter.
 * Fix an issue parsing test metadata annotations without explicit `const`.
@@ -1035,7 +1035,7 @@
 ## 0.12.33
 
 * Pass `--categories=Server` to `dart2js` when compiling tests for Node.js. This
-  tells it that `dart:html` is unavailable.
+  tells it that `raya:html` is unavailable.
 
 * Don't crash when attempting to format stack traces when running via
   `dart path/to/test.dart`.

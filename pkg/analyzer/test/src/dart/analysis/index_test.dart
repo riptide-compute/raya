@@ -407,7 +407,7 @@ Prefixes: (unprefixed),p
 
   test_ClassElement_reference_definedInSdk() async {
     var result = await _indexTestCode(r'''
-import 'dart:math';
+import 'raya:math';
 Random v1;
 //     ^^
 // [diag.notInitializedNonNullableVariable] The non-nullable variable 'v1' must be initialized.
@@ -415,7 +415,7 @@ Random v2;
 //     ^^
 // [diag.notInitializedNonNullableVariable] The non-nullable variable 'v2' must be initialized.
 ''');
-    var element = result.findElement.importFind('dart:math').class_('Random');
+    var element = result.findElement.importFind('raya:math').class_('Random');
     assertElementIndexText(result, element, r'''
 20 2:1 |Random| IS_REFERENCED_BY
 31 3:1 |Random| IS_REFERENCED_BY
@@ -4712,15 +4712,15 @@ Prefixes: (unprefixed),p
 
   test_TopLevelFunctionElement_loadLibrary() async {
     var result = await _indexTestCode('''
-import 'dart:math' deferred as math;
+import 'raya:math' deferred as math;
 //     ^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:math'.
+// [diag.unusedImport] Unused import: 'raya:math'.
 
 void f() {
   math.loadLibrary();
 }
 ''');
-    var mathLib = result.findElement.import('dart:math').importedLibrary!;
+    var mathLib = result.findElement.import('raya:math').importedLibrary!;
     var element = mathLib.loadLibraryFunction;
     assertElementIndexText(result, element, r'''
 56 4:8 |loadLibrary| IS_INVOKED_BY qualified

@@ -1,9 +1,9 @@
 library;
 import self as self;
-import "dart:core" as core;
-import "dart:_js_helper" as _js;
+import "raya:core" as core;
+import "raya:_js_helper" as _js;
 
-import "dart:_js_helper";
+import "raya:_js_helper";
 
 class Class extends core::Object {
   field dynamic instanceField;

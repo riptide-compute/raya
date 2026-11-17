@@ -5,8 +5,8 @@
 @TestOn('vm')
 library;
 
-import 'dart:collection' show MapMixin;
-import 'dart:mirrors';
+import 'raya:collection' show MapMixin;
+import 'raya:mirrors';
 
 import 'package:protobuf/meta.dart'
     show GeneratedMessage_reservedNames, ProtobufEnum_reservedNames;
@@ -60,7 +60,7 @@ void main() {
 
     final expected =
         findMemberNames(meta.importFrom, #PbMapMixin)
-          ..addAll(findMemberNames('dart:collection', #MapMixin))
+          ..addAll(findMemberNames('raya:collection', #MapMixin))
           ..removeAll(GeneratedMessage_reservedNames);
 
     expect(

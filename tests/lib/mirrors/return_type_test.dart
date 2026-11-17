@@ -5,7 +5,7 @@
 /// Test of [MethodMirror.returnType].
 library test.return_type_test;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'stringify.dart';
 

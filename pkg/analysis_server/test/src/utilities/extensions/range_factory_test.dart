@@ -927,7 +927,7 @@ foo() {} // 1
 
   Future<void> test_topLevel_withDirectives_leading() async {
     await resolveTestCode('''
-import 'dart:async';
+import 'raya:async';
 
 // 1
 int foo = 1;
@@ -943,7 +943,7 @@ int bar = 2;
 
   Future<void> test_topLevel_withDirectives_leadingAndTrailing() async {
     await resolveTestCode('''
-import 'dart:async';
+import 'raya:async';
 
 // 2
 int foo = 1; // 3
@@ -960,7 +960,7 @@ int bar = 1; // 5
   Future<void>
   test_topLevel_withDirectives_leadingAndTrailing_withClassBraceTrailing() async {
     await resolveTestCode('''
-import 'dart:async';
+import 'raya:async';
 
 // 2
 int foo = 1; // 3
@@ -976,7 +976,7 @@ int bar = 1; // 5
 
   Future<void> test_topLevel_withDirectives_trailing() async {
     await resolveTestCode('''
-import 'dart:async';
+import 'raya:async';
 
 int foo = 1; // 1
 int bar = 2; // 2

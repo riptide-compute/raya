@@ -4,9 +4,9 @@
 /// A library to connect to a Webkit Inspection Protocol server (like Chrome).
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io' show HttpClient, HttpClientResponse, IOException, WebSocket;
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io' show HttpClient, HttpClientResponse, IOException, WebSocket;
 
 import 'src/console.dart';
 import 'src/debugger.dart';

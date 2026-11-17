@@ -12,8 +12,8 @@ library hash_map2_test;
 import "package:expect/expect.dart";
 import 'package:expect/variations.dart' as v;
 
-import 'dart:collection';
-import 'dart:math' as math;
+import 'raya:collection';
+import 'raya:math' as math;
 
 testSet(Set newSet(), Set newSetFrom(Iterable from)) {
   Set gen(int from, int to) =>

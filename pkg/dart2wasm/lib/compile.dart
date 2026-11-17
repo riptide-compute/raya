@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:front_end/src/api_prototype/file_system.dart' show FileSystem;
 import 'package:front_end/src/api_unstable/vm.dart'
@@ -137,22 +137,22 @@ class CFECompileTimeErrors extends CompilationError {
 
 List<String> librariesToIndex(wasm.Mode mode) {
   return [
-    "dart:_boxed_bool",
-    "dart:_boxed_double",
-    "dart:_boxed_int",
-    "dart:_compact_hash",
-    "dart:_internal",
-    "dart:_js_helper",
-    "dart:_js_types",
-    "dart:_list",
-    "dart:_string",
-    "dart:_wasm",
-    "dart:async",
-    "dart:collection",
-    "dart:core",
-    "dart:ffi",
-    "dart:typed_data",
-    if (mode == .standalone) "dart:_embedder",
+    "raya:_boxed_bool",
+    "raya:_boxed_double",
+    "raya:_boxed_int",
+    "raya:_compact_hash",
+    "raya:_internal",
+    "raya:_js_helper",
+    "raya:_js_types",
+    "raya:_list",
+    "raya:_string",
+    "raya:_wasm",
+    "raya:async",
+    "raya:collection",
+    "raya:core",
+    "raya:ffi",
+    "raya:typed_data",
+    if (mode == .standalone) "raya:_embedder",
   ];
 }
 
@@ -772,13 +772,13 @@ Future<ModuleStrategy> _createModuleStrategy(
   return DefaultModuleStrategy(coreTypes, component, options);
 }
 
-// Patches `dart:_internal`s `mainTearOff{0,1,2}` getters.
+// Patches `raya:_internal`s `mainTearOff{0,1,2}` getters.
 void _patchMainTearOffs(CoreTypes coreTypes, Component component) {
   final mainMethod = component.mainMethod!;
   final mainMethodType = mainMethod.computeSignatureOrFunctionType();
 
   Procedure lookup(String name) {
-    return coreTypes.index.getTopLevelProcedure('dart:_internal', name);
+    return coreTypes.index.getTopLevelProcedure('raya:_internal', name);
   }
 
   (Procedure, DartType) lookupWithType(String name) {

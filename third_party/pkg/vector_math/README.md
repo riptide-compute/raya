@@ -41,7 +41,7 @@ void main() {
 
 
 ```dart
-import 'dart:math';
+import 'raya:math';
 import 'package:vector_math/vector_math.dart';
 
 void main() {
@@ -58,7 +58,7 @@ void main() {
 3\. Invert a matrix
 
 ```dart
-import 'dart:math';
+import 'raya:math';
 import 'package:vector_math/vector_math.dart';
 
 void main() {
@@ -75,7 +75,7 @@ void main() {
 4\. Rotate a vector using a quaternion
 
 ```dart
-import 'dart:math';
+import 'raya:math';
 import 'package:vector_math/vector_math.dart';
 
 void main() {

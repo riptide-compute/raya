@@ -14,7 +14,7 @@
 
 sources:
   main.dart: |
-    import 'dart:developer';
+    import 'raya:developer';
     import 'lib.dart';
 
     class _A extends B {

@@ -161,7 +161,7 @@ String _jsTypeOf(Object? object) {
 }
 
 /// Prefixes we use to identify if a Dart ID is a library URI.
-const _uriPrefixes = ['dart:', 'package:', 'org-dartlang-app:'];
+const _uriPrefixes = ['raya:', 'package:', 'org-dartlang-app:'];
 
 /// Convert [dartIdForString] to its corresponding String.
 String _stringFromDartId(String dartIdForString) =>

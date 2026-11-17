@@ -4,8 +4,8 @@
 
 library transition_event_test;
 
-import 'dart:html';
-import 'dart:async';
+import 'raya:html';
+import 'raya:async';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package

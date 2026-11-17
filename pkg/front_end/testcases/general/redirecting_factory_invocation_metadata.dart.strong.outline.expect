@@ -1,7 +1,7 @@
 @/*original=name::Const::•*/ const name::Const::internal()
 library name;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart" as self;
 export "org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart";

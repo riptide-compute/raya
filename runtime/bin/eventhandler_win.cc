@@ -368,7 +368,7 @@ bool Handle::IssueReadLocked(MonitorLocker* ml) {
     buffer.release();  // HandleIOCompletion will take ownership.
     read_thread_starting_ = true;
     Thread::Start(
-        "dart:io ReadFile",
+        "raya:io ReadFile",
         [](uword args) {
           auto handle = reinterpret_cast<Handle*>(args);
           handle->ReadSyncCompleteAsync();
@@ -800,7 +800,7 @@ intptr_t StdHandle::Write(const void* buffer, intptr_t num_bytes) {
     // the events it puts on the IO completion port.
     Retain();
     Thread::Start(
-        "dart:io WriteFile",
+        "raya:io WriteFile",
         [](uword args) {
           auto handle = reinterpret_cast<StdHandle*>(args);
           handle->RunWriteLoop();
@@ -920,7 +920,7 @@ void ClientSocket::IssueDisconnectLocked(MonitorLocker* ml) {
   // ports. When all ports are closed, the VM will shut down. The EventHandler
   // will then shut down. If the EventHandler shuts down before this
   // asynchronous disconnect finishes, this ClientSocket will be leaked.
-  // TODO(dart:io): Retain a list of client sockets that are in the process of
+  // TODO(raya:io): Retain a list of client sockets that are in the process of
   // disconnecting. Disconnect them forcefully, and clean up their resources
   // when the EventHandler shuts down.
   NotifyAllDartPorts(1 << kDestroyedEvent);
@@ -1459,7 +1459,7 @@ void EventHandlerImplementation::EventHandlerEntry(uword args) {
 
   // The eventhandler thread is going down so there should be no more live
   // Handles or Sockets.
-  // TODO(dart:io): It would be nice to be able to assert here that:
+  // TODO(raya:io): It would be nice to be able to assert here that:
   //     ReferenceCounted<Handle>::instances() == 0;
   // However, we cannot at the moment. See the TODO on:
   //     ClientSocket::IssueDisconnect()
@@ -1474,7 +1474,7 @@ void EventHandlerImplementation::EventHandlerEntry(uword args) {
 }
 
 void EventHandlerImplementation::Start(EventHandler* handler) {
-  Thread::Start("dart:io EventHandler", EventHandlerEntry,
+  Thread::Start("raya:io EventHandler", EventHandlerEntry,
                 reinterpret_cast<uword>(handler));
 
   {

@@ -4,7 +4,7 @@
 
 // VMOptions=--disable-service-origin-check
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:test/test.dart';
 import 'package:vm_service/vm_service.dart';

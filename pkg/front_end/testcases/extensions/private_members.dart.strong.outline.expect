@@ -10,7 +10,7 @@ static method errors() → dynamic
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension _PrivateExtension on core::String {
   method publicMethod1 = self2::_PrivateExtension|publicMethod1;

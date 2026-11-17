@@ -4,8 +4,8 @@
 
 // https://github.com/dart-lang/sdk/issues/35778
 
-import "dart:async";
-import "dart:isolate";
+import "raya:async";
+import "raya:isolate";
 
 import "package:expect/expect.dart";
 

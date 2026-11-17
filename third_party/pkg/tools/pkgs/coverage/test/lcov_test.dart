@@ -5,8 +5,8 @@
 @Tags(['integration'])
 library;
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:coverage/coverage.dart';
 import 'package:coverage/src/util.dart';

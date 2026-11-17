@@ -11,7 +11,7 @@ library;
 //                                     ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static field <T extends core::num = dynamic>(T) → T extendsNumReturnArg = <S extends core::num>(S s) → S => s;
 static method functionInvocations() → dynamic {

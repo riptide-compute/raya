@@ -1,4 +1,4 @@
-import "dart:core";
+import "raya:core";
 
 import "foo.dart";
 export "bar.dart";

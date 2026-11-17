@@ -4,7 +4,7 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:async';
+import 'raya:async';
 
 import 'catch_errors.dart';
 

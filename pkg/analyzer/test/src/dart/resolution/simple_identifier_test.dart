@@ -18,7 +18,7 @@ main() {
 class SimpleIdentifierResolutionTest extends PubPackageResolutionTest {
   test_dynamic_explicitCore_withPrefix_referenceWithout() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:core' as mycore;
+import 'raya:core' as mycore;
 
 main() {
   dynamic;

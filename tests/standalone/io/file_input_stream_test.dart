@@ -7,8 +7,8 @@
 // OtherResources=readline_test1.dat
 // OtherResources=readline_test2.dat
 
-import "dart:convert";
-import "dart:io";
+import "raya:convert";
+import "raya:io";
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

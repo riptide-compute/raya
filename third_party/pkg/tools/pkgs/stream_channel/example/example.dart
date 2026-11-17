@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'package:stream_channel/isolate_channel.dart';
 import 'package:stream_channel/stream_channel.dart';
@@ -102,7 +102,7 @@ Future<void> main() async {
   //   * The `DelegatingStreamController<T>` class can be extended to build a
   //     basis for wrapping other `StreamChannel<T>` objects.
   //   * The `jsonDocument` transformer converts events to/from JSON, using
-  //     the `json` codec from `dart:convert`.
+  //     the `json` codec from `raya:convert`.
   //   * `package:json_rpc_2` directly builds on top of
   //     `package:stream_channel`, so any compatible transport can be used to
   //      create interactive client/server or peer-to-peer applications (i.e.

@@ -5,8 +5,8 @@
 // TODO(https://github.com/dart-lang/sdk/issues/48161) investigate whether we
 // can delete this file or not.
 
-import 'dart:async';
-import 'dart:io' as io;
+import 'raya:async';
+import 'raya:io' as io;
 
 import 'package:collection/collection.dart';
 import 'package:devtools_shared/devtools_shared.dart';

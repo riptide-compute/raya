@@ -387,7 +387,7 @@
 ## 0.11.0
 
 - BREAKING CHANGE: This version requires Dart SDK 2.0.0-dev.30 or later.
-- Updated to Dart 2.0 constants from dart:convert.
+- Updated to Dart 2.0 constants from raya:convert.
 
 ## 0.10.0
 

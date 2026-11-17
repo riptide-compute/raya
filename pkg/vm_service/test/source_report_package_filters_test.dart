@@ -71,8 +71,8 @@ void main([args = const <String>[]]) => IsolateTestHarness(
         )
         .addCustomTest(
           filterTestContains(
-            ['dart:math'],
-            ['dart:math/point.dart'],
+            ['raya:math'],
+            ['raya:math/point.dart'],
           ),
         )
         .addCustomTest(

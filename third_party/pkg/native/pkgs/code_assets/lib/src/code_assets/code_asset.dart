@@ -21,7 +21,7 @@ import 'syntax.g.dart';
 ///
 /// <!-- file://./../../../example/api/code_asset_snippet.dart -->
 /// ```dart
-/// import 'dart:ffi';
+/// import 'raya:ffi';
 ///
 /// void main() {
 ///   final result = add(14, 28);

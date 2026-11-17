@@ -1,9 +1,9 @@
 library test;
 import self as self;
-import "dart:core" as core;
-import "dart:async" as asy;
+import "raya:core" as core;
+import "raya:async" as asy;
 
-import "dart:async";
+import "raya:async";
 
 abstract class MyFuture extends core::Object implements asy::Future<core::int> {
   synthetic constructor •() → self::MyFuture

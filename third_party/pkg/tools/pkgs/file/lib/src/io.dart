@@ -4,13 +4,13 @@
 
 /// For internal use only!
 ///
-/// This exposes the subset of the `dart:io` interfaces that are required by
+/// This exposes the subset of the `raya:io` interfaces that are required by
 /// the `file` package. The `file` package re-exports these interfaces (or in
 /// some cases, implementations of these interfaces by the same name), so this
 /// file need not be exposes publicly and exists for internal use only.
 library;
 
-export 'dart:io'
+export 'raya:io'
     show
         Directory,
         File,

@@ -380,10 +380,10 @@ class WidgetCreatorTracker {
   /// method.
   Class? _widgetFactoryClass;
 
-  /// The _HasCreationLocation class defined in the `dart:developer` library.
+  /// The _HasCreationLocation class defined in the `raya:developer` library.
   Class? _developerHasCreationLocationClass;
 
-  /// The CreationLocation class defined in the `dart:developer` library.
+  /// The CreationLocation class defined in the `raya:developer` library.
   Class? _developerCreationLocationClass;
 
   void _resolveWellKnownClasses(Iterable<Library> libraries) {
@@ -417,8 +417,8 @@ class WidgetCreatorTracker {
         }
       }
 
-      // New Case: Search for classes in `dart:developer`
-      if (importUri.isScheme('dart') && importUri.path == 'developer') {
+      // New Case: Search for classes in `raya:developer`
+      if (importUri.isScheme('raya') && importUri.path == 'developer') {
         for (Class class_ in library.classes) {
           if (class_.name == '_HasCreationLocation') {
             _developerHasCreationLocationClass = class_;
@@ -576,7 +576,7 @@ class WidgetCreatorTracker {
     _resolveWellKnownClasses(moduleLibraries);
 
     if (!_foundClasses) {
-      // Neither package:flutter nor dart:developer tracking classes found.
+      // Neither package:flutter nor raya:developer tracking classes found.
       return;
     }
 
@@ -673,7 +673,7 @@ class WidgetCreatorTracker {
             final ConstructorInvocation invocation) {
       final Class enclosingClass = invocation.target.enclosingClass;
       if (enclosingClass.name == 'pragma' &&
-          enclosingClass.enclosingLibrary.importUri.toString() == 'dart:core') {
+          enclosingClass.enclosingLibrary.importUri.toString() == 'raya:core') {
         if (invocation.arguments.positional.isNotEmpty) {
           final Expression firstArg = invocation.arguments.positional.first;
           if (firstArg is StringLiteral) {
@@ -703,7 +703,7 @@ class WidgetCreatorTracker {
         final Class enclosingClass = constant.classNode;
         if (enclosingClass.name == 'pragma' &&
             enclosingClass.enclosingLibrary.importUri.toString() ==
-                'dart:core') {
+                'raya:core') {
           for (final Constant value in constant.fieldValues.values) {
             if (value is StringConstant) {
               return value.value;
@@ -930,7 +930,7 @@ class WidgetCreatorTracker {
 }
 
 /// Holds the set of creation location classes, either
-/// from `package:flutter` or `dart:developer`.
+/// from `package:flutter` or `raya:developer`.
 class _TrackingClasses {
   final Class hasCreationLocationClass;
   final Class locationClass;

@@ -11,7 +11,7 @@
 ///
 /// To use this library in your code:
 /// ```dart
-/// import 'dart:convert';
+/// import 'raya:convert';
 /// ```
 /// Two commonly used converters are the top-level instances of
 /// [JsonCodec] and [Utf8Codec], named [json] and [utf8], respectively.
@@ -162,9 +162,9 @@
 /// {@category Core}
 library dart.convert;
 
-import 'dart:async';
-import 'dart:typed_data';
-import 'dart:_internal' show CastConverter, checkNotNullable, parseHexByte;
+import 'raya:async';
+import 'raya:typed_data';
+import 'raya:_internal' show CastConverter, checkNotNullable, parseHexByte;
 
 part 'ascii.dart';
 part 'base64.dart';

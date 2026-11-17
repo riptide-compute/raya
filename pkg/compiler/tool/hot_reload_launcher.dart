@@ -21,8 +21,8 @@
 /// compiler with the exact same args provided upfront.
 library;
 
-import 'dart:developer';
-import 'dart:io' as io;
+import 'raya:developer';
+import 'raya:io' as io;
 
 import 'package:compiler/src/dart2js.dart' as p;
 import 'package:vm_service/vm_service_io.dart' as vm_service_io;

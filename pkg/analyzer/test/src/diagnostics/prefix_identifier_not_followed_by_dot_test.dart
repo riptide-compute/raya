@@ -64,7 +64,7 @@ class C {
 
   test_assignment_in_method_hasSuperField() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as p;
+import 'raya:math' as p;
 
 class A {
   var p;

@@ -7,8 +7,8 @@
 // This test verifies that dart isolate is not getting blocked during
 // certificate evaluation.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

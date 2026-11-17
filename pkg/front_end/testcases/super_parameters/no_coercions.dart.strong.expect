@@ -59,7 +59,7 @@ library;
 //                            ^
 //
 // pkg/front_end/testcases/super_parameters/no_coercions.dart:78:42: Error: The argument type 'X Function<X>(Object)' can't be assigned to the parameter type 'bool Function(Object)'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //     required X Function<X>(Object) super.f1, // Error.
 //                                          ^
 //
@@ -68,7 +68,7 @@ library;
 //                                        ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class A1 extends core::Object {
   constructor •(core::int x) → self::A1
@@ -192,7 +192,7 @@ class B7 extends self::A7 {
     : super self::A7::•(x1: invalid-expression "pkg/front_end/testcases/super_parameters/no_coercions.dart:76:28: Error: The argument type 'dynamic' can't be assigned to the parameter type 'int'.
     required dynamic super.x1, // Error.
                            ^" in x1 as{TypeError} core::int, f1: invalid-expression "pkg/front_end/testcases/super_parameters/no_coercions.dart:78:42: Error: The argument type 'X Function<X>(Object)' can't be assigned to the parameter type 'bool Function(Object)'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
     required X Function<X>(Object) super.f1, // Error.
                                          ^" in f1 as{TypeError} (core::Object) → core::bool, g1: invalid-expression "pkg/front_end/testcases/super_parameters/no_coercions.dart:80:40: Error: The argument type 'void Function<X>(X)' can't be assigned to the parameter type 'void Function(dynamic)'.
     required void Function<X>(X) super.g1, // Error.

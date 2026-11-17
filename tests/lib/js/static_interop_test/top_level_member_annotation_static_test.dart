@@ -3,9 +3,9 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // Test that top-level external members need an @JS annotation even if the
-// library has one when using dart:js_interop.
+// library has one when using raya:js_interop.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 external int field;
 //           ^

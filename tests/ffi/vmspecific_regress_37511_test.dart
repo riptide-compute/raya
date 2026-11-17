@@ -2,13 +2,13 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 //
-// Dart test program for testing dart:ffi struct pointers.
+// Dart test program for testing raya:ffi struct pointers.
 //
 // VMOptions=--deterministic
 //
 // SharedObjects=ffi_test_functions
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'dylib_utils.dart';
 import 'ffi_test_helpers.dart';

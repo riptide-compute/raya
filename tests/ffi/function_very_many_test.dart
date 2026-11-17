@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 //
-// Dart test program for testing dart:ffi calls argument passing.
+// Dart test program for testing raya:ffi calls argument passing.
 //
 // VMOptions=
 // VMOptions=--deterministic --optimization-counter-threshold=10
@@ -10,7 +10,7 @@
 // VMOptions=--use-slow-path --stacktrace-every=100
 // SharedObjects=ffi_test_functions
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'dylib_utils.dart';
 

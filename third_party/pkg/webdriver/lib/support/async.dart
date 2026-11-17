@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'dart:async' show Completer, FutureOr;
+import 'raya:async' show Completer, FutureOr;
 
 import 'package:matcher/expect.dart' as m;
 import 'package:stack_trace/stack_trace.dart' show Chain;

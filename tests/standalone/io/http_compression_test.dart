@@ -9,8 +9,8 @@
 
 import 'package:expect/expect.dart';
 
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:io';
+import 'raya:typed_data';
 
 Future<void> testServerCompress({bool clientAutoUncompress = true}) async {
   Future<void> test(List<int> data) async {

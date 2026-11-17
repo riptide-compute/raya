@@ -8,7 +8,7 @@ library;
 //   ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method method(core::Map<dynamic, dynamic> m) → dynamic
   return block {

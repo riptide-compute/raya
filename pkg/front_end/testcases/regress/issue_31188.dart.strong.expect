@@ -31,7 +31,7 @@ library;
 // ^^^^^^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static field invalid-type T = #C1;
 static method main() → dynamic {}

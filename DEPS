@@ -236,13 +236,6 @@ deps = {
       "condition": "checkout_javascript_engines and host_os == 'linux' and host_cpu == 'x64'",
       "dep_type": "cipd",
   },
-  Var("dart_root") + "/third_party/devtools": {
-      "packages": [{
-          "package": "dart/third_party/flutter/devtools",
-          "version": "git_revision:" + Var("devtools_rev"),
-      }],
-      "dep_type": "cipd",
-  },
   Var("dart_root") + "/third_party/devtools_src": {
       "url": Var("dart_git") + "external/github.com/flutter/devtools.git" +
       "@" + Var("devtools_rev"),

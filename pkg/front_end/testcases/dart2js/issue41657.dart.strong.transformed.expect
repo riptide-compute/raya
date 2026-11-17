@@ -6,7 +6,7 @@ library;
 // const assertLegacySubtyping1b = const <Null>[] as List<int>;
 //                                                ^
 // pkg/front_end/testcases/dart2js/issue41657.dart:10:48: Context: Expected constant '<Null>[]' to be of type 'List<int>', but was of type 'List<Null>'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // const assertLegacySubtyping1b = const <Null>[] as List<int>;
 //                                                ^
 // pkg/front_end/testcases/dart2js/issue41657.dart:10:7: Context: While analyzing:
@@ -17,7 +17,7 @@ library;
 // const assertLegacySubtyping2b = const <int?>[] as List<int>;
 //                                                ^
 // pkg/front_end/testcases/dart2js/issue41657.dart:12:48: Context: Expected constant '<int?>[]' to be of type 'List<int>', but was of type 'List<int?>'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // const assertLegacySubtyping2b = const <int?>[] as List<int>;
 //                                                ^
 // pkg/front_end/testcases/dart2js/issue41657.dart:12:7: Context: While analyzing:
@@ -25,7 +25,7 @@ library;
 //       ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static final field core::bool isLegacySubtyping1a = #C1 is core::List<core::int>;
 static const field core::bool isLegacySubtyping1b = #C2;
@@ -33,17 +33,17 @@ static final field core::bool isLegacySubtyping2a = #C3 is core::List<core::int>
 static const field core::bool isLegacySubtyping2b = #C2;
 static final field core::List<core::int> assertLegacySubtyping1a = #C1 as core::List<core::int>;
 static const field core::List<core::int> assertLegacySubtyping1b = invalid-expression "Expected constant '<Null>[]' to be of type 'List<int>', but was of type 'List<Null>'.
- - 'List' is from 'dart:core'.";
+ - 'List' is from 'raya:core'.";
 static final field core::List<core::int> assertLegacySubtyping2a = #C3 as core::List<core::int>;
 static const field core::List<core::int> assertLegacySubtyping2b = invalid-expression "Expected constant '<int?>[]' to be of type 'List<int>', but was of type 'List<int?>'.
- - 'List' is from 'dart:core'.";
+ - 'List' is from 'raya:core'.";
 static method main() → void {
   self::expect(self::isLegacySubtyping1a, #C2);
   self::expect(self::isLegacySubtyping2a, #C2);
   self::expect(self::assertLegacySubtyping1a, invalid-expression "Expected constant '<Null>[]' to be of type 'List<int>', but was of type 'List<Null>'.
- - 'List' is from 'dart:core'.");
+ - 'List' is from 'raya:core'.");
   self::expect(self::assertLegacySubtyping2a, invalid-expression "Expected constant '<int?>[]' to be of type 'List<int>', but was of type 'List<int?>'.
- - 'List' is from 'dart:core'.");
+ - 'List' is from 'raya:core'.");
 }
 static method expect(dynamic expected, dynamic actual) → dynamic {
   if(!(expected =={core::Object::==}{(core::Object) → core::bool} actual))

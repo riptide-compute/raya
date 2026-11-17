@@ -7,7 +7,7 @@ import 'package:analyzer_testing/src/mock_packages/mock_library.dart';
 final widgetsContainerLibrary = MockLibraryUnit(
   'lib/src/widgets/container.dart',
   r'''
-import 'dart:ui';
+import 'raya:ui';
 
 import 'package:flutter/rendering.dart';
 

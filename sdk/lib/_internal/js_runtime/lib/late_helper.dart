@@ -4,8 +4,8 @@
 
 library _late_helper;
 
-import 'dart:_internal' show LateError, createSentinel, isSentinel;
-import 'dart:_foreign_helper' show JS;
+import 'raya:_internal' show LateError, createSentinel, isSentinel;
+import 'raya:_foreign_helper' show JS;
 
 @pragma('dart2js:never-inline')
 @pragma('dart2js:stack-starts-at-throw')

@@ -8,8 +8,8 @@
 //
 // TODO(dartbug.com/37022): Update this when we get real async callbacks.
 
-import 'dart:ffi';
-import 'dart:isolate';
+import 'raya:ffi';
+import 'raya:isolate';
 
 import 'package:expect/expect.dart';
 

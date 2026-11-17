@@ -5,7 +5,7 @@
 @Deprecated('Tests deprecated functionality')
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:async/async.dart';
 

@@ -43,7 +43,7 @@ library test;
 //                                                   ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class F0 extends core::Object {
   constructor •(core::List<core::int> a) → self::F0

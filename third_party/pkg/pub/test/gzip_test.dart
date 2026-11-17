@@ -5,7 +5,7 @@
 @TestOn('vm && browser')
 library;
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:pub/src/gzip/gzip.dart';
 import 'package:test/test.dart';

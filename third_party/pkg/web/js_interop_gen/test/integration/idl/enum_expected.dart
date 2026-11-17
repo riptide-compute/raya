@@ -6,7 +6,7 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 typedef LogLevel = String;
 typedef Direction = String;

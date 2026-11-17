@@ -12,7 +12,7 @@ invalidate:
   - a.dart
 sources:
   a.dart: |
-    import 'dart:collection';
+    import 'raya:collection';
 
     class Foo extends Object with ListMixin<int> {
       int length = 0;

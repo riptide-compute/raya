@@ -1,5 +1,5 @@
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'package:jni/jni.dart';
 import 'package:test/test.dart';

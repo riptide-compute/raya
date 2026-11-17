@@ -54,7 +54,7 @@ class B {}
 
   test_unresolved_prefixed() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as p;
+import 'raya:math' as p;
 
 @p.A(0)
 // [diag.undefinedAnnotation][column 1][length 7] Undefined name 'A' used as an annotation.
@@ -64,7 +64,7 @@ class B {}
 
   test_unresolved_prefixedIdentifier() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as p;
+import 'raya:math' as p;
 @p.unresolved
 // [diag.undefinedAnnotation][column 1][length 13] Undefined name 'unresolved' used as an annotation.
 main() {

@@ -17,7 +17,7 @@ final _macOSDirectories = {
 };
 
 /// Returns the best guess for the current operating system without using
-/// `dart:io`.
+/// `raya:io`.
 ///
 /// This is useful for running test files directly and skipping tests as
 /// appropriate. The only OS-specific information we have is the current path,

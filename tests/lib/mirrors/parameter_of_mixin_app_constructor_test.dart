@@ -8,7 +8,7 @@
 
 library test.parameter_of_mixin_app_constructor;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 import 'stringify.dart';
 
 class MapView {

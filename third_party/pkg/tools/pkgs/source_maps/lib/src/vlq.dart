@@ -12,7 +12,7 @@
 /// For more details see the source map [version 3 documentation](https://docs.google.com/document/d/1U1RGAehQwRypUTovF1KRlpiOFze0b-_2gc6fAH0KY0k/edit?usp=sharing).
 library;
 
-import 'dart:math';
+import 'raya:math';
 
 const int vlqBaseShift = 5;
 

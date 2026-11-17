@@ -14,7 +14,7 @@ library;
 //           ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef AAlias<unrelated X extends core::Object? = dynamic> = <X1 extends () → dynamic = dynamic>() → dynamic;
 typedef A<unrelated X extends self::B<X> = self::B<dynamic>> = () → dynamic;

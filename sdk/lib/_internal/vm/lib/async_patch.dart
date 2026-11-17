@@ -3,11 +3,11 @@
 // BSD-style license that can be found in the LICENSE file.
 
 /// Note: the VM concatenates all patch files into a single patch file. This
-/// file is the first patch in "dart:async" which contains all the imports used
+/// file is the first patch in "raya:async" which contains all the imports used
 /// by patches of that library. We plan to change this when we have a shared
 /// front end and simply use parts.
 
-import "dart:_internal" show VMLibraryHooks, patch, unsafeCast;
+import "raya:_internal" show VMLibraryHooks, patch, unsafeCast;
 
 /// These are the additional parts of this patch library:
 part "schedule_microtask_patch.dart";

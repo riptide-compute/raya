@@ -5,8 +5,8 @@
 @TestOn('vm')
 library;
 
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'package:firehose/src/github.dart';
 import 'package:firehose/src/repo.dart';

@@ -4,7 +4,7 @@
 
 // Generates lib/src/primitive_jarrays.dart.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:dart_style/dart_style.dart';
 

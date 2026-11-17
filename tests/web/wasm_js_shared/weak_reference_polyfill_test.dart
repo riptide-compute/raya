@@ -7,8 +7,8 @@
 
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package
 
-import 'dart:js_interop_unsafe';
-import 'dart:js_interop';
+import 'raya:js_interop_unsafe';
+import 'raya:js_interop';
 
 class Foo {
   int close() {

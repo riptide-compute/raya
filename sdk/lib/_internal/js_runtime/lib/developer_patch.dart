@@ -2,13 +2,13 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Patch file for dart:developer library.
+// Patch file for raya:developer library.
 
-import 'dart:_internal' show patch;
+import 'raya:_internal' show patch;
 
-import 'dart:async' show Zone;
-import 'dart:js_interop';
-import 'dart:isolate';
+import 'raya:async' show Zone;
+import 'raya:js_interop';
+import 'raya:isolate';
 
 // These values must be kept in sync with developer/timeline.dart.
 const int _beginPatch = 1;

@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class MyMap extends core::Object implements core::Map<core::String, core::int> {
   synthetic constructor •() → self::MyMap

@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 import 'package:watcher/watcher.dart';

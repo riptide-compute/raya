@@ -4,8 +4,8 @@
 
 // Packages=none
 
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:io';
+import 'raya:isolate';
 
 final packageUriToResolve = Uri.parse("package:asdf/qwerty.dart");
 

@@ -27,11 +27,11 @@ abstract class LibraryFragmentElementTest extends ElementsBaseTest {
   test_libraryExports() async {
     newFile('$testPackageLibPath/a.dart', r'''
 part of 'test.dart';
-export 'dart:math';
+export 'raya:math';
 ''');
 
     var library = await buildLibrary(r'''
-export 'dart:io';
+export 'raya:io';
 part 'a.dart';
 ''');
 
@@ -43,7 +43,7 @@ library
       element: <testLibrary>
       nextFragment: #F1
       libraryExports
-        dart:io
+        raya:io
       parts
         part_0
           uri: package:test/a.dart
@@ -54,7 +54,7 @@ library
       enclosingFragment: #F0
       previousFragment: #F0
       libraryExports
-        dart:math
+        raya:math
 ''');
   }
 
@@ -62,7 +62,7 @@ library
     newFile('$testPackageLibPath/a.dart', r'''
 part of 'test.dart';
 @deprecated
-export 'dart:math';
+export 'raya:math';
 ''');
 
     var library = await buildLibrary(r'''
@@ -86,26 +86,26 @@ library
       enclosingFragment: #F0
       previousFragment: #F0
       libraryExports
-        dart:math
+        raya:math
           metadata
             Annotation
               atSign: @ @21
               name: SimpleIdentifier
                 token: deprecated @22
-                element: dart:core::@getter::deprecated
+                element: raya:core::@getter::deprecated
                 staticType: null
-              element: dart:core::@getter::deprecated
+              element: raya:core::@getter::deprecated
 ''');
   }
 
   test_libraryImports() async {
     newFile('$testPackageLibPath/a.dart', r'''
 part of 'test.dart';
-import 'dart:math';
+import 'raya:math';
 ''');
 
     var library = await buildLibrary(r'''
-import 'dart:io';
+import 'raya:io';
 part 'a.dart';
 ''');
 
@@ -117,7 +117,7 @@ library
       element: <testLibrary>
       nextFragment: #F1
       libraryImports
-        dart:io
+        raya:io
       parts
         part_0
           uri: package:test/a.dart
@@ -128,7 +128,7 @@ library
       enclosingFragment: #F0
       previousFragment: #F0
       libraryImports
-        dart:math
+        raya:math
 ''');
   }
 
@@ -136,7 +136,7 @@ library
     newFile('$testPackageLibPath/a.dart', r'''
 part of 'test.dart';
 @deprecated
-import 'dart:math';
+import 'raya:math';
 ''');
 
     var library = await buildLibrary(r'''
@@ -160,15 +160,15 @@ library
       enclosingFragment: #F0
       previousFragment: #F0
       libraryImports
-        dart:math
+        raya:math
           metadata
             Annotation
               atSign: @ @21
               name: SimpleIdentifier
                 token: deprecated @22
-                element: dart:core::@getter::deprecated
+                element: raya:core::@getter::deprecated
                 staticType: null
-              element: dart:core::@getter::deprecated
+              element: raya:core::@getter::deprecated
 ''');
   }
 
@@ -214,21 +214,21 @@ part 'b.dart';
       r'''
 package:test/test.dart
   accessibleExtensions
-    dart:core::@extension::EnumName
+    raya:core::@extension::EnumName
     package:test/x.dart::@extension::X
 package:test/a.dart
   accessibleExtensions
-    dart:core::@extension::EnumName
+    raya:core::@extension::EnumName
     package:test/x.dart::@extension::X
     package:test/y.dart::@extension::Y
 package:test/aa.dart
   accessibleExtensions
-    dart:core::@extension::EnumName
+    raya:core::@extension::EnumName
     package:test/x.dart::@extension::X
     package:test/y.dart::@extension::Y
 package:test/b.dart
   accessibleExtensions
-    dart:core::@extension::EnumName
+    raya:core::@extension::EnumName
     package:test/x.dart::@extension::X
 ''',
     );
@@ -276,21 +276,21 @@ part 'b.dart';
       r'''
 package:test/test.dart
   accessibleExtensions
-    dart:core::@extension::EnumName
+    raya:core::@extension::EnumName
     package:test/x.dart::@extension::X
 package:test/a.dart
   accessibleExtensions
-    dart:core::@extension::EnumName
+    raya:core::@extension::EnumName
     package:test/x.dart::@extension::X
     package:test/y.dart::@extension::Y
 package:test/aa.dart
   accessibleExtensions
-    dart:core::@extension::EnumName
+    raya:core::@extension::EnumName
     package:test/x.dart::@extension::X
     package:test/y.dart::@extension::Y
 package:test/b.dart
   accessibleExtensions
-    dart:core::@extension::EnumName
+    raya:core::@extension::EnumName
     package:test/x.dart::@extension::X
 ''',
     );
@@ -328,19 +328,19 @@ package:test/test.dart
   accessibleExtensions
     <testLibrary>::@extension::A
     <testLibrary>::@extension::B
-    dart:core::@extension::EnumName
+    raya:core::@extension::EnumName
     <testLibrary>::@extension::Z
 package:test/a.dart
   accessibleExtensions
     <testLibrary>::@extension::A
     <testLibrary>::@extension::B
-    dart:core::@extension::EnumName
+    raya:core::@extension::EnumName
     <testLibrary>::@extension::Z
 package:test/aa.dart
   accessibleExtensions
     <testLibrary>::@extension::A
     <testLibrary>::@extension::B
-    dart:core::@extension::EnumName
+    raya:core::@extension::EnumName
     <testLibrary>::@extension::Z
 ''',
     );
@@ -364,7 +364,7 @@ package:test/test.dart
     getter: <null>
   accessibleExtensions
     <testLibrary>::@extension::#0
-    dart:core::@extension::EnumName
+    raya:core::@extension::EnumName
 ''',
     );
   }
@@ -375,7 +375,7 @@ part of 'test.dart';
 ''');
 
     var library = await buildLibrary(r'''
-import 'dart:io' as prefix;
+import 'raya:io' as prefix;
 part 'a.dart';
 ''');
 
@@ -387,13 +387,13 @@ part 'a.dart';
 package:test/test.dart
   prefix.exitCode
     prefix: <testLibraryFragment>::@prefix::prefix
-    getter: dart:io::@getter::exitCode
-    setter: dart:io::@setter::exitCode
+    getter: raya:io::@getter::exitCode
+    setter: raya:io::@setter::exitCode
 package:test/a.dart
   prefix.exitCode
     prefix: <testLibraryFragment>::@prefix::prefix
-    getter: dart:io::@getter::exitCode
-    setter: dart:io::@setter::exitCode
+    getter: raya:io::@getter::exitCode
+    setter: raya:io::@setter::exitCode
 ''',
     );
   }
@@ -401,7 +401,7 @@ package:test/a.dart
   test_scope_hasPrefix_append() async {
     newFile('$testPackageLibPath/a.dart', r'''
 part of 'test.dart';
-import 'dart:math' as prefix;
+import 'raya:math' as prefix;
 part 'aa.dart';
 ''');
 
@@ -415,7 +415,7 @@ part of 'aa.dart';
 ''');
 
     var library = await buildLibrary(r'''
-import 'dart:io' as prefix;
+import 'raya:io' as prefix;
 part 'a.dart';
 ''');
 
@@ -432,31 +432,31 @@ part 'a.dart';
 package:test/test.dart
   prefix.File
     prefix: <testLibraryFragment>::@prefix::prefix
-    getter: dart:io::@class::File
+    getter: raya:io::@class::File
   prefix.Random
     prefix: <testLibraryFragment>::@prefix::prefix
     getter: <null>
 package:test/a.dart
   prefix.File
     prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
-    getter: dart:io::@class::File
+    getter: raya:io::@class::File
   prefix.Random
     prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
-    getter: dart:math::@class::Random
+    getter: raya:math::@class::Random
 package:test/aa.dart
   prefix.File
     prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
-    getter: dart:io::@class::File
+    getter: raya:io::@class::File
   prefix.Random
     prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
-    getter: dart:math::@class::Random
+    getter: raya:math::@class::Random
 package:test/aaa.dart
   prefix.File
     prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
-    getter: dart:io::@class::File
+    getter: raya:io::@class::File
   prefix.Random
     prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
-    getter: dart:math::@class::Random
+    getter: raya:math::@class::Random
 ''',
     );
   }
@@ -469,11 +469,11 @@ part 'aa.dart';
 
     newFile('$testPackageLibPath/aa.dart', r'''
 part of 'a.dart';
-import 'dart:math' as prefix;
+import 'raya:math' as prefix;
 ''');
 
     var library = await buildLibrary(r'''
-import 'dart:io' as prefix;
+import 'raya:io' as prefix;
 part 'a.dart';
 ''');
 
@@ -489,24 +489,24 @@ part 'a.dart';
 package:test/test.dart
   prefix.File
     prefix: <testLibraryFragment>::@prefix::prefix
-    getter: dart:io::@class::File
+    getter: raya:io::@class::File
   prefix.Random
     prefix: <testLibraryFragment>::@prefix::prefix
     getter: <null>
 package:test/a.dart
   prefix.File
     prefix: <testLibraryFragment>::@prefix::prefix
-    getter: dart:io::@class::File
+    getter: raya:io::@class::File
   prefix.Random
     prefix: <testLibraryFragment>::@prefix::prefix
     getter: <null>
 package:test/aa.dart
   prefix.File
     prefix: <testLibrary>::@fragment::package:test/aa.dart::@prefix::prefix
-    getter: dart:io::@class::File
+    getter: raya:io::@class::File
   prefix.Random
     prefix: <testLibrary>::@fragment::package:test/aa.dart::@prefix::prefix
-    getter: dart:math::@class::Random
+    getter: raya:math::@class::Random
 ''',
     );
   }
@@ -514,17 +514,17 @@ package:test/aa.dart
   test_scope_hasPrefix_deferred() async {
     newFile('$testPackageLibPath/a.dart', r'''
 part of 'test.dart';
-import 'dart:math' deferred as prefix;
+import 'raya:math' deferred as prefix;
 part 'aa.dart';
 ''');
 
     newFile('$testPackageLibPath/aa.dart', r'''
 part of 'a.dart';
-import 'dart:math' deferred as prefix;
+import 'raya:math' deferred as prefix;
 ''');
 
     var library = await buildLibrary(r'''
-import 'dart:io' deferred as prefix;
+import 'raya:io' deferred as prefix;
 part 'a.dart';
 ''');
 
@@ -542,7 +542,7 @@ package:test/test.dart
     getter: <null>
   prefix.File
     prefix: <testLibraryFragment>::@prefix::prefix
-    getter: dart:io::@class::File
+    getter: raya:io::@class::File
   prefix.Random
     prefix: <testLibraryFragment>::@prefix::prefix
     getter: <null>
@@ -554,7 +554,7 @@ package:test/a.dart
     getter: <null>
   prefix.Random
     prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
-    getter: dart:math::@class::Random
+    getter: raya:math::@class::Random
 package:test/aa.dart
   loadLibrary
     getter: <null>
@@ -563,7 +563,7 @@ package:test/aa.dart
     getter: <null>
   prefix.Random
     prefix: <testLibrary>::@fragment::package:test/aa.dart::@prefix::prefix
-    getter: dart:math::@class::Random
+    getter: raya:math::@class::Random
 ''',
     );
   }
@@ -634,7 +634,7 @@ var pi = 4;
 
     var library = await buildLibrary(r'''
 import 'a.dart' as prefix;
-import 'dart:math' as prefix;
+import 'raya:math' as prefix;
 ''');
 
     _assertScopeLookups(
@@ -657,7 +657,7 @@ var pi = 4;
 ''');
 
     var library = await buildLibrary(r'''
-import 'dart:math' as prefix;
+import 'raya:math' as prefix;
 import 'a.dart' as prefix;
 ''');
 
@@ -743,7 +743,7 @@ package:test/test.dart
 
   test_scope_hasPrefix_lookup_notFound() async {
     var library = await buildLibrary(r'''
-import 'dart:math' as math;
+import 'raya:math' as math;
 ''');
 
     _assertScopeLookups(
@@ -761,7 +761,7 @@ package:test/test.dart
 
   test_scope_hasPrefix_lookup_respectsCombinator_hide() async {
     var library = await buildLibrary(r'''
-import 'dart:math' as math hide sin;
+import 'raya:math' as math hide sin;
 ''');
 
     _assertScopeLookups(
@@ -775,14 +775,14 @@ package:test/test.dart
     getter: <null>
   math.cos
     math: <testLibraryFragment>::@prefix::math
-    getter: dart:math::@function::cos
+    getter: raya:math::@function::cos
 ''',
     );
   }
 
   test_scope_hasPrefix_lookup_respectsCombinator_show() async {
     var library = await buildLibrary(r'''
-import 'dart:math' as math show sin;
+import 'raya:math' as math show sin;
 ''');
 
     _assertScopeLookups(
@@ -793,7 +793,7 @@ import 'dart:math' as math show sin;
 package:test/test.dart
   math.sin
     math: <testLibraryFragment>::@prefix::math
-    getter: dart:math::@function::sin
+    getter: raya:math::@function::sin
   math.cos
     math: <testLibraryFragment>::@prefix::math
     getter: <null>
@@ -818,7 +818,7 @@ part 'aaa.dart';
 ''');
 
     var library = await buildLibrary(r'''
-import 'dart:io' as prefix;
+import 'raya:io' as prefix;
 part 'a.dart';
 ''');
 
@@ -834,21 +834,21 @@ part 'a.dart';
 package:test/test.dart
   prefix.File
     prefix: <testLibraryFragment>::@prefix::prefix
-    getter: dart:io::@class::File
+    getter: raya:io::@class::File
   prefix.Directory
     prefix: <testLibraryFragment>::@prefix::prefix
-    getter: dart:io::@class::Directory
+    getter: raya:io::@class::Directory
 package:test/a.dart
   prefix.File
     prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
-    getter: dart:io::@class::File
+    getter: raya:io::@class::File
   prefix.Directory
     prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
     getter: package:test/x.dart::@class::Directory
 package:test/aa.dart
   prefix.File
     prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
-    getter: dart:io::@class::File
+    getter: raya:io::@class::File
   prefix.Directory
     prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
     getter: package:test/x.dart::@class::Directory
@@ -867,7 +867,7 @@ part of 'test.dart';
 ''');
 
     var library = await buildLibrary(r'''
-import 'dart:io' as foo;
+import 'raya:io' as foo;
 part 'a.dart';
 part 'b.dart';
 ''');
@@ -1090,7 +1090,7 @@ part of 'test.dart';
 ''');
 
     var library = await buildLibrary(r'''
-import 'dart:io';
+import 'raya:io';
 part 'a.dart';
 part 'b.dart';
 ''');
@@ -1107,8 +1107,8 @@ part 'b.dart';
       r'''
 package:test/test.dart
   exitCode
-    getter: dart:io::@getter::exitCode
-    setter: dart:io::@setter::exitCode
+    getter: raya:io::@getter::exitCode
+    setter: raya:io::@setter::exitCode
 package:test/a.dart
   exitCode
     getter: package:test/x.dart::@getter::exitCode
@@ -1117,8 +1117,8 @@ package:test/aa.dart
     getter: package:test/x.dart::@getter::exitCode
 package:test/b.dart
   exitCode
-    getter: dart:io::@getter::exitCode
-    setter: dart:io::@setter::exitCode
+    getter: raya:io::@getter::exitCode
+    setter: raya:io::@setter::exitCode
 ''',
     );
   }
@@ -1139,10 +1139,10 @@ part 'a.dart';
       r'''
 package:test/test.dart
   Object
-    getter: dart:core::@class::Object
+    getter: raya:core::@class::Object
 package:test/a.dart
   Object
-    getter: dart:core::@class::Object
+    getter: raya:core::@class::Object
 ''',
     );
   }
@@ -1153,7 +1153,7 @@ part of 'test.dart';
 ''');
 
     var library = await buildLibrary(r'''
-import 'dart:io';
+import 'raya:io';
 part 'a.dart';
 ''');
 
@@ -1164,16 +1164,16 @@ part 'a.dart';
       r'''
 package:test/test.dart
   exit
-    getter: dart:io::@function::exit
+    getter: raya:io::@function::exit
   exitCode
-    getter: dart:io::@getter::exitCode
-    setter: dart:io::@setter::exitCode
+    getter: raya:io::@getter::exitCode
+    setter: raya:io::@setter::exitCode
 package:test/a.dart
   exit
-    getter: dart:io::@function::exit
+    getter: raya:io::@function::exit
   exitCode
-    getter: dart:io::@getter::exitCode
-    setter: dart:io::@setter::exitCode
+    getter: raya:io::@getter::exitCode
+    setter: raya:io::@setter::exitCode
 ''',
     );
   }
@@ -1181,7 +1181,7 @@ package:test/a.dart
   test_scope_noPrefix_inheritsFromParentFragment_fromPart() async {
     newFile('$testPackageLibPath/a.dart', r'''
 part of 'test.dart';
-import 'dart:io';
+import 'raya:io';
 part 'aa.dart';
 ''');
 
@@ -1213,12 +1213,12 @@ package:test/test.dart
     getter: <null>
 package:test/a.dart
   exitCode
-    getter: dart:io::@getter::exitCode
-    setter: dart:io::@setter::exitCode
+    getter: raya:io::@getter::exitCode
+    setter: raya:io::@setter::exitCode
 package:test/aa.dart
   exitCode
-    getter: dart:io::@getter::exitCode
-    setter: dart:io::@setter::exitCode
+    getter: raya:io::@getter::exitCode
+    setter: raya:io::@setter::exitCode
 package:test/b.dart
   exitCode
     getter: <null>
@@ -1237,7 +1237,7 @@ part of 'test.dart';
 ''');
 
     var library = await buildLibrary(r'''
-import 'dart:io';
+import 'raya:io';
 part 'a.dart';
 part 'b.dart';
 ''');
@@ -1275,7 +1275,7 @@ part of 'test.dart';
 ''');
 
     var library = await buildLibrary(r'''
-import 'dart:io';
+import 'raya:io';
 part 'a.dart';
 part 'b.dart';
 ''');
@@ -1444,13 +1444,13 @@ package:test/test.dart
   _.X
     _: <null>
   accessibleExtensions
-    dart:core::@extension::EnumName
+    raya:core::@extension::EnumName
     package:test/x.dart::@extension::X
 package:test/a.dart
   _.X
     _: <null>
   accessibleExtensions
-    dart:core::@extension::EnumName
+    raya:core::@extension::EnumName
     package:test/x.dart::@extension::X
 ''',
     );
@@ -1482,14 +1482,14 @@ package:test/test.dart
     _: <testLibraryFragment>::@prefix::_
     getter: package:test/x.dart::@extension::X
   accessibleExtensions
-    dart:core::@extension::EnumName
+    raya:core::@extension::EnumName
     package:test/x.dart::@extension::X
 package:test/a.dart
   _.X
     _: <testLibraryFragment>::@prefix::_
     getter: package:test/x.dart::@extension::X
   accessibleExtensions
-    dart:core::@extension::EnumName
+    raya:core::@extension::EnumName
     package:test/x.dart::@extension::X
 ''',
     );

@@ -6,7 +6,7 @@
 /// the code here just has a dummy import to the rest of the code.
 library front_end.tool.perf_test;
 
-import 'dart:io' show Platform;
+import 'raya:io' show Platform;
 
 import 'cfe_perf.dart' as m show main;
 

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection' show MapBase;
+import 'raya:collection' show MapBase;
 
 import 'internal.dart';
 import 'utils.dart';

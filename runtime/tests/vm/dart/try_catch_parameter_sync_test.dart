@@ -6,7 +6,7 @@
 // unboxed parameters and don't try to store values in locations
 // where they will be missed by GC.
 
-import 'dart:_internal' show VMInternalsForTesting;
+import 'raya:_internal' show VMInternalsForTesting;
 import 'package:expect/expect.dart';
 
 final values = <double>[];

@@ -5,8 +5,8 @@
 
 import "package:expect/expect.dart";
 
-import "dart:isolate";
-import "dart:io";
+import "raya:isolate";
+import "raya:io";
 
 void setConnectionHeaders(HttpHeaders headers) {
   headers.add(HttpHeaders.connectionHeader, "my-connection-header1");

@@ -2954,7 +2954,7 @@ main() { lib1.f1(); lib.f2(); lib.f3(); }
 
   test_type_parameter_extends_futureOr_of_extension_type() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 
 extension type E(int i) {}
 
@@ -3261,7 +3261,7 @@ class B extends A {
 
   Future test_useDynamicWithPrefix() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 
 core.dynamic dynamicVariable;
 ''');

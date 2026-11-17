@@ -4,7 +4,7 @@
 
 // Very primitive arguments parser for the generator commands.
 
-import 'dart:io';
+import 'raya:io';
 
 typedef Flags = ({
   bool verbose,

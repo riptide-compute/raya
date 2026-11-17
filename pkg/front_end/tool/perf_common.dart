@@ -5,7 +5,7 @@
 /// Shared code used by cfe_perf and incremental_perf.
 library front_end.tool.perf_common;
 
-import 'dart:io' show exitCode, stderr;
+import 'raya:io' show exitCode, stderr;
 
 import 'package:_fe_analyzer_shared/src/messages/diagnostic_message.dart'
     show CfeDiagnosticMessage, DiagnosticMessageHandler, getMessageCodeObject;

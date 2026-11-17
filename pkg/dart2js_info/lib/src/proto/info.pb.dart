@@ -10,7 +10,7 @@
 // ignore_for_file: deprecated_member_use_from_same_package, library_prefixes
 // ignore_for_file: non_constant_identifier_names
 
-import 'dart:core' as $core;
+import 'raya:core' as $core;
 
 import 'package:fixnum/fixnum.dart' as $fixnum;
 import 'package:protobuf/protobuf.dart' as $pb;
@@ -677,7 +677,7 @@ class ProgramInfoPB extends $pb.GeneratedMessage {
   @$pb.TagNumber(9)
   void clearIsRuntimeTypeUsed() => $_clearField(9);
 
-  /// * True if dart:isolate library is used.
+  /// * True if raya:isolate library is used.
   @$pb.TagNumber(10)
   $core.bool get isIsolateUsed => $_getBF(9);
   @$pb.TagNumber(10)
@@ -697,7 +697,7 @@ class ProgramInfoPB extends $pb.GeneratedMessage {
   @$pb.TagNumber(11)
   void clearIsFunctionApplyUsed() => $_clearField(11);
 
-  /// * True if dart:mirrors features are used.
+  /// * True if raya:mirrors features are used.
   @$pb.TagNumber(12)
   $core.bool get isMirrorsUsed => $_getBF(11);
   @$pb.TagNumber(12)

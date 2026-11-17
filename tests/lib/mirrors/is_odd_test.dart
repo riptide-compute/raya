@@ -6,7 +6,7 @@
 /// was a bug in dart2js.
 library test.is_odd_test;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

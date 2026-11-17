@@ -11,8 +11,8 @@
 /// Saves the output in the same directory as the sources for convenient
 /// inspection, modification or rerunning the code.
 
-import 'dart:io';
-import 'dart:ffi';
+import 'raya:io';
+import 'raya:ffi';
 
 import 'package:args/args.dart' show ArgParser;
 import 'package:dev_compiler/src/compiler/js_names.dart' as js_names;
@@ -419,7 +419,7 @@ try {
           [for (var output in outputs) 'load("$output");'].join('\n');
       var ddcModuleAssignGlobalSelf = canaryFeatures
           ? '''
-let dart = dartDevEmbedder.importLibrary("dart:_runtime");
+let dart = dartDevEmbedder.importLibrary("raya:_runtime");
 dart.global.self = dart.global;'''
           : 'sdk.dart.global.self = sdk.dart.global;';
       var runjs = '''

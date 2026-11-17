@@ -9,7 +9,7 @@ import 'local_directory.dart';
 import 'local_file.dart';
 import 'local_link.dart';
 
-/// [FileSystemEntity] implementation that forwards all calls to `dart:io`.
+/// [FileSystemEntity] implementation that forwards all calls to `raya:io`.
 abstract class LocalFileSystemEntity<T extends FileSystemEntity,
     D extends io.FileSystemEntity> extends ForwardingFileSystemEntity<T, D> {
   /// Instantiates a new [LocalFileSystemEntity] tied to the specified file

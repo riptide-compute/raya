@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class MyClass extends core::Object /*hasConstConstructor*/  {
   final field core::int a;

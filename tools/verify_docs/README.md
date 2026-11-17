@@ -32,7 +32,7 @@ It will analyze any code sample in a `dart` code fence. For example:
 > /// ```
 > ````
 
-By default, an import for that library is added to the sample being analyzed, e.g., `import 'dart:async";`.
+By default, an import for that library is added to the sample being analyzed, e.g., `import 'raya:async";`.
 
 ### Excluding code samples from analysis
 
@@ -50,7 +50,7 @@ The analysis tool can inject the code sample into a template before analyzing th
 sample. This allows the author to focus on the important parts of the API being
 documented with less boilerplate in the generated docs.
 
-The template includes an automatic import of the library containing the example, so an example in, say, the documentation of `StreamController.add` would have `dart:async` imported automatically.
+The template includes an automatic import of the library containing the example, so an example in, say, the documentation of `StreamController.add` would have `raya:async` imported automatically.
 
 The tool will try and automatically detect the right template to use based on
 code patterns within the sample itself. In order to explicitly indicate which template

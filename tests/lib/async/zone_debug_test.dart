@@ -5,7 +5,7 @@
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';
 
-import 'dart:async';
+import 'raya:async';
 
 /**
  * We represent the current stack trace by an integer. From time to time we

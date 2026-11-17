@@ -5,7 +5,7 @@ sqlite3 dynamic library from the host system. (See [../sqlite](../sqlite) for
 an example that builds the dynamic library from source.)
 
 This project is a minimal, cross-platform demonstration of how to use Dart's
-[build hooks][], with code assets and `dart:ffi` to call a simple function from a
+[build hooks][], with code assets and `raya:ffi` to call a simple function from a
 popular C library. This project uses `sqlite3_libversion` from the `sqlite3` library.
 
 The SQLite source (amalgamation) and prebuilt binaries for Windows can be found

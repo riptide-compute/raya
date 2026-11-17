@@ -7,8 +7,8 @@
 
 library MessageTest;
 
-import 'dart:async';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:isolate';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';

@@ -6,7 +6,7 @@
 
 // VMOptions=--optimization_counter_threshold=10 --deterministic --use-slow-path --shared-slow-path-triggers-gc --stacktrace_filter=foobar
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 import 'package:expect/expect.dart';
 
 final gSize = 100;

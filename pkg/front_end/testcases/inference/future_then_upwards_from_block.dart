@@ -4,7 +4,7 @@
 
 library test;
 
-import 'dart:async';
+import 'raya:async';
 
 test(Future<int> base) {
   var f = base.then((x) {

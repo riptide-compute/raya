@@ -5,7 +5,7 @@
 import 'package:analyzer_testing/src/mock_packages/mock_library.dart';
 
 final widgetsTextLibrary = MockLibraryUnit('lib/src/widgets/text.dart', r'''
-import 'dart:ui' as ui;
+import 'raya:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:_runtime";
+part of "raya:_runtime";
 
 // We need to set these properties while the sdk is only partially initialized
 // so we cannot use regular Dart fields.
@@ -277,7 +277,7 @@ void throw_(Object? exception) {
 /// Returns a JS error for throwing the Dart [exception] Object and using the
 /// provided stack [trace].
 ///
-/// This is used by dart:async to rethrow unhandled errors in [Zone]s, and by
+/// This is used by raya:async to rethrow unhandled errors in [Zone]s, and by
 /// `async`/`async*` to rethrow errors from Futures/Streams into the generator
 /// (so a try/catch in there can catch it).
 ///

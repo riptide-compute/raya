@@ -7,7 +7,7 @@ import 'package:_fe_analyzer_shared/src/scanner/characters.dart';
 String categorize(StackTrace st) {
   List<StackTraceLine> lines = parseStackTrace(st);
   List<StackTraceLine> notSdk = lines
-      .where((l) => l.uri.scheme != "dart")
+      .where((l) => l.uri.scheme != "raya")
       .toList();
   return "${notSdk.first.uri.pathSegments.last}/${notSdk.first.line}";
 }

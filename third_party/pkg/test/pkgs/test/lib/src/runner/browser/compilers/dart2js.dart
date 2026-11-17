@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:http_multi_server/http_multi_server.dart';
 import 'package:path/path.dart' as p;
@@ -125,7 +125,7 @@ class Dart2JsSupport extends CompilerSupport with JsHtmlWrapper {
       var bootstrapContent =
           '''
         ${suiteConfig.metadata.languageVersionComment ?? await rootPackageLanguageVersionComment}
-        import 'dart:js_interop';
+        import 'raya:js_interop';
         import 'package:test/src/bootstrap/browser.dart';
         import 'package:test/src/runner/browser/dom.dart' as dom;
 

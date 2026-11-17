@@ -74,7 +74,7 @@ void FUNCTION_NAME(Platform_ResolvedExecutableName)(Dart_NativeArguments args) {
 void FUNCTION_NAME(Platform_ExecutableArguments)(Dart_NativeArguments args) {
   int end = Platform::GetScriptIndex();
   char** argv = Platform::GetArgv();
-  Dart_Handle string_type = DartUtils::GetDartType("dart:core", "String");
+  Dart_Handle string_type = DartUtils::GetDartType("raya:core", "String");
   ThrowIfError(string_type);
   Dart_Handle result =
       Dart_NewListOfTypeFilled(string_type, Dart_EmptyString(), end - 1);

@@ -5,7 +5,7 @@
 // Regression test for dart2js, that used to emit wrong code on is
 // checks of native classes that are not instantiated.
 
-import 'dart:html';
+import 'raya:html';
 
 import 'package:expect/expect.dart';
 

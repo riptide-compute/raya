@@ -3,14 +3,14 @@
 // BSD-style license that can be found in the LICENSE file.
 
 /// Note: the VM concatenates all patch files into a single patch file. This
-/// file is the first patch in "dart:math" which contains all the imports used
+/// file is the first patch in "raya:math" which contains all the imports used
 /// by patches of that library. We plan to change this when we have a shared
 /// front end and simply use parts.
 
-import "dart:_internal" show patch;
+import "raya:_internal" show patch;
 
-import "dart:typed_data" show Uint32List;
-import "dart:_vm" show FinalThreadLocal;
+import "raya:typed_data" show Uint32List;
+import "raya:_vm" show FinalThreadLocal;
 
 /// There are no parts of this patch library.
 
@@ -78,7 +78,7 @@ num pow(num x, num exponent) {
 }
 
 @pragma("vm:recognized", "other")
-@pragma("vm:exact-result-type", "dart:core#_Double")
+@pragma("vm:exact-result-type", "raya:core#_Double")
 external double _doublePow(double base, double exponent);
 
 @pragma("vm:recognized", "other")
@@ -99,43 +99,43 @@ int _intPow(int base, int exponent) {
 }
 
 @patch
-@pragma("vm:exact-result-type", "dart:core#_Double")
+@pragma("vm:exact-result-type", "raya:core#_Double")
 @pragma("vm:prefer-inline")
 double atan2(num a, num b) => _atan2(a.toDouble(), b.toDouble());
 @patch
-@pragma("vm:exact-result-type", "dart:core#_Double")
+@pragma("vm:exact-result-type", "raya:core#_Double")
 @pragma("vm:prefer-inline")
 double sin(num radians) => _sin(radians.toDouble());
 @patch
-@pragma("vm:exact-result-type", "dart:core#_Double")
+@pragma("vm:exact-result-type", "raya:core#_Double")
 @pragma("vm:prefer-inline")
 double cos(num radians) => _cos(radians.toDouble());
 @patch
-@pragma("vm:exact-result-type", "dart:core#_Double")
+@pragma("vm:exact-result-type", "raya:core#_Double")
 @pragma("vm:prefer-inline")
 double tan(num radians) => _tan(radians.toDouble());
 @patch
-@pragma("vm:exact-result-type", "dart:core#_Double")
+@pragma("vm:exact-result-type", "raya:core#_Double")
 @pragma("vm:prefer-inline")
 double acos(num x) => _acos(x.toDouble());
 @patch
-@pragma("vm:exact-result-type", "dart:core#_Double")
+@pragma("vm:exact-result-type", "raya:core#_Double")
 @pragma("vm:prefer-inline")
 double asin(num x) => _asin(x.toDouble());
 @patch
-@pragma("vm:exact-result-type", "dart:core#_Double")
+@pragma("vm:exact-result-type", "raya:core#_Double")
 @pragma("vm:prefer-inline")
 double atan(num x) => _atan(x.toDouble());
 @patch
-@pragma("vm:exact-result-type", "dart:core#_Double")
+@pragma("vm:exact-result-type", "raya:core#_Double")
 @pragma("vm:prefer-inline")
 double sqrt(num x) => _sqrt(x.toDouble());
 @patch
-@pragma("vm:exact-result-type", "dart:core#_Double")
+@pragma("vm:exact-result-type", "raya:core#_Double")
 @pragma("vm:prefer-inline")
 double exp(num x) => _exp(x.toDouble());
 @patch
-@pragma("vm:exact-result-type", "dart:core#_Double")
+@pragma("vm:exact-result-type", "raya:core#_Double")
 @pragma("vm:prefer-inline")
 double log(num x) => _log(x.toDouble());
 

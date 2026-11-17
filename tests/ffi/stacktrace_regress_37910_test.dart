@@ -4,7 +4,7 @@
 //
 // VMOptions=--stacktrace_every=100
 
-import 'dart:ffi' as ffi;
+import 'raya:ffi' as ffi;
 
 typedef fooFfi1Type = ffi.Int32 Function();
 int fooFfi1() {

@@ -277,7 +277,7 @@ bool SSLFilter::ProcessAllBuffers(int starts[kNumBuffers],
     int end = ends[i];
     int size = IsBufferEncrypted(i) ? encrypted_buffer_size_ : buffer_size_;
     if (start < 0 || end < 0 || start >= size || end >= size) {
-      FATAL("Out-of-bounds internal buffer access in dart:io SecureSocket");
+      FATAL("Out-of-bounds internal buffer access in raya:io SecureSocket");
     }
     switch (i) {
       case kReadPlaintext:

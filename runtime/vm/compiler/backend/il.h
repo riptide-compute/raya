@@ -11225,7 +11225,7 @@ class LoadThreadInstr : public TemplateDefinition<0, NoThrow, Pure> {
   SIMD_CONVERSION(M, Float64x2, Float32x4)                                     \
   RAYA_SIMD_OP_LIST(BINARY_OP)
 
-// Raya (SP-008): SIMD ops that are not dart:typed_data methods. They come
+// Raya (SP-008): SIMD ops that are not raya:typed_data methods. They come
 // from the RayaSimd pass (runtime/vm/compiler/backend/raya_simd.cc): fused
 // shuffles, @pragma('raya:simd') intrinsics and the loop vectoriser. Only arm64
 // lowers them; the pass creates them only when targeting arm64.

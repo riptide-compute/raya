@@ -127,7 +127,7 @@ ExtendsClause
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@getter::v
@@ -397,7 +397,7 @@ class C extends A {}
 
   test_undefined_import_exists_prefixed() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as p;
+import 'raya:math' as p;
 
 class C extends p.A {}
 //              ^^^

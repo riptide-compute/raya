@@ -8,8 +8,8 @@ Class '', script = 'DART_SDK/pkg/dart2bytecode/testcases/loops.dart'
 
 
 Function 'testFor', static, reflectable, debuggable
-    parameters [dart:core::List < dart:core::int > 'list'] (required: 1)
-    return-type dart:core::int
+    parameters [raya:core::List < raya:core::int > 'list'] (required: 1)
+    return-type raya:core::int
 
 Bytecode {
   Entry                2
@@ -42,16 +42,16 @@ L1:
   ReturnTOS
 }
 ConstantPool {
-  [0] = InterfaceCall 'dart:core::List::get:length', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = InterfaceCall 'raya:core::List::get:length', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
-  [2] = InterfaceCall 'dart:core::List::[]', ArgDesc num-args 2, num-type-args 0, names []
+  [2] = InterfaceCall 'raya:core::List::[]', ArgDesc num-args 2, num-type-args 0, names []
   [3] = Reserved
 }
 
 
 Function 'testForBreak', static, reflectable, debuggable
-    parameters [dart:core::List < dart:core::int > 'list'] (required: 1)
-    return-type dart:core::int
+    parameters [raya:core::List < raya:core::int > 'list'] (required: 1)
+    return-type raya:core::int
 
 Bytecode {
   Entry                2
@@ -90,16 +90,16 @@ L1:
   ReturnTOS
 }
 ConstantPool {
-  [0] = InterfaceCall 'dart:core::List::get:length', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = InterfaceCall 'raya:core::List::get:length', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
-  [2] = InterfaceCall 'dart:core::List::[]', ArgDesc num-args 2, num-type-args 0, names []
+  [2] = InterfaceCall 'raya:core::List::[]', ArgDesc num-args 2, num-type-args 0, names []
   [3] = Reserved
 }
 
 
 Function 'testForContinue', static, reflectable, debuggable
-    parameters [dart:core::List < dart:core::int > 'list'] (required: 1)
-    return-type dart:core::int
+    parameters [raya:core::List < raya:core::int > 'list'] (required: 1)
+    return-type raya:core::int
 
 Bytecode {
   Entry                2
@@ -140,16 +140,16 @@ L1:
   ReturnTOS
 }
 ConstantPool {
-  [0] = InterfaceCall 'dart:core::List::get:length', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = InterfaceCall 'raya:core::List::get:length', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
-  [2] = InterfaceCall 'dart:core::List::[]', ArgDesc num-args 2, num-type-args 0, names []
+  [2] = InterfaceCall 'raya:core::List::[]', ArgDesc num-args 2, num-type-args 0, names []
   [3] = Reserved
 }
 
 
 Function 'testWhile', static, reflectable, debuggable
-    parameters [dart:core::List < dart:core::int > 'list'] (required: 1)
-    return-type dart:core::int
+    parameters [raya:core::List < raya:core::int > 'list'] (required: 1)
+    return-type raya:core::int
 
 Bytecode {
   Entry                4
@@ -184,16 +184,16 @@ L1:
   ReturnTOS
 }
 ConstantPool {
-  [0] = InterfaceCall 'dart:core::List::get:length', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = InterfaceCall 'raya:core::List::get:length', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
-  [2] = InterfaceCall 'dart:core::List::[]', ArgDesc num-args 2, num-type-args 0, names []
+  [2] = InterfaceCall 'raya:core::List::[]', ArgDesc num-args 2, num-type-args 0, names []
   [3] = Reserved
 }
 
 
 Function 'testDoWhile', static, reflectable, debuggable
-    parameters [dart:core::List < dart:core::int > 'list'] (required: 1)
-    return-type dart:core::int
+    parameters [raya:core::List < raya:core::int > 'list'] (required: 1)
+    return-type raya:core::int
 
 Bytecode {
   Entry                2
@@ -223,16 +223,16 @@ L1:
   ReturnTOS
 }
 ConstantPool {
-  [0] = InterfaceCall 'dart:core::List::[]', ArgDesc num-args 2, num-type-args 0, names []
+  [0] = InterfaceCall 'raya:core::List::[]', ArgDesc num-args 2, num-type-args 0, names []
   [1] = Reserved
-  [2] = InterfaceCall 'dart:core::List::get:length', ArgDesc num-args 1, num-type-args 0, names []
+  [2] = InterfaceCall 'raya:core::List::get:length', ArgDesc num-args 1, num-type-args 0, names []
   [3] = Reserved
 }
 
 
 Function 'testForIn', static, reflectable, debuggable
-    parameters [dart:core::List < dart:core::int > 'list'] (required: 1)
-    return-type dart:core::int
+    parameters [raya:core::List < raya:core::int > 'list'] (required: 1)
+    return-type raya:core::int
 
 Bytecode {
   Entry                3
@@ -260,18 +260,18 @@ L1:
   ReturnTOS
 }
 ConstantPool {
-  [0] = InterfaceCall 'dart:core::Iterable::get:iterator', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = InterfaceCall 'raya:core::Iterable::get:iterator', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
-  [2] = InterfaceCall 'dart:core::Iterator::moveNext', ArgDesc num-args 1, num-type-args 0, names []
+  [2] = InterfaceCall 'raya:core::Iterator::moveNext', ArgDesc num-args 1, num-type-args 0, names []
   [3] = Reserved
-  [4] = InterfaceCall 'dart:core::Iterator::get:current', ArgDesc num-args 1, num-type-args 0, names []
+  [4] = InterfaceCall 'raya:core::Iterator::get:current', ArgDesc num-args 1, num-type-args 0, names []
   [5] = Reserved
 }
 
 
 Function 'testForInWithOuterVar', static, reflectable, debuggable
-    parameters [dart:core::List < dart:core::int > 'list'] (required: 1)
-    return-type dart:core::int
+    parameters [raya:core::List < raya:core::int > 'list'] (required: 1)
+    return-type raya:core::int
 
 Bytecode {
   Entry                4
@@ -303,11 +303,11 @@ L1:
   ReturnTOS
 }
 ConstantPool {
-  [0] = InterfaceCall 'dart:core::Iterable::get:iterator', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = InterfaceCall 'raya:core::Iterable::get:iterator', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
-  [2] = InterfaceCall 'dart:core::Iterator::moveNext', ArgDesc num-args 1, num-type-args 0, names []
+  [2] = InterfaceCall 'raya:core::Iterator::moveNext', ArgDesc num-args 1, num-type-args 0, names []
   [3] = Reserved
-  [4] = InterfaceCall 'dart:core::Iterator::get:current', ArgDesc num-args 1, num-type-args 0, names []
+  [4] = InterfaceCall 'raya:core::Iterator::get:current', ArgDesc num-args 1, num-type-args 0, names []
   [5] = Reserved
 }
 

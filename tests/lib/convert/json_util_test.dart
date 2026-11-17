@@ -6,7 +6,7 @@ library jsonTest;
 
 import "package:expect/expect.dart";
 
-import 'dart:convert';
+import 'raya:convert';
 
 main() {
   testEscaping();

@@ -38,7 +38,7 @@ Producing synchronous stack trace at the line marked `(*)` will yield the follow
 #8 _RawReceivePort._handleMessage
 ```
 
-Only a single frame corresponds to user code (`#0  inner`) and the rest are `dart:async` internals. Nothing in this stack trace mentions `outer` or `main`, which called `inner`. This makes diagnosing issues based on a stack trace much harder.
+Only a single frame corresponds to user code (`#0  inner`) and the rest are `raya:async` internals. Nothing in this stack trace mentions `outer` or `main`, which called `inner`. This makes diagnosing issues based on a stack trace much harder.
 
 To address this problem runtime system augments synchronous portion of the stack trace with an _awaiter stack trace_. Each awaiter frame represents a closure or a suspended `async` function which will be invoked when the currently running asynchronous computation completes.
 
@@ -124,4 +124,4 @@ Future<int> outer() {
 <asynchronous suspension>
 ```
 
-`vm:awaiter-link` can be used in `dart:async` internals to avoid hardcoding recognition of specific methods into the runtime system, see for example `_SuspendState.thenCallback` or `Future.timeout` implementations.
+`vm:awaiter-link` can be used in `raya:async` internals to avoid hardcoding recognition of specific methods into the runtime system, see for example `_SuspendState.thenCallback` or `Future.timeout` implementations.

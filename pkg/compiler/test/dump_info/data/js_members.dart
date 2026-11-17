@@ -160,7 +160,7 @@ external void eval(String code);
     "function/memory:sdk/tests/web/native/main.dart::Foo.singlePositionalArg"
   ],
   "supers": [
-    "class/dart:_interceptors::LegacyJavaScriptObject"
+    "class/raya:_interceptors::LegacyJavaScriptObject"
   ]
 }]*/
 class Foo {
@@ -275,7 +275,7 @@ class Foo {
   },
   "children": [],
   "supers": [
-    "class/dart:_interceptors::LegacyJavaScriptObject"
+    "class/raya:_interceptors::LegacyJavaScriptObject"
   ]
 }]*/
 class Bar {
@@ -313,7 +313,7 @@ external mixedPositionalArgs(a, [dynamic? b]);
   "functionKind": 0
 }],
  holding=[
-  {"id":"function/dart:_interceptors::getNativeInterceptor"},
+  {"id":"function/raya:_interceptors::getNativeInterceptor"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::Foo.mixedPositionalArgs","mask":"[subclass=LegacyJavaScriptObject|powerset={I}{O}{N}]"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::Foo.mixedPositionalArgs","mask":"[subclass=LegacyJavaScriptObject|powerset={I}{O}{N}]"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::Foo.singleArg","mask":"[subclass=LegacyJavaScriptObject|powerset={I}{O}{N}]"},

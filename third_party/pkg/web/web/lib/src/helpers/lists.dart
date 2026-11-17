@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
-import 'dart:js_interop';
+import 'raya:collection';
+import 'raya:js_interop';
 import '../dom/dom.dart';
 
 /// `_JSList` acts as a wrapper around a JS list object providing an interface to
@@ -257,7 +257,7 @@ class _NodeListIterator<E> implements Iterator<E> {
 
 /// Wrapper for `HTMLCollection` returned from `children` that implements
 /// modifiable list interface and allows easier DOM manipulation.
-/// This is loosely based on `_ChildrenElementList` from `dart:html` to
+/// This is loosely based on `_ChildrenElementList` from `raya:html` to
 /// preserve compatibility.
 class HTMLCollectionListWrapper
     with ListMixin<Element>, _LiveNodeListMixin<Element, Element> {
@@ -311,7 +311,7 @@ class HTMLCollectionListWrapper
 
 /// Wrapper for `NodeList` returned from `childNodes` that implements modifiable
 /// list interface and allows easier DOM manipulation. This is loosely based on
-/// `_ChildNodeListLazy` from `dart:html` to preserve compatibility
+/// `_ChildNodeListLazy` from `raya:html` to preserve compatibility
 class NodeListListWrapper with ListMixin<Node>, _LiveNodeListMixin<Node, Node> {
   @override
   final Node _parent;

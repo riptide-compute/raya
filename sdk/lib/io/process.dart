@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:io";
+part of "raya:io";
 
 // TODO(ager): The only reason for this class is that we
 // cannot patch a top-level at this point.
@@ -26,8 +26,8 @@ class _ProcessUtils {
 /// While debugging, the VM will not respect the `--pause-isolates-on-exit`
 /// flag if [exit] is called as invoking this method causes the Dart VM
 /// process to shutdown immediately. To properly break on exit, consider
-/// calling [debugger] from `dart:developer` or [Isolate.pause] from
-/// `dart:isolate` on [Isolate.current] to pause the isolate before
+/// calling [debugger] from `raya:developer` or [Isolate.pause] from
+/// `raya:isolate` on [Isolate.current] to pause the isolate before
 /// invoking [exit].
 ///
 /// The handling of exit codes is platform specific.
@@ -55,7 +55,7 @@ Never exit(int code) {
   if (overrides == null) {
     if (!_EmbedderConfig._mayExit) {
       throw new UnsupportedError(
-        "This embedder disallows calling dart:io's exit()",
+        "This embedder disallows calling raya:io's exit()",
       );
     }
     _ProcessUtils._exit(code);
@@ -172,7 +172,7 @@ final class ProcessStartMode {
 /// process. The run method does not return a `Process` object;
 /// this prevents your code from interacting with the running process.
 /// ```dart
-/// import 'dart:io';
+/// import 'raya:io';
 ///
 /// main() async {
 ///   // List all files in the current directory in UNIX-like systems.
@@ -193,8 +193,8 @@ final class ProcessStartMode {
 /// The program writes to the process's standard input stream
 /// and prints data from its standard output stream.
 /// ```dart
-/// import 'dart:io';
-/// import 'dart:convert';
+/// import 'raya:io';
+/// import 'raya:convert';
 ///
 /// main() async {
 ///   var process = await Process.start('cat', []);
@@ -226,7 +226,7 @@ final class ProcessStartMode {
 /// the pipe buffer to accept more data. For example:
 ///
 /// ```dart
-/// import 'dart:io';
+/// import 'raya:io';
 ///
 /// main() async {
 ///   var process = await Process.start('cat', ['largefile.txt']);
@@ -248,7 +248,7 @@ final class ProcessStartMode {
 /// If the run method is used, the [exitCode] is available
 /// through a getter on the [ProcessResult] instance.
 /// ```dart
-/// import 'dart:io';
+/// import 'raya:io';
 ///
 /// main() async {
 ///   var process = await Process.start('ls', ['-l']);
@@ -494,7 +494,7 @@ abstract interface class Process {
   /// the pipe buffer to accept more data. For example:
   ///
   /// ```dart
-  /// import 'dart:io';
+  /// import 'raya:io';
   ///
   /// main() async {
   ///   var process = await Process.start('cat', ['largefile.txt']);
@@ -516,7 +516,7 @@ abstract interface class Process {
   /// the pipe buffer to accept more data. For example:
   ///
   /// ```dart
-  /// import 'dart:io';
+  /// import 'raya:io';
   ///
   /// main() async {
   ///   var process = await Process.start('cat', ['largefile.txt']);

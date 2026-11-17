@@ -117,7 +117,7 @@ class A {
 
   test_method_futureOr_returnFuture() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 class A {
   FutureOr<int> f() [!async!] {
@@ -129,7 +129,7 @@ class A {
 
   test_method_futureOr_returnValue() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 class A {
   FutureOr<int> f() [!async!] {
@@ -327,7 +327,7 @@ Future<void>? f() async {
 
   test_topLevelFunction_blockBody_futureOr_returnFuture() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<int> f() [!async!] {
   return Future.value(0);
@@ -337,7 +337,7 @@ FutureOr<int> f() [!async!] {
 
   test_topLevelFunction_blockBody_futureOr_returnValue() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<int> f() [!async!] {
   return 0;

@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'dart:async';
+import 'raya:async';
 
 import '../common/mouse.dart';
 import '../common/request_client.dart';

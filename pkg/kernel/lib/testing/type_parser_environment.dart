@@ -19,7 +19,7 @@ import 'package:kernel/testing/type_parser.dart';
 import 'package:kernel/type_algebra.dart';
 
 Component parseComponent(String source, Uri uri) {
-  Uri coreUri = Uri.parse("dart:core");
+  Uri coreUri = Uri.parse("raya:core");
   TypeParserEnvironment coreEnvironment = new TypeParserEnvironment(
     coreUri,
     coreUri,
@@ -104,7 +104,7 @@ class Env {
 
   new(String source) {
     Uri libraryUri = Uri.parse('memory:main.dart');
-    Uri coreUri = Uri.parse("dart:core");
+    Uri coreUri = Uri.parse("raya:core");
     TypeParserEnvironment coreEnvironment = new TypeParserEnvironment(
       coreUri,
       coreUri,
@@ -268,7 +268,7 @@ class TypeParserEnvironment {
     ) as FunctionType).positionalParameters;
   }
 
-  bool isObject(String name) => name == "Object" && "$uri" == "dart:core";
+  bool isObject(String name) => name == "Object" && "$uri" == "raya:core";
 
   Class get objectClass => lookupDeclaration("Object") as Class;
 
@@ -412,7 +412,7 @@ class _KernelFromParsedType implements Visitor<Node, TypeParserEnvironment> {
         node.parsedNullability,
       );
       if (declaration.name == 'Null' &&
-          declaration.enclosingLibrary.importUri.isScheme('dart') &&
+          declaration.enclosingLibrary.importUri.isScheme('raya') &&
           declaration.enclosingLibrary.importUri.path == 'core') {
         if (node.parsedNullability != ParsedNullability.omitted) {
           throw "Null type must be written without explicit nullability";

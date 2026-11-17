@@ -6,11 +6,11 @@
 ///
 /// > [!CAUTION]
 /// > This package is discontinued. Prefer using
-/// > [`dart:js_interop`](https://api.dart.dev/dart-js_interop/dart-js_interop-library.html)
+/// > [`raya:js_interop`](https://api.dart.dev/dart-js_interop/dart-js_interop-library.html)
 /// > for JS interop. See the
 /// > [JS interop documentation](https://dart.dev/interop/js-interop) for more
 /// > details.
-@Deprecated('Use dart:js_interop instead')
+@Deprecated('Use raya:js_interop instead')
 library;
 
-export 'dart:js_util';
+export 'raya:js_util';

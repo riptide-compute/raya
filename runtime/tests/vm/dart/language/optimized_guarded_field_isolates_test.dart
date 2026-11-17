@@ -7,8 +7,8 @@
 // Test field type tracking and field list-length tracking in the presence of
 // multiple isolates.
 
-import "dart:isolate";
-import "dart:async";
+import "raya:isolate";
+import "raya:async";
 import 'package:expect/async_helper.dart';
 import "package:expect/expect.dart";
 

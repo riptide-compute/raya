@@ -5,7 +5,7 @@
 
 // Stress test for async stack traces.
 
-import 'dart:async';
+import 'raya:async';
 import "package:expect/expect.dart";
 
 class A {

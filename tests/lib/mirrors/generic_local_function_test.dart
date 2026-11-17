@@ -4,7 +4,7 @@
 
 library test.generic_function_typedef;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

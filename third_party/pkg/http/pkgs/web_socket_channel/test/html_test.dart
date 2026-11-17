@@ -5,9 +5,9 @@
 @TestOn('browser')
 library;
 
-import 'dart:async';
-import 'dart:js_interop';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:js_interop';
+import 'raya:typed_data';
 
 import 'package:async/async.dart';
 import 'package:stream_channel/stream_channel.dart';
@@ -26,7 +26,7 @@ void main() {
   late int port;
   setUpAll(() async {
     final channel = spawnHybridCode(r'''
-      import 'dart:io';
+      import 'raya:io';
 
       import 'package:stream_channel/stream_channel.dart';
 
@@ -159,7 +159,7 @@ void main() {
       () async {
     // Spawn a server that will immediately reject the connection.
     final serverChannel = spawnHybridCode(r'''
-      import 'dart:io';
+      import 'raya:io';
 
       import 'package:stream_channel/stream_channel.dart';
 

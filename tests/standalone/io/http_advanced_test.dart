@@ -10,9 +10,9 @@
 import "package:expect/expect.dart";
 import "package:expect/async_helper.dart";
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:io';
+import 'raya:isolate';
 
 class IsolatedHttpServer {
   IsolatedHttpServer() : _statusPort = new ReceivePort();

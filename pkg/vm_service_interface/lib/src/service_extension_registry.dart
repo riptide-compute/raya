@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:vm_service/vm_service.dart' show RPCError, Event, EventKind;
 
@@ -15,7 +15,7 @@ class ServiceExtensionRegistry {
   /// Maps service extensions registered through the protocol to the
   /// [VmServerConnection] in which they were registered.
   ///
-  /// Note: this does not track services registered through `dart:developer`,
+  /// Note: this does not track services registered through `raya:developer`,
   /// only the services registered through the `_registerService` rpc method.
   final _extensionToConnection = <String, VmServerConnection>{};
 

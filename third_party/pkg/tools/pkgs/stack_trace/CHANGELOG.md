@@ -103,7 +103,7 @@
 
 * `Chain.forTrace()` now returns a full stack chain for *all* `StackTrace`s
   within `Chain.capture()`, even those that haven't been processed by
-  `dart:async` yet.
+  `raya:async` yet.
 
 * `Chain.forTrace()` now uses the Dart VM's stack chain information when called
   synchronously within `Chain.capture()`. This matches the existing behavior
@@ -358,7 +358,7 @@
 
 * If an error is thrown in `Chain.capture`'s `onError` handler, that error is
   handled by the parent zone. This matches the behavior of `runZoned` in
-  `dart:async`.
+  `raya:async`.
 
 ## 0.9.3
 

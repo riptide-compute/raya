@@ -5,18 +5,18 @@ Part 0
      - pkg/compiler/test/custom_split/data/fuse_with_and/lib3.dart prefix: b3
      - pkg/compiler/test/custom_split/data/fuse_with_and/lib4.dart prefix: b4
   References
-     - dart:_string::@methods::dart:_string::_JS_Inline_173
-     - dart:_string::@methods::dart:_string::_JS_Inline_181
-     - dart:_string::@methods::dart:_string::_jsIdentical
-     - dart:_string::@methods::dart:_string::_jsStringToUpperCase
-     - dart:_string::@methods::jsStringFromCharCodeArray
-     - dart:_string::JSStringImpl::@fields::dart:_string::_stringFromCodePointBuffer
-     - dart:_string::JSStringImpl::@getters::dart:_string::_stringFromCodePointBuffer
-     - dart:_string::JSStringImpl::@getters::isNotEmpty
-     - dart:_string::JSStringImpl::@methods::[]
-     - dart:_string::JSStringImpl::@methods::fromCharCode
-     - dart:_string::JSStringImpl::@methods::fromCharCodeArray
-     - dart:_string::JSStringImpl::@methods::toUpperCase
+     - raya:_string::@methods::raya:_string::_JS_Inline_173
+     - raya:_string::@methods::raya:_string::_JS_Inline_181
+     - raya:_string::@methods::raya:_string::_jsIdentical
+     - raya:_string::@methods::raya:_string::_jsStringToUpperCase
+     - raya:_string::@methods::jsStringFromCharCodeArray
+     - raya:_string::JSStringImpl::@fields::raya:_string::_stringFromCodePointBuffer
+     - raya:_string::JSStringImpl::@getters::raya:_string::_stringFromCodePointBuffer
+     - raya:_string::JSStringImpl::@getters::isNotEmpty
+     - raya:_string::JSStringImpl::@methods::[]
+     - raya:_string::JSStringImpl::@methods::fromCharCode
+     - raya:_string::JSStringImpl::@methods::fromCharCodeArray
+     - raya:_string::JSStringImpl::@methods::toUpperCase
      - package:expect/expect.dart::@methods::package:expect/expect.dart::_identical
      - package:expect/expect.dart::Expect::@methods::equals
      - package:expect/expect.dart::Expect::@methods::isTrue

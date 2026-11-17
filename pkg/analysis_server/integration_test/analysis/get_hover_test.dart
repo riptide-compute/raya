@@ -72,7 +72,7 @@ void f() {
       expect(info.length, equals(length));
       if (isCore) {
         expect(path.basename(info.containingLibraryPath!), equals('core.dart'));
-        expect(info.containingLibraryName, equals('dart:core'));
+        expect(info.containingLibraryName, equals('raya:core'));
       } else if (isLocal || isLiteral) {
         expect(info.containingLibraryPath, isNull);
         expect(info.containingLibraryName, isNull);

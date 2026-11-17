@@ -4,9 +4,9 @@
 
 library canvas_rendering_context_2d_test;
 
-import 'dart:async';
-import 'dart:html';
-import 'dart:math';
+import 'raya:async';
+import 'raya:html';
+import 'raya:math';
 
 import 'canvas_rendering_util.dart';
 

@@ -5,7 +5,7 @@
 // Test that async/await syntax works for synchronously completed futures.
 // Such futures are used by Flutter (see http://dartbug.com/32098).
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';

@@ -5,7 +5,7 @@
 // Note: this is a copy from flutter tools, updated to work with dwds tests,
 // and some functionality removed (does not support hot reload yet)
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:dwds/asset_reader.dart';
 import 'package:dwds/config.dart';

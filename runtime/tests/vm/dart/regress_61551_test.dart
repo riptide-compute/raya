@@ -5,9 +5,9 @@
 // Make sure that file system watcher works when Mac OS X restricts pipe buffer
 // size to 512 bytes (see https://github.com/dart-lang/sdk/issues/61551).
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:ffi';
+import 'raya:async';
+import 'raya:io';
+import 'raya:ffi';
 
 import 'package:expect/expect.dart';
 import 'package:ffi/ffi.dart';

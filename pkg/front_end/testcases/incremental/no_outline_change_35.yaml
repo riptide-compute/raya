@@ -20,7 +20,7 @@ worlds:
           print(coordinate.next);
         }
       lib.dart: |
-        import 'dart:ffi';
+        import 'raya:ffi';
         final class Coordinate extends Struct {
           @Double()
           external double x;
@@ -60,7 +60,7 @@ worlds:
       - lib.dart
     sources:
       lib.dart: |
-        import 'dart:ffi';
+        import 'raya:ffi';
         final class Coordinate extends Struct {
           @Double()
           external double x;

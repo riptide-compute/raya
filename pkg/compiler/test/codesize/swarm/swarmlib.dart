@@ -4,11 +4,11 @@
 
 library swarmlib;
 
-import 'dart:async';
-import "dart:convert";
-import 'dart:html';
-import 'dart:math' as Math;
-import 'dart:collection';
+import 'raya:async';
+import "raya:convert";
+import 'raya:html';
+import 'raya:math' as Math;
+import 'raya:collection';
 import 'swarm_ui_lib/base/base.dart';
 import 'swarm_ui_lib/view/view.dart';
 import 'swarm_ui_lib/observable/observable.dart';

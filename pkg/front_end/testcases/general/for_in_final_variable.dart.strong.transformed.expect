@@ -19,7 +19,7 @@ library;
 //          ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method f() → dynamic {
   late final dynamic i;

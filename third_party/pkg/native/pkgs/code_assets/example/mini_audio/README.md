@@ -1,7 +1,7 @@
 # mini_audio
 
 This project is a minimal, cross-platform demonstration of how to use Dart's
-[build hooks][], with code assets and `dart:ffi` to call a simple function from
+[build hooks][], with code assets and `raya:ffi` to call a simple function from
 a popular C library. This project uses the `miniaudio` library to play audio
 files.
 

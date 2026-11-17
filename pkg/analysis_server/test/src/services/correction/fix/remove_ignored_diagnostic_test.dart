@@ -95,11 +95,11 @@ int f() => null;
 
   Future<void> test_file_first_eol() async {
     await resolveTestCode('''
-import 'dart:io'; // ignore_for_file: unused_local_variable, unused_import
+import 'raya:io'; // ignore_for_file: unused_local_variable, unused_import
 void f() {}
 ''');
     await assertHasFix('''
-import 'dart:io'; // ignore_for_file: unused_import
+import 'raya:io'; // ignore_for_file: unused_import
 void f() {}
 ''');
   }
@@ -107,12 +107,12 @@ void f() {}
   Future<void> test_file_first_leading_and_eol() async {
     await resolveTestCode('''
 // ignore_for_file: return_of_invalid_type
-import 'dart:io'; // ignore_for_file: unused_local_variable, unused_import
+import 'raya:io'; // ignore_for_file: unused_local_variable, unused_import
 int f() => null;
 ''');
     await assertHasFix('''
 // ignore_for_file: return_of_invalid_type
-import 'dart:io'; // ignore_for_file: unused_import
+import 'raya:io'; // ignore_for_file: unused_import
 int f() => null;
 ''');
   }

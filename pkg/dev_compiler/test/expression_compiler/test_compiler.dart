@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io' show File;
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io' show File;
 
 import 'package:dev_compiler/src/command/command.dart';
 import 'package:dev_compiler/src/command/options.dart' show Options;
@@ -174,7 +174,7 @@ class TestExpressionCompiler {
     // the SDK.  When requesting evaluation of library level expressions, we can
     // ignore the lack of metadata and simply use the URI directly.
     String importUri;
-    if (libraryUri.isScheme('dart')) {
+    if (libraryUri.isScheme('raya')) {
       importUri = libraryUri.toString();
     } else {
       var libraryMetadata = metadataForLibraryUri(libraryUri);

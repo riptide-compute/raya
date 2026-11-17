@@ -37,7 +37,7 @@ Future<void> runAllTests(List<String> args) async {
 }
 
 const simpleClassSource = '''
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 @JS()
 external void eval(String code);
@@ -208,12 +208,12 @@ void runSharedTests(
               'newPublicField': {
                 'isFinal': true,
                 'className': 'int',
-                'classLibraryId': 'dart:core',
+                'classLibraryId': 'raya:core',
               },
               '_newPrivateField': {
                 'isFinal': true,
                 'className': 'int',
-                'classLibraryId': 'dart:core',
+                'classLibraryId': 'raya:core',
               },
               '_newStaticConstPrivateField': {'isStatic': true},
             },
@@ -261,7 +261,7 @@ void runSharedTests(
     test('getClassMetadata (object)', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getClassMetadata("dart:core", "Object")',
+        expression: 'dart.getClassMetadata("raya:core", "Object")',
         expectedResult: {
           'className': 'Object',
           'fields': {},
@@ -287,9 +287,9 @@ void runSharedTests(
         expectedResult: {
           'className': 'BaseClass',
           'superClassName': 'Object',
-          'superClassLibraryId': 'dart:core',
+          'superClassLibraryId': 'raya:core',
           'fields': {
-            'field': {'className': 'int', 'classLibraryId': 'dart:core'},
+            'field': {'className': 'int', 'classLibraryId': 'raya:core'},
             'functionField': {'className': '() => void'},
             'nullableField': {
               'className': 'BaseClass<num>?',
@@ -299,12 +299,12 @@ void runSharedTests(
               'className': 'AnotherClass',
               'classLibraryId': 'package:eval_test/test.dart',
             },
-            '_field': {'className': 'int', 'classLibraryId': 'dart:core'},
+            '_field': {'className': 'int', 'classLibraryId': 'raya:core'},
             'genericField': {'className': 'int'},
-            '_unusedField': {'className': 'int', 'classLibraryId': 'dart:core'},
+            '_unusedField': {'className': 'int', 'classLibraryId': 'raya:core'},
             'lateFinalField': {
               'className': 'int?',
-              'classLibraryId': 'dart:core',
+              'classLibraryId': 'raya:core',
             },
             'staticConstField': {'isStatic': true},
             'staticField': {'isStatic': true},
@@ -315,11 +315,11 @@ void runSharedTests(
             // of the value either.
             'extensionTypeField': {
               'className': 'String',
-              'classLibraryId': 'dart:core',
+              'classLibraryId': 'raya:core',
             },
             '_privateExtensionTypeField': {
               'className': 'String',
-              'classLibraryId': 'dart:core',
+              'classLibraryId': 'raya:core',
             },
             'staticConstExtensionTypeField': {'isStatic': true},
             'staticExtensionTypeField': {'isStatic': true},
@@ -353,12 +353,12 @@ void runSharedTests(
             'newPublicField': {
               'isFinal': true,
               'className': 'int',
-              'classLibraryId': 'dart:core',
+              'classLibraryId': 'raya:core',
             },
             '_newPrivateField': {
               'isFinal': true,
               'className': 'int',
-              'classLibraryId': 'dart:core',
+              'classLibraryId': 'raya:core',
             },
             '_newStaticConstPrivateField': {'isStatic': true},
           },
@@ -379,11 +379,11 @@ void runSharedTests(
     test('getClassMetadata (Record)', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getClassMetadata("dart:core", "Record")',
+        expression: 'dart.getClassMetadata("raya:core", "Record")',
         expectedResult: {
           'className': 'Record',
           'superClassName': 'Object',
-          'superClassLibraryId': 'dart:core',
+          'superClassLibraryId': 'raya:core',
           'fields': {},
           'methods': {
             '_equals': {},
@@ -413,7 +413,7 @@ void runSharedTests(
         expression: 'dart.getObjectMetadata(object)',
         expectedResult: {
           'className': 'Object',
-          'libraryId': 'dart:core',
+          'libraryId': 'raya:core',
           'runtimeKind': 'object',
           'length': 0,
         },
@@ -439,7 +439,7 @@ void runSharedTests(
         expression: 'dart.getObjectMetadata(set)',
         expectedResult: {
           'className': 'LinkedSet<String>',
-          'libraryId': 'dart:_js_helper',
+          'libraryId': 'raya:_js_helper',
           'runtimeKind': 'set',
           'length': 3,
         },
@@ -452,7 +452,7 @@ void runSharedTests(
         expression: 'dart.getObjectMetadata(list)',
         expectedResult: {
           'className': 'JSArray<int>',
-          'libraryId': 'dart:_interceptors',
+          'libraryId': 'raya:_interceptors',
           'runtimeKind': 'list',
           'length': 3,
         },
@@ -465,7 +465,7 @@ void runSharedTests(
         expression: 'dart.getObjectMetadata(map)',
         expectedResult: {
           'className': 'IdentityMap<String, int>',
-          'libraryId': 'dart:_js_helper',
+          'libraryId': 'raya:_js_helper',
           'runtimeKind': 'map',
           'length': 2,
         },
@@ -478,7 +478,7 @@ void runSharedTests(
         expression: 'dart.getObjectMetadata(stream)',
         expectedResult: {
           'className': '_MultiStream<int>',
-          'libraryId': 'dart:async',
+          'libraryId': 'raya:async',
           'runtimeKind': 'object',
           'length': 2,
         },
@@ -491,7 +491,7 @@ void runSharedTests(
         expression: 'dart.getObjectMetadata(record)',
         expectedResult: {
           'className': 'Record',
-          'libraryId': 'dart:core',
+          'libraryId': 'raya:core',
           'runtimeKind': 'record',
           'length': 3,
         },
@@ -504,7 +504,7 @@ void runSharedTests(
         expression: 'dart.getObjectMetadata({})',
         expectedResult: {
           'className': 'LegacyJavaScriptObject',
-          'libraryId': 'dart:_interceptors',
+          'libraryId': 'raya:_interceptors',
           'runtimeKind': 'nativeObject',
         },
       );
@@ -516,7 +516,7 @@ void runSharedTests(
         expression: 'dart.getObjectMetadata(new Error())',
         expectedResult: {
           'className': 'NativeError',
-          'libraryId': 'dart:_interceptors',
+          'libraryId': 'raya:_interceptors',
           'runtimeKind': 'nativeError',
         },
       );
@@ -528,7 +528,7 @@ void runSharedTests(
         expression: 'dart.getObjectMetadata(error)',
         expectedResult: {
           'className': 'NativeError',
-          'libraryId': 'dart:_interceptors',
+          'libraryId': 'raya:_interceptors',
           'runtimeKind': 'nativeError',
         },
       );
@@ -560,7 +560,7 @@ void runSharedTests(
         expression: 'dart.getObjectMetadata(xType)',
         expectedResult: {
           'className': 'Type',
-          'libraryId': 'dart:core',
+          'libraryId': 'raya:core',
           'runtimeKind': 'type',
           'typeName': typeName,
         },
@@ -577,7 +577,7 @@ void runSharedTests(
         expression: 'dart.getObjectMetadata(baseType)',
         expectedResult: {
           'className': 'Type',
-          'libraryId': 'dart:core',
+          'libraryId': 'raya:core',
           'runtimeKind': 'type',
           'typeName': typeName,
         },
@@ -594,7 +594,7 @@ void runSharedTests(
         expression: 'dart.getObjectMetadata(baseTypeType)',
         expectedResult: {
           'className': 'Type',
-          'libraryId': 'dart:core',
+          'libraryId': 'raya:core',
           'runtimeKind': 'type',
           'typeName': typeName,
         },
@@ -611,7 +611,7 @@ void runSharedTests(
         expression: 'dart.getObjectMetadata(setType)',
         expectedResult: {
           'className': 'Type',
-          'libraryId': 'dart:core',
+          'libraryId': 'raya:core',
           'runtimeKind': 'type',
           'typeName': typeName,
         },
@@ -628,7 +628,7 @@ void runSharedTests(
         expression: 'dart.getObjectMetadata(listType)',
         expectedResult: {
           'className': 'Type',
-          'libraryId': 'dart:core',
+          'libraryId': 'raya:core',
           'runtimeKind': 'type',
           'typeName': typeName,
         },
@@ -645,7 +645,7 @@ void runSharedTests(
         expression: 'dart.getObjectMetadata(mapType)',
         expectedResult: {
           'className': 'Type',
-          'libraryId': 'dart:core',
+          'libraryId': 'raya:core',
           'runtimeKind': 'type',
           'typeName': typeName,
         },
@@ -664,7 +664,7 @@ void runSharedTests(
         expression: 'dart.getObjectMetadata(recordType)',
         expectedResult: {
           'className': 'Type',
-          'libraryId': 'dart:core',
+          'libraryId': 'raya:core',
           'runtimeKind': 'recordType',
           'length': 3,
         },

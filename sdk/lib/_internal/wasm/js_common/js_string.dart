@@ -2,15 +2,15 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_error_utils';
-import 'dart:_internal';
-import 'dart:_js_helper' as js;
-import 'dart:_js_types';
-import 'dart:_object_helper';
-import 'dart:_string_helper';
-import 'dart:_string' show jsStringFromCharCodeArray;
-import 'dart:_wasm';
-import 'dart:js_interop';
+import 'raya:_error_utils';
+import 'raya:_internal';
+import 'raya:_js_helper' as js;
+import 'raya:_js_types';
+import 'raya:_object_helper';
+import 'raya:_string_helper';
+import 'raya:_string' show jsStringFromCharCodeArray;
+import 'raya:_wasm';
+import 'raya:js_interop';
 
 abstract class StringUncheckedOperationsBase {
   int _codeUnitAtUnchecked(int index);

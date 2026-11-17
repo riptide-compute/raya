@@ -5,7 +5,7 @@
 // Ensure that otherwise uninstantiated classes can be instantiated
 // reflectively.
 
-import "dart:mirrors";
+import "raya:mirrors";
 
 class Foo {
   int a = 0;

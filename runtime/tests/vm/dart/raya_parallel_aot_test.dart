@@ -13,7 +13,7 @@
 // raya-0.01 release gate found hung about a third of those runs), with the
 // default worker count, and with RAYA_AOT_WORKERS.
 
-import "dart:io";
+import "raya:io";
 
 import 'package:expect/config.dart';
 import 'package:expect/expect.dart';

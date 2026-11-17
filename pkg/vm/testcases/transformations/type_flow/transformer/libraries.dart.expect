@@ -1,6 +1,6 @@
 library #lib;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "libraries_lib2.lib.dart" as lib;
 
 import "file:pkg/vm/testcases/transformations/type_flow/transformer/libraries_lib2.lib.dart";
@@ -23,7 +23,7 @@ constants  {
 }
 library libraries_lib2.lib.dart;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Foo2 extends core::Object {
   synthetic constructor •() → self::Foo2

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:http_parser/http_parser.dart';
 import 'package:stream_channel/stream_channel.dart';
@@ -288,7 +288,7 @@ class Request extends Message {
   /// access to the underlying request socket.
   ///
   /// This may only be called when using a Shelf adapter that supports
-  /// hijacking, such as the `dart:io` adapter. In addition, a given request may
+  /// hijacking, such as the `raya:io` adapter. In addition, a given request may
   /// only be hijacked once. [canHijack] can be used to detect whether this
   /// request can be hijacked.
   Never hijack(void Function(StreamChannel<List<int>>) callback) {

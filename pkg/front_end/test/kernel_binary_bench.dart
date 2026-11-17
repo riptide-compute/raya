@@ -5,9 +5,9 @@
 // This files contains methods for benchmarking Kernel binary serialization
 // and deserialization routines.
 
-import 'dart:io';
-import 'dart:math';
-import 'dart:typed_data';
+import 'raya:io';
+import 'raya:math';
+import 'raya:typed_data';
 
 import 'package:kernel/ast.dart';
 import 'package:kernel/binary/ast_from_binary.dart';

@@ -2,7 +2,7 @@
 /// This code is ONLY for benchmarking and should not be used in production.
 library;
 
-import 'dart:math';
+import 'raya:math';
 import 'package:collection/src/utils.dart';
 
 /// Performs an insertion sort into a potentially different list than the

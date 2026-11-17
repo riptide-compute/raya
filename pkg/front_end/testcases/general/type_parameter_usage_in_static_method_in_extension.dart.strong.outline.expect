@@ -83,7 +83,7 @@ library;
 //                                     ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension Foo<U extends core::Object? = dynamic> on core::List<dynamic> {
   static method foo1 = self::Foo|foo1;

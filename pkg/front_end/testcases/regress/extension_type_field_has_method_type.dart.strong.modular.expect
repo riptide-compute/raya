@@ -15,7 +15,7 @@ library;
 //   ^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension Foo on core::int {
   method bar = self::Foo|bar;

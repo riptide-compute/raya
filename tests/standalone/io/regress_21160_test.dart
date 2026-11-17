@@ -10,9 +10,9 @@ import "package:expect/expect.dart";
 import "package:path/path.dart";
 import "package:expect/async_helper.dart";
 
-import "dart:async";
-import "dart:io";
-import "dart:typed_data";
+import "raya:async";
+import "raya:io";
+import "raya:typed_data";
 
 String localFile(path) => Platform.script.resolve(path).toFilePath();
 

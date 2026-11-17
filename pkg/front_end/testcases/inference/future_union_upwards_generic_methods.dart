@@ -4,7 +4,7 @@
 
 library test;
 
-import 'dart:async';
+import 'raya:async';
 
 main() async {
   var b = new Future<B>.value(new B());

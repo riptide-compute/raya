@@ -17,7 +17,7 @@ static method method() → dynamic
 
 library;
 import self as self3;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class foo extends core::Object {
   synthetic constructor •() → self3::foo
@@ -28,7 +28,7 @@ class foo extends core::Object {
 
 library;
 import self as self4;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class bar extends core::Object {
   synthetic constructor •() → self4::bar

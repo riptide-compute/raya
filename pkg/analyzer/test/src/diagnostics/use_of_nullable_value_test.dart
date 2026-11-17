@@ -599,13 +599,13 @@ AssignmentExpression
   operator: +=
   rightHandSide: IntegerLiteral
     literal: 0
-    correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+    correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
     staticType: int
   readElement: <testLibrary>::@class::A::@getter::x
   readType: int
   writeElement: <testLibrary>::@class::A::@setter::x
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
 
@@ -634,13 +634,13 @@ AssignmentExpression
   operator: +=
   rightHandSide: IntegerLiteral
     literal: 0
-    correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+    correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
     staticType: int
   readElement: <testLibrary>::@class::A::@getter::y
   readType: int?
   writeElement: <testLibrary>::@class::A::@setter::y
   writeType: int?
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -690,13 +690,13 @@ AssignmentExpression
   operator: +=
   rightHandSide: IntegerLiteral
     literal: 1
-    correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+    correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
     staticType: int
   readElement: <testLibrary>::@class::A::@getter::x
   readType: int
   writeElement: <testLibrary>::@class::A::@setter::x
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int?
 ''');
 
@@ -725,13 +725,13 @@ AssignmentExpression
   operator: +=
   rightHandSide: IntegerLiteral
     literal: 2
-    correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+    correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
     staticType: int
   readElement: <testLibrary>::@class::A::@getter::x
   readType: int
   writeElement: <testLibrary>::@class::A::@setter::x
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -756,13 +756,13 @@ AssignmentExpression
   operator: +=
   rightHandSide: IntegerLiteral
     literal: 0
-    correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+    correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
     staticType: int
   readElement: <testLibrary>::@function::m::@formalParameter::x
   readType: int
   writeElement: <testLibrary>::@function::m::@formalParameter::x
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
 
@@ -776,13 +776,13 @@ AssignmentExpression
   operator: +=
   rightHandSide: IntegerLiteral
     literal: 0
-    correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+    correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
     staticType: int
   readElement: <testLibrary>::@function::m::@formalParameter::y
   readType: int?
   writeElement: <testLibrary>::@function::m::@formalParameter::y
   writeType: int?
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -1080,7 +1080,7 @@ m() {
     assertResolvedNodeText(node, r'''
 SimpleIdentifier
   token: isEven
-  element: dart:core::@class::int::@getter::isEven
+  element: raya:core::@class::int::@getter::isEven
   staticType: bool
 ''');
   }

@@ -4,7 +4,7 @@
 
 // Regression test for https://github.com/dart-lang/sdk/issues/46319.
 
-import 'dart:async';
+import 'raya:async';
 
 void main() {}
 

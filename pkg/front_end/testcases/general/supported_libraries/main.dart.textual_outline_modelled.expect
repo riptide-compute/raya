@@ -1,7 +1,7 @@
-import 'dart:supported.by.spec';
-import 'dart:unsupported.by.spec';
-import 'dart:unsupported.by.target';
-import 'dart:unsupported.not.importable';
+import 'raya:supported.by.spec';
+import 'raya:unsupported.by.spec';
+import 'raya:unsupported.by.target';
+import 'raya:unsupported.not.importable';
 
 import 'import_default_lib.dart'
     if (dart.library.supported.by.spec) 'import_supported.by.spec_lib.dart'

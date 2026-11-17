@@ -182,7 +182,7 @@ void main() {new A().f^}''');
         bool hasLength(int expected) { }
         void baz() { }''');
     addTestSource('''
-        import 'dart:async';
+        import 'raya:async';
         import 'a.dart';;
         class B { }
         String bar() => true;
@@ -210,7 +210,7 @@ void main() {new A().f^}''');
         bool hasLength(int expected) { }
         void baz() { }''');
     addTestSource('''
-        import 'dart:async';
+        import 'raya:async';
         import 'a.dart';;
         class B { }
         String bar() => true;
@@ -287,7 +287,7 @@ void main() {new A().f^}''');
         bool hasLength(int expected) { }
         void baz() { }''');
     addTestSource('''
-        import 'dart:async';
+        import 'raya:async';
         import 'a.dart';;
         class B { }
         String bar(f()) => true;
@@ -314,7 +314,7 @@ void main() {new A().f^}''');
         bool hasLength(int expected) { }
         void baz() { }''');
     addTestSource('''
-        import 'dart:async';
+        import 'raya:async';
         import 'a.dart';;
         class B { String bar(f()) => true; }
         void main() {new B().bar(^);}''');
@@ -512,7 +512,7 @@ void main() {new A().f^}''');
   Future<void> test_Block() async {
     // Block  BlockFunctionBody  MethodDeclaration
     addSource('/testAB.dart', '''
-        export "dart:math" hide max;
+        export "raya:math" hide max;
         class A {int x;}
         @deprecated D1() {int x;}
         class _B {boo() { partBoo() {}} }''');
@@ -604,7 +604,7 @@ void main() {new A().f^}''');
   Future<void> test_Block_final() async {
     // Block  BlockFunctionBody  MethodDeclaration
     addSource('/testAB.dart', '''
-        export "dart:math" hide max;
+        export "raya:math" hide max;
         class A {int x;}
         @deprecated D1() {int x;}
         class _B {boo() { partBoo() {}} }''');
@@ -716,7 +716,7 @@ void main() {new A().f^}''');
   Future<void> test_Block_final_final() async {
     // Block  BlockFunctionBody  MethodDeclaration
     addSource('/testAB.dart', '''
-        export "dart:math" hide max;
+        export "raya:math" hide max;
         class A {int x;}
         @deprecated D1() {int x;}
         class _B {boo() { partBoo() {}} }''');
@@ -814,7 +814,7 @@ void main() {new A().f^}''');
   Future<void> test_Block_final_var() async {
     // Block  BlockFunctionBody  MethodDeclaration
     addSource('/testAB.dart', '''
-        export "dart:math" hide max;
+        export "raya:math" hide max;
         class A {int x;}
         @deprecated D1() {int x;}
         class _B {boo() { partBoo() {}} }''');
@@ -911,7 +911,7 @@ void main() {new A().f^}''');
 
   Future<void> test_Block_identifier_partial() async {
     addSource('/testAB.dart', '''
-        export "dart:math" hide max;
+        export "raya:math" hide max;
         class A {int x;}
         @deprecated D1() {int x;}
         class _B { }''');
@@ -1043,7 +1043,7 @@ void main() {new A().f^}''');
 
   Future<void> test_Block_local_function() async {
     addSource('/testAB.dart', '''
-        export "dart:math" hide max;
+        export "raya:math" hide max;
         class A {int x;}
         @deprecated D1() {int x;}
         class _B {boo() { partBoo() {}} }''');
@@ -2214,7 +2214,7 @@ g(F.^
         class A {A(this.x) { } int x;}''');
     addTestSource('''
         import "a.dart";
-        import "dart:async";
+        import "raya:async";
         int T2;
         F2() { }
         class B {B(this.x, [String boo]) { } int x;}
@@ -2442,7 +2442,7 @@ g(F.^
 
   Future<void> test_libraryPrefix() async {
     // SimpleIdentifier  PrefixedIdentifier  ExpressionStatement
-    addTestSource('import "dart:async" as bar; foo() {bar.^}');
+    addTestSource('import "raya:async" as bar; foo() {bar.^}');
     await computeSuggestions();
     // Suggested by LibraryMemberContributor
     assertNotSuggested('Future');
@@ -2451,7 +2451,7 @@ g(F.^
 
   Future<void> test_libraryPrefix2() async {
     // SimpleIdentifier  MethodInvocation  ExpressionStatement
-    addTestSource('import "dart:async" as bar; foo() {bar.^ print("f")}');
+    addTestSource('import "raya:async" as bar; foo() {bar.^ print("f")}');
     await computeSuggestions();
     // Suggested by LibraryMemberContributor
     assertNotSuggested('Future');
@@ -2459,7 +2459,7 @@ g(F.^
 
   Future<void> test_libraryPrefix3() async {
     // SimpleIdentifier  MethodInvocation  ExpressionStatement
-    addTestSource('import "dart:async" as bar; foo() {new bar.F^ print("f")}');
+    addTestSource('import "raya:async" as bar; foo() {new bar.F^ print("f")}');
     await computeSuggestions();
     // Suggested by LibraryMemberContributor
     assertNotSuggested('Future');
@@ -2468,7 +2468,7 @@ g(F.^
 
   Future<void> test_libraryPrefix_deferred() async {
     // SimpleIdentifier  PrefixedIdentifier  ExpressionStatement
-    addTestSource('import "dart:async" deferred as bar; foo() {bar.^}');
+    addTestSource('import "raya:async" deferred as bar; foo() {bar.^}');
     await computeSuggestions();
     // Suggested by LibraryMemberContributor
     assertNotSuggested('Future');
@@ -2938,7 +2938,7 @@ void main() {new C().^}''');
   }
 
   Future<void> test_new_instance() async {
-    addTestSource('import "dart:math"; class A {x() {new Random().^}}');
+    addTestSource('import "raya:math"; class A {x() {new Random().^}}');
     await computeSuggestions();
     assertSuggestMethod('nextBool', 'Random', 'bool');
     assertSuggestMethod('nextDouble', 'Random', 'double');

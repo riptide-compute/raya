@@ -43,7 +43,7 @@
 // a recursive invocation uses rule 2, and similarly for other digit
 // sequences.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/static_type_helper.dart';
 

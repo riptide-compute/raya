@@ -35,7 +35,7 @@ static method testInitializedFinalTopLevelField() → void
 
 library;
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class C extends core::Object {
   late field core::int a;
@@ -76,7 +76,7 @@ static method testNonNullableInitializedFinalLocal() → void
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 late static field core::int a;
 late static final [setter] field core::int b;

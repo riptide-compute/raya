@@ -4,7 +4,7 @@
 
 // @dart=2.19
 
-import 'dart:collection';
+import 'raya:collection';
 import 'cache_lookups.dart';
 
 class CustomList<E> with ListMixin<E> {

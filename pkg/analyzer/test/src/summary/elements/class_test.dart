@@ -480,7 +480,7 @@ library
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
     isSimplyBounded class C
       reference: <testLibrary>::@class::C#1
       firstFragment: #F3
@@ -6550,7 +6550,7 @@ library
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
   mixins
     isSimplyBounded mixin M
       reference: <testLibrary>::@mixin::M
@@ -7703,7 +7703,7 @@ library
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
   mixins
     isSimplyBounded mixin M
       reference: <testLibrary>::@mixin::M
@@ -7849,7 +7849,7 @@ library
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
   mixins
     isSimplyBounded mixin M
       reference: <testLibrary>::@mixin::M
@@ -7902,7 +7902,7 @@ library
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
 ''');
   }
 
@@ -7949,7 +7949,7 @@ library
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
   mixins
     isSimplyBounded mixin M1
       reference: <testLibrary>::@mixin::M1
@@ -8003,7 +8003,7 @@ library
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
   mixins
     isSimplyBounded mixin M
       reference: <testLibrary>::@mixin::M
@@ -8276,7 +8276,7 @@ library
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
   mixins
     isSimplyBounded mixin M
       reference: <testLibrary>::@mixin::M
@@ -9634,7 +9634,7 @@ library
                   atSign: @ @35
                   name: SimpleIdentifier
                     token: Deprecated @36
-                    element: dart:core::@class::Deprecated
+                    element: raya:core::@class::Deprecated
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @46
@@ -9642,7 +9642,7 @@ library
                       SimpleStringLiteral
                         literal: '0' @47
                     rightParenthesis: ) @50
-                  element: dart:core::@class::Deprecated::@constructor::new
+                  element: raya:core::@class::Deprecated::@constructor::new
               typeName: A
               typeNameOffset: 12
               thisKeywordOffset: 54
@@ -9669,7 +9669,7 @@ library
               atSign: @ @35
               name: SimpleIdentifier
                 token: Deprecated @36
-                element: dart:core::@class::Deprecated
+                element: raya:core::@class::Deprecated
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @46
@@ -9677,7 +9677,7 @@ library
                   SimpleStringLiteral
                     literal: '0' @47
                 rightParenthesis: ) @50
-              element: dart:core::@class::Deprecated::@constructor::new
+              element: raya:core::@class::Deprecated::@constructor::new
           constantInitializers
             ConstructorFieldInitializer
               fieldName: SimpleIdentifier
@@ -9725,9 +9725,9 @@ library
                   atSign: @ @31
                   name: SimpleIdentifier
                     token: deprecated @32
-                    element: dart:core::@getter::deprecated
+                    element: raya:core::@getter::deprecated
                     staticType: null
-                  element: dart:core::@getter::deprecated
+                  element: raya:core::@getter::deprecated
               typeName: A
               typeNameOffset: 12
               thisKeywordOffset: 45
@@ -9758,9 +9758,9 @@ library
               atSign: @ @31
               name: SimpleIdentifier
                 token: deprecated @32
-                element: dart:core::@getter::deprecated
+                element: raya:core::@getter::deprecated
                 staticType: null
-              element: dart:core::@getter::deprecated
+              element: raya:core::@getter::deprecated
           formalParameters
             #E0 requiredPositional isDeclaring isFinal this.x
               firstFragment: #F5
@@ -9943,7 +9943,7 @@ library
                 rightOperand: IntegerLiteral
                   literal: 0 @49
                   staticType: int
-                element: dart:core::@class::num::@method::>
+                element: raya:core::@class::num::@method::>
                 staticInvokeType: bool Function(num)
                 staticType: bool
               rightParenthesis: ) @50
@@ -10958,9 +10958,9 @@ library
                       atSign: @ @36
                       name: SimpleIdentifier
                         token: deprecated @37
-                        element: dart:core::@getter::deprecated
+                        element: raya:core::@getter::deprecated
                         staticType: null
-                      element: dart:core::@getter::deprecated
+                      element: raya:core::@getter::deprecated
           getters
             #F3 isComplete isOriginVariable foo (nameOffset:<null>) (firstTokenOffset:<null>) (offset:6)
               element: <testLibrary>::@class::A::@getter::foo
@@ -10979,9 +10979,9 @@ library
               atSign: @ @36
               name: SimpleIdentifier
                 token: deprecated @37
-                element: dart:core::@getter::deprecated
+                element: raya:core::@getter::deprecated
                 staticType: null
-              element: dart:core::@getter::deprecated
+              element: raya:core::@getter::deprecated
           type: int Function()
           getter: <testLibrary>::@class::A::@getter::foo
           declaringFormalParameter: <testLibrary>::@class::A::@constructor::new::@formalParameter::foo
@@ -10999,9 +10999,9 @@ library
                   atSign: @ @36
                   name: SimpleIdentifier
                     token: deprecated @37
-                    element: dart:core::@getter::deprecated
+                    element: raya:core::@getter::deprecated
                     staticType: null
-                  element: dart:core::@getter::deprecated
+                  element: raya:core::@getter::deprecated
               field: <testLibrary>::@class::A::@field::foo
       getters
         isOriginVariable foo
@@ -11201,9 +11201,9 @@ library
                       atSign: @ @36
                       name: SimpleIdentifier
                         token: deprecated @37
-                        element: dart:core::@getter::deprecated
+                        element: raya:core::@getter::deprecated
                         staticType: null
-                      element: dart:core::@getter::deprecated
+                      element: raya:core::@getter::deprecated
           getters
             #F3 isComplete isOriginVariable foo (nameOffset:<null>) (firstTokenOffset:<null>) (offset:6)
               element: <testLibrary>::@class::A::@getter::foo
@@ -11222,9 +11222,9 @@ library
               atSign: @ @36
               name: SimpleIdentifier
                 token: deprecated @37
-                element: dart:core::@getter::deprecated
+                element: raya:core::@getter::deprecated
                 staticType: null
-              element: dart:core::@getter::deprecated
+              element: raya:core::@getter::deprecated
           type: int
           getter: <testLibrary>::@class::A::@getter::foo
           declaringFormalParameter: <testLibrary>::@class::A::@constructor::new::@formalParameter::foo
@@ -11242,9 +11242,9 @@ library
                   atSign: @ @36
                   name: SimpleIdentifier
                     token: deprecated @37
-                    element: dart:core::@getter::deprecated
+                    element: raya:core::@getter::deprecated
                     staticType: null
-                  element: dart:core::@getter::deprecated
+                  element: raya:core::@getter::deprecated
               field: <testLibrary>::@class::A::@field::foo
       getters
         isOriginVariable foo
@@ -15497,7 +15497,7 @@ library
 
   test_constructor_secondary_augmentation_chain_formalParameters_rn__rn() async {
     var library = await buildLibrary(r'''
-import 'dart:core' as core;
+import 'raya:core' as core;
 class A {
   A.named({core.int});
 }
@@ -15513,7 +15513,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:core as core (nameOffset:22) (firstTokenOffset:<null>) (offset:22)
+        raya:core as core (nameOffset:22) (firstTokenOffset:<null>) (offset:22)
       prefixes
         <testLibraryFragment>::@prefix::core
           fragments: @22
@@ -23780,7 +23780,7 @@ library
                 rightOperand: IntegerLiteral
                   literal: 42 @41
                   staticType: int
-                element: dart:core::@class::num::@method::>=
+                element: raya:core::@class::num::@method::>=
                 staticInvokeType: bool Function(num)
                 staticType: bool
               rightParenthesis: ) @43
@@ -23835,7 +23835,7 @@ library
                 rightOperand: IntegerLiteral
                   literal: 42 @41
                   staticType: int
-                element: dart:core::@class::num::@method::>=
+                element: raya:core::@class::num::@method::>=
                 staticInvokeType: bool Function(num)
                 staticType: bool
               comma: , @43
@@ -24361,7 +24361,7 @@ library
                   token: p @48
                   element: <testLibrary>::@class::C::@constructor::new::@formalParameter::p
                   staticType: int
-                element: dart:core::@class::num::@method::+
+                element: raya:core::@class::num::@method::+
                 staticInvokeType: num Function(num)
                 staticType: int
       getters
@@ -27242,7 +27242,7 @@ library
             superConstructor: SubstitutedConstructorElementImpl
               baseElement: <testLibrary>::@class::A::@constructor::new
               substitution: {T: String}
-              superConstructor: dart:core::@class::Object::@constructor::new
+              superConstructor: raya:core::@class::Object::@constructor::new
 ''');
   }
 
@@ -30785,7 +30785,7 @@ library
                           GenericFunctionType
                             returnType: NamedType
                               name: int @59
-                              element: dart:core::@class::int
+                              element: raya:core::@class::int
                               type: int
                             functionKeyword: Function @63
                             parameters: FormalParameterList
@@ -30793,7 +30793,7 @@ library
                               parameter: RegularFormalParameter
                                 type: NamedType
                                   name: double @72
-                                  element: dart:core::@class::double
+                                  element: raya:core::@class::double
                                   type: double
                                 name: a @79
                                 declaredFragment: <testLibraryFragment> a@79
@@ -37728,7 +37728,7 @@ library
 
   test_method_async() async {
     var library = await buildLibrary(r'''
-import 'dart:async';
+import 'raya:async';
 
 class C {
   Future f() async {}
@@ -37741,7 +37741,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async
+        raya:async
       classes
         #F1 class C (nameOffset:28) (firstTokenOffset:22) (offset:28)
           element: <testLibrary>::@class::C
@@ -37770,7 +37770,7 @@ library
 
   test_method_asyncStar() async {
     var library = await buildLibrary(r'''
-import 'dart:async';
+import 'raya:async';
 
 class C {
   Stream f() async* {}
@@ -37783,7 +37783,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async
+        raya:async
       classes
         #F1 class C (nameOffset:28) (firstTokenOffset:22) (offset:28)
           element: <testLibrary>::@class::C
@@ -39737,7 +39737,7 @@ library
 
   test_method_augmentation_chain_formalParameters_rn__rn() async {
     var library = await buildLibrary(r'''
-import 'dart:core' as core;
+import 'raya:core' as core;
 class A {
   void foo({core.int}) {}
   augment void foo({core.int}) {}
@@ -39751,7 +39751,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:core as core (nameOffset:22) (firstTokenOffset:<null>) (offset:22)
+        raya:core as core (nameOffset:22) (firstTokenOffset:<null>) (offset:22)
       prefixes
         <testLibraryFragment>::@prefix::core
           fragments: @22

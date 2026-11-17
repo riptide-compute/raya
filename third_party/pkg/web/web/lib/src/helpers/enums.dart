@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 /// Helper layer library that exposes  enum-likes commonly used from
-/// `dart:html`.
+/// `raya:html`.
 library;
 
 import '../dom/html.dart';
@@ -288,8 +288,8 @@ abstract final class Device {
 }
 
 /// HTTP status codes.
-// This is a copy of the `HttpStatus` from the `dart:_internal` library that's
-// exposed only through `dart:io` and `dart:html`.
+// This is a copy of the `HttpStatus` from the `raya:_internal` library that's
+// exposed only through `raya:io` and `raya:html`.
 abstract class HttpStatus {
   static const int continue_ = 100;
   static const int switchingProtocols = 101;

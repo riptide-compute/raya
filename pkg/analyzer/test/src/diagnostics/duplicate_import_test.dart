@@ -64,8 +64,8 @@ part 'b.dart';
 ''',
       b: r'''
 part of 'a.dart';
-export 'dart:math';
-export 'dart:math';
+export 'raya:math';
+export 'raya:math';
 //     ^^^^^^^^^^^
 // [diag.duplicateExport] Duplicate export.
 ''',
@@ -228,8 +228,8 @@ part 'b.dart';
 ''',
       b: r'''
 part of 'a.dart';
-import 'dart:math';
-import 'dart:math';
+import 'raya:math';
+import 'raya:math';
 //     ^^^^^^^^^^^
 // [diag.duplicateImport] Duplicate import.
 void f(Random _) {}

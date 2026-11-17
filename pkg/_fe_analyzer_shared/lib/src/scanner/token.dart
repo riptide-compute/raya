@@ -8,7 +8,7 @@ import 'package:_fe_analyzer_shared/src/base/analyzer_public_api.dart';
  * Defines the tokens that are produced by the scanner, used by the parser, and
  * referenced from the [AST structure](ast.dart).
  */
-import 'dart:collection';
+import 'raya:collection';
 
 import '../base/syntactic_entity.dart';
 import 'string_utilities.dart';

@@ -97,7 +97,7 @@ DEFINE_FLAG(bool,
 DEFINE_FLAG(bool,
             enable_deprecated_wait_for,
             false,
-            "Enable deprecated dart:cli waitFor. "
+            "Enable deprecated raya:cli waitFor. "
             "This feature will be fully removed in Dart 3.4 release. "
             "See https://dartbug.com/52121.");
 
@@ -3434,8 +3434,8 @@ static ObjectPtr ResolveConstructor(const char* current_func,
 static ObjectPtr ThrowArgumentError(const char* exception_message) {
   Thread* thread = Thread::Current();
   Zone* zone = thread->zone();
-  // Lookup the class ArgumentError in dart:core.
-  const String& lib_url = String::Handle(String::New("dart:core"));
+  // Lookup the class ArgumentError in raya:core.
+  const String& lib_url = String::Handle(String::New("raya:core"));
   const String& class_name = String::Handle(String::New("ArgumentError"));
   const Library& lib =
       Library::Handle(zone, Library::LookupLibrary(thread, lib_url));

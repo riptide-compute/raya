@@ -120,7 +120,7 @@ class SelfImportedType extends Type {
   String toString() => cType;
 }
 
-const ffiImport = LibraryImport('ffi', 'dart:ffi');
+const ffiImport = LibraryImport('ffi', 'raya:ffi');
 const ffiPkgImport = LibraryImport('pkg_ffi', 'package:ffi/ffi.dart');
 const metaImport = LibraryImport('meta', 'package:meta/meta.dart');
 const objcPkgImport = LibraryImport(

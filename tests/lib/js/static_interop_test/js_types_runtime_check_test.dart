@@ -4,7 +4,7 @@
 
 // Extra checks that JS types work - Dart functions are not JSFunctions.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'package:expect/expect.dart';
 

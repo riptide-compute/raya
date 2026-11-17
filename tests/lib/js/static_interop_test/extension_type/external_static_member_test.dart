@@ -6,8 +6,8 @@
 // should combine this with
 // tests/lib/js/static_interop_test/external_static_member_lowerings_test.dart.
 
-import 'dart:js_interop';
-import 'dart:js_interop_unsafe';
+import 'raya:js_interop';
+import 'raya:js_interop_unsafe';
 
 import 'package:expect/expect.dart';
 

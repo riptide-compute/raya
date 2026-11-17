@@ -15,7 +15,7 @@ library;
 //       ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class A<Supertype extends core::Object? = dynamic, Subtype extends self::A::Supertype% = dynamic> extends core::Object {
   synthetic constructor •() → self::A<self::A::Supertype%, self::A::Subtype%>

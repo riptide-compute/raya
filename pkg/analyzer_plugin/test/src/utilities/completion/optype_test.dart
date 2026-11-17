@@ -1102,7 +1102,7 @@ class C {
     // SimpleIdentifier  PrefixedIdentifier  TypeName  ConstructorName
     // InstanceCreationExpression
     addTestSource('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 main() {new core.String.from^CharCodes([]);}
 ''');
     await assertOpType(constructors: true, prefixed: true);

@@ -99,8 +99,8 @@ augment class A<T extends N> {}
 
   test_class_num_num_withImportPrefix() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:core';
-import 'dart:core' as core;
+import 'raya:core';
+import 'raya:core' as core;
 
 class A<T extends num> {}
 augment class A<T extends core.num> {}
@@ -289,8 +289,8 @@ augment void foo<T extends N>();
 
   test_topLevelFunction_num_num_withImportPrefix() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:core';
-import 'dart:core' as core;
+import 'raya:core';
+import 'raya:core' as core;
 
 void foo<T extends num>() {}
 augment void foo<T extends core.num>();

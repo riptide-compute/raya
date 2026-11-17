@@ -7,8 +7,8 @@
 isolate/ping_pause_test: Skip # Issue https://dartbug.com/37787
 
 [ $compiler == fasta ]
-html/*: Skip # TODO(ahe): Make dart:html available.
-js/*: Skip # TODO(ahe): Make dart:js available.
+html/*: Skip # TODO(ahe): Make raya:html available.
+js/*: Skip # TODO(ahe): Make raya:js available.
 
 [ $arch == ia32 && $mode == debug ]
 *: Pass, Slow # The CFE is not run from AppJit snapshot, JIT warmup in debug mode very slow
@@ -21,7 +21,7 @@ mirrors/other_declarations_location_test: Crash # Issue 33325 (assertion error, 
 
 # ===== dartk + vm status lines =====
 [ $compiler == dartk && $runtime == vm ]
-html/*: SkipByDesign # dart:html not supported on VM.
+html/*: SkipByDesign # raya:html not supported on VM.
 isolate/deferred_in_isolate2_test: Skip # Times out. Deferred loading kernel issue 28335.
 isolate/deferred_in_isolate_test: Skip # Times out. Deferred loading kernel issue 28335.
 isolate/issue_21398_parent_isolate2_test/01: Skip # Times out. Deferred loading kernel issue 28335.
@@ -36,7 +36,7 @@ isolate/static_function_test: Skip # Flaky (https://github.com/dart-lang/sdk/iss
 
 # ===== dartkp + dart_precompiled status lines =====
 [ $compiler == dartkp && $runtime == dart_precompiled ]
-html/*: SkipByDesign # dart:html not supported on VM.
+html/*: SkipByDesign # raya:html not supported on VM.
 isolate/deferred_in_isolate2_test: Skip # Times out. Deferred loading kernel issue 28335.
 isolate/deferred_in_isolate_test: Skip # Times out. Deferred loading kernel issue 28335.
 isolate/issue_21398_parent_isolate2_test/01: Skip # Times out. Deferred loading kernel issue 28335.

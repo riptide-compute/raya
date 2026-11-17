@@ -1,6 +1,6 @@
 library test;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static field core::bool x = self::f<core::bool>() || self::f<core::bool>();
 static field core::bool y = self::f<core::bool>() && self::f<core::bool>();

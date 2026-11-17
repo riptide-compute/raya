@@ -9,7 +9,7 @@
 @TestOn('dart-vm')
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:stack_trace/src/utils.dart';
 import 'package:stack_trace/stack_trace.dart';

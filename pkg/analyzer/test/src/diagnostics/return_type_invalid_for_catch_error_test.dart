@@ -71,7 +71,7 @@ void f(Future<int> future, Future<int> Function(dynamic, StackTrace) cb) {
 
   test_returnTypeIsFutureOr() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(Future<int> future, FutureOr<int> Function(dynamic, StackTrace) cb) {
   future.catchError(cb);
 }

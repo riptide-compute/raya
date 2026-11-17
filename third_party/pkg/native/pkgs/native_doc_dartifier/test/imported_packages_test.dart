@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:native_doc_dartifier/src/context.dart';
 import 'package:path/path.dart' as p;
@@ -24,7 +24,7 @@ void main() {
       context!.importedPackages.contains('package:jni/_internal.dart'),
       isTrue,
     );
-    expect(context!.importedPackages.contains('dart:core'), isFalse);
+    expect(context!.importedPackages.contains('raya:core'), isFalse);
   });
 
   test('Get public classes from package', () {

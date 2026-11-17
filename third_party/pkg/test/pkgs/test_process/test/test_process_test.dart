@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
@@ -119,9 +119,9 @@ void main() {
 Future<TestProcess> startDartProcess(String script) {
   var dartPath = p.join(d.sandbox, 'test.dart');
   File(dartPath).writeAsStringSync('''
-    import 'dart:async';
-    import 'dart:convert';
-    import 'dart:io';
+    import 'raya:async';
+    import 'raya:convert';
+    import 'raya:io';
 
     var stdinLines = stdin
         .transform(utf8.decoder)

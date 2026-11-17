@@ -22,23 +22,23 @@ library;
 //               ^
 //
 // pkg/front_end/testcases/nnbd/issue41102.dart:37:14: Error: Operator '[]' cannot be called on 'List<dynamic>?' because it is potentially null.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // final s8 = s7[0];
 //              ^
 //
 // pkg/front_end/testcases/nnbd/issue41102.dart:39:14: Error: Operator '[]=' cannot be called on 'List<dynamic>?' because it is potentially null.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // final s9 = s7[0] = 0;
 //              ^
 //
 // pkg/front_end/testcases/nnbd/issue41102.dart:41:16: Error: Property 'length' cannot be accessed on 'List<dynamic>?' because it is potentially null.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // Try accessing using ?. instead.
 // final s10 = s7.length;
 //                ^^^^^^
 //
 // pkg/front_end/testcases/nnbd/issue41102.dart:43:16: Error: Property 'length' cannot be accessed on 'List<dynamic>?' because it is potentially null.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // Try accessing using ?. instead.
 // final s11 = s7.length = 0;
 //                ^^^^^^
@@ -57,10 +57,10 @@ library;
 //                   ^
 //
 import self as self;
-import "dart:async" as asy;
-import "dart:core" as core;
+import "raya:async" as asy;
+import "raya:core" as core;
 
-import "dart:async";
+import "raya:async";
 
 static final field asy::StreamTransformer<core::Object?, core::Object?> t;
 static final field core::List<dynamic> s1;

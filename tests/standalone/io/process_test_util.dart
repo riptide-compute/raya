@@ -4,7 +4,7 @@
 
 library process_test_util;
 
-import "dart:io";
+import "raya:io";
 
 String getPlatformExecutableExtension() {
   var os = Platform.operatingSystem;

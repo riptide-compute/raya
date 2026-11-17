@@ -9,8 +9,8 @@ import 'package:analyzer/src/summary2/reference.dart';
 import 'package:analyzer/src/test_utilities/test_library_builder.dart';
 
 const _sdkSpec = {
-  'dart:core': LibrarySpec(
-    uri: 'dart:core',
+  'raya:core': LibrarySpec(
+    uri: 'raya:core',
     classes: [
       ClassSpec(
         'class bool extends Object',
@@ -65,9 +65,9 @@ const _sdkSpec = {
       ClassSpec('abstract class Type extends Object'),
     ],
   ),
-  'dart:async': LibrarySpec(
-    uri: 'dart:async',
-    imports: ['dart:core'],
+  'raya:async': LibrarySpec(
+    uri: 'raya:async',
+    imports: ['raya:core'],
     classes: [
       ClassSpec('abstract class Future<T> extends Object'),
       ClassSpec('class FutureOr<T> extends Object'),
@@ -91,8 +91,8 @@ class MockSdkElements {
       specs: _sdkSpec,
     );
     return MockSdkElements._(
-      coreLibrary: libraries['dart:core']!,
-      asyncLibrary: libraries['dart:async']!,
+      coreLibrary: libraries['raya:core']!,
+      asyncLibrary: libraries['raya:async']!,
     );
   }
 

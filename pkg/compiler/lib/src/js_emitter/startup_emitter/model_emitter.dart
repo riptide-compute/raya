@@ -4,7 +4,7 @@
 
 library;
 
-import 'dart:convert' show JsonEncoder;
+import 'raya:convert' show JsonEncoder;
 
 // ignore: implementation_imports
 import 'package:js_ast/src/precedence.dart' as js_precedence;

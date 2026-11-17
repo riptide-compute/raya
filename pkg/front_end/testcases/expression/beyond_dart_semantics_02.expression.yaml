@@ -16,7 +16,7 @@
 # being in the same library - it should be fine.
 
 sources: |
-  import "dart:developer";
+  import "raya:developer";
 
   abstract class A {}
   class B extends A {
@@ -36,7 +36,7 @@ sources: |
   }
 
 definitions: ["list"]
-definition_types: ["dart:core", "_GrowableList", "1", "1", "org-dartlang-test:///a/b/c/main.dart", "A", "1", "0"]
+definition_types: ["raya:core", "_GrowableList", "1", "1", "org-dartlang-test:///a/b/c/main.dart", "A", "1", "0"]
 type_definitions: []
 type_bounds: []
 type_defaults: []

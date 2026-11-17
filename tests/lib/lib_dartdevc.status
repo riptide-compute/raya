@@ -11,7 +11,7 @@ html/callback_list_test: Skip # Test requires user interaction to accept permiss
 html/custom/entered_left_view/*: Skip # Issue 31577
 html/fileapi_*: SkipByDesign # Issue 53864
 html/interactive_geolocation_test: Skip # Requires allowing geo location.
-isolate/*: SkipByDesign # No support for dart:isolate in dart4web (http://dartbug.com/30538)
+isolate/*: SkipByDesign # No support for raya:isolate in dart4web (http://dartbug.com/30538)
 js/js_util/js_prefix_test: SkipByDesign # JS$ prefix not implemented on ddc.
 mirrors/*: SkipByDesign # Mirrors not supported on web in Dart 2.0.
 typed_data/int64_list_load_store_test: SkipByDesign # ddc does not support Int64List

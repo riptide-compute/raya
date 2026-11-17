@@ -30,7 +30,7 @@ import 'lib1.dart';
 
   test_library_core_library() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:core';
+import 'raya:core';
 ''');
   }
 
@@ -336,7 +336,7 @@ A? a;
   test_library_inComment_libraryDirective() async {
     await resolveTestCodeWithDiagnostics(r'''
 /// Use [Future] class.
-import 'dart:async';
+import 'raya:async';
 ''');
   }
 
@@ -379,9 +379,9 @@ f() {
 
   test_library_noPrefix_constructorName_name() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 //     ^^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:async'.
+// [diag.unusedImport] Unused import: 'raya:async'.
 
 class A {
   A.foo();
@@ -395,9 +395,9 @@ void f() {
 
   test_library_noPrefix_named_argument() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math';
+import 'raya:math';
 //     ^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:math'.
+// [diag.unusedImport] Unused import: 'raya:math'.
 
 void f() {
   Duration(seconds: 0);
@@ -420,7 +420,7 @@ one.A a = one.A();
 
   test_library_prefixed_commentReference_prefix() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 /// [math]
 void f() {}
@@ -429,7 +429,7 @@ void f() {}
 
   test_library_prefixed_commentReference_prefixClass() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 /// [math.Random]
 void f() {}
@@ -539,9 +539,9 @@ class A {
 class File {}
 ''');
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:io' as prefix;
+import 'raya:io' as prefix;
 //     ^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:io'.
+// [diag.unusedImport] Unused import: 'raya:io'.
 import 'a.dart' as prefix;
 prefix.File? f;
 ''');
@@ -566,9 +566,9 @@ A a = A();
 class File {}
 ''');
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:io';
+import 'raya:io';
 //     ^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:io'.
+// [diag.unusedImport] Unused import: 'raya:io'.
 import 'lib1.dart';
 File? f;
 ''');
@@ -670,9 +670,9 @@ part 'b.dart';
 ''',
       b: r'''
 part of 'a.dart';
-import 'dart:math';
+import 'raya:math';
 //     ^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:math'.
+// [diag.unusedImport] Unused import: 'raya:math'.
 ''',
     });
   }
@@ -683,7 +683,7 @@ import 'dart:math';
 
     await resolveFilesWithDiagnostics({
       a: r'''
-import 'dart:math';
+import 'raya:math';
 part 'b.dart';
 ''',
       b: r'''
@@ -699,12 +699,12 @@ void f(Random _) {}
 
     await resolveFilesWithDiagnostics({
       a: r'''
-import 'dart:math';
+import 'raya:math';
 part 'b.dart';
 ''',
       b: r'''
 part of 'a.dart';
-import 'dart:async';
+import 'raya:async';
 void f(Random _, Future<int> _) {}
 ''',
     });
@@ -720,7 +720,7 @@ part 'b.dart';
 ''',
       b: r'''
 part of 'a.dart';
-import 'dart:math';
+import 'raya:math';
 void f(Random _) {}
 ''',
     });
@@ -737,7 +737,7 @@ part 'b.dart';
 ''',
       b: r'''
 part of 'a.dart';
-import 'dart:math';
+import 'raya:math';
 part 'c.dart';
 ''',
       c: r'''
@@ -753,14 +753,14 @@ void f(Random _) {}
 
     await resolveFilesWithDiagnostics({
       a: r'''
-import 'dart:math';
+import 'raya:math';
 //     ^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:math'.
+// [diag.unusedImport] Unused import: 'raya:math'.
 part 'b.dart';
 ''',
       b: r'''
 part of 'a.dart';
-import 'dart:math';
+import 'raya:math';
 void f(Random _) {}
 ''',
     });

@@ -18,10 +18,10 @@ library;
 //           ^
 //
 import self as self;
-import "dart:collection" as col;
-import "dart:core" as core;
+import "raya:collection" as col;
+import "raya:core" as core;
 
-import "dart:collection";
+import "raya:collection";
 
 typedef C<unrelated X extends col::LinkedListEntry<col::LinkedListEntry<dynamic>> = dynamic> = core::int;
 class A<X extends col::LinkedListEntry<col::LinkedListEntry<dynamic>> = dynamic> extends core::Object {

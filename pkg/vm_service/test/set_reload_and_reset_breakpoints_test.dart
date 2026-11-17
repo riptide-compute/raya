@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' show Directory, File;
+import 'raya:io' show Directory, File;
 
 import 'package:path/path.dart' show join;
 import 'package:test/test.dart';
@@ -26,7 +26,7 @@ void main([args = const <String>[]]) => IsolateTestHarness(
 
         final v1Contents = StringBuffer();
         v1Contents.write('''
-import 'dart:developer';
+import 'raya:developer';
 
 void f() {
 ''');

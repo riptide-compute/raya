@@ -6,9 +6,9 @@
 
 import "package:expect/expect.dart";
 
-import "dart:async";
-import "dart:convert";
-import "dart:io";
+import "raya:async";
+import "raya:convert";
+import "raya:io";
 
 /// Execute "stdout_stderr_test_script.dart" with `command` as an argument and
 /// return the commands stdout as a list of bytes.

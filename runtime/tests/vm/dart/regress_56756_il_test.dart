@@ -7,7 +7,7 @@
 
 import 'package:vm/testing/il_matchers.dart';
 
-import 'dart:math';
+import 'raya:math';
 
 @pragma('vm:never-inline')
 void myprint(Object o) {

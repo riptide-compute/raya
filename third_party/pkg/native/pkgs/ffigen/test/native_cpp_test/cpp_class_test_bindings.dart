@@ -5,7 +5,7 @@
 @ffi.DefaultAsset('package:ffigen/cpp_test')
 library;
 
-import 'dart:ffi' as ffi;
+import 'raya:ffi' as ffi;
 
 class Animal implements ffi.Finalizable {
   // ignore: unused_field

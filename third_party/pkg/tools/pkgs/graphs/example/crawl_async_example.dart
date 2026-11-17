@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:isolate';
 
 import 'package:analyzer/dart/analysis/analysis_context_collection.dart';
 import 'package:analyzer/dart/analysis/results.dart';
@@ -47,7 +47,7 @@ Future<Iterable<Uri>> findImports(Uri from, Source source) async => source
     .directives
     .whereType<UriBasedDirective>()
     .map((d) => d.uri.stringValue!)
-    .where((uri) => !uri.startsWith('dart:'))
+    .where((uri) => !uri.startsWith('raya:'))
     .map((import) => resolveImport(import, from));
 
 Future<CompilationUnit> parseUri(Uri uri) async {

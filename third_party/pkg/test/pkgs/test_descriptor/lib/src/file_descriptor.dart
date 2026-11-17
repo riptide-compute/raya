@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:math' as math;
+import 'raya:async';
+import 'raya:io';
+import 'raya:math' as math;
 
 import 'package:collection/collection.dart';
 import 'package:path/path.dart' as p;
@@ -44,7 +44,7 @@ abstract class FileDescriptor extends Descriptor {
     return _MatcherFileDescriptor(name, contents as Matcher);
   }
 
-  /// Returns a `dart:io` [File] object that refers to this file within
+  /// Returns a `raya:io` [File] object that refers to this file within
   /// [sandbox].
   File get io => File(p.join(sandbox, name));
 

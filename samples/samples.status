@@ -20,4 +20,4 @@ ffi/*: SkipByDesign # FFI skips, see ffi.status
 ffi/sqlite/test/sqlite_test: SkipByDesign # FFI not supported or libsqlite3.so not available.
 
 [ $runtime == d8 || $browser ]
-ffi/*: SkipByDesign # Skip tests that use dart:ffi.
+ffi/*: SkipByDesign # Skip tests that use raya:ffi.

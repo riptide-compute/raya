@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// Annotation to instruct users and tools of `dart:html`-equivalent members in
+/// Annotation to instruct users and tools of `raya:html`-equivalent members in
 /// helpers.
 ///
 /// This should not be exported outside of this library.
@@ -17,7 +17,7 @@ final class Equivalence {
   /// user.
   ///
   /// APIs annotated with `@Equivalence` are not guaranteed to be the exact
-  /// same as their `dart:html`-equivalent.
+  /// same as their `raya:html`-equivalent.
   final String details;
 
   const Equivalence({

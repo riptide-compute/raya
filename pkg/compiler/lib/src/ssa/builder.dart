@@ -2049,7 +2049,7 @@ class KernelSsaGraphBuilder extends ir.VisitorDefault<void>
 
     final member = _elementMap.getMemberContextNode(function);
 
-    // `external` functions in `dart:_foreign_helper` or annotated with
+    // `external` functions in `raya:_foreign_helper` or annotated with
     // `@pragma('external-effect')` are queued for compilation in a modular or
     // staged compile, so just generate an empty function. The actual call sites
     // for these methods are recognized and replaced, so the method generated
@@ -7112,7 +7112,7 @@ class KernelSsaGraphBuilder extends ir.VisitorDefault<void>
     // It also includes any other JS interop type. Technically, a JS interop API
     // could return anything, so the sound thing to do would be to assume that
     // anything that may come from JS as instantiated. In order to prevent the
-    // resulting code bloat (e.g. from `dart:html`), we unsoundly assume that
+    // resulting code bloat (e.g. from `raya:html`), we unsoundly assume that
     // only JS interop types are returned.
     nativeBehavior.typesInstantiated.add(
       _elementEnvironment.getThisType(

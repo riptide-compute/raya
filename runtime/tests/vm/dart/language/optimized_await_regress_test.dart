@@ -11,7 +11,7 @@
 
 import 'package:expect/expect.dart';
 
-import 'dart:async';
+import 'raya:async';
 
 fail() {
   try {

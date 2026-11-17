@@ -1,10 +1,10 @@
 library;
 import self as self;
-import "dart:core" as core;
-import "dart:isolate" as iso;
-import "dart:async" as asy;
+import "raya:core" as core;
+import "raya:isolate" as iso;
+import "raya:async" as asy;
 
-import "dart:isolate";
+import "raya:isolate";
 
 static field dynamic subscription;
 static method onData(dynamic x) → void {

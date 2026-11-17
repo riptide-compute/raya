@@ -1,4 +1,4 @@
-import 'dart:math';
+import 'raya:math';
 
 /// Calculates Levenshtein distance between [s] and [t].
 ///

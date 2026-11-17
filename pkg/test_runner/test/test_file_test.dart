@@ -4,7 +4,7 @@
 
 // ignore_for_file: unnecessary_string_escapes
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 import 'package:test_runner/src/path.dart';

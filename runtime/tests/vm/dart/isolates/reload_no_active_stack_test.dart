@@ -34,8 +34,8 @@ main() async {
 
 String dartTestFile(int N) =>
     '''
-import 'dart:async';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:isolate';
 
 import 'package:expect/expect.dart';
 

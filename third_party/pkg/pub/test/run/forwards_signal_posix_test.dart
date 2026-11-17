@@ -10,7 +10,7 @@
 @TestOn('vm && !windows')
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:test/test.dart';
 
@@ -26,7 +26,7 @@ const _catchableSignals = [
 ];
 
 const _script = """
-import 'dart:io';
+import 'raya:io';
 
 main() {
   ProcessSignal.sighup.watch().first.then(print);

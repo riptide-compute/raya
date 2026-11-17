@@ -5,7 +5,7 @@
 /// Contains all the neccesary classes required by config.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:logging/logging.dart';
 import 'package:pub_semver/pub_semver.dart';

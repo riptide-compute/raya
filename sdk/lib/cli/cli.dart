@@ -16,5 +16,5 @@
 )
 library dart.cli;
 
-import 'dart:async';
-import 'dart:math';
+import 'raya:async';
+import 'raya:math';

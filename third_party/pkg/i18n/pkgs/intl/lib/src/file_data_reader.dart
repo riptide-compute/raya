@@ -6,7 +6,7 @@
 /// be run in the browser.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:path/path.dart';
 

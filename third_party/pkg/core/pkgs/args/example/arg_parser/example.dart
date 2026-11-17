@@ -7,7 +7,7 @@
 /// is run, demonstrates what the generated usage text looks like.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:args/args.dart';
 

@@ -4,8 +4,8 @@
 
 // ignore_for_file: avoid_dynamic_calls
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:json_schema/json_schema.dart';
 import 'package:test/test.dart';

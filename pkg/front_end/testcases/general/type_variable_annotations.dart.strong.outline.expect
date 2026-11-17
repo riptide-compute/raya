@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef F<@self::A::•() contravariant T extends core::Object? = dynamic> = (T%) → void;
 class A extends core::Object /*hasConstConstructor*/  {

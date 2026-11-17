@@ -2,12 +2,12 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Patch file for the dart:isolate library.
+// Patch file for the raya:isolate library.
 
-import 'dart:_js_helper' show NoReifyGeneric;
-import 'dart:_internal' show patch;
-import 'dart:async';
-import "dart:typed_data" show TypedData;
+import 'raya:_js_helper' show NoReifyGeneric;
+import 'raya:_internal' show patch;
+import 'raya:async';
+import "raya:typed_data" show TypedData;
 
 @patch
 class Isolate {
@@ -170,5 +170,5 @@ abstract class TransferableTypedData {
 
 @NoReifyGeneric()
 T _unsupported<T>() {
-  throw UnsupportedError('dart:isolate is not supported on dart4web');
+  throw UnsupportedError('raya:isolate is not supported on dart4web');
 }

@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
-/// An abstraction over [Process] from 'dart:io' to allow mocking in tests.
+/// An abstraction over [Process] from 'raya:io' to allow mocking in tests.
 class ProcessRunner {
   final Map<String, String>? environment;
 

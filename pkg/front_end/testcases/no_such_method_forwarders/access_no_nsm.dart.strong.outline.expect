@@ -43,7 +43,7 @@ library;
 //
 import self as self;
 import "access_no_nsm_lib.dart" as acc;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///access_no_nsm_lib.dart";
 
@@ -120,7 +120,7 @@ abstract class _AbstractSubClass3&Object&SuperClass = core::Object with acc::Sup
 
 library;
 import self as acc;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///access_no_nsm.dart";
 

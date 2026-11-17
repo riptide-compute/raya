@@ -170,7 +170,7 @@ abstract class NativeEnqueuer {
 
   Iterable<ClassEntity> _findNativeExceptions() {
     return _findUnusedClassesMatching((ClassEntity classElement) {
-      // TODO(sra): Annotate exception classes in dart:html.
+      // TODO(sra): Annotate exception classes in raya:html.
       String name = classElement.name;
       if (name.contains('Exception')) return true;
       if (name.contains('Error')) return true;

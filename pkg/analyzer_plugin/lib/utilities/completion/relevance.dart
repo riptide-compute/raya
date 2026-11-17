@@ -28,10 +28,10 @@ abstract class Relevance {
   static const int fieldFormalParameter = 1000;
 
   /// The relevance used when suggesting an import of a library other than
-  /// `dart:core`.
+  /// `raya:core`.
   static const int import = 900;
 
-  /// The relevance used when suggesting an import of `dart:core`.
+  /// The relevance used when suggesting an import of `raya:core`.
   static const int importDartCore = 100;
 
   /// The relevance used when suggesting a label.

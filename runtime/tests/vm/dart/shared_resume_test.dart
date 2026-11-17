@@ -7,7 +7,7 @@
 // VMOptions=--experimental-shared-data
 //
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:dart_internal/isolate_group.dart' show IsolateGroup;
 import 'package:expect/expect.dart';

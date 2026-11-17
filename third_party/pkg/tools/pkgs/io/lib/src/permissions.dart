@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 /// What type of permission is granted to a file based on file permission roles.
 enum _FilePermission {
@@ -46,7 +46,7 @@ int _permissionBitIndex(_FilePermission permission, _FilePermissionRole role) =>
 ///
 /// May optionally define how to implement [getStat] or whether to execute based
 /// on whether this is the windows platform ([isWindows]) - if not set it is
-/// automatically extracted from `dart:io#Platform`.
+/// automatically extracted from `raya:io#Platform`.
 ///
 /// **NOTE**: On windows this always returns `true`.
 FutureOr<bool> isExecutable(

@@ -4,8 +4,8 @@
 
 library repositories;
 
-import 'dart:async';
-import 'dart:convert';
+import 'raya:async';
+import 'raya:convert';
 
 import 'package:web/web.dart';
 

@@ -39,7 +39,7 @@ library;
 //                   ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class E extends core::Object {
   final field core::int x;

@@ -18,7 +18,7 @@ library;
 //         ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///non_simple_many_libs_same_name_cycle_lib.dart" as lib;
 
@@ -39,7 +39,7 @@ library non_simple_many_libs_same_name_cycle_lib;
 //         ^
 //
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 import "non_simple_many_libs_same_name_cycle.dart" as self;
 
 import "org-dartlang-testcase:///non_simple_many_libs_same_name_cycle.dart" as lib;

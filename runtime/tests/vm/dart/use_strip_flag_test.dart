@@ -8,7 +8,7 @@
 
 // OtherResources=use_save_debugging_info_flag_program.dart
 
-import "dart:io";
+import "raya:io";
 
 import 'package:expect/expect.dart';
 import 'package:path/path.dart' as path;

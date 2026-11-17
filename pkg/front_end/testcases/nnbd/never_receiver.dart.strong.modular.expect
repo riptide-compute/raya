@@ -43,7 +43,7 @@ library;
 //    ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method foo(Never x, Never? y) → dynamic {
   core::String local0 = y.{core::Object::toString}{<object>}.(){() → core::String};

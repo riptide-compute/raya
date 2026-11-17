@@ -31,7 +31,7 @@ ListLiteral
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   leftBracket: [
@@ -57,11 +57,11 @@ ListLiteral
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
       NamedType
         name: double
-        element: dart:core::@class::double
+        element: raya:core::@class::double
         type: double
     rightBracket: >
   leftBracket: [

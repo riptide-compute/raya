@@ -25,7 +25,7 @@ namespace dart {
 namespace bin {
 
 void BootstrapDartIo() {
-  // Bootstrap 'dart:io' event handler.
+  // Bootstrap 'raya:io' event handler.
   TimerUtils::InitOnce();
   Process::Init();
 #if !defined(DART_IO_SECURE_SOCKET_DISABLED)
@@ -97,7 +97,7 @@ const uint8_t* LookupIONativeSymbol(Dart_NativeFunction nf) {
 Dart_Handle SetupDartIoLibrary(const DartIoSettings& settings) {
   RETURN_IF_ERROR(Builtin::TrySetNativeResolver(Builtin::kIOLibrary));
 
-  // Configure dart:_http _httpConnectionHook is provided.
+  // Configure raya:_http _httpConnectionHook is provided.
   if (settings.http_connection_hook != nullptr) {
     ASSIGN_OR_RETURN(Dart_Handle http_lib,
                      Builtin::LoadAndCheckLibrary(Builtin::kHttpLibrary));

@@ -5,9 +5,9 @@
 @TestOn('vm')
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:isolate';
 
 import 'package:package_config/package_config.dart';
 import 'package:test/test.dart';
@@ -235,7 +235,7 @@ Future<void> _writeTestFile(
 }) {
   var buffer = StringBuffer();
   if (suiteTestOn != null) buffer.writeln("@TestOn('$suiteTestOn')");
-  if (!loadable) buffer.writeln("import 'dart:js_interop';");
+  if (!loadable) buffer.writeln("import 'raya:js_interop';");
 
   buffer
     ..writeln("import 'package:test/test.dart';")

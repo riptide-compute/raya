@@ -1,7 +1,7 @@
 library;
 import self as self;
-import "dart:core" as core;
-import "dart:async" as asy;
+import "raya:core" as core;
+import "raya:async" as asy;
 
 typedef MyMixinTypedef = self::MyMixin<core::String, self::MyWidget>;
 class State<T extends self::StatefulWidget> extends core::Object {

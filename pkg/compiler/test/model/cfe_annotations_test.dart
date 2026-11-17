@@ -92,7 +92,7 @@ external jsMethod4();
   '$pathPrefix/nativelib.dart': '''
 library lib3;
 
-import 'dart:_js_helper';
+import 'raya:_js_helper';
 
 @Native('Class1')
 class NativeClass1 {

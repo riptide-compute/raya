@@ -50,7 +50,7 @@ static YieldPoints* GetYieldPointsFromCode(const Code& code) {
 void RunTestInMode(CompilerPass::PipelineMode mode) {
   const char* kScript =
       R"(
-      import 'dart:async';
+      import 'raya:async';
 
       @pragma("vm:entry-point", "call")
       Future foo() async {

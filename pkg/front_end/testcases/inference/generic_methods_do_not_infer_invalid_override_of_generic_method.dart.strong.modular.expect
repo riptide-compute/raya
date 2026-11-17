@@ -22,7 +22,7 @@ library test;
 //                                                         ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class C extends core::Object {
   synthetic constructor •() → self::C

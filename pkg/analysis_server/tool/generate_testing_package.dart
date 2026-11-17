@@ -9,8 +9,8 @@
 /// Call with `--help` to see all of the args.
 library;
 
-import 'dart:io';
-import 'dart:math';
+import 'raya:io';
+import 'raya:math';
 
 import 'package:args/args.dart';
 import 'package:test_descriptor/test_descriptor.dart' as d;

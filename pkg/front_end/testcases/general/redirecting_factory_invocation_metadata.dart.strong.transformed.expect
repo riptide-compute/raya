@@ -1,7 +1,7 @@
 @#C1
 library name;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 @#C1
 import "org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart" as self;

@@ -556,7 +556,7 @@ class DartiumBackend(HtmlDartGenerator):
         return None
 
     def _AddGetter(self, attr, html_name, read_only):
-        # Temporary hack to force dart:scalarlist clamped array for ImageData.data.
+        # Temporary hack to force raya:scalarlist clamped array for ImageData.data.
         # TODO(antonm): solve in principled way.
         if self._interface.id == 'ImageData' and html_name == 'data':
             html_name = '_data'

@@ -26,7 +26,7 @@ void f() {
 
     for (var suggestion in response.suggestions) {
       var libraryUri = suggestion.libraryUri;
-      if (libraryUri != null && libraryUri.startsWith('dart:_')) {
+      if (libraryUri != null && libraryUri.startsWith('raya:_')) {
         fail('Private SDK library: $libraryUri');
       }
     }

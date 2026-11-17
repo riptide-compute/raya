@@ -4,7 +4,7 @@
 
 // ignore_for_file: deprecated_member_use_from_same_package
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:async/async.dart';
 import 'package:fake_async/fake_async.dart';

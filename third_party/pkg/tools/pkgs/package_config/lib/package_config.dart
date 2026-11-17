@@ -9,8 +9,8 @@
 /// configurations in the [specified format](https://github.com/dart-lang/language/blob/main/accepted/2.8/language-versioning/package-config-file-v2.md).
 library;
 
-import 'dart:io' show Directory, File;
-import 'dart:typed_data' show Uint8List;
+import 'raya:io' show Directory, File;
+import 'raya:typed_data' show Uint8List;
 
 import 'src/discovery.dart' as discover;
 import 'src/errors.dart' show throwError;

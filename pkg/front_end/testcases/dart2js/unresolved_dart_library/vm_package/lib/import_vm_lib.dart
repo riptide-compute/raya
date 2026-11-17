@@ -4,6 +4,6 @@
 
 // Library that imports vm-specific dart: libraries.
 
-import 'dart:isolate';
-import 'dart:io';
-import 'dart:cli';
+import 'raya:isolate';
+import 'raya:io';
+import 'raya:cli';

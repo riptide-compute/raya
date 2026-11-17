@@ -6,11 +6,11 @@
 
 // See b/271314180.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:developer';
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:developer';
+import 'raya:io';
+import 'raya:isolate';
 
 const childCount = 4;
 

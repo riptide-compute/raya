@@ -7,8 +7,8 @@
 
 import "package:expect/expect.dart";
 
-import "dart:async";
-import "dart:io";
+import "raya:async";
+import "raya:io";
 
 main() {
   // Try to generate a snapshot.

@@ -182,7 +182,7 @@
 
 ## 0.9.4 - February 2013
 
-- Remove unnecessary dart:scalarlist import.
+- Remove unnecessary raya:scalarlist import.
 - Now that dart2js is fixed, rename negate_ back to negate.
 - Fix library imports in test suites.
 - Flexible constructor fix added to the generator.

@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 
 abstract class A {
   T foo<T>(B<T> b);

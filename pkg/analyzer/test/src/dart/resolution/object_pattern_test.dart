@@ -167,7 +167,7 @@ ObjectPattern
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::A
@@ -510,7 +510,7 @@ ObjectPattern
         asToken: as
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         matchedValueType: int?
       element: <testLibrary>::@class::A::@getter::foo
@@ -662,7 +662,7 @@ void f(Object? x) {
 ObjectPattern
   type: NamedType
     name: Object
-    element: dart:core::@class::Object
+    element: raya:core::@class::Object
     type: Object
   leftParenthesis: (
   fields
@@ -975,7 +975,7 @@ ObjectPattern
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@typeAlias::A
@@ -1080,7 +1080,7 @@ ObjectPattern
           element: hasImplicitType isPublic
             type: int
         matchedValueType: int
-      element: dart:core::@class::Object::@getter::hashCode
+      element: raya:core::@class::Object::@getter::hashCode
   rightParenthesis: )
   matchedValueType: Object?
 ''');
@@ -1280,7 +1280,7 @@ PatternVariableDeclaration
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: <testLibrary>::@class::A
@@ -1352,7 +1352,7 @@ PatternVariableDeclaration
         pattern: DeclaredVariablePattern
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           name: a
           declaredFragment: isPublic a@28

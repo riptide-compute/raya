@@ -6,7 +6,7 @@ library utf8_test;
 
 import "package:expect/expect.dart";
 
-import 'dart:convert';
+import 'raya:convert';
 
 main() {
   for (int i = 0; i <= 0x10FFFF; i++) {

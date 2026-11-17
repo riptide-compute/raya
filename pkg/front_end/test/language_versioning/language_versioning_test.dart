@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' show Directory, File, Platform;
+import 'raya:io' show Directory, File, Platform;
 
 import 'package:_fe_analyzer_shared/src/testing/features.dart';
 import 'package:_fe_analyzer_shared/src/testing/id.dart' show ActualData, Id;
@@ -95,7 +95,7 @@ class LanguageVersioningDataComputer extends CfeDataComputer<Features> {
     CompilerOptions options = testResultData.customData;
     Component component = testResultData.compilerResult.component!;
     for (Library library in component.libraries) {
-      if (library.importUri.isScheme("dart")) continue;
+      if (library.importUri.isScheme("raya")) continue;
       Version lvFile = (await lv.languageVersionForUri(
         library.fileUri,
         options,

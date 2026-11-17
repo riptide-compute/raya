@@ -9,17 +9,17 @@
 /// - Use [String]s for all filenames and paths that have no scheme prefix.
 /// - Never translate a `dart:` or `package:` URI into a `file:` URI, instead
 ///   translate it to a [String] if the file system path is needed.
-/// - Only use [File] from dart:io at the last moment when it is needed.
+/// - Only use [File] from raya:io at the last moment when it is needed.
 ///
 library kernel;
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'ast.dart';
 import 'binary/ast_to_binary.dart';
 import 'binary/ast_from_binary.dart';
 
-import 'dart:io';
+import 'raya:io';
 
 import 'text/ast_to_text.dart';
 

@@ -9,8 +9,8 @@
 
 import "package:expect/expect.dart";
 
-import "dart:isolate";
-import "dart:io";
+import "raya:isolate";
+import "raya:io";
 
 class TestServerMain {
   TestServerMain();

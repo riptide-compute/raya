@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:ffi';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:ffi';
+import 'raya:isolate';
 
 import 'package:expect/expect.dart';
 
@@ -26,7 +26,7 @@ main() async {
         "Dart_PostInteger",
       );
 
-  // Issue(dartbug.com/38545): The dart:ffi doesn't have a bool type yet.
+  // Issue(dartbug.com/38545): The raya:ffi doesn't have a bool type yet.
   final bool success =
       postInteger(receivePort.sendPort.nativePort, message) != 0;
   Expect.isTrue(success);

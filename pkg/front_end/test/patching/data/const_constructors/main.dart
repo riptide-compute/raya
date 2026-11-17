@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // ignore: uri_does_not_exist
-import 'dart:test';
+import 'raya:test';
 
 main() {
   PatchedClass(field: 10);

@@ -1,6 +1,6 @@
 library test;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method strings() → core::List<core::String> {
   core::Iterable<core::String> stuff = core::_GrowableList::•<dynamic>(0).{core::Iterable::expand}<core::String>((dynamic i) → core::List<core::String> {

@@ -3,13 +3,13 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // The actual functionality exposed by this package is implemented in
-// "dart:_internal" since it is specific to each platform's runtime
+// "raya:_internal" since it is specific to each platform's runtime
 // implementation. This package exists as a shell to expose that internal API
 // to outside code.
 //
-// Only this exact special file is allowed to import "dart:_internal" without
+// Only this exact special file is allowed to import "raya:_internal" without
 // causing a compile error.
-import 'dart:_internal' as internal;
+import 'raya:_internal' as internal;
 
 /// Given an [Iterable], invokes [extract], passing the [iterable]'s type
 /// argument as the type argument to the generic function.

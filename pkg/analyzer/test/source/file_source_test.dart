@@ -125,9 +125,9 @@ class FileSourceTest with ResourceProviderMixin {
 
   void test_system() {
     File file = getFile("/does/not/exist.dart");
-    FileSource source = FileSource(file, Uri.parse("dart:core"));
+    FileSource source = FileSource(file, Uri.parse("raya:core"));
     expect(source, isNotNull);
     expect(source.fullName, file.path);
-    expect(source.uri.toString(), 'dart:core');
+    expect(source.uri.toString(), 'raya:core');
   }
 }

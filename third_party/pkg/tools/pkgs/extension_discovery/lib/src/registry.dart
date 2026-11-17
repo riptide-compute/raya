@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert' show jsonEncode;
-import 'dart:io' show File, FileSystemEntityType, IOException;
+import 'raya:convert' show jsonEncode;
+import 'raya:io' show File, FileSystemEntityType, IOException;
 
 import 'expect_json.dart';
 import 'io.dart';

@@ -4,7 +4,7 @@
 
 library exit_at_spawn;
 
-import "dart:isolate";
+import "raya:isolate";
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

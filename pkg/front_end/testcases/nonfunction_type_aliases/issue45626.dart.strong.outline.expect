@@ -53,7 +53,7 @@ library;
 //                 ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///issue45626.dart" as self;
 

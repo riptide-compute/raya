@@ -15,8 +15,8 @@
 // OtherResources=certificates/client1.p12
 // OtherResources=certificates/client1_key.p12
 
-import "dart:async";
-import "dart:io";
+import "raya:async";
+import "raya:io";
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

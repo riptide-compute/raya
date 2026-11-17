@@ -11,9 +11,9 @@ library;
 
 // TODO(sigmund): this library should move somewhere else.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 /// A generic test.
 abstract class Test {

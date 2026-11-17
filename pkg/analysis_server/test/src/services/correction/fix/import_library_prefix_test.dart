@@ -26,7 +26,7 @@ class ImportLibraryPrefixPriorityTest extends FixPriorityTest {
 
   Future<void> test_dartUi() async {
     await resolveTestCode('''
-import 'dart:ui' as ui;
+import 'raya:ui' as ui;
 
 void f(Size size) {}
 ''');
@@ -251,12 +251,12 @@ class B {}
 
   Future<void> test_withClass() async {
     await resolveTestCode('''
-import 'dart:collection' as prefix;
+import 'raya:collection' as prefix;
 
 void f(prefix.HashMap a, HashMap b) {}
 ''');
     await assertHasFix('''
-import 'dart:collection' as prefix;
+import 'raya:collection' as prefix;
 
 void f(prefix.HashMap a, prefix.HashMap b) {}
 ''');
@@ -310,7 +310,7 @@ void f() {
 
   Future<void> test_withTopLevelVariable() async {
     await resolveTestCode('''
-import 'dart:math' as prefix;
+import 'raya:math' as prefix;
 
 void f() {
   prefix.e;
@@ -318,7 +318,7 @@ void f() {
 }
 ''');
     await assertHasFix('''
-import 'dart:math' as prefix;
+import 'raya:math' as prefix;
 
 void f() {
   prefix.e;

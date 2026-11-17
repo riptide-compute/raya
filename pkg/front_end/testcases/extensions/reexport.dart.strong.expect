@@ -29,7 +29,7 @@ library;
 // ^
 //
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 import "reexport_lib1.dart" as ree;
 import "reexport_lib2.dart" as ree2;
 additionalExports = (ree::UniqueExtension1,
@@ -42,7 +42,7 @@ static const field dynamic _exports# = #C1;
 
 library;
 import self as ree;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension ClashingExtension on core::String {
   static method staticMethod = ree::ClashingExtension|staticMethod;
@@ -55,7 +55,7 @@ static extension-member method UniqueExtension1|staticMethod() → dynamic {}
 
 library;
 import self as ree2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension ClashingExtension on core::String {
   static method staticMethod = ree2::ClashingExtension|staticMethod;

@@ -25,7 +25,7 @@ void transformLibraries(
   final transformer = _RayaLoopsTransformer(coreTypes, hierarchy);
   for (final library in libraries) {
     // User code only; the SDK's own loops are written by hand.
-    if (library.importUri.isScheme('dart')) continue;
+    if (library.importUri.isScheme('raya')) continue;
     transformer.visitLibrary(library);
   }
 }
@@ -57,7 +57,7 @@ class _RayaLoopsTransformer extends Transformer {
 
   late final Set<Class> _typedListClasses = {
     for (final name in _typedLists)
-      coreTypes.index.getClass('dart:typed_data', name),
+      coreTypes.index.getClass('raya:typed_data', name),
   };
 
   late final Procedure _intLess =

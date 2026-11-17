@@ -18,6 +18,9 @@
 # Perfetto source is in subdirectory.
 !perfetto
 
+# Raya: DevTools is part of Raya now (no longer downloaded).
+!devtools
+
 # First exclude pkg from the gitignore, then re-ignore all its contents.
 # See https://github.com/dart-lang/pub/issues/4300.
 !/pkg/

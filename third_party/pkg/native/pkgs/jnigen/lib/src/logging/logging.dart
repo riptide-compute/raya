@@ -4,7 +4,7 @@
 
 // coverage:ignore-file
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:logging/logging.dart';
 

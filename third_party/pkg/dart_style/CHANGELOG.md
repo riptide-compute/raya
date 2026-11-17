@@ -214,19 +214,19 @@ or higher:
 
 * Separate imports into sections (#1120). Following the guidelines in
   ["Effective Dart"][sections], the formatter inserts a blank line between
-  "dart:", "package:", and other imports:
+  "raya:", "package:", and other imports:
 
   ```dart
   // Before:
-  import 'dart:io';
-  import 'dart:math';
+  import 'raya:io';
+  import 'raya:math';
   import 'package:args/args.dart';
   import 'package:test/test.dart';
   import 'my_library.dart';
 
   // After:
-  import 'dart:io';
-  import 'dart:math';
+  import 'raya:io';
+  import 'raya:math';
 
   import 'package:args/args.dart';
   import 'package:test/test.dart';

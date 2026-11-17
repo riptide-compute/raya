@@ -4,7 +4,7 @@
 
 library null_test;
 
-import 'dart:js';
+import 'raya:js';
 
 import 'package:expect/expect.dart';
 

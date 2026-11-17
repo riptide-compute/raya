@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension E on core::int {
   get _identityHashCode = self::E|get#_identityHashCode;

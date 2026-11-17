@@ -8,8 +8,8 @@
 // VMOptions=
 // VMOptions=--force_load_from_memory
 
-import 'dart:ffi';
-import 'dart:io';
+import 'raya:ffi';
+import 'raya:io';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';

@@ -2,7 +2,7 @@
 // All rights reserved. Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-import 'dart:convert';
+import 'raya:convert';
 import 'package:vector_math/vector_math_geometry.dart';
 
 typedef GenerateFunction = MeshGeometry? Function(List<String> args);

@@ -7,7 +7,7 @@ import '../../interface.dart';
 import '../../io.dart' as io;
 import 'local_file_system_entity.dart';
 
-/// [Link] implementation that forwards all calls to `dart:io`.
+/// [Link] implementation that forwards all calls to `raya:io`.
 class LocalLink extends LocalFileSystemEntity<Link, io.Link>
     with ForwardingLink {
   /// Instantiates a new [LocalLink] tied to the specified file system

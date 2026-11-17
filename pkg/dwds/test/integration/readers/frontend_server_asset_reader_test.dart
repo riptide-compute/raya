@@ -5,7 +5,7 @@
 @Timeout(Duration(minutes: 2))
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:dwds/src/readers/frontend_server_asset_reader.dart';
 import 'package:dwds_test_common/test_sdk_layout.dart';

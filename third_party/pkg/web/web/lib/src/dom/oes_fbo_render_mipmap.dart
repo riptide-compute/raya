@@ -14,6 +14,6 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 extension type OES_fbo_render_mipmap._(JSObject _) implements JSObject {}

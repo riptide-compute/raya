@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:pub/src/validator/size.dart';
 import 'package:test/test.dart';

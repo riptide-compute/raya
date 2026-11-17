@@ -23,15 +23,15 @@ abstract class LegacyUpperBoundTest {
     );
     Library firstLibrary = env.component.libraries.first;
     Library secondLibrary = env.component.libraries.last;
-    if (firstLibrary.importUri.isScheme("dart") &&
+    if (firstLibrary.importUri.isScheme("raya") &&
         firstLibrary.importUri.path == "core") {
       coreLibrary = firstLibrary;
       testLibrary = secondLibrary;
     } else {
       assert(
-        secondLibrary.importUri.isScheme("dart") &&
+        secondLibrary.importUri.isScheme("raya") &&
             secondLibrary.importUri.path == "core",
-        "One of the libraries is expected to be 'dart:core'.",
+        "One of the libraries is expected to be 'raya:core'.",
       );
       coreLibrary = secondLibrary;
       testLibrary = firstLibrary;

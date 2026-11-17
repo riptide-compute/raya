@@ -238,8 +238,8 @@ var x = () /*[0*/{
 // Copyright some year by some people/*[0*/
 // See LICENCE etc./*0]*/
 
-import/*[1*/ 'dart:io';
-import 'dart:async';/*1]*/
+import/*[1*/ 'raya:io';
+import 'raya:async';/*1]*/
 
 /// This is not the file header/*[2*/
 /// It's just a comment/*2]*/

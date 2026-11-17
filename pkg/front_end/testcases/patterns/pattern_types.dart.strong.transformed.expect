@@ -134,7 +134,7 @@ library;
 //                          ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///pattern_types_lib1.dart";
 import "org-dartlang-testcase:///pattern_types_lib2.dart";
@@ -606,7 +606,7 @@ Try using a constructor or factory that is 'const'.
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Invalid extends core::Object {
   field dynamic field = null;
@@ -621,7 +621,7 @@ class Invalid extends core::Object {
 
 library;
 import self as self3;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Invalid extends core::Object {
   field dynamic field = null;

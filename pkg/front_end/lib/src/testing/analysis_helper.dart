@@ -53,7 +53,7 @@ Future<void> runPlatformAnalysis(
     additionalSources.add(Uri.parse(extraRequiredLibrary));
   }
   await _runAnalysis(options, [
-    Uri.parse('dart:core'),
+    Uri.parse('raya:core'),
     ...additionalSources,
   ], performAnalysis);
 }
@@ -216,7 +216,7 @@ class AnalysisInterface {
     List<DartType>? typeArguments,
   }) {
     LibraryLookup libraryLookup = _componentLookup.getLibrary(
-      Uri.parse(uri ?? 'dart:core'),
+      Uri.parse(uri ?? 'raya:core'),
     );
     ClassLookup classLookup = libraryLookup.getClass(className);
     Class cls = classLookup.cls;
@@ -384,4 +384,4 @@ bool cfeAndBackends(Uri uri) {
 }
 
 /// Filter function used to only analyze platform code.
-bool platformOnly(Uri uri) => uri.isScheme('dart');
+bool platformOnly(Uri uri) => uri.isScheme('raya');

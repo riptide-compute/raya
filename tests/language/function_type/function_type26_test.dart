@@ -11,8 +11,8 @@
 // GENERATED - DON'T EDIT.
 // GENERATED - DON'T EDIT.
 
-import 'dart:core';
-import 'dart:core' as core;
+import 'raya:core';
+import 'raya:core' as core;
 
 import 'package:expect/expect.dart';
 import 'package:expect/variations.dart' as v;

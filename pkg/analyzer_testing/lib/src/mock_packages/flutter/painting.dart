@@ -37,7 +37,7 @@ final List<MockLibraryUnit> units = [
 ];
 
 final paintingLibrary = MockLibraryUnit('lib/painting.dart', r'''
-export 'dart:ui';
+export 'raya:ui';
 
 export 'src/painting/alignment.dart';
 export 'src/painting/basic_types.dart';

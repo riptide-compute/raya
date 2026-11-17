@@ -417,7 +417,7 @@ class BodyBuilderImpl extends StackListenerImpl
 
   @override
   bool get isDartLibrary =>
-      libraryBuilder.importUri.isScheme("dart") ||
+      libraryBuilder.importUri.isScheme("raya") ||
       uri.isScheme("org-dartlang-sdk");
 
   bool get isClosureContextLoweringEnabled {

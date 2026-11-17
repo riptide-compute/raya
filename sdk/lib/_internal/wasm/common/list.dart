@@ -4,10 +4,10 @@
 
 library dart._list;
 
-import 'dart:_internal';
-import 'dart:_wasm';
-import 'dart:_error_utils';
-import 'dart:collection';
+import 'raya:_internal';
+import 'raya:_wasm';
+import 'raya:_error_utils';
+import 'raya:collection';
 
 const int _maxWasmArrayLength = 2147483647; // max i32
 

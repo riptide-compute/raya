@@ -4,7 +4,7 @@
 
 library timer_repeat_test;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/expect.dart';
 

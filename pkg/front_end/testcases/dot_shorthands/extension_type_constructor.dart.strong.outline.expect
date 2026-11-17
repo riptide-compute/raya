@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension type IntegerExt(core::int integer) {
   abstract extension-type-member representation-field get integer() → core::int;

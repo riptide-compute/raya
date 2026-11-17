@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
+import 'raya:async';
+import 'raya:convert';
 
 import 'package:dwds/src/config/tool_configuration.dart';
 import 'package:dwds/src/events.dart';
@@ -124,7 +124,7 @@ abstract base class DwdsVmClient<
   ///
   /// TODO(https://github.com/dart-lang/webdev/issues/1315): Ideally the engine
   /// should register all Flutter service extensions. However, to do so we will
-  /// need to implement the missing isolate-related dart:developer APIs so that
+  /// need to implement the missing isolate-related raya:developer APIs so that
   /// the engine has access to this information.
   void setUpVmServerConnection({
     required T proxyService,

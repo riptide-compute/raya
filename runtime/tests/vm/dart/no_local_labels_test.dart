@@ -5,7 +5,7 @@
 // This test verifies that assembly snapshot does not contain local labels.
 // (labels starting with 'L').
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 import 'package:path/path.dart' as path;

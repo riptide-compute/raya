@@ -27,37 +27,37 @@ class LibraryPrefixesTest extends LintRuleTest {
 
   test_camelCase() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async' as [!dartAsync!];
+import 'raya:async' as [!dartAsync!];
 ''');
   }
 
   test_leadingDollar() async {
     await assertNoDiagnostics(r'''
-import 'dart:async' as $async;
+import 'raya:async' as $async;
 ''');
   }
 
   test_leadingUnderscore() async {
     await assertNoDiagnostics(r'''
-import 'dart:async' as _async;
+import 'raya:async' as _async;
 ''');
   }
 
   test_leadingUnderscore_withNumbers() async {
     await assertNoDiagnostics(r'''
-import 'dart:async' as _i1;
+import 'raya:async' as _i1;
 ''');
   }
 
   test_numberWithLeadingUnderscore() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async' as [!_1!];
+import 'raya:async' as [!_1!];
 ''');
   }
 
   test_wildcard() async {
     await assertNoDiagnostics(r'''
-import 'dart:async' as _;
+import 'raya:async' as _;
 ''');
   }
 
@@ -66,7 +66,7 @@ import 'dart:async' as _;
 // @dart = 3.4
 // (pre wildcard-variables)
 
-import 'dart:async' as [!_!];
+import 'raya:async' as [!_!];
 ''');
   }
 }

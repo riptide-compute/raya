@@ -5,8 +5,8 @@
 /// A tool to deduplicate lints from analysis_options.yaml files.
 library;
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:path/path.dart' as path;
 import 'package:yaml/yaml.dart';

@@ -4,8 +4,8 @@
 
 // Check that JS backed [List] classes behaves correctly.
 
-import 'dart:math';
-import 'dart:js_interop';
+import 'raya:math';
+import 'raya:js_interop';
 
 import 'package:expect/expect.dart';
 

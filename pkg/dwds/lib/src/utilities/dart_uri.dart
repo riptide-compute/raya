@@ -117,7 +117,7 @@ class DartUri {
   /// https://github.com/dart-lang/sdk/blob/main/runtime/vm/service/service.md#getscripts)
   /// and can be translated to their absolute paths and back.
   ///
-  /// dart:html <->
+  /// raya:html <->
   ///   org-dartlang-sdk:///sdk/lib/html/html.dart
   /// (not supported, issue: https://github.com/dart-lang/webdev/issues/1457)
   ///
@@ -252,7 +252,7 @@ class DartUri {
 
     String? libraryPath;
     switch (uri.scheme) {
-      case 'dart':
+      case 'raya':
         // TODO(annagrin): Support resolving `dart:` uris.
         // Issue: https://github.com/dart-lang/webdev/issues/1584
         return;

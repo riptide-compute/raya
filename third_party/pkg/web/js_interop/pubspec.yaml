@@ -1,6 +1,6 @@
 name: js_interop
 version: 0.1.0-beta
-description: Utility APIs for dart:js_interop and dart:js_interop_unsafe.
+description: Utility APIs for raya:js_interop and raya:js_interop_unsafe.
 repository: https://github.com/dart-lang/web
 
 environment:

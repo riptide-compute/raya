@@ -4,7 +4,7 @@
 
 library;
 
-import 'dart:math' show max;
+import 'raya:math' show max;
 
 import 'package:js_shared/synced/async_status_codes.dart' as status_codes;
 

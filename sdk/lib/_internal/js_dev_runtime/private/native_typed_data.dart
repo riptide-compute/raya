@@ -6,10 +6,10 @@
 /// with SIMD support and efficient lists.
 library dart.typed_data.implementation;
 
-import 'dart:collection';
-import 'dart:_internal';
-import 'dart:_interceptors' show JavaScriptObject, JSIndexable;
-import 'dart:_js_helper'
+import 'raya:collection';
+import 'raya:_internal';
+import 'raya:_interceptors' show JavaScriptObject, JSIndexable;
+import 'raya:_js_helper'
     show
         Creates,
         JavaScriptIndexingBehavior,
@@ -18,10 +18,10 @@ import 'dart:_js_helper'
         Returns,
         diagnoseIndexError,
         diagnoseRangeError;
-import 'dart:_foreign_helper' show JS;
-import 'dart:math' as Math;
+import 'raya:_foreign_helper' show JS;
+import 'raya:math' as Math;
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 abstract final class NativeByteBuffer extends JavaScriptObject
     implements ByteBuffer {
@@ -99,9 +99,9 @@ abstract final class NativeByteBuffer extends JavaScriptObject
 @Native('ArrayBuffer')
 final class NativeArrayBuffer extends NativeByteBuffer {}
 
-// Interface class that's exposed through `dart:html` to replace the previous
+// Interface class that's exposed through `raya:html` to replace the previous
 // `@Native` `SharedArrayBuffer` class that existed there. Marked as `interface`
-// so that classes that implemented it before from `dart:html` still work.
+// so that classes that implemented it before from `raya:html` still work.
 abstract interface class SharedArrayBuffer extends JavaScriptObject {
   factory SharedArrayBuffer([int? length]) {
     if (length != null) {

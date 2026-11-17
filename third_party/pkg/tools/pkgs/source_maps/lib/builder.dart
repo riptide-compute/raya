@@ -7,7 +7,7 @@ library;
 
 // TODO(sigmund): add a builder for multi-section mappings.
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:source_span/source_span.dart';
 

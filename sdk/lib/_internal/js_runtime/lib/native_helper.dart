@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of 'dart:_js_helper';
+part of 'raya:_js_helper';
 
 // TODO(ngeoffray): stop using this method once our optimizers can
 // change str1.contains(str2) into str1.indexOf(str2) != -1.
@@ -557,7 +557,7 @@ function(hooks) {
     if (tag == "Document") {
       // Some browsers and the polymer polyfill call both HTML and XML documents
       // "Document", so we check for the xmlVersion property, which is the empty
-      // string on HTML documents. Since both dart:html classes Document and
+      // string on HTML documents. Since both raya:html classes Document and
       // HtmlDocument share the same type, we must patch the instances and not
       // the prototype.
       if (!!o.xmlVersion) return "!Document";

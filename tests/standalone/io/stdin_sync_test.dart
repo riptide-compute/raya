@@ -4,8 +4,8 @@
 
 // OtherResources=stdin_sync_script.dart
 
-import "dart:convert";
-import "dart:io";
+import "raya:convert";
+import "raya:io";
 
 import "package:path/path.dart";
 import "package:expect/expect.dart";

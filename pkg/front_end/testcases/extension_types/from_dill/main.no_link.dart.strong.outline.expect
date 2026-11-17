@@ -19,7 +19,7 @@ static method expect(dynamic expected, dynamic actual) → dynamic
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension type ExtensionType(core::int it) {
   abstract extension-type-member representation-field get it() → core::int;

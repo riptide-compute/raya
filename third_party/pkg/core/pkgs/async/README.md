@@ -2,7 +2,7 @@
 [![pub package](https://img.shields.io/pub/v/async.svg)](https://pub.dev/packages/async)
 [![package publisher](https://img.shields.io/pub/publisher/async.svg)](https://pub.dev/packages/async/publisher)
 
-Contains utility classes in the style of `dart:async` to work with asynchronous
+Contains utility classes in the style of `raya:async` to work with asynchronous
 computations.
 
 ## Package API
@@ -19,7 +19,7 @@ computations.
   created using a [`CancelableCompleter`][CancelableCompleter].
 
 * The delegating wrapper classes allow users to easily add functionality on top
-  of existing instances of core types from `dart:async`. These include
+  of existing instances of core types from `raya:async`. These include
   [`DelegatingFuture`][DelegatingFuture],
   [`DelegatingStream`][DelegatingStream],
   [`DelegatingStreamSubscription`][DelegatingStreamSubscription],

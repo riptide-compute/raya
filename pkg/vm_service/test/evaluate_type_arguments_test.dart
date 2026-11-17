@@ -39,7 +39,7 @@ void main([args = const <String>[]]) =>
       }()
       ''';
             // We wouldnt be able to add List<String> to List<E extends String>,
-            // but the CFE now uses static types for "dart:" definitions, making this
+            // but the CFE now uses static types for "raya:" definitions, making this
             // adding List<E extends String> to List<E extends String>.
             await evaluateInFrameAndExpect(
               service,

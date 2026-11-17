@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "typedef_identical_lib.dart" as typ;
 
 import "org-dartlang-testcase:///typedef_identical_lib.dart";
@@ -29,7 +29,7 @@ static synthetic method /* from org-dartlang-testcase:///typedef_identical_lib.d
 
 library;
 import self as typ;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef F<unrelated X extends core::Object? = dynamic, Y extends core::Object? = dynamic> = typ::A<Y%>;
 typedef G<unrelated X extends core::Object? = dynamic, Y extends core::Object? = dynamic> = typ::A<Y%>;

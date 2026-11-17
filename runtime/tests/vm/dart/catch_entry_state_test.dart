@@ -6,7 +6,7 @@
 // Verify that runtime correctly materializes unboxed variables on the catch
 // entry in optimized code.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 

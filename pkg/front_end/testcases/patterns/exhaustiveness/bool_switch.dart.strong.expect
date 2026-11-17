@@ -23,7 +23,7 @@ library;
 //           ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method exhaustiveSwitch(core::bool b) → void {
   #L1:

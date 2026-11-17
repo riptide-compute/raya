@@ -7,9 +7,9 @@
 /// This is a shell that runs multiple tests, one per folder under `data/`.
 library;
 
-import 'dart:async';
-import 'dart:ffi';
-import 'dart:io';
+import 'raya:async';
+import 'raya:ffi';
+import 'raya:io';
 
 import 'package:compiler/src/commandline_options.dart';
 import 'package:compiler/src/kernel/dart2js_target.dart';
@@ -115,7 +115,7 @@ abstract class CFEStep extends IOModularStep {
         await File.fromUri(platform).copy(destination.toFilePath());
         return;
       }
-      sources = requiredLibraries['dart2js']! + ['dart:core'];
+      sources = requiredLibraries['dart2js']! + ['raya:core'];
       extraArgs += [
         '--libraries-file',
         '$rootScheme:///sdk/lib/libraries.json',

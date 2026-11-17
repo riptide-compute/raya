@@ -6,7 +6,7 @@
 @DefaultAsset('package:objective_c/objective_c.dylib')
 library;
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:ffi/ffi.dart';
 import 'package:native_test_helpers/native_test_helpers.dart';

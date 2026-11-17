@@ -17,7 +17,7 @@ library;
 //           ^^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method foo({required core::int parameter = #C1}) → dynamic {}
 static method foo2({erroneously-initialized core::int parameter = #C2}) → dynamic {}

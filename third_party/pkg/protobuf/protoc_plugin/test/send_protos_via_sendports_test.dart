@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:isolate';
+import 'raya:isolate';
 
 import 'package:test/test.dart';
 
@@ -41,7 +41,7 @@ void main() async {
       expect(!identical(object.inner, clone.inner), true);
       expect(identical(object.info_, clone.info_), true);
     },
-    onPlatform: {'js': Skip('dart:isolate only works on Dart VM')},
+    onPlatform: {'js': Skip('raya:isolate only works on Dart VM')},
   );
 
   test(
@@ -67,6 +67,6 @@ void main() async {
       expect(!identical(object, clone), true);
       expect(identical(object.info_, clone.info_), true);
     },
-    onPlatform: {'js': Skip('dart:isolate only works on Dart VM')},
+    onPlatform: {'js': Skip('raya:isolate only works on Dart VM')},
   );
 }

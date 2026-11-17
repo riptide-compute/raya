@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:io';
-import 'dart:ffi';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:ffi';
 
 import 'package:expect/config.dart';
 import 'package:expect/expect.dart';

@@ -6,7 +6,7 @@
 
 import 'dylib_utils.dart';
 
-import 'dart:ffi' as ffi;
+import 'raya:ffi' as ffi;
 
 import 'package:expect/expect.dart';
 import 'package:ffi/ffi.dart';

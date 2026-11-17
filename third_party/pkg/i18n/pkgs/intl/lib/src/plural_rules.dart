@@ -21,7 +21,7 @@ library;
 // Suppress naming issues as changing them might be breaking.
 // ignore_for_file: constant_identifier_names, non_constant_identifier_names
 
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 typedef PluralRule = PluralCase Function();
 

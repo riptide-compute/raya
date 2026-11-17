@@ -5,7 +5,7 @@
 // Regression test for the combined use of meta-targets and static fields with
 // annotations.
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 class A {
   @reflectable

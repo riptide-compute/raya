@@ -247,7 +247,7 @@ class AssertionError {
 /// initializer is also initialized in a generative constructor.
 ///
 /// Note: In strong mode, this is a compile-time error, but the CFE still needs
-/// this class to exist in `dart:core`.
+/// this class to exist in `raya:core`.
 class _DuplicatedFieldInitializerError extends Error {
   final String _name;
 

@@ -1,7 +1,7 @@
 library;
 import self as self;
 import "issue39938_lib.dart" as iss;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///issue39938_lib.dart";
 
@@ -22,7 +22,7 @@ static method expect(dynamic expected, dynamic actual) → dynamic {
 
 library;
 import self as iss;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension Extension on core::bool {
   operator + = iss::Extension|+;

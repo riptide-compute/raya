@@ -17,7 +17,7 @@ class FfiNativeCallableListenersMustReturnVoid
     extends PubPackageResolutionTest {
   test_NativeCallable_isolateLocal_argumentMustBeAConstant() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 int f(int i) => i * 2;
 void g() {
   int e = 123;
@@ -30,7 +30,7 @@ void g() {
 
   test_NativeCallable_isolateLocal_exceptionMustBeASubtype() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 int f(int i) => i * 2;
 void g() {
   NativeCallable<Int32 Function(Int32)>.isolateLocal(f, exceptionalReturn: '?');
@@ -42,7 +42,7 @@ void g() {
 
   test_NativeCallable_isolateLocal_inferred() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 int f(int i) => i * 2;
 void g() {
   NativeCallable<Int32 Function(Int32)>? callback;
@@ -54,7 +54,7 @@ void g() {
 
   test_NativeCallable_isolateLocal_invalidExceptionValue() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 void f(int i) => i * 2;
 void g() {
   NativeCallable<Void Function(Int32)>.isolateLocal(f, exceptionalReturn: 4);
@@ -66,7 +66,7 @@ void g() {
 
   test_NativeCallable_isolateLocal_missingExceptionValue() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 int f(int i) => i * 2;
 void g() {
   NativeCallable<Int32 Function(Int32)>.isolateLocal(f);
@@ -78,19 +78,19 @@ void g() {
 
   test_NativeCallable_isolateLocal_mustBeANativeFunctionType() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 int f(int i) => i * 2;
 void g() {
   NativeCallable<int Function(int)>.isolateLocal(f, exceptionalReturn: 4);
 //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// [diag.mustBeANativeFunctionType] The type 'int Function(int)' given to 'NativeCallable' must be a valid 'dart:ffi' native function type.
+// [diag.mustBeANativeFunctionType] The type 'int Function(int)' given to 'NativeCallable' must be a valid 'raya:ffi' native function type.
 }
 ''');
   }
 
   test_NativeCallable_isolateLocal_mustBeASubtype() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 int f(int i) => i * 2;
 void g() {
   NativeCallable<Int32 Function(Double)>.isolateLocal(f, exceptionalReturn: 4);
@@ -102,19 +102,19 @@ void g() {
 
   test_NativeCallable_isolateLocal_mustHaveTypeArgs() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 int f(int i) => i * 2;
 void g() {
   NativeCallable.isolateLocal(f, exceptionalReturn: 4);
 //^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// [diag.mustBeANativeFunctionType] The type 'Function' given to 'NativeCallable' must be a valid 'dart:ffi' native function type.
+// [diag.mustBeANativeFunctionType] The type 'Function' given to 'NativeCallable' must be a valid 'raya:ffi' native function type.
 }
 ''');
   }
 
   test_NativeCallable_isolateLocal_ok() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 int f(int i) => i * 2;
 void g() {
   NativeCallable<Int32 Function(Int32)>.isolateLocal(f, exceptionalReturn: 4);
@@ -124,7 +124,7 @@ void g() {
 
   test_NativeCallable_isolateLocal_okVoid() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 void f(int i) => i * 2;
 void g() {
   NativeCallable<Void Function(Int32)>.isolateLocal(f);
@@ -134,7 +134,7 @@ void g() {
 
   test_NativeCallable_isolateLocal_voidReturnPermissive() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 int f(int i) => i * 2;
 void g() {
   NativeCallable<Void Function(Int32)>.isolateLocal(f);
@@ -144,7 +144,7 @@ void g() {
 
   test_NativeCallable_listener_inferred() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 void f(int i) => i * 2;
 void g() {
   NativeCallable<Void Function(Int32)>? callback;
@@ -156,19 +156,19 @@ void g() {
 
   test_NativeCallable_listener_mustBeANativeFunctionType() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 void f(int i) => i * 2;
 void g() {
   NativeCallable<void Function(int)>.listener(f);
 //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// [diag.mustBeANativeFunctionType] The type 'void Function(int)' given to 'NativeCallable' must be a valid 'dart:ffi' native function type.
+// [diag.mustBeANativeFunctionType] The type 'void Function(int)' given to 'NativeCallable' must be a valid 'raya:ffi' native function type.
 }
 ''');
   }
 
   test_NativeCallable_listener_mustBeASubtype() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 void f(int i) => i * 2;
 void g() {
   NativeCallable<Void Function(Double)>.listener(f);
@@ -180,19 +180,19 @@ void g() {
 
   test_NativeCallable_listener_mustHaveTypeArgs() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 int f(int i) => i * 2;
 void g() {
   NativeCallable.listener(f);
 //^^^^^^^^^^^^^^^^^^^^^^^
-// [diag.mustBeANativeFunctionType] The type 'Function' given to 'NativeCallable' must be a valid 'dart:ffi' native function type.
+// [diag.mustBeANativeFunctionType] The type 'Function' given to 'NativeCallable' must be a valid 'raya:ffi' native function type.
 }
 ''');
   }
 
   test_NativeCallable_listener_mustReturnVoid() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 int f(int i) => i * 2;
 void g() {
   NativeCallable<Int32 Function(Int32)>.listener(f);
@@ -204,7 +204,7 @@ void g() {
 
   test_NativeCallable_listener_ok() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 void f(int i) => i * 2;
 void g() {
   NativeCallable<Void Function(Int32)>.listener(f);
@@ -214,7 +214,7 @@ void g() {
 
   test_NativeCallable_listener_voidReturnPermissive() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 int f(int i) => i * 2;
 void g() {
   NativeCallable<Void Function(Int32)>.listener(f);

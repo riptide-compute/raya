@@ -4,7 +4,7 @@
 //
 // dart2wasmOptions=--enable-deferred-loading --extra-compiler-option=--enable-experimental-wasm-interop
 
-import 'dart:_wasm';
+import 'raya:_wasm';
 
 import '' deferred as D;
 

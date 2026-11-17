@@ -4,8 +4,8 @@
 
 // Regression test for https://dartbug.com/54871.
 
-import 'dart:_internal';
-import 'dart:ffi';
+import 'raya:_internal';
+import 'raya:ffi';
 
 import 'package:expect/config.dart';
 
@@ -13,7 +13,7 @@ const address = 0xaabbccdd;
 bool deoptimize = false;
 
 main() {
-  // This test will cause deoptimizations (via helper in `dart:_internal`) and
+  // This test will cause deoptimizations (via helper in `raya:_internal`) and
   // does therefore not run in AOT.
   if (isVmAotConfiguration) return;
 

@@ -72,7 +72,7 @@ _safe_interfaces = monitored.Set(
         'ArrayBuffer',
         'SourceBuffer',  # IDL lies about this class being a pure interface.
         'Console',  # this one is a bit of a hack as our console implementation
-        # in dart:html is non-standard for legacy reasons.
+        # in raya:html is non-standard for legacy reasons.
         'AudioContext',
         'AudioSourceNode',
         'WebGLVertexArrayObjectOES',  # Added a polyfill for this.
@@ -963,7 +963,7 @@ class OperationInfo(object):
         else:
             # TODO(antonm): temporary ugly hack.
             # While in transition phase we allow both DOM's ArrayBuffer
-            # and dart:typed_data's ByteBuffer for IDLs' ArrayBuffers,
+            # and raya:typed_data's ByteBuffer for IDLs' ArrayBuffers,
             # hence ArrayBuffer is mapped to dynamic in arguments and return
             # values.  To compensate for that when generating ArrayBuffer itself,
             # we need to lie a bit:

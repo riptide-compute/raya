@@ -18,7 +18,7 @@ import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 import 'package:compiler/src/util/memory_compiler.dart';
 
-import 'dart:async';
+import 'raya:async';
 
 const String TEST1 = r"""
 foo(x) {

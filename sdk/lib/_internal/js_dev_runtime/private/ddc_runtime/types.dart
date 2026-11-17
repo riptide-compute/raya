@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 /// This library defines the representation of runtime types.
-part of "dart:_runtime";
+part of "raya:_runtime";
 
 @notNull
 bool _nativeNonNullAsserts = true;
@@ -11,7 +11,7 @@ bool _nativeNonNullAsserts = true;
 /// Enables null assertions on native APIs to make sure values returned from the
 /// browser are sound.
 ///
-/// These apply to dart:html and similar web libraries.
+/// These apply to raya:html and similar web libraries.
 void nativeNonNullAsserts(bool enable) {
   // This value is only read from `checkNativeNonNull` and calls to that method
   // are only generated in sound null safe code.

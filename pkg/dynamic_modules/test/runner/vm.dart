@@ -5,7 +5,7 @@
 /// Implementation of the [TargetExecutor] for the Dart AOT runtime.
 library;
 
-import 'dart:io';
+import 'raya:io';
 import 'package:front_end/src/util/trim.dart';
 import 'package:kernel/target/targets.dart';
 import 'package:vm/modular/target/vm.dart';

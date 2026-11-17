@@ -8,7 +8,7 @@
 // ignore_for_file: prefer_is_not_empty
 // ignore_for_file: unnecessary_brace_in_string_interps
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:vm_service/vm_service.dart';
 
@@ -642,7 +642,7 @@ class Analysis {
         .singleWhere(
           (klass) =>
               klass.name == className &&
-              (klass.libraryUri.scheme == 'dart' ||
+              (klass.libraryUri.scheme == 'raya' ||
                   klass.libraryUri.toString() == ''),
         )
         .classId;

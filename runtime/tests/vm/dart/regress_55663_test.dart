@@ -4,8 +4,8 @@
 
 // Regression test for https://github.com/dart-lang/sdk/issues/55663.
 
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:io';
+import 'raya:typed_data';
 
 Uint8ClampedList var10 = Uint8ClampedList.fromList(Int8List(15));
 Map<bool, bool> var104 = <bool, bool>{false: false, true: true};

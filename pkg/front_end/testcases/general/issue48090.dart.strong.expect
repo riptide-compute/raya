@@ -7,10 +7,10 @@ library;
 //                                      ^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:isolate" as iso;
+import "raya:core" as core;
+import "raya:isolate" as iso;
 
-import "dart:isolate";
+import "raya:isolate";
 
 static method main() → void {
   core::String debugName = let final core::String? #t1 = iso::Isolate::current.{iso::Isolate::debugName}{core::String?} in #t1 == null ?{core::String} "" : #t1{core::String};

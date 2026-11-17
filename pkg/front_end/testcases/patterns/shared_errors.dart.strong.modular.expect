@@ -13,7 +13,7 @@ library;
 //          ^
 //
 // pkg/front_end/testcases/patterns/shared_errors.dart:29:12: Error: The matched value of type 'List<String>' isn't assignable to the required type 'List<int>'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // Try changing the required type of the pattern, or the matched value type.
 //   var <int>[a] = list; // Error
 //            ^
@@ -86,7 +86,7 @@ library;
 //                     ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Class extends core::Object {
   synthetic constructor •() → self::Class
@@ -136,7 +136,7 @@ static method patternTypeMismatchInIrrefutableContext(core::List<core::String> l
   {
     final synthesized core::List<core::String> #0#0 = list;
     if(!invalid-expression "pkg/front_end/testcases/patterns/shared_errors.dart:29:12: Error: The matched value of type 'List<String>' isn't assignable to the required type 'List<int>'.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
 Try changing the required type of the pattern, or the matched value type.
   var <int>[a] = list; // Error
            ^")

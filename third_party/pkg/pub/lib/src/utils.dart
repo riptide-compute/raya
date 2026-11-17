@@ -5,11 +5,11 @@
 /// Generic utility functions. Stuff that should possibly be in core.
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-import 'dart:math' as math;
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:math' as math;
+import 'raya:typed_data';
 
 import 'package:args/args.dart';
 import 'package:convert/convert.dart';
@@ -141,7 +141,7 @@ Future<T> captureErrors<T>(
       StackTrace? stackTrace,
     ) {
       // [stackTrace] can be null if we're running without [captureStackChains],
-      // since dart:io will often throw errors without stack traces.
+      // since raya:io will often throw errors without stack traces.
       if (stackTrace != null) {
         stackTrace = Chain.forTrace(stackTrace);
       } else {

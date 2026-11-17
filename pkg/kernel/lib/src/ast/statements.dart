@@ -1299,7 +1299,7 @@ class Catch extends TreeNode implements ScopeProvider {
           type.classReference.node != null &&
           type.classNode.name == 'Object') {
         Uri uri = type.classNode.enclosingLibrary.importUri;
-        return uri.isScheme('dart') &&
+        return uri.isScheme('raya') &&
             uri.path == 'core' &&
             type.nullability == Nullability.nonNullable;
       }

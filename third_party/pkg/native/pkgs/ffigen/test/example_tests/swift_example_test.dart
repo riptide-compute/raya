@@ -6,8 +6,8 @@
 @TestOn('mac-os')
 library;
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:ffigen/src/header_parser.dart';
 import 'package:path/path.dart' as path;

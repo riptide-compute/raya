@@ -5,7 +5,7 @@
 @JS('library-1.library2')
 library external_static_member_with_namespaces_test;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 @JS()
 external void eval(String code);

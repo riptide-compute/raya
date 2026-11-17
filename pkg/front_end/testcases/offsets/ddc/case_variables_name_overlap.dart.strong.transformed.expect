@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 [412]class X1 extends core::Object {
 [427]  field core::String? s = [427] [427] null;

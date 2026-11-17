@@ -8,17 +8,17 @@ library;
 //       ^
 //
 // pkg/front_end/testcases/general/ffi_sample.dart:19:23: Error: Field 'next' should be initialized because its type 'Pointer<Coordinate>' doesn't allow null.
-//  - 'Pointer' is from 'dart:ffi'.
+//  - 'Pointer' is from 'raya:ffi'.
 //  - 'Coordinate' is from 'pkg/front_end/testcases/general/ffi_sample.dart'.
 //   Pointer<Coordinate> next;
 //                       ^^^^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:ffi" as ffi;
-import "dart:typed_data" as typ;
+import "raya:core" as core;
+import "raya:ffi" as ffi;
+import "raya:typed_data" as typ;
 
-import "dart:ffi";
+import "raya:ffi";
 import "package:ffi/ffi.dart";
 
 @#C3

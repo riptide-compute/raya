@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// A local file system implementation. This relies on the use of `dart:io`
+/// A local file system implementation. This relies on the use of `raya:io`
 /// and is thus not suitable for use in the browser.
 library;
 

@@ -18,19 +18,19 @@ main() {
 @reflectiveTest
 class MockSdkTest extends PubPackageResolutionTest {
   test_dart_async() async {
-    await _assertOnlyWarningsInLibraryUri('dart:async');
+    await _assertOnlyWarningsInLibraryUri('raya:async');
   }
 
   test_dart_convert() async {
-    await _assertOnlyWarningsInLibraryUri('dart:convert');
+    await _assertOnlyWarningsInLibraryUri('raya:convert');
   }
 
   test_dart_core() async {
-    await _assertOnlyWarningsInLibraryUri('dart:core');
+    await _assertOnlyWarningsInLibraryUri('raya:core');
   }
 
   test_dart_math() async {
-    await _assertOnlyWarningsInLibraryUri('dart:math');
+    await _assertOnlyWarningsInLibraryUri('raya:math');
   }
 
   void _assertOnlyHintsInLibrary(ResolvedLibraryResult coreResolvedResult) {

@@ -49,7 +49,7 @@ void main() {
   });
 
   test('setter', () {
-    final member = coreTypes.index.getMember('dart:core', 'List', 'set:length');
+    final member = coreTypes.index.getMember('raya:core', 'List', 'set:length');
     final func =
         functionRegistry.getFunction(member, isSetter: true) as SetterFunction;
     expect(func.member, same(member));
@@ -87,7 +87,7 @@ void main() {
 
   test('field setter', () {
     final member = coreTypes.index.getField(
-      'dart:core',
+      'raya:core',
       'Error',
       '_stackTrace',
     );
@@ -112,7 +112,7 @@ void main() {
   });
 
   test('field initializer', () {
-    final member = coreTypes.index.getField('dart:core', 'double', 'nan');
+    final member = coreTypes.index.getField('raya:core', 'double', 'nan');
     final func = functionRegistry.getFunction(
       member,
       isInitializer: true,
@@ -137,7 +137,7 @@ void main() {
   });
 
   test('regular', () {
-    final member = coreTypes.index.getProcedure('dart:core', 'List', 'filled');
+    final member = coreTypes.index.getProcedure('raya:core', 'List', 'filled');
     final func = functionRegistry.getFunction(member) as RegularFunction;
     expect(func.member, same(member));
     expect(func.hasReceiverParameter, isFalse);
@@ -154,7 +154,7 @@ void main() {
   });
 
   test('constructor', () {
-    final member = coreTypes.index.getConstructor('dart:core', 'Object', '');
+    final member = coreTypes.index.getConstructor('raya:core', 'Object', '');
     final func = functionRegistry.getFunction(member) as GenerativeConstructor;
     expect(func.member, same(member));
     expect(func.hasReceiverParameter, isTrue);
@@ -171,7 +171,7 @@ void main() {
   });
 
   test('tear-off', () {
-    final member = coreTypes.index.getProcedure('dart:core', 'List', 'empty');
+    final member = coreTypes.index.getProcedure('raya:core', 'List', 'empty');
     final func = functionRegistry.getFunction(
       member,
       isTearOff: true,
@@ -223,7 +223,7 @@ void main() {
   });
 
   test('method-extractor', () {
-    final member = coreTypes.index.getProcedure('dart:core', 'List', 'add');
+    final member = coreTypes.index.getProcedure('raya:core', 'List', 'add');
     final func = functionRegistry.getFunction(
       member,
       isMethodExtractor: true,

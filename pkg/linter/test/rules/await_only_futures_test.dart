@@ -80,7 +80,7 @@ void f(Future<void>? p) async {
 
   test_futureOr() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(FutureOr<int> p) async {
   await p;
 }
@@ -89,7 +89,7 @@ void f(FutureOr<int> p) async {
 
   test_futureOr_nullable() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(FutureOr<int>? p) async {
   await p;
 }

@@ -1,6 +1,6 @@
 library #lib;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "tree_shake_field.lib.dart" as lib;
 
 import "file:pkg/vm/testcases/transformations/type_flow/transformer/tree_shake_field.lib.dart";
@@ -34,7 +34,7 @@ static method main() → dynamic {
 }
 library tree_shake_field.lib.dart;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class Interface extends core::Object {
 

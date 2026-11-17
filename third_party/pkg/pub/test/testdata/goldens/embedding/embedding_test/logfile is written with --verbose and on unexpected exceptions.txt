@@ -328,9 +328,9 @@ $ tool/test-bin/pub_command_runner.dart pub fail
 [E] Bad state: Pub has crashed
 [E]  tool/test-bin/pub_command_runner.dart $LINE:$COL ThrowingCommand.runProtected
 [E] package:pub/src/command.dart $LINE:$COL PubCommand._run.<fn>
-[E] dart:async   new Future.sync
+[E] raya:async   new Future.sync
 [E] package:pub/src/utils.dart $LINE:$COL captureErrors.wrappedCallback
-[E] dart:async   runZonedGuarded
+[E] raya:async   runZonedGuarded
 [E] package:pub/src/utils.dart $LINE:$COL captureErrors
 [E] package:pub/src/command.dart $LINE:$COL PubCommand._run
 [E] package:pub/src/io.dart $LINE:$COL withOverrides
@@ -371,9 +371,9 @@ ERR : Bad state: Pub has crashed
 FINE: Exception type: StateError
 ERR : tool/test-bin/pub_command_runner.dart $LINE:$COL ThrowingCommand.runProtected
    | package:pub/src/command.dart $LINE:$COL PubCommand._run.<fn>
-   | dart:async   new Future.sync
+   | raya:async   new Future.sync
    | package:pub/src/utils.dart $LINE:$COL captureErrors.wrappedCallback
-   | dart:async   runZonedGuarded
+   | raya:async   runZonedGuarded
    | package:pub/src/utils.dart $LINE:$COL captureErrors
    | package:pub/src/command.dart $LINE:$COL PubCommand._run
    | package:pub/src/io.dart $LINE:$COL withOverrides

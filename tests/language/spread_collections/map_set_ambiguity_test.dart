@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // Test cases where the syntax is ambiguous between maps and sets.
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:expect/expect.dart';
 

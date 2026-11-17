@@ -93,11 +93,11 @@ class JsInteropChecks extends RecursiveVisitor {
     this.isDart2Wasm = false,
   }) : exportChecker = ExportChecker(_reporter, _coreTypes.objectClass),
        _functionToJSTarget = _coreTypes.index.getTopLevelProcedure(
-         'dart:js_interop',
+         'raya:js_interop',
          'FunctionToJSExportedDartFunction|get#toJS',
        ),
        _functionToJSCaptureThisTarget = _coreTypes.index.getTopLevelProcedure(
-         'dart:js_interop',
+         'raya:js_interop',
          'FunctionToJSExportedDartFunction|get#toJSCaptureThis',
        ),
        _staticTypeContext = StatefulStaticTypeContext.stacked(
@@ -241,7 +241,7 @@ class JsInteropChecks extends RecursiveVisitor {
         }
       }
     } else {
-      // For classes, `dart:js_interop`'s `@JS` can only be used with
+      // For classes, `raya:js_interop`'s `@JS` can only be used with
       // `@staticInterop`.
       if (hasDartJSInteropAnnotation(node)) {
         report(diag.jsInteropDartJsInteropAnnotationForStaticInteropOnly);
@@ -389,7 +389,7 @@ class JsInteropChecks extends RecursiveVisitor {
           if (annotatable == null ||
               ((hasDartJSInteropAnnotation(annotatable) ||
                   annotatable is ExtensionTypeDeclaration))) {
-            // Checks for dart:js_interop APIs only.
+            // Checks for raya:js_interop APIs only.
             _reportExternalProcedureIfNotAllowedFunctionType(node);
           }
         }
@@ -578,7 +578,7 @@ class JsInteropChecks extends RecursiveVisitor {
   /// Verifies that use of `@trustTypes` is allowed on [cls].
   bool _isAllowedTrustTypesUsage(Class cls) {
     final uri = cls.enclosingLibrary.importUri;
-    return uri.isScheme('dart') && uri.path == 'ui' ||
+    return uri.isScheme('raya') && uri.path == 'ui' ||
         _allowedTrustTypesTestPatterns.any(uri.path.contains);
   }
 
@@ -623,7 +623,7 @@ class JsInteropChecks extends RecursiveVisitor {
   /// or a from environment constructor.
   bool _isAllowedExternalUsage(Member member) {
     final uri = member.enclosingLibrary.importUri;
-    return uri.isScheme('dart') &&
+    return uri.isScheme('raya') &&
             _pathsWithAllowedDartExternalUsage.contains(uri.path) ||
         _allowedNativeTestPatterns.any(uri.path.contains) ||
         (member is Procedure && member.hasExternalEffectPragma);
@@ -676,7 +676,7 @@ class JsInteropChecks extends RecursiveVisitor {
   /// Given a [member] and the [context] in which the use of it occurs,
   /// determines whether a tear-off of [member] can be used.
   ///
-  /// Tear-offs of the following are disallowed when using dart:js_interop:
+  /// Tear-offs of the following are disallowed when using raya:js_interop:
   ///
   /// - External extension type constructors and factories
   /// - External factories of @staticInterop classes
@@ -719,7 +719,7 @@ class JsInteropChecks extends RecursiveVisitor {
         memberName = member.name.text;
         if (memberName.isEmpty) memberName = 'new';
       } else {
-        // Top-levels with dart:js_interop can not be torn off.
+        // Top-levels with raya:js_interop can not be torn off.
         if (!hasDartJSInteropAnnotation(member) &&
             !hasDartJSInteropAnnotation(member.enclosingLibrary)) {
           return false;
@@ -959,10 +959,10 @@ class JsInteropChecks extends RecursiveVisitor {
         return extensionIndex.getExtensionType(member) != null;
       }
       if (member.enclosingClass == null) {
-        // dart:js_interop requires top-levels to be @JS-annotated. package:js
+        // raya:js_interop requires top-levels to be @JS-annotated. package:js
         // historically does not have this restriction. We add this restriction
         // to refuse confusion on what an external member does now that we can
-        // have dart:ffi and dart:js_interop in the same code via dart2wasm.
+        // have raya:ffi and raya:js_interop in the same code via dart2wasm.
         final libraryHasPkgJSAnnotation =
             _libraryHasJSAnnotation && !_libraryHasDartJSInteropAnnotation;
         return hasJSInteropAnnotation(member) || libraryHasPkgJSAnnotation;
@@ -973,7 +973,7 @@ class JsInteropChecks extends RecursiveVisitor {
     return false;
   }
 
-  /// Return whether [type] can be used on a `dart:js_interop` external member
+  /// Return whether [type] can be used on a `raya:js_interop` external member
   /// or in the signature of a function that is converted via `toJS`.
   bool _isAllowedExternalType(DartType type) {
     if (type is VoidType || type is NullType) return true;

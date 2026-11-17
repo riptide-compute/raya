@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import '_snapshot.dart';
 import '_usage_event.dart';
@@ -14,7 +14,7 @@ AutoSnapshotter? autoSnapshotter;
 UsageEventCreator? usageEventCreator;
 
 /// Enables memory usage tracking, based on the value of
-/// [ProcessInfo.currentRss] (dart:io).
+/// [ProcessInfo.currentRss] (raya:io).
 ///
 /// If tracking is already enabled, resets it.
 /// See [UsageTrackingConfig] for details.

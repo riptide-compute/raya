@@ -5,7 +5,7 @@
 // Retain library name, it"s used in test.
 library MirrorsTest;
 
-import "dart:mirrors";
+import "raya:mirrors";
 
 import "package:expect/expect.dart";
 
@@ -212,7 +212,7 @@ void main() {
   // Test current library uri
   testLibraryUri(Class(), (Uri uri) => uri.path.endsWith("/mirrors_test.dart"));
   // Test dart library uri
-  testLibraryUri("test", (Uri uri) => uri == Uri.parse("dart:core"));
+  testLibraryUri("test", (Uri uri) => uri == Uri.parse("raya:core"));
   // Test simple and qualifiedName
   testNames(mirrors);
   // Test reflect type

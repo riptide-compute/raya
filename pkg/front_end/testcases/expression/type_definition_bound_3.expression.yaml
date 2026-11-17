@@ -9,7 +9,7 @@ sources: |
 definition_types: []
 type_definitions: ["E"]
 # Object?
-type_bounds: ["dart:core", "Object", "0", "0"]
+type_bounds: ["raya:core", "Object", "0", "0"]
 # null (because dynamic).
 type_defaults: ["null"]
 method: "withBound2"

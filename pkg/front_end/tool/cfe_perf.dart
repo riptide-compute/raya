@@ -5,8 +5,8 @@
 /// An entrypoint used to run portions of the cfe and measure its performance.
 library;
 
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:io';
+import 'raya:typed_data';
 
 import 'package:_fe_analyzer_shared/src/parser/experimental_features.dart';
 import 'package:_fe_analyzer_shared/src/parser/parser.dart';
@@ -126,17 +126,17 @@ Map<Uri, Uint8List> scanReachableFiles(Uri entryUri) {
     entryUri,
     // These extra libraries are added to match the same set of libraries
     // scanned by default by the VM and the other benchmarks.
-    Uri.parse('dart:async'),
-    Uri.parse('dart:collection'),
-    Uri.parse('dart:convert'),
-    Uri.parse('dart:core'),
-    Uri.parse('dart:developer'),
-    Uri.parse('dart:_internal'),
-    Uri.parse('dart:io'),
-    Uri.parse('dart:isolate'),
-    Uri.parse('dart:math'),
-    Uri.parse('dart:mirrors'),
-    Uri.parse('dart:typed_data'),
+    Uri.parse('raya:async'),
+    Uri.parse('raya:collection'),
+    Uri.parse('raya:convert'),
+    Uri.parse('raya:core'),
+    Uri.parse('raya:developer'),
+    Uri.parse('raya:_internal'),
+    Uri.parse('raya:io'),
+    Uri.parse('raya:isolate'),
+    Uri.parse('raya:math'),
+    Uri.parse('raya:mirrors'),
+    Uri.parse('raya:typed_data'),
   ];
   for (var entry in entrypoints) {
     collectSources(entry, files);

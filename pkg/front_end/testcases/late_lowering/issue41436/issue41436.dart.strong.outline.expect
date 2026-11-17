@@ -1,14 +1,14 @@
 library;
 import self as self;
 
-import "dart:test";
+import "raya:test";
 
 static method main() → dynamic
   ;
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class A extends core::Object {
   field core::int? _#A#x;

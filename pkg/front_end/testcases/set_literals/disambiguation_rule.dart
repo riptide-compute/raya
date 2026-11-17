@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async' show FutureOr;
+import 'raya:async' show FutureOr;
 
-import 'dart:collection' show LinkedHashMap, LinkedHashSet;
+import 'raya:collection' show LinkedHashMap, LinkedHashSet;
 
 main() async {
   Map<int, bool> m = {};

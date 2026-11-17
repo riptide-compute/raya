@@ -10,13 +10,13 @@
 namespace dart {
 namespace bin {
 
-// Bootstraps 'dart:io'.
+// Bootstraps 'raya:io'.
 void BootstrapDartIo();
 
-// Cleans up 'dart:io'.
+// Cleans up 'raya:io'.
 void CleanupDartIo();
 
-// Lets dart:io know where the system temporary directory is located.
+// Lets raya:io know where the system temporary directory is located.
 // Currently only wired up on Android.
 void SetSystemTempDirectory(const char* system_temp);
 
@@ -38,7 +38,7 @@ void SetExecutableName(const char* executable_name);
 // Set the arguments used by Platform.executableArguments.
 void SetExecutableArguments(int script_index, char** argv);
 
-// Set dart:io implementation specific fields of Dart_EmbedderInformation.
+// Set raya:io implementation specific fields of Dart_EmbedderInformation.
 void GetIOEmbedderInformation(Dart_EmbedderInformation* info);
 
 // Appropriate to assign to Dart_InitializeParams.file_open/read/write/close.

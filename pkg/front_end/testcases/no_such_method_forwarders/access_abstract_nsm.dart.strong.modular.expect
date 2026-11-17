@@ -121,7 +121,7 @@ library;
 //
 import self as self;
 import "access_abstract_nsm_lib.dart" as acc;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///access_abstract_nsm_lib.dart";
 
@@ -466,7 +466,7 @@ abstract class _AbstractSubClassWith4&Object&NoSuchMethodClass&SuperClass = self
 
 library;
 import self as acc;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///access_abstract_nsm.dart";
 

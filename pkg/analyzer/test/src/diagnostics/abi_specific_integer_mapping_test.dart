@@ -18,7 +18,7 @@ main() {
 class AbiSpecificIntegerMappingTest extends PubPackageResolutionTest {
   test_doubleMapping() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @AbiSpecificIntegerMapping({})
 @AbiSpecificIntegerMapping({})
 // [diag.abiSpecificIntegerMappingExtra][column 2][length 25] Classes extending 'AbiSpecificInteger' must have exactly one 'AbiSpecificIntegerMapping' annotation specifying the mapping from ABI to a 'NativeType' integer with a fixed size.
@@ -30,7 +30,7 @@ final class UintPtr extends AbiSpecificInteger {
 
   test_invalidMapping() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @AbiSpecificIntegerMapping({
   Abi.androidArm: Uint32(),
   Abi.androidArm64: IntPtr(),
@@ -48,7 +48,7 @@ final class UintPtr extends AbiSpecificInteger {
 
   test_invalidMapping_identifier() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 const c = {
   Abi.androidArm: Uint32(),
   Abi.androidArm64: IntPtr(),
@@ -66,7 +66,7 @@ final class UintPtr extends AbiSpecificInteger {
 
   test_noMapping() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 final class UintPtr extends AbiSpecificInteger {
 //          ^^^^^^^
 // [diag.abiSpecificIntegerMappingMissing] Classes extending 'AbiSpecificInteger' must have exactly one 'AbiSpecificIntegerMapping' annotation specifying the mapping from ABI to a 'NativeType' integer with a fixed size.
@@ -77,7 +77,7 @@ final class UintPtr extends AbiSpecificInteger {
 
   test_singleMapping() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @AbiSpecificIntegerMapping({})
 final class UintPtr extends AbiSpecificInteger {
   const UintPtr();
@@ -87,7 +87,7 @@ final class UintPtr extends AbiSpecificInteger {
 
   test_validMapping() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @AbiSpecificIntegerMapping({
   Abi.androidArm: Uint32(),
   Abi.androidArm64: Uint64(),

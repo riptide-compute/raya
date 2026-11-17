@@ -4,8 +4,8 @@
 
 // Environment=TSAN_OPTIONS=report_thread_leaks=0
 
-import "dart:io";
-import "dart:isolate";
+import "raya:io";
+import "raya:isolate";
 
 final bool isAppJitTrainingRun = Platform.executableArguments.any(
   (arg) => arg == '--snapshot-kind=app-jit',

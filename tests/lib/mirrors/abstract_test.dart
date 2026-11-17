@@ -6,7 +6,7 @@
 
 library test.abstract_test;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'stringify.dart';
 

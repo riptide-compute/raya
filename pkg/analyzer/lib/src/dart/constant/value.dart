@@ -7,7 +7,7 @@
 /// @docImport 'package:analyzer/src/dart/constant/evaluation.dart';
 library;
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:analyzer/dart/analysis/features.dart';
 import 'package:analyzer/dart/ast/ast.dart';

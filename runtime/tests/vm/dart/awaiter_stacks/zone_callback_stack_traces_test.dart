@@ -17,7 +17,7 @@
 // reliant on these hooks and we want to make sure that native awaiter stack
 // unwinding works correctly even within `package:stack_trace` zones.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/expect.dart';
 

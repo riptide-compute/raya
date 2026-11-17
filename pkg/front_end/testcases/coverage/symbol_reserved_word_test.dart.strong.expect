@@ -1,7 +1,7 @@
 library;
 import self as self;
-import "dart:_internal" as _in;
-import "dart:core" as core;
+import "raya:_internal" as _in;
+import "raya:core" as core;
 
 static method foo() → void {
   dynamic x;

@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 import 'package:dart_runtime_service/dart_runtime_service.dart';
 import 'package:test/test.dart';
 

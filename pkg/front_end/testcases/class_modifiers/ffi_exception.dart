@@ -4,7 +4,7 @@
 
 // @dart=2.19
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 // final class Double { ... }
 

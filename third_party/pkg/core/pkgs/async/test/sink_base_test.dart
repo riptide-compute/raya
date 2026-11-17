@@ -5,8 +5,8 @@
 @Deprecated('Tests deprecated functionality')
 library;
 
-import 'dart:async';
-import 'dart:convert';
+import 'raya:async';
+import 'raya:convert';
 
 import 'package:async/async.dart';
 import 'package:test/test.dart';

@@ -159,7 +159,7 @@
 
 ## 0.0.11
 
-* Fix a bug where the images in the example would be loaded using `dart:io`
+* Fix a bug where the images in the example would be loaded using `raya:io`
   `HttpClient`.
 * `CupertinoClient` throws an exception if `send` is called after `close`.
 

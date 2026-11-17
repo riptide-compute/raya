@@ -6,9 +6,9 @@ library fontface_loaded_test;
 
 import 'package:expect/legacy/async_minitest.dart'; // ignore: deprecated_member_use
 
-import 'dart:async';
-import 'dart:isolate';
-import 'dart:html';
+import 'raya:async';
+import 'raya:isolate';
+import 'raya:html';
 
 class NullTreeSanitizer implements NodeTreeSanitizer {
   void sanitizeTree(Node node) {}

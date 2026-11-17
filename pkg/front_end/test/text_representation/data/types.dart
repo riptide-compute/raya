@@ -4,7 +4,7 @@
 
 library test;
 
-import 'dart:async';
+import 'raya:async';
 
 typedef void Typedef1();
 typedef void Typedef2<T>(T o);

@@ -5,9 +5,9 @@
 /// @docImport 'package:cli_util/windows_compatibility.dart';
 library;
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:math' as math;
+import 'raya:async';
+import 'raya:io';
+import 'raya:math' as math;
 
 import 'keys.dart';
 

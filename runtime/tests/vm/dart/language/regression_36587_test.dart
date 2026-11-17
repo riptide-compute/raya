@@ -7,15 +7,15 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:async';
-import 'dart:cli';
-import 'dart:collection';
-import 'dart:convert';
-import 'dart:core';
-import 'dart:io';
-import 'dart:isolate';
-import 'dart:math';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:cli';
+import 'raya:collection';
+import 'raya:convert';
+import 'raya:core';
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:math';
+import 'raya:typed_data';
 
 Set<int> var0 = {-62, -13, 2147483648, -10, -9223372028264841217, -54, 47};
 Set<int>? var1 = {-59};

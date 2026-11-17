@@ -8,7 +8,7 @@ import '../../interface.dart';
 import '../../io.dart' as io;
 import 'local_file_system_entity.dart';
 
-/// [Directory] implementation that forwards all calls to `dart:io`.
+/// [Directory] implementation that forwards all calls to `raya:io`.
 class LocalDirectory extends LocalFileSystemEntity<LocalDirectory, io.Directory>
     with ForwardingDirectory<LocalDirectory>, common.DirectoryAddOnsMixin {
   /// Instantiates a new [LocalDirectory] tied to the specified file system

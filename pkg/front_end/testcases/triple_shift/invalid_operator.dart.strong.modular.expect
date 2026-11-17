@@ -32,7 +32,7 @@ library;
 //               ^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Operators1 extends core::Object {
   synthetic constructor •() → self::Operators1

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:_fe_analyzer_shared/src/flow_analysis/flow_analysis.dart';
 import 'package:_fe_analyzer_shared/src/parser/util.dart' as shared;
@@ -317,7 +317,7 @@ class ErrorVerifier extends RecursiveAstVisitor<void>
          _currentLibrary,
          diagnosticReporter,
        ) {
-    _isInSystemLibrary = _currentLibrary.uri.isScheme('dart');
+    _isInSystemLibrary = _currentLibrary.uri.isScheme('raya');
     _intType = _typeProvider.intType;
     typeSystem = _currentLibrary.typeSystem;
     _typeArgumentsVerifier = TypeArgumentsVerifier(
@@ -3267,7 +3267,7 @@ class ErrorVerifier extends RecursiveAstVisitor<void>
     }
   }
 
-  /// Verifies that the nodes don't reference `Function` from `dart:core`.
+  /// Verifies that the nodes don't reference `Function` from `raya:core`.
   void _checkForBadFunctionUse({
     required NamedType? superclass,
     required ImplementsClause? implementsClause,
@@ -4731,7 +4731,7 @@ class ErrorVerifier extends RecursiveAstVisitor<void>
     }
     // The SDK implementation may implement disallowed types. For example,
     // JSNumber in dart2js and _Smi in Dart VM both implement int.
-    if (_currentLibrary.uri.isScheme('dart')) {
+    if (_currentLibrary.uri.isScheme('raya')) {
       return false;
     }
     var type = namedType.type;
@@ -8112,7 +8112,7 @@ class ErrorVerifier extends RecursiveAstVisitor<void>
     return false;
   }
 
-  /// Returns `true` if the given [library] is the `dart:ffi` library.
+  /// Returns `true` if the given [library] is the `raya:ffi` library.
   bool _isDartFfiLibrary(LibraryElement library) => library.name == 'dart.ffi';
 
   /// Return `true` if the given [identifier] is in a location where it is
@@ -8148,12 +8148,12 @@ class ErrorVerifier extends RecursiveAstVisitor<void>
     return false;
   }
 
-  /// Return `true` if the [importElement] is the internal library `dart:_wasm`
+  /// Return `true` if the [importElement] is the internal library `raya:_wasm`
   /// and the current library is either `package:js/js.dart` or is in
   /// `package:ui`.
   bool _isWasm(LibraryImport importElement) {
     var importedUri = importElement.importedLibrary?.uri.toString();
-    if (importedUri != 'dart:_wasm' && importedUri != 'dart:_js_interop_wasm') {
+    if (importedUri != 'raya:_wasm' && importedUri != 'raya:_js_interop_wasm') {
       return false;
     }
     var importingUri = _currentLibrary.uri.toString();
@@ -8184,7 +8184,7 @@ class ErrorVerifier extends RecursiveAstVisitor<void>
     // Only modifiers in platform libraries can be ignored.
     if (!superLibrary.isInSdk) return false;
 
-    // Modifiers in 'dart:ffi' can't be ignored in pre-feature code.
+    // Modifiers in 'raya:ffi' can't be ignored in pre-feature code.
     if (_isDartFfiLibrary(superLibrary)) {
       return false;
     }

@@ -7,7 +7,7 @@
 @Timeout(Duration(seconds: 180))
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:intl_translation/extract_messages.dart';
 import 'package:path/path.dart' as path;

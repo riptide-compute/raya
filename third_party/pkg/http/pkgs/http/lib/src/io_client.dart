@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import '../http.dart';
 import 'io_streamed_response.dart';
@@ -60,7 +60,7 @@ class _IOStreamedResponseV2 extends IOStreamedResponse
       super.inner});
 }
 
-/// A `dart:io`-based HTTP [Client].
+/// A `raya:io`-based HTTP [Client].
 ///
 /// If there is a socket-level failure when communicating with the server
 /// (for example, if the server could not be reached), [IOClient] will emit a
@@ -83,10 +83,10 @@ class _IOStreamedResponseV2 extends IOStreamedResponse
 /// }
 /// ```
 class IOClient extends BaseClient {
-  /// The underlying `dart:io` HTTP client.
+  /// The underlying `raya:io` HTTP client.
   HttpClient? _inner;
 
-  /// Create a new `dart:io`-based HTTP [Client].
+  /// Create a new `raya:io`-based HTTP [Client].
   ///
   /// If [inner] is provided then it can be used to provide configuration
   /// options for the client.

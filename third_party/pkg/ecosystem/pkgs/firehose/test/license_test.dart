@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:firehose/src/health/license.dart';
 import 'package:test/test.dart';

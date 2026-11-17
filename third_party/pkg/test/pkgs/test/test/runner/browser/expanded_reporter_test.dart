@@ -15,7 +15,7 @@ void main() {
 
   test('prints the platform name when running on multiple platforms', () async {
     await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 

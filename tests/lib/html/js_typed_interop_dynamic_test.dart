@@ -5,8 +5,8 @@
 @JS()
 library js_typed_interop_anonymous_test;
 
-import 'dart:html';
-import 'dart:js' as js;
+import 'raya:html';
+import 'raya:js' as js;
 
 import 'package:js/js.dart';
 import 'package:js/js_util.dart' as js_util;

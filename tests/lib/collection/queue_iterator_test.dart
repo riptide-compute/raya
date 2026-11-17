@@ -6,7 +6,7 @@ library queue.iterator.test;
 
 import "package:expect/expect.dart";
 
-import 'dart:collection' show Queue;
+import 'raya:collection' show Queue;
 
 class QueueIteratorTest {
   static testMain() {

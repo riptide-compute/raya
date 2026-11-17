@@ -6,8 +6,8 @@ library HistoryTest;
 
 import 'package:expect/legacy/async_minitest.dart'; // ignore: deprecated_member_use
 
-import 'dart:html';
-import 'dart:async';
+import 'raya:html';
+import 'raya:async';
 
 @pragma('dart2js:noInline')
 @pragma('dart2js:assumeDynamic')

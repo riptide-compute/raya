@@ -12,8 +12,8 @@ than [package:archive](https://pub.dev/packages/archive), although it is slightl
 To read entries from a tar file, use a `TarReader` with a `Stream` emitting bytes (as `List<int>`):
 
 ```dart
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 import 'package:tar/tar.dart';
 
 Future<void> main() async {
@@ -67,8 +67,8 @@ To write a tar stream into a `StreamSink<List<int>>`, such as an `IOSink` return
 `File.openWrite`, use `tarWritingSink`:
 
 ```dart
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 import 'package:tar/tar.dart';
 
 Future<void> main() async {
@@ -90,11 +90,11 @@ Future<void> main() async {
 For more complex stream transformations, `tarWriter` can be used as a stream
 transformer converting a stream of tar entries into archive bytes.
 
-Together with the `gzip.encoder` transformer from `dart:io`, this can be used
+Together with the `gzip.encoder` transformer from `raya:io`, this can be used
 to write a `.tar.gz` file:
 
 ```dart
-import 'dart:io';
+import 'raya:io';
 import 'package:tar/tar.dart';
 
 Future<void> write(Stream<TarEntry> entries) {

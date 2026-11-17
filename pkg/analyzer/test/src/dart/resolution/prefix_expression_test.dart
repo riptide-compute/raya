@@ -166,7 +166,7 @@ PrefixExpression
     readType: int
     writeElement: <testLibrary>::@function::f::@formalParameter::x
     writeType: int
-    element: dart:core::@class::num::@method::+
+    element: raya:core::@class::num::@method::+
     staticType: int
   readElement: <null>
   readType: InvalidType
@@ -238,7 +238,7 @@ PrefixExpression
   readType: int
   writeElement: <testLibrary>::@class::A::@method::[]=
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -277,7 +277,7 @@ PrefixExpression
   readType: int
   writeElement: <testLibrary>::@class::A::@method::[]=
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -314,7 +314,7 @@ PrefixExpression
   readType: int
   writeElement: <testLibrary>::@class::A::@method::[]=
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -393,7 +393,7 @@ PrefixExpression
       element: <testLibrary>::@class::A::@getter::foo
       staticType: int
     staticType: int?
-  element: dart:core::@class::int::@method::unary-
+  element: raya:core::@class::int::@method::unary-
   staticType: int
 ''');
   }
@@ -413,7 +413,7 @@ PrefixExpression
     token: x
     element: <testLibrary>::@function::f::@formalParameter::x
     staticType: int
-  element: dart:core::@class::int::@method::unary-
+  element: raya:core::@class::int::@method::unary-
   staticType: int
 ''');
   }
@@ -509,9 +509,9 @@ PrefixExpression
     token: int
     element: <null>
     staticType: null
-  readElement: dart:core::@class::int
+  readElement: raya:core::@class::int
   readType: InvalidType
-  writeElement: dart:core::@class::int
+  writeElement: raya:core::@class::int
   writeType: InvalidType
   element: <null>
   staticType: InvalidType
@@ -548,7 +548,7 @@ PrefixExpression
   readType: int
   writeElement: <testLibrary>::@class::A::@setter::foo
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int?
 ''');
   }
@@ -585,7 +585,7 @@ PrefixExpression
   readType: int
   writeElement: <testLibrary>::@extensionType::A::@setter::foo
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -621,7 +621,7 @@ PrefixExpression
   readType: int
   writeElement: <testLibrary>::@class::A::@setter::x
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -658,7 +658,7 @@ PrefixExpression
   readType: int
   writeElement: package:test/a.dart::@setter::x
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -700,7 +700,7 @@ PrefixExpression
   readType: int
   writeElement: <testLibrary>::@class::A::@setter::x
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -740,7 +740,7 @@ PrefixExpression
   readType: int
   writeElement: <testLibrary>::@class::A::@setter::x
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -775,7 +775,7 @@ PrefixExpression
   readType: int
   writeElement: <testLibrary>::@class::A::@setter::x
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -799,7 +799,7 @@ PrefixExpression
   readType: double
   writeElement: <testLibrary>::@function::f::@formalParameter::x
   writeType: double
-  element: dart:core::@class::double::@method::+
+  element: raya:core::@class::double::@method::+
   staticType: double
 ''');
   }
@@ -823,7 +823,7 @@ PrefixExpression
   readType: int
   writeElement: <testLibrary>::@function::f::@formalParameter::x
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -847,7 +847,7 @@ PrefixExpression
   readType: num
   writeElement: <testLibrary>::@function::f::@formalParameter::x
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: num
 ''');
   }
@@ -873,7 +873,7 @@ PrefixExpression
   readType: T
   writeElement: <testLibrary>::@function::f::@formalParameter::x
   writeType: T
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: num
 ''');
   }
@@ -904,7 +904,7 @@ PrefixExpression
   readType: int
   writeElement: <testLibrary>::@class::A::@setter::x
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -932,7 +932,7 @@ PrefixExpression
   readType: int
   writeElement: <testLibrary>::@class::A::@setter::x
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -960,7 +960,7 @@ PrefixExpression
   readType: int
   writeElement: <testLibrary>::@setter::x
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -990,7 +990,7 @@ PrefixExpression
   readType: int
   writeElement: <testLibrary>::@setter::x
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -1090,7 +1090,7 @@ PrefixExpression
   readType: int
   writeElement: <testLibrary>::@setter::x
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -1123,7 +1123,7 @@ PrefixExpression
       element: <testLibrary>::@class::A::@getter::foo
       staticType: int
     staticType: int?
-  element: dart:core::@class::int::@method::~
+  element: raya:core::@class::int::@method::~
   staticType: int
 ''');
   }
@@ -1143,7 +1143,7 @@ PrefixExpression
     token: x
     element: <testLibrary>::@function::f::@formalParameter::x
     staticType: int
-  element: dart:core::@class::int::@method::~
+  element: raya:core::@class::int::@method::~
   staticType: int
 ''');
   }

@@ -4,7 +4,7 @@ library;
 //
 // pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:33:9: Error: Inferred type argument 'A<Object?>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'A'.
 //  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 //     new A();
 //         ^
@@ -14,7 +14,7 @@ library;
 //
 // pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:34:9: Error: Inferred type argument 'A<Object?>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'C'.
 //  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 //     new C();
 //         ^
@@ -24,65 +24,65 @@ library;
 //
 // pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:35:8: Error: The argument type 'A<Object?> Function()' can't be assigned to the parameter type 'A<A<Object?>> Function()'.
 //  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //     f1(() => captureTypeArgument());
 //        ^
 //
 // pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:35:7: Error: Inferred type argument 'A<Object?>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'call'.
 //  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 //     f1(() => captureTypeArgument());
 //       ^
 //
 // pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:36:8: Error: The argument type 'A<Object?> Function()' can't be assigned to the parameter type 'A<A<Object?>> Function()'.
 //  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //     f2(() => captureTypeArgument());
 //        ^
 //
 // pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:36:7: Error: Inferred type argument 'A<Object?>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'call'.
 //  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 //     f2(() => captureTypeArgument());
 //       ^
 //
 // pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:37:12: Error: The argument type 'A<Object?> Function()' can't be assigned to the parameter type 'A<A<Object?>> Function()'.
 //  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //     local1(() => captureTypeArgument());
 //            ^
 //
 // pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:37:11: Error: Inferred type argument 'A<Object?>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'local1'.
 //  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 //     local1(() => captureTypeArgument());
 //           ^
 //
 // pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:38:12: Error: The argument type 'A<Object?> Function()' can't be assigned to the parameter type 'A<A<Object?>> Function()'.
 //  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //     local2(() => captureTypeArgument());
 //            ^
 //
 // pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:38:11: Error: Inferred type argument 'A<Object?>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'local2'.
 //  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 //     local2(() => captureTypeArgument());
 //           ^
 //
 // pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:39:15: Error: The argument type 'A<Object?> Function()' can't be assigned to the parameter type 'A<A<Object?>> Function()'.
 //  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //     topLevel1(() => captureTypeArgument());
 //               ^
 //
 // pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:39:5: Error: Inferred type argument 'A<Object?>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'topLevel1'.
 //  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 //     topLevel1(() => captureTypeArgument());
 //     ^
@@ -92,13 +92,13 @@ library;
 //
 // pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:40:15: Error: The argument type 'A<Object?> Function()' can't be assigned to the parameter type 'A<A<Object?>> Function()'.
 //  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //     topLevel2(() => captureTypeArgument());
 //               ^
 //
 // pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:40:5: Error: Inferred type argument 'A<Object?>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'topLevel2'.
 //  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 //     topLevel2(() => captureTypeArgument());
 //     ^
@@ -108,13 +108,13 @@ library;
 //
 // pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:41:15: Error: The argument type 'A<Object?> Function()' can't be assigned to the parameter type 'A<A<Object?>> Function()'.
 //  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //     instance1(() => captureTypeArgument());
 //               ^
 //
 // pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:41:5: Error: Inferred type argument 'A<Object?>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'Class.instance1'.
 //  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 //     instance1(() => captureTypeArgument());
@@ -122,13 +122,13 @@ library;
 //
 // pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:42:15: Error: The argument type 'A<Object?> Function()' can't be assigned to the parameter type 'A<A<Object?>> Function()'.
 //  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //     instance2(() => captureTypeArgument());
 //               ^
 //
 // pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:42:5: Error: Inferred type argument 'A<Object?>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'Class.instance2'.
 //  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 //     instance2(() => captureTypeArgument());
@@ -136,13 +136,13 @@ library;
 //
 // pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:48:21: Error: The argument type 'A<Object?> Function()' can't be assigned to the parameter type 'A<A<Object?>> Function()'.
 //  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //     super.instance1(() => captureTypeArgument());
 //                     ^
 //
 // pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:48:11: Error: Inferred type argument 'A<Object?>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'Subclass.instance1'.
 //  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Subclass' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 //     super.instance1(() => captureTypeArgument());
@@ -150,20 +150,20 @@ library;
 //
 // pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:49:21: Error: The argument type 'A<Object?> Function()' can't be assigned to the parameter type 'A<A<Object?>> Function()'.
 //  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //     super.instance2(() => captureTypeArgument());
 //                     ^
 //
 // pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:49:11: Error: Inferred type argument 'A<Object?>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'Subclass.instance2'.
 //  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Subclass' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 //     super.instance2(() => captureTypeArgument());
 //           ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef C<X extends self::A<X> = self::A<dynamic>> = self::A<X>;
 class A<X extends self::A<self::A::X> = self::A<dynamic>> extends core::Object {
@@ -190,42 +190,42 @@ class Class extends core::Object {
     new self::A::•<self::A<core::Object?>>();
     f1<self::A<core::Object?>>(invalid-expression "pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:35:8: Error: The argument type 'A<Object?> Function()' can't be assigned to the parameter type 'A<A<Object?>> Function()'.
  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
     f1(() => captureTypeArgument());
        ^" in (() → self::A<core::Object?> => self::captureTypeArgument<self::A<core::Object?>>()) as{TypeError} () → self::A<self::A<core::Object?>>){(() → self::A<self::A<core::Object?>>) → void};
     f2<self::A<core::Object?>>(invalid-expression "pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:36:8: Error: The argument type 'A<Object?> Function()' can't be assigned to the parameter type 'A<A<Object?>> Function()'.
  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
     f2(() => captureTypeArgument());
        ^" in (() → self::A<core::Object?> => self::captureTypeArgument<self::A<core::Object?>>()) as{TypeError} () → self::A<self::A<core::Object?>>){(() → self::A<self::A<core::Object?>>) → void};
     local1<self::A<core::Object?>>(invalid-expression "pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:37:12: Error: The argument type 'A<Object?> Function()' can't be assigned to the parameter type 'A<A<Object?>> Function()'.
  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
     local1(() => captureTypeArgument());
            ^" in (() → self::A<core::Object?> => self::captureTypeArgument<self::A<core::Object?>>()) as{TypeError} () → self::A<self::A<core::Object?>>){(() → self::A<self::A<core::Object?>>) → void};
     local2<self::A<core::Object?>>(invalid-expression "pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:38:12: Error: The argument type 'A<Object?> Function()' can't be assigned to the parameter type 'A<A<Object?>> Function()'.
  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
     local2(() => captureTypeArgument());
            ^" in (() → self::A<core::Object?> => self::captureTypeArgument<self::A<core::Object?>>()) as{TypeError} () → self::A<self::A<core::Object?>>){(() → self::A<self::A<core::Object?>>) → void};
     self::topLevel1<self::A<core::Object?>>(invalid-expression "pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:39:15: Error: The argument type 'A<Object?> Function()' can't be assigned to the parameter type 'A<A<Object?>> Function()'.
  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
     topLevel1(() => captureTypeArgument());
               ^" in (() → self::A<core::Object?> => self::captureTypeArgument<self::A<core::Object?>>()) as{TypeError} () → self::A<self::A<core::Object?>>);
     self::topLevel2<self::A<core::Object?>>(invalid-expression "pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:40:15: Error: The argument type 'A<Object?> Function()' can't be assigned to the parameter type 'A<A<Object?>> Function()'.
  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
     topLevel2(() => captureTypeArgument());
               ^" in (() → self::A<core::Object?> => self::captureTypeArgument<self::A<core::Object?>>()) as{TypeError} () → self::A<self::A<core::Object?>>);
     this.{self::Class::instance1}<self::A<core::Object?>>(invalid-expression "pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:41:15: Error: The argument type 'A<Object?> Function()' can't be assigned to the parameter type 'A<A<Object?>> Function()'.
  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
     instance1(() => captureTypeArgument());
               ^" in (() → self::A<core::Object?> => self::captureTypeArgument<self::A<core::Object?>>()) as{TypeError} () → self::A<self::A<core::Object?>>){(() → self::A<self::A<core::Object?>>) → void};
     this.{self::Class::instance2}<self::A<core::Object?>>(invalid-expression "pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:42:15: Error: The argument type 'A<Object?> Function()' can't be assigned to the parameter type 'A<A<Object?>> Function()'.
  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
     instance2(() => captureTypeArgument());
               ^" in (() → self::A<core::Object?> => self::captureTypeArgument<self::A<core::Object?>>()) as{TypeError} () → self::A<self::A<core::Object?>>){(() → self::A<self::A<core::Object?>>) → void};
   }
@@ -237,12 +237,12 @@ class Subclass extends self::Class {
   method test() → void {
     super.{self::Class::instance1}<self::A<core::Object?>>(invalid-expression "pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:48:21: Error: The argument type 'A<Object?> Function()' can't be assigned to the parameter type 'A<A<Object?>> Function()'.
  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
     super.instance1(() => captureTypeArgument());
                     ^" in (() → self::A<core::Object?> => self::captureTypeArgument<self::A<core::Object?>>()) as{TypeError} () → self::A<self::A<core::Object?>>);
     super.{self::Class::instance2}<self::A<core::Object?>>(invalid-expression "pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart:49:21: Error: The argument type 'A<Object?> Function()' can't be assigned to the parameter type 'A<A<Object?>> Function()'.
  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45464.dart'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
     super.instance2(() => captureTypeArgument());
                     ^" in (() → self::A<core::Object?> => self::captureTypeArgument<self::A<core::Object?>>()) as{TypeError} () → self::A<self::A<core::Object?>>);
   }

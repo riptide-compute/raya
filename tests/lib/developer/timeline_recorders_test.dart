@@ -7,7 +7,7 @@
 // VMOptions=--timeline_streams=VM,Isolate,GC,Dart --timeline_recorder=startup
 // VMOptions=--timeline_streams=VM,Isolate,GC,Dart --timeline_recorder=systrace
 
-import 'dart:developer';
+import 'raya:developer';
 
 void main() {
   Timeline.startSync('A');

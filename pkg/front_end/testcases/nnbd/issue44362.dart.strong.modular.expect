@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method foo<X extends core::Object? = dynamic>(self::foo::X? x) → dynamic {
   if(x is core::int) {

@@ -13,9 +13,9 @@
 - Added `asList` to `NodeList` via extension.
 - Removed `CustomEventProviders`. Moved these events to `EventStreamProviders`.
 - Rename `*Glue` extensions to `*Extension`.
-- Various extension methods bridging `dart:html` APIs are added to make it
+- Various extension methods bridging `raya:html` APIs are added to make it
   easier to migrate. `@Equivalence` annotations are now added to extension
-  methods to document 1-1 replacements of `dart:html` APIs.
+  methods to document 1-1 replacements of `raya:html` APIs.
 - Combined stream provider extensions to one per type.
 - Require `sdk: ^3.12.0` to support `isA` on `Object?`.
 
@@ -27,8 +27,8 @@
 ## 1.1.0
 
 - Added `HttpStatus` class that declares http status codes. This is a copy of
-  the `HttpStatus` from the `dart:_internal` library that's exposed only through
-  `dart:io` and `dart:html`.
+  the `HttpStatus` from the `raya:_internal` library that's exposed only through
+  `raya:io` and `raya:html`.
 - Added `JSImmutableListWrapper` which helps create a dart list from a JS list.
 - Deprecated `TouchListWrapper` and `TouchListConvert` in favor of
   `JSImmutableListWrapper`.
@@ -86,9 +86,9 @@
 ## 0.5.0
 
 - Redeprecate APIs that were deprecated in `0.4.1` but undeprecated in `0.4.2`.
-- Add support for `dart fix` migrations from `dart:html` classes to
+- Add support for `dart fix` migrations from `raya:html` classes to
   `package:web` classes.
-- Contribute a markdown file for the renamed classes from `dart:html` to
+- Contribute a markdown file for the renamed classes from `raya:html` to
   `package:web` (see [renames.md](renames.md)).
 - Migrate classes to use interop extension types that implement `JSObject`.
 - Add generics to APIs that use `JSArray` and `JSPromise`. Typedefs of a Dart
@@ -117,7 +117,7 @@
   Instead, use the standard creation and query methods on `document`.
 - Deprecate the `client` extension methods on `MouseEvent` and `Touch`.
   Instead, directly use the `clientX` and `clientY` properties.
-- Deprecate the `HttpRequest` API borrowed from `dart:html`.
+- Deprecate the `HttpRequest` API borrowed from `raya:html`.
   Consider migrating to `package:http` instead.
 
 ## 0.4.2
@@ -142,7 +142,7 @@
 ## 0.4.0
 
 - Remove `implements JSObject` from all types. This is needed to move the JS
-  types exposed in `dart:js_interop` to extension types. This subtyping will be
+  types exposed in `raya:js_interop` to extension types. This subtyping will be
   added back in a future version when we move all `package:web` types to extension
   types.
 - Add `onMessage` getter to `WindowEventGetters` extension methods.
@@ -161,12 +161,12 @@
   nullability.
 - Types that were aliased to `double` are now aliased to `num`. This is to make
   it easier for users to pass integer values without going through a cast and to
-  make migration from `dart:html` easier.
+  make migration from `raya:html` easier.
 
 ## 0.2.2-beta
 
 - Updates SDK version minimum to 3.2.0-194.0.dev.
-- Removes `isInstanceOfDomType` as `dart:js_interop` now exposes
+- Removes `isInstanceOfDomType` as `raya:js_interop` now exposes
   `instanceOfString`.
 
 ## 0.2.1-beta

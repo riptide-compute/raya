@@ -4,8 +4,8 @@
 
 // ignore_for_file: only_throw_errors
 
-import 'dart:async';
-import 'dart:math';
+import 'raya:async';
+import 'raya:math';
 
 import 'package:coverage/src/util.dart';
 import 'package:test/test.dart';

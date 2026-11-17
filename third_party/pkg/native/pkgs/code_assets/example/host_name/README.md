@@ -4,7 +4,7 @@ A cross-platform Dart package for retrieving the local machine's hostname on
 major desktop and mobile platforms.
 
 This project is a minimal, cross-platform demonstration of how to use Dart's
-[build hooks][], with code assets and `dart:ffi` to call a simple function from
+[build hooks][], with code assets and `raya:ffi` to call a simple function from
 a system API. This project uses `gethostname` from the system APIs. Note that
 Windows has a different system API than the Unix-based systems.
 

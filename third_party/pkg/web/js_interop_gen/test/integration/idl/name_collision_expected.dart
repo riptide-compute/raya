@@ -6,7 +6,7 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 extension type CollisionType._(JSObject _) implements JSObject {}
 extension type TestCollision._(JSObject _) implements JSObject {

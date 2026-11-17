@@ -1,8 +1,8 @@
 library test;
 import self as self;
-import "dart:async" as asy;
+import "raya:async" as asy;
 
-import "dart:async";
+import "raya:async";
 
 static method main() → asy::Future<dynamic> async 
   ;

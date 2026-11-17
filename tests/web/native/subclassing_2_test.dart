@@ -4,8 +4,8 @@
 
 import 'native_testing.dart';
 
-import 'dart:_js_helper' show setNativeSubclassDispatchRecord;
-import 'dart:_interceptors' show findInterceptorForType;
+import 'raya:_js_helper' show setNativeSubclassDispatchRecord;
+import 'raya:_interceptors' show findInterceptorForType;
 
 // Test calling convention of methods introduced on subclasses of native
 // classes.

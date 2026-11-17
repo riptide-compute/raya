@@ -101,7 +101,7 @@ class Message {
   Priority priority() const { return priority_; }
 
   // A message processed at any interrupt point (stack overflow check) instead
-  // of at the top of the message loop. Control messages from dart:isolate or
+  // of at the top of the message loop. Control messages from raya:isolate or
   // vm-service requests.
   bool IsOOB() const { return priority_ == Message::kOOBPriority; }
   bool IsSnapshot() const {

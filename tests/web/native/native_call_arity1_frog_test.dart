@@ -23,7 +23,7 @@ class B {
 }
 
 // TODO(sra): Add a case where the parameters have default values.  Wait until
-// dart:html need non-null default values.
+// raya:html need non-null default values.
 
 A makeA() native;
 B makeB() native;

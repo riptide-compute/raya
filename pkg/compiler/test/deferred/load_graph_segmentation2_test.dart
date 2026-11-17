@@ -41,7 +41,7 @@ void main() {
 // import.
 const Map<String, String> MEMORY_SOURCE_FILES = const {
   "main.dart": """
-import "dart:async";
+import "raya:async";
 
 import 'lib.dart' deferred as lib show f1;
 import 'lib.dart' show f2;

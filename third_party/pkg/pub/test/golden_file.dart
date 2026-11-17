@@ -5,8 +5,8 @@
 @TestOn('vm')
 library;
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:pub/src/ascii_tree.dart' as ascii_tree;
 import 'package:pub/src/io.dart';

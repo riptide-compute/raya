@@ -4,8 +4,8 @@
 
 library service_html;
 
-import 'dart:async';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:typed_data';
 
 import 'package:web/web.dart';
 

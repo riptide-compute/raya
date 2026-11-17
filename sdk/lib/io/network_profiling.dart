@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:io";
+part of "raya:io";
 
 // TODO(bkonyi): refactor into io_resource_info.dart
 const int _versionMajor = 4;
@@ -14,7 +14,7 @@ const String _udpSocket = 'udp';
 int _nextSocketId = 0;
 
 /// Creates a Map conforming to the `HttpProfileRequest` type defined in the
-/// dart:io service extension spec from an element of dart:developer's
+/// raya:io service extension spec from an element of raya:developer's
 /// `_developerProfilingData`.
 Map<String, Object?> _createHttpProfileRequestFromProfileMap(
   Map<String, Object?> requestProfile, {
@@ -56,8 +56,8 @@ abstract class _NetworkProfiling {
       'ext.dart.io.socketProfilingEnabled';
 
   // TODO(zichangguo): This version number represents the version of service
-  // extension of dart:io. Consider moving this out of web profiler class,
-  // if more methods added to dart:io,
+  // extension of raya:io. Consider moving this out of web profiler class,
+  // if more methods added to raya:io,
   static const _kGetVersionRPC = 'ext.dart.io.getVersion';
 
   @pragma('vm:entry-point', !bool.fromEnvironment("dart.vm.product"))

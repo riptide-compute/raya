@@ -5,8 +5,8 @@
 // Verify that we perform any necessary bounds checking in typed data
 // indexing methods using GenericCheckBound instead of branching Dart code.
 
-import 'dart:ffi';
-import 'dart:typed_data';
+import 'raya:ffi';
+import 'raya:typed_data';
 
 import 'package:ffi/ffi.dart';
 import 'package:vm/testing/il_matchers.dart';
