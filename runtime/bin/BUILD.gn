@@ -33,6 +33,23 @@ config("libdart_builtin_config") {
   }
 }
 
+# Raya shared libraries: libraya_runtime also exports raya_* (raya_shared.cc)
+# and is found next to the library that loads it (@rpath).
+config("raya_runtime_symbols") {
+  if (is_mac || is_ios) {
+    ldflags = [
+      "-Wl,-exported_symbol",
+      "-Wl,_raya_*",
+      "-Wl,-install_name,@rpath/libraya_runtime.dylib",
+    ]
+  } else if (!is_win) {
+    ldflags = [
+      "-Wl,--export-dynamic-symbol=raya_*",
+      "-Wl,-soname,libraya_runtime.so",
+    ]
+  }
+}
+
 config("export_api_symbols") {
   if (is_win) {
     ldflags = [ "/EXPORT:Dart_True" ]
@@ -1000,6 +1017,37 @@ dart_executable("dartaotruntime") {
       ":shared_object_loaders",
     ]
   }
+}
+
+# Raya shared libraries: the AOT runtime as libraya_runtime.dylib/.so, which
+# `raya compile shared` links each library against (raya_shared.cc).
+dart_executable("raya_runtime") {
+  # Product mode, like dartaotruntime_product: `raya compile` writes product
+  # AOT snapshots and the VM only runs snapshots built for its own mode.
+  use_product_mode = true
+  target_type = "shared_library"
+  extra_configs = [
+    "..:dart_aotruntime_config",
+    ":raya_runtime_symbols",
+  ]
+  extra_deps = [
+    "..:libdart_aotruntime_product",
+    "../platform:libdart_platform_aotruntime_product",
+    ":native_assets_api_product",
+    ":shared_object_loaders_product",
+  ]
+  extra_sources = [
+    "common_options.h",
+    "gzip.cc",
+    "gzip.h",
+    "loader.cc",
+    "loader.h",
+    "main_impl.cc",
+    "main_options.cc",
+    "main_options.h",
+    "raya_shared.cc",
+    "snapshot_empty.cc",
+  ]
 }
 
 dart_executable("dartaotruntime_product") {

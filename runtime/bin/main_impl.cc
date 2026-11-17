@@ -70,6 +70,17 @@ static bool kernel_isolate_is_running = false;
 
 static Dart_Isolate main_isolate = nullptr;
 
+// Raya shared libraries (raya compile shared): when set, main() starts the VM
+// and runs the library's main() once, then returns and leaves the main isolate
+// alive (exited) for the host program to call into. See raya_shared.cc.
+static bool raya_shared_mode = false;
+void SetRayaSharedMode() {
+  raya_shared_mode = true;
+}
+Dart_Isolate RayaSharedMainIsolate() {
+  return main_isolate;
+}
+
 #define SAVE_ERROR_AND_EXIT(result)                                            \
   *error = Utils::StrDup(Dart_GetError(result));                               \
   if (Dart_IsCompilationError(result)) {                                       \
@@ -1087,6 +1098,16 @@ void RunMainIsolate(const char* script_name,
               script_name);
   }
 
+  if (raya_shared_mode) {
+    // Run main() synchronously (it registers the exports), then leave the
+    // isolate alive for the host. No run loop: the host calls in.
+    result = Dart_InvokeClosure(main_closure, 0, nullptr);
+    CHECK_RESULT(result);
+    Dart_ExitScope();
+    Dart_ExitIsolate();
+    return;
+  }
+
   // Call _startIsolate in the isolate library to enable dispatching the
   // initial startup message.
   const intptr_t kNumIsolateArgs = 2;
@@ -1434,6 +1455,10 @@ void main(int argc, char** argv) {
       // Run the main isolate until we aren't told to restart.
       RunMainIsolate(script_name, asset_resolution_base.get(),
                      package_config_override, &dart_options);
+      if (raya_shared_mode) {
+        // The VM stays up for the host; nothing below may run.
+        return;
+      }
     }
   }
 
