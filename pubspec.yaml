@@ -105,6 +105,12 @@ workspace:
 
 # All third_party packages are retrieved via the DEPS-file and overridden here.
 dependency_overrides:
+  csslib:
+    path: third_party/pkg/tools/pkgs/csslib
+  html:
+    path: third_party/pkg/tools/pkgs/html
+  process:
+    path: third_party/pkg/tools/pkgs/process
   api_summary:
     path: third_party/pkg/tools/pkgs/api_summary
   args:
