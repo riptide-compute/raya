@@ -23,6 +23,7 @@ import 'package:http/http.ray' as http;
 import 'package:http_multi_server/http_multi_server.ray';
 import 'package:meta/meta.ray';
 import 'package:pool/pool.ray';
+import 'package:raya_convert/raya_convert.ray';
 import 'package:stack_trace/stack_trace.ray';
 import 'package:tar/tar.ray';
 
@@ -1266,19 +1267,7 @@ Future<void> extractTarGz(Stream<List<int>> stream, String destination) async {
 /// libraries: `dart:x` imports become `raya:x`, and the `dart.library.*`,
 /// `dart.vm.*`, `dart.tool.*`, `dart.developer.*` and `dart.isVM`
 /// environment names become `raya.*`.
-void convertPackageToRaya(String directory) {
-  final names = RegExp(
-    r'(?<![A-Za-z0-9_.\-/])dart(:(?=[a-z_$])|\.(?:library|vm|tool|developer)\.|\.isVM\b)',
-  );
-  for (final entity in Directory(directory).listSync(recursive: true)) {
-    if (entity is! File) continue;
-    final path = entity.path;
-    if (!path.endsWith('.ray') && !path.endsWith('.ray')) continue;
-    final source = entity.readAsStringSync();
-    final converted = source.replaceAllMapped(names, (m) => 'raya${m[1]}');
-    if (converted != source) entity.writeAsStringSync(converted);
-  }
-}
+void convertPackageToRaya(String directory) => convertDirectory(directory);
 
 /// Create a .tar.gz archive from a list of entries.
 ///

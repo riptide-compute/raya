@@ -1,0 +1,124 @@
+// Converts source to Raya: library and environment names (`dart:x` -> `raya:x`, `dart.library.*` ->
+// `raya.library.*`, ...) and file names (`.dart` -> `.ray`, with every reference following; member accesses
+// like `TimelineStream.dart` in code are left alone; `.dart_tool` is left alone).
+//
+// Used by tool/raya_convert_tree.ray (repositories) and by the package manager (every downloaded package).
+import 'raya:convert' show latin1;
+import 'raya:io';
+
+const String q = "'";
+
+/// `dart:` as a library scheme, not a folder in a build label (`//build/dart:target`).
+final RegExp schemeName = RegExp(r'(?<![A-Za-z0-9_.\-/])dart(?=:[a-z_$|)\\(\[*?.^{}<' + q + r'"])');
+
+/// Environment names.
+final RegExp envName = RegExp(r'(?<![A-Za-z0-9_.\-/])(-D)?dart(?=\.(?:library|vm|tool|developer)\.|\.isVM\b)');
+
+/// Scheme checks: isScheme('dart'), scheme == 'dart', scheme: 'dart', case 'dart': on a scheme.
+final RegExp schemeCheck = RegExp(
+  r'''(isScheme\(\s*|scheme\s*[!=]=\s*|scheme:\s*|equalsNCS\([^,]+,\s*)(["'])dart\2''',
+);
+
+/// `.dart` that ends a file name or path inside a string, comment or non-code file.
+final RegExp fileRef = RegExp(r'(?<=[A-Za-z0-9_\-/.*$}\\])\.dart(?=["' + q + r'\s),:;\]}>|`\\$]|$)', multiLine: true);
+
+/// `.dart` at the start of a string or after a space or bracket: `'.dart'`, "Only .dart and .dill files".
+final RegExp inString = RegExp(r'(?<=^|[\s(\[])\.dart(?=$|[\s),:;\]}>|`\\.])', multiLine: true);
+
+/// A bare extension literal: '.dart', ".dart" or `.dart`.
+final RegExp extLiteral = RegExp(r'(["' + q + r'`])\.dart(["' + q + r'`])');
+
+/// In code, `.dart` right after an identifier outside strings and comments is a member access.
+final RegExp memberAccess = RegExp(r'\b[A-Za-z_][A-Za-z0-9_]*\.dart\b');
+
+bool isCode(String path) => path.endsWith('.dart') || path.endsWith('.ray');
+
+/// Rewrites `.dart` file references in [line] except member accesses outside strings and comments.
+String renameRefsInCode(String line) {
+  final out = StringBuffer();
+  String? quote;
+  var i = 0;
+  while (i < line.length) {
+    final c = line[i];
+    if (quote == null && line.startsWith('//', i)) {
+      out.write(_refs(line.substring(i)));
+      return out.toString();
+    }
+    if (quote == null && (c == '"' || c == q)) {
+      final triple = line.startsWith(c * 3, i);
+      quote = triple ? c * 3 : c;
+      out.write(quote);
+      i += quote.length;
+      continue;
+    }
+    if (quote != null && line.startsWith(quote, i) && (i == 0 || line[i - 1] != r'\')) {
+      out.write(quote);
+      i += quote.length;
+      quote = null;
+      continue;
+    }
+    // Copy a run with no quote state change.
+    var j = i + 1;
+    while (j < line.length && line[j] != '"' && line[j] != q && !(quote == null && line.startsWith('//', j))) {
+      j++;
+    }
+    final run = line.substring(i, j);
+    out.write(quote == null ? _refsOutsideStrings(run) : _refs(run));
+    i = j;
+  }
+  return out.toString();
+}
+
+String _refs(String s) => s.replaceAll(fileRef, '.ray').replaceAll(inString, '.ray').replaceAllMapped(extLiteral, (m) => '${m[1]}.ray${m[2]}');
+
+/// Outside strings only glob-like references (`*.dart`) are file names; `x.dart` there is a member access.
+String _refsOutsideStrings(String s) =>
+    s.replaceAllMapped(RegExp(r'(?<=\*)\.dart\b'), (_) => '.ray');
+
+String convertNames(String text) => text
+    .replaceAll(schemeName, 'raya')
+    .replaceAllMapped(envName, (m) => '${m[1] ?? ''}raya')
+    .replaceAllMapped(schemeCheck, (m) => '${m[1]}${m[2]}raya${m[2]}');
+
+String convertFileRefs(String path, String text) {
+  if (!isCode(path)) return _refs(text);
+  return text.split('\n').map(renameRefsInCode).join('\n');
+}
+
+/// Converts the files [relativePaths] under [root] in place. Returns (rewritten, renamed).
+(int, int) convertFiles(String root, Iterable<String> relativePaths, {bool names = true, bool files = true}) {
+  var renamed = 0;
+  var rewritten = 0;
+  for (final rel in relativePaths) {
+    final path = '$root/$rel';
+    if (FileSystemEntity.isLinkSync(path)) continue;
+    final file = File(path);
+    if (!file.existsSync()) continue;
+    final bytes = file.readAsBytesSync();
+    if (!bytes.take(8192).contains(0)) {
+      // Latin-1 maps each byte to one character, so writing back is byte-exact.
+      final text = latin1.decode(bytes);
+      var updated = text;
+      if (names) updated = convertNames(updated);
+      if (files) updated = convertFileRefs(rel, updated);
+      if (updated != text) {
+        file.writeAsBytesSync(latin1.encode(updated));
+        rewritten++;
+      }
+    }
+    if (files && rel.endsWith('.dart')) {
+      file.renameSync('${path.substring(0, path.length - 5)}.ray');
+      renamed++;
+    }
+  }
+  return (rewritten, renamed);
+}
+
+/// Converts every file under [directory] (a downloaded package).
+void convertDirectory(String directory) {
+  final root = Directory(directory).absolute.path;
+  convertFiles(root, [
+    for (final e in Directory(root).listSync(recursive: true, followLinks: false))
+      if (e is File) e.path.substring(root.length + 1),
+  ]);
+}

@@ -22,6 +22,7 @@ dependencies:
   path: ^1.9.1
   pool: ^1.0.0
   pub_semver: ^2.2.0
+  raya_convert: any
   shelf: ^1.4.2
   source_span: ^1.10.2
   stack_trace: ^1.12.1
