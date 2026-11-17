@@ -7,6 +7,13 @@ import 'package:expect/expect.dart';
 
 enum Role { owner, member }
 
+enum Status { active, closed, unknown }
+
+data class Ticket(
+  final Status status,
+  @pragma('raya:json-key', 'ticketID') final int id,
+);
+
 data class Tag(final String label);
 
 @pragma('raya:json-keys', 'snake_case')
@@ -56,11 +63,7 @@ void main() {
   final back = Member.fromJson(
     jsonDecode(jsonEncode(json)) as Map<String, Object?>,
   );
-  // (Data class == compares List/Set/Map fields by identity, so compare the
-  // JSON; deep collection equality is a separate follow-up.)
-  Expect.deepEquals(json, back.toJson());
-  Expect.equals(member.joinedAt, back.joinedAt);
-  Expect.equals(member.favorite, back.favorite);
+  Expect.equals(member, back);
 
   // A double field takes a JSON integer; a missing key keeps the default.
   final minimal = Member.fromJson({
@@ -88,6 +91,17 @@ void main() {
   Expect.throws<FormatException>(
     () => Member.fromJson(wrongType),
     (e) => e.message.contains("'user_id' should be int"),
+  );
+
+  // An enum with an `unknown` value takes names it doesn't know; a field's
+  // own key wins.
+  final ticket = Ticket.fromJson({'status': 'archived', 'ticketID': 4});
+  Expect.equals(Status.unknown, ticket.status);
+  Expect.equals(4, ticket.id);
+  Expect.deepEquals({'status': 'unknown', 'ticketID': 4}, ticket.toJson());
+  Expect.equals(
+    Status.closed,
+    Ticket.fromJson({'status': 'closed', 'ticketID': 1}).status,
   );
 
   // A type JSON doesn't support: the members exist but say why they throw.

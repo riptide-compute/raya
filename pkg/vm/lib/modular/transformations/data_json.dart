@@ -18,8 +18,10 @@
 // - `T?` of any of these: `null` stays `null`.
 //
 // Keys are the field names, or snake_case with
-// `@pragma('raya:json-keys', 'snake_case')` on the class. A named parameter
-// with a default keeps the default when its key is missing.
+// `@pragma('raya:json-keys', 'snake_case')` on the class; one field's key is
+// set with `@pragma('raya:json-key', 'name')` on its parameter. A named
+// parameter with a default keeps the default when its key is missing. An enum
+// with a value named `unknown` decodes names it doesn't know to that value.
 //
 // A field of any other type makes the generated member throw an
 // UnsupportedError that names the field and its type.
@@ -31,6 +33,7 @@ import 'package:kernel/src/printer.dart' show defaultAstTextStrategy;
 
 const String jsonPragmaName = 'raya:json';
 const String jsonKeysPragmaName = 'raya:json-keys';
+const String jsonKeyPragmaName = 'raya:json-key';
 
 void transformLibraries(List<Library> libraries, CoreTypes coreTypes) {
   final transformer = _DataJson(coreTypes);
@@ -128,6 +131,14 @@ class _DataJson {
     ];
     String key(FunctionParameter p) {
       final name = p.cosmeticName!;
+      // `@pragma('raya:json-key', 'name')` on the parameter (or its field).
+      String? own = _pragma(p.annotations, jsonKeyPragmaName);
+      for (final f in cls.fields) {
+        if (f.name.text == name && !f.isStatic) {
+          own ??= _pragma(f.annotations, jsonKeyPragmaName);
+        }
+      }
+      if (own != null && own.isNotEmpty) return own;
       return snake ? _snakeCase(name) : name;
     }
 
@@ -394,11 +405,23 @@ class _DataJson {
       // `values` is const: AOT wants its constant, not a field read.
       final init = values?.initializer;
       if (init is! ConstantExpression) throw _Unsupported(type);
+      // An enum value named `unknown` (any case) takes names it doesn't know.
+      Expression unknown = NullLiteral();
+      for (final f in c.fields) {
+        final i = f.initializer;
+        if (f.isStatic &&
+            f.isConst &&
+            f.name.text.toLowerCase() == 'unknown' &&
+            i is ConstantExpression) {
+          unknown = ConstantExpression(i.constant, i.type);
+        }
+      }
       return StaticInvocation(
         _enum,
         where([
           value,
           ConstantExpression(init.constant, init.type),
+          unknown,
         ], types: [type]),
       );
     }
