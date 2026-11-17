@@ -61,8 +61,8 @@
 /// This example is very similar to [defaultGrouping].
 library;
 
-import 'dart:io';
-import 'dart:math' show max;
+import 'raya:io';
+import 'raya:math' show max;
 
 import 'package:args/command_runner.dart';
 import 'package:dart2js_info/info.dart';

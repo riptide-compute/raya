@@ -94,12 +94,12 @@ library;
 //     ^^^^^
 //
 // pkg/front_end/testcases/general/constants/various.dart:116:10: Error: Field 'foo' should be initialized because its type 'Object' doesn't allow null.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   Object foo;
 //          ^^^
 //
 // pkg/front_end/testcases/general/constants/various.dart:119:10: Error: Field 'bar' should be initialized because its type 'Object' doesn't allow null.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   Object bar;
 //          ^^^
 //
@@ -201,8 +201,8 @@ library;
 //                         ^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:_internal" as _in;
+import "raya:core" as core;
+import "raya:_internal" as _in;
 
 abstract class AbstractClass extends core::Object {
   synthetic constructor •() → self::AbstractClass

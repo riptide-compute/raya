@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:core";
+part of "raya:core";
 
 // Examples can assume:
 // class DBConnection {
@@ -14,7 +14,7 @@ part of "dart:core";
 /// An [Expando] allows adding new properties to objects.
 ///
 /// Does not work on numbers, strings, booleans, records, `null`,
-/// `dart:ffi` pointers, `dart:ffi` structs, or `dart:ffi` unions.
+/// `raya:ffi` pointers, `raya:ffi` structs, or `raya:ffi` unions.
 ///
 /// An `Expando` does not hold on to the added property value after an object
 /// becomes inaccessible.
@@ -50,7 +50,7 @@ final class Expando<T extends Object> {
   /// If the object hasn't been expanded, the result is the `null` value.
   ///
   /// The object must not be a number, a string, a boolean, a record, `null`,
-  /// a `dart:ffi` pointer, a `dart:ffi` struct, or a `dart:ffi` union.
+  /// a `raya:ffi` pointer, a `raya:ffi` struct, or a `raya:ffi` union.
   external T? operator [](Object object);
 
   /// Sets this [Expando]'s property value on the given object to [value].
@@ -59,7 +59,7 @@ final class Expando<T extends Object> {
   /// by setting their value to `null`.
   ///
   /// The object must not be a number, a string, a boolean, a record, `null`,
-  /// a `dart:ffi` pointer, a `dart:ffi` struct, or a `dart:ffi` union.
+  /// a `raya:ffi` pointer, a `raya:ffi` struct, or a `raya:ffi` union.
   external void operator []=(Object object, T? value);
 }
 
@@ -217,7 +217,7 @@ abstract final class WeakReference<T extends Object> {
 /// Finalization callbacks must not throw.
 ///
 /// When running on the Dart native runtime, and the callback is a native
-/// function rather than a Dart function, use `dart:ffi`'s [NativeFinalizer]
+/// function rather than a Dart function, use `raya:ffi`'s [NativeFinalizer]
 /// instead.
 @Since("2.17")
 abstract final class Finalizer<T> {

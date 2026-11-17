@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:developer";
-import 'dart:io' show Platform;
+import "raya:developer";
+import 'raya:io' show Platform;
 
 import 'package:front_end/src/api_prototype/compiler_options.dart';
 import 'package:front_end/src/api_prototype/experimental_flags.dart';
@@ -239,7 +239,7 @@ class Dart2jsTester {
     uris = c.uriToSource.values
         .map((s) => s.importUri)
         .whereType<Uri>()
-        .where((u) => !u.isScheme("dart"))
+        .where((u) => !u.isScheme("raya"))
         .toSet()
         .toList();
 

@@ -8,7 +8,7 @@ static method test() → void
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Public_C = self2::_C;
 typedef Public_Const = self2::_Const;

@@ -106,7 +106,7 @@ Access the values using `input.userDefines`:
 
 <!-- file://./example/api/config_snippet_6.dart -->
 ```dart
-import 'dart:io';
+import 'raya:io';
 import 'package:hooks/hooks.dart';
 
 void main(List<String> args) async {

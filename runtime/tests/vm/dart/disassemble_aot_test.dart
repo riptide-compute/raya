@@ -6,8 +6,8 @@
 //
 // Tests proper object recognition in disassembler.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:path/path.dart' as path;
 

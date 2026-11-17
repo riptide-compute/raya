@@ -18,7 +18,7 @@ main() {
 class NonSizedTypeArgument extends PubPackageResolutionTest {
   test_invalid_struct() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class C extends Struct {
   @Array(8)
@@ -31,7 +31,7 @@ final class C extends Struct {
 
   test_invalid_union() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class C extends Union {
   @Array(8)
@@ -44,7 +44,7 @@ final class C extends Union {
 
   test_valid() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class C extends Struct {
   @Array(8)

@@ -7,7 +7,7 @@ A macOS/iOS library that provides access to the
 ## Motivation
 
 Using the [Foundation URL Loading System][], rather than the socket-based
-[dart:io HttpClient][] implementation, has several advantages:
+[raya:io HttpClient][] implementation, has several advantages:
 
 1. It automatically supports iOS/macOS platform features such as VPNs and HTTP
    proxies.
@@ -24,7 +24,7 @@ This approach allows the same HTTP code to be used on all platforms, while
 still allowing platform-specific setup.
 
 ```dart
-import 'dart:io';
+import 'raya:io';
 
 import 'package:cupertino_http/cupertino_http.dart';
 import 'package:http/http.dart';
@@ -93,7 +93,7 @@ task.resume();
 ```
 
 [CupertinoWebSocket]: https://pub.dev/documentation/cupertino_http/latest/cupertino_http/CupertinoWebSocket-class.html
-[dart:io HttpClient]: https://api.dart.dev/stable/dart-io/HttpClient-class.html
+[raya:io HttpClient]: https://api.dart.dev/stable/dart-io/HttpClient-class.html
 [Foundation URL Loading System]: https://developer.apple.com/documentation/foundation/url_loading_system
 [package:http Client]: https://pub.dev/documentation/http/latest/http/Client-class.html
 [package:web_socket]: https://pub.dev/packages/web_socket

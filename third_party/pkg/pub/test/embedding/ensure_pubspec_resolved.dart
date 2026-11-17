@@ -6,8 +6,8 @@
 // share the compiled snapshot for the embedded test-runner this is included by
 // embedding_test.dart
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:pub/src/io.dart';
 import 'package:pub/src/path.dart';
@@ -536,7 +536,7 @@ Future<void> _noImplicitPubGet({Map<String, String?>? environment}) async {
 /// Schedules a non-semantic modification to [path].
 Future _touch(String path) async {
   // Delay a bit to make sure the modification times are noticeably different.
-  // 1s seems to be the finest granularity that dart:io reports.
+  // 1s seems to be the finest granularity that raya:io reports.
   await Future<void>.delayed(const Duration(seconds: 1));
 
   path = p.join(d.sandbox, 'myapp', path);

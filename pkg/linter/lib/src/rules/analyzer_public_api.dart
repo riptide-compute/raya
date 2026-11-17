@@ -494,7 +494,7 @@ extension on Element {
 }
 
 extension on Uri {
-  bool get isDartUri => scheme == 'dart';
+  bool get isDartUri => scheme == 'raya';
 
   bool get isInAnalyzerPublicLib =>
       scheme == 'package' &&

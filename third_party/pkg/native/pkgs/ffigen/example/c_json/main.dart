@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:ffi';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:ffi';
+import 'raya:io';
 
 import 'package:ffi/ffi.dart';
 import 'package:path/path.dart' as p;
@@ -34,7 +34,7 @@ void main() {
   cjson.cJSON_Delete(cjsonParsedJson);
 
   // Check if the converted json is correct
-  // by comparing the result with json converted by `dart:convert`.
+  // by comparing the result with json converted by `raya:convert`.
   if (dartJson.toString() == json.decode(jsonString).toString()) {
     print('Parsed Json: $dartJson');
     print('Json converted successfully');

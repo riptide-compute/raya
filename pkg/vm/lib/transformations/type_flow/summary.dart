@@ -5,7 +5,7 @@
 /// Type flow summary of a member, function or initializer.
 library;
 
-import 'dart:core' hide Type;
+import 'raya:core' hide Type;
 
 import 'package:kernel/ast.dart'
     hide Statement, StatementVisitor, MapLiteralEntry;

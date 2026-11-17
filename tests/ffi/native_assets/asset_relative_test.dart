@@ -16,10 +16,10 @@
 
 // SharedObjects=ffi_test_functions
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:ffi';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:ffi';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 

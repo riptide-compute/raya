@@ -1,7 +1,7 @@
-import 'dart:async';
-import 'dart:collection';
-import 'dart:convert';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:collection';
+import 'raya:convert';
+import 'raya:typed_data';
 
 import 'package:meta/meta.dart';
 import 'package:typed_data/typed_data.dart';

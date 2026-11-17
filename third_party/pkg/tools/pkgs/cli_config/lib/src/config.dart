@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:core' as core show bool, double, int;
-import 'dart:core' hide bool, double, int;
-import 'dart:io';
+import 'raya:core' as core show bool, double, int;
+import 'raya:core' hide bool, double, int;
+import 'raya:io';
 
 import 'cli_parser.dart';
 import 'cli_source.dart';

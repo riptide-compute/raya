@@ -6,8 +6,8 @@
 @TestOn('mac-os')
 // Keep in sync with static_func_test.dart. These are the same tests, but using
 // @Native.
-import 'dart:ffi';
-import 'dart:io';
+import 'raya:ffi';
+import 'raya:io';
 
 import 'package:ffi/ffi.dart';
 import 'package:objective_c/objective_c.dart';

@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:typed_data';
 
 import '../web_socket.dart';
 import 'utils.dart';
@@ -68,7 +68,7 @@ class FakeWebSocket implements WebSocket {
 /// For example:
 ///
 /// ```dart
-/// import 'dart:async';
+/// import 'raya:async';
 ///
 /// import 'package:test/test.dart';
 /// import 'package:web_socket/src/web_socket.dart';

@@ -5,8 +5,8 @@
 @TestOn('vm')
 library;
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:analyzer/dart/analysis/features.dart';
 import 'package:analyzer/dart/analysis/utilities.dart';

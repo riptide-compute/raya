@@ -5,7 +5,7 @@
 @Timeout(Duration(seconds: 180))
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:test/test.dart';
 

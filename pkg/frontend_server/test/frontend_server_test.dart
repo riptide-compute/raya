@@ -4,10 +4,10 @@
 
 // ignore_for_file: empty_catches
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'package:args/args.dart';
 import 'package:front_end/src/api_unstable/vm.dart';
@@ -751,7 +751,7 @@ extension type Foo(int value) {
               scriptUri: fileImportUri,
               definitions: ["f"],
               // int.
-              definitionTypes: ["dart:core", "int", "1", "0"],
+              definitionTypes: ["raya:core", "int", "1", "0"],
               methodName: "main",
               offset: 63,
               isStatic: true,
@@ -769,7 +769,7 @@ extension type Foo(int value) {
               scriptUri: file.uri,
               definitions: ["#this"],
               // int.
-              definitionTypes: ["dart:core", "int", "1", "0"],
+              definitionTypes: ["raya:core", "int", "1", "0"],
               methodName: "Foo.printValue",
               offset: 174,
               isStatic: true,
@@ -3732,7 +3732,7 @@ e() {
         Future runTest({bool hideWarnings = true}) async {
           File file = new File('${tempDir.path}/foo.dart')..createSync();
           file.writeAsStringSync("""
-import 'dart:js_interop';
+import 'raya:js_interop';
 main() {}
 @JSExport('Foo')
 class Class {

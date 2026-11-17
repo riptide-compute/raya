@@ -22,7 +22,7 @@
 // @dart = 2.13
 library bump;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:args/command_runner.dart';
 import 'package:path/path.dart' as p;

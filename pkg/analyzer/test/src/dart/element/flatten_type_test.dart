@@ -24,7 +24,7 @@ class FlattenTypeTest extends AbstractTypeSystemTest {
     // Repeated generic elements in the hierarchy should not trip the
     // recursion guard, and traversal order still determines the future type.
     buildTestLibrary(
-      imports: ['dart:core', 'dart:async'],
+      imports: ['raya:core', 'raya:async'],
       classes: [
         ClassSpec('abstract class Derived<T> implements Future<T>'),
         ClassSpec(
@@ -46,7 +46,7 @@ class FlattenTypeTest extends AbstractTypeSystemTest {
     // they are completely disjoint. Conflict resolution handles this
     // deterministically via parent-first interface traversal order.
     buildTestLibrary(
-      imports: ['dart:core', 'dart:async'],
+      imports: ['raya:core', 'raya:async'],
       classes: [
         ClassSpec('abstract class A1 implements Future<int>'),
         ClassSpec('abstract class A2 extends A1 implements Future<String>'),
@@ -60,7 +60,7 @@ class FlattenTypeTest extends AbstractTypeSystemTest {
 
   test_interfaceType_implementsFuture() {
     buildTestLibrary(
-      imports: ['dart:core', 'dart:async'],
+      imports: ['raya:core', 'raya:async'],
       classes: [ClassSpec('abstract class Derived<T> implements Future<T>')],
     );
     _check(parseType('Derived<dynamic>'), 'dynamic');
@@ -149,7 +149,7 @@ class FlattenTypeTest extends AbstractTypeSystemTest {
 class FutureTypeTest extends AbstractTypeSystemTest {
   test_interfaceType_implementsFuture() {
     buildTestLibrary(
-      imports: ['dart:core', 'dart:async'],
+      imports: ['raya:core', 'raya:async'],
       classes: [ClassSpec('class A implements Future<int>')],
     );
     _check(parseType('A'), 'Future<int>');

@@ -40,7 +40,7 @@ void main() {
     }
 
     test('dart: imports', () {
-      checkSection(const ['dart:aaa', 'dart:bbb']);
+      checkSection(const ['raya:aaa', 'raya:bbb']);
     });
 
     test('package: imports', () {
@@ -88,10 +88,10 @@ class DirectivesOrderingTest extends LintRuleTest {
   test_dartDirectivesGoFirst_docImports() async {
     newFile('$testPackageLibPath/a.dart', '');
     await assertDiagnosticsFromMarkup(r'''
-/// @docImport 'dart:math';
+/// @docImport 'raya:math';
 /// @docImport 'a.dart';
-/// @doc/*[0*/Import 'dart:html';/*0]*/
-/// @doc/*[1*/Import 'dart:isolate';/*1]*/
+/// @doc/*[0*/Import 'raya:html';/*0]*/
+/// @doc/*[1*/Import 'raya:isolate';/*1]*/
 library;
 ''');
   }
@@ -99,10 +99,10 @@ library;
   test_dartDirectivesGoFirst_exports() async {
     newFile('$testPackageLibPath/a.dart', '');
     await assertDiagnosticsFromMarkup(r'''
-export 'dart:math';
+export 'raya:math';
 export 'a.dart';
-/*[0*/export 'dart:html';/*0]*/
-/*[1*/export 'dart:isolate';/*1]*/
+/*[0*/export 'raya:html';/*0]*/
+/*[1*/export 'raya:isolate';/*1]*/
 // ignore_for_file: unused_import
 ''');
   }
@@ -110,10 +110,10 @@ export 'a.dart';
   test_dartDirectivesGoFirst_imports() async {
     newFile('$testPackageLibPath/a.dart', '');
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:math';
+import 'raya:math';
 import 'a.dart';
-/*[0*/import 'dart:html';/*0]*/
-/*[1*/import 'dart:isolate';/*1]*/
+/*[0*/import 'raya:html';/*0]*/
+/*[1*/import 'raya:isolate';/*1]*/
 // ignore_for_file: unused_import
 ''');
   }
@@ -145,8 +145,8 @@ export 'c.dart';
 // test named `sort`.
 library lib;
 
-import 'dart:aaa';
-import 'dart:bbb';
+import 'raya:aaa';
+import 'raya:bbb';
 
 import 'package:aaa/aaa.dart';
 import 'package:bbb/bbb.dart';
@@ -157,8 +157,8 @@ import 'http://bbb.com';
 import 'aaa/aaa.dart';
 import 'bbb/bbb.dart';
 
-export 'dart:aaa';
-export 'dart:bbb';
+export 'raya:aaa';
+export 'raya:bbb';
 
 export 'package:aaa/aaa.dart';
 export 'package:bbb/bbb.dart';
@@ -182,7 +182,7 @@ main() {}
     newFile('$testPackageLibPath/a.dart', '');
     newFile('$testPackageLibPath/b.dart', '');
     await assertDiagnosticsFromMarkup(r'''
-/// @docImport 'dart:math';
+/// @docImport 'raya:math';
 /// @docImport 'package:foo/foo.dart';
 /// @docImport 'a.dart';
 /// @doc[!Import 'package:meta/meta.dart';!]
@@ -195,7 +195,7 @@ library;
     newFile('$testPackageLibPath/a.dart', '');
     newFile('$testPackageLibPath/b.dart', '');
     await assertDiagnosticsFromMarkup(r'''
-export 'dart:math';
+export 'raya:math';
 export 'a.dart';
 /*[0*/export 'package:foo/foo.dart';/*0]*/
 /*[1*/export 'package:meta/meta.dart';/*1]*/
@@ -208,7 +208,7 @@ export 'b.dart';
     newFile('$testPackageLibPath/a.dart', '');
     newFile('$testPackageLibPath/b.dart', '');
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:math';
+import 'raya:math';
 import 'package:foo/foo.dart';
 import 'a.dart';
 [!import 'package:meta/meta.dart';!]
@@ -279,28 +279,28 @@ import 'a.dart';
 
   test_sortDirectiveSectionsAlphabetically_dartSchema_docImport() async {
     await assertDiagnosticsFromMarkup(r'''
-/// @docImport 'dart:html';
-/// @docImport 'dart:isolate';
-/// @doc[!Import 'dart:convert';!]
-/// @docImport 'dart:math';
+/// @docImport 'raya:html';
+/// @docImport 'raya:isolate';
+/// @doc[!Import 'raya:convert';!]
+/// @docImport 'raya:math';
 library;
 ''');
   }
 
   test_sortDirectiveSectionsAlphabetically_dartSchema_export() async {
     await assertDiagnosticsFromMarkup(r'''
-export 'dart:isolate';
-[!export 'dart:convert';!]
-export 'dart:math';
+export 'raya:isolate';
+[!export 'raya:convert';!]
+export 'raya:math';
 ''');
   }
 
   test_sortDirectiveSectionsAlphabetically_dartSchema_import() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:html';
-import 'dart:isolate';
-[!import 'dart:convert';!]
-import 'dart:math';
+import 'raya:html';
+import 'raya:isolate';
+[!import 'raya:convert';!]
+import 'raya:math';
 // ignore_for_file: unused_import
 ''');
   }

@@ -354,13 +354,13 @@ IndexExpression
   index: SimpleIdentifier
     token: b
     correspondingParameter: SubstitutedFormalParameterElementImpl
-      baseElement: dart:core::@class::List::@method::[]::@formalParameter::index
+      baseElement: raya:core::@class::List::@method::[]::@formalParameter::index
       substitution: {E: int}
     element: <null>
     staticType: InvalidType
   rightBracket: ]
   element: SubstitutedMethodElementImpl
-    baseElement: dart:core::@class::List::@method::[]
+    baseElement: raya:core::@class::List::@method::[]
     substitution: {E: int}
   staticType: int
 ''');
@@ -593,13 +593,13 @@ AssignmentExpression
   operator: +=
   rightHandSide: DoubleLiteral
     literal: 1.2
-    correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+    correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
     staticType: double
   readElement: <testLibrary>::@class::A::@method::[]
   readType: num
   writeElement: <testLibrary>::@class::A::@method::[]=
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: double
 ''');
   }
@@ -637,7 +637,7 @@ AssignmentExpression
   operator: +=
   rightHandSide: DoubleLiteral
     literal: 1.2
-    correspondingParameter: dart:core::@class::double::@method::+::@formalParameter::other
+    correspondingParameter: raya:core::@class::double::@method::+::@formalParameter::other
     staticType: double
   readElement: SubstitutedMethodElementImpl
     baseElement: <testLibrary>::@class::A::@method::[]
@@ -647,7 +647,7 @@ AssignmentExpression
     baseElement: <testLibrary>::@class::A::@method::[]=
     substitution: {T: double}
   writeType: double
-  element: dart:core::@class::double::@method::+
+  element: raya:core::@class::double::@method::+
   staticType: double
 ''');
   }
@@ -684,13 +684,13 @@ AssignmentExpression
   operator: +=
   rightHandSide: DoubleLiteral
     literal: 1.2
-    correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+    correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
     staticType: double
   readElement: <testLibrary>::@class::A::@method::[]
   readType: num
   writeElement: <testLibrary>::@class::A::@method::[]=
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: double?
 ''');
   }

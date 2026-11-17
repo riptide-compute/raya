@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 
 class A {
   FutureOr<void> method2() {}

@@ -6,8 +6,8 @@
 // but light weight enough to be suitable for unit testing of code in the
 // `_fe_analyzer_shared` package.
 
-import 'dart:core' as core show Type;
-import 'dart:core' hide Type;
+import 'raya:core' as core show Type;
+import 'raya:core' hide Type;
 
 import 'package:_fe_analyzer_shared/src/types/shared_type.dart';
 import 'package:collection/collection.dart';

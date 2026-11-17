@@ -12,7 +12,7 @@ library test;
 //             ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static field invalid-type x = () → () → invalid-type => self::f() ?{() → invalid-type} self::y : self::z;
 static field () → invalid-type y = () → invalid-type => self::x;

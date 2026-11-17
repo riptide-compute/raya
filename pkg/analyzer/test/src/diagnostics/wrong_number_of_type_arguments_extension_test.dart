@@ -38,7 +38,7 @@ ExtensionOverride
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   argumentList: ArgumentList
@@ -77,7 +77,7 @@ ExtensionOverride
     arguments
       NamedType
         name: bool
-        element: dart:core::@class::bool
+        element: raya:core::@class::bool
         type: bool
     rightBracket: >
   argumentList: ArgumentList
@@ -119,11 +119,11 @@ ExtensionOverride
     arguments
       NamedType
         name: bool
-        element: dart:core::@class::bool
+        element: raya:core::@class::bool
         type: bool
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   argumentList: ArgumentList

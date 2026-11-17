@@ -4,8 +4,8 @@
 
 // These micro benchmarks track the speed of native calls.
 
-import 'dart:ffi';
-import 'dart:io';
+import 'raya:ffi';
+import 'raya:io';
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 

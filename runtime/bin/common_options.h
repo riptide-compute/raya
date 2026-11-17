@@ -153,7 +153,7 @@ static void _PrintVerboseUsage() {
     defined(DART_HOST_OS_ANDROID) || \
     defined(DART_HOST_OS_FUCHSIA)
 "--namespace=<path>\n"
-"  The path to a directory that dart:io calls will treat as the root of the\n"
+"  The path to a directory that raya:io calls will treat as the root of the\n"
 "  filesystem.\n"
 #endif  // defined(DART_HOST_OS_LINUX) || defined(DART_HOST_OS_ANDROID)
 "\n"

@@ -6,8 +6,8 @@
 library;
 
 /// The mirror matchers library provides some additional matchers that
-/// make use of `dart:mirrors`.
-import 'dart:mirrors';
+/// make use of `raya:mirrors`.
+import 'raya:mirrors';
 
 import 'matcher.dart';
 

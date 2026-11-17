@@ -9,8 +9,8 @@
 // requests won't complete unless the developer registered a callback for
 // `VmService.onDone` that calls `dispose()`.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:test/test.dart';
 import 'package:vm_service/vm_service.dart';

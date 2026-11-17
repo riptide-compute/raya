@@ -7,8 +7,8 @@
 
 library sourcemap.html.helper;
 
-import 'dart:convert';
-import 'dart:math' as Math;
+import 'raya:convert';
+import 'raya:math' as Math;
 
 import 'package:compiler/src/io/source_file.dart';
 import 'package:compiler/src/io/source_information.dart';

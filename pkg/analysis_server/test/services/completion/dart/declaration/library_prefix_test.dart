@@ -22,7 +22,7 @@ mixin LibraryPrefixTestCases on AbstractCompletionDriverTest {
 
   Future<void> test_block_afterStatement_beforeStatement() async {
     newFile('$testPackageLibPath/ab.dart', '''
-export "dart:math" hide max;
+export "raya:math" hide max;
 class A {
   int x = 0;
 }
@@ -299,7 +299,7 @@ class C {
 ''');
     await computeSuggestions('''
 import "a.dart" as t0;
-import "dart:math" as m0;
+import "raya:math" as m0;
 void f() {
   new ^
   String x = "hello";
@@ -349,7 +349,7 @@ class C {
     newFile('$testPackageLibPath/b.dart', '''
 // ignore_for_file: unused_import
 import "a.dart" as t0;
-import "dart:math" as m0;
+import "raya:math" as m0;
 part "test.dart";
 void f() {
   String x = "hello";
@@ -408,7 +408,7 @@ class C {
 // ignore_for_file: unused_import
 library testB;
 import "a.dart" as t;
-import "dart:math" as math;
+import "raya:math" as math;
 //part "test.dart"
 void f() {
   String x = "hello";
@@ -429,7 +429,7 @@ suggestions
   Future<void>
   test_instanceCreationExpression_afterNew_beforeEnd_partial() async {
     await computeSuggestions('''
-import "dart:convert" as j0;
+import "raya:convert" as j0;
 
 void f() {
   var x = new j^
@@ -450,7 +450,7 @@ suggestions
 
   Future<void> test_localVariableDeclaration_afterFinal_beforeEnd() async {
     newFile('/testAB.dart', '''
-export "dart:math" hide max;
+export "raya:math" hide max;
 class A {
   int x = 0;
 }
@@ -520,7 +520,7 @@ suggestions
 
   Future<void> test_localVariableDeclaration_afterFinal_beforeEnd2() async {
     newFile('/testAB.dart', '''
-export "dart:math" hide max;
+export "raya:math" hide max;
 class A {
   int x = 0;
 }

@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:vm_service/vm_service.dart';
 
@@ -321,7 +321,7 @@ Future<List<Map<String, dynamic>>> _processSourceReport(
     if (scriptUri.scheme == 'evaluate') continue;
 
     // Skip scripts from dart:.
-    if (!includeDart && scriptUri.scheme == 'dart') continue;
+    if (!includeDart && scriptUri.scheme == 'raya') continue;
 
     // Look up the hit maps for this script (shared across isolates).
     final hits = getHitMap(scriptUri);

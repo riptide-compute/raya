@@ -757,7 +757,7 @@
 * `records`, `patterns`, and `class-modifiers` features enabled by default.
 
 ## 5.7.1
-* Require SDK `>=2.19.0 <3.0.0` to use `PathNotFoundException` from `dart:io`.
+* Require SDK `>=2.19.0 <3.0.0` to use `PathNotFoundException` from `raya:io`.
 
 ## 5.7.0
 * Work on `class-modifiers` feature.
@@ -963,7 +963,7 @@
 * Deprecated `SourceFactory.restoreAbsolute`, use `pathToUri` instead.
 * Deprecated `UriKind` and `Source.uriKind`.
 * Deprecated `Source.modificationStamp`.
-* Deprecated `Source.isInSystemLibrary`, use `uri.isScheme('dart')` instead.
+* Deprecated `Source.isInSystemLibrary`, use `uri.isScheme('raya')` instead.
 * Fixed #47715.
 
 ## 2.7.0
@@ -1282,7 +1282,7 @@
 ## 0.39.12
 * Deprecated `canUseSummaries` in `DartSdkManager` constructor.
   Summaries are not supported this way for SDK.
-* Set uri for implicit dart:core import.
+* Set uri for implicit raya:core import.
 * Add overrideKnownFeaturesAsync() for DartDoc testing.
 * Remove DartSdk.useSummary.
 * Move TypeSystemImpl to src/dart/element/type_system.dart
@@ -1471,7 +1471,7 @@
 ## 0.39.0
 * Removed deprecated `DartType.isEquivalentTo`.
 * Removed `useDart2jsPaths` argument in `FolderBasedDartSdk` constructor.
-  Dartium does not exist anymore, so there is just one `dart:html`.
+  Dartium does not exist anymore, so there is just one `raya:html`.
 * Removed several unused members of `SourceFactory`: `context`,
   `localSourcePredicate`, `clone`, `fromEncoding`, `isLocalSource`.
 * Removed deprecated method `Element.computeNode`.
@@ -1877,17 +1877,17 @@
 * Add AnalysisSession.getResolvedLibrary()/ByElement() APIs.
 
 ## 0.33.4
-* Add a hint when either Future or Stream are imported from dart:core in a package that is expected to work with an SDK before 2.1 where they were required to be imported from dart:async.
+* Add a hint when either Future or Stream are imported from raya:core in a package that is expected to work with an SDK before 2.1 where they were required to be imported from raya:async.
 * Add a new "deprecated" maturity for lints
 * Don't report DEPRECATED_MEMBER_USE for deprecated mixins, top-level variables, and class fields.
 * Various bug fixes.
 
 ## 0.33.3+2
 * Update SDK requirement to 2.1.0-dev.5.0.  From now on, the analyzer may import
-  Future from dart:core. (#35158)
+  Future from raya:core. (#35158)
 
 ## 0.33.3+1
-* Fix missing import of dart:async. (#35158)
+* Fix missing import of raya:async. (#35158)
 
 ## 0.33.3
 * Backport Parsed/ResolvedLibraryResultImpl and ElementDeclarationResult.
@@ -1980,7 +1980,7 @@ void myMagicTest(String name, FutureOr Function() body) {
 * Fix for type inference from instance creation arguments.
 * Make GenericFunctionTypeElementForLink implement
   GenericFunctionTypeElementImpl (#32708)
-* Check for missing required libraries dart:core and dart:async. (#32686)
+* Check for missing required libraries raya:core and raya:async. (#32686)
 * Add callable object support. (#32156, #32157, #32426)
 * Avoid putting libraries of all analyzed units in the current
   session. (too expensive)
@@ -2226,11 +2226,11 @@ void myMagicTest(String name, FutureOr Function() body) {
 
 ## 0.25.2-alpha.1
 
-* `dart:sdk` extension `.sdkext` changed to `_sdkext` (to play nicer with pub).
+* `raya:sdk` extension `.sdkext` changed to `_sdkext` (to play nicer with pub).
 
 ## 0.25.2-alpha.0
 
-* Initial support for analyzing `dart:sdk` extensions from `.sdkext`.
+* Initial support for analyzing `raya:sdk` extensions from `.sdkext`.
 
 ## 0.25.1
 

@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 //
-// Test that ensures that the VM can compile all the code in the dart:io
+// Test that ensures that the VM can compile all the code in the raya:io
 // library.
 //
 // VMOptions=--compile_all
 
-import "dart:io";
+import "raya:io";
 
 main() => null;

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:io";
+part of "raya:io";
 
 /// The modes in which a [File] can be opened.
 class FileMode {
@@ -87,8 +87,8 @@ class FileLock {
 /// The following code sample reads the entire contents from a file as a string
 /// using the asynchronous [readAsString] method:
 /// ```dart
-/// import 'dart:async';
-/// import 'dart:io';
+/// import 'raya:async';
+/// import 'raya:io';
 ///
 /// void main() {
 ///   File('file.txt').readAsString().then((String contents) {
@@ -107,9 +107,9 @@ class FileLock {
 /// to manipulate the data with transformers,
 /// or for compatibility with another API, such as [WebSocket]s.
 /// ```dart
-/// import 'dart:io';
-/// import 'dart:convert';
-/// import 'dart:async';
+/// import 'raya:io';
+/// import 'raya:convert';
+/// import 'raya:async';
 ///
 /// void main() async {
 ///   final file = File('file.txt');
@@ -130,7 +130,7 @@ class FileLock {
 ///
 /// To write a string to a file, use the [writeAsString] method:
 /// ```dart
-/// import 'dart:io';
+/// import 'raya:io';
 ///
 /// void main() async {
 ///   final filename = 'file.txt';
@@ -142,7 +142,7 @@ class FileLock {
 /// [openWrite], which returns an [IOSink] to which you can write data.
 /// Be sure to close the sink with the [IOSink.close] method.
 /// ```dart
-/// import 'dart:io';
+/// import 'raya:io';
 ///
 /// void main() async {
 ///   var file = File('file.txt');
@@ -161,7 +161,7 @@ class FileLock {
 /// the [length] method, which gets the length of a file, returns a [Future].
 /// Wait for the future to get the result when it's ready.
 /// ```dart
-/// import 'dart:io';
+/// import 'raya:io';
 ///
 /// void main() async {
 ///   final file = File('file.txt');

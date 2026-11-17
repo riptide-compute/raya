@@ -129,7 +129,7 @@ class C(@awaitNotRequired final Future<int> x);
 
   test_valid_function_futureOrReturnType() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 import 'package:meta/meta.dart';
 @awaitNotRequired
 FutureOr<int> f() => 7;

@@ -11,7 +11,7 @@
 // Verifies that badCertificateCallback receives the server's leaf certificate
 // rather than an intermediate or root CA certificate when chain verification fails.
 
-import "dart:io";
+import "raya:io";
 
 import "package:expect/expect.dart";
 

@@ -6,7 +6,7 @@
 // We may periodically want to re-sync this, and / or look there when necessary
 // to expose additional API.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 @JS()
 external Window get window;

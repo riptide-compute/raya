@@ -7,7 +7,7 @@
 
 // Tests extension methods on the non-function, non-class types.
 
-import "dart:async" show FutureOr;
+import "raya:async" show FutureOr;
 
 import "package:expect/expect.dart";
 

@@ -4,7 +4,7 @@
 
 import 'package:expect/expect.dart';
 
-import 'dart:_internal' show extractTypeArguments;
+import 'raya:_internal' show extractTypeArguments;
 
 main() {
   Expect.equals(int, extractTypeArguments<List>('hello'.codeUnits, <T>() => T));

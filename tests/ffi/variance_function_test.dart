@@ -10,7 +10,7 @@
 // This file tests subtyping relationships (at compile time and at runtime) of
 // parameters and return types of ffi trampolines and ffi callback trampolines.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import "package:expect/expect.dart";
 import "package:ffi/ffi.dart";

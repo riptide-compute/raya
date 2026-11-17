@@ -74,7 +74,7 @@ void main() {
   });
 
   test('Platform is not used outside platform_info.dart', () async {
-    // This test exists to ensure that we don't use Platform from dart:io
+    // This test exists to ensure that we don't use Platform from raya:io
     // unintentionally. We only want to use it in lib/src/platform_info.dart!
     // Everywhere else we should rely on `platform` from here.
     // This way, we can overrride the platform when we need to.
@@ -115,7 +115,7 @@ void main() {
           if (first != null) {
             fail(
               first!.message(
-                'Found Platform usage from dart:io, '
+                'Found Platform usage from raya:io, '
                 'use lib/src/platform_info.dart instead.',
               ),
             );

@@ -8,7 +8,7 @@
 // Test for positive and negative uses of named declarations. This file is
 // also used in tests/compiler/dart2js/model/native_test.dart.
 
-import 'dart:_js_helper';
+import 'raya:_js_helper';
 
 var topLevelField;
 

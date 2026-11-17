@@ -414,7 +414,7 @@ compile_platform("ddc_platform") {
 
   args = [
     "--target=dartdevc",
-    "dart:core",
+    "raya:core",
   ]
 
   outputs = [

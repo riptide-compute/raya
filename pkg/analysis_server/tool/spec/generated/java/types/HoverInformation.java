@@ -50,7 +50,7 @@ public class HoverInformation {
   private final String containingLibraryPath;
 
   /**
-   * The URI of the containing library, examples here include "dart:core", "package:.." and file uris
+   * The URI of the containing library, examples here include "raya:core", "package:.." and file uris
    * represented by the path on disk, "/..". The data is omitted if the element is declared inside an
    * HTML file.
    */
@@ -179,7 +179,7 @@ public class HoverInformation {
   }
 
   /**
-   * The URI of the containing library, examples here include "dart:core", "package:.." and file uris
+   * The URI of the containing library, examples here include "raya:core", "package:.." and file uris
    * represented by the path on disk, "/..". The data is omitted if the element is declared inside an
    * HTML file.
    */

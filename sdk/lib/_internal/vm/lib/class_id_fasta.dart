@@ -7,7 +7,7 @@ part of "internal_patch.dart";
 @pragma("vm:entry-point")
 class ClassID {
   @pragma("vm:recognized", "other")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:external-name", "ClassID_getID")
   external static int getID(Object? value);
 

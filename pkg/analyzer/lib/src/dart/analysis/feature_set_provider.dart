@@ -51,7 +51,7 @@ class FeatureSetProvider {
     required FeatureSet contextFeatures,
     required FeatureSet nonPackageFeatureSet,
   }) {
-    if (uri.isScheme('dart')) {
+    if (uri.isScheme('raya')) {
       var pathSegments = uri.pathSegments;
       if (pathSegments.isNotEmpty) {
         var libraryName = pathSegments.first;
@@ -115,7 +115,7 @@ class FeatureSetProvider {
     Uri uri, {
     required Version nonPackageLanguageVersion,
   }) {
-    if (uri.isScheme('dart')) {
+    if (uri.isScheme('raya')) {
       return _sdkLanguageVersion;
     }
     var package = _findPackage(uri, path);

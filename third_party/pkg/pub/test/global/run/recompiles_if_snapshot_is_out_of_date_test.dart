@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:pub/src/exit_codes.dart';
 import 'package:pub/src/io.dart';

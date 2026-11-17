@@ -11,7 +11,7 @@ import '../helpers/type_test_helper.dart';
 main() {
   asyncTest(() async {
     var env = await TypeEnvironment.create("""
-import 'dart:async';
+import 'raya:async';
 
 Never never() => throw '';
 

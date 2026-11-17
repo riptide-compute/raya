@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method method1([dynamic a = #C3, dynamic b = #C6]) → void {
   (0, 1);

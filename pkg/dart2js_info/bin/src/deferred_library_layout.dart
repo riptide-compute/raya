@@ -5,7 +5,7 @@
 /// This tool reports how code is divided among deferred chunks.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:args/command_runner.dart';
 import 'package:dart2js_info/info.dart';

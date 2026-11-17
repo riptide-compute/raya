@@ -6,7 +6,7 @@
 //
 // This will update all generated bindings in the whole repository.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:jnigen/src/util/dart_executable.dart';
 

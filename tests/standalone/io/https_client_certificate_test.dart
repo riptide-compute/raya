@@ -9,7 +9,7 @@
 // OtherResources=certificates/server_key.pem
 // OtherResources=certificates/trusted_certs.pem
 
-import "dart:io";
+import "raya:io";
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

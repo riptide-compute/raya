@@ -288,7 +288,7 @@
 
 ## 23.2.0
 
-- Send untruncated `dart:developer` logs to debugging clients. - [#2333](https://github.com/dart-lang/webdev/pull/2333)
+- Send untruncated `raya:developer` logs to debugging clients. - [#2333](https://github.com/dart-lang/webdev/pull/2333)
 - Enabling tests that run with the DDC module system and exposing `utilities/ddc_names.dart` - [#2295](https://github.com/dart-lang/webdev/pull/2295)
 
 ## 23.1.1
@@ -512,7 +512,7 @@
 - Remove dependency on `package:_fe_analyzer_shared`. Note: this removes current
   incomplete support for resolving `dart:` uris.
 - Fix issues discovered when using flutter tools with web server device:
-  - Remove `dart:web_sql` from the list of SDK libraries as it is no longer
+  - Remove `raya:web_sql` from the list of SDK libraries as it is no longer
     used.
   - Fix crash when using flutter tools with web server device.
   - Remove clearing all scripts on page load for extension debugger.
@@ -684,7 +684,7 @@
 - Throw `SentinelException` instead of `RPCError` on vm service API on
   unrecognized isolate.
 - Throw `RPCError` in `getStack` if the application is not paused.
-- Recognize `dart:ui` library when debugging flutter apps.
+- Recognize `raya:ui` library when debugging flutter apps.
 - Fix hang on hot restart when the application has a breakpoint.
 - Fix out of memory issue during sending debug event notifications.
 

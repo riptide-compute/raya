@@ -7,9 +7,9 @@
 /// --write-v8-snapshot-profile-to flags.
 library;
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:math' as math;
+import 'raya:async';
+import 'raya:io';
+import 'raya:math' as math;
 
 import 'package:args/command_runner.dart';
 

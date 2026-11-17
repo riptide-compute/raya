@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// DRY_RUN: 15, dart:js_util
-import 'dart:js_util';
+// DRY_RUN: 15, raya:js_util
+import 'raya:js_util';
 
 void main() {}

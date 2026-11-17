@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'handler.dart';
 
@@ -20,7 +20,7 @@ import 'handler.dart';
 /// code to a single server implementation.
 ///
 /// There are two built-in implementations of this interface. You can create a
-/// server backed by `dart:io` using `IOServer`, or you can create a server
+/// server backed by `raya:io` using `IOServer`, or you can create a server
 /// that's backed by a normal [Handler] using `ServerHandler`.
 ///
 /// Implementations of this interface are responsible for ensuring that the

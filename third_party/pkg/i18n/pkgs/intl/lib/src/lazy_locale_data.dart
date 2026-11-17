@@ -7,7 +7,7 @@
 /// local files or via HTTP request.
 library;
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'intl_helpers.dart';
 

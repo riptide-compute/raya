@@ -11,14 +11,14 @@ static method errors() → dynamic
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static set foo(core::int value) → void
   ;
 
 library;
 import self as self3;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static set foo(core::int value) → void
   ;

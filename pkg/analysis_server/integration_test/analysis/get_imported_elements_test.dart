@@ -113,7 +113,7 @@ void f() {}
 
   Future<void> test_getImportedElements_some() async {
     text = '''
-import 'dart:math';
+import 'raya:math';
 
 void f() {
   Random r = new Random();

@@ -461,7 +461,7 @@ void main() {
   });
 
   test('should create a method with a body with references', () {
-    final $LinkedHashMap = refer('LinkedHashMap', 'dart:collection');
+    final $LinkedHashMap = refer('LinkedHashMap', 'raya:collection');
     expect(
       Method(
         (b) =>

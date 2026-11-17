@@ -1,11 +1,11 @@
 library;
 import self as self;
-import "dart:async" as asy;
-import "dart:core" as core;
-import "dart:collection" as col;
+import "raya:async" as asy;
+import "raya:core" as core;
+import "raya:collection" as col;
 
-import "dart:async" show FutureOr;
-import "dart:collection" show LinkedHashMap, LinkedHashSet;
+import "raya:async" show FutureOr;
+import "raya:collection" show LinkedHashMap, LinkedHashSet;
 
 static method main() → dynamic async 
   ;

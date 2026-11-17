@@ -4,7 +4,7 @@
 
 // ignore_for_file: constant_identifier_names
 
-/// A 'Universe' object used by 'dart:_rti'.
+/// A 'Universe' object used by 'raya:_rti'.
 const RTI_UNIVERSE = 'typeUniverse';
 
 /// An embedded global that contains the property used to store type information

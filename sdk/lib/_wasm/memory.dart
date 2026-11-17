@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of 'dart:_wasm';
+part of 'raya:_wasm';
 
 /// A [memory type] in WebAssembly, describing the address range and [Limits]
 /// for memory instances.

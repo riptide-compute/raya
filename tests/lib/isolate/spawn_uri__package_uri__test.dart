@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 import 'package:path/path.dart' as path;
@@ -132,7 +132,7 @@ String buildPackageConfig(String packageName, bool optionalPackageUri) =>
 ''';
 
 String buildChildIsolate() => '''
-  import 'dart:isolate';
+  import 'raya:isolate';
 
   main(List<String> args, SendPort message) {
     message.send('child isolate is done');
@@ -145,8 +145,8 @@ String buildMainIsolate(
   String? childIsolatePath,
 ) =>
     '''
-  import 'dart:isolate';
-  import 'dart:io' as io;
+  import 'raya:isolate';
+  import 'raya:io' as io;
 
   main(List<String> args) async {
     io.exitCode = 1;

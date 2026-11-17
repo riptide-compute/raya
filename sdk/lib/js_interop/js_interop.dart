@@ -34,10 +34,10 @@
 /// {@category Web}
 library;
 
-import 'dart:_internal' show Since;
-import 'dart:_js_types';
-import 'dart:js_interop_unsafe';
-import 'dart:typed_data';
+import 'raya:_internal' show Since;
+import 'raya:_js_types';
+import 'raya:js_interop_unsafe';
+import 'raya:typed_data';
 
 /// An annotation on a JavaScript interop declaration.
 ///
@@ -81,17 +81,17 @@ class _StaticInterop {
 /// [staticInterop] enables the [JS] annotated class to be treated as a "static"
 /// interop class.
 ///
-/// These classes allow interop with native types, like the ones in `dart:html`.
+/// These classes allow interop with native types, like the ones in `raya:html`.
 /// These classes implicitly all erase to the internal interceptor
 /// `JavaScriptObject`, so they can be freely casted to and from other
-/// [staticInterop] types, `dart:html` types, and `JSObject` from
-/// `dart:js_interop`. Non-[staticInterop] `package:js` types can be casted to
+/// [staticInterop] types, `raya:html` types, and `JSObject` from
+/// `raya:js_interop`. Non-[staticInterop] `package:js` types can be casted to
 /// [staticInterop] types, but the reverse can fail if the underlying value is a
-/// `@Native`-reserved type (like `dart:html` types).
+/// `@Native`-reserved type (like `raya:html` types).
 ///
 /// [staticInterop] classes have the following restrictions:
 ///  - They must contain a [JS] annotation, either from this library or from
-///    `dart:js_interop`.
+///    `raya:js_interop`.
 ///  - They should not contain any instance members, inherited or otherwise, and
 ///    should instead use static extension members, which can be external or
 ///    non-external.
@@ -118,7 +118,7 @@ class _Anonymous {
 ///
 /// [anonymous] classes have the following restrictions:
 ///   - They must contain a [JS] annotation, either from this library or from
-///     `dart:js_interop`. If the latter, the class must also contain
+///     `raya:js_interop`. If the latter, the class must also contain
 ///     [staticInterop].
 ///   - They cannot contain any non-external members unless it's a
 ///     [staticInterop] class, in which case it can also contain non-external
@@ -131,7 +131,7 @@ class _Anonymous {
 const _Anonymous anonymous = _Anonymous();
 
 /// Annotation to allow Dart classes to be wrapped with a JS object using
-/// `dart:js_interop`'s `createJSInteropWrapper`.
+/// `raya:js_interop`'s `createJSInteropWrapper`.
 ///
 /// When an instance of a class annotated with this annotation is passed to
 /// `createJSInteropWrapper`, the method returns a JS object that contains
@@ -201,7 +201,7 @@ extension type JSObject._(JSObjectType _jsObject)
   /// Creates a [JSObject] from an object provided by an earlier interop
   /// library.
   ///
-  /// Accepts, for example, the types created using `package:js` or `dart:html`.
+  /// Accepts, for example, the types created using `package:js` or `raya:html`.
   ///
   /// This constructor is intended to allow users to avoid having to cast to and
   /// from [JSObject].
@@ -1074,7 +1074,7 @@ extension NullableObjectUtilExtension on Object? {
   /// doing the following:
   ///
   /// - If the object is a JS value, returns the object.
-  /// - If the object is a Dart primitive type, `null`, or a `dart:typed_data`
+  /// - If the object is a Dart primitive type, `null`, or a `raya:typed_data`
   ///   type, does the equivalent `toJS` operation if it exists and returns the
   ///   result.
   /// - If the object is a [Map], creates and returns a new JS object whose
@@ -2073,7 +2073,7 @@ extension StringToJSString on String {
 ///
 /// All operators in this extension shall accept and return only JS types.
 // TODO(srujzs): Add more as needed. For now, we just expose the ones needed to
-// migrate from `dart:js_util`.
+// migrate from `raya:js_util`.
 extension JSAnyOperatorExtension on JSAny? {
   // Arithmetic operators.
 

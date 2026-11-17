@@ -4,7 +4,7 @@
 //
 // SharedObjects=entrypoints_verification_test
 
-import 'dart:ffi';
+import 'raya:ffi';
 import './dylib_utils.dart';
 
 main(List<String> args) {

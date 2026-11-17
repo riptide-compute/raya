@@ -9,8 +9,8 @@
 // Check that subprocess spawning implementation uses _exit rather than exit on
 // paths which terminate fork child without exec-ing.
 
-import 'dart:ffi';
-import 'dart:io';
+import 'raya:ffi';
+import 'raya:io';
 
 import '../../../../tests/ffi/dylib_utils.dart';
 

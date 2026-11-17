@@ -78,7 +78,7 @@
 
 ## 1.9.1
 
-- Remove accidental transitive import of `dart:io` from entrypoints that are
+- Remove accidental transitive import of `raya:io` from entrypoints that are
   supposed to be cross-platform compatible.
 
 ## 1.9.0

@@ -4,7 +4,7 @@
 
 library map_test;
 
-import 'dart:collection';
+import 'raya:collection';
 
 // Test that length/isEmpty operations are constant time on
 // maps, strings and collections.

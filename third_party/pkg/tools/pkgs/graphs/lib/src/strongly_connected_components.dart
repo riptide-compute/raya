@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
-import 'dart:math' show min;
+import 'raya:collection';
+import 'raya:math' show min;
 
 /// Finds the strongly connected components of a directed graph using Tarjan's
 /// algorithm.

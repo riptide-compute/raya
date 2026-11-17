@@ -4,8 +4,8 @@
 
 // Read the ../README.md file for the recognized syntax.
 
-import 'dart:collection';
-import 'dart:io';
+import 'raya:collection';
+import 'raya:io';
 
 import 'package:_fe_analyzer_shared/src/sdk/allowed_experiments.dart'; // ignore: implementation_imports
 import 'package:analyzer/dart/analysis/analysis_context_collection.dart';
@@ -74,7 +74,7 @@ Future<bool> validateLibrary(Directory dir) async {
 
   final analysisHelper = AnalysisHelper(libName);
 
-  print('## dart:$libName');
+  print('## raya:$libName');
   print('');
 
   var validDocs = true;
@@ -279,10 +279,10 @@ class ValidateCommentCodeSamplesVisitor extends GeneralizingAstVisitor {
           var importDecl = topDeclaration.namedGroup("importuri");
           if (importDecl != null) {
             hasImport = true;
-            if (importDecl.startsWith('dart:')) {
+            if (importDecl.startsWith('raya:')) {
               // Remove explicit imports from automatic imports
               // to avoid duplicate import warnings.
-              autoImports.remove(importDecl.substring('dart:'.length));
+              autoImports.remove(importDecl.substring('raya:'.length));
             }
           }
         }
@@ -304,7 +304,7 @@ class ValidateCommentCodeSamplesVisitor extends GeneralizingAstVisitor {
 
     if (template != 'none') {
       for (var library in autoImports) {
-        buffer.writeln("import 'dart:$library';");
+        buffer.writeln("import 'raya:$library';");
       }
       if (!hasImport) {
         buffer.write(sampleAssumptions ?? '');
@@ -353,9 +353,9 @@ class ValidateCommentCodeSamplesVisitor extends GeneralizingAstVisitor {
             e.diagnosticCode == diag.unusedElement,
       );
 
-      // Handle edge case around dart:_http
+      // Handle edge case around raya:_http
       diagnostics.removeWhere((e) {
-        if (e.message.contains("'dart:_http'")) {
+        if (e.message.contains("'raya:_http'")) {
           return e.diagnosticCode == diag.unnecessaryImport ||
               e.diagnosticCode == diag.importInternalLibrary;
         }
@@ -541,18 +541,18 @@ extension on StringBuffer {
 
 /// Interprets [arg] as directory containing a platform library.
 ///
-/// If [arg] is `dart:foo`, the directory is the default directory for
-/// the `dart:foo` library source.
+/// If [arg] is `raya:foo`, the directory is the default directory for
+/// the `raya:foo` library source.
 /// Otherwise, if [arg] is a directory (relative to the current directory)
 /// which exists, that is the result.
 /// Otherwise, if [arg] is the name of a platform library,
-/// like `foo` where `dart:foo` is a platform library,
+/// like `foo` where `raya:foo` is a platform library,
 /// the result is the default directory for that library's source.
 /// Otherwise it's treated as a directory relative to the current directory,
 /// which doesn't exist (but that's what the error will refer to).
 Directory parseArg(String arg) {
-  if (arg.startsWith('dart:')) {
-    return Directory(path.join(libDir.path, arg.substring('dart:'.length)));
+  if (arg.startsWith('raya:')) {
+    return Directory(path.join(libDir.path, arg.substring('raya:'.length)));
   }
   var dir = Directory(arg);
   if (dir.existsSync()) return dir;

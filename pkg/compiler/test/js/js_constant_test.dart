@@ -9,7 +9,7 @@ import '../helpers/compiler_helper.dart';
 import 'package:compiler/src/util/memory_compiler.dart';
 
 const String TEST_1 = r"""
-  import 'dart:_foreign_helper';
+  import 'raya:_foreign_helper';
   main() {
     JS('', '#.toString()', -5);
     // absent: "5.toString"

@@ -14,7 +14,7 @@ library;
 
 // ignore_for_file: non_constant_identifier_names
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:ffi/ffi.dart';
 import 'package:test/test.dart';
@@ -127,7 +127,7 @@ UnumfResultToStringOp? unumf_resultToString;
 UnumfCloseOp? unumf_close;
 UnumfCloseResultOp? unumf_closeResult;
 
-/// Sets up dart:ffi functions.
+/// Sets up raya:ffi functions.
 ///
 /// If [systemIcuVersion] is specified, and set to 63 for example, we load the
 /// functions from libicuuc.so.63 and libicui18n.so.63 if available. If
@@ -219,7 +219,7 @@ String _formatWithUnumf(String locale, String skeleton, num number) {
   );
   final uresult = unumf_openResult!(cErrorCode);
   errorCode = cErrorCode.value;
-  // Try to improve this once dart:ffi has extension methods:
+  // Try to improve this once raya:ffi has extension methods:
   expect(
     errorCode,
     lessThanOrEqualTo(0),

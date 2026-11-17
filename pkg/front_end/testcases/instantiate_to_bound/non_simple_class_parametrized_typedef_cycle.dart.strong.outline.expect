@@ -29,7 +29,7 @@ library;
 //         ^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Typedef1 = <Y1 extends self::Class1<dynamic> = dynamic>() → void;
 typedef Typedef2 = <Y2 extends (self::Class2<dynamic>, core::int) = dynamic>() → void;

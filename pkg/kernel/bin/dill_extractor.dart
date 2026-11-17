@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:typed_data';
 
 import 'package:kernel/ast.dart';
 import 'package:kernel/binary/ast_from_binary.dart';
@@ -53,7 +53,7 @@ void main(List<String> args) {
         sourceEntry.value.fileUri ??
         sourceEntry.key;
     Uri fileUri = sourceEntry.key;
-    if (uri.isScheme("dart")) continue;
+    if (uri.isScheme("raya")) continue;
     if (!uri.isScheme("package")) {
       nonPackageUris.add(sourceEntry);
     } else {

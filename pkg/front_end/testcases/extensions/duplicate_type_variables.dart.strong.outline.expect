@@ -10,7 +10,7 @@ library;
 //              ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension E1<T extends core::Object? = dynamic, T extends core::Object? = dynamic> on core::int {
 }

@@ -14,7 +14,7 @@
 // With the enabling of the real exhaustiveness algorithm, these switches should
 // still not cause errors.
 
-import 'dart:async';
+import 'raya:async';
 
 enum E { e1, e2 }
 

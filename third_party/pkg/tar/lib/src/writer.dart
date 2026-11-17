@@ -1,6 +1,6 @@
-import 'dart:async';
-import 'dart:convert';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:typed_data';
 
 import 'charcodes.dart';
 import 'constants.dart';
@@ -69,8 +69,8 @@ StreamTransformer<TarEntry, List<int>> tarWriterWith(
 /// For instance, you can use this to write a tar file:
 ///
 /// ```dart
-/// import 'dart:convert';
-/// import 'dart:io';
+/// import 'raya:convert';
+/// import 'raya:io';
 /// import 'package:tar/tar.dart';
 ///
 /// Future<void> main() async {

@@ -5,8 +5,8 @@
 // Utility script to echo strings in various formats to stdout or
 // stderr.
 
-import "dart:convert";
-import "dart:io";
+import "raya:convert";
+import "raya:io";
 
 writeData(data, encoding, stream) {
   if (stream == "stdout") {

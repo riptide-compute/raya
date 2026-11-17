@@ -9,8 +9,8 @@
 
 import "package:expect/expect.dart";
 
-import "dart:async";
-import "dart:io";
+import "raya:async";
+import "raya:io";
 
 createReverseStringTransformer() {
   return new StreamTransformer<dynamic, dynamic>.fromHandlers(

@@ -4,9 +4,9 @@
 //
 // Validates functionality of Isolate.exit().
 
-import 'dart:async';
-import 'dart:isolate';
-import 'dart:nativewrappers';
+import 'raya:async';
+import 'raya:isolate';
+import 'raya:nativewrappers';
 
 import "package:expect/expect.dart";
 

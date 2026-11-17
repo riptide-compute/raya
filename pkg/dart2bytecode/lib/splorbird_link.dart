@@ -27,8 +27,8 @@
 /// 4. Report.
 library;
 
-import 'dart:convert';
-import 'dart:io' as io;
+import 'raya:convert';
+import 'raya:io' as io;
 
 import 'package:kernel/ast.dart';
 import 'package:kernel/binary/ast_from_binary.dart' show BinaryBuilder;
@@ -242,7 +242,7 @@ LinkResult link(Component release, Component next, ReleaseRecord record) {
   final releaseClassesById = <String, Class>{};
   final releaseLibs = <String, Library>{};
   for (final lib in release.libraries) {
-    if (lib.importUri.isScheme('dart')) continue;
+    if (lib.importUri.isScheme('raya')) continue;
     releaseLibs[_libUri(lib)] = lib;
     for (final m in lib.members) {
       releaseMembers[memberId(m)] = m;
@@ -266,7 +266,7 @@ LinkResult link(Component release, Component next, ReleaseRecord record) {
   final hierarchy = ClassHierarchy(next, CoreTypes(next));
   final appClasses = [
     for (final l in next.libraries)
-      if (!l.importUri.isScheme('dart'))
+      if (!l.importUri.isScheme('raya'))
         for (final c in l.classes)
           if (!c.isAbstract) c,
   ];
@@ -277,12 +277,12 @@ LinkResult link(Component release, Component next, ReleaseRecord record) {
       final k = record.classes[classId(c)];
       if (k != null && !k.allocated) continue;
       final m = hierarchy.getDispatchTarget(c, target.name, setter: isSet);
-      if (m != null && !m.enclosingLibrary.importUri.isScheme('dart')) yield m;
+      if (m != null && !m.enclosingLibrary.importUri.isScheme('raya')) yield m;
     }
   }
 
   for (final lib in next.libraries) {
-    if (lib.importUri.isScheme('dart')) continue;
+    if (lib.importUri.isScheme('raya')) continue;
     final uri = _libUri(lib);
     final inRelease = releaseLibs.containsKey(uri);
     if (inRelease) releaseLibrarySet.add(lib);
@@ -354,7 +354,7 @@ LinkResult link(Component release, Component next, ReleaseRecord record) {
           ...c.implementedTypes,
         ]) {
           final k = s.classNode;
-          if (!k.enclosingLibrary.importUri.isScheme('dart')) {
+          if (!k.enclosingLibrary.importUri.isScheme('raya')) {
             refuse(
               '$cid is a new subtype of ${classId(k)}: the release\'s type '
               'tests and dispatch assume its class hierarchy',
@@ -429,7 +429,7 @@ LinkResult link(Component release, Component next, ReleaseRecord record) {
         bool isInterface = false,
       }) {
         final lib = target.enclosingLibrary;
-        if (lib.importUri.isScheme('dart')) return;
+        if (lib.importUri.isScheme('raya')) return;
         if (isInterface && target.enclosingClass != null) {
           // An interface call from bytecode dispatches at run time: every
           // implementation in an allocated release class must exist there.
@@ -527,7 +527,7 @@ LinkResult link(Component release, Component next, ReleaseRecord record) {
     ..releaseClasses = releaseClassSet
     ..libraries = [
       for (final lib in next.libraries)
-        if (!lib.importUri.isScheme('dart') &&
+        if (!lib.importUri.isScheme('raya') &&
             (!releaseLibrarySet.contains(lib) ||
                 selected.any((m) => m.enclosingLibrary == lib)))
           lib,
@@ -652,7 +652,7 @@ class _References extends RecursiveVisitor {
 Component _load(String platform, String dill) {
   final component = Component();
   BinaryBuilder(io.File(dill).readAsBytesSync()).readComponent(component);
-  if (component.libraries.any((l) => l.importUri.toString() == 'dart:core')) {
+  if (component.libraries.any((l) => l.importUri.toString() == 'raya:core')) {
     return component;
   }
   final withPlatform = Component();

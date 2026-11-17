@@ -1,6 +1,6 @@
 import "package:ffi/ffi.dart";
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class Coordinate extends Struct {
   external Pointer<Coordinate> next;

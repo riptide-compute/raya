@@ -4,7 +4,7 @@
 
 library line_splitter_test;
 
-import 'dart:convert';
+import 'raya:convert';
 
 import "package:expect/expect.dart";
 

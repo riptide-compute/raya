@@ -1597,14 +1597,14 @@ extension on List<int> {
 
   Future<void> test_targetType_prefixed1() async {
     await resolveTestCode('''
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 void f(math.Random a) {
   a.test();
 }
 ''');
     await assertHasFix('''
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 void f(math.Random a) {
   a.test();
@@ -1618,14 +1618,14 @@ extension on math.Random {
 
   Future<void> test_targetType_prefixed2() async {
     await resolveTestCode('''
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 void f(List<math.Random> a) {
   a.test();
 }
 ''');
     await assertHasFix('''
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 void f(List<math.Random> a) {
   a.test();

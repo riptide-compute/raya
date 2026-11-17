@@ -7,7 +7,7 @@ library;
 //                                                           ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static const field core::String? key = #C1;
 static const field core::Map<core::String, core::int> mapLiteral = #C2;

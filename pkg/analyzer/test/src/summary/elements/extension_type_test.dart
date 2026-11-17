@@ -85,7 +85,7 @@ library
                 rightOperand: IntegerLiteral
                   literal: 0 @54
                   staticType: int
-                element: dart:core::@class::num::@method::>
+                element: raya:core::@class::num::@method::>
                 staticInvokeType: bool Function(num)
                 staticType: bool
               rightParenthesis: ) @55
@@ -128,7 +128,7 @@ library
                   atSign: @ @35
                   name: SimpleIdentifier
                     token: Deprecated @36
-                    element: dart:core::@class::Deprecated
+                    element: raya:core::@class::Deprecated
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @46
@@ -136,7 +136,7 @@ library
                       SimpleStringLiteral
                         literal: '0' @47
                     rightParenthesis: ) @50
-                  element: dart:core::@class::Deprecated::@constructor::new
+                  element: raya:core::@class::Deprecated::@constructor::new
               typeName: E
               typeNameOffset: 21
               thisKeywordOffset: 54
@@ -170,7 +170,7 @@ library
               atSign: @ @35
               name: SimpleIdentifier
                 token: Deprecated @36
-                element: dart:core::@class::Deprecated
+                element: raya:core::@class::Deprecated
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @46
@@ -178,7 +178,7 @@ library
                   SimpleStringLiteral
                     literal: '0' @47
                 rightParenthesis: ) @50
-              element: dart:core::@class::Deprecated::@constructor::new
+              element: raya:core::@class::Deprecated::@constructor::new
           formalParameters
             #E0 requiredPositional isDeclaring isFinal this.it
               firstFragment: #F5
@@ -197,7 +197,7 @@ library
                 rightOperand: IntegerLiteral
                   literal: 0 @74
                   staticType: int
-                element: dart:core::@class::num::@method::>=
+                element: raya:core::@class::num::@method::>=
                 staticInvokeType: bool Function(num)
                 staticType: bool
               rightParenthesis: ) @75
@@ -238,9 +238,9 @@ library
                   atSign: @ @29
                   name: SimpleIdentifier
                     token: deprecated @30
-                    element: dart:core::@getter::deprecated
+                    element: raya:core::@getter::deprecated
                     staticType: null
-                  element: dart:core::@getter::deprecated
+                  element: raya:core::@getter::deprecated
               typeName: E
               typeNameOffset: 15
               thisKeywordOffset: 43
@@ -274,9 +274,9 @@ library
               atSign: @ @29
               name: SimpleIdentifier
                 token: deprecated @30
-                element: dart:core::@getter::deprecated
+                element: raya:core::@getter::deprecated
                 staticType: null
-              element: dart:core::@getter::deprecated
+              element: raya:core::@getter::deprecated
           formalParameters
             #E0 requiredPositional isDeclaring isFinal this.it
               firstFragment: #F5
@@ -360,7 +360,7 @@ library
                 rightOperand: IntegerLiteral
                   literal: 0 @60
                   staticType: int
-                element: dart:core::@class::num::@method::>
+                element: raya:core::@class::num::@method::>
                 staticInvokeType: bool Function(num)
                 staticType: bool
               rightParenthesis: ) @61
@@ -441,7 +441,7 @@ library
                 rightOperand: IntegerLiteral
                   literal: 0 @54
                   staticType: int
-                element: dart:core::@class::num::@method::>
+                element: raya:core::@class::num::@method::>
                 staticInvokeType: bool Function(num)
                 staticType: bool
               rightParenthesis: ) @55
@@ -2321,9 +2321,9 @@ library
                       atSign: @ @17
                       name: SimpleIdentifier
                         token: deprecated @18
-                        element: dart:core::@getter::deprecated
+                        element: raya:core::@getter::deprecated
                         staticType: null
-                      element: dart:core::@getter::deprecated
+                      element: raya:core::@getter::deprecated
           getters
             #F3 isComplete isOriginVariable it (nameOffset:<null>) (firstTokenOffset:<null>) (offset:15)
               element: <testLibrary>::@extensionType::A::@getter::it
@@ -2344,9 +2344,9 @@ library
               atSign: @ @17
               name: SimpleIdentifier
                 token: deprecated @18
-                element: dart:core::@getter::deprecated
+                element: raya:core::@getter::deprecated
                 staticType: null
-              element: dart:core::@getter::deprecated
+              element: raya:core::@getter::deprecated
           type: Object?
           getter: <testLibrary>::@extensionType::A::@getter::it
           declaringFormalParameter: <testLibrary>::@extensionType::A::@constructor::new::@formalParameter::it
@@ -2363,9 +2363,9 @@ library
                   atSign: @ @17
                   name: SimpleIdentifier
                     token: deprecated @18
-                    element: dart:core::@getter::deprecated
+                    element: raya:core::@getter::deprecated
                     staticType: null
-                  element: dart:core::@getter::deprecated
+                  element: raya:core::@getter::deprecated
               field: <testLibrary>::@extensionType::A::@field::it
       getters
         isExtensionTypeMember isOriginVariable it
@@ -2411,9 +2411,9 @@ library
                       atSign: @ @33
                       name: SimpleIdentifier
                         token: deprecated @34
-                        element: dart:core::@getter::deprecated
+                        element: raya:core::@getter::deprecated
                         staticType: null
-                      element: dart:core::@getter::deprecated
+                      element: raya:core::@getter::deprecated
           getters
             #F3 isComplete isOriginVariable it (nameOffset:<null>) (firstTokenOffset:<null>) (offset:31)
               element: <testLibrary>::@extensionType::A::@getter::it
@@ -2434,9 +2434,9 @@ library
               atSign: @ @33
               name: SimpleIdentifier
                 token: deprecated @34
-                element: dart:core::@getter::deprecated
+                element: raya:core::@getter::deprecated
                 staticType: null
-              element: dart:core::@getter::deprecated
+              element: raya:core::@getter::deprecated
           type: Object?
           getter: <testLibrary>::@extensionType::A::@getter::it
           declaringFormalParameter: <testLibrary>::@extensionType::A::@constructor::new::@formalParameter::it
@@ -2453,9 +2453,9 @@ library
                   atSign: @ @33
                   name: SimpleIdentifier
                     token: deprecated @34
-                    element: dart:core::@getter::deprecated
+                    element: raya:core::@getter::deprecated
                     staticType: null
-                  element: dart:core::@getter::deprecated
+                  element: raya:core::@getter::deprecated
               field: <testLibrary>::@extensionType::A::@field::it
       getters
         isExtensionTypeMember isOriginVariable it
@@ -2958,9 +2958,9 @@ library
                       atSign: @ @17
                       name: SimpleIdentifier
                         token: deprecated @18
-                        element: dart:core::@getter::deprecated
+                        element: raya:core::@getter::deprecated
                         staticType: null
-                      element: dart:core::@getter::deprecated
+                      element: raya:core::@getter::deprecated
           getters
             #F3 isComplete isOriginVariable it (nameOffset:<null>) (firstTokenOffset:<null>) (offset:15)
               element: <testLibrary>::@extensionType::A::@getter::it
@@ -2981,9 +2981,9 @@ library
               atSign: @ @17
               name: SimpleIdentifier
                 token: deprecated @18
-                element: dart:core::@getter::deprecated
+                element: raya:core::@getter::deprecated
                 staticType: null
-              element: dart:core::@getter::deprecated
+              element: raya:core::@getter::deprecated
           type: int
           getter: <testLibrary>::@extensionType::A::@getter::it
           declaringFormalParameter: <testLibrary>::@extensionType::A::@constructor::new::@formalParameter::it
@@ -3000,9 +3000,9 @@ library
                   atSign: @ @17
                   name: SimpleIdentifier
                     token: deprecated @18
-                    element: dart:core::@getter::deprecated
+                    element: raya:core::@getter::deprecated
                     staticType: null
-                  element: dart:core::@getter::deprecated
+                  element: raya:core::@getter::deprecated
               field: <testLibrary>::@extensionType::A::@field::it
       getters
         isExtensionTypeMember isOriginVariable it

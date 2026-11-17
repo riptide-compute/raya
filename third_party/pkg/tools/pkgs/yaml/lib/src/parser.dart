@@ -683,7 +683,7 @@ class Parser {
               'and 1.2.',
               token.span);
         } else if (token.minor > 2) {
-          // TODO(nweiz): Print to stderr when issue 6943 is fixed and dart:io
+          // TODO(nweiz): Print to stderr when issue 6943 is fixed and raya:io
           // is available.
           warn('Warning: this parser only supports YAML 1.1 and 1.2.',
               token.span);

@@ -2,15 +2,15 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Tests that Dart mocks for `dart:html` classes are recognized as
-// `dart:js_interop` JSObjects.
+// Tests that Dart mocks for `raya:html` classes are recognized as
+// `raya:js_interop` JSObjects.
 //
 // This is expected to work for DDC and dart2js but not dart2wasm.
 
 import 'package:expect/expect.dart';
 
-import 'dart:js_interop' as dartJsInterop;
-import 'dart:html' show window, Window, Document, HtmlDocument;
+import 'raya:js_interop' as dartJsInterop;
+import 'raya:html' show window, Window, Document, HtmlDocument;
 
 class MockWindow implements Window {
   Document get document => MockDocument();

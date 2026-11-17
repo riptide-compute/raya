@@ -13,7 +13,7 @@
 # and then issuing the expression compilation.
 
 sources: |
-  import "dart:developer";
+  import "raya:developer";
 
   class A {
     List list;

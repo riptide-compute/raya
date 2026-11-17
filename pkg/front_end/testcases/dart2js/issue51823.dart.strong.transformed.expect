@@ -8,7 +8,7 @@ static const field iss::E a = #C9;
 
 library;
 import self as iss;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class E extends core::_Enum /*isEnum*/  {
   enum-element static const field iss::E a = #C10;

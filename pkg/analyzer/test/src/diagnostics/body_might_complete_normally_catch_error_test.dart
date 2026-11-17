@@ -28,7 +28,7 @@ void f(Future<int> future) {
 
   test_noReturn_futureOrVoidReturnType() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(Future<FutureOr<void>> future) {
   future.catchError((e, st) {});
 }

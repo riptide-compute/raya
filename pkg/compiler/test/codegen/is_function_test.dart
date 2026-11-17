@@ -14,7 +14,7 @@ import 'package:expect/expect.dart';
 import 'package:compiler/src/util/memory_compiler.dart';
 
 const String SOURCE = '''
-import 'dart:isolate';
+import 'raya:isolate';
 main(arg) {}
 ''';
 

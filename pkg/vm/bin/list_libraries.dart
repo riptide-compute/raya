@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:io';
+import 'raya:typed_data';
 
 import 'package:kernel/kernel.dart' show Component;
 import 'package:kernel/binary/ast_from_binary.dart' show BinaryBuilder;

@@ -10,10 +10,10 @@ import 'local_directory.dart';
 import 'local_file.dart';
 import 'local_link.dart';
 
-/// A wrapper implementation around `dart:io`'s implementation.
+/// A wrapper implementation around `raya:io`'s implementation.
 ///
 /// Since this implementation of the [FileSystem] interface delegates to
-/// `dart:io`, is is not suitable for use in the browser.
+/// `raya:io`, is is not suitable for use in the browser.
 class LocalFileSystem extends FileSystem {
   /// Creates a new `LocalFileSystem`.
   const LocalFileSystem();

@@ -1,7 +1,7 @@
 // Copyright (c) 2023, the Dart project authors.  Please see the AUTHORS file
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
-part of "dart:_runtime";
+part of "raya:_runtime";
 
 /// Debugger runtime API used by the debugger to display objects.
 ///
@@ -339,7 +339,7 @@ Object getObjectMetadata(@notNull Object object) {
     var positionalCount = shape.positionals;
     var namedCount = shape.named?.length ?? 0;
     var length = positionalCount + namedCount;
-    _set(result, 'libraryId', 'dart:core');
+    _set(result, 'libraryId', 'raya:core');
     _set(result, 'className', 'Record');
     _set(result, 'runtimeKind', RuntimeObjectKind.record);
     _set(result, 'length', length);
@@ -347,13 +347,13 @@ Object getObjectMetadata(@notNull Object object) {
     if (_isRecordType(object)) {
       var elements = _recordTypeElementTypes(object);
       var length = _get(elements, 'length');
-      _set(result, 'libraryId', 'dart:core');
+      _set(result, 'libraryId', 'raya:core');
       _set(result, 'className', 'Type');
       _set(result, 'runtimeKind', RuntimeObjectKind.recordType);
       _set(result, 'length', length);
     } else {
       var name = JS<String>('!', '#.toString()', object);
-      _set(result, 'libraryId', 'dart:core');
+      _set(result, 'libraryId', 'raya:core');
       _set(result, 'className', 'Type');
       _set(result, 'runtimeKind', RuntimeObjectKind.type);
       _set(result, 'typeName', name);
@@ -365,10 +365,10 @@ Object getObjectMetadata(@notNull Object object) {
       // TODO(annagrin): fix in the type system instead.
       _set(result, 'className', 'NativeError');
     }
-    _set(result, 'libraryId', 'dart:_interceptors');
+    _set(result, 'libraryId', 'raya:_interceptors');
     _set(result, 'runtimeKind', RuntimeObjectKind.nativeError);
   } else if (object is JavaScriptObject) {
-    _set(result, 'libraryId', 'dart:_interceptors');
+    _set(result, 'libraryId', 'raya:_interceptors');
     _set(result, 'runtimeKind', RuntimeObjectKind.nativeObject);
   } else if (libraryId == null) {
     // Plain object with no constructor on the object.

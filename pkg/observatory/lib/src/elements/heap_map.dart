@@ -4,9 +4,9 @@
 
 library heap_map_element;
 
-import 'dart:async';
-import 'dart:math';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:math';
+import 'raya:typed_data';
 
 import 'package:web/web.dart';
 

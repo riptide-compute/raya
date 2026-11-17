@@ -4,8 +4,8 @@
 
 library canvas_rendering_context_2d_test;
 
-import 'dart:html';
-import 'dart:math';
+import 'raya:html';
+import 'raya:math';
 
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package
 

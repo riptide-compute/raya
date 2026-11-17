@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert' show json;
-import 'dart:io';
+import 'raya:convert' show json;
+import 'raya:io';
 
 import 'package:kernel/ast.dart';
 import 'package:kernel/core_types.dart';
@@ -44,7 +44,7 @@ runTestCase(Uri testCaseDir) async {
   );
 
   for (final lib in component.libraries) {
-    if (!lib.importUri.isScheme('dart')) {
+    if (!lib.importUri.isScheme('raya')) {
       print(lib.fileUri);
       final actual = kernelLibraryToString(
         lib,
@@ -55,7 +55,7 @@ runTestCase(Uri testCaseDir) async {
 
   // Filter out core libraries.
   for (final section in detailedDynamicInterfaceJson.entries) {
-    section.value.removeWhere((entry) => entry['library']!.startsWith('dart:'));
+    section.value.removeWhere((entry) => entry['library']!.startsWith('raya:'));
   }
 
   final actualDetailedDynamicInterface =

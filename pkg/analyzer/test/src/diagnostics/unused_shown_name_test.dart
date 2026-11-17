@@ -18,7 +18,7 @@ main() {
 class UnusedShownNameTest extends PubPackageResolutionTest {
   test_dartCore_unused() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:core' as core show int;
+import 'raya:core' as core show int;
 ''');
   }
 
@@ -172,9 +172,9 @@ void g() {
 
   test_unresolved() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' show max, FooBar;
+import 'raya:math' show max, FooBar;
 //                           ^^^^^^
-// [diag.undefinedShownName] The library 'dart:math' doesn't export a member with the shown name 'FooBar'.
+// [diag.undefinedShownName] The library 'raya:math' doesn't export a member with the shown name 'FooBar'.
 main() {
   print(max(1, 2));
 }

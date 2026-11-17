@@ -5,7 +5,7 @@
 // Micro-benchmark for testing async/await performance in presence of
 // different number of live values across await.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 

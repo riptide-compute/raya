@@ -5,8 +5,8 @@
 @TestOn('browser')
 library;
 
-import 'dart:js_interop';
-import 'dart:math';
+import 'raya:js_interop';
+import 'raya:math';
 
 import 'package:intl4x/number_format.dart';
 import 'package:test/test.dart';

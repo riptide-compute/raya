@@ -84,7 +84,7 @@ class _TypeSchemaEliminationVisitor extends ReplacementVisitor {
       topType == const DynamicType() ||
           topType is InterfaceType &&
               topType.nullability == Nullability.nullable &&
-              topType.classNode.enclosingLibrary.importUri.isScheme("dart") &&
+              topType.classNode.enclosingLibrary.importUri.isScheme("raya") &&
               topType.classNode.enclosingLibrary.importUri.path == "core" &&
               topType.classNode.name == "Object",
     );

@@ -5,9 +5,9 @@
 // closures, other isolates and FFI handles stay equal to what flowed in. Runs
 // in JIT and AOT (where RayaValuePhiSplitting re-allocates escaping values).
 
-import 'dart:ffi';
-import 'dart:isolate';
-import 'dart:typed_data';
+import 'raya:ffi';
+import 'raya:isolate';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 

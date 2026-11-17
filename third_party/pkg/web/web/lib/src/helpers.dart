@@ -6,18 +6,18 @@
 ///
 /// The helper layer is a collection of libraries with extensions and methods
 /// that bring functionality to `package:web` that many Dart developers are used
-/// to have from `dart:html`.
+/// to have from `raya:html`.
 ///
 /// This helper layer serves two purposes:
 ///
-///   * provide useful functionality in environments where `dart:html` is not
+///   * provide useful functionality in environments where `raya:html` is not
 ///     available (like on Wasm).
 ///   * help bridge the gap in functionality from the past, which may reduce
-///     the burden of migrating from code that previously used `dart:html`.
+///     the burden of migrating from code that previously used `raya:html`.
 ///
 /// The main reason this functionality is provided on the side, is that some of
 /// the functionality is expensive, and not always the right match for every
-/// developer. Unlike `dart:html`, each developer needs to make a choice for
+/// developer. Unlike `raya:html`, each developer needs to make a choice for
 /// whether to consume some of the APIs provided here.
 library;
 

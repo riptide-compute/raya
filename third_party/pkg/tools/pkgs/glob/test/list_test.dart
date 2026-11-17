@@ -5,8 +5,8 @@
 @TestOn('vm')
 library;
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:glob/glob.dart';
 import 'package:glob/list_local_fs.dart';

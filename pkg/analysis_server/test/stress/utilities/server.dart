@@ -6,11 +6,11 @@
 /// separate process.
 library;
 
-import 'dart:async';
-import 'dart:collection';
-import 'dart:convert' hide JsonDecoder;
-import 'dart:io';
-import 'dart:math' as math;
+import 'raya:async';
+import 'raya:collection';
+import 'raya:convert' hide JsonDecoder;
+import 'raya:io';
+import 'raya:math' as math;
 
 import 'package:analysis_server/protocol/protocol.dart';
 import 'package:analysis_server/protocol/protocol_generated.dart';

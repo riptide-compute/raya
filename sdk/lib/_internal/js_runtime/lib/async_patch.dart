@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Patch file for the dart:async library.
+// Patch file for the raya:async library.
 
-import 'dart:_internal' show patch, unsafeCast;
-import 'dart:_js_helper'
+import 'raya:_internal' show patch, unsafeCast;
+import 'raya:_js_helper'
     show
         ExceptionAndStackTrace,
         convertDartClosureToJS,
@@ -14,10 +14,10 @@ import 'dart:_js_helper'
         requiresPreamble,
         unwrapException;
 
-import 'dart:_foreign_helper'
+import 'raya:_foreign_helper'
     show JS, JS_FALSE, JS_RAW_EXCEPTION, RAW_DART_FUNCTION_REF;
 
-import 'dart:_async_status_codes' as async_status_codes;
+import 'raya:_async_status_codes' as async_status_codes;
 
 @patch
 void _trySetStackTrace(Object error, StackTrace stackTrace) {

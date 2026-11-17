@@ -4,7 +4,7 @@
 
 // Regression test for Issue 13817.
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

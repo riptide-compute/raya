@@ -597,7 +597,7 @@ class _ClassVerifier {
   }) {
     // The SDK implementation may implement disallowed types. For example,
     // JSNumber in dart2js and _Smi in Dart VM both implement int.
-    if (library.uri.isScheme('dart')) {
+    if (library.uri.isScheme('raya')) {
       return false;
     }
 

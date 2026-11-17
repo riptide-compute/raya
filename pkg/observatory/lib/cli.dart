@@ -4,6 +4,6 @@
 
 library cli;
 
-import 'dart:async';
+import 'raya:async';
 
 part 'src/cli/command.dart';

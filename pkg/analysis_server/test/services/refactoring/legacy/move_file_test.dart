@@ -30,7 +30,7 @@ class MoveFileTest extends RefactoringTest {
     verifyNoTestUnitErrors = false;
     await resolveTestCode('''
 library lib;
-import 'dart:math';
+import 'raya:math';
 import '22/c.dart';
 export '333/d.dart';
 part 'a.dart';
@@ -45,7 +45,7 @@ part '${toUriStr('/absolute/uri.dart')}';
     assertNoFileChange(fileC.path);
     assertFileChangeResult(testFile.path, '''
 library lib;
-import 'dart:math';
+import 'raya:math';
 import 'c.dart';
 export '../333/d.dart';
 part '../a.dart';

@@ -117,7 +117,7 @@ class ContextBuilderImplTest with ResourceProviderMixin {
     expect(context.contextRoot, contextRoot);
     assertEquals(context.driver.declaredVariables, declaredVariables);
     expect(
-      context.driver.sourceFactory.dartSdk!.mapDartUri('dart:core')!.fullName,
+      context.driver.sourceFactory.dartSdk!.mapDartUri('raya:core')!.fullName,
       sdkRoot.getFile('lib/core/core.dart').path,
     );
   }
@@ -139,7 +139,7 @@ class ContextBuilderImplTest with ResourceProviderMixin {
     );
     expect(context.contextRoot, contextRoot);
     expect(
-      context.driver.sourceFactory.dartSdk!.mapDartUri('dart:core')!.fullName,
+      context.driver.sourceFactory.dartSdk!.mapDartUri('raya:core')!.fullName,
       sdkRoot.getFile('lib/core/core.dart').path,
     );
   }

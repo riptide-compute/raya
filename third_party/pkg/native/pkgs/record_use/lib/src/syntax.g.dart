@@ -7,7 +7,7 @@
 
 // ignore_for_file: unused_element, public_member_api_docs
 
-import 'dart:io';
+import 'raya:io';
 
 class BoolConstantSyntax extends ConstantSyntax {
   BoolConstantSyntax.fromJson(

@@ -1,12 +1,12 @@
 library #lib;
 import self as self;
-import "dart:core" as core;
-import "dart:ffi" as ffi;
-import "dart:typed_data" as typ;
+import "raya:core" as core;
+import "raya:ffi" as ffi;
+import "raya:typed_data" as typ;
 import "package:expect/expect.dart" as exp;
 
-import "dart:ffi";
-import "dart:typed_data";
+import "raya:ffi";
+import "raya:typed_data";
 import "package:expect/expect.dart";
 
 @#C3

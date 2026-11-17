@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // This is a regression test for issue 2238
-import "dart:async";
+import "raya:async";
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

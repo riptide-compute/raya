@@ -51,9 +51,9 @@ library;
 //                ^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:collection" as col;
-import "dart:_compact_hash" as _co;
+import "raya:core" as core;
+import "raya:collection" as col;
+import "raya:_compact_hash" as _co;
 
 static method test1(Never n1, Never? n2, Null n3) → dynamic {
   core::List<Never> l1 = block {

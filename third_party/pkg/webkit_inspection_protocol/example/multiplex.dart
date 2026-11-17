@@ -1,7 +1,7 @@
 // Copyright 2015 Google. All rights reserved. Use of this source code is
 // governed by a BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' show stderr;
+import 'raya:io' show stderr;
 
 import 'package:args/args.dart' show ArgParser;
 import 'package:logging/logging.dart'

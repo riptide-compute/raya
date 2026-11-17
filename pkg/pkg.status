@@ -80,8 +80,8 @@ vm_snapshot_analysis/test/instruction_sizes_test: Pass, Slow # https://github.co
 dev_compiler/test/options/*: SkipByDesign
 
 [ $compiler == dart2bytecode ]
-vm_service/test/mirror_references_test: SkipByDesign # Uses 'dart:mirrors' library
-vm_service/test/weak_properties_test: SkipByDesign # Uses 'dart:mirrors' library
+vm_service/test/mirror_references_test: SkipByDesign # Uses 'raya:mirrors' library
+vm_service/test/weak_properties_test: SkipByDesign # Uses 'raya:mirrors' library
 
 [ $compiler == dart2js ]
 _fe_analyzer_shared/test/*: SkipByDesign # Only meant to run on vm
@@ -92,20 +92,20 @@ analyzer_cli/test/*: SkipByDesign # Only meant to run on vm
 analyzer_cli/tool/*: SkipByDesign # Only meant to run on vm
 analyzer_plugin/test/*: SkipByDesign # Only meant to run on vm
 analyzer_plugin/tool/*: SkipByDesign # Only meant to run on vm
-build_integration/test/*: SkipByDesign # Only meant to run on vm, most use dart:mirrors and dart:io
+build_integration/test/*: SkipByDesign # Only meant to run on vm, most use raya:mirrors and raya:io
 compiler/tool/*: SkipByDesign # Only meant to run on vm
 dart_service_protocol_shared/test/*: SkipByDesign # Only meant to run on vm
 dartdev/test/*: SkipByDesign # Only meant to run on vm
-front_end/test/*: SkipByDesign # Only meant to run on vm, most use dart:mirrors and dart:io
+front_end/test/*: SkipByDesign # Only meant to run on vm, most use raya:mirrors and raya:io
 front_end/tool/*: SkipByDesign # Only meant to run on vm
 hooks_runner/test/*: SkipByDesign # Only meant to run on vm
 modular_test/test/memory_pipeline_test: Slow, Pass
 modular_test/test/validate_pipeline_test: Slow, Pass
 modular_test/test/validate_suite_test: Slow, Pass
 smith/test/*: SkipByDesign # Only meant to run on vm
-status_file/test/normalize_test: SkipByDesign # Uses dart:io
-status_file/test/parse_and_normalize_test: SkipByDesign # Uses dart:io
-status_file/test/repo_status_files_test: SkipByDesign # Uses dart:io
+status_file/test/normalize_test: SkipByDesign # Uses raya:io
+status_file/test/parse_and_normalize_test: SkipByDesign # Uses raya:io
+status_file/test/repo_status_files_test: SkipByDesign # Uses raya:io
 telemetry/test/*: SkipByDesign # Only meant to run on vm
 test_runner/test/*: SkipByDesign # Only meant to run on vm
 testing/*: SkipByDesign # Only meant to run on vm
@@ -174,12 +174,12 @@ vm_service/test/issue_57040_test: SkipByDesign # Debugger is disabled in AOT mod
 vm_service/test/issue_59653_test: SkipByDesign # Debugger is disabled in AOT mode.
 vm_service/test/issue_59661_test: SkipByDesign # Debugger is disabled in AOT mode.
 vm_service/test/kill_paused_test: SkipByDesign # Debugger is disabled in AOT mode.
-vm_service/test/library_dependency_test: SkipByDesign # Uses 'dart:mirrors' library.
+vm_service/test/library_dependency_test: SkipByDesign # Uses 'raya:mirrors' library.
 vm_service/test/local_variable_declaration_test: SkipByDesign # Debugger is disabled in AOT mode.
 vm_service/test/local_variable_in_awaiter_async_frame_test: SkipByDesign # Debugger is disabled in AOT mode.
 vm_service/test/logging_test: SkipByDesign # Debugger is disabled in AOT mode.
 vm_service/test/mark_main_isolate_as_system_isolate_test: SkipByDesign # Debugger is disabled in AOT mode.
-vm_service/test/mirror_references_test: SkipByDesign # Uses 'dart:mirrors' library.
+vm_service/test/mirror_references_test: SkipByDesign # Uses 'raya:mirrors' library.
 vm_service/test/mixin_break_test: SkipByDesign # Debugger is disabled in AOT mode.
 vm_service/test/network_profiling_test: SkipByDesign # Debugger is disabled in AOT mode.
 vm_service/test/parameters_in_scope_at_entry_test: SkipByDesign # Debugger is disabled in AOT mode.
@@ -218,7 +218,7 @@ vm_service/test/uri_mappings_lookup_test: SkipByDesign # Uses Platform.script fo
 vm_service/test/valid_source_locations_test: SkipByDesign # Debugger is disabled in AOT mode.
 vm_service/test/validate_timer_port_behavior_test: SkipByDesign # Debugger is disabled in AOT mode.
 vm_service/test/vm_timeline_flags_test: SkipByDesign # Debugger is disabled in AOT mode.
-vm_service/test/weak_properties_test: SkipByDesign # Uses 'dart:mirrors' library
+vm_service/test/weak_properties_test: SkipByDesign # Uses 'raya:mirrors' library
 vm_service/test/wildcard_test: SkipByDesign # Debugger is disabled in AOT mode.
 vm_service/test/yield_positions_with_finally_test: SkipByDesign # Debugger is disabled in AOT mode.
 
@@ -278,14 +278,14 @@ vm_service/test/private_rpcs/dev_fs_http_put_test: Skip # Windows disallows "?" 
 [ $browser ]
 */test/analyzer_test: SkipByDesign # No need to run analysis tests on browser bots
 _fe_analyzer_shared/test/*: SkipByDesign # Only meant to run on vm
-analysis_server/test/*: SkipByDesign # Uses dart:io.
-analysis_server/tool/spec/check_all_test: SkipByDesign # Uses dart:io.
-analyzer/test/*: SkipByDesign # Uses dart:io.
-analyzer/tool/summary/check_test: SkipByDesign # Uses dart:io.
-analyzer_cli/*: SkipByDesign # Uses dart:io.
+analysis_server/test/*: SkipByDesign # Uses raya:io.
+analysis_server/tool/spec/check_all_test: SkipByDesign # Uses raya:io.
+analyzer/test/*: SkipByDesign # Uses raya:io.
+analyzer/tool/summary/check_test: SkipByDesign # Uses raya:io.
+analyzer_cli/*: SkipByDesign # Uses raya:io.
 compiler/tool/*: SkipByDesign # Only meant to run on vm
 front_end/tool/*: SkipByDesign # Only meant to run on vm
-kernel/test/*: SkipByDesign # Uses dart:io and bigints.
+kernel/test/*: SkipByDesign # Uses raya:io and bigints.
 status_file/*: SkipByDesign # Only meant to run on the standalone VM.
 testing/test/analyze_test: SkipByDesign
 
@@ -303,7 +303,7 @@ compiler/test/end_to_end/exit_code_test: SkipByDesign # This tests requires chec
 compiler/test/jsinterop/declaration_test: Slow, Pass
 
 [ $jscl ]
-kernel/test/*: SkipByDesign # Uses dart:io and bigints.
+kernel/test/*: SkipByDesign # Uses raya:io and bigints.
 
 # Timeout. These tests do not run efficiently on our simulator.
 [ $simulator ]
@@ -378,5 +378,5 @@ vm_service/test/reload_sources_with_resident_compiler_test: Skip # issue 59909
 vm/test/modular_kernel_plus_aot_test: SkipByDesign # This test should only run if binary is run from build dir
 
 [ $browser || $jscl ]
-compiler/test/*: Skip # dart2js uses #import('dart:io'); and it is not self-hosted (yet).
+compiler/test/*: Skip # dart2js uses #import('raya:io'); and it is not self-hosted (yet).
 mmap/*: SkipByDesign # Only meant to run on vm

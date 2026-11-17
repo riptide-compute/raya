@@ -20,10 +20,10 @@ main() {
 ```
 
 This library currently doesn't support dumping to YAML. You should use
-`json.encode` from `dart:convert` instead:
+`json.encode` from `raya:convert` instead:
 
 ```dart
-import 'dart:convert';
+import 'raya:convert';
 import 'package:yaml/yaml.dart';
 
 main() {

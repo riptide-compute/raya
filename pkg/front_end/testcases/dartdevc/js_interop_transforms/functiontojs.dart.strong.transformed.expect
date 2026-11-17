@@ -1,9 +1,9 @@
 library;
 import self as self;
-import "dart:js_util" as js_;
-import "dart:core" as core;
+import "raya:js_util" as js_;
+import "raya:core" as core;
 
-import "dart:js_interop";
+import "raya:js_interop";
 
 static method main() → void {
   #lib1::JSExportedDartFunction<() → Null> /* erasure=dart._interceptors::JavaScriptFunction */ jsFunction = js_::_functionToJS0(() → Null {});

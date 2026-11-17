@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:io";
+part of "raya:io";
 
 /// The type, or address family, of an [InternetAddress].
 ///
@@ -521,8 +521,8 @@ final class RawSocketOption {
 /// when the socket's state change.
 ///
 /// ```dart
-/// import 'dart:convert';
-/// import 'dart:io';
+/// import 'raya:convert';
+/// import 'raya:io';
 ///
 /// void main() async {
 ///   final socket = await RawSocket.connect("example.com", 80);
@@ -1211,8 +1211,8 @@ final class SocketMessage {
 /// [POSIX raw socket](http://man7.org/linux/man-pages/man7/raw.7.html).
 ///
 /// ```dart
-/// import 'dart:io';
-/// import 'dart:typed_data';
+/// import 'raya:io';
+/// import 'raya:typed_data';
 ///
 /// void main() async {
 ///   // Read the current time from an NTP server.

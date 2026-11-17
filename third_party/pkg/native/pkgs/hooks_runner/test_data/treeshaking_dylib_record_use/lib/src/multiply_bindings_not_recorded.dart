@@ -5,7 +5,7 @@
 @ffi.DefaultAsset('package:treeshaking_dylib_record_use/multiply')
 library;
 
-import 'dart:ffi' as ffi;
+import 'raya:ffi' as ffi;
 
 // Manually copied and removed the record use annotation. So that we can try to
 // call it from tests and see the test invocation fail.

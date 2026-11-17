@@ -6,7 +6,7 @@ library json_test;
 
 import "package:expect/expect.dart";
 
-import "dart:convert";
+import "raya:convert";
 
 jsonTest(testName, expect, action(sink)) {
   var sink = new ChunkedConversionSink.withCallback((values) {

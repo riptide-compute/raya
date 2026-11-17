@@ -6,7 +6,7 @@
 @Tags(['chrome'])
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:path/path.dart' as p;
 import 'package:test/src/runner/browser/platform.dart';
@@ -41,7 +41,7 @@ void main() {
     _loader = Loader();
 
     await d.file('a_test.dart', '''
-      import 'dart:async';
+      import 'raya:async';
 
       import 'package:test/test.dart';
 
@@ -101,7 +101,7 @@ void main() {
 
   test('loads tests that are defined asynchronously', () async {
     File(p.join(d.sandbox, 'a_test.dart')).writeAsStringSync('''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 

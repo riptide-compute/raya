@@ -21,7 +21,7 @@ export 'package:webdriver/sync_core.dart'
 
 /// Creates a new sync WebDriver using [SyncHttpRequestClient].
 ///
-/// This will bring in dependency on `dart:io`.
+/// This will bring in dependency on `raya:io`.
 /// Note: WebDriver endpoints will be constructed using [resolve] against
 /// [uri]. Therefore, if [uri] does not end with a trailing slash, the
 /// last path component will be dropped.
@@ -43,7 +43,7 @@ core.WebDriver createDriver(
 /// [core.WebDriverSpec.Auto]) and [capabilities] are provided (empty is fine).
 /// Otherwise, [capabilities] will be ignored.
 ///
-/// This will bring in dependency on `dart:io`.
+/// This will bring in dependency on `raya:io`.
 /// Note: WebDriver endpoints will be constructed using [resolve] against
 /// [uri]. Therefore, if [uri] does not end with a trailing slash, the
 /// last path component will be dropped.

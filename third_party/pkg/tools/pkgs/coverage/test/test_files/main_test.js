@@ -20435,7 +20435,7 @@
         return null;
       sourceUrl = J.toString$0$(span.get$sourceUrl());
       if (_this.sdkRoot != null && $.$get$url()._isWithinOrEquals$2(_this.sdkLib, sourceUrl) === C._PathRelation_within)
-        sourceUrl = C.JSString_methods.$add("dart:", $.$get$url().relative$2$from(sourceUrl, _this.sdkLib));
+        sourceUrl = C.JSString_methods.$add("raya:", $.$get$url().relative$2$from(sourceUrl, _this.sdkLib));
       else {
         t1 = _this._box_0;
         t2 = t1.packageResolver;

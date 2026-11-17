@@ -5,7 +5,7 @@
 /// @docImport 'package:analyzer/error/listener.dart';
 library;
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:_fe_analyzer_shared/src/base/errors.dart';
 import 'package:analyzer/diagnostic/diagnostic.dart';

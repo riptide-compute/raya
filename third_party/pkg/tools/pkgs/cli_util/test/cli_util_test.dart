@@ -4,8 +4,8 @@
 
 // ignore_for_file: deprecated_member_use_from_same_package
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:cli_util/cli_util.dart';
 import 'package:path/path.dart' as p;

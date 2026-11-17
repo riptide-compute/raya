@@ -50,7 +50,7 @@ FunctionPtr NativeCallbackFunction(const FunctionType& c_signature,
   ASSERT(exceptional_return.IsSmi() || exceptional_return.IsCanonical());
 
   // Create a new Function named '<target>_FfiCallback' and stick it in the
-  // 'dart:ffi' library. Note that these functions will never be invoked by
+  // 'raya:ffi' library. Note that these functions will never be invoked by
   // Dart, so they may have duplicate names.
   const auto& name =
       NativeCallbackFunctionName(thread, zone, dart_target, kind);

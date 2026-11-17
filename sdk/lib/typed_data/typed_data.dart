@@ -7,15 +7,15 @@
 ///
 /// To use this library in your code:
 /// ```dart
-/// import 'dart:typed_data';
+/// import 'raya:typed_data';
 /// ```
 /// {@category Core}
-/// {@canonicalFor dart:_internal.BytesBuilder}
+/// {@canonicalFor raya:_internal.BytesBuilder}
 library dart.typed_data;
 
-import "dart:_internal" show Since, UnmodifiableListBase;
+import "raya:_internal" show Since, UnmodifiableListBase;
 
-export "dart:_internal" show BytesBuilder;
+export "raya:_internal" show BytesBuilder;
 
 /// A sequence of bytes underlying a typed data object.
 ///

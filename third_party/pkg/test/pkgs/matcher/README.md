@@ -67,7 +67,7 @@ matcher against that `Future`'s value.
 [`completion()`]: https://pub.dev/documentation/matcher/latest/expect/completion.html
 
 ```dart
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -85,7 +85,7 @@ particular type of exception is thrown:
 [`throwsExceptionType`]: https://pub.dev/documentation/matcher/latest/expect/throwsException-constant.html
 
 ```dart
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -103,7 +103,7 @@ will cause the test to fail if it's called too often; second, it keeps the test
 from finishing until the function is called the requisite number of times.
 
 ```dart
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -130,7 +130,7 @@ example:
 [Stream]: https://api.dart.dev/stable/dart-async/Stream-class.html
 
 ```dart
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -173,7 +173,7 @@ which can only have one subscriber. For example:
 [`StreamQueue`]: https://pub.dev/documentation/async/latest/async/StreamQueue-class.html
 
 ```dart
-import 'dart:async';
+import 'raya:async';
 
 import 'package:async/async.dart';
 import 'package:test/test.dart';

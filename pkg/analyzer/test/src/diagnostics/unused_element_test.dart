@@ -162,7 +162,7 @@ class _A {}
 
   test_class_isUsed_native() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class _A extends Struct {
   @Int32() external int x;

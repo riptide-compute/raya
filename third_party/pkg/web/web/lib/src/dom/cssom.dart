@@ -14,7 +14,7 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'css_highlight_api.dart';
 import 'css_properties_values_api.dart';

@@ -4,7 +4,7 @@
 
 library dart2js_runtime_metrics;
 
-import 'dart:_js_helper'
+import 'raya:_js_helper'
     show
         copyAndJsonifyProperties,
         fillLiteralMap,

@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:math';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:math';
+import 'raya:typed_data';
 
 import 'package:analyzer/dart/analysis/declared_variables.dart';
 import 'package:analyzer/dart/analysis/results.dart';
@@ -267,7 +267,7 @@ class AnalysisDriver {
   /// The context in which libraries should be analyzed.
   LibraryContext? _libraryContext;
 
-  /// Whether `dart:core` has been transitively discovered.
+  /// Whether `raya:core` has been transitively discovered.
   bool _hasDartCoreDiscovered = false;
 
   /// This flag is reset to `false` when a new file is added, because it
@@ -1632,13 +1632,13 @@ class AnalysisDriver {
       }
     }
 
-    var dartCore = uriCache.parse('dart:core');
+    var dartCore = uriCache.parse('raya:core');
     if (!hasLibraryByUri(dartCore)) {
       emitMissingSdkLibraryResult(dartCore);
       return true;
     }
 
-    var dartAsync = uriCache.parse('dart:async');
+    var dartAsync = uriCache.parse('raya:async');
     if (!hasLibraryByUri(dartAsync)) {
       emitMissingSdkLibraryResult(dartAsync);
       return true;
@@ -1727,14 +1727,14 @@ class AnalysisDriver {
   /// usually don't know the library (in contrast to `part of uri;`).
   /// So, we have no choice than to resolve this part as its own library.
   ///
-  /// But parts of `dart:xyz` libraries are special. The reason is that
-  /// `dart:core` is always implicitly imported. So, when we start building
-  /// the library cycle of such "part as a library", we discover `dart:core`,
+  /// But parts of `raya:xyz` libraries are special. The reason is that
+  /// `raya:core` is always implicitly imported. So, when we start building
+  /// the library cycle of such "part as a library", we discover `raya:core`,
   /// and see that it contains our part. So, we don't add it as a library on
   /// its own. But have already committed that it is a library. This causes
   /// an exception in `LinkedElementFactory`.
   ///
-  /// The current workaround for this is to discover `dart:core` before any
+  /// The current workaround for this is to discover `raya:core` before any
   /// analysis.
   void _discoverDartCore() {
     if (_hasDartCoreDiscovered) {
@@ -1742,7 +1742,7 @@ class AnalysisDriver {
     }
     _hasDartCoreDiscovered = true;
 
-    var dartCoreUri = uriCache.parse('dart:core');
+    var dartCoreUri = uriCache.parse('raya:core');
     var dartCoreResolution = _fsState.getFileForUri(dartCoreUri);
     if (dartCoreResolution is UriResolutionFile) {
       var dartCoreFile = dartCoreResolution.file;

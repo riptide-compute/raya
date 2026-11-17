@@ -35,7 +35,7 @@ library;
 //            ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class Link<T extends core::Object? = dynamic> extends core::Object {
   static factory create1<T extends core::Object? = dynamic>() → self::Link<self::Link::create1::T%>

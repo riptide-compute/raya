@@ -1095,7 +1095,7 @@ void RunMainIsolate(const char* script_name,
   isolate_args[1] = dart_options->CreateRuntimeOptions();  // args
 
   Dart_Handle isolate_lib =
-      Dart_LookupLibrary(Dart_NewStringFromCString("dart:isolate"));
+      Dart_LookupLibrary(Dart_NewStringFromCString("raya:isolate"));
   result =
       Dart_Invoke(isolate_lib, Dart_NewStringFromCString("_startMainIsolate"),
                   kNumIsolateArgs, isolate_args);

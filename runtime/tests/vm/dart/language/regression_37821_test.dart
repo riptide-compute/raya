@@ -6,7 +6,7 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 // Found by DartFuzzing: inconsistent view of unboxing
 // https://github.com/dart-lang/sdk/issues/37821

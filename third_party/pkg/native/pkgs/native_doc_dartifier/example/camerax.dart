@@ -31,8 +31,8 @@
 // ignore_for_file: use_super_parameters
 // ignore_for_file: prefer_expression_function_bodies
 
-import 'dart:core' show Object, String, bool, double, int;
-import 'dart:core' as core$_;
+import 'raya:core' show Object, String, bool, double, int;
+import 'raya:core' as core$_;
 
 import 'package:jni/_internal.dart' as jni$_;
 import 'package:jni/jni.dart' as jni$_;

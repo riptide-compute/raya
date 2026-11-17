@@ -9,7 +9,7 @@ worlds:
   - entry: b.dart
     sources:
       a.dart: |
-        import 'dart:ffi';
+        import 'raya:ffi';
 
         final class StructA extends Struct {
           external Pointer<Void> a1;
@@ -24,9 +24,9 @@ worlds:
           external Pointer<Void> n3;
         }
       b.dart: |
-        import 'dart:ffi';
-        import 'dart:isolate';
-        import 'dart:async';
+        import 'raya:ffi';
+        import 'raya:isolate';
+        import 'raya:async';
 
         import 'a.dart';
 

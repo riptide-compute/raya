@@ -4,7 +4,7 @@
 
 // Test various uses of exports that are returned from `createJSInteropWrapper`.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'functional_test_lib.dart';
 

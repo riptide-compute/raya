@@ -26,7 +26,7 @@
 /// ```
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:objective_c/objective_c.dart' as objc;
 

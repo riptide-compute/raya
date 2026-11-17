@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'dart:async' show Future;
+import 'raya:async' show Future;
 
 import 'async_core.dart' as core
     show
@@ -29,7 +29,7 @@ export 'package:webdriver/src/request/async_io_request_client.dart';
 
 /// Creates a new async WebDriver using [AsyncIoRequestClient].
 ///
-/// This will bring in dependency on `dart:io`.
+/// This will bring in dependency on `raya:io`.
 /// Note: WebDriver endpoints will be constructed using [resolve] against
 /// [uri]. Therefore, if [uri] does not end with a trailing slash, the
 /// last path component will be dropped.
@@ -47,7 +47,7 @@ Future<core.WebDriver> createDriver(
 /// Creates an async WebDriver from existing session using
 /// [AsyncIoRequestClient].
 ///
-/// This will bring in dependency on `dart:io`.
+/// This will bring in dependency on `raya:io`.
 /// Note: WebDriver endpoints will be constructed using [resolve] against
 /// [uri]. Therefore, if [uri] does not end with a trailing slash, the
 /// last path component will be dropped.
@@ -63,7 +63,7 @@ Future<core.WebDriver> fromExistingSession(String sessionId,
 /// [capabilities]) has to be given. Because otherwise, making a call to
 /// WebDriver server will make this function async.
 ///
-/// This will bring in dependency on `dart:io`.
+/// This will bring in dependency on `raya:io`.
 /// Note: WebDriver endpoints will be constructed using [resolve] against
 /// [uri]. Therefore, if [uri] does not end with a trailing slash, the
 /// last path component will be dropped.

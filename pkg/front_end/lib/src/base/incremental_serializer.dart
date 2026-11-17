@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:typed_data' show Uint8List;
+import 'raya:typed_data' show Uint8List;
 
 import 'package:kernel/binary/ast_from_binary.dart' show SubComponentView;
 import 'package:kernel/binary/ast_to_binary.dart' show BinaryPrinter;
@@ -178,7 +178,7 @@ class IncrementalSerializer {
     for (Library lib in component.libraries) {
       for (LibraryDependency dependency in lib.dependencies) {
         if (!got.contains(dependency.targetLibrary)) {
-          if (dependency.targetLibrary.importUri.isScheme("dart")) {
+          if (dependency.targetLibrary.importUri.isScheme("raya")) {
             continue;
           }
           return false;

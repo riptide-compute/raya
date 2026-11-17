@@ -4,8 +4,8 @@
 
 // dart format off
 
-import 'dart:ffi';
-import 'dart:nativewrappers';
+import 'raya:ffi';
+import 'raya:nativewrappers';
 
 void main() {
   /* Intentionally empty: Compile-time error tests. */

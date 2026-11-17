@@ -18,7 +18,7 @@ main() {
 class BodyMightCompleteNormallyNullableTest extends PubPackageResolutionTest {
   test_function_async_block_futureOrIntQuestion() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 FutureOr<int?> f(Future f) async {}
 //             ^
 // [diag.bodyMightCompleteNormallyNullable] This function has a nullable return type of 'FutureOr<int?>', but ends without returning a value.
@@ -27,14 +27,14 @@ FutureOr<int?> f(Future f) async {}
 
   test_function_async_block_futureOrVoid() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 FutureOr<void> f(Future f) async {}
 ''');
   }
 
   test_function_async_block_void() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(Future f) async {}
 ''');
   }

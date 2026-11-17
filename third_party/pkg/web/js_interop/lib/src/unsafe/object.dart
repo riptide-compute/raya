@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 @JS('Object.assign')
 external void _assign(
@@ -43,7 +43,7 @@ external bool _set(JSObject object, JSAny name, JSAny? value, JSAny? thisArg);
 @JS('Object.values')
 external JSArray<JSAny?> _values(JSObject object);
 
-/// Additional instance methods for the `dart:js_interop` [JSObject] type meant
+/// Additional instance methods for the `raya:js_interop` [JSObject] type meant
 /// to be used when the names of properties or methods are not known statically.
 extension JSObjectUnsafeExtension on JSObject {
   /// See [`Object.entries()`].

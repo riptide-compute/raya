@@ -7,7 +7,7 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:collection';
+import 'raya:collection';
 
 void main() {
   testMaps<Object?, Object?>();

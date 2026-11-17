@@ -151,14 +151,14 @@ class B extends A {
 
   Future<void> test_bad_directive_combinator() async {
     await _createRefactoring('''
-import 'dart:async' [!show!] FutureOr;
+import 'raya:async' [!show!] FutureOr;
 ''');
     return _assertConditionsFatal('Cannot extract a directive.');
   }
 
   Future<void> test_bad_directive_combinatorNames() async {
     await _createRefactoring('''
-import 'dart:async' show [!FutureOr!];
+import 'raya:async' show [!FutureOr!];
 ''');
     return _assertConditionsFatal('Cannot extract a directive.');
   }
@@ -166,28 +166,28 @@ import 'dart:async' show [!FutureOr!];
   Future<void> test_bad_directive_import() async {
     await _createRefactoring('''
 // Dummy comment ("The selection offset must be greater than zero")
-[!import!] 'dart:async';
+[!import!] 'raya:async';
 ''');
     return _assertConditionsFatal('Cannot extract a directive.');
   }
 
   Future<void> test_bad_directive_prefixAs() async {
     await _createRefactoring('''
-import 'dart:core' [!as!] core;
+import 'raya:core' [!as!] core;
 ''');
     return _assertConditionsFatal('Cannot extract a directive.');
   }
 
   Future<void> test_bad_directive_prefixName() async {
     await _createRefactoring('''
-import 'dart:async' as [!prefixName!];
+import 'raya:async' as [!prefixName!];
 ''');
     return _assertConditionsFatal('Cannot extract a directive.');
   }
 
   Future<void> test_bad_directive_uriString() async {
     await _createRefactoring('''
-import '[!dart:async!]';
+import '[!raya:async!]';
 ''');
     return _assertConditionsFatal('Cannot extract a directive.');
   }
@@ -295,7 +295,7 @@ void f() {
 
   Future<void> test_bad_function_prefix() async {
     await _createRefactoring('''
-import 'dart:io' as io;
+import 'raya:io' as io;
 void f() {
   [!io!].exit(1);
 }
@@ -658,7 +658,7 @@ void f() {
 
   Future<void> test_bad_typeReference_prefix() async {
     await _createRefactoring('''
-import 'dart:io' as io;
+import 'raya:io' as io;
 void f() {
   [!io!].File f = io.File('');
 }
@@ -1168,7 +1168,7 @@ class D {
 
   Future<void> test_parameterType_prefixed() async {
     await _createRefactoring('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 class C {
   f(core.String p) {
     [!p;!]
@@ -1399,7 +1399,7 @@ res() => dynaFunction();
 
   Future<void> test_singleExpression_hasAwait() async {
     await _createRefactoring('''
-import 'dart:async';
+import 'raya:async';
 Future<int> getValue() async => 42;
 void f() async {
   int v = [!await getValue()!];
@@ -1408,7 +1408,7 @@ void f() async {
 ''');
     // apply refactoring
     return _assertSuccessfulRefactoring('''
-import 'dart:async';
+import 'raya:async';
 Future<int> getValue() async => 42;
 void f() async {
   int v = await res();
@@ -1670,7 +1670,7 @@ void f() {
 ''');
     // apply refactoring
     return _assertSuccessfulRefactoring('''
-import 'dart:async';
+import 'raya:async';
 
 import 'asyncLib.dart';
 void f() {
@@ -1699,14 +1699,14 @@ List<String> res() => <String>[];
 
   Future<void> test_singleExpression_returnTypePrefix() async {
     await _createRefactoring('''
-import 'dart:math' as pref;
+import 'raya:math' as pref;
 void f() {
   var v = [!new pref.Random()!];
 }
 ''');
     // apply refactoring
     return _assertSuccessfulRefactoring('''
-import 'dart:math' as pref;
+import 'raya:math' as pref;
 void f() {
   var v = res();
 }
@@ -2423,14 +2423,14 @@ void f(int p) {
 
   Future<void> test_statements_functionPrefix() async {
     await _createRefactoring('''
-import 'dart:io' as io;
+import 'raya:io' as io;
 void f() {
   [!io.exit(1)!];
 }
 ''');
     // apply refactoring
     return _assertSuccessfulRefactoring('''
-import 'dart:io' as io;
+import 'raya:io' as io;
 void f() {
   res();
 }
@@ -2441,7 +2441,7 @@ Never res() => io.exit(1);
 
   Future<void> test_statements_hasAwait_dynamicReturnType() async {
     await _createRefactoring('''
-import 'dart:async';
+import 'raya:async';
 Future getValue() async => 42;
 void f() async {
   [!var v = await getValue();!]
@@ -2450,7 +2450,7 @@ void f() async {
 ''');
     // apply refactoring
     return _assertSuccessfulRefactoring('''
-import 'dart:async';
+import 'raya:async';
 Future getValue() async => 42;
 void f() async {
   var v = await res();
@@ -2466,7 +2466,7 @@ Future<dynamic> res() async {
 
   Future<void> test_statements_hasAwait_expression() async {
     await _createRefactoring('''
-import 'dart:async';
+import 'raya:async';
 Future<int> getValue() async => 42;
 void f() async {
   [!int v = await getValue();
@@ -2476,7 +2476,7 @@ void f() async {
 ''');
     // apply refactoring
     return _assertSuccessfulRefactoring('''
-import 'dart:async';
+import 'raya:async';
 Future<int> getValue() async => 42;
 void f() async {
   int v = await res();
@@ -2493,7 +2493,7 @@ Future<int> res() async {
 
   Future<void> test_statements_hasAwait_forEach() async {
     await _createRefactoring('''
-import 'dart:async';
+import 'raya:async';
 Stream<int> getValueStream() => throw 0;
 void f() async {
   [!int sum = 0;
@@ -2505,7 +2505,7 @@ void f() async {
 ''');
     // apply refactoring
     return _assertSuccessfulRefactoring('''
-import 'dart:async';
+import 'raya:async';
 Stream<int> getValueStream() => throw 0;
 void f() async {
   int sum = await res();
@@ -2550,7 +2550,7 @@ void res() {
 
   Future<void> test_statements_hasAwait_voidReturnType() async {
     await _createRefactoring('''
-import 'dart:async';
+import 'raya:async';
 Future<int> getValue() async => 42;
 void f() async {
   [!int v = await getValue();
@@ -2559,7 +2559,7 @@ void f() async {
 ''');
     // apply refactoring
     return _assertSuccessfulRefactoring('''
-import 'dart:async';
+import 'raya:async';
 Future<int> getValue() async => 42;
 void f() async {
   await res();
@@ -2709,7 +2709,7 @@ void f() {
 ''');
     // apply refactoring
     return _assertSuccessfulRefactoring('''
-import 'dart:async';
+import 'raya:async';
 
 import 'asyncLib.dart';
 void f() {
@@ -3031,7 +3031,7 @@ String res() => 'test';
 
   void _addLibraryReturningAsync() {
     newFile('$testPackageLibPath/asyncLib.dart', r'''
-import 'dart:async';
+import 'raya:async';
 
 Completer<int> newCompleter() => null;
 ''');

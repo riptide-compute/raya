@@ -37,7 +37,7 @@ sealed class CompilationUnit {
   /// Returns the import uri for the compilation unit.
   ///
   /// This is the canonical uri for the compilation unit, for instance
-  /// 'dart:core'.
+  /// 'raya:core'.
   Uri get importUri;
 
   Uri get fileUri;

@@ -55,7 +55,7 @@ Building Flutter apps requires not only the dart2wasm compiler but also the
 platform file. As there may be dependencies (e.g. adding a member in core
 libraries that the compiler has an intrinsic for) we also need to ensure the
 core libraries are compiled with the same Dart version (resulting in a correct
-`dart2wasm_platform.dill` file that also includes the `dart:ui` Flutter
+`dart2wasm_platform.dill` file that also includes the `raya:ui` Flutter
 library).
 
 ### Build it
@@ -122,7 +122,7 @@ index f1383ae321..caa8aac8f1 100644
 +++ b/web_sdk/BUILD.gn
 @@ -266,17 +266,21 @@ template("_compile_platform") {
        "--source",
-       "dart:_web_locale_keymap",
+       "raya:_web_locale_keymap",
      ]
 -    if (flutter_prebuilt_dart_sdk) {
 -      args += [

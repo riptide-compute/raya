@@ -29,7 +29,7 @@ library;
 //    ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef G<invariant T extends core::Object? = dynamic> = (T%) → T%;
 static method test() → dynamic {

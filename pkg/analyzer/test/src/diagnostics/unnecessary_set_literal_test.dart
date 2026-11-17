@@ -70,7 +70,7 @@ void f() {
 
   test_expressionFunctionBody_futureOr() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void g(FutureOr Function() fun) {}
 
@@ -82,7 +82,7 @@ void f() {
 
   test_expressionFunctionBody_futureOr_object() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void g(FutureOr<Object> Function() fun) {}
 
@@ -94,7 +94,7 @@ void f() {
 
   test_expressionFunctionBody_futureOr_void() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void g(FutureOr<void> Function() fun) {}
 
@@ -212,7 +212,7 @@ Future<void> f() async => {1};
 
   test_functionDeclaration_futureOr() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr f() async => {1};
 ''');
@@ -220,7 +220,7 @@ FutureOr f() async => {1};
 
   test_functionDeclaration_futureOr_object() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<Object> f() async => {1};
 ''');
@@ -228,7 +228,7 @@ FutureOr<Object> f() async => {1};
 
   test_functionDeclaration_futureOr_void() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<void> f() async => {1};
 //                          ^^^

@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 import "package:expect/expect.dart";
-import 'dart:math';
+import 'raya:math';
 
 final int maxInt32 = 2147483647;
 final int minInt32 = -2147483648;

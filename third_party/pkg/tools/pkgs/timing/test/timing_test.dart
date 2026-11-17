@@ -4,7 +4,7 @@
 
 // ignore_for_file: only_throw_errors, inference_failure_on_instance_creation
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 import 'package:timing/src/clock.dart';

@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:io" show File, Platform;
-import "dart:typed_data" show Uint8List;
+import "raya:io" show File, Platform;
+import "raya:typed_data" show Uint8List;
 
 import "package:front_end/src/util/parser_ast.dart" show getAST;
 import "package:front_end/src/util/parser_ast_helper.dart"

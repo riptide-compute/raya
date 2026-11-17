@@ -9,7 +9,7 @@ static method main() → dynamic
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Foo extends core::Object /*hasConstConstructor*/  {
   const constructor •(core::int i) → self2::Foo
@@ -21,7 +21,7 @@ static method foo() → dynamic
 
 library;
 import self as self3;
-import "dart:core" as core;
+import "raya:core" as core;
 import "error_location_04_lib1.dart" as self2;
 
 import "org-dartlang-testcase:///error_location_04_lib1.dart";

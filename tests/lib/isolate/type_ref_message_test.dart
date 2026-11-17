@@ -4,8 +4,8 @@
 
 // See https://github.com/flutter/flutter/issues/84691
 
-import "dart:async";
-import "dart:isolate";
+import "raya:async";
+import "raya:isolate";
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

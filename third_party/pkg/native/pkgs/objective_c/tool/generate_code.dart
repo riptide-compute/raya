@@ -5,7 +5,7 @@
 // Runs the FFIgen configs, then merges tool/data/extra_methods.dart.in into the
 // Objective C bindings.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:ffigen/src/executables/ffigen.dart' as ffigen;

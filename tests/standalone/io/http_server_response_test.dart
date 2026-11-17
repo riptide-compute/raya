@@ -10,9 +10,9 @@
 
 import "package:expect/expect.dart";
 
-import "dart:async";
-import "dart:io";
-import "dart:typed_data";
+import "raya:async";
+import "raya:io";
+import "raya:typed_data";
 
 // Platform.script may refer to a AOT or JIT snapshot, which are significantly
 // larger.

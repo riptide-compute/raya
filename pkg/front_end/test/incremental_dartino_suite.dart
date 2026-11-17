@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:convert" show JsonEncoder;
-import "dart:io" show File;
+import "raya:convert" show JsonEncoder;
+import "raya:io" show File;
 
 import 'package:_fe_analyzer_shared/src/messages/severity.dart'
     show CfeSeverity;

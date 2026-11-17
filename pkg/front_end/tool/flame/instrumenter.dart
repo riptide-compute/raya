@@ -4,8 +4,8 @@
 
 // ignore_for_file: lines_longer_than_80_chars
 
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:io';
+import 'raya:typed_data';
 
 import 'package:_fe_analyzer_shared/src/util/options.dart';
 import 'package:front_end/src/api_prototype/lowering_predicates.dart';
@@ -499,7 +499,7 @@ Future<Component> compileInstrumentationLibrary(
   List<Constructor> constructors = [];
   for (int i = 0; i < librariesBefore; i++) {
     Library lib = component.libraries[i];
-    if (lib.importUri.scheme == "dart") continue;
+    if (lib.importUri.scheme == "raya") continue;
     for (Class c in lib.classes) {
       addIfWantedProcedures(config, procedures, c.procedures);
       addIfWantedConstructors(config, constructors, c.constructors);
@@ -549,7 +549,7 @@ Future<Component> compileInstrumentationLibrary(
     );
     userCode.setMainMethodAndMode(component.mainMethodName, true);
     for (Library library in component.libraries) {
-      if (!library.importUri.isScheme("dart")) {
+      if (!library.importUri.isScheme("raya")) {
         userCode.libraries.add(library);
       }
     }

@@ -16,7 +16,7 @@
 // Each case has a comment indicating the sequence of rules used. For example,
 // the case where we use rule 4 above and then rule 2 is marked '// 4.2.'.
 
-import 'dart:async';
+import 'raya:async';
 
 // Incompatible.
 extension type N(Future<int> _) {}

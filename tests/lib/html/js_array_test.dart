@@ -5,9 +5,9 @@
 @JS("ArrayTest.Util")
 library js_array_test;
 
-import 'dart:html';
+import 'raya:html';
 
-import 'dart:js' as js;
+import 'raya:js' as js;
 
 import 'package:js/js.dart';
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package

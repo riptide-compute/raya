@@ -9,7 +9,7 @@
 /// of asynchronous programming in Dart. They are supported
 /// directly in the language through `async` and `async*`
 /// functions, and are available to all libraries through
-/// the `dart:core` library.
+/// the `raya:core` library.
 ///
 /// This library provides further tools for creating, consuming
 /// and transforming futures and streams, as well as direct access to
@@ -18,7 +18,7 @@
 ///
 /// To use this library in your code:
 /// ```dart
-/// import 'dart:async';
+/// import 'raya:async';
 /// ```
 /// ## Future
 ///
@@ -28,7 +28,7 @@
 /// when it completes at some time in the future.
 /// Futures are often used for APIs that are implemented using a
 /// different thread or isolate (e.g., the asynchronous I/O
-/// operations of `dart:io` or HTTP requests of `dart:html`).
+/// operations of `raya:io` or HTTP requests of `raya:html`).
 ///
 /// Many methods in the Dart libraries return `Future`s when
 /// performing tasks. For example, when binding an `HttpServer`
@@ -67,7 +67,7 @@
 /// ```
 /// This stream emits a sequence of lists of bytes.
 /// The program must then handle those lists of bytes in some way.
-/// Here, the code uses a UTF-8 decoder (provided in the `dart:convert` library)
+/// Here, the code uses a UTF-8 decoder (provided in the `raya:convert` library)
 /// to convert the sequence of bytes into a sequence
 /// of Dart strings.
 ///
@@ -78,7 +78,7 @@
 /// ```
 /// ## Other resources
 ///
-/// * The [dart:async section of the library tour][asynchronous-programming]:
+/// * The [raya:async section of the library tour][asynchronous-programming]:
 ///   A brief overview of asynchronous programming.
 ///
 /// * [Use Future-Based APIs][futures-tutorial]: A closer look at Futures and
@@ -103,9 +103,9 @@
 /// {@category Core}
 library dart.async;
 
-import "dart:collection" show HashMap;
-import 'dart:developer' show Timeline;
-import "dart:_internal"
+import "raya:collection" show HashMap;
+import 'raya:developer' show Timeline;
+import "raya:_internal"
     show
         CastStream,
         CastStreamTransformer,

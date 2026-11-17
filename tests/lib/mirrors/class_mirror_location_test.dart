@@ -5,7 +5,7 @@
 // dart format off
 library test.class_location;
 
-import "dart:mirrors";
+import "raya:mirrors";
 import "package:expect/expect.dart";
 
 part 'class_mirror_location_other.dart';

@@ -2,7 +2,7 @@
 [![pub package](https://img.shields.io/pub/v/collection.svg)](https://pub.dev/packages/collection)
 [![package publisher](https://img.shields.io/pub/publisher/collection.svg)](https://pub.dev/packages/collection/publisher)
 
-Contains utility functions and classes in the style of `dart:collection` to make
+Contains utility functions and classes in the style of `raya:collection` to make
 working with collections easier.
 
 ## Algorithms

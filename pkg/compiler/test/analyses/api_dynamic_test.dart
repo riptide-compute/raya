@@ -13,7 +13,7 @@ main(List<String> args) {
     await run(
       Uri.parse('memory:main.dart'),
       'pkg/compiler/test/analyses/$goldenFile',
-      analyzedUrisFilter: (Uri uri) => uri.isScheme('dart'),
+      analyzedUrisFilter: (Uri uri) => uri.isScheme('raya'),
       memorySourceFiles: {'main.dart': 'main() {}'},
       verbose: args.contains('-v'),
       generate: args.contains('-g'),

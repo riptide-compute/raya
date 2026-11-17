@@ -4,7 +4,7 @@
 
 import 'package:expect/expect.dart';
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 class A<T> {}
 

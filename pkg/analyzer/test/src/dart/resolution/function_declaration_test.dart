@@ -18,7 +18,7 @@ main() {
 class FunctionDeclarationResolutionTest extends PubPackageResolutionTest {
   test_asyncGenerator_blockBody_return() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 
 Stream<int> f() async* {
   return 0;
@@ -37,10 +37,10 @@ FunctionDeclaration
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: dart:async::@class::Stream
+    element: raya:async::@class::Stream
     type: Stream<int>
   name: f
   functionExpression: FunctionExpression
@@ -72,7 +72,7 @@ FunctionDeclaration
 
   test_asyncGenerator_expressionBody() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 
 Stream<int> f() async* => 0;
 //                     ^^
@@ -89,10 +89,10 @@ FunctionDeclaration
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: dart:async::@class::Stream
+    element: raya:async::@class::Stream
     type: Stream<int>
   name: f
   functionExpression: FunctionExpression
@@ -190,7 +190,7 @@ FunctionDeclaration
                   element: #E0 T
                   type: T
               rightBracket: >
-            element: dart:core::@class::List
+            element: raya:core::@class::List
             type: List<T>
           declaredFragment: <testLibraryFragment> T@7
             defaultType: List<dynamic>
@@ -234,7 +234,7 @@ FunctionDeclaration
           extendsKeyword: extends
           bound: NamedType
             name: num
-            element: dart:core::@class::num
+            element: raya:core::@class::num
             type: num
           declaredFragment: <testLibraryFragment> T@7
             defaultType: num
@@ -291,7 +291,7 @@ FunctionDeclaration
                   element: #E0 T
                   type: T
               rightBracket: >
-            element: dart:core::@class::List
+            element: raya:core::@class::List
             type: List<T>
           declaredFragment: <testLibraryFragment> T@20
             defaultType: List<dynamic>
@@ -340,7 +340,7 @@ FunctionDeclaration
           extendsKeyword: extends
           bound: NamedType
             name: num
-            element: dart:core::@class::num
+            element: raya:core::@class::num
             type: num
           declaredFragment: <testLibraryFragment> T@20
             defaultType: num
@@ -374,7 +374,7 @@ int get foo(double a) => 0;
 FunctionDeclaration
   returnType: NamedType
     name: int
-    element: dart:core::@class::int
+    element: raya:core::@class::int
     type: int
   propertyKeyword: get
   name: foo
@@ -384,7 +384,7 @@ FunctionDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: double
-          element: dart:core::@class::double
+          element: raya:core::@class::double
           type: double
         name: a
         declaredFragment: <testLibraryFragment> a@19
@@ -426,10 +426,10 @@ FunctionDeclaration
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: dart:core::@class::Iterable
+    element: raya:core::@class::Iterable
     type: Iterable<int>
   name: f
   functionExpression: FunctionExpression
@@ -476,10 +476,10 @@ FunctionDeclaration
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: dart:core::@class::Iterable
+    element: raya:core::@class::Iterable
     type: Iterable<int>
   name: f
   functionExpression: FunctionExpression

@@ -28,24 +28,24 @@ constants  {
 }
 
 And 21 platform libraries:
- - dart:_http
- - dart:_builtin
- - dart:vmservice_io
- - dart:_compact_hash
- - dart:_vm
- - dart:async
- - dart:cli
- - dart:collection
- - dart:concurrent
- - dart:convert
- - dart:core
- - dart:developer
- - dart:ffi
- - dart:nativewrappers
- - dart:_internal
- - dart:io
- - dart:isolate
- - dart:math
- - dart:mirrors
- - dart:typed_data
- - dart:_vmservice
+ - raya:_http
+ - raya:_builtin
+ - raya:vmservice_io
+ - raya:_compact_hash
+ - raya:_vm
+ - raya:async
+ - raya:cli
+ - raya:collection
+ - raya:concurrent
+ - raya:convert
+ - raya:core
+ - raya:developer
+ - raya:ffi
+ - raya:nativewrappers
+ - raya:_internal
+ - raya:io
+ - raya:isolate
+ - raya:math
+ - raya:mirrors
+ - raya:typed_data
+ - raya:_vmservice

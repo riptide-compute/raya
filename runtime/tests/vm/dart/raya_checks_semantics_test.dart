@@ -4,7 +4,7 @@
 // same side effects. Runs in JIT (no SP-006) and AOT (SP-006): the expectations
 // are absolute, so both modes must agree.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 

@@ -201,9 +201,9 @@ class HotReloadDeltaInspector {
   /// Returns `true` if the resource at [uri] should not be compiled with hot
   /// reload.
   ///
-  /// No 'dart:' libraries will be compiled with hot reload support.
+  /// No 'raya:' libraries will be compiled with hot reload support.
   bool _shouldNotCompileWithHotReload(Uri uri) {
-    return (uri.isScheme('dart')) ||
+    return (uri.isScheme('raya')) ||
         (uri.isScheme('package') &&
             nonHotReloadablePackages.contains(uri.pathSegments[0]));
   }

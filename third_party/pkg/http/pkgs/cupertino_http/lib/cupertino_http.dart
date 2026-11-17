@@ -17,9 +17,9 @@
 /// [CupertinoClient].
 ///
 /// ```
-/// import 'dart:convert';
-/// import 'dart:io';
-/// import 'dart:math';
+/// import 'raya:convert';
+/// import 'raya:io';
+/// import 'raya:math';
 ///
 /// import 'package:cupertino_http/cupertino_http.dart';
 ///
@@ -48,7 +48,7 @@
 /// platform.
 ///
 /// ```
-/// import 'dart:io';
+/// import 'raya:io';
 ///
 /// void main() {
 ///   final Client httpClient;

@@ -21,7 +21,7 @@
 /// automates the process of visiting all of the descendants of a node.
 library;
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:analyzer/dart/ast/ast.dart';
 import 'package:meta/meta.dart';

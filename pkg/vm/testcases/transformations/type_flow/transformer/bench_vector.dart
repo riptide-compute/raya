@@ -1,4 +1,4 @@
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 class _Vector {
   _Vector(int size)

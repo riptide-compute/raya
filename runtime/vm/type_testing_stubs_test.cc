@@ -1362,7 +1362,7 @@ ISOLATE_UNIT_TEST_CASE(TTS_Generic_Implements_Instantiated_Interface) {
 ISOLATE_UNIT_TEST_CASE(TTS_Future) {
   const char* kScript =
       R"(
-      import "dart:async";
+      import "raya:async";
 
       @pragma("vm:entry-point", "call")
       Future<int> createFutureInt() async => 3;

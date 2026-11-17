@@ -344,7 +344,7 @@ class ImportElementsComputer {
   /// Copied from DartFileEditBuilderImpl.
   String _getLibrarySourceUri(LibraryElement from, Source what) {
     var whatPath = what.fullName;
-    // check if an absolute URI (such as 'dart:' or 'package:')
+    // check if an absolute URI (such as 'raya:' or 'package:')
     var whatUri = what.uri;
     var whatUriScheme = whatUri.scheme;
     if (whatUriScheme != '' && whatUriScheme != 'file') {

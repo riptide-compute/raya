@@ -5,12 +5,12 @@
 /// Utility methods to manipulate JavaScript objects dynamically.
 ///
 /// This library is typically meant to be used when the names of properties or
-/// methods are not known statically. This library is similar to `dart:js_util`,
+/// methods are not known statically. This library is similar to `raya:js_util`,
 /// except the methods here are extension methods that use JS types. This
 /// allows code using these functions to also be compiled to WebAssembly.
 ///
 /// In general, prefer to write JS interop interfaces and external static
-/// interop members using `dart:js_interop`. This library is meant to work
+/// interop members using `raya:js_interop`. This library is meant to work
 /// around issues and help with migration from older JS interop libraries.
 ///
 /// > [!NOTE]
@@ -24,7 +24,7 @@
 /// {@category Web}
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 /// Utility methods to check, get, set, and call properties on a [JSObject].
 ///

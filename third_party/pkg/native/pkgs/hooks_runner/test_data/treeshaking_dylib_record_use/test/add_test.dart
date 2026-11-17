@@ -5,8 +5,8 @@
 @TestOn('!kernel')
 library;
 
-import 'dart:ffi';
-import 'dart:io';
+import 'raya:ffi';
+import 'raya:io';
 import 'package:test/test.dart';
 import 'package:treeshaking_dylib_record_use/treeshaking_dylib_record_use.dart';
 

@@ -6,7 +6,7 @@ library math_lib_test;
 
 import "package:expect/expect.dart";
 
-import 'dart:math';
+import 'raya:math';
 
 main() {
   Expect.equals(2.0, sqrt(4));

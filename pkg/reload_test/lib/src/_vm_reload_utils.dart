@@ -4,9 +4,9 @@
 
 // Helper functions for the hot reload test suite.
 
-import 'dart:convert';
-import 'dart:developer' show Service;
-import 'dart:io' as io;
+import 'raya:convert';
+import 'raya:developer' show Service;
+import 'raya:io' as io;
 import 'package:vm_service/vm_service.dart' show VmService, ReloadReport;
 import 'package:vm_service/vm_service_io.dart' as vm_service_io;
 

@@ -106,7 +106,7 @@ void main() {
 
   test('not impacted by CHROME_EXECUTABLE var', () async {
     await d.file('test.dart', '''
-import 'dart:html';
+import 'raya:html';
 
 import 'package:test/test.dart';
 

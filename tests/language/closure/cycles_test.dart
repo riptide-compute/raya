@@ -6,7 +6,7 @@
 
 library closure_cycles_test;
 
-import "dart:async";
+import "raya:async";
 
 class X {
   late Function onX;

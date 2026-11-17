@@ -2,16 +2,16 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:io";
+part of "raya:io";
 
 final _ioOverridesToken = Object();
 
-/// Facilities for overriding various APIs of `dart:io` with mock
+/// Facilities for overriding various APIs of `raya:io` with mock
 /// implementations.
 ///
 /// This abstract base class should be extended with overrides for the
 /// operations needed to construct mocks. The implementations in this base class
-/// default to the actual `dart:io` implementation. For example:
+/// default to the actual `raya:io` implementation. For example:
 ///
 /// ```dart
 /// class MyDirectory implements Directory {
@@ -23,7 +23,7 @@ final _ioOverridesToken = Object();
 /// void main() {
 ///   IOOverrides.runZoned(() {
 ///     ...
-///     // Operations will use MyDirectory instead of dart:io's Directory
+///     // Operations will use MyDirectory instead of raya:io's Directory
 ///     // implementation whenever Directory is used.
 ///     ...
 ///   }, createDirectory: (String path) => new MyDirectory(path));
@@ -374,7 +374,7 @@ abstract base class IOOverrides {
   Never exit(int code) {
     if (!_EmbedderConfig._mayExit) {
       throw new UnsupportedError(
-        "This embedder disallows calling dart:io's exit()",
+        "This embedder disallows calling raya:io's exit()",
       );
     }
     _ProcessUtils._exit(code);

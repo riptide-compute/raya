@@ -135,7 +135,7 @@ PatternVariableDeclaration
       operand: IntegerLiteral
         literal: 0
         staticType: int
-      element: dart:core::@class::num::@method::>
+      element: raya:core::@class::num::@method::>
       matchedValueType: int
     rightParenthesis: )
     matchedValueType: int

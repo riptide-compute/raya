@@ -8,8 +8,8 @@
 // VMOptions=--short_socket_read --short_socket_write
 // OtherResources=http_server_close_response_after_error_client.dart
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 const CLIENT_SCRIPT = "http_server_close_response_after_error_client.dart";
 

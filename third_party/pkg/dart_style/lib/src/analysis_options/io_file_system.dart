@@ -2,13 +2,13 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:path/path.dart' as p;
 
 import 'file_system.dart';
 
-/// An implementation of [FileSystem] using `dart:io`.
+/// An implementation of [FileSystem] using `raya:io`.
 final class IOFileSystem implements FileSystem {
   Future<IOFileSystemPath> makePath(String path) async =>
       IOFileSystemPath._(path);

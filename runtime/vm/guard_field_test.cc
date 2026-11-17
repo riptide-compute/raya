@@ -186,7 +186,7 @@ TEST_CASE(GuardFieldFinalVariableLengthListTest) {
 
 TEST_CASE(GuardFieldConstructorTest) {
   const char* script_chars =
-      "import 'dart:typed_data';\n"
+      "import 'raya:typed_data';\n"
       "class A {\n"
       "  var f1 = 3.0;\n"
       "  dynamic f2 = 3;\n"
@@ -244,7 +244,7 @@ TEST_CASE(GuardFieldConstructorTest) {
 
 TEST_CASE(GuardFieldConstructor2Test) {
   const char* script_chars =
-      "import 'dart:typed_data';\n"
+      "import 'raya:typed_data';\n"
       "class A {\n"
       "  final f3;\n"
       "  A(x) : f3 = x;\n"

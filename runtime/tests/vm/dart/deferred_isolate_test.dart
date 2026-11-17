@@ -4,7 +4,7 @@
 
 // Verify deferred library status is per-isolate, not per-isolate-group.
 
-import 'dart:isolate';
+import 'raya:isolate';
 import 'package:expect/expect.dart';
 
 import "gc/splay_test.dart" deferred as splay;

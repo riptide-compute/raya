@@ -18,7 +18,7 @@ main() {
 class ReferenceTest {
   void test_builtIn_dartCore() {
     var root = RootReference();
-    var library = root.getOrCreateLibrary(Uri.parse('dart:core'));
+    var library = root.getOrCreateLibrary(Uri.parse('raya:core'));
 
     var dynamic0 = library.dynamicRef;
     var dynamic1 = library.dynamicRef;
@@ -27,10 +27,10 @@ class ReferenceTest {
     expect(dynamic1, same(dynamic0));
     expect(dynamic0.library, same(library));
     expect(dynamic0.enclosingReference, same(library));
-    expect(dynamic0.debugString(), 'dart:core::dynamic');
+    expect(dynamic0.debugString(), 'raya:core::dynamic');
 
     expect(never_.library, same(library));
-    expect(never_.debugString(), 'dart:core::Never');
+    expect(never_.debugString(), 'raya:core::Never');
     expect(library.children, [dynamic0, never_]);
   }
 
@@ -242,7 +242,7 @@ class ReferenceTest {
     var classReference = packageLibrary.declareClass('A');
     var functionReference = packageLibrary.declareTopLevelFunction('f');
     var methodReference = classReference.declareMethod('m');
-    var dartCore = writeRoot.getOrCreateLibrary(Uri.parse('dart:core'));
+    var dartCore = writeRoot.getOrCreateLibrary(Uri.parse('raya:core'));
     var dynamicReference = dartCore.dynamicRef;
 
     var sink = BinaryWriter();
@@ -289,7 +289,7 @@ class ReferenceTest {
     var readDynamic = tableReader.readExportableReference(reader);
     expect(
       readDynamic,
-      same(readRoot.getOrCreateLibrary(Uri.parse('dart:core')).dynamicRef),
+      same(readRoot.getOrCreateLibrary(Uri.parse('raya:core')).dynamicRef),
     );
 
     expect(tableReader.readDeclarationReference(reader), same(readClass));

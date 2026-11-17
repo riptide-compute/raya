@@ -7,7 +7,7 @@
 // globalFilter=NoMatch
 // compilerOption=-O2
 
-import 'dart:_wasm';
+import 'raya:_wasm';
 
 void main() {
   print(usedWeakExport);

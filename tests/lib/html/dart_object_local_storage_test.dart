@@ -2,13 +2,13 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:html';
+import 'raya:html';
 
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package
 
 // TODO(vsm): Rename this to wrapper_caching_test or similar.  It's
 // basically a port of dom/dart_object_local_storage_test.dart.  For
-// wrapping implementation of dart:html (i.e., the dartium one), it is
+// wrapping implementation of raya:html (i.e., the dartium one), it is
 // effectively testing dart_object_local_storage in the underlying dom
 // object.
 main() {

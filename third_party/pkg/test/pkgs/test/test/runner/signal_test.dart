@@ -6,8 +6,8 @@
 @TestOn('vm && !windows')
 library;
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
@@ -81,8 +81,8 @@ void main() {
   group('during test running', () {
     test('waits for a VM test to finish running', () async {
       await d.file('test.dart', '''
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:test/test.dart';
 
@@ -111,8 +111,8 @@ void main() {
 
     test('waits for an active tearDownAll to finish running', () async {
       await d.file('test.dart', '''
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:test/test.dart';
 
@@ -137,7 +137,7 @@ void main() {
 
     test('kills a browser test immediately', () async {
       await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -187,8 +187,8 @@ void main() {
 
     test('causes expectAsync() to always throw an error immediately', () async {
       await d.file('test.dart', '''
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:test/test.dart';
 

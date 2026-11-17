@@ -5,8 +5,8 @@
 /// An example with more complicated scope.
 library;
 
-import 'dart:async';
-import 'dart:collection';
+import 'raya:async';
+import 'raya:collection';
 
 final libraryPublicFinal = MyTestClass();
 

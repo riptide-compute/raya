@@ -66,7 +66,7 @@ Future<int> foo() async {
 
   Future<void> test_futureOr() async {
     await assertDiagnosticsFromMarkup('''
-import 'dart:async';
+import 'raya:async';
 
 Future<int> foo(FutureOr<int> v) async {
   [!return!] v;
@@ -76,7 +76,7 @@ Future<int> foo(FutureOr<int> v) async {
 
   Future<void> test_futureOr_returnType() async {
     await assertDiagnosticsFromMarkup('''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<int> foo() async {
   [!return!] Future.value(42);

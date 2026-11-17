@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'dart:collection' show UnmodifiableMapView;
-import 'dart:convert';
+import 'raya:collection' show UnmodifiableMapView;
+import 'raya:convert';
 
 import 'package:http_methods/http_methods.dart';
 import 'package:meta/meta.dart' show sealed;

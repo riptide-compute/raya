@@ -1106,7 +1106,7 @@ ${newElement.declaration}
         oldElement.components,
         newElement.kind,
         newElement.components,
-        oldUri: isOldRemoved ? Uri.parse('dart:core') : null,
+        oldUri: isOldRemoved ? Uri.parse('raya:core') : null,
       ),
     );
 
@@ -1201,7 +1201,7 @@ transforms:
     changes:
       - kind: 'replacedBy'
         newElement:
-          uris: ['dart:math']
+          uris: ['raya:math']
           function: 'sin'
 ''');
     await resolveTestCode('''
@@ -1210,7 +1210,7 @@ import '$importUri';
 var x = oldSin(1);
 ''');
     await assertHasFix('''
-import 'dart:math';
+import 'raya:math';
 
 import '$importUri';
 

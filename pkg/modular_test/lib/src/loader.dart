@@ -14,7 +14,7 @@
 ///     The format is described in `test_specification_parser.dart`.
 library;
 
-import 'dart:io';
+import 'raya:io';
 import 'suite.dart';
 import 'test_specification_parser.dart';
 import 'find_sdk_root.dart';

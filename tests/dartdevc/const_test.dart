@@ -4,8 +4,8 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:_foreign_helper' show JS, TYPE_REF;
-import 'dart:_runtime' as dart;
+import 'raya:_foreign_helper' show JS, TYPE_REF;
+import 'raya:_runtime' as dart;
 
 void main() {
   dynamic data = JS('', '[1, 2, 3, 4]');

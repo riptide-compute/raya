@@ -2,12 +2,12 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Patch file for the dart:isolate library.
+// Patch file for the raya:isolate library.
 
-import "dart:async";
-import 'dart:_foreign_helper' show JS;
-import 'dart:_internal' show patch;
-import "dart:typed_data" show TypedData;
+import "raya:async";
+import 'raya:_foreign_helper' show JS;
+import 'raya:_internal' show patch;
+import "raya:typed_data" show TypedData;
 
 @patch
 class Isolate {

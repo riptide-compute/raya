@@ -41,7 +41,7 @@ library;
 //             ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method foo() → void {
   core::List<dynamic> repoPaths = <dynamic>[let final core::String #t1 = "a" in invalid-expression "This requires the experimental 'records' language feature to be enabled."];

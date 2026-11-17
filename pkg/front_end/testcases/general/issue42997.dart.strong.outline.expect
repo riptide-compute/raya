@@ -15,7 +15,7 @@ library;
 // ^^^^^^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class PropertyState#1<I extends core::Object? = dynamic, O extends core::Object? = dynamic> extends core::Object {
   synthetic constructor •() → self::PropertyState#1<self::PropertyState#1::I%, self::PropertyState#1::O%>

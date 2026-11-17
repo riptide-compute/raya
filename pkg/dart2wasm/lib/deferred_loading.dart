@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert' show JsonEncoder;
-import 'dart:io';
+import 'raya:convert' show JsonEncoder;
+import 'raya:io';
 
 import 'package:_fe_analyzer_shared/src/util/relativize.dart'
     show relativizeUri;
@@ -139,7 +139,7 @@ class StressTestModuleStrategy extends ModuleStrategy {
   /// requires a significant portion of the SDK libraries.
   late final Set<Library> _testModeMainLibraries = {
     ...component.libraries.where(
-      (l) => l.importUri.scheme == 'dart' || containsWasmExport(coreTypes, l),
+      (l) => l.importUri.scheme == 'raya' || containsWasmExport(coreTypes, l),
     ),
   };
 
@@ -162,9 +162,9 @@ class StressTestModuleStrategy extends ModuleStrategy {
   @override
   void prepareComponent() {
     final initLibraries = _testModeMainLibraries;
-    final internalLib = coreTypes.index.getLibrary('dart:_internal');
+    final internalLib = coreTypes.index.getLibrary('raya:_internal');
     final invokeMain = coreTypes.index.getTopLevelProcedure(
-      'dart:_internal',
+      'raya:_internal',
       '_invokeMain',
     );
 
@@ -219,7 +219,7 @@ class StressTestModuleStrategy extends ModuleStrategy {
     final mainModule = moduleBuilder.buildModuleMetadata();
     final initLibraries = _testModeMainLibraries;
 
-    final internalLib = coreTypes.index.getLibrary('dart:_internal');
+    final internalLib = coreTypes.index.getLibrary('raya:_internal');
 
     final domRoot = DominatorNode(loadingMap.rootImport, null);
     final importToDom = <LibraryDependency, DominatorNode<LibraryDependency>>{
@@ -234,7 +234,7 @@ class StressTestModuleStrategy extends ModuleStrategy {
         libraryMap[library] = mainModule;
         continue;
       }
-      // The [prepareComponent] injects deferred imports to the `dart:_internal`
+      // The [prepareComponent] injects deferred imports to the `raya:_internal`
       // library for all non-init libraries.
       final deferredImport = internalLib.dependencies.singleWhere(
         (lib) => lib.isDeferred && lib.targetLibrary == library,
@@ -315,9 +315,9 @@ class DeferredLoadingLowering extends Transformer {
   // These will only exist if the [Component] has actual deferred libraries. So
   // access them lazily.
   late final Procedure _loadLibraryFromLoadId = coreTypes.index
-      .getTopLevelProcedure('dart:_internal', 'loadLibraryFromLoadId');
+      .getTopLevelProcedure('raya:_internal', 'loadLibraryFromLoadId');
   late final Procedure _checkLibraryIsLoadedFromLoadId = coreTypes.index
-      .getTopLevelProcedure('dart:_internal', 'checkLibraryIsLoadedFromLoadId');
+      .getTopLevelProcedure('raya:_internal', 'checkLibraryIsLoadedFromLoadId');
 
   Map<LibraryDependency, int> _libraryLoadIds = {};
 
@@ -327,14 +327,14 @@ class DeferredLoadingLowering extends Transformer {
     addEntryPointPragma(
       coreTypes,
       coreTypes.index.getTopLevelProcedure(
-        'dart:_internal',
+        'raya:_internal',
         'loadLibraryFromLoadId',
       ),
     );
     addEntryPointPragma(
       coreTypes,
       coreTypes.index.getTopLevelProcedure(
-        'dart:_internal',
+        'raya:_internal',
         'checkLibraryIsLoadedFromLoadId',
       ),
     );

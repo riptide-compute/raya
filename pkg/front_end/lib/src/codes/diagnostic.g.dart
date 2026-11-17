@@ -2090,7 +2090,7 @@ const MessageCode dartExternalEffectNotStatic = const MessageCode(
 // DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
 const MessageCode dartFfiLibraryInDart2Wasm = const MessageCode(
   "DartFfiLibraryInDart2Wasm",
-  problemMessage: """'dart:ffi' can't be imported when compiling to Wasm.""",
+  problemMessage: """'raya:ffi' can't be imported when compiling to Wasm.""",
 );
 
 // DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
@@ -4034,7 +4034,7 @@ Message _withArgumentsFfiFieldAnnotation({required String fieldName}) {
   return new Message(
     ffiFieldAnnotation,
     problemMessage:
-        """Field '${fieldName_0}' requires exactly one annotation to declare its native type, which cannot be Void. dart:ffi Structs and Unions cannot have regular Dart fields.""",
+        """Field '${fieldName_0}' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Dart fields.""",
     arguments: {'fieldName': fieldName},
   );
 }
@@ -4087,7 +4087,7 @@ Message _withArgumentsFfiFieldInitializer({required String fieldName}) {
   return new Message(
     ffiFieldInitializer,
     problemMessage:
-        """Field '${fieldName_0}' is a dart:ffi Pointer to a struct field and therefore cannot be initialized before constructor execution.""",
+        """Field '${fieldName_0}' is a raya:ffi Pointer to a struct field and therefore cannot be initialized before constructor execution.""",
     correctionMessage:
         """Mark the field as external to avoid having to initialize it.""",
     arguments: {'fieldName': fieldName},
@@ -4264,7 +4264,7 @@ Message _withArgumentsFfiNotStatic({required String name}) {
   return new Message(
     ffiNotStatic,
     problemMessage:
-        """${name_0} expects a static function as parameter. dart:ffi only supports calling static Dart functions from native code. Closures and tear-offs are not supported because they can capture context.""",
+        """${name_0} expects a static function as parameter. raya:ffi only supports calling static Dart functions from native code. Closures and tear-offs are not supported because they can capture context.""",
     arguments: {'name': name},
   );
 }
@@ -7511,7 +7511,7 @@ const MessageCode
 jsInteropDartJsInteropAnnotationForStaticInteropOnly = const MessageCode(
   "JsInteropDartJsInteropAnnotationForStaticInteropOnly",
   problemMessage:
-      """The '@JS' annotation from 'dart:js_interop' can only be used for static interop, either through extension types or '@staticInterop' classes.""",
+      """The '@JS' annotation from 'raya:js_interop' can only be used for static interop, either through extension types or '@staticInterop' classes.""",
   correctionMessage:
       """Try making this class an extension type or marking it as '@staticInterop'.""",
 );
@@ -7700,7 +7700,7 @@ const MessageCode jsInteropExtensionTypeMemberNotInterop = const MessageCode(
   problemMessage:
       """Extension type member is marked 'external', but the representation type of its extension type is not a valid JS interop type.""",
   correctionMessage:
-      """Try declaring a valid JS interop representation type, which may include 'dart:js_interop' types, '@staticInterop' types, 'dart:html' types, or other interop extension types.""",
+      """Try declaring a valid JS interop representation type, which may include 'raya:js_interop' types, '@staticInterop' types, 'raya:html' types, or other interop extension types.""",
 );
 
 // DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
@@ -7731,7 +7731,7 @@ Message _withArgumentsJsInteropExtensionTypeNotInterop({
         """Extension type '${extensionTypeName_0}' is marked with a '@JS' annotation, but its representation type is not a valid JS interop type: '${representationType_0}'.""" +
         labeler.originMessages,
     correctionMessage:
-        """Try declaring a valid JS interop representation type, which may include 'dart:js_interop' types, '@staticInterop' types, 'dart:html' types, or other interop extension types.""",
+        """Try declaring a valid JS interop representation type, which may include 'raya:js_interop' types, '@staticInterop' types, 'raya:html' types, or other interop extension types.""",
     arguments: {
       'extensionTypeName': extensionTypeName,
       'representationType': representationType,
@@ -7744,9 +7744,9 @@ const MessageCode
 jsInteropExtensionTypeUsedWithWrongJsAnnotation = const MessageCode(
   "JsInteropExtensionTypeUsedWithWrongJsAnnotation",
   problemMessage:
-      """Extension types should use the '@JS' annotation from 'dart:js_interop' and not from 'package:js'.""",
+      """Extension types should use the '@JS' annotation from 'raya:js_interop' and not from 'package:js'.""",
   correctionMessage:
-      """Try using the '@JS' annotation from 'dart:js_interop' annotation on this extension type instead.""",
+      """Try using the '@JS' annotation from 'raya:js_interop' annotation on this extension type instead.""",
 );
 
 // DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
@@ -7874,7 +7874,7 @@ Message _withArgumentsJsInteropFunctionToJSTypeViolation({
     problemMessage:
         """Function converted via '${conversion_0}' contains invalid types in its function signature: '${typeWithDiasllowedPartsHighlighted_0}'.""",
     correctionMessage:
-        """Use one of these valid types instead: JS types from 'dart:js_interop', ExternalDartReference, void, bool, num, double, int, String, extension types that erase to one of these types, '@staticInterop' types, 'dart:html' types when compiling to JS, or a type parameter that is a subtype of a valid non-primitive type.""",
+        """Use one of these valid types instead: JS types from 'raya:js_interop', ExternalDartReference, void, bool, num, double, int, String, extension types that erase to one of these types, '@staticInterop' types, 'raya:html' types when compiling to JS, or a type parameter that is a subtype of a valid non-primitive type.""",
     arguments: {
       'conversion': conversion,
       'typeWithDiasllowedPartsHighlighted': typeWithDiasllowedPartsHighlighted,
@@ -8142,7 +8142,7 @@ Message _withArgumentsJsInteropStaticInteropExternalAccessorTypeViolation({
         """External JS interop member contains an invalid type: '${type_0}'.""" +
         labeler.originMessages,
     correctionMessage:
-        """Use one of these valid types instead: JS types from 'dart:js_interop', ExternalDartReference, void, bool, num, double, int, String, extension types that erase to one of these types, '@staticInterop' types, 'dart:html' types when compiling to JS, or a type parameter that is a subtype of a valid non-primitive type.""",
+        """Use one of these valid types instead: JS types from 'raya:js_interop', ExternalDartReference, void, bool, num, double, int, String, extension types that erase to one of these types, '@staticInterop' types, 'raya:html' types when compiling to JS, or a type parameter that is a subtype of a valid non-primitive type.""",
     arguments: {'type': type},
   );
 }
@@ -8169,7 +8169,7 @@ Message _withArgumentsJsInteropStaticInteropExternalFunctionTypeViolation({
     problemMessage:
         """External JS interop member contains invalid types in its function signature: '${typeWithDiasllowedPartsHighlighted_0}'.""",
     correctionMessage:
-        """Use one of these valid types instead: JS types from 'dart:js_interop', ExternalDartReference, void, bool, num, double, int, String, extension types that erase to one of these types, '@staticInterop' types, 'dart:html' types when compiling to JS, or a type parameter that is a subtype of a valid non-primitive type.""",
+        """Use one of these valid types instead: JS types from 'raya:js_interop', ExternalDartReference, void, bool, num, double, int, String, extension types that erase to one of these types, '@staticInterop' types, 'raya:html' types when compiling to JS, or a type parameter that is a subtype of a valid non-primitive type.""",
     arguments: {
       'typeWithDiasllowedPartsHighlighted': typeWithDiasllowedPartsHighlighted,
     },
@@ -10988,7 +10988,7 @@ Message _withArgumentsPatchInjectionFailed({
     patchInjectionFailed,
     problemMessage: """Can't inject public '${name_0}' into '${uri_0}'.""",
     correctionMessage:
-        """Make '${name_0}' private, or make sure injected library has "dart" scheme and is private (e.g. "dart:_internal").""",
+        """Make '${name_0}' private, or make sure injected library has "raya" scheme and is private (e.g. "raya:_internal").""",
     arguments: {'name': name, 'uri': uri},
   );
 }

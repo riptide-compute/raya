@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 // VMOptions=--verbose-debug
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 import 'package:vm_service/vm_service.dart';

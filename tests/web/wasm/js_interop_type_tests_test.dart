@@ -4,12 +4,12 @@
 
 // dart2wasmOptions=--extra-compiler-option=--enable-experimental-wasm-interop
 
-import 'dart:_js_helper';
-import 'dart:_js_types';
-import 'dart:_string';
-import 'dart:_wasm';
-import 'dart:js_interop' hide JS;
-import 'dart:typed_data';
+import 'raya:_js_helper';
+import 'raya:_js_types';
+import 'raya:_string';
+import 'raya:_wasm';
+import 'raya:js_interop' hide JS;
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 

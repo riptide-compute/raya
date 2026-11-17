@@ -129,12 +129,12 @@ class ReplaceReturnTypeFutureTest extends FixProcessorTest {
 
   Future<void> test_complexTypeName_withImport() async {
     await resolveTestCode('''
-import 'dart:async';
+import 'raya:async';
 List<int> f() async {}
 ''');
     await assertHasFix(
       '''
-import 'dart:async';
+import 'raya:async';
 Future<List<int>> f() async {}
 ''',
       filter: (error) {
@@ -154,12 +154,12 @@ Future<List<int>> f() async {}
 
   Future<void> test_importedWithPrefix() async {
     await resolveTestCode('''
-import 'dart:async' as al;
+import 'raya:async' as al;
 int f() async {}
 ''');
     await assertHasFix(
       '''
-import 'dart:async' as al;
+import 'raya:async' as al;
 al.Future<int> f() async {}
 ''',
       filter: (error) {
@@ -183,12 +183,12 @@ class C {
 
   Future<void> test_simpleTypeName_withImport() async {
     await resolveTestCode('''
-import 'dart:async';
+import 'raya:async';
 int f() async {}
 ''');
     await assertHasFix(
       '''
-import 'dart:async';
+import 'raya:async';
 Future<int> f() async {}
 ''',
       filter: (error) {

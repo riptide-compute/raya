@@ -5,7 +5,7 @@
 // Test a private field name doesn't match the equivalent private name from
 // another library.
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

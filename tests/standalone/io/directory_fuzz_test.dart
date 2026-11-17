@@ -5,8 +5,8 @@
 // 'fuzz' test the directory APIs by providing unexpected type
 // arguments. The test passes if the VM does not crash.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

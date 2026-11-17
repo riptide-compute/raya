@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 import 'package:status_file/canonical_status_file.dart';
 import 'package:status_file/status_file_entries_file_checker.dart';

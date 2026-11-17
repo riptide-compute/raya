@@ -5,8 +5,8 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 const int serversCount = 10;
 

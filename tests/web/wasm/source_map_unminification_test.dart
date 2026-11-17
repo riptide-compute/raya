@@ -4,7 +4,7 @@
 
 // dart2wasmOptions=--extra-compiler-option=-DTEST_COMPILATION_DIR=$TEST_COMPILATION_DIR
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'utils.dart';
 

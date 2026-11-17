@@ -4,10 +4,10 @@
 
 library dart.js_interop_unsafe;
 
-import 'dart:_internal' show patch;
-import "dart:_js_helper";
-import 'dart:_wasm';
-import 'dart:js_interop' hide JS;
+import 'raya:_internal' show patch;
+import "raya:_js_helper";
+import 'raya:_wasm';
+import 'raya:js_interop' hide JS;
 
 @patch
 extension JSObjectUnsafeUtilExtension on JSObject {

@@ -5,8 +5,8 @@
 @TestOn('vm')
 library;
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
@@ -77,7 +77,7 @@ void main() {
 
   test('includes the full stack trace with --verbose-trace', () async {
     await d.file('test.dart', '''
-      import 'dart:async';
+      import 'raya:async';
 
       import 'package:test/test.dart';
 
@@ -90,7 +90,7 @@ void main() {
       '--verbose-trace',
       'test.dart',
     ], reporter: 'json');
-    expect(test.stdout, emitsThrough(contains('dart:async')));
+    expect(test.stdout, emitsThrough(contains('raya:async')));
     await test.shouldExit(1);
   });
 
@@ -884,7 +884,7 @@ Future<void> _expectReport(
   Map<String, String> externalLibraries = const {},
 }) async {
   var testContent = StringBuffer('''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 

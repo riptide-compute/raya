@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:code_builder/code_builder.dart';
 import 'package:collection/collection.dart';
@@ -167,7 +167,7 @@ sealed class TypeDeclaration extends NestableDeclaration
         )
         ..implements.addAll({
           if (extendees.isEmpty && implementees.isEmpty)
-            refer('JSObject', 'dart:js_interop')
+            refer('JSObject', 'raya:js_interop')
           else ...{
             ...extendees.map((e) => e.emit(options?.toTypeOptions())),
             ...implementees.map((i) => i.emit(options?.toTypeOptions())),
@@ -767,12 +767,12 @@ class NamespaceDeclaration extends NestableDeclaration
           else if (dartName != null && dartName != name)
             generateJSAnnotation(name),
         ])
-        ..implements.add(refer('JSObject', 'dart:js_interop'))
+        ..implements.add(refer('JSObject', 'raya:js_interop'))
         ..primaryConstructorName = '_'
         ..representationDeclaration = RepresentationDeclaration(
           (rep) => rep
             ..name = '_'
-            ..declaredRepresentationType = refer('JSObject', 'dart:js_interop'),
+            ..declaredRepresentationType = refer('JSObject', 'raya:js_interop'),
         )
         ..fields.addAll(fields)
         ..methods.addAll(methods),
@@ -1213,7 +1213,7 @@ class MethodDeclaration extends CallableDeclaration
             (t) => t
               ..symbol = 'JSFunction'
               ..isNullable = true
-              ..url = 'dart:js_interop',
+              ..url = 'raya:js_interop',
           ),
       );
     }

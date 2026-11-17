@@ -4,10 +4,10 @@
 
 // ignore_for_file: constant_identifier_names
 
-import 'dart:async';
-import 'dart:collection';
-import 'dart:math';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:collection';
+import 'raya:math';
+import 'raya:typed_data';
 
 import 'dwarf_container.dart';
 import 'elf.dart';

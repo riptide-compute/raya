@@ -6,8 +6,8 @@
 @Timeout(Duration(minutes: 2))
 library;
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:dwds/shared/batched_stream.dart';
 import 'package:test/expect.dart';

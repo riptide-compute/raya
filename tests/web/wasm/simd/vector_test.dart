@@ -7,8 +7,8 @@
 import 'package:expect/expect.dart';
 
 // ignore: import_internal_library
-import 'dart:_wasm';
-import 'dart:math' as math;
+import 'raya:_wasm';
+import 'raya:math' as math;
 
 // Flutter has an OffsetBase class that's extended by Offset and Size
 // Let's implement those using f64x2 as the storage

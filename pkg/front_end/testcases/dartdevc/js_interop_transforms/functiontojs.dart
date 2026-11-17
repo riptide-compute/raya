@@ -6,7 +6,7 @@
 // 0-6 args (with and without function subtyping) as some of these may be
 // optimized.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 void main() {
   var jsFunction = () {}.toJS;

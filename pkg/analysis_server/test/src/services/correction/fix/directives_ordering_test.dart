@@ -19,16 +19,16 @@ class DirectivesOrderingBulkTest extends BulkFixProcessorTest {
 
   Future<void> test_single_file() async {
     await parseTestCode('''
-import 'dart:io';
-import 'dart:async';
+import 'raya:io';
+import 'raya:async';
 
 File? f;
 Future? a;
 ''');
 
     await assertHasFix('''
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 File? f;
 Future? a;

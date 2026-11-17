@@ -1,4 +1,4 @@
-import 'dart:math';
+import 'raya:math';
 
 import 'package:js_interop_gen/src/interop_gen/hasher.dart';
 import 'package:test/test.dart';

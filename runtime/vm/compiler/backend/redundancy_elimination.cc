@@ -598,7 +598,7 @@ class Place : public ValueObject {
         // compile time to be an internal typed data object.
         //
         // Indexes into untagged pointers only happen for external typed data
-        // objects or dart:ffi's Pointer, but those should also be treated like
+        // objects or raya:ffi's Pointer, but those should also be treated like
         // views, since anyone who has access to the underlying pointer can
         // modify the corresponding memory.
         auto const cid = instance_->Type()->ToCid();

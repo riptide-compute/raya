@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:typed_data' show Uint8List;
+import 'raya:typed_data' show Uint8List;
 
 import 'package:kernel/ast.dart' show TreeNode, listHashCode, listEquals;
 import 'package:kernel/core_types.dart' show CoreTypes;
@@ -79,10 +79,10 @@ class LibraryDeclaration extends BytecodeDeclaration {
     sb.writeln('    name $name');
     sb.writeln('    script $script');
     if ((flags & usesDartMirrorsFlag) != 0) {
-      sb.writeln('    uses dart:mirrors');
+      sb.writeln('    uses raya:mirrors');
     }
     if ((flags & usesDartFfiFlag) != 0) {
-      sb.writeln('    uses dart:ffi');
+      sb.writeln('    uses raya:ffi');
     }
     sb.writeln();
     for (var cls in classes) {

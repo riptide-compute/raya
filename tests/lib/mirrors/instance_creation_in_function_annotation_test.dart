@@ -5,7 +5,7 @@
 // Verify that instance creation expressions inside function
 // annotations are properly handled.  See dartbug.com/23354
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

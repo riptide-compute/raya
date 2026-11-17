@@ -31,12 +31,12 @@ RecordTypeAnnotation
     RecordTypeAnnotationPositionalField
       type: NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     RecordTypeAnnotationPositionalField
       type: NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
   rightParenthesis: )
   type: (int, String)
@@ -58,12 +58,12 @@ RecordTypeAnnotation
     RecordTypeAnnotationPositionalField
       type: NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     RecordTypeAnnotationPositionalField
       type: NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
   rightParenthesis: )
   type: (int, String)
@@ -136,12 +136,12 @@ RecordTypeAnnotation
     RecordTypeAnnotationPositionalField
       type: NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     RecordTypeAnnotationPositionalField
       type: NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
   rightParenthesis: )
   type: (int, String)
@@ -164,12 +164,12 @@ RecordTypeAnnotation
     RecordTypeAnnotationPositionalField
       type: NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     RecordTypeAnnotationPositionalField
       type: NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
   rightParenthesis: )
   type: (int, String)
@@ -192,12 +192,12 @@ RecordTypeAnnotation
     RecordTypeAnnotationPositionalField
       type: NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     RecordTypeAnnotationPositionalField
       type: NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
   namedFields: RecordTypeAnnotationNamedFields
     leftBracket: {
@@ -205,7 +205,7 @@ RecordTypeAnnotation
       RecordTypeAnnotationNamedField
         type: NamedType
           name: bool
-          element: dart:core::@class::bool
+          element: raya:core::@class::bool
           type: bool
         name: f3
     rightBracket: }
@@ -232,13 +232,13 @@ RecordTypeAnnotation
       RecordTypeAnnotationNamedField
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: f1
       RecordTypeAnnotationNamedField
         type: NamedType
           name: String
-          element: dart:core::@class::String
+          element: raya:core::@class::String
           type: String
         name: f2
     rightBracket: }
@@ -263,12 +263,12 @@ RecordTypeAnnotation
     RecordTypeAnnotationPositionalField
       type: NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     RecordTypeAnnotationPositionalField
       type: NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
   rightParenthesis: )
   type: (int, String)
@@ -288,12 +288,12 @@ RecordTypeAnnotation
     RecordTypeAnnotationPositionalField
       type: NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     RecordTypeAnnotationPositionalField
       type: NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
   rightParenthesis: )
   type: (int, String)
@@ -313,12 +313,12 @@ RecordTypeAnnotation
     RecordTypeAnnotationPositionalField
       type: NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     RecordTypeAnnotationPositionalField
       type: NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
   rightParenthesis: )
   question: ?
@@ -339,12 +339,12 @@ RecordTypeAnnotation
     RecordTypeAnnotationPositionalField
       type: NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     RecordTypeAnnotationPositionalField
       type: NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
   rightParenthesis: )
   type: (int, String)
@@ -367,12 +367,12 @@ RecordTypeAnnotation
     RecordTypeAnnotationPositionalField
       type: NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     RecordTypeAnnotationPositionalField
       type: NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
   rightParenthesis: )
   type: (int, String)

@@ -5,9 +5,9 @@
 /// A library for utility functions for dealing with isolates.
 library;
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:io';
+import 'raya:isolate';
 
 /// Like [Isolate.spawnUri], except that this only returns once the Isolate has
 /// exited.

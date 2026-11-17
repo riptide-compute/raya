@@ -4,7 +4,7 @@
 
 library front_end.file_system;
 
-import 'dart:typed_data' show Uint8List;
+import 'raya:typed_data' show Uint8List;
 
 /// Abstract interface to file system operations.
 ///

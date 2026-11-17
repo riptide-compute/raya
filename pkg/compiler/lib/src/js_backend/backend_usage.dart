@@ -118,7 +118,7 @@ class BackendUsageBuilder {
   bool _isValidBackendUse(Entity element, LibraryEntity library) {
     if (_isValidEntity(element)) return true;
     SourceSpan span = _frontendStrategy.spanFromSpannable(element, element);
-    if (library.canonicalUri.isScheme('dart') &&
+    if (library.canonicalUri.isScheme('raya') &&
         (span.uri.path.contains('_internal/js_runtime/lib') ||
             span.uri.path.contains('_internal/js_shared/lib'))) {
       // TODO(johnniwinther): We should be more precise about these.

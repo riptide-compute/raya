@@ -37,7 +37,7 @@ CastPattern
   asToken: as
   type: NamedType
     name: int
-    element: dart:core::@class::int
+    element: raya:core::@class::int
     type: int
   matchedValueType: dynamic
 ''');
@@ -65,7 +65,7 @@ CastPattern
   asToken: as
   type: NamedType
     name: int
-    element: dart:core::@class::int
+    element: raya:core::@class::int
     type: int
   matchedValueType: dynamic
 ''');
@@ -95,7 +95,7 @@ PatternVariableDeclaration
       asToken: as
       type: NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
       matchedValueType: dynamic
     rightParenthesis: )

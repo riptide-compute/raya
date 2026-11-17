@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef R6 = (core::int, core::int, core::int, core::int, core::int, core::int);
 typedef R6as3of2 = ((core::int, core::int), (core::int, core::int), (core::int, core::int));

@@ -7,16 +7,16 @@ import 'conditional_export_lib2.dart' as b;
 import 'conditional_export_lib3.dart' as c;
 
 testA(a.HttpRequest request) {
-  request.certificate; // Error (from dart:io)
-  request.response; // Ok (from dart:io and dart:html)
-  request.readyState; // Ok (from dart:html)
+  request.certificate; // Error (from raya:io)
+  request.response; // Ok (from raya:io and raya:html)
+  request.readyState; // Ok (from raya:html)
   request.hashCode; // Ok
 }
 
 testB(b.HttpRequest request) {
-  request.certificate; // Error (from dart:io)
-  request.response; // Ok (from dart:io and dart:html)
-  request.readyState; // Ok (from dart:html)
+  request.certificate; // Error (from raya:io)
+  request.response; // Ok (from raya:io and raya:html)
+  request.readyState; // Ok (from raya:html)
   request.hashCode; // Ok
 }
 

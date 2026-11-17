@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection' show ListMixin;
-import 'dart:typed_data' show Uint32List;
+import 'raya:collection' show ListMixin;
+import 'raya:typed_data' show Uint32List;
 
 import 'package:meta/meta.dart';
 

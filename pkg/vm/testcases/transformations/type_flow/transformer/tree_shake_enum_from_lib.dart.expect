@@ -1,8 +1,8 @@
 library #lib;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "tree_shake_enum_from_lib.lib.dart" as lib;
-import "dart:_internal" as _in;
+import "raya:_internal" as _in;
 
 import "file:pkg/vm/testcases/transformations/type_flow/transformer/tree_shake_enum_from_lib.lib.dart";
 
@@ -63,7 +63,7 @@ constants  {
 }
 library tree_shake_enum_from_lib.lib.dart;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class ConstEnum extends core::_Enum {
 }

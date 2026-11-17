@@ -6,10 +6,10 @@
 // when the isolate shuts down abnormally. If the socket is not properly cleaned
 // up, the test will time out.
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:isolate';
-import 'dart:_internal'; // ignore: import_internal_library, unused_import
+import 'raya:async';
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:_internal'; // ignore: import_internal_library, unused_import
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

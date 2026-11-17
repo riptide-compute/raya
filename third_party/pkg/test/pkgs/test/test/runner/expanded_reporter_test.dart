@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 import 'package:test_descriptor/test_descriptor.dart' as d;
@@ -72,7 +72,7 @@ void main() {
 
   test('includes the full stack trace with --verbose-trace', () async {
     await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -82,7 +82,7 @@ void main() {
 ''').create();
 
     var test = await runTest(['--verbose-trace', 'test.dart']);
-    expect(test.stdout, emitsThrough(contains('dart:async')));
+    expect(test.stdout, emitsThrough(contains('raya:async')));
     await test.shouldExit(1);
   });
 
@@ -149,19 +149,19 @@ void main() {
           first error
           test.dart 10:34  main.<fn>.<fn>
           ===== asynchronous gap ===========================
-          dart:async       new Future.microtask
+          raya:async       new Future.microtask
           test.dart 10:18  main.<fn>
 
           second error
           test.dart 11:34  main.<fn>.<fn>
           ===== asynchronous gap ===========================
-          dart:async       new Future.microtask
+          raya:async       new Future.microtask
           test.dart 11:18  main.<fn>
 
           third error
           test.dart 12:34  main.<fn>.<fn>
           ===== asynchronous gap ===========================
-          dart:async       new Future.microtask
+          raya:async       new Future.microtask
           test.dart 12:18  main.<fn>
 
         +0 -1: wait
@@ -266,7 +266,7 @@ void main() {
           second error
           test.dart 13:13  main.<fn>.<fn>
           ===== asynchronous gap ===========================
-          dart:async       scheduleMicrotask
+          raya:async       scheduleMicrotask
           test.dart 10:11  main.<fn>
 
         five
@@ -524,7 +524,7 @@ Future<void> _expectReport(
   bool chainStackTraces = true,
 }) async {
   await d.file('test.dart', '''
-    import 'dart:async';
+    import 'raya:async';
 
     import 'package:test/test.dart';
 

@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:_error_utils";
-import 'dart:_boxed_double';
-import 'dart:_internal';
-import 'dart:_wasm';
+import "raya:_error_utils";
+import 'raya:_boxed_double';
+import 'raya:_internal';
+import 'raya:_wasm';
 
 @pragma("wasm:entry-point")
 final class BoxedInt implements int {

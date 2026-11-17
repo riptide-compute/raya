@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' show File, IOException;
+import 'raya:io' show File, IOException;
 import 'expect_json.dart';
 
 typedef PackageConfigEntry = ({String name, Uri rootUri, Uri packageUri});

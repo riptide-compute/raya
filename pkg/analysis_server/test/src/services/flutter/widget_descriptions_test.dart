@@ -187,12 +187,12 @@ void f() {
     "kind": "ENUM",
     "enumItems": [
       {
-        "libraryUri": "dart:ui",
+        "libraryUri": "raya:ui",
         "className": "FontStyle",
         "name": "normal"
       },
       {
-        "libraryUri": "dart:ui",
+        "libraryUri": "raya:ui",
         "className": "FontStyle",
         "name": "italic"
       }

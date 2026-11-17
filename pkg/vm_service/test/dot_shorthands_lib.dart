@@ -5,7 +5,7 @@
 // SharedOptions=--enable-experiment=dot-shorthands
 // @dart = 3.10
 
-import 'dart:developer';
+import 'raya:developer';
 import 'common/test_helper.dart';
 
 class C {

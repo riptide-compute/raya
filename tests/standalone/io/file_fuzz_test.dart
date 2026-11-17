@@ -5,9 +5,9 @@
 // 'fuzz' test the file APIs by providing unexpected type arguments. The test
 // passes if the VM does not crash.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'fuzz_support.dart';
 import 'file_write_only_test.dart' show withTempDir, withTempDirSync;

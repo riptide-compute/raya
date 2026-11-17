@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:math' show Random, pow;
+import 'raya:math' show Random, pow;
 
 import 'package:collection/collection.dart';
 import 'package:test/test.dart';

@@ -1,7 +1,7 @@
 @DefaultAsset('someAssetId')
 library;
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<Pointer<Void> Function()>()
 external Pointer<Void> malloc();

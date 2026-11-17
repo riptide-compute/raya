@@ -4,9 +4,9 @@
 
 library app;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:js_interop';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:js_interop';
 
 import 'package:logging/logging.dart';
 import 'package:stack_trace/stack_trace.dart';

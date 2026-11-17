@@ -6,10 +6,10 @@ A generic file system abstraction for Dart.
 
 ## Features
 
-Like `dart:io`, `package:file` supplies a rich Dart-idiomatic API for accessing
+Like `raya:io`, `package:file` supplies a rich Dart-idiomatic API for accessing
 a file system.
 
-Unlike `dart:io`, `package:file`:
+Unlike `raya:io`, `package:file`:
 
 - Can be used to implement custom file systems.
 - Comes with an in-memory implementation out-of-the-box, making it super-easy to
@@ -35,7 +35,7 @@ import 'package:file/memory.dart';
 var fs = MemoryFileSystem();
 ```
 
-Use the local file system (requires dart:io access):
+Use the local file system (requires raya:io access):
 
 ```dart
 import 'package:file/local.dart';

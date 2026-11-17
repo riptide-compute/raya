@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:pub/src/exceptions.dart';
 import 'package:pub/src/pubspec.dart';

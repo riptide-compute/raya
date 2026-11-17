@@ -202,7 +202,7 @@ class C with M {}
 
   test_undefined_import_exists_prefixed() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as p;
+import 'raya:math' as p;
 
 class C with p.M {}
 //           ^^^

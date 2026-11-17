@@ -16,7 +16,7 @@ main() {
 class LeafCallMustNotUseHandle extends PubPackageResolutionTest {
   test_AsFunctionReturnsHandle() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 typedef NativeReturnsHandle = Handle Function();
 typedef ReturnsHandle = Object Function();
 doThings() {
@@ -31,7 +31,7 @@ doThings() {
 
   test_AsFunctionTakesHandle() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 typedef NativeTakesHandle = Void Function(Handle);
 typedef TakesHandle = void Function(Object);
 class MyClass {}
@@ -47,7 +47,7 @@ doThings() {
 
   test_class_getter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 base class NativeFieldWrapperClass1 {}
 
@@ -62,7 +62,7 @@ base class A extends NativeFieldWrapperClass1 {
 
   test_LookupFunctionReturnsHandle() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 typedef NativeReturnsHandle = Handle Function();
 typedef ReturnsHandle = Object Function();
 doThings() {
@@ -76,7 +76,7 @@ doThings() {
 
   test_LookupFunctionTakesHandle() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 typedef NativeTakesHandle = Void Function(Handle);
 typedef TakesHandle = void Function(Object);
 class MyClass {}
@@ -91,7 +91,7 @@ doThings() {
 
   test_unit_getter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<Handle Function()>(symbol: 'foo', isLeaf:true)
 external Object get foo;

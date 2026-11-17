@@ -5,8 +5,8 @@
 // Formatting can break multitests, so don't format them.
 // dart format off
 
-import 'dart:io';
-import 'dart:async';
+import 'raya:io';
+import 'raya:async';
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

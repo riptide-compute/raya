@@ -8,7 +8,7 @@ library test;
 //     ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static field invalid-type x;
 static field () → invalid-type y;

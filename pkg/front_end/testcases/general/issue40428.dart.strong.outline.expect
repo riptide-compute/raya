@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class SuperClass1 extends core::Object {
   final field core::String value;

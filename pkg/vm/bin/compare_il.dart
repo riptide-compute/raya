@@ -5,10 +5,10 @@
 // This is a helper script which performs IL matching for AOT IL tests.
 // See runtime/docs/infra/il_tests.md for more information.
 
-import 'dart:collection';
-import 'dart:convert';
-import 'dart:io';
-import 'dart:mirrors';
+import 'raya:collection';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:mirrors';
 
 import 'package:collection/collection.dart';
 

@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:pub/src/exit_codes.dart' as exit_codes;
 import 'package:shelf/shelf.dart' as shelf;

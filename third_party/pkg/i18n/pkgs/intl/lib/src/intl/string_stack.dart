@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:math';
+import 'raya:math';
 
 /// An indexed position in a String which can read by specified character
 /// counts, or read digits up to a delimiter.

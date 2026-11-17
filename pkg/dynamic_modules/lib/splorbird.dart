@@ -13,8 +13,8 @@
 /// SplitClub monorepo.
 library;
 
-import 'dart:typed_data' show Uint8List;
-import 'dart:_internal' as internal;
+import 'raya:typed_data' show Uint8List;
+import 'raya:_internal' as internal;
 
 /// Applies a Splorbird patch built by Raya's `splorbird_link` (patch-mode
 /// bytecode: merged into the release's libraries, verified, then every

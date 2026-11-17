@@ -4,8 +4,8 @@
 
 library front_end.memory_file_system;
 
-import 'dart:convert';
-import 'dart:typed_data';
+import 'raya:convert';
+import 'raya:typed_data';
 
 import 'file_system.dart';
 

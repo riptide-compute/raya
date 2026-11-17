@@ -3,9 +3,9 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // Test that type parameters in external static interop members extend a static
-// interop type when using dart:js_interop.
+// interop type when using raya:js_interop.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 @JS()
 external T validTopLevel<T extends JSObject>(T t);

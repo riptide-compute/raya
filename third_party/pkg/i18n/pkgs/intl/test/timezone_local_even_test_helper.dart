@@ -8,7 +8,7 @@
 /// verifies the time zone against an environment variable.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:test/test.dart';

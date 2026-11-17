@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:developer' as developer;
-import 'dart:io' as io;
-import 'dart:typed_data';
+import 'raya:developer' as developer;
+import 'raya:io' as io;
+import 'raya:typed_data';
 
 import 'package:analyzer/dart/analysis/results.dart';
 import 'package:analyzer/dart/element/element.dart';
@@ -202,7 +202,7 @@ BenchmarkResult _doLinkedData(Analysis analysis) {
 BenchmarkResult _doUniqueUriStr(Analysis analysis) {
   var uriList = analysis.filterByClass(
     analysis.reachableObjects,
-    libraryUri: Uri.parse('dart:core'),
+    libraryUri: Uri.parse('raya:core'),
     name: '_SimpleUri',
   );
 
@@ -242,7 +242,7 @@ Future<void> _getAvailableLibraries(
     var knownFiles = analysisDriver.fsState.knownFiles.toList();
     for (var file in knownFiles) {
       // Skip libraries with known invalid types.
-      // if (const {'dart:html', 'dart:ui_web', 'dart:_interceptors'}
+      // if (const {'raya:html', 'raya:ui_web', 'raya:_interceptors'}
       //     .contains(file.uriStr)) {
       //   continue;
       // }

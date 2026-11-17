@@ -4,10 +4,10 @@
 
 library XHRTest;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:html';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:html';
+import 'raya:typed_data';
 
 import 'package:expect/legacy/async_minitest.dart'; // ignore: deprecated_member_use
 import 'package:expect/async_helper.dart';

@@ -5,7 +5,7 @@
 // Check that compile-time evaluation of constants is consistent with runtime
 // evaluation.
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

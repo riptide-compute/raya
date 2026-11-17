@@ -779,7 +779,7 @@ ISOLATE_UNIT_TEST_CASE(LoadOptimizer_LoadDataFieldOfNewTypedData) {
 // a fix in 836c04f.
 ISOLATE_UNIT_TEST_CASE(LoadOptimizer_TypedArrayViewAliasing) {
   const char* script_chars = R"(
-    import 'dart:typed_data';
+    import 'raya:typed_data';
 
     class View {
       final Float64List data;
@@ -1203,7 +1203,7 @@ main() {
 
 ISOLATE_UNIT_TEST_CASE(AllocationSinking_Arrays) {
   const char* kScript = R"(
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 class Vector2 {
   final Float64List _v2storage;
@@ -1710,8 +1710,8 @@ ISOLATE_UNIT_TEST_CASE(AllocationSinking_NoViewDataMaterialization) {
   auto* const kInvokeNoDeoptName = "no_deopt";
   auto* const kInvokeDeoptName = "deopt";
   CStringUniquePtr kScript(OS::SCreate(nullptr, R"(
-        import 'dart:_internal';
-        import 'dart:typed_data';
+        import 'raya:_internal';
+        import 'raya:typed_data';
 
         @pragma("vm:never-inline")
         void check(int x, int y) {
@@ -1933,7 +1933,7 @@ ISOLATE_UNIT_TEST_CASE(AllocationSinking_NoViewDataMaterialization) {
 ISOLATE_UNIT_TEST_CASE(Ffi_StructSinking) {
   const char* kScript =
       R"(
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class S extends Struct {
         @Int8()

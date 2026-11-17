@@ -5,7 +5,7 @@
 import "package:js/js.dart";
 import "package:expect/expect.dart";
 
-import "dart:js" as js;
+import "raya:js" as js;
 
 @JS('aFoo.bar')
 external dynamic get jsBar;

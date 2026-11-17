@@ -26,7 +26,7 @@
 
 // ignore_for_file: constant_identifier_names
 
-import 'dart:convert' show JsonEncoder;
+import 'raya:convert' show JsonEncoder;
 
 import 'package:collection/collection.dart';
 import 'package:language_server_protocol/json_parsing.dart';

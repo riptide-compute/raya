@@ -4,8 +4,8 @@
 
 // ignore_for_file: file_names
 
-import 'dart:async';
-import 'dart:math' show Random;
+import 'raya:async';
+import 'raya:math' show Random;
 
 import 'package:async/async.dart';
 import 'package:test/test.dart';

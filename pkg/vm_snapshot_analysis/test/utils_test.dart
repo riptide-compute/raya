@@ -11,12 +11,12 @@ void main() async {
     test('partsForPath', () async {
       expect(partsForPath('@shared'), equals(['@shared']));
       expect(
-        partsForPath('dart:async/_Future'),
-        equals(['dart:async', '_Future']),
+        partsForPath('raya:async/_Future'),
+        equals(['raya:async', '_Future']),
       );
       expect(
-        partsForPath('dart:typed_data/_Int32x4/&'),
-        equals(['dart:typed_data', '_Int32x4', '&']),
+        partsForPath('raya:typed_data/_Int32x4/&'),
+        equals(['raya:typed_data', '_Int32x4', '&']),
       );
       expect(
         partsForPath('package:foo/bar/baz/bop.dart'),

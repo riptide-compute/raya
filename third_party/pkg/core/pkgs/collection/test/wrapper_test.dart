@@ -8,8 +8,8 @@
 @TestOn('vm')
 library;
 
-import 'dart:collection';
-import 'dart:mirrors';
+import 'raya:collection';
+import 'raya:mirrors';
 
 import 'package:collection/collection.dart';
 import 'package:test/test.dart';

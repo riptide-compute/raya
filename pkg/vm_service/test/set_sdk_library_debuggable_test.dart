@@ -16,7 +16,7 @@ void main([args = const <String>[]]) =>
           final isolateId = isolateRef.id!;
           final isolate = await service.getIsolate(isolateId);
           final dartCoreRef = isolate.libraries!.firstWhere(
-            (library) => library.uri == 'dart:core',
+            (library) => library.uri == 'raya:core',
           );
           final dartCore = await service.getObject(
             isolateId,
@@ -34,11 +34,11 @@ void main([args = const <String>[]]) =>
         .stoppedInFunction('testMain')
         .stoppedAtLine('LINE_B')
         .addCustomTest((VmService service, IsolateRef isolateRef) async {
-          // Mark 'dart:core' as not debuggable.
+          // Mark 'raya:core' as not debuggable.
           final isolateId = isolateRef.id!;
           final isolate = await service.getIsolate(isolateId);
           final dartCoreRef = isolate.libraries!.firstWhere(
-            (library) => library.uri == 'dart:core',
+            (library) => library.uri == 'raya:core',
           );
           Library dartCore = await service.getObject(
             isolateId,

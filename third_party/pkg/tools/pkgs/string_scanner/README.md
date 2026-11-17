@@ -6,7 +6,7 @@ This package exposes a `StringScanner` type that makes it easy to parse a string
 using a series of `Pattern`s. For example:
 
 ```dart
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 import 'package:string_scanner/string_scanner.dart';
 

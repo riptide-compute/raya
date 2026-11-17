@@ -7,7 +7,7 @@ import 'package:file/local.dart';
 
 import 'glob.dart';
 
-/// Platform specific extensions for where `dart:io` exists, which use the
+/// Platform specific extensions for where `raya:io` exists, which use the
 /// local file system.
 extension ListLocalFileSystem on Glob {
   /// Convenience method for [Glob.listFileSystem] which uses the local file

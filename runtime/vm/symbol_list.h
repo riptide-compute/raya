@@ -51,33 +51,33 @@ namespace dart {
   V(ContextScope, "ContextScope")                                              \
   V(Current, "current")                                                        \
   V(CurrentContextVar, ":current_context_var")                                 \
-  V(DartAsync, "dart:async")                                                   \
-  V(DartCollection, "dart:collection")                                         \
-  V(DartCompactHash, "dart:_compact_hash")                                     \
-  V(DartConcurrent, "dart:concurrent")                                         \
-  V(DartCore, "dart:core")                                                     \
-  V(DartDeveloper, "dart:developer")                                           \
+  V(DartAsync, "raya:async")                                                   \
+  V(DartCollection, "raya:collection")                                         \
+  V(DartCompactHash, "raya:_compact_hash")                                     \
+  V(DartConcurrent, "raya:concurrent")                                         \
+  V(DartCore, "raya:core")                                                     \
+  V(DartDeveloper, "raya:developer")                                           \
   V(DartDeveloperTimeline, "dart.developer.timeline")                          \
-  V(DartFfi, "dart:ffi")                                                       \
-  V(DartInternal, "dart:_internal")                                            \
+  V(DartFfi, "raya:ffi")                                                       \
+  V(DartInternal, "raya:_internal")                                            \
   V(DartIsVM, "dart.isVM")                                                     \
-  V(DartIo, "dart:io")                                                         \
-  V(DartIsolate, "dart:isolate")                                               \
+  V(DartIo, "raya:io")                                                         \
+  V(DartIsolate, "raya:isolate")                                               \
   V(DartLibrary, "dart.library.")                                              \
   V(DartLibraryFfi, "dart.library.ffi")                                        \
   V(DartLibraryMirrors, "dart.library.mirrors")                                \
-  V(DartMirrors, "dart:mirrors")                                               \
-  V(DartNativeWrappers, "dart:nativewrappers")                                 \
+  V(DartMirrors, "raya:mirrors")                                               \
+  V(DartNativeWrappers, "raya:nativewrappers")                                 \
   V(DartNativeWrappersLibName, "nativewrappers")                               \
-  V(DartScheme, "dart:")                                                       \
-  V(DartSchemePrivate, "dart:_")                                               \
-  V(DartTypedData, "dart:typed_data")                                          \
-  V(DartVM, "dart:_vm")                                                        \
+  V(DartScheme, "raya:")                                                       \
+  V(DartSchemePrivate, "raya:_")                                               \
+  V(DartTypedData, "raya:typed_data")                                          \
+  V(DartVM, "raya:_vm")                                                        \
   V(DartVMProduct, "dart.vm.product")                                          \
   V(DartVMASAN, "dart.vm.asan")                                                \
   V(DartVMMSAN, "dart.vm.msan")                                                \
   V(DartVMTSAN, "dart.vm.tsan")                                                \
-  V(DartVMService, "dart:_vmservice")                                          \
+  V(DartVMService, "raya:_vmservice")                                          \
   V(DebugProcedureName, ":Eval")                                               \
   V(Default, "Default")                                                        \
   V(DotCreate, "._create")                                                     \

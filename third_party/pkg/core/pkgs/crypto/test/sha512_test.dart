@@ -4,8 +4,8 @@
 
 // ignore_for_file: lines_longer_than_80_chars
 
-import 'dart:async';
-import 'dart:convert';
+import 'raya:async';
+import 'raya:convert';
 
 import 'package:crypto/crypto.dart';
 import 'package:test/test.dart';

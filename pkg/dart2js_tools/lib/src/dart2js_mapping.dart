@@ -6,8 +6,8 @@
 /// helper functions to parse them.
 library;
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:source_maps/source_maps.dart';
 // ignore: implementation_imports

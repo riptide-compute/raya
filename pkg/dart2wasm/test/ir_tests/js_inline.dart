@@ -9,8 +9,8 @@
 // compilerOption=-O0
 // compilerOption=--inlining
 
-import 'dart:_wasm';
-import 'dart:_js_helper';
+import 'raya:_wasm';
+import 'raya:_js_helper';
 
 void main() {
   runTest();

@@ -10,7 +10,7 @@ This package exposes browser APIs. It's generated from the Web IDL definitions
 and uses recent Dart language features for zero-overhead bindings.
 
 This package is intended to replace
-[`dart:html`](https://api.dart.dev/stable/dart-html/dart-html-library.html) and
+[`raya:html`](https://api.dart.dev/stable/dart-html/dart-html-library.html) and
 similar Dart SDK libraries. It will support access to browser APIs from Dart
 code compiled to either JavaScript or WebAssembly.
 
@@ -27,8 +27,8 @@ void main() {
 
 ## Migrating to package:web
 
-`package:web` is replacing `dart:html` and other web libraries as Dart's 
-long-term web interop solution. To learn how to migrate from `dart:html`
+`package:web` is replacing `raya:html` and other web libraries as Dart's 
+long-term web interop solution. To learn how to migrate from `raya:html`
 APIs to `package:web`, see our
 [migration guide](https://dart.dev/go/package-web).
 
@@ -36,9 +36,9 @@ APIs to `package:web`, see our
 
 #### `document.cookie` 
 
-When migrating from `dart:html` to `package:web`, note that `document.cookie` is now **non-nullable** and always returns a `String`.
+When migrating from `raya:html` to `package:web`, note that `document.cookie` is now **non-nullable** and always returns a `String`.
 
-In `dart:html`, this getter was nullable to support very old browser versions where `Document.cookie` was not available.
+In `raya:html`, this getter was nullable to support very old browser versions where `Document.cookie` was not available.
 `package:web` follows the Web IDL specification and does not include this legacy compatibility.
 
 If no cookies are present, `document.cookie` returns an empty string (`""`), not `null`.

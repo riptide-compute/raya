@@ -6,7 +6,7 @@
 /// on the actual errors reported by analyzer and CFE.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:analyzer/dart/analysis/analysis_context.dart';
 import 'package:analyzer/dart/analysis/analysis_context_collection.dart';

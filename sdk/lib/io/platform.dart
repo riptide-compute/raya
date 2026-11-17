@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:io";
+part of "raya:io";
 
 /// Information about the environment in which the current program is running.
 ///
@@ -16,7 +16,7 @@ part of "dart:io";
 /// Use the [script] getter to get the URI to the currently running
 /// Dart script.
 /// ```dart
-/// import 'dart:io' show Platform;
+/// import 'raya:io' show Platform;
 ///
 /// void main() {
 ///   // Get the URI of the script being run.
@@ -32,7 +32,7 @@ part of "dart:io";
 /// unmodifiable. This sample shows how to get the value of the `PATH`
 /// environment variable.
 /// ```dart
-/// import 'dart:io' show Platform;
+/// import 'raya:io' show Platform;
 ///
 /// void main() {
 ///   Map<String, String> envVars = Platform.environment;
@@ -45,7 +45,7 @@ part of "dart:io";
 /// [operatingSystem] getter. You can also use one of the static boolean
 /// getters: [isMacOS], [isLinux], [isWindows], etc.
 /// ```dart
-/// import 'dart:io' show Platform;
+/// import 'raya:io' show Platform;
 ///
 /// void main() {
 ///   // Get the operating system as a string.

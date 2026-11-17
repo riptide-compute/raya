@@ -3,23 +3,23 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/extension_types/spread.dart:18:22: Error: A value of type 'List<dynamic>' can't be assigned to a variable of type 'MyList<int>'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 //   MyList<int> list = []; // Error
 //                      ^
 //
 // pkg/front_end/testcases/extension_types/spread.dart:19:23: Error: A value of type 'Set<dynamic>' can't be assigned to a variable of type 'MySet<String>'.
-//  - 'Set' is from 'dart:core'.
+//  - 'Set' is from 'raya:core'.
 //   MySet<String> set = {}; // Error
 //                       ^
 //
 // pkg/front_end/testcases/extension_types/spread.dart:20:29: Error: A value of type 'Map<dynamic, dynamic>' can't be assigned to a variable of type 'MyMap<String, bool>'.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //   MyMap<String, bool> map = {}; // Error
 //                             ^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:collection" as col;
+import "raya:core" as core;
+import "raya:collection" as col;
 
 extension type MyList<T extends core::Object? = dynamic>(core::List<T%> it) implements core::List<T%> {
   abstract extension-type-member representation-field get it() → core::List<T%>;
@@ -67,17 +67,17 @@ static method method(self::MyList<core::int> /* erasure=core::List<core::int> */
 }
 static method test() → dynamic {
   self::MyList<core::int> /* erasure=core::List<core::int> */ list = invalid-expression "pkg/front_end/testcases/extension_types/spread.dart:18:22: Error: A value of type 'List<dynamic>' can't be assigned to a variable of type 'MyList<int>'.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
   MyList<int> list = []; // Error
                      ^" in <dynamic>[] as{TypeError} self::MyList<core::int> /* erasure=core::List<core::int> */;
   self::MySet<core::String> /* erasure=core::Set<core::String> */ set = invalid-expression "pkg/front_end/testcases/extension_types/spread.dart:19:23: Error: A value of type 'Set<dynamic>' can't be assigned to a variable of type 'MySet<String>'.
- - 'Set' is from 'dart:core'.
+ - 'Set' is from 'raya:core'.
   MySet<String> set = {}; // Error
                       ^" in ( block {
     final core::Set<dynamic> #t4 = col::LinkedHashSet::•<dynamic>();
   } =>#t4) as{TypeError} self::MySet<core::String> /* erasure=core::Set<core::String> */;
   self::MyMap<core::String, core::bool> /* erasure=core::Map<core::String, core::bool> */ map = invalid-expression "pkg/front_end/testcases/extension_types/spread.dart:20:29: Error: A value of type 'Map<dynamic, dynamic>' can't be assigned to a variable of type 'MyMap<String, bool>'.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
   MyMap<String, bool> map = {}; // Error
                             ^" in <dynamic, dynamic>{} as{TypeError} self::MyMap<core::String, core::bool> /* erasure=core::Map<core::String, core::bool> */;
 }

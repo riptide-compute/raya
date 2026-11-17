@@ -10,7 +10,7 @@ import 'package:kernel/type_algebra.dart';
 
 import 'pragma.dart';
 
-const String _dedupLibraryName = 'dart:mixin_deduplication';
+const String _dedupLibraryName = 'raya:mixin_deduplication';
 
 /// De-duplication of identical mixin applications.
 ///
@@ -131,8 +131,8 @@ class _DeduplicateMixinKey {
     if (thisSupertype.classNode != otherSupertype.classNode) return false;
 
     // Treat 'dart:*' libraries as distinct from libraries not in 'dart:*'.
-    if (thisClass.enclosingLibrary.importUri.isScheme('dart') !=
-        otherClass.enclosingLibrary.importUri.isScheme('dart')) {
+    if (thisClass.enclosingLibrary.importUri.isScheme('raya') !=
+        otherClass.enclosingLibrary.importUri.isScheme('raya')) {
       return false;
     }
 
@@ -354,7 +354,7 @@ class _DeduplicateRelocator {
     for (final cls in classes) {
       // Leave 'dart:*' libraries in their own libraries as these might be
       // referenced in VM bootstrapping.
-      if (cls.enclosingLibrary.importUri.isScheme('dart')) continue;
+      if (cls.enclosingLibrary.importUri.isScheme('raya')) continue;
 
       // Move class to shared library.
       final oldLibrary = cls.enclosingLibrary;

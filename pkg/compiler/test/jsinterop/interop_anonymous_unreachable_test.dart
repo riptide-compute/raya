@@ -84,7 +84,7 @@ testTreeShakingNativeTypes() async {
   print('-- tree-shaking other native types --');
 
   String program = """
-        import 'dart:html';
+        import 'raya:html';
         import 'package:js/js.dart';
 
         @JS() @anonymous
@@ -112,7 +112,7 @@ testTreeShakingNativeTypes() async {
 
   print(' - declared native types are included in allocation effect -');
   String program2 = """
-        import 'dart:html';
+        import 'raya:html';
         import 'package:js/js.dart';
 
         @JS() @anonymous
@@ -130,7 +130,7 @@ testTreeShakingNativeTypes() async {
   Expect.isTrue(generated3.contains("HTMLAudioElement"));
 
   program2 = """
-        import 'dart:html';
+        import 'raya:html';
         import 'package:js/js.dart';
 
         @JS() @anonymous

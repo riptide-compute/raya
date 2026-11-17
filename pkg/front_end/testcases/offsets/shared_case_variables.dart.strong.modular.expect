@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 [217]static method [223] [404] method([224, -1] dynamic o) → dynamic {
 [231]  #L1:

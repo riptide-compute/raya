@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:_fe_analyzer_shared/src/field_promotability.dart';
 import 'package:analyzer/dart/analysis/features.dart';
@@ -705,9 +705,9 @@ class LibraryBuilder {
     );
   }
 
-  /// These elements are implicitly declared in `dart:core`.
+  /// These elements are implicitly declared in `raya:core`.
   void _declareDartCoreDynamicNever() {
-    if (reference.uriString == 'dart:core') {
+    if (reference.uriString == 'raya:core') {
       reference.dynamicRef.element = DynamicElementImpl.instance;
       declare(DynamicElementImpl.instance, reference.dynamicRef);
 

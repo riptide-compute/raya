@@ -63,7 +63,7 @@ library;
 //                                           ^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension type FooOK<T extends core::Object? = dynamic>(core::int foo) {
   abstract extension-type-member representation-field get foo() → core::int;

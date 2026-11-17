@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Typedef1<X extends core::num> = self::Class<X>;
 typedef Typedef2<X extends core::num> = self::ExtensionType<X>% /* erasure=core::int, declared=! */;

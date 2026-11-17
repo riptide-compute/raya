@@ -4,7 +4,7 @@
 //
 // This test is Windows-only.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 import 'package:path/path.dart' as p;

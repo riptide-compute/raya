@@ -5,7 +5,7 @@
 /// An entrypoint used to run portions of analyzer and measure its performance.
 library;
 
-import 'dart:io' show exit;
+import 'raya:io' show exit;
 
 import 'package:analyzer/dart/analysis/features.dart';
 import 'package:analyzer/dart/ast/ast.dart';
@@ -176,18 +176,18 @@ Set<Source?> scanReachableFiles(Uri entryUri) {
   collectSources(sources.forUri2(entryUri), files);
 
   var libs = [
-    'dart:async',
-    'dart:cli',
-    'dart:collection',
-    'dart:convert',
-    'dart:core',
-    'dart:developer',
-    'dart:_internal',
-    'dart:isolate',
-    'dart:math',
-    'dart:mirrors',
-    'dart:typed_data',
-    'dart:io',
+    'raya:async',
+    'raya:cli',
+    'raya:collection',
+    'raya:convert',
+    'raya:core',
+    'raya:developer',
+    'raya:_internal',
+    'raya:isolate',
+    'raya:math',
+    'raya:mirrors',
+    'raya:typed_data',
+    'raya:io',
   ];
 
   for (var lib in libs) {

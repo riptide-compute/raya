@@ -4,9 +4,9 @@
 
 // This test checks that stdin is *not* closed when an Isolate leaks it.
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:io';
+import 'raya:isolate';
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

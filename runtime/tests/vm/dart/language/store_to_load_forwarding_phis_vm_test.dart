@@ -7,7 +7,7 @@
 
 library store_to_load_forwarding_phis_vm_test;
 
-import 'dart:async';
+import 'raya:async';
 
 class A {
   var _foo;

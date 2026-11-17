@@ -277,7 +277,7 @@ void f() async {
 
   test_prefixedTopLevelFunctionCall() async {
     await assertNoDiagnostics(r'''
-import 'dart:math' as math;
+import 'raya:math' as math;
 void f() {
   math.sin(0);
   math.cos(0);

@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// Classes and utilities that supplement the collection support in dart:core.
+/// Classes and utilities that supplement the collection support in raya:core.
 ///
 /// To use this library in your code:
 /// ```dart
-/// import 'dart:collection';
+/// import 'raya:collection';
 /// ```
 ///
 /// ## Map
@@ -54,11 +54,11 @@
 /// {@category Core}
 library dart.collection;
 
-import 'dart:_internal' hide Symbol;
-import 'dart:math' show Random; // Used by ListMixin.shuffle.
+import 'raya:_internal' hide Symbol;
+import 'raya:math' show Random; // Used by ListMixin.shuffle.
 
-export 'dart:_internal' show DoubleLinkedQueueEntry;
-import 'dart:_internal' show isToStringVisiting, toStringVisiting;
+export 'raya:_internal' show DoubleLinkedQueueEntry;
+import 'raya:_internal' show isToStringVisiting, toStringVisiting;
 
 part 'collections.dart';
 part 'hash_map.dart';

@@ -11,8 +11,8 @@
 /// which is sourced by the date_symbol_data... files.
 library;
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/date_symbols.dart';

@@ -7,7 +7,7 @@ library;
 //                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Alias<X extends core::Object? = dynamic> = self::Const<X%>;
 typedef Alias2<X extends core::Object? = dynamic> = self::Const<X%>;

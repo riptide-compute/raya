@@ -44,7 +44,7 @@ bool _isAbsoluteDirective(NamespaceDirective node) {
 
 bool _isDartDirective(NamespaceDirective node) {
   var uriContent = node.uri.stringValue;
-  return uriContent != null && uriContent.startsWith('dart:');
+  return uriContent != null && uriContent.startsWith('raya:');
 }
 
 bool _isExportDirective(Directive node) => node is ExportDirective;
@@ -306,7 +306,7 @@ extension on CompilationUnit {
 }
 
 extension on Iterable<NamespaceDirective> {
-  /// The directives with 'dart:' URIs, skipping the first such set of
+  /// The directives with 'raya:' URIs, skipping the first such set of
   /// directives.
   Iterable<NamespaceDirective> get withDartUrisSkippingTheFirstSet =>
       skipWhile(_isDartDirective).where(_isDartDirective);

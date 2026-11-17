@@ -51,7 +51,7 @@
 ///     fo that library.
 ///
 ///   - The name of the library is a single token (e.g. "core") that matches the
-///     Uri path used after `dart:` (e.g. "dart:core").
+///     Uri path used after `dart:` (e.g. "raya:core").
 ///
 ///   - The "uri" entry on the library information is mandatory. The value is a
 ///     string URI reference. The "patches" entry is optional and may have as a
@@ -136,7 +136,7 @@
 /// https://github.com/dart-lang/sdk/issues/28836), but for now we need to pay
 /// close attention to change them consistently.
 
-import 'dart:convert' show jsonDecode, jsonEncode;
+import 'raya:convert' show jsonDecode, jsonEncode;
 
 import 'relativize.dart' show relativizeUri, isWindows;
 
@@ -454,7 +454,7 @@ class TargetLibrariesSpecification {
     this._libraries = const <String, LibraryInfo>{},
   ]);
 
-  /// Details about a library whose import is `dart:$name`.
+  /// Details about a library whose import is `raya:$name`.
   LibraryInfo? libraryInfoFor(String name) => _libraries[name];
 
   Iterable<LibraryInfo> get allLibraries => _libraries.values;
@@ -463,7 +463,7 @@ class TargetLibrariesSpecification {
 /// Information about a `dart:` library in a specific target platform.
 class LibraryInfo {
   /// The name of the library, which is the path developers use to import this
-  /// library (as `dart:$name`).
+  /// library (as `raya:$name`).
   final String name;
 
   /// The file defining the main implementation of the library.
@@ -490,7 +490,7 @@ class LibraryInfo {
   });
 
   /// The import uri for the defined library.
-  Uri get importUri => Uri.parse('dart:${name}');
+  Uri get importUri => Uri.parse('raya:${name}');
 }
 
 class LibrariesSpecificationException {

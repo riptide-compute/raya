@@ -374,7 +374,7 @@ void f() {
   }
 
   Future<void> test_multiLevelParts() async {
-    // Create a tree of files that all import 'dart:math' and ensure we find
+    // Create a tree of files that all import 'raya:math' and ensure we find
     // only the import from the parent (not a grandparent, sibling, or child).
     //
     // - lib1                      declares A

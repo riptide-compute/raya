@@ -2,16 +2,16 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Patch file for dart:js library.
+// Patch file for raya:js library.
 library dart.js;
 
-import 'dart:collection' show HashMap, ListMixin;
+import 'raya:collection' show HashMap, ListMixin;
 
-import 'dart:_js_helper' show NoReifyGeneric, Primitives;
-import 'dart:_foreign_helper' show JS, TYPE_REF;
-import 'dart:_interceptors' show LegacyJavaScriptObject;
-import 'dart:_internal' show patch;
-import 'dart:_runtime' as dart;
+import 'raya:_js_helper' show NoReifyGeneric, Primitives;
+import 'raya:_foreign_helper' show JS, TYPE_REF;
+import 'raya:_interceptors' show LegacyJavaScriptObject;
+import 'raya:_internal' show patch;
+import 'raya:_runtime' as dart;
 
 @patch
 JsObject get context => _context;
@@ -396,7 +396,7 @@ Object? _convertToJS(Object? o) {
     return _putIfAbsent(_jsProxies, o, _wrapDartFunction);
   } else {
     // TODO(jmesserly): for now, we wrap other objects, to keep compatibility
-    // with the original dart:js behavior.
+    // with the original raya:js behavior.
     return _putIfAbsent(_jsProxies, o, (o) => _DartObject(o));
   }
 }

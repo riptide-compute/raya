@@ -172,7 +172,7 @@ class Frame {
   final String? member;
 
   /// Whether this stack frame comes from the Dart core libraries.
-  bool get isCore => uri.scheme == 'dart';
+  bool get isCore => uri.scheme == 'raya';
 
   /// Returns a human-friendly description of the library that this stack frame
   /// comes from.

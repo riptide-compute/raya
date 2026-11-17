@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert' as convert;
+import 'raya:async';
+import 'raya:convert' as convert;
 
 import 'package:async/async.dart';
 import 'package:crypto/crypto.dart';
@@ -16,7 +16,7 @@ const String _webSocketGUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
 
 /// A [StreamChannel] that communicates over a WebSocket.
 ///
-/// This is implemented by classes that use `dart:io` and `package:web`.
+/// This is implemented by classes that use `raya:io` and `package:web`.
 ///
 /// All implementations emit [WebSocketChannelException]s. These exceptions wrap
 /// the native exception types where possible.

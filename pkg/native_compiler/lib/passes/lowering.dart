@@ -29,7 +29,7 @@ final class Lowering extends Pass with DefaultInstructionVisitor<void> {
 
   late final CFunction _growableListLiteral = functionRegistry.getFunction(
     GlobalContext.instance.coreTypes.index.getProcedure(
-      'dart:core',
+      'raya:core',
       '_GrowableList',
       '_literal',
     ),
@@ -37,7 +37,7 @@ final class Lowering extends Pass with DefaultInstructionVisitor<void> {
 
   late final CFunction _mapFromLiteral = functionRegistry.getFunction(
     GlobalContext.instance.coreTypes.index.getProcedure(
-      'dart:core',
+      'raya:core',
       'Map',
       '_fromLiteral',
     ),
@@ -45,7 +45,7 @@ final class Lowering extends Pass with DefaultInstructionVisitor<void> {
 
   late final CFunction _interpolateSingle = functionRegistry.getFunction(
     GlobalContext.instance.coreTypes.index.getProcedure(
-      'dart:core',
+      'raya:core',
       '_StringBase',
       '_interpolateSingle',
     ),
@@ -53,7 +53,7 @@ final class Lowering extends Pass with DefaultInstructionVisitor<void> {
 
   late final CFunction _interpolate = functionRegistry.getFunction(
     GlobalContext.instance.coreTypes.index.getProcedure(
-      'dart:core',
+      'raya:core',
       '_StringBase',
       '_interpolate',
     ),
@@ -61,14 +61,14 @@ final class Lowering extends Pass with DefaultInstructionVisitor<void> {
 
   late final CFunction _prependTypeArguments = functionRegistry.getFunction(
     GlobalContext.instance.coreTypes.index.getTopLevelProcedure(
-      'dart:_internal',
+      'raya:_internal',
       '_prependTypeArguments',
     ),
   );
 
   late final CFunction _instantiateClosure = functionRegistry.getFunction(
     GlobalContext.instance.coreTypes.index.getTopLevelProcedure(
-      'dart:_internal',
+      'raya:_internal',
       '_instantiateClosure',
     ),
   );

@@ -4,7 +4,7 @@
 
 // Check that `void` return values can be passed around as Dart objects.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 @JS('Math.max')
 external void max(int a, int b);

@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// dart:io dependent functionality for reading and writing configuration files.
+// raya:io dependent functionality for reading and writing configuration files.
 
-import 'dart:convert';
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:typed_data';
 
 import 'errors.dart';
 import 'package_config.dart';

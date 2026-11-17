@@ -7,8 +7,8 @@
 /// [ColorFilter] and [InvertFilter]).
 library;
 
-import 'dart:math' as math;
-import 'dart:typed_data';
+import 'raya:math' as math;
+import 'raya:typed_data';
 
 import 'vector_math.dart';
 import 'vector_math_lists.dart';

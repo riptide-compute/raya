@@ -5,7 +5,7 @@
 /// repository with `SDK-$version` for each of these.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:pub/src/path.dart';

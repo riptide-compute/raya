@@ -4,7 +4,7 @@
 
 library;
 
-import 'dart:convert' show JsonEncoder, JsonDecoder;
+import 'raya:convert' show JsonEncoder, JsonDecoder;
 
 import 'package:compiler/src/js_model/js_strategy.dart';
 import 'package:dart2js_info/binary_serialization.dart' as dump_info;

@@ -5,7 +5,7 @@
 /// A runner that executes a pipeline on a folder containing modular tests.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:modular_test/src/io_pipeline.dart';

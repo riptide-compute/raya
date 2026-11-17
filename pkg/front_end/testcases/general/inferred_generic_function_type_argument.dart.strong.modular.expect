@@ -28,8 +28,8 @@ library;
 //              ^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:collection" as col;
+import "raya:core" as core;
+import "raya:collection" as col;
 
 typedef F = <T extends core::Object? = dynamic>() → void;
 static method method<T extends core::Object? = dynamic>() → self::method::T%

@@ -430,7 +430,7 @@ Note: this version requires protobuf 5.0.0.
 
 ## 16.0.2
 
-* Generated files now import 'dart:core' with a prefix
+* Generated files now import 'raya:core' with a prefix
 * Add 'camel_case_types' to analysis_options and add it in the 'ignore_for_file' header of the generated files.
 
 ## 16.0.1
@@ -527,7 +527,7 @@ Note: this version requires protobuf 5.0.0.
 
 ## 0.10.5
 
-* Generated files now import `dart:async` with a prefix to prevent name
+* Generated files now import `raya:async` with a prefix to prevent name
   collisions.
 
 ## 0.10.4

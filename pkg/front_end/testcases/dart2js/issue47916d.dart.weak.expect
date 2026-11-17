@@ -15,7 +15,7 @@ library;
 //                 ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class A<T extends core::Object? = dynamic> extends core::Object {
   static factory •<T extends core::Object? = dynamic>() → self::A<self::A::•::T%>

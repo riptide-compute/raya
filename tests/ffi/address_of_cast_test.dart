@@ -6,8 +6,8 @@
 
 // @dart=3.5
 
-import 'dart:ffi';
-import 'dart:typed_data';
+import 'raya:ffi';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 

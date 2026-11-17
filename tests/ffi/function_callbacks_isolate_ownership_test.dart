@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Dart test program for testing dart:ffi async callbacks.
+// Dart test program for testing raya:ffi async callbacks.
 //
 // VMOptions=
 // VMOptions=--use-slow-path
@@ -13,9 +13,9 @@
 // VMOptions=--profiler --profile_vm=false
 // SharedObjects=ffi_test_functions
 
-import 'dart:ffi';
+import 'raya:ffi';
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 

@@ -11,7 +11,7 @@ library;
 //                  ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension SafeAccess<T extends core::Object? = dynamic> on core::Iterable<T%> {
   get safeFirst = self::SafeAccess|get#safeFirst;

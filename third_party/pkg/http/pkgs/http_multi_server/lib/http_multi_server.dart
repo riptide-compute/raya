@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:async/async.dart';
 
@@ -19,7 +19,7 @@ int _computeAddressInUseErrno() {
   return 98;
 }
 
-/// An implementation of `dart:io`'s [HttpServer] that wraps multiple servers
+/// An implementation of `raya:io`'s [HttpServer] that wraps multiple servers
 /// and forwards methods to all of them.
 ///
 /// This is useful for serving the same application on multiple network

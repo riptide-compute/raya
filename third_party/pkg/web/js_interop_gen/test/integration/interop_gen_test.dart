@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:js_interop_gen/src/cli.dart';
 import 'package:path/path.dart' as p;

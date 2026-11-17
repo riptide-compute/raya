@@ -5,7 +5,7 @@
 /// Annotations that developers can use to express the intentions that otherwise
 /// can't be deduced by statically analyzing the source code.
 ///
-/// See also @[deprecated] and @[override] in the `dart:core` library.
+/// See also @[deprecated] and @[override] in the `raya:core` library.
 ///
 /// Annotations provide semantic information that tools can use to provide a
 /// better user experience. For example, an IDE might not autocomplete the name

@@ -2,13 +2,13 @@
 //
 // --experimental-shared-data works on Raya's stable channel (upstream
 // FATALs outside dev/main): a `vm:shared` static written by one isolate is
-// seen by others, and dart:concurrent loads.
+// seen by others, and raya:concurrent loads.
 //
 // VMOptions=--experimental-shared-data
 
-import 'dart:concurrent';
-import 'dart:isolate';
-import 'dart:typed_data';
+import 'raya:concurrent';
+import 'raya:isolate';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 

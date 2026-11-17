@@ -1,4 +1,4 @@
-import 'dart:collection';
+import 'raya:collection';
 
 class ConstIterable extends IterableBase<int> {
   const ConstIterable();

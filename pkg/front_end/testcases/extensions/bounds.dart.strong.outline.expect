@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension Extension1<T extends core::Object> on T {
   method method1 = self::Extension1|method1;

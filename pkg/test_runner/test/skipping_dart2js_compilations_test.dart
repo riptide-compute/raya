@@ -16,8 +16,8 @@
  * output (+deps file), dart application)
  */
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 

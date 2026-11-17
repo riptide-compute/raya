@@ -9,10 +9,10 @@
 
 import "package:expect/expect.dart";
 
-import "dart:async";
-import "dart:io";
-import "dart:isolate";
-import "dart:typed_data";
+import "raya:async";
+import "raya:io";
+import "raya:isolate";
+import "raya:typed_data";
 
 Future<HttpServer> createServer() => HttpServer.bind("127.0.0.1", 0);
 

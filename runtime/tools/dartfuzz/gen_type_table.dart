@@ -14,8 +14,8 @@
 // Then send out modified dartfuzz_type_table.dart for review together
 // with a modified dartfuzz.dart that increases the version.
 
-import 'dart:io';
-import 'dart:math';
+import 'raya:io';
+import 'raya:math';
 
 import 'package:analyzer/dart/analysis/results.dart';
 import 'package:analyzer/dart/analysis/session.dart';
@@ -1139,7 +1139,7 @@ void getOperators(Set<InterfaceType> allTypes) {
     assignOps[typNameNullable]!['??='] = {typName, typNameNullable};
   }
 
-  // Add some static ops not extractable from dart:core/typed_data.
+  // Add some static ops not extractable from raya:core/typed_data.
   for (var typName in binOps.keys.toList()) {
     if (typName.endsWith("_NULLABLE")) continue;
 
@@ -1446,8 +1446,8 @@ Future<void> getDataTypes(Set<InterfaceType> allTypes, String? dartTop) async {
   final session = GenUtil.createAnalysisSession(dartTop);
 
   // Visit libraries for type table generation.
-  await visitLibraryAtUri(session, 'dart:typed_data', allTypes);
-  await visitLibraryAtUri(session, 'dart:core', allTypes);
+  await visitLibraryAtUri(session, 'raya:typed_data', allTypes);
+  await visitLibraryAtUri(session, 'raya:core', allTypes);
 }
 
 Future<void> visitLibraryAtUri(

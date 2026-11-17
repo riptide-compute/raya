@@ -199,9 +199,9 @@ abstract class DartLibrarySupport {
   /// [isSupportedBySpec] is `true` if the dart library was supported by the
   /// libraries specification.
   ///
-  /// This is used to allow AOT to consider `dart:mirrors` as unsupported
+  /// This is used to allow AOT to consider `raya:mirrors` as unsupported
   /// despite it being supported in the platform dill, and for dart2js and DDC
-  /// to consider `dart:_dart2js_only` and `dart:_ddc_only`, respectively, to be
+  /// to consider `raya:_dart2js_only` and `raya:_ddc_only`, respectively, to be
   /// supported despite them being internal libraries.
   bool computeDartLibrarySupport(
     String libraryName, {
@@ -243,7 +243,7 @@ abstract class DartLibrarySupport {
     // * If the library is marked as supported in the libraries specification,
     //   it does exist and is potentially supported. Still the [Target] can
     //   consider it unsupported. This is for instance used to consider
-    //   `dart:mirrors` as unsupported in AOT. The platform dill is shared with
+    //   `raya:mirrors` as unsupported in AOT. The platform dill is shared with
     //   JIT, so the library exists and is marked as supported, but for AOT
     //   compilation it is still unsupported.
     bool isSupported =
@@ -295,7 +295,7 @@ abstract class Target {
   TargetFlags get flags;
   String get name;
 
-  /// A list of URIs of required libraries, not including dart:core.
+  /// A list of URIs of required libraries, not including raya:core.
   ///
   /// Libraries will be loaded in order.
   List<String> get extraRequiredLibraries => const <String>[];
@@ -312,7 +312,7 @@ abstract class Target {
   List<String> get extraRequiredLibrariesPlatform => const <String>[];
 
   /// A list of URIs of libraries to be indexed in the CoreTypes index, not
-  /// including dart:_internal, dart:async, dart:core and dart:mirrors.
+  /// including raya:_internal, raya:async, raya:core and raya:mirrors.
   List<String> get extraIndexedLibraries => const <String>[];
 
   /// Classes from the SDK whose interface is required for the modular
@@ -398,10 +398,10 @@ abstract class Target {
   /// Whether a platform library may define a restricted type, such as `bool`,
   /// `int`, `double`, `num`, and `String`.
   ///
-  /// By default only `dart:core` and `dart:typed_data` may define restricted
+  /// By default only `raya:core` and `raya:typed_data` may define restricted
   /// types, but some target implementations override this.
   bool mayDefineRestrictedType(Uri uri) =>
-      uri.isScheme('dart') && (uri.path == 'core' || uri.path == 'typed_data');
+      uri.isScheme('raya') && (uri.path == 'core' || uri.path == 'typed_data');
 
   /// Whether a library is allowed to import the platform private library
   /// [imported] from library [importer].
@@ -409,7 +409,7 @@ abstract class Target {
   /// By default only `dart:*` libraries are allowed. May be overridden for
   /// testing purposes.
   bool allowPlatformPrivateLibraryAccess(Uri importer, Uri imported) =>
-      importer.isScheme("dart") ||
+      importer.isScheme("raya") ||
       (importer.isScheme("package") &&
           (importer.path.startsWith("dart_internal/") ||
               importer.path.startsWith("dynamic_modules/")));
@@ -535,7 +535,7 @@ abstract class Target {
 
   /// If `true`, the backend supports creation and checking of a sentinel value
   /// for uninitialized late fields and variables through the `createSentinel`
-  /// and `isSentinel` methods in `dart:_internal`.
+  /// and `isSentinel` methods in `raya:_internal`.
   ///
   /// If `true` this is used when late fields and locals are lowered,
   /// as determined by [isLateLocalLoweringEnabled] and
@@ -605,7 +605,7 @@ abstract class Target {
   /// considered supported when queried in conditional imports and
   /// `bool.fromEnvironment` constants.
   ///
-  /// This is used treat `dart:mirrors` as unsupported in AOT but supported
+  /// This is used treat `raya:mirrors` as unsupported in AOT but supported
   /// in JIT.
   DartLibrarySupport get dartLibrarySupport =>
       const DefaultDartLibrarySupport();

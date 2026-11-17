@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 // This is a copy of pkg/kernel/test/binary/find_sdk_dills.dart - currently I
 // don't think there's a good way of sharing it.

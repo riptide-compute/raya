@@ -7,7 +7,7 @@ library;
 //                                   ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:71:38: Error: Unexpected type 'Map<String, int>' of a spread.  Expected 'dynamic' or an Iterable.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //   var map82 = {if (oracle("foo")) ...mapToInt else ...dynVar, null};
 //                                      ^
 //
@@ -60,17 +60,17 @@ library;
 //                                                ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:93:31: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //   <int>[if (oracle("foo")) ...map];
 //                               ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:94:32: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //   <int?>{if (oracle("foo")) ...map, null};
 //                                ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:95:40: Error: Unexpected type 'List<String>' of a map spread entry.  Expected 'dynamic' or a Map.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 //   <String, int?>{if (oracle("foo")) ...["bar"], "baz": null};
 //                                        ^
 //
@@ -99,32 +99,32 @@ library;
 //                                                              ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:99:31: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //   <int>[if (oracle("foo")) ...map else 42];
 //                               ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:100:32: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //   <int?>{if (oracle("foo")) ...map else 42, null};
 //                                ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:101:40: Error: Unexpected type 'List<int>' of a map spread entry.  Expected 'dynamic' or a Map.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 //   <String, int?>{if (oracle("foo")) ...[42] else "bar": 42, "baz": null};
 //                                        ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:102:39: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //   <int>[if (oracle("foo")) 42 else ...map];
 //                                       ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:103:32: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //   <int?>{if (oracle("foo")) ...map else 42, null};
 //                                ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:104:55: Error: Unexpected type 'List<int>' of a map spread entry.  Expected 'dynamic' or a Map.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 //   <String, int?>{if (oracle("foo")) "bar": 42 else ...[42], "baz": null};
 //                                                       ^
 //
@@ -248,17 +248,17 @@ library;
 //                                                                      ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:216:48: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //   <int>[for (int i = 0; oracle("foo"); i++) ...map];
 //                                                ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:217:49: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //   <int?>{for (int i = 0; oracle("foo"); i++) ...map, null};
 //                                                 ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:218:54: Error: Unexpected type 'List<int>' of a map spread entry.  Expected 'dynamic' or a Map.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 //   <int, int?>{for (int i = 0; oracle("foo"); i++) ...list, 42: null};
 //                                                      ^
 //
@@ -287,47 +287,47 @@ library;
 //                                                                                             ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:222:62: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //   <int>[for (int i = 0; oracle("foo"); i++) if (oracle()) ...map else 42];
 //                                                              ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:223:63: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //   <int?>{for (int i = 0; oracle("foo"); i++) if (oracle()) ...map else 42, null};
 //                                                               ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:224:71: Error: Unexpected type 'List<int>' of a map spread entry.  Expected 'dynamic' or a Map.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 //   <String, int?>{for (int i = 0; oracle("foo"); i++) if (oracle()) ...list else "bar": 42, "baz": null};
 //                                                                       ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:225:70: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //   <int>[for (int i = 0; oracle("foo"); i++) if (oracle()) 42 else ...map];
 //                                                                      ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:226:71: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //   <int?>{for (int i = 0; oracle("foo"); i++) if (oracle()) 42 else ...map, null};
 //                                                                       ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:227:86: Error: Unexpected type 'List<int>' of a map spread entry.  Expected 'dynamic' or a Map.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 //   <String, int?>{for (int i = 0; oracle("foo"); i++) if (oracle()) "bar": 42 else ...list, "baz": null};
 //                                                                                      ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:234:31: Error: The type 'String' used in the 'for' loop must implement 'Iterable<dynamic>'.
-//  - 'Iterable' is from 'dart:core'.
+//  - 'Iterable' is from 'raya:core'.
 //   var list10 = [for (var i in "not iterable") i];
 //                               ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:235:30: Error: The type 'String' used in the 'for' loop must implement 'Iterable<dynamic>'.
-//  - 'Iterable' is from 'dart:core'.
+//  - 'Iterable' is from 'raya:core'.
 //   var set10 = {for (var i in "not iterable") i, null};
 //                              ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:236:30: Error: The type 'String' used in the 'for' loop must implement 'Iterable<dynamic>'.
-//  - 'Iterable' is from 'dart:core'.
+//  - 'Iterable' is from 'raya:core'.
 //   var map10 = {for (var i in "not iterable") "bar": i, "baz": null};
 //                              ^
 //
@@ -356,17 +356,17 @@ library;
 //                                      ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:240:37: Error: The type 'String' used in the 'for' loop must implement 'Stream<dynamic>'.
-//  - 'Stream' is from 'dart:async'.
+//  - 'Stream' is from 'raya:async'.
 //   var list30 = [await for (var i in "not stream") i];
 //                                     ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:241:36: Error: The type 'String' used in the 'for' loop must implement 'Stream<dynamic>'.
-//  - 'Stream' is from 'dart:async'.
+//  - 'Stream' is from 'raya:async'.
 //   var set30 = {await for (var i in "not stream") i, null};
 //                                    ^
 //
 // pkg/front_end/testcases/general/control_flow_collection_inference.dart:242:36: Error: The type 'String' used in the 'for' loop must implement 'Stream<dynamic>'.
-//  - 'Stream' is from 'dart:async'.
+//  - 'Stream' is from 'raya:async'.
 //   var map30 = {await for (var i in "not stream") "bar": i, "baz": null};
 //                                    ^
 //
@@ -422,9 +422,9 @@ library;
 //                 ^^^^^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:collection" as col;
-import "dart:async" as asy;
+import "raya:core" as core;
+import "raya:collection" as col;
+import "raya:async" as asy;
 
 class A extends core::Object {
   synthetic constructor •() → self::A
@@ -832,7 +832,7 @@ static method testIfElement(dynamic dynVar, core::List<core::int> listInt, core:
     final core::Set<dynamic> #t65 = col::LinkedHashSet::•<dynamic>();
     if(self::oracle<core::String>("foo") as{TypeError,ForDynamic} core::bool)
       #t65.{core::Set::add}{Invariant}(invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:71:38: Error: Unexpected type 'Map<String, int>' of a spread.  Expected 'dynamic' or an Iterable.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
   var map82 = {if (oracle(\"foo\")) ...mapToInt else ...dynVar, null};
                                      ^"){(dynamic) → core::bool};
     else
@@ -973,7 +973,7 @@ static method testIfElementErrors(core::Map<core::int, core::int> map) → dynam
     final core::List<core::int> #t91 = <core::int>[];
     if(self::oracle<core::String>("foo") as{TypeError,ForDynamic} core::bool)
       #t91.{core::List::add}{Invariant}(invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:93:31: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
   <int>[if (oracle(\"foo\")) ...map];
                               ^"){(core::int) → void};
   }
@@ -981,16 +981,16 @@ static method testIfElementErrors(core::Map<core::int, core::int> map) → dynam
     final core::Set<core::int?> #t92 = col::LinkedHashSet::•<core::int?>();
     if(self::oracle<core::String>("foo") as{TypeError,ForDynamic} core::bool)
       #t92.{core::Set::add}{Invariant}(invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:94:32: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
   <int?>{if (oracle(\"foo\")) ...map, null};
                                ^"){(core::int?) → core::bool};
     #t92.{core::Set::add}{Invariant}(null){(core::int?) → core::bool};
   }
   <core::String, core::int?>{invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:95:40: Error: Unexpected type 'List<String>' of a map spread entry.  Expected 'dynamic' or a Map.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
   <String, int?>{if (oracle(\"foo\")) ...[\"bar\"], \"baz\": null};
                                        ^": null, invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:95:40: Error: Unexpected type 'List<String>' of a map spread entry.  Expected 'dynamic' or a Map.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
   <String, int?>{if (oracle(\"foo\")) ...[\"bar\"], \"baz\": null};
                                        ^": null};
   {
@@ -1032,7 +1032,7 @@ static method testIfElementErrors(core::Map<core::int, core::int> map) → dynam
     final core::List<core::int> #t96 = <core::int>[];
     if(self::oracle<core::String>("foo") as{TypeError,ForDynamic} core::bool)
       #t96.{core::List::add}{Invariant}(invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:99:31: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
   <int>[if (oracle(\"foo\")) ...map else 42];
                               ^"){(core::int) → void};
     else
@@ -1042,7 +1042,7 @@ static method testIfElementErrors(core::Map<core::int, core::int> map) → dynam
     final core::Set<core::int?> #t97 = col::LinkedHashSet::•<core::int?>();
     if(self::oracle<core::String>("foo") as{TypeError,ForDynamic} core::bool)
       #t97.{core::Set::add}{Invariant}(invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:100:32: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
   <int?>{if (oracle(\"foo\")) ...map else 42, null};
                                ^"){(core::int?) → core::bool};
     else
@@ -1050,10 +1050,10 @@ static method testIfElementErrors(core::Map<core::int, core::int> map) → dynam
     #t97.{core::Set::add}{Invariant}(null){(core::int?) → core::bool};
   }
   <core::String, core::int?>{invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:101:40: Error: Unexpected type 'List<int>' of a map spread entry.  Expected 'dynamic' or a Map.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
   <String, int?>{if (oracle(\"foo\")) ...[42] else \"bar\": 42, \"baz\": null};
                                        ^": null, invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:101:40: Error: Unexpected type 'List<int>' of a map spread entry.  Expected 'dynamic' or a Map.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
   <String, int?>{if (oracle(\"foo\")) ...[42] else \"bar\": 42, \"baz\": null};
                                        ^": null};
   {
@@ -1062,7 +1062,7 @@ static method testIfElementErrors(core::Map<core::int, core::int> map) → dynam
       #t98.{core::List::add}{Invariant}(42){(core::int) → void};
     else
       #t98.{core::List::add}{Invariant}(invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:102:39: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
   <int>[if (oracle(\"foo\")) 42 else ...map];
                                       ^"){(core::int) → void};
   }
@@ -1070,7 +1070,7 @@ static method testIfElementErrors(core::Map<core::int, core::int> map) → dynam
     final core::Set<core::int?> #t99 = col::LinkedHashSet::•<core::int?>();
     if(self::oracle<core::String>("foo") as{TypeError,ForDynamic} core::bool)
       #t99.{core::Set::add}{Invariant}(invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:103:32: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
   <int?>{if (oracle(\"foo\")) ...map else 42, null};
                                ^"){(core::int?) → core::bool};
     else
@@ -1078,10 +1078,10 @@ static method testIfElementErrors(core::Map<core::int, core::int> map) → dynam
     #t99.{core::Set::add}{Invariant}(null){(core::int?) → core::bool};
   }
   <core::String, core::int?>{invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:104:55: Error: Unexpected type 'List<int>' of a map spread entry.  Expected 'dynamic' or a Map.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
   <String, int?>{if (oracle(\"foo\")) \"bar\": 42 else ...[42], \"baz\": null};
                                                       ^": null, invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:104:55: Error: Unexpected type 'List<int>' of a map spread entry.  Expected 'dynamic' or a Map.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
   <String, int?>{if (oracle(\"foo\")) \"bar\": 42 else ...[42], \"baz\": null};
                                                       ^": null};
   core::Set<dynamic> set10 = invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:106:24: Error: Both Iterable and Map spread elements encountered in ambiguous literal.
@@ -1776,7 +1776,7 @@ static method testForElementErrors(core::Map<core::int, core::int> map, core::Li
     final core::List<core::int> #t211 = <core::int>[];
     for (core::int i = 0; self::oracle<core::String>("foo") as{TypeError,ForDynamic} core::bool; i = i.{core::num::+}(1){(core::num) → core::int})
       #t211.{core::List::add}{Invariant}(invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:216:48: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
   <int>[for (int i = 0; oracle(\"foo\"); i++) ...map];
                                                ^"){(core::int) → void};
   }
@@ -1784,16 +1784,16 @@ static method testForElementErrors(core::Map<core::int, core::int> map, core::Li
     final core::Set<core::int?> #t212 = col::LinkedHashSet::•<core::int?>();
     for (core::int i = 0; self::oracle<core::String>("foo") as{TypeError,ForDynamic} core::bool; i = i.{core::num::+}(1){(core::num) → core::int})
       #t212.{core::Set::add}{Invariant}(invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:217:49: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
   <int?>{for (int i = 0; oracle(\"foo\"); i++) ...map, null};
                                                 ^"){(core::int?) → core::bool};
     #t212.{core::Set::add}{Invariant}(null){(core::int?) → core::bool};
   }
   <core::int, core::int?>{invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:218:54: Error: Unexpected type 'List<int>' of a map spread entry.  Expected 'dynamic' or a Map.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
   <int, int?>{for (int i = 0; oracle(\"foo\"); i++) ...list, 42: null};
                                                      ^": null, invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:218:54: Error: Unexpected type 'List<int>' of a map spread entry.  Expected 'dynamic' or a Map.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
   <int, int?>{for (int i = 0; oracle(\"foo\"); i++) ...list, 42: null};
                                                      ^": null};
   {
@@ -1839,7 +1839,7 @@ static method testForElementErrors(core::Map<core::int, core::int> map, core::Li
     for (core::int i = 0; self::oracle<core::String>("foo") as{TypeError,ForDynamic} core::bool; i = i.{core::num::+}(1){(core::num) → core::int})
       if(self::oracle<dynamic>() as{TypeError,ForDynamic} core::bool)
         #t216.{core::List::add}{Invariant}(invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:222:62: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
   <int>[for (int i = 0; oracle(\"foo\"); i++) if (oracle()) ...map else 42];
                                                              ^"){(core::int) → void};
       else
@@ -1850,7 +1850,7 @@ static method testForElementErrors(core::Map<core::int, core::int> map, core::Li
     for (core::int i = 0; self::oracle<core::String>("foo") as{TypeError,ForDynamic} core::bool; i = i.{core::num::+}(1){(core::num) → core::int})
       if(self::oracle<dynamic>() as{TypeError,ForDynamic} core::bool)
         #t217.{core::Set::add}{Invariant}(invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:223:63: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
   <int?>{for (int i = 0; oracle(\"foo\"); i++) if (oracle()) ...map else 42, null};
                                                               ^"){(core::int?) → core::bool};
       else
@@ -1858,10 +1858,10 @@ static method testForElementErrors(core::Map<core::int, core::int> map, core::Li
     #t217.{core::Set::add}{Invariant}(null){(core::int?) → core::bool};
   }
   <core::String, core::int?>{invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:224:71: Error: Unexpected type 'List<int>' of a map spread entry.  Expected 'dynamic' or a Map.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
   <String, int?>{for (int i = 0; oracle(\"foo\"); i++) if (oracle()) ...list else \"bar\": 42, \"baz\": null};
                                                                       ^": null, invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:224:71: Error: Unexpected type 'List<int>' of a map spread entry.  Expected 'dynamic' or a Map.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
   <String, int?>{for (int i = 0; oracle(\"foo\"); i++) if (oracle()) ...list else \"bar\": 42, \"baz\": null};
                                                                       ^": null};
   {
@@ -1871,7 +1871,7 @@ static method testForElementErrors(core::Map<core::int, core::int> map, core::Li
         #t218.{core::List::add}{Invariant}(42){(core::int) → void};
       else
         #t218.{core::List::add}{Invariant}(invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:225:70: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
   <int>[for (int i = 0; oracle(\"foo\"); i++) if (oracle()) 42 else ...map];
                                                                      ^"){(core::int) → void};
   }
@@ -1882,16 +1882,16 @@ static method testForElementErrors(core::Map<core::int, core::int> map, core::Li
         #t219.{core::Set::add}{Invariant}(42){(core::int?) → core::bool};
       else
         #t219.{core::Set::add}{Invariant}(invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:226:71: Error: Unexpected type 'Map<int, int>' of a spread.  Expected 'dynamic' or an Iterable.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
   <int?>{for (int i = 0; oracle(\"foo\"); i++) if (oracle()) 42 else ...map, null};
                                                                       ^"){(core::int?) → core::bool};
     #t219.{core::Set::add}{Invariant}(null){(core::int?) → core::bool};
   }
   <core::String, core::int?>{invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:227:86: Error: Unexpected type 'List<int>' of a map spread entry.  Expected 'dynamic' or a Map.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
   <String, int?>{for (int i = 0; oracle(\"foo\"); i++) if (oracle()) \"bar\": 42 else ...list, \"baz\": null};
                                                                                      ^": null, invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:227:86: Error: Unexpected type 'List<int>' of a map spread entry.  Expected 'dynamic' or a Map.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
   <String, int?>{for (int i = 0; oracle(\"foo\"); i++) if (oracle()) \"bar\": 42 else ...list, \"baz\": null};
                                                                                      ^": null};
   final core::int i = 0;
@@ -1927,7 +1927,7 @@ static method testForElementErrors(core::Map<core::int, core::int> map, core::Li
   core::List<dynamic> list10 = block {
     final core::List<dynamic> #t226 = <dynamic>[];
     for (dynamic i in invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:234:31: Error: The type 'String' used in the 'for' loop must implement 'Iterable<dynamic>'.
- - 'Iterable' is from 'dart:core'.
+ - 'Iterable' is from 'raya:core'.
   var list10 = [for (var i in \"not iterable\") i];
                               ^" in "not iterable" as{TypeError} core::Iterable<dynamic>)
       #t226.{core::List::add}{Invariant}(i){(dynamic) → void};
@@ -1935,7 +1935,7 @@ static method testForElementErrors(core::Map<core::int, core::int> map, core::Li
   core::Set<dynamic> set10 = block {
     final core::Set<dynamic> #t227 = col::LinkedHashSet::•<dynamic>();
     for (dynamic i in invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:235:30: Error: The type 'String' used in the 'for' loop must implement 'Iterable<dynamic>'.
- - 'Iterable' is from 'dart:core'.
+ - 'Iterable' is from 'raya:core'.
   var set10 = {for (var i in \"not iterable\") i, null};
                              ^" in "not iterable" as{TypeError} core::Iterable<dynamic>)
       #t227.{core::Set::add}{Invariant}(i){(dynamic) → core::bool};
@@ -1944,7 +1944,7 @@ static method testForElementErrors(core::Map<core::int, core::int> map, core::Li
   core::Map<core::String, dynamic> map10 = block {
     final core::Map<core::String, dynamic> #t228 = <core::String, dynamic>{};
     for (dynamic i in invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:236:30: Error: The type 'String' used in the 'for' loop must implement 'Iterable<dynamic>'.
- - 'Iterable' is from 'dart:core'.
+ - 'Iterable' is from 'raya:core'.
   var map10 = {for (var i in \"not iterable\") \"bar\": i, \"baz\": null};
                              ^" in "not iterable" as{TypeError} core::Iterable<dynamic>)
       #t228.{core::Map::[]=}{Invariant}("bar", i){(core::String, dynamic) → void};
@@ -1982,7 +1982,7 @@ static method testForElementErrors(core::Map<core::int, core::int> map, core::Li
   core::List<dynamic> list30 = block {
     final core::List<dynamic> #t232 = <dynamic>[];
     await for (dynamic i in invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:240:37: Error: The type 'String' used in the 'for' loop must implement 'Stream<dynamic>'.
- - 'Stream' is from 'dart:async'.
+ - 'Stream' is from 'raya:async'.
   var list30 = [await for (var i in \"not stream\") i];
                                     ^" in "not stream" as{TypeError} asy::Stream<dynamic>)
       #t232.{core::List::add}{Invariant}(i){(dynamic) → void};
@@ -1990,7 +1990,7 @@ static method testForElementErrors(core::Map<core::int, core::int> map, core::Li
   core::Set<dynamic> set30 = block {
     final core::Set<dynamic> #t233 = col::LinkedHashSet::•<dynamic>();
     await for (dynamic i in invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:241:36: Error: The type 'String' used in the 'for' loop must implement 'Stream<dynamic>'.
- - 'Stream' is from 'dart:async'.
+ - 'Stream' is from 'raya:async'.
   var set30 = {await for (var i in \"not stream\") i, null};
                                    ^" in "not stream" as{TypeError} asy::Stream<dynamic>)
       #t233.{core::Set::add}{Invariant}(i){(dynamic) → core::bool};
@@ -1999,7 +1999,7 @@ static method testForElementErrors(core::Map<core::int, core::int> map, core::Li
   core::Map<core::String, dynamic> map30 = block {
     final core::Map<core::String, dynamic> #t234 = <core::String, dynamic>{};
     await for (dynamic i in invalid-expression "pkg/front_end/testcases/general/control_flow_collection_inference.dart:242:36: Error: The type 'String' used in the 'for' loop must implement 'Stream<dynamic>'.
- - 'Stream' is from 'dart:async'.
+ - 'Stream' is from 'raya:async'.
   var map30 = {await for (var i in \"not stream\") \"bar\": i, \"baz\": null};
                                    ^" in "not stream" as{TypeError} asy::Stream<dynamic>)
       #t234.{core::Map::[]=}{Invariant}("bar", i){(core::String, dynamic) → void};

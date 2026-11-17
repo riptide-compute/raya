@@ -6526,7 +6526,7 @@ ObjectPattern
 
   test_object_prefixed_withTypeArgs_insideCase() {
     var parseResult = parseTestCodeWithDiagnostics('''
-import 'dart:async' as async;
+import 'raya:async' as async;
 
 void f(x) {
   switch (x) {
@@ -6556,7 +6556,7 @@ ObjectPattern
 
   test_object_prefixed_withTypeArgs_insideCast() {
     var parseResult = parseTestCodeWithDiagnostics('''
-import 'dart:async' as async;
+import 'raya:async' as async;
 
 void f(x) {
   switch (x) {
@@ -6625,7 +6625,7 @@ ObjectPattern
 
   test_object_prefixed_withTypeArgs_insideNullAssert() {
     var parseResult = parseTestCodeWithDiagnostics('''
-import 'dart:async' as async;
+import 'raya:async' as async;
 
 void f(x) {
   switch (x) {
@@ -6657,7 +6657,7 @@ NullAssertPattern
 
   test_object_prefixed_withTypeArgs_insideNullCheck() {
     var parseResult = parseTestCodeWithDiagnostics('''
-import 'dart:async' as async;
+import 'raya:async' as async;
 
 void f(x) {
   switch (x) {

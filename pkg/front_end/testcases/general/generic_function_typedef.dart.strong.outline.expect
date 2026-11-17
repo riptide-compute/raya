@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef E1<unrelated T extends core::Object? = dynamic> = () → void;
 typedef E2<unrelated T extends core::num> = () → void;

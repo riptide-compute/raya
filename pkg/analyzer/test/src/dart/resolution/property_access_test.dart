@@ -96,13 +96,13 @@ AssignmentExpression
   operator: +=
   rightHandSide: IntegerLiteral
     literal: 1
-    correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+    correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
     staticType: int
   readElement: <testLibrary>::@extension::E::@getter::foo
   readType: int
   writeElement: <testLibrary>::@extension::E::@setter::foo
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -598,13 +598,13 @@ AssignmentExpression
   operator: +=
   rightHandSide: IntegerLiteral
     literal: 1
-    correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+    correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
     staticType: int
   readElement: <testLibrary>::@class::A::@getter::foo
   readType: int
   writeElement: <testLibrary>::@class::A::@setter::foo
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -812,7 +812,7 @@ CascadeExpression
       operator: ?.
       propertyName: SimpleIdentifier
         token: isEven
-        element: dart:core::@class::int::@getter::isEven
+        element: raya:core::@class::int::@getter::isEven
         staticType: bool
       staticType: bool?
   staticType: A
@@ -1105,7 +1105,7 @@ PropertyAccess
   operator: .
   propertyName: SimpleIdentifier
     token: hashCode
-    element: dart:core::@class::Object::@getter::hashCode
+    element: raya:core::@class::Object::@getter::hashCode
     staticType: int
   staticType: int
 ''');
@@ -1132,7 +1132,7 @@ PropertyAccess
   operator: .
   propertyName: SimpleIdentifier
     token: runtimeType
-    element: dart:core::@class::Object::@getter::runtimeType
+    element: raya:core::@class::Object::@getter::runtimeType
     staticType: Type
   staticType: Type
 ''');
@@ -1159,7 +1159,7 @@ PropertyAccess
   operator: .
   propertyName: SimpleIdentifier
     token: toString
-    element: dart:core::@class::Object::@method::toString
+    element: raya:core::@class::Object::@method::toString
     staticType: String Function()
   staticType: String Function()
 ''');
@@ -1525,13 +1525,13 @@ AssignmentExpression
   operator: +=
   rightHandSide: IntegerLiteral
     literal: 1
-    correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+    correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
     staticType: int
   readElement: <testLibrary>::@extension::E::@getter::foo
   readType: int
   writeElement: <testLibrary>::@extension::E::@setter::foo
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -1638,7 +1638,7 @@ PropertyAccess
   operator: .
   propertyName: SimpleIdentifier
     token: hashCode
-    element: dart:core::@class::Object::@getter::hashCode
+    element: raya:core::@class::Object::@getter::hashCode
     staticType: int
   staticType: int
 ''');
@@ -1667,7 +1667,7 @@ PropertyAccess
   operator: .
   propertyName: SimpleIdentifier
     token: hashCode
-    element: dart:core::@class::Object::@getter::hashCode
+    element: raya:core::@class::Object::@getter::hashCode
     staticType: int
   staticType: int
 ''');
@@ -1957,7 +1957,7 @@ PropertyAccess
   operator: .
   propertyName: SimpleIdentifier
     token: hashCode
-    element: dart:core::@class::Object::@getter::hashCode
+    element: raya:core::@class::Object::@getter::hashCode
     staticType: int
   staticType: int
 ''');
@@ -2303,7 +2303,7 @@ PropertyAccess
   operator: .
   propertyName: SimpleIdentifier
     token: isEven
-    element: dart:core::@class::int::@getter::isEven
+    element: raya:core::@class::int::@getter::isEven
     staticType: bool
   staticType: bool
 ''');
@@ -2403,13 +2403,13 @@ AssignmentExpression
   operator: +=
   rightHandSide: IntegerLiteral
     literal: 1
-    correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+    correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
     staticType: int
   readElement: <testLibrary>::@class::A::@getter::foo
   readType: int
   writeElement: <testLibrary>::@class::A::@setter::foo
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }

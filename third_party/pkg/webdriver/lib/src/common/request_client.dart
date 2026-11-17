@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 
 import 'package:stack_trace/stack_trace.dart';
 import 'command_event.dart';

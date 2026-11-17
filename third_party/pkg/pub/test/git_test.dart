@@ -5,8 +5,8 @@
 @TestOn('vm')
 library;
 
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:io';
+import 'raya:typed_data';
 
 import 'package:pub/src/git.dart';
 import 'package:test/test.dart';

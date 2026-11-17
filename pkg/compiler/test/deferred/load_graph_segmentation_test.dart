@@ -96,7 +96,7 @@ void main() {
 // import.
 const Map<String, String> MEMORY_SOURCE_FILES = const {
   "main.dart": """
-import "dart:async";
+import "raya:async";
 import 'lib1.dart' deferred as lib1;
 import 'lib2.dart' deferred as lib2;
 
@@ -112,8 +112,8 @@ void main() {
 """,
   "lib1.dart": """
 library lib1;
-import "dart:async";
-import "dart:html";
+import "raya:async";
+import "raya:html";
 
 import "lib3.dart" as l3;
 import "lib4.dart" deferred as lib4_1;
@@ -130,7 +130,7 @@ foo1() {
 """,
   "lib2.dart": """
 library lib2;
-import "dart:async";
+import "raya:async";
 import "lib3.dart" as l3;
 import "lib4.dart" deferred as lib4_2;
 

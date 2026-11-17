@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert' show base64Decode, base64Encode;
+import 'raya:async';
+import 'raya:convert' show base64Decode, base64Encode;
 
 import 'package:json_rpc_2/json_rpc_2.dart' as json_rpc;
 import 'package:vm_service/vm_service.dart';

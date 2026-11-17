@@ -43,7 +43,7 @@ library;
 //        ^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension E<U extends core::Object? = dynamic> on core::String {
   get field1 = self::E|get#field1;

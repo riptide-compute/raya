@@ -4,7 +4,7 @@
 
 // ignore_for_file: unnecessary_string_escapes
 
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 import 'package:expect/expect.dart';
 import 'package:test_runner/src/static_error.dart';

@@ -31,9 +31,9 @@
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';
 
-import 'dart:async';
+import 'raya:async';
 
-import 'dart:_foreign_helper' show JS;
+import 'raya:_foreign_helper' show JS;
 
 import 'load_in_correct_order_lib1.dart' deferred as d1;
 import 'load_in_correct_order_lib2.dart' deferred as d2;

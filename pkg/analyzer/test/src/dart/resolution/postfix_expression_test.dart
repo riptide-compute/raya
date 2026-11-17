@@ -59,7 +59,7 @@ PostfixExpression
   readType: int
   writeElement: <testLibrary>::@function::f::@formalParameter::x
   writeType: int
-  element: dart:core::@class::num::@method::-
+  element: raya:core::@class::num::@method::-
   staticType: int
 ''');
   }
@@ -86,7 +86,7 @@ PostfixExpression
     readType: int
     writeElement: <testLibrary>::@function::f::@formalParameter::x
     writeType: int
-    element: dart:core::@class::num::@method::+
+    element: raya:core::@class::num::@method::+
     staticType: int
   operator: ++
   readElement: <null>
@@ -173,7 +173,7 @@ PrefixExpression
     readType: int
     writeElement: <testLibrary>::@function::f::@formalParameter::x
     writeType: int
-    element: dart:core::@class::num::@method::+
+    element: raya:core::@class::num::@method::+
     staticType: int
   readElement: <null>
   readType: InvalidType
@@ -217,7 +217,7 @@ PostfixExpression
   readType: int
   writeElement: <testLibrary>::@class::A::@method::[]=
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -256,7 +256,7 @@ PostfixExpression
   readType: int
   writeElement: <testLibrary>::@class::A::@method::[]=
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -293,7 +293,7 @@ PostfixExpression
   readType: int
   writeElement: <testLibrary>::@class::A::@method::[]=
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -344,9 +344,9 @@ PostfixExpression
     element: <null>
     staticType: null
   operator: ++
-  readElement: dart:core::@class::int
+  readElement: raya:core::@class::int
   readType: InvalidType
-  writeElement: dart:core::@class::int
+  writeElement: raya:core::@class::int
   writeType: InvalidType
   element: <null>
   staticType: InvalidType
@@ -411,7 +411,7 @@ PostfixExpression
   readType: int
   writeElement: <testLibrary>::@extensionType::A::@setter::foo
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -447,7 +447,7 @@ PostfixExpression
   readType: int
   writeElement: <testLibrary>::@class::A::@setter::x
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -484,7 +484,7 @@ PostfixExpression
   readType: int
   writeElement: package:test/a.dart::@setter::x
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -526,7 +526,7 @@ PostfixExpression
   readType: int
   writeElement: <testLibrary>::@class::A::@setter::x
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -561,7 +561,7 @@ PostfixExpression
   readType: int
   writeElement: <testLibrary>::@class::A::@setter::foo
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int?
 ''');
   }
@@ -601,7 +601,7 @@ PostfixExpression
   readType: int
   writeElement: <testLibrary>::@class::A::@setter::x
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -636,7 +636,7 @@ PostfixExpression
   readType: int
   writeElement: <testLibrary>::@class::A::@setter::x
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -693,7 +693,7 @@ PostfixExpression
   readType: double
   writeElement: <testLibrary>::@function::f::@formalParameter::x
   writeType: double
-  element: dart:core::@class::double::@method::+
+  element: raya:core::@class::double::@method::+
   staticType: double
 ''');
   }
@@ -717,7 +717,7 @@ PostfixExpression
   readType: int
   writeElement: <testLibrary>::@function::f::@formalParameter::x
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -741,7 +741,7 @@ PostfixExpression
   readType: num
   writeElement: <testLibrary>::@function::f::@formalParameter::x
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: num
 ''');
   }
@@ -772,7 +772,7 @@ PostfixExpression
   readType: int
   writeElement: <testLibrary>::@class::A::@setter::x
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -800,7 +800,7 @@ PostfixExpression
   readType: int
   writeElement: <testLibrary>::@setter::x
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -830,7 +830,7 @@ PostfixExpression
   readType: int
   writeElement: <testLibrary>::@setter::x
   writeType: num
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -981,7 +981,7 @@ IndexExpression
     literal: 'foo'
   rightBracket: ]
   element: SubstitutedMethodElementImpl
-    baseElement: dart:core::@class::Map::@method::[]
+    baseElement: raya:core::@class::Map::@method::[]
     substitution: {K: String, V: int}
   staticType: int?
 ''');
@@ -999,7 +999,7 @@ PostfixExpression
       literal: 'foo'
     rightBracket: ]
     element: SubstitutedMethodElementImpl
-      baseElement: dart:core::@class::Map::@method::[]
+      baseElement: raya:core::@class::Map::@method::[]
       substitution: {K: String, V: int}
     staticType: int?
   operator: !

@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:dart_style/dart_style.dart';
 import 'package:path/path.dart' as path;
@@ -98,7 +98,7 @@ Stream<String> listTestFiles(
             contents.contains('\npart') ||
             contents.contains('mirror') ||
             contents.contains('Directory.current =') ||
-            contents.contains('dart:isolate') ||
+            contents.contains('raya:isolate') ||
             file.path.contains('wait_for') ||
             file.path.contains('mirror') ||
             file.path.contains('non_utf8')) {
@@ -122,8 +122,8 @@ Future<Duration?> run(
   final sw = Stopwatch()..start();
   final f = File(wrapFile);
   f.writeAsStringSync('''
-import 'dart:isolate';
-import 'dart:io' as io;
+import 'raya:isolate';
+import 'raya:io' as io;
 import '$testFile' as m;
 
 wrapper(dynamic arg) {

@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:developer' as developer;
-import 'dart:ffi' as ffi;
-import 'dart:io' as io;
+import 'raya:async';
+import 'raya:developer' as developer;
+import 'raya:ffi' as ffi;
+import 'raya:io' as io;
 
 import 'package:ffi/ffi.dart' show calloc;
 import 'package:json_rpc_2/json_rpc_2.dart' as json_rpc;

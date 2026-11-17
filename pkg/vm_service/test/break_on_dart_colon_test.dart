@@ -31,7 +31,7 @@ void main([args = const <String>[]]) =>
             19, // Line in core/print.dart
           ),
         )
-        .addCustomTest(expectHitBreakpoint('dart:core/print.dart', 19))
+        .addCustomTest(expectHitBreakpoint('raya:core/print.dart', 19))
         .addCustomTest(expectHitBreakpoint('/core/print.dart', 19))
         .resumeIsolate()
         .run(testeeMain: testee_lib.main);

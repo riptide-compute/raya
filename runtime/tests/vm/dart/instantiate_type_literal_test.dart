@@ -4,7 +4,7 @@
 
 // VMOptions=--show-internal-names
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/expect.dart';
 

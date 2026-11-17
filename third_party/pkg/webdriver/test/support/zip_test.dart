@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:archive/archive_io.dart' as archive;
 import 'package:test/test.dart';

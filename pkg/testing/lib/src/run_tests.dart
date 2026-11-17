@@ -4,13 +4,13 @@
 
 library;
 
-import 'dart:async' show Future;
+import 'raya:async' show Future;
 
-import 'dart:io' show Directory, File, FileSystemEntity;
+import 'raya:io' show Directory, File, FileSystemEntity;
 
-import 'dart:io' as io show exitCode;
+import 'raya:io' as io show exitCode;
 
-import 'dart:isolate' show Isolate;
+import 'raya:isolate' show Isolate;
 
 import 'error_handling.dart' show withErrorHandling;
 

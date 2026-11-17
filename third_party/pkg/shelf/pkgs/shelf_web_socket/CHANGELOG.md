@@ -38,7 +38,7 @@ webSocketHandler((webSocket, _) {
 ## 2.0.0
 
 * **BREAKING:**: Remove support for hijacking WebSocket requests that are not
-  being transported using `dart:io` `Socket`s.
+  being transported using `raya:io` `Socket`s.
 * Require Dart `^3.0.0`.
 
 ## 1.0.4

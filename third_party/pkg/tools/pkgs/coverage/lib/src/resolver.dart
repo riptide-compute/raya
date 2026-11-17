@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:package_config/package_config.dart';
 import 'package:path/path.dart' as p;
@@ -46,7 +46,7 @@ class Resolver {
   /// import could not be resolved.
   String? resolve(String scriptUri) {
     final uri = Uri.parse(scriptUri);
-    if (uri.scheme == 'dart') {
+    if (uri.scheme == 'raya') {
       final sdkRoot = this.sdkRoot;
       if (sdkRoot == null) {
         // No sdk-root given, do not resolve dart: URIs.
@@ -70,7 +70,7 @@ class Resolver {
         ];
         filePath = p.joinAll(pathSegments);
       } else {
-        // Resolve 'dart:something' to be something/something.dart in the SDK.
+        // Resolve 'raya:something' to be something/something.dart in the SDK.
         final lib = uri.path;
         filePath = p.join(sdkRoot, lib, '$lib.dart');
       }
@@ -139,7 +139,7 @@ class BazelResolver extends Resolver {
   @override
   String? resolve(String scriptUri) {
     final uri = Uri.parse(scriptUri);
-    if (uri.scheme == 'dart') {
+    if (uri.scheme == 'raya') {
       // Ignore the SDK
       return null;
     }

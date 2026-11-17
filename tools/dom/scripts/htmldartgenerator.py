@@ -3,7 +3,7 @@
 # for details. All rights reserved. Use of this source code is governed by a
 # BSD-style license that can be found in the LICENSE file.
 """This module provides shared functionality for the system to generate
-dart:html APIs from the IDL database."""
+raya:html APIs from the IDL database."""
 
 import emitter
 from generator import AnalyzeOperation, ConstantOutputOrder, \
@@ -129,7 +129,7 @@ class HtmlDartGenerator(object):
             parent_list = ", ".join(
                 ["  %s" % (parent.id) for parent in secondary_parents])
             _logger.warn('Interface %s has duplicate parent interfaces %s - ' \
-                         'ignoring duplicates. Please file a bug with the dart:html team.' % (interface.id, parent_list))
+                         'ignoring duplicates. Please file a bug with the raya:html team.' % (interface.id, parent_list))
 
         for parent_interface in sorted(secondary_parents,
                                        key=ConstantOutputOrder):
@@ -254,7 +254,7 @@ class HtmlDartGenerator(object):
                 operation.id != '__setter__' and operation.id != '__delete__'):
             _logger.warn(
                 'Multiple type signatures for %s.%s. Please file a bug with'
-                ' the dart:html team to determine if one of these functions should be'
+                ' the raya:html team to determine if one of these functions should be'
                 ' renamed.' % (interface.id, operation.id))
 
     def _GetStringRepresentation(self, interface, operation):

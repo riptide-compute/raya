@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection' show ListBase;
-import 'dart:typed_data';
+import 'raya:collection' show ListBase;
+import 'raya:typed_data';
 
 abstract class TypedDataBuffer<E> extends ListBase<E> {
   static const int _initialLength = 8;

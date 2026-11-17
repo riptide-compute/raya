@@ -5,7 +5,7 @@
 sources: |
   main() {}
 definitions: [a, b]
-position: "dart:collection"
+position: "raya:collection"
 expression: |
   (a, b) {
     if (a._usedData != b._usedData ||

@@ -669,7 +669,7 @@ void EventHandlerImplementation::Poll(uword args) {
 }
 
 void EventHandlerImplementation::Start(EventHandler* handler) {
-  Thread::Start("dart:io EventHandler", &EventHandlerImplementation::Poll,
+  Thread::Start("raya:io EventHandler", &EventHandlerImplementation::Poll,
                 reinterpret_cast<uword>(handler));
 }
 

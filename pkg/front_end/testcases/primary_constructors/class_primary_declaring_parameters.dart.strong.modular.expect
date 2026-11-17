@@ -10,7 +10,7 @@ library;
 //                        ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class C1 extends core::Object {
   constructor •(core::int a, [core::int? b = #C1, core::int c = #C2]) → self::C1

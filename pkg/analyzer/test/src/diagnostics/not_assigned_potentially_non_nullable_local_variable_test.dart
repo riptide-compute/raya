@@ -767,7 +767,7 @@ void f() {
 
   test_futureOr_questionArgument_none() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 
 f() {
   FutureOr<int?> v;

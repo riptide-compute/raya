@@ -1270,7 +1270,7 @@ class SuggestionBuilder {
 
   /// Add a suggestion to use the [uri] in an import, export, or part directive.
   void suggestUri(String uri) {
-    var relevance = uri == 'dart:core'
+    var relevance = uri == 'raya:core'
         ? Relevance.importDartCore
         : Relevance.import;
     _addSuggestion(

@@ -1,4 +1,4 @@
-import 'dart:test';
+import 'raya:test';
 
 test() {}
 

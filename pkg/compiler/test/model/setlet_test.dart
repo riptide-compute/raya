@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 import "package:expect/expect.dart";
-import 'dart:collection';
+import 'raya:collection';
 import 'package:compiler/src/util/setlet.dart';
 
 void main() {

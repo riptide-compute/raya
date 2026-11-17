@@ -7,7 +7,7 @@
 // Tests that dill file produced with --minimal-kernel option
 // works as expected.
 
-import 'dart:io' show Platform;
+import 'raya:io' show Platform;
 
 import 'package:path/path.dart' as path;
 import 'snapshot_test_helper.dart';

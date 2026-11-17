@@ -89,7 +89,7 @@ class MixinFullResolution {
     Library enclosingLibrary = class_.enclosingLibrary;
 
     if (!librariesToBeTransformed.contains(enclosingLibrary) &&
-        enclosingLibrary.importUri.isScheme("dart")) {
+        enclosingLibrary.importUri.isScheme("raya")) {
       // If we're not asked to transform the platform libraries then we expect
       // that they will be already transformed.
       return;
@@ -297,7 +297,7 @@ class MixinFullResolution {
     // This class is now a normal class.
     class_.mixedInType = null;
 
-    // Leave breadcrumbs for backends (e.g. for dart:mirrors implementation).
+    // Leave breadcrumbs for backends (e.g. for raya:mirrors implementation).
     class_.isEliminatedMixin = true;
   }
 }

@@ -6,8 +6,8 @@
 /// create aesthetic output.
 library;
 
-import 'dart:async';
-import 'dart:io' as io;
+import 'raya:async';
+import 'raya:io' as io;
 
 /// A small utility class to make it easier to work with common ANSI escape
 /// sequences.

@@ -8,7 +8,7 @@ import 'package:expect/expect.dart';
 import 'package:expect/variations.dart' show enabledAsserts;
 import 'package:expect/async_helper.dart';
 
-import 'dart:async';
+import 'raya:async';
 
 int globalVariable = 1;
 int topLevelFoo(int param) => 1;

@@ -10,7 +10,7 @@
 //
 // Regression test for https://github.com/dart-lang/sdk/issues/54311.
 
-import 'dart:async';
+import 'raya:async';
 
 import "package:expect/expect.dart";
 

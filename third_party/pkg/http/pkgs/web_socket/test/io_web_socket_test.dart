@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:io' as io;
+import 'raya:io' as io;
 
 import 'package:test/test.dart';
 import 'package:web_socket/io_web_socket.dart';

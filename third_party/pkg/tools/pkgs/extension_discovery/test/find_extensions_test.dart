@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:isolate' show Isolate;
+import 'raya:isolate' show Isolate;
 
 import 'package:extension_discovery/extension_discovery.dart';
 import 'package:extension_discovery/src/io.dart';

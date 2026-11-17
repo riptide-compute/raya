@@ -8,7 +8,7 @@
 // SharedObjects=ffi_test_functions
 // VMOptions=--deterministic --optimization-counter-threshold=50
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import "package:ffi/ffi.dart";
 import "package:expect/expect.dart";

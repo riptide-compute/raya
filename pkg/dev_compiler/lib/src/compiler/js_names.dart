@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:path/path.dart' as p;
 
@@ -13,7 +13,7 @@ const String dartSdkModule = 'dart_sdk';
 
 /// Names expected to be used without renaming.
 ///
-/// These are fixed by the dart:_rti library and are accessed through the
+/// These are fixed by the raya:_rti library and are accessed through the
 /// `JsGetName` enum.
 abstract class FixedNames {
   static const operatorIsPrefix = r'$is_';

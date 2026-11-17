@@ -78,7 +78,7 @@ static void TestScriptJIT(const char* script_chars,
 ISOLATE_UNIT_TEST_CASE(BCECannotRemove) {
   const char* kScriptChars =
       R"(
-      import 'dart:typed_data';
+      import 'raya:typed_data';
       foo(Float64List l) {
         return l[0];
       }
@@ -92,7 +92,7 @@ ISOLATE_UNIT_TEST_CASE(BCECannotRemove) {
 ISOLATE_UNIT_TEST_CASE(BCERemoveOne) {
   const char* kScriptChars =
       R"(
-      import 'dart:typed_data';
+      import 'raya:typed_data';
       foo(Float64List l) {
         return l[1] + l[0];
       }
@@ -106,7 +106,7 @@ ISOLATE_UNIT_TEST_CASE(BCERemoveOne) {
 ISOLATE_UNIT_TEST_CASE(BCESimpleLoops) {
   const char* kScriptChars =
       R"(
-      import 'dart:typed_data';
+      import 'raya:typed_data';
       foo(Float64List l) {
         for (int i = 0; i < l.length; i++) {
           l[i] = 0;
@@ -125,7 +125,7 @@ ISOLATE_UNIT_TEST_CASE(BCESimpleLoops) {
 ISOLATE_UNIT_TEST_CASE(BCESimpleLoopsDown) {
   const char* kScriptChars =
       R"(
-      import 'dart:typed_data';
+      import 'raya:typed_data';
       foo(Float64List l) {
         for (int i = l.length - 1; i >= 0; i--) {
           l[i] = 0;
@@ -158,7 +158,7 @@ ISOLATE_UNIT_TEST_CASE(BCEModulo) {
 ISOLATE_UNIT_TEST_CASE(BCELowerTriangular) {
   const char* kScriptChars =
       R"(
-      import 'dart:typed_data';
+      import 'raya:typed_data';
       foo(Float64List l) {
         for (int i = 0; i < l.length; i++) {
           for (int j = 0; j <= i; j++) {
@@ -176,7 +176,7 @@ ISOLATE_UNIT_TEST_CASE(BCELowerTriangular) {
 ISOLATE_UNIT_TEST_CASE(BCEUpperTriangular) {
   const char* kScriptChars =
       R"(
-      import 'dart:typed_data';
+      import 'raya:typed_data';
       foo(Float64List l) {
         for (int i = 0; i < l.length; i++) {
           for (int j = i; j < l.length; j++) {
@@ -194,7 +194,7 @@ ISOLATE_UNIT_TEST_CASE(BCEUpperTriangular) {
 ISOLATE_UNIT_TEST_CASE(BCETriangularDown) {
   const char* kScriptChars =
       R"(
-      import 'dart:typed_data';
+      import 'raya:typed_data';
       foo(Float64List l) {
         for (int i = l.length - 1; i >= 0; i--) {
           for (int j = i; j >= 0; j--) {
@@ -212,7 +212,7 @@ ISOLATE_UNIT_TEST_CASE(BCETriangularDown) {
 ISOLATE_UNIT_TEST_CASE(BCENamedLength) {
   const char* kScriptChars =
       R"(
-      import 'dart:typed_data';
+      import 'raya:typed_data';
       Int8List foo(int count) {
         var x = new Int8List(count);
         for (int i = 0; i < count; i++) {
@@ -230,7 +230,7 @@ ISOLATE_UNIT_TEST_CASE(BCENamedLength) {
 ISOLATE_UNIT_TEST_CASE(BCEBubbleSort) {
   const char* kScriptChars =
       R"(
-      import 'dart:typed_data';
+      import 'raya:typed_data';
       foo(Float64List a) {
         int len = a.length;
         for (int i = len - 2; i >= 0; i--) {
@@ -254,7 +254,7 @@ ISOLATE_UNIT_TEST_CASE(BCEBubbleSort) {
 ISOLATE_UNIT_TEST_CASE(BCEArithmeticWrapAround) {
   const char* kScriptChars =
       R"(
-      import 'dart:typed_data';
+      import 'raya:typed_data';
       const kMax = 0x7fffffffffffffff;
       foo(Float64List a) {
         for (int i = kMax - 10; i < kMax; i++) {

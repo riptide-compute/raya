@@ -4,7 +4,7 @@
 
 import "package:expect/expect.dart";
 
-import "dart:io";
+import "raya:io";
 
 void testFileExistsSync() {
   var tmp = Directory.systemTemp.createTempSync('dart_file_system_exists');

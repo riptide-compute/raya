@@ -38,9 +38,9 @@ abstract class Loader {
 
   TypeBuilder computeTypeBuilder(DartType type);
 
-  /// The [LibraryBuilder] for 'dart:core'.
+  /// The [LibraryBuilder] for 'raya:core'.
   LibraryBuilder get coreLibrary;
 
-  /// The main compilation unit for 'dart:core'.
+  /// The main compilation unit for 'raya:core'.
   CompilationUnit get coreLibraryCompilationUnit;
 }

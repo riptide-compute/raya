@@ -1,6 +1,6 @@
-import 'dart:async';
-import 'dart:convert';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:typed_data';
 
 import 'package:async/async.dart';
 import 'package:tar/src/reader.dart';

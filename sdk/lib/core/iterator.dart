@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:core";
+part of "raya:core";
 
 /// An interface for getting items, one at a time, from an object.
 ///
@@ -30,7 +30,7 @@ part of "dart:core";
 /// ```
 /// **See also:**
 /// [Iteration](https://dart.dev/libraries/dart-core#iteration)
-/// in the [introduction to `dart:core`](https://dart.dev/libraries/dart-core).
+/// in the [introduction to `raya:core`](https://dart.dev/libraries/dart-core).
 abstract interface class Iterator<E> {
   /// Advances the iterator to the next element of the iteration.
   ///

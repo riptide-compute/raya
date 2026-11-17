@@ -9,7 +9,7 @@
 @ffi.DefaultAsset('package:ffinative_example/generated_bindings.dart')
 library;
 
-import 'dart:ffi' as ffi;
+import 'raya:ffi' as ffi;
 import '' as self;
 
 @ffi.Array.multi([5])

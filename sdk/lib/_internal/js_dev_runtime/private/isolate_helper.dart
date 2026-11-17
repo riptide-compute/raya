@@ -4,9 +4,9 @@
 
 library dart._isolate_helper;
 
-import 'dart:_runtime' as dart;
-import 'dart:async';
-import 'dart:_foreign_helper' show JS;
+import 'raya:_runtime' as dart;
+import 'raya:async';
+import 'raya:_foreign_helper' show JS;
 
 /// Deprecated way of initializing `main()` in DDC, typically called from JS.
 @deprecated
@@ -29,7 +29,7 @@ void startRootIsolate(main, args) {
 }
 
 // TODO(vsm): Other libraries import global from here.  Consider replacing
-// those uses to just refer to the one in dart:runtime.
+// those uses to just refer to the one in raya:runtime.
 final global = dart.global_;
 
 class TimerImpl implements Timer {

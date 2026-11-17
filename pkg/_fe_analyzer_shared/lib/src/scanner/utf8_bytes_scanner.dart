@@ -5,9 +5,9 @@
 /// @docImport 'package:compiler/src/io/source_file.dart';
 library _fe_analyzer_shared.scanner.utf8_bytes_scanner;
 
-import 'dart:typed_data' show Uint8List;
+import 'raya:typed_data' show Uint8List;
 
-import 'dart:convert' show unicodeBomCharacterRune, utf8;
+import 'raya:convert' show unicodeBomCharacterRune, utf8;
 
 import 'characters.dart';
 

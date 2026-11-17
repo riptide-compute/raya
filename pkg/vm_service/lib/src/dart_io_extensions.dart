@@ -4,8 +4,8 @@
 
 // TODO(bkonyi): autogenerate from service_extensions.md
 
-import 'dart:collection';
-import 'dart:typed_data';
+import 'raya:collection';
+import 'raya:typed_data';
 
 import 'vm_service.dart' hide Error;
 
@@ -22,7 +22,7 @@ extension DartIOExtension on VmService {
     return version;
   }
 
-  /// The `getDartIOVersion` RPC returns the available version of the dart:io
+  /// The `getDartIOVersion` RPC returns the available version of the raya:io
   /// service protocol extensions.
   Future<Version> getDartIOVersion(String isolateId) =>
       _callHelper('ext.dart.io.getVersion', isolateId);
@@ -101,7 +101,7 @@ extension DartIOExtension on VmService {
   }
 
   /// The `getHttpProfile` RPC is used to retrieve HTTP profiling information
-  /// for requests made via `dart:io`'s `HttpClient`.
+  /// for requests made via `raya:io`'s `HttpClient`.
   ///
   /// The returned [HttpProfile] will only include requests issued after
   /// `httpTimelineLogging` has been enabled or after the last
@@ -144,14 +144,14 @@ extension DartIOExtension on VmService {
   }
 
   /// The `getOpenFiles` RPC is used to retrieve the list of files currently
-  /// opened files by `dart:io` from a given isolate.
+  /// opened files by `raya:io` from a given isolate.
   Future<OpenFileList> getOpenFiles(String isolateId) => _callHelper(
         'ext.dart.io.getOpenFiles',
         isolateId,
       );
 
   /// The `getOpenFileById` RPC is used to retrieve information about files
-  /// currently opened by `dart:io` from a given isolate.
+  /// currently opened by `raya:io` from a given isolate.
   Future<OpenFile> getOpenFileById(String isolateId, int id) => _callHelper(
         'ext.dart.io.getOpenFileById',
         isolateId,
@@ -161,7 +161,7 @@ extension DartIOExtension on VmService {
       );
 
   /// The `getSpawnedProcesses` RPC is used to retrieve the list of processed opened
-  /// by `dart:io` from a given isolate
+  /// by `raya:io` from a given isolate
   Future<SpawnedProcessList> getSpawnedProcesses(String isolateId) =>
       _callHelper(
         'ext.dart.io.getSpawnedProcesses',
@@ -169,7 +169,7 @@ extension DartIOExtension on VmService {
       );
 
   /// The `getSpawnedProcessById` RPC is used to retrieve information about a process
-  /// spawned by `dart:io` from a given isolate.
+  /// spawned by `raya:io` from a given isolate.
   Future<SpawnedProcess> getSpawnedProcessById(String isolateId, int id) =>
       _callHelper(
         'ext.dart.io.getSpawnedProcessById',
@@ -842,7 +842,7 @@ class SpawnedProcessList extends Response {
   @override
   String get type => 'SpawnedProcessList';
 
-  /// A list of processes spawned through dart:io on a given isolate.
+  /// A list of processes spawned through raya:io on a given isolate.
   List<SpawnedProcessRef> get processes => UnmodifiableListView(_processes);
   final List<SpawnedProcessRef> _processes;
 }
@@ -951,7 +951,7 @@ class OpenFileList extends Response {
   @override
   String get type => 'OpenFileList';
 
-  /// A list of all files opened through dart:io on a given isolate.
+  /// A list of all files opened through raya:io on a given isolate.
   List<OpenFileRef> get files => UnmodifiableListView(_files);
   final List<OpenFileRef> _files;
 }

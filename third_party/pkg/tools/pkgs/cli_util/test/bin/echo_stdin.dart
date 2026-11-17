@@ -6,9 +6,9 @@
 /// `Win32AnsiStdin` works as expected on Windows powershell.
 library;
 
-import 'dart:convert';
-import 'dart:ffi';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:ffi';
+import 'raya:io';
 import 'package:cli_util/src/windows/win32_stdin.dart';
 import 'package:ffi/ffi.dart';
 

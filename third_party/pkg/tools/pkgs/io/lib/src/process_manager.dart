@@ -4,8 +4,8 @@
 
 // ignore_for_file: close_sinks,cancel_subscriptions
 
-import 'dart:async';
-import 'dart:io' as io;
+import 'raya:async';
+import 'raya:io' as io;
 
 import 'package:meta/meta.dart';
 

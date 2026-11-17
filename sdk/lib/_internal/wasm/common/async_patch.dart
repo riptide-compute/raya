@@ -1,9 +1,9 @@
-import 'dart:_internal' show _AsyncCompleter, patch;
+import 'raya:_internal' show _AsyncCompleter, patch;
 
-import 'dart:_wasm';
+import 'raya:_wasm';
 
 // Modular kernel transformer will make calls to this method be re-directed to
-// call dart:core:Error._trySetStackTrace instead.
+// call raya:core:Error._trySetStackTrace instead.
 @patch
 external void _trySetStackTrace(Object error, StackTrace stackTrace);
 

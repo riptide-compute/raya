@@ -16,7 +16,7 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'attribution_reporting_api.dart';
 import 'dom.dart';

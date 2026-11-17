@@ -58,7 +58,7 @@ class A implements double {}
 
   test_class_FutureOr() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class A implements FutureOr {}
 //                 ^^^^^^^^
 // [diag.implementsDisallowedClass] Classes and mixins can't implement 'FutureOr<dynamic>'.
@@ -67,7 +67,7 @@ class A implements FutureOr {}
 
   test_class_FutureOr_typeArgument() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class A implements FutureOr<int> {}
 //                 ^^^^^^^^^^^^^
 // [diag.implementsDisallowedClass] Classes and mixins can't implement 'FutureOr<int>'.
@@ -76,7 +76,7 @@ class A implements FutureOr<int> {}
 
   test_class_FutureOr_typedef() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 typedef F = FutureOr<void>;
 class A implements F {}
 //                 ^
@@ -86,7 +86,7 @@ class A implements F {}
 
   test_class_FutureOr_typeVariable() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class A<T> implements FutureOr<T> {}
 //                    ^^^^^^^^^^^
 // [diag.implementsDisallowedClass] Classes and mixins can't implement 'FutureOr<T>'.
@@ -200,7 +200,7 @@ class C = A with M implements double;
 
   test_classTypeAlias_FutureOr() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class A {}
 class M {}
 class C = A with M implements FutureOr;
@@ -300,7 +300,7 @@ ImplementsClause
   interfaces
     NamedType
       name: int
-      element: dart:core::@class::int
+      element: raya:core::@class::int
       type: int
 ''');
   }

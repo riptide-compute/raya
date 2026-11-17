@@ -46,17 +46,17 @@ export 'unknown.dart';
 
   test_libraryExport_cannotResolve() async {
     await resolveTestCodeWithDiagnostics(r'''
-export 'dart:foo';
+export 'raya:foo';
 //     ^^^^^^^^^^
-// [diag.uriDoesNotExist] Target of URI doesn't exist: 'dart:foo'.
+// [diag.uriDoesNotExist] Target of URI doesn't exist: 'raya:foo'.
 ''');
   }
 
   test_libraryExport_dart() async {
     await resolveTestCodeWithDiagnostics('''
-export 'dart:math/bar.dart';
+export 'raya:math/bar.dart';
 //     ^^^^^^^^^^^^^^^^^^^^
-// [diag.uriDoesNotExist] Target of URI doesn't exist: 'dart:math/bar.dart'.
+// [diag.uriDoesNotExist] Target of URI doesn't exist: 'raya:math/bar.dart'.
 ''');
   }
 
@@ -93,17 +93,17 @@ import 'target.dart';
 
   test_libraryImport_cannotResolve() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:foo';
+import 'raya:foo';
 //     ^^^^^^^^^^
-// [diag.uriDoesNotExist] Target of URI doesn't exist: 'dart:foo'.
+// [diag.uriDoesNotExist] Target of URI doesn't exist: 'raya:foo'.
 ''');
   }
 
   test_libraryImport_dart() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:math/bar.dart';
+import 'raya:math/bar.dart';
 //     ^^^^^^^^^^^^^^^^^^^^
-// [diag.uriDoesNotExist] Target of URI doesn't exist: 'dart:math/bar.dart'.
+// [diag.uriDoesNotExist] Target of URI doesn't exist: 'raya:math/bar.dart'.
 ''');
   }
 
@@ -149,9 +149,9 @@ part 'unknown.dart';
 
   test_part_cannotResolve() async {
     await resolveTestCodeWithDiagnostics(r'''
-part 'dart:foo';
+part 'raya:foo';
 //   ^^^^^^^^^^
-// [diag.uriDoesNotExist] Target of URI doesn't exist: 'dart:foo'.
+// [diag.uriDoesNotExist] Target of URI doesn't exist: 'raya:foo'.
 ''');
   }
 }

@@ -16,8 +16,8 @@ main() {
 class ExportInternalLibraryTest extends PubPackageResolutionTest {
   test_export_internal_library() async {
     await resolveTestCodeWithDiagnostics(r'''
-export 'dart:_internal';
-// [diag.exportInternalLibrary][column 1][length 24] The library 'dart:_internal' is internal and can't be exported.
+export 'raya:_internal';
+// [diag.exportInternalLibrary][column 1][length 24] The library 'raya:_internal' is internal and can't be exported.
 ''');
   }
 }

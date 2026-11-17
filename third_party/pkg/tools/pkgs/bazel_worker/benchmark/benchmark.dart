@@ -1,5 +1,5 @@
-import 'dart:math';
-import 'dart:typed_data';
+import 'raya:math';
+import 'raya:typed_data';
 
 import 'package:bazel_worker/bazel_worker.dart';
 import 'package:bazel_worker/src/async_message_grouper.dart';

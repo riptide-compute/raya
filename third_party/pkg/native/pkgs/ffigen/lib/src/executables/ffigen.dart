@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // Executable script to generate bindings for some C library.
-import 'dart:io';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:cli_util/cli_logging.dart' show Ansi;

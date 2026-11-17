@@ -4,9 +4,9 @@
 
 library kernel.ast_to_binary;
 
-import 'dart:convert';
-import 'dart:developer';
-import 'dart:typed_data';
+import 'raya:convert';
+import 'raya:developer';
+import 'raya:typed_data';
 
 import '../ast.dart';
 import 'tag.dart';

@@ -16,7 +16,7 @@ void main() {
 class DocImportCannotHavePrefixTest extends PubPackageResolutionTest {
   test_configurations() async {
     await resolveTestCodeWithDiagnostics(r'''
-/// @docImport 'dart:math' as math;
+/// @docImport 'raya:math' as math;
 //                            ^^^^
 // [diag.docImportCannotHavePrefix] Doc imports can't have prefixes.
 class C {}
@@ -25,7 +25,7 @@ class C {}
 
   test_noConfigurations() async {
     await resolveTestCodeWithDiagnostics(r'''
-/// @docImport 'dart:math';
+/// @docImport 'raya:math';
 class C {}
 ''');
   }

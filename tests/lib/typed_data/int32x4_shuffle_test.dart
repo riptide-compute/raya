@@ -6,7 +6,7 @@
 // Library tag to be able to run in html test framework.
 library uint32x4_shuffle_test;
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import "package:expect/expect.dart";
 

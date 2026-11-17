@@ -79,7 +79,7 @@ void f(int a, int /*[0*/b/*0]*/, int c) {
 
     // There are no marked ranges, because none of these should produce values.
     code = TestCode.parse(r'''
-import 'dart:async';
+import 'raya:async';
 
 void f(
   Iterable<int> p1,

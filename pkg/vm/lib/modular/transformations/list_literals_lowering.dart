@@ -27,14 +27,14 @@ class ListLiteralsLowering {
 
   ListLiteralsLowering(this.coreTypes)
     : _defaultFactory = coreTypes.index.getProcedure(
-        'dart:core',
+        'raya:core',
         '_GrowableList',
         '',
       );
 
   Procedure getSpecializedFactory(int length) =>
       (_specializedFactories[length - 1] ??= coreTypes.index.getProcedure(
-        'dart:core',
+        'raya:core',
         '_GrowableList',
         '_literal$length',
       ));

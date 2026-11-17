@@ -4,7 +4,7 @@
 
 // ignore_for_file: only_throw_errors
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:fake_async/fake_async.dart';
 import 'package:test/test.dart';

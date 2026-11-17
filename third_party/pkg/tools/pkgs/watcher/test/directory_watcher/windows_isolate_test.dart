@@ -6,8 +6,8 @@
 @Timeout.factor(2)
 library;
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:test/test.dart';
 import 'package:watcher/watcher.dart';

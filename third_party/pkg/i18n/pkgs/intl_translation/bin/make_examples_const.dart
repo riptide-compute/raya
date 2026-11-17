@@ -7,7 +7,7 @@
 /// Converts the examples parameter for Intl messages to be const.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:dart_style/dart_style.dart';

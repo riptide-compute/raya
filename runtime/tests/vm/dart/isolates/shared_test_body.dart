@@ -4,11 +4,11 @@
 //
 // This exercises 'vm:shared' pragma.
 
-import 'dart:async';
-import 'dart:concurrent';
-import 'dart:ffi';
-import 'dart:isolate';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:concurrent';
+import 'raya:ffi';
+import 'raya:isolate';
+import 'raya:typed_data';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';

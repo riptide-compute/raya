@@ -5,8 +5,8 @@
 @TestOn('vm')
 library;
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
@@ -134,7 +134,7 @@ Future<void> _expectReports(
   List<String> args = const [],
 }) async {
   await d.file('test.dart', '''
-    import 'dart:async';
+    import 'raya:async';
 
     import 'package:test/test.dart';
 

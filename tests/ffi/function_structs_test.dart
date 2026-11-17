@@ -2,12 +2,12 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 //
-// Dart test program for testing dart:ffi function pointers with struct
+// Dart test program for testing raya:ffi function pointers with struct
 // arguments.
 //
 // SharedObjects=ffi_test_functions
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import "package:expect/expect.dart";
 import "package:ffi/ffi.dart";

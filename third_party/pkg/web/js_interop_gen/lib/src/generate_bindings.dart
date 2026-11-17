@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:js_interop';
+import 'raya:convert';
+import 'raya:js_interop';
 
 import 'package:path/path.dart' as p;
 import 'js/filesystem_api.dart';

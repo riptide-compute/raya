@@ -301,7 +301,7 @@ library
         isConst isOriginImplicitDefault new
           reference: <testLibrary>::@enum::E::@constructor::new
           firstFragment: #F8
-          superConstructor: dart:core::@class::Enum::@constructor::new
+          superConstructor: raya:core::@class::Enum::@constructor::new
       getters
         isOriginVariable isStatic a
           reference: <testLibrary>::@enum::E::@getter::a

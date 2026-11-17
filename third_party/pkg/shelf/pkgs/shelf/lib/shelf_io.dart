@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// A Shelf adapter for handling [HttpRequest] objects from `dart:io`'s
+/// A Shelf adapter for handling [HttpRequest] objects from `raya:io`'s
 /// [HttpServer].
 ///
 /// One can provide an instance of [HttpServer] as the `requests` parameter in
@@ -21,8 +21,8 @@
 /// See [HttpResponse.bufferOutput] for more information.
 library;
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:collection/collection.dart';
 import 'package:http_parser/http_parser.dart';
@@ -228,7 +228,7 @@ Future<void> _writeResponse(
   var coding = response.headers['transfer-encoding'];
   if (coding != null && !equalsIgnoreAsciiCase(coding, 'identity')) {
     // If the response is already in a chunked encoding, de-chunk it because
-    // otherwise `dart:io` will try to add another layer of chunking.
+    // otherwise `raya:io` will try to add another layer of chunking.
     //
     // TODO(nweiz): Do this more cleanly when sdk#27886 is fixed.
     response = response.change(
@@ -241,7 +241,7 @@ Future<void> _writeResponse(
       response.contentLength == null &&
       response.mimeType != 'multipart/byteranges') {
     // If the response isn't chunked yet and there's no other way to tell its
-    // length, enable `dart:io`'s chunked encoding.
+    // length, enable `raya:io`'s chunked encoding.
     httpResponse.headers.set(HttpHeaders.transferEncodingHeader, 'chunked');
   }
 

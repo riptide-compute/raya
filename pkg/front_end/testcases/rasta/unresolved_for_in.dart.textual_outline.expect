@@ -1,4 +1,4 @@
-import 'dart:collection' as collection;
+import 'raya:collection' as collection;
 
 typedef void VoidFunction();
 

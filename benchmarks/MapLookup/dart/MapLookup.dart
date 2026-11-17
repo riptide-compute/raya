@@ -6,7 +6,7 @@
 //
 // Measures the average time needed for a lookup in Maps.
 
-import 'dart:math';
+import 'raya:math';
 
 import 'maps.dart';
 

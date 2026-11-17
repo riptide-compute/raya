@@ -8,8 +8,8 @@
 /// [CompilerContext].
 library;
 
-import 'dart:math' show min;
-import 'dart:typed_data' show Uint8List;
+import 'raya:math' show min;
+import 'raya:typed_data' show Uint8List;
 
 import 'package:_fe_analyzer_shared/src/messages/severity.dart'
     show CfeSeverity, severityPrefixes;

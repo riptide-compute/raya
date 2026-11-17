@@ -4,7 +4,7 @@
 
 library _fe_analyzer_shared.scanner.main;
 
-import 'dart:typed_data' show Uint8List;
+import 'raya:typed_data' show Uint8List;
 
 import 'io.dart' show readBytesFromFileSync;
 

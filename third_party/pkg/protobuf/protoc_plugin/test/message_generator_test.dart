@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:collection/collection.dart';
 import 'package:protoc_plugin/indenting_writer.dart';

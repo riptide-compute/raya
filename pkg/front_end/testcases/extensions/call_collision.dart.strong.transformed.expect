@@ -3,7 +3,7 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/extensions/call_collision.dart:19:6: Error: The setter 'call' isn't defined for the type 'Function'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 // Try correcting the name to the name of an existing setter, or defining a setter or field named 'call'.
 //   f1.call = 0; // Error.
 //      ^^^^
@@ -26,7 +26,7 @@ library;
 //      ^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Class extends core::Object {
   synthetic constructor •() → self::Class
@@ -48,7 +48,7 @@ static extension-member method _extension#1|get#call(lowered final self::Class? 
 static method method(core::Function f1, () → void f2, self::Class c1, self::Class? c2) → dynamic {
   f1();
   invalid-expression "pkg/front_end/testcases/extensions/call_collision.dart:19:6: Error: The setter 'call' isn't defined for the type 'Function'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
 Try correcting the name to the name of an existing setter, or defining a setter or field named 'call'.
   f1.call = 0; // Error.
      ^^^^" in f1.{<unresolved>}call = 0;

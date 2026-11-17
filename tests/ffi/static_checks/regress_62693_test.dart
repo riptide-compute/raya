@@ -6,7 +6,7 @@
 // a malformed lookupFunction call.
 // Regression test for https://github.com/dart-lang/sdk/issues/62693
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 void main() {
   final dll = DynamicLibrary.open("libc.so.6");

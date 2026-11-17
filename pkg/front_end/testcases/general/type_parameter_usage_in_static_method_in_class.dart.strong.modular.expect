@@ -123,7 +123,7 @@ library;
 //                                                ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Foo<U extends core::Object? = dynamic> extends core::Object {
   late static field invalid-type foo14;

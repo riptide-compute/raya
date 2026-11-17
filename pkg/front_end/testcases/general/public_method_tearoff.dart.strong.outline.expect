@@ -13,7 +13,7 @@ static method main() → void
 
 library;
 import self as pub;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Bar extends core::Object {
   synthetic constructor •() → pub::Bar

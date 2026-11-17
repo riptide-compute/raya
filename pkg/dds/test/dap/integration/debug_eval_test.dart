@@ -739,7 +739,7 @@ void main(List<String> args) {
       test('Uint8List', () async {
         final client = dap.client;
         final testFile = dap.createTestFile('''
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 void main(List<String> args) {
   var myList = Uint8List(10000);

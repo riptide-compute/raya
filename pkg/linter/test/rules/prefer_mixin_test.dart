@@ -19,8 +19,8 @@ abstract class BasePreferMixinTest extends LintRuleTest {
 
   Future<void> test_legacyCoreClasses() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
-import 'dart:convert';
+import 'raya:collection';
+import 'raya:convert';
 
 abstract class I with IterableMixin {}
 abstract class L with ListMixin {}
@@ -84,21 +84,21 @@ abstract class CC with [!AA!] { }
 
   test_mixedInIterableMixin() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 abstract class C with IterableMixin {}
 ''');
   }
 
   test_mixedInListMixin() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 abstract class C with ListMixin {}
 ''');
   }
 
   test_mixedInMaoMixin() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 abstract class C with MapMixin {}
 ''');
   }
@@ -113,14 +113,14 @@ class C with M {}
 
   test_mixedInSetMixin() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 abstract class C with SetMixin {}
 ''');
   }
 
   test_mixedInStringConversionSinkMixin() async {
     await assertNoDiagnostics(r'''
-import 'dart:convert';
+import 'raya:convert';
 abstract class C with StringConversionSinkMixin {}
 ''');
   }

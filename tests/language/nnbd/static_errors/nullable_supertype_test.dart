@@ -7,8 +7,8 @@
 
 // Test that it is an error to use a nullable type as a supertype.
 import 'package:expect/expect.dart';
-import 'dart:core';
-import 'dart:core' as core;
+import 'raya:core';
+import 'raya:core' as core;
 
 main() {}
 

@@ -33,7 +33,7 @@
 * `IsolateChannel` requires a separate import
   `package:stram_channel/isolate_channel.dart`.
   `package:stream_channel/stream_channel.dart` will now not trigger any platform
-  concerns due to importing `dart:isolate`.
+  concerns due to importing `raya:isolate`.
 * Remove `JsonDocumentTransformer` class. The `jsonDocument` top level is still
   available.
 * Remove `StreamChannelTransformer.typed`. Use `.cast` on the transformed

@@ -9,7 +9,7 @@ library;
 //                  ^^^^^^^^^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Class extends core::Object {
   field self::A nonNullableField = #C1;

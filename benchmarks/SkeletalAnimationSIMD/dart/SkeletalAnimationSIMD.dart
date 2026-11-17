@@ -5,7 +5,7 @@
 /// A Dart implementation of two computation kernels used for skeletal
 /// animation. SIMD version.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 import 'package:vector_math/vector_math_operations.dart';

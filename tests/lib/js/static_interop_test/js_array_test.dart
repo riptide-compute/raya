@@ -4,12 +4,12 @@
 
 // Test that JS' Array type is interoperable using static interop.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 @JS()
 external void eval(String code);
 
-// dart:js_interop top-levels do return-type checks so if the call to these
+// raya:js_interop top-levels do return-type checks so if the call to these
 // getters succeed, it's enough to know they can be interoperable.
 
 @JS()

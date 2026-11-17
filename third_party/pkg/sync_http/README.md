@@ -18,6 +18,6 @@ other events while waiting for the server to respond. As such, this synchronous
 HTTP client library is not suitable for applications that require high
 performance. Instead, such applications should use libraries built on
 asynchronous I/O, including
-[dart:io](https://api.dart.dev/stable/dart-io/dart-io-library.html)
+[raya:io](https://api.dart.dev/stable/dart-io/dart-io-library.html)
 and [package:http](https://pub.dev/packages/http), for the best 
 performance.

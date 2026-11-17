@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
+import 'raya:async';
+import 'raya:convert';
 
 import 'package:analysis_server/lsp_protocol/protocol.dart';
 import 'package:analysis_server/src/lsp/constants.dart';
@@ -45,13 +45,13 @@ mixin SharedAssistsCodeActionsTests
   Future<void> test_appliesCorrectEdits_withDocumentChangesSupport() async {
     // This code should get an assist to add a show combinator.
     const content = '''
-import '[!dart:async!]';
+import '[!raya:async!]';
 
 Future? f;
 ''';
 
     const expectedContent = '''
-import 'dart:async' show Future;
+import 'raya:async' show Future;
 
 Future? f;
 ''';
@@ -67,13 +67,13 @@ Future? f;
   Future<void> test_appliesCorrectEdits_withoutDocumentChangesSupport() async {
     // This code should get an assist to add a show combinator.
     const content = '''
-import '[!dart:async!]';
+import '[!raya:async!]';
 
 Future? f;
 ''';
 
     const expectedContent = '''
-import 'dart:async' show Future;
+import 'raya:async' show Future;
 
 Future? f;
 ''';
@@ -359,7 +359,7 @@ build() {
 
   Future<void> test_logsExecution() async {
     const content = '''
-import '[!dart:async!]';
+import '[!raya:async!]';
 
 Future? f;
 ''';

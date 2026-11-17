@@ -3,7 +3,7 @@ library test;
 // Problems in library:
 //
 // pkg/front_end/testcases/inference/generic_methods_infer_generic_instantiation.dart:25:70: Error: The argument type 'num Function(num, num)' can't be assigned to the parameter type 'int Function(Object, Object)'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   takeOOI(/*error:COULD_NOT_INFER,error:INVALID_CAST_FUNCTION*/ math.max);
 //                                                                      ^
 //
@@ -16,17 +16,17 @@ library test;
 //                                                                       ^
 //
 // pkg/front_end/testcases/inference/generic_methods_infer_generic_instantiation.dart:32:70: Error: The argument type 'num Function(num, num)' can't be assigned to the parameter type 'num Function(Object, Object)'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   takeOON(/*error:COULD_NOT_INFER,error:INVALID_CAST_FUNCTION*/ math.max);
 //                                                                      ^
 //
 // pkg/front_end/testcases/inference/generic_methods_infer_generic_instantiation.dart:33:70: Error: The argument type 'num Function(num, num)' can't be assigned to the parameter type 'num Function(Object, Object)'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   takeOOO(/*error:COULD_NOT_INFER,error:INVALID_CAST_FUNCTION*/ math.max);
 //                                                                      ^
 //
 // pkg/front_end/testcases/inference/generic_methods_infer_generic_instantiation.dart:46:65: Error: The argument type 'num Function(num, num)' can't be assigned to the parameter type 'int Function(Object, Object)'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   takeOOI(/*error:COULD_NOT_INFER,error:INVALID_CAST_FUNCTION*/ min);
 //                                                                 ^
 //
@@ -39,27 +39,27 @@ library test;
 //                                                                        ^
 //
 // pkg/front_end/testcases/inference/generic_methods_infer_generic_instantiation.dart:49:65: Error: The argument type 'num Function(num, num)' can't be assigned to the parameter type 'num Function(Object, Object)'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   takeOON(/*error:COULD_NOT_INFER,error:INVALID_CAST_FUNCTION*/ min);
 //                                                                 ^
 //
 // pkg/front_end/testcases/inference/generic_methods_infer_generic_instantiation.dart:50:65: Error: The argument type 'num Function(num, num)' can't be assigned to the parameter type 'num Function(Object, Object)'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   takeOOO(/*error:COULD_NOT_INFER,error:INVALID_CAST_FUNCTION*/ min);
 //                                                                 ^
 //
 // pkg/front_end/testcases/inference/generic_methods_infer_generic_instantiation.dart:74:19: Error: The argument type 'num Function(num, num)' can't be assigned to the parameter type 'num Function(Object, Object)'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   takeOON(new C().m);
 //                   ^
 //
 // pkg/front_end/testcases/inference/generic_methods_infer_generic_instantiation.dart:76:19: Error: The argument type 'num Function(num, num)' can't be assigned to the parameter type 'num Function(Object, Object)'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   takeOOO(new C().m);
 //                   ^
 //
 // pkg/front_end/testcases/inference/generic_methods_infer_generic_instantiation.dart:83:19: Error: The argument type 'num Function(num, num)' can't be assigned to the parameter type 'int Function(Object, Object)'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   takeOOI(new C().m);
 //                   ^
 //
@@ -72,10 +72,10 @@ library test;
 //                   ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
-import "dart:math" as math;
-import "dart:math" show min;
+import "raya:math" as math;
+import "raya:math" show min;
 
 class C extends core::Object {
   synthetic constructor •() → self::C
@@ -95,7 +95,7 @@ static method test() → dynamic {
   self::takeIIO(#C2);
   self::takeDDO(#C3);
   self::takeOOI(invalid-expression "pkg/front_end/testcases/inference/generic_methods_infer_generic_instantiation.dart:25:70: Error: The argument type 'num Function(num, num)' can't be assigned to the parameter type 'int Function(Object, Object)'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   takeOOI(/*error:COULD_NOT_INFER,error:INVALID_CAST_FUNCTION*/ math.max);
                                                                      ^" in #C4 as{TypeError} (core::Object, core::Object) → core::int);
   self::takeIDI(invalid-expression "pkg/front_end/testcases/inference/generic_methods_infer_generic_instantiation.dart:27:71: Error: The argument type 'num Function(num, num)' can't be assigned to the parameter type 'int Function(double, int)'.
@@ -105,11 +105,11 @@ static method test() → dynamic {
     /*error:COULD_NOT_INFER,error:ARGUMENT_TYPE_NOT_ASSIGNABLE*/ math.max,
                                                                       ^" in #C4 as{TypeError} (core::int, core::double) → core::double);
   self::takeOON(invalid-expression "pkg/front_end/testcases/inference/generic_methods_infer_generic_instantiation.dart:32:70: Error: The argument type 'num Function(num, num)' can't be assigned to the parameter type 'num Function(Object, Object)'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   takeOON(/*error:COULD_NOT_INFER,error:INVALID_CAST_FUNCTION*/ math.max);
                                                                      ^" in #C4 as{TypeError} (core::Object, core::Object) → core::num);
   self::takeOOO(invalid-expression "pkg/front_end/testcases/inference/generic_methods_infer_generic_instantiation.dart:33:70: Error: The argument type 'num Function(num, num)' can't be assigned to the parameter type 'num Function(Object, Object)'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   takeOOO(/*error:COULD_NOT_INFER,error:INVALID_CAST_FUNCTION*/ math.max);
                                                                      ^" in #C4 as{TypeError} (core::Object, core::Object) → core::num);
   self::takeIII(#C6);
@@ -122,7 +122,7 @@ static method test() → dynamic {
   self::takeIIO(#C6);
   self::takeDDO(#C7);
   self::takeOOI(invalid-expression "pkg/front_end/testcases/inference/generic_methods_infer_generic_instantiation.dart:46:65: Error: The argument type 'num Function(num, num)' can't be assigned to the parameter type 'int Function(Object, Object)'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   takeOOI(/*error:COULD_NOT_INFER,error:INVALID_CAST_FUNCTION*/ min);
                                                                 ^" in #C8 as{TypeError} (core::Object, core::Object) → core::int);
   self::takeIDI(invalid-expression "pkg/front_end/testcases/inference/generic_methods_infer_generic_instantiation.dart:47:72: Error: The argument type 'num Function(num, num)' can't be assigned to the parameter type 'int Function(double, int)'.
@@ -132,11 +132,11 @@ static method test() → dynamic {
   takeDID(/*error:COULD_NOT_INFER,error:ARGUMENT_TYPE_NOT_ASSIGNABLE*/ min);
                                                                        ^" in #C8 as{TypeError} (core::int, core::double) → core::double);
   self::takeOON(invalid-expression "pkg/front_end/testcases/inference/generic_methods_infer_generic_instantiation.dart:49:65: Error: The argument type 'num Function(num, num)' can't be assigned to the parameter type 'num Function(Object, Object)'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   takeOON(/*error:COULD_NOT_INFER,error:INVALID_CAST_FUNCTION*/ min);
                                                                 ^" in #C8 as{TypeError} (core::Object, core::Object) → core::num);
   self::takeOOO(invalid-expression "pkg/front_end/testcases/inference/generic_methods_infer_generic_instantiation.dart:50:65: Error: The argument type 'num Function(num, num)' can't be assigned to the parameter type 'num Function(Object, Object)'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   takeOOO(/*error:COULD_NOT_INFER,error:INVALID_CAST_FUNCTION*/ min);
                                                                 ^" in #C8 as{TypeError} (core::Object, core::Object) → core::num);
   self::takeIII(new self::C::•().{self::C::m}{<T extends core::num>(T, T) → T}<core::int>);
@@ -149,15 +149,15 @@ static method test() → dynamic {
   self::takeIIO(new self::C::•().{self::C::m}{<T extends core::num>(T, T) → T}<core::int>);
   self::takeDDO(new self::C::•().{self::C::m}{<T extends core::num>(T, T) → T}<core::double>);
   self::takeOON(invalid-expression "pkg/front_end/testcases/inference/generic_methods_infer_generic_instantiation.dart:74:19: Error: The argument type 'num Function(num, num)' can't be assigned to the parameter type 'num Function(Object, Object)'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   takeOON(new C().m);
                   ^" in (new self::C::•().{self::C::m}{<T extends core::num>(T, T) → T}<core::num>) as{TypeError} (core::Object, core::Object) → core::num);
   self::takeOOO(invalid-expression "pkg/front_end/testcases/inference/generic_methods_infer_generic_instantiation.dart:76:19: Error: The argument type 'num Function(num, num)' can't be assigned to the parameter type 'num Function(Object, Object)'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   takeOOO(new C().m);
                   ^" in (new self::C::•().{self::C::m}{<T extends core::num>(T, T) → T}<core::num>) as{TypeError} (core::Object, core::Object) → core::num);
   self::takeOOI(invalid-expression "pkg/front_end/testcases/inference/generic_methods_infer_generic_instantiation.dart:83:19: Error: The argument type 'num Function(num, num)' can't be assigned to the parameter type 'int Function(Object, Object)'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   takeOOI(new C().m);
                   ^" in (new self::C::•().{self::C::m}{<T extends core::num>(T, T) → T}<core::num>) as{TypeError} (core::Object, core::Object) → core::int);
   self::takeIDI(invalid-expression "pkg/front_end/testcases/inference/generic_methods_infer_generic_instantiation.dart:86:19: Error: The argument type 'num Function(num, num)' can't be assigned to the parameter type 'int Function(double, int)'.

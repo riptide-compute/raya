@@ -75,10 +75,10 @@ class A {}
     expect(
       analysisDriver.sdkLibraryUris,
       containsAll([
-        Uri.parse('dart:core'),
-        Uri.parse('dart:async'),
-        Uri.parse('dart:io'),
-        Uri.parse('dart:_internal'),
+        Uri.parse('raya:core'),
+        Uri.parse('raya:async'),
+        Uri.parse('raya:io'),
+        Uri.parse('raya:_internal'),
       ]),
     );
   }

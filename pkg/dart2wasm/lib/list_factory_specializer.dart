@@ -37,57 +37,57 @@ class ListFactorySpecializer {
 
   ListFactorySpecializer(CoreTypes coreTypes)
     : _listEmptyFactory = coreTypes.index.getProcedure(
-        'dart:core',
+        'raya:core',
         'List',
         'empty',
       ),
       _listFilledFactory = coreTypes.index.getProcedure(
-        'dart:core',
+        'raya:core',
         'List',
         'filled',
       ),
       _listGenerateFactory = coreTypes.index.getProcedure(
-        'dart:core',
+        'raya:core',
         'List',
         'generate',
       ),
       _growableListFactory = coreTypes.index.getProcedure(
-        'dart:_list',
+        'raya:_list',
         'GrowableList',
         '',
       ),
       _growableListEmptyFactory = coreTypes.index.getProcedure(
-        'dart:_list',
+        'raya:_list',
         'GrowableList',
         'empty',
       ),
       _growableListFilledFactory = coreTypes.index.getProcedure(
-        'dart:_list',
+        'raya:_list',
         'GrowableList',
         'filled',
       ),
       _growableListGenerateFactory = coreTypes.index.getProcedure(
-        'dart:_list',
+        'raya:_list',
         'GrowableList',
         'generate',
       ),
       _fixedListFactory = coreTypes.index.getProcedure(
-        'dart:_list',
+        'raya:_list',
         'ModifiableFixedLengthList',
         '',
       ),
       _fixedListEmptyFactory = coreTypes.index.getProcedure(
-        'dart:_list',
+        'raya:_list',
         'ModifiableFixedLengthList',
         'empty',
       ),
       _fixedListFilledFactory = coreTypes.index.getProcedure(
-        'dart:_list',
+        'raya:_list',
         'ModifiableFixedLengthList',
         'filled',
       ),
       _fixedListGenerateFactory = coreTypes.index.getProcedure(
-        'dart:_list',
+        'raya:_list',
         'ModifiableFixedLengthList',
         'generate',
       ) {

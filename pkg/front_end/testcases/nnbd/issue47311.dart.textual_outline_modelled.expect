@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 
 class Bar1 implements Foo1<Object> {
   void method<T extends Object>(Baz<T> x) {}

@@ -6,8 +6,8 @@
 //
 // Anyone can run this, and is welcome to.
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:cli_util/cli_logging.dart';
 import 'package:path/path.dart' as path;

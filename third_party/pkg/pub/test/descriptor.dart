@@ -5,7 +5,7 @@
 /// Pub-specific test descriptors.
 library;
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:pub/src/language_version.dart';
 import 'package:pub/src/oauth2.dart';

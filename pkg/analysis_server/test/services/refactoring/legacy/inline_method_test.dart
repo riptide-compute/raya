@@ -131,7 +131,7 @@ class A {
 
   Future<void> test_bad_async_intoSyncStar() async {
     await indexTestUnit(r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   Future<int> get ^test async => 42;
   Iterable<Future<int>> foo() sync* {
@@ -148,7 +148,7 @@ class A {
 
   Future<void> test_bad_async_targetIsSync_doesNotReturnFuture() async {
     await indexTestUnit(r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   Future<int> get ^test async => 42;
   double foo() {
@@ -166,7 +166,7 @@ class A {
 
   Future<void> test_bad_asyncStar() async {
     await indexTestUnit(r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   Stream<int> ^test() async* {
     yield 1;
@@ -1487,7 +1487,7 @@ T? tryCast<T>(Object? value) => switch (value) {
 
   Future<void> test_getter_async_targetIsAsync() async {
     await indexTestUnit(r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   Future<int> get ^test async => 42;
   Future<int> foo() async {
@@ -1498,7 +1498,7 @@ class A {
     _createRefactoring();
     // validate change
     return _assertSuccessfulRefactoring(r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   Future<int> foo() async {
     return 42;
@@ -1509,7 +1509,7 @@ class A {
 
   Future<void> test_getter_async_targetIsAsyncStar() async {
     await indexTestUnit(r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   Future<int> get ^test async => 42;
   Stream<int> foo() async* {
@@ -1520,7 +1520,7 @@ class A {
     _createRefactoring();
     // validate change
     return _assertSuccessfulRefactoring(r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   Stream<int> foo() async* {
     yield await 42;
@@ -1531,7 +1531,7 @@ class A {
 
   Future<void> test_getter_async_targetIsSync() async {
     await indexTestUnit(r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   Future<int> get ^test async => 42;
   Future<int> foo() {
@@ -1542,7 +1542,7 @@ class A {
     _createRefactoring();
     // validate change
     return _assertSuccessfulRefactoring(r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   Future<int> foo() async {
     return 42;
@@ -1553,7 +1553,7 @@ class A {
 
   Future<void> test_getter_async_targetIsSync2() async {
     await indexTestUnit(r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   Future<int> get ^test async => 42;
   Future<int> foo1() {
@@ -1567,7 +1567,7 @@ class A {
     _createRefactoring();
     // validate change
     return _assertSuccessfulRefactoring(r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   Future<int> foo1() async {
     return 42;
@@ -2003,7 +2003,7 @@ void f() {
 
   Future<void> test_method_async() async {
     await indexTestUnit(r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   Future<int> ^test() async => 42;
   Future<int> foo() {
@@ -2014,7 +2014,7 @@ class A {
     _createRefactoring();
     // validate change
     return _assertSuccessfulRefactoring(r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   Future<int> foo() async {
     return 42;
@@ -2025,7 +2025,7 @@ class A {
 
   Future<void> test_method_async2() async {
     await indexTestUnit(r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   Future<int> foo() async => 42;
   Future<int> ^test() async => await foo();
@@ -2037,7 +2037,7 @@ class A {
     _createRefactoring();
     // validate change
     return _assertSuccessfulRefactoring(r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   Future<int> foo() async => 42;
   Future bar() async {

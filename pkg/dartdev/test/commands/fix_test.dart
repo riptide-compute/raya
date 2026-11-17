@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:path/path.dart' as path;
 import 'package:test/test.dart';
@@ -636,7 +636,7 @@ linter:
     test('--apply (unused imports require a second pass)', () async {
       p = project(
         mainSrc: '''
-import 'dart:math';
+import 'raya:math';
 
 var x = "";
 ''',

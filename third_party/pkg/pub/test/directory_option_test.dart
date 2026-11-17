@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:pub/src/path.dart';
 import 'package:shelf/shelf.dart' as shelf;

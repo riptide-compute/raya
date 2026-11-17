@@ -8,7 +8,7 @@
 import "package:expect/expect.dart";
 import "package:expect/variations.dart" as v;
 
-import "dart:math" show pow;
+import "raya:math" show pow;
 
 var smallNumber = 1234567890; //   is 31-bit integer.
 var mediumNumber = 1234567890123456; // is 53-bit integer

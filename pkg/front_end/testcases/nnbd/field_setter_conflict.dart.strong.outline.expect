@@ -17,7 +17,7 @@ library;
 //      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 part field_setter_conflict_part.dart;
 static field core::int? topLevelFieldInMainSetterInPart;

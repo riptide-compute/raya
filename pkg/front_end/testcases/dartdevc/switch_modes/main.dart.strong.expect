@@ -7,7 +7,7 @@ import "org-dartlang-testcase:///main_lib2.dart";
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class EnumLike extends core::Object /*hasConstConstructor*/  {
   final field core::int value;
@@ -29,7 +29,7 @@ class EnumLike extends core::Object /*hasConstConstructor*/  {
 library;
 import self as self3;
 import "main_lib1.dart" as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///main_lib1.dart";
 

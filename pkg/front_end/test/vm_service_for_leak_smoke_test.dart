@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'utils/suite_utils.dart' show limitToArgument;
 import "vm_service_for_leak_detection.dart" as helper;

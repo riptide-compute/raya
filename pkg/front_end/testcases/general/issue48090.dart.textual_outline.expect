@@ -1,4 +1,4 @@
-import 'dart:isolate';
+import 'raya:isolate';
 
 void main() {}
 

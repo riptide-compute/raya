@@ -6,7 +6,7 @@
 @TestOn('mac-os')
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:test/test.dart';
 

@@ -42,7 +42,7 @@ class DirectiveSortPriority {
   factory DirectiveSortPriority(String uri, DirectiveSortKind kind) {
     switch (kind) {
       case DirectiveSortKind.import:
-        if (uri.startsWith('dart:')) {
+        if (uri.startsWith('raya:')) {
           return DirectiveSortPriority.IMPORT_SDK;
         } else if (uri.startsWith('package:')) {
           return DirectiveSortPriority.IMPORT_PKG;
@@ -52,7 +52,7 @@ class DirectiveSortPriority {
           return DirectiveSortPriority.IMPORT_REL;
         }
       case DirectiveSortKind.export:
-        if (uri.startsWith('dart:')) {
+        if (uri.startsWith('raya:')) {
           return DirectiveSortPriority.EXPORT_SDK;
         } else if (uri.startsWith('package:')) {
           return DirectiveSortPriority.EXPORT_PKG;

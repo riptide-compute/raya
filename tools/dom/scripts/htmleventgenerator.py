@@ -2,7 +2,7 @@
 # Copyright (c) 2012, the Dart project authors.  Please see the AUTHORS file
 # for details. All rights reserved. Use of this source code is governed by a
 # BSD-style license that can be found in the LICENSE file.
-"""This module provides functionality to generate dart:html event classes."""
+"""This module provides functionality to generate raya:html event classes."""
 
 import logging
 import monitored

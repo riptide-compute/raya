@@ -7,8 +7,8 @@
 // Library tag to be able to run in html test framework.
 library float64x2_clamp_test;
 
-import 'dart:math';
-import 'dart:typed_data';
+import 'raya:math';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 

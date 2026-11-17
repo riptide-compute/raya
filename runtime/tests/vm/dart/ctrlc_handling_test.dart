@@ -6,8 +6,8 @@
 // dart.exe does not get in a way.
 //
 
-import 'dart:ffi';
-import 'dart:io';
+import 'raya:ffi';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 

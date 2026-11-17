@@ -6,8 +6,8 @@
 /// benchmarks can run.
 library;
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:analyzer_testing/package_root.dart';
 import 'package:path/path.dart' as path;

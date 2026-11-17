@@ -4,8 +4,8 @@
 //
 // Dart test program for testing file creation.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import "package:expect/expect.dart";
 import "package:path/path.dart";

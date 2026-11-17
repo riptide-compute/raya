@@ -131,7 +131,7 @@ bool h0(int expected) => false;
 void b1() {}
 ''');
     await computeSuggestions('''
-import 'dart:async';
+import 'raya:async';
 import 'a.dart';
 class B0 {}
 String b0() => true;
@@ -167,7 +167,7 @@ bool h0(int expected) => false;
 void b1() {}
 ''');
     await computeSuggestions('''
-import 'dart:async';
+import 'raya:async';
 import 'a.dart';
 class B0 {}
 String b0() => true;
@@ -259,7 +259,7 @@ bool h0(int expected) => false;
 void b1() {}
 ''');
     await computeSuggestions('''
-import 'dart:async';
+import 'raya:async';
 import 'a.dart';
 class B0 {}
 String b0(f0()) => true;
@@ -294,7 +294,7 @@ bool h0(int expected) => false;
 void b0() {}
 ''');
     await computeSuggestions('''
-import 'dart:async';
+import 'raya:async';
 import 'a.dart';
 class B0 {
   String bar(f0()) => true;
@@ -670,7 +670,7 @@ suggestions
   Future<void> test_block() async {
     // not imported
     newFile('$testPackageLibPath/ab.dart', '''
-export "dart:math" hide max;
+export "raya:math" hide max;
 class A0 {
   int x0 = 0;
 }
@@ -799,7 +799,7 @@ suggestions
   Future<void> test_block_final() async {
     // not imported
     newFile('$testPackageLibPath/ab.dart', '''
-export "dart:math" hide max;
+export "raya:math" hide max;
 class A0 {
   int x0 = 0;
 }
@@ -919,7 +919,7 @@ suggestions
   Future<void> test_block_final_final() async {
     // not imported
     newFile('$testPackageLibPath/ab.dart', '''
-export "dart:math" hide max;
+export "raya:math" hide max;
 class A0 {
   int x0 = 0;
 }
@@ -1011,7 +1011,7 @@ suggestions
   Future<void> test_block_final_var() async {
     // not imported
     newFile('$testPackageLibPath/ab.dart', '''
-export "dart:math" hide max;
+export "raya:math" hide max;
 class A0 {
   int x0 = 0;
 }
@@ -1103,7 +1103,7 @@ suggestions
   Future<void> test_block_identifier_partial() async {
     // not imported
     newFile('$testPackageLibPath/ab.dart', '''
-export "dart:math" hide max;
+export "raya:math" hide max;
 class A {
   int x0 = 0;
 }
@@ -1281,7 +1281,7 @@ suggestions
   Future<void> test_block_local_function() async {
     // not imported
     newFile('$testPackageLibPath/ab.dart', '''
-export "dart:math" hide max;
+export "raya:math" hide max;
 class A {
   int x = 0;
 }
@@ -1362,7 +1362,7 @@ suggestions
   Future<void> test_block_partial_results() async {
     // not imported
     newFile('$testPackageLibPath/ab.dart', '''
-export "dart:math" hide max;
+export "raya:math" hide max;
 class A {
   int x = 0;
 }
@@ -2251,7 +2251,7 @@ suggestions
     allowedIdentifiers = {'KeyEvent'};
     printerConfiguration.withLibraryUri = true;
     await computeSuggestions('''
-import 'dart:html';
+import 'raya:html';
 KeyE^
 ''');
     assertResponse(r'''
@@ -2260,7 +2260,7 @@ replacement
 suggestions
   KeyEvent
     kind: class
-    libraryUri: dart:html
+    libraryUri: raya:html
 ''');
   }
 
@@ -2948,7 +2948,7 @@ suggestions
   Future<void> test_forStatement_initializer() async {
     allowedIdentifiers = {'Object'};
     await computeSuggestions('''
-import 'dart:math';
+import 'raya:math';
 void f() {
   List l0;
   for (^) {}
@@ -3501,31 +3501,31 @@ replacement
 suggestions
   dart:
     kind: import
-  dart:async
+  raya:async
     kind: import
-  dart:collection
+  raya:collection
     kind: import
-  dart:convert
+  raya:convert
     kind: import
-  dart:ffi
+  raya:ffi
     kind: import
-  dart:html
+  raya:html
     kind: import
-  dart:io
+  raya:io
     kind: import
-  dart:isolate
+  raya:isolate
     kind: import
-  dart:js
+  raya:js
     kind: import
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:math
+  raya:math
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:test/test.dart
     kind: import
-  dart:core
+  raya:core
     kind: import
 ''');
   }
@@ -3638,7 +3638,7 @@ class C {
 ''');
     await computeSuggestions('''
 import 'a.dart';
-import "dart:math" as m0;
+import "raya:math" as m0;
 void f() {
   new ^
   String x = "hello";
@@ -3739,7 +3739,7 @@ class A0 {
 ''');
     await computeSuggestions('''
 import 'a.dart';
-import "dart:async";
+import "raya:async";
 int T1 = 0;
 F5() {}
 class B0 {
@@ -4890,7 +4890,7 @@ suggestions
 
   Future<void> test_new_instance() async {
     await computeSuggestions('''
-import "dart:math";
+import "raya:math";
 class A0 {
   x() {
     new R0().^

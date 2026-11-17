@@ -7,8 +7,8 @@
 // These micro benchmarks track the speed of doing mem-copies when copying
 // structs.
 
-import 'dart:ffi';
-import 'dart:math';
+import 'raya:ffi';
+import 'raya:math';
 
 import 'package:args/args.dart';
 import 'package:ffi/ffi.dart';

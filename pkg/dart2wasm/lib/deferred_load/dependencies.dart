@@ -21,19 +21,19 @@ class DependenciesCollector {
   final Map<TreeNode, ProcedureAttributesMetadata> procedureAttributeMetadata;
 
   late final _checkLibraryIsLoadedFromLoadId = _coreTypes.index.getProcedure(
-    'dart:_internal',
+    'raya:_internal',
     LibraryIndex.topLevel,
     'checkLibraryIsLoadedFromLoadId',
   );
 
   late final _loadLibraryFromLoadId = _coreTypes.index.getProcedure(
-    'dart:_internal',
+    'raya:_internal',
     LibraryIndex.topLevel,
     'loadLibraryFromLoadId',
   );
 
   late final _exportWasmFunction = _coreTypes.index.getTopLevelMember(
-    'dart:_internal',
+    'raya:_internal',
     'exportWasmFunction',
   );
 

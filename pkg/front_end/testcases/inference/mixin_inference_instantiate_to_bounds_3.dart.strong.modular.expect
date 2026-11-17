@@ -3,7 +3,7 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/inference/mixin_inference_instantiate_to_bounds_3.dart:13:25: Error: Inferred type argument 'Comparable<dynamic>' doesn't conform to the bound 'Comparable<Y>' of the type variable 'Y' on 'M0'.
-//  - 'Comparable' is from 'dart:core'.
+//  - 'Comparable' is from 'raya:core'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 // class A extends M1 with M0 {}
 //                         ^
@@ -12,7 +12,7 @@ library;
 //             ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class I<X extends core::Object? = dynamic> extends core::Object {
   synthetic constructor •() → self::I<self::I::X%>

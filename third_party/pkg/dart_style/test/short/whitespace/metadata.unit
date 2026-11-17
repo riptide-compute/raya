@@ -2,18 +2,18 @@
 >>> force newline before directives
 @deprecated library foo;
 
-@deprecated import 'dart:io';
+@deprecated import 'raya:io';
 
-@deprecated export 'dart:io';
+@deprecated export 'raya:io';
 <<< 3.6
 @deprecated
 library foo;
 
 @deprecated
-import 'dart:io';
+import 'raya:io';
 
 @deprecated
-export 'dart:io';
+export 'raya:io';
 >>> metadata on part
 @foo part "part.dart";
 <<< 3.6

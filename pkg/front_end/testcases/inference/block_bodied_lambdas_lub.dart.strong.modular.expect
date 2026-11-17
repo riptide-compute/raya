@@ -1,9 +1,9 @@
 library test;
 import self as self;
-import "dart:core" as core;
-import "dart:math" as math;
+import "raya:core" as core;
+import "raya:math" as math;
 
-import "dart:math" show Random;
+import "raya:math" show Random;
 
 static method test2(core::List<core::num> o) → dynamic {
   core::Iterable<core::num> y = o.{core::Iterable::map}<core::num>((core::num x) → core::num {

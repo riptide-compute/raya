@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async' show Future;
-import 'dart:convert' show JsonEncoder, json;
-import 'dart:io' show File;
+import 'raya:async' show Future;
+import 'raya:convert' show JsonEncoder, json;
+import 'raya:io' show File;
 
 import 'package:pub/src/package_config.dart';
 import 'package:pub/src/path.dart';

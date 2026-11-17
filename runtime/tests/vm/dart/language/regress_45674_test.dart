@@ -10,7 +10,7 @@ import "package:expect/expect.dart";
 // Program generated as:
 //   dart dartfuzz.dart --seed 3586617624 --no-fp --no-ffi --flat
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 Int32x4List var14 = Int32x4List(5);
 Map<bool, int> var58 = {false: -5, true: -16, false: 22};

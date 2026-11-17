@@ -7,8 +7,8 @@
 // Verifies that cancelling subscription from inside of the event handler
 // works as expected, does not result in crash or hang.
 
-import "dart:async";
-import "dart:io";
+import "raya:async";
+import "raya:io";
 
 import "package:path/path.dart";
 

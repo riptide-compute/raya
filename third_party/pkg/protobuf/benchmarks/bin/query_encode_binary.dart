@@ -6,7 +6,7 @@ import 'package:protobuf_benchmarks/benchmark_base.dart';
 import 'package:protobuf_benchmarks/generated/f0.pb.dart' as f0;
 import 'package:protobuf_benchmarks/readfile.dart';
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 Uint8List? sink;
 

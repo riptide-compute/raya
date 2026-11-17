@@ -5,8 +5,8 @@
 @Timeout(Duration(seconds: 120))
 library;
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:test/test.dart';
 

@@ -1,4 +1,4 @@
-import 'dart:_js_helper';
+import 'raya:_js_helper';
 
 class Class {
   Class.generative();

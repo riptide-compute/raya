@@ -28,7 +28,7 @@
 // comments and adds it to the collected comments. This requires an issue.log
 // file as described in [parseIssueFile].
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:status_file/canonical_status_file.dart';

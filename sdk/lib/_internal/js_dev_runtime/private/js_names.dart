@@ -4,8 +4,8 @@
 
 library dart._js_names;
 
-import 'dart:_runtime' as dart show typeTagSymbol;
-import 'dart:_foreign_helper' show JS;
+import 'raya:_runtime' as dart show typeTagSymbol;
+import 'raya:_foreign_helper' show JS;
 
 // TODO(nshahan) Is this ever useful for DDC?
 String? unmangleGlobalNameIfPreservedAnyways(String name) => null;

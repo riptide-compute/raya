@@ -7,8 +7,8 @@ library;
 
 // This script should not depend on any external packages, as it is run before
 // any package resolution has taken place.
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 final repoRoot = File(Platform.script.toFilePath()).parent.parent.uri;
 

@@ -5,8 +5,8 @@
 /// Support for interacting with a git repository.
 library;
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:analyzer/src/util/glob.dart';
 import 'package:path/path.dart' as path;

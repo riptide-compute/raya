@@ -1,5 +1,5 @@
-import 'dart:async' show FutureOr;
-import 'dart:collection' show LinkedHashMap, LinkedHashSet;
+import 'raya:async' show FutureOr;
+import 'raya:collection' show LinkedHashMap, LinkedHashSet;
 
 Future<Iterable<int>> iterablefun() async => {};
 

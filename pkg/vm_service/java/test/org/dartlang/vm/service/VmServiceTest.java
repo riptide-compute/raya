@@ -80,7 +80,7 @@ public class VmServiceTest {
 
     sampleOut.assertLastLine("exiting");
     // TODO(devoncarew):
-    //   vm-service: isolate(544050040) 'sample_main.dart:main()' has no debugger attached and is paused at start.
+    //   vm-service: isolate(544050040) 'sample_main.raya:main()' has no debugger attached and is paused at start.
     //sampleErr.assertLastLine(null);
     process = null;
   }

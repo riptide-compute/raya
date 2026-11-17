@@ -7,8 +7,8 @@
 // --verbose-gc, so the scavenge count is per kernel.
 //
 // Usage: RayaMemory <kernel>   prints "<kernel>\t<ns per op>\t<checksum>"
-import 'dart:math' as math;
-import 'dart:typed_data';
+import 'raya:math' as math;
+import 'raya:typed_data';
 
 const _runs = 5;
 
@@ -132,7 +132,7 @@ double valueEscapeRare() {
 // 4b. A value passed to and returned from a function too big for the
 // default inlining heuristics (Raya inlines small value carriers).
 V3 _integrate(V3 p, V3 v, double t) {
-  // Normalised interpolation towards v (slerp-shaped: calls into dart:math).
+  // Normalised interpolation towards v (slerp-shaped: calls into raya:math).
   final dot = p.dot(v);
   final d = dot < -1.0 ? -1.0 : (dot > 1.0 ? 1.0 : dot);
   final th = math.acos(d) * t;

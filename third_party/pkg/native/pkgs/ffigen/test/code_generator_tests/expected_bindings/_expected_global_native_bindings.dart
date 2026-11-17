@@ -9,7 +9,7 @@
 @ffi.DefaultAsset('test')
 library;
 
-import 'dart:ffi' as ffi;
+import 'raya:ffi' as ffi;
 
 @ffi.Native<EmptyStruct>()
 external EmptyStruct globalStruct;

@@ -2,7 +2,7 @@
 
 * Clarified the behavior of response headers in API documentation comments.
 * Make it more clear that `close` must be called for correctness.
-* Replace references to `dart:web` with `package:web` dartdoc.
+* Replace references to `raya:web` with `package:web` dartdoc.
 * Preserve header cases in `IOClient`.
 * Fix a [bug](https://github.com/dart-lang/http/issues/1934) to release the
   underlying connection when an `AbortableRequest` is aborted before its body is read.
@@ -147,11 +147,11 @@
 
 ### New Features
 
-* The regular `Client` factory constructor is now usable anywhere that `dart:io`
-  or `dart:html` are available, and will give you an `IoClient` or
+* The regular `Client` factory constructor is now usable anywhere that `raya:io`
+  or `raya:html` are available, and will give you an `IoClient` or
   `BrowserClient` respectively.
 * The `package:http/http.dart` import is now safe to use on the web (or
-  anywhere that either `dart:io` or `dart:html` are available).
+  anywhere that either `raya:io` or `raya:html` are available).
 
 ### Breaking Changes
 
@@ -190,11 +190,11 @@
 ## 0.11.3+11
 
 * Fix the SDK constraint to only include SDK versions that support importing
-  `dart:io` everywhere.
+  `raya:io` everywhere.
 
 ## 0.11.3+10
 
-* Stop using `dart:mirrors`.
+* Stop using `raya:mirrors`.
 
 ## 0.11.3+9
 
@@ -256,7 +256,7 @@
 
 ## 0.11.1
 
-* Expose the `IOClient` class which wraps a `dart:io` `HttpClient`.
+* Expose the `IOClient` class which wraps a `raya:io` `HttpClient`.
 
 ## 0.11.0+1
 
@@ -265,14 +265,14 @@
 
 ## 0.11.0
 
-* The package no longer depends on `dart:io`. The `BrowserClient` class in
+* The package no longer depends on `raya:io`. The `BrowserClient` class in
   `package:http/browser_client.dart` can now be used to make requests on the
   browser.
 
-* Change `MultipartFile.contentType` from `dart:io`'s `ContentType` type to
+* Change `MultipartFile.contentType` from `raya:io`'s `ContentType` type to
   `http_parser`'s `MediaType` type.
 
-* Exceptions are now of type `ClientException` rather than `dart:io`'s
+* Exceptions are now of type `ClientException` rather than `raya:io`'s
   `HttpException`.
 
 ## 0.10.0

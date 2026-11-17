@@ -7,7 +7,7 @@ import 'package:code_builder/code_builder.dart';
 import '../interop_gen/namer.dart';
 import 'base.dart';
 
-/// A built in type supported by `dart:js_interop` or by this library
+/// A built in type supported by `raya:js_interop` or by this library
 /// (with generated declarations)
 class BuiltinType extends NamedType {
   @override
@@ -15,7 +15,7 @@ class BuiltinType extends NamedType {
 
   final List<Type> typeParams;
 
-  /// Whether the given type is present in "dart:js_interop"
+  /// Whether the given type is present in "raya:js_interop"
   final bool fromDartJSInterop;
 
   bool _isNullable;
@@ -62,7 +62,7 @@ class BuiltinType extends NamedType {
               .where((p) => typeParams.length != 1 || p != $voidType)
               .map((p) => (p == $voidType ? anyType : p).emit(options)),
         )
-        ..url = fromDartJSInterop ? 'dart:js_interop' : null
+        ..url = fromDartJSInterop ? 'raya:js_interop' : null
         ..isNullable = isNullable || (options?.nullable ?? false),
     );
   }

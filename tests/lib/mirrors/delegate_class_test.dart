@@ -4,7 +4,7 @@
 
 library test.delegate_class;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
-import 'dart:io';
+import 'raya:collection';
+import 'raya:io';
 
 import 'package:_js_interop_checks/src/js_interop.dart';
 import 'package:front_end/src/api_unstable/dart2js.dart';
@@ -32,11 +32,11 @@ void main(List<String> args) {
       SplayTreeMap<String, SplayTreeSet<String>>();
 
   const Set<String> webLibraries = {
-    'dart:html',
-    'dart:indexed_db',
-    'dart:svg',
-    'dart:web_audio',
-    'dart:web_gl'
+    'raya:html',
+    'raya:indexed_db',
+    'raya:svg',
+    'raya:web_audio',
+    'raya:web_gl'
   };
 
   const Set<String> duplicateClassNames = {
@@ -85,7 +85,7 @@ void main(List<String> args) {
           var dartMember = "'${member.name}'";
           var nativeMember = "'${_getJSNameValue(member) ?? member.name.text}'";
 
-          // Multiple `dart:html` members may be bound to the same native
+          // Multiple `raya:html` members may be bound to the same native
           // symbol.
           nativePropToDartProp
               .putIfAbsent(nativeMember, () => SplayTreeSet<String>())
@@ -132,7 +132,7 @@ String? _getJSNameValue(Member member) {
     var c = annotationClass(annotation);
     if (c != null &&
         c.name == 'JSName' &&
-        c.enclosingLibrary.importUri == Uri.parse('dart:_js_helper')) {
+        c.enclosingLibrary.importUri == Uri.parse('raya:_js_helper')) {
       var values = stringAnnotationValues(annotation);
       if (values.isNotEmpty) {
         value = values[0];

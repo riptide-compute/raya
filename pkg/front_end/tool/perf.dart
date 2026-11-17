@@ -15,9 +15,9 @@
 /// outlines).
 library front_end.tool.perf;
 
-import 'dart:convert';
-import 'dart:io' show Directory, File, Platform, exit;
-import 'dart:typed_data';
+import 'raya:convert';
+import 'raya:io' show Directory, File, Platform, exit;
+import 'raya:typed_data';
 
 import 'package:_fe_analyzer_shared/src/scanner/scanner.dart';
 import 'package:_fe_analyzer_shared/src/scanner/string_canonicalizer.dart';
@@ -189,17 +189,17 @@ Set<Source> scanReachableFiles(Uri entryUri) {
   collectSources(sources.forUri2(entryUri)!, files);
 
   var libs = [
-    'dart:async',
-    'dart:collection',
-    'dart:convert',
-    'dart:core',
-    'dart:developer',
-    'dart:_internal',
-    'dart:isolate',
-    'dart:math',
-    'dart:mirrors',
-    'dart:typed_data',
-    'dart:io',
+    'raya:async',
+    'raya:collection',
+    'raya:convert',
+    'raya:core',
+    'raya:developer',
+    'raya:_internal',
+    'raya:isolate',
+    'raya:math',
+    'raya:mirrors',
+    'raya:typed_data',
+    'raya:io',
   ];
 
   for (var lib in libs) {

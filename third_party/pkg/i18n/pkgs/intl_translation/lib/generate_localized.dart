@@ -11,8 +11,8 @@
 /// in test/message_extract/generate_from_json.dart
 library;
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:intl/intl.dart';
 import 'package:path/path.dart' as path;
@@ -381,7 +381,7 @@ abstract class DataMapMessageGeneration extends MessageGeneration {
   @override
   String get extraImports =>
       '''
-import 'dart:convert';
+import 'raya:convert';
 
 import '${generatedFilePrefix}messages_all.dart' show evaluateJsonTemplate;
 ''';
@@ -486,7 +486,7 @@ String? evaluateJsonTemplate(dynamic input, List<dynamic> args) {
 // This is a library that looks up messages for specific locales by
 // delegating to the appropriate library.
 // @dart=2.12
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:$intlImportPath/intl.dart';
 import 'package:$intlImportPath/message_lookup_by_library.dart';
@@ -631,7 +631,7 @@ class CodeMapMessageGeneration extends JsonMessageGeneration {
   String get extraImports =>
       '''
 ${super.extraImports}
-import 'dart:collection';
+import 'raya:collection';
 ''';
 
   @override

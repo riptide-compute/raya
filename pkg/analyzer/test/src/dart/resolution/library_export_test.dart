@@ -19,7 +19,7 @@ void main() {
 class ExportDirectiveResolutionTest extends PubPackageResolutionTest {
   test_inLibrary_combinators_hide() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-export 'dart:math' hide Random;
+export 'raya:math' hide Random;
 ''');
 
     var node = result.findNode.singleExportDirective;
@@ -27,27 +27,27 @@ export 'dart:math' hide Random;
 ExportDirective
   exportKeyword: export
   uri: SimpleStringLiteral
-    literal: 'dart:math'
+    literal: 'raya:math'
   combinators
     HideCombinator
       keyword: hide
       hiddenNames
         SimpleIdentifier
           token: Random
-          element: dart:math::@class::Random
+          element: raya:math::@class::Random
           staticType: null
   semicolon: ;
   libraryExport: LibraryExport
     uri: DirectiveUriWithLibrary
-      uri: dart:math
+      uri: raya:math
 ''');
   }
 
   test_inLibrary_combinators_hide_unresolved() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-export 'dart:math' hide Unresolved;
+export 'raya:math' hide Unresolved;
 //                      ^^^^^^^^^^
-// [diag.undefinedHiddenName] The library 'dart:math' doesn't export a member with the hidden name 'Unresolved'.
+// [diag.undefinedHiddenName] The library 'raya:math' doesn't export a member with the hidden name 'Unresolved'.
 ''');
 
     var node = result.findNode.singleExportDirective;
@@ -55,7 +55,7 @@ export 'dart:math' hide Unresolved;
 ExportDirective
   exportKeyword: export
   uri: SimpleStringLiteral
-    literal: 'dart:math'
+    literal: 'raya:math'
   combinators
     HideCombinator
       keyword: hide
@@ -67,13 +67,13 @@ ExportDirective
   semicolon: ;
   libraryExport: LibraryExport
     uri: DirectiveUriWithLibrary
-      uri: dart:math
+      uri: raya:math
 ''');
   }
 
   test_inLibrary_combinators_show() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-export 'dart:math' show Random;
+export 'raya:math' show Random;
 ''');
 
     var node = result.findNode.singleExportDirective;
@@ -81,27 +81,27 @@ export 'dart:math' show Random;
 ExportDirective
   exportKeyword: export
   uri: SimpleStringLiteral
-    literal: 'dart:math'
+    literal: 'raya:math'
   combinators
     ShowCombinator
       keyword: show
       shownNames
         SimpleIdentifier
           token: Random
-          element: dart:math::@class::Random
+          element: raya:math::@class::Random
           staticType: null
   semicolon: ;
   libraryExport: LibraryExport
     uri: DirectiveUriWithLibrary
-      uri: dart:math
+      uri: raya:math
 ''');
   }
 
   test_inLibrary_combinators_show_unresolved() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-export 'dart:math' show Unresolved;
+export 'raya:math' show Unresolved;
 //                      ^^^^^^^^^^
-// [diag.undefinedShownName] The library 'dart:math' doesn't export a member with the shown name 'Unresolved'.
+// [diag.undefinedShownName] The library 'raya:math' doesn't export a member with the shown name 'Unresolved'.
 ''');
 
     var node = result.findNode.singleExportDirective;
@@ -109,7 +109,7 @@ export 'dart:math' show Unresolved;
 ExportDirective
   exportKeyword: export
   uri: SimpleStringLiteral
-    literal: 'dart:math'
+    literal: 'raya:math'
   combinators
     ShowCombinator
       keyword: show
@@ -121,7 +121,7 @@ ExportDirective
   semicolon: ;
   libraryExport: LibraryExport
     uri: DirectiveUriWithLibrary
-      uri: dart:math
+      uri: raya:math
 ''');
   }
 

@@ -15,7 +15,7 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:math' show pow;
+import 'raya:math' show pow;
 
 var smallNumber = new BigInt.from(1234567890); //   is 31-bit integer.
 var mediumNumber = new BigInt.from(1234567890123456); // is 53-bit integer

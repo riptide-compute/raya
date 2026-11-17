@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef R = (core::String, core::String);
 static field (core::int, core::int) record = (1, 2);

@@ -14,21 +14,21 @@ library;
 // import 'package:non_existing_package/file.dart';
 //        ^
 //
-// pkg/front_end/testcases/dartdevc/unresolved_imports/main.dart:9:8: Error: Dart library 'dart:ui' is not available on this platform.
-// import 'dart:ui';
+// pkg/front_end/testcases/dartdevc/unresolved_imports/main.dart:9:8: Error: Dart library 'raya:ui' is not available on this platform.
+// import 'raya:ui';
 //        ^
-// Context: The unavailable library 'dart:ui' is imported through these paths:
+// Context: The unavailable library 'raya:ui' is imported through these paths:
 //
-//     main.dart => dart:ui
+//     main.dart => raya:ui
 //
 //
 import self as self;
 
-import "dart:html";
-import "dart:js";
-import "dart:io";
-import "dart:isolate";
-import "dart:ui";
+import "raya:html";
+import "raya:js";
+import "raya:io";
+import "raya:isolate";
+import "raya:ui";
 import "org-dartlang-testcase:///non_existing_file";
 import "package:existing_package/non_existing_package_file.dart";
 import "package:non_existing_package/file.dart";

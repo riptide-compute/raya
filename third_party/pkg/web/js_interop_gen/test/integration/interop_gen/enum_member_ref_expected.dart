@@ -2,7 +2,7 @@
 // ignore_for_file: non_constant_identifier_names, unnecessary_ignore
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'dart:js_interop' as _i1;
+import 'raya:js_interop' as _i1;
 
 extension type const TaskScope._(int _) {
   static const TaskScope Global = TaskScope._(1);

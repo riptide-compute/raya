@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 const dart2wasm = !bool.fromEnvironment('dart.library.html');
 const ddc = const bool.fromEnvironment('dart.library._ddc_only');

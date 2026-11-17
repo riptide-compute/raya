@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:test_api/src/backend/runtime.dart'; // ignore: implementation_imports
 import '../executable_settings.dart';

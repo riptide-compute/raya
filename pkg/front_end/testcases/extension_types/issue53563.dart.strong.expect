@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef A<X extends core::Object? = dynamic> = self::B<X%>% /* erasure=core::int, declared=! */;
 extension type B<T extends core::Object? = dynamic>(core::int it) {

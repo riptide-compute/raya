@@ -8,7 +8,7 @@
 // tear-offs), in JIT and AOT. Measured by
 // benchmarks/RayaMemory (tool/raya_bench_memory.sh); this pins the IL.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 import 'package:vm/testing/il_matchers.dart';

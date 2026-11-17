@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 //
 
-import "dart:io";
+import "raya:io";
 
 main() {
   bool serverOnClosed = false;

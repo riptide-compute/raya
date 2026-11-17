@@ -127,7 +127,7 @@
   `lib/protocol/protocol_generated.dart` that implement `Enum`: These classes
   are all now proper Dart enums. Each such enum no longer has a static `VALUES`
   field, no a public constructor. Each enum value also no longer has an
-  instance getter, `name` (though the `EnumName` extension in `dart:core`
+  instance getter, `name` (though the `EnumName` extension in `raya:core`
   provides a `name` instance getter). The instances of each enum are also now
   considered exhaustive (which may trigger new diagnostics on existing switch
   statements and switch expressions).

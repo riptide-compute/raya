@@ -18,7 +18,7 @@ static method errors() → dynamic {
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Foo extends core::Object {
   synthetic constructor •() → self2::Foo
@@ -28,7 +28,7 @@ class Foo extends core::Object {
 
 library;
 import self as self3;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Foo extends core::Object {
   synthetic constructor •() → self3::Foo

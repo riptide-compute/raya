@@ -6,8 +6,8 @@
 
 import "package:expect/expect.dart";
 
-import "dart:io";
-import "dart:isolate";
+import "raya:io";
+import "raya:isolate";
 
 import "process_test_util.dart";
 

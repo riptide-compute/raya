@@ -5,7 +5,7 @@
 // Test that `JSAny?` can be used in some guaranteed ways to interact with
 // cross-origin objects.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'package:expect/expect.dart';
 

@@ -136,7 +136,7 @@ extension type NonNullableNestedGenericExtensionType<T extends self::Object>(sel
 """;
 
 (Component, TypeParserEnvironment) parseSdk() {
-  Uri uri = Uri.parse("dart:core");
+  Uri uri = Uri.parse("raya:core");
   TypeParserEnvironment environment = new TypeParserEnvironment(uri, uri);
   Library library =
       parseLibrary(uri, mockSdk + testSdk, environment: environment)

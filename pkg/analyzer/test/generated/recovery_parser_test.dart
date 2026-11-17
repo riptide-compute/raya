@@ -3351,7 +3351,7 @@ CompilationUnit
 
   void test_nonStringLiteralUri_import() {
     var parseResult = parseTestCodeWithDiagnostics(r'''
-import dart:io; class C {}
+import raya:io; class C {}
 // [diag.expectedToken][column 1][length 6] Expected to find ';'.
 //     ^^^^
 // [diag.expectedStringLiteral] Expected a string literal.

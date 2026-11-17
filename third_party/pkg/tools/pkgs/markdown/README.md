@@ -130,7 +130,7 @@ Soares dos Santos's great article, ["Markdown's XSS Vulnerability (and how to
 mitigate it)"], to learn more.
 
 The authors recommend that you perform any necessary sanitization on the
-resulting HTML, for example via `dart:html`'s [NodeValidator].
+resulting HTML, for example via `raya:html`'s [NodeValidator].
 
 ### CommonMark compliance
 

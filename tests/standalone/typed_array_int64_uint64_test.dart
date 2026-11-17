@@ -10,9 +10,9 @@ library TypedArray;
 import 'package:expect/async_helper.dart';
 import "package:expect/expect.dart";
 
-import 'dart:async';
-import 'dart:isolate';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:isolate';
+import 'raya:typed_data';
 
 main() {
   test(int64_receiver);

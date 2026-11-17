@@ -34,7 +34,7 @@
 ## 0.1.1
 
 - Add the ability to create a `package:web_socket` `WebSocket` given a
-  `dart:io` `WebSocket`.
+  `raya:io` `WebSocket`.
 
 ## 0.1.0
 

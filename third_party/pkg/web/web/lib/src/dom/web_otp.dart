@@ -14,7 +14,7 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 typedef OTPCredentialTransportType = String;
 extension type OTPCredentialRequestOptions._(JSObject _) implements JSObject {

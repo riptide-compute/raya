@@ -4,7 +4,7 @@
 
 library;
 
-export 'dart:async' show Future;
+export 'raya:async' show Future;
 
 export 'src/discover.dart';
 

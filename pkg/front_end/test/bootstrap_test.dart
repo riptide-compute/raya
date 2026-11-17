@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' show Directory, File, Platform;
-import 'dart:typed_data';
+import 'raya:io' show Directory, File, Platform;
+import 'raya:typed_data';
 
 import 'package:expect/async_helper.dart' show asyncEnd, asyncStart;
 import 'package:front_end/src/base/command_line_options.dart';

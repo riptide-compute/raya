@@ -4,9 +4,9 @@
 
 // ignore_for_file: close_sinks
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:io/io.dart' hide sharedStdIn;
 import 'package:path/path.dart' as p;

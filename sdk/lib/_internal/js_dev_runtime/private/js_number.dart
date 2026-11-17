@@ -2,13 +2,13 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:_interceptors";
+part of "raya:_interceptors";
 
-/// Only used as an interceptor by dart:_rti library for number values that look
+/// Only used as an interceptor by raya:_rti library for number values that look
 /// like an integer.
 final class JSInt extends JSNumber implements int {}
 
-/// Only used as an interceptor by dart:_rti library for number values that look
+/// Only used as an interceptor by raya:_rti library for number values that look
 /// like a double.
 final class JSNumNotInt extends JSNumber implements double {}
 

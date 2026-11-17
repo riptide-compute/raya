@@ -4,7 +4,7 @@
 
 // ignore_for_file: prefer_function_declarations_over_variables
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:example/AboutPage_messages.g.dart';
 

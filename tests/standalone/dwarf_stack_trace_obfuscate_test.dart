@@ -4,7 +4,7 @@
 
 // VMOptions=--dwarf-stack-traces --save-debugging-info=$TEST_COMPILATION_DIR/dwarf_obfuscate.so --obfuscate
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/config.dart';
 import 'package:native_stack_traces/native_stack_traces.dart';

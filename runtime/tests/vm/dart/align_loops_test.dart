@@ -9,7 +9,7 @@
 //   and then verify that [alignedFunction1] and [alignedFunction2] are
 //   aligned.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 // Having a static call to this function verifies that relocation works
 // as expected even when caller needs to be aligned.

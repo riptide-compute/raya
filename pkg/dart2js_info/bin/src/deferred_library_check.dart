@@ -35,7 +35,7 @@
 /// specification.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:args/command_runner.dart';
 

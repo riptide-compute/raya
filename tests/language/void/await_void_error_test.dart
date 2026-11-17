@@ -4,7 +4,7 @@
 
 // Test that it is an error to await an expression of type `void`.
 
-import "dart:async";
+import "raya:async";
 
 void v;
 List<void> vs = [null];

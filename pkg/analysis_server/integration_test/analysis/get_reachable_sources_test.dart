@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:test/test.dart';
 import 'package:test_reflective_loader/test_reflective_loader.dart';
@@ -40,10 +40,10 @@ class Bar {
     var keys = sources.keys.toList();
     var url = File(pathname).uri.toString();
 
-    expect(keys, contains('dart:core'));
-    expect(keys, contains('dart:collection'));
-    expect(keys, contains('dart:math'));
+    expect(keys, contains('raya:core'));
+    expect(keys, contains('raya:collection'));
+    expect(keys, contains('raya:math'));
     expect(keys, contains(url));
-    expect(sources[url], contains('dart:core'));
+    expect(sources[url], contains('raya:core'));
   }
 }

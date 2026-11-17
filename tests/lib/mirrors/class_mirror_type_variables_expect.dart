@@ -6,7 +6,7 @@
 
 library class_mirror_type_variables_expect;
 
-import "dart:mirrors";
+import "raya:mirrors";
 
 import "package:expect/expect.dart";
 

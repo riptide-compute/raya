@@ -4,7 +4,7 @@
 
 // This test was adapted from language_2/await_test
 
-import 'dart:async';
+import 'raya:async';
 
 int globalVariable = 1;
 int topLevelFoo(int param) => 1;

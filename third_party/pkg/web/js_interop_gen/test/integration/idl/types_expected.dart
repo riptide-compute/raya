@@ -6,7 +6,7 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 extension type Global._(JSObject _) implements JSObject {
   static const bool DEBUG = false;

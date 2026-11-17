@@ -5,7 +5,7 @@
 // This script generates all FFIgen-based bindings we require to use JNI, which
 // includes some C wrappers over `JNIEnv` type and some Dart extension methods.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:ffigen/ffigen.dart' as ffigen;

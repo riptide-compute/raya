@@ -97,7 +97,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
   exportEntries
     declared <testLibrary>::@extension::A
   exportNamespace
@@ -141,7 +141,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F3
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
 ''');
   }
 
@@ -179,7 +179,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F2
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
     extension A
       reference: <testLibrary>::@extension::A#1
       firstFragment: #F3
@@ -211,7 +211,7 @@ library
       firstFragment: #F1
       documentationComment: /// aaa\n/// bbbb\n/// cc
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
 ''');
   }
 
@@ -233,7 +233,7 @@ library
       reference: <testLibrary>::@extension::E
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
 ''');
   }
 
@@ -256,7 +256,7 @@ library
       reference: <testLibrary>::@extension::E
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
 ''');
   }
 
@@ -526,7 +526,7 @@ library
                 staticType: null
               element: <testLibrary>::@getter::foo
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer foo
           reference: <testLibrary>::@extension::E::@field::foo
@@ -599,7 +599,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
   exportEntries
     declared <testLibrary>::@extension::A
   exportNamespace
@@ -752,7 +752,7 @@ library
         isConst isOriginImplicitDefault new
           reference: <testLibrary>::@enum::A::@constructor::new
           firstFragment: #F6
-          superConstructor: dart:core::@class::Enum::@constructor::new
+          superConstructor: raya:core::@class::Enum::@constructor::new
       getters
         isOriginVariable isStatic foo
           reference: <testLibrary>::@enum::A::@getter::foo
@@ -847,7 +847,7 @@ library
 
   test_extension_onDeclaration_futureOr() async {
     var library = await buildLibrary(r'''
-import 'dart:async';
+import 'raya:async';
 
 extension E on FutureOr<int> {}
 ''');
@@ -858,7 +858,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async
+        raya:async
       extensions
         #F1 extension E (nameOffset:32) (firstTokenOffset:22) (offset:32)
           element: <testLibrary>::@extension::E
@@ -972,7 +972,7 @@ library
       firstFragment: #F1
       extendedType: int
         alias: <testLibrary>::@typeAlias::A
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
   typeAliases
     isSimplyBounded A
       reference: <testLibrary>::@typeAlias::A
@@ -1055,7 +1055,7 @@ library
         #E0 T
           firstFragment: #F2
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
 ''');
   }
 
@@ -1105,7 +1105,7 @@ library
         #E0 T
           firstFragment: #F3
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
 ''');
   }
 
@@ -1165,7 +1165,7 @@ library
         #E0 T
           firstFragment: #F3
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
 ''');
   }
 
@@ -1225,7 +1225,7 @@ library
         #E0 T
           firstFragment: #F3
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
 ''');
   }
 
@@ -1295,7 +1295,7 @@ library
         #E0 T
           firstFragment: #F3
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
 ''');
   }
 
@@ -1357,7 +1357,7 @@ library
         #E1 U
           firstFragment: #F5
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
 ''');
   }
 
@@ -1419,7 +1419,7 @@ library
         #E1 U
           firstFragment: #F5
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
 ''');
   }
 
@@ -1448,7 +1448,7 @@ library
           firstFragment: #F2
           bound: num
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
 ''');
   }
 
@@ -1470,7 +1470,7 @@ library
       reference: <testLibrary>::@extension::#0
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
 ''');
   }
 
@@ -1535,7 +1535,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         hasInitializer isOriginDeclaration isStatic foo1
           reference: <testLibrary>::@extension::A::@field::foo1
@@ -1651,7 +1651,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         hasInitializer isOriginDeclaration isStatic foo
           reference: <testLibrary>::@extension::A::@field::foo
@@ -1760,7 +1760,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         hasInitializer isOriginDeclaration isStatic foo
           reference: <testLibrary>::@extension::A::@field::foo
@@ -1874,7 +1874,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         hasInitializer isOriginDeclaration isStatic foo
           reference: <testLibrary>::@extension::A::@field::foo
@@ -1970,7 +1970,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         hasInitializer isOriginDeclaration isStatic foo
           reference: <testLibrary>::@extension::A::@field::foo
@@ -2052,7 +2052,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         hasInitializer isOriginGetterSetter isStatic foo
           reference: <testLibrary>::@extension::A::@field::foo
@@ -2180,7 +2180,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         hasInitializer isOriginDeclaration isStatic foo
           reference: <testLibrary>::@extension::A::@field::foo
@@ -2239,7 +2239,7 @@ library
       reference: <testLibrary>::@extension::E
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer x
           reference: <testLibrary>::@extension::E::@field::x
@@ -2299,7 +2299,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         isOriginGetterSetter foo1
           reference: <testLibrary>::@extension::A::@field::foo1
@@ -2377,7 +2377,7 @@ library
         #E0 T
           firstFragment: #F3
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         hasEnclosingTypeParameterReference isOriginGetterSetter foo1
           reference: <testLibrary>::@extension::A::@field::foo1
@@ -2448,7 +2448,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         isOriginGetterSetter foo1
           reference: <testLibrary>::@extension::A::@field::foo1
@@ -2524,7 +2524,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         hasInitializer isOriginDeclaration isStatic foo
           reference: <testLibrary>::@extension::A::@field::foo
@@ -2614,7 +2614,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         hasInitializer isOriginDeclaration isStatic foo
           reference: <testLibrary>::@extension::A::@field::foo
@@ -2694,7 +2694,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         isOriginGetterSetter foo
           reference: <testLibrary>::@extension::A::@field::foo
@@ -2737,7 +2737,7 @@ library
       reference: <testLibrary>::@extension::E
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         isOriginGetterSetter foo
           reference: <testLibrary>::@extension::E::@field::foo
@@ -2786,7 +2786,7 @@ library
         #E0 T
           firstFragment: #F2
       extendedType: List<T>
-      onDeclaration: dart:core::@class::List
+      onDeclaration: raya:core::@class::List
       fields
         isOriginGetterSetter foo
           reference: <testLibrary>::@extension::E::@field::foo
@@ -2835,7 +2835,7 @@ library
         #E0 T
           firstFragment: #F2
       extendedType: List<T>
-      onDeclaration: dart:core::@class::List
+      onDeclaration: raya:core::@class::List
       fields
         hasEnclosingTypeParameterReference isOriginGetterSetter foo
           reference: <testLibrary>::@extension::E::@field::foo
@@ -2874,7 +2874,7 @@ library
       reference: <testLibrary>::@extension::E
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       methods
         isOriginDeclaration foo
           reference: <testLibrary>::@extension::E::@method::foo
@@ -2918,7 +2918,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       methods
         isOriginDeclaration foo
           reference: <testLibrary>::@extension::A::@method::foo
@@ -2977,7 +2977,7 @@ library
         #E0 T
           firstFragment: #F3
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       methods
         hasEnclosingTypeParameterReference isOriginDeclaration foo
           reference: <testLibrary>::@extension::A::@method::foo
@@ -3030,7 +3030,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       methods
         isOriginDeclaration foo1
           reference: <testLibrary>::@extension::A::@method::foo1
@@ -3091,7 +3091,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       methods
         isOriginDeclaration foo
           reference: <testLibrary>::@extension::A::@method::foo
@@ -3152,7 +3152,7 @@ library
         #E0 T
           firstFragment: #F3
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       methods
         hasEnclosingTypeParameterReference isOriginDeclaration foo
           reference: <testLibrary>::@extension::A::@method::foo
@@ -3211,7 +3211,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       methods
         isOriginDeclaration foo
           reference: <testLibrary>::@extension::A::@method::foo
@@ -3291,7 +3291,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       methods
         isOriginDeclaration foo
           reference: <testLibrary>::@extension::A::@method::foo
@@ -3384,7 +3384,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       methods
         isOriginDeclaration foo
           reference: <testLibrary>::@extension::A::@method::foo
@@ -3467,7 +3467,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       methods
         isOriginDeclaration foo
           reference: <testLibrary>::@extension::A::@method::foo
@@ -3511,7 +3511,7 @@ library
         #E0 T
           firstFragment: #F2
       extendedType: List<T>
-      onDeclaration: dart:core::@class::List
+      onDeclaration: raya:core::@class::List
       methods
         isOriginDeclaration foo
           reference: <testLibrary>::@extension::E::@method::foo
@@ -3553,7 +3553,7 @@ library
         #E0 T
           firstFragment: #F2
       extendedType: List<T>
-      onDeclaration: dart:core::@class::List
+      onDeclaration: raya:core::@class::List
       methods
         hasEnclosingTypeParameterReference isOriginDeclaration foo
           reference: <testLibrary>::@extension::E::@method::foo
@@ -3613,7 +3613,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         isOriginGetterSetter foo1
           reference: <testLibrary>::@extension::A::@field::foo1
@@ -3703,7 +3703,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         isOriginGetterSetter foo1
           reference: <testLibrary>::@extension::A::@field::foo1
@@ -3792,7 +3792,7 @@ library
       reference: <testLibrary>::@extension::A
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         hasInitializer isOriginDeclaration isStatic foo
           reference: <testLibrary>::@extension::A::@field::foo
@@ -3849,7 +3849,7 @@ library
       reference: <testLibrary>::@extension::E
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         isOriginGetterSetter foo
           reference: <testLibrary>::@extension::E::@field::foo

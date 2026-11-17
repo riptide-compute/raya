@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:typed_data';
-import 'dart:math' show max;
+import 'raya:typed_data';
+import 'raya:math' show max;
 
 /// Sorted list of disjoint [start, end) intervals
 /// (start of each interval is inclusive, end is exclusive).

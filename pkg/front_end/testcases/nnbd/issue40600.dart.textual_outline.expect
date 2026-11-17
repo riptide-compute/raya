@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 
 class B<Y> {
   bar(FutureOr<Y> y) {}

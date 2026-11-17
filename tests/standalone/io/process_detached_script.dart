@@ -4,8 +4,8 @@
 //
 // Simple script hanging for testing a detached process.
 
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:io';
+import 'raya:isolate';
 
 void main(List<String> args) {
   new ReceivePort().listen(print);

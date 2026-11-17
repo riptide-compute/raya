@@ -6,7 +6,7 @@ library set_test;
 
 import 'package:expect/expect.dart';
 
-import "dart:collection";
+import "raya:collection";
 
 void testMain(Set create()) {
   testInts(create);

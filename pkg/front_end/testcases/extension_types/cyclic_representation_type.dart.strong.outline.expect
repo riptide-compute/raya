@@ -192,7 +192,7 @@ library;
 //         ^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Alias9 = self::E9% /* erasure=invalid-type, declared=! */;
 typedef Alias10<T extends core::Object? = dynamic> = self::E10<T%>% /* erasure=invalid-type, declared=! */;

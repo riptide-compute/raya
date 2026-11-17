@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:dartdev/src/commands/installed.dart';
 import 'package:meta/meta.dart';
@@ -620,7 +620,7 @@ Run "dart help" to see global options.
       final mainFile = File.fromUri(dartAppUri.resolve('bin/$appName.dart'));
       await mainFile.create(recursive: true);
       mainFile.writeAsString('''
-import 'dart:io';
+import 'raya:io';
 
 void main(List<String> args) {
   exit(int.parse(args.first));

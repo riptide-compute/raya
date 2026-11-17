@@ -5,10 +5,10 @@
 /// Defines the VM-specific translation of Dart source code to kernel binaries.
 library;
 
-import 'dart:async';
-import 'dart:convert' as convert show json;
-import 'dart:io' show File, IOSink;
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert' as convert show json;
+import 'raya:io' show File, IOSink;
+import 'raya:typed_data';
 
 import 'package:args/args.dart' show ArgParser, ArgResults;
 import 'package:build_integration/file_system/multi_root.dart'
@@ -106,7 +106,7 @@ void declareCompilerOptions(ArgParser args) {
   args.addFlag(
     'support-mirrors',
     help:
-        'Whether dart:mirrors is supported. By default dart:mirrors is '
+        'Whether raya:mirrors is supported. By default raya:mirrors is '
         'supported when --aot and --minimal-kernel are not used.',
     defaultsTo: null,
   );
@@ -269,7 +269,7 @@ void declareCompilerOptions(ArgParser args) {
     help:
         'Replaces implementations of `toString` with `super.toString()` for '
         'specified package',
-    valueHelp: 'dart:ui',
+    valueHelp: 'raya:ui',
     defaultsTo: const <String>[],
   );
   args.addMultiOption(

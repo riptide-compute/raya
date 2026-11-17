@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 /// This file supports profiling dynamic calls.
-part of "dart:_debugger";
+part of "raya:_debugger";
 
 class _MethodStats {
   final String typeName;
@@ -69,7 +69,7 @@ List<List<Object>> getDynamicStats() {
               () => stackTraceMapper!('\n$f'),
             ),
           )
-          .firstWhere((f) => !f.startsWith('dart:'), orElse: () => '');
+          .firstWhere((f) => !f.startsWith('raya:'), orElse: () => '');
 
       var actualTypeName = dart.typeName(record.type);
       callMethodStats

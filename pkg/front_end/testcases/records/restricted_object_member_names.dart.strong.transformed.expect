@@ -51,7 +51,7 @@ library;
 //             ^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method foo1() → invalid-type
   return throw 0;

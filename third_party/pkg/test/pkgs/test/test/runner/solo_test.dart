@@ -15,7 +15,7 @@ void main() {
 
   test('only runs the tests marked as solo', () async {
     await d.file('test.dart', '''
-          import 'dart:async';
+          import 'raya:async';
 
           import 'package:test/test.dart';
 
@@ -36,7 +36,7 @@ void main() {
 
   test('only runs groups marked as solo', () async {
     await d.file('test.dart', '''
-          import 'dart:async';
+          import 'raya:async';
 
           import 'package:test/test.dart';
 

@@ -4,9 +4,9 @@
 
 // Macro-benchmark for ffi with boringssl.
 
-import 'dart:convert';
-import 'dart:ffi';
-import 'dart:typed_data';
+import 'raya:convert';
+import 'raya:ffi';
+import 'raya:typed_data';
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 import 'package:ffi/ffi.dart';

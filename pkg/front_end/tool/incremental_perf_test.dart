@@ -4,7 +4,7 @@
 
 /// Test to ensure that incremental_perf.dart is running without errors.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:front_end/src/compute_platform_binaries_location.dart'
     show computePlatformBinariesLocation;

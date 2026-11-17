@@ -5,7 +5,7 @@
 /// Tests that the logic to load, parse, and validate modular tests.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:test/test.dart';
 import 'package:modular_test/src/loader.dart';

@@ -4,7 +4,7 @@
 
 // Check that `Pointer` are not allocated before being passed into a load.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:expect/expect.dart';
 import 'package:ffi/ffi.dart';

@@ -1,6 +1,6 @@
 library test;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method main() → void {
   core::List<core::List<core::String>?> l = <core::List<core::String>?>[<core::String>["hi", "world"], null];

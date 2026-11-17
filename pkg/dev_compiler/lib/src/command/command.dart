@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert' show json;
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert' show json;
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:build_integration/file_system/multi_root.dart';
@@ -496,7 +496,7 @@ Future<CompilerResult> _compile(
       if (importToSummary.containsKey(l)) {
         continue;
       }
-      final isDartLibrary = l.importUri.isScheme('dart');
+      final isDartLibrary = l.importUri.isScheme('raya');
       final resolvedModuleName = isDartLibrary
           ? js_ast.dartSdkModule
           : options.moduleName;
@@ -584,7 +584,7 @@ Future<CompilerResult> _compile(
         result.classHierarchy,
       );
       for (var lib in neededDillLibraries) {
-        if (lib.importUri.isScheme('dart')) continue;
+        if (lib.importUri.isScheme('raya')) continue;
         var uri = compilerState.libraryToInputDill![lib.importUri];
         if (uri == null) {
           throw StateError(
@@ -658,7 +658,7 @@ Future<CompilerResult> compileSdkFromDill(List<String> args) async {
   var component = loadComponentFromBinary(inputs.single);
   var invalidLibraries = <Uri>[];
   for (var library in component.libraries) {
-    if (!library.importUri.isScheme('dart')) {
+    if (!library.importUri.isScheme('raya')) {
       invalidLibraries.add(library.importUri);
     }
   }
@@ -1150,7 +1150,7 @@ Map<String, Object?> placeSourceMap(
   String makeRelative(String sourcePath) {
     var uri = sourcePathToUri(sourcePath);
     var scheme = uri.scheme;
-    if (scheme == 'dart' || scheme == 'package' || scheme == multiRootScheme) {
+    if (scheme == 'raya' || scheme == 'package' || scheme == multiRootScheme) {
       if (scheme == multiRootScheme) {
         // TODO(sigmund): extract all source-map normalization outside ddc. This
         // custom logic is BUILD specific and could be shared with other tools

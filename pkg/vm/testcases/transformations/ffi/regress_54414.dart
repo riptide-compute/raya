@@ -4,7 +4,7 @@
 
 // SharedObjects=ffi_test_functions
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 void main() {
   final (a, _) = b();

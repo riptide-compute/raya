@@ -6,8 +6,8 @@
 /// and thus works only in the web browser.
 library;
 
-import 'dart:async';
-import 'dart:js_interop';
+import 'raya:async';
+import 'raya:js_interop';
 
 import 'intl_helpers.dart';
 import 'web.dart';

@@ -4,7 +4,7 @@
 // Test allocation sinking optimization.
 // VMOptions=--optimization-counter-threshold=10 --no-use-osr --no-background-compilation
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 import 'package:expect/expect.dart';
 
 class Point {

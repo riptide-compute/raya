@@ -81,7 +81,7 @@ class SignatureShaker {
       info = _memberInfo.putIfAbsent(member, () => _ProcedureInfo());
     }
     if (keepAppSignatures &&
-        !member.enclosingLibrary.importUri.isScheme('dart')) {
+        !member.enclosingLibrary.importUri.isScheme('raya')) {
       info.eligible = false;
     }
     return info;

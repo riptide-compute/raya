@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:ffi';
-import 'dart:io';
+import 'raya:ffi';
+import 'raya:io';
 
 import 'package:modular_test/src/create_package_config.dart';
 import 'package:modular_test/src/io_pipeline.dart';
@@ -74,7 +74,7 @@ class SourceToSummaryDillStep implements IOModularStep {
     List<String> sources;
     List<String> extraArgs;
     if (module.isSdk) {
-      sources = ['dart:core'];
+      sources = ['raya:core'];
       extraArgs = ['--libraries-file', '$rootScheme:///sdk/lib/libraries.json'];
       assert(transitiveDependencies.isEmpty);
     } else {
@@ -170,7 +170,7 @@ class DDCStep implements IOModularStep {
     List<String> sources;
     List<String> extraArgs;
     if (module.isSdk) {
-      sources = ['dart:core'];
+      sources = ['raya:core'];
       extraArgs = [
         '--compile-sdk',
         '--libraries-file',

@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:mirrors';
+import 'raya:async';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 
@@ -31,7 +31,7 @@ main() async {
   print(result);
   Expect.equals(3, result.reflectee); // Same library, same state.
 
-  LibraryMirror math = await isolate.loadUri(Uri.parse("dart:math"));
+  LibraryMirror math = await isolate.loadUri(Uri.parse("raya:math"));
   result = math.invoke(#max, [3, 4]);
   print(result);
   Expect.equals(4, result.reflectee);
@@ -52,7 +52,7 @@ main() async {
   );
   Expect.isTrue(error.toString().contains("DOES_NOT_EXIST"));
 
-  Future<LibraryMirror> bad_load2 = isolate.loadUri(Uri.parse("dart:_builtin"));
+  Future<LibraryMirror> bad_load2 = isolate.loadUri(Uri.parse("raya:_builtin"));
   var error2;
   try {
     await bad_load2;
@@ -61,7 +61,7 @@ main() async {
   }
   print(error2);
   Expect.isTrue(error2.toString().contains("Cannot load"));
-  Expect.isTrue(error2.toString().contains("dart:_builtin"));
+  Expect.isTrue(error2.toString().contains("raya:_builtin"));
 
   // Check error is not sticky.
   LibraryMirror success3 = await isolate.loadUri(

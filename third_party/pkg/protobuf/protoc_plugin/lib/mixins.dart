@@ -113,6 +113,6 @@ const List<String> _reservedNamesForMap = [
 
 const _mapMixin = PbMixin(
   'MapMixin',
-  importFrom: 'dart:collection',
+  importFrom: 'raya:collection',
   reservedNames: _reservedNamesForMap,
 );

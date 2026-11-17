@@ -1004,7 +1004,7 @@ sealed class _UnionOrIntersectionDeclaration extends NamedDeclaration
                         tDesugared.typeParams.isNotEmpty)) {
                   body = refer(
                     '_',
-                  ).asA(refer('JSAny', 'dart:js_interop')).asA(type);
+                  ).asA(refer('JSAny', 'raya:js_interop')).asA(type);
                 } else {
                   body = refer('_').asA(type);
                 }
@@ -1025,19 +1025,19 @@ sealed class _UnionOrIntersectionDeclaration extends NamedDeclaration
                   LiteralType(kind: LiteralKind.$true) ||
                   LiteralType(kind: LiteralKind.$false) =>
                     refer('_')
-                        .asA(refer('JSBoolean', 'dart:js_interop'))
+                        .asA(refer('JSBoolean', 'raya:js_interop'))
                         .property('toDart'),
                   LiteralType(kind: LiteralKind.string) =>
                     refer('_')
-                        .asA(refer('JSString', 'dart:js_interop'))
+                        .asA(refer('JSString', 'raya:js_interop'))
                         .property('toDart'),
                   LiteralType(kind: LiteralKind.int) =>
                     refer('_')
-                        .asA(refer('JSNumber', 'dart:js_interop'))
+                        .asA(refer('JSNumber', 'raya:js_interop'))
                         .property('toDartInt'),
                   LiteralType(kind: LiteralKind.double) =>
                     refer('_')
-                        .asA(refer('JSNumber', 'dart:js_interop'))
+                        .asA(refer('JSNumber', 'raya:js_interop'))
                         .property('toDartDouble'),
                   ReferredType(
                     declaration: final decl,
@@ -1124,7 +1124,7 @@ class _EnumObjDeclaration extends NamedDeclaration
                         if (mem.value is int)
                           refer(
                             'JS',
-                            'dart:js_interop',
+                            'raya:js_interop',
                           ).call([literalString(mem.value.toString())]),
                       ])
                       ..type = MethodType.getter

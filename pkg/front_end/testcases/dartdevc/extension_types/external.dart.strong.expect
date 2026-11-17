@@ -1,10 +1,10 @@
 @#C2
 library static_interop;
 import self as self;
-import "dart:js_interop" as js_;
-import "dart:core" as core;
+import "raya:js_interop" as js_;
+import "raya:core" as core;
 
-import "dart:js_interop";
+import "raya:js_interop";
 
 @#C2
 extension type B(js_::JSObject /* erasure=dart._interceptors::JSObject */ a) implements js_::JSObject /* erasure=dart._interceptors::JSObject */ {

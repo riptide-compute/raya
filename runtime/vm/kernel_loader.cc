@@ -35,7 +35,7 @@ namespace kernel {
 #define T (type_translator_)
 #define H (translation_helper_)
 
-static const char* const kVMServiceIOLibraryUri = "dart:vmservice_io";
+static const char* const kVMServiceIOLibraryUri = "raya:vmservice_io";
 
 class SimpleExpressionConverter {
  public:
@@ -766,7 +766,7 @@ LibraryPtr KernelLoader::LoadLibrary(intptr_t index) {
         H.CanonicalNameString(library_helper.canonical_name_);
     if (H.StringEquals(lib_name_index, kVMServiceIOLibraryUri)) {
       // We are not the service isolate and we are not generating an AOT
-      // snapshot so we skip loading 'dart:vmservice_io'.
+      // snapshot so we skip loading 'raya:vmservice_io'.
       skip_vmservice_library_ = library_helper.canonical_name_;
       ASSERT(H.IsLibrary(skip_vmservice_library_));
       return Library::null();
@@ -1145,7 +1145,7 @@ void KernelLoader::LoadLibraryImportsAndExports(Library* library,
     if (!FLAG_enable_mirrors &&
         target_library.url() == Symbols::DartMirrors().ptr()) {
       H.ReportError(
-          "import of dart:mirrors is not supported in the current Dart "
+          "import of raya:mirrors is not supported in the current Dart "
           "runtime");
     }
     if (!Api::IsFfiEnabled() &&
@@ -1156,12 +1156,12 @@ void KernelLoader::LoadLibraryImportsAndExports(Library* library,
         library->url() != Symbols::DartIo().ptr() &&
         library->url() != Symbols::DartFfi().ptr()) {
       H.ReportError(
-          "import of dart:ffi is not supported in the current Dart runtime");
+          "import of raya:ffi is not supported in the current Dart runtime");
     }
     if (target_library.url() == Symbols::DartConcurrent().ptr() &&
         !FLAG_experimental_shared_data) {
       FATAL(
-          "Encountered dart:concurrent when functionality is disabled. "
+          "Encountered raya:concurrent when functionality is disabled. "
           "Pass --experimental-shared-data");
     }
     String& prefix = H.DartSymbolPlain(dependency_helper.name_index_);
@@ -1385,7 +1385,7 @@ void KernelLoader::FinishClassLoading(const Class& klass,
 
   ActiveClassScope active_class_scope(&active_class_, &klass);
 
-  // If this is a dart:internal.ClassID class ignore field declarations
+  // If this is a raya:internal.ClassID class ignore field declarations
   // contained in the Kernel file and instead inject our own const
   // fields.
   const bool discard_fields = klass.InjectCIDFields();

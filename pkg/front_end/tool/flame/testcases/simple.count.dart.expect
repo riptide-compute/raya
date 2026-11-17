@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "../instrumenter_lib_counter.dart" as ins;
 
 import "org-dartlang-testcase:///instrumenter_lib_counter.dart";

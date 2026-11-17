@@ -793,7 +793,7 @@ runTests() async {
   CompilationResult result = await runCompiler(
     memorySourceFiles: {
       'main.dart': r'''
-    import 'dart:collection';
+    import 'raya:collection';
     class AList<E> extends ListBase<E> {
       noSuchMethod(_) {}
     }

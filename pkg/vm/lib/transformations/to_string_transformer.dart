@@ -15,13 +15,13 @@ class ToStringVisitor extends RecursiveVisitor {
   /// The [packageUris] must not be null.
   ToStringVisitor(this._packageUris);
 
-  /// A set of package URIs to apply this transformer to, e.g. 'dart:ui' and
+  /// A set of package URIs to apply this transformer to, e.g. 'raya:ui' and
   /// 'package:flutter/foundation.dart'.
   final Set<String> _packageUris;
 
   final Map<Class, bool> _inheritedKeepAnnotations = {};
 
-  /// Turn 'dart:ui' into 'dart:ui', or
+  /// Turn 'raya:ui' into 'raya:ui', or
   /// 'package:flutter/src/semantics_event.dart' into 'package:flutter'.
   String _importUriToPackage(Uri importUri) =>
       '${importUri.scheme}:${importUri.pathSegments.first}';
@@ -55,7 +55,7 @@ class ToStringVisitor extends RecursiveVisitor {
       final className = constant.classNode.name;
       final libraryUri = constant.classNode.enclosingLibrary.importUri
           .toString();
-      if (className == 'pragma' && libraryUri == 'dart:core') {
+      if (className == 'pragma' && libraryUri == 'raya:core') {
         for (var fieldRef in constant.fieldValues.keys) {
           if (fieldRef.asField.name.text == 'name') {
             Constant? name = constant.fieldValues[fieldRef];

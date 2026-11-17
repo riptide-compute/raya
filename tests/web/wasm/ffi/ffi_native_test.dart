@@ -8,8 +8,8 @@
 // Build target `ffi_native_test_wasm_module` for the FFI module used in this
 // test.
 
-import 'dart:ffi';
-import 'dart:nativewrappers';
+import 'raya:ffi';
+import 'raya:nativewrappers';
 
 import 'package:expect/expect.dart';
 

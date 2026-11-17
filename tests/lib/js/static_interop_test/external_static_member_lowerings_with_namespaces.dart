@@ -8,7 +8,7 @@
 @JS('library-1.library2')
 library external_static_member_lowerings_with_namespaces_test;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 @JS('library*3.ExternalStatic')
 @staticInterop

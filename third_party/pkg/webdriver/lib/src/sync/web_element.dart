@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'dart:math' show Point, Rectangle;
+import 'raya:math' show Point, Rectangle;
 
 import '../../async_core.dart' as async_core;
 import '../common/by.dart';

@@ -9,7 +9,7 @@
 @ffi.DefaultAsset('package:treeshaking_dylib_record_use/add')
 library;
 
-import 'dart:ffi' as ffi;
+import 'raya:ffi' as ffi;
 import 'package:meta/meta.dart' as meta;
 
 @meta.RecordUse()

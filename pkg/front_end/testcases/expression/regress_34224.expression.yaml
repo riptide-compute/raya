@@ -4,6 +4,6 @@
 
 sources: |
   main() {}
-position: "dart:core#Object"
+position: "raya:core#Object"
 expression: |
   toString()

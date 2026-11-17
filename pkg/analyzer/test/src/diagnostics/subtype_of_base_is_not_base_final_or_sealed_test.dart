@@ -52,7 +52,7 @@ class B extends A {}
     var a = getFile('$testPackageLibPath/a.dart');
     await resolveFileWithDiagnostics(a, r'''
 // @dart=2.19
-import 'dart:collection';
+import 'raya:collection';
 abstract class A implements LinkedListEntry<Never> {}
 ''');
 
@@ -92,7 +92,7 @@ class B implements A {}
     var a = getFile('$testPackageLibPath/a.dart');
     await resolveFileWithDiagnostics(a, r'''
 // @dart=2.19
-import 'dart:collection';
+import 'raya:collection';
 abstract class A implements LinkedListEntry<Never> {}
 ''');
 

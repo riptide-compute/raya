@@ -1,7 +1,7 @@
-// TODO: Add the following necessary types and extensions to `dart:js_interop`
+// TODO: Add the following necessary types and extensions to `raya:js_interop`
 
-import 'dart:collection';
-import 'dart:js_interop';
+import 'raya:collection';
+import 'raya:js_interop';
 
 /// A JS [Iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator)
 /// There is no definition of the Iterator protocol in JS as it is **hidden**,
@@ -10,7 +10,7 @@ import 'dart:js_interop';
 /// This can be used as the base type used for implementing iterators used in
 /// Arrays, Maps, etc
 /// which can then be translated to iterator interfaces and more used in
-/// `dart:core`, `dart:async` and `dart:typed_data`
+/// `raya:core`, `raya:async` and `raya:typed_data`
 ///
 /// The thing is: JavaScript handles iterators and their usage differently from
 /// how Dart does

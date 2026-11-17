@@ -59,7 +59,7 @@ These two threads will be merged in
 [the near future](https://github.com/flutter/flutter/issues/150525).
 
 Until then you can wrap your calls with `runOnPlatformThread` which is available
-in `dart:ui`.
+in `raya:ui`.
 
 ### Dart-standalone
 

@@ -1,9 +1,9 @@
 /// Wrapper around the `tar` command, for testing.
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:tar/tar.dart' as tar;
 import 'package:test/test.dart';

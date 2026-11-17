@@ -106,7 +106,7 @@ class UsageEventsConfig {
 }
 
 /// Configures auto-snapshotting, based on the value of `ProcessInfo.currentRss`
-/// (dart:io).
+/// (raya:io).
 ///
 /// Automatic snapshots will begin to be taken when the rss value exceeds
 /// [thresholdMb]. The snapshots will be saved to [directory].

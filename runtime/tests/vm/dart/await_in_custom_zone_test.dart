@@ -5,7 +5,7 @@
 // This test verifies that 'await' implementation calls Zone callbacks from
 // correct Zones.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/expect.dart';
 

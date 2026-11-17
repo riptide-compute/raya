@@ -3,79 +3,79 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:118:22: Error: A value of type 'Object?' can't be assigned to a variable of type 'Object'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   Object objectVar = objectNullableArg;
 //                      ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:119:15: Error: A value of type 'num?' can't be assigned to a variable of type 'Object'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   objectVar = numNullableArg;
 //               ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:120:15: Error: A value of type 'int?' can't be assigned to a variable of type 'Object'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   objectVar = intNullableArg;
 //               ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:121:15: Error: A value of type 'double?' can't be assigned to a variable of type 'Object'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   objectVar = doubleNullableArg;
 //               ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:122:15: Error: A value of type 'Function?' can't be assigned to a variable of type 'Object'.
-//  - 'Function' is from 'dart:core'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
+//  - 'Object' is from 'raya:core'.
 //   objectVar = functionNullableArg;
 //               ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:123:15: Error: A value of type 'void Function()?' can't be assigned to a variable of type 'Object'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   objectVar = toVoidNullableArg;
 //               ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:124:15: Error: A value of type 'Tearoffable?' can't be assigned to a variable of type 'Object'.
 //  - 'Tearoffable' is from 'pkg/front_end/testcases/nnbd/assignability.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   objectVar = tearoffableNullableArg;
 //               ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:125:15: Error: A value of type 'XnonNull?' can't be assigned to a variable of type 'Object'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   objectVar = xNonNullNullableArg;
 //               ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:126:15: Error: A value of type 'XpotentiallyNull' can't be assigned to a variable of type 'Object'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   objectVar = xPotentiallyNullArg;
 //               ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:127:15: Error: A value of type 'XpotentiallyNull?' can't be assigned to a variable of type 'Object'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   objectVar = xPotentiallyNullNullableArg;
 //               ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:128:15: Error: A value of type 'YnonNull?' can't be assigned to a variable of type 'Object'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   objectVar = yNonNullNullableArg;
 //               ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:129:15: Error: A value of type 'YpotentiallyNull' can't be assigned to a variable of type 'Object'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   objectVar = yPotentiallyNullArg;
 //               ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:130:15: Error: A value of type 'YpotentiallyNull?' can't be assigned to a variable of type 'Object'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   objectVar = yPotentiallyNullNullableArg;
 //               ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:132:16: Error: A value of type 'Object' can't be assigned to a variable of type 'num'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   num numVar = objectArg;
 //                ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:133:12: Error: A value of type 'Object?' can't be assigned to a variable of type 'num'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   numVar = objectNullableArg;
 //            ^
 //
@@ -92,12 +92,12 @@ library;
 //            ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:137:12: Error: A value of type 'Function' can't be assigned to a variable of type 'num'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   numVar = functionArg;
 //            ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:138:12: Error: A value of type 'Function?' can't be assigned to a variable of type 'num'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   numVar = functionNullableArg;
 //            ^
 //
@@ -152,12 +152,12 @@ library;
 //            ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:152:16: Error: A value of type 'Object' can't be assigned to a variable of type 'int'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   int intVar = objectArg;
 //                ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:153:12: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   intVar = objectNullableArg;
 //            ^
 //
@@ -182,12 +182,12 @@ library;
 //            ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:159:12: Error: A value of type 'Function' can't be assigned to a variable of type 'int'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   intVar = functionArg;
 //            ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:160:12: Error: A value of type 'Function?' can't be assigned to a variable of type 'int'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   intVar = functionNullableArg;
 //            ^
 //
@@ -242,12 +242,12 @@ library;
 //            ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:174:22: Error: A value of type 'Object' can't be assigned to a variable of type 'double'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   double doubleVar = objectArg;
 //                      ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:175:15: Error: A value of type 'Object?' can't be assigned to a variable of type 'double'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   doubleVar = objectNullableArg;
 //               ^
 //
@@ -272,12 +272,12 @@ library;
 //               ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:181:15: Error: A value of type 'Function' can't be assigned to a variable of type 'double'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   doubleVar = functionArg;
 //               ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:182:15: Error: A value of type 'Function?' can't be assigned to a variable of type 'double'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   doubleVar = functionNullableArg;
 //               ^
 //
@@ -332,54 +332,54 @@ library;
 //               ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:196:26: Error: A value of type 'Object' can't be assigned to a variable of type 'Function'.
-//  - 'Object' is from 'dart:core'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
+//  - 'Function' is from 'raya:core'.
 //   Function functionVar = objectArg;
 //                          ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:197:17: Error: A value of type 'Object?' can't be assigned to a variable of type 'Function'.
-//  - 'Object' is from 'dart:core'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
+//  - 'Function' is from 'raya:core'.
 //   functionVar = objectNullableArg;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:198:17: Error: A value of type 'num' can't be assigned to a variable of type 'Function'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   functionVar = numArg;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:199:17: Error: A value of type 'num?' can't be assigned to a variable of type 'Function'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   functionVar = numNullableArg;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:200:17: Error: A value of type 'int' can't be assigned to a variable of type 'Function'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   functionVar = intArg;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:201:17: Error: A value of type 'int?' can't be assigned to a variable of type 'Function'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   functionVar = intNullableArg;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:202:17: Error: A value of type 'double' can't be assigned to a variable of type 'Function'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   functionVar = doubleArg;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:203:17: Error: A value of type 'double?' can't be assigned to a variable of type 'Function'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   functionVar = doubleNullableArg;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:204:17: Error: A value of type 'Function?' can't be assigned to a variable of type 'Function'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   functionVar = functionNullableArg;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:205:17: Error: A value of type 'void Function()?' can't be assigned to a variable of type 'Function'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   functionVar = toVoidNullableArg;
 //                 ^
 //
@@ -388,52 +388,52 @@ library;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:207:17: Error: A value of type 'XnonNull' can't be assigned to a variable of type 'Function'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   functionVar = xNonNullArg;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:208:17: Error: A value of type 'XnonNull?' can't be assigned to a variable of type 'Function'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   functionVar = xNonNullNullableArg;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:209:17: Error: A value of type 'XpotentiallyNull' can't be assigned to a variable of type 'Function'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   functionVar = xPotentiallyNullArg;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:210:17: Error: A value of type 'XpotentiallyNull?' can't be assigned to a variable of type 'Function'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   functionVar = xPotentiallyNullNullableArg;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:211:17: Error: A value of type 'YnonNull' can't be assigned to a variable of type 'Function'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   functionVar = yNonNullArg;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:212:17: Error: A value of type 'YnonNull?' can't be assigned to a variable of type 'Function'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   functionVar = yNonNullNullableArg;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:213:17: Error: A value of type 'YpotentiallyNull' can't be assigned to a variable of type 'Function'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   functionVar = yPotentiallyNullArg;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:214:17: Error: A value of type 'YpotentiallyNull?' can't be assigned to a variable of type 'Function'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   functionVar = yPotentiallyNullNullableArg;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:216:31: Error: A value of type 'Object' can't be assigned to a variable of type 'void Function()'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   void Function() toVoidVar = objectArg;
 //                               ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:217:15: Error: A value of type 'Object?' can't be assigned to a variable of type 'void Function()'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   toVoidVar = objectNullableArg;
 //               ^
 //
@@ -462,12 +462,12 @@ library;
 //               ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:224:15: Error: A value of type 'Function' can't be assigned to a variable of type 'void Function()'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   toVoidVar = functionArg;
 //               ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:225:15: Error: A value of type 'Function?' can't be assigned to a variable of type 'void Function()'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   toVoidVar = functionNullableArg;
 //               ^
 //
@@ -512,13 +512,13 @@ library;
 //               ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:237:32: Error: A value of type 'Object' can't be assigned to a variable of type 'Tearoffable'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Tearoffable' is from 'pkg/front_end/testcases/nnbd/assignability.dart'.
 //   Tearoffable tearoffableVar = objectArg;
 //                                ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:238:20: Error: A value of type 'Object?' can't be assigned to a variable of type 'Tearoffable'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Tearoffable' is from 'pkg/front_end/testcases/nnbd/assignability.dart'.
 //   tearoffableVar = objectNullableArg;
 //                    ^
@@ -554,13 +554,13 @@ library;
 //                    ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:245:20: Error: A value of type 'Function' can't be assigned to a variable of type 'Tearoffable'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //  - 'Tearoffable' is from 'pkg/front_end/testcases/nnbd/assignability.dart'.
 //   tearoffableVar = functionArg;
 //                    ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:246:20: Error: A value of type 'Function?' can't be assigned to a variable of type 'Tearoffable'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //  - 'Tearoffable' is from 'pkg/front_end/testcases/nnbd/assignability.dart'.
 //   tearoffableVar = functionNullableArg;
 //                    ^
@@ -621,12 +621,12 @@ library;
 //                    ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:259:26: Error: A value of type 'Object' can't be assigned to a variable of type 'XnonNull'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   XnonNull xNonNullVar = objectArg;
 //                          ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:260:17: Error: A value of type 'Object?' can't be assigned to a variable of type 'XnonNull'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   xNonNullVar = objectNullableArg;
 //                 ^
 //
@@ -655,12 +655,12 @@ library;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:267:17: Error: A value of type 'Function' can't be assigned to a variable of type 'XnonNull'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   xNonNullVar = functionArg;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:268:17: Error: A value of type 'Function?' can't be assigned to a variable of type 'XnonNull'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   xNonNullVar = functionNullableArg;
 //                 ^
 //
@@ -707,12 +707,12 @@ library;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:280:42: Error: A value of type 'Object' can't be assigned to a variable of type 'XpotentiallyNull'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   XpotentiallyNull xPotentiallyNullVar = objectArg;
 //                                          ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:281:25: Error: A value of type 'Object?' can't be assigned to a variable of type 'XpotentiallyNull'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   xPotentiallyNullVar = objectNullableArg;
 //                         ^
 //
@@ -741,12 +741,12 @@ library;
 //                         ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:288:25: Error: A value of type 'Function' can't be assigned to a variable of type 'XpotentiallyNull'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   xPotentiallyNullVar = functionArg;
 //                         ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:289:25: Error: A value of type 'Function?' can't be assigned to a variable of type 'XpotentiallyNull'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   xPotentiallyNullVar = functionNullableArg;
 //                         ^
 //
@@ -793,12 +793,12 @@ library;
 //                         ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:301:26: Error: A value of type 'Object' can't be assigned to a variable of type 'YnonNull'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   YnonNull yNonNullVar = objectArg;
 //                          ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:302:17: Error: A value of type 'Object?' can't be assigned to a variable of type 'YnonNull'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   yNonNullVar = objectNullableArg;
 //                 ^
 //
@@ -827,12 +827,12 @@ library;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:309:17: Error: A value of type 'Function' can't be assigned to a variable of type 'YnonNull'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   yNonNullVar = functionArg;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:310:17: Error: A value of type 'Function?' can't be assigned to a variable of type 'YnonNull'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   yNonNullVar = functionNullableArg;
 //                 ^
 //
@@ -883,12 +883,12 @@ library;
 //                 ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:323:42: Error: A value of type 'Object' can't be assigned to a variable of type 'YpotentiallyNull'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   YpotentiallyNull yPotentiallyNullVar = objectArg;
 //                                          ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:324:25: Error: A value of type 'Object?' can't be assigned to a variable of type 'YpotentiallyNull'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   yPotentiallyNullVar = objectNullableArg;
 //                         ^
 //
@@ -917,12 +917,12 @@ library;
 //                         ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:331:25: Error: A value of type 'Function' can't be assigned to a variable of type 'YpotentiallyNull'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   yPotentiallyNullVar = functionArg;
 //                         ^
 //
 // pkg/front_end/testcases/nnbd/assignability.dart:332:25: Error: A value of type 'Function?' can't be assigned to a variable of type 'YpotentiallyNull'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 //   yPotentiallyNullVar = functionNullableArg;
 //                         ^
 //
@@ -973,7 +973,7 @@ library;
 //                         ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Tearoffable extends core::Object {
   synthetic constructor •() → self::Tearoffable
@@ -1033,65 +1033,65 @@ static method ok<XnonNull extends core::Object, YnonNull extends self::ok::XnonN
 }
 static method error<XnonNull extends core::Object, YnonNull extends self::error::XnonNull = core::Object, XpotentiallyNull extends core::Object?, YpotentiallyNull extends self::error::XpotentiallyNull% = core::Object?>(core::Object objectArg, core::Object? objectNullableArg, core::num numArg, core::num? numNullableArg, core::int intArg, core::int? intNullableArg, core::double doubleArg, core::double? doubleNullableArg, core::Function functionArg, core::Function? functionNullableArg, () → void toVoidArg, () →? void toVoidNullableArg, self::Tearoffable tearoffableArg, self::Tearoffable? tearoffableNullableArg, self::error::XnonNull xNonNullArg, self::error::XnonNull? xNonNullNullableArg, self::error::XpotentiallyNull% xPotentiallyNullArg, self::error::XpotentiallyNull? xPotentiallyNullNullableArg, self::error::YnonNull yNonNullArg, self::error::YnonNull? yNonNullNullableArg, self::error::YpotentiallyNull% yPotentiallyNullArg, self::error::YpotentiallyNull? yPotentiallyNullNullableArg) → dynamic {
   core::Object objectVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:118:22: Error: A value of type 'Object?' can't be assigned to a variable of type 'Object'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   Object objectVar = objectNullableArg;
                      ^" in let core::Object? #t4 = objectNullableArg in #t4 == null ?{core::Object} #t4 as{TypeError} core::Object : #t4{core::Object};
   objectVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:119:15: Error: A value of type 'num?' can't be assigned to a variable of type 'Object'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   objectVar = numNullableArg;
               ^" in let core::num? #t5 = numNullableArg in #t5 == null ?{core::Object} #t5 as{TypeError} core::Object : #t5{core::Object};
   objectVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:120:15: Error: A value of type 'int?' can't be assigned to a variable of type 'Object'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   objectVar = intNullableArg;
               ^" in let core::int? #t6 = intNullableArg in #t6 == null ?{core::Object} #t6 as{TypeError} core::Object : #t6{core::Object};
   objectVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:121:15: Error: A value of type 'double?' can't be assigned to a variable of type 'Object'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   objectVar = doubleNullableArg;
               ^" in let core::double? #t7 = doubleNullableArg in #t7 == null ?{core::Object} #t7 as{TypeError} core::Object : #t7{core::Object};
   objectVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:122:15: Error: A value of type 'Function?' can't be assigned to a variable of type 'Object'.
- - 'Function' is from 'dart:core'.
- - 'Object' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
+ - 'Object' is from 'raya:core'.
   objectVar = functionNullableArg;
               ^" in let core::Function? #t8 = functionNullableArg in #t8 == null ?{core::Object} #t8 as{TypeError} core::Object : #t8{core::Object};
   objectVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:123:15: Error: A value of type 'void Function()?' can't be assigned to a variable of type 'Object'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   objectVar = toVoidNullableArg;
               ^" in let () →? void #t9 = toVoidNullableArg in #t9 == null ?{core::Object} #t9 as{TypeError} core::Object : #t9{core::Object};
   objectVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:124:15: Error: A value of type 'Tearoffable?' can't be assigned to a variable of type 'Object'.
  - 'Tearoffable' is from 'pkg/front_end/testcases/nnbd/assignability.dart'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   objectVar = tearoffableNullableArg;
               ^" in let self::Tearoffable? #t10 = tearoffableNullableArg in #t10 == null ?{core::Object} #t10 as{TypeError} core::Object : #t10{core::Object};
   objectVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:125:15: Error: A value of type 'XnonNull?' can't be assigned to a variable of type 'Object'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   objectVar = xNonNullNullableArg;
               ^" in let self::error::XnonNull? #t11 = xNonNullNullableArg in #t11 == null ?{core::Object} #t11 as{TypeError} core::Object : #t11{core::Object};
   objectVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:126:15: Error: A value of type 'XpotentiallyNull' can't be assigned to a variable of type 'Object'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   objectVar = xPotentiallyNullArg;
               ^" in let self::error::XpotentiallyNull% #t12 = xPotentiallyNullArg in #t12 == null ?{core::Object} #t12 as{TypeError} core::Object : #t12{core::Object};
   objectVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:127:15: Error: A value of type 'XpotentiallyNull?' can't be assigned to a variable of type 'Object'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   objectVar = xPotentiallyNullNullableArg;
               ^" in let self::error::XpotentiallyNull? #t13 = xPotentiallyNullNullableArg in #t13 == null ?{core::Object} #t13 as{TypeError} core::Object : #t13{core::Object};
   objectVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:128:15: Error: A value of type 'YnonNull?' can't be assigned to a variable of type 'Object'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   objectVar = yNonNullNullableArg;
               ^" in let self::error::YnonNull? #t14 = yNonNullNullableArg in #t14 == null ?{core::Object} #t14 as{TypeError} core::Object : #t14{core::Object};
   objectVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:129:15: Error: A value of type 'YpotentiallyNull' can't be assigned to a variable of type 'Object'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   objectVar = yPotentiallyNullArg;
               ^" in let self::error::YpotentiallyNull% #t15 = yPotentiallyNullArg in #t15 == null ?{core::Object} #t15 as{TypeError} core::Object : #t15{core::Object};
   objectVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:130:15: Error: A value of type 'YpotentiallyNull?' can't be assigned to a variable of type 'Object'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   objectVar = yPotentiallyNullNullableArg;
               ^" in let self::error::YpotentiallyNull? #t16 = yPotentiallyNullNullableArg in #t16 == null ?{core::Object} #t16 as{TypeError} core::Object : #t16{core::Object};
   core::num numVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:132:16: Error: A value of type 'Object' can't be assigned to a variable of type 'num'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   num numVar = objectArg;
                ^" in objectArg as{TypeError} core::num;
   numVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:133:12: Error: A value of type 'Object?' can't be assigned to a variable of type 'num'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   numVar = objectNullableArg;
            ^" in objectNullableArg as{TypeError} core::num;
   numVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:134:12: Error: A value of type 'num?' can't be assigned to a variable of type 'num'.
@@ -1104,11 +1104,11 @@ static method error<XnonNull extends core::Object, YnonNull extends self::error:
   numVar = doubleNullableArg;
            ^" in let core::double? #t19 = doubleNullableArg in #t19 == null ?{core::num} #t19 as{TypeError} core::num : #t19{core::num};
   numVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:137:12: Error: A value of type 'Function' can't be assigned to a variable of type 'num'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   numVar = functionArg;
            ^" in functionArg as{TypeError} core::num;
   numVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:138:12: Error: A value of type 'Function?' can't be assigned to a variable of type 'num'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   numVar = functionNullableArg;
            ^" in functionNullableArg as{TypeError} core::num;
   numVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:139:12: Error: A value of type 'void Function()' can't be assigned to a variable of type 'num'.
@@ -1150,11 +1150,11 @@ static method error<XnonNull extends core::Object, YnonNull extends self::error:
   numVar = yPotentiallyNullNullableArg;
            ^" in yPotentiallyNullNullableArg as{TypeError} core::num;
   core::int intVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:152:16: Error: A value of type 'Object' can't be assigned to a variable of type 'int'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   int intVar = objectArg;
                ^" in objectArg as{TypeError} core::int;
   intVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:153:12: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   intVar = objectNullableArg;
            ^" in objectNullableArg as{TypeError} core::int;
   intVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:154:12: Error: A value of type 'num' can't be assigned to a variable of type 'int'.
@@ -1173,11 +1173,11 @@ static method error<XnonNull extends core::Object, YnonNull extends self::error:
   intVar = doubleNullableArg;
            ^" in doubleNullableArg as{TypeError} core::int;
   intVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:159:12: Error: A value of type 'Function' can't be assigned to a variable of type 'int'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   intVar = functionArg;
            ^" in functionArg as{TypeError} core::int;
   intVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:160:12: Error: A value of type 'Function?' can't be assigned to a variable of type 'int'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   intVar = functionNullableArg;
            ^" in functionNullableArg as{TypeError} core::int;
   intVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:161:12: Error: A value of type 'void Function()' can't be assigned to a variable of type 'int'.
@@ -1219,11 +1219,11 @@ static method error<XnonNull extends core::Object, YnonNull extends self::error:
   intVar = yPotentiallyNullNullableArg;
            ^" in yPotentiallyNullNullableArg as{TypeError} core::int;
   core::double doubleVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:174:22: Error: A value of type 'Object' can't be assigned to a variable of type 'double'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   double doubleVar = objectArg;
                      ^" in objectArg as{TypeError} core::double;
   doubleVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:175:15: Error: A value of type 'Object?' can't be assigned to a variable of type 'double'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   doubleVar = objectNullableArg;
               ^" in objectNullableArg as{TypeError} core::double;
   doubleVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:176:15: Error: A value of type 'num' can't be assigned to a variable of type 'double'.
@@ -1242,11 +1242,11 @@ static method error<XnonNull extends core::Object, YnonNull extends self::error:
   doubleVar = doubleNullableArg;
               ^" in let core::double? #t21 = doubleNullableArg in #t21 == null ?{core::double} #t21 as{TypeError} core::double : #t21{core::double};
   doubleVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:181:15: Error: A value of type 'Function' can't be assigned to a variable of type 'double'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   doubleVar = functionArg;
               ^" in functionArg as{TypeError} core::double;
   doubleVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:182:15: Error: A value of type 'Function?' can't be assigned to a variable of type 'double'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   doubleVar = functionNullableArg;
               ^" in functionNullableArg as{TypeError} core::double;
   doubleVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:183:15: Error: A value of type 'void Function()' can't be assigned to a variable of type 'double'.
@@ -1288,88 +1288,88 @@ static method error<XnonNull extends core::Object, YnonNull extends self::error:
   doubleVar = yPotentiallyNullNullableArg;
               ^" in yPotentiallyNullNullableArg as{TypeError} core::double;
   core::Function functionVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:196:26: Error: A value of type 'Object' can't be assigned to a variable of type 'Function'.
- - 'Object' is from 'dart:core'.
- - 'Function' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
+ - 'Function' is from 'raya:core'.
   Function functionVar = objectArg;
                          ^" in objectArg as{TypeError} core::Function;
   functionVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:197:17: Error: A value of type 'Object?' can't be assigned to a variable of type 'Function'.
- - 'Object' is from 'dart:core'.
- - 'Function' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
+ - 'Function' is from 'raya:core'.
   functionVar = objectNullableArg;
                 ^" in objectNullableArg as{TypeError} core::Function;
   functionVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:198:17: Error: A value of type 'num' can't be assigned to a variable of type 'Function'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   functionVar = numArg;
                 ^" in numArg as{TypeError} core::Function;
   functionVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:199:17: Error: A value of type 'num?' can't be assigned to a variable of type 'Function'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   functionVar = numNullableArg;
                 ^" in numNullableArg as{TypeError} core::Function;
   functionVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:200:17: Error: A value of type 'int' can't be assigned to a variable of type 'Function'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   functionVar = intArg;
                 ^" in intArg as{TypeError} core::Function;
   functionVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:201:17: Error: A value of type 'int?' can't be assigned to a variable of type 'Function'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   functionVar = intNullableArg;
                 ^" in intNullableArg as{TypeError} core::Function;
   functionVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:202:17: Error: A value of type 'double' can't be assigned to a variable of type 'Function'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   functionVar = doubleArg;
                 ^" in doubleArg as{TypeError} core::Function;
   functionVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:203:17: Error: A value of type 'double?' can't be assigned to a variable of type 'Function'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   functionVar = doubleNullableArg;
                 ^" in doubleNullableArg as{TypeError} core::Function;
   functionVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:204:17: Error: A value of type 'Function?' can't be assigned to a variable of type 'Function'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   functionVar = functionNullableArg;
                 ^" in functionNullableArg as{TypeError} core::Function;
   functionVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:205:17: Error: A value of type 'void Function()?' can't be assigned to a variable of type 'Function'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   functionVar = toVoidNullableArg;
                 ^" in toVoidNullableArg as{TypeError} core::Function;
   functionVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:206:17: Error: Can't tear off method 'call' from a potentially null value.
   functionVar = tearoffableNullableArg;
                 ^" in tearoffableNullableArg as{TypeError} core::Function;
   functionVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:207:17: Error: A value of type 'XnonNull' can't be assigned to a variable of type 'Function'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   functionVar = xNonNullArg;
                 ^" in xNonNullArg as{TypeError} core::Function;
   functionVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:208:17: Error: A value of type 'XnonNull?' can't be assigned to a variable of type 'Function'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   functionVar = xNonNullNullableArg;
                 ^" in xNonNullNullableArg as{TypeError} core::Function;
   functionVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:209:17: Error: A value of type 'XpotentiallyNull' can't be assigned to a variable of type 'Function'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   functionVar = xPotentiallyNullArg;
                 ^" in xPotentiallyNullArg as{TypeError} core::Function;
   functionVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:210:17: Error: A value of type 'XpotentiallyNull?' can't be assigned to a variable of type 'Function'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   functionVar = xPotentiallyNullNullableArg;
                 ^" in xPotentiallyNullNullableArg as{TypeError} core::Function;
   functionVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:211:17: Error: A value of type 'YnonNull' can't be assigned to a variable of type 'Function'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   functionVar = yNonNullArg;
                 ^" in yNonNullArg as{TypeError} core::Function;
   functionVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:212:17: Error: A value of type 'YnonNull?' can't be assigned to a variable of type 'Function'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   functionVar = yNonNullNullableArg;
                 ^" in yNonNullNullableArg as{TypeError} core::Function;
   functionVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:213:17: Error: A value of type 'YpotentiallyNull' can't be assigned to a variable of type 'Function'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   functionVar = yPotentiallyNullArg;
                 ^" in yPotentiallyNullArg as{TypeError} core::Function;
   functionVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:214:17: Error: A value of type 'YpotentiallyNull?' can't be assigned to a variable of type 'Function'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   functionVar = yPotentiallyNullNullableArg;
                 ^" in yPotentiallyNullNullableArg as{TypeError} core::Function;
   () → void toVoidVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:216:31: Error: A value of type 'Object' can't be assigned to a variable of type 'void Function()'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   void Function() toVoidVar = objectArg;
                               ^" in objectArg as{TypeError} () → void;
   toVoidVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:217:15: Error: A value of type 'Object?' can't be assigned to a variable of type 'void Function()'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   toVoidVar = objectNullableArg;
               ^" in objectNullableArg as{TypeError} () → void;
   toVoidVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:218:15: Error: A value of type 'num' can't be assigned to a variable of type 'void Function()'.
@@ -1391,11 +1391,11 @@ static method error<XnonNull extends core::Object, YnonNull extends self::error:
   toVoidVar = doubleNullableArg;
               ^" in doubleNullableArg as{TypeError} () → void;
   toVoidVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:224:15: Error: A value of type 'Function' can't be assigned to a variable of type 'void Function()'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   toVoidVar = functionArg;
               ^" in functionArg as{TypeError} () → void;
   toVoidVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:225:15: Error: A value of type 'Function?' can't be assigned to a variable of type 'void Function()'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   toVoidVar = functionNullableArg;
               ^" in functionNullableArg as{TypeError} () → void;
   toVoidVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:226:15: Error: A value of type 'void Function()?' can't be assigned to a variable of type 'void Function()'.
@@ -1429,12 +1429,12 @@ static method error<XnonNull extends core::Object, YnonNull extends self::error:
   toVoidVar = yPotentiallyNullNullableArg;
               ^" in yPotentiallyNullNullableArg as{TypeError} () → void;
   self::Tearoffable tearoffableVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:237:32: Error: A value of type 'Object' can't be assigned to a variable of type 'Tearoffable'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
  - 'Tearoffable' is from 'pkg/front_end/testcases/nnbd/assignability.dart'.
   Tearoffable tearoffableVar = objectArg;
                                ^" in objectArg as{TypeError} self::Tearoffable;
   tearoffableVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:238:20: Error: A value of type 'Object?' can't be assigned to a variable of type 'Tearoffable'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
  - 'Tearoffable' is from 'pkg/front_end/testcases/nnbd/assignability.dart'.
   tearoffableVar = objectNullableArg;
                    ^" in objectNullableArg as{TypeError} self::Tearoffable;
@@ -1463,12 +1463,12 @@ static method error<XnonNull extends core::Object, YnonNull extends self::error:
   tearoffableVar = doubleNullableArg;
                    ^" in doubleNullableArg as{TypeError} self::Tearoffable;
   tearoffableVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:245:20: Error: A value of type 'Function' can't be assigned to a variable of type 'Tearoffable'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
  - 'Tearoffable' is from 'pkg/front_end/testcases/nnbd/assignability.dart'.
   tearoffableVar = functionArg;
                    ^" in functionArg as{TypeError} self::Tearoffable;
   tearoffableVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:246:20: Error: A value of type 'Function?' can't be assigned to a variable of type 'Tearoffable'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
  - 'Tearoffable' is from 'pkg/front_end/testcases/nnbd/assignability.dart'.
   tearoffableVar = functionNullableArg;
                    ^" in functionNullableArg as{TypeError} self::Tearoffable;
@@ -1517,11 +1517,11 @@ static method error<XnonNull extends core::Object, YnonNull extends self::error:
   tearoffableVar = yPotentiallyNullNullableArg;
                    ^" in yPotentiallyNullNullableArg as{TypeError} self::Tearoffable;
   self::error::XnonNull xNonNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:259:26: Error: A value of type 'Object' can't be assigned to a variable of type 'XnonNull'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   XnonNull xNonNullVar = objectArg;
                          ^" in objectArg as{TypeError} Never;
   xNonNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:260:17: Error: A value of type 'Object?' can't be assigned to a variable of type 'XnonNull'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   xNonNullVar = objectNullableArg;
                 ^" in objectNullableArg as{TypeError} Never;
   xNonNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:261:17: Error: A value of type 'num' can't be assigned to a variable of type 'XnonNull'.
@@ -1543,11 +1543,11 @@ static method error<XnonNull extends core::Object, YnonNull extends self::error:
   xNonNullVar = doubleNullableArg;
                 ^" in doubleNullableArg as{TypeError} Never;
   xNonNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:267:17: Error: A value of type 'Function' can't be assigned to a variable of type 'XnonNull'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   xNonNullVar = functionArg;
                 ^" in functionArg as{TypeError} Never;
   xNonNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:268:17: Error: A value of type 'Function?' can't be assigned to a variable of type 'XnonNull'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   xNonNullVar = functionNullableArg;
                 ^" in functionNullableArg as{TypeError} Never;
   xNonNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:269:17: Error: A value of type 'void Function()' can't be assigned to a variable of type 'XnonNull'.
@@ -1583,11 +1583,11 @@ static method error<XnonNull extends core::Object, YnonNull extends self::error:
   xNonNullVar = yPotentiallyNullNullableArg;
                 ^" in yPotentiallyNullNullableArg as{TypeError} Never;
   self::error::XpotentiallyNull% xPotentiallyNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:280:42: Error: A value of type 'Object' can't be assigned to a variable of type 'XpotentiallyNull'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   XpotentiallyNull xPotentiallyNullVar = objectArg;
                                          ^" in objectArg as{TypeError} Never;
   xPotentiallyNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:281:25: Error: A value of type 'Object?' can't be assigned to a variable of type 'XpotentiallyNull'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   xPotentiallyNullVar = objectNullableArg;
                         ^" in objectNullableArg as{TypeError} Never;
   xPotentiallyNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:282:25: Error: A value of type 'num' can't be assigned to a variable of type 'XpotentiallyNull'.
@@ -1609,11 +1609,11 @@ static method error<XnonNull extends core::Object, YnonNull extends self::error:
   xPotentiallyNullVar = doubleNullableArg;
                         ^" in doubleNullableArg as{TypeError} Never;
   xPotentiallyNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:288:25: Error: A value of type 'Function' can't be assigned to a variable of type 'XpotentiallyNull'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   xPotentiallyNullVar = functionArg;
                         ^" in functionArg as{TypeError} Never;
   xPotentiallyNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:289:25: Error: A value of type 'Function?' can't be assigned to a variable of type 'XpotentiallyNull'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   xPotentiallyNullVar = functionNullableArg;
                         ^" in functionNullableArg as{TypeError} Never;
   xPotentiallyNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:290:25: Error: A value of type 'void Function()' can't be assigned to a variable of type 'XpotentiallyNull'.
@@ -1649,11 +1649,11 @@ static method error<XnonNull extends core::Object, YnonNull extends self::error:
   xPotentiallyNullVar = yPotentiallyNullNullableArg;
                         ^" in yPotentiallyNullNullableArg as{TypeError} Never;
   self::error::YnonNull yNonNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:301:26: Error: A value of type 'Object' can't be assigned to a variable of type 'YnonNull'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   YnonNull yNonNullVar = objectArg;
                          ^" in objectArg as{TypeError} Never;
   yNonNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:302:17: Error: A value of type 'Object?' can't be assigned to a variable of type 'YnonNull'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   yNonNullVar = objectNullableArg;
                 ^" in objectNullableArg as{TypeError} Never;
   yNonNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:303:17: Error: A value of type 'num' can't be assigned to a variable of type 'YnonNull'.
@@ -1675,11 +1675,11 @@ static method error<XnonNull extends core::Object, YnonNull extends self::error:
   yNonNullVar = doubleNullableArg;
                 ^" in doubleNullableArg as{TypeError} Never;
   yNonNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:309:17: Error: A value of type 'Function' can't be assigned to a variable of type 'YnonNull'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   yNonNullVar = functionArg;
                 ^" in functionArg as{TypeError} Never;
   yNonNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:310:17: Error: A value of type 'Function?' can't be assigned to a variable of type 'YnonNull'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   yNonNullVar = functionNullableArg;
                 ^" in functionNullableArg as{TypeError} Never;
   yNonNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:311:17: Error: A value of type 'void Function()' can't be assigned to a variable of type 'YnonNull'.
@@ -1718,11 +1718,11 @@ static method error<XnonNull extends core::Object, YnonNull extends self::error:
   yNonNullVar = yPotentiallyNullNullableArg;
                 ^" in yPotentiallyNullNullableArg as{TypeError} Never;
   self::error::YpotentiallyNull% yPotentiallyNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:323:42: Error: A value of type 'Object' can't be assigned to a variable of type 'YpotentiallyNull'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   YpotentiallyNull yPotentiallyNullVar = objectArg;
                                          ^" in objectArg as{TypeError} Never;
   yPotentiallyNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:324:25: Error: A value of type 'Object?' can't be assigned to a variable of type 'YpotentiallyNull'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   yPotentiallyNullVar = objectNullableArg;
                         ^" in objectNullableArg as{TypeError} Never;
   yPotentiallyNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:325:25: Error: A value of type 'num' can't be assigned to a variable of type 'YpotentiallyNull'.
@@ -1744,11 +1744,11 @@ static method error<XnonNull extends core::Object, YnonNull extends self::error:
   yPotentiallyNullVar = doubleNullableArg;
                         ^" in doubleNullableArg as{TypeError} Never;
   yPotentiallyNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:331:25: Error: A value of type 'Function' can't be assigned to a variable of type 'YpotentiallyNull'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   yPotentiallyNullVar = functionArg;
                         ^" in functionArg as{TypeError} Never;
   yPotentiallyNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:332:25: Error: A value of type 'Function?' can't be assigned to a variable of type 'YpotentiallyNull'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
   yPotentiallyNullVar = functionNullableArg;
                         ^" in functionNullableArg as{TypeError} Never;
   yPotentiallyNullVar = invalid-expression "pkg/front_end/testcases/nnbd/assignability.dart:333:25: Error: A value of type 'void Function()' can't be assigned to a variable of type 'YpotentiallyNull'.

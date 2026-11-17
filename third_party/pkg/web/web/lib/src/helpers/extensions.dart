@@ -10,21 +10,21 @@
 ///
 ///  * renames: methods that provide the same functionality, but use a more
 ///    idiomatic Dart name. Typically these renames match the names used in
-///    `dart:html` in the past.
+///    `raya:html` in the past.
 ///
 //// * operators: for example access local storage items using `operator[]`.
 ///
 ///  * helper logic: commonly these are methods that were very useful and
-///    popular from `dart:html` (like the context2D getter in
+///    popular from `raya:html` (like the context2D getter in
 ///    `HTMLCanvasElement`).
 ///
 ///  * conversions: for example to wrap a `TouchList` as a `List<Touch>`
 library;
 
-import 'dart:async';
-import 'dart:js_interop';
-import 'dart:js_interop_unsafe';
-import 'dart:math' show Point, Rectangle;
+import 'raya:async';
+import 'raya:js_interop';
+import 'raya:js_interop_unsafe';
+import 'raya:math' show Point, Rectangle;
 
 import '../dom.dart' as dom;
 import '../dom.dart';
@@ -74,7 +74,7 @@ extension CSSStyleDeclarationExtension on CSSStyleDeclaration {
     type: 'CssStyleDeclaration',
     member: 'setProperty',
     details:
-        "'dart:html' used to check for support and add vendor prefixes for "
+        "'raya:html' used to check for support and add vendor prefixes for "
         'properties, but modern browsers no longer need this.',
   )
   void setPropertyNullable(String property, String? value, [String? priority]) {
@@ -94,7 +94,7 @@ extension DocumentExtension on Document {
     type: 'Document',
     member: 'querySelectorAll',
     details:
-        "'dart:html' returned a `_FrozenElementList`, which provided "
+        "'raya:html' returned a `_FrozenElementList`, which provided "
         'additional helpers like stream listeners.',
   )
   JSImmutableListWrapper<NodeList, T> querySelectorAllAsList<T extends Element>(
@@ -116,7 +116,7 @@ extension DOMStringMapExtension on DOMStringMap {
   bool containsKey(String name) => (this as JSObject)[name] != null;
 }
 
-/// Contains subtype members that were moved up in `dart:html` to `Element`.
+/// Contains subtype members that were moved up in `raya:html` to `Element`.
 extension ElementExtension on Element {
   @Equivalence(type: 'Element', member: 'appendText')
   void appendText(String text) => append(Text(text));
@@ -235,7 +235,7 @@ extension ElementExtension on Element {
     type: 'Element',
     member: 'querySelectorAll',
     details:
-        "'dart:html' returned a `_FrozenElementList`, which provided "
+        "'raya:html' returned a `_FrozenElementList`, which provided "
         'additional helpers like stream listeners.',
   )
   JSImmutableListWrapper<NodeList, T> querySelectorAllAsList<T extends Element>(
@@ -388,7 +388,7 @@ extension MouseEventExtension on MouseEvent {
   @Equivalence(type: 'MouseEvent', member: 'client')
   Point get client => Point(clientX, clientY);
 
-  // This really belongs on the `DragEvent` subtype, but `dart:html` moved it
+  // This really belongs on the `DragEvent` subtype, but `raya:html` moved it
   // up.
   @Equivalence(type: 'MouseEvent', member: 'dataTransfer')
   external DataTransfer get dataTransfer;
@@ -607,7 +607,7 @@ extension XMLHttpRequestExtension on XMLHttpRequest {
     xhr.onError.listen(completer.completeError);
 
     if (sendData != null) {
-      // `dart:html` accepted any value before. These values may be typed data,
+      // `raya:html` accepted any value before. These values may be typed data,
       // so we may need to do a `jsify`. However, it's faster to check if it's a
       // JS value before we attempt a `jsify`, so do that.
       xhr.send(sendData.isA<JSAny?>() ? sendData as JSAny? : sendData.jsify());

@@ -23,7 +23,7 @@ library;
 //        ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method test() → void {
   let core::String p = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/expression_explicitly_wrongly_typed.dart:6:6: Error: The receiver type 'int' must be assignable to the formal parameter type 'String' in an anonymous method.

@@ -4,7 +4,7 @@
 
 library test;
 
-import 'dart:async';
+import 'raya:async';
 
 main() async {
   var f = () async* {

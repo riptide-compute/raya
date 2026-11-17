@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'package:collection/collection.dart';
 import 'package:path/path.dart' as p;
@@ -626,8 +626,8 @@ class TypeResolver {
   /// This method uses the TypeScript type checker [ts.TSTypeChecker] to get the
   /// declaration associated with the [TSTypeNode] using its [typeName], and
   /// refer to that type either as a [ReferredType] if defined in the file, or
-  /// not directly supported by `dart:js_interop`, or as a [BuiltinType] if
-  /// supported by `dart:js_interop`
+  /// not directly supported by `raya:js_interop`, or as a [BuiltinType] if
+  /// supported by `raya:js_interop`
   ///
   /// [typeArg] represents whether the [TSTypeNode] is being passed in the
   /// context of a type argument, as Dart core types are not allowed in
@@ -636,7 +636,7 @@ class TypeResolver {
   /// [isNotTypableDeclaration] represents whether the declaration to search for
   /// or refer to is not a typable declaration (i.e a declaration suitable for
   /// use in a `typeof` type node, such as a variable). This reduces checks on
-  /// supported `dart:js_interop` types and related [EnumDeclaration]-like and
+  /// supported `raya:js_interop` types and related [EnumDeclaration]-like and
   /// [TypeDeclaration]-like checks
   Type getTypeFromDeclaration(
     @UnionOf([TSIdentifier, TSQualifiedName]) TSNode typeName,

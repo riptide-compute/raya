@@ -6,8 +6,8 @@ library fuzz_support;
 
 import 'package:expect/expect.dart';
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 const typeMapping = const {
   'null': null,

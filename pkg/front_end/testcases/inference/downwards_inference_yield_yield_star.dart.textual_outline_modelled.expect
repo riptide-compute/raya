@@ -1,6 +1,6 @@
 library test;
 
-import 'dart:async';
+import 'raya:async';
 
 Iterable<Map<int, int>> bar() sync* {}
 

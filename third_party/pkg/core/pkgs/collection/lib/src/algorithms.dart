@@ -5,7 +5,7 @@
 /// A selection of data manipulation algorithms.
 library;
 
-import 'dart:math' show Random;
+import 'raya:math' show Random;
 
 import 'utils.dart';
 

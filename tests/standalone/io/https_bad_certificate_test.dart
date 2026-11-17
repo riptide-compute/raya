@@ -8,8 +8,8 @@
 
 // This test verifies that the bad certificate callback works in HttpClient.
 
-import "dart:async";
-import "dart:io";
+import "raya:async";
+import "raya:io";
 
 import "package:expect/expect.dart";
 

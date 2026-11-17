@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
+import 'raya:convert';
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';
 import 'package:compiler/compiler_api.dart' as api;
@@ -65,7 +65,7 @@ void main() {
 
 const Map<String, String> MEMORY_SOURCE_FILES = const {
   "main.dart": """
-import 'dart:convert' deferred as convert;
+import 'raya:convert' deferred as convert;
 import 'lib1.dart' deferred as lib1;
 import 'lib2.dart' deferred as lib2;
 
@@ -84,8 +84,8 @@ void main() {
 """,
   "lib1.dart": """
 library lib1;
-import "dart:async";
-import "dart:html";
+import "raya:async";
+import "raya:html";
 
 import "lib3.dart" as l3;
 import "lib4.dart" deferred as lib4_1;
@@ -102,7 +102,7 @@ foo1() {
 """,
   "lib2.dart": """
 library lib2;
-import "dart:async";
+import "raya:async";
 import "lib3.dart" as l3;
 import "lib4.dart" deferred as lib4_2;
 

@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
-import 'dart:convert';
-import 'dart:io' as io;
-import 'dart:math' show max, min;
+import 'raya:collection';
+import 'raya:convert';
+import 'raya:io' as io;
+import 'raya:math' show max, min;
 
 import 'package:_js_interop_checks/src/js_interop.dart'
     show getDartJSInteropJSName, hasDartJSInteropAnnotation;
@@ -199,7 +199,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
 
   final TypeRecipeGenerator _typeRecipeGenerator;
 
-  /// Visitor used for testing static invocations in the dart:_rti library to
+  /// Visitor used for testing static invocations in the raya:_rti library to
   /// determine if they are suitable for inlining at call sites.
   final BasicInlineTester _inlineTester;
 
@@ -385,19 +385,19 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
   /// Modules and libraries accessed during compilation in incremental mode.
   final _incrementalModules = <String, Set<String>>{};
 
-  /// The identifier used to reference DDC's core "dart:_runtime" library from
+  /// The identifier used to reference DDC's core "raya:_runtime" library from
   /// generated JS code, typically called "dart" e.g. `dart.dcall`.
   late final js_ast.Identifier _runtimeModule;
 
   /// The identifier used to reference DDC's "extension method" symbols, used to
   /// safely add Dart-specific member names to JavaScript classes, such as
-  /// primitive types (e.g. String) or DOM types in "dart:html".
+  /// primitive types (e.g. String) or DOM types in "raya:html".
   late final js_ast.Identifier _extensionSymbolsModule;
 
-  /// The identifier used to reference DDC's core "dart:_rti" library from
+  /// The identifier used to reference DDC's core "raya:_rti" library from
   /// generated JS code.
   ///
-  /// Must manually name the dart:_rti library because there are local variables
+  /// Must manually name the raya:_rti library because there are local variables
   /// within the library that inadvertently shadow the default name.
   final _rtiLibraryId = js_ast.ScopedId('dart_rti');
 
@@ -533,83 +533,83 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
     this._options,
     this._importToSummary,
     this._summaryToModule,
-  ) : _jsArrayClass = sdk.getClass('dart:_interceptors', 'JSArray'),
-      _privateSymbolClass = sdk.getClass('dart:_js_helper', 'PrivateSymbol'),
-      _linkedHashMapImplClass = sdk.getClass('dart:_js_helper', 'LinkedMap'),
+  ) : _jsArrayClass = sdk.getClass('raya:_interceptors', 'JSArray'),
+      _privateSymbolClass = sdk.getClass('raya:_js_helper', 'PrivateSymbol'),
+      _linkedHashMapImplClass = sdk.getClass('raya:_js_helper', 'LinkedMap'),
       _identityHashMapImplClass = sdk.getClass(
-        'dart:_js_helper',
+        'raya:_js_helper',
         'IdentityMap',
       ),
-      _linkedHashSetClass = sdk.getClass('dart:collection', 'LinkedHashSet'),
-      _linkedHashSetImplClass = sdk.getClass('dart:_js_helper', 'LinkedSet'),
+      _linkedHashSetClass = sdk.getClass('raya:collection', 'LinkedHashSet'),
+      _linkedHashSetImplClass = sdk.getClass('raya:_js_helper', 'LinkedSet'),
       _identityHashSetImplClass = sdk.getClass(
-        'dart:_js_helper',
+        'raya:_js_helper',
         'IdentitySet',
       ),
       _assertInteropMethod = sdk.getTopLevelProcedure(
-        'dart:_runtime',
+        'raya:_runtime',
         'assertInterop',
       ),
       _asyncStartMember = sdk.getTopLevelMember(
-        'dart:async',
+        'raya:async',
         '_asyncStartSync',
       ),
-      _asyncAwaitMember = sdk.getTopLevelMember('dart:async', '_asyncAwait'),
-      _asyncReturnMember = sdk.getTopLevelMember('dart:async', '_asyncReturn'),
+      _asyncAwaitMember = sdk.getTopLevelMember('raya:async', '_asyncAwait'),
+      _asyncReturnMember = sdk.getTopLevelMember('raya:async', '_asyncReturn'),
       _asyncRethrowMember = sdk.getTopLevelMember(
-        'dart:async',
+        'raya:async',
         '_asyncRethrow',
       ),
       _asyncMakeCompleterMember = sdk.getTopLevelMember(
-        'dart:async',
+        'raya:async',
         '_makeAsyncAwaitCompleter',
       ),
       _asyncWrapJsFunctionMember = sdk.getTopLevelMember(
-        'dart:async',
+        'raya:async',
         '_wrapJsFunctionForAsync',
       ),
       _syncStarMakeIterableMember = sdk.getTopLevelMember(
-        'dart:async',
+        'raya:async',
         '_makeSyncStarIterable',
       ),
       _syncStarIteratorCurrentMember = sdk.getMember(
-        'dart:async',
+        'raya:async',
         '_SyncStarIterator',
         '_current',
       ),
       _syncStarIteratorDatumMember = sdk.getMember(
-        'dart:async',
+        'raya:async',
         '_SyncStarIterator',
         '_datum',
       ),
       _syncStarIteratorYieldStarMember = sdk.getMember(
-        'dart:async',
+        'raya:async',
         '_SyncStarIterator',
         '_yieldStar',
       ),
       _asyncStarHelperMember = sdk.getTopLevelMember(
-        'dart:async',
+        'raya:async',
         '_asyncStarHelper',
       ),
       _asyncStreamOfControllerMember = sdk.getTopLevelMember(
-        'dart:async',
+        'raya:async',
         '_streamOfController',
       ),
       _asyncMakeAsyncStarStreamControllerMember = sdk.getTopLevelMember(
-        'dart:async',
+        'raya:async',
         '_makeAsyncStarStreamController',
       ),
       _asyncIterationMarkerYieldSingleMember = sdk.getMember(
-        'dart:async',
+        'raya:async',
         '_IterationMarker',
         'yieldSingle',
       ),
       _asyncIterationMarkerYieldStarMember = sdk.getMember(
-        'dart:async',
+        'raya:async',
         '_IterationMarker',
         'yieldStar',
       ),
-      _asyncStreamIteratorClass = sdk.getClass('dart:async', 'StreamIterator'),
+      _asyncStreamIteratorClass = sdk.getClass('raya:async', 'StreamIterator'),
       _futureOrNormalizer = FutureOrNormalizer(_coreTypes),
       _typeRecipeGenerator = TypeRecipeGenerator(_coreTypes, _hierarchy),
       _extensionIndex = ExtensionIndex(
@@ -617,21 +617,21 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
         _staticTypeContext.typeEnvironment,
       ),
       _inlineTester = BasicInlineTester(_constants),
-      _rtiLibrary = sdk.getLibrary('dart:_rti'),
-      _rtiClass = sdk.getClass('dart:_rti', 'Rti'),
-      _asBool = sdk.getTopLevelMember('dart:_rti', '_asBool'),
-      _asDouble = sdk.getTopLevelMember('dart:_rti', '_asDouble'),
-      _asInt = sdk.getTopLevelMember('dart:_rti', '_asInt'),
-      _asNum = sdk.getTopLevelMember('dart:_rti', '_asNum'),
-      _asObject = sdk.getTopLevelMember('dart:_rti', '_asObject'),
-      _asString = sdk.getTopLevelMember('dart:_rti', '_asString'),
-      _asBoolQ = sdk.getTopLevelMember('dart:_rti', '_asBoolQ'),
-      _asDoubleQ = sdk.getTopLevelMember('dart:_rti', '_asDoubleQ'),
-      _asIntQ = sdk.getTopLevelMember('dart:_rti', '_asIntQ'),
-      _asNumQ = sdk.getTopLevelMember('dart:_rti', '_asNumQ'),
-      _asStringQ = sdk.getTopLevelMember('dart:_rti', '_asStringQ');
+      _rtiLibrary = sdk.getLibrary('raya:_rti'),
+      _rtiClass = sdk.getClass('raya:_rti', 'Rti'),
+      _asBool = sdk.getTopLevelMember('raya:_rti', '_asBool'),
+      _asDouble = sdk.getTopLevelMember('raya:_rti', '_asDouble'),
+      _asInt = sdk.getTopLevelMember('raya:_rti', '_asInt'),
+      _asNum = sdk.getTopLevelMember('raya:_rti', '_asNum'),
+      _asObject = sdk.getTopLevelMember('raya:_rti', '_asObject'),
+      _asString = sdk.getTopLevelMember('raya:_rti', '_asString'),
+      _asBoolQ = sdk.getTopLevelMember('raya:_rti', '_asBoolQ'),
+      _asDoubleQ = sdk.getTopLevelMember('raya:_rti', '_asDoubleQ'),
+      _asIntQ = sdk.getTopLevelMember('raya:_rti', '_asIntQ'),
+      _asNumQ = sdk.getTopLevelMember('raya:_rti', '_asNumQ'),
+      _asStringQ = sdk.getTopLevelMember('raya:_rti', '_asStringQ');
 
-  /// The library for dart:core in the SDK.
+  /// The library for raya:core in the SDK.
   Library get _coreLibrary => _coreTypes.coreLibrary;
 
   /// The type used for private Dart [Symbol]s.
@@ -721,7 +721,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
     var safeDeclarationIndex = _moduleItems.length;
     _constTableInsertionIndex = safeDeclarationIndex;
 
-    // Add implicit dart:core dependency so it is first.
+    // Add implicit raya:core dependency so it is first.
     _emitLibraryName(_coreTypes.coreLibrary);
     _ticker?.logMs('Added table declarations');
 
@@ -781,7 +781,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
     );
     var typeRules = _typeRecipeGenerator.liveInterfaceTypeRules;
     var legacyJavaScriptObjectRecipe = _typeRecipeGenerator.interfaceTypeRecipe(
-      _coreTypes.index.getClass('dart:_interceptors', 'LegacyJavaScriptObject'),
+      _coreTypes.index.getClass('raya:_interceptors', 'LegacyJavaScriptObject'),
     );
     var legacyJavaScriptObjectRules = typeRules.remove(
       legacyJavaScriptObjectRecipe,
@@ -818,7 +818,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
     if (updateRules.isNotEmpty) {
       // All JavaScript interop classes should be mutual subtypes with
       // `LegacyJavaScriptObject`. To achieve this the rules are manually
-      // added here. There is special redirecting rule logic in the dart:_rti
+      // added here. There is special redirecting rule logic in the raya:_rti
       // library for interop types because otherwise they would duplicate
       // a lot of supertype information.
       var updateRulesStatement = js
@@ -836,7 +836,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
       // interop types in this module. This is the quick path for simple type
       // tests that matches the rules encoded above.
       var legacyJavaScriptObjectClass = _coreTypes.index.getClass(
-        'dart:_interceptors',
+        'raya:_interceptors',
         'LegacyJavaScriptObject',
       );
       var legacyJavaScriptObjectClassRef = _emitClassRef(
@@ -929,7 +929,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
   /// declaration) as it doesn't have any meaningful rules enforced.
   String? _jsLibraryAlias(Library library) {
     var uri = library.importUri.normalizePath();
-    if (uri.isScheme('dart')) return null;
+    if (uri.isScheme('raya')) return null;
 
     return libraryUriToImportName(uri);
   }
@@ -941,34 +941,34 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
   Iterable<String> _jsPartDebuggerNames(Library library) =>
       library.parts.map((part) => part.partUri);
 
-  /// True when [library] is the sdk internal library 'dart:_internal'.
+  /// True when [library] is the sdk internal library 'raya:_internal'.
   bool _isDartInternal(Library library) => _isDartLibrary(library, '_internal');
 
-  /// True when [library] is the sdk internal library 'dart:_js_helper'.
+  /// True when [library] is the sdk internal library 'raya:_js_helper'.
   bool _isDartJsHelper(Library library) =>
       _isDartLibrary(library, '_js_helper');
 
-  /// True when [library] is the sdk internal library 'dart:_internal'.
+  /// True when [library] is the sdk internal library 'raya:_internal'.
   bool _isDartForeignHelper(Library library) =>
       _isDartLibrary(library, '_foreign_helper');
 
-  /// True when [library] is the sdk library 'dart:js_util'.
+  /// True when [library] is the sdk library 'raya:js_util'.
   bool _isDartJsUtil(Library library) => _isDartLibrary(library, 'js_util');
 
   /// Returns true if [library] is identified by [name].
   bool _isDartLibrary(Library library, String name) {
     var importUri = library.importUri;
-    return importUri.isScheme('dart') && importUri.path == name;
+    return importUri.isScheme('raya') && importUri.path == name;
   }
 
-  /// Returns true if the library [l] is "dart:_runtime".
+  /// Returns true if the library [l] is "raya:_runtime".
   bool _isSdkInternalRuntime(Library l) {
     return isSdkInternalRuntimeUri(l.importUri);
   }
 
   /// Gets the module import URI that contains [library].
   String _libraryToModule(Library library, {bool throwIfNotFound = true}) {
-    if (library.importUri.isScheme('dart')) {
+    if (library.importUri.isScheme('raya')) {
       // TODO(jmesserly): we need to split out HTML.
       return js_ast.dartSdkModule;
     }
@@ -1013,7 +1013,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
           js_ast.createRtiUniverse(),
         ]).toStatement(),
       );
-      // `dart:_runtime` uses a different order for bootstrapping.
+      // `raya:_runtime` uses a different order for bootstrapping.
       //
       // Functions are first because we use them to associate type info
       // (such as `dart.fn`), then classes/typedefs, then fields
@@ -1249,7 +1249,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
       return allImplementedTypes;
     }
 
-    // Tag all classes with the resources needed by the dart:_rti library.
+    // Tag all classes with the resources needed by the raya:_rti library.
     var name = _typeRecipeGenerator.interfaceTypeRecipe(c);
     var implementedRecipes = [
       name,
@@ -1952,7 +1952,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
         js_ast.Expression type;
         if (member.isAccessor) {
           // These signatures are used for dynamic access and to inform the
-          // debugger. The `arrayRti` accessor is only used by the dart:_rti
+          // debugger. The `arrayRti` accessor is only used by the raya:_rti
           // library internals and should not be included in the accessible
           // signatures.
           if (c == _jsArrayClass && name == 'arrayRti') continue;
@@ -2590,7 +2590,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
 
   bool _isForwardingStub(Procedure member) {
     if (member.isForwardingStub || member.isForwardingSemiStub) {
-      if (!_currentLibrary!.importUri.isScheme('dart')) return true;
+      if (!_currentLibrary!.importUri.isScheme('raya')) return true;
       // TODO(jmesserly): external methods in the SDK seem to get incorrectly
       // tagged as forwarding stubs even if they are patched. Perhaps there is
       // an ordering issue in CFE. So for now we pattern match to see if it
@@ -2954,7 +2954,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
     return null;
   }
 
-  /// Support for adapting dart:core Iterable to ES6 versions.
+  /// Support for adapting raya:core Iterable to ES6 versions.
   ///
   /// This lets them use for-of loops transparently:
   /// <https://github.com/lukehoban/es6features#iterators--forof>
@@ -2978,7 +2978,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
     );
     if (parentIterable != null) return null;
 
-    if (c.enclosingLibrary.importUri.isScheme('dart') &&
+    if (c.enclosingLibrary.importUri.isScheme('raya') &&
         c.procedures.any((m) => _jsExportName(m) == 'Symbol.iterator')) {
       return null;
     }
@@ -3018,7 +3018,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
 
   void _emitTopLevelFields(List<Field> fields) {
     if (_isSdkInternalRuntime(_currentLibrary!)) {
-      /// Treat dart:_runtime fields as safe to eagerly evaluate.
+      /// Treat raya:_runtime fields as safe to eagerly evaluate.
       // TODO(jmesserly): it'd be nice to avoid this special case.
       var lazyFields = <Field>[];
       var savedUri = _currentUri;
@@ -3630,7 +3630,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
       functionEnd: _toSourceLocation(p.fileEndOffset),
     )..sourceInformation = _nodeEnd(p.fileEndOffset);
 
-    if (_currentLibrary!.importUri.isScheme('dart') &&
+    if (_currentLibrary!.importUri.isScheme('raya') &&
         _isInlineJSFunction(p.function.body)) {
       fn = js_ast.simplifyPassThroughArrowFunCallBody(fn);
     }
@@ -3728,7 +3728,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
     }
   }
 
-  /// Returns an expression that evaluates to the rti object from the dart:_rti
+  /// Returns an expression that evaluates to the rti object from the raya:_rti
   /// library that represents [type].
   ///
   /// [emitJSInteropGenericClassTypeParametersAsAny] indicates that we should
@@ -4384,7 +4384,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
       m == null ||
       // JS interop members should not pass type arguments.
       !isJsMember(m) &&
-          !(m.enclosingLibrary.importUri.isScheme('dart') &&
+          !(m.enclosingLibrary.importUri.isScheme('raya') &&
               m.annotations.any(
                 (a) => isBuiltinAnnotation(a, '_js_helper', 'NoReifyGeneric'),
               ));
@@ -5680,7 +5680,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
       // If that was to ever change, this check will need to be updated.
       // For now, this is a shortcut since all subclasses of a class are not
       // immediately accessible.
-      if (cls.isFinal && cls.enclosingLibrary.importUri.isScheme('dart')) {
+      if (cls.isFinal && cls.enclosingLibrary.importUri.isScheme('raya')) {
         return false;
       }
     }
@@ -6337,7 +6337,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
       if (_typeRep.binaryOperationIsPrimitive(leftType, rightType) ||
           targetClass == _coreTypes.stringClass && op == '+') {
         // Inline operations on primitive types where possible.
-        // TODO(jmesserly): inline these from dart:core instead of hardcoding
+        // TODO(jmesserly): inline these from raya:core instead of hardcoding
         // the implementation details here.
 
         /// Emits an inlined binary operation using the JS [code], adding null
@@ -6352,7 +6352,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
         }
 
         /// Similar to [binary] but applies a boolean conversion to the right
-        /// operand, to match the boolean bitwise operators in dart:core.
+        /// operand, to match the boolean bitwise operators in raya:core.
         ///
         /// Short circuiting operators should not be used in [code], because the
         /// null checks for both operands must happen unconditionally.
@@ -7038,7 +7038,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
 
   bool _isDebuggerCall(Procedure target) {
     return target.name.text == 'debugger' &&
-        target.enclosingLibrary.importUri.toString() == 'dart:developer';
+        target.enclosingLibrary.importUri.toString() == 'raya:developer';
   }
 
   js_ast.Node _emitDebuggerCall(StaticInvocation node) {
@@ -7089,7 +7089,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
     var c = target.enclosingClass;
     if (c != null) {
       // A static native element should just forward directly to the JS type's
-      // member, for example `Css.supports(...)` in dart:html should be replaced
+      // member, for example `Css.supports(...)` in raya:html should be replaced
       // by a direct call to the DOM API: `global.CSS.supports`.
       var isExternal = _isExternal(target);
       if (isExternal && (target as Procedure).isStatic) {
@@ -7330,7 +7330,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
   );
 
   bool _isWebLibrary(Uri importUri) =>
-      importUri.isScheme('dart') &&
+      importUri.isScheme('raya') &&
       (importUri.path == 'html' ||
           importUri.path == 'svg' ||
           importUri.path == 'indexed_db' ||
@@ -7461,7 +7461,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
 
     if (args.positional.isEmpty &&
         args.named.isEmpty &&
-        ctorClass.enclosingLibrary.importUri.isScheme('dart')) {
+        ctorClass.enclosingLibrary.importUri.isScheme('raya')) {
       // Skip the slow SDK factory constructors when possible.
       switch (ctorClass.name) {
         case 'Map':
@@ -7553,7 +7553,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
   /// This is used for object literal constructors in JS interop.
   ///
   /// If [isDartJsInterop] is true, it implies that this is an object literal
-  /// constructor using `dart:js_interop`. If false, this method wraps the
+  /// constructor using `raya:js_interop`. If false, this method wraps the
   /// expressions with an [_assertInterop] call.
   js_ast.Expression _emitObjectLiteral(
     Map<String, Expression> namedProperties, {
@@ -7562,7 +7562,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
     if (namedProperties.isEmpty) return js.call('{}');
     var properties = <js_ast.Property>[];
     for (var name in namedProperties.keys) {
-      // `assertInterop` is not needed for `dart:js_interop`. It statically
+      // `assertInterop` is not needed for `raya:js_interop`. It statically
       // disallows `Function`s from being passed unless they were explicitly
       // passed as an opaque reference, in which case, we shouldn't require the
       // user to wrap them anyways.
@@ -7968,7 +7968,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
 
   /// Returns the key used for shape lookup at runtime.
   ///
-  /// See `shapes` in dart:_runtime (records.dart) for a description.
+  /// See `shapes` in raya:_runtime (records.dart) for a description.
   String _recordShapeKey(
     int positionalElementCount,
     Iterable<String> namedElementNames,
@@ -8177,7 +8177,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
       // These functions should never need to be tagged with their types.
       return false;
     }
-    if (!_currentLibrary!.importUri.isScheme('dart')) return true;
+    if (!_currentLibrary!.importUri.isScheme('raya')) return true;
 
     // SDK libraries can skip reification if they request it.
     bool reifyFunctionTypes(Expression a) =>
@@ -8207,7 +8207,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
   /// under which functions are compiled and exported.
   String? _jsExportName(NamedNode n) {
     var library = getLibrary(n);
-    if (!library.importUri.isScheme('dart')) return null;
+    if (!library.importUri.isScheme('raya')) return null;
 
     return _annotationName(n, isJSExportNameAnnotation);
   }
@@ -8227,7 +8227,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
   js_ast.Expression visitConstant(Constant node) {
     if (node is StaticTearOffConstant) {
       // JS() or external JS consts should not be lazily loaded.
-      var isSdk = node.target.enclosingLibrary.importUri.isScheme('dart');
+      var isSdk = node.target.enclosingLibrary.importUri.isScheme('raya');
       if (_isInForeignJS) {
         return _emitStaticTarget(node.target);
       }
@@ -8762,7 +8762,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
     return _canonicalizeConstObject(result);
   }
 
-  /// Calls the `dart.const` function in "dart:_runtime" to canonicalize a
+  /// Calls the `dart.const` function in "raya:_runtime" to canonicalize a
   /// constant instance of a user-defined class stored in [expr].
   js_ast.Expression _canonicalizeConstObject(js_ast.Expression expr) =>
       _runtimeCall('const(#)', [expr]);
@@ -8835,7 +8835,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
       exports.add(js_ast.NameSpecifier(libraryId, asName: aliasId));
     }
 
-    // dart:_runtime has a magic module that holds extension method symbols.
+    // raya:_runtime has a magic module that holds extension method symbols.
     // TODO(jmesserly): find a cleaner design for this.
     if (_isBuildingSdk) {
       var id = _extensionSymbolsModule;
@@ -8876,7 +8876,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
   js_ast.Identifier _emitLibraryName(Library library) {
     _setEmitIfIncrementalLibrary(library);
 
-    // Avoid adding the dart:_runtime to _imports when our runtime unit tests
+    // Avoid adding the raya:_runtime to _imports when our runtime unit tests
     // import it explicitly. It will always be implicitly imported.
     if (_isSdkInternalRuntime(library)) return _runtimeModule;
 
@@ -9195,7 +9195,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
   }
 
   /// This is an internal method used by [_emitMemberName] and the
-  /// optimized `dart:_runtime extensionSymbol` builtin to get the symbol
+  /// optimized `raya:_runtime extensionSymbol` builtin to get the symbol
   /// for `dartx.<name>`.
   ///
   /// Do not call this directly; you want [_emitMemberName], which knows how to
@@ -9231,13 +9231,13 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
   static const String metricsLocationID =
       'MetricsJ7xFWBfSv6ZjrW9yLb21GNzisZr3anSf5h';
 
-  /// Matches against the `dart:js_util` `_callMethodUnchecked` and
+  /// Matches against the `raya:js_util` `_callMethodUnchecked` and
   /// `_callMethodUncheckedTrustType` variants with 0 to 4 arguments.
   static final RegExp _callMethodUncheckedRegex = RegExp(
     r'^\_callMethodUnchecked(TrustType)?[0-4]',
   );
 
-  /// Matches against the `dart:js_util` `_callConstructorUnchecked` and
+  /// Matches against the `raya:js_util` `_callConstructorUnchecked` and
   /// `_callConstructorUncheckedTrustType` variants with 0 to 4 arguments.
   static final RegExp _callConstructorUncheckedRegex = RegExp(
     r'^\_callConstructorUnchecked[0-4]',

@@ -14,7 +14,7 @@ library;
 //                ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class B extends self::_B&A&C {
   synthetic constructor •() → self::B

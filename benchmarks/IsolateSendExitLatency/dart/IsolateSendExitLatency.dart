@@ -5,8 +5,8 @@
 // This test ensures that there are no long pauses when sending large objects
 // via exit/send.
 
-import 'dart:async';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:isolate';
 
 import 'latency.dart';
 

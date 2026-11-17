@@ -16,7 +16,7 @@ void main() {
 class DocImportCannotHaveCombinatorsTest extends PubPackageResolutionTest {
   test_configurations() async {
     await resolveTestCodeWithDiagnostics(r'''
-/// @docImport 'dart:math' show max;
+/// @docImport 'raya:math' show max;
 //                         ^^^^^^^^
 // [diag.docImportCannotHaveCombinators] Doc imports can't have show or hide combinators.
 class C {}
@@ -25,7 +25,7 @@ class C {}
 
   test_noConfigurations() async {
     await resolveTestCodeWithDiagnostics(r'''
-/// @docImport 'dart:math';
+/// @docImport 'raya:math';
 class C {}
 ''');
   }

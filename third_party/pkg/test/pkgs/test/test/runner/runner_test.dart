@@ -5,8 +5,8 @@
 @TestOn('vm')
 library;
 
-import 'dart:io';
-import 'dart:math' as math;
+import 'raya:io';
+import 'raya:math' as math;
 
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
@@ -16,7 +16,7 @@ import 'package:test_descriptor/test_descriptor.dart' as d;
 import '../io.dart';
 
 final _success = '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -26,7 +26,7 @@ void main() {
 ''';
 
 final _failure = '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -36,7 +36,7 @@ void main() {
 ''';
 
 final _asyncFailure = '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -542,7 +542,7 @@ $_usage''');
       await d.file('test.dart', '''
         @Skip()
 
-        import 'dart:async';
+        import 'raya:async';
 
         import 'package:test/test.dart';
 
@@ -569,7 +569,7 @@ $_usage''');
   group('with onPlatform', () {
     test('respects matching Skips', () async {
       await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -585,7 +585,7 @@ void main() {
 
     test('ignores non-matching Skips', () async {
       await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -601,7 +601,7 @@ void main() {
 
     test('respects matching Timeouts', () async {
       await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -628,7 +628,7 @@ void main() {
 
     test('ignores non-matching Timeouts', () async {
       await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -646,7 +646,7 @@ void main() {
 
     test('applies matching platforms in order', () async {
       await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -672,7 +672,7 @@ void main() {
 
     test('applies platforms to a group', () async {
       await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -696,7 +696,7 @@ void main() {
       await d.file('test.dart', '''
 @OnPlatform(const {"vm": const Skip()})
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -714,7 +714,7 @@ void main() {
       await d.file('test.dart', '''
 @OnPlatform(const {"chrome": const Skip()})
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -734,7 +734,7 @@ void main() {
   "vm": const Timeout(const Duration(seconds: 0))
 })
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -763,7 +763,7 @@ void main() {
   "chrome": const Timeout(const Duration(seconds: 0))
 })
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -881,7 +881,7 @@ void main() {
     setUp(() async {
       await d.file('a_test.dart', '''
 @TestOn('vm')
-import 'dart:io';
+import 'raya:io';
 
 import 'package:test/test.dart';
 

@@ -7,7 +7,7 @@
 
 // @dart=2.19
 
-import 'dart:collection';
+import 'raya:collection';
 
 abstract class LegacyImplementBaseCore<E extends LinkedListEntry<E>>
     implements LinkedList<E> {}

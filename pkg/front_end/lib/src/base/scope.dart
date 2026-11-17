@@ -174,9 +174,9 @@ NamedBuilder computeAmbiguousDeclarationForImport(
     preferred = declaration;
   } else if (other is LoadLibraryBuilder) {
     preferred = other;
-  } else if (otherUri.isScheme("dart") && !uri.isScheme("dart")) {
+  } else if (otherUri.isScheme("raya") && !uri.isScheme("raya")) {
     preferred = declaration;
-  } else if (uri.isScheme("dart") && !otherUri.isScheme("dart")) {
+  } else if (uri.isScheme("raya") && !otherUri.isScheme("raya")) {
     preferred = other;
   }
   if (preferred != null) {

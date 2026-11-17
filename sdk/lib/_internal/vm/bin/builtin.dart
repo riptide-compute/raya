@@ -4,13 +4,13 @@
 
 library builtin;
 
-import 'dart:async';
-import 'dart:collection' hide LinkedList, LinkedListEntry;
-import 'dart:_internal' hide Symbol;
-import 'dart:io';
-import 'dart:convert';
-import 'dart:isolate';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:collection' hide LinkedList, LinkedListEntry;
+import 'raya:_internal' hide Symbol;
+import 'raya:io';
+import 'raya:convert';
+import 'raya:isolate';
+import 'raya:typed_data';
 
 // Embedder sets this to true if the --trace-loading flag was passed on the
 // command line.
@@ -18,12 +18,12 @@ import 'dart:typed_data';
 bool _traceLoading = false;
 
 // Before handling an embedder entrypoint we finalize the setup of the
-// dart:_builtin library.
+// raya:_builtin library.
 bool _setupCompleted = false;
 
 // 'print' implementation.
 // The standalone embedder registers the closurized _print function with the
-// dart:core library.
+// raya:core library.
 @pragma("vm:external-name", "Builtin_PrintString")
 external void _printString(String s);
 

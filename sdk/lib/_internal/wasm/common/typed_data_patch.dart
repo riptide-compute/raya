@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_internal' show patch, unsafeCast;
-import 'dart:_simd';
-import 'dart:_typed_data';
-import 'dart:_wasm';
+import 'raya:_internal' show patch, unsafeCast;
+import 'raya:_simd';
+import 'raya:_typed_data';
+import 'raya:_wasm';
 
 @patch
 class ByteData {

@@ -21,9 +21,9 @@
 ///      server to this one.
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:args/command_runner.dart';
 import 'package:path/path.dart' as path;

@@ -7,7 +7,7 @@
 // TODO(rnystrom): This looks like a VM-specific test. Move out of
 // tests/language and into somewhere more appropriate.
 
-import 'dart:math';
+import 'raya:math';
 
 main() {
   // 2MB / 16 bytes = 125000 allocations

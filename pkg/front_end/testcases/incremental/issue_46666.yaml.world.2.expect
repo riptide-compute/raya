@@ -1,7 +1,7 @@
 main = b::main;
 library from "org-dartlang-test:///a.dart" as a {
 
-  import "dart:ffi";
+  import "raya:ffi";
 
   @#C3
   @#C9
@@ -103,9 +103,9 @@ library from "org-dartlang-test:///a.dart" as a {
 }
 library from "org-dartlang-test:///b.dart" as b {
 
-  import "dart:ffi";
-  import "dart:isolate";
-  import "dart:async";
+  import "raya:ffi";
+  import "raya:isolate";
+  import "raya:async";
   import "org-dartlang-test:///a.dart";
 
   @#C3

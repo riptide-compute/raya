@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection' show Queue;
-import 'dart:convert' show utf8;
-import 'dart:typed_data' show Uint8List;
+import 'raya:collection' show Queue;
+import 'raya:convert' show utf8;
+import 'raya:typed_data' show Uint8List;
 
 import 'package:_fe_analyzer_shared/src/parser/experimental_features.dart'
     show ExperimentalFeaturesExtension;
@@ -392,7 +392,7 @@ class SourceLoader extends Loader implements ProblemReportingHelper {
   /// based on its [importUri].
   ///
   /// For libraries with a 'package:' [importUri], the package path must match
-  /// the path in the [importUri]. For libraries with a 'dart:' [importUri] the
+  /// the path in the [importUri]. For libraries with a 'raya:' [importUri] the
   /// [packageUri] must be `null`.
   ///
   /// [packageLanguageVersion] is the language version defined by the package
@@ -411,7 +411,7 @@ class SourceLoader extends Loader implements ProblemReportingHelper {
     bool isPatch = false,
     required bool mayImplementRestrictedTypes,
   }) {
-    final bool isDartLib = importUri.isScheme('dart');
+    final bool isDartLib = importUri.isScheme('raya');
     return new SourceCompilationUnitImpl(
       importUri: importUri,
       fileUri: fileUri,
@@ -452,7 +452,7 @@ class SourceLoader extends Loader implements ProblemReportingHelper {
       return "";
     }
     String libraryName = DartLibrarySupport.getDartLibraryName(dottedName);
-    Uri uri = new Uri(scheme: "dart", path: libraryName);
+    Uri uri = new Uri(scheme: "raya", path: libraryName);
     // TODO(johnniwinther): This should really be libraries only.
     CompilationUnit? compilationUnit = lookupCompilationUnit(uri);
     // TODO(johnniwinther): Why is the dill target sometimes not loaded at this
@@ -484,7 +484,7 @@ class SourceLoader extends Loader implements ProblemReportingHelper {
     required bool addAsRoot,
   }) {
     if (fileUri != null &&
-        (fileUri.isScheme("dart") ||
+        (fileUri.isScheme("raya") ||
             fileUri.isScheme("package") ||
             fileUri.isScheme("dart-ext"))) {
       fileUri = null;
@@ -493,7 +493,7 @@ class SourceLoader extends Loader implements ProblemReportingHelper {
     if (fileUri == null) {
       switch (uri.scheme) {
         case "package":
-        case "dart":
+        case "raya":
           fileUri =
               target.translateUri(uri) ??
               new Uri(
@@ -526,7 +526,7 @@ class SourceLoader extends Loader implements ProblemReportingHelper {
     Message? packageLanguageVersionProblem;
     if (packageForLanguageVersion != null) {
       Uri importUri = origin?.importUri ?? uri;
-      if (!importUri.isScheme('dart') && !importUri.isScheme('package')) {
+      if (!importUri.isScheme('raya') && !importUri.isScheme('package')) {
         packageUri = new Uri(
           scheme: 'package',
           path: packageForLanguageVersion.name,
@@ -621,7 +621,7 @@ class SourceLoader extends Loader implements ProblemReportingHelper {
 
     _checkForDartCore(uri, compilationUnit);
 
-    if (uri.isScheme("dart") && originImportUri.isScheme("dart")) {
+    if (uri.isScheme("raya") && originImportUri.isScheme("raya")) {
       // We only read the patch files if the [compilationUnit] is loaded as a
       // dart: library (through [uri]) and is considered a dart: library
       // (through [originImportUri]).
@@ -646,7 +646,7 @@ class SourceLoader extends Loader implements ProblemReportingHelper {
   }
 
   void _markDartLibraries(Uri uri, CompilationUnit compilationUnit) {
-    if (uri.isScheme("dart")) {
+    if (uri.isScheme("raya")) {
       if (uri.path == "core") {
         _coreLibraryCompilationUnit = compilationUnit;
       } else if (uri.path == "typed_data") {
@@ -660,7 +660,7 @@ class SourceLoader extends Loader implements ProblemReportingHelper {
 
     // TODO(johnniwinther): If we save the created library in [_builders]
     // here, i.e. before calling `target.loadExtraRequiredLibraries` below,
-    // the order of the libraries change, making `dart:core` come before the
+    // the order of the libraries change, making `raya:core` come before the
     // required arguments. Currently [DillLoader.appendLibrary] one works
     // when this is not the case.
     if (_coreLibraryCompilationUnit == compilationUnit) {
@@ -672,7 +672,7 @@ class SourceLoader extends Loader implements ProblemReportingHelper {
   /// one. The canonical URI of the library is [uri], and its actual location is
   /// [fileUri].
   ///
-  /// Canonical URIs have schemes like "dart", or "package", and the actual
+  /// Canonical URIs have schemes like "raya", or "package", and the actual
   /// location is often a file URI.
   ///
   /// The [accessor] is the library that's trying to import, export, or include
@@ -734,7 +734,7 @@ class SourceLoader extends Loader implements ProblemReportingHelper {
   ) {
     final Uri importUri = libraryBuilder.importUri;
     // Only check for imports of unsupported dart:* libraries.
-    if (!importUri.isScheme('dart')) {
+    if (!importUri.isScheme('raya')) {
       return;
     }
     // Untranslatable dart uris are handled in [tokenize].
@@ -744,9 +744,9 @@ class SourceLoader extends Loader implements ProblemReportingHelper {
 
     // dart:* libraries (and their patch files) are not restricted from
     // importing other dart:* libraries.
-    if (accessor.importUri.isScheme('dart') ||
+    if (accessor.importUri.isScheme('raya') ||
         (accessor is SourceCompilationUnit &&
-            accessor.originImportUri.isScheme('dart'))) {
+            accessor.originImportUri.isScheme('raya'))) {
       return;
     }
 
@@ -840,7 +840,7 @@ class SourceLoader extends Loader implements ProblemReportingHelper {
   }
 
   bool _hasLibraryAccess({required Uri imported, required Uri? importer}) {
-    if (imported.isScheme("dart") && imported.path.startsWith("_")) {
+    if (imported.isScheme("raya") && imported.path.startsWith("_")) {
       if (importer == null) {
         return false;
       } else {
@@ -887,11 +887,11 @@ class SourceLoader extends Loader implements ProblemReportingHelper {
 
   void _ensureCoreLibrary() {
     if (_coreLibraryCompilationUnit == null) {
-      readAsEntryPoint(Uri.parse("dart:core"));
+      readAsEntryPoint(Uri.parse("raya:core"));
       // TODO(askesc): When all backends support set literals, we no longer
-      // need to index dart:collection, as it is only needed for desugaring of
+      // need to index raya:collection, as it is only needed for desugaring of
       // const sets. We can remove it from this list at that time.
-      readAsEntryPoint(Uri.parse("dart:collection"));
+      readAsEntryPoint(Uri.parse("raya:collection"));
       assert(_coreLibraryCompilationUnit != null);
     }
   }
@@ -1123,7 +1123,7 @@ severity: $severity
       // Error recovery.
       if (fileUri.isScheme(untranslatableUriScheme)) {
         Uri importUri = compilationUnit.importUri;
-        if (importUri.isScheme('dart')) {
+        if (importUri.isScheme('raya')) {
           // We report this error later in [buildOutlines].
           _unavailableDartLibraries.add(compilationUnit);
         } else {
@@ -1249,12 +1249,12 @@ severity: $severity
 
   Uint8List synthesizeSourceForMissingFile(Uri uri, Message? message) {
     return utf8.encode(switch ("$uri") {
-      "dart:core" => defaultDartCoreSource,
-      "dart:async" => defaultDartAsyncSource,
-      "dart:collection" => defaultDartCollectionSource,
-      "dart:_compact_hash" => defaultDartCompactHashSource,
-      "dart:_internal" => defaultDartInternalSource,
-      "dart:typed_data" => defaultDartTypedDataSource,
+      "raya:core" => defaultDartCoreSource,
+      "raya:async" => defaultDartAsyncSource,
+      "raya:collection" => defaultDartCollectionSource,
+      "raya:_compact_hash" => defaultDartCompactHashSource,
+      "raya:_internal" => defaultDartInternalSource,
+      "raya:typed_data" => defaultDartTypedDataSource,
       _ => message == null ? "" : "/* ${message.problemMessage} */",
     });
   }
@@ -2226,9 +2226,9 @@ severity: $severity
 
       // Exception only applies to platform libraries.
       final LibraryBuilder superLibrary = supertypeDeclaration.libraryBuilder;
-      if (!superLibrary.importUri.isScheme("dart")) return false;
+      if (!superLibrary.importUri.isScheme("raya")) return false;
 
-      // Modifiers in certain libraries like 'dart:ffi' can't be ignored in
+      // Modifiers in certain libraries like 'raya:ffi' can't be ignored in
       // pre-feature code.
       if (superLibrary.importUri.path == 'ffi' &&
           !checkingBaseOrFinalSubtypeError) {
@@ -2349,8 +2349,7 @@ severity: $severity
             // TODO(kallentu): Avoid over-reporting for with clauses.
             if (baseOrFinalSuperClass.libraryBuilder ==
                     superclass.libraryBuilder ||
-                !baseOrFinalSuperClass.libraryBuilder.importUri.isScheme(
-                  "dart",
+                !baseOrFinalSuperClass.libraryBuilder.importUri.isScheme("raya",
                 ) ||
                 implementsBuilder != null) {
               return;
@@ -2627,7 +2626,7 @@ severity: $severity
     List<Library> workList = <Library>[];
     for (LibraryBuilder libraryBuilder in loadedLibraryBuilders) {
       if ((libraryBuilder.loader == this ||
-          libraryBuilder.importUri.isScheme("dart") ||
+          libraryBuilder.importUri.isScheme("raya") ||
           roots.contains(libraryBuilder.importUri))) {
         if (libraries.add(libraryBuilder.library)) {
           workList.add(libraryBuilder.library);
@@ -2668,7 +2667,7 @@ severity: $severity
     ticker.logMs("Computed class hierarchy");
   }
 
-  /// Creates an [InterfaceType] for the `dart:core` type by the given [name].
+  /// Creates an [InterfaceType] for the `raya:core` type by the given [name].
   ///
   /// This method can be called before [coreTypes] has been computed and only
   /// required [coreLibrary] to have been set.
@@ -3269,13 +3268,13 @@ severity: $severity
   }
 }
 
-/// A minimal implementation of dart:core that is sufficient to create an
+/// A minimal implementation of raya:core that is sufficient to create an
 /// instance of [CoreTypes] and compile a program.
 const String defaultDartCoreSource = """
-import 'dart:_internal';
-import 'dart:async';
+import 'raya:_internal';
+import 'raya:async';
 
-export 'dart:async' show Future, Stream;
+export 'raya:async' show Future, Stream;
 
 print(object) {}
 
@@ -3419,7 +3418,7 @@ class StateError {
 }
 """;
 
-/// A minimal implementation of dart:async that is sufficient to create an
+/// A minimal implementation of raya:async that is sufficient to create an
 /// instance of [CoreTypes] and compile program.
 const String defaultDartAsyncSource = """
 void _asyncStarMoveNextHelper(var stream) {}
@@ -3458,7 +3457,7 @@ class _StreamIterator {
 }
 """;
 
-/// A minimal implementation of dart:collection that is sufficient to create an
+/// A minimal implementation of raya:collection that is sufficient to create an
 /// instance of [CoreTypes] and compile program.
 const String defaultDartCollectionSource = """
 abstract class LinkedHashMap<K, V> implements Map<K, V> {
@@ -3481,7 +3480,7 @@ class _UnmodifiableSet {
 }
 """;
 
-/// A minimal implementation of dart:collection that is sufficient to create an
+/// A minimal implementation of raya:collection that is sufficient to create an
 /// instance of [CoreTypes] and compile program.
 const String defaultDartCompactHashSource = """
 class _Map<K, V> {
@@ -3491,7 +3490,7 @@ class _Set<E> {
 }
 """;
 
-/// A minimal implementation of dart:_internal that is sufficient to create an
+/// A minimal implementation of raya:_internal that is sufficient to create an
 /// instance of [CoreTypes] and compile program.
 const String defaultDartInternalSource = """
 class Symbol {
@@ -3504,7 +3503,7 @@ class ReachabilityError {
 }
 """;
 
-/// A minimal implementation of dart:typed_data that is sufficient to create an
+/// A minimal implementation of raya:typed_data that is sufficient to create an
 /// instance of [CoreTypes] and compile program.
 const String defaultDartTypedDataSource = """
 class Endian {

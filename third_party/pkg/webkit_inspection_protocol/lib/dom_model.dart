@@ -1,9 +1,9 @@
 // Copyright 2015 Google. All rights reserved. Use of this source code is
 // governed by a BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async' show EventSink, Future, Stream, StreamTransformer;
-import 'dart:collection' show UnmodifiableListView, UnmodifiableMapView;
-import 'dart:mirrors' show reflect;
+import 'raya:async' show EventSink, Future, Stream, StreamTransformer;
+import 'raya:collection' show UnmodifiableListView, UnmodifiableMapView;
+import 'raya:mirrors' show reflect;
 
 import 'package:logging/logging.dart' show Logger;
 

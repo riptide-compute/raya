@@ -19,7 +19,7 @@ library;
 //         ^
 //
 // pkg/front_end/testcases/general/bounds_type_aliases.dart:39:18: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_type_aliases.dart'.
 // Try changing type arguments so that they conform to the bounds.
 //       T7 extends F<Object>, // Error
@@ -38,7 +38,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/bounds_type_aliases.dart:47:18: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_type_aliases.dart'.
 // Try changing type arguments so that they conform to the bounds.
 //       S7 extends G<Object>, // Error
@@ -93,7 +93,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/bounds_type_aliases.dart:19:14: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_type_aliases.dart'.
 // Try changing type arguments so that they conform to the bounds.
 // typedef T7 = F<Object>; // Error
@@ -148,7 +148,7 @@ library;
 //         ^
 //
 // pkg/front_end/testcases/general/bounds_type_aliases.dart:28:14: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_type_aliases.dart'.
 // Try changing type arguments so that they conform to the bounds.
 // typedef S7 = G<Object>; // Error
@@ -167,7 +167,7 @@ library;
 //         ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef F<X extends self::Class<X> = self::Class<dynamic>> = X;
 typedef T1 = self::Class<dynamic>;

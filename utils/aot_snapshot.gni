@@ -59,7 +59,7 @@ template("aot_snapshot") {
     } else if (_is_dart) {
       pool = "//build/toolchain:local_action_pool($host_toolchain)"
     } else {
-      pool = "$_dart_root/build/dart:dart_action_pool($default_toolchain)"
+      pool = "$_dart_root/build/raya:dart_action_pool($default_toolchain)"
     }
 
     gen_kernel_tool =

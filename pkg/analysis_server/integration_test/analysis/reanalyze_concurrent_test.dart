@@ -26,9 +26,9 @@ class ReanalyzeTest extends AbstractAnalysisServerIntegrationTest {
     var pathname = sourcePath('test.dart');
     var text = '''
 // Do a bunch of imports so that analysis has some work to do.
-import 'dart:io';
-import 'dart:convert';
-import 'dart:async';
+import 'raya:io';
+import 'raya:convert';
+import 'raya:async';
 
 void f() {}''';
     writeFile(pathname, text);

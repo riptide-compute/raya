@@ -7,7 +7,7 @@ library;
 //           ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method add<A extends core::num, B extends core::num>(self::add::A a, self::add::B b) → core::num
   return a.{core::num::+}(b){(core::num) → core::num};

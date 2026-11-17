@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:dap/dap.dart';
 import 'package:path/path.dart' as path;
@@ -295,7 +295,7 @@ main() {
         // - stack frames with dart URIs (that need asynchronously resolving)
         final fileUri = Uri.file(dap.createTestFile('').path);
         final (packageUri, _) = await dap.createFooPackage();
-        final dartUri = Uri.parse('dart:isolate-patch/isolate_patch.dart');
+        final dartUri = Uri.parse('raya:isolate-patch/isolate_patch.dart');
         final testFile = dap.createTestFile(
           stackPrintingProgram(outputKind, fileUri, packageUri, dartUri),
         );
@@ -341,7 +341,7 @@ main() {
         // - stack frames with dart URIs (that need asynchronously resolving)
         final fileUri = Uri.file(dap.createTestFile('').path);
         final (packageUri, _) = await dap.createFooPackage();
-        final dartUri = Uri.parse('dart:isolate-patch/isolate_patch.dart');
+        final dartUri = Uri.parse('raya:isolate-patch/isolate_patch.dart');
         final testFile = dap.createTestFile(
           stackPrintingProgram(outputKind, fileUri, packageUri, dartUri),
         );
@@ -381,7 +381,7 @@ main() {
         // - stack frames with dart URIs (that need asynchronously resolving)
         final fileUri = Uri.file(dap.createTestFile('').path);
         final (packageUri, _) = await dap.createFooPackage();
-        final dartUri = Uri.parse('dart:isolate-patch/isolate_patch.dart');
+        final dartUri = Uri.parse('raya:isolate-patch/isolate_patch.dart');
         final testFile = dap.createTestFile(
           stackPrintingProgram(outputKind, fileUri, packageUri, dartUri),
         );
@@ -546,7 +546,7 @@ main() {
 
       // Step in to go into print.
       final responses = await Future.wait([
-        client.expectStop('step', sourceName: 'dart:core/print.dart'),
+        client.expectStop('step', sourceName: 'raya:core/print.dart'),
         client.stepIn(stop.threadId!),
       ], eagerError: true);
       final stopResponse = responses.first as StoppedEventBody;
@@ -737,7 +737,7 @@ main() {
       final data = body['data'] as Map<String, Object?>;
       final uri = data['uri'] as String;
       final resolvedUri = data['resolvedUri'] as String;
-      expect(uri, 'dart:core');
+      expect(uri, 'raya:core');
       expect(resolvedUri, startsWith('file:///'));
       expect(resolvedUri, endsWith('lib/core/core.dart'));
     });

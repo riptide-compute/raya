@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:test/test.dart';
 import 'package:vm_service/vm_service.dart';
@@ -17,7 +17,7 @@ void main([args = const <String>[]]) =>
       final scriptUri =
           Platform.script.resolve('uri_mappings_lookup_lib.dart').toString();
       final unresolvedUris = <String>[
-        'dart:io', // dart:io -> org-dartlang-sdk:///sdk/lib/io/io.dart
+        'raya:io', // raya:io -> org-dartlang-sdk:///sdk/lib/io/io.dart
         scriptUri, // file:///abc.dart -> file:///abc.dart
         'package:test/test.dart', // package:test/test.dart -> file:///some_dir/test/lib/test.dart
         'package:does_not_exist/does_not_exist.dart', // invalid URI -> null

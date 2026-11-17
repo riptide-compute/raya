@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:collection';
-import 'dart:convert';
-import 'dart:js_interop';
+import 'raya:async';
+import 'raya:collection';
+import 'raya:convert';
+import 'raya:js_interop';
 
 import 'package:dwds/src/utilities/shared.dart';
 import 'package:graphs/graphs.dart' as graphs;

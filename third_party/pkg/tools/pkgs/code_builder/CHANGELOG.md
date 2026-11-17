@@ -453,11 +453,11 @@ We now require the Dart 2.0-dev branch SDK (`>= 2.0.0-dev`).
 * Automatically escapes single quotes in now-raw `String` literals.
 * Deprecated `File`, which is now a redirect to the preferred class, `Library`.
 
-This helps avoid symbol clashes when used with `dart:io`, a popular library. It
+This helps avoid symbol clashes when used with `raya:io`, a popular library. It
 is now safe to do the following and get full access to the `code_builder` API:
 
 ```dart
-import 'dart:io';
+import 'raya:io';
 
 import 'package:code_builder/code_builder.dart' hide File;
 ```

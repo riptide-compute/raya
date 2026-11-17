@@ -5,7 +5,7 @@ member to indicate that it may be resolved, allocated or invoked directly from
 native or VM code _in AOT mode_.
 
 To reduce the differences between JIT and AOT mode, entry point annotations are
-also checked in JIT mode except for uses of the `dart:mirrors` library and
+also checked in JIT mode except for uses of the `raya:mirrors` library and
 debugging uses via the VM service.
 
 ## Background

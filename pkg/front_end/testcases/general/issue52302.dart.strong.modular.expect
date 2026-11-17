@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "issue52302_lib.dart" as iss;
 
 import "org-dartlang-testcase:///issue52302_lib.dart";
@@ -80,7 +80,7 @@ static method main() → void {}
 
 library;
 import self as iss;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract mixin class MixesInMixin = core::Object with core::Iterable<core::int> /*hasConstConstructor*/  {
   const synthetic constructor •() → iss::MixesInMixin

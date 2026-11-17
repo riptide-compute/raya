@@ -4,7 +4,7 @@
 
 library script_view;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:web/web.dart';
 

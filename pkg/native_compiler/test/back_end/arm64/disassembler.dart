@@ -10,7 +10,7 @@
 // TODO: refactor to better fit idiomatic Dart style.
 // TODO: follow the standard arm64 assembly language in the disassembly.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:cfg/utils/misc.dart';
 

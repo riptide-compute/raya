@@ -4,8 +4,8 @@
 
 // Parsing and serialization of package configurations.
 
-import 'dart:convert';
-import 'dart:typed_data';
+import 'raya:convert';
+import 'raya:typed_data';
 
 import 'errors.dart';
 import 'package_config.dart';

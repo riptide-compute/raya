@@ -32,7 +32,7 @@ void main() {
 
 testClassSets() async {
   var env = await TypeEnvironment.create(r"""
-      import 'dart:html' as html;
+      import 'raya:html' as html;
 
       mixin class A implements X {}
       mixin class B {}
@@ -368,7 +368,7 @@ testProperties() async {
 
 testNativeClasses() async {
   var env = await TypeEnvironment.create(r"""
-      import 'dart:html' as html;
+      import 'raya:html' as html;
       main() {
         html.window; // Creates 'Window'.
         html.Worker(''); // Creates 'Worker'.

@@ -4,7 +4,7 @@
 
 // ignore_for_file: non_constant_identifier_names
 
-import 'dart:core';
+import 'raya:core';
 
 import 'package:analyzer/dart/analysis/analysis_context.dart';
 import 'package:analyzer/dart/element/element.dart';
@@ -53,7 +53,7 @@ package:test/file.dart:
     new (constructor: C2 Function())
   M1 (mixin on Object)
   M2 (mixin on Object)
-dart:core:
+raya:core:
   Object (referenced)
 ''');
   }
@@ -99,7 +99,7 @@ package:test/file.dart:
     new (constructor: I Function())
   M (class extends Object, mixin):
     new (constructor: M Function())
-dart:core:
+raya:core:
   Object (referenced)
 ''');
   }
@@ -134,7 +134,7 @@ package:test/src/private.dart:
   Hidden2 (non-public)
   Shown2 (class extends Object):
     new (constructor: Shown2 Function())
-dart:core:
+raya:core:
   Object (referenced)
 ''');
   }
@@ -156,7 +156,7 @@ package:test/file.dart:
     new (constructor: C Function())
     x (getter: int, deprecated)
     x= (setter: int, deprecated)
-dart:core:
+raya:core:
   Object (referenced)
   int (referenced)
 ''');
@@ -181,7 +181,7 @@ package:test/file.dart:
     new (constructor: C Function())
     x (getter: int, experimental)
     x= (setter: int, experimental)
-dart:core:
+raya:core:
   Object (referenced)
   int (referenced)
 ''');
@@ -203,7 +203,7 @@ package:test/file.dart:
     new (constructor: C Function())
     x (getter: int)
     x= (setter: int)
-dart:core:
+raya:core:
   Object (referenced)
   int (referenced)
 ''');
@@ -226,7 +226,7 @@ package:test/file.dart:
     new (constructor: C Function())
     x (getter: dynamic)
     x= (setter: dynamic)
-dart:core:
+raya:core:
   Object (referenced)
 ''');
   }
@@ -244,7 +244,7 @@ package:test/file.dart:
   C (class extends Object):
     new (constructor: C Function())
     f (method: void Function())
-dart:core:
+raya:core:
   Object (referenced)
 ''');
   }
@@ -266,7 +266,7 @@ package:test/file.dart:
   C (class extends Object):
     new (constructor: C Function())
     f (method: dynamic Function())
-dart:core:
+raya:core:
   Object (referenced)
 ''');
   }
@@ -315,7 +315,7 @@ base mixin BM {}
 package:test/file.dart:
   BM (mixin on Object, base)
   M (mixin on Object)
-dart:core:
+raya:core:
   Object (referenced)
 ''');
   }
@@ -335,7 +335,7 @@ package:test/file.dart:
   C1 (class extends Object, abstract, final)
   C2 (class extends Object, abstract, interface)
   C3 (class extends Object, sealed)
-dart:core:
+raya:core:
   Object (referenced)
 ''');
   }
@@ -362,7 +362,7 @@ package:test/file.dart:
     f (constructor: C2 Function())
   C3 (class extends Object, sealed):
     f (constructor: C3 Function())
-dart:core:
+raya:core:
   Object (referenced)
 ''');
   }
@@ -382,7 +382,7 @@ package:test/file.dart:
     v (static getter: E)
     values (static getter: List<E>)
     f (constructor: E Function())
-dart:core:
+raya:core:
   List (referenced)
 ''');
   }
@@ -403,7 +403,7 @@ package:test/file.dart:
     new (constructor: C1 Function())
   C2 (class extends C):
     new (constructor: C2 Function())
-dart:core:
+raya:core:
   Object (referenced)
 ''');
   }
@@ -435,7 +435,7 @@ package:test/file.dart:
   T (extension type implements S):
     new (constructor: T Function(C1))
     c (getter: C1)
-dart:core:
+raya:core:
   List (referenced)
   Object (referenced)
 ''');
@@ -457,7 +457,7 @@ package:test/file2.dart:
   C (see above)
 package:test/file3.dart:
   C (see above)
-dart:core:
+raya:core:
   Object (referenced)
 ''');
   }
@@ -486,7 +486,7 @@ package:test/file2.dart:
     new (constructor: A@2 Function())
   B@2 (class extends A@2):
     new (constructor: B@2 Function())
-dart:core:
+raya:core:
   Object (referenced)
 ''');
   }
@@ -503,7 +503,7 @@ extension E on int {
 package:test/file.dart:
   E (extension on int):
     f (method: void Function())
-dart:core:
+raya:core:
   int (referenced)
 ''');
   }
@@ -564,7 +564,7 @@ package:test/file.dart:
   T (extension type):
     new (constructor: T Function(int))
     i (getter: int)
-dart:core:
+raya:core:
   List (referenced)
   Object (referenced)
   int (referenced)
@@ -644,7 +644,7 @@ package:test/file.dart:
   g (function: dynamic Function())
   C (class extends Object):
     new (constructor: C Function())
-dart:core:
+raya:core:
   Object (referenced)
 ''');
   }
@@ -679,7 +679,7 @@ package:test/file.dart:
   nonFunctionTypedef (type alias for int)
   oldStyleFunctionTypedef (type alias for void Function())
   oldStyleFunctionTypedefGeneric (type alias<T> for void Function(T))
-dart:core:
+raya:core:
   int (referenced)
 ''');
   }
@@ -687,7 +687,7 @@ dart:core:
   Future<void> test_types() async {
     final summary = await _build({
       '$testPackageLibPath/file.dart': '''
-import 'dart:async';
+import 'raya:async';
 
 // Dynamic type
 dynamic get d => 0;
@@ -731,9 +731,9 @@ package:test/file.dart:
   f6 (function: void Function<T extends num>(T))
   f7 (function: void Function(Map<String, int>, Map<String, int>?))
   f8 (function: void Function((int, String), (int, {String s})?, ({int i, String s})))
-dart:async:
+raya:async:
   FutureOr (referenced)
-dart:core:
+raya:core:
   Map (referenced)
   Null (referenced)
   String (referenced)

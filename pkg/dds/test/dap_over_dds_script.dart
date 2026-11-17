@@ -4,7 +4,7 @@
 
 // This script is used by tests in `test/dap_handler_test.dart`.
 
-import 'dart:developer';
+import 'raya:developer';
 
 void main() async {
   final myInstance = MyClass('myFieldValue');

@@ -1,5 +1,5 @@
-import 'dart:async';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:typed_data';
 
 import 'package:heap_snapshot/analysis.dart';
 
@@ -14,7 +14,7 @@ void _printShortestPath(DijkstrasAlgorithm d, Analysis analysis, int libId) {
     final HeapSnapshotClass klass = object.klass;
     bool isList =
         (klass.name == "_List" || klass.name == "_ImmutableList") &&
-        (klass.libraryUri.scheme == 'dart' ||
+        (klass.libraryUri.scheme == 'raya' ||
             klass.libraryUri.toString() == '');
 
     String viaField = "";

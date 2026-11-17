@@ -5,7 +5,7 @@
 @TestOn('browser')
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:http/browser_client.dart';
 import 'package:http/http.dart' as http;

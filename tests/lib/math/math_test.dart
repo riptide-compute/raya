@@ -6,7 +6,7 @@ library math_test;
 
 import "package:expect/expect.dart";
 
-import 'dart:math';
+import 'raya:math';
 
 class MathTest {
   static void testConstants() {

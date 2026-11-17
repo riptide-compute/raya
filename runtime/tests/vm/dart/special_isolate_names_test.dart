@@ -5,7 +5,7 @@
 // https://github.com/dart-lang/sdk/issues/54855
 // The VM should not confuse these for the actual VM isolate, etc.
 
-import "dart:isolate";
+import "raya:isolate";
 
 child(_) {
   new RawReceivePort(); // Keep alive.

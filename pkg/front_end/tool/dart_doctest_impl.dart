@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-import 'dart:isolate';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:typed_data';
 
 import 'package:_fe_analyzer_shared/src/parser/async_modifier.dart'
     show AsyncModifier;
@@ -476,7 +476,7 @@ final String mainFileContent =
 // BSD-style license that can be found in the LICENSE file.
 
 import "${DocTestIncrementalCompiler.dartDocTestUri}" as tester;
-import "dart:isolate";
+import "raya:isolate";
 
 Future<void> main(List<String> args, SendPort port) async {
   DartDocTest test = new DartDocTest(port);

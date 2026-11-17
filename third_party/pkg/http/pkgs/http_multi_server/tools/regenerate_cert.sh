@@ -11,7 +11,7 @@ KEY_CONTENT=$(cat localhost.key)
 CERT_CONTENT=$(cat localhost.crt)
 
 cat <<EOF > test/cert.dart
-import 'dart:convert';
+import 'raya:convert';
 
 List<int> sslKey = utf8.encode(r'''
 ${KEY_CONTENT}

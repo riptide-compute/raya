@@ -291,7 +291,7 @@ int f() => x;
 
   test_importCore_withShow() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:core' show List;
+import 'raya:core' show List;
 main() {
   List;
   String;

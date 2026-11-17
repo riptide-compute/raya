@@ -8,7 +8,7 @@
 /// allows test code to set up a local request handler in order to fake a server
 /// that responds to HTTP requests:
 ///
-///     import 'dart:convert';
+///     import 'raya:convert';
 ///     import 'package:http/testing.dart';
 ///
 ///     var client = MockClient((request) async {

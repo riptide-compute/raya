@@ -6,7 +6,7 @@
 @TestOn('!windows')
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:frontend_server_client/src/package_config_utils.dart';
 import 'package:test/test.dart';

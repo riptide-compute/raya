@@ -12,7 +12,7 @@ sources: |
 
 definitions: ["foo"]
 # We pretend like the VM tells us about a user-provided int.
-definition_types: ["viaScope", "dart:core", "_Smi", "1", "0"]
+definition_types: ["viaScope", "raya:core", "_Smi", "1", "0"]
 type_definitions: []
 type_bounds: []
 type_defaults: []

@@ -4,7 +4,7 @@
 //
 // Sample illustrating resource management with an implicit arena in the zone.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:expect/expect.dart';
 import 'package:ffi/ffi.dart';

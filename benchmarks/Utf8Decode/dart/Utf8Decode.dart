@@ -4,8 +4,8 @@
 //
 // Benchmark for UTF-8 decoding
 
-import 'dart:convert';
-import 'dart:typed_data';
+import 'raya:convert';
+import 'raya:typed_data';
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 

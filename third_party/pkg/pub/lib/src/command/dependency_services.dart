@@ -6,8 +6,8 @@
 /// It is still work in progress - do not rely on the current output.
 library;
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:collection/collection.dart';
 import 'package:pub_semver/pub_semver.dart';

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:math';
+import 'raya:math';
 
 import 'package:dwds/src/config/tool_configuration.dart';
 import 'package:dwds/src/debugging/chrome_inspector.dart';
@@ -34,7 +34,7 @@ class ChromeAppInstanceHelper {
     String kind,
     RemoteObject? remoteObject,
   ) {
-    final classRef = classRefFor('dart:core', kind);
+    final classRef = classRefFor('raya:core', kind);
     return InstanceRef(
       identityHashCode: dartIdFor(remoteObject?.value).hashCode,
       kind: kind,
@@ -52,7 +52,7 @@ class ChromeAppInstanceHelper {
       identityHashCode: objectId.hashCode,
       id: objectId,
       kind: kind,
-      classRef: classRefFor('dart:core', kind),
+      classRef: classRefFor('raya:core', kind),
       valueAsString: '${remoteObject?.value}',
     );
   }

@@ -1,9 +1,9 @@
 library;
 import self as self;
 
-import "dart:core" as prefix;
-import "dart:core" as prefix;
-import "dart:core" as prefix0;
+import "raya:core" as prefix;
+import "raya:core" as prefix;
+import "raya:core" as prefix0;
 
 static method main() → dynamic
   ;

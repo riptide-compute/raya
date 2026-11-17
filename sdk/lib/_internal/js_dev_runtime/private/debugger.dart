@@ -4,16 +4,16 @@
 
 library dart._debugger;
 
-import 'dart:_foreign_helper' show JS;
-import 'dart:_interceptors' show JSArray;
-import 'dart:_js_helper' show InternalMap, jsObjectGetPrototypeOf;
-import 'dart:_foreign_helper'
+import 'raya:_foreign_helper' show JS;
+import 'raya:_interceptors' show JSArray;
+import 'raya:_js_helper' show InternalMap, jsObjectGetPrototypeOf;
+import 'raya:_foreign_helper'
     show DART_RUNTIME_LIBRARY, JS_GET_FLAG, JS_GET_NAME;
-import 'dart:_js_shared_embedded_names' show JsGetName;
-import 'dart:_runtime' as dart;
-import 'dart:core';
-import 'dart:collection';
-import 'dart:math';
+import 'raya:_js_shared_embedded_names' show JsGetName;
+import 'raya:_runtime' as dart;
+import 'raya:core';
+import 'raya:collection';
+import 'raya:math';
 
 part 'profile.dart';
 
@@ -54,7 +54,7 @@ List<String> getOwnPropertyNames(Object object) =>
 List getOwnPropertySymbols(object) =>
     JS('List', 'Object.getOwnPropertySymbols(#)', object);
 
-// TODO(jacobr): move this to dart:js and fully implement.
+// TODO(jacobr): move this to raya:js and fully implement.
 class JSNative {
   // Name may be a String or a Symbol.
   static getProperty(object, name) => JS('', '#[#]', object, name);
@@ -920,7 +920,7 @@ class ErrorAndExceptionFormatter extends ObjectFormatter {
         .firstWhere(
           (l) =>
               l.contains(_pattern) &&
-              !l.contains('dart:sdk') &&
+              !l.contains('raya:sdk') &&
               !l.contains('dart_sdk'),
           orElse: () => '',
         );
@@ -1067,6 +1067,6 @@ registerDevtoolsFormatter() {
 // copying properties. For that reason we cannot use re-export.
 //
 // If these methods are only for tests, we should move them here, or change the
-// tests to call the methods directly on dart:_runtime.
+// tests to call the methods directly on raya:_runtime.
 List<String> getModuleNames() => dart.getModuleNames();
 getModuleLibraries(String name) => dart.getModuleLibraries(name);

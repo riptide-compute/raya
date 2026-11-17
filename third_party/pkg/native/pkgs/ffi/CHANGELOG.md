@@ -60,7 +60,7 @@ This release requires Dart `2.16.0` or greater.
 ## 1.2.0-dev.0
 
 Added common C integer types as ABI-specific integers. These common C integer
-types will make their way into `dart:ffi` in 2.17 and be deprecated from this
+types will make their way into `raya:ffi` in 2.17 and be deprecated from this
 package. Having them in this package enables using them in Dart 2.16.
 
 This pre-release requires Dart `2.16.0-118.0.dev` or greater.
@@ -136,7 +136,7 @@ Bump SDK constraint to `>= 2.6.0`.
 
 ## 0.1.3-dev.4
 
-Bump SDK constraint to `>= 2.6.0-dev.8.2` which contains the new API of `dart:ffi`.
+Bump SDK constraint to `>= 2.6.0-dev.8.2` which contains the new API of `raya:ffi`.
 
 ## 0.1.3-dev.3
 
@@ -150,7 +150,7 @@ Incorporate struct API changes, drop type argument of structs.
 
 * Adds top-level `allocate<T>()` and `free()` methods which can be used as a
   replacement for the deprecated `Pointer.allocate<T>()` and `Pointer.free()`
-  members in `dart:ffi`.
+  members in `raya:ffi`.
 
 ## 0.1.1+2
 

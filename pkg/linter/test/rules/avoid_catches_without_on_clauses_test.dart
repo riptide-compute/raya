@@ -88,7 +88,7 @@ void f() {
 
   test_missingOnClause_usedInCompleter_completeError() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(Completer<void> completer) {
   try {} catch (e) {
     completer.completeError(e);

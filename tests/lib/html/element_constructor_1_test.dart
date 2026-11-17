@@ -6,7 +6,7 @@
 // Move constructors that fail on some configuration to their own
 // element_constructor_foo_test.dart file.
 
-import 'dart:html';
+import 'raya:html';
 
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package
 

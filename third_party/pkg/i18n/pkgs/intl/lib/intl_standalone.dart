@@ -8,7 +8,7 @@
 /// the operating system locale.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'intl.dart';
 

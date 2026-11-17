@@ -5,7 +5,7 @@
 // Checks that we no longer expose unsafe untagged pointers for internal
 // typed data objects in this trimmed example found by the Dart fuzzer.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 import 'package:vm/testing/il_matchers.dart';
 
 @pragma('vm:never-inline')

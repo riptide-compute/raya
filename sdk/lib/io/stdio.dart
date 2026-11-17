@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:io";
+part of "raya:io";
 
 // These match enum StdioHandleType in file.h
 const int _stdioHandleTypeTerminal = 0;
@@ -213,7 +213,7 @@ class Stdin extends _StdStream implements Stream<List<int>> {
 /// the output is written.
 ///
 /// In some situations this blocking behavior is undesirable as it does not
-/// provide the same non-blocking behavior that `dart:io` in general exposes.
+/// provide the same non-blocking behavior that `raya:io` in general exposes.
 /// Use the property [nonBlocking] to get an [IOSink] which has the non-blocking
 /// behavior.
 ///
@@ -508,7 +508,7 @@ final Stdout _stdout = _StdIOUtils._getStdioOutputStream(_stdoutFD);
 final Stdout _stderr = _StdIOUtils._getStdioOutputStream(_stderrFD);
 
 // These may be set to different values by the embedder by calling
-// _setStdioFDs when initializing dart:io.
+// _setStdioFDs when initializing raya:io.
 int _stdinFD = 0;
 int _stdoutFD = 1;
 int _stderrFD = 2;

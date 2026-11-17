@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:async/async.dart';
 import 'package:file/file.dart';
@@ -87,7 +87,7 @@ class ListTree {
       // root's just ".".
       if (firstNode is LiteralNode) {
         var text = firstNode.text;
-        // Platform agnostic way of checking for Windows without `dart:io`.
+        // Platform agnostic way of checking for Windows without `raya:io`.
         if (p.context == p.windows) text.replaceAll('/', '\\');
         if (p.isAbsolute(text)) {
           // If the path is absolute, the root should be the only thing in the
@@ -385,7 +385,7 @@ class _ListTreeNode {
         continue;
       }
 
-      // We know this will fail, we're just doing it to force dart:io to emit
+      // We know this will fail, we're just doing it to force raya:io to emit
       // the exception it would if we were listing case-sensitively.
       await child
           .list(p.join(dir, (sequence.nodes.single as LiteralNode).text),
@@ -472,7 +472,7 @@ class _ListTreeNode {
       }
 
       // If there are no [entities] that match [sequence], manually list the
-      // directory to force `dart:io` to throw an error. This allows us to
+      // directory to force `raya:io` to throw an error. This allows us to
       // ensure that listing "foo/bar/*" fails on case-sensitive systems if
       // "foo/bar" doesn't exist.
       child.listSync(

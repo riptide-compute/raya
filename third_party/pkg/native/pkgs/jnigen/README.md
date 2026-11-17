@@ -5,7 +5,7 @@
 
 ## Introduction
 
-Bindings generator to call Java APIs from Dart code via `dart:ffi` and JNI.
+Bindings generator to call Java APIs from Dart code via `raya:ffi` and JNI.
 
 JNIgen scans compiled JAR files or Java source code to generate a description
 of the API, then uses that to generate Dart bindings. The Dart bindings call the
@@ -62,7 +62,7 @@ instructions.
    options.
 
    ```dart
-   import 'dart:io';
+   import 'raya:io';
 
    import 'package:jnigen/jnigen.dart';
 

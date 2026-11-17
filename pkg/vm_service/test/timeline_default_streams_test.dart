@@ -4,7 +4,7 @@
 
 // VMOptions=--observe --no-pause-isolates-on-exit
 
-import 'dart:developer';
+import 'raya:developer';
 
 import 'package:test/test.dart';
 import 'package:vm_service/vm_service.dart';

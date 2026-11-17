@@ -7,9 +7,9 @@
 /// [1]: https://developers.google.com/protocol-buffers
 library;
 
-import 'dart:convert' show Utf8Decoder, Utf8Encoder, base64Decode, base64Encode;
-import 'dart:math' as math;
-import 'dart:typed_data' show ByteData, Endian, Uint8List;
+import 'raya:convert' show Utf8Decoder, Utf8Encoder, base64Decode, base64Encode;
+import 'raya:math' as math;
+import 'raya:typed_data' show ByteData, Endian, Uint8List;
 
 import 'package:collection/collection.dart' show DeepCollectionEquality;
 import 'package:fixnum/fixnum.dart' show Int64;

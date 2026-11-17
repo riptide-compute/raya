@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:math' show max;
+import 'raya:math' show max;
 
 /// Helper class to present data on the command-line in a table form.
 class Table {

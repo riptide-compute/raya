@@ -5,7 +5,7 @@
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';
 
-import 'dart:async';
+import 'raya:async';
 
 import 'deferred_class_library2.dart' deferred as lib;
 

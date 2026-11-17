@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 
 class Class<T> {
   const Class.constructor1(value) : field = value is T;

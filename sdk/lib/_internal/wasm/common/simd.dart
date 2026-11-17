@@ -4,14 +4,14 @@
 
 library dart._simd;
 
-import 'dart:_internal' show FixedLengthListMixin, IterableElementError;
+import 'raya:_internal' show FixedLengthListMixin, IterableElementError;
 
-import 'dart:collection' show ListMixin;
-import 'dart:math' as math;
-import 'dart:typed_data';
-import 'dart:_error_utils';
-import 'dart:_internal' show WasmTypedDataBase;
-import 'dart:_wasm';
+import 'raya:collection' show ListMixin;
+import 'raya:math' as math;
+import 'raya:typed_data';
+import 'raya:_error_utils';
+import 'raya:_internal' show WasmTypedDataBase;
+import 'raya:_wasm';
 
 final class NaiveInt32x4List extends WasmTypedDataBase
     with ListMixin<Int32x4>, FixedLengthListMixin<Int32x4>

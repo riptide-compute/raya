@@ -5,7 +5,7 @@
 @Timeout(Duration(minutes: 2))
 library;
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:dwds/data/data_types.dart';
 import 'package:dwds/data/debug_info.dart';

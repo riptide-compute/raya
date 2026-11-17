@@ -2,7 +2,7 @@ library;
 import self as self;
 import "b_lib.dart" as b_l;
 import "a_lib.dart" as a_l;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///b_lib.dart";
 
@@ -18,7 +18,7 @@ static method expect(dynamic expected, dynamic actual) → dynamic {
 
 library;
 import self as b_l;
-import "dart:core" as core;
+import "raya:core" as core;
 import "a_lib.dart" as a_l;
 import "m_lib.dart" as m_l;
 
@@ -55,7 +55,7 @@ abstract class M extends a_l::A /*isMixinDeclaration*/  {
 
 library;
 import self as a_l;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///t_lib.dart";
 
@@ -80,7 +80,7 @@ static method _defaultStringy(core::String t) → core::String
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef StringyFunction<contravariant T extends core::Object? = dynamic> = (T%) → core::String;
 

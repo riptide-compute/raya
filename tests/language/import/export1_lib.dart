@@ -4,6 +4,6 @@
 
 library export1_lib;
 
-export "dart:math" show ln10, ln2, e;
+export "raya:math" show ln10, ln2, e;
 
 var e = "E"; // Hides constant E from math lib.

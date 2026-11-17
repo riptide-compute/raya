@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:collection';
-import 'dart:math' as math;
+import 'raya:async';
+import 'raya:collection';
+import 'raya:math' as math;
 
 import 'src/arg_parser.dart';
 import 'src/arg_parser_exception.dart';

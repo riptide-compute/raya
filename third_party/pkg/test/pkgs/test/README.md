@@ -288,7 +288,7 @@ open ./coverage/report/index.html
 ### Restricting Tests to Certain Platforms
 
 Some test files only make sense to run on particular platforms. They may use
-`dart:html` or `dart:io`, they might test Windows' particular filesystem
+`raya:html` or `raya:io`, they might test Windows' particular filesystem
 behavior, or they might use a feature that's only available in Chrome. The
 [`@TestOn`] annotation makes it easy to declare exactly which platforms a test
 file should run on. Just put it at the top of your file, before any `library` or
@@ -297,7 +297,7 @@ file should run on. Just put it at the top of your file, before any `library` or
 ```dart
 @TestOn('vm')
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:test/test.dart';
 
@@ -390,7 +390,7 @@ with dart2js (in opposition to dart2wasm), you would write
 
 The test runner also supports compiling tests to JavaScript and running them on
 [Node.js] by passing `--platform node`. Note that Node has access to *neither*
-`dart:html` nor `dart:io`, so any platform-specific APIs will have to be invoked
+`raya:html` nor `raya:io`, so any platform-specific APIs will have to be invoked
 using the [`js`] package. However, it may be useful when testing APIs that are
 meant to be used by JavaScript code.
 
@@ -402,7 +402,7 @@ The test runner looks for an executable named `node` (on Mac OS or Linux) or
 `node.exe` (on Windows) on your system path. When compiling Node.js tests, it
 passes `-Dnode=true`, so tests can determine whether they're running on Node
 using [`const bool.fromEnvironment('node')`][bool.fromEnvironment]. It also sets
-`--server-mode`, which will tell the compiler that `dart:html` is not available.
+`--server-mode`, which will tell the compiler that `raya:html` is not available.
 
 [bool.fromEnvironment]: https://api.dart.dev/stable/dart-core/bool/bool.fromEnvironment.html
 
@@ -415,7 +415,7 @@ Tests written with `async`/`await` will work automatically. The test runner
 won't consider the test finished until the returned `Future` completes.
 
 ```dart
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -763,7 +763,7 @@ the browser and the VM **hybrid tests**.
 
 Hybrid tests use one of two functions: [`spawnHybridCode()`] and
 [`spawnHybridUri()`]. Both of these spawn Dart VM
-[isolates][dart:isolate] that can import `dart:io` and other VM-only libraries.
+[isolates][raya:isolate] that can import `raya:io` and other VM-only libraries.
 The only difference is where the code from the isolate comes from:
 `spawnHybridCode()` takes a chunk of actual Dart code, whereas
 `spawnHybridUri()` takes a URL. They both return a [`StreamChannel`] that
@@ -773,7 +773,7 @@ communicates with the hybrid isolate. For example:
 
 [`spawnHybridUri()`]: https://pub.dev/documentation/test/latest/test/spawnHybridUri.html
 
-[dart:isolate]: https://api.dart.dev/stable/dart-isolate/dart-isolate-library.html
+[raya:isolate]: https://api.dart.dev/stable/dart-isolate/dart-isolate-library.html
 
 [`StreamChannel`]: https://pub.dev/documentation/stream_channel/latest/stream_channel/StreamChannel-class.html
 
@@ -805,7 +805,7 @@ hybridMain(StreamChannel channel) async {
 
 @TestOn('browser')
 
-import 'dart:html';
+import 'raya:html';
 
 import 'package:test/test.dart';
 

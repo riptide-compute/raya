@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:html';
+import 'raya:html';
 
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package
 
-// Test that the dart:html API does not leak native jsdom methods:
+// Test that the raya:html API does not leak native jsdom methods:
 //   appendChild operation.
 
 main() {

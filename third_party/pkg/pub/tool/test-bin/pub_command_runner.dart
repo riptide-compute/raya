@@ -5,7 +5,7 @@
 /// A trivial embedding of the pub command. Used from tests.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:args/command_runner.dart';

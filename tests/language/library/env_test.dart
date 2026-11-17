@@ -17,7 +17,7 @@ main() {
   // Internal libraries should not be exposed.
   Expect.isFalse(const bool.fromEnvironment("dart.library._internal"));
 
-  // `dart:html` is only supported on Dart2js and DDC.
+  // `raya:html` is only supported on Dart2js and DDC.
   bool hasHtmlSupport = isDart2jsConfiguration || isDdcConfiguration;
   Expect.equals(
     hasHtmlSupport,
@@ -37,7 +37,7 @@ main() {
     const bool.fromEnvironment("dart.library.web_gl"),
   );
 
-  // All web backends support `dart:js_interop`. dart2wasm standalone is tested
+  // All web backends support `raya:js_interop`. dart2wasm standalone is tested
   // on the web but is not a web backend.
   final isDart2WasmStandalone = const String.fromEnvironment(
     "test_runner.configuration",
@@ -55,7 +55,7 @@ main() {
     const bool.fromEnvironment("dart.library.io"),
   );
 
-  // `dart:mirrors` is only supported in JIT mode.
+  // `raya:mirrors` is only supported in JIT mode.
   Expect.equals(
     isVmJitConfiguration && !configAsString.contains('-dyn-'),
     const bool.fromEnvironment("dart.library.mirrors"),

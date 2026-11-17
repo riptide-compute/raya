@@ -52,16 +52,16 @@ B b;
     // but if it's an 'ignore:' it should be treated as attached to the import.
     await _computeUnitAndErrors(r'''
 // ignore: unused_import
-import 'dart:io';
-import 'dart:async';
+import 'raya:io';
+import 'raya:async';
 
 Future a;
 ''');
     // validate change
     _assertOrganize(r'''
-import 'dart:async';
+import 'raya:async';
 // ignore: unused_import
-import 'dart:io';
+import 'raya:io';
 
 Future a;
 ''');
@@ -72,16 +72,16 @@ Future a;
     // of the file and not attached to the import.
     await _computeUnitAndErrors(r'''
 // ignore_for_file: unused_import
-import 'dart:io';
-import 'dart:async';
+import 'raya:io';
+import 'raya:async';
 
 Future a;
 ''');
     // validate change
     _assertOrganize(r'''
 // ignore_for_file: unused_import
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 Future a;
 ''');
@@ -89,8 +89,8 @@ Future a;
 
   Future<void> test_keep_duplicateImports_withDifferentPrefix() async {
     await _computeUnitAndErrors(r'''
-import 'dart:async' as async1;
-import 'dart:async' as async2;
+import 'raya:async' as async1;
+import 'raya:async' as async2;
 
 void f() {
   async1.Future f;
@@ -98,8 +98,8 @@ void f() {
 }''');
     // validate change
     _assertOrganize(r'''
-import 'dart:async' as async1;
-import 'dart:async' as async2;
+import 'raya:async' as async1;
+import 'raya:async' as async2;
 
 void f() {
   async1.Future f;
@@ -109,11 +109,11 @@ void f() {
 
   Future<void> test_keep_unresolvedDirectives() async {
     var code = r'''
-import 'dart:noSuchImportSdkLibrary';
+import 'raya:noSuchImportSdkLibrary';
 
 import 'package:noSuchImportPackage/andLib.dart';
 
-export 'dart:noSuchExportSdkLibrary';
+export 'raya:noSuchExportSdkLibrary';
 
 export 'package:noSuchExportPackage/andLib.dart';
 
@@ -129,8 +129,8 @@ part 'no_such_part.dart';
 
 // @dart=2.10
 
-import 'dart:io';
-import 'dart:async';
+import 'raya:io';
+import 'raya:async';
 
 File f;
 Future a;
@@ -141,8 +141,8 @@ Future a;
 
 // @dart=2.10
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 File f;
 Future a;
@@ -152,8 +152,8 @@ Future a;
   Future<void> test_languageVersion_asFirstComment() async {
     await _computeUnitAndErrors(r'''
 // @dart=2.10
-import 'dart:io';
-import 'dart:async';
+import 'raya:io';
+import 'raya:async';
 
 File f;
 Future a;
@@ -161,8 +161,8 @@ Future a;
     // validate change
     _assertOrganize(r'''
 // @dart=2.10
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 File f;
 Future a;
@@ -174,8 +174,8 @@ Future a;
 // Copyright
 
 // @dart=2.10
-import 'dart:io';
-import 'dart:async';
+import 'raya:io';
+import 'raya:async';
 
 File f;
 Future a;
@@ -185,8 +185,8 @@ Future a;
 // Copyright
 
 // @dart=2.10
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 File f;
 Future a;
@@ -195,15 +195,15 @@ Future a;
 
   Future<void> test_remove_duplicateImports() async {
     await _computeUnitAndErrors(r'''
-import 'dart:async';
-import 'dart:async';
+import 'raya:async';
+import 'raya:async';
 
 void f() {
   Completer f;
 }''');
     // validate change
     _assertOrganize(r'''
-import 'dart:async';
+import 'raya:async';
 
 void f() {
   Completer f;
@@ -212,15 +212,15 @@ void f() {
 
   Future<void> test_remove_duplicateImports_differentText_uri() async {
     await _computeUnitAndErrors(r'''
-import 'dart:async' as async;
-import "dart:async" as async;
+import 'raya:async' as async;
+import "raya:async" as async;
 
 void f() {
   async.Future f;
 }''');
     // validate change
     _assertOrganize(r'''
-import 'dart:async' as async;
+import 'raya:async' as async;
 
 void f() {
   async.Future f;
@@ -229,15 +229,15 @@ void f() {
 
   Future<void> test_remove_duplicateImports_withSamePrefix() async {
     await _computeUnitAndErrors(r'''
-import 'dart:async' as async;
-import 'dart:async' as async;
+import 'raya:async' as async;
+import 'raya:async' as async;
 
 void f() {
   async.Future f;
 }''');
     // validate change
     _assertOrganize(r'''
-import 'dart:async' as async;
+import 'raya:async' as async;
 
 void f() {
   async.Future f;
@@ -273,10 +273,10 @@ B? b;
     await _computeUnitAndErrors(r'''
 library lib;
 
-import 'dart:async';
-import 'dart:math';
-import 'dart:convert';
-import 'dart:collection';
+import 'raya:async';
+import 'raya:math';
+import 'raya:convert';
+import 'raya:collection';
 
 void f() {
   print(pi);
@@ -287,8 +287,8 @@ void f() {
     _assertOrganize(r'''
 library lib;
 
-import 'dart:collection';
-import 'dart:math';
+import 'raya:collection';
+import 'raya:math';
 
 void f() {
   print(pi);
@@ -299,8 +299,8 @@ void f() {
 
   Future<void> test_remove_unusedImports2() async {
     await _computeUnitAndErrors(r'''
-import 'dart:async';
-import 'dart:math';
+import 'raya:async';
+import 'raya:math';
 
 class A {}
 
@@ -309,7 +309,7 @@ void f() {
 }''');
     // validate change
     _assertOrganize(r'''
-import 'dart:async';
+import 'raya:async';
 
 class A {}
 
@@ -320,7 +320,7 @@ void f() {
 
   Future<void> test_remove_unusedImports_hasUnresolvedError1() async {
     var code = '''
-import 'dart:async';
+import 'raya:async';
 void f() { Unresolved v; }
 ''';
     await _computeUnitAndErrors(code);
@@ -329,7 +329,7 @@ void f() { Unresolved v; }
 
   Future<void> test_remove_unusedImports_hasUnresolvedError2() async {
     var code = '''
-import 'dart:async';
+import 'raya:async';
 void f() { new Unresolved(); }
 ''';
     await _computeUnitAndErrors(code);
@@ -338,7 +338,7 @@ void f() { new Unresolved(); }
 
   Future<void> test_remove_unusedImports_hasUnresolvedError3() async {
     var code = '''
-import 'dart:async';
+import 'raya:async';
 void f() { const Unresolved(); }
 ''';
     await _computeUnitAndErrors(code);
@@ -347,7 +347,7 @@ void f() { const Unresolved(); }
 
   Future<void> test_remove_unusedImports_hasUnresolvedError4() async {
     var code = '''
-import 'dart:async';
+import 'raya:async';
 void f() { unresolvedFunction(); }
 ''';
     await _computeUnitAndErrors(code);
@@ -356,7 +356,7 @@ void f() { unresolvedFunction(); }
 
   Future<void> test_remove_unusedImports_hasUnresolvedError5() async {
     var code = '''
-import 'dart:async';
+import 'raya:async';
 void f() { print(unresolvedVariable); }
 ''';
     await _computeUnitAndErrors(code);
@@ -365,7 +365,7 @@ void f() { print(unresolvedVariable); }
 
   Future<void> test_remove_unusedImports_hasUnresolvedError6() async {
     var code = '''
-import 'dart:async';
+import 'raya:async';
 void f() { unresolvedVariable = 0; }
 ''';
     await _computeUnitAndErrors(code);
@@ -374,7 +374,7 @@ void f() { unresolvedVariable = 0; }
 
   Future<void> test_remove_unusedImports_hasUnresolvedError7() async {
     var code = '''
-import 'dart:async';
+import 'raya:async';
 void f() { Unresolved.field = 0; }
 ''';
     await _computeUnitAndErrors(code);
@@ -383,7 +383,7 @@ void f() { Unresolved.field = 0; }
 
   Future<void> test_remove_unusedImports_hasUnresolvedError8() async {
     var code = '''
-import 'dart:async';
+import 'raya:async';
 class A extends Unresolved {}
 ''';
     await _computeUnitAndErrors(code);
@@ -392,7 +392,7 @@ class A extends Unresolved {}
 
   Future<void> test_remove_unusedImports_hasUnresolvedError9() async {
     var code = '''
-import 'dart:async';
+import 'raya:async';
 List<Unresolved> v;
 ''';
     await _computeUnitAndErrors(code);
@@ -403,19 +403,19 @@ List<Unresolved> v;
     await _parseUnitAndErrors(r'''
 library lib;
 
-export 'dart:bbb';
-import 'dart:bbb';
+export 'raya:bbb';
+import 'raya:bbb';
 export 'package:bbb/bbb.dart';
 export 'http://bbb.com';
 import 'bbb/bbb.dart';
 export 'http://aaa.com';
 import 'http://bbb.com';
-export 'dart:aaa';
+export 'raya:aaa';
 export 'package:aaa/aaa.dart';
 import 'package:bbb/bbb.dart';
 export 'aaa/aaa.dart';
 export 'bbb/bbb.dart';
-import 'dart:aaa';
+import 'raya:aaa';
 import 'package:aaa/aaa.dart';
 import 'aaa/aaa.dart';
 import 'http://aaa.com';
@@ -429,8 +429,8 @@ void f() {
     _assertOrganize(r'''
 library lib;
 
-import 'dart:aaa';
-import 'dart:bbb';
+import 'raya:aaa';
+import 'raya:bbb';
 
 import 'package:aaa/aaa.dart';
 import 'package:bbb/bbb.dart';
@@ -441,8 +441,8 @@ import 'http://bbb.com';
 import 'aaa/aaa.dart';
 import 'bbb/bbb.dart';
 
-export 'dart:aaa';
-export 'dart:bbb';
+export 'raya:aaa';
+export 'raya:bbb';
 
 export 'package:aaa/aaa.dart';
 export 'package:bbb/bbb.dart';
@@ -789,7 +789,7 @@ import 'package:b/a.dart';''');
 import 'annotations.dart';
 
 // io
-import 'dart:io';
+import 'raya:io';
 ''');
     // Validate annotation is not moved with import.
     _assertOrganize(r'''
@@ -797,7 +797,7 @@ import 'dart:io';
 @LibraryAnnotation()
 
 // io
-import 'dart:io';
+import 'raya:io';
 
 // annotations
 import 'annotations.dart';
@@ -811,7 +811,7 @@ import 'annotations.dart';
 @LibraryAnnotation()
 
 // io
-import 'dart:io'; // unused
+import 'raya:io'; // unused
 // annotations
 import 'annotations.dart'; // used
 ''');
@@ -834,7 +834,7 @@ import 'annotations.dart'; // used
 @nonLibraryAnnotation
 import 'annotations.dart';
 @nonLibraryAnnotation
-import 'dart:io';
+import 'raya:io';
 ''');
     // Validate only the non-library annotation is moved with import.
     _assertOrganize(r'''
@@ -842,7 +842,7 @@ import 'dart:io';
 @LibraryAnnotation()
 
 @nonLibraryAnnotation
-import 'dart:io';
+import 'raya:io';
 
 @nonLibraryAnnotation
 import 'annotations.dart';
@@ -856,7 +856,7 @@ import 'annotations.dart';
 @LibraryAnnotation()
 
 @nonLibraryAnnotation
-import 'dart:io';
+import 'raya:io';
 @nonLibraryAnnotation
 import 'annotations.dart';
 ''');
@@ -885,7 +885,7 @@ import 'annotations.dart'; // annotations import
 // nonLib on io import
 @nonLibraryAnnotation // nonLib on io import
 // io import
-import 'dart:io'; // io import
+import 'raya:io'; // io import
 ''');
     // Validate only the non-library annotation is moved with import.
     _assertOrganize(r'''
@@ -897,7 +897,7 @@ import 'dart:io'; // io import
 // nonLib on io import
 @nonLibraryAnnotation // nonLib on io import
 // io import
-import 'dart:io'; // io import
+import 'raya:io'; // io import
 
 // nonLib on annotations import
 @nonLibraryAnnotation // nonLib on annotations import
@@ -918,7 +918,7 @@ import 'annotations.dart'; // annotations import
 // nonLib on io import
 @nonLibraryAnnotation // nonLib on io import
 // io import
-import 'dart:io'; // io import
+import 'raya:io'; // io import
 // nonLib on annotations import
 @nonLibraryAnnotation // nonLib on annotations import
 // annotations import
@@ -944,11 +944,11 @@ import 'annotations.dart'; // annotations import
 @nonLibraryAnnotation
 import 'annotations.dart';
 
-import 'dart:io';
+import 'raya:io';
 ''');
     // Validate annotation is moved with import.
     _assertOrganize(r'''
-import 'dart:io';
+import 'raya:io';
 
 @nonLibraryAnnotation
 import 'annotations.dart';
@@ -960,7 +960,7 @@ import 'annotations.dart';
     await _computeUnitAndErrors(r'''
 @nonLibraryAnnotation
 // io
-import 'dart:io'; // unused
+import 'raya:io'; // unused
 // annotations
 import 'annotations.dart'; // used
 ''');

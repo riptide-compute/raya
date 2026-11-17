@@ -4,8 +4,8 @@
 //
 // Dart test program for testing error handling in directory I/O.
 
-import "dart:async";
-import "dart:io";
+import "raya:async";
+import "raya:io";
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

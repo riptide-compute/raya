@@ -1,7 +1,7 @@
 library;
 import self as self;
 import "issue51823_lib.dart" as iss;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///issue51823_lib.dart";
 
@@ -9,7 +9,7 @@ static const field iss::E a = const core::bool::fromEnvironment("foo") ?{iss::E}
 
 library;
 import self as iss;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class E extends core::_Enum /*isEnum*/  {
   enum-element static const field iss::E a = const iss::E::•(0, "a");

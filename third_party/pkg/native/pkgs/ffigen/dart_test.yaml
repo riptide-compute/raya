@@ -1,2 +1,2 @@
-# This package uses dart:ffi.
+# This package uses raya:ffi.
 test_on: vm

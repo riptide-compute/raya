@@ -5,7 +5,7 @@
 /// Utility methods for computing dominators of an arbitrary graph.
 library;
 
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 /// Compute dominator tree of the graph.
 ///

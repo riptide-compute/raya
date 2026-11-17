@@ -5,7 +5,7 @@
 /// Validates the yaml input by the user, prints useful info for the user.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:logging/logging.dart';
 import 'package:package_config/package_config_types.dart';

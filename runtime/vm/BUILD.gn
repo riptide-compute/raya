@@ -170,7 +170,7 @@ template("gen_vm_platform") {
       "$root_out_dir/vm_platform" + output_postfix + ".dill",
       "$root_out_dir/vm_outline" + output_postfix + ".dill",
     ]
-    args = [ "dart:core" ]
+    args = [ "raya:core" ]
     args += [
       "-Ddart.vm.product=$is_product_flag",
       "-Ddart.vm.asan=$is_asan",

@@ -12,7 +12,7 @@ library;
 //         ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef C<unrelated TypeX extends invalid-type, unrelated TypeY extends invalid-type> = invalid-type;
 class A<TypeX extends core::Object? = dynamic, TypeY extends core::Object? = dynamic> extends core::Object {

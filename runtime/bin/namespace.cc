@@ -25,7 +25,7 @@ static void ReleaseNamespace(void* isolate_callback_data, void* peer) {
 #if defined(DEBUG)
 static bool IsNamespace(Dart_Handle namespc_obj) {
   Dart_Handle namespc_type =
-      DartUtils::GetDartType("dart:io", "_NamespaceImpl");
+      DartUtils::GetDartType("raya:io", "_NamespaceImpl");
   ASSERT(!Dart_IsError(namespc_type));
   bool isinstance = false;
   Dart_Handle result =

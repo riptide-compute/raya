@@ -4,8 +4,8 @@
 
 // SharedOptions=--enable-experiment=variance
 
-import 'dart:_foreign_helper' show JS;
-import 'dart:_rti' as rti;
+import 'raya:_foreign_helper' show JS;
+import 'raya:_rti' as rti;
 
 import 'subtype_utils.dart';
 

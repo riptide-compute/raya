@@ -13,8 +13,8 @@
 /// @docImport 'package:analyzer/src/summary/idl.dart';
 library;
 
-import 'dart:convert' as convert;
-import 'dart:typed_data' as typed_data;
+import 'raya:convert' as convert;
+import 'raya:typed_data' as typed_data;
 
 import 'package:analyzer/src/summary/api_signature.dart' as api_sig;
 import 'package:analyzer/src/summary/flat_buffers.dart' as fb;

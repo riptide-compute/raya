@@ -4,7 +4,7 @@
 
 /// This is a companion script to print_test.dart.
 
-import 'dart:io';
+import 'raya:io';
 
 class ToString {
   String _toString;

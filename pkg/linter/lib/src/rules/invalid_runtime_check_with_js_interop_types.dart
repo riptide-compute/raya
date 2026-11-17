@@ -23,20 +23,20 @@ import 'package:analyzer/src/dart/element/type_visitor.dart';
 import '../analyzer.dart';
 import '../diagnostic.dart' as diag;
 
-const String _dartJsAnnotationsUri = 'dart:_js_annotations';
-const String _dartJsInteropUri = 'dart:js_interop';
-const String _dartJsUri = 'dart:js';
+const String _dartJsAnnotationsUri = 'raya:_js_annotations';
+const String _dartJsInteropUri = 'raya:js_interop';
+const String _dartJsUri = 'raya:js';
 
 const _desc =
     'Avoid runtime type tests with JS interop types where the result may not '
     'be platform-consistent.';
 
 const Set<String> _sdkWebLibraries = {
-  'dart:html',
-  'dart:indexed_db',
-  'dart:svg',
-  'dart:web_audio',
-  'dart:web_gl',
+  'raya:html',
+  'raya:indexed_db',
+  'raya:svg',
+  'raya:web_audio',
+  'raya:web_gl',
 };
 
 /// Given a [type], determine if it is a JS interop type that corresponds to
@@ -76,7 +76,7 @@ bool _isJsInteropType(DartType type, _InteropTypeKind kind) {
 /// dart2wasm.
 ///
 /// Currently, the set of interop libraries that declare types or allow users to
-/// declare types includes `package:js`, the SDK web libraries, and `dart:js`.
+/// declare types includes `package:js`, the SDK web libraries, and `raya:js`.
 ///
 /// Since dart2wasm doesn't support these libraries, users can't come across
 /// platform-inconsistent type tests, and therefore we should not lint for these
@@ -103,13 +103,13 @@ bool _isWasmIncompatibleJsInterop(DartType type) {
 }
 
 /// If [type] is a type declared using `@staticInterop` through
-/// `dart:js_interop`, returns the JS type equivalent for that class, which is
+/// `raya:js_interop`, returns the JS type equivalent for that class, which is
 /// just `JSObject`.
 ///
 /// `@staticInterop` types that were declared using `package:js` do not apply as
 /// that package is incompatible with dart2wasm.
 ///
-/// Returns null if `type` is not a `dart:js_interop` `@staticInterop` class.
+/// Returns null if `type` is not a `raya:js_interop` `@staticInterop` class.
 DartType? _jsTypeForStaticInterop(InterfaceType type) {
   var element = type.element;
   if (element is! ClassElement) return null;
@@ -142,7 +142,7 @@ DartType? _jsTypeForStaticInterop(InterfaceType type) {
 /// [_Visitor.getInvalidJsInteropTypeTest] can determine if the type test is
 /// safe.
 class EraseNonJSInteropTypes extends ExtensionTypeErasure {
-  /// Determines whether we erase JS interop types to their `dart:js_interop`
+  /// Determines whether we erase JS interop types to their `raya:js_interop`
   /// equivalent, or keep them as is.
   bool _keepUserInteropTypes = false;
 
@@ -187,7 +187,7 @@ class EraseNonJSInteropTypes extends ExtensionTypeErasure {
     // Visiting the bound may result in a cycle e.g. `class C<T extends C<T>>`.
     // TODO(scheglov): remove this cast
     if (!_visitedTypes.add(type)) return type as TypeParameterTypeImpl;
-    // If the bound is a JS interop type, replace it with its `dart:js_interop`
+    // If the bound is a JS interop type, replace it with its `raya:js_interop`
     // equivalent.
     var newBound = type.bound.accept(this);
     return createPromotedTypeParameterType(
@@ -262,7 +262,7 @@ class InvalidRuntimeCheckWithJSInteropTypes extends MultiAnalysisRule {
 /// The kind of JS interop type to check for.
 ///
 /// [dartJsInteropType] corresponds to either an extension type from
-/// `dart:js_interop` or a type parameter that is bound to one.
+/// `raya:js_interop` or a type parameter that is bound to one.
 /// [userJsInteropType] corresponds to either an extension type whose
 /// representation type is a JS interop type, an `@staticInterop` type, or a
 /// type parameter that is bound to either.
@@ -289,27 +289,27 @@ class _Visitor extends SimpleAstVisitor<void> {
   /// If neither type contains a JS interop type, it's a valid test and this
   /// returns null.
   ///
-  /// `dart:js_interop` types are represented by platform-dependent values and
+  /// `raya:js_interop` types are represented by platform-dependent values and
   /// therefore, type tests that aren't statically guaranteed may be
   /// inconsistent. In order to determine if this test is valid, this function
-  /// erases any interop types to its `dart:js_interop` equivalent and any other
+  /// erases any interop types to its `raya:js_interop` equivalent and any other
   /// extension type to its erasure type. If there are nested types involved, it
   /// nests as needed.
   ///
   /// Let `l` be the positionally-equivalent type in [leftType] and `r` be the
   /// positionally-equivalent type in [rightType]. Let `le` be the
-  /// `dart:js_interop` type or the extension type erasure of `l`, and `re` be
-  /// the `dart:js_interop` type or the extension type erasure of `r`. If `l` or
+  /// `raya:js_interop` type or the extension type erasure of `l`, and `re` be
+  /// the `raya:js_interop` type or the extension type erasure of `r`. If `l` or
   /// `r` are JS interop types, an `is` check is valid only if `l` <: `r`, `le`
-  /// <: `re` and `r` is a `dart:js_interop` type, or `r` is `dynamic` or
+  /// <: `re` and `r` is a `raya:js_interop` type, or `r` is `dynamic` or
   /// `Object`. An `as` cast is valid only if `le` <: `re`, `le` :> `re`, `l`
   /// is `dynamic`, or `r` is `dynamic`.
   ///
   /// These restrictions come from the difference in the representation of
-  /// `dart:js_interop` types. When compiling to Wasm, JS values are not
+  /// `raya:js_interop` types. When compiling to Wasm, JS values are not
   /// differentiated at runtime, and therefore there's only one runtime type.
   /// When compiling to JS, JS values are differentiated and each
-  /// `dart:js_interop` has a separate runtime type. An additional restriction
+  /// `raya:js_interop` has a separate runtime type. An additional restriction
   /// is placed on `is` checks so that type checks between unrelated types that
   /// would be trivially true e.g. `jsObject is Window` aren't interpreted as
   /// doing a runtime check that `jsObject` actually is a JS `Window`.

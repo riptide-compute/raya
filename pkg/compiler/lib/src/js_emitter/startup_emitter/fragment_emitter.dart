@@ -2257,7 +2257,7 @@ class FragmentEmitter {
 
   /// Returns an expression that creates the initial Rti Universe.
   ///
-  /// This needs to be kept in sync with `_Universe.create` in `dart:_rti`.
+  /// This needs to be kept in sync with `_Universe.create` in `raya:_rti`.
   js.Expression createRtiUniverse() {
     List<js.Property> universeFields = [];
     void initField(String name, String value) {

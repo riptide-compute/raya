@@ -54,12 +54,12 @@ class DocumentColorPresentationHandler
   }
 
   /// Converts individual 0-255 ARGB values into a single int value as
-  /// 0xAARRGGBB as used by the dart:ui Color class.
+  /// 0xAARRGGBB as used by the raya:ui Color class.
   int _colorValueForComponents(int alpha, int red, int green, int blue) {
     return (alpha << 24) | (red << 16) | (green << 8) | (blue << 0);
   }
 
-  /// Creates a [ColorPresentation] for inserting code to produce a dart:ui
+  /// Creates a [ColorPresentation] for inserting code to produce a raya:ui
   /// or Flutter Color at [editRange].
   ///
   /// [colorType] is the Type of the Color class whose constructor will be

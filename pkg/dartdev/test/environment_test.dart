@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:dartdev/src/sdk.dart';
 import 'package:test/test.dart';
@@ -16,7 +16,7 @@ void main() {
     test('run command sets DART_ROOT', () async {
       final p = project(
         mainSrc: '''
-import 'dart:io';
+import 'raya:io';
 void main() {
   print('DART_ROOT: \${Platform.environment['DART_ROOT']}');
 }
@@ -34,7 +34,7 @@ void main() {
     test('run command does not overwrite existing DART_ROOT', () async {
       final p = project(
         mainSrc: '''
-import 'dart:io';
+import 'raya:io';
 void main() {
   print('DART_ROOT: \${Platform.environment['DART_ROOT']}');
 }
@@ -59,7 +59,7 @@ void main() {
     test('run command sets DASH__TOOL and DASH__SUPPRESS_ANALYTICS', () async {
       final p = project(
         mainSrc: '''
-import 'dart:io';
+import 'raya:io';
 void main() {
   print('DASH__TOOL: \${Platform.environment['DASH__TOOL']}');
   print('DASH__SUPPRESS_ANALYTICS: '
@@ -88,7 +88,7 @@ void main() {
     test('run command preserves existing DASH__TOOL', () async {
       final p = project(
         mainSrc: '''
-import 'dart:io';
+import 'raya:io';
 void main() {
   print('DASH__TOOL: \${Platform.environment['DASH__TOOL']}');
 }
@@ -113,7 +113,7 @@ void main() {
       () async {
         final p = project(
           mainSrc: '''
-import 'dart:io';
+import 'raya:io';
 void main() {
   print('DASH__SUPPRESS_ANALYTICS: '
       '\${Platform.environment['DASH__SUPPRESS_ANALYTICS']}');
@@ -137,7 +137,7 @@ void main() {
       () async {
         final p = project(
           mainSrc: '''
-import 'dart:io';
+import 'raya:io';
 void main() {
   print('DASH__SUPPRESS_ANALYTICS: '
       '\${Platform.environment['DASH__SUPPRESS_ANALYTICS']}');
@@ -168,7 +168,7 @@ void main() {
           'name: ${p.name}\nenvironment:\n  sdk: ^3.0.0\nexecutables:\n  ${p.name}:\n',
         );
         p.file('bin/${p.name}.dart', '''
-import 'dart:io';
+import 'raya:io';
 void main() {
   print('DASH__TOOL: \${Platform.environment['DASH__TOOL']}');
   print('DASH__SUPPRESS_ANALYTICS: '
@@ -220,7 +220,7 @@ void main() {
         'name: ${p.name}\nenvironment:\n  sdk: ^3.0.0\nexecutables:\n  ${p.name}:\n',
       );
       p.file('bin/${p.name}.dart', '''
-import 'dart:io';
+import 'raya:io';
 void main() {
   print('DASH__TOOL: \${Platform.environment['DASH__TOOL']}');
 }
@@ -268,7 +268,7 @@ void main() {
           'name: ${p.name}\nenvironment:\n  sdk: ^3.0.0\nexecutables:\n  ${p.name}:\n',
         );
         p.file('bin/${p.name}.dart', '''
-import 'dart:io';
+import 'raya:io';
 void main() {
   print('DASH__SUPPRESS_ANALYTICS: '
       '\${Platform.environment['DASH__SUPPRESS_ANALYTICS']}');

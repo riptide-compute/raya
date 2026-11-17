@@ -1,11 +1,11 @@
 library #lib;
 import self as self;
-import "dart:core" as core;
-import "dart:_compact_hash" as _co;
-import "dart:collection" as col;
+import "raya:core" as core;
+import "raya:_compact_hash" as _co;
+import "raya:collection" as col;
 
-import "dart:collection";
-import "dart:core";
+import "raya:collection";
+import "raya:core";
 
 
 [@vm.inferred-type.metadata=dart._compact_hash::_Set<dynamic>]

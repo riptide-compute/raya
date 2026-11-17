@@ -3,11 +3,11 @@
 // BSD-style license that can be found in the LICENSE file.
 
 /// Note: the VM concatenates all patch files into a single patch file. This
-/// file is the first patch in "dart:typed_data" which contains all the imports
+/// file is the first patch in "raya:typed_data" which contains all the imports
 /// used by patches of that library. We plan to change this when we have a
 /// shared front end and simply use parts.
 
-import "dart:_internal"
+import "raya:_internal"
     show
         ClassID,
         CodeUnits,
@@ -28,9 +28,9 @@ import "dart:_internal"
         patch,
         unsafeCast;
 
-import "dart:collection" show ListBase;
+import "raya:collection" show ListBase;
 
-import 'dart:math' show Random;
+import 'raya:math' show Random;
 
 /// There are no parts in patch library:
 
@@ -57,7 +57,7 @@ class ByteData implements TypedData {
 // mixins (like _IntListMixin, _DoubleListMixin) to implement ListBase<T>.
 abstract final class _TypedListBase {
   @pragma("vm:recognized", "graph-intrinsic")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:prefer-inline")
   @pragma("vm:external-name", "TypedDataBase_length")
   external int get length;
@@ -2144,7 +2144,7 @@ abstract final class _TypedList extends _TypedListBase {
   _TypedList get _typedData => this;
 
   @pragma("vm:recognized", "other")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
   external int _getInt8(int offsetInBytes);
@@ -2154,7 +2154,7 @@ abstract final class _TypedList extends _TypedListBase {
   external void _setInt8(int offsetInBytes, int value);
 
   @pragma("vm:recognized", "other")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
   external int _getUint8(int offsetInBytes);
@@ -2164,7 +2164,7 @@ abstract final class _TypedList extends _TypedListBase {
   external void _setUint8(int offsetInBytes, int value);
 
   @pragma("vm:recognized", "other")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
   external int _getInt16(int offsetInBytes);
@@ -2174,7 +2174,7 @@ abstract final class _TypedList extends _TypedListBase {
   external void _setInt16(int offsetInBytes, int value);
 
   @pragma("vm:recognized", "other")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
   external int _getUint16(int offsetInBytes);
@@ -2220,7 +2220,7 @@ abstract final class _TypedList extends _TypedListBase {
   external void _setUint64(int offsetInBytes, int value);
 
   @pragma("vm:recognized", "other")
-  @pragma("vm:exact-result-type", "dart:core#_Double")
+  @pragma("vm:exact-result-type", "raya:core#_Double")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
   external double _getFloat32(int offsetInBytes);
@@ -2230,7 +2230,7 @@ abstract final class _TypedList extends _TypedListBase {
   external void _setFloat32(int offsetInBytes, double value);
 
   @pragma("vm:recognized", "other")
-  @pragma("vm:exact-result-type", "dart:core#_Double")
+  @pragma("vm:exact-result-type", "raya:core#_Double")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
   external double _getFloat64(int offsetInBytes);
@@ -2273,7 +2273,7 @@ abstract final class _TypedList extends _TypedListBase {
   // unboxed double or SIMD values are unsupported by the flow graph compiler.
 
   @pragma("vm:entry-point", "call")
-  @pragma("vm:exact-result-type", "dart:core#_Double")
+  @pragma("vm:exact-result-type", "raya:core#_Double")
   @pragma("vm:external-name", "TypedData_GetFloat32")
   external double _nativeGetFloat32(int offsetInBytes);
   @pragma("vm:entry-point", "call")
@@ -2281,7 +2281,7 @@ abstract final class _TypedList extends _TypedListBase {
   external void _nativeSetFloat32(int offsetInBytes, double value);
 
   @pragma("vm:entry-point", "call")
-  @pragma("vm:exact-result-type", "dart:core#_Double")
+  @pragma("vm:exact-result-type", "raya:core#_Double")
   @pragma("vm:external-name", "TypedData_GetFloat64")
   external double _nativeGetFloat64(int offsetInBytes);
   @pragma("vm:entry-point", "call")
@@ -2367,7 +2367,7 @@ final class _Int8List extends _TypedList
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   external int operator [](int index);
 
   @pragma("vm:recognized", "graph-intrinsic")
@@ -2424,7 +2424,7 @@ final class _Uint8List extends _TypedList
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   external int operator [](int index);
 
   @pragma("vm:recognized", "graph-intrinsic")
@@ -2485,7 +2485,7 @@ final class _Uint8ClampedList extends _TypedList
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   external int operator [](int index);
 
   @pragma("vm:recognized", "graph-intrinsic")
@@ -2548,7 +2548,7 @@ final class _Int16List extends _TypedList
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   external int operator [](int index);
 
   @pragma("vm:recognized", "graph-intrinsic")
@@ -2618,7 +2618,7 @@ final class _Uint16List extends _TypedList
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   external int operator [](int index);
 
   @pragma("vm:recognized", "graph-intrinsic")
@@ -2912,7 +2912,7 @@ final class _Float32List extends _TypedList
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
-  @pragma("vm:exact-result-type", "dart:core#_Double")
+  @pragma("vm:exact-result-type", "raya:core#_Double")
   external double operator [](int index);
 
   @pragma("vm:recognized", "graph-intrinsic")
@@ -2969,7 +2969,7 @@ final class _Float64List extends _TypedList
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
-  @pragma("vm:exact-result-type", "dart:core#_Double")
+  @pragma("vm:exact-result-type", "raya:core#_Double")
   external double operator [](int index);
 
   @pragma("vm:recognized", "graph-intrinsic")
@@ -3182,7 +3182,7 @@ final class _ExternalInt8Array extends _TypedList
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   external int operator [](int index);
 
   void operator []=(int index, int value) {
@@ -3224,7 +3224,7 @@ final class _ExternalUint8Array extends _TypedList
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   external int operator [](int index);
 
   @pragma("vm:recognized", "graph-intrinsic")
@@ -3270,7 +3270,7 @@ final class _ExternalUint8ClampedArray extends _TypedList
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   external int operator [](int index);
 
   @pragma("vm:recognized", "graph-intrinsic")
@@ -3319,7 +3319,7 @@ final class _ExternalInt16Array extends _TypedList
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   external int operator [](int index);
 
   void operator []=(int index, int value) {
@@ -3361,7 +3361,7 @@ final class _ExternalUint16Array extends _TypedList
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   external int operator [](int index);
 
   void operator []=(int index, int value) {
@@ -3567,7 +3567,7 @@ final class _ExternalFloat32Array extends _TypedList
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
-  @pragma("vm:exact-result-type", "dart:core#_Double")
+  @pragma("vm:exact-result-type", "raya:core#_Double")
   external double operator [](int index);
 
   void operator []=(int index, double value) {
@@ -3609,7 +3609,7 @@ final class _ExternalFloat64Array extends _TypedList
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
-  @pragma("vm:exact-result-type", "dart:core#_Double")
+  @pragma("vm:exact-result-type", "raya:core#_Double")
   external double operator [](int index);
 
   void operator []=(int index, double value) {
@@ -3871,19 +3871,19 @@ final class _Float32x4 implements Float32x4 {
   @pragma("vm:external-name", "Float32x4_clamp")
   external Float32x4 clamp(Float32x4 lowerLimit, Float32x4 upperLimit);
   @pragma("vm:recognized", "graph-intrinsic")
-  @pragma("vm:exact-result-type", "dart:core#_Double")
+  @pragma("vm:exact-result-type", "raya:core#_Double")
   @pragma("vm:external-name", "Float32x4_getX")
   external double get x;
   @pragma("vm:recognized", "graph-intrinsic")
-  @pragma("vm:exact-result-type", "dart:core#_Double")
+  @pragma("vm:exact-result-type", "raya:core#_Double")
   @pragma("vm:external-name", "Float32x4_getY")
   external double get y;
   @pragma("vm:recognized", "graph-intrinsic")
-  @pragma("vm:exact-result-type", "dart:core#_Double")
+  @pragma("vm:exact-result-type", "raya:core#_Double")
   @pragma("vm:external-name", "Float32x4_getZ")
   external double get z;
   @pragma("vm:recognized", "graph-intrinsic")
-  @pragma("vm:exact-result-type", "dart:core#_Double")
+  @pragma("vm:exact-result-type", "raya:core#_Double")
   @pragma("vm:external-name", "Float32x4_getW")
   external double get w;
   @pragma("vm:recognized", "other")
@@ -4209,11 +4209,11 @@ final class _Float64x2 implements Float64x2 {
   @pragma("vm:external-name", "Float64x2_clamp")
   external Float64x2 clamp(Float64x2 lowerLimit, Float64x2 upperLimit);
   @pragma("vm:recognized", "other")
-  @pragma("vm:exact-result-type", "dart:core#_Double")
+  @pragma("vm:exact-result-type", "raya:core#_Double")
   @pragma("vm:external-name", "Float64x2_getX")
   external double get x;
   @pragma("vm:recognized", "other")
-  @pragma("vm:exact-result-type", "dart:core#_Double")
+  @pragma("vm:exact-result-type", "raya:core#_Double")
   @pragma("vm:external-name", "Float64x2_getY")
   external double get y;
   @pragma("vm:recognized", "other")
@@ -4300,7 +4300,7 @@ abstract final class _TypedListView extends _TypedListBase
   external _TypedList get _typedData;
 
   @pragma("vm:recognized", "other")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:prefer-inline")
   @pragma("vm:external-name", "TypedDataView_offsetInBytes")
   external int get offsetInBytes;
@@ -4325,7 +4325,7 @@ final class _Int8ArrayView extends _TypedListView
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   external int operator [](int index);
 
   @pragma("vm:prefer-inline")
@@ -4378,7 +4378,7 @@ final class _Uint8ArrayView extends _TypedListView
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   external int operator [](int index);
 
   @pragma("vm:prefer-inline")
@@ -4434,7 +4434,7 @@ final class _Uint8ClampedArrayView extends _TypedListView
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   external int operator [](int index);
 
   @pragma("vm:prefer-inline")
@@ -4493,7 +4493,7 @@ final class _Int16ArrayView extends _TypedListView
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   external int operator [](int index);
 
   @pragma("vm:prefer-inline")
@@ -4560,7 +4560,7 @@ final class _Uint16ArrayView extends _TypedListView
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   external int operator [](int index);
 
   @pragma("vm:prefer-inline")
@@ -4835,7 +4835,7 @@ final class _Float32ArrayView extends _TypedListView
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
-  @pragma("vm:exact-result-type", "dart:core#_Double")
+  @pragma("vm:exact-result-type", "raya:core#_Double")
   external double operator [](int index);
 
   @pragma("vm:prefer-inline")
@@ -4888,7 +4888,7 @@ final class _Float64ArrayView extends _TypedListView
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
-  @pragma("vm:exact-result-type", "dart:core#_Double")
+  @pragma("vm:exact-result-type", "raya:core#_Double")
   external double operator [](int index);
 
   @pragma("vm:prefer-inline")
@@ -5368,13 +5368,13 @@ final class _ByteDataView implements ByteData {
   external _TypedList get _typedData;
 
   @pragma("vm:recognized", "other")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:prefer-inline")
   @pragma("vm:external-name", "TypedDataView_offsetInBytes")
   external int get offsetInBytes;
 
   @pragma("vm:recognized", "graph-intrinsic")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:prefer-inline")
   @pragma("vm:external-name", "TypedDataBase_length")
   external int get length;
@@ -5403,7 +5403,7 @@ final _convF32 = Float32List.view(_convU32.buffer);
 final _convF64 = Float64List.view(_convU32.buffer);
 
 // Top level utility methods.
-@pragma("vm:exact-result-type", "dart:core#_Smi")
+@pragma("vm:exact-result-type", "raya:core#_Smi")
 int _toClampedUint8(int value) {
   if (value < 0) return 0;
   if (value > 0xFF) return 0xFF;

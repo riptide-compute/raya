@@ -396,11 +396,11 @@ abstract interface class TypeAnalyzerOperations<
   /// True if [typeParameter] doesn't have an explicit bound.
   bool isBoundOmitted(SharedTypeParameter typeParameter);
 
-  /// Returns `true` if [type] is `Function` from `dart:core`. The method
+  /// Returns `true` if [type] is `Function` from `raya:core`. The method
   /// returns `false` for `Function?` and `Function*`.
   bool isDartCoreFunctionInternal(covariant SharedType type);
 
-  /// Returns `true` if [type] is `Record` from `dart:core`. The method
+  /// Returns `true` if [type] is `Record` from `raya:core`. The method
   /// returns `false` for `Record?` and `Record*`.
   bool isDartCoreRecordInternal(covariant SharedType type);
 
@@ -443,7 +443,7 @@ abstract interface class TypeAnalyzerOperations<
   /// subtype query, but the implementations can do that more efficiently.
   bool isNullableInternal(covariant SharedType type);
 
-  /// Returns `true` if [type] is `Object` from `dart:core`. The method returns
+  /// Returns `true` if [type] is `Object` from `raya:core`. The method returns
   /// `false` for `Object?` and `Object*`.
   bool isObject(SharedTypeView type);
 

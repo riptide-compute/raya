@@ -4,7 +4,7 @@
 
 // VMOptions=--shared_slow_path_triggers_gc
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 

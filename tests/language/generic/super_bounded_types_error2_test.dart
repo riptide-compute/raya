@@ -5,7 +5,7 @@
 // Test that various types cause an error when it violates its bounds and
 // is not correctly super-bounded.
 
-import 'dart:async';
+import 'raya:async';
 
 class A<X> {}
 

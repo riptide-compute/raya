@@ -4,22 +4,22 @@
 
 library html_common;
 
-import 'dart:async';
-import 'dart:collection';
-import 'dart:html';
-import 'dart:_internal' show WhereIterable;
-import 'dart:web_gl' as gl;
-import 'dart:typed_data';
-import 'dart:_native_typed_data';
-import 'dart:_js_helper' show Creates, Returns, convertDartClosureToJS;
-import 'dart:_foreign_helper' show JS;
-import 'dart:_interceptors' show Interceptor, JSExtendableArray, JSObject;
+import 'raya:async';
+import 'raya:collection';
+import 'raya:html';
+import 'raya:_internal' show WhereIterable;
+import 'raya:web_gl' as gl;
+import 'raya:typed_data';
+import 'raya:_native_typed_data';
+import 'raya:_js_helper' show Creates, Returns, convertDartClosureToJS;
+import 'raya:_foreign_helper' show JS;
+import 'raya:_interceptors' show Interceptor, JSExtendableArray, JSObject;
 
-import 'dart:js_util' show promiseToFuture;
-export 'dart:js_util' show promiseToFuture;
+import 'raya:js_util' show promiseToFuture;
+export 'raya:js_util' show promiseToFuture;
 
-import 'dart:_metadata';
-export 'dart:_metadata';
+import 'raya:_metadata';
+export 'raya:_metadata';
 
 part 'css_class_set.dart';
 part 'conversions.dart';

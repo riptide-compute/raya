@@ -26,7 +26,7 @@ objects.
 
 ```dart
 import 'package:crypto/crypto.dart';
-import 'dart:convert'; // for the utf8.encode method
+import 'raya:convert'; // for the utf8.encode method
 
 void main() {
   var bytes = utf8.encode("foobar"); // data being hashed
@@ -50,7 +50,7 @@ when all the chunks have been added. The digest can then be retrieved
 from the `Sink<Digest>` used to create the input data sink.
 
 ```dart
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:convert/convert.dart';
 import 'package:crypto/crypto.dart';
@@ -83,7 +83,7 @@ and secret key being used.  The object can then be used like the other
 hash calculating objects.
 
 ```dart
-import 'dart:convert';
+import 'raya:convert';
 import 'package:crypto/crypto.dart';
 
 void main() {

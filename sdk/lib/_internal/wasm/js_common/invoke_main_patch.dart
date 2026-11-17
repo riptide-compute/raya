@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:js_interop'
+import 'raya:js_interop'
     show JSArray, JSArrayToList, JSString, JSStringToString;
-import 'dart:_js_helper' show JSValue;
-import 'dart:_wasm';
+import 'raya:_js_helper' show JSValue;
+import 'raya:_wasm';
 
 @pragma("wasm:prefer-inline")
 void _invokeMainArg0(WasmExternRef jsArrayRef, Function() mainMethod) {

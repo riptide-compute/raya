@@ -4,8 +4,8 @@
 
 library pub.solver.backtracking_solver;
 
-import 'dart:async';
-import 'dart:collection' show Queue;
+import 'raya:async';
+import 'raya:collection' show Queue;
 
 import '../barback.dart' as barback;
 import '../exceptions.dart';

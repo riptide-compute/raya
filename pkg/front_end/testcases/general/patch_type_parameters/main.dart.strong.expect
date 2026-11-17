@@ -3,7 +3,7 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/general/patch_type_parameters/main.dart:12:3: Error: Type argument 'Bound?' doesn't conform to the bound 'Bound' of the type variable 'T' on 'Class'.
-//  - 'Bound' is from 'dart:test'.
+//  - 'Bound' is from 'raya:test'.
 // Try changing type arguments so that they conform to the bounds.
 //   Class<Bound?>(); // Error
 //   ^
@@ -12,16 +12,16 @@ library;
 //             ^
 //
 // pkg/front_end/testcases/general/patch_type_parameters/main.dart:13:18: Error: Type argument 'Bound?' doesn't conform to the bound 'Bound' of the type variable 'T' on 'Class<Bound>.method'.
-//  - 'Bound' is from 'dart:test'.
-//  - 'Class' is from 'dart:test'.
+//  - 'Bound' is from 'raya:test'.
+//  - 'Class' is from 'raya:test'.
 // Try changing type arguments so that they conform to the bounds.
 //   Class<Bound>().method<Bound?>(); // Error
 //                  ^
 //
 import self as self;
-import "dart:test" as test;
+import "raya:test" as test;
 
-import "dart:test";
+import "raya:test";
 
 static method main() → dynamic {
   new test::Class::•<test::Bound>().{test::Class::method}<test::Bound>(){() → void};
@@ -33,10 +33,10 @@ static method test() → dynamic {
 
 library;
 import self as test;
-import "dart:core" as core;
-import "dart:_internal" as _in;
+import "raya:core" as core;
+import "raya:_internal" as _in;
 
-import "dart:_internal";
+import "raya:_internal";
 
 class Bound extends core::Object {
   synthetic constructor •() → test::Bound

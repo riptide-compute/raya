@@ -4,7 +4,7 @@
 
 // Check that JSStringImpl behaves correctly as a subtype of String.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'package:expect/expect.dart';
 
@@ -31,7 +31,7 @@ bool useJSStringImpl(Position pos, TestMode mode) =>
         (mode == TestMode.jsStringImplArgument ||
             mode == TestMode.jsStringImplReceiverAndArguments));
 
-// Round trip through `dart:js_interop` to get a `JSString` backed `String`.
+// Round trip through `raya:js_interop` to get a `JSString` backed `String`.
 String jsStringImpl(String s) => s.toJS.toDart;
 
 String getStr(String s, Position pos, TestMode mode) =>

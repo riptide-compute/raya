@@ -14,6 +14,6 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 extension type OES_element_index_uint._(JSObject _) implements JSObject {}

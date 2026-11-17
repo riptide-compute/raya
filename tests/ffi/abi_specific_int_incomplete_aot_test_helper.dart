@@ -7,7 +7,7 @@
 // During AOT compilation for any ABI other than fuchsiaArm64, gen_snapshot
 // should fail with an error about the missing mapping.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 // We want at least 1 mapping to satisfy the static checks.
 const notTestingOn = Abi.fuchsiaArm64;

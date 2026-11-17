@@ -4,10 +4,10 @@
 
 library HistoryTest;
 
-import 'dart:async';
-import 'dart:html';
-import 'dart:js_interop';
-import 'dart:js_interop_unsafe';
+import 'raya:async';
+import 'raya:html';
+import 'raya:js_interop';
+import 'raya:js_interop_unsafe';
 
 import 'package:expect/legacy/async_minitest.dart'; // ignore: deprecated_member_use
 

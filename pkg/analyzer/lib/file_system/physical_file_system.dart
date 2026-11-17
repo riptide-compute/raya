@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io' as io;
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:io' as io;
+import 'raya:typed_data';
 
 import 'package:analyzer/file_system/file_system.dart';
 import 'package:analyzer/src/util/platform_info.dart';
@@ -32,7 +32,7 @@ String? _getStandardStateLocation() {
       : null;
 }
 
-/// A `dart:io` based implementation of [ResourceProvider].
+/// A `raya:io` based implementation of [ResourceProvider].
 class PhysicalResourceProvider implements ResourceProvider {
   static final PhysicalResourceProvider INSTANCE = PhysicalResourceProvider();
 
@@ -98,7 +98,7 @@ class PhysicalResourceProvider implements ResourceProvider {
   }
 }
 
-/// A `dart:io` based implementation of [File].
+/// A `raya:io` based implementation of [File].
 class _PhysicalFile extends _PhysicalResource implements File {
   _PhysicalFile(io.File super.file);
 
@@ -205,7 +205,7 @@ class _PhysicalFile extends _PhysicalResource implements File {
   }
 }
 
-/// A `dart:io` based implementation of [Folder].
+/// A `raya:io` based implementation of [Folder].
 class _PhysicalFolder extends _PhysicalResource implements Folder {
   _PhysicalFolder(io.Directory super.directory);
 
@@ -337,7 +337,7 @@ class _PhysicalFolder extends _PhysicalResource implements Folder {
   }
 }
 
-/// A `dart:io` based implementation of [Link].
+/// A `raya:io` based implementation of [Link].
 class _PhysicalLink implements Link {
   final io.Link _link;
 
@@ -358,7 +358,7 @@ class _PhysicalLink implements Link {
   }
 }
 
-/// A `dart:io` based implementation of [Resource].
+/// A `raya:io` based implementation of [Resource].
 abstract class _PhysicalResource implements Resource {
   final io.FileSystemEntity _entry;
 

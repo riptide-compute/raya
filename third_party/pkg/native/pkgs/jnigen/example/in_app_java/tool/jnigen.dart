@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'raya:io';
 
 import 'package:jnigen/jnigen.dart';
 

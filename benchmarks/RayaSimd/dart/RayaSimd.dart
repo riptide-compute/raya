@@ -3,10 +3,10 @@
 // twin of ../c/raya_simd.c. tool/raya_bench_simd.sh compiles it AOT with a
 // stock and a Raya SDK and runs it next to the C binaries.
 // Variants: scalar (typed data, one element at a time; the vectoriser's
-// input), simd (dart:typed_data Float32x4), rayasimd (the package:raya_simd
+// input), simd (raya:typed_data Float32x4), rayasimd (the package:raya_simd
 // intrinsics, declared here with the same pragmas and bodies).
 // Output: "<kernel>/<variant>\t<ns per element>\t<checksum>", best of 7 runs.
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 const _n = 1 << 20;
 final _a = Float32List(_n * 4), _b = Float32List(_n * 4), _out = Float32List(_n * 4);

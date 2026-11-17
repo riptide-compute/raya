@@ -4,9 +4,9 @@
 
 library TestJsUtils;
 
-import 'dart:html';
-import 'dart:indexed_db' show IdbFactory, KeyRange;
-import 'dart:js';
+import 'raya:html';
+import 'raya:indexed_db' show IdbFactory, KeyRange;
+import 'raya:js';
 
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package
 

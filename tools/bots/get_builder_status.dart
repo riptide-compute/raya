@@ -8,9 +8,9 @@
 // These cloud functions write a success/failure result to the
 // builder table based on the approvals in Firestore.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:http/http.dart' as http;

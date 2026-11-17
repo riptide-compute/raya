@@ -51,11 +51,11 @@ Map m = {};
 
   Future<void> test_default_linkedHashMap() async {
     await resolveTestCode('''
-import 'dart:collection';
+import 'raya:collection';
 var m = LinkedHashMap();
 ''');
     await assertHasFix('''
-import 'dart:collection';
+import 'raya:collection';
 var m = {};
 ''');
   }

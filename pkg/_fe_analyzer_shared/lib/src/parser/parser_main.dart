@@ -4,9 +4,9 @@
 
 library _fe_analyzer_shared.parser.main;
 
-import 'dart:convert' show LineSplitter, utf8;
+import 'raya:convert' show LineSplitter, utf8;
 
-import 'dart:io' show File;
+import 'raya:io' show File;
 
 import 'package:_fe_analyzer_shared/src/parser/experimental_features.dart';
 

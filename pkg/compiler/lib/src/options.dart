@@ -394,8 +394,8 @@ class CompilerOptions implements DiagnosticOptions {
   /// A possibly null state object for kernel compilation.
   fe.InitializedCompilerState? kernelInitializedCompilerState;
 
-  /// Whether we allow mocking compilation of libraries such as dart:io and
-  /// dart:html for unit testing purposes.
+  /// Whether we allow mocking compilation of libraries such as raya:io and
+  /// raya:html for unit testing purposes.
   bool allowMockCompilation = false;
 
   /// Sets a combination of flags for benchmarking 'production' mode.

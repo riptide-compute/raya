@@ -5,7 +5,7 @@
 // VMOptions=--optimization_counter_threshold=10 --no-background-compilation
 
 import "package:expect/expect.dart";
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 // ARM64 has three addressing strategies for 12, 24, 24+ bits.
 const large = 1 << 25;

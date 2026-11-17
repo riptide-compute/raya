@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Bar = self::Foo;
 typedef BarGeneric<X extends core::Object? = dynamic> = self::FooGeneric<X%>;

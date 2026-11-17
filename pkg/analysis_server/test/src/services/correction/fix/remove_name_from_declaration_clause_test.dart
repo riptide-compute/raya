@@ -263,11 +263,11 @@ class SubtypeOfFfiClassInExtendsTest extends FixProcessorTest {
 
   Future<void> test_oneName() async {
     await resolveTestCode('''
-import 'dart:ffi';
+import 'raya:ffi';
 final class C extends Double {}
 ''');
     await assertHasFix('''
-import 'dart:ffi';
+import 'raya:ffi';
 final class C {}
 ''');
   }
@@ -280,11 +280,11 @@ class SubtypeOfFfiClassInImplementsTest extends FixProcessorTest {
 
   Future<void> test_oneName() async {
     await resolveTestCode('''
-import 'dart:ffi';
+import 'raya:ffi';
 final class C implements Double {}
 ''');
     await assertHasFix('''
-import 'dart:ffi';
+import 'raya:ffi';
 final class C {}
 ''');
   }
@@ -297,14 +297,14 @@ class SubtypeOfStructClassInExtendsTest extends FixProcessorTest {
 
   Future<void> test_oneName() async {
     await resolveTestCode('''
-import 'dart:ffi';
+import 'raya:ffi';
 final class S extends Struct {
   external Pointer notEmpty;
 }
 final class C extends S {}
 ''');
     await assertHasFix('''
-import 'dart:ffi';
+import 'raya:ffi';
 final class S extends Struct {
   external Pointer notEmpty;
 }
@@ -320,13 +320,13 @@ class SubtypeOfStructClassInWithTest extends FixProcessorTest {
 
   Future<void> test_oneName() async {
     await resolveTestCode('''
-import 'dart:ffi';
+import 'raya:ffi';
 final class S extends Struct {}
 final class C with S {}
 ''');
     await assertHasFix(
       '''
-import 'dart:ffi';
+import 'raya:ffi';
 final class S extends Struct {}
 final class C {}
 ''',

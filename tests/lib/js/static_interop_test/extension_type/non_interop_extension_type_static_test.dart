@@ -5,9 +5,9 @@
 // Test that interop extension types can only work on interop types and external
 // extension members can't be added to non-interop extension types.
 
-import 'dart:html';
-import 'dart:js_interop';
-import 'dart:typed_data';
+import 'raya:html';
+import 'raya:js_interop';
+import 'raya:typed_data';
 
 import 'package:js/js.dart' as pkgJs;
 
@@ -30,7 +30,7 @@ extension on EObject {
   // [web] JS interop type or @Native type from an SDK web library required for 'external' extension members.
 }
 
-// dart:js_interop types.
+// raya:js_interop types.
 
 extension type EJSObject(JSObject _) {}
 

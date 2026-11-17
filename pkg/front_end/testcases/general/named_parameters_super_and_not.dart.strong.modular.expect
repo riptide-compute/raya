@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Super extends core::Object {
   constructor named(core::num x, {core::bool y = #C1, core::String? z = #C2}) → self::Super

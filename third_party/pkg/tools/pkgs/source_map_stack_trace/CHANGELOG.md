@@ -67,7 +67,7 @@
 
 ## 1.0.3
 
-* Prefer "dart:" URLs to "package:" URLs.
+* Prefer "raya:" URLs to "package:" URLs.
 
 ## 1.0.2
 

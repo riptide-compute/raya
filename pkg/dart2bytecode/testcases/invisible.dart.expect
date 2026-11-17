@@ -27,7 +27,7 @@ Bytecode {
 }
 ConstantPool {
   [0] = ObjectRef 'visible()'
-  [1] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [1] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [2] = Reserved
   [3] = ObjectRef ArgDesc num-args 1, num-type-args 0, names []
 }
@@ -36,7 +36,7 @@ ConstantPool {
 Function 'invisible', static, reflectable, debuggable, invisible, has-pragma
     parameters [FunctionType () -> void 'fun'] (required: 1)
     return-type void
-    annotations const List<dynamic> [const dart:core::pragma {dart:core::pragma::name (field): 'vm:invisible', dart:core::pragma::options (field): null}]
+    annotations const List<dynamic> [const raya:core::pragma {raya:core::pragma::name (field): 'vm:invisible', raya:core::pragma::options (field): null}]
 
 Bytecode {
   Entry                1
@@ -54,7 +54,7 @@ Bytecode {
 }
 ConstantPool {
   [0] = ObjectRef 'invisible()'
-  [1] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [1] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [2] = Reserved
   [3] = ObjectRef ArgDesc num-args 1, num-type-args 0, names []
 }
@@ -87,7 +87,7 @@ Bytecode {
 ConstantPool {
   [0] = ClosureFunction 0
   [1] = ObjectRef 'visibleInner'
-  [2] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [2] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [3] = Reserved
   [4] = ObjectRef ArgDesc num-args 1, num-type-args 0, names []
   [5] = EndClosureFunctionScope
@@ -142,14 +142,14 @@ Bytecode {
 ConstantPool {
   [0] = ClosureFunction 0
   [1] = ObjectRef 'invisibleInner'
-  [2] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [2] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [3] = Reserved
   [4] = ObjectRef ArgDesc num-args 1, num-type-args 0, names []
   [5] = EndClosureFunctionScope
   [6] = AllocateClosure 0, num-elements: 1, flags: 0
   [7] = Reserved
 }
-Closure DART_SDK/pkg/dart2bytecode/testcases/invisible.dart::invisibleClosure::'invisibleInner' invisible annotations const List<dynamic> [const dart:core::pragma {dart:core::pragma::name (field): 'vm:invisible', dart:core::pragma::options (field): null}]
+Closure DART_SDK/pkg/dart2bytecode/testcases/invisible.dart::invisibleClosure::'invisibleInner' invisible annotations const List<dynamic> [const raya:core::pragma {raya:core::pragma::name (field): 'vm:invisible', raya:core::pragma::options (field): null}]
  () -> Null
 ClosureCode {
   Entry                3
@@ -185,7 +185,7 @@ ConstantPool {
 }
 
 Class 'A', script = 'DART_SDK/pkg/dart2bytecode/testcases/invisible.dart'
-    extends dart:core::Object
+    extends raya:core::Object
 
 
 Function 'visible', constructor, reflectable, debuggable
@@ -210,10 +210,10 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
   [2] = ObjectRef 'A.visible'
-  [3] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [3] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [4] = Reserved
   [5] = ObjectRef ArgDesc num-args 1, num-type-args 0, names []
 }
@@ -222,7 +222,7 @@ ConstantPool {
 Function 'invisible', constructor, reflectable, debuggable, invisible, has-pragma
     parameters [FunctionType () -> void 'fun'] (required: 1)
     return-type DART_SDK/pkg/dart2bytecode/testcases/invisible.dart::A
-    annotations const List<dynamic> [const dart:core::pragma {dart:core::pragma::name (field): 'vm:invisible', dart:core::pragma::options (field): null}]
+    annotations const List<dynamic> [const raya:core::pragma {raya:core::pragma::name (field): 'vm:invisible', raya:core::pragma::options (field): null}]
 
 Bytecode {
   Entry                1
@@ -242,10 +242,10 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
   [2] = ObjectRef 'A.invisible'
-  [3] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [3] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [4] = Reserved
   [5] = ObjectRef ArgDesc num-args 1, num-type-args 0, names []
 }

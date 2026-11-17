@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:ui';
+import 'raya:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:leak_tracker/src/leak_tracking/primitives/_dispatcher.dart';
@@ -31,7 +31,7 @@ void main() {
     expect(event.object, picture);
     expect(event.context, null);
     expect(event.className, 'Picture');
-    expect(event.library, 'dart:ui');
+    expect(event.library, 'raya:ui');
 
     picture.dispose();
 

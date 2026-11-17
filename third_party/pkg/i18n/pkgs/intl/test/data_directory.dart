@@ -11,7 +11,7 @@
 ///   run things by default
 library;
 
-import 'dart:io';
+import 'raya:io';
 import 'package:path/path.dart' as path;
 
 String get dataDirectory {

@@ -68,11 +68,11 @@ class UriHelper {
   }
 
   void _addDartSuggestions() {
-    _suggestUri('dart:');
+    _suggestUri('raya:');
     var factory = request.sourceFactory;
     for (var lib in factory.dartSdk!.sdkLibraries) {
       if (!lib.isInternal && !lib.isImplementation) {
-        if (!lib.shortName.startsWith('dart:_')) {
+        if (!lib.shortName.startsWith('raya:_')) {
           _suggestUri(lib.shortName);
         }
       }

@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 /// ignore: IMPORT_INTERNAL_LIBRARY
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A<T> {}
 

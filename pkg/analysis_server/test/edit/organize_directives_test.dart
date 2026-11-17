@@ -42,7 +42,7 @@ class OrganizeDirectivesTest extends PubPackageAnalysisServerTest {
 
   Future<void> test_BAD_hasParseError() async {
     addTestFile('''
-import 'dart:async'
+import 'raya:async'
 
 void f() {}
 ''');
@@ -93,11 +93,11 @@ void f() {}
 
   Future<void> test_keep_unresolvedDirectives() {
     var code = r'''
-import 'dart:noSuchImportSdkLibrary';
+import 'raya:noSuchImportSdkLibrary';
 
 import 'package:noSuchImportPackage/andLib.dart';
 
-export 'dart:noSuchExportSdkLibrary';
+export 'raya:noSuchExportSdkLibrary';
 
 export 'package:noSuchExportPackage/andLib.dart';
 
@@ -111,8 +111,8 @@ part 'no_such_part.dart';
     addTestFile('''
 library lib;
 
-import 'dart:async' as async;
-import 'dart:async' as async;
+import 'raya:async' as async;
+import 'raya:async' as async;
 
 void f() {
   async.Future f;
@@ -121,7 +121,7 @@ void f() {
     return _assertOrganized(r'''
 library lib;
 
-import 'dart:async' as async;
+import 'raya:async' as async;
 
 void f() {
   async.Future f;
@@ -133,10 +133,10 @@ void f() {
     addTestFile('''
 library lib;
 
-import 'dart:async';
-import 'dart:math';
-import 'dart:convert';
-import 'dart:collection';
+import 'raya:async';
+import 'raya:math';
+import 'raya:convert';
+import 'raya:collection';
 
 void f() {
   print(pi);
@@ -146,8 +146,8 @@ void f() {
     return _assertOrganized(r'''
 library lib;
 
-import 'dart:collection';
-import 'dart:math';
+import 'raya:collection';
+import 'raya:math';
 
 void f() {
   print(pi);

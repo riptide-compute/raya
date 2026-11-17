@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'banned_names.dart';
 import 'bcd.dart';
@@ -539,7 +539,7 @@ sealed class Property {
 }
 
 /// A class representing either a type that corresponds to an IDL declaration or
-/// a `dart:js_interop` JS types (including sentinels).
+/// a `raya:js_interop` JS types (including sentinels).
 ///
 /// This should not include IDL types for which there isn't a declaration e.g.
 /// `any` or a JS built-in type e.g. `ArrayBuffer`.

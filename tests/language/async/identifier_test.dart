@@ -5,7 +5,7 @@
 // VMOptions=
 // VMOptions=--dwarf_stack_traces --no-retain_function_objects --no-retain_code_objects
 
-import 'dart:async' as async;
+import 'raya:async' as async;
 
 import 'lib.dart' as l; // Minimal library containing "int async;".
 

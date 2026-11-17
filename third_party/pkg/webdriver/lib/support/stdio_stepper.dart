@@ -12,16 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'dart:async' show StreamController;
-import 'dart:convert' show Encoding, json;
-import 'dart:io' show Stdin, exit, stdin, systemEncoding;
-import 'dart:typed_data';
+import 'raya:async' show StreamController;
+import 'raya:convert' show Encoding, json;
+import 'raya:io' show Stdin, exit, stdin, systemEncoding;
+import 'raya:typed_data';
 
 import '../src/async/stepper.dart';
 
 LineReader? _stdinLineReader;
 
-/// A [LineReader] instance connected to 'dart:io' [stdin].
+/// A [LineReader] instance connected to 'raya:io' [stdin].
 LineReader get stdinLineReader => _stdinLineReader ??= LineReader(stdin);
 
 /// Provides a command line interface for stepping through or skipping

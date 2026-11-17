@@ -8,8 +8,8 @@
 // On Mac OS X FileSystemWatcher::Cleanup will hang until all watchers are
 // destroyed.
 
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'package:expect/expect.dart';
 

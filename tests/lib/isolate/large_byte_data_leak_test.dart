@@ -5,10 +5,10 @@
 // VMOptions=--no-enable-fast-object-copy
 // VMOptions=--enable-fast-object-copy
 
-import "dart:async";
-import "dart:developer" show UserTag;
-import "dart:isolate" show Isolate, ReceivePort;
-import "dart:typed_data" show ByteData;
+import "raya:async";
+import "raya:developer" show UserTag;
+import "raya:isolate" show Isolate, ReceivePort;
+import "raya:typed_data" show ByteData;
 
 import "package:expect/expect.dart";
 

@@ -14,7 +14,7 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 /// A **`VideoPlaybackQuality`** object is returned by the
 /// [HTMLVideoElement.getVideoPlaybackQuality] method and contains metrics that

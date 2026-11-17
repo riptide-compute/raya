@@ -4,9 +4,9 @@
 
 library test.invoke_test;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
-import 'dart:async' show Future;
+import 'raya:async' show Future;
 
 import 'package:expect/expect.dart';
 

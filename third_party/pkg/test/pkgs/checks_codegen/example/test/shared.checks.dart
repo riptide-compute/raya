@@ -6,7 +6,7 @@
 // **************************************************************************
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'dart:typed_data' as _i2;
+import 'raya:typed_data' as _i2;
 
 import 'package:checks/checks.dart';
 import 'package:checks/context.dart' as _i1;

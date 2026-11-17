@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'package:args/command_runner.dart';
 import 'package:http/http.dart' as http;
@@ -114,7 +114,7 @@ class PackageIntegrityException extends PubHttpException {
 
 /// Returns whether [error] is a user-facing error object.
 ///
-/// This includes both [ApplicationException] and any dart:io errors.
+/// This includes both [ApplicationException] and any raya:io errors.
 bool isUserFacingException(Object error) {
   return error is ApplicationException ||
       error is AnalyzerErrorGroup ||

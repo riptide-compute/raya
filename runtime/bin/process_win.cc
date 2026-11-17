@@ -160,7 +160,7 @@ class ProcessInfoList {
     bool success = LookupProcess(pid, &handle, &wait_handle, &exit_pipe);
     if (!success) {
       // Failed to lookup process in list of active processes. This might happen
-      // if a child exits after dart:io shutdown.
+      // if a child exits after raya:io shutdown.
       return;
     }
     // Unregister the event in a non-blocking way.
@@ -1341,7 +1341,7 @@ void ProcessInfoList::Init() {
 }
 
 void ProcessInfoList::Cleanup() {
-  // Do not delete mutex_. A child process might exit during/after dart:io
+  // Do not delete mutex_. A child process might exit during/after raya:io
   // shutdown.
 }
 

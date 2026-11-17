@@ -2,16 +2,16 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:collection';
-import 'dart:convert';
-import 'dart:developer';
+import 'raya:async';
+import 'raya:collection';
+import 'raya:convert';
+import 'raya:developer';
 // TODO: https://github.com/dart-lang/webdev/issues/2508
 // ignore: deprecated_member_use
-import 'dart:html';
+import 'raya:html';
 // TODO: https://github.com/dart-lang/webdev/issues/2508
 // ignore: deprecated_member_use
-import 'dart:js';
+import 'raya:js';
 
 import 'package:intl/intl.dart';
 import 'package:path/path.dart' as p;

@@ -10,7 +10,7 @@
 /// changes its invariants, the desugaring APIs will change together to hide
 /// these changes from clients.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';

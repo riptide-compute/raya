@@ -52,6 +52,6 @@ String? _getExternalNameValue(CoreTypes coreTypes, Expression annotation) {
 
 bool _isPragma(Class klass) =>
     klass.name == 'pragma' &&
-    klass.enclosingLibrary.importUri.toString() == 'dart:core';
+    klass.enclosingLibrary.importUri.toString() == 'raya:core';
 
 const String _externalNamePragma = 'vm:external-name';

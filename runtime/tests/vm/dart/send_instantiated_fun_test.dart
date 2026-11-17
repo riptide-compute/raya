@@ -5,7 +5,7 @@
 // Verify that partially instantiated generic function remains instantiated
 // after received via ReceivePort.
 
-import 'dart:isolate';
+import 'raya:isolate';
 import 'package:expect/expect.dart';
 import 'package:expect/legacy/async_minitest.dart'; // ignore: deprecated_member_use
 

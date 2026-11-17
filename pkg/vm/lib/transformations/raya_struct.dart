@@ -188,7 +188,7 @@ class _RayaStructTransformer extends Transformer {
   /// initializers and constructor initializers of `f` initialize the slots.
   void flattenFields(Component component) {
     for (final library in component.libraries) {
-      if (library.importUri.isScheme('dart')) continue;
+      if (library.importUri.isScheme('raya')) continue;
       for (final cls in library.classes) {
         if (_hasPragma(coreTypes, cls.annotations, kRayaValuePragmaName)) continue;
         if (cls.isMixinDeclaration || cls.isMixinApplication || cls.isAnonymousMixin || cls.isEnum) continue;
@@ -342,7 +342,7 @@ class _RayaStructTransformer extends Transformer {
         member = _Kind.i64;
       } else if (c == coreTypes.boolClass) {
         member = _Kind.boolean;
-      } else if (c.name == 'Float32x4' && c.enclosingLibrary.importUri.toString() == 'dart:typed_data') {
+      } else if (c.name == 'Float32x4' && c.enclosingLibrary.importUri.toString() == 'raya:typed_data') {
         member = _Kind.f32x4;
       } else {
         final nested = _layoutOf(c);

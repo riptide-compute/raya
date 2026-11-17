@@ -7,7 +7,7 @@ import 'package:test_process/test_process.dart';
 
 void main() {
   test('pub get gets dependencies', () async {
-    // TestProcess.start() works just like Process.start() from dart:io.
+    // TestProcess.start() works just like Process.start() from raya:io.
     var process = await TestProcess.start('dart', ['pub', 'get']);
 
     // StreamQueue.next returns the next line emitted on standard out.

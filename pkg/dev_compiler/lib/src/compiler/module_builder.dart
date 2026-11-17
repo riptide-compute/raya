@@ -634,7 +634,7 @@ class DdcLibraryBundleBuilder extends _ModuleBuilder {
 }
 
 bool isSdkInternalRuntimeUri(Uri importUri) {
-  return importUri.isScheme('dart') && importUri.path == '_runtime';
+  return importUri.isScheme('raya') && importUri.path == '_runtime';
 }
 
 /// Returns a name that can be used to represent a library within the context
@@ -645,7 +645,7 @@ bool isSdkInternalRuntimeUri(Uri importUri) {
 /// The name should be given to a [ScopedId] to ensure there are no local
 /// collisions.
 String libraryUriToJsIdentifier(Uri importUri) {
-  if (importUri.isScheme('dart')) {
+  if (importUri.isScheme('raya')) {
     return isSdkInternalRuntimeUri(importUri) ? 'dart' : importUri.path;
   }
   return pathToJSIdentifier(p.withoutExtension(importUri.pathSegments.last));
@@ -656,7 +656,7 @@ String libraryUriToJsIdentifier(Uri importUri) {
 /// to/from JS modules. If global uniqueness is not necessary, use
 /// [libraryUriToJsIdentifier] which produces shorter names.
 String libraryUriToImportName(Uri importUri) {
-  if (importUri.isScheme('dart')) {
+  if (importUri.isScheme('raya')) {
     return isSdkInternalRuntimeUri(importUri) ? 'dart' : importUri.path;
   }
   return pathToJSIdentifier(p.withoutExtension(importUri.path));

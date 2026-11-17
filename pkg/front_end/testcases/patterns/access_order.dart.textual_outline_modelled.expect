@@ -1,4 +1,4 @@
-import 'dart:collection';
+import 'raya:collection';
 
 String test1(Object o) => switch (o) {
   [var x, 2, var y] => "match-1",

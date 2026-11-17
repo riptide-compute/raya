@@ -43,9 +43,9 @@ class ScopeOffsetValidator extends VisitorDefault<void> with VisitorVoidMixin {
     var validator = ScopeOffsetValidator._();
     validator.visitLibrary(library);
     final importUri = library.importUri.toString();
-    // TODO(joshualitt): Currently, there's nothing in `dart:_js_types` that
+    // TODO(joshualitt): Currently, there's nothing in `raya:_js_types` that
     // would be indexed. Remove this exception when we add things to it.
-    if (importUri != 'dart:_js_types' && importUri != 'dart:_ddc_only') {
+    if (importUri != 'raya:_js_types' && importUri != 'raya:_ddc_only') {
       expect(
         validator.classCount + validator.memberCount,
         greaterThan(0),

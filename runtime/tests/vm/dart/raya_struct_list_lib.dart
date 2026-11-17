@@ -13,7 +13,7 @@
 // _BytesStructList and its members are used only by the code Raya generates.
 // ignore_for_file: unused_element
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 @pragma('raya:struct-list')
 abstract class StructList<T extends Object> {

@@ -4,8 +4,8 @@
 
 // Environment=TSAN_OPTIONS=report_thread_leaks=0
 
-import "dart:isolate";
-import "dart:io";
+import "raya:isolate";
+import "raya:io";
 
 child(replyPort) {
   replyPort.send(null);

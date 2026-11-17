@@ -5,10 +5,10 @@
 // Verify that FormatException is thrown when HttpClient userAgent has
 // invalid value.
 
-import "dart:async";
-import "dart:io";
+import "raya:async";
+import "raya:io";
 // ignore: IMPORT_INTERNAL_LIBRARY
-import "dart:_http" show TestingClass$_HttpHeaders, TestingClass$_HttpParser;
+import "raya:_http" show TestingClass$_HttpHeaders, TestingClass$_HttpParser;
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

@@ -14,7 +14,7 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 typedef HevcBitstreamFormat = String;
 extension type HevcEncoderConfig._(JSObject _) implements JSObject {

@@ -37,7 +37,7 @@ transforms:
 @reflectiveTest
 class SdkFixCollectionTest extends AbstractSdkFixTest {
   @override
-  String importUri = 'dart:collection';
+  String importUri = 'raya:collection';
 
   Future<void> test_rename() async {
     await resolveTestCode('''
@@ -56,7 +56,7 @@ void f(Bar o) {}
 @reflectiveTest
 class SdkFixCoreTest extends AbstractSdkFixTest {
   @override
-  String importUri = 'dart:core';
+  String importUri = 'raya:core';
 
   Future<void> test_rename() async {
     await resolveTestCode('''

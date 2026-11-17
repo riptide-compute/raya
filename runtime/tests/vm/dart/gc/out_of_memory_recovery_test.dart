@@ -4,7 +4,7 @@
 
 // VMOptions=--old_gen_heap_size=20
 
-import "dart:isolate";
+import "raya:isolate";
 
 import "package:expect/expect.dart";
 

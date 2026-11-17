@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension type MyList<T extends core::Object? = dynamic>(core::List<T%> it) implements core::List<T%> {
   abstract extension-type-member representation-field get it() → core::List<T%>;

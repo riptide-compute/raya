@@ -17,7 +17,7 @@ library;
 //           ^^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method foo({required has-declared-initializer core::int parameter}) → dynamic
   ;

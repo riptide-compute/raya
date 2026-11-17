@@ -18,7 +18,7 @@ main() {
 class MissingExceptionValueTest extends PubPackageResolutionTest {
   test_missing() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 typedef T = Int8 Function(Int8);
 int f(int i) => i * 2;
 void g() {

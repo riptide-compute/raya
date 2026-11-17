@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "synthesized_super_constructor_with_parameters_lib.dart" as syn;
 
 import "org-dartlang-testcase:///synthesized_super_constructor_with_parameters_lib.dart";
@@ -153,7 +153,7 @@ static method main() → dynamic {}
 
 library;
 import self as syn;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class A6 extends core::Object {
   final field core::int a;

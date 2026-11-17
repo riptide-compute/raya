@@ -6,7 +6,7 @@
 // escape just returns the address used to create the Pointer without actually
 // creating it. (See https://github.com/dart-lang/sdk/issues/53124.)
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:expect/expect.dart';
 import 'package:vm/testing/il_matchers.dart';

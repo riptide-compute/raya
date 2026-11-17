@@ -5,8 +5,8 @@
 /// Test that the expected output targets are generated for various compiler
 /// options.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:compiler/compiler_api.dart' as api;
 import 'package:compiler/src/dart2js.dart';

@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 //
-// Dart test program for testing the dart:io `Pipe` class
+// Dart test program for testing the raya:io `Pipe` class
 
-import 'dart:io';
+import 'raya:io';
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

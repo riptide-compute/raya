@@ -27,7 +27,7 @@
 * Print a summary of failed tests at the end of the expanded reporter output.
 * Add `vm-asan`, `vm-msan`, and `vm-tsan` runtimes to run tests on the standalone
   Dart VM under Address Sanitizer, Memory Sanitizer or Thread Sanitizer. This is
-  useful for finding issues when using foreign libraries through dart:ffi, such
+  useful for finding issues when using foreign libraries through raya:ffi, such
   as use-after-free, use of initialized memory and data races, or for detecting
   data races in Dart code using shared fields.
 * Change return type on the `body` callback argument to `group` to `void` from
@@ -727,7 +727,7 @@ execution order based on a provided seed
 
 ## 0.2.4
 
-* Avoid `dart:isolate` imports on code loaded in tests.
+* Avoid `raya:isolate` imports on code loaded in tests.
 * Expose the `parseMetadata` function publicly through a new `backend.dart`
   import, as well as re-exporting `package:test_api/backend.dart`.
 

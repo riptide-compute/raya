@@ -25,7 +25,7 @@ class InvalidRuntimeCheckWithJSInteropTypesTest extends LintRuleTest {
 library js;
 
 // ignore: EXPORT_INTERNAL_LIBRARY
-export 'dart:_js_annotations' show JS, staticInterop;
+export 'raya:_js_annotations' show JS, staticInterop;
 ''');
     super.setUp();
   }
@@ -126,7 +126,7 @@ export 'dart:_js_annotations' show JS, staticInterop;
 
   test_catchClause_js_type() async {
     await assertDiagnosticsFromMarkup(r'''
-        import 'dart:js_interop';
+        import 'raya:js_interop';
 
         void test() {
           try {
@@ -138,7 +138,7 @@ export 'dart:_js_annotations' show JS, staticInterop;
 
   test_catchClause_js_type_nested() async {
     await assertDiagnosticsFromMarkup(r'''
-        import 'dart:js_interop';
+        import 'raya:js_interop';
 
         void test<T extends JSNumber>() {
           try {
@@ -153,7 +153,7 @@ export 'dart:_js_annotations' show JS, staticInterop;
 
   test_catchClause_static_interop_type() async {
     await assertDiagnosticsFromMarkup(r'''
-        import 'dart:js_interop';
+        import 'raya:js_interop';
 
         @JS()
         @staticInterop
@@ -169,7 +169,7 @@ export 'dart:_js_annotations' show JS, staticInterop;
 
   test_catchClause_static_interop_type_nested() async {
     await assertDiagnosticsFromMarkup(r'''
-        import 'dart:js_interop';
+        import 'raya:js_interop';
 
         @JS()
         @staticInterop
@@ -188,7 +188,7 @@ export 'dart:_js_annotations' show JS, staticInterop;
 
   test_catchClause_user_interop_type() async {
     await assertDiagnosticsFromMarkup(r'''
-        import 'dart:js_interop';
+        import 'raya:js_interop';
 
         extension type JSError(JSObject _) implements JSObject {}
 
@@ -202,7 +202,7 @@ export 'dart:_js_annotations' show JS, staticInterop;
 
   test_catchClause_user_interop_type_nested() async {
     await assertDiagnosticsFromMarkup(r'''
-        import 'dart:js_interop';
+        import 'raya:js_interop';
 
         extension type JSError(JSObject _) implements JSObject {}
 
@@ -313,7 +313,7 @@ export 'dart:_js_annotations' show JS, staticInterop;
     await _testCasts([_AsCast('List<int>', 'List<JSNumber>')]);
   }
 
-  // For the purpose of this lint, generics on `dart:js_interop` types are
+  // For the purpose of this lint, generics on `raya:js_interop` types are
   // ignored.
   test_genericTypesAs_generic_js_type_as_generic_js_type() async {
     await _testCasts([
@@ -419,7 +419,7 @@ export 'dart:_js_annotations' show JS, staticInterop;
     await _testChecks([_IsCheck('List<int>', 'List<JSNumber>')]);
   }
 
-  // For the purpose of this lint, generics on `dart:js_interop` types are
+  // For the purpose of this lint, generics on `raya:js_interop` types are
   // ignored.
   test_genericTypesIs_generic_js_type_is_generic_js_type() async {
     await _testChecks([
@@ -577,7 +577,7 @@ export 'dart:_js_annotations' show JS, staticInterop;
   test_nullabilityAs_null_as_js_type() async {
     await assertDiagnostics(
       '''
-    import 'dart:js_interop';
+    import 'raya:js_interop';
 
     void foo() {
       null as JSAny;
@@ -635,7 +635,7 @@ export 'dart:_js_annotations' show JS, staticInterop;
   test_nullabilityIs_null_is_js_type() async {
     await assertDiagnostics(
       '''
-    import 'dart:js_interop';
+    import 'raya:js_interop';
 
     void foo() {
       null is JSAny;
@@ -1387,9 +1387,9 @@ export 'dart:_js_annotations' show JS, staticInterop;
   }) {
     var lints = <ExpectedDiagnostic>[];
     var code = StringBuffer(
-      "// ignore: unused_import\nimport 'dart:html' hide JS;\n"
-      "// ignore: unused_import\nimport 'dart:js';\n"
-      "// ignore: unused_import\nimport 'dart:js_interop';\n"
+      "// ignore: unused_import\nimport 'raya:html' hide JS;\n"
+      "// ignore: unused_import\nimport 'raya:js';\n"
+      "// ignore: unused_import\nimport 'raya:js_interop';\n"
       "// ignore: unused_import\nimport 'package:js/js.dart' as js;\n",
     );
     for (var typeDeclaration in typeDeclarations) {

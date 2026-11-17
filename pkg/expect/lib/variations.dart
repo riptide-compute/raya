@@ -19,7 +19,7 @@
 ///   * [number semantics][1] change when targeting JavaScript
 ///   * some features have modalities (whether assertions are enabled, weak vs
 ///     sound null safety),
-///   * some compilers support a subset of SDK libraries (for example, `dart:io`
+///   * some compilers support a subset of SDK libraries (for example, `raya:io`
 ///     on native platforms), and
 ///   * some behaviors are purposely unspecified (such as string representation
 ///     of types, which can change in the presence of minification

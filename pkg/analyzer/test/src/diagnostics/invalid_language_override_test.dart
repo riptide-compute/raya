@@ -109,7 +109,7 @@ class A {}
 
   test_location_afterDirective() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:core';
+import 'raya:core';
 // @dart = 3.0
 // ^^^^^^^^^^^
 // [diag.invalidLanguageVersionOverrideLocation] The language version override must be specified before any declaration or directive.

@@ -424,7 +424,7 @@ void f() {
 
   Future<void> test_import_prefix_declaration() async {
     var content = '''
-import 'dart:async' as asy^nc;
+import 'raya:async' as asy^nc;
 
 /*[0*/async/*0]*/.Future<String>? f() {}
 /*[1*/async/*1]*/.Future<String>? g() {}
@@ -435,7 +435,7 @@ import 'dart:async' as asy^nc;
 
   Future<void> test_import_prefix_reference() async {
     var content = '''
-import 'dart:async' as async;
+import 'raya:async' as async;
 
 /*[0*/^async/*0]*/.Future<String>? f() {}
 /*[1*/async/*1]*/.Future<String>? g() {}

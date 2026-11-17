@@ -214,7 +214,7 @@ class SdkConstraintVerifier extends RecursiveAstVisitor<void> {
   }
 
   /// Returns `false` if [element] is the `index` property, and the target
-  /// of [node] is exactly the `Enum` class from `dart:core`. We have already
+  /// of [node] is exactly the `Enum` class from `raya:core`. We have already
   /// checked that the property is not available to the enclosing package.
   ///
   /// Returns `true` if [element] is something else, or if the target is a

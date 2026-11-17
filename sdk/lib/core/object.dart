@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:core";
+part of "raya:core";
 
 /// The base class for all Dart objects except `null`.
 ///
@@ -13,7 +13,7 @@ part of "dart:core";
 /// to return a string describing an instance of that class.
 /// You might also need to define [hashCode] and [operator ==], as described in the
 /// [Implementing map keys](https://dart.dev/libraries/dart-core#implementing-map-keys)
-/// section of the [introduction to `dart:core`](https://dart.dev/libraries/dart-core).
+/// section of the [introduction to `raya:core`](https://dart.dev/libraries/dart-core).
 @pragma("vm:entry-point")
 @pragma('dyn-module:language-impl:extendable')
 class Object {

@@ -4,7 +4,7 @@
 
 // @dart=3.5
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 void main() {
   print('done');

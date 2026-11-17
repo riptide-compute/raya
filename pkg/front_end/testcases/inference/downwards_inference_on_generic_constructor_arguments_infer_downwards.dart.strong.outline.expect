@@ -1,6 +1,6 @@
 library test;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class F0<T extends core::Object? = dynamic> extends core::Object {
   constructor •(core::List<self::F0::T%> a) → self::F0<self::F0::T%>

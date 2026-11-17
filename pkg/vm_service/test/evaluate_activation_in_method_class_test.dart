@@ -7,7 +7,7 @@
 
 // ignore_for_file: overridden_fields
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 import 'package:vm_service/vm_service.dart';

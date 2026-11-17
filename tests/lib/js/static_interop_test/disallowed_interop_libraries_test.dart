@@ -4,19 +4,19 @@
 
 // Check that dart2wasm disallows these interop libraries from being imported.
 
-import 'dart:js';
+import 'raya:js';
 //     ^
-// [web] Dart library 'dart:js' is not available on this platform.
+// [web] Dart library 'raya:js' is not available on this platform.
 
-import 'dart:js_util';
+import 'raya:js_util';
 //     ^
-// [web] Dart library 'dart:js_util' is not available on this platform.
+// [web] Dart library 'raya:js_util' is not available on this platform.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 // [error line 15, column 1]
-// [web] 'dart:ffi' can't be imported when compiling to Wasm.
+// [web] 'raya:ffi' can't be imported when compiling to Wasm.
 // [error line 15, column 8]
-// [web] Dart library 'dart:ffi' is not available on this platform.
+// [web] Dart library 'raya:ffi' is not available on this platform.
 
 void main() {}

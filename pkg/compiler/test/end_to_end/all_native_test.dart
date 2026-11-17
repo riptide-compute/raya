@@ -22,8 +22,8 @@ test(List<String> options) async {
     entryPoint: entryPoint,
     memorySourceFiles: {
       fileName: '''
-        import 'dart:html';
-        import 'dart:_js_helper';
+        import 'raya:html';
+        import 'raya:_js_helper';
 
         method(o) native;
 

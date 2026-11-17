@@ -4,7 +4,7 @@
 //
 // Directory listing test.
 
-import "dart:io";
+import "raya:io";
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

@@ -15,12 +15,12 @@ library test;
 //                                                                ^
 //
 // pkg/front_end/testcases/inference/downwards_inference_on_list_literals_infer_downwards.dart:28:61: Error: A value of type 'List<num>' can't be assigned to a variable of type 'List<int>'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 //     List<int> l0 = /*error:INVALID_CAST_LITERAL_LIST*/ <num>[];
 //                                                             ^
 //
 // pkg/front_end/testcases/inference/downwards_inference_on_list_literals_infer_downwards.dart:29:61: Error: A value of type 'List<num>' can't be assigned to a variable of type 'List<int>'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 //     List<int> l1 = /*error:INVALID_CAST_LITERAL_LIST*/ <num>[3];
 //                                                             ^
 //
@@ -29,7 +29,7 @@ library test;
 //                                                  ^
 //
 // pkg/front_end/testcases/inference/downwards_inference_on_list_literals_infer_downwards.dart:30:61: Error: A value of type 'List<num>' can't be assigned to a variable of type 'List<int>'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 //     List<int> l2 = /*error:INVALID_CAST_LITERAL_LIST*/ <num>[
 //                                                             ^
 //
@@ -38,7 +38,7 @@ library test;
 //                                                  ^
 //
 // pkg/front_end/testcases/inference/downwards_inference_on_list_literals_infer_downwards.dart:33:61: Error: A value of type 'List<num>' can't be assigned to a variable of type 'List<int>'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 //     List<int> l3 = /*error:INVALID_CAST_LITERAL_LIST*/ <num>[
 //                                                             ^
 //
@@ -59,7 +59,7 @@ library test;
 //                                                                                         ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method foo([core::List<core::String> list1 = #C1, core::List<core::String> list2 = invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_list_literals_infer_downwards.dart:10:87: Error: A value of type 'int' can't be assigned to a variable of type 'String'.
     /*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE,error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ 42,
@@ -83,21 +83,21 @@ static method test() → void {
   }
   {
     core::List<core::int> l0 = invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_list_literals_infer_downwards.dart:28:61: Error: A value of type 'List<num>' can't be assigned to a variable of type 'List<int>'.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
     List<int> l0 = /*error:INVALID_CAST_LITERAL_LIST*/ <num>[];
                                                             ^" in core::_GrowableList::•<core::num>(0) as{TypeError} core::List<core::int>;
     core::List<core::int> l1 = invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_list_literals_infer_downwards.dart:29:61: Error: A value of type 'List<num>' can't be assigned to a variable of type 'List<int>'.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
     List<int> l1 = /*error:INVALID_CAST_LITERAL_LIST*/ <num>[3];
                                                             ^" in core::_GrowableList::_literal1<core::num>(3) as{TypeError} core::List<core::int>;
     core::List<core::int> l2 = invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_list_literals_infer_downwards.dart:30:61: Error: A value of type 'List<num>' can't be assigned to a variable of type 'List<int>'.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
     List<int> l2 = /*error:INVALID_CAST_LITERAL_LIST*/ <num>[
                                                             ^" in core::_GrowableList::_literal1<core::num>(invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_list_literals_infer_downwards.dart:31:50: Error: A value of type 'String' can't be assigned to a variable of type 'num'.
       /*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ \"hello\",
                                                  ^" in "hello" as{TypeError} core::num) as{TypeError} core::List<core::int>;
     core::List<core::int> l3 = invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_list_literals_infer_downwards.dart:33:61: Error: A value of type 'List<num>' can't be assigned to a variable of type 'List<int>'.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
     List<int> l3 = /*error:INVALID_CAST_LITERAL_LIST*/ <num>[
                                                             ^" in core::_GrowableList::_literal2<core::num>(invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_list_literals_infer_downwards.dart:34:50: Error: A value of type 'String' can't be assigned to a variable of type 'num'.
       /*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ \"hello\",

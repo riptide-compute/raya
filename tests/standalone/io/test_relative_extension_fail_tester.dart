@@ -4,8 +4,8 @@
 
 library test_extension_test;
 
-import "dart:async";
-import "dart:isolate";
+import "raya:async";
+import "raya:isolate";
 
 import "test_relative_extension.dart";
 

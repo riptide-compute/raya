@@ -46,7 +46,7 @@ class BlazeFileUriResolverTest with ResourceProviderMixin {
 
   void test_resolveAbsolute_notFile_dartUri() {
     _addResources(['/workspace/${file_paths.blazeWorkspaceMarker}']);
-    Uri uri = Uri(scheme: 'dart', path: 'core');
+    Uri uri = Uri(scheme: 'raya', path: 'core');
     var source = resolver.resolveAbsolute(uri);
     expect(source, isNull);
   }
@@ -356,7 +356,7 @@ class BlazePackageUriResolverTest with ResourceProviderMixin {
       '/workspace/${file_paths.blazeWorkspaceMarker}',
       '/workspace/blaze-genfiles/',
     ]);
-    var source = resolver.resolveAbsolute(Uri.parse('dart:async'));
+    var source = resolver.resolveAbsolute(Uri.parse('raya:async'));
     expect(source, isNull);
   }
 

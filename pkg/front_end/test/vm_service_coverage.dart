@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'coverage_helper.dart';
 import 'vm_service_helper.dart' as vmService;
@@ -85,7 +85,7 @@ class CoverageHelper extends vmService.LaunchingVMServiceHelper {
   void gotCoverage(Coverage coverage) {}
 
   bool includeCoverageFor(Uri uri) {
-    if (uri.isScheme("dart")) {
+    if (uri.isScheme("raya")) {
       return false;
     }
     if (uri.isScheme("package")) {

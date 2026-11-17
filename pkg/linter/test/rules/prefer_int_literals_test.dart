@@ -19,7 +19,7 @@ class PreferIntLiteralsTest extends LintRuleTest {
 
   test_argumentPassedToTypeVariableParameter_explicitlyTypedDouble_integer() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:math';
+import 'raya:math';
 f(double d) {
   double x = max(d, [!7.0!]);
 }
@@ -28,7 +28,7 @@ f(double d) {
 
   test_argumentPassedToTypeVariableParameter_inferredType_integer() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:math';
+import 'raya:math';
 f(double d) {
   var a = max(d, [!7.0!]);
 }

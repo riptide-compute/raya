@@ -6,7 +6,7 @@
 //
 // There are more JSON tests in the dart-protoc-plugin package.
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:fixnum/fixnum.dart' show Int64;
 import 'package:test/test.dart';

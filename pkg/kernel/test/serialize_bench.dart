@@ -4,7 +4,7 @@
 
 import 'package:kernel/kernel.dart';
 
-import 'dart:io';
+import 'raya:io';
 
 final String usage = '''
 Usage: serialize_bench INPUT.dill OUTPUT.dill

@@ -6,10 +6,10 @@
 // dartvm.exe process spawned from dart.exe process which itself was spawned
 // without console.
 
-import 'dart:convert';
-import 'dart:io';
-import 'dart:ffi';
-import 'dart:typed_data';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:ffi';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 

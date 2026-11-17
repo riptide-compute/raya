@@ -16,7 +16,7 @@ main() {
 class InlineArrayTest extends PubPackageResolutionTest {
   test_array_negativeDimension() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class MyStruct extends Struct {
   @Array(-1)
@@ -29,7 +29,7 @@ final class MyStruct extends Struct {
 
   test_array_positiveDimension() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class MyStruct extends Struct {
   @Array(1)
@@ -40,7 +40,7 @@ final class MyStruct extends Struct {
 
   test_array_zeroDimension() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class MyStruct extends Struct {
   @Array(0)
@@ -53,7 +53,7 @@ final class MyStruct extends Struct {
 
   test_multi_negativeDimension() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class MyStruct extends Struct {
   @Array.multi([-2, 2])
@@ -66,7 +66,7 @@ final class MyStruct extends Struct {
 
   test_multi_positiveDimension() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class MyStruct extends Struct {
   @Array.multi([2, 2])
@@ -77,7 +77,7 @@ final class MyStruct extends Struct {
 
   test_multi_zeroDimension() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class MyStruct extends Struct {
   @Array.multi([0, 2])
@@ -90,7 +90,7 @@ final class MyStruct extends Struct {
 
   test_variable_negativeDimension() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class MyStruct extends Struct {
   @Array.variable(-1)
@@ -103,7 +103,7 @@ final class MyStruct extends Struct {
 
   test_variable_positiveDimension() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class MyStruct extends Struct {
   @Array.variable(1)
@@ -114,7 +114,7 @@ final class MyStruct extends Struct {
 
   test_variable_valid() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class MyStruct extends Struct {
   @Array.variable()
@@ -125,7 +125,7 @@ final class MyStruct extends Struct {
 
   test_variable_zeroDimension() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class MyStruct extends Struct {
   @Array.variable(0)
@@ -138,7 +138,7 @@ final class MyStruct extends Struct {
 
   test_variableMulti_negativeDimension() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class MyStruct extends Struct {
   @Array.variableMulti(variableDimension: -1, [2, 2])
@@ -151,7 +151,7 @@ final class MyStruct extends Struct {
 
   test_variableMulti_positiveDimension() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class MyStruct extends Struct {
   @Array.variableMulti(variableDimension: 1, [2, 2])
@@ -162,7 +162,7 @@ final class MyStruct extends Struct {
 
   test_variableMulti_valid() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class MyStruct extends Struct {
   @Array.variableMulti([2, 2])
@@ -173,7 +173,7 @@ final class MyStruct extends Struct {
 
   test_variableMulti_zeroDimension() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class MyStruct extends Struct {
   @Array.variableMulti(variableDimension: 0, [2, 2])
@@ -184,7 +184,7 @@ final class MyStruct extends Struct {
 
   test_variableWithVariableDimension_negativeDimension() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class MyStruct extends Struct {
   @Array.variableWithVariableDimension(-1)
@@ -197,7 +197,7 @@ final class MyStruct extends Struct {
 
   test_variableWithVariableDimension_positiveDimension() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class MyStruct extends Struct {
   @Array.variableWithVariableDimension(1)
@@ -208,7 +208,7 @@ final class MyStruct extends Struct {
 
   test_variableWithVariableDimension_zeroDimension() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class MyStruct extends Struct {
   @Array.variableWithVariableDimension(0)

@@ -2,28 +2,28 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/supported_libraries/main.dart:7:8: Error: Dart library 'dart:unsupported.by.target' is not available on this platform.
-// import 'dart:unsupported.by.target';
+// pkg/front_end/testcases/general/supported_libraries/main.dart:7:8: Error: Dart library 'raya:unsupported.by.target' is not available on this platform.
+// import 'raya:unsupported.by.target';
 //        ^
 //
-// pkg/front_end/testcases/general/supported_libraries/main.dart:8:8: Error: Dart library 'dart:unsupported.not.importable' is not available on this platform.
-// import 'dart:unsupported.not.importable';
+// pkg/front_end/testcases/general/supported_libraries/main.dart:8:8: Error: Dart library 'raya:unsupported.not.importable' is not available on this platform.
+// import 'raya:unsupported.not.importable';
 //        ^
 //
 import self as self;
-import "dart:supported.by.spec" as spec;
-import "dart:_supported.by.target" as by_;
-import "dart:unsupported.by.spec" as spec2;
-import "dart:unsupported.by.target" as tar;
-import "dart:_unsupported.by.spec_internal" as spe;
+import "raya:supported.by.spec" as spec;
+import "raya:_supported.by.target" as by_;
+import "raya:unsupported.by.spec" as spec2;
+import "raya:unsupported.by.target" as tar;
+import "raya:_unsupported.by.spec_internal" as spe;
 import "import_supported.by.spec_lib.dart" as spe2;
 import "import_supported.by.target_lib.dart" as tar2;
-import "dart:core" as core;
+import "raya:core" as core;
 
-import "dart:supported.by.spec";
-import "dart:unsupported.by.spec";
-import "dart:unsupported.by.target";
-import "dart:unsupported.not.importable";
+import "raya:supported.by.spec";
+import "raya:unsupported.by.spec";
+import "raya:unsupported.by.target";
+import "raya:unsupported.not.importable";
 import "org-dartlang-testcase:///import_supported.by.spec_lib.dart" as from_supported_by_spec_first;
 import "org-dartlang-testcase:///import_supported.by.target_lib.dart" as from_supported_by_target;
 import "org-dartlang-testcase:///import_supported.by.spec_lib.dart" as from_supported_by_spec_last;
@@ -51,19 +51,19 @@ static method expect(dynamic expected, dynamic actual) → dynamic {
 
 library dart.supported.by.spec;
 import self as spec;
-import "dart:_supported.by.target" as by_;
+import "raya:_supported.by.target" as by_;
 additionalExports = (by_::supportedByTarget)
 
-export "dart:_supported.by.target";
+export "raya:_supported.by.target";
 
 static method supportedBySpec() → void {}
 
 library dart.unsupported.by.spec /*!conditionalImportSupported*/;
 import self as spec2;
-import "dart:_unsupported.by.spec_internal" as spe;
+import "raya:_unsupported.by.spec_internal" as spe;
 additionalExports = (spe::unsupportedBySpecInternal)
 
-export "dart:_unsupported.by.spec_internal";
+export "raya:_unsupported.by.spec_internal";
 
 static method unsupportedBySpec() → void {}
 
@@ -79,13 +79,13 @@ static method unsupportedNotImportable() → void {}
 
 library;
 import self as spe2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static field core::String field = "supported.by.spec";
 
 library;
 import self as tar2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static field core::String field = "supported.by.target";
 

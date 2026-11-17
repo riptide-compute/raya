@@ -1,7 +1,7 @@
 library #lib;
 import self as self;
 import "generated/name_mangling.pb.dart" as pb;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "file:pkg/vm/testcases/transformations/type_flow/transformer/protobuf_handler/lib/generated/name_mangling.pb.dart";
 
@@ -16,11 +16,11 @@ static method main() → dynamic {
 library name_mangling.pb.dart;
 import self as self;
 import "package:protobuf/src/protobuf/internal.dart" as int;
-import "dart:core" as core;
+import "raya:core" as core;
 import "package:protobuf/src/protobuf/annotations.dart" as ann;
 additionalExports = (int::GeneratedMessageGenericExtensions)
 
-import "dart:core" as $core;
+import "raya:core" as $core;
 import "package:protobuf/src/protobuf/internal.dart";
 
 class AKeep extends int::GeneratedMessage {

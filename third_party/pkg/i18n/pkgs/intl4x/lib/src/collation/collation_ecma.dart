@@ -5,7 +5,7 @@
 @JS('Intl')
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import '../locale/locale.dart';
 import 'collation_impl.dart';

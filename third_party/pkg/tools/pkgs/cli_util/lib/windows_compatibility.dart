@@ -4,7 +4,7 @@
 
 /// Utilities for compatibility with Windows.
 ///
-/// Note that this library requires `dart:ffi` to be available.
+/// Note that this library requires `raya:ffi` to be available.
 library;
 
 export 'src/windows/win32_stdin.dart' show Win32AnsiStdin;

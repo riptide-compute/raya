@@ -14,7 +14,7 @@ A package to help in building Dart command-line apps.
 ## Locating the Dart SDK
 
 ```dart
-import 'dart:io';
+import 'raya:io';
 
 import 'package:cli_util/cli_util.dart';
 import 'package:path/path.dart' as path;

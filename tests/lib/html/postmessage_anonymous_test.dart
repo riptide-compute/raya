@@ -5,8 +5,8 @@
 @JS()
 library postmessage_anonymous_test;
 
-import 'dart:async';
-import 'dart:html';
+import 'raya:async';
+import 'raya:html';
 
 import 'package:expect/expect.dart';
 import 'package:js/js.dart';

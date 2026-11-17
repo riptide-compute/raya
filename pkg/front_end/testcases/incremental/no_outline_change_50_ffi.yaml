@@ -10,7 +10,7 @@ worlds:
   - entry: main.dart
     sources:
       main.dart: |
-        import "dart:ffi";
+        import "raya:ffi";
         import 'lib.dart';
         final class X extends Struct {
           external Y x1;
@@ -31,7 +31,7 @@ worlds:
       lib2.dart: |
         export 'lib3.dart';
       lib3.dart: |
-        export 'dart:ffi';
+        export 'raya:ffi';
     expectedLibraryCount: 4
 
   - entry: main.dart

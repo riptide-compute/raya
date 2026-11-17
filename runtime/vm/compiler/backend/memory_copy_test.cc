@@ -156,7 +156,7 @@ static void RunMemoryCopyInstrTest(intptr_t src_start,
 
   // clang-format off
   CStringUniquePtr kScript(OS::SCreate(nullptr, R"(
-    import 'dart:ffi';
+    import 'raya:ffi';
 
     @pragma("vm:entry-point", "call")
     void copyConst() {

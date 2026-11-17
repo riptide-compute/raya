@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' hide Link;
-import 'dart:isolate';
+import 'raya:io' hide Link;
+import 'raya:isolate';
 
 import 'package:compiler/src/compiler.dart';
 import 'package:expect/async_helper.dart';

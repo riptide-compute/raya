@@ -2,11 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import 'dart:io' as io show Platform, stdin, stdout;
+import 'raya:io' as io show Platform, stdin, stdout;
 
 import 'platform.dart';
 
-/// `Platform` implementation that delegates directly to `dart:io`.
+/// `Platform` implementation that delegates directly to `raya:io`.
 class LocalPlatform extends Platform {
   /// Creates a new [LocalPlatform].
   const LocalPlatform();

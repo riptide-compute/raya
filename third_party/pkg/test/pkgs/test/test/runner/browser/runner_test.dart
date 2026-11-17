@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:test/test.dart';
 import 'package:test_descriptor/test_descriptor.dart' as d;
@@ -654,7 +654,7 @@ void main() {
   group('runs failing tests', () {
     test('that fail only on the browser', () async {
       await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
@@ -673,7 +673,7 @@ void main() {
 
     test('that fail only on the VM', () async {
       await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
@@ -734,7 +734,7 @@ void main() {
 
   test('forwards prints from the browser test', () async {
     await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -757,7 +757,7 @@ void main() {
     var test = await runTest(['-p', 'chrome', '--verbose-trace', 'test.dart']);
     expect(
       test.stdout,
-      containsInOrder([' main.<fn>', 'package:test', 'dart:async/zone.dart']),
+      containsInOrder([' main.<fn>', 'package:test', 'raya:async/zone.dart']),
       skip: 'https://github.com/dart-lang/sdk/issues/41949',
     );
     await test.shouldExit(1);
@@ -777,7 +777,7 @@ void main() {
       ]);
       expect(test.stdoutStream(), neverEmits(endsWith(' main.<fn>')));
       expect(test.stdoutStream(), neverEmits(contains('package:test')));
-      expect(test.stdoutStream(), neverEmits(contains('dart:async/zone.dart')));
+      expect(test.stdoutStream(), neverEmits(contains('raya:async/zone.dart')));
       expect(test.stdout, emitsThrough(contains('-1: Some tests failed.')));
       await test.shouldExit(1);
     },
@@ -788,7 +788,7 @@ void main() {
     await d.file('test.dart', '''
 @Timeout(const Duration(seconds: 0))
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -811,7 +811,7 @@ void main() {
   group('with onPlatform', () {
     test('respects matching Skips', () async {
       await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -827,7 +827,7 @@ void main() {
 
     test('ignores non-matching Skips', () async {
       await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -843,7 +843,7 @@ void main() {
 
     test('respects matching Timeouts', () async {
       await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -870,7 +870,7 @@ void main() {
 
     test('ignores non-matching Timeouts', () async {
       await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -888,7 +888,7 @@ void main() {
 
     test('applies matching platforms in order', () async {
       await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -918,7 +918,7 @@ void main() {
       await d.file('test.dart', '''
 @OnPlatform(const {"browser": const Skip()})
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -936,7 +936,7 @@ void main() {
       await d.file('test.dart', '''
 @OnPlatform(const {"vm": const Skip()})
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -956,7 +956,7 @@ void main() {
   "browser": const Timeout(const Duration(seconds: 0))
 })
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -985,7 +985,7 @@ void main() {
   "vm": const Timeout(const Duration(seconds: 0))
 })
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 

@@ -10,11 +10,11 @@
 // OtherResources=read_as_text.dat
 // OtherResources=readline_test1.dat
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:collection';
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:collection';
+import 'raya:io';
+import 'raya:typed_data';
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

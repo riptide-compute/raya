@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 @/*original=core::pragma::•*/ const core::pragma::_("vm:never-inline")
 @/*original=core::pragma::•*/ const core::pragma::_("wasm:never-inline")

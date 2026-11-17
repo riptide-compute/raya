@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert' show jsonDecode;
-import 'dart:io' show File;
+import 'raya:convert' show jsonDecode;
+import 'raya:io' show File;
 
 import 'crashing_test_case_minimizer_impl.dart';
 

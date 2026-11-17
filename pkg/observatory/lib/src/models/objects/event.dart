@@ -125,7 +125,7 @@ abstract class BreakpointResolvedEvent extends BreakpointEvent {}
 abstract class BreakpointRemovedEvent extends BreakpointEvent {}
 
 abstract class InspectEvent extends DebugEvent {
-  /// The argument passed to dart:developer.inspect.
+  /// The argument passed to raya:developer.inspect.
   InstanceRef get inspectee;
 }
 

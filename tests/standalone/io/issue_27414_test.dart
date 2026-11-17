@@ -5,9 +5,9 @@
 // This test verifies that shuting down receive and send directions separately
 // on a socket correctly shuts the socket down instead of leaking it.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 import 'package:expect/async_helper.dart';

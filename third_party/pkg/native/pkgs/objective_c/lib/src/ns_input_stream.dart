@@ -1,6 +1,6 @@
-import 'dart:async';
-import 'dart:ffi';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:ffi';
+import 'raya:isolate';
 
 import 'autorelease.dart';
 import 'globals.dart';

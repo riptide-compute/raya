@@ -5,7 +5,7 @@
 /// Unit test for in-memory pipelines.
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:modular_test/src/memory_pipeline.dart';
 

@@ -4,7 +4,7 @@
 //
 // Test that optimization of named parameters doesn't change evaluation order.
 
-import 'dart:math';
+import 'raya:math';
 import 'package:expect/expect.dart';
 
 int global = 0;

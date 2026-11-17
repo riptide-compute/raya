@@ -80,7 +80,7 @@ class SourceEdit {
   ///
   /// **Example:**
   /// ```dart
-  /// import 'dart:convert' show jsonEncode;
+  /// import 'raya:convert' show jsonEncode;
   ///
   /// final edit = SourceEdit(offset, length, 'replacement string');
   /// final jsonString = jsonEncode(edit.toJson());

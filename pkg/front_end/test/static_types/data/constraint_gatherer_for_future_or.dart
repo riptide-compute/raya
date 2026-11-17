@@ -6,7 +6,7 @@
 // case the supertype of the match is a FutureOr<X> or one of its alternatives
 // (either Future<X> or X).
 
-import 'dart:async';
+import 'raya:async';
 
 // -----------------------------------------------------------------------------
 

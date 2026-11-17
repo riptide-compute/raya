@@ -4,7 +4,7 @@
 
 // Regression test for https://github.com/dart-lang/sdk/issues/55595.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 Uint8ClampedList var9 = Uint8ClampedList.fromList(<int>[4294967297]);
 Uint8ClampedList? var10 = Uint8ClampedList.fromList([]);

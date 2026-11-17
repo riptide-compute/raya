@@ -9,7 +9,7 @@
 
 import 'package:expect/expect.dart';
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 dynamic object = <int>[1, 2, 3];
 String name = 'isNotEmpty';

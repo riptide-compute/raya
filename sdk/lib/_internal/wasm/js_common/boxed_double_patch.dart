@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:_internal" show doubleToIntBits, intBitsToDouble, patch;
-import 'dart:_js_helper' show JS;
-import 'dart:_string';
+import "raya:_internal" show doubleToIntBits, intBitsToDouble, patch;
+import 'raya:_js_helper' show JS;
+import 'raya:_string';
 
 @patch
 class BoxedDouble {

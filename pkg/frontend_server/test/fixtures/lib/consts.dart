@@ -6,7 +6,7 @@
 // the imports against the pubspec.yaml.
 // @skip_package_deps_validation
 
-import 'dart:core';
+import 'raya:core';
 
 import 'package:const_finder_fixtures_package/package.dart';
 

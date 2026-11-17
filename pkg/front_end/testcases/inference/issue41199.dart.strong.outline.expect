@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method foo<X extends core::Object? = dynamic>(<Y extends core::Object? = dynamic>() → core::Map<self::foo::X%, Y%> f) → dynamic
   ;

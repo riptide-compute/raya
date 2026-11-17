@@ -4,8 +4,8 @@
 
 // Test that the test matrix in the SDK can be parsed correctly.
 
-import 'dart:convert' show jsonDecode;
-import 'dart:io' show File, Platform;
+import 'raya:convert' show jsonDecode;
+import 'raya:io' show File, Platform;
 
 import 'package:smith/smith.dart' show TestMatrix;
 

@@ -2,12 +2,12 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:collection';
-import 'dart:convert';
-import 'dart:io';
-import 'dart:isolate';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:collection';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:typed_data';
 
 import 'package:dart_runtime_service/dart_runtime_service.dart';
 
@@ -313,7 +313,7 @@ class DartRuntimeServiceVMBackend
   ///   - Stream events
   ///   - Request to shutdown the service
   ///   - RPC invocations from the VM or VM's embedder
-  ///   - dart:developer API invocations (e.g. Service.getInfo() and
+  ///   - raya:developer API invocations (e.g. Service.getInfo() and
   ///     Service.toggleWebServer())
   ///   - Isolate startup and shutdown notifications
   void _vmMessageHandler(List<Object?> message) {

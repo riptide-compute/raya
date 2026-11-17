@@ -173,7 +173,7 @@ SetOrMapLiteral
 
   test_context_noTypeArgs_noElements_futureOr() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<Map<int, String>> f() {
   return {};

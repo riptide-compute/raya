@@ -4,8 +4,8 @@
 
 // ignore_for_file: require_trailing_commas
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:stack_trace/stack_trace.dart';
 

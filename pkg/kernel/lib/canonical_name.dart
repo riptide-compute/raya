@@ -690,7 +690,7 @@ CanonicalNameError buildCanonicalNameError(
   // Special-case missing sdk entries as that is probably a change to the
   // platform - that's something we might want to react differently to.
   String libraryUri = problemNode.nonRootTop?.name ?? "";
-  if (libraryUri.startsWith("dart:")) {
+  if (libraryUri.startsWith("raya:")) {
     return new CanonicalNameSdkError(message);
   }
   return new CanonicalNameError(message);

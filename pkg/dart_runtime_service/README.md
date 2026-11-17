@@ -15,7 +15,7 @@ Implementations of various Dart developer services based on `package:dart_runtim
 
 ## Roadmap
 
-There are currently two planned runtime service implementations, with a focus on replacing `dart:_vmservice` and `package:dwds`:
+There are currently two planned runtime service implementations, with a focus on replacing `raya:_vmservice` and `package:dwds`:
 
 - `package:dart_runtime_service_vm`: an implementation of the Dart VM service protocol which can interact with the native runtimes. To be launched directly as an isolate by `dart` and `dartaotruntime`.
 

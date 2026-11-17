@@ -4,7 +4,7 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:async';
+import 'raya:async';
 
 class A {
   Future<int> foo(int x, int y, int z) async => x + y + z;

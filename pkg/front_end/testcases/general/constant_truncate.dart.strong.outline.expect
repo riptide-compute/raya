@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static const field core::int a0 = 0.{core::num::~/}(0){(core::num) → core::int};
 static const field core::int a1 = 0.0.{core::double::~/}(0){(core::num) → core::int};

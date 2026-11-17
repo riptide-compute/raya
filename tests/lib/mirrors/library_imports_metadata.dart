@@ -5,13 +5,13 @@
 library library_imports_metadata;
 
 @m1
-import 'dart:mirrors' as mirrors;
+import 'raya:mirrors' as mirrors;
 
 @m2
 @m3
-import 'dart:collection';
+import 'raya:collection';
 
-import 'dart:async';
+import 'raya:async';
 
 const m1 = const Object();
 const m2 = const Object();

@@ -73,7 +73,7 @@ suggestions
 
   Future<void> test_definingUnit_part_hasImport() async {
     await computeSuggestions('''
-import 'dart:math';
+import 'raya:math';
 par^
 ''');
     assertResponse(r'''

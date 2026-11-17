@@ -5,7 +5,7 @@
 // File is compiled with checked in SDK, update [FfiNative]s to [Native] when
 // SDK is rolled.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:compiler/src/source_file_provider.dart';
 import 'package:mmap/mmap.dart';

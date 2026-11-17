@@ -17,8 +17,8 @@ writing creole[^1] and presents footguns regarding memory management, threading,
 the [isolate and VM life cycle][isolate-lifecycle].
 
 **Technologies in this layer:**
-* Low-level SDK libraries for calling native code, such as [`dart:ffi`][dart-ffi] and
-  [`dart:js_interop`][dart-js-interop].
+* Low-level SDK libraries for calling native code, such as [`raya:ffi`][dart-ffi] and
+  [`raya:js_interop`][dart-js-interop].
 * Code generators such as [FFIgen][ffigen], [JNIgen][jnigen], and [web_generator][web-generator].
 
 **Design principles for tech in this layer:**

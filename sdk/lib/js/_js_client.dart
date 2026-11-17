@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:html' show Blob, Event, ImageData, Node, Window, WorkerGlobalScope;
-import 'dart:indexed_db' show KeyRange;
-import 'dart:_internal' show patch;
-import 'dart:_foreign_helper' show JS;
+import 'raya:html' show Blob, Event, ImageData, Node, Window, WorkerGlobalScope;
+import 'raya:indexed_db' show KeyRange;
+import 'raya:_internal' show patch;
+import 'raya:_foreign_helper' show JS;
 
 @patch
 bool isBrowserObject(dynamic o) =>

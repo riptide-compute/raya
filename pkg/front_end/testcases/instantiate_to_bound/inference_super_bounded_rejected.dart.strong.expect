@@ -3,8 +3,8 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/instantiate_to_bound/inference_super_bounded_rejected.dart:11:13: Error: Inferred type argument 'Comparable<Object?>' doesn't conform to the bound 'Comparable<T>' of the type variable 'T' on 'B'.
-//  - 'Comparable' is from 'dart:core'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Comparable' is from 'raya:core'.
+//  - 'Object' is from 'raya:core'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 // var y = new B();
 //             ^
@@ -13,7 +13,7 @@ library;
 //         ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class B<T extends core::Comparable<self::B::T> = core::Comparable<dynamic>> extends core::Object {
   synthetic constructor •() → self::B<self::B::T>

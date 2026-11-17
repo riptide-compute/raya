@@ -5,8 +5,8 @@
 /// @docImport 'package:analysis_server_plugin/src/plugin_server.dart';
 library;
 
-import 'dart:async';
-import 'dart:collection';
+import 'raya:async';
+import 'raya:collection';
 
 import 'package:analysis_server/src/plugin/notification_manager.dart';
 import 'package:analysis_server/src/plugin/plugin_manager.dart';

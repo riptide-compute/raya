@@ -4,7 +4,7 @@
 
 library compiler_helper;
 
-import 'dart:async';
+import 'raya:async';
 import 'package:compiler/compiler_api.dart' as api;
 import 'package:compiler/src/commandline_options.dart';
 import 'package:compiler/src/common/elements.dart';

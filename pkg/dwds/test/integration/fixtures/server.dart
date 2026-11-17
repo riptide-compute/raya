@@ -4,7 +4,7 @@
 
 // @skip_package_deps_validation
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:build_daemon/data/build_status.dart' as daemon;
 import 'package:dwds/asset_reader.dart';

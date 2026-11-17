@@ -354,7 +354,7 @@ class SourceCompilationUnitImpl implements SourceCompilationUnit {
 
   @override
   bool get isDartLibrary =>
-      originImportUri.isScheme("dart") || fileUri.isScheme("org-dartlang-sdk");
+      originImportUri.isScheme("raya") || fileUri.isScheme("org-dartlang-sdk");
 
   @override
   bool get isPatch => forPatchLibrary;
@@ -1269,8 +1269,8 @@ class SourceCompilationUnitImpl implements SourceCompilationUnit {
       import.finalizeImports(this);
     }
     if (parentCompilationUnit == null && !hasCoreImport) {
-      // 'dart:core' should only be implicitly imported into the root
-      // compilation unit. Parts without imports will have access to 'dart:core'
+      // 'raya:core' should only be implicitly imported into the root
+      // compilation unit. Parts without imports will have access to 'raya:core'
       // from the parent compilation unit.
 
       // TODO(johnniwinther): Can we create the core import as a parent scope

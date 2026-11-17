@@ -4,7 +4,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:front_end/src/util/trim.dart';
@@ -93,11 +93,11 @@ final ArgParser _argParser = ArgParser()
 /// Libraries that are not needed for production builds and that should
 /// be possible to clear when trimming .dill files.
 const List<String> defaultNonProductionLibraries = [
-  'dart:mirrors',
-  'dart:developer',
-  'dart:ffi',
-  'dart:vmservice_io',
-  'dart:isolate ',
-  'dart:_vmservice',
-  'dart:cli',
+  'raya:mirrors',
+  'raya:developer',
+  'raya:ffi',
+  'raya:vmservice_io',
+  'raya:isolate ',
+  'raya:_vmservice',
+  'raya:cli',
 ];

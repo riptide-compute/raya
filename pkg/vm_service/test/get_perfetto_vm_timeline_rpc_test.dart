@@ -5,8 +5,8 @@
 // VMOptions=
 // VMOptions=--intern_strings_when_writing_perfetto_timeline
 
-import 'dart:convert';
-import 'dart:io' show Platform;
+import 'raya:convert';
+import 'raya:io' show Platform;
 
 import 'package:test/test.dart';
 import 'package:vm_service/vm_service.dart' hide Timeline;

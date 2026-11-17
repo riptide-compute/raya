@@ -117,7 +117,7 @@ library;
 //                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class Super extends core::Object {
   covariant-by-declaration field core::int extendedConcreteCovariantField;

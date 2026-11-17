@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 import 'package:_fe_analyzer_shared/src/util/filenames.dart';
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';
@@ -178,7 +178,7 @@ Future<TestResult> runTests(
   ], verbose: verbose);
   TestResult result = TestResult(config, filename, processor);
   for (SourceMapInfo info in sourceMaps.elementSourceMapInfos.values) {
-    if (info.element!.library.canonicalUri.isScheme('dart')) continue;
+    if (info.element!.library.canonicalUri.isScheme('raya')) continue;
     result.userInfoList.add(info);
     Iterable<CodePoint> missingCodePoints = info.codePoints.where(
       (c) => c.isMissing,

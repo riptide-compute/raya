@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of 'dart:async';
+part of 'raya:async';
 
 // A pair of zone and value for each configurable override of [_Zone].
 // Not reusing the same class or superclass with a type parameter to avoid any
@@ -205,7 +205,7 @@ abstract final class Zone {
   ///
   /// Example:
   /// ```dart
-  /// import 'dart:async';
+  /// import 'raya:async';
   ///
   /// main() {
   ///   var future;
@@ -224,7 +224,7 @@ abstract final class Zone {
   /// Note that errors cannot enter a child zone with a different error handler
   /// either:
   /// ```dart
-  /// import 'dart:async';
+  /// import 'raya:async';
   ///
   /// main() {
   ///   runZonedGuarded(() {
@@ -476,7 +476,7 @@ abstract final class Zone {
   ///
   /// Example:
   /// ```dart
-  /// import 'dart:async';
+  /// import 'raya:async';
   ///
   /// main() {
   ///   runZoned(() {

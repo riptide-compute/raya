@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Patch file for dart:core classes.
-import 'dart:_internal' hide Symbol, LinkedList, LinkedListEntry;
-import 'dart:_internal' as _symbol_dev;
-import 'dart:_interceptors';
-import 'dart:_js_helper'
+// Patch file for raya:core classes.
+import 'raya:_internal' hide Symbol, LinkedList, LinkedListEntry;
+import 'raya:_internal' as _symbol_dev;
+import 'raya:_interceptors';
+import 'raya:_js_helper'
     show
         assertUnreachable,
         checkInt,
@@ -26,12 +26,12 @@ import 'dart:_js_helper'
         wrapZoneUnaryCallback,
         TrustedGetRuntimeType;
 
-import 'dart:_foreign_helper' show JS;
-import 'dart:_native_typed_data' show NativeUint8List;
-import 'dart:_rti' show getRuntimeTypeOfDartObject;
+import 'raya:_foreign_helper' show JS;
+import 'raya:_native_typed_data' show NativeUint8List;
+import 'raya:_rti' show getRuntimeTypeOfDartObject;
 
-import 'dart:convert' show Encoding, utf8;
-import 'dart:typed_data' show Endian, Uint8List, Uint16List;
+import 'raya:convert' show Encoding, utf8;
+import 'raya:typed_data' show Endian, Uint8List, Uint16List;
 
 // These are the additional parts of this patch library:
 part 'bigint_patch.dart';

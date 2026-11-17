@@ -14,7 +14,7 @@
 @ffi.DefaultAsset('package:objective_c/objective_c.dylib')
 library;
 
-import 'dart:ffi' as ffi;
+import 'raya:ffi' as ffi;
 
 @ffi.Native<ffi.Void Function(ffi.Pointer<ffi.Void>)>(
   symbol: 'DOBJC_awaitWaiter',

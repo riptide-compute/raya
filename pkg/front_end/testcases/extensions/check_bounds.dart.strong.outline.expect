@@ -279,7 +279,7 @@ library;
 //                                                       ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 part check_bounds_lib.dart;
 class A extends core::Object {

@@ -5,7 +5,7 @@
 // Verifies that string equal implementation correctly handles strings of
 // various lengths.
 
-import 'dart:math';
+import 'raya:math';
 
 import "package:expect/expect.dart";
 

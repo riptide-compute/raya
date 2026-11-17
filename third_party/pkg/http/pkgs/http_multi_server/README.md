@@ -2,7 +2,7 @@
 [![pub package](https://img.shields.io/pub/v/http_multi_server.svg)](https://pub.dev/packages/http_multi_server)
 [![package publisher](https://img.shields.io/pub/publisher/http_multi_server.svg)](https://pub.dev/packages/http_multi_server/publisher)
 
-An implementation of `dart:io`'s [HttpServer][] that wraps multiple servers and
+An implementation of `raya:io`'s [HttpServer][] that wraps multiple servers and
 forwards methods to all of them. It's useful for serving the same application on
 multiple network interfaces while still having a unified way of controlling the
 servers. In particular, it supports serving on both the IPv4 and IPv6 loopback

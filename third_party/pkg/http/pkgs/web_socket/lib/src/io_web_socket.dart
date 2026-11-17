@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io' as io;
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:io' as io;
+import 'raya:typed_data';
 
 import 'utils.dart';
 import 'web_socket.dart';
@@ -16,7 +16,7 @@ class IOWebSocket implements WebSocket {
   final io.WebSocket _webSocket;
   final _events = StreamController<WebSocketEvent>();
 
-  /// Create a new WebSocket connection using dart:io WebSocket.
+  /// Create a new WebSocket connection using raya:io WebSocket.
   ///
   /// The URL supplied in [url] must use the scheme ws or wss.
   ///
@@ -40,7 +40,7 @@ class IOWebSocket implements WebSocket {
 
     if (webSocket.protocol != null &&
         !(protocols ?? []).contains(webSocket.protocol)) {
-      // dart:io WebSocket does not correctly validate the returned protocol.
+      // raya:io WebSocket does not correctly validate the returned protocol.
       // See https://github.com/dart-lang/sdk/issues/55106
       await webSocket.close(1002); // protocol error
       throw WebSocketException(
@@ -49,7 +49,7 @@ class IOWebSocket implements WebSocket {
     return IOWebSocket._(webSocket);
   }
 
-  // Create an `IOWebSocket` from an existing `dart:io` `WebSocket`.
+  // Create an `IOWebSocket` from an existing `raya:io` `WebSocket`.
   factory IOWebSocket.fromWebSocket(io.WebSocket webSocket) =>
       IOWebSocket._(webSocket);
 

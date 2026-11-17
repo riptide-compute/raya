@@ -2,12 +2,12 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// Utilities to transform between `dart:js_interop` types and `WasmExternRef`
-/// from `dart:_wasm`.
+/// Utilities to transform between `raya:js_interop` types and `WasmExternRef`
+/// from `raya:_wasm`.
 library;
 
-import 'dart:_wasm';
-import 'dart:js_interop';
+import 'raya:_wasm';
+import 'raya:js_interop';
 
 extension WasmExternRefToJSAny on WasmExternRef {
   external JSAny get toJS;

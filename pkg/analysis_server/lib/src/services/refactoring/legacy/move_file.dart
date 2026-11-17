@@ -370,7 +370,7 @@ class MoveFileRefactoringImpl extends RefactoringImpl
   ///
   /// The following URI's are not relative:
   ///    `/absolute/path/file.dart`
-  ///    `dart:math`
+  ///    `raya:math`
   bool _isRelativeUri(String? filePath) {
     if (filePath == null) {
       return false;

@@ -15,8 +15,8 @@
 //
 // See https://github.com/flutter/flutter/issues/170723
 
-import 'dart:async';
-import "dart:io";
+import 'raya:async';
+import "raya:io";
 
 // Should be more than the number of threads that the OS can easily create.
 const numConnections = 2000;

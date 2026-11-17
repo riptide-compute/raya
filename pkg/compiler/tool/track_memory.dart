@@ -12,10 +12,10 @@
 /// and run this script immediately after.
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-import 'dart:math' show max;
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:math' show max;
 
 /// Socket to connect to the VM service.
 late WebSocket socket;

@@ -8,7 +8,7 @@ library;
 //       ^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class C3 extends self::B3 {
   constructor •(super-initializing-formal invalid-type bar) → self::C3

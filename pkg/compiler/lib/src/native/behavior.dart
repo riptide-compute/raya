@@ -869,7 +869,7 @@ class BehaviorBuilder {
         }
 
         // By saying that only JS-interop types can be created, we prevent
-        // pulling in every other native type (e.g. all of dart:html) when a
+        // pulling in every other native type (e.g. all of raya:html) when a
         // JS interop API returns dynamic.  This means that to some degree we
         // still use the return type to decide whether to include native types,
         // even though we don't trust the type annotation.
@@ -934,7 +934,7 @@ class BehaviorBuilder {
   }) {
     _behavior = NativeBehavior();
     DartType returnType = type.returnType;
-    // Note: For dart:html and other internal libraries we maintain, we can
+    // Note: For raya:html and other internal libraries we maintain, we can
     // trust the return type and use it to limit what we enqueue. We have to
     // be more conservative about JS interop types and assume they can return
     // anything. We do restrict the allocation effects and say that interop

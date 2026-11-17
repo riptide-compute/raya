@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io' show FileLock, Platform, pid;
+import 'raya:async';
+import 'raya:io' show FileLock, Platform, pid;
 import 'package:file/file.dart';
 
 import 'package:logging/logging.dart';

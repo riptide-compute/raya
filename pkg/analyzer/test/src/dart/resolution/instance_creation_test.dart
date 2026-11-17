@@ -228,7 +228,7 @@ InstanceCreationExpression
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: <testLibrary>::@class::A
@@ -306,7 +306,7 @@ InstanceCreationExpression
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: <testLibrary>::@class::A
@@ -488,13 +488,13 @@ InstanceCreationExpression
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
-      element: dart:core::@class::Map
+      element: raya:core::@class::Map
       type: Map<dynamic, dynamic>
     element: SubstitutedConstructorElementImpl
-      baseElement: dart:core::@class::Map::@constructor::new
+      baseElement: raya:core::@class::Map::@constructor::new
       substitution: {K: dynamic, V: dynamic}
   argumentList: ArgumentList
     leftParenthesis: (
@@ -540,7 +540,7 @@ InstanceCreationExpression
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   argumentList: ArgumentList
@@ -587,7 +587,7 @@ InstanceCreationExpression
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   argumentList: ArgumentList
@@ -643,7 +643,7 @@ InstanceCreationExpression
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   argumentList: ArgumentList
@@ -689,7 +689,7 @@ InstanceCreationExpression
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   argumentList: ArgumentList
@@ -730,7 +730,7 @@ InstanceCreationExpression
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: package:test/a.dart::@class::Foo
@@ -996,7 +996,7 @@ InstanceCreationExpression
 
   test_importPrefix() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as prefix;
+import 'raya:math' as prefix;
 
 void f() {
   new prefix(0);
@@ -1105,7 +1105,7 @@ InstanceCreationExpression
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: package:test/a.dart::@class::A
@@ -1165,7 +1165,7 @@ InstanceCreationExpression
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: package:test/a.dart::@class::A
@@ -1277,7 +1277,7 @@ InstanceCreationExpression
 
   test_importPrefix_unresolved_identifier() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as prefix;
+import 'raya:math' as prefix;
 
 void f() {
   new prefix.Foo.bar(0);

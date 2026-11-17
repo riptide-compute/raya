@@ -6,7 +6,7 @@
 # but if the alternative is to give an error we should use it anyway.
 
 sources: |
-  import "dart:developer";
+  import "raya:developer";
 
   extension on String  {
     void foo() {
@@ -25,7 +25,7 @@ sources: |
 
 # Lets pretend the VM claims to have something called 'baz' too.
 definitions: ["#this", "baz"]
-definition_types: ["dart:core", "_OneByteString", "1", "0", "dart:core", "_Smi", "1", "0"]
+definition_types: ["raya:core", "_OneByteString", "1", "0", "raya:core", "_Smi", "1", "0"]
 type_definitions: []
 type_bounds: []
 type_defaults: []

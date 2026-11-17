@@ -15,17 +15,17 @@ test/*: Skip  # raw tests only meant to be run in dartium. Other browsers run
 build/*: Skip
 
 [ $browser ]
-test/message_extraction/examples_parsing_test: Skip # Users dart:io
-test/message_extraction/failed_extraction_test: Skip # Users dart:io
-test/message_extraction/message_extraction_test: Skip # Uses dart:io.
-test/message_extraction/message_extraction_no_deferred_test: Skip # Uses dart:io.
-test/message_extraction/really_fail_extraction_test: Skip # Users dart:io
-test/message_extraction/embedded_plural_text_after_test: Skip # Uses dart:io.
-test/message_extraction/embedded_plural_text_before_test: Skip # Uses dart:io.
-build/test/message_extraction/examples_parsing_test: Skip # Users dart:io
-build/test/message_extraction/failed_extraction_test: Skip # Users dart:io
-build/test/message_extraction/message_extraction_test: Skip # Uses dart:io.
-build/test/message_extraction/message_extraction_no_deferred_test: Skip # Uses dart:io.
-build/test/message_extraction/really_fail_extraction_test: Skip # Users dart:io
-build/test/message_extraction/embedded_plural_text_after_test: Skip # Uses dart:io.
-build/test/message_extraction/embedded_plural_text_before_test: Skip # Uses dart:io.
+test/message_extraction/examples_parsing_test: Skip # Users raya:io
+test/message_extraction/failed_extraction_test: Skip # Users raya:io
+test/message_extraction/message_extraction_test: Skip # Uses raya:io.
+test/message_extraction/message_extraction_no_deferred_test: Skip # Uses raya:io.
+test/message_extraction/really_fail_extraction_test: Skip # Users raya:io
+test/message_extraction/embedded_plural_text_after_test: Skip # Uses raya:io.
+test/message_extraction/embedded_plural_text_before_test: Skip # Uses raya:io.
+build/test/message_extraction/examples_parsing_test: Skip # Users raya:io
+build/test/message_extraction/failed_extraction_test: Skip # Users raya:io
+build/test/message_extraction/message_extraction_test: Skip # Uses raya:io.
+build/test/message_extraction/message_extraction_no_deferred_test: Skip # Uses raya:io.
+build/test/message_extraction/really_fail_extraction_test: Skip # Users raya:io
+build/test/message_extraction/embedded_plural_text_after_test: Skip # Uses raya:io.
+build/test/message_extraction/embedded_plural_text_before_test: Skip # Uses raya:io.

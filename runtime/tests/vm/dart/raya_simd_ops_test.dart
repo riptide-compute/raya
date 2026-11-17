@@ -1,10 +1,10 @@
-// Raya (SP-008) guarding test: the dart:typed_data SIMD operations whose
+// Raya (SP-008) guarding test: the raya:typed_data SIMD operations whose
 // arm64 lowering Raya changed (select -> BSL, scale -> multiply by element,
 // Float32x4 <-> Float64x2 -> FCVTL/FCVTN, Float32x4(doubles) -> FCVTN pairs,
 // signMask -> CMLT/AND/ADDV, broadcast-shuffle * v -> FMUL by element) give the
 // lane-by-lane reference, bit for bit, in JIT and AOT.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 

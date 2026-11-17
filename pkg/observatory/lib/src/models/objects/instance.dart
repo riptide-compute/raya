@@ -149,7 +149,7 @@ enum InstanceKind {
   /// An instance of UserTag
   userTag,
 
-  /// An instance of the dart:ffi Pointer<T> class.
+  /// An instance of the raya:ffi Pointer<T> class.
   pointer,
 }
 

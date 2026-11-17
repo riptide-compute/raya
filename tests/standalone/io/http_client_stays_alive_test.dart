@@ -4,7 +4,7 @@
 
 // OtherResources=http_client_stays_alive_test.dart
 
-import 'dart:io';
+import 'raya:io';
 
 import "package:expect/async_helper.dart";
 

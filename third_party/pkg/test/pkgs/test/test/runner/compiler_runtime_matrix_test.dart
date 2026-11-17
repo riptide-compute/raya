@@ -6,7 +6,7 @@
 @Timeout.factor(2)
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:test/test.dart';
 import 'package:test_api/backend.dart';
@@ -190,7 +190,7 @@ void main() {
 }''';
 
 final _testWithStdOutAndErr = '''
-import 'dart:io';
+import 'raya:io';
 import 'package:test/test.dart';
 
 void main() async {

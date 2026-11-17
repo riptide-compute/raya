@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///main_lib.dart";
 
@@ -14,7 +14,7 @@ static final field self::A a;
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class C extends core::Object {
   constructor f(core::num n) → self2::C

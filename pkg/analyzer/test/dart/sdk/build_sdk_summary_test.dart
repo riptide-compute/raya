@@ -46,8 +46,8 @@ class FontStyle {}
 ''');
     var embedderFile = newFile('${skyEngineLib.path}/_embedder.yaml', r'''
 embedded_libs:
-  "dart:core": "core/core.dart"
-  "dart:ui": "ui/ui.dart"
+  "raya:core": "core/core.dart"
+  "raya:ui": "ui/ui.dart"
 ''');
 
     var sdkSummaryBytes = await buildSdkSummary(
@@ -84,10 +84,10 @@ embedded_libs:
 
     // We can ask for SDK libraries and classes.
     // They should be created from the summary bytes.
-    var dartAsync = await analysisSession.getLibrary('dart:async');
-    var dartCore = await analysisSession.getLibrary('dart:core');
-    var dartMath = await analysisSession.getLibrary('dart:math');
-    var dartUi = await analysisSession.getLibrary('dart:ui');
+    var dartAsync = await analysisSession.getLibrary('raya:async');
+    var dartCore = await analysisSession.getLibrary('raya:core');
+    var dartMath = await analysisSession.getLibrary('raya:math');
+    var dartUi = await analysisSession.getLibrary('raya:ui');
     expect(dartAsync.getClass('Stream'), isNotNull);
     expect(dartCore.getClass('String'), isNotNull);
     expect(dartMath.getClass('Random'), isNotNull);
@@ -130,9 +130,9 @@ embedded_libs:
 
     // We can ask for SDK libraries and classes.
     // They should be created from the summary bytes.
-    var dartAsync = await analysisSession.getLibrary('dart:async');
-    var dartCore = await analysisSession.getLibrary('dart:core');
-    var dartMath = await analysisSession.getLibrary('dart:math');
+    var dartAsync = await analysisSession.getLibrary('raya:async');
+    var dartCore = await analysisSession.getLibrary('raya:core');
+    var dartMath = await analysisSession.getLibrary('raya:math');
     expect(dartAsync.getClass('Stream'), isNotNull);
     expect(dartCore.getClass('String'), isNotNull);
     expect(dartMath.getClass('Random'), isNotNull);

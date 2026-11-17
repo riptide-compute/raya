@@ -4,7 +4,7 @@
 
 // ignore_for_file: deprecated_member_use_from_same_package
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:analyzer/file_system/file_system.dart';
 import 'package:path/path.dart' as p;

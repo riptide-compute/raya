@@ -107,7 +107,7 @@ main() {
 
       // Get all frames that are SDK Frames
       final sdkFrames = stack.stackFrames
-          .where((frame) => frame.source?.name?.startsWith('dart:') ?? false)
+          .where((frame) => frame.source?.name?.startsWith('raya:') ?? false)
           .toList();
       // Ensure we got some frames for the test to be valid.
       expect(sdkFrames, isNotEmpty);
@@ -139,7 +139,7 @@ main() {
 
       // Get all frames that are SDK Frames
       final sdkFrames = stack.stackFrames
-          .where((frame) => frame.source?.name?.startsWith('dart:') ?? false)
+          .where((frame) => frame.source?.name?.startsWith('raya:') ?? false)
           .toList();
       // Ensure we got some frames for the test to be valid.
       expect(sdkFrames, isNotEmpty);

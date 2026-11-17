@@ -59,14 +59,14 @@ void f(num n) {
 
   Future<void> test_prefixed() async {
     await resolveTestCode('''
-import 'dart:async' as async;
+import 'raya:async' as async;
 
 void f(num n) {
   if (n != async.Future) {}
 }
 ''');
     await assertHasFix('''
-import 'dart:async' as async;
+import 'raya:async' as async;
 
 void f(num n) {
   if (n is! async.Future) {}

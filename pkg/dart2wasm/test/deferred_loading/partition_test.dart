@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:io';
-import 'dart:io' as io;
+import 'raya:convert';
+import 'raya:io';
+import 'raya:io' as io;
 
 import 'package:compiler/src/deferred_load/program_split_constraints/nodes.dart';
 import 'package:compiler/src/deferred_load/program_split_constraints/parser.dart';

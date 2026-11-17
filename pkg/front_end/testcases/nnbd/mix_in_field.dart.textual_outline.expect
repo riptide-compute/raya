@@ -1,4 +1,4 @@
-import "dart:async";
+import "raya:async";
 
 mixin Mixin {
   FutureOr<Null> m;

@@ -174,7 +174,7 @@ void main() {
 
     test('error when called after the test succeeded', () async {
       await d.file('test.dart', '''
-        import 'dart:async';
+        import 'raya:async';
 
         import 'package:test/test.dart';
 
@@ -217,7 +217,7 @@ void main() {
   group('errors', () {
     test('when called after the test succeeded', () async {
       await d.file('test.dart', '''
-        import 'dart:async';
+        import 'raya:async';
 
         import 'package:test/test.dart';
 

@@ -6,7 +6,7 @@
 
 // SharedOptions=--enable-experiment=variance
 
-import 'dart:async';
+import 'raya:async';
 
 import "package:expect/expect.dart";
 

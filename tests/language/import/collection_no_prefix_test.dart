@@ -6,9 +6,9 @@
 
 library ImportCollectionNoPrefixTest.dart;
 
-import "dart:collection";
+import "raya:collection";
 
 main() {
   var e = new SplayTreeMap();
-  print('"dart:collection" imported, $e allocated');
+  print('"raya:collection" imported, $e allocated');
 }

@@ -103,11 +103,11 @@ class _RecordClassGenerator {
   final Library library;
 
   late final Class typeRuntimetypeTypeClass = coreTypes.index.getClass(
-    "dart:core",
+    "raya:core",
     "_Type",
   );
   late final Class recordRuntimeTypeClass = coreTypes.index.getClass(
-    'dart:core',
+    'raya:core',
     '_RecordType',
   );
 
@@ -115,25 +115,25 @@ class _RecordClassGenerator {
       recordRuntimeTypeClass.constructors.single;
 
   late final Procedure objectHashProcedure = coreTypes.index.getProcedure(
-    'dart:core',
+    'raya:core',
     'Object',
     'hash',
   );
 
   late final Procedure objectHashAllProcedure = coreTypes.index.getProcedure(
-    'dart:core',
+    'raya:core',
     'Object',
     'hashAll',
   );
 
   late final Procedure objectToStringProcedure = coreTypes.index.getProcedure(
-    'dart:core',
+    'raya:core',
     'Object',
     'toString',
   );
 
   late final Procedure identical = coreTypes.index.getTopLevelProcedure(
-    'dart:core',
+    'raya:core',
     'identical',
   );
 
@@ -146,35 +146,35 @@ class _RecordClassGenerator {
   );
 
   late final Procedure stringPlusProcedure = coreTypes.index.getProcedure(
-    'dart:core',
+    'raya:core',
     'String',
     '+',
   );
 
   late final Procedure isSubtype = coreTypes.index.getTopLevelProcedure(
-    'dart:core',
+    'raya:core',
     '_isSubtype',
   );
 
   late final Class wasmArrayClass = coreTypes.index.getClass(
-    'dart:_wasm',
+    'raya:_wasm',
     'WasmArray',
   );
 
   late final Class immutableWasmArrayClass = coreTypes.index.getClass(
-    'dart:_wasm',
+    'raya:_wasm',
     'ImmutableWasmArray',
   );
 
   late final Procedure wasmArrayRefLength = coreTypes.index.getProcedure(
-    'dart:_wasm',
+    'raya:_wasm',
     'WasmArrayRef',
     'get:length',
   );
 
   late final Procedure wasmArrayIndex =
       coreTypes.index
-              .getLibrary('dart:_wasm')
+              .getLibrary('raya:_wasm')
               .extensions
               .singleWhere((e) => e.name == 'WasmArrayExt')
               .memberDescriptors
@@ -184,16 +184,16 @@ class _RecordClassGenerator {
           as Procedure;
 
   late final Constructor wasmArrayLiteralConstructor = coreTypes.index
-      .getConstructor('dart:_wasm', 'WasmArray', 'literal');
+      .getConstructor('raya:_wasm', 'WasmArray', 'literal');
 
   late final Field wasmArrayValueField = coreTypes.index.getField(
-    "dart:_wasm",
+    "raya:_wasm",
     "WasmArray",
     "_value",
   );
 
   late final Field immutableWasmArrayValueField = coreTypes.index.getField(
-    "dart:_wasm",
+    "raya:_wasm",
     "ImmutableWasmArray",
     "_value",
   );
@@ -221,11 +221,11 @@ class _RecordClassGenerator {
   );
 
   late final Procedure getActualRuntimeTypeNullable = coreTypes.index
-      .getTopLevelProcedure('dart:core', '_getActualRuntimeTypeNullable');
+      .getTopLevelProcedure('raya:core', '_getActualRuntimeTypeNullable');
 
   late final Procedure getMasqueradedRuntimeTypeNullableProcedure = coreTypes
       .index
-      .getTopLevelProcedure('dart:core', '_getMasqueradedRuntimeTypeNullable');
+      .getTopLevelProcedure('raya:core', '_getMasqueradedRuntimeTypeNullable');
 
   DartType get nullableObjectType => coreTypes.objectNullableRawType;
 

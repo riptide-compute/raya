@@ -33,11 +33,11 @@ library;
 //       ^
 //
 import self as self;
-import "dart:collection" as col;
+import "raya:collection" as col;
 import "main_lib.dart" as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
-import "dart:collection";
+import "raya:collection";
 import "org-dartlang-testcase:///main_lib.dart";
 
 abstract class LegacyExtendsBase<E extends col::LinkedListEntry<self::LegacyExtendsBase::E> = col::LinkedListEntry<dynamic>> extends mai::LegacyImplementBaseCore<self::LegacyExtendsBase::E> {
@@ -79,10 +79,10 @@ abstract class _LegacyWithFinal&Object&LegacyImplementFinalCore = core::Object w
 
 library;
 import self as mai;
-import "dart:collection" as col;
-import "dart:core" as core;
+import "raya:collection" as col;
+import "raya:core" as core;
 
-import "dart:collection";
+import "raya:collection";
 
 abstract class LegacyImplementBaseCore<E extends col::LinkedListEntry<mai::LegacyImplementBaseCore::E> = col::LinkedListEntry<dynamic>> extends core::Object implements col::LinkedList<mai::LegacyImplementBaseCore::E> {
   synthetic constructor •() → mai::LegacyImplementBaseCore<mai::LegacyImplementBaseCore::E>

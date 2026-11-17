@@ -14,7 +14,7 @@
 
 sources:
   main.dart: |
-    import "dart:developer";
+    import "raya:developer";
 
     extension type Foo<T extends Enum>(int foo) {
       void bar(T constant) {
@@ -31,10 +31,10 @@ sources:
     }
 
 definitions: ["#this", "constant"]
-definition_types: ["dart:core", "_Smi", "1", "0", "file:///usr/local/google/home/jensj/code/dart-sdk/sdk/t.dart", "Bar", "1", "0"]
+definition_types: ["raya:core", "_Smi", "1", "0", "file:///usr/local/google/home/jensj/code/dart-sdk/sdk/t.dart", "Bar", "1", "0"]
 type_definitions: ["T"]
-type_bounds: ["dart:core", "Enum", "1", "0"]
-type_defaults: ["dart:core", "Enum", "1", "0"]
+type_bounds: ["raya:core", "Enum", "1", "0"]
+type_defaults: ["raya:core", "Enum", "1", "0"]
 method: "Foo.bar"
 static: true
 offset: 105

@@ -1,10 +1,10 @@
 library;
 import self as self;
-import "dart:core" as core;
-import "dart:html" as html;
+import "raya:core" as core;
+import "raya:html" as html;
 
-import "dart:html" as a;
-import "dart:html" as b;
+import "raya:html" as a;
+import "raya:html" as b;
 import "org-dartlang-testcase:///conditional_import.dart" as c;
 
 class HttpRequest extends core::Object {

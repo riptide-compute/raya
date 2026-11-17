@@ -6,7 +6,7 @@
 // Verifies that an empty SecurityContext(withTrustedRoots: false) does not silently
 // trust OS root certificates on macOS/iOS when custom anchor certificates are not set.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 

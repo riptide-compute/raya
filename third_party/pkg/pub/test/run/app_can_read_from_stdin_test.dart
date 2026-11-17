@@ -16,7 +16,7 @@ void main() {
       d.appPubspec(),
       d.dir('bin', [
         d.file('script.dart', """
-          import 'dart:io';
+          import 'raya:io';
 
           main() {
             print("started");
@@ -47,7 +47,7 @@ void main() {
       d.appPubspec(),
       d.dir('bin', [
         d.file('script.dart', """
-          import 'dart:io';
+          import 'raya:io';
 
           main() {
             print("started");

@@ -5,7 +5,7 @@
 /// Internal debugging utilities.
 library;
 
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 import 'piece/piece.dart';
 import 'short/chunk.dart';

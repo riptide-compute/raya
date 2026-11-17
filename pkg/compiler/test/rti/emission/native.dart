@@ -4,9 +4,9 @@
 
 import "package:compiler/src/util/testing.dart";
 // ignore: import_internal_library
-import 'dart:_js_helper' show Native;
+import 'raya:_js_helper' show Native;
 // ignore: import_internal_library
-import 'dart:_foreign_helper' show JS;
+import 'raya:_foreign_helper' show JS;
 
 /*class: Purple:checkedInstance,checks=[$isPurple],instance*/
 @Native('PPPP')

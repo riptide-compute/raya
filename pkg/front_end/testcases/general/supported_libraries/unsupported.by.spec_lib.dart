@@ -4,6 +4,6 @@
 
 library dart.unsupported.by.spec;
 
-export 'dart:_unsupported.by.spec_internal';
+export 'raya:_unsupported.by.spec_internal';
 
 void unsupportedBySpec() {}

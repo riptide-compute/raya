@@ -25,7 +25,7 @@ class RemoveUnusedImportBulkTest extends BulkFixProcessorTest {
     // TODO(brianwilkerson): Remove test_multipleOnSingleLine_temporary when this
     //  test starts to pass.
     await resolveTestCode('''
-import 'dart:collection'; import 'dart:math'; import 'dart:async';
+import 'raya:collection'; import 'raya:math'; import 'raya:async';
 void f() {}
 ''');
     await assertHasFix('''
@@ -36,20 +36,20 @@ void f() {}
 
   Future<void> test_multipleOnSingleLine_temporary() async {
     await resolveTestCode('''
-import 'dart:collection'; import 'dart:math'; import 'dart:async';
+import 'raya:collection'; import 'raya:math'; import 'raya:async';
 void f() {}
 ''');
     await assertHasFix('''
-import 'dart:math';
+import 'raya:math';
 void f() {}
 ''');
   }
 
   Future<void> test_multipleUnused() async {
     await resolveTestCode('''
-import 'dart:collection';
-import 'dart:math';
-import 'dart:async';
+import 'raya:collection';
+import 'raya:math';
+import 'raya:async';
 void f() {}
 ''');
     await assertHasFix('''
@@ -64,16 +64,16 @@ void f() {}
 
   Future<void> test_usedAndUnused() async {
     await resolveTestCode('''
-import 'dart:async';
-import 'dart:math' as math;
-import 'dart:async';
+import 'raya:async';
+import 'raya:math' as math;
+import 'raya:async';
 
 var tau = math.pi * 2;
 
 void f() {}
 ''');
     await assertHasFix('''
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 var tau = math.pi * 2;
 
@@ -89,9 +89,9 @@ class RemoveUnusedImportMultiTest extends FixProcessorTest {
 
   Future<void> test_all_diverseImports() async {
     await resolveTestCode('''
-import 'dart:math';
-import 'dart:math';
-import 'dart:async';
+import 'raya:math';
+import 'raya:math';
+import 'raya:async';
 void f() {}
 ''');
     await assertHasFixAllFix(diag.unusedImport, '''
@@ -101,16 +101,16 @@ void f() {}
 
   Future<void> test_all_diverseImports2() async {
     await resolveTestCode('''
-import 'dart:async';
-import 'dart:math' as math;
-import 'dart:async';
+import 'raya:async';
+import 'raya:math' as math;
+import 'raya:async';
 
 var tau = math.pi * 2;
 
 void f() {}
 ''');
     await assertHasFixAllFix(diag.unusedImport, '''
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 var tau = math.pi * 2;
 
@@ -123,7 +123,7 @@ void f() {}
     // TODO(brianwilkerson): Remove test_multipleOnSingleLine_temporary when this
     //  test starts to pass.
     await resolveTestCode('''
-import 'dart:math'; import 'dart:math'; import 'dart:math';
+import 'raya:math'; import 'raya:math'; import 'raya:math';
 void f() {}
 ''');
     await assertHasFixAllFix(diag.unusedImport, '''
@@ -134,20 +134,20 @@ void f() {}
 
   Future<void> test_all_singleLine_temporary() async {
     await resolveTestCode('''
-import 'dart:math'; import 'dart:math'; import 'dart:math';
+import 'raya:math'; import 'raya:math'; import 'raya:math';
 void f() {}
 ''');
     await assertHasFixAllFix(diag.unusedImport, '''
-import 'dart:math';
+import 'raya:math';
 void f() {}
 ''');
   }
 
   Future<void> test_multipleOfSame_all() async {
     await resolveTestCode('''
-import 'dart:math';
-import 'dart:math';
-import 'dart:math';
+import 'raya:math';
+import 'raya:math';
+import 'raya:math';
 void f() {}
 ''');
     await assertHasFixAllFix(diag.unusedImport, '''
@@ -163,14 +163,14 @@ class RemoveUnusedImportTest extends FixProcessorTest {
 
   Future<void> test_anotherImportOnLine() async {
     await resolveTestCode('''
-import 'dart:math'; import 'dart:async';
+import 'raya:math'; import 'raya:async';
 
 void f(Completer f) {
   print(f);
 }
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 void f(Completer f) {
   print(f);
@@ -180,15 +180,15 @@ void f(Completer f) {
 
   Future<void> test_duplicateImport() async {
     await resolveTestCode('''
-import 'dart:math';
-import 'dart:math';
+import 'raya:math';
+import 'raya:math';
 
 void f() {
   print(min(0, 1));
 }
 ''');
     await assertHasFix('''
-import 'dart:math';
+import 'raya:math';
 
 void f() {
   print(min(0, 1));
@@ -209,7 +209,7 @@ import 'part.dart';
 
   test_internalLibraryImport() async {
     await resolveTestCode('''
-import 'dart:_internal';
+import 'raya:_internal';
 ''');
 
     await assertHasFix('''
@@ -219,7 +219,7 @@ import 'dart:_internal';
   Future<void> test_severalLines() async {
     await resolveTestCode('''
 import
-  'dart:math';
+  'raya:math';
 void f() {
 }
 ''');
@@ -231,7 +231,7 @@ void f() {
 
   Future<void> test_single() async {
     await resolveTestCode('''
-import 'dart:math';
+import 'raya:math';
 void f() {
 }
 ''');
@@ -243,12 +243,12 @@ void f() {
 
   Future<void> test_unnecessaryImport() async {
     await resolveTestCode('''
-import 'dart:async';
-import 'dart:async' show Completer;
+import 'raya:async';
+import 'raya:async' show Completer;
 f(FutureOr<int> a, Completer<int> b) {}
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 f(FutureOr<int> a, Completer<int> b) {}
 ''');
   }

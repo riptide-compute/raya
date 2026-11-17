@@ -5,8 +5,8 @@
 // Objective C support is only available on mac.
 @TestOn('mac-os')
 // Regression tests for https://github.com/dart-lang/ffigen/issues/486.
-import 'dart:ffi';
-import 'dart:io';
+import 'raya:ffi';
+import 'raya:io';
 
 import 'package:path/path.dart' as path;
 import 'package:test/test.dart';

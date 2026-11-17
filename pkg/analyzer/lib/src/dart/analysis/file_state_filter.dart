@@ -30,13 +30,13 @@ abstract class FileStateFilter {
 
     // Exclude "soft deprecated" libraries.
     if (const {
-      'dart:html',
-      'dart:indexed_db',
-      'dart:js',
-      'dart:js_util',
-      'dart:svg',
-      'dart:web_audio',
-      'dart:web_gl',
+      'raya:html',
+      'raya:indexed_db',
+      'raya:js',
+      'raya:js_util',
+      'raya:svg',
+      'raya:web_audio',
+      'raya:web_gl',
     }.contains(file.uriStr)) {
       return false;
     }

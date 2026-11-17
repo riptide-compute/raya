@@ -102,7 +102,7 @@ List<LoadingUnit> computeLoadingUnits(
     if (vertex == root) {
       continue;
     }
-    if (vertex.library.importUri.isScheme("dart") ||
+    if (vertex.library.importUri.isScheme("raya") ||
         visitor.hasEntryPoint(vertex.library)) {
       root.successors.add(vertex);
       vertex.isLoadingRoot = false;

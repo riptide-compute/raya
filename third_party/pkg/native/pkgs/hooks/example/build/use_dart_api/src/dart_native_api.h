@@ -23,8 +23,8 @@
  *
  * The string encoding in the 'value.as_string' is UTF-8.
  *
- * All the different types from dart:typed_data are exposed as type
- * kTypedData. The specific type from dart:typed_data is in the type
+ * All the different types from raya:typed_data are exposed as type
+ * kTypedData. The specific type from raya:typed_data is in the type
  * field of the as_typed_data structure. The length in the
  * as_typed_data structure is always in bytes.
  *
@@ -34,7 +34,7 @@
  * Dart_HandleFinalizer callback; a non-NULL callback must be provided.
  *
  * Note that Dart_CObject_kNativePointer is intended for internal use by
- * dart:io implementation and has no connection to dart:ffi Pointer class.
+ * raya:io implementation and has no connection to raya:ffi Pointer class.
  * It represents a pointer to a native resource of a known type.
  * The receiving side will only see this pointer as an integer and will not
  * see the specified finalizer.

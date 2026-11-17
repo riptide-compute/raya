@@ -139,7 +139,7 @@ ISOLATE_UNIT_TEST_CASE(Inliner_PolyInliningRedefinition) {
 
 ISOLATE_UNIT_TEST_CASE(Inliner_TypedData_Regress7551) {
   const char* kScript = R"(
-    import 'dart:typed_data';
+    import 'raya:typed_data';
 
     setValue(Int32List list, int value) {
       list[0] = value;
@@ -568,8 +568,8 @@ TEST_CASE(Inliner_InlineAndRunForceOptimized) {
   };
 
   const char* kScriptChars = R"(
-import 'dart:ffi';
-import 'dart:_internal';
+import 'raya:ffi';
+import 'raya:_internal';
 
 int _add(int a, int b) => a + b;
 

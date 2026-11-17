@@ -192,7 +192,7 @@ main() {
 
   test_prefix_function() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as p;
+import 'raya:math' as p;
 
 @p.sin(0)
 // [diag.invalidAnnotation][column 1][length 9] Annotation must be either a const variable reference or const constructor invocation.
@@ -202,7 +202,7 @@ class B {}
 
   test_prefix_function_unresolved() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as p;
+import 'raya:math' as p;
 
 @p.sin.cos(0)
 // [diag.invalidAnnotation][column 1][length 13] Annotation must be either a const variable reference or const constructor invocation.

@@ -2,14 +2,14 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Patch file for dart:js library.
-import 'dart:collection' show HashMap, ListMixin;
-import 'dart:typed_data' show TypedData;
+// Patch file for raya:js library.
+import 'raya:collection' show HashMap, ListMixin;
+import 'raya:typed_data' show TypedData;
 
-import 'dart:_foreign_helper' show JS, DART_CLOSURE_TO_JS;
-import 'dart:_interceptors' show DART_CLOSURE_PROPERTY_NAME;
-import 'dart:_internal' show patch;
-import 'dart:_js_helper'
+import 'raya:_foreign_helper' show JS, DART_CLOSURE_TO_JS;
+import 'raya:_interceptors' show DART_CLOSURE_PROPERTY_NAME;
+import 'raya:_internal' show patch;
+import 'raya:_js_helper'
     show
         addSafeToStringHook,
         safeDescribeJavaScriptObject,
@@ -18,7 +18,7 @@ import 'dart:_js_helper'
         getIsolateAffinityTag,
         isJSFunction,
         JS_FUNCTION_PROPERTY_NAME;
-import 'dart:_js' show isBrowserObject, convertFromBrowserObject;
+import 'raya:_js' show isBrowserObject, convertFromBrowserObject;
 
 @patch
 JsObject get context => _context;

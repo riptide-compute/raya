@@ -327,9 +327,9 @@ static InstancePtr CreateClassMirror(const Class& cls,
 
 static bool IsCensoredLibrary(const String& url) {
   static const char* const censored_libraries[] = {
-      "dart:_builtin",
-      "dart:_vmservice",
-      "dart:vmservice_io",
+      "raya:_builtin",
+      "raya:_vmservice",
+      "raya:vmservice_io",
   };
   for (const char* censored_library : censored_libraries) {
     if (url.Equals(censored_library)) {

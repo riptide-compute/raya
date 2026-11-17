@@ -10,7 +10,7 @@ import 'package:protobuf_benchmarks/generated/google_message1_proto3.pb.dart'
 import 'package:protobuf_benchmarks/generated/google_message2.pb.dart';
 import 'package:protobuf_benchmarks/readfile.dart';
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 Uint8List? sink1;
 Uint8List? sink2;

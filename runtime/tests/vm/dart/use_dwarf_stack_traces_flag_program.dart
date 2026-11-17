@@ -4,7 +4,7 @@
 // Test that the full stacktrace in an error object matches the stacktrace
 // handed to the catch clause.
 
-import 'dart:_internal' show VMInternalsForTesting;
+import 'raya:_internal' show VMInternalsForTesting;
 
 class C {
   // operator*(o) is missing to trigger a noSuchMethodError when a C object

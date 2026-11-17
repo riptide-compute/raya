@@ -1,7 +1,7 @@
 library;
 import self as self;
-import "dart:core" as core;
-import "dart:collection" as col;
+import "raya:core" as core;
+import "raya:collection" as col;
 
 extension E<T extends core::Object? = dynamic> on core::Set<T%> {
   method method = self::E|method;

@@ -6,10 +6,10 @@
 // to handle snapshots that require more memory to analyze than is available in
 // a web browser.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:typed_data';
 
 import '../lib/object_graph.dart';
 

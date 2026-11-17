@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_foreign_helper' show ArrayFlags, HArrayFlagsCheck;
-import 'dart:typed_data';
+import 'raya:_foreign_helper' show ArrayFlags, HArrayFlagsCheck;
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 

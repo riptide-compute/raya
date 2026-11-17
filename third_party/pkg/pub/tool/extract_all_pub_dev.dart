@@ -7,9 +7,9 @@
 /// finished in a single run.
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:http/http.dart' as http;
 import 'package:pool/pool.dart';

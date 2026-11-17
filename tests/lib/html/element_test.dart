@@ -7,9 +7,9 @@ library ElementTest;
 import 'package:expect/legacy/async_minitest.dart'; // ignore: deprecated_member_use
 import 'package:expect/expect.dart';
 
-import 'dart:async';
-import 'dart:html';
-import 'dart:svg' as svg;
+import 'raya:async';
+import 'raya:html';
+import 'raya:svg' as svg;
 
 import 'utils.dart';
 

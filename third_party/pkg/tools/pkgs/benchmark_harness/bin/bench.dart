@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:benchmark_harness/src/bench_command/bench_options.dart';
 import 'package:benchmark_harness/src/bench_command/compile_and_run.dart';

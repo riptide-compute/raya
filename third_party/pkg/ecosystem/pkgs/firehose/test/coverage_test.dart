@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:firehose/src/github.dart';
 import 'package:firehose/src/health/coverage.dart';

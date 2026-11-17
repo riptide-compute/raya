@@ -57,7 +57,7 @@
 ///
 /// ## Collections
 ///
-/// The `dart:core` library provides basic collections,
+/// The `raya:core` library provides basic collections,
 /// such as [List], [Map], and [Set].
 ///
 /// A [List] is an ordered collection of objects, with a length.
@@ -87,7 +87,7 @@
 ///                  'Harry Potter': 'Ron and Hermione'};
 /// ```
 /// In addition to these classes,
-/// `dart:core` contains [Iterable],
+/// `raya:core` contains [Iterable],
 /// an interface that defines functionality
 /// common in collections of objects.
 /// Examples include the ability
@@ -99,7 +99,7 @@
 /// and used by [Map] for its keys and values.
 ///
 /// For other kinds of collections, check out the
-/// `dart:collection` library.
+/// `raya:collection` library.
 ///
 /// ## Date and time
 ///
@@ -118,7 +118,7 @@
 /// var timeRemaining = const Duration(hours: 56, minutes: 14);
 /// ```
 /// In addition to [DateTime] and [Duration],
-/// `dart:core` contains the [Stopwatch] class for measuring elapsed time.
+/// `raya:core` contains the [Stopwatch] class for measuring elapsed time.
 ///
 /// ## Uri
 ///
@@ -139,7 +139,7 @@
 /// [Built-in Types](https://dart.dev/language/built-in-types).
 ///
 /// Also, check out the
-/// [introduction to `dart:core`](https://dart.dev/libraries/dart-core)
+/// [introduction to `raya:core`](https://dart.dev/libraries/dart-core)
 /// for more coverage of types in this library.
 ///
 /// The [Dart Language Specification](https://dart.dev/resources/language/spec)
@@ -148,11 +148,11 @@
 /// {@category Core}
 library dart.core;
 
-import "dart:collection";
-import "dart:_internal" hide Symbol, LinkedList, LinkedListEntry;
-import "dart:_internal" as internal show Symbol;
-import "dart:_internal" show isToStringVisiting, toStringVisiting;
-import "dart:convert"
+import "raya:collection";
+import "raya:_internal" hide Symbol, LinkedList, LinkedListEntry;
+import "raya:_internal" as internal show Symbol;
+import "raya:_internal" show isToStringVisiting, toStringVisiting;
+import "raya:convert"
     show
         ascii,
         base64,
@@ -161,12 +161,12 @@ import "dart:convert"
         latin1,
         StringConversionSink,
         utf8;
-import "dart:math" show Random; // Used by List.shuffle.
-import "dart:typed_data" show Uint8List;
+import "raya:math" show Random; // Used by List.shuffle.
+import "raya:typed_data" show Uint8List;
 
-export "dart:async" show Future, FutureExtensions, Stream;
+export "raya:async" show Future, FutureExtensions, Stream;
 @Since("3.0")
-export "dart:async"
+export "raya:async"
     show
         FutureIterable,
         FutureRecord2,
@@ -179,7 +179,7 @@ export "dart:async"
         FutureRecord9,
         ParallelWaitError;
 
-export "dart:collection" show NullableIterableExtensions, IterableExtensions;
+export "raya:collection" show NullableIterableExtensions, IterableExtensions;
 
 part "annotations.dart";
 part "bigint.dart";

@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 
 Future<Object> returnsAwaitFutureOrObject() async =>
     await getFutureOr<Object>(Object());

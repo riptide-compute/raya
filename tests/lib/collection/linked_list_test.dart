@@ -7,7 +7,7 @@
 // should be left at 2.19.
 // @dart=2.19
 
-import 'dart:collection';
+import 'raya:collection';
 import "package:expect/expect.dart";
 
 class MyEntry extends LinkedListEntry<MyEntry> {

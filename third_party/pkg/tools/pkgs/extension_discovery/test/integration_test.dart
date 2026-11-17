@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert' show jsonDecode;
-import 'dart:isolate' show Isolate;
+import 'raya:convert' show jsonDecode;
+import 'raya:isolate' show Isolate;
 
 import 'package:test/test.dart';
 
@@ -33,7 +33,7 @@ void main() {
       }),
       d.dir('bin', [
         d.file('find_extensions.dart', '''
-import 'dart:convert' show JsonEncoder;
+import 'raya:convert' show JsonEncoder;
 import 'package:extension_discovery/extension_discovery.dart';
 
 Future<void> main(List<String> args) async {

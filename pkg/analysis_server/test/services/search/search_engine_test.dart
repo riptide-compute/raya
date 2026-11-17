@@ -423,7 +423,7 @@ int t;
 
     var coreLibResult = await driverFor(
       testFile,
-    ).getLibraryByUri('dart:core') as LibraryElementResult;
+    ).getLibraryByUri('raya:core') as LibraryElementResult;
     var intElement = coreLibResult.element.classes.firstWhereOrNull(
       (e) => e.name == 'int',
     )!;

@@ -6,7 +6,7 @@
 
 // Issue #37633 found with fuzzing: internal compiler crash (parallel move).
 
-import 'dart:math';
+import 'raya:math';
 
 import "package:expect/expect.dart";
 

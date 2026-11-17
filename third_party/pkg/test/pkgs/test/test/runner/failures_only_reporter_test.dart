@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 import 'package:test_descriptor/test_descriptor.dart' as d;
@@ -59,7 +59,7 @@ void main() {
 
   test('includes the full stack trace with --verbose-trace', () async {
     await d.file('test.dart', '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 
@@ -72,7 +72,7 @@ void main() {
       '--verbose-trace',
       'test.dart',
     ], reporter: 'failures-only');
-    expect(test.stdout, emitsThrough(contains('dart:async')));
+    expect(test.stdout, emitsThrough(contains('raya:async')));
     await test.shouldExit(1);
   });
 
@@ -185,7 +185,7 @@ void main() {
           second error
           test.dart 13:13  main.<fn>.<fn>
           ===== asynchronous gap ===========================
-          dart:async       scheduleMicrotask
+          raya:async       scheduleMicrotask
           test.dart 10:11  main.<fn>
 
         five
@@ -266,7 +266,7 @@ Future<void> _expectReport(
   bool chainStackTraces = true,
 }) async {
   await d.file('test.dart', '''
-    import 'dart:async';
+    import 'raya:async';
 
     import 'package:test/test.dart';
 

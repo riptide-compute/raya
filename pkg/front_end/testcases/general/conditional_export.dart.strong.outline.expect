@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:_http" as _ht;
+import "raya:_http" as _ht;
 import "conditional_export_lib4.dart" as con;
 
 import "org-dartlang-testcase:///conditional_export_lib1.dart" as a;
@@ -20,9 +20,9 @@ static method expect(dynamic expected, dynamic actual) → dynamic
 
 library;
 import self as self2;
-import "dart:io" as io;
-import "dart:_internal" as _in;
-import "dart:_http" as _ht;
+import "raya:io" as io;
+import "raya:_internal" as _in;
+import "raya:_http" as _ht;
 additionalExports = (io::IOException,
   io::OSError,
   io::ZLibOption,
@@ -143,14 +143,14 @@ additionalExports = (io::IOException,
   _ht::WebSocket,
   _ht::WebSocketException)
 
-export "dart:io";
+export "raya:io";
 
 
 library;
 import self as self3;
-import "dart:io" as io;
-import "dart:_internal" as _in;
-import "dart:_http" as _ht;
+import "raya:io" as io;
+import "raya:_internal" as _in;
+import "raya:_http" as _ht;
 additionalExports = (io::IOException,
   io::OSError,
   io::ZLibOption,
@@ -271,7 +271,7 @@ additionalExports = (io::IOException,
   _ht::WebSocket,
   _ht::WebSocketException)
 
-export "dart:io";
+export "raya:io";
 
 
 library;
@@ -284,7 +284,7 @@ export "org-dartlang-testcase:///conditional_export_lib4.dart";
 
 library;
 import self as con;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class HttpRequest extends core::Object {
   synthetic constructor •() → con::HttpRequest

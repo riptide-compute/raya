@@ -5,8 +5,8 @@
 /// A representation of the contents of an instrumentation log.
 library;
 
-import 'dart:convert';
-import 'dart:math' as math;
+import 'raya:convert';
+import 'raya:math' as math;
 
 import 'package:analyzer/instrumentation/instrumentation.dart';
 import 'package:path/path.dart' as path;

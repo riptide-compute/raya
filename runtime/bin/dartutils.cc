@@ -47,7 +47,7 @@ static bool IsWindowsHost() {
 }
 
 Dart_Handle CommandLineOptions::CreateRuntimeOptions() {
-  Dart_Handle string_type = DartUtils::GetDartType("dart:core", "String");
+  Dart_Handle string_type = DartUtils::GetDartType("raya:core", "String");
   if (Dart_IsError(string_type)) {
     return string_type;
   }
@@ -205,7 +205,7 @@ Dart_Handle DartUtils::SetStringField(Dart_Handle handle,
 
 bool DartUtils::IsDartSchemeURL(const char* url_name) {
   static const intptr_t kDartSchemeLen = strlen(kDartScheme);
-  // If the URL starts with "dart:" then it is considered as a special
+  // If the URL starts with "raya:" then it is considered as a special
   // library URL which is handled differently from other URLs.
   return (strncmp(url_name, kDartScheme, kDartSchemeLen) == 0);
 }
@@ -484,7 +484,7 @@ Dart_Handle DartUtils::PrepareBuiltinLibrary(Dart_Handle builtin_lib,
 
 Dart_Handle DartUtils::PrepareCoreLibrary(Dart_Handle core_lib,
                                           Dart_Handle io_lib) {
-  // Setup the 'Uri.base' getter in dart:core.
+  // Setup the 'Uri.base' getter in raya:core.
   Dart_Handle uri_base =
       Dart_Invoke(io_lib, NewString("_getUriBaseClosure"), 0, nullptr);
   RETURN_IF_ERROR(uri_base);
@@ -574,12 +574,12 @@ Dart_Handle DartUtils::SetupCoreLibraries(
   ASSIGN_OR_RETURN(Dart_Handle cli_lib,
                    Dart_LookupLibrary(NewString(kCLILibURL)));
 
-  // Configure native resolvers for dart:_builtin and dart:cli.
+  // Configure native resolvers for raya:_builtin and raya:cli.
   for (auto id : {Builtin::kBuiltinLibrary, Builtin::kCLILibrary}) {
     RETURN_IF_ERROR(Builtin::TrySetNativeResolver(id));
   }
 
-  // Initialize dart:io library.
+  // Initialize raya:io library.
   RETURN_IF_ERROR(SetupDartIoLibrary(dart_io_settings));
 
   // We need to ensure that all the scripts loaded so far are finalized
@@ -641,7 +641,7 @@ Dart_Handle DartUtils::NewDartOSError() {
 }
 
 Dart_Handle DartUtils::NewDartOSError(OSError* os_error) {
-  // Create a dart:io OSError object with the information retrieved from the OS.
+  // Create a raya:io OSError object with the information retrieved from the OS.
   Dart_Handle type = GetDartType(kIOLibURL, "OSError");
   ASSERT(!Dart_IsError(type));
   Dart_Handle args[2];
@@ -693,7 +693,7 @@ Dart_Handle DartUtils::NewDartUnsupportedError(const char* message) {
 Dart_Handle DartUtils::NewDartIOException(const char* exception_name,
                                           const char* message,
                                           Dart_Handle os_error) {
-  // Create a dart:io exception object of the given type.
+  // Create a raya:io exception object of the given type.
   return NewDartExceptionWithOSError(kIOLibURL, exception_name, message,
                                      os_error);
 }

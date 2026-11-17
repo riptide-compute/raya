@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
+import 'raya:async';
+import 'raya:convert';
 
 import 'package:collection/collection.dart';
 import 'package:dap/dap.dart';
@@ -1401,7 +1401,7 @@ class ThreadInfo with FileUtils {
 
   /// Resolves a source file path (or URI) into a URI for the VM.
   ///
-  /// sdk-path/lib/core/print.dart -> dart:core/print.dart
+  /// sdk-path/lib/core/print.dart -> raya:core/print.dart
   /// c:\foo\bar -> package:foo/bar
   /// file:///c:/foo/bar -> package:foo/bar
   ///
@@ -1582,7 +1582,7 @@ class ThreadInfo with FileUtils {
   /// This value is _assumed_ to avoid having to fetch each library for each
   /// isolate.
   bool _getIsLibraryDebuggableByDefault(vm.LibraryRef library) {
-    final isSdkLibrary = library.uri?.startsWith('dart:') ?? false;
+    final isSdkLibrary = library.uri?.startsWith('raya:') ?? false;
     return !isSdkLibrary;
   }
 
@@ -1612,7 +1612,7 @@ class ThreadInfo with FileUtils {
 
   /// Resolves a source URI from the VM to a file URI.
   ///
-  /// dart:core/print.dart -> sdk-path/lib/core/print.dart
+  /// raya:core/print.dart -> sdk-path/lib/core/print.dart
   ///
   /// This is required so that when the user stops (or navigates via a stack
   /// frame) we open the same file on their local disk. If we downloaded the

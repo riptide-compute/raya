@@ -10,7 +10,7 @@ import 'package:vm_service/vm_service.dart';
 void main() {
   const expectedUris = <String?>[
     'file:///a/b/c',
-    'dart:io',
+    'raya:io',
     'package:foo/bar.dart',
     null,
   ];

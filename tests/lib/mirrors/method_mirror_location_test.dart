@@ -7,7 +7,7 @@
 
 library test.method_location;
 
-import "dart:mirrors";
+import "raya:mirrors";
 import "package:expect/expect.dart";
 
 part 'method_mirror_location_other.dart';

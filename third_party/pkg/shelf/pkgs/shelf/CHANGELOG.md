@@ -24,7 +24,7 @@
 * `shelf_io.dart`
     * Started setting `X-Powered-By` response header
       to `Dart with package:shelf`.
-    * Stopped setting `Server` header (with value `dart:io with Shelf`).
+    * Stopped setting `Server` header (with value `raya:io with Shelf`).
 
 ## 1.3.1
 
@@ -250,7 +250,7 @@
 
 * Add a `ServerHandler` class that exposes a `Server` backed by a `Handler`.
 
-* Add an `IOServer` class that implements `Server` in terms of `dart:io`'s
+* Add an `IOServer` class that implements `Server` in terms of `raya:io`'s
   `HttpServer`.
 
 ## 0.6.3+1

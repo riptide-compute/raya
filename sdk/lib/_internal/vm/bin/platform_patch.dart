@@ -55,7 +55,7 @@ class _Platform {
       if (path.startsWith('http:') ||
           path.startsWith('https:') ||
           path.startsWith('package:') ||
-          path.startsWith('dart:') ||
+          path.startsWith('raya:') ||
           path.startsWith('data:') ||
           path.startsWith('file:')) {
         return Uri.parse(path);

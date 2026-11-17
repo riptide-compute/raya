@@ -1,12 +1,12 @@
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io' show ContentType, HttpClient, HttpHeaders;
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io' show ContentType, HttpClient, HttpHeaders;
 
 import '../../support/async.dart';
 import '../common/request.dart';
 import '../common/request_client.dart';
 
-/// Async request client using dart:io package.
+/// Async request client using raya:io package.
 class AsyncIoRequestClient extends AsyncRequestClient {
   final HttpClient client = HttpClient();
   final Map<String, String> _headers;

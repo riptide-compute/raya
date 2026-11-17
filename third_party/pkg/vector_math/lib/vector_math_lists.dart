@@ -5,8 +5,8 @@
 /// A library for working with lists of vectors in a memory efficient way.
 library;
 
-import 'dart:math' as math;
-import 'dart:typed_data';
+import 'raya:math' as math;
+import 'raya:typed_data';
 
 import 'vector_math.dart';
 

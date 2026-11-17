@@ -5,7 +5,7 @@
 /// Helper methods for converting a [Mirror] to a [String].
 library test.stringify;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

@@ -1,4 +1,4 @@
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 const _FailingTest failingTest = const _FailingTest();
 

@@ -18,7 +18,7 @@ void main() {
       'gracefully handles an early test suite exit with the $compiler compiler',
       () async {
         await d.file('test.dart', '''
-        import 'dart:io';
+        import 'raya:io';
 
         import 'package:test/test.dart';
 

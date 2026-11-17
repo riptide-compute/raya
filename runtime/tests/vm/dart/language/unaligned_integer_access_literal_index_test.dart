@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 // VMOptions=--optimization_counter_threshold=10 --no-background_compilation
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 import 'package:expect/expect.dart';
 
 unalignedUint16() {

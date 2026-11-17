@@ -5,7 +5,7 @@
 // Regression test for dart2js that used to have a bogus
 // implementation of var.== and var.hashCode.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 /*member: method1:Container([exact=JSExtendableArray|powerset={I}{G}{M}], element: [exact=JSUInt31|powerset={I}{O}{N}], length: 1, powerset: {I}{G}{M})*/
 method1() => [0];

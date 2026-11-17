@@ -4,8 +4,8 @@
 //
 // Checks that you can send and receive regex in a message.
 
-import "dart:async";
-import "dart:isolate";
+import "raya:async";
+import "raya:isolate";
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

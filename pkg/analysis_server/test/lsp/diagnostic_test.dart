@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:analysis_server/lsp_protocol/protocol.dart';
 import 'package:analysis_server/src/services/correction/assist_internal.dart';
@@ -369,7 +369,7 @@ void f() {
 
     newFile(mainFilePath, '''
     // ignore: unused_import
-    import 'dart:async' as import; // produces BUILT_IN_IDENTIFIER_IN_DECLARATION
+    import 'raya:async' as import; // produces BUILT_IN_IDENTIFIER_IN_DECLARATION
     ''');
 
     var diagnosticsUpdate = waitForDiagnostics(mainFileUri);
@@ -391,7 +391,7 @@ void f() {
   Future<void> test_documentationUrl_notSupported() async {
     newFile(mainFilePath, '''
     // ignore: unused_import
-    import 'dart:async' as import; // produces BUILT_IN_IDENTIFIER_IN_DECLARATION
+    import 'raya:async' as import; // produces BUILT_IN_IDENTIFIER_IN_DECLARATION
     ''');
 
     var diagnosticsUpdate = waitForDiagnostics(mainFileUri);

@@ -4,7 +4,7 @@
 
 // dart2wasmOptions=--enable-deferred-loading
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'package:async_helper/async_helper.dart';
 import 'package:expect/expect.dart';

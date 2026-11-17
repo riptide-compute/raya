@@ -4,7 +4,7 @@
 
 // ignore_for_file: only_throw_errors
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 import 'package:test_api/hooks_testing.dart';

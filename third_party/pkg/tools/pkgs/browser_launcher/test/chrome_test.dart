@@ -5,8 +5,8 @@
 @OnPlatform({'windows': Skip('appveyor is not setup to install Chrome')})
 library;
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:browser_launcher/src/chrome.dart';
 import 'package:logging/logging.dart';

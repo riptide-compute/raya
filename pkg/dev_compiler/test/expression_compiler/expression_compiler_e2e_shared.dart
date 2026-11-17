@@ -347,11 +347,11 @@ void runNullSafeSharedTests(
       @JS()
       library debug_static_interop;
 
-      import 'dart:html';
+      import 'raya:html';
 
-      import 'dart:_js_annotations' show staticInterop;
-      import 'dart:js_util';
-      import 'dart:js_interop';
+      import 'raya:_js_annotations' show staticInterop;
+      import 'raya:js_util';
+      import 'raya:js_interop';
 
       @JSExport()
       class Counter {
@@ -535,7 +535,7 @@ void runNullSafeSharedTests(
         () async {
           await driver.check(
             expression: 'Flow.begin(id: 0) is Flow',
-            libraryUri: Uri.parse('dart:developer'),
+            libraryUri: Uri.parse('raya:developer'),
             expectedResult: 'true',
           );
         },
@@ -554,7 +554,7 @@ void runNullSafeSharedTests(
         () async {
           await driver.check(
             expression: 'postEvent',
-            libraryUri: Uri.parse('dart:developer'),
+            libraryUri: Uri.parse('raya:developer'),
             expectedResult: contains('function postEvent(eventKind'),
           );
         },

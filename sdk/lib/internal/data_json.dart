@@ -2,7 +2,7 @@
 //
 // Helpers called by the bodies that pkg/vm's data_json transformation writes
 // for `toJson` and `fromJson` on data classes. User code can't import
-// dart:_internal, so these are reachable only through that transformation.
+// raya:_internal, so these are reachable only through that transformation.
 // Errors name the class and the JSON key, so a bad payload says where it
 // broke.
 

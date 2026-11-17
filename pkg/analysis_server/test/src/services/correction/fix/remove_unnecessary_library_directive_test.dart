@@ -24,12 +24,12 @@ class RemoveUnnecessaryLibraryDirectiveTest extends FixProcessorLintTest {
 
   Future<void> test_anotherDirectiveOnLine() async {
     await resolveTestCode('''
-library foo; import 'dart:async';
+library foo; import 'raya:async';
 
 void f(Completer f) {}
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 void f(Completer f) {}
 ''');

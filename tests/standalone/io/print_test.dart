@@ -4,12 +4,12 @@
 
 // OtherResources=print_test_script.dart
 
-/// Tests the `dart:core` `print` function.
+/// Tests the `raya:core` `print` function.
 ///
 /// The actual print code is in "print_test_script.dart" and the output is
 /// validated in this test.
 
-import 'dart:io';
+import 'raya:io';
 
 import "package:expect/expect.dart";
 

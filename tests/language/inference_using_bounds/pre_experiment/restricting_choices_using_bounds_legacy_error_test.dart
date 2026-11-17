@@ -7,7 +7,7 @@
 // For the motivational issue, see
 // https://github.com/dart-lang/language/issues/1194
 
-import 'dart:async';
+import 'raya:async';
 
 class A {}
 

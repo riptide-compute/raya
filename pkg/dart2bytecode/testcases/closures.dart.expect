@@ -9,7 +9,7 @@ Class '', script = 'DART_SDK/pkg/dart2bytecode/testcases/closures.dart'
 
 Function 'simpleClosure', static, reflectable, debuggable
     parameters [] (required: 0)
-    return-type dart:core::int
+    return-type raya:core::int
 
 Bytecode {
   Entry                4
@@ -36,7 +36,7 @@ Bytecode {
 }
 ConstantPool {
   [0] = ClosureFunction 0
-  [1] = Type dart:core::int
+  [1] = Type raya:core::int
   [2] = ObjectRef 'y'
   [3] = SubtypeTestCache
   [4] = EndClosureFunctionScope
@@ -44,7 +44,7 @@ ConstantPool {
   [6] = Reserved
   [7] = ObjectRef ArgDesc num-args 2, num-type-args 0, names []
 }
-Closure DART_SDK/pkg/dart2bytecode/testcases/closures.dart::simpleClosure::'<anonymous closure>' (dart:core::int y) -> Null
+Closure DART_SDK/pkg/dart2bytecode/testcases/closures.dart::simpleClosure::'<anonymous closure>' (raya:core::int y) -> Null
 ClosureCode {
   Entry                2
   Push                 FP[-6]
@@ -72,7 +72,7 @@ L1:
 
 
 Function 'callWithArgs', static, reflectable, debuggable
-    type-params <'T1' extends dart:core::Object? (default dynamic), 'T2' extends dart:core::Object? (default dynamic), 'T3' extends dart:core::Object? (default dynamic), 'T4' extends dart:core::Object? (default dynamic), 'T5' extends dart:core::Object? (default dynamic), 'T6' extends dart:core::Object? (default dynamic), 'T7' extends dart:core::Object? (default dynamic), 'T8' extends dart:core::Object? (default dynamic)>
+    type-params <'T1' extends raya:core::Object? (default dynamic), 'T2' extends raya:core::Object? (default dynamic), 'T3' extends raya:core::Object? (default dynamic), 'T4' extends raya:core::Object? (default dynamic), 'T5' extends raya:core::Object? (default dynamic), 'T6' extends raya:core::Object? (default dynamic), 'T7' extends raya:core::Object? (default dynamic), 'T8' extends raya:core::Object? (default dynamic)>
     parameters [] (required: 0)
     return-type void
 
@@ -112,7 +112,7 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = ObjectRef < dart:core::Type >
+  [0] = ObjectRef < raya:core::Type >
   [1] = Type DART_SDK/pkg/dart2bytecode/testcases/closures.dart::callWithArgs::TypeParam/0
   [2] = Type DART_SDK/pkg/dart2bytecode/testcases/closures.dart::callWithArgs::TypeParam/1
   [3] = Type DART_SDK/pkg/dart2bytecode/testcases/closures.dart::callWithArgs::TypeParam/2
@@ -121,9 +121,9 @@ ConstantPool {
   [6] = Type DART_SDK/pkg/dart2bytecode/testcases/closures.dart::callWithArgs::TypeParam/5
   [7] = Type DART_SDK/pkg/dart2bytecode/testcases/closures.dart::callWithArgs::TypeParam/6
   [8] = Type DART_SDK/pkg/dart2bytecode/testcases/closures.dart::callWithArgs::TypeParam/7
-  [9] = DirectCall 'dart:core::_GrowableList::_literal8 (constructor)', ArgDesc num-args 8, num-type-args 1, names []
+  [9] = DirectCall 'raya:core::_GrowableList::_literal8 (constructor)', ArgDesc num-args 8, num-type-args 1, names []
   [10] = Reserved
-  [11] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [11] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [12] = Reserved
 }
 
@@ -173,14 +173,14 @@ ConstantPool {
   [4] = Reserved
   [5] = InterfaceCall 'DART_SDK/pkg/dart2bytecode/testcases/closures.dart::A::foo', ArgDesc num-args 1, num-type-args 2, names []
   [6] = Reserved
-  [7] = ObjectRef < dart:core::List < DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C3 >, dart:core::List < DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C4 > >
-  [8] = ObjectRef < dart:core::List < DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C1 >, dart:core::List < DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C2 > >
+  [7] = ObjectRef < raya:core::List < DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C3 >, raya:core::List < DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C4 > >
+  [8] = ObjectRef < raya:core::List < DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C1 >, raya:core::List < DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C2 > >
 }
 
 
 Function 'testPartialInstantiation', static, reflectable, debuggable
     parameters [] (required: 0)
-    return-type FunctionType (dart:core::int) -> void
+    return-type FunctionType (raya:core::int) -> void
 
 Bytecode {
   Entry                4
@@ -203,7 +203,7 @@ Bytecode {
 ConstantPool {
   [0] = ClosureFunction 0
   [1] = EmptyTypeArguments
-  [2] = DirectCall 'dart:_internal::_prependTypeArguments', ArgDesc num-args 4, num-type-args 0, names []
+  [2] = DirectCall 'raya:_internal::_prependTypeArguments', ArgDesc num-args 4, num-type-args 0, names []
   [3] = Reserved
   [4] = Type DART_SDK/pkg/dart2bytecode/testcases/closures.dart::testPartialInstantiation::Closure/0::TypeParam/0
   [5] = ObjectRef 't'
@@ -211,11 +211,11 @@ ConstantPool {
   [7] = EndClosureFunctionScope
   [8] = AllocateClosure 0, num-elements: 2, flags: 1
   [9] = Reserved
-  [10] = ObjectRef < dart:core::int >
-  [11] = DirectCall 'dart:_internal::_instantiateClosure', ArgDesc num-args 2, num-type-args 0, names []
+  [10] = ObjectRef < raya:core::int >
+  [11] = DirectCall 'raya:_internal::_instantiateClosure', ArgDesc num-args 2, num-type-args 0, names []
   [12] = Reserved
 }
-Closure DART_SDK/pkg/dart2bytecode/testcases/closures.dart::testPartialInstantiation::'foo' type-params <'T' extends dart:core::Object? (default dynamic)> (DART_SDK/pkg/dart2bytecode/testcases/closures.dart::testPartialInstantiation::Closure/0::TypeParam/0 t) -> void
+Closure DART_SDK/pkg/dart2bytecode/testcases/closures.dart::testPartialInstantiation::'foo' type-params <'T' extends raya:core::Object? (default dynamic)> (DART_SDK/pkg/dart2bytecode/testcases/closures.dart::testPartialInstantiation::Closure/0::TypeParam/0 t) -> void
 ClosureCode {
   Entry                3
   Push                 FP[-6]
@@ -267,7 +267,7 @@ ConstantPool {
 }
 
 Class 'C1', script = 'DART_SDK/pkg/dart2bytecode/testcases/closures.dart'
-    extends dart:core::Object
+    extends raya:core::Object
 
 
 Function '', constructor, reflectable
@@ -284,12 +284,12 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
 Class 'C2', script = 'DART_SDK/pkg/dart2bytecode/testcases/closures.dart'
-    extends dart:core::Object
+    extends raya:core::Object
 
 
 Function '', constructor, reflectable
@@ -306,12 +306,12 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
 Class 'C3', script = 'DART_SDK/pkg/dart2bytecode/testcases/closures.dart'
-    extends dart:core::Object
+    extends raya:core::Object
 
 
 Function '', constructor, reflectable
@@ -328,12 +328,12 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
 Class 'C4', script = 'DART_SDK/pkg/dart2bytecode/testcases/closures.dart'
-    extends dart:core::Object
+    extends raya:core::Object
 
 
 Function '', constructor, reflectable
@@ -350,12 +350,12 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
 Class 'C5', script = 'DART_SDK/pkg/dart2bytecode/testcases/closures.dart'
-    extends dart:core::Object
+    extends raya:core::Object
 
 
 Function '', constructor, reflectable
@@ -372,12 +372,12 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
 Class 'C6', script = 'DART_SDK/pkg/dart2bytecode/testcases/closures.dart'
-    extends dart:core::Object
+    extends raya:core::Object
 
 
 Function '', constructor, reflectable
@@ -394,12 +394,12 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
 Class 'C7', script = 'DART_SDK/pkg/dart2bytecode/testcases/closures.dart'
-    extends dart:core::Object
+    extends raya:core::Object
 
 
 Function '', constructor, reflectable
@@ -416,12 +416,12 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
 Class 'C8', script = 'DART_SDK/pkg/dart2bytecode/testcases/closures.dart'
-    extends dart:core::Object
+    extends raya:core::Object
 
 
 Function '', constructor, reflectable
@@ -438,13 +438,13 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
 Class 'A', script = 'DART_SDK/pkg/dart2bytecode/testcases/closures.dart'
-    type-params <'T1' extends dart:core::Object? (default dynamic), 'T2' extends dart:core::Object? (default dynamic)> (args: 2)
-    extends dart:core::Object
+    type-params <'T1' extends raya:core::Object? (default dynamic), 'T2' extends raya:core::Object? (default dynamic)> (args: 2)
+    extends raya:core::Object
 
 
 Function '', constructor, reflectable
@@ -461,13 +461,13 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
 
 Function 'foo', reflectable, debuggable
-    type-params <'T3' extends dart:core::Object? (default dynamic), 'T4' extends dart:core::Object? (default dynamic)>
+    type-params <'T3' extends raya:core::Object? (default dynamic), 'T4' extends raya:core::Object? (default dynamic)>
     parameters [] (required: 0)
     return-type void
 
@@ -511,11 +511,11 @@ Bytecode {
 ConstantPool {
   [0] = ClosureFunction 0
   [1] = EmptyTypeArguments
-  [2] = DirectCall 'dart:_internal::_prependTypeArguments', ArgDesc num-args 4, num-type-args 0, names []
+  [2] = DirectCall 'raya:_internal::_prependTypeArguments', ArgDesc num-args 4, num-type-args 0, names []
   [3] = Reserved
   [4] = ClosureFunction 1
   [5] = ClosureFunction 2
-  [6] = ObjectRef < dart:core::Type >
+  [6] = ObjectRef < raya:core::Type >
   [7] = TypeArgumentsField DART_SDK/pkg/dart2bytecode/testcases/closures.dart::A
   [8] = Type DART_SDK/pkg/dart2bytecode/testcases/closures.dart::A::TypeParam/0
   [9] = Type DART_SDK/pkg/dart2bytecode/testcases/closures.dart::A::TypeParam/1
@@ -525,9 +525,9 @@ ConstantPool {
   [13] = Type DART_SDK/pkg/dart2bytecode/testcases/closures.dart::A::foo::Closure/0::TypeParam/1
   [14] = Type DART_SDK/pkg/dart2bytecode/testcases/closures.dart::A::foo::Closure/1::TypeParam/0
   [15] = Type DART_SDK/pkg/dart2bytecode/testcases/closures.dart::A::foo::Closure/1::TypeParam/1
-  [16] = DirectCall 'dart:core::_GrowableList::_literal8 (constructor)', ArgDesc num-args 8, num-type-args 1, names []
+  [16] = DirectCall 'raya:core::_GrowableList::_literal8 (constructor)', ArgDesc num-args 8, num-type-args 1, names []
   [17] = Reserved
-  [18] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [18] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [19] = Reserved
   [20] = ObjectRef < DART_SDK/pkg/dart2bytecode/testcases/closures.dart::A::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/closures.dart::A::TypeParam/1, DART_SDK/pkg/dart2bytecode/testcases/closures.dart::A::foo::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/closures.dart::A::foo::TypeParam/1, DART_SDK/pkg/dart2bytecode/testcases/closures.dart::A::foo::Closure/0::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/closures.dart::A::foo::Closure/0::TypeParam/1, DART_SDK/pkg/dart2bytecode/testcases/closures.dart::A::foo::Closure/1::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/closures.dart::A::foo::Closure/1::TypeParam/1 >
   [21] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/closures.dart::callWithArgs', ArgDesc num-args 0, num-type-args 8, names []
@@ -541,14 +541,14 @@ ConstantPool {
   [29] = Reserved
   [30] = ObjectRef < DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C7, DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C8 >
   [31] = ObjectRef ArgDesc num-args 1, num-type-args 2, names []
-  [32] = ObjectRef < dart:core::List < DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C7 >, dart:core::List < DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C8 > >
+  [32] = ObjectRef < raya:core::List < DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C7 >, raya:core::List < DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C8 > >
   [33] = EndClosureFunctionScope
   [34] = AllocateClosure 0, num-elements: 4, flags: 7
   [35] = Reserved
   [36] = ObjectRef < DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C5, DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C6 >
-  [37] = ObjectRef < dart:core::List < DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C5 >, dart:core::List < DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C6 > >
+  [37] = ObjectRef < raya:core::List < DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C5 >, raya:core::List < DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C6 > >
 }
-Closure DART_SDK/pkg/dart2bytecode/testcases/closures.dart::A::foo::'nested1' type-params <'T5' extends dart:core::Object? (default dynamic), 'T6' extends dart:core::Object? (default dynamic)> () -> void
+Closure DART_SDK/pkg/dart2bytecode/testcases/closures.dart::A::foo::'nested1' type-params <'T5' extends raya:core::Object? (default dynamic), 'T6' extends raya:core::Object? (default dynamic)> () -> void
 ClosureCode {
   Entry                5
   Push                 FP[-5]
@@ -602,7 +602,7 @@ L2:
   ReturnTOS
 }
 
-Closure DART_SDK/pkg/dart2bytecode/testcases/closures.dart::A::foo::Closure/0::'nested2' type-params <'T7' extends dart:core::Object? (default dynamic), 'T8' extends dart:core::Object? (default dynamic)> () -> void
+Closure DART_SDK/pkg/dart2bytecode/testcases/closures.dart::A::foo::Closure/0::'nested2' type-params <'T7' extends raya:core::Object? (default dynamic), 'T8' extends raya:core::Object? (default dynamic)> () -> void
 ClosureCode {
   Entry                5
   Push                 FP[-5]
@@ -702,9 +702,9 @@ ClosureCode {
 }
 
 Class 'B', script = 'DART_SDK/pkg/dart2bytecode/testcases/closures.dart'
-    extends dart:core::Object
+    extends raya:core::Object
 
-Field 'foo', type = dart:core::int, getter = 'get:foo', setter = 'set:foo', reflectable, has-initializer
+Field 'foo', type = raya:core::int, getter = 'get:foo', setter = 'set:foo', reflectable, has-initializer
     value = const 0
 
 Function '', constructor, reflectable
@@ -726,7 +726,7 @@ Bytecode {
 ConstantPool {
   [0] = InstanceField DART_SDK/pkg/dart2bytecode/testcases/closures.dart::B::foo (field)
   [1] = Reserved
-  [2] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [2] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [3] = Reserved
 }
 
@@ -797,7 +797,7 @@ Bytecode {
 }
 ConstantPool {
   [0] = ClosureFunction 0
-  [1] = Type dart:core::int
+  [1] = Type raya:core::int
   [2] = ObjectRef 'y'
   [3] = SubtypeTestCache
   [4] = ClosureFunction 1
@@ -807,7 +807,7 @@ ConstantPool {
   [8] = AllocateClosure 1, num-elements: 1, flags: 0
   [9] = Reserved
   [10] = ObjectRef ArgDesc num-args 1, num-type-args 0, names []
-  [11] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [11] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [12] = Reserved
   [13] = EndClosureFunctionScope
   [14] = AllocateClosure 0, num-elements: 1, flags: 0
@@ -820,7 +820,7 @@ ConstantPool {
   [21] = AllocateClosure 2, num-elements: 1, flags: 0
   [22] = Reserved
 }
-Closure DART_SDK/pkg/dart2bytecode/testcases/closures.dart::B::topLevel::'<anonymous closure>' (dart:core::int y) -> Null
+Closure DART_SDK/pkg/dart2bytecode/testcases/closures.dart::B::topLevel::'<anonymous closure>' (raya:core::int y) -> Null
 ClosureCode {
   Entry                4
   Push                 FP[-6]
@@ -924,7 +924,7 @@ ClosureCode {
 }
 
 Class 'C', script = 'DART_SDK/pkg/dart2bytecode/testcases/closures.dart'
-    extends dart:core::Object
+    extends raya:core::Object
 
 
 Function '', constructor, reflectable
@@ -941,7 +941,7 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
@@ -1021,25 +1021,25 @@ L1:
   ReturnTOS
 }
 ConstantPool {
-  [0] = ObjectRef < dart:core::Function >
-  [1] = DirectCall 'dart:core::_GrowableList:: (constructor)', ArgDesc num-args 1, num-type-args 1, names []
+  [0] = ObjectRef < raya:core::Function >
+  [1] = DirectCall 'raya:core::_GrowableList:: (constructor)', ArgDesc num-args 1, num-type-args 1, names []
   [2] = Reserved
   [3] = ClosureFunction 0
   [4] = EndClosureFunctionScope
   [5] = AllocateClosure 0, num-elements: 1, flags: 0
   [6] = Reserved
-  [7] = InstantiatedInterfaceCall 'dart:core::List::add', ArgDesc num-args 2, num-type-args 0, names [], receiver dart:core::List < dart:core::Function >
+  [7] = InstantiatedInterfaceCall 'raya:core::List::add', ArgDesc num-args 2, num-type-args 0, names [], receiver raya:core::List < raya:core::Function >
   [8] = Reserved
   [9] = Reserved
   [10] = ClosureFunction 1
-  [11] = Type dart:core::int
+  [11] = Type raya:core::int
   [12] = ObjectRef 'ii'
   [13] = SubtypeTestCache
   [14] = EndClosureFunctionScope
   [15] = AllocateClosure 1, num-elements: 1, flags: 0
   [16] = Reserved
 }
-Closure DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C::testForLoop::'<anonymous closure>' () -> dart:core::int
+Closure DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C::testForLoop::'<anonymous closure>' () -> raya:core::int
 ClosureCode {
   Entry                2
   Push                 FP[-5]
@@ -1055,7 +1055,7 @@ ClosureCode {
   ReturnTOS
 }
 
-Closure DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C::testForLoop::'<anonymous closure>' (dart:core::int ii) -> Null
+Closure DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C::testForLoop::'<anonymous closure>' (raya:core::int ii) -> Null
 ClosureCode {
   Entry                2
   Push                 FP[-6]
@@ -1084,7 +1084,7 @@ L1:
 
 
 Function 'testForInLoop', reflectable, debuggable
-    parameters [dart:core::List < dart:core::int > 'list'] (required: 1)
+    parameters [raya:core::List < raya:core::int > 'list'] (required: 1)
     return-type void
 
 Bytecode {
@@ -1127,18 +1127,18 @@ L1:
   ReturnTOS
 }
 ConstantPool {
-  [0] = InterfaceCall 'dart:core::Iterable::get:iterator', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = InterfaceCall 'raya:core::Iterable::get:iterator', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
-  [2] = InterfaceCall 'dart:core::Iterator::moveNext', ArgDesc num-args 1, num-type-args 0, names []
+  [2] = InterfaceCall 'raya:core::Iterator::moveNext', ArgDesc num-args 1, num-type-args 0, names []
   [3] = Reserved
-  [4] = InterfaceCall 'dart:core::Iterator::get:current', ArgDesc num-args 1, num-type-args 0, names []
+  [4] = InterfaceCall 'raya:core::Iterator::get:current', ArgDesc num-args 1, num-type-args 0, names []
   [5] = Reserved
   [6] = ClosureFunction 0
   [7] = EndClosureFunctionScope
   [8] = AllocateClosure 0, num-elements: 1, flags: 0
   [9] = Reserved
   [10] = ObjectRef ArgDesc num-args 1, num-type-args 0, names []
-  [11] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [11] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [12] = Reserved
 }
 Closure DART_SDK/pkg/dart2bytecode/testcases/closures.dart::C::testForInLoop::'<anonymous closure>' () -> Null
@@ -1159,8 +1159,8 @@ ClosureCode {
 }
 
 Class 'D', script = 'DART_SDK/pkg/dart2bytecode/testcases/closures.dart'
-    type-params <'T' extends dart:core::Object? (default dynamic)> (args: 1)
-    extends dart:core::Object
+    type-params <'T' extends raya:core::Object? (default dynamic)> (args: 1)
+    extends raya:core::Object
 
 
 Function '', constructor, reflectable
@@ -1177,7 +1177,7 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
@@ -1309,9 +1309,9 @@ ClosureCode {
 }
 
 Class 'E', script = 'DART_SDK/pkg/dart2bytecode/testcases/closures.dart', abstract
-    extends dart:core::Object
+    extends raya:core::Object
 
-Field 'foo1', type = FunctionType (dart:core::int, dart:core::int) -> dart:core::int, getter = 'get:foo1', setter = 'set:foo1', reflectable, is-late
+Field 'foo1', type = FunctionType (raya:core::int, raya:core::int) -> raya:core::int, getter = 'get:foo1', setter = 'set:foo1', reflectable, is-late
     value = null
 
 Function '', constructor, reflectable
@@ -1332,22 +1332,22 @@ Bytecode {
 ConstantPool {
   [0] = InstanceField DART_SDK/pkg/dart2bytecode/testcases/closures.dart::E::foo1 (field)
   [1] = Reserved
-  [2] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [2] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [3] = Reserved
 }
 
 
 Function 'get:foo2', getter, abstract, reflectable, debuggable
     parameters [] (required: 0)
-    return-type FunctionType <'T' extends dart:core::Object? (default dynamic)> (null::TypeParam/0, null::TypeParam/0) -> dart:core::int
+    return-type FunctionType <'T' extends raya:core::Object? (default dynamic)> (null::TypeParam/0, null::TypeParam/0) -> raya:core::int
 
 Function 'evalArg1', abstract, reflectable, debuggable
     parameters [] (required: 0)
-    return-type dart:core::int
+    return-type raya:core::int
 
 Function 'evalArg2', abstract, reflectable, debuggable
     parameters [] (required: 0)
-    return-type dart:core::int
+    return-type raya:core::int
 
 Function 'getE', abstract, reflectable, debuggable
     parameters [] (required: 0)
@@ -1355,7 +1355,7 @@ Function 'getE', abstract, reflectable, debuggable
 
 Function 'testCallThroughGetter1', reflectable, debuggable
     parameters [] (required: 0)
-    return-type dart:core::int
+    return-type raya:core::int
 
 Bytecode {
   Entry                3
@@ -1388,7 +1388,7 @@ ConstantPool {
 
 Function 'testCallThroughGetter2', reflectable, debuggable
     parameters [] (required: 0)
-    return-type dart:core::int
+    return-type raya:core::int
 
 Bytecode {
   Entry                3
@@ -1414,7 +1414,7 @@ ConstantPool {
   [1] = Reserved
   [2] = InterfaceCall 'DART_SDK/pkg/dart2bytecode/testcases/closures.dart::E::evalArg2', ArgDesc num-args 1, num-type-args 0, names []
   [3] = Reserved
-  [4] = ObjectRef < dart:core::int >
+  [4] = ObjectRef < raya:core::int >
   [5] = InterfaceCall 'DART_SDK/pkg/dart2bytecode/testcases/closures.dart::E::get:foo2', ArgDesc num-args 1, num-type-args 0, names []
   [6] = Reserved
   [7] = ObjectRef ArgDesc num-args 3, num-type-args 1, names []
@@ -1423,7 +1423,7 @@ ConstantPool {
 
 Function 'testCallThroughGetter3', reflectable, debuggable
     parameters [] (required: 0)
-    return-type dart:core::int
+    return-type raya:core::int
 
 Bytecode {
   Entry                4
@@ -1454,7 +1454,7 @@ ConstantPool {
   [3] = Reserved
   [4] = InterfaceCall 'DART_SDK/pkg/dart2bytecode/testcases/closures.dart::E::evalArg2', ArgDesc num-args 1, num-type-args 0, names []
   [5] = Reserved
-  [6] = ObjectRef < dart:core::int >
+  [6] = ObjectRef < raya:core::int >
   [7] = InterfaceCall 'DART_SDK/pkg/dart2bytecode/testcases/closures.dart::E::get:foo2', ArgDesc num-args 1, num-type-args 0, names []
   [8] = Reserved
   [9] = ObjectRef ArgDesc num-args 3, num-type-args 1, names []

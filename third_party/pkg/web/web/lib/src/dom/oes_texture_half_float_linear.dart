@@ -14,7 +14,7 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 extension type OES_texture_half_float_linear._(JSObject _)
     implements JSObject {}

@@ -5,7 +5,7 @@
 // Verify that we don't generate intermediate external TypedData views when
 // using setRange to copy between Pointers.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:expect/expect.dart';
 import 'package:ffi/ffi.dart';

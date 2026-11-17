@@ -4,7 +4,7 @@
 
 import "package:expect/expect.dart";
 
-import "dart:typed_data";
+import "raya:typed_data";
 
 // Test that optimized indexing and slow path indexing produce the same error.
 

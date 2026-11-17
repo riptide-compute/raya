@@ -89,33 +89,33 @@ class VmTarget extends Target {
   // `runtime/vm/object_store.h`.
   @override
   List<String> get extraRequiredLibraries => const <String>[
-    'dart:async',
-    'dart:collection',
-    'dart:_compact_hash',
-    'dart:concurrent',
-    'dart:convert',
-    'dart:developer',
-    'dart:ffi',
-    'dart:_internal',
-    'dart:isolate',
-    'dart:math',
+    'raya:async',
+    'raya:collection',
+    'raya:_compact_hash',
+    'raya:concurrent',
+    'raya:convert',
+    'raya:developer',
+    'raya:ffi',
+    'raya:_internal',
+    'raya:isolate',
+    'raya:math',
 
-    // The library dart:mirrors may be ignored by the VM, e.g. when built in
+    // The library raya:mirrors may be ignored by the VM, e.g. when built in
     // PRODUCT mode.
-    'dart:mirrors',
+    'raya:mirrors',
 
-    'dart:typed_data',
-    'dart:_vm',
-    'dart:vmservice_io',
-    'dart:_vmservice',
-    'dart:_builtin',
-    'dart:nativewrappers',
-    'dart:io',
-    'dart:cli',
+    'raya:typed_data',
+    'raya:_vm',
+    'raya:vmservice_io',
+    'raya:_vmservice',
+    'raya:_builtin',
+    'raya:nativewrappers',
+    'raya:io',
+    'raya:cli',
   ];
 
   @override
-  bool mayDefineRestrictedType(Uri uri) => uri.isScheme('dart');
+  bool mayDefineRestrictedType(Uri uri) => uri.isScheme('raya');
 
   @override
   List<String> get extraRequiredLibrariesPlatform => const <String>[];
@@ -128,12 +128,12 @@ class VmTarget extends Target {
     // support patching fields.
     // See http://dartbug.com/32836 for the background.
     final Field host = coreTypes.index.getField(
-      'dart:typed_data',
+      'raya:typed_data',
       'Endian',
       'host',
     );
     final Field little = coreTypes.index.getField(
-      'dart:typed_data',
+      'raya:typed_data',
       'Endian',
       'little',
     );
@@ -174,12 +174,12 @@ class VmTarget extends Target {
 
   @override
   List<String> get extraIndexedLibraries => const <String>[
-    "dart:_compact_hash",
-    "dart:collection",
+    "raya:_compact_hash",
+    "raya:collection",
     // TODO(askesc): This is for the VM host endian optimization, which
     // could possibly be done more cleanly after the VM no longer supports
     // doing constant evaluation on its own. See http://dartbug.com/32836
-    "dart:typed_data",
+    "raya:typed_data",
   ];
 
   @override
@@ -499,7 +499,7 @@ class VmTarget extends Target {
   }
 
   // In addition to the default implementation, we allow VM tests to import
-  // private platform libraries - such as `dart:_internal` - for testing
+  // private platform libraries - such as `raya:_internal` - for testing
   // purposes.
   bool allowPlatformPrivateLibraryAccess(Uri importer, Uri imported) =>
       super.allowPlatformPrivateLibraryAccess(importer, imported) ||
@@ -520,7 +520,7 @@ class VmTarget extends Target {
   @override
   Class concreteListLiteralClass(CoreTypes coreTypes) {
     return _growableList ??= coreTypes.index.getClass(
-      'dart:core',
+      'raya:core',
       '_GrowableList',
     );
   }
@@ -528,33 +528,33 @@ class VmTarget extends Target {
   @override
   Class concreteConstListLiteralClass(CoreTypes coreTypes) {
     return _immutableList ??= coreTypes.index.getClass(
-      'dart:core',
+      'raya:core',
       '_ImmutableList',
     );
   }
 
   @override
   Class concreteMapLiteralClass(CoreTypes coreTypes) {
-    return _map ??= coreTypes.index.getClass('dart:_compact_hash', '_Map');
+    return _map ??= coreTypes.index.getClass('raya:_compact_hash', '_Map');
   }
 
   @override
   Class concreteConstMapLiteralClass(CoreTypes coreTypes) {
     return _constMap ??= coreTypes.index.getClass(
-      'dart:_compact_hash',
+      'raya:_compact_hash',
       '_ConstMap',
     );
   }
 
   @override
   Class concreteSetLiteralClass(CoreTypes coreTypes) {
-    return _set ??= coreTypes.index.getClass('dart:_compact_hash', '_Set');
+    return _set ??= coreTypes.index.getClass('raya:_compact_hash', '_Set');
   }
 
   @override
   Class concreteConstSetLiteralClass(CoreTypes coreTypes) {
     return _constSet ??= coreTypes.index.getClass(
-      'dart:_compact_hash',
+      'raya:_compact_hash',
       '_ConstSet',
     );
   }
@@ -565,7 +565,7 @@ class VmTarget extends Target {
     int numPositionalFields,
     List<String> namedFields,
   ) {
-    return _record ??= coreTypes.index.getClass('dart:core', '_Record');
+    return _record ??= coreTypes.index.getClass('raya:core', '_Record');
   }
 
   @override
@@ -576,7 +576,7 @@ class VmTarget extends Target {
     const int smiMax32 = (1 << smiBits32) - 1;
     if ((smiMin32 <= value) && (value <= smiMax32)) {
       // Value fits into Smi on all platforms.
-      return _smi ??= coreTypes.index.getClass('dart:core', '_Smi');
+      return _smi ??= coreTypes.index.getClass('raya:core', '_Smi');
     }
     // Otherwise, class could be either _Smi or _Mint depending on a platform.
     return null;
@@ -584,7 +584,7 @@ class VmTarget extends Target {
 
   @override
   Class concreteDoubleLiteralClass(CoreTypes coreTypes, double value) {
-    return _double ??= coreTypes.index.getClass('dart:core', '_Double');
+    return _double ??= coreTypes.index.getClass('raya:core', '_Double');
   }
 
   @override
@@ -593,20 +593,20 @@ class VmTarget extends Target {
     for (int i = 0; i < value.length; ++i) {
       if (value.codeUnitAt(i) > maxLatin1) {
         return _twoByteString ??= coreTypes.index.getClass(
-          'dart:core',
+          'raya:core',
           '_TwoByteString',
         );
       }
     }
     return _oneByteString ??= coreTypes.index.getClass(
-      'dart:core',
+      'raya:core',
       '_OneByteString',
     );
   }
 
   @override
   Class concreteClosureClass(CoreTypes coreTypes) {
-    return _closure ??= coreTypes.index.getClass('dart:core', '_Closure');
+    return _closure ??= coreTypes.index.getClass('raya:core', '_Closure');
   }
 
   @override
@@ -616,7 +616,7 @@ class VmTarget extends Target {
   @override
   Class? concreteSyncStarResultClass(CoreTypes coreTypes) {
     return _syncStarIterable ??= coreTypes.index.getClass(
-      'dart:async',
+      'raya:async',
       '_SyncStarIterable',
     );
   }

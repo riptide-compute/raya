@@ -6,7 +6,7 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 typedef VoidCallback = JSFunction;
 typedef StringCallback = JSFunction;

@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:pub/src/language_version.dart';
 import 'package:pub_semver/pub_semver.dart';

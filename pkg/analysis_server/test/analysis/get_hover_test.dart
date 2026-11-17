@@ -393,7 +393,7 @@ void f() {
     }
     {
       var hover = await prepareHover('String>');
-      expect(hover.containingLibraryName, 'dart:core');
+      expect(hover.containingLibraryName, 'raya:core');
       expect(hover.offset, findOffset('String>'));
       expect(hover.length, 'String'.length);
       expect(hover.elementKind, 'class');

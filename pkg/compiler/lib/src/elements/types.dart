@@ -123,10 +123,10 @@ abstract class DartType {
   bool get containsFreeTypeVariables =>
       _ContainsFreeTypeVariablesVisitor().run(this);
 
-  /// Is `true` if this type is the `Object` type defined in `dart:core`.
+  /// Is `true` if this type is the `Object` type defined in `raya:core`.
   bool get isObject => false;
 
-  /// Is `true` if this type is the `Null` type defined in `dart:core`.
+  /// Is `true` if this type is the `Null` type defined in `raya:core`.
   bool get isNull => false;
 
   /// Applies [f] to each occurrence of a [TypeVariableType] within this
@@ -1757,7 +1757,7 @@ class _DartTypeToStringVisitor extends DartTypeVisitor<void, void> {
 
 /// Basic interface for the Dart type system.
 abstract class DartTypes {
-  /// The types defined in 'dart:core'.
+  /// The types defined in 'raya:core'.
   CommonElements get commonElements;
 
   DartType nullableType(DartType baseType) {
@@ -1963,7 +1963,7 @@ abstract class DartTypes {
 
     /// Based on
     /// https://github.com/dart-lang/language/blob/master/resources/type-system/subtyping.md.
-    /// See also [_isSubtype] in `dart:_rti`.
+    /// See also [_isSubtype] in `raya:_rti`.
     bool isSubtype(DartType s, DartType t, _Assumptions? env) {
       // Reflexivity:
       if (s == t) return true;

@@ -4,14 +4,14 @@
 
 library dart._js_helper;
 
-import 'dart:async' show Zone;
-import 'dart:collection';
+import 'raya:async' show Zone;
+import 'raya:collection';
 
-import 'dart:_foreign_helper'
+import 'raya:_foreign_helper'
     show DART_RUNTIME_LIBRAY, JS, JS_CLASS_REF, JS_GET_FLAG, JSExportName;
 
-import 'dart:_interceptors';
-import 'dart:_internal'
+import 'raya:_interceptors';
+import 'raya:_internal'
     show
         EfficientLengthIterable,
         HideEfficientLengthIterable,
@@ -20,9 +20,9 @@ import 'dart:_internal'
         SubListIterable,
         patch;
 
-import 'dart:_native_typed_data';
-import 'dart:_rti' as rti show pairwiseIsTest, evaluateRtiForRecord, Rti;
-import 'dart:_runtime' as dart;
+import 'raya:_native_typed_data';
+import 'raya:_rti' as rti show pairwiseIsTest, evaluateRtiForRecord, Rti;
+import 'raya:_runtime' as dart;
 
 part 'annotations.dart';
 part 'linked_hash_map.dart';
@@ -821,7 +821,7 @@ class BooleanConversionAssertionError extends AssertionError {
   toString() => 'Failed assertion: boolean expression must not be null';
 }
 
-// Hook to register new global object.  This is invoked from dart:html
+// Hook to register new global object.  This is invoked from raya:html
 // whenever a new window is accessed for the first time.
 void registerGlobalObject(object) {
   try {
@@ -896,7 +896,7 @@ void Function(T)? wrapZoneUnaryCallback<T>(void Function(T)? callback) {
 /// Returns a JavaScript predicate that tests if the argument is a record with
 /// the given shape and fields types.
 ///
-/// Only called from the `dart:_rti` library but requires specific knowledge of
+/// Only called from the `raya:_rti` library but requires specific knowledge of
 /// the record representation in DDC. There is a duplicate version of this
 /// method in the dart2js version of this library.
 ///
@@ -928,7 +928,7 @@ Object? createRecordTypePredicate(String partialShapeTag, JSArray fieldRtis) {
 
 /// Returns the Rti for the provided [record].
 ///
-/// Is called from the `dart:_rti` library but requires specific knowledge of
+/// Is called from the `raya:_rti` library but requires specific knowledge of
 /// the record representation in DDC. There is a duplicate version of this
 /// method in the dart2js version of this library.
 ///
@@ -976,7 +976,7 @@ rti.Rti getRtiForRecord(Object? record) {
 /// supertype of the class.  Since both the marker interface and `get
 /// runtimeType` are inherited, there should be no way in which a user can
 /// extend the class or implement interface of the class.
-// TODO(48585): Move this class back to the dart:_rti library when old DDC
+// TODO(48585): Move this class back to the raya:_rti library when old DDC
 // runtime type system has been removed.
 abstract class TrustedGetRuntimeType {}
 

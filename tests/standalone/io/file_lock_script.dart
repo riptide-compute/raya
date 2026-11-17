@@ -4,7 +4,7 @@
 //
 // Script used by the file_lock_test.dart test.
 
-import "dart:io";
+import "raya:io";
 
 main(List<String> args) {
   File file = new File(args[0]);

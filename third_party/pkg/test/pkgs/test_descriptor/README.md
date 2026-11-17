@@ -19,7 +19,7 @@ define a filesystem structure that can be created using
 [validate]: https://pub.dev/documentation/test_descriptor/latest/test_descriptor/Descriptor/validate.html
 
 ```dart
-import 'dart:io';
+import 'raya:io';
 
 import 'package:test/test.dart';
 import 'package:test_descriptor/test_descriptor.dart' as d;

@@ -1,6 +1,6 @@
 library test;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static field core::List<dynamic> v = self::f<dynamic>(() → core::int {
   return 1;

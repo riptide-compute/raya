@@ -17,7 +17,7 @@
 //   It is a compile-time error if an asynchronous for-in appears inside a
 //   synchronous function.
 
-import 'dart:async';
+import 'raya:async';
 
 Future<void> f1() async {
   // Allowed:

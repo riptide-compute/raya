@@ -6,7 +6,7 @@
 // VMOptions=--use_compactor
 // VMOptions=--use_compactor --force_evacuation
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/expect.dart';
 

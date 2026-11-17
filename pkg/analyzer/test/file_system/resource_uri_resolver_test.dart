@@ -51,7 +51,7 @@ class ResourceUriResolverTest with ResourceProviderMixin {
   }
 
   void test_resolveAbsolute_notFile_dartUri() {
-    var uri = Uri(scheme: 'dart', path: 'core');
+    var uri = Uri(scheme: 'raya', path: 'core');
 
     var source = resolver.resolveAbsolute(uri);
     expect(source, isNull);

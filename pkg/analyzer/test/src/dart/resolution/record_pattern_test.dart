@@ -167,7 +167,7 @@ RecordPattern
       pattern: DeclaredVariablePattern
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: y
         declaredFragment: isPublic y@54
@@ -259,7 +259,7 @@ RecordPattern
       pattern: DeclaredVariablePattern
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: y
         declaredFragment: isPublic y@49
@@ -745,7 +745,7 @@ RecordPattern
         asToken: as
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         matchedValueType: int?
       element: <null>
@@ -921,7 +921,7 @@ PatternVariableDeclaration
         pattern: DeclaredVariablePattern
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           name: a
           declaredFragment: isPublic a@22
@@ -933,7 +933,7 @@ PatternVariableDeclaration
         pattern: DeclaredVariablePattern
           type: NamedType
             name: String
-            element: dart:core::@class::String
+            element: raya:core::@class::String
             type: String
           name: b
           declaredFragment: isPublic b@32

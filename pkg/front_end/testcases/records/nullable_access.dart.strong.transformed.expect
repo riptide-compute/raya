@@ -13,7 +13,7 @@ library;
 //              ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method method((core::int, {required a: core::String})? r) → dynamic {
   core::int l0 = invalid-expression "pkg/front_end/testcases/records/nullable_access.dart:6:14: Error: Property '\$1' cannot be accessed on '(int, {String a})?' because it is potentially null.

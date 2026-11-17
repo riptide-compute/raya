@@ -4,7 +4,7 @@
 
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:compiler/src/dart2js.dart' as cmdline;
 

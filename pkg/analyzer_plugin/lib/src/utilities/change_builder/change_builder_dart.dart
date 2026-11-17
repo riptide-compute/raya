@@ -2519,7 +2519,7 @@ class DartFileEditBuilderImpl extends FileEditBuilderImpl
     // Insert imports: between existing imports.
     if (importDirectives.isNotEmpty) {
       for (var import in importList) {
-        var isDart = import.uriText.startsWith('dart:');
+        var isDart = import.uriText.startsWith('raya:');
         var isPackage = import.uriText.startsWith('package:');
         var inserted = false;
 
@@ -2660,7 +2660,7 @@ class DartFileEditBuilderImpl extends FileEditBuilderImpl
         for (var existingImport in importDirectives) {
           var existingUri = existingImport.uri.stringValue ?? '';
 
-          var isExistingDart = existingUri.startsWith('dart:');
+          var isExistingDart = existingUri.startsWith('raya:');
           var isExistingPackage = existingUri.startsWith('package:');
           var isExistingRelative = !existingUri.contains(':');
           var isReplacement =

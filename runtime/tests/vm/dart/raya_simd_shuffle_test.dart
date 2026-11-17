@@ -2,7 +2,7 @@
 // mask (256 each, constant at the call site so the VM lowers them) equals the
 // lane-by-lane reference, bit for bit. Generated; see RAYA_PATCHES.md.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 

@@ -18,7 +18,7 @@ library;
 //                                         ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class A<X extends core::num> extends core::Object {
   constructor foo(self::A::X x) → self::A<self::A::X>

@@ -8,7 +8,7 @@
 
 library test.instance_members;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 import 'package:expect/expect.dart';
 
 import 'declarations_model.dart' as declarations_model;

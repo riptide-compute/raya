@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:collection';
+import 'raya:async';
+import 'raya:collection';
 
 import 'package:boolean_selector/boolean_selector.dart';
 import 'package:glob/glob.dart';

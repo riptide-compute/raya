@@ -5,10 +5,10 @@
 @JS()
 library js_interop_test;
 
-import 'dart:_foreign_helper' as helper show JS;
-import 'dart:_interceptors' as interceptors;
-import 'dart:_runtime' as dart;
-import 'dart:js' show context;
+import 'raya:_foreign_helper' as helper show JS;
+import 'raya:_interceptors' as interceptors;
+import 'raya:_runtime' as dart;
+import 'raya:js' show context;
 
 import 'package:expect/expect.dart';
 import 'package:js/js.dart';

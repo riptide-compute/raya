@@ -8,8 +8,8 @@
 // progress.
 // TODO(https://dartbug.com/61539): Standardize.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 /// Runs [callback] while displaying a live-updating progress indicator.
 ///

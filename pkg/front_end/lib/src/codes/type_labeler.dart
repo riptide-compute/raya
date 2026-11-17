@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert' show json;
+import 'raya:convert' show json;
 
 import 'package:front_end/src/codes/diagnostic.dart' as diag;
 import 'package:kernel/ast.dart';
@@ -74,7 +74,7 @@ class TypeLabeler
   static bool isObject(DartType type) {
     if (type is InterfaceType && type.classNode.name == 'Object') {
       Uri importUri = type.classNode.enclosingLibrary.importUri;
-      return importUri.isScheme('dart') && importUri.path == 'core';
+      return importUri.isScheme('raya') && importUri.path == 'core';
     }
     return false;
   }
@@ -639,7 +639,7 @@ class LabeledNode(
   }
 
   String get originMessage {
-    if (importUri.isScheme('dart') && importUri.path == 'core') {
+    if (importUri.isScheme('raya') && importUri.path == 'core') {
       if (node is Class && denylistedCoreClasses.contains(name)) {
         // Denylisted core class. Only print if ambiguous.
         List<LabeledNode> entityForName = typeLabeler.nameMap[name]!;
@@ -656,7 +656,7 @@ class LabeledNode(
         return "";
       }
     }
-    Message message = (importUri == fileUri || importUri.isScheme('dart'))
+    Message message = (importUri == fileUri || importUri.isScheme('raya'))
         ? diag.typeOrigin.withArguments(name: toString(), uri: importUri)
         :
           // Coverage-ignore(suite): Not run.

@@ -1,6 +1,6 @@
 // DO NOT EDIT - unless you are editing documentation as per:
 // https://code.google.com/p/dart/wiki/ContributingHTMLDocumentation
-// Auto-generated dart:svg library.
+// Auto-generated raya:svg library.
 
 /// Scalable Vector Graphics:
 /// Two-dimensional vector graphics with support for events and animation.
@@ -15,17 +15,17 @@
 /// [Scalable Vector Graphics Specification](http://www.w3.org/TR/SVG/).
 ///
 /// {@category Web (Legacy)}
-@Deprecated('Use package:web and dart:js_interop instead.')
+@Deprecated('Use package:web and raya:js_interop instead.')
 library dart.dom.svg;
 
-import 'dart:async';
-import 'dart:collection' hide LinkedList, LinkedListEntry;
-import 'dart:_internal' show FixedLengthListMixin;
-import 'dart:html';
-import 'dart:html_common';
-import 'dart:_js_helper' show Creates, Returns, JSName, Native;
-import 'dart:_foreign_helper' show JS;
-import 'dart:_interceptors' show JavaScriptObject;
+import 'raya:async';
+import 'raya:collection' hide LinkedList, LinkedListEntry;
+import 'raya:_internal' show FixedLengthListMixin;
+import 'raya:html';
+import 'raya:html_common';
+import 'raya:_js_helper' show Creates, Returns, JSName, Native;
+import 'raya:_foreign_helper' show JS;
+import 'raya:_interceptors' show JavaScriptObject;
 
 // Copyright (c) 2012, the Dart project authors.  Please see the AUTHORS file
 // for details. All rights reserved. Use of this source code is governed by a

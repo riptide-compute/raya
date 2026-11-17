@@ -12,8 +12,8 @@
 ///   directories, and computing the command line and arguments to be run.
 library;
 
-import 'dart:io';
-import 'dart:math';
+import 'raya:io';
+import 'raya:math';
 
 import "package:status_file/expectation.dart";
 import 'package:test_runner/src/compiler_configuration.dart';

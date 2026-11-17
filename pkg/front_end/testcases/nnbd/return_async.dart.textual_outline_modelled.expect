@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 
 Future<void> allYield() async {}
 

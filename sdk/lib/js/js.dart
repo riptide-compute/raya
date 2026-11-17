@@ -5,7 +5,7 @@
 /// Low-level support for interoperating with JavaScript.
 ///
 /// > [!Note]
-/// > You should usually use `dart:js_interop` instead of this library.
+/// > You should usually use `raya:js_interop` instead of this library.
 /// > To learn more, check out the
 /// > [JS interop documentation](https://dart.dev/interop/js-interop).
 ///
@@ -30,14 +30,14 @@
 /// The following example shows an alert dialog via a JavaScript call to the
 /// global function `alert()`:
 ///
-///     import 'dart:js';
+///     import 'raya:js';
 ///
 ///     main() => context.callMethod('alert', ['Hello from Dart!']);
 ///
 /// This example shows how to create a [JsObject] from a JavaScript constructor
 /// and access its properties:
 ///
-///     import 'dart:js';
+///     import 'raya:js';
 ///
 ///     main() {
 ///       var object = JsObject(context['Object']);
@@ -84,12 +84,12 @@
 ///     var jsArray = JsObject.jsify([1, 2, 3]);
 ///
 /// {@category Web (Legacy)}
-@Deprecated('Use dart:js_interop instead.')
+@Deprecated('Use raya:js_interop instead.')
 library dart.js;
 
-import 'dart:collection' show ListMixin;
+import 'raya:collection' show ListMixin;
 
-export 'dart:js_util' show allowInterop, allowInteropCaptureThis;
+export 'raya:js_util' show allowInterop, allowInteropCaptureThis;
 
 /// The JavaScript global object, usually `window`.
 external JsObject get context;

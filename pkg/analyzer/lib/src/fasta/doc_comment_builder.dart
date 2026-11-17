@@ -864,7 +864,7 @@ class DocImportStringScanner extends StringScanner {
   /// ```dart
   /// int x = 0;
   /// /// Text.
-  /// /// @docImport 'dart:math'
+  /// /// @docImport 'raya:math'
   /// // ignore: some_linter_rule
   /// ///     as math
   /// ///     show max;

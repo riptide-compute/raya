@@ -4,8 +4,8 @@
 //
 // VMOptions=--new_gen_semi_max_size=1
 
-import 'dart:_internal' show VMInternalsForTesting;
-import 'dart:developer';
+import 'raya:_internal' show VMInternalsForTesting;
+import 'raya:developer';
 import 'package:expect/expect.dart';
 
 var g_arr = List<List<int>?>.filled(1000, null);

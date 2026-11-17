@@ -6,8 +6,8 @@
 
 library ImportCoreNoPrefixTest.dart;
 
-import "dart:core";
+import "raya:core";
 
 main() {
-  print('"dart:core" imported.');
+  print('"raya:core" imported.');
 }

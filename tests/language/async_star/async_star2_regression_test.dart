@@ -4,7 +4,7 @@
 
 library async_start_test;
 
-import "dart:async";
+import "raya:async";
 
 import "package:expect/expect.dart";
 

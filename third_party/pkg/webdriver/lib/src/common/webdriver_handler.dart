@@ -1,4 +1,4 @@
-import 'dart:math';
+import 'raya:math';
 
 import '../../async_core.dart';
 import 'request.dart';

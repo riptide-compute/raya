@@ -5,7 +5,7 @@
 // Test that static const fields are accessible by reflection.
 // Regression test for http://dartbug.com/23811.
 
-import "dart:mirrors";
+import "raya:mirrors";
 
 import "package:expect/expect.dart";
 

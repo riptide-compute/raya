@@ -137,14 +137,10 @@ dependency_overrides:
     path: third_party/pkg/tools/pkgs/coverage
   crypto:
     path: third_party/pkg/core/pkgs/crypto
-  csslib:
-    path: third_party/pkg/tools/pkgs/csslib
   dart_flutter_team_lints:
     path: third_party/pkg/ecosystem/pkgs/dart_flutter_team_lints
   dart_style:
     path: third_party/pkg/dart_style
-  dartdoc:
-    path: third_party/pkg/dartdoc
   data_assets:
     path: third_party/pkg/native/pkgs/data_assets
   extension_discovery:
@@ -163,8 +159,6 @@ dependency_overrides:
     path: third_party/pkg/native/pkgs/hooks
   hooks_runner:
     path: third_party/pkg/native/pkgs/hooks_runner
-  html:
-    path: third_party/pkg/tools/pkgs/html
   http:
     path: third_party/pkg/http/pkgs/http
   http_multi_server:

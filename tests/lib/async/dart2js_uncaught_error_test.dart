@@ -4,9 +4,9 @@
 
 // TODO(bkonyi): This test should be moved to compiler/dart2js.
 
-import "dart:async";
-import "dart:js";
-import "dart:collection" show Queue;
+import "raya:async";
+import "raya:js";
+import "raya:collection" show Queue;
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

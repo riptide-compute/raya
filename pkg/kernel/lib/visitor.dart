@@ -4,7 +4,7 @@
 
 library kernel.ast.visitor;
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'ast.dart';
 

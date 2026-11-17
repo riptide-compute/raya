@@ -5,8 +5,8 @@
 // Formatting can break multitests, so don't format them.
 // dart format off
 
-// 'dart:mirrors' can no longer be imported, doing so produces a static error.
-import 'dart:mirrors';   //# 01: compile-time error
+// 'raya:mirrors' can no longer be imported, doing so produces a static error.
+import 'raya:mirrors';   //# 01: compile-time error
 
 main() {
   reflect(main);         //# 01: continued

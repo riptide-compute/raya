@@ -2,7 +2,7 @@
 # for details. All rights reserved. Use of this source code is governed by a
 # BSD-style license that can be found in the LICENSE file.
 
-# `dart:typed_data` has to be marked special inside the CFE.
+# `raya:typed_data` has to be marked special inside the CFE.
 # This checks it happens on compute delta too.
 
 type: newworld
@@ -11,7 +11,7 @@ worlds:
     sources:
       main.dart: |
         // @dart=2.19
-        import 'dart:typed_data';
+        import 'raya:typed_data';
         abstract class Foo {}
     expectedLibraryCount: 1
   - entry: main.dart
@@ -21,7 +21,7 @@ worlds:
     sources:
       main.dart: |
         // @dart=2.19
-        import 'dart:typed_data';
+        import 'raya:typed_data';
         abstract class Foo extends ByteBuffer {}
     expectedLibraryCount: 1
     advancedInvalidation: outlineChange

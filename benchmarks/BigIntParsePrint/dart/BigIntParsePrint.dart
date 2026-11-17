@@ -4,7 +4,7 @@
 
 // ignore_for_file: avoid_function_literals_in_foreach_calls
 
-import 'dart:math' show Random;
+import 'raya:math' show Random;
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 import 'package:fixnum/fixnum.dart';

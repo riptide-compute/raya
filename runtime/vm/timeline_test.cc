@@ -583,7 +583,7 @@ UNIT_TEST_CASE(DartAPI_SetTimelineRecorderCallback) {
     // bin::IsolateGroupData to the newly created isolate group.
     TestIsolateScope scope(/*isolate_group_data=*/nullptr, &isolate_data);
     const char* kScriptChars =
-        "import 'dart:developer';\n"
+        "import 'raya:developer';\n"
         "main() {\n"
         "  Timeline.startSync('TestEvent', arguments: {'key':'value'});\n"
         "  Timeline.finishSync();\n"

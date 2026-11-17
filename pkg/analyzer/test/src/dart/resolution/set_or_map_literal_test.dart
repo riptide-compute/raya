@@ -31,7 +31,7 @@ SetOrMapLiteral
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   leftBracket: {
@@ -56,11 +56,11 @@ SetOrMapLiteral
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
       NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
     rightBracket: >
   leftBracket: {

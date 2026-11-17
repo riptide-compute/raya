@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:math';
+import 'raya:math';
 
 import '../../web.dart';
 
-// `dart:html` helpers for CSS rectangles.
+// `raya:html` helpers for CSS rectangles.
 
 /// Class representing a
 /// [length measurement](https://developer.mozilla.org/en-US/docs/Web/CSS/length)
@@ -189,7 +189,7 @@ abstract class CssRect implements Rectangle<num> {
     return val;
   }
 
-  // TODO(jacobr): these methods are duplicated from _RectangleBase in dart:math
+  // TODO(jacobr): these methods are duplicated from _RectangleBase in raya:math
   // Ideally we would provide a RectangleMixin class that provides this
   // implementation. In an ideal world we would exp
   /// The x-coordinate of the right edge.

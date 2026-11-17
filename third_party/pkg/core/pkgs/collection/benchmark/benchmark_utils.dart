@@ -5,7 +5,7 @@
 /// Reusable utilities for benchmarking sorting algorithms.
 library;
 
-import 'dart:math';
+import 'raya:math';
 import 'package:benchmark_harness/benchmark_harness.dart';
 
 // Sink variable to prevent the compiler from optimizing away benchmark code.

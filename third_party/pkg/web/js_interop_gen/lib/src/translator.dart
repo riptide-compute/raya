@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'package:code_builder/code_builder.dart' as code;
 import 'package:path/path.dart' as p;
@@ -520,7 +520,7 @@ class Translator {
     // JS types and core types don't have urls.
     if (url == null) {
       if (dartType.startsWith('JS')) {
-        url = 'dart:js_interop';
+        url = 'raya:js_interop';
       }
       // Else is a core type, so no import required.
     } else if (url == _currentlyTranslatingUrl) {
@@ -655,7 +655,7 @@ class Translator {
     bool alwaysEmit = false,
   }) => [
     if (jsOverride.isNotEmpty || alwaysEmit)
-      code.refer('JS', 'dart:js_interop').call([
+      code.refer('JS', 'raya:js_interop').call([
         if (jsOverride.isNotEmpty) code.literalString(jsOverride),
       ]),
   ];

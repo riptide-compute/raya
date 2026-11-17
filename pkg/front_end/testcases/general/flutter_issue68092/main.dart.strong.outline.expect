@@ -8,7 +8,7 @@ static method main() → void
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class DynamicDispatchRegistry<T extends core::Function> extends core::Object {
   synthetic constructor •() → self2::DynamicDispatchRegistry<self2::DynamicDispatchRegistry::T>

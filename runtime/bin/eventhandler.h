@@ -318,7 +318,7 @@ class DescriptorInfoSingleMixin : public DI {
   }
 
   virtual void RemovePort(Dart_Port port) {
-    // TODO(dart:io): Find out where we call RemovePort() with the invalid
+    // TODO(raya:io): Find out where we call RemovePort() with the invalid
     // port. Afterwards remove the part in the ASSERT here.
     ASSERT(port_ == 0 || port_ == port);
     port_ = 0;

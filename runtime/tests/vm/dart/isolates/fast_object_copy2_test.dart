@@ -8,10 +8,10 @@
 // VMOptions=--enable-fast-object-copy --gc-on-foc-slow-path --force-evacuation
 // VMOptions=--test_il_serialization
 
-import 'dart:async';
-import 'dart:ffi';
-import 'dart:isolate';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:ffi';
+import 'raya:isolate';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 import 'package:ffi/ffi.dart';

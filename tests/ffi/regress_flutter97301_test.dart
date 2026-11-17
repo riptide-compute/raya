@@ -6,7 +6,7 @@
 // used when converting Pointer to TypedData.
 // Regression test for https://github.com/flutter/flutter/issues/97301.
 
-import "dart:ffi";
+import "raya:ffi";
 import "package:ffi/ffi.dart";
 
 @pragma("vm:never-inline")

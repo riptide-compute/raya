@@ -119,7 +119,7 @@ library;
 //     ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension S on core::int {
   method test = self::S|test;

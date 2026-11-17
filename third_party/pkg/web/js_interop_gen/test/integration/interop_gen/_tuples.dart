@@ -1,7 +1,7 @@
 // ignore_for_file: unnecessary_parenthesis
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'dart:js_interop' as _i1;
+import 'raya:js_interop' as _i1;
 
 extension type JSTuple2<A extends _i1.JSAny?, B extends _i1.JSAny?>._(
   _i1.JSArray<_i1.JSAny?> _

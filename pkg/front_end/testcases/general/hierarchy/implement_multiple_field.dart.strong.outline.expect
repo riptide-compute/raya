@@ -61,7 +61,7 @@ library;
 //       ^^^^^^^^^^^^^^^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Interface1 extends core::Object {
   field core::int implementMultipleField;

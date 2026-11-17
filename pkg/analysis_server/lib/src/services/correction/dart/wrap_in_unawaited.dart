@@ -73,7 +73,7 @@ class WrapInUnawaited extends ResolvedCorrectionProducer {
 
     await builder.addDartFileEdit(file, (builder) {
       var libraryPrefix = builder
-          .importLibraryElement(Uri.parse('dart:async'))
+          .importLibraryElement(Uri.parse('raya:async'))
           .prefix;
       var prefix = libraryPrefix != null ? '$libraryPrefix.' : '';
       builder.addSimpleReplacement(

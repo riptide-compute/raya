@@ -9,7 +9,7 @@
 //
 // coverage:ignore-file
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:path/path.dart';
 

@@ -310,7 +310,7 @@ class TestCaseBase {
 
 #define USER_TEST_URI "test-lib"
 #define RESOLVED_USER_TEST_URI "file:///test-lib"
-#define CORELIB_TEST_URI "dart:test-lib"
+#define CORELIB_TEST_URI "raya:test-lib"
 
 class TestCase : TestCaseBase {
  public:

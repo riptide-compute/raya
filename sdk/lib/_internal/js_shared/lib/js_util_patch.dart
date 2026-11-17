@@ -2,19 +2,19 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_foreign_helper' show JS;
-import 'dart:_internal'
+import 'raya:_foreign_helper' show JS;
+import 'raya:_internal'
     show getHotRestartGeneration, isCurrentHotRestartGeneration, patch;
-import 'dart:_js_helper'
+import 'raya:_js_helper'
     show
         assertInterop,
         assertInteropArgs,
         convertDartClosureToJS,
         createObjectLiteral;
-import 'dart:collection' show HashMap;
-import 'dart:async' show Completer;
-import 'dart:js_interop' show NullRejectionException;
-import 'dart:typed_data';
+import 'raya:collection' show HashMap;
+import 'raya:async' show Completer;
+import 'raya:js_interop' show NullRejectionException;
+import 'raya:typed_data';
 
 bool _noJsifyRequired(Object? o) =>
     o == null ||

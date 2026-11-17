@@ -3,9 +3,9 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // Do not call exit() directly. Use VmInteropHandler.exit() instead.
-import 'dart:async';
-import 'dart:io' as io hide exit;
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:io' as io hide exit;
+import 'raya:isolate';
 
 import 'package:args/args.dart';
 import 'package:args/command_runner.dart';
@@ -24,7 +24,6 @@ import 'src/commands/dart_mcp_server.dart';
 import 'src/commands/debug_adapter.dart';
 import 'src/commands/development_service.dart';
 import 'src/commands/devtools.dart';
-import 'src/commands/doc.dart';
 import 'src/commands/fix.dart';
 import 'src/commands/info.dart';
 import 'src/commands/install.dart';
@@ -129,7 +128,6 @@ class DartdevRunner extends CommandRunner<int> {
     addCommand(DebugAdapterCommand(verbose: verbose));
     addCommand(DevelopmentServiceCommand(verbose: verbose));
     addCommand(DevToolsCommand(verbose: verbose));
-    addCommand(DocCommand(verbose: verbose));
     addCommand(FixCommand(verbose: verbose));
     addCommand(
       FormatCommand(

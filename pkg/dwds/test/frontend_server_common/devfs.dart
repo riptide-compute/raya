@@ -4,8 +4,8 @@
 
 // Note: this is a copy from flutter tools, updated to work with dwds tests
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:dwds/asset_reader.dart';
 import 'package:dwds/config.dart';

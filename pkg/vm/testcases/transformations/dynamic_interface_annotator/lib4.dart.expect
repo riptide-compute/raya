@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "lib5.dart" as lib5;
 additionalExports = (lib5::E1,
   lib5::E2)

@@ -5,7 +5,7 @@
 // Test the basic StreamController and StreamController.singleSubscription.
 library stream_single_test;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/expect.dart';
 import 'package:expect/legacy/async_minitest.dart'; // ignore: deprecated_member_use

@@ -9,7 +9,7 @@
 /// It supports syntax to represent plurals and select options.
 library;
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'intl.dart';
 

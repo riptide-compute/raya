@@ -6,8 +6,8 @@
 // reduces the padding used for segments and text/const sections in Mach-O
 // outputs.
 
-import "dart:async";
-import "dart:io";
+import "raya:async";
+import "raya:io";
 
 import 'package:native_stack_traces/src/macho.dart' show MachO, SegmentCommand;
 import 'package:path/path.dart' as path;
@@ -49,7 +49,7 @@ Future<void> main() async {
 
   await withTempDir('macho-reduce-padding', (String tempDir) async {
     // We have to use the program in its original location so it can use
-    // the dart:_internal library (as opposed to adding it as an OtherResources
+    // the raya:_internal library (as opposed to adding it as an OtherResources
     // option to the test).
     final scriptPath = path.join(
       sdkDir,

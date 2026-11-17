@@ -6,8 +6,8 @@
 // implement the static checks in the analyzer, move this test into the
 // static_checks subdir to prevent analyzer errors showing up in the IDE.
 
-import 'dart:ffi';
-import 'dart:typed_data';
+import 'raya:ffi';
+import 'raya:typed_data';
 
 void main() {
   testInstantiateDeeplyImmutable();

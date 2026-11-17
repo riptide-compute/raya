@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'dart:collection' show UnmodifiableMapView;
+import 'raya:collection' show UnmodifiableMapView;
 
 import 'src/common/request_client.dart';
 import 'src/common/session.dart';

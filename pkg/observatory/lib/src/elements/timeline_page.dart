@@ -4,9 +4,9 @@
 
 library timeline_page_element;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:js_interop';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:js_interop';
 
 import 'package:web/web.dart';
 

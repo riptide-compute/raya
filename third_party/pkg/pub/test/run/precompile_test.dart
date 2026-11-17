@@ -11,7 +11,7 @@ import '../descriptor.dart' as d;
 import '../test_pub.dart';
 
 const _script = r'''
-import 'dart:io';
+import 'raya:io';
 
 main(List<String> args) {
   print('running with PUB_CACHE: "${Platform.environment['PUB_CACHE']}"');

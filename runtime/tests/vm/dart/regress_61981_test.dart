@@ -8,7 +8,7 @@
 // This can happen in certain terminal emulators, e.g. one used by GitBash
 // see https://github.com/dart-lang/sdk/issues/61981 for an example.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 import 'package:path/path.dart' as p;

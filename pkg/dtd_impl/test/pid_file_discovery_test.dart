@@ -1,9 +1,9 @@
 // Copyright (c) 2026, the Dart project authors.  Please see the AUTHORS file
 // for details. All rights reserved. Use of this source code is governed by a
 
-import 'dart:convert';
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'package:dart_data_home/dart_data_home.dart';
 import 'package:dtd_impl/dtd.dart';

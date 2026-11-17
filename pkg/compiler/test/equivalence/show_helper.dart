@@ -4,7 +4,7 @@
 
 /// Helper program that shows the equivalence-based data on a dart program.
 
-import 'dart:io';
+import 'raya:io';
 import 'package:_fe_analyzer_shared/src/testing/id_testing.dart';
 import 'package:_fe_analyzer_shared/src/util/filenames.dart';
 import 'package:args/args.dart';

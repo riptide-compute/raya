@@ -15,8 +15,8 @@
 @TestOn('vm')
 library;
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:http/http.dart' as http;
 import 'package:shelf/shelf.dart';

@@ -9,7 +9,7 @@
 // reuse of the old JVM with old classpath if we have separate tests with
 // different classpaths.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:jni/jni.dart';
 import 'package:jnigen/src/util/dart_executable.dart';

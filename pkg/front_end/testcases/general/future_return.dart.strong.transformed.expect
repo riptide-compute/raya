@@ -19,10 +19,10 @@ library;
 // ^^^^^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:async" as asy;
+import "raya:core" as core;
+import "raya:async" as asy;
 
-import "dart:async";
+import "raya:async";
 
 class Class extends core::Object {
   synthetic constructor •() → self::Class

@@ -11,7 +11,7 @@
 // VMOptions=--use-slow-path
 // VMOptions=--use-slow-path --stacktrace-every=100
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 bool makeExpectedResultBool(int start, int end) {
   bool result = false;

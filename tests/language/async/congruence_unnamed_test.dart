@@ -15,7 +15,7 @@
 // - The function or method immediately returns a value or future with a
 //   different type (possibly using `=>` syntax)
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/expect.dart';
 

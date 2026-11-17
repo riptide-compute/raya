@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'dart:async';
-import 'dart:math';
+import 'raya:async';
+import 'raya:math';
 
 import '../common/by.dart';
 import '../common/request_client.dart';

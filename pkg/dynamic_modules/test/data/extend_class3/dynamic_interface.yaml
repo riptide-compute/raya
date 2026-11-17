@@ -5,5 +5,5 @@ extendable:
   - library: 'shared/shared.dart'
 
 callable:
-  - library: 'dart:core'
+  - library: 'raya:core'
   - library: 'shared/shared.dart'

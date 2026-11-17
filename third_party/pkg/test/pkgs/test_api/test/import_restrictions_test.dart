@@ -5,9 +5,9 @@
 @TestOn('!exe')
 library;
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'package:analyzer/dart/analysis/analysis_context.dart';
 import 'package:analyzer/dart/analysis/analysis_context_collection.dart';
@@ -113,7 +113,7 @@ class _ImportCheck {
     return parseResult.unit.directives
         .whereType<UriBasedDirective>()
         .map((d) => d.uri.stringValue!)
-        .where((uri) => !uri.startsWith('dart:'))
+        .where((uri) => !uri.startsWith('raya:'))
         .map((import) => _resolveImport(import, uri))
         .where((import) => import.pathSegments.first == restrictToPackage)
         .toSet();

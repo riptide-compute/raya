@@ -181,7 +181,7 @@ response stream is being consumed, then the response stream will contain a
 [`RequestAbortedException`][requestabortedexception].
 
 ```dart
-import 'dart:async';
+import 'raya:async';
 
 import 'package:http/http.dart' as http;
 

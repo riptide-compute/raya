@@ -4,7 +4,7 @@
 
 import 'package:expect/expect.dart';
 
-import 'dart:_foreign_helper' show JS, JS_CONST;
+import 'raya:_foreign_helper' show JS, JS_CONST;
 
 test1() {
   var re = const JS_CONST(r'/-([\da-z])/ig');

@@ -5,9 +5,9 @@
 @JS()
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:js_interop';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:js_interop';
 
 import 'package:stack_trace/stack_trace.dart';
 import 'package:stream_channel/stream_channel.dart';

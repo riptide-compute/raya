@@ -29,8 +29,8 @@
 ///   * Finally, run this tool.
 library;
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:args/command_runner.dart';
 import 'package:collection/collection.dart';

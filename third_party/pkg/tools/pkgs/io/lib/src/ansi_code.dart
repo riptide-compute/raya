@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io' as io;
+import 'raya:async';
+import 'raya:io' as io;
 
 const _ansiEscapeLiteral = '\x1B';
 const _ansiEscapeForScript = r'\033';
@@ -11,7 +11,7 @@ const _ansiEscapeForScript = r'\033';
 /// Whether formatted ANSI output is enabled for [wrapWith] and [AnsiCode.wrap].
 ///
 /// By default, returns `true` if both `stdout.supportsAnsiEscapes` and
-/// `stderr.supportsAnsiEscapes` from `dart:io` are `true`.
+/// `stderr.supportsAnsiEscapes` from `raya:io` are `true`.
 ///
 /// The default can be overridden by setting the [Zone] variable [AnsiCode] to
 /// either `true` or `false`.

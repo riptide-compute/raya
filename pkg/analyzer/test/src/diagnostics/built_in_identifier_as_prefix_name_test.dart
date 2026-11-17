@@ -18,9 +18,9 @@ main() {
 class BuiltInIdentifierAsPrefixNameTest extends PubPackageResolutionTest {
   test_abstract() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async' as abstract;
+import 'raya:async' as abstract;
 //     ^^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:async'.
+// [diag.unusedImport] Unused import: 'raya:async'.
 //                     ^^^^^^^^
 // [diag.builtInIdentifierAsPrefixName] The built-in identifier 'abstract' can't be used as a prefix name.
 ''');
@@ -28,9 +28,9 @@ import 'dart:async' as abstract;
 
   test_Function() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async' as Function;
+import 'raya:async' as Function;
 //     ^^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:async'.
+// [diag.unusedImport] Unused import: 'raya:async'.
 //                     ^^^^^^^^
 // [diag.builtInIdentifierAsPrefixName] The built-in identifier 'Function' can't be used as a prefix name.
 ''');
@@ -38,9 +38,9 @@ import 'dart:async' as Function;
 
   test_inout() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async' as inout;
+import 'raya:async' as inout;
 //     ^^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:async'.
+// [diag.unusedImport] Unused import: 'raya:async'.
 //                     ^^^^^
 // [diag.builtInIdentifierAsPrefixName] The built-in identifier 'inout' can't be used as a prefix name.
 ''');
@@ -49,17 +49,17 @@ import 'dart:async' as inout;
   test_inout_language310() async {
     await resolveTestCodeWithDiagnostics(r'''
 // @dart = 3.10
-import 'dart:async' as inout;
+import 'raya:async' as inout;
 //     ^^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:async'.
+// [diag.unusedImport] Unused import: 'raya:async'.
 ''');
   }
 
   test_out() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async' as out;
+import 'raya:async' as out;
 //     ^^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:async'.
+// [diag.unusedImport] Unused import: 'raya:async'.
 //                     ^^^
 // [diag.builtInIdentifierAsPrefixName] The built-in identifier 'out' can't be used as a prefix name.
 ''');
@@ -68,9 +68,9 @@ import 'dart:async' as out;
   test_out_language310() async {
     await resolveTestCodeWithDiagnostics(r'''
 // @dart = 3.10
-import 'dart:async' as out;
+import 'raya:async' as out;
 //     ^^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:async'.
+// [diag.unusedImport] Unused import: 'raya:async'.
 ''');
   }
 }

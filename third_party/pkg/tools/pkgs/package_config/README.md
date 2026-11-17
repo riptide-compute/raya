@@ -19,7 +19,7 @@ The primary libraries of this package are
 
 * `package_config_types.dart`:
     Just the `PackageConfig` class and other types needed to use
-    package configurations. This library does not depend on `dart:io`.
+    package configurations. This library does not depend on `raya:io`.
 
 The package no longer contains backwards compatible functionality to
 work with `.packages` files.

@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io' show HttpClient, WebSocket;
+import 'raya:async';
+import 'raya:io' show HttpClient, WebSocket;
 
 import 'package:web_socket/io_web_socket.dart' show IOWebSocket;
 
@@ -11,7 +11,7 @@ import 'adapter_web_socket_channel.dart';
 import 'src/channel.dart';
 import 'src/exception.dart';
 
-/// A [WebSocketChannel] that communicates using a `dart:io` [WebSocket].
+/// A [WebSocketChannel] that communicates using a `raya:io` [WebSocket].
 class IOWebSocketChannel extends AdapterWebSocketChannel {
   /// Creates a new WebSocket connection.
   ///

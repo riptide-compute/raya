@@ -4,7 +4,7 @@
 
 library mirrors.reader;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'mirrors_visitor.dart';
 

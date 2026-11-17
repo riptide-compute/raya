@@ -101,7 +101,7 @@ library;
 //                   ^^^^^^^^^^^^^^^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension Extension on core::int {
   static method staticMethod = self::Extension|staticMethod;

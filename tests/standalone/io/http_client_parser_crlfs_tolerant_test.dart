@@ -7,10 +7,10 @@
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 
-import "dart:async";
-import "dart:convert";
-import "dart:io";
-import "dart:isolate";
+import "raya:async";
+import "raya:convert";
+import "raya:io";
+import "raya:isolate";
 
 Future testHttpClient(header) {
   final completer = Completer();

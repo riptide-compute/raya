@@ -211,7 +211,7 @@
   },
   {
     "name": "avoid_slow_async_io",
-    "description": "Avoid slow asynchronous `dart:io` methods.",
+    "description": "Avoid slow asynchronous `raya:io` methods.",
     "fixStatus": "needsFix"
   },
   {
@@ -271,7 +271,7 @@
   },
   {
     "name": "cancel_subscriptions",
-    "description": "Cancel instances of `dart:async` `StreamSubscription`.",
+    "description": "Cancel instances of `raya:async` `StreamSubscription`.",
     "fixStatus": "noFix"
   },
   {
@@ -286,7 +286,7 @@
   },
   {
     "name": "close_sinks",
-    "description": "Close instances of `dart:core` `Sink`.",
+    "description": "Close instances of `raya:core` `Sink`.",
     "fixStatus": "noFix"
   },
   {
@@ -961,7 +961,7 @@
   },
   {
     "name": "unawaited_futures",
-    "description": "`Future` results in `async` function bodies must be `await`ed or marked `unawaited` using `dart:async`.",
+    "description": "`Future` results in `async` function bodies must be `await`ed or marked `unawaited` using `raya:async`.",
     "fixStatus": "hasFix"
   },
   {

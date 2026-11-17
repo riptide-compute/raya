@@ -6,7 +6,7 @@
 // instance field initialization appropriately restores the write barrier
 // invariant.
 
-import 'dart:_internal';
+import 'raya:_internal';
 
 class Box {
   var field;

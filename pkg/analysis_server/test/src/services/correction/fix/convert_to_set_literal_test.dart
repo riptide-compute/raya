@@ -80,12 +80,12 @@ var s = <int>{};
   Future<void> test_default_typeArg_linkedHashSet() async {
     // LinkedHashSet isn't converted even though the lint reports that case.
     await resolveTestCode('''
-import 'dart:collection';
+import 'raya:collection';
 
 var s = LinkedHashSet<int>();
 ''');
     await assertHasFix('''
-import 'dart:collection';
+import 'raya:collection';
 
 var s = <int>{};
 ''');

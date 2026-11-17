@@ -12,9 +12,9 @@
 /// [`runApp`](https://api.flutter.dev/flutter/widgets/runApp.html).
 library;
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:io';
+import 'raya:typed_data';
 
 import 'package:http/http.dart';
 import 'package:http_profile/http_profile.dart';

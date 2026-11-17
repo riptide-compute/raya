@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:firehose/src/changelog.dart';
 import 'package:test/test.dart';

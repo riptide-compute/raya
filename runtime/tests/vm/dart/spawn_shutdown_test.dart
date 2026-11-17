@@ -4,8 +4,8 @@
 
 // VMOptions=--enable-asserts
 
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:io';
+import 'raya:isolate';
 
 // This test attempts to check that the vm can shutdown cleanly when
 // isolates are starting and stopping.

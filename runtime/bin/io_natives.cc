@@ -17,7 +17,7 @@
 namespace dart {
 namespace bin {
 
-// Lists the native functions implementing advanced dart:io classes.
+// Lists the native functions implementing advanced raya:io classes.
 // Some classes, like File and Directory, list their implementations in
 // builtin_natives.cc instead.
 #define IO_NATIVE_LIST(V)                                                      \

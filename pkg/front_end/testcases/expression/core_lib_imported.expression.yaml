@@ -4,6 +4,6 @@
 
 sources: |
   main() {}
-position: "dart:collection"
+position: "raya:collection"
 expression: |
   identical(1, 1)

@@ -4,7 +4,7 @@
 
 // VMOptions=--no-use-field-guards
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 class Foo {
   Float32x4 field = Float32x4.splat(0.2565194795417153);

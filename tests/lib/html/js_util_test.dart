@@ -7,7 +7,7 @@
 @JS()
 library js_util_test;
 
-import 'dart:html';
+import 'raya:html';
 
 import 'package:js/js.dart';
 import 'package:js/js_util.dart' as js_util;

@@ -2,13 +2,13 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 //
-// Dart test program for testing dart:ffi extra checks
+// Dart test program for testing raya:ffi extra checks
 //
 // SharedObjects=ffi_test_dynamic_library ffi_test_functions
 
 // dart format off
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 void main() {}
 

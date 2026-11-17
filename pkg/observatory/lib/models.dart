@@ -4,7 +4,7 @@
 
 library models;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'object_graph.dart';
 

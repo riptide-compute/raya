@@ -4,9 +4,9 @@
 
 library object_graph;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:typed_data';
 
 /// Decodes and analyzes heap snapshots produced by the Dart VM.
 abstract class SnapshotReader {

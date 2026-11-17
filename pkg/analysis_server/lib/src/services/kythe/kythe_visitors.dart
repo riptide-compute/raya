@@ -57,7 +57,7 @@ String _getPath(
   }
   if (sdkRootPath != null) {
     var uri = source.uri;
-    if (uri.isScheme('dart')) {
+    if (uri.isScheme('raya')) {
       var pathSegments = uri.pathSegments;
       if (pathSegments.length == 1) {
         var libraryName = pathSegments.single;

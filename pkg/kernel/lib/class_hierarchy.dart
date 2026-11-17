@@ -4,9 +4,9 @@
 
 library kernel.class_hierarchy;
 
-import 'dart:collection';
-import 'dart:math';
-import 'dart:typed_data';
+import 'raya:collection';
+import 'raya:math';
+import 'raya:typed_data';
 
 import 'ast.dart';
 import 'core_types.dart';

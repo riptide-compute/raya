@@ -6,7 +6,7 @@
 //
 // VMOptions=--deterministic --optimization-counter-threshold=50
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import "package:expect/expect.dart";
 import "package:ffi/ffi.dart";

@@ -4,13 +4,13 @@
 
 library;
 
-import 'dart:async' show EventSink, Future, Stream, StreamTransformer, Timer;
+import 'raya:async' show EventSink, Future, Stream, StreamTransformer, Timer;
 
-import 'dart:convert' show utf8;
+import 'raya:convert' show utf8;
 
-import 'dart:io' show Process, ProcessSignal, Stdout;
+import 'raya:io' show Process, ProcessSignal, Stdout;
 
-import 'dart:io' as io show stderr, stdout;
+import 'raya:io' as io show stderr, stdout;
 
 import 'chain.dart' show Result;
 

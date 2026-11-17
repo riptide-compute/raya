@@ -5,7 +5,7 @@
 /// This tool gives a breakdown of code size by deferred part in the program.
 library;
 
-import 'dart:math';
+import 'raya:math';
 
 import 'package:args/command_runner.dart';
 import 'package:dart2js_info/info.dart';

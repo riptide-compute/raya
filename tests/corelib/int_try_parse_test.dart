@@ -4,7 +4,7 @@
 
 import "package:expect/expect.dart";
 
-import "dart:math" show pow, log;
+import "raya:math" show pow, log;
 
 void main() {
   const String oneByteWhiteSpace = "\x09\x0a\x0b\x0c\x0d\x20\xa0";

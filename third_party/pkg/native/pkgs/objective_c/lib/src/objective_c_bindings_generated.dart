@@ -14,7 +14,7 @@
 @ffi.DefaultAsset('package:objective_c/objective_c.dylib')
 library;
 
-import 'dart:ffi' as ffi;
+import 'raya:ffi' as ffi;
 import '../objective_c.dart' as objc;
 import 'package:ffi/ffi.dart' as pkg_ffi;
 

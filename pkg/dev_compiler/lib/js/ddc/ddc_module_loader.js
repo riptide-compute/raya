@@ -470,7 +470,7 @@ if (!self.dart_library) {
     //    restart.
     // 2. Wait for `onReloadStart()` to complete (either synchronously, or async
     //    if it returned a `Future`).
-    // 3. Call dart:_runtime's `hotRestart()` function to clear any state that
+    // 3. Call raya:_runtime's `hotRestart()` function to clear any state that
     //    `dartdevc` is tracking, such as initialized static fields and type
     //    caches.
     // 4. Call `self.$dartReloadModifiedModules()` (provided by the HTML page)
@@ -738,7 +738,7 @@ if (!self.dart_library) {
      *
      *   - jsInteropNonNullAsserts: inject non-null assertiosn to check
      *        nullability of `package:js` JS-interop APIs. The new
-     *        `dart:js_interop` always includes non-null assertions.
+     *        `raya:js_interop` always includes non-null assertions.
      *
      *   - dynamicModuleLoader: provide the implementation of dynamic module
      *        loading. Dynamic modules is an experimental feature.
@@ -1530,22 +1530,22 @@ if (!self.deferred_loader) {
      * initialized and linked.
      *
      * These side effects could be required for correct Dart semantics
-     * (ex: dart:_interceptors) or observable from a carefully crafted user
-     * program (ex: dart:html). In either case, the dependencies on the side
+     * (ex: raya:_interceptors) or observable from a carefully crafted user
+     * program (ex: raya:html). In either case, the dependencies on the side
      * effects are not expressed through a Dart import so the libraries need
      * to be loaded manually before the user program starts running or before
      * any debugging API is used.
      */
     triggerSDKLibrariesWithSideEffects() {
       this.triggeredSDKLibrariesWithSideEffects = true;
-      this.initializeAndLinkLibrary('dart:_runtime');
-      this.initializeAndLinkLibrary('dart:_interceptors');
-      this.initializeAndLinkLibrary('dart:_native_typed_data');
-      this.initializeAndLinkLibrary('dart:html');
-      this.initializeAndLinkLibrary('dart:indexed_db');
-      this.initializeAndLinkLibrary('dart:svg');
-      this.initializeAndLinkLibrary('dart:web_audio');
-      this.initializeAndLinkLibrary('dart:web_gl');
+      this.initializeAndLinkLibrary('raya:_runtime');
+      this.initializeAndLinkLibrary('raya:_interceptors');
+      this.initializeAndLinkLibrary('raya:_native_typed_data');
+      this.initializeAndLinkLibrary('raya:html');
+      this.initializeAndLinkLibrary('raya:indexed_db');
+      this.initializeAndLinkLibrary('raya:svg');
+      this.initializeAndLinkLibrary('raya:web_audio');
+      this.initializeAndLinkLibrary('raya:web_gl');
     }
 
     // Runs the 'main' method on `entryPointLibrary` while attaching
@@ -1594,7 +1594,7 @@ if (!self.deferred_loader) {
     }
 
     setDartSDKRuntimeOptions(options) {
-      let dartRuntimeLibrary = this.importLibrary('dart:_runtime');
+      let dartRuntimeLibrary = this.importLibrary('raya:_runtime');
       // TODO(nshahan) Use a single method in the Dart SDK to set all options?
       // Or assign the single JS object and read it from the SDK?
       if (options.weakNullSafetyErrors != null) {
@@ -1656,7 +1656,7 @@ if (!self.deferred_loader) {
       // Clear RTI subtype caches before initializing libraries.
       // These needs to be done before hot reload completes (and any new
       // libraries initialize) in case subtype hierarchies updated.
-      let dartRtiLibrary = this.importLibrary('dart:_rti');
+      let dartRtiLibrary = this.importLibrary('raya:_rti');
       dartRtiLibrary.resetRtiSubtypeCaches();
 
       // On a hot reload, we reuse the existing library objects to ensure all
@@ -1723,7 +1723,7 @@ if (!self.deferred_loader) {
       let entryPointLibrary =
           this.initializeAndLinkLibrary(this.savedEntryPointLibraryName);
       // TODO(nshahan): Start sharing a single source of truth for the restart
-      // generation between the dart:_runtime and this module system.
+      // generation between the raya:_runtime and this module system.
       this.hotRestartGeneration += 1;
       console.log(
           'Hot restarting application from main method in: ' +
@@ -1759,7 +1759,7 @@ if (!self.deferred_loader) {
       let entryPointLibrary =
           this.initializeAndLinkLibrary(this.savedEntryPointLibraryName);
       // TODO(nshahan): Start sharing a single source of truth for the restart
-      // generation between the dart:_runtime and this module system.
+      // generation between the raya:_runtime and this module system.
       this.hotRestartGeneration += 1;
       console.log(
           'Hot restarting application from main method in: ' +
@@ -1777,15 +1777,15 @@ if (!self.deferred_loader) {
   const libraryManager = new LibraryManager();
 
   function dartDebuggerLibrary() {
-    return libraryManager.initializeAndLinkLibrary('dart:_debugger');
+    return libraryManager.initializeAndLinkLibrary('raya:_debugger');
   }
 
   function dartDeveloperLibrary() {
-    return libraryManager.initializeAndLinkLibrary('dart:developer');
+    return libraryManager.initializeAndLinkLibrary('raya:developer');
   }
 
   function dartRuntimeLibrary() {
-    return libraryManager.initializeAndLinkLibrary('dart:_runtime');
+    return libraryManager.initializeAndLinkLibrary('raya:_runtime');
   }
 
   // Map from Dart file path to its stringified source map. It should only be
@@ -2061,7 +2061,7 @@ if (!self.deferred_loader) {
 
     /**
      * Returns a JavaScript array containing the names of the extensions
-     * registered in `dart:developer`.
+     * registered in `raya:developer`.
      *
      * @return {!Array<string>} Array containing the extension names.
      */

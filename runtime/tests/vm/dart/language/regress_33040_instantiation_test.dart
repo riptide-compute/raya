@@ -5,7 +5,7 @@
 // Exact regression test for issue #33040.
 // @dart=2.19
 
-import 'dart:async';
+import 'raya:async';
 
 class Optional<T> {}
 

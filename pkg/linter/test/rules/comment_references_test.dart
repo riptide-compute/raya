@@ -204,7 +204,7 @@ class C {}
 
   test_prefixedIdentifier_importPrefix() async {
     await assertNoDiagnostics(r'''
-import 'dart:async' as async;
+import 'raya:async' as async;
 /// Text [async.FutureOr].
 class C {}
 ''');
@@ -242,7 +242,7 @@ class C {}
 
   test_propertyAccess() async {
     await assertNoDiagnostics(r'''
-import 'dart:async' as async;
+import 'raya:async' as async;
 /// Text [async.Future.value].
 class C {}
 ''');

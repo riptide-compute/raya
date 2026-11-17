@@ -4,8 +4,8 @@
 
 library;
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'sample_with_messages.dart' as sample;
 import 'verify_messages.dart';

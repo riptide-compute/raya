@@ -9,8 +9,8 @@
 /// https://code.google.com/p/arb/wiki/ApplicationResourceBundleSpecification
 library;
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:intl_translation/extract_messages.dart';

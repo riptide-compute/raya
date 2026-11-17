@@ -4,7 +4,7 @@
 
 // ignore_for_file: unawaited_futures
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:async/async.dart';
 import 'package:test/test.dart';

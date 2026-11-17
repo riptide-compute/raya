@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef ContraFunction<contravariant T extends core::Object? = dynamic> = (T%) → void;
 typedef InvFunction<invariant T extends core::Object? = dynamic> = (T%) → T%;

@@ -12,7 +12,7 @@ static method expect(dynamic expected, dynamic actual) → dynamic
 
 library;
 import self as con;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class A extends core::Object /*hasConstConstructor*/  {
   final field core::double d;

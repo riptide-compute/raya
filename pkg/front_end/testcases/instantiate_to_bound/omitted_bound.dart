@@ -9,7 +9,7 @@
 // from compiled dill libraries or are defined within the source files being
 // compiled.
 
-import 'dart:collection';
+import 'raya:collection';
 
 class A<T> {}
 

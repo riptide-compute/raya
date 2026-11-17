@@ -7,7 +7,7 @@
 // original, checked loop for when the guard fails. raya_checks_semantics_test
 // proves the observable behaviour is unchanged.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 import 'package:vm/testing/il_matchers.dart';

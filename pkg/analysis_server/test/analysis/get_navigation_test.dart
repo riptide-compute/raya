@@ -243,7 +243,7 @@ final foo = {"key": ?Foo()};
   Future<void> test_documentation() async {
     addTestFile('''
 /// [math]
-import 'dart:math' as math;
+import 'raya:math' as math;
 ''');
     await waitForTasksFinished();
     await _getNavigation(search: 'math]');
@@ -261,7 +261,7 @@ import 'dart:math' as math;
 /// [math]
 library;
 
-import 'dart:math' as math;
+import 'raya:math' as math;
 ''');
     await waitForTasksFinished();
     await _getNavigation(search: 'math]');
@@ -338,28 +338,28 @@ void f() {
 
   Future<void> test_importDirective() async {
     addTestFile('''
-import 'dart:math';
+import 'raya:math';
 
 void f() {
 }''');
     await waitForTasksFinished();
     await _getNavigation(offset: 0, length: 17);
     expect(regions, hasLength(1));
-    assertHasRegionString("'dart:math'");
+    assertHasRegionString("'raya:math'");
     expect(testTargets, hasLength(1));
     expect(testTargets[0].kind, ElementKind.LIBRARY);
   }
 
   Future<void> test_importUri() async {
     addTestFile('''
-import 'dart:math';
+import 'raya:math';
 
 void f() {
 }''');
     await waitForTasksFinished();
     await _getNavigation(offset: 7, length: 11);
     expect(regions, hasLength(1));
-    assertHasRegionString("'dart:math'");
+    assertHasRegionString("'raya:math'");
     expect(testTargets, hasLength(1));
     expect(testTargets[0].kind, ElementKind.LIBRARY);
   }
@@ -576,7 +576,7 @@ part of 'a.dart';
 
   Future<void> test_prefix_wildcard() async {
     addTestFile('''
-import 'dart:io' as _;
+import 'raya:io' as _;
 ''');
     await waitForTasksFinished();
     await _getNavigation(search: '_');

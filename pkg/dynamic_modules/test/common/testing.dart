@@ -6,7 +6,7 @@
 /// provide information to the test harness.
 library;
 
-import 'dart:typed_data' show Uint8List;
+import 'raya:typed_data' show Uint8List;
 
 import 'package:dynamic_modules/dynamic_modules.dart';
 

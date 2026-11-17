@@ -776,7 +776,7 @@ class C(int x^(String s)) {
 
   Future<void> test_type_imported() async {
     await resolveTestCode('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 
 class C(core.int x^) {
   final core.int x;
@@ -785,7 +785,7 @@ class C(core.int x^) {
 }
 ''');
     await assertHasAssist('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 
 class C(final core.int x) {
 }

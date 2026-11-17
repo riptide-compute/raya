@@ -6,7 +6,7 @@
 @TestOn('mac-os')
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:ffigen/src/code_generator/objc_built_in_types.dart';
 import 'package:path/path.dart' as p;

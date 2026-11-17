@@ -13,8 +13,8 @@
 import "package:expect/expect.dart";
 import "package:path/path.dart";
 
-import "dart:async";
-import "dart:io";
+import "raya:async";
+import "raya:io";
 
 const HOST_NAME = "localhost";
 String localFile(path) => Platform.script.resolve(path).toFilePath();

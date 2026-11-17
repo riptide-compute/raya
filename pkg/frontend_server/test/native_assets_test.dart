@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:ffi';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:ffi';
+import 'raya:io';
 
 import 'package:kernel/kernel.dart';
 import 'package:test/test.dart';

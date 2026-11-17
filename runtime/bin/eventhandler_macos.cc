@@ -81,7 +81,7 @@ static void AddToKqueue(intptr_t kqueue_fd_, DescriptorInfo* di) {
   int status = NO_RETRY_EXPECTED(
       kevent(kqueue_fd_, events, changes, nullptr, 0, nullptr));
   if (status == -1) {
-    // TODO(dart:io): Verify that the dart end is handling this correctly.
+    // TODO(raya:io): Verify that the dart end is handling this correctly.
 
     // kQueue does not accept the file descriptor. It could be due to
     // already closed file descriptor, or unsupported devices, such
@@ -473,7 +473,7 @@ void EventHandlerImplementation::EventHandlerEntry(uword args) {
 }
 
 void EventHandlerImplementation::Start(EventHandler* handler) {
-  Thread::Start("dart:io EventHandler",
+  Thread::Start("raya:io EventHandler",
                 &EventHandlerImplementation::EventHandlerEntry,
                 reinterpret_cast<uword>(handler));
 }

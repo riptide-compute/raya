@@ -4,7 +4,7 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:core' as core;
+import 'raya:core' as core;
 
 main() {
   core.Map();

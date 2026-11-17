@@ -1,4 +1,4 @@
-import 'dart:async' as async;
+import 'raya:async' as async;
 
 test(dynamic x) {
 switch (x) {
@@ -8,7 +8,7 @@ break;
 }
 
 
-import[KeywordToken] 'dart:async'[StringToken] as[KeywordToken] async[KeywordToken];[SimpleToken]
+import[KeywordToken] 'raya:async'[StringToken] as[KeywordToken] async[KeywordToken];[SimpleToken]
 
 test[StringToken]([BeginToken]dynamic[KeywordToken] x[StringToken])[SimpleToken] {[BeginToken]
 switch[KeywordToken] ([BeginToken]x[StringToken])[SimpleToken] {[BeginToken]

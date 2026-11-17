@@ -4,8 +4,8 @@
 
 library handle_error_test;
 
-import "dart:isolate";
-import "dart:async";
+import "raya:isolate";
+import "raya:async";
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

@@ -355,7 +355,7 @@ ForElement
       pattern: DeclaredVariablePattern
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         declaredFragment: isPublic a@28
@@ -595,7 +595,7 @@ ForElement
       pattern: DeclaredVariablePattern
         type: NamedType
           name: num
-          element: dart:core::@class::num
+          element: raya:core::@class::num
           type: num
         name: a
         declaredFragment: isPublic a@39
@@ -712,7 +712,7 @@ ForElement
       pattern: DeclaredVariablePattern
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         declaredFragment: isPublic a@40
@@ -958,7 +958,7 @@ ForElement
       pattern: DeclaredVariablePattern
         type: NamedType
           name: num
-          element: dart:core::@class::num
+          element: raya:core::@class::num
           type: num
         name: a
         declaredFragment: isPublic a@53
@@ -1133,9 +1133,9 @@ ForElement
       operator: <
       rightOperand: IntegerLiteral
         literal: 10
-        correspondingParameter: dart:core::@class::num::@method::<::@formalParameter::other
+        correspondingParameter: raya:core::@class::num::@method::<::@formalParameter::other
         staticType: int
-      element: dart:core::@class::num::@method::<
+      element: raya:core::@class::num::@method::<
       staticInvokeType: bool Function(num)
       staticType: bool
     rightSeparator: ;
@@ -1150,7 +1150,7 @@ ForElement
         readType: int
         writeElement: i2@28
         writeType: int
-        element: dart:core::@class::num::@method::+
+        element: raya:core::@class::num::@method::+
         staticType: int
   rightParenthesis: )
   body: SimpleIdentifier
@@ -1204,9 +1204,9 @@ ForElement
       operator: <
       rightOperand: IntegerLiteral
         literal: 1
-        correspondingParameter: dart:core::@class::num::@method::<::@formalParameter::other
+        correspondingParameter: raya:core::@class::num::@method::<::@formalParameter::other
         staticType: int
-      element: dart:core::@class::num::@method::<
+      element: raya:core::@class::num::@method::<
       staticInvokeType: bool Function(num)
       staticType: bool
     rightSeparator: ;
@@ -1221,7 +1221,7 @@ ForElement
         readType: int
         writeElement: j@30
         writeType: int
-        element: dart:core::@class::num::@method::+
+        element: raya:core::@class::num::@method::+
         staticType: int
   rightParenthesis: )
   body: SimpleIdentifier
@@ -1367,7 +1367,7 @@ ForElement
         readType: int
         writeElement: a@37
         writeType: int
-        element: dart:core::@class::num::@method::-
+        element: raya:core::@class::num::@method::-
         staticType: int
   rightParenthesis: )
   body: SimpleIdentifier
@@ -1436,7 +1436,7 @@ ForElement
         readType: int
         writeElement: a@37
         writeType: int
-        element: dart:core::@class::num::@method::-
+        element: raya:core::@class::num::@method::-
         staticType: int
   rightParenthesis: )
   body: IntegerLiteral
@@ -1572,7 +1572,7 @@ ForElement
         readType: int
         writeElement: a2@37
         writeType: int
-        element: dart:core::@class::num::@method::-
+        element: raya:core::@class::num::@method::-
         staticType: int
   rightParenthesis: )
   body: IntegerLiteral

@@ -93,16 +93,16 @@ def main():
 @JS()
 library dart.css_properties;
 
-import 'dart:_js_annotations';
-import 'dart:_js_bindings' as js_bindings;
-import 'dart:html_common';
+import 'raya:_js_annotations';
+import 'raya:_js_bindings' as js_bindings;
+import 'raya:html_common';
 
 @JS()
 @staticInterop
 class CssStyleDeclaration implements js_bindings.CSSStyleDeclaration {}
 
 extension CssStyleDeclarationView on CssStyleDeclaration {
-  // dart:html requires a `String?` type for `value`.
+  // raya:html requires a `String?` type for `value`.
   external Object setProperty(String property, String? value,
       [String? priority = '']);
 

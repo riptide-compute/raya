@@ -6,7 +6,7 @@
 
 import 'native_testing.dart';
 
-import 'dart:_js_helper' show Native, JSName;
+import 'raya:_js_helper' show Native, JSName;
 
 @Native("A")
 class A {

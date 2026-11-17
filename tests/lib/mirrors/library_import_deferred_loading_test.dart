@@ -4,7 +4,7 @@
 
 library library_loading_deferred_loading;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

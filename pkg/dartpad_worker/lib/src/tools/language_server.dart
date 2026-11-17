@@ -4,7 +4,7 @@
 
 // ignore_for_file: implementation_imports
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:analysis_server/lsp_protocol/protocol.dart' as lsp;
 import 'package:analysis_server/src/analytics/analytics_manager.dart'

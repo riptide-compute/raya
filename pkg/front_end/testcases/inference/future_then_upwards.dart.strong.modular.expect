@@ -4,15 +4,15 @@ library test;
 //
 // pkg/front_end/testcases/inference/future_then_upwards.dart:18:49: Error: A value of type 'MyFuture<double>' can't be assigned to a variable of type 'Future<int>'.
 //  - 'MyFuture' is from 'pkg/front_end/testcases/inference/future_then_upwards.dart'.
-//  - 'Future' is from 'dart:async'.
+//  - 'Future' is from 'raya:async'.
 //   Future<int> f2 = /*error:INVALID_ASSIGNMENT*/ f;
 //                                                 ^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:async" as asy;
+import "raya:core" as core;
+import "raya:async" as asy;
 
-import "dart:async";
+import "raya:async";
 
 class MyFuture<T extends core::Object? = dynamic> extends core::Object implements asy::Future<self::MyFuture::T%> {
   constructor •() → self::MyFuture<self::MyFuture::T%>
@@ -36,7 +36,7 @@ static method test() → void {
   self::MyFuture<core::double> f = self::foo().{self::MyFuture::then}<core::double>((wildcard dynamic _#wc0#formal) → core::double => 2.3){((dynamic) → FutureOr<core::double>, {onError: core::Function?}) → self::MyFuture<core::double>};
   asy::Future<core::int> f2 = invalid-expression "pkg/front_end/testcases/inference/future_then_upwards.dart:18:49: Error: A value of type 'MyFuture<double>' can't be assigned to a variable of type 'Future<int>'.
  - 'MyFuture' is from 'pkg/front_end/testcases/inference/future_then_upwards.dart'.
- - 'Future' is from 'dart:async'.
+ - 'Future' is from 'raya:async'.
   Future<int> f2 = /*error:INVALID_ASSIGNMENT*/ f;
                                                 ^" in f as{TypeError} asy::Future<core::int>;
   asy::Future<core::num> f3 = self::foo().{self::MyFuture::then}<core::double>((wildcard dynamic _#wc1#formal) → core::double => 2.3){((dynamic) → FutureOr<core::double>, {onError: core::Function?}) → self::MyFuture<core::double>} as asy::Future<core::double>;

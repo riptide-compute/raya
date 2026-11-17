@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert' show jsonEncode;
+import 'raya:convert' show jsonEncode;
 
 import 'package:_fe_analyzer_shared/src/field_promotability.dart';
 import 'package:_fe_analyzer_shared/src/flow_analysis/flow_analysis_operations.dart';
@@ -173,7 +173,7 @@ class SourceLibraryBuilder extends LibraryBuilderImpl {
   /// The key is the name of the exported member.
   ///
   /// If the name is `dynamic` or `Never`, this library reexports the
-  /// corresponding type from `dart:core`, and the value is the sentinel values
+  /// corresponding type from `raya:core`, and the value is the sentinel values
   /// [exportDynamicSentinel] or [exportNeverSentinel], respectively.
   ///
   /// Otherwise, this represents an error (an ambiguous export). In this case,
@@ -282,7 +282,7 @@ class SourceLibraryBuilder extends LibraryBuilderImpl {
       "'${importUri}'.",
     );
     assert(
-      !importUri.isScheme('dart') || _packageUri == null,
+      !importUri.isScheme('raya') || _packageUri == null,
       "Package uri '$_packageUri' set on dart: library with import uri "
       "'${importUri}'.",
     );
@@ -463,9 +463,9 @@ class SourceLibraryBuilder extends LibraryBuilderImpl {
     } else {
       uri = computeLibraryUri(declaration);
       otherUri = computeLibraryUri(other);
-      if (otherUri.isScheme("dart") && !uri.isScheme("dart")) {
+      if (otherUri.isScheme("raya") && !uri.isScheme("raya")) {
         preferred = declaration;
-      } else if (uri.isScheme("dart") && !otherUri.isScheme("dart")) {
+      } else if (uri.isScheme("raya") && !otherUri.isScheme("raya")) {
         preferred = other;
       }
     }
@@ -964,7 +964,7 @@ class SourceLibraryBuilder extends LibraryBuilderImpl {
     }
     assert(
       libraryNameSpace.lookup("Null")?.getable != null,
-      "No class 'Null' found in dart:core.",
+      "No class 'Null' found in raya:core.",
     );
   }
 

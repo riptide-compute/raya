@@ -4,7 +4,7 @@
 
 library expressions;
 
-import 'dart:math' deferred as prefix;
+import 'raya:math' deferred as prefix;
 
 class Class {
   Class();

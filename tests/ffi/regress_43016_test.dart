@@ -6,7 +6,7 @@
 //
 // VMOptions=--optimization-counter-threshold=200
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'dylib_utils.dart';
 

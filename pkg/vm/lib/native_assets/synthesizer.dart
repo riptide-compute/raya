@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:kernel/kernel.dart';
 import 'package:vm/kernel_front_end.dart';
@@ -22,7 +22,7 @@ class NativeAssetsSynthesizer {
   /// non-symbolic AST nodes / References in-memory (when serializing
   /// they will be string-based, symbolic references)
   static Class _pragmaClass() {
-    final corelibUri = Uri.parse('dart:core');
+    final corelibUri = Uri.parse('raya:core');
     final pragma = Class(
       name: 'pragma',
       fileUri: corelibUri,

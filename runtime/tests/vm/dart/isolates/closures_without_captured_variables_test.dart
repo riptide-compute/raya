@@ -5,8 +5,8 @@
 // The tests in this file will only succeed when isolate groups are enabled
 // (hence the VMOptions above).
 
-import 'dart:async';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:isolate';
 
 import 'package:expect/expect.dart';
 

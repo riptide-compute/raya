@@ -31,7 +31,7 @@ library from "org-dartlang-test:///lib2.dart" as lib2 {
 }
 library from "org-dartlang-test:///main.dart" as main {
 
-  import "dart:ffi";
+  import "raya:ffi";
   import "org-dartlang-test:///lib.dart";
   import "org-dartlang-test:///lib2.dart";
 

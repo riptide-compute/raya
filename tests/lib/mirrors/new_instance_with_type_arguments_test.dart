@@ -4,7 +4,7 @@
 
 library test.new_instance_with_type_arguments_test;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

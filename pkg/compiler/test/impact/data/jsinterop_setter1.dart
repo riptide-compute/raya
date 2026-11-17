@@ -5,7 +5,7 @@
 @JS()
 library main;
 
-import 'dart:html' show File;
+import 'raya:html' show File;
 
 import 'package:js/js.dart';
 

@@ -4,7 +4,7 @@
 
 import "package:expect/expect.dart";
 
-import "dart:math" show pow, log;
+import "raya:math" show pow, log;
 
 void main() {
   // Big numbers (representable as both Int64 and double).

@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:async" show FutureOr;
-import "dart:mirrors";
+import "raya:async" show FutureOr;
+import "raya:mirrors";
 
 import "package:expect/expect.dart";
 

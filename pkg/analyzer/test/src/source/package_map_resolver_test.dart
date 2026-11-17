@@ -88,7 +88,7 @@ class _PackageMapUriResolverTest {
 
   void test_resolve_nonPackage() {
     UriResolver resolver = PackageMapUriResolver(provider, emptyMap);
-    Uri uri = Uri.parse('dart:core');
+    Uri uri = Uri.parse('raya:core');
     var result = resolver.resolveAbsolute(uri);
     expect(result, isNull);
   }

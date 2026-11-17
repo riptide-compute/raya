@@ -24,7 +24,7 @@ library;
 //                       ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension type E1(dynamic it) {
   abstract extension-type-member representation-field get it() → dynamic;

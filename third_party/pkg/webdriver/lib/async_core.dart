@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'dart:async' show Future;
-import 'dart:collection' show UnmodifiableMapView;
+import 'raya:async' show Future;
+import 'raya:collection' show UnmodifiableMapView;
 
 import 'src/async/web_driver.dart';
 import 'src/common/capabilities.dart';

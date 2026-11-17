@@ -23,11 +23,11 @@
 namespace dart {
 
 DEFINE_NATIVE_ENTRY(DartAsync_fatal, 0, 1) {
-  // The dart:async library code entered an unrecoverable state.
+  // The raya:async library code entered an unrecoverable state.
   const Instance& instance =
       Instance::CheckedHandle(zone, arguments->NativeArgAt(0));
   const char* msg = instance.ToCString();
-  OS::PrintErr("Fatal error in dart:async: %s\n", msg);
+  OS::PrintErr("Fatal error in raya:async: %s\n", msg);
   FATAL("%s", msg);
   return Object::null();
 }

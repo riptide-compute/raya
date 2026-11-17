@@ -4,7 +4,7 @@
 
 // VMOptions=--disable-dart-dev --no-inline-alloc --use-slow-path --deoptimize-on-runtime-call-every=1 --deterministic --optimization-counter-threshold=1 --deoptimize-on-runtime-call-name-filter=AllocateTypedData
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 main() {
   for (int i = 0; i < 20; ++i) {

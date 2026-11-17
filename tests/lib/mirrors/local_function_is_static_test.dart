@@ -4,7 +4,7 @@
 
 library test.local_function_is_static;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

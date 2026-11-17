@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io'
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io'
     show Directory, File, HttpServer, Platform, Process, stderr, stdout;
-import 'dart:isolate';
+import 'raya:isolate';
 
 import 'package:browser_launcher/browser_launcher.dart';
 import 'package:build_integration/file_system/multi_root.dart';
@@ -117,7 +117,7 @@ void runExpressionCompilationTests(ExpressionCompilerWorkerTestDriver driver) {
         'column': 0,
         'jsModules': {},
         'jsScope': {},
-        'libraryUri': 'dart:developer',
+        'libraryUri': 'raya:developer',
         'moduleName': 'dart_sdk',
       });
 
@@ -167,7 +167,7 @@ void runExpressionCompilationTests(ExpressionCompilerWorkerTestDriver driver) {
         'column': 1,
         'jsModules': {},
         'jsScope': {},
-        'libraryUri': 'dart:developer',
+        'libraryUri': 'raya:developer',
         'moduleName': 'dart_sdk',
       });
 
@@ -220,7 +220,7 @@ void runExpressionCompilationTests(ExpressionCompilerWorkerTestDriver driver) {
         'column': 1,
         'jsModules': {},
         'jsScope': {'other': 'other'},
-        'libraryUri': 'dart:collection',
+        'libraryUri': 'raya:collection',
         'moduleName': 'dart_sdk',
       });
 
@@ -424,9 +424,9 @@ void runExpressionCompilationTests(ExpressionCompilerWorkerTestDriver driver) {
               'infos': isEmpty,
               'compiledProcedure': driver.setup.emitLibraryBundle
                   ? StringContainsUnordered([
-                      '"dart:core"',
-                      '"dart:_runtime"',
-                      '"dart:_rti"',
+                      '"raya:core"',
+                      '"raya:_runtime"',
+                      '"raya:_rti"',
                       '"dartx"',
                     ])
                   : contains('\'dart_sdk\''),

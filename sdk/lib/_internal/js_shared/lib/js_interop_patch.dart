@@ -2,20 +2,20 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_foreign_helper' as foreign_helper;
-import 'dart:_interceptors'
+import 'raya:_foreign_helper' as foreign_helper;
+import 'raya:_interceptors'
     show
         Interceptor,
         JavaScriptFunction,
         JavaScriptObject,
         isJSExportedDartFunction;
-import 'dart:_internal' show patch;
-import 'dart:_js_helper' show createObjectLiteral, staticInteropGlobalContext;
-import 'dart:_js_types';
-import 'dart:js_interop';
-import 'dart:js_interop_unsafe';
-import 'dart:js_util' as js_util;
-import 'dart:typed_data';
+import 'raya:_internal' show patch;
+import 'raya:_js_helper' show createObjectLiteral, staticInteropGlobalContext;
+import 'raya:_js_types';
+import 'raya:js_interop';
+import 'raya:js_interop_unsafe';
+import 'raya:js_util' as js_util;
+import 'raya:typed_data';
 
 @patch
 JSObjectType _createObjectLiteral() => createObjectLiteral<JSObjectType>();
@@ -130,7 +130,7 @@ bool _isNullableJSBoxedDartObject(Object? any) =>
 
 @pragma('dart2js:prefer-inline')
 bool _isJSObject(Object? any) =>
-    // Backend will optimize this check. See rti.dart:_isJSObject for more
+    // Backend will optimize this check. See rti.raya:_isJSObject for more
     // details.
     any is JSObject;
 

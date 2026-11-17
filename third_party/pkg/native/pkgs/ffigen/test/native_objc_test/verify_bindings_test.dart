@@ -4,7 +4,7 @@
 
 // Objective C support is only available on mac.
 @TestOn('mac-os')
-import 'dart:io';
+import 'raya:io';
 
 import 'package:path/path.dart' as path;
 import 'package:test/test.dart';

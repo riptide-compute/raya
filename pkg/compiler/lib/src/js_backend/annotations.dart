@@ -167,7 +167,7 @@ EnumSet<PragmaAnnotation> processPragmaAnnotations(
   ir.Library library = _enclosingLibrary(node);
   Uri uri = library.importUri;
   bool platformAnnotationsAllowed =
-      options.testMode || uri.isScheme('dart') || maybeEnableNative(uri);
+      options.testMode || uri.isScheme('raya') || maybeEnableNative(uri);
 
   for (PragmaAnnotationData data in pragmaAnnotationData) {
     String name = data.name;

@@ -8,11 +8,11 @@
 /// not to be used directly.
 library;
 
-import 'dart:ffi' as ffi show Int32;
-import 'dart:ffi' hide Int32;
+import 'raya:ffi' as ffi show Int32;
+import 'raya:ffi' hide Int32;
 
 // Exporting all the necessary bits for the generated bindings.
-export 'dart:ffi'
+export 'raya:ffi'
     show
         Double,
         Int64,
@@ -23,7 +23,7 @@ export 'dart:ffi'
         VarArgs,
         Void,
         nullptr;
-export 'dart:isolate' show RawReceivePort, ReceivePort;
+export 'raya:isolate' show RawReceivePort, ReceivePort;
 
 export 'package:meta/meta.dart' show internal;
 

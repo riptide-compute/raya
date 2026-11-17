@@ -45,7 +45,7 @@ void main() {
     expect(IntType(intDartType).canBeInt, isTrue);
     expect(IntType(intDartType).canBeFuture, isFalse);
 
-    final smiClass = coreTypes.index.getClass('dart:core', '_Smi');
+    final smiClass = coreTypes.index.getClass('raya:core', '_Smi');
     final smiDartType = ast.InterfaceType(
       smiClass,
       ast.Nullability.nonNullable,
@@ -159,7 +159,7 @@ void main() {
       StringType().isSubtypeOf(StaticType(coreTypes.listNonNullableRawType)),
       isFalse,
     );
-    final comparableClass = coreTypes.index.getClass('dart:core', 'Comparable');
+    final comparableClass = coreTypes.index.getClass('raya:core', 'Comparable');
     final comparableType = ast.InterfaceType(
       comparableClass,
       ast.Nullability.nonNullable,

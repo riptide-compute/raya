@@ -3,7 +3,7 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/nnbd/nullable_object_access.dart:35:43: Error: The argument type 'Invocation' can't be assigned to the parameter type 'CustomInvocation'.
-//  - 'Invocation' is from 'dart:core'.
+//  - 'Invocation' is from 'raya:core'.
 //  - 'CustomInvocation' is from 'pkg/front_end/testcases/nnbd/nullable_object_access.dart'.
 //   String noSuchMethod1b = c1.noSuchMethod(invocation); // error
 //                                           ^
@@ -14,7 +14,7 @@ library;
 //         ^
 //
 // pkg/front_end/testcases/nnbd/nullable_object_access.dart:46:32: Error: A value of type 'Type' can't be assigned to a variable of type 'CustomType'.
-//  - 'Type' is from 'dart:core'.
+//  - 'Type' is from 'raya:core'.
 //  - 'CustomType' is from 'pkg/front_end/testcases/nnbd/nullable_object_access.dart'.
 //   CustomType runtimeType2 = c2.runtimeType; // error
 //                                ^
@@ -24,7 +24,7 @@ library;
 //                 ^^^^^^^^^^^
 //
 // pkg/front_end/testcases/nnbd/nullable_object_access.dart:51:10: Error: A value of type 'dynamic Function(Invocation)' can't be assigned to a variable of type 'String Function(CustomInvocation)'.
-//  - 'Invocation' is from 'dart:core'.
+//  - 'Invocation' is from 'raya:core'.
 //  - 'CustomInvocation' is from 'pkg/front_end/testcases/nnbd/nullable_object_access.dart'.
 //       c2.noSuchMethod; // error
 //          ^
@@ -35,7 +35,7 @@ library;
 //         ^
 //
 // pkg/front_end/testcases/nnbd/nullable_object_access.dart:63:53: Error: A value of type 'String Function()' can't be assigned to a variable of type 'String Function({Object o})'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   String Function({Object o}) toStringTearOff2 = c2.toString; // error
 //                                                     ^
 //
@@ -44,7 +44,7 @@ library;
 //               ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class CustomType extends core::Object implements core::Type {
   synthetic constructor •() → self::CustomType
@@ -77,7 +77,7 @@ static method test(self::Class c1, self::Class? c2, core::Invocation invocation,
   (self::CustomInvocation) → core::String noSuchMethodTearOffVariable1 = c1.{self::Class::noSuchMethod}{(self::CustomInvocation) → core::String};
   core::String noSuchMethod1a = c1.{self::Class::noSuchMethod}(customInvocation){(self::CustomInvocation) → core::String};
   core::String noSuchMethod1b = c1.{self::Class::noSuchMethod}(invalid-expression "pkg/front_end/testcases/nnbd/nullable_object_access.dart:35:43: Error: The argument type 'Invocation' can't be assigned to the parameter type 'CustomInvocation'.
- - 'Invocation' is from 'dart:core'.
+ - 'Invocation' is from 'raya:core'.
  - 'CustomInvocation' is from 'pkg/front_end/testcases/nnbd/nullable_object_access.dart'.
   String noSuchMethod1b = c1.noSuchMethod(invocation); // error
                                           ^" in invocation as{TypeError} self::CustomInvocation){(self::CustomInvocation) → core::String};
@@ -91,7 +91,7 @@ static method test(self::Class c1, self::Class? c2, core::Invocation invocation,
   ({o: core::Object}) → core::String toStringTearOffVariable1 = c1.{self::Class::toString}{({o: core::Object}) → core::String};
   c1.{self::Class::toString}(o: c1){({o: core::Object}) → core::String};
   self::CustomType runtimeType2 = invalid-expression "pkg/front_end/testcases/nnbd/nullable_object_access.dart:46:32: Error: A value of type 'Type' can't be assigned to a variable of type 'CustomType'.
- - 'Type' is from 'dart:core'.
+ - 'Type' is from 'raya:core'.
  - 'CustomType' is from 'pkg/front_end/testcases/nnbd/nullable_object_access.dart'.
   CustomType runtimeType2 = c2.runtimeType; // error
                                ^" in c2.{core::Object::runtimeType}{<object>}.{core::Type} as{TypeError} self::CustomType;
@@ -100,7 +100,7 @@ static method test(self::Class c1, self::Class? c2, core::Invocation invocation,
   c2.runtimeType(); // error
                 ^^^^^^^^^^^" in c2.{core::Object::runtimeType}{<object>}.{core::Type}{<unresolved>}.call();
   (self::CustomInvocation) → core::String noSuchMethodTearOff2 = invalid-expression "pkg/front_end/testcases/nnbd/nullable_object_access.dart:51:10: Error: A value of type 'dynamic Function(Invocation)' can't be assigned to a variable of type 'String Function(CustomInvocation)'.
- - 'Invocation' is from 'dart:core'.
+ - 'Invocation' is from 'raya:core'.
  - 'CustomInvocation' is from 'pkg/front_end/testcases/nnbd/nullable_object_access.dart'.
       c2.noSuchMethod; // error
          ^" in c2.{core::Object::noSuchMethod}{<object>}.{(core::Invocation) → dynamic} as{TypeError} (self::CustomInvocation) → core::String;
@@ -113,7 +113,7 @@ static method test(self::Class c1, self::Class? c2, core::Invocation invocation,
         ^" in "" as{TypeError} self::Class?;
   c2 =={self::Class::==}{(self::Class) → core::bool} c1;
   ({o: core::Object}) → core::String toStringTearOff2 = invalid-expression "pkg/front_end/testcases/nnbd/nullable_object_access.dart:63:53: Error: A value of type 'String Function()' can't be assigned to a variable of type 'String Function({Object o})'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   String Function({Object o}) toStringTearOff2 = c2.toString; // error
                                                     ^" in c2.{core::Object::toString}{<object>}.{() → core::String} as{TypeError} ({o: core::Object}) → core::String;
   () → core::String toStringTearOffVariable2 = c2.{core::Object::toString}{<object>}.{() → core::String};

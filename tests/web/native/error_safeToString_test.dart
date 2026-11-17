@@ -4,8 +4,8 @@
 
 import "native_testing.dart";
 
-import 'dart:_foreign_helper' show JS_INTERCEPTOR_CONSTANT;
-import 'dart:_interceptors'
+import 'raya:_foreign_helper' show JS_INTERCEPTOR_CONSTANT;
+import 'raya:_interceptors'
     show
         Interceptor,
         LegacyJavaScriptObject,

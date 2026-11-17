@@ -35,7 +35,7 @@ library;
 //   ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 mixin class ErrorMixinClass extends core::Object {
   final field core::int foo;

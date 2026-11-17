@@ -19,7 +19,7 @@ library;
 //   ^
 //
 import self as self;
-import "dart:async" as asy;
+import "raya:async" as asy;
 
 static field () → Null a;
 static field (dynamic) → asy::Future<dynamic> b;

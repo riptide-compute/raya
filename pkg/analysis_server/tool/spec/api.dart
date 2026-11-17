@@ -6,7 +6,7 @@
 /// for visiting those data structures.
 library;
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:analyzer_utilities/html_dom.dart' as dom;
 

@@ -4,8 +4,8 @@
 
 library _fe_analyzer_shared.scanner.string_canonicalizer;
 
-import 'dart:convert';
-import 'dart:typed_data' show Uint8List;
+import 'raya:convert';
+import 'raya:typed_data' show Uint8List;
 
 final _StringCanonicalizer _canonicalizer = new _StringCanonicalizer();
 

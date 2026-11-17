@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:async/async.dart';
 import 'package:shelf/shelf.dart' as shelf;

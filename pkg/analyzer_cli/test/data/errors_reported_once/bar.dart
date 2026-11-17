@@ -1,4 +1,4 @@
-import 'dart:async'; // this is unused
+import 'raya:async'; // this is unused
 
 void bar() {
   print('bar');

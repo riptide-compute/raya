@@ -1782,7 +1782,7 @@ library
       analysisOptionsContent(strictInference: true),
     );
     var library = await buildLibrary(r'''
-import 'dart:collection';
+import 'raya:collection';
 
 var m = HashMap();
 ''');
@@ -1793,7 +1793,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:collection
+        raya:collection
       topLevelVariables
         #F1 hasImplicitType hasInitializer isOriginDeclaration isStatic m (nameOffset:31) (firstTokenOffset:31) (offset:31)
           element: <testLibrary>::@topLevelVariable::m
@@ -3057,7 +3057,7 @@ library
 
   test_inferredType_definedInSdkLibraryPart() async {
     newFile('$testPackageLibPath/a.dart', r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   m(Stream p) {}
 }
@@ -5398,7 +5398,7 @@ library
       reference: <testLibrary>::@extension::#0
       firstFragment: #F1
       extendedType: String
-      onDeclaration: dart:core::@class::String
+      onDeclaration: raya:core::@class::String
       fields
         isOriginGetterSetter foo
           reference: <testLibrary>::@extension::#0::@field::foo
@@ -6109,7 +6109,7 @@ library
         isConst isOriginImplicitDefault new
           reference: <testLibrary>::@enum::E::@constructor::new
           firstFragment: #F8
-          superConstructor: dart:core::@class::Enum::@constructor::new
+          superConstructor: raya:core::@class::Enum::@constructor::new
       getters
         isOriginVariable isStatic v
           reference: <testLibrary>::@enum::E::@getter::v
@@ -6359,7 +6359,7 @@ library
         isConst isOriginImplicitDefault new
           reference: <testLibrary>::@enum::E::@constructor::new
           firstFragment: #F21
-          superConstructor: dart:core::@class::Enum::@constructor::new
+          superConstructor: raya:core::@class::Enum::@constructor::new
       getters
         isOriginVariable isStatic v
           reference: <testLibrary>::@enum::E::@getter::v
@@ -6609,7 +6609,7 @@ library
         isConst isOriginImplicitDefault new
           reference: <testLibrary>::@enum::E::@constructor::new
           firstFragment: #F9
-          superConstructor: dart:core::@class::Enum::@constructor::new
+          superConstructor: raya:core::@class::Enum::@constructor::new
       getters
         isOriginVariable isStatic v
           reference: <testLibrary>::@enum::E::@getter::v
@@ -6871,7 +6871,7 @@ library
         isConst isOriginImplicitDefault new
           reference: <testLibrary>::@enum::E::@constructor::new
           firstFragment: #F10
-          superConstructor: dart:core::@class::Enum::@constructor::new
+          superConstructor: raya:core::@class::Enum::@constructor::new
       getters
         isOriginVariable isStatic v
           reference: <testLibrary>::@enum::E::@getter::v
@@ -7120,7 +7120,7 @@ library
         isConst isOriginImplicitDefault new
           reference: <testLibrary>::@enum::E::@constructor::new
           firstFragment: #F9
-          superConstructor: dart:core::@class::Enum::@constructor::new
+          superConstructor: raya:core::@class::Enum::@constructor::new
       getters
         isOriginVariable isStatic v
           reference: <testLibrary>::@enum::E::@getter::v
@@ -7530,7 +7530,7 @@ library
         isConst isOriginImplicitDefault new
           reference: <testLibrary>::@enum::E::@constructor::new
           firstFragment: #F6
-          superConstructor: dart:core::@class::Enum::@constructor::new
+          superConstructor: raya:core::@class::Enum::@constructor::new
       getters
         isOriginVariable isStatic v
           reference: <testLibrary>::@enum::E::@getter::v

@@ -6,9 +6,9 @@
 //
 // VMOptions=--trace-finalizers
 
-import 'dart:async';
-import 'dart:ffi';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:ffi';
+import 'raya:isolate';
 
 import 'package:expect/expect.dart';
 import 'package:ffi/ffi.dart';

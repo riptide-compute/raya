@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Invariant<invariant X extends core::Object? = dynamic> = (X%) → X%;
 static method inferable<X extends core::Object? = dynamic>() → self::inferable::X%

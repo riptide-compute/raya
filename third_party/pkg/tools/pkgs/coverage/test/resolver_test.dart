@@ -85,17 +85,17 @@ void main() {
       final resolver = await Resolver.create(
           packagePath: p.join(d.sandbox, 'foo'),
           sdkRoot: p.join(d.sandbox, 'sdk'));
-      expect(resolver.resolve('dart:io'),
+      expect(resolver.resolve('raya:io'),
           p.join(d.sandbox, 'sdk', 'io', 'io.dart'));
-      expect(resolver.resolve('dart:io-patch/io.dart'), null);
-      expect(resolver.resolve('dart:io-dev/io.dart'),
+      expect(resolver.resolve('raya:io-patch/io.dart'), null);
+      expect(resolver.resolve('raya:io-dev/io.dart'),
           p.join(d.sandbox, 'sdk', 'io_dev', 'io.dart'));
     });
 
     test('cannot resolve SDK URIs if sdkRoot is null', () async {
       final resolver =
           await Resolver.create(packagePath: p.join(d.sandbox, 'foo'));
-      expect(resolver.resolve('dart:convert'), null);
+      expect(resolver.resolve('raya:convert'), null);
     });
 
     test('cannot resolve package URIs if packagePath is null', () async {
@@ -122,7 +122,7 @@ void main() {
     final resolver = BazelResolver(workspacePath: workspace);
 
     test('does not resolve SDK URIs', () {
-      expect(resolver.resolve('dart:convert'), null);
+      expect(resolver.resolve('raya:convert'), null);
     });
 
     test('resolves third-party package URIs', () {

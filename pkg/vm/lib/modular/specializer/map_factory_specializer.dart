@@ -17,13 +17,13 @@ class MapFactorySpecializer extends BaseSpecializer {
 
   MapFactorySpecializer(CoreTypes coreTypes)
     : _linkedHashMapDefaultFactory = coreTypes.index.getProcedure(
-        'dart:collection',
+        'raya:collection',
         'LinkedHashMap',
         '',
       ),
 
       _internalLinkedHashMapConstructor = coreTypes.index.getConstructor(
-        'dart:_compact_hash',
+        'raya:_compact_hash',
         '_Map',
         '',
       ) {

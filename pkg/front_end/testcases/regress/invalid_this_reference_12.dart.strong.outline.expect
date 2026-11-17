@@ -10,7 +10,7 @@ library;
 //                   ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension /* unnamed */ _extension#0 on dynamic {
   method foo = self::_extension#0|foo;

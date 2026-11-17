@@ -14,7 +14,7 @@ library;
 //            ^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Fisk<unrelated TypeY extends core::Object? = dynamic> = () → void;
 class Hest<TypeX extends () → void> extends core::Object {

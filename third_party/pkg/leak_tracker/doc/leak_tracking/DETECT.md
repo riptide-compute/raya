@@ -21,7 +21,7 @@ and to configure leak tracking settings, add or modify your
 file:
 
 ```dart
-import 'dart:async';
+import 'raya:async';
 
 import 'package:leak_tracker_flutter_testing/leak_tracker_flutter_testing.dart';
 

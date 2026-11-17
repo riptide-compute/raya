@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 
 class Class<T> {
   Class({required FutureOr<List<T>> Function() a});

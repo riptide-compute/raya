@@ -4,8 +4,8 @@
 
 library element_animate_test;
 
-import 'dart:async';
-import 'dart:html';
+import 'raya:async';
+import 'raya:html';
 
 import 'package:expect/legacy/async_minitest.dart'; // ignore: deprecated_member_use
 

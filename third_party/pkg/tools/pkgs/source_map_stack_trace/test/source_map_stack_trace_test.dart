@@ -163,7 +163,7 @@ bar.dart.js 10:11  foo
     var mapping = parseJson(builder.build('foo.dart.js.map'));
     var frame =
         _mapTrace(mapping, trace, sdkRoot: Uri.parse('sdk/')).frames.first;
-    expect(frame.uri, equals(Uri.parse('dart:async/foo.dart')));
+    expect(frame.uri, equals(Uri.parse('raya:async/foo.dart')));
     expect(frame.line, equals(2));
     expect(frame.column, equals(4));
   });

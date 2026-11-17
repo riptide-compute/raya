@@ -2,7 +2,7 @@
 # for details. All rights reserved. Use of this source code is governed by a
 # BSD-style license that can be found in the LICENSE file.
 
-# This file contains some C++ sources for the dart:io library.  The other
+# This file contains some C++ sources for the raya:io library.  The other
 # implementation files are in builtin_impl_sources.gni.
 io_impl_sources = [
   "console.h",

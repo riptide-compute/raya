@@ -49,7 +49,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/clone_function_type.dart:86:34: Error: Type argument 'Function' doesn't conform to the bound 'dynamic Function()' of the type variable 'X' on 'Am2'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 // Try changing type arguments so that they conform to the bounds.
 // class Jm2<Z> extends Object with Am2<Function, Z> {}
 //                                  ^
@@ -58,7 +58,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/clone_function_type.dart:89:34: Error: Type argument 'dynamic Function(Function)' doesn't conform to the bound 'dynamic Function()' of the type variable 'X' on 'Am2'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 // Try changing type arguments so that they conform to the bounds.
 // class Km2<Z> extends Object with Am2<Function(Function Function), Z> {}
 //                                  ^
@@ -83,7 +83,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/clone_function_type.dart:114:28: Error: Type argument 'Function' doesn't conform to the bound 'dynamic Function()' of the type variable 'X' on 'Am2'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 // Try changing type arguments so that they conform to the bounds.
 // class Um2<Z> = Object with Am2<Function, Z>;
 //                            ^
@@ -92,7 +92,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/clone_function_type.dart:117:28: Error: Type argument 'dynamic Function(Function)' doesn't conform to the bound 'dynamic Function()' of the type variable 'X' on 'Am2'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 // Try changing type arguments so that they conform to the bounds.
 // class Vm2<Z> = Object with Am2<Function(Function Function), Z>;
 //                            ^
@@ -101,7 +101,7 @@ library;
 //           ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef TdB = (core::int) → dynamic;
 typedef TdC = (core::int) → dynamic;

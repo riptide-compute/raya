@@ -1,52 +1,52 @@
 //
 // Problems outside component:
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/flutter_package/lib/export_flutter_lib.dart:7:1: Error: Dart library 'dart:ui' is not available on this platform.
-// export 'dart:ui';
+// pkg/front_end/testcases/general/unresolved_dart_library/flutter_package/lib/export_flutter_lib.dart:7:1: Error: Dart library 'raya:ui' is not available on this platform.
+// export 'raya:ui';
 // ^
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/flutter_package/lib/import_flutter_lib.dart:7:8: Error: Dart library 'dart:ui' is not available on this platform.
-// import 'dart:ui';
+// pkg/front_end/testcases/general/unresolved_dart_library/flutter_package/lib/import_flutter_lib.dart:7:8: Error: Dart library 'raya:ui' is not available on this platform.
+// import 'raya:ui';
 //        ^
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/user_package/lib/export_flutter_lib1.dart:7:1: Error: Dart library 'dart:ui' is not available on this platform.
-// export 'dart:ui';
+// pkg/front_end/testcases/general/unresolved_dart_library/user_package/lib/export_flutter_lib1.dart:7:1: Error: Dart library 'raya:ui' is not available on this platform.
+// export 'raya:ui';
 // ^
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/user_package/lib/import_flutter_lib1.dart:7:8: Error: Dart library 'dart:ui' is not available on this platform.
-// import 'dart:ui';
+// pkg/front_end/testcases/general/unresolved_dart_library/user_package/lib/import_flutter_lib1.dart:7:8: Error: Dart library 'raya:ui' is not available on this platform.
+// import 'raya:ui';
 //        ^
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/web_package/lib/export_web_lib.dart:7:1: Error: Dart library 'dart:html' is not available on this platform.
-// export 'dart:html';
+// pkg/front_end/testcases/general/unresolved_dart_library/web_package/lib/export_web_lib.dart:7:1: Error: Dart library 'raya:html' is not available on this platform.
+// export 'raya:html';
 // ^
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/web_package/lib/import_web_lib.dart:7:8: Error: Dart library 'dart:html' is not available on this platform.
-// import 'dart:html';
+// pkg/front_end/testcases/general/unresolved_dart_library/web_package/lib/import_web_lib.dart:7:8: Error: Dart library 'raya:html' is not available on this platform.
+// import 'raya:html';
 //        ^
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/user_package/lib/export_web_lib1.dart:7:1: Error: Dart library 'dart:html' is not available on this platform.
-// export 'dart:html';
+// pkg/front_end/testcases/general/unresolved_dart_library/user_package/lib/export_web_lib1.dart:7:1: Error: Dart library 'raya:html' is not available on this platform.
+// export 'raya:html';
 // ^
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/user_package/lib/import_web_lib1.dart:7:8: Error: Dart library 'dart:html' is not available on this platform.
-// import 'dart:html';
+// pkg/front_end/testcases/general/unresolved_dart_library/user_package/lib/import_web_lib1.dart:7:8: Error: Dart library 'raya:html' is not available on this platform.
+// import 'raya:html';
 //        ^
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/web_package/lib/export_web_lib.dart:8:1: Error: Dart library 'dart:js' is not available on this platform.
-// export 'dart:js';
+// pkg/front_end/testcases/general/unresolved_dart_library/web_package/lib/export_web_lib.dart:8:1: Error: Dart library 'raya:js' is not available on this platform.
+// export 'raya:js';
 // ^
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/web_package/lib/import_web_lib.dart:8:8: Error: Dart library 'dart:js' is not available on this platform.
-// import 'dart:js';
+// pkg/front_end/testcases/general/unresolved_dart_library/web_package/lib/import_web_lib.dart:8:8: Error: Dart library 'raya:js' is not available on this platform.
+// import 'raya:js';
 //        ^
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/user_package/lib/export_web_lib1.dart:8:1: Error: Dart library 'dart:js' is not available on this platform.
-// export 'dart:js';
+// pkg/front_end/testcases/general/unresolved_dart_library/user_package/lib/export_web_lib1.dart:8:1: Error: Dart library 'raya:js' is not available on this platform.
+// export 'raya:js';
 // ^
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/user_package/lib/import_web_lib1.dart:8:8: Error: Dart library 'dart:js' is not available on this platform.
-// import 'dart:js';
+// pkg/front_end/testcases/general/unresolved_dart_library/user_package/lib/import_web_lib1.dart:8:8: Error: Dart library 'raya:js' is not available on this platform.
+// import 'raya:js';
 //        ^
 //
 library;
@@ -62,76 +62,76 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/main_lib.dart:32:8: Error: Dart library 'dart:ui' is not available on this platform.
-// import 'dart:ui';
+// pkg/front_end/testcases/general/unresolved_dart_library/main_lib.dart:32:8: Error: Dart library 'raya:ui' is not available on this platform.
+// import 'raya:ui';
 //        ^
-// Context: The unavailable library 'dart:ui' is imported through these packages:
+// Context: The unavailable library 'raya:ui' is imported through these packages:
 //
-//     main_lib.dart => package:flutter_package => dart:ui
-//     main_lib.dart => package:user_package => dart:ui
-//     main_lib.dart => package:user_package => package:flutter_package => dart:ui
-//     main_lib.dart => dart:ui
-//     main_lib3.dart => dart:ui
+//     main_lib.dart => package:flutter_package => raya:ui
+//     main_lib.dart => package:user_package => raya:ui
+//     main_lib.dart => package:user_package => package:flutter_package => raya:ui
+//     main_lib.dart => raya:ui
+//     main_lib3.dart => raya:ui
 //
 // Detailed import paths for (some of) the these imports:
 //
-//     main.no_link.dart => main_lib.dart => package:flutter_package/export_flutter_lib.dart => dart:ui
-//     main.no_link.dart => main_lib.dart => package:flutter_package/import_flutter_lib.dart => dart:ui
-//     main.no_link.dart => main_lib.dart => package:user_package/export_flutter_lib1.dart => dart:ui
-//     main.no_link.dart => main_lib.dart => package:user_package/export_flutter_lib2.dart => package:flutter_package/export_flutter_lib.dart => dart:ui
-//     main.no_link.dart => main_lib.dart => package:user_package/import_flutter_lib1.dart => dart:ui
-//     main.no_link.dart => main_lib.dart => package:user_package/import_flutter_lib2.dart => package:flutter_package/import_flutter_lib.dart => dart:ui
-//     main.no_link.dart => main_lib.dart => package:user_package/import_flutter_lib3.dart => package:flutter_package/export_flutter_lib.dart => dart:ui
-//     main.no_link.dart => main_lib.dart => dart:ui
-//     main.no_link.dart => main_lib2.dart => main_lib3.dart => dart:ui
+//     main.no_link.dart => main_lib.dart => package:flutter_package/export_flutter_lib.dart => raya:ui
+//     main.no_link.dart => main_lib.dart => package:flutter_package/import_flutter_lib.dart => raya:ui
+//     main.no_link.dart => main_lib.dart => package:user_package/export_flutter_lib1.dart => raya:ui
+//     main.no_link.dart => main_lib.dart => package:user_package/export_flutter_lib2.dart => package:flutter_package/export_flutter_lib.dart => raya:ui
+//     main.no_link.dart => main_lib.dart => package:user_package/import_flutter_lib1.dart => raya:ui
+//     main.no_link.dart => main_lib.dart => package:user_package/import_flutter_lib2.dart => package:flutter_package/import_flutter_lib.dart => raya:ui
+//     main.no_link.dart => main_lib.dart => package:user_package/import_flutter_lib3.dart => package:flutter_package/export_flutter_lib.dart => raya:ui
+//     main.no_link.dart => main_lib.dart => raya:ui
+//     main.no_link.dart => main_lib2.dart => main_lib3.dart => raya:ui
 //
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/main_lib.dart:36:8: Error: Dart library 'dart:html' is not available on this platform.
-// import 'dart:html';
+// pkg/front_end/testcases/general/unresolved_dart_library/main_lib.dart:36:8: Error: Dart library 'raya:html' is not available on this platform.
+// import 'raya:html';
 //        ^
-// Context: The unavailable library 'dart:html' is imported through these packages:
+// Context: The unavailable library 'raya:html' is imported through these packages:
 //
-//     main_lib.dart => package:web_package => dart:html
-//     main_lib.dart => package:user_package => dart:html
-//     main_lib.dart => package:user_package => package:web_package => dart:html
-//     main_lib.dart => dart:html
-//     main_lib3.dart => dart:html
+//     main_lib.dart => package:web_package => raya:html
+//     main_lib.dart => package:user_package => raya:html
+//     main_lib.dart => package:user_package => package:web_package => raya:html
+//     main_lib.dart => raya:html
+//     main_lib3.dart => raya:html
 //
 // Detailed import paths for (some of) the these imports:
 //
-//     main.no_link.dart => main_lib.dart => package:web_package/export_web_lib.dart => dart:html
-//     main.no_link.dart => main_lib.dart => package:web_package/import_web_lib.dart => dart:html
-//     main.no_link.dart => main_lib.dart => package:user_package/export_web_lib1.dart => dart:html
-//     main.no_link.dart => main_lib.dart => package:user_package/export_web_lib2.dart => package:web_package/export_web_lib.dart => dart:html
-//     main.no_link.dart => main_lib.dart => package:user_package/import_web_lib1.dart => dart:html
-//     main.no_link.dart => main_lib.dart => package:user_package/import_web_lib2.dart => package:web_package/import_web_lib.dart => dart:html
-//     main.no_link.dart => main_lib.dart => package:user_package/import_web_lib3.dart => package:web_package/export_web_lib.dart => dart:html
-//     main.no_link.dart => main_lib.dart => dart:html
-//     main.no_link.dart => main_lib2.dart => main_lib3.dart => dart:html
+//     main.no_link.dart => main_lib.dart => package:web_package/export_web_lib.dart => raya:html
+//     main.no_link.dart => main_lib.dart => package:web_package/import_web_lib.dart => raya:html
+//     main.no_link.dart => main_lib.dart => package:user_package/export_web_lib1.dart => raya:html
+//     main.no_link.dart => main_lib.dart => package:user_package/export_web_lib2.dart => package:web_package/export_web_lib.dart => raya:html
+//     main.no_link.dart => main_lib.dart => package:user_package/import_web_lib1.dart => raya:html
+//     main.no_link.dart => main_lib.dart => package:user_package/import_web_lib2.dart => package:web_package/import_web_lib.dart => raya:html
+//     main.no_link.dart => main_lib.dart => package:user_package/import_web_lib3.dart => package:web_package/export_web_lib.dart => raya:html
+//     main.no_link.dart => main_lib.dart => raya:html
+//     main.no_link.dart => main_lib2.dart => main_lib3.dart => raya:html
 //
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/main_lib.dart:37:8: Error: Dart library 'dart:js' is not available on this platform.
-// import 'dart:js';
+// pkg/front_end/testcases/general/unresolved_dart_library/main_lib.dart:37:8: Error: Dart library 'raya:js' is not available on this platform.
+// import 'raya:js';
 //        ^
-// Context: The unavailable library 'dart:js' is imported through these packages:
+// Context: The unavailable library 'raya:js' is imported through these packages:
 //
-//     main_lib.dart => package:web_package => dart:js
-//     main_lib.dart => package:user_package => dart:js
-//     main_lib.dart => package:user_package => package:web_package => dart:js
-//     main_lib.dart => dart:js
-//     main_lib3.dart => dart:js
+//     main_lib.dart => package:web_package => raya:js
+//     main_lib.dart => package:user_package => raya:js
+//     main_lib.dart => package:user_package => package:web_package => raya:js
+//     main_lib.dart => raya:js
+//     main_lib3.dart => raya:js
 //
 // Detailed import paths for (some of) the these imports:
 //
-//     main.no_link.dart => main_lib.dart => package:web_package/export_web_lib.dart => dart:js
-//     main.no_link.dart => main_lib.dart => package:web_package/import_web_lib.dart => dart:js
-//     main.no_link.dart => main_lib.dart => package:user_package/export_web_lib1.dart => dart:js
-//     main.no_link.dart => main_lib.dart => package:user_package/export_web_lib2.dart => package:web_package/export_web_lib.dart => dart:js
-//     main.no_link.dart => main_lib.dart => package:user_package/import_web_lib1.dart => dart:js
-//     main.no_link.dart => main_lib.dart => package:user_package/import_web_lib2.dart => package:web_package/import_web_lib.dart => dart:js
-//     main.no_link.dart => main_lib.dart => package:user_package/import_web_lib3.dart => package:web_package/export_web_lib.dart => dart:js
-//     main.no_link.dart => main_lib.dart => dart:js
-//     main.no_link.dart => main_lib2.dart => main_lib3.dart => dart:js
+//     main.no_link.dart => main_lib.dart => package:web_package/export_web_lib.dart => raya:js
+//     main.no_link.dart => main_lib.dart => package:web_package/import_web_lib.dart => raya:js
+//     main.no_link.dart => main_lib.dart => package:user_package/export_web_lib1.dart => raya:js
+//     main.no_link.dart => main_lib.dart => package:user_package/export_web_lib2.dart => package:web_package/export_web_lib.dart => raya:js
+//     main.no_link.dart => main_lib.dart => package:user_package/import_web_lib1.dart => raya:js
+//     main.no_link.dart => main_lib.dart => package:user_package/import_web_lib2.dart => package:web_package/import_web_lib.dart => raya:js
+//     main.no_link.dart => main_lib.dart => package:user_package/import_web_lib3.dart => package:web_package/export_web_lib.dart => raya:js
+//     main.no_link.dart => main_lib.dart => raya:js
+//     main.no_link.dart => main_lib2.dart => main_lib3.dart => raya:js
 //
 //
 import self as self2;
@@ -157,12 +157,12 @@ import "package:user_package/export_web_lib2.dart";
 import "package:user_package/import_web_lib1.dart";
 import "package:user_package/import_web_lib2.dart";
 import "package:user_package/import_web_lib3.dart";
-import "dart:ui";
-import "dart:cli";
-import "dart:io";
-import "dart:isolate";
-import "dart:html";
-import "dart:js";
+import "raya:ui";
+import "raya:cli";
+import "raya:io";
+import "raya:isolate";
+import "raya:html";
+import "raya:js";
 
 
 library;
@@ -175,23 +175,23 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/main_lib3.dart:5:8: Error: Dart library 'dart:ui' is not available on this platform.
-// import 'dart:ui';
+// pkg/front_end/testcases/general/unresolved_dart_library/main_lib3.dart:5:8: Error: Dart library 'raya:ui' is not available on this platform.
+// import 'raya:ui';
 //        ^
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/main_lib3.dart:9:8: Error: Dart library 'dart:html' is not available on this platform.
-// import 'dart:html';
+// pkg/front_end/testcases/general/unresolved_dart_library/main_lib3.dart:9:8: Error: Dart library 'raya:html' is not available on this platform.
+// import 'raya:html';
 //        ^
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/main_lib3.dart:10:8: Error: Dart library 'dart:js' is not available on this platform.
-// import 'dart:js';
+// pkg/front_end/testcases/general/unresolved_dart_library/main_lib3.dart:10:8: Error: Dart library 'raya:js' is not available on this platform.
+// import 'raya:js';
 //        ^
 //
 import self as self4;
 
-import "dart:ui";
-import "dart:cli";
-import "dart:io";
-import "dart:isolate";
-import "dart:html";
-import "dart:js";
+import "raya:ui";
+import "raya:cli";
+import "raya:io";
+import "raya:isolate";
+import "raya:html";
+import "raya:js";

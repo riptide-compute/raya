@@ -5,8 +5,8 @@
 @OnPlatform({'mac-os': Timeout.factor(2), 'windows': Timeout.factor(10)})
 library;
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:code_assets/code_assets.dart';
 import 'package:hooks/hooks.dart';

@@ -11,7 +11,7 @@
 @TestOn('js')
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:stack_trace/stack_trace.dart';
 import 'package:test/test.dart';

@@ -117,7 +117,7 @@ library test;
 //                                              ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class A<S extends core::Object? = dynamic, T extends core::Object? = dynamic> extends core::Object {
   covariant-by-class field self::A::S% x;

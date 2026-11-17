@@ -11,7 +11,7 @@ import 'type_algebra.dart' as type_algebra;
 /// Provides access to the classes and libraries in the core libraries.
 class CoreTypes {
   static final Map<String, List<String>> requiredClasses = {
-    'dart:core': [
+    'raya:core': [
       'Object',
       'Null',
       'bool',
@@ -29,12 +29,12 @@ class CoreTypes {
       'Invocation',
       'Record',
     ],
-    'dart:_internal': [
+    'raya:_internal': [
       'LateInitializationErrorImpl',
       'ReachabilityError',
       'Symbol',
     ],
-    'dart:async': ['Future', 'Stream'],
+    'raya:async': ['Future', 'Stream'],
   };
 
   final LibraryIndex index;
@@ -97,343 +97,343 @@ class CoreTypes {
 
   new(Component component) : index = new LibraryIndex.coreLibraries(component);
 
-  late final Library asyncLibrary = index.getLibrary('dart:async');
+  late final Library asyncLibrary = index.getLibrary('raya:async');
 
   late final Procedure asyncStarMoveNextHelper = index.getTopLevelProcedure(
-    'dart:async',
+    'raya:async',
     '_asyncStarMoveNextHelper',
   );
 
-  late final Class boolClass = index.getClass('dart:core', 'bool');
+  late final Class boolClass = index.getClass('raya:core', 'bool');
 
-  late final Class futureImplClass = index.getClass('dart:async', '_Future');
+  late final Class futureImplClass = index.getClass('raya:async', '_Future');
 
-  late final Library coreLibrary = index.getLibrary('dart:core');
+  late final Library coreLibrary = index.getLibrary('raya:core');
 
-  late final Class doubleClass = index.getClass('dart:core', 'double');
+  late final Class doubleClass = index.getClass('raya:core', 'double');
 
-  late final Class functionClass = index.getClass('dart:core', 'Function');
+  late final Class functionClass = index.getClass('raya:core', 'Function');
 
-  late final Class recordClass = index.getClass('dart:core', 'Record');
+  late final Class recordClass = index.getClass('raya:core', 'Record');
 
-  late final Class futureClass = index.getClass('dart:core', 'Future');
+  late final Class futureClass = index.getClass('raya:core', 'Future');
 
   late final Procedure futureSyncFactory =
-      index.getMember('dart:async', 'Future', 'sync') as Procedure;
+      index.getMember('raya:async', 'Future', 'sync') as Procedure;
 
   late final Procedure futureValueFactory =
-      index.getMember('dart:async', 'Future', 'value') as Procedure;
+      index.getMember('raya:async', 'Future', 'value') as Procedure;
 
   // TODO(cstefantsova): Remove it when FutureOrType is fully supported.
   late final Class deprecatedFutureOrClass = index.getClass(
-    'dart:async',
+    'raya:async',
     'FutureOr',
   );
 
   late final Procedure identicalProcedure = index.getTopLevelProcedure(
-    'dart:core',
+    'raya:core',
     'identical',
   );
 
   late final Procedure printProcedure = index.getTopLevelProcedure(
-    'dart:core',
+    'raya:core',
     'print',
   );
 
-  late final Class intClass = index.getClass('dart:core', 'int');
+  late final Class intClass = index.getClass('raya:core', 'int');
 
   late final Class internalSymbolClass = index.getClass(
-    'dart:_internal',
+    'raya:_internal',
     'Symbol',
   );
 
-  late final Class invocationClass = index.getClass('dart:core', 'Invocation');
+  late final Class invocationClass = index.getClass('raya:core', 'Invocation');
 
   late final Class invocationMirrorClass = index.getClass(
-    'dart:core',
+    'raya:core',
     '_InvocationMirror',
   );
 
   late final Constructor invocationMirrorWithTypeConstructor = index
-      .getConstructor('dart:core', '_InvocationMirror', '_withType');
+      .getConstructor('raya:core', '_InvocationMirror', '_withType');
 
-  late final Class iterableClass = index.getClass('dart:core', 'Iterable');
+  late final Class iterableClass = index.getClass('raya:core', 'Iterable');
 
   late final Procedure iterableGetIterator = index.getProcedure(
-    'dart:core',
+    'raya:core',
     'Iterable',
     'get:iterator',
   );
 
-  late final Class iteratorClass = index.getClass('dart:core', 'Iterator');
+  late final Class iteratorClass = index.getClass('raya:core', 'Iterator');
 
   late final Procedure iteratorMoveNext = index.getProcedure(
-    'dart:core',
+    'raya:core',
     'Iterator',
     'moveNext',
   );
 
   late final Procedure iteratorGetCurrent = index.getProcedure(
-    'dart:core',
+    'raya:core',
     'Iterator',
     'get:current',
   );
 
-  late final Class listClass = index.getClass('dart:core', 'List');
+  late final Class listClass = index.getClass('raya:core', 'List');
 
   late final Procedure listFromConstructor = index.getProcedure(
-    'dart:core',
+    'raya:core',
     'List',
     'from',
   );
 
   late final Procedure listUnmodifiableConstructor = index.getProcedure(
-    'dart:core',
+    'raya:core',
     'List',
     'unmodifiable',
   );
 
-  late final Class setClass = index.getClass('dart:core', 'Set');
+  late final Class setClass = index.getClass('raya:core', 'Set');
 
-  late final Class mapClass = index.getClass('dart:core', 'Map');
+  late final Class mapClass = index.getClass('raya:core', 'Map');
 
   late final Procedure mapUnmodifiable = index.getProcedure(
-    'dart:core',
+    'raya:core',
     'Map',
     'unmodifiable',
   );
 
-  /// The `dart:mirrors` library, or `null` if the component does not use it.
-  late final Library? mirrorsLibrary = index.tryGetLibrary('dart:mirrors');
+  /// The `raya:mirrors` library, or `null` if the component does not use it.
+  late final Library? mirrorsLibrary = index.tryGetLibrary('raya:mirrors');
 
   late final Procedure noSuchMethodErrorDefaultConstructor =
       // TODO(regis): Replace 'withInvocation' with '' after dart2js is fixed.
-      index.getProcedure('dart:core', 'NoSuchMethodError', 'withInvocation');
+      index.getProcedure('raya:core', 'NoSuchMethodError', 'withInvocation');
 
-  late final Class deprecatedNullClass = index.getClass('dart:core', 'Null');
+  late final Class deprecatedNullClass = index.getClass('raya:core', 'Null');
 
-  late final Class numClass = index.getClass('dart:core', 'num');
+  late final Class numClass = index.getClass('raya:core', 'num');
 
-  late final Class objectClass = index.getClass('dart:core', 'Object');
+  late final Class objectClass = index.getClass('raya:core', 'Object');
 
   late final Procedure objectEquals = index.getProcedure(
-    'dart:core',
+    'raya:core',
     'Object',
     '==',
   );
 
-  late final Class? platformClass = index.tryGetClass('dart:io', 'Platform');
+  late final Class? platformClass = index.tryGetClass('raya:io', 'Platform');
 
-  late final Class pragmaClass = index.getClass('dart:core', 'pragma');
+  late final Class pragmaClass = index.getClass('raya:core', 'pragma');
 
-  late final Field pragmaName = index.getField('dart:core', 'pragma', 'name');
+  late final Field pragmaName = index.getField('raya:core', 'pragma', 'name');
 
   late final Field pragmaOptions = index.getField(
-    'dart:core',
+    'raya:core',
     'pragma',
     'options',
   );
 
   late final Constructor pragmaConstructor = index.getConstructor(
-    'dart:core',
+    'raya:core',
     'pragma',
     '_',
   );
 
-  late final Class stackTraceClass = index.getClass('dart:core', 'StackTrace');
+  late final Class stackTraceClass = index.getClass('raya:core', 'StackTrace');
 
-  late final Class streamClass = index.getClass('dart:core', 'Stream');
+  late final Class streamClass = index.getClass('raya:core', 'Stream');
 
   late final Member streamIteratorSubscription = index.getMember(
-    'dart:async',
+    'raya:async',
     '_StreamIterator',
     '_subscription',
   );
 
   late final Procedure streamIteratorCancel = index.getProcedure(
-    'dart:async',
+    'raya:async',
     '_StreamIterator',
     'cancel',
   );
 
   late final Class streamIteratorClass = index.getClass(
-    'dart:async',
+    'raya:async',
     '_StreamIterator',
   );
 
   late final Constructor streamIteratorDefaultConstructor = index
-      .getConstructor('dart:async', '_StreamIterator', '');
+      .getConstructor('raya:async', '_StreamIterator', '');
 
   late final Procedure streamIteratorMoveNext = index.getProcedure(
-    'dart:async',
+    'raya:async',
     '_StreamIterator',
     'moveNext',
   );
 
   late final Member streamIteratorCurrent = index.getMember(
-    'dart:async',
+    'raya:async',
     '_StreamIterator',
     'get:current',
   );
 
-  late final Class stringClass = index.getClass('dart:core', 'String');
+  late final Class stringClass = index.getClass('raya:core', 'String');
 
-  late final Class symbolClass = index.getClass('dart:core', 'Symbol');
+  late final Class symbolClass = index.getClass('raya:core', 'Symbol');
 
-  late final Class typeClass = index.getClass('dart:core', 'Type');
+  late final Class typeClass = index.getClass('raya:core', 'Type');
 
   late final Procedure boolFromEnvironment = index.getProcedure(
-    'dart:core',
+    'raya:core',
     'bool',
     'fromEnvironment',
   );
 
   late final Procedure intUnaryMinus = index.getProcedure(
-    'dart:core',
+    'raya:core',
     'int',
     'unary-',
   );
 
   late final Procedure createSentinelMethod = index.getTopLevelProcedure(
-    'dart:_internal',
+    'raya:_internal',
     'createSentinel',
   );
 
   late final Procedure isSentinelMethod = index.getTopLevelProcedure(
-    'dart:_internal',
+    'raya:_internal',
     'isSentinel',
   );
 
   late final Constructor
   lateInitializationFieldAssignedDuringInitializationConstructor = index
-      .getConstructor('dart:_internal', 'LateError', 'fieldADI');
+      .getConstructor('raya:_internal', 'LateError', 'fieldADI');
 
   late final Constructor
   lateInitializationLocalAssignedDuringInitializationConstructor = index
-      .getConstructor('dart:_internal', 'LateError', 'localADI');
+      .getConstructor('raya:_internal', 'LateError', 'localADI');
 
   late final Constructor lateInitializationFieldNotInitializedConstructor =
-      index.getConstructor('dart:_internal', 'LateError', 'fieldNI');
+      index.getConstructor('raya:_internal', 'LateError', 'fieldNI');
 
   late final Constructor lateInitializationLocalNotInitializedConstructor =
-      index.getConstructor('dart:_internal', 'LateError', 'localNI');
+      index.getConstructor('raya:_internal', 'LateError', 'localNI');
 
   late final Constructor lateInitializationFieldAlreadyInitializedConstructor =
-      index.getConstructor('dart:_internal', 'LateError', 'fieldAI');
+      index.getConstructor('raya:_internal', 'LateError', 'fieldAI');
 
   late final Constructor lateInitializationLocalAlreadyInitializedConstructor =
-      index.getConstructor('dart:_internal', 'LateError', 'localAI');
+      index.getConstructor('raya:_internal', 'LateError', 'localAI');
 
   late final Constructor reachabilityErrorConstructor = index.getConstructor(
-    'dart:_internal',
+    'raya:_internal',
     'ReachabilityError',
     '',
   );
 
   late final Constructor stateErrorConstructor = index.getConstructor(
-    'dart:core',
+    'raya:core',
     'StateError',
     '',
   );
 
-  late final Class cellClass = index.getClass('dart:_late_helper', '_Cell');
+  late final Class cellClass = index.getClass('raya:_late_helper', '_Cell');
 
   late final Constructor cellConstructor =
-      index.getMember('dart:_late_helper', '_Cell', '') as Constructor;
+      index.getMember('raya:_late_helper', '_Cell', '') as Constructor;
 
   late final Constructor cellNamedConstructor =
-      index.getMember('dart:_late_helper', '_Cell', 'named') as Constructor;
+      index.getMember('raya:_late_helper', '_Cell', 'named') as Constructor;
 
   late final Class initializedCellClass = index.getClass(
-    'dart:_late_helper',
+    'raya:_late_helper',
     '_InitializedCell',
   );
 
   late final Constructor initializedCellConstructor = index.getMember(
-    'dart:_late_helper',
+    'raya:_late_helper',
     '_InitializedCell',
     '',
   ) as Constructor;
 
   late final Constructor initializedCellNamedConstructor = index.getMember(
-    'dart:_late_helper',
+    'raya:_late_helper',
     '_InitializedCell',
     'named',
   ) as Constructor;
 
   late final Procedure cellReadLocal =
-      index.getMember('dart:_late_helper', '_Cell', 'readLocal') as Procedure;
+      index.getMember('raya:_late_helper', '_Cell', 'readLocal') as Procedure;
 
   late final Procedure cellReadField =
-      index.getMember('dart:_late_helper', '_Cell', 'readField') as Procedure;
+      index.getMember('raya:_late_helper', '_Cell', 'readField') as Procedure;
 
   late final Procedure initializedCellRead = index.getMember(
-    'dart:_late_helper',
+    'raya:_late_helper',
     '_InitializedCell',
     'read',
   ) as Procedure;
 
   late final Procedure initializedCellReadFinal = index.getMember(
-    'dart:_late_helper',
+    'raya:_late_helper',
     '_InitializedCell',
     'readFinal',
   ) as Procedure;
 
   late final Procedure cellValueSetter =
-      index.getMember('dart:_late_helper', '_Cell', 'set:value') as Procedure;
+      index.getMember('raya:_late_helper', '_Cell', 'set:value') as Procedure;
 
   late final Procedure cellFinalLocalValueSetter = index.getMember(
-    'dart:_late_helper',
+    'raya:_late_helper',
     '_Cell',
     'set:finalLocalValue',
   ) as Procedure;
 
   late final Procedure cellFinalFieldValueSetter = index.getMember(
-    'dart:_late_helper',
+    'raya:_late_helper',
     '_Cell',
     'set:finalFieldValue',
   ) as Procedure;
 
   late final Procedure initializedCellValueSetter = index.getMember(
-    'dart:_late_helper',
+    'raya:_late_helper',
     '_InitializedCell',
     'set:value',
   ) as Procedure;
 
   late final Procedure initializedCellFinalValueSetter = index.getMember(
-    'dart:_late_helper',
+    'raya:_late_helper',
     '_InitializedCell',
     'set:finalValue',
   ) as Procedure;
 
   late final Procedure lateReadCheck = index.getTopLevelProcedure(
-    'dart:_late_helper',
+    'raya:_late_helper',
     '_lateReadCheck',
   );
 
   late final Procedure lateWriteOnceCheck = index.getTopLevelProcedure(
-    'dart:_late_helper',
+    'raya:_late_helper',
     '_lateWriteOnceCheck',
   );
 
   late final Procedure lateInitializeOnceCheck = index.getTopLevelProcedure(
-    'dart:_late_helper',
+    'raya:_late_helper',
     '_lateInitializeOnceCheck',
   );
 
   late final Procedure wrapAwaitedExpression = index.getTopLevelProcedure(
-    'dart:async',
+    'raya:async',
     '_wrapAwaitedExpression',
   );
 
   late final Field enumNameField = index.getField(
-    'dart:core',
+    'raya:core',
     '_Enum',
     '_name',
   );
 
   late final Procedure jsGetFlag = index.getTopLevelProcedure(
-    'dart:_foreign_helper',
+    'raya:_foreign_helper',
     'JS_GET_FLAG',
   );
 

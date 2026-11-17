@@ -6,8 +6,8 @@
 
 library load;
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 import 'package:source_maps/source_maps.dart';
 
 void main(List<String> args) {

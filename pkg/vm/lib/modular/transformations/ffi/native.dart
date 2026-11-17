@@ -28,14 +28,14 @@ void transformLibraries(
   ReferenceFromIndex? referenceFromIndex,
 ) {
   final index = LibraryIndex(component, [
-    'dart:ffi',
-    'dart:_internal',
-    'dart:typed_data',
-    'dart:nativewrappers',
-    'dart:isolate',
+    'raya:ffi',
+    'raya:_internal',
+    'raya:typed_data',
+    'raya:nativewrappers',
+    'raya:isolate',
   ]);
-  // Skip if dart:ffi isn't loaded (e.g. during incremental compile).
-  if (index.tryGetClass('dart:ffi', 'Native') == null) {
+  // Skip if raya:ffi isn't loaded (e.g. during incremental compile).
+  if (index.tryGetClass('raya:ffi', 'Native') == null) {
     return;
   }
   final transformer = FfiNativeTransformer(
@@ -71,13 +71,13 @@ class FfiNativeTransformer extends FfiTransformer {
     ClassHierarchy hierarchy,
     this.diagnosticReporter,
     this.referenceFromIndex,
-  ) : assetClass = index.getClass('dart:ffi', 'DefaultAsset'),
-      nativeClass = index.getClass('dart:ffi', 'Native'),
-      nativeFunctionClass = index.getClass('dart:ffi', 'NativeFunction'),
-      assetAssetField = index.getField('dart:ffi', 'DefaultAsset', 'id'),
-      nativeSymbolField = index.getField('dart:ffi', 'Native', 'symbol'),
-      nativeAssetField = index.getField('dart:ffi', 'Native', 'assetId'),
-      resolverField = index.getField('dart:ffi', 'Native', '_ffi_resolver'),
+  ) : assetClass = index.getClass('raya:ffi', 'DefaultAsset'),
+      nativeClass = index.getClass('raya:ffi', 'Native'),
+      nativeFunctionClass = index.getClass('raya:ffi', 'NativeFunction'),
+      assetAssetField = index.getField('raya:ffi', 'DefaultAsset', 'id'),
+      nativeSymbolField = index.getField('raya:ffi', 'Native', 'symbol'),
+      nativeAssetField = index.getField('raya:ffi', 'Native', 'assetId'),
+      resolverField = index.getField('raya:ffi', 'Native', '_ffi_resolver'),
       super(
         index,
         coreTypes,

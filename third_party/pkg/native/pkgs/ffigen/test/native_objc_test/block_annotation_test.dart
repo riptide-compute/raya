@@ -4,9 +4,9 @@
 
 // Objective C support is only available on mac.
 @TestOn('mac-os')
-import 'dart:async';
-import 'dart:ffi';
-import 'dart:io';
+import 'raya:async';
+import 'raya:ffi';
+import 'raya:io';
 
 import 'package:ffi/ffi.dart';
 import 'package:objective_c/objective_c.dart';

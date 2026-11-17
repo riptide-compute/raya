@@ -1,7 +1,7 @@
 library;
 import self as self;
 
-import "dart:isolate";
+import "raya:isolate";
 
 static field dynamic subscription;
 static method onData(dynamic x) → void

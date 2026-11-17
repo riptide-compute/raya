@@ -218,7 +218,7 @@ library
 
   test_getter_asyncStar() async {
     var library = await buildLibrary(r'''
-import 'dart:async';
+import 'raya:async';
 
 Stream<int> get foo async* {}
 ''');
@@ -229,7 +229,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async
+        raya:async
       topLevelVariables
         #F1 isOriginGetterSetter isStatic foo (nameOffset:<null>) (firstTokenOffset:<null>) (offset:38)
           element: <testLibrary>::@topLevelVariable::foo
@@ -585,9 +585,9 @@ library
               atSign: @ @15
               name: SimpleIdentifier
                 token: deprecated @16
-                element: dart:core::@getter::deprecated
+                element: raya:core::@getter::deprecated
                 staticType: null
-              element: dart:core::@getter::deprecated
+              element: raya:core::@getter::deprecated
           previousFragment: #F2
   topLevelVariables
     hasImplicitType hasInitializer isFinal isOriginDeclaration isStatic isTypeInferredFromInitializer foo
@@ -604,9 +604,9 @@ library
           atSign: @ @15
           name: SimpleIdentifier
             token: deprecated @16
-            element: dart:core::@getter::deprecated
+            element: raya:core::@getter::deprecated
             staticType: null
-          element: dart:core::@getter::deprecated
+          element: raya:core::@getter::deprecated
       returnType: int
       variable: <testLibrary>::@topLevelVariable::foo
   exportEntries
@@ -2253,9 +2253,9 @@ library
               atSign: @ @15
               name: SimpleIdentifier
                 token: deprecated @16
-                element: dart:core::@getter::deprecated
+                element: raya:core::@getter::deprecated
                 staticType: null
-              element: dart:core::@getter::deprecated
+              element: raya:core::@getter::deprecated
           formalParameters
             #F4 requiredPositional isOriginDeclaration _ (nameOffset:47) (firstTokenOffset:43) (offset:47)
               element: <testLibrary>::@setter::foo::@formalParameter::_
@@ -2282,9 +2282,9 @@ library
           atSign: @ @15
           name: SimpleIdentifier
             token: deprecated @16
-            element: dart:core::@getter::deprecated
+            element: raya:core::@getter::deprecated
             staticType: null
-          element: dart:core::@getter::deprecated
+          element: raya:core::@getter::deprecated
       formalParameters
         #E0 requiredPositional _
           firstFragment: #F4
@@ -3506,9 +3506,9 @@ library
               atSign: @ @15
               name: SimpleIdentifier
                 token: deprecated @16
-                element: dart:core::@getter::deprecated
+                element: raya:core::@getter::deprecated
                 staticType: null
-              element: dart:core::@getter::deprecated
+              element: raya:core::@getter::deprecated
           inducedGetter: #F4
           previousFragment: #F1
       getters
@@ -3529,9 +3529,9 @@ library
           atSign: @ @15
           name: SimpleIdentifier
             token: deprecated @16
-            element: dart:core::@getter::deprecated
+            element: raya:core::@getter::deprecated
             staticType: null
-          element: dart:core::@getter::deprecated
+          element: raya:core::@getter::deprecated
       type: int
       getter: <testLibrary>::@getter::foo
   getters

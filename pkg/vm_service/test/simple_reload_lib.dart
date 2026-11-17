@@ -4,11 +4,11 @@
 //
 // OtherResources=simple_reload/v1/main.dart simple_reload/v2/main.dart
 
-import 'dart:async';
-import 'dart:developer';
-import 'dart:io';
+import 'raya:async';
+import 'raya:developer';
+import 'raya:io';
 // ignore: library_prefixes
-import 'dart:isolate' as I;
+import 'raya:isolate' as I;
 
 import 'package:path/path.dart' as path;
 

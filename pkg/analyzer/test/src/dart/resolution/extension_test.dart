@@ -30,7 +30,7 @@ ExtensionDeclaration
     onKeyword: on
     extendedType: NamedType
       name: int
-      element: dart:core::@class::int
+      element: raya:core::@class::int
       type: int
   body: BlockClassBody
     leftBracket: {
@@ -55,7 +55,7 @@ ExtensionDeclaration
     onKeyword: on
     extendedType: NamedType
       name: int
-      element: dart:core::@class::int
+      element: raya:core::@class::int
       type: int
   body: BlockClassBody
     leftBracket: {
@@ -65,7 +65,7 @@ ExtensionDeclaration
         fields: VariableDeclarationList
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           variables
             VariableDeclaration
@@ -98,7 +98,7 @@ ExtensionDeclaration
     onKeyword: on
     extendedType: NamedType
       name: int
-      element: dart:core::@class::int
+      element: raya:core::@class::int
       type: int
   body: BlockClassBody
     leftBracket: {
@@ -106,7 +106,7 @@ ExtensionDeclaration
       MethodDeclaration
         returnType: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         propertyKeyword: get
         name: g
@@ -140,7 +140,7 @@ ExtensionDeclaration
     onKeyword: on
     extendedType: NamedType
       name: int
-      element: dart:core::@class::int
+      element: raya:core::@class::int
       type: int
   body: BlockClassBody
     leftBracket: {
@@ -182,7 +182,7 @@ ExtensionDeclaration
     onKeyword: on
     extendedType: NamedType
       name: int
-      element: dart:core::@class::int
+      element: raya:core::@class::int
       type: int
   body: BlockClassBody
     leftBracket: {
@@ -195,7 +195,7 @@ ExtensionDeclaration
           parameter: RegularFormalParameter
             type: NamedType
               name: int
-              element: dart:core::@class::int
+              element: raya:core::@class::int
               type: int
             name: v
             declaredFragment: <testLibraryFragment> v@33
@@ -228,7 +228,7 @@ ExtensionDeclaration
     onKeyword: on
     extendedType: NamedType
       name: int
-      element: dart:core::@class::int
+      element: raya:core::@class::int
       type: int
   body: EmptyClassBody
     semicolon: ;
@@ -253,7 +253,7 @@ ExtensionDeclaration
     onKeyword: on
     extendedType: NamedType
       name: int
-      element: dart:core::@class::int
+      element: raya:core::@class::int
       type: int
   body: EmptyClassBody
     semicolon: ;

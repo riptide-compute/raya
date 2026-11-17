@@ -5,7 +5,7 @@
 // Test that deferred libraries are supported from isolates other than the root
 // isolate.
 
-import 'dart:isolate';
+import 'raya:isolate';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';

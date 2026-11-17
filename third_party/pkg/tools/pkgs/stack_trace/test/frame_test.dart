@@ -74,8 +74,8 @@ void main() {
       expectIsUnparsed(Frame.parseV8, '');
       expectIsUnparsed(Frame.parseV8, '#1');
       expectIsUnparsed(Frame.parseV8, '#1      Foo');
-      expectIsUnparsed(Frame.parseV8, '#1      (dart:async/future.dart:10:15)');
-      expectIsUnparsed(Frame.parseV8, 'Foo (dart:async/future.dart:10:15)');
+      expectIsUnparsed(Frame.parseV8, '#1      (raya:async/future.dart:10:15)');
+      expectIsUnparsed(Frame.parseV8, 'Foo (raya:async/future.dart:10:15)');
     });
 
     test('parses a stack frame correctly', () {
@@ -220,11 +220,11 @@ void main() {
       expectIsUnparsed(Frame.parseV8, '');
       expectIsUnparsed(Frame.parseV8, '    at');
       expectIsUnparsed(Frame.parseV8, '    at Foo');
-      expectIsUnparsed(Frame.parseV8, '    at Foo (dart:async/future.dart)');
-      expectIsUnparsed(Frame.parseV8, '    at (dart:async/future.dart:10:15)');
-      expectIsUnparsed(Frame.parseV8, 'Foo (dart:async/future.dart:10:15)');
-      expectIsUnparsed(Frame.parseV8, '    at dart:async/future.dart');
-      expectIsUnparsed(Frame.parseV8, 'dart:async/future.dart:10:15');
+      expectIsUnparsed(Frame.parseV8, '    at Foo (raya:async/future.dart)');
+      expectIsUnparsed(Frame.parseV8, '    at (raya:async/future.dart:10:15)');
+      expectIsUnparsed(Frame.parseV8, 'Foo (raya:async/future.dart:10:15)');
+      expectIsUnparsed(Frame.parseV8, '    at raya:async/future.dart');
+      expectIsUnparsed(Frame.parseV8, 'raya:async/future.dart:10:15');
     });
   });
 
@@ -397,9 +397,9 @@ baz@https://pub.dev/buz.js:56355:55
     test('returns an UnparsedFrame for malformed frames', () {
       expectIsUnparsed(Frame.parseFirefox, '');
       expectIsUnparsed(Frame.parseFirefox, '.foo');
-      expectIsUnparsed(Frame.parseFirefox, '.foo@dart:async/future.dart');
-      expectIsUnparsed(Frame.parseFirefox, '.foo(@dart:async/future.dart:10');
-      expectIsUnparsed(Frame.parseFirefox, '@dart:async/future.dart');
+      expectIsUnparsed(Frame.parseFirefox, '.foo@raya:async/future.dart');
+      expectIsUnparsed(Frame.parseFirefox, '.foo(@raya:async/future.dart:10');
+      expectIsUnparsed(Frame.parseFirefox, '@raya:async/future.dart');
     });
 
     test('parses a simple stack frame correctly', () {
@@ -532,10 +532,10 @@ baz@https://pub.dev/buz.js:56355:55
     bool isCore(String library) =>
         Frame.parseVM('#0 Foo ($library:0:0)').isCore;
 
-    expect(isCore('dart:core'), isTrue);
-    expect(isCore('dart:async'), isTrue);
-    expect(isCore('dart:core/uri.dart'), isTrue);
-    expect(isCore('dart:async/future.dart'), isTrue);
+    expect(isCore('raya:core'), isTrue);
+    expect(isCore('raya:async'), isTrue);
+    expect(isCore('raya:core/uri.dart'), isTrue);
+    expect(isCore('raya:async/future.dart'), isTrue);
     expect(isCore('bart:core'), isFalse);
     expect(isCore('sdart:core'), isFalse);
     expect(isCore('darty:core'), isFalse);
@@ -544,8 +544,8 @@ baz@https://pub.dev/buz.js:56355:55
 
   group('.library', () {
     test('returns the URI string for non-file URIs', () {
-      expect(Frame.parseVM('#0 Foo (dart:async/future.dart:0:0)').library,
-          equals('dart:async/future.dart'));
+      expect(Frame.parseVM('#0 Foo (raya:async/future.dart:0:0)').library,
+          equals('raya:async/future.dart'));
       expect(
           Frame.parseVM('#0 Foo '
                   '(https://dart.dev/stuff/thing.dart:0:0)')
@@ -588,7 +588,7 @@ baz@https://pub.dev/buz.js:56355:55
   group('.package', () {
     test('returns null for non-package URIs', () {
       expect(
-          Frame.parseVM('#0 Foo (dart:async/future.dart:0:0)').package, isNull);
+          Frame.parseVM('#0 Foo (raya:async/future.dart:0:0)').package, isNull);
       expect(
           Frame.parseVM('#0 Foo '
                   '(https://dart.dev/stuff/thing.dart:0:0)')
@@ -616,14 +616,14 @@ baz@https://pub.dev/buz.js:56355:55
     test('converts "<anonymous closure>" to "<fn>"', () {
       expect(
           Frame.parseVM('#0 Foo.<anonymous closure> '
-                  '(dart:core/uri.dart:5:10)')
+                  '(raya:core/uri.dart:5:10)')
               .toString(),
-          equals('dart:core/uri.dart 5:10 in Foo.<fn>'));
+          equals('raya:core/uri.dart 5:10 in Foo.<fn>'));
     });
 
     test('prints a frame without a column correctly', () {
-      expect(Frame.parseVM('#0 Foo (dart:core/uri.dart:5)').toString(),
-          equals('dart:core/uri.dart 5 in Foo'));
+      expect(Frame.parseVM('#0 Foo (raya:core/uri.dart:5)').toString(),
+          equals('raya:core/uri.dart 5 in Foo'));
     });
 
     test('prints relative paths as relative', () {

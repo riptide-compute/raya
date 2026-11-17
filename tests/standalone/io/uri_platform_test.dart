@@ -5,7 +5,7 @@
 import "package:expect/expect.dart";
 import 'package:path/path.dart' as path;
 
-import "dart:io";
+import "raya:io";
 
 main() {
   if (Platform.isWindows) {

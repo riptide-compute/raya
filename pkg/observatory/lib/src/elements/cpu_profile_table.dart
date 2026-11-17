@@ -4,7 +4,7 @@
 
 library cpu_profile_table_element;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:web/web.dart';
 

@@ -6,7 +6,7 @@
 
 library test.declarations_type;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

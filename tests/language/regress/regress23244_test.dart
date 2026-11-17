@@ -3,8 +3,8 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // Regression test case for http://dartbug.com/23244
-import 'dart:async';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:isolate';
 
 import 'package:expect/async_helper.dart';
 

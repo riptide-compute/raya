@@ -5,7 +5,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:test/test.dart';
 import 'package:test_core/src/util/exit_codes.dart' as exit_codes;
@@ -31,7 +31,7 @@ void main() {
           .create();
 
       await d.file('test.dart', '''
-        import 'dart:async';
+        import 'raya:async';
 
         import 'package:test/test.dart';
 
@@ -64,7 +64,7 @@ void main() {
           .create();
 
       await d.file('test.dart', '''
-        import 'dart:async';
+        import 'raya:async';
 
         import 'package:test/test.dart';
 

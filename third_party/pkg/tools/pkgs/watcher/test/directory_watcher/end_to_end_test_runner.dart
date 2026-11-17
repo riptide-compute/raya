@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 // ignore_for_file: unreachable_from_main
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart' as package_test;

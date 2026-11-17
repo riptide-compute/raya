@@ -18,7 +18,7 @@ main() {
 class PackedAnnotationAlignment extends PubPackageResolutionTest {
   test_error() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Packed(3)
 //      ^
@@ -31,7 +31,7 @@ final class C extends Struct {
 
   test_no_error() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Packed(1)
 final class C extends Struct {

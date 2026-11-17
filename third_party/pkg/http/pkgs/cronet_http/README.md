@@ -15,7 +15,7 @@ see [Use embedded Cronet](#use-embedded-cronet).
 ## Motivation
 
 Using [Cronet][], rather than the socket-based
-[dart:io HttpClient][] implementation, has several advantages:
+[raya:io HttpClient][] implementation, has several advantages:
 
 1. It automatically supports Android platform features such as HTTP proxies.
 2. It supports configurable caching.
@@ -78,5 +78,5 @@ flutter test --dart-define=cronetHttpNoPlay=true
 [Cronet]: https://developer.android.com/guide/topics/connectivity/cronet/reference/org/chromium/net/package-summary
 [Google Play Services]: https://developers.google.com/android/guides/overview
 [a standalone embedded library]: https://mvnrepository.com/artifact/org.chromium.net/cronet-embedded
-[dart:io HttpClient]: https://api.dart.dev/stable/dart-io/HttpClient-class.html
+[raya:io HttpClient]: https://api.dart.dev/stable/dart-io/HttpClient-class.html
 [package:http Client]: https://pub.dev/documentation/http/latest/http/Client-class.html

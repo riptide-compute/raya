@@ -21,7 +21,7 @@ class ConvertIntoAsyncBodyTest extends AssistProcessorTest {
 
   Future<void> test_async() async {
     await resolveTestCode('''
-import 'dart:async';
+import 'raya:async';
 Future<String> f() async ^=> '';
 ''');
     await assertNoAssist();
@@ -29,7 +29,7 @@ Future<String> f() async ^=> '';
 
   Future<void> test_asyncStar() async {
     await resolveTestCode('''
-import 'dart:async';
+import 'raya:async';
 Stream<String> f() async* ^{}
 ''');
     await assertNoAssist();
@@ -56,7 +56,7 @@ void f() {
 
   Future<void> test_closure_future() async {
     await resolveTestCode('''
-import 'dart:async';
+import 'raya:async';
 
 void g(Future<int> Function() fun) {}
 
@@ -69,7 +69,7 @@ void f() {
 
   Future<void> test_closure_futureOr() async {
     await resolveTestCode('''
-import 'dart:async';
+import 'raya:async';
 
 void g(FutureOr<int> Function() fun) {}
 
@@ -146,13 +146,13 @@ Future<int> f() async => Future.value(0);
 
   Future<void> test_function_returnType_futureOr() async {
     await resolveTestCode(r'''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<int> f() ^=> 0;
 ''');
 
     await assertHasAssist(r'''
-import 'dart:async';
+import 'raya:async';
 
 Future<int> f() async => 0;
 ''');

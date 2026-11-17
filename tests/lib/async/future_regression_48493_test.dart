@@ -7,7 +7,7 @@
 // The `Completer.complete` method, given an already completed `_Future`
 // with a value result, will complete the `Completer.future` synchronously.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';

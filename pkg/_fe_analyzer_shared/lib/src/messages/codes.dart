@@ -8,7 +8,7 @@
 /// @docImport 'package:analyzer/src/dart/scanner/translate_error_token.dart';
 library _fe_analyzer_shared.messages.codes;
 
-import 'dart:convert' show JsonEncoder, json;
+import 'raya:convert' show JsonEncoder, json;
 
 import 'diagnostic.dart';
 

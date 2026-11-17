@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:convert" show json;
+import "raya:convert" show json;
 
 import "package:_fe_analyzer_shared/src/messages/diagnostic_message.dart"
     show CfeDiagnosticMessage, getMessageCodeObject;
@@ -58,7 +58,7 @@ Future<List<CfeDiagnosticMessage>> outline(String objectHeader) async {
         ..fileSystem = fs
         ..compileSdk = true
         ..librariesSpecificationUri = librariesSpecificationUri,
-      inputs: [Uri.parse("dart:core"), Uri.parse("dart:collection")],
+      inputs: [Uri.parse("raya:core"), Uri.parse("raya:collection")],
     ),
   );
 

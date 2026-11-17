@@ -12,8 +12,8 @@ import 'package:js/js_util.dart';
 import 'package:expect/expect.dart' show hasUnsoundNullSafety;
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package
 
-import 'dart:html' show Window;
-import 'dart:_interceptors'
+import 'raya:html' show Window;
+import 'raya:_interceptors'
     show
         LegacyJavaScriptObject,
         JavaScriptObject,

@@ -8,7 +8,7 @@
 /// instances.
 library;
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 part 'src/vector_math_operations/matrix.dart';
 part 'src/vector_math_operations/vector.dart';

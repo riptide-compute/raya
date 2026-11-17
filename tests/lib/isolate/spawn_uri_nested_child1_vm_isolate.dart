@@ -7,7 +7,7 @@
 // other isolate's code.
 library NestedSpawnUriChild1Library;
 
-import 'dart:isolate';
+import 'raya:isolate';
 
 main(List<String> args, message) {
   ReceivePort port2 = new ReceivePort();

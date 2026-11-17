@@ -15,7 +15,7 @@ void main() {
 
   test('uses the passed suite load timeout', () async {
     await d.file('test.dart', '''
-      import 'dart:async';
+      import 'raya:async';
 
       import 'package:test/test.dart';
 

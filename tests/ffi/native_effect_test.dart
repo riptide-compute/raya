@@ -4,9 +4,9 @@
 //
 // SharedObjects=ffi_test_functions
 
-// Tests that the dart:internal _nativeEffect flow graph builder works.
+// Tests that the raya:internal _nativeEffect flow graph builder works.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import "package:expect/expect.dart";
 

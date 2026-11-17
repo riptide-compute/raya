@@ -6,9 +6,9 @@
 @OnPlatform({'windows': Skip('https://github.com/dart-lang/test/issues/1617')})
 library;
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'package:node_preamble/preamble.dart' as preamble;
 import 'package:package_config/package_config.dart';
@@ -163,7 +163,7 @@ void main() {
           }
         '''),
         d.file('test.dart.vm_test.dart', '''
-          import "dart:isolate";
+          import "raya:isolate";
           import "package:test_core/src/bootstrap/vm.dart";
           import "test.dart" as test;
           void main(_, SendPort message) {

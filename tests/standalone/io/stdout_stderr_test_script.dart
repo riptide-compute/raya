@@ -4,9 +4,9 @@
 
 /// This is a companion script to print_test.dart.
 
-import 'dart:convert';
-import 'dart:io';
-import 'dart:async';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:async';
 
 class ToString {
   String _toString;

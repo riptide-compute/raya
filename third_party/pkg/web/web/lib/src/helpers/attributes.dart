@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
+import 'raya:collection';
 import '../../web.dart';
 
-/// `dart:html` helpers that exposed `attributes` and `dataset` as `Map` types
+/// `raya:html` helpers that exposed `attributes` and `dataset` as `Map` types
 /// and used `getAttribute` and `setAttribute` within.
 
 abstract class AttributeMap extends MapBase<String, String> {

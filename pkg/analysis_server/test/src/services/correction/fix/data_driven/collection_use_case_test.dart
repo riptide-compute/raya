@@ -35,7 +35,7 @@ extension IterableNullableExtension<T extends Object> on Iterable<T?> {
     addPackageDataFile('''
 version: 1
 transforms:
-  - title: 'Replace whereNotNull with nonNulls from dart:core'
+  - title: 'Replace whereNotNull with nonNulls from raya:core'
     date: 2023-11-09
     element:
       uris: [  'package:p/it.dart' ]
@@ -44,7 +44,7 @@ transforms:
     changes:
     - kind: 'replacedBy'
       newElement:
-        uris: [  'dart:collection' ]
+        uris: [  'raya:collection' ]
         getter: 'nonNulls'
 ''');
 
@@ -58,7 +58,7 @@ main() {
 }
 ''');
     await assertHasFix('''
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:p/it.dart';
 
@@ -85,7 +85,7 @@ extension IterableNullableExtension<T extends Object> on Iterable<T?> {
     addPackageDataFile('''
 version: 1
 transforms:
-  - title: 'Replace whereNotNull with nonNulls from dart:core'
+  - title: 'Replace whereNotNull with nonNulls from raya:core'
     date: 2023-11-09
     element:
       uris: [  'package:p/it.dart' ]
@@ -94,7 +94,7 @@ transforms:
     changes:
     - kind: 'replacedBy'
       newElement:
-        uris: [  'dart:collection' ]
+        uris: [  'raya:collection' ]
         getter: 'nonNulls'
 ''');
 
@@ -110,7 +110,7 @@ main() {
 ''');
     await assertHasFix('''
 // ignore: unused_import
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:p/it.dart';
 

@@ -11,11 +11,11 @@
 // connection is lost), _The WebSocket Connection Close Code_ is considered to
 // be 1006.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 // ignore: IMPORT_INTERNAL_LIBRARY
-import "dart:_http"
+import "raya:_http"
     show
         TestingClass$_HttpRequest,
         Testing$_HttpRequest,

@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io' show Platform;
+import 'raya:async';
+import 'raya:io' show Platform;
 
 import 'package:file/local.dart';
 import 'package:hooks_runner/src/dependencies_hash_file/dependencies_hash_file.dart';

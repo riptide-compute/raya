@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method firstAndLast(core::List<core::int> a) → (core::int, core::int)
   return (a.{core::Iterable::first}{core::int}, a.{core::Iterable::last}{core::int});

@@ -2,15 +2,15 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:_error_utils";
-import "dart:_internal" show patch, unsafeCast;
-import "dart:_js_string_convert";
-import "dart:_js_types";
-import "dart:_js_helper" show JS, jsStringFromDartString, JSExternWrapperExt;
-import "dart:_object_helper";
-import "dart:_string";
-import "dart:_typed_data";
-import "dart:_wasm";
+import "raya:_error_utils";
+import "raya:_internal" show patch, unsafeCast;
+import "raya:_js_string_convert";
+import "raya:_js_types";
+import "raya:_js_helper" show JS, jsStringFromDartString, JSExternWrapperExt;
+import "raya:_object_helper";
+import "raya:_string";
+import "raya:_typed_data";
+import "raya:_wasm";
 
 @patch
 class _Utf8Decoder {

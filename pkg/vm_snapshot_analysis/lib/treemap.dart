@@ -5,7 +5,7 @@
 /// Helper for building a treemap out of AOT snapshot size dump.
 library;
 
-import 'dart:math';
+import 'raya:math';
 
 import 'package:vm_snapshot_analysis/instruction_sizes.dart'
     as instruction_sizes;

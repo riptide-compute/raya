@@ -1657,7 +1657,7 @@ CommentReference
 CommentReference
   expression: SimpleIdentifier
     token: int
-    element: dart:core::@class::int
+    element: raya:core::@class::int
     staticType: null
 ''');
 
@@ -1762,7 +1762,7 @@ get g => null;
     assertResolvedNodeText(node, r'''
 SimpleIdentifier
   token: int
-  element: dart:core::@class::int
+  element: raya:core::@class::int
   staticType: null
 ''');
   }
@@ -2179,7 +2179,7 @@ class A {
 CommentReference
   expression: SimpleIdentifier
     token: int
-    element: dart:core::@class::int
+    element: raya:core::@class::int
     staticType: null
 ''');
   }
@@ -2197,7 +2197,7 @@ void f(
 CommentReference
   expression: SimpleIdentifier
     token: int
-    element: dart:core::@class::int
+    element: raya:core::@class::int
     staticType: null
 ''');
   }
@@ -2232,7 +2232,7 @@ void f(
 CommentReference
   expression: SimpleIdentifier
     token: int
-    element: dart:core::@class::int
+    element: raya:core::@class::int
     staticType: null
 ''');
   }
@@ -2257,7 +2257,7 @@ class B extends A {
 CommentReference
   expression: SimpleIdentifier
     token: int
-    element: dart:core::@class::int
+    element: raya:core::@class::int
     staticType: null
 ''');
   }

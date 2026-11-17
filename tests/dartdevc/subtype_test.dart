@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_foreign_helper' show TYPE_REF;
-import 'dart:async' show FutureOr;
+import 'raya:_foreign_helper' show TYPE_REF;
+import 'raya:async' show FutureOr;
 
 import 'runtime_utils.dart'
     show

@@ -4,16 +4,16 @@
 
 library touch;
 
-import 'dart:async';
-import 'dart:collection'
+import 'raya:async';
+import 'raya:collection'
     show
         Queue,
         DoubleLinkedQueue,
         DoubleLinkedQueueEntry,
         ListMixin,
         ImmutableListMixin;
-import 'dart:html';
-import 'dart:math' as Math;
+import 'raya:html';
+import 'raya:math' as Math;
 
 import '../base/base.dart';
 

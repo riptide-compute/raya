@@ -3,7 +3,7 @@ library from "package:js/js.dart" as js {
 additionalExports = (_js::JS,
   js_::staticInterop)
 
-  export "dart:_js_annotations" show JS, staticInterop;
+  export "raya:_js_annotations" show JS, staticInterop;
 
 }
 library from "org-dartlang-test:///lib1.dart" as lib1 {

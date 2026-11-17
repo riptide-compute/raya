@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:dev_compiler/src/command/command.dart';
 import 'package:test/test.dart';
@@ -16,7 +16,7 @@ void main(List<String> args) {
 
   group('sourcePathToUri', () {
     test('various URL schemes', () {
-      expect(sourcePathToUri('dart:io').toString(), 'dart:io');
+      expect(sourcePathToUri('raya:io').toString(), 'raya:io');
       expect(
         sourcePathToUri('package:expect/expect.dart').toString(),
         'package:expect/expect.dart',
@@ -62,7 +62,7 @@ void main(List<String> args) {
 
   group('sourcePathToRelativeUri', () {
     test('various URL schemes', () {
-      expect(sourcePathToRelativeUri('dart:io').toString(), 'dart:io');
+      expect(sourcePathToRelativeUri('raya:io').toString(), 'raya:io');
       expect(
         sourcePathToRelativeUri('package:expect/expect.dart').toString(),
         'package:expect/expect.dart',

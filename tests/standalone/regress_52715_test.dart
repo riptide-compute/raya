@@ -9,7 +9,7 @@
 
 // Verify that cancelled [Directory.watch] subscriptions do not waste memory.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 

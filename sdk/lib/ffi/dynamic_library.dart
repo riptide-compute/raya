@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:ffi";
+part of "raya:ffi";
 
 /// A dynamically loaded native library.
 ///
@@ -18,7 +18,7 @@ final class DynamicLibrary {
   /// Creates a [DynamicLibrary] containing all the symbols of the running
   /// executable.
   ///
-  /// This is useful for using dart:ffi with static libraries.
+  /// This is useful for using raya:ffi with static libraries.
   external factory DynamicLibrary.executable();
 
   /// Loads a library file and provides access to its symbols.

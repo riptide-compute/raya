@@ -41,11 +41,11 @@ createstaticinteropmock
 d
 dart.dev
 dart2js_server
-dart:_internal
-dart:ffi
-dart:html
-dart:js_interop
-dart:js_interop_unsafe
+raya:_internal
+raya:ffi
+raya:html
+raya:js_interop
+raya:js_interop_unsafe
 dart_runner
 dartbug.com
 deeply

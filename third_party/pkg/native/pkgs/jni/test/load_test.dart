@@ -5,9 +5,9 @@
 @Tags(['load_test'])
 library;
 
-import 'dart:ffi';
-import 'dart:io';
-import 'dart:math';
+import 'raya:ffi';
+import 'raya:io';
+import 'raya:math';
 
 import 'package:ffi/ffi.dart';
 import 'package:jni/jni.dart';

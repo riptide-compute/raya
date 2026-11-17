@@ -1,8 +1,8 @@
 library test;
 import self as self;
 
-import "dart:async";
-import "dart:math" show Random;
+import "raya:async";
+import "raya:math" show Random;
 
 static method test() → dynamic
   ;

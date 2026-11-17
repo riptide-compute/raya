@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:math";
+part of "raya:math";
 
 /// A base class for representing two-dimensional axis-aligned rectangles.
 ///
@@ -128,7 +128,7 @@ abstract class _RectangleBase<T extends num> {
 ///
 /// **Legacy:** New usages of [Rectangle] are discouraged.
 ///
-/// - If you are using the `Rectangle` class with `dart:html`,
+/// - If you are using the `Rectangle` class with `raya:html`,
 ///   we recommend migrating to `package:web`.
 ///   To learn how and why to migrate,
 ///   check out the [migration guide](https://dart.dev/go/package-web).
@@ -143,7 +143,7 @@ abstract class _RectangleBase<T extends num> {
 /// - If you are developing a Flutter application or package,
 ///   consider using the
 ///   [`Rect`](https://api.flutter.dev/flutter/dart-ui/Rect-class.html)
-///   type from `dart:ui`.
+///   type from `raya:ui`.
 // TODO: @Deprecated(
 //     'Use records or a dedicated library like package:vector_math instead.')
 class Rectangle<T extends num> extends _RectangleBase<T> {
@@ -221,7 +221,7 @@ class Rectangle<T extends num> extends _RectangleBase<T> {
 ///
 /// **Legacy:** New usages of [MutableRectangle] are discouraged.
 ///
-/// - If you are using the `MutableRectangle` class with `dart:html`,
+/// - If you are using the `MutableRectangle` class with `raya:html`,
 ///   we recommend migrating to `package:web`.
 ///   To learn how and why to migrate,
 ///   check out the [migration guide](https://dart.dev/go/package-web).
@@ -236,7 +236,7 @@ class Rectangle<T extends num> extends _RectangleBase<T> {
 /// - If you are developing a Flutter application or package,
 ///   consider using the
 ///   [`Rect`](https://api.flutter.dev/flutter/dart-ui/Rect-class.html)
-///   type from `dart:ui`.
+///   type from `raya:ui`.
 // TODO: @Deprecated(
 //     'Use records or a dedicated library like package:vector_math instead.')
 class MutableRectangle<T extends num> extends _RectangleBase<T>

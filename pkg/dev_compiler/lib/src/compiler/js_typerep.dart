@@ -50,7 +50,7 @@ class JSBoolean extends JSType {
 ///
 /// _interceptors.JSNumber is the type that actually "implements" all numbers,
 /// hence it's a subtype of int and double (and num).
-/// It's defined in our "dart:_interceptors".
+/// It's defined in our "raya:_interceptors".
 class JSNumber extends JSType {
   const JSNumber();
   @override

@@ -4,8 +4,8 @@
 //
 // Script used by the file_lock_test.dart test.
 
-import "dart:async";
-import "dart:io";
+import "raya:async";
+import "raya:io";
 
 Future<int> testLockWholeFile(File file, int len) async {
   var raf = await file.open(mode: FileMode.append);

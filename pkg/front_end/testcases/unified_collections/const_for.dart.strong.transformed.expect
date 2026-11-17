@@ -35,7 +35,7 @@ library;
 //                                ^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method test() → dynamic {
   const core::List<core::int> list1 = invalid-expression "pkg/front_end/testcases/unified_collections/const_for.dart:6:34: Error: 'for' is not supported in constant expressions.

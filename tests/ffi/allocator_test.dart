@@ -4,7 +4,7 @@
 
 // Tests that we can implement the Allocator interface.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 class MyAllocator implements Allocator {
   const MyAllocator();

@@ -68,7 +68,7 @@
 /// ```
 library;
 
-import "dart:io";
+import "raya:io";
 
 import "path.dart";
 import "test_file.dart";

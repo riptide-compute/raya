@@ -23,13 +23,13 @@ void main() {
     test('.parse parses a VM stack trace correctly', () {
       var trace = Trace.parse(
         '#0      Foo._bar (file:///home/nweiz/code/stuff.dart:42:21)\n'
-        '#1      zip.<anonymous closure>.zap (dart:async/future.dart:0:2)\n'
+        '#1      zip.<anonymous closure>.zap (raya:async/future.dart:0:2)\n'
         '#2      zip.<anonymous closure>.zap (https://pub.dev/thing.dart:1:100)',
       );
 
       expect(trace.frames[0].uri,
           equals(Uri.parse('file:///home/nweiz/code/stuff.dart')));
-      expect(trace.frames[1].uri, equals(Uri.parse('dart:async/future.dart')));
+      expect(trace.frames[1].uri, equals(Uri.parse('raya:async/future.dart')));
       expect(
           trace.frames[2].uri, equals(Uri.parse('https://pub.dev/thing.dart')));
     });
@@ -294,23 +294,23 @@ void main() {
     test('parses trace with async gap correctly', () {
       var trace = Trace.parse('#0      bop (file:///pull.dart:42:23)\n'
           '<asynchronous suspension>\n'
-          '#1      twist (dart:the/future.dart:0:2)\n'
-          '#2      main (dart:my/file.dart:4:6)\n');
+          '#1      twist (raya:the/future.dart:0:2)\n'
+          '#2      main (raya:my/file.dart:4:6)\n');
 
       expect(trace.frames.length, 3);
       expect(trace.frames[0].uri, equals(Uri.parse('file:///pull.dart')));
-      expect(trace.frames[1].uri, equals(Uri.parse('dart:the/future.dart')));
-      expect(trace.frames[2].uri, equals(Uri.parse('dart:my/file.dart')));
+      expect(trace.frames[1].uri, equals(Uri.parse('raya:the/future.dart')));
+      expect(trace.frames[2].uri, equals(Uri.parse('raya:my/file.dart')));
     });
 
     test('parses trace with async gap at end correctly', () {
       var trace = Trace.parse('#0      bop (file:///pull.dart:42:23)\n'
-          '#1      twist (dart:the/future.dart:0:2)\n'
+          '#1      twist (raya:the/future.dart:0:2)\n'
           '<asynchronous suspension>\n');
 
       expect(trace.frames.length, 2);
       expect(trace.frames[0].uri, equals(Uri.parse('file:///pull.dart')));
-      expect(trace.frames[1].uri, equals(Uri.parse('dart:the/future.dart')));
+      expect(trace.frames[1].uri, equals(Uri.parse('raya:the/future.dart')));
     });
 
     test('parses a V8 stack frace with Wasm frames correctly', () {
@@ -441,13 +441,13 @@ void main() {
   test('.toString() nicely formats the stack trace', () {
     var trace = Trace.parse('''
 #0      Foo._bar (foo/bar.dart:42:21)
-#1      zip.<anonymous closure>.zap (dart:async/future.dart:0:2)
+#1      zip.<anonymous closure>.zap (raya:async/future.dart:0:2)
 #2      zip.<anonymous closure>.zap (https://pub.dev/thing.dart:1:100)
 ''');
 
     expect(trace.toString(), equals('''
 ${path.join('foo', 'bar.dart')} 42:21                Foo._bar
-dart:async/future.dart 0:2        zip.<fn>.zap
+raya:async/future.dart 0:2        zip.<fn>.zap
 https://pub.dev/thing.dart 1:100  zip.<fn>.zap
 '''));
   });
@@ -457,46 +457,46 @@ https://pub.dev/thing.dart 1:100  zip.<fn>.zap
     var trace = Trace([
       Frame(uri, 10, 20, 'Foo.<fn>'),
       Frame(Uri.parse('https://dart.dev/foo.dart'), null, null, 'bar'),
-      Frame(Uri.parse('dart:async'), 15, null, 'baz'),
+      Frame(Uri.parse('raya:async'), 15, null, 'baz'),
     ]);
 
     expect(
         trace.vmTrace.toString(),
         equals('#1      Foo.<anonymous closure> ($uri:10:20)\n'
             '#2      bar (https://dart.dev/foo.dart:0:0)\n'
-            '#3      baz (dart:async:15:0)\n'));
+            '#3      baz (raya:async:15:0)\n'));
   });
 
   group('folding', () {
     group('.terse', () {
       test('folds core frames together bottom-up', () {
         var trace = Trace.parse('''
-#1 top (dart:async/future.dart:0:2)
-#2 bottom (dart:core/uri.dart:1:100)
+#1 top (raya:async/future.dart:0:2)
+#2 bottom (raya:core/uri.dart:1:100)
 #0 notCore (foo.dart:42:21)
-#3 top (dart:io:5:10)
-#4 bottom (dart:async-patch/future.dart:9:11)
+#3 top (raya:io:5:10)
+#4 bottom (raya:async-patch/future.dart:9:11)
 #5 alsoNotCore (bar.dart:10:20)
 ''');
 
         expect(trace.terse.toString(), equals('''
-dart:core       bottom
+raya:core       bottom
 foo.dart 42:21  notCore
-dart:async      bottom
+raya:async      bottom
 bar.dart 10:20  alsoNotCore
 '''));
       });
 
       test('folds empty async frames', () {
         var trace = Trace.parse('''
-#0 top (dart:async/future.dart:0:2)
+#0 top (raya:async/future.dart:0:2)
 #1 empty.<<anonymous closure>_async_body> (bar.dart)
-#2 bottom (dart:async-patch/future.dart:9:11)
+#2 bottom (raya:async-patch/future.dart:9:11)
 #3 notCore (foo.dart:42:21)
 ''');
 
         expect(trace.terse.toString(), equals('''
-dart:async      bottom
+raya:async      bottom
 foo.dart 42:21  notCore
 '''));
       });
@@ -504,10 +504,10 @@ foo.dart 42:21  notCore
       test('removes the bottom-most async frame', () {
         var trace = Trace.parse('''
 #0 notCore (foo.dart:42:21)
-#1 top (dart:async/future.dart:0:2)
-#2 bottom (dart:core/uri.dart:1:100)
-#3 top (dart:io:5:10)
-#4 bottom (dart:async-patch/future.dart:9:11)
+#1 top (raya:async/future.dart:0:2)
+#2 bottom (raya:core/uri.dart:1:100)
+#3 top (raya:io:5:10)
+#4 bottom (raya:async-patch/future.dart:9:11)
 ''');
 
         expect(trace.terse.toString(), equals('''
@@ -517,12 +517,12 @@ foo.dart 42:21  notCore
 
       test("won't make a trace empty", () {
         var trace = Trace.parse('''
-#1 top (dart:async/future.dart:0:2)
-#2 bottom (dart:core/uri.dart:1:100)
+#1 top (raya:async/future.dart:0:2)
+#2 bottom (raya:core/uri.dart:1:100)
 ''');
 
         expect(trace.terse.toString(), equals('''
-dart:core  bottom
+raya:core  bottom
 '''));
       });
 
@@ -538,8 +538,8 @@ dart:core  bottom
 #1 fooTop (bar.dart:0:2)
 #2 fooBottom (foo.dart:1:100)
 #3 alsoNotFoo (bar.dart:10:20)
-#4 fooTop (dart:io/socket.dart:5:10)
-#5 fooBottom (dart:async-patch/future.dart:9:11)
+#4 fooTop (raya:io/socket.dart:5:10)
+#5 fooBottom (raya:async-patch/future.dart:9:11)
 ''');
 
         var folded =
@@ -548,7 +548,7 @@ dart:core  bottom
 foo.dart 42:21                     notFoo
 foo.dart 1:100                     fooBottom
 bar.dart 10:20                     alsoNotFoo
-dart:async-patch/future.dart 9:11  fooBottom
+raya:async-patch/future.dart 9:11  fooBottom
 '''));
       });
 
@@ -571,10 +571,10 @@ dart:async-patch/future.dart 9:11  fooBottom
           var trace = Trace.parse('''
 #0 notFoo (foo.dart:42:21)
 #1 fooTop (bar.dart:0:2)
-#2 coreBottom (dart:async/future.dart:0:2)
+#2 coreBottom (raya:async/future.dart:0:2)
 #3 alsoNotFoo (bar.dart:10:20)
 #4 fooTop (foo.dart:9:11)
-#5 coreBottom (dart:async-patch/future.dart:9:11)
+#5 coreBottom (raya:async-patch/future.dart:9:11)
 ''');
 
           var folded = trace.foldFrames(
@@ -582,7 +582,7 @@ dart:async-patch/future.dart 9:11  fooBottom
               terse: true);
           expect(folded.toString(), equals('''
 foo.dart 42:21  notFoo
-dart:async      coreBottom
+raya:async      coreBottom
 bar.dart 10:20  alsoNotFoo
 '''));
         });

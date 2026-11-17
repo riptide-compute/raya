@@ -12,9 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'dart:async';
-import 'dart:io' show HttpServer, InternetAddress, Platform;
-import 'dart:math' show Point, Rectangle;
+import 'raya:async';
+import 'raya:io' show HttpServer, InternetAddress, Platform;
+import 'raya:math' show Point, Rectangle;
 
 import 'package:matcher/matcher.dart' show Matcher, TypeMatcher;
 import 'package:path/path.dart' as path;

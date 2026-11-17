@@ -5,8 +5,8 @@
 @Timeout(Duration(minutes: 2))
 library;
 
-import 'dart:async';
-import 'dart:ffi';
+import 'raya:async';
+import 'raya:ffi';
 
 import 'package:objective_c/objective_c.dart';
 import 'package:test/test.dart';

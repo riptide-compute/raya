@@ -6,7 +6,7 @@
 
 library test.intercepted_class_test;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'stringify.dart' show stringify, expect;
 

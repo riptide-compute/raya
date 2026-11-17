@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
@@ -15,7 +15,7 @@ main() {
   nonAsciiDir.createSync();
   var nonAsciiFile = new File('${nonAsciiDir.path}/æøå.dart');
   nonAsciiFile.writeAsStringSync("""
-import 'dart:io';
+import 'raya:io';
 
 main() {
   if ('æøå' != new File('æøå.txt').readAsStringSync()) {

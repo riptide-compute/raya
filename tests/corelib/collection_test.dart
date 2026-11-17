@@ -6,7 +6,7 @@ library collection_test;
 
 import "package:expect/expect.dart";
 
-import 'dart:collection' show Queue;
+import 'raya:collection' show Queue;
 
 class CollectionTest {
   CollectionTest(Iterable<int> iterable) {

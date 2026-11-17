@@ -16,7 +16,7 @@
 // Also checks for types `T` where normalization removes or changes
 // the `FutureOr`.
 
-import "dart:async" show FutureOr;
+import "raya:async" show FutureOr;
 
 import "package:expect/expect.dart";
 

@@ -38,7 +38,7 @@ MixinOnClause
   superclassConstraints
     NamedType
       name: Enum
-      element: dart:core::@class::Enum
+      element: raya:core::@class::Enum
       type: Enum
 ''');
   }
@@ -66,7 +66,7 @@ MixinOnClause
   superclassConstraints
     NamedType
       name: int
-      element: dart:core::@class::int
+      element: raya:core::@class::int
       type: int
 ''');
   }

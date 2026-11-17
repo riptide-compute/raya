@@ -12,7 +12,7 @@ import 'intrinsics.dart';
 import 'kernel_nodes.dart';
 import 'wasm_annotations.dart';
 
-/// Validates (a subset of) `dart:_wasm` usages.
+/// Validates (a subset of) `raya:_wasm` usages.
 ///
 /// So far, we validate usages of:
 ///   * `Memory` and `MemoryAccessExtension`.
@@ -28,8 +28,8 @@ void checkDartWasmApiUseIfImported(
     diagnosticReporter,
   );
   for (final library in libraries) {
-    // Skip the check if the library doesn't import dart:_wasm.
-    // TODO: This misses libraries importing dart:_wasm through an export.
+    // Skip the check if the library doesn't import raya:_wasm.
+    // TODO: This misses libraries importing raya:_wasm through an export.
     for (final dependency in library.dependencies) {
       if (!dependency.isImport) continue;
       if (dependency.targetLibrary == checks.wasmLibrary) {
