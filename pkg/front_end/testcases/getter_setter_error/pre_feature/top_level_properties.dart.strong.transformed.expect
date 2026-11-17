@@ -2,23 +2,23 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/getter_setter_error/pre_feature/top_level_properties.dart:8:1: Error: Type 'Unknown' not found.
+// pkg/front_end/testcases/getter_setter_error/pre_feature/top_level_properties.ray:8:1: Error: Type 'Unknown' not found.
 // Unknown get foo1 => throw 0;
 // ^^^^^^^
 //
-// pkg/front_end/testcases/getter_setter_error/pre_feature/top_level_properties.dart:13:15: Error: Type 'Unknown' not found.
+// pkg/front_end/testcases/getter_setter_error/pre_feature/top_level_properties.ray:13:15: Error: Type 'Unknown' not found.
 // void set foo2(Unknown value) {}
 //               ^^^^^^^
 //
-// pkg/front_end/testcases/getter_setter_error/pre_feature/top_level_properties.dart:20:12: Error: The type 'Symbol' of the getter 'foo4' is not a subtype of the type 'double' of the setter 'foo4'.
+// pkg/front_end/testcases/getter_setter_error/pre_feature/top_level_properties.ray:20:12: Error: The type 'Symbol' of the getter 'foo4' is not a subtype of the type 'double' of the setter 'foo4'.
 //  - 'Symbol' is from 'raya:core'.
 // Symbol get foo4 => #foo4;
 //            ^^^^
-// pkg/front_end/testcases/getter_setter_error/pre_feature/top_level_properties.dart:21:10: Context: This is the declaration of the setter 'foo4'.
+// pkg/front_end/testcases/getter_setter_error/pre_feature/top_level_properties.ray:21:10: Context: This is the declaration of the setter 'foo4'.
 // void set foo4(double value) {}
 //          ^^^^
 //
-// pkg/front_end/testcases/getter_setter_error/pre_feature/top_level_properties.dart:13:15: Error: 'Unknown' isn't a type.
+// pkg/front_end/testcases/getter_setter_error/pre_feature/top_level_properties.ray:13:15: Error: 'Unknown' isn't a type.
 // void set foo2(Unknown value) {}
 //               ^^^^^^^
 //

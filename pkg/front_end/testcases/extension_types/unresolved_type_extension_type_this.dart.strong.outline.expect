@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extension_types/unresolved_type_extension_type_this.dart:5:26: Error: Type 'Unresolved' not found.
+// pkg/front_end/testcases/extension_types/unresolved_type_extension_type_this.ray:5:26: Error: Type 'Unresolved' not found.
 // extension type Extension(Unresolved it) {}
 //                          ^^^^^^^^^^
 //

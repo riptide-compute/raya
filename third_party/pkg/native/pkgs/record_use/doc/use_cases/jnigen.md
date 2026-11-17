@@ -89,7 +89,7 @@ file that maps Dart identifiers to Java identifiers:
 ```dart
 const dartToJava = {
   DartMethodIdentifer(
-    importUrl: 'package:foo/foo.dart',
+    importUrl: 'package:foo/foo.ray',
     name: 'Bar',
     methodName: 'baz',
   ) : JavaMethodDefinition(

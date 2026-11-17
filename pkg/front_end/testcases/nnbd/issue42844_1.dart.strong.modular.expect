@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/issue42844_1.dart:6:9: Error: Field 'n' should be initialized because its type 'Never' doesn't allow null.
+// pkg/front_end/testcases/nnbd/issue42844_1.ray:6:9: Error: Field 'n' should be initialized because its type 'Never' doesn't allow null.
 //   Never n; // Error.
 //         ^
 //

@@ -33,7 +33,7 @@
  * Require `package:web` `^0.5.0`.
  * Support compiling to WASM.
  * Update to and account for `package:lints` `^4.0.0`.
- * rtl Detection fix in `bidi.dart` for Kordi Sorani "ckb".
+ * rtl Detection fix in `bidi.ray` for Kordi Sorani "ckb".
  * Update to CLDR v45.
 
 ## 0.19.0
@@ -108,7 +108,7 @@
  * Change plural behavior with floating point howMany argument so that doubles
    that are equal to integers print the same as the integer 1. That is, '1
    dollar', rather than '1.0 dollars'.
- * Add package:intl/locale.dart that exports a standards-compliant Locale class.
+ * Add package:intl/locale.ray that exports a standards-compliant Locale class.
 
 ## 0.16.0
  * Fix 'k' formatting (1 to 24 hours) which incorrectly showed 0 to 23.
@@ -208,7 +208,7 @@
  * Add support for currency in compact number formats.
  * Added support for "Q" and "QQ" numeric quarter formatting, which fixes "QQQ"
    and "QQQQ" in the zh_CN locale.
- * As part of deprecating transformer usage, allow `rewrite_intl_messages.dart`
+ * As part of deprecating transformer usage, allow `rewrite_intl_messages.ray`
    to add names and arguments to messages with parameters. Make the transformer
    not generate names for zero-argument methods and just use the name+meaning
    instead.
@@ -229,10 +229,10 @@
  * Add `onMessage` top level variable, which defaults to `print`. Warning and
    error messages will all now go through this function instead of calling
    `print` directly.
- * Move top-level variables in `extract_messages.dart` into a MessageExtraction
+ * Move top-level variables in `extract_messages.ray` into a MessageExtraction
    object. This is a breaking change for code that imports
-   `extract_messages.dart`, which probably only means message format
-   readers/extractors like `extract_to_arb.dart` and `generate_from_arb.dart`.
+   `extract_messages.ray`, which probably only means message format
+   readers/extractors like `extract_to_arb.ray` and `generate_from_arb.ray`.
  * Cache the message lookup for a locale, reducing unnecessary locale validation
    and lookup.
 
@@ -248,7 +248,7 @@
    where a pattern was missing from the input string.
  * Fix DateFormat.parseLoose() ignoring the value of numeric standalone months
    ('LL' pattern).
- * Remove relative imports on `generate_locale_data_files.dart`
+ * Remove relative imports on `generate_locale_data_files.ray`
 
 ## 0.12.7
  * Update SDK dependency to 1.12.0, to reflect use of null-aware operators.
@@ -393,7 +393,7 @@
 
 ## 0.11.3
 
- * Add a --[no]-use-deferred-loading flag to generate_from_arb.dart and
+ * Add a --[no]-use-deferred-loading flag to generate_from_arb.ray and
    generally make the deferred loading of message libraries optional.
 
 ## 0.11.2

@@ -1,6 +1,6 @@
-org-dartlang-testcase:///main.dart:
-import "main.dart" as self;
-import "test3.dart";
+org-dartlang-testcase:///main.ray:
+import "main.ray" as self;
+import "test3.ray";
 class Foo<E> extends Bar<int> with Qux1<int> implements Baz<Bar<int>> {
   Foo<E>? parent;
   Foo() {}
@@ -14,7 +14,7 @@ class Foo<E> extends Bar<int> with Qux1<int> implements Baz<Bar<int>> {
 
 
 
-org-dartlang-testcase:///test3.dart:
+org-dartlang-testcase:///test3.ray:
 class Bar<E> {}
 class Baz<E> {}
 mixin Qux1<E> {

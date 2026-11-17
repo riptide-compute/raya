@@ -1,4 +1,4 @@
-import 'export_twice2_lib1.dart';
-import 'export_twice2_lib2.dart';
+import 'export_twice2_lib1.ray';
+import 'export_twice2_lib2.ray';
 
 main() {}

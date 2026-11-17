@@ -1,6 +1,6 @@
 library test;
 
-import 'infer_statics_transitively_a.dart';
+import 'infer_statics_transitively_a.ray';
 
 final m1 = a1;
 

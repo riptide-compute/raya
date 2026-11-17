@@ -1,4 +1,4 @@
-import 'infer_type_regardless_of_declaration_order_or_cycles.dart';
+import 'infer_type_regardless_of_declaration_order_or_cycles.ray';
 
 class B extends A {}
 

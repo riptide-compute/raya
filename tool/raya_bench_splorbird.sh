@@ -13,14 +13,14 @@ cat > .dart_tool/package_config.json <<JSON
 JSON
 gk=("$OUT/dartaotruntime_product" "$OUT/gen/gen_kernel_aot.dart.snapshot" --target vm --packages .dart_tool/package_config.json
     -Ddart.vm.product=true --no-embed-sources --platform "$OUT/vm_platform.dill" --dynamic-interface dynamic_interface.yaml)
-"${gk[@]}" --aot -o aot.dill app.dart
-"${gk[@]}" --no-aot -o jit.dill app.dart
+"${gk[@]}" --aot -o aot.dill app.ray
+"${gk[@]}" --no-aot -o jit.dill app.ray
 "$OUT/gen_snapshot_product" --snapshot-kind=app-aot-macho-dylib --macho=plain.dylib aot.dill
 "$OUT/gen_snapshot_product" --snapshot-kind=app-aot-macho-dylib --macho=patchable.dylib --splorbird-patchable-calls aot.dill
 codesign -f -s - plain.dylib patchable.dylib 2>/dev/null
 "$OUT/dartaotruntime_product" "$OUT/gen/dart2bytecode.dart.snapshot" --platform "$OUT/vm_platform.dill" --target vm \
   --packages .dart_tool/package_config.json -Ddart.vm.product=true --import-dill jit.dill \
-  --validate dynamic_interface.yaml -o patch.bytecode patch.dart
+  --validate dynamic_interface.yaml -o patch.bytecode patch.ray
 R="$OUT/dartaotruntime_product"
 for i in $(seq 1 "$N"); do
   "$R" plain.dylib all runs=5 > "runs/plain.$i.tsv"

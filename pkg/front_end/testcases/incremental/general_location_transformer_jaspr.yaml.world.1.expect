@@ -1,5 +1,5 @@
 main = main::main;
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
   @#C3
   abstract class Component extends dart.core::Object implements dart.developer::_HasCreationLocation /*hasConstConstructor*/  {
@@ -41,7 +41,7 @@ constants  {
   #C1 = "track-creation-locations"
   #C2 = null
   #C3 = dart.core::pragma {name:#C1, options:#C2}
-  #C4 = "org-dartlang-test:///main.dart"
+  #C4 = "org-dartlang-test:///main.ray"
   #C5 = 5.0
   #C6 = 17.0
   #C7 = "Text"
@@ -79,11 +79,11 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-test:///main.dart:
-- pragma._ (from org-dartlang-sdk:///lib/core/annotations.dart)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
-- CreationLocation._ (from org-dartlang-sdk:///lib/developer/creation_tracking.dart)
-- Text._ (from org-dartlang-test:///main.dart:11:9)
-- Component. (from org-dartlang-test:///main.dart:3:9)
-- MyComponent. (from org-dartlang-test:///main.dart:17:9)
+org-dartlang-test:///main.ray:
+- pragma._ (from org-dartlang-sdk:///lib/core/annotations.ray)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)
+- CreationLocation._ (from org-dartlang-sdk:///lib/developer/creation_tracking.ray)
+- Text._ (from org-dartlang-test:///main.ray:11:9)
+- Component. (from org-dartlang-test:///main.ray:3:9)
+- MyComponent. (from org-dartlang-test:///main.ray:17:9)
 

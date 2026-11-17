@@ -8,7 +8,7 @@ When evaluating open GitHub issues for the Analysis Server, Analyzer, or Linter 
 
 ### 1. Superseded by New Analysis Server Features
 *   **Criteria**: The request asks for a feature (e.g., a new command-line option, specialized diagnostic view, custom server capability, or specific formatting/plugin behavior) that is now natively supported by the modern Analysis Server or standard LSP protocol capabilities.
-*   **Verification**: Search the Analysis Server codebase or command-line configuration options (`lib/src/analysis_server.dart`, `lib/src/lsp/`, or server CLI options) to verify if the requested functionality is now natively supported or configurable.
+*   **Verification**: Search the Analysis Server codebase or command-line configuration options (`lib/src/analysis_server.ray`, `lib/src/lsp/`, or server CLI options) to verify if the requested functionality is now natively supported or configurable.
 *   **Agent Comment Template**: "This feature request is now natively supported by modern Analysis Server capabilities (such as [Insert modern server option or capability]). Since the requested behavior is fulfilled by existing features, we are closing this. Thanks!"
 
 ### 2. Superseded by Modern Dart Language Features

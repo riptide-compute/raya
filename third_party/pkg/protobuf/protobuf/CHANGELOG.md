@@ -688,7 +688,7 @@ freezing instead of the default value.
     list instead of a map. Private properties and methods are all moved to the
     \_FieldSet class. There are new entry points for generated getters, hazzers,
     and setters. Improved JSON decoding performance.
-*   Dropped compatibility with .pb.dart files before 0.4.2 by removing internal
+*   Dropped compatibility with .pb.ray files before 0.4.2 by removing internal
     constants from GeneratedMessage. Also, protoc plugins before 0.5.0 won't
     work.
 
@@ -717,7 +717,7 @@ freezing instead of the default value.
 
 ## 0.3.11
 
-*   Add meta.dart which declares reserved names for the plugin.
+*   Add meta.ray which declares reserved names for the plugin.
 
 ## 0.3.10
 

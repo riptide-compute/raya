@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/extension_type_metadata_references_variable.dart:7:6: Error: Not a constant expression.
+// pkg/front_end/testcases/regress/extension_type_metadata_references_variable.ray:7:6: Error: Not a constant expression.
 //     @bar
 //      ^^^
 //
@@ -25,10 +25,10 @@ static extension-type-member synthetic method Foo|constructor#_#_#tearOff(core::
 static extension-type-member method Foo|constructor#(initializing-formal core::int _x, core::int bar) → self::Foo% /* erasure=core::int, declared=! */ {
   lowered final self::Foo% /* erasure=core::int, declared=! */ #this = _x;
   {
-    @invalid-expression "pkg/front_end/testcases/regress/extension_type_metadata_references_variable.dart:7:6: Error: This can't be used as an annotation; an annotation should be a reference to a compile-time constant variable, or a call to a constant constructor.
+    @invalid-expression "pkg/front_end/testcases/regress/extension_type_metadata_references_variable.ray:7:6: Error: This can't be used as an annotation; an annotation should be a reference to a compile-time constant variable, or a call to a constant constructor.
     @bar
      ^" core::int a1;
-    @invalid-expression "pkg/front_end/testcases/regress/extension_type_metadata_references_variable.dart:7:6: Error: This can't be used as an annotation; an annotation should be a reference to a compile-time constant variable, or a call to a constant constructor.
+    @invalid-expression "pkg/front_end/testcases/regress/extension_type_metadata_references_variable.ray:7:6: Error: This can't be used as an annotation; an annotation should be a reference to a compile-time constant variable, or a call to a constant constructor.
     @bar
      ^" core::int a2;
   }

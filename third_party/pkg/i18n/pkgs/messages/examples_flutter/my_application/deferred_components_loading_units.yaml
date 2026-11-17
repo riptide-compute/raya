@@ -25,7 +25,7 @@
 loading-units:
   - id: 2
     libraries:
-      - package:my_application/src/my_app_de_DE_empty.g.dart
+      - package:my_application/src/my_app_de_DE_empty.g.ray
   - id: 3
     libraries:
-      - package:my_application/src/my_app_en_US_empty.g.dart
+      - package:my_application/src/my_app_en_US_empty.g.ray

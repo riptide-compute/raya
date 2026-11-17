@@ -158,7 +158,7 @@ isolate/int32_length_overflow_test: SkipSlow
 [ $compiler != dartk || $runtime != vm ]
 isolate/package_config_test: SkipByDesign # Uses Isolate.packageConfig
 isolate/package_resolve_test: SkipByDesign # Uses Isolate.resolvePackageUri
-isolate/scenarios/*: SkipByDesign # Use automatic package resolution, spawnFunction and .dart URIs.
+isolate/scenarios/*: SkipByDesign # Use automatic package resolution, spawnFunction and .ray URIs.
 isolate/spawn_uri_fail_test: SkipByDesign # Uses raya:io.
 
 [ $runtime == chrome || $runtime == ff ]

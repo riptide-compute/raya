@@ -1,5 +1,5 @@
 {
-  "sdk/lib/_internal/js_dev_runtime/private/debugger.dart": {
+  "sdk/lib/_internal/js_dev_runtime/private/debugger.ray": {
     "Dynamic invocation of 'toJsonML'.": 1,
     "Dynamic update to 'style'.": 3,
     "Dynamic access of 'style'.": 2,
@@ -15,33 +15,33 @@
     "Dynamic access of 'end'.": 1,
     "Dynamic invocation of 'children'.": 1
   },
-  "sdk/lib/_internal/js_dev_runtime/private/isolate_helper.dart": {
+  "sdk/lib/_internal/js_dev_runtime/private/isolate_helper.ray": {
     "Dynamic invocation of 'call'.": 1
   },
-  "sdk/lib/_internal/js_dev_runtime/private/js_helper.dart": {
+  "sdk/lib/_internal/js_dev_runtime/private/js_helper.ray": {
     "Dynamic access of 'length'.": 1
   },
-  "sdk/lib/_internal/js_dev_runtime/private/string_helper.dart": {
+  "sdk/lib/_internal/js_dev_runtime/private/string_helper.ray": {
     "Dynamic access of 'isNotEmpty'.": 1,
     "Dynamic invocation of 'allMatches'.": 1
   },
-  "sdk/lib/_internal/js_dev_runtime/patch/convert_patch.dart": {
+  "sdk/lib/_internal/js_dev_runtime/patch/convert_patch.ray": {
     "Dynamic invocation of 'clear'.": 1
   },
-  "sdk/lib/convert/json.dart": {
+  "sdk/lib/convert/json.ray": {
     "Dynamic invocation of 'toJson'.": 1
   },
-  "sdk/lib/_internal/js_dev_runtime/patch/js_patch.dart": {
+  "sdk/lib/_internal/js_dev_runtime/patch/js_patch.ray": {
     "Dynamic invocation of '[]'.": 1
   },
-  "sdk/lib/html/dart2js/html_dart2js.dart": {
+  "sdk/lib/html/dart2js/html_dart2js.ray": {
     "Dynamic invocation of 'toList'.": 1,
     "Dynamic invocation of 'call'.": 2,
     "Dynamic access of 'attributes'.": 1,
     "Dynamic invocation of '[]'.": 1,
     "Dynamic invocation of 'toLowerCase'.": 1
   },
-  "sdk/lib/core/errors.dart": {
+  "sdk/lib/core/errors.ray": {
     "Dynamic access of 'length'.": 2
   }
 }

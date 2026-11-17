@@ -1,9 +1,9 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "cache_lookups_lib.dart" as cac;
+import "cache_lookups_lib.ray" as cac;
 
-import "org-dartlang-testcase:///cache_lookups_lib.dart";
+import "org-dartlang-testcase:///cache_lookups_lib.ray";
 
 class Class extends core::Object {
   synthetic constructor •() → self::Class
@@ -69,12 +69,12 @@ static method expect(dynamic expected, dynamic actual) → dynamic {
 library;
 import self as cac;
 import "raya:core" as core;
-import "cache_lookups.dart" as self;
+import "cache_lookups.ray" as self;
 import "raya:collection" as col;
 import "raya:math" as math;
 
 import "raya:collection";
-import "org-dartlang-testcase:///cache_lookups.dart";
+import "org-dartlang-testcase:///cache_lookups.ray";
 
 class CustomList<E extends core::Object? = dynamic> extends cac::_CustomList&Object&ListMixin<cac::CustomList::E%> {
   final field core::List<cac::CustomList::E%> list;

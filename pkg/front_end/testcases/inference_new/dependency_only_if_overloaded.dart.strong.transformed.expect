@@ -2,17 +2,17 @@ library test;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/inference_new/dependency_only_if_overloaded.dart:14:5: Error: Can't infer the type of 'a': circularity found during type inference.
+// pkg/front_end/testcases/inference_new/dependency_only_if_overloaded.ray:14:5: Error: Can't infer the type of 'a': circularity found during type inference.
 // Specify the type explicitly.
 // var a = () => intValue + b;
 //     ^
 //
-// pkg/front_end/testcases/inference_new/dependency_only_if_overloaded.dart:20:5: Error: Can't infer the type of 'c': circularity found during type inference.
+// pkg/front_end/testcases/inference_new/dependency_only_if_overloaded.ray:20:5: Error: Can't infer the type of 'c': circularity found during type inference.
 // Specify the type explicitly.
 // var c = () => numValue + d;
 //     ^
 //
-// pkg/front_end/testcases/inference_new/dependency_only_if_overloaded.dart:25:5: Error: Can't infer the type of 'e': circularity found during type inference.
+// pkg/front_end/testcases/inference_new/dependency_only_if_overloaded.ray:25:5: Error: Can't infer the type of 'e': circularity found during type inference.
 // Specify the type explicitly.
 // var e = () => doubleValue + f;
 //     ^

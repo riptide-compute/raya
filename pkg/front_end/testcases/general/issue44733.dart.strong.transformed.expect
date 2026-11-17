@@ -2,31 +2,31 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue44733.dart:21:3: Error: Type 'F' not found.
+// pkg/front_end/testcases/general/issue44733.ray:21:3: Error: Type 'F' not found.
 //   F get y => super.y as F;
 //   ^
 //
-// pkg/front_end/testcases/general/issue44733.dart:5:16: Error: 'A' doesn't implement 'D' so it can't be used with 'C'.
-//  - 'A' is from 'pkg/front_end/testcases/general/issue44733.dart'.
-//  - 'D' is from 'pkg/front_end/testcases/general/issue44733.dart'.
-//  - 'C' is from 'pkg/front_end/testcases/general/issue44733.dart'.
+// pkg/front_end/testcases/general/issue44733.ray:5:16: Error: 'A' doesn't implement 'D' so it can't be used with 'C'.
+//  - 'A' is from 'pkg/front_end/testcases/general/issue44733.ray'.
+//  - 'D' is from 'pkg/front_end/testcases/general/issue44733.ray'.
+//  - 'C' is from 'pkg/front_end/testcases/general/issue44733.ray'.
 // abstract class B extends A with C {}
 //                ^
 //
-// pkg/front_end/testcases/general/issue44733.dart:9:12: Error: Expected identifier, but got 'super'.
+// pkg/front_end/testcases/general/issue44733.ray:9:12: Error: Expected identifier, but got 'super'.
 // B get x => super.x;
 //            ^^^^^
 //
-// pkg/front_end/testcases/general/issue44733.dart:17:9: Error: A non-null value must be returned since the return type 'E' doesn't allow null.
-//  - 'E' is from 'pkg/front_end/testcases/general/issue44733.dart'.
+// pkg/front_end/testcases/general/issue44733.ray:17:9: Error: A non-null value must be returned since the return type 'E' doesn't allow null.
+//  - 'E' is from 'pkg/front_end/testcases/general/issue44733.ray'.
 //   E get y {}
 //         ^
 //
-// pkg/front_end/testcases/general/issue44733.dart:21:25: Error: 'F' isn't a type.
+// pkg/front_end/testcases/general/issue44733.ray:21:25: Error: 'F' isn't a type.
 //   F get y => super.y as F;
 //                         ^
 //
-// pkg/front_end/testcases/general/issue44733.dart:21:20: Error: Superclass has no getter named 'y'.
+// pkg/front_end/testcases/general/issue44733.ray:21:20: Error: Superclass has no getter named 'y'.
 //   F get y => super.y as F;
 //                    ^
 //
@@ -50,8 +50,8 @@ abstract class D extends core::Object {
     : super core::Object::•()
     ;
   get y() → self::E {
-    return invalid-expression "pkg/front_end/testcases/general/issue44733.dart:17:9: Error: A non-null value must be returned since the return type 'E' doesn't allow null.
- - 'E' is from 'pkg/front_end/testcases/general/issue44733.dart'.
+    return invalid-expression "pkg/front_end/testcases/general/issue44733.ray:17:9: Error: A non-null value must be returned since the return type 'E' doesn't allow null.
+ - 'E' is from 'pkg/front_end/testcases/general/issue44733.ray'.
   E get y {}
         ^" in null;
   }
@@ -61,7 +61,7 @@ abstract class A extends core::Object {
     : super core::Object::•()
     ;
   get y() → invalid-type
-    return invalid-expression "pkg/front_end/testcases/general/issue44733.dart:21:20: Error: Superclass has no getter named 'y'.
+    return invalid-expression "pkg/front_end/testcases/general/issue44733.ray:21:20: Error: Superclass has no getter named 'y'.
   F get y => super.y as F;
                    ^" as invalid-type;
 }
@@ -71,7 +71,7 @@ abstract class _B&A&C extends self::A implements self::C /*isAnonymousMixin,isEl
     ;
 }
 static get x() → self::B
-  return invalid-expression "pkg/front_end/testcases/general/issue44733.dart:9:12: Error: Expected identifier, but got 'super'.
+  return invalid-expression "pkg/front_end/testcases/general/issue44733.ray:9:12: Error: Expected identifier, but got 'super'.
 B get x => super.x;
            ^^^^^"{<invalid>}.x;
 static method f() → void {

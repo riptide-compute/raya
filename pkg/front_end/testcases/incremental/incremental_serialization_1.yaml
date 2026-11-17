@@ -7,26 +7,26 @@
 type: newworld
 incrementalSerialization: true
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
+      main.ray: |
         import "raya:core";
-        import "package:package2/lib2.dart";
-        import "package:package2/lib3.dart";
+        import "package:package2/lib2.ray";
+        import "package:package2/lib3.ray";
         main() {
           lib2();
           lib3();
         }
-      package1/lib1.dart: |
+      package1/lib1.ray: |
         lib1() {
           return 42;
         }
-      package2/lib2.dart: |
+      package2/lib2.ray: |
         lib2() {
           return 42;
         }
-      package2/lib3.dart: |
-        import "package:package1/lib1.dart";
+      package2/lib3.ray: |
+        import "package:package1/lib1.ray";
         lib3() {
           return lib1();
         }
@@ -47,14 +47,14 @@ worlds:
     expectedLibraryCount: 4
     incrementalSerializationDoesWork: true
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import "package:package1/lib1.dart";
+      main.ray: |
+        import "package:package1/lib1.ray";
         main() {
           lib1();
         }
@@ -62,18 +62,18 @@ worlds:
     incrementalSerializationDoesWork: true
     serializationShouldNotInclude:
       # It would be a weird bundling up if including package2 here.
-      - package:package2/lib2.dart
-      - package:package2/lib3.dart
+      - package:package2/lib2.ray
+      - package:package2/lib3.ray
     advancedInvalidation: outlineChange
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import "package:package2/lib2.dart";
+      main.ray: |
+        import "package:package2/lib2.ray";
         main() {
           lib2();
         }
@@ -82,19 +82,19 @@ worlds:
     brandNewIncrementalSerializationAllowDifferent: true
     advancedInvalidation: outlineChange
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
-      - package:package1/lib1.dart
+      - main.ray
+      - package:package1/lib1.ray
     sources:
-      main.dart: |
-        import "package:package2/lib2.dart";
+      main.ray: |
+        import "package:package2/lib2.ray";
         main() {
           lib2();
         }
-      package1/lib1.dart: |
+      package1/lib1.ray: |
         lib1_1() {
           return 42;
         }

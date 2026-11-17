@@ -30,9 +30,9 @@ This approach allows the same HTTP code to be used on all platforms, while
 still allowing platform-specific setup.
 
 ```dart
-import 'package:cronet_http/cronet_http.dart';
-import 'package:http/http.dart';
-import 'package:http/io_client.dart';
+import 'package:cronet_http/cronet_http.ray';
+import 'package:http/http.ray';
+import 'package:http/io_client.ray';
 
 void main() async {
   final Client httpClient;

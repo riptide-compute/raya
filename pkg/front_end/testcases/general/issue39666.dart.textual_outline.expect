@@ -1,6 +1,6 @@
 import 'raya:async';
 
-import 'issue39666_lib.dart';
+import 'issue39666_lib.ray';
 
 class A<X extends FutureOr<List>> {}
 

@@ -1,0 +1,3 @@
+import "test13andahalf.ray";
+
+class Test13 {}

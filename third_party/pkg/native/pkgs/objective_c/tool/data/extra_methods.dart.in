@@ -2,12 +2,12 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Extra code inserted into lib/src/objective_c_bindings_generated.dart by
+// Extra code inserted into lib/src/objective_c_bindings_generated.ray by
 // tool/generate_code.dart. If a class with the same name is found in the
 // generated code, the methods etc are merged. If there is no matching class,
 // the class is added at the end of the generated code.
 
-// Note: tool/generate_code.dart uses simple regexes to parse the class
+// Note: tool/generate_code.ray uses simple regexes to parse the class
 // declarations, so it's important that they remain unformatted, even if that
 // means going over the 80 char width limit. The class bodies may be formatted.
 

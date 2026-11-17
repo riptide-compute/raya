@@ -449,7 +449,7 @@ DART_EXPORT intptr_t InitDartApiDL(void* data) {
 ////////////////////////////////////////////////////////////////////////////////
 // Functions for async callbacks example.
 //
-// sample_async_callback.dart
+// sample_async_callback.ray
 
 void Fatal(char const* file, int line, char const* error) {
   printf("FATAL %s:%i\n", file, line);
@@ -641,7 +641,7 @@ DART_EXPORT void ExecuteCallback(Work* work_ptr) {
 ////////////////////////////////////////////////////////////////////////////////
 // Functions for async callbacks example.
 //
-// sample_native_port_call.dart
+// sample_native_port_call.ray
 
 Dart_Port send_port_;
 
@@ -976,8 +976,8 @@ DART_EXPORT void IsolateExitTest_LookupAndCallIsolateExit(int i) {
 ////////////////////////////////////////////////////////////////////////////////
 // Functions for handle tests.
 //
-// vmspecific_handle_test.dart (statically linked).
-// vmspecific_handle_dynamically_linked_test.dart (dynamically linked).
+// vmspecific_handle_test.ray (statically linked).
+// vmspecific_handle_dynamically_linked_test.ray (dynamically linked).
 
 static void RunFinalizer(void* isolate_callback_data, void* peer) {
   printf("Running finalizer for weak handle.\n");
@@ -1139,7 +1139,7 @@ DART_EXPORT Dart_Handle PassObjectToCUseDynamicLinking(Dart_Handle h) {
 ////////////////////////////////////////////////////////////////////////////////
 // Example for doing closure callbacks with help of `dart_api.h`.
 //
-// sample_ffi_functions_callbacks_closures.dart
+// sample_ffi_functions_callbacks_closures.ray
 
 void (*callback_)(Dart_Handle);
 Dart_PersistentHandle closure_to_callback_;

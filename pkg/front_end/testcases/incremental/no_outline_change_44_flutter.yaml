@@ -8,7 +8,7 @@ type: newworld
 trackCreationLocations: true
 target: dartdevc # basically needed for widget creation to be run
 worlds:
-  - entry: flutter_gallery/lib/main.dart
+  - entry: flutter_gallery/lib/main.ray
     sources:
       flutter_gallery/.dart_tool/package_config.json: |
         {
@@ -23,21 +23,21 @@ worlds:
           "configVersion": 2,
           "generatorVersion": "2.12.0-50.0.dev"
         }
-      flutter_gallery/lib/main.dart: |
-        import 'package:flutter/src/widgets/framework.dart';
-      flutter/lib/src/widgets/framework.dart: |
-        import 'widget_inspector.dart';
+      flutter_gallery/lib/main.ray: |
+        import 'package:flutter/src/widgets/framework.ray';
+      flutter/lib/src/widgets/framework.ray: |
+        import 'widget_inspector.ray';
         abstract class Widget {}
-      flutter/lib/src/widgets/widget_inspector.dart: |
+      flutter/lib/src/widgets/widget_inspector.ray: |
         abstract class _HasCreationLocation {}
         class _Location {}
     expectedLibraryCount: 3
 
-  - entry: flutter_gallery/lib/main.dart
+  - entry: flutter_gallery/lib/main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - package:flutter/src/widgets/framework.dart
+      - package:flutter/src/widgets/framework.ray
     expectedLibraryCount: 3
     advancedInvalidation: bodiesOnly
 

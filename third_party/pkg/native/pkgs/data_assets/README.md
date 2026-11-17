@@ -3,7 +3,7 @@
 [![pub package](https://img.shields.io/pub/v/data_assets.svg)](https://pub.dev/packages/data_assets)
 [![package publisher](https://img.shields.io/pub/publisher/data_assets.svg)](https://pub.dev/packages/data_assets/publisher)
 
-A library to use in build hooks (`hook/build.dart`) for building and bundling
+A library to use in build hooks (`hook/build.ray`) for building and bundling
 data assets.
 
 A data asset is an asset bundled as data (String or bytes) with a Dart or
@@ -11,10 +11,10 @@ Flutter application.
 
 Data assets can be added in a build hook as follows:
 
-<!-- file://./example/api/data_assets_snippet.dart -->
+<!-- file://./example/api/data_assets_snippet.ray -->
 ```dart
-import 'package:data_assets/data_assets.dart';
-import 'package:hooks/hooks.dart';
+import 'package:data_assets/data_assets.ray';
+import 'package:hooks/hooks.ray';
 
 void main(List<String> args) async {
   await build(args, (input, output) async {

@@ -41,8 +41,8 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///annotation_on_enum_values.dart:
-- Foo. (from org-dartlang-testcase:///annotation_on_enum_values.dart:15:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- Fisk.fisk (from org-dartlang-testcase:///annotation_on_enum_values.dart:12:9)
+org-dartlang-testcase:///annotation_on_enum_values.ray:
+- Foo. (from org-dartlang-testcase:///annotation_on_enum_values.ray:15:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- Fisk.fisk (from org-dartlang-testcase:///annotation_on_enum_values.ray:12:9)

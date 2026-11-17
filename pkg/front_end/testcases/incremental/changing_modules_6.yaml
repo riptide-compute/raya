@@ -9,8 +9,8 @@
 type: newworld
 modules:
   moduleB:
-    moduleB/b.dart: |
-      import 'package:moduleC/c.dart';
+    moduleB/b.ray: |
+      import 'package:moduleC/c.ray';
 
       var bVar = 42;
       var bVarFromC = baz2;
@@ -38,8 +38,8 @@ modules:
         ]
       }
   moduleC:
-    moduleC/c.dart: |
-      import 'package:moduleD/d.dart';
+    moduleC/c.ray: |
+      import 'package:moduleD/d.ray';
 
       String baz = "42";
       String baz2 = baz3;
@@ -62,7 +62,7 @@ modules:
         ]
       }
   moduleD:
-    moduleD/d.dart: |
+    moduleD/d.ray: |
       String baz3 = "baz3";
     moduleD/.dart_tool/package_config.json: |
       {
@@ -75,11 +75,11 @@ modules:
         ]
       }
 worlds:
-  - entry: a.dart
+  - entry: a.ray
     fromComponent: true
     sources:
-      a.dart: |
-        import "package:moduleB/b.dart";
+      a.ray: |
+        import "package:moduleB/b.ray";
 
         var foo = bVar;
         var foo2 = bVarFromC;
@@ -111,23 +111,23 @@ worlds:
       - moduleD
     expectedLibraryCount: 4
     neededDillLibraries:
-      # A class in 'a.dart' has a super in 'c.dart'.
-      - package:moduleB/b.dart
-      - package:moduleC/c.dart
+      # A class in 'a.ray' has a super in 'c.ray'.
+      - package:moduleB/b.ray
+      - package:moduleC/c.ray
     expectedContent:
-      org-dartlang-test:///a.dart:
+      org-dartlang-test:///a.ray:
         - Field foo
         - Field foo2
         - Class A1
-      package:moduleB/b.dart:
+      package:moduleB/b.ray:
         - Class A2
         - Field bVar
         - Field bVarFromC
         - Field mya2
-      package:moduleC/c.dart:
+      package:moduleC/c.ray:
         - Class A3
         - Field baz
         - Field baz2
-      package:moduleD/d.dart:
+      package:moduleD/d.ray:
         - Field baz3
     advancedInvalidation: modulesToLoad

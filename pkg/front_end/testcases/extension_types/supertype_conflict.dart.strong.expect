@@ -2,16 +2,16 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extension_types/supertype_conflict.dart:9:16: Error: 'C' is a supertype of itself.
+// pkg/front_end/testcases/extension_types/supertype_conflict.ray:9:16: Error: 'C' is a supertype of itself.
 // extension type C<T>(A<T> it) implements C<T> {}
 //                ^
 //
-// pkg/front_end/testcases/extension_types/supertype_conflict.dart:13:16: Error: 'E' is a supertype of itself.
+// pkg/front_end/testcases/extension_types/supertype_conflict.ray:13:16: Error: 'E' is a supertype of itself.
 // extension type E(A<Never> it) implements B<int>, C<String> {}
 //                ^
 //
-// pkg/front_end/testcases/extension_types/supertype_conflict.dart:11:16: Error: 'D' can't implement both 'A<int>' and 'A<String>'
-//  - 'A' is from 'pkg/front_end/testcases/extension_types/supertype_conflict.dart'.
+// pkg/front_end/testcases/extension_types/supertype_conflict.ray:11:16: Error: 'D' can't implement both 'A<int>' and 'A<String>'
+//  - 'A' is from 'pkg/front_end/testcases/extension_types/supertype_conflict.ray'.
 // extension type D(A<Never> it) implements A<int>, B<String> {}
 //                ^
 //

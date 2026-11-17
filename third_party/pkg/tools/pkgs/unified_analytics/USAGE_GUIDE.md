@@ -7,7 +7,7 @@ To get started using this package, import at the entrypoint dart file and
 initialize with the required parameters.
 
 The example file shows an end-to-end usage guide for using this package and
-can be referred to here [unified_analytics_example.dart](example/unified_analytics_example.dart).
+can be referred to here [unified_analytics_example.ray](example/unified_analytics_example.ray).
 
 **IMPORTANT**: It is best practice to close the http client connection when finished
 sending events, otherwise, you may notice that the dart process hangs on exit. The example below
@@ -137,7 +137,7 @@ the Flutter channel used. To request that a new user property
 be added, file an issue [using this template](https://github.com/dart-lang/tools/issues/new?template=unified_analytics_user_property.yml). 
 
 To add a new user property, add a new property to the `UserProperty` class 
-in the [`user_property.dart` file](./lib/src/user_property.dart). 
+in the [`user_property.ray` file](./lib/src/user_property.ray). 
 
 #### Events
 Events are actions that the user, or tool, performs. In Google Analytics, 
@@ -148,10 +148,10 @@ To request new events, or event data, file an issue
 [using this template](https://github.com/dart-lang/tools/issues/new?template=unified_analytics_event.yml).
 
 To add a new event, create a new field in the `DashEvent` enum (if necessary) in
-the [`enums.dart` file](./lib/src/enums.dart). 
+the [`enums.ray` file](./lib/src/enums.ray). 
 
 Then, add event data, create a new constructor for the `Event` class 
-in the [`event.dart` file](./lib/src/event.dart).
+in the [`event.ray` file](./lib/src/event.ray).
 
 
 ### Testing event collection
@@ -187,7 +187,7 @@ final Analytics analytics = Analytics(...);
 // [LogFileStats] getters
 print(analytics.logFileStats());
 ```
-Refer to the `LogFileStats` instance [variables](lib/src/log_handler.dart) for details on the result.
+Refer to the `LogFileStats` instance [variables](lib/src/log_handler.ray) for details on the result.
 
 Explanation of the each key above
 
@@ -204,5 +204,5 @@ Explanation of the each key above
 Note: You can test any changes to the `LogFileStats` during development by running:
 
 ```shell
-dart run example/log_stats.dart
+dart run example/log_stats.ray
 ```

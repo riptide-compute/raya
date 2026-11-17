@@ -1,4 +1,4 @@
-part 'field_promotion_name_conflicts_part.dart';
+part 'field_promotion_name_conflicts_part.ray';
 
 abstract class C {
   final int? _f1;

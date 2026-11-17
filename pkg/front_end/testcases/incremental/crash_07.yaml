@@ -6,14 +6,14 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     sources:
-      main.dart: |
-        import 'lib.dart';
-        import 'nonexistingfile.dart';
+      main.ray: |
+        import 'lib.ray';
+        import 'nonexistingfile.ray';
         class A implements B {}
-      lib.dart: |
+      lib.ray: |
         class B implements C<NonExistingClass> {}
         class C<E> {}
     expectedLibraryCount: 2

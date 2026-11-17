@@ -1,8 +1,8 @@
 library foo;
 
-import 'part_part_of_differently_named_library_lib2.dart';
+import 'part_part_of_differently_named_library_lib2.ray';
 
 @override
-part 'part_part_of_differently_named_library_lib1.dart';
+part 'part_part_of_differently_named_library_lib1.ray';
 
 main() {}

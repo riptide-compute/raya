@@ -6,18 +6,18 @@ type: newworld
 target: dartdevc
 trackCreationLocations: true
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'foo.dart';
-      foo.dart: |
-        import 'package:flutter/src/widgets/framework.dart';
-        import 'package:flutter/src/widgets/widget_inspector.dart';
+      main.ray: |
+        import 'foo.ray';
+      foo.ray: |
+        import 'package:flutter/src/widgets/framework.ray';
+        import 'package:flutter/src/widgets/widget_inspector.ray';
 
         class Foo extends StatelessWidget {
           const Foo([Object? key]) : super(key: key);
         }
-      flutter/lib/src/widgets/framework.dart: |
+      flutter/lib/src/widgets/framework.ray: |
         abstract class Bar {
           const Bar();
         }
@@ -29,7 +29,7 @@ worlds:
         abstract class StatelessWidget extends Widget {
           const StatelessWidget({Object? key}) : super(key: key);
         }
-      flutter/lib/src/widgets/widget_inspector.dart: |
+      flutter/lib/src/widgets/widget_inspector.ray: |
         abstract class _HasCreationLocation {
           _Location get _location;
         }
@@ -66,14 +66,14 @@ worlds:
           ]
         }
     expectedLibraryCount: 4
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     invalidate:
-      - main.dart
+      - main.ray
     expectInitializeFromDill: false
     sources:
-      main.dart: |
-        import 'foo.dart';
+      main.ray: |
+        import 'foo.ray';
         Foo foo = const Foo();
     expectedLibraryCount: 4
     advancedInvalidation: outlineChange

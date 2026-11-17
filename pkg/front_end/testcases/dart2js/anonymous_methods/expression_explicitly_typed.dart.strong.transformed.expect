@@ -31,14 +31,14 @@ static method main() → void {
 
 
 Extra constant evaluation status:
-Evaluated: EqualsNull @ org-dartlang-testcase:///expression_explicitly_typed.dart:7:3 -> BoolConstant(false)
-Evaluated: AsExpression @ org-dartlang-testcase:///expression_explicitly_typed.dart:7:3 -> DoubleConstant(1.0)
-Evaluated: VariableGet @ org-dartlang-testcase:///expression_explicitly_typed.dart:8:3 -> DoubleConstant(1.0)
-Evaluated: VariableGet @ org-dartlang-testcase:///expression_explicitly_typed.dart:8:3 -> DoubleConstant(1.0)
-Evaluated: EqualsNull @ org-dartlang-testcase:///expression_explicitly_typed.dart:9:3 -> BoolConstant(false)
-Evaluated: VariableGet @ org-dartlang-testcase:///expression_explicitly_typed.dart:9:3 -> DoubleConstant(1.0)
-Evaluated: VariableGet @ org-dartlang-testcase:///expression_explicitly_typed.dart:9:3 -> DoubleConstant(1.0)
-Evaluated: EqualsNull @ org-dartlang-testcase:///expression_explicitly_typed.dart:9:3 -> BoolConstant(false)
-Evaluated: AsExpression @ org-dartlang-testcase:///expression_explicitly_typed.dart:9:3 -> DoubleConstant(1.0)
-Evaluated: VariableGet @ org-dartlang-testcase:///expression_explicitly_typed.dart:9:3 -> DoubleConstant(1.0)
+Evaluated: EqualsNull @ org-dartlang-testcase:///expression_explicitly_typed.ray:7:3 -> BoolConstant(false)
+Evaluated: AsExpression @ org-dartlang-testcase:///expression_explicitly_typed.ray:7:3 -> DoubleConstant(1.0)
+Evaluated: VariableGet @ org-dartlang-testcase:///expression_explicitly_typed.ray:8:3 -> DoubleConstant(1.0)
+Evaluated: VariableGet @ org-dartlang-testcase:///expression_explicitly_typed.ray:8:3 -> DoubleConstant(1.0)
+Evaluated: EqualsNull @ org-dartlang-testcase:///expression_explicitly_typed.ray:9:3 -> BoolConstant(false)
+Evaluated: VariableGet @ org-dartlang-testcase:///expression_explicitly_typed.ray:9:3 -> DoubleConstant(1.0)
+Evaluated: VariableGet @ org-dartlang-testcase:///expression_explicitly_typed.ray:9:3 -> DoubleConstant(1.0)
+Evaluated: EqualsNull @ org-dartlang-testcase:///expression_explicitly_typed.ray:9:3 -> BoolConstant(false)
+Evaluated: AsExpression @ org-dartlang-testcase:///expression_explicitly_typed.ray:9:3 -> DoubleConstant(1.0)
+Evaluated: VariableGet @ org-dartlang-testcase:///expression_explicitly_typed.ray:9:3 -> DoubleConstant(1.0)
 Extra constant evaluation: evaluated: 35, effectively constant: 10

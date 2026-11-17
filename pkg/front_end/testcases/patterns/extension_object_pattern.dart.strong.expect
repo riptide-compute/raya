@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/patterns/extension_object_pattern.dart:13:27: Error: The type 'int' is not exhaustively matched by the switch cases since it doesn't match 'int(getter: double())'.
+// pkg/front_end/testcases/patterns/extension_object_pattern.ray:13:27: Error: The type 'int' is not exhaustively matched by the switch cases since it doesn't match 'int(getter: double())'.
 // Try adding a wildcard pattern or cases that match 'int(getter: double())'.
 // method2(int i) => switch (i) /* Error */ {
 //                           ^

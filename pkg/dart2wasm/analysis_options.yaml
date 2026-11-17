@@ -9,8 +9,8 @@ analyzer:
     library_prefixes: ignore
 
   exclude:
-    - test/ir_tests/*.dart
-    - test/deferred_loading/partition_tests/*.dart
+    - test/ir_tests/*.ray
+    - test/deferred_loading/partition_tests/*.ray
 
 linter:
   rules:

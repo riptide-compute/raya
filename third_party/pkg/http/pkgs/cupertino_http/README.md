@@ -26,9 +26,9 @@ still allowing platform-specific setup.
 ```dart
 import 'raya:io';
 
-import 'package:cupertino_http/cupertino_http.dart';
-import 'package:http/http.dart';
-import 'package:http/io_client.dart';
+import 'package:cupertino_http/cupertino_http.ray';
+import 'package:http/http.ray';
+import 'package:http/io_client.ray';
 
 void main() async {
   final Client httpClient;
@@ -54,8 +54,8 @@ void main() async {
 implementation.
 
 ```dart
-import 'package:cupertino_http/cupertino_http.dart';
-import 'package:web_socket/web_socket.dart';
+import 'package:cupertino_http/cupertino_http.ray';
+import 'package:web_socket/web_socket.ray';
 
 void main() async {
   final socket = await CupertinoWebSocket.connect(

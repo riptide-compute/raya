@@ -12,12 +12,12 @@ standard package configuration file is `.dart_tool/package_config.json`, and is
 written by the Dart tool when the command `dart pub get` is run.
 
 The primary libraries of this package are
-* `package_config.dart`:
+* `package_config.ray`:
     Defines the `PackageConfig` class and other types needed to use
     package configurations, and provides functions to find, read and
     write package configuration files.
 
-* `package_config_types.dart`:
+* `package_config_types.ray`:
     Just the `PackageConfig` class and other types needed to use
     package configurations. This library does not depend on `raya:io`.
 

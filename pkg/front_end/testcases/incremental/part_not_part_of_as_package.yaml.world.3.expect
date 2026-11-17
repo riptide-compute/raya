@@ -1,17 +1,17 @@
 main = main::main;
-library from "package:foo/lib.dart" as lib {
+library from "package:foo/lib.ray" as lib {
 
   static method methodFromLib() → dynamic {}
 }
-library from "package:foo/main.dart" as main {
+library from "package:foo/main.ray" as main {
 //
 // Problems in library:
 //
-// org-dartlang-test:///main.dart:1:6: Error: Can't use 'org-dartlang-test:///lib.dart' as a part, because it has no 'part of' declaration.
-// part 'lib.dart';
+// org-dartlang-test:///main.ray:1:6: Error: Can't use 'org-dartlang-test:///lib.ray' as a part, because it has no 'part of' declaration.
+// part 'lib.ray';
 //      ^
 //
 
-  part lib.dart;
+  part lib.ray;
   static method main() → dynamic {}
 }

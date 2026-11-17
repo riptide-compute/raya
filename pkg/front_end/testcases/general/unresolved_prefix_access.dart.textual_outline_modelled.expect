@@ -1,4 +1,4 @@
-import 'unresolved_prefix_access.dart' as prefix;
+import 'unresolved_prefix_access.ray' as prefix;
 
 main() {}
 

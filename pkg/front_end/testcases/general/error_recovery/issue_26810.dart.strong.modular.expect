@@ -2,72 +2,72 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/error_recovery/issue_26810.dart:6:37: Error: Binary operator 'xor' is written as '^' instead of the written out word.
+// pkg/front_end/testcases/general/error_recovery/issue_26810.ray:6:37: Error: Binary operator 'xor' is written as '^' instead of the written out word.
 // Try replacing 'xor' with '^'.
 //   int get a => runtimeType.hashCode xor null.hashCode;
 //                                     ^^^
 //
-// pkg/front_end/testcases/general/error_recovery/issue_26810.dart:11:41: Error: Binary operator 'xor' is written as '^' instead of the written out word.
+// pkg/front_end/testcases/general/error_recovery/issue_26810.ray:11:41: Error: Binary operator 'xor' is written as '^' instead of the written out word.
 // Try replacing 'xor' with '^'.
 //   int get e => 1 + runtimeType.hashCode xor null.hashCode + 3;
 //                                         ^^^
 //
-// pkg/front_end/testcases/general/error_recovery/issue_26810.dart:16:28: Error: Binary operator 'xor' is written as '^' instead of the written out word.
+// pkg/front_end/testcases/general/error_recovery/issue_26810.ray:16:28: Error: Binary operator 'xor' is written as '^' instead of the written out word.
 // Try replacing 'xor' with '^'.
 //   int i(int x, int y) => x xor y;
 //                            ^^^
 //
-// pkg/front_end/testcases/general/error_recovery/issue_26810.dart:23:32: Error: Binary operator 'xor' is written as '^' instead of the written out word.
+// pkg/front_end/testcases/general/error_recovery/issue_26810.ray:23:32: Error: Binary operator 'xor' is written as '^' instead of the written out word.
 // Try replacing 'xor' with '^'.
 //   int o(int x, int y) => 1 + x xor y + 3;
 //                                ^^^
 //
-// pkg/front_end/testcases/general/error_recovery/issue_26810.dart:36:31: Error: Binary operator 'xor' is written as '^' instead of the written out word.
+// pkg/front_end/testcases/general/error_recovery/issue_26810.ray:36:31: Error: Binary operator 'xor' is written as '^' instead of the written out word.
 // Try replacing 'xor' with '^'.
 //   Key(int x, int y) : foo = x xor y, bar = x xor y {
 //                               ^^^
 //
-// pkg/front_end/testcases/general/error_recovery/issue_26810.dart:36:46: Error: Binary operator 'xor' is written as '^' instead of the written out word.
+// pkg/front_end/testcases/general/error_recovery/issue_26810.ray:36:46: Error: Binary operator 'xor' is written as '^' instead of the written out word.
 // Try replacing 'xor' with '^'.
 //   Key(int x, int y) : foo = x xor y, bar = x xor y {
 //                                              ^^^
 //
-// pkg/front_end/testcases/general/error_recovery/issue_26810.dart:8:43: Error: Binary operator 'xor' is written as '^' instead of the written out word.
+// pkg/front_end/testcases/general/error_recovery/issue_26810.ray:8:43: Error: Binary operator 'xor' is written as '^' instead of the written out word.
 // Try replacing 'xor' with '^'.
 //   int get c { return runtimeType.hashCode xor null.hashCode; }
 //                                           ^^^
 //
-// pkg/front_end/testcases/general/error_recovery/issue_26810.dart:13:47: Error: Binary operator 'xor' is written as '^' instead of the written out word.
+// pkg/front_end/testcases/general/error_recovery/issue_26810.ray:13:47: Error: Binary operator 'xor' is written as '^' instead of the written out word.
 // Try replacing 'xor' with '^'.
 //   int get g { return 1 + runtimeType.hashCode xor null.hashCode + 3; }
 //                                               ^^^
 //
-// pkg/front_end/testcases/general/error_recovery/issue_26810.dart:18:34: Error: Binary operator 'xor' is written as '^' instead of the written out word.
+// pkg/front_end/testcases/general/error_recovery/issue_26810.ray:18:34: Error: Binary operator 'xor' is written as '^' instead of the written out word.
 // Try replacing 'xor' with '^'.
 //   int k(int x, int y) { return x xor y; }
 //                                  ^^^
 //
-// pkg/front_end/testcases/general/error_recovery/issue_26810.dart:20:36: Error: Binary operator 'xor' is written as '^' instead of the written out word.
+// pkg/front_end/testcases/general/error_recovery/issue_26810.ray:20:36: Error: Binary operator 'xor' is written as '^' instead of the written out word.
 // Try replacing 'xor' with '^'.
 //   int m(int x, int y) { int z =  x xor y; return z; }
 //                                    ^^^
 //
-// pkg/front_end/testcases/general/error_recovery/issue_26810.dart:25:38: Error: Binary operator 'xor' is written as '^' instead of the written out word.
+// pkg/front_end/testcases/general/error_recovery/issue_26810.ray:25:38: Error: Binary operator 'xor' is written as '^' instead of the written out word.
 // Try replacing 'xor' with '^'.
 //   int q(int x, int y) { return 1 + x xor y + 3; }
 //                                      ^^^
 //
-// pkg/front_end/testcases/general/error_recovery/issue_26810.dart:29:9: Error: Binary operator 'xor' is written as '^' instead of the written out word.
+// pkg/front_end/testcases/general/error_recovery/issue_26810.ray:29:9: Error: Binary operator 'xor' is written as '^' instead of the written out word.
 // Try replacing 'xor' with '^'.
 //     s(x xor y, x xor y);
 //         ^^^
 //
-// pkg/front_end/testcases/general/error_recovery/issue_26810.dart:29:18: Error: Binary operator 'xor' is written as '^' instead of the written out word.
+// pkg/front_end/testcases/general/error_recovery/issue_26810.ray:29:18: Error: Binary operator 'xor' is written as '^' instead of the written out word.
 // Try replacing 'xor' with '^'.
 //     s(x xor y, x xor y);
 //                  ^^^
 //
-// pkg/front_end/testcases/general/error_recovery/issue_26810.dart:37:22: Error: Binary operator 'xor' is written as '^' instead of the written out word.
+// pkg/front_end/testcases/general/error_recovery/issue_26810.ray:37:22: Error: Binary operator 'xor' is written as '^' instead of the written out word.
 // Try replacing 'xor' with '^'.
 //     print("hello ${x xor y}");
 //                      ^^^

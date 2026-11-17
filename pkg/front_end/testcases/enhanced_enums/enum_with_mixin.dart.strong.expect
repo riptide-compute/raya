@@ -45,9 +45,9 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///enum_with_mixin.dart:
-- SomeEnum. (from org-dartlang-testcase:///enum_with_mixin.dart:9:6)
-- _SomeEnum&_Enum&HasSomeField. (from org-dartlang-testcase:///enum_with_mixin.dart:9:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- NormalEnum. (from org-dartlang-testcase:///enum_with_mixin.dart:16:6)
+org-dartlang-testcase:///enum_with_mixin.ray:
+- SomeEnum. (from org-dartlang-testcase:///enum_with_mixin.ray:9:6)
+- _SomeEnum&_Enum&HasSomeField. (from org-dartlang-testcase:///enum_with_mixin.ray:9:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- NormalEnum. (from org-dartlang-testcase:///enum_with_mixin.ray:16:6)

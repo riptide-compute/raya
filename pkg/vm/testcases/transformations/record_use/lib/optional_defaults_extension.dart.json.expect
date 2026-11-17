@@ -24,7 +24,7 @@
           "name": "extMethod"
         }
       ],
-      "uri": "package:record_use_test/optional_defaults_extension.dart"
+      "uri": "package:record_use_test/optional_defaults_extension.ray"
     }
   ],
   "loading_units": [

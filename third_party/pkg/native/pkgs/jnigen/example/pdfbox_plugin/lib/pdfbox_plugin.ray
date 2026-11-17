@@ -1,0 +1,8 @@
+/// File merely exporting the generated bindings from lib/src/third_party
+library;
+
+export 'src/third_party/java/io/File.ray';
+export 'src/third_party/java/io/InputStream.ray';
+export 'src/third_party/org/apache/pdfbox/pdmodel/PDDocument.ray';
+export 'src/third_party/org/apache/pdfbox/pdmodel/PDDocumentInformation.ray';
+export 'src/third_party/org/apache/pdfbox/text/PDFTextStripper.ray';

@@ -39,5 +39,5 @@ $ ninja -C out/linux protoc protozero_plugin
 Then you can run
 
 ```
-$ PATH=$PERFETTO_DIR/out/linux:$PATH dart third_party/perfetto/tools/compile_perfetto_protos.dart
+$ PATH=$PERFETTO_DIR/out/linux:$PATH dart third_party/perfetto/tools/compile_perfetto_protos.ray
 ```

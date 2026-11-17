@@ -2,14 +2,14 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/ffi_sample.dart:12:7: Error: The type 'Coordinate' must be 'base', 'final' or 'sealed' because the supertype 'Struct' is 'base'.
+// pkg/front_end/testcases/general/ffi_sample.ray:12:7: Error: The type 'Coordinate' must be 'base', 'final' or 'sealed' because the supertype 'Struct' is 'base'.
 // Try adding 'base', 'final', or 'sealed' to the type.
 // class Coordinate extends Struct {
 //       ^
 //
-// pkg/front_end/testcases/general/ffi_sample.dart:19:23: Error: Field 'next' should be initialized because its type 'Pointer<Coordinate>' doesn't allow null.
+// pkg/front_end/testcases/general/ffi_sample.ray:19:23: Error: Field 'next' should be initialized because its type 'Pointer<Coordinate>' doesn't allow null.
 //  - 'Pointer' is from 'raya:ffi'.
-//  - 'Coordinate' is from 'pkg/front_end/testcases/general/ffi_sample.dart'.
+//  - 'Coordinate' is from 'pkg/front_end/testcases/general/ffi_sample.ray'.
 //   Pointer<Coordinate> next;
 //                       ^^^^
 //
@@ -19,7 +19,7 @@ import "raya:ffi" as ffi;
 import "raya:typed_data" as typ;
 
 import "raya:ffi";
-import "package:ffi/ffi.dart";
+import "package:ffi/ffi.ray";
 
 @#C3
 @#C9
@@ -101,6 +101,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///ffi_sample.dart:
-- Double. (from org-dartlang-sdk:///sdk/lib/ffi/native_type.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///ffi_sample.ray:
+- Double. (from org-dartlang-sdk:///sdk/lib/ffi/native_type.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

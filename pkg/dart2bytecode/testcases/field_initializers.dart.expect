@@ -1,10 +1,10 @@
 Bytecode
-Dynamic Module Entry Point: DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::main
-Library 'DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart'
+Dynamic Module Entry Point: DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::main
+Library 'DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray'
     name '#lib'
-    script 'DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart'
+    script 'DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray'
 
-Class '', script = 'DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart'
+Class '', script = 'DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray'
 
 
 Function 'main', static, reflectable, debuggable
@@ -20,7 +20,7 @@ Bytecode {
 ConstantPool {
 }
 
-Class 'A', script = 'DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart'
+Class 'A', script = 'DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray'
     extends raya:core::Object
 
 Field 'foo1', type = raya:core::int?, getter = 'get:foo1', setter = 'set:foo1', reflectable
@@ -40,7 +40,7 @@ Field 'foo5', type = raya:core::int, getter = 'get:foo5', setter = 'set:foo5', r
 
 Function '', constructor, reflectable, debuggable
     parameters [raya:core::int? 'foo4'] (required: 1)
-    return-type DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A
+    return-type DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::A
 
 Bytecode {
   Entry                0
@@ -62,13 +62,13 @@ Bytecode {
   PushNull
   ReturnTOS
 }
-Nullable fields: [DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A::foo1 (field), DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A::foo2 (field)]
+Nullable fields: [DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::A::foo1 (field), DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::A::foo2 (field)]
 ConstantPool {
-  [0] = InstanceField DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A::foo3 (field)
+  [0] = InstanceField DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::A::foo3 (field)
   [1] = Reserved
-  [2] = InstanceField DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A::foo4 (field)
+  [2] = InstanceField DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::A::foo4 (field)
   [3] = Reserved
-  [4] = InstanceField DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A::foo5 (field)
+  [4] = InstanceField DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::A::foo5 (field)
   [5] = Reserved
   [6] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [7] = Reserved
@@ -77,7 +77,7 @@ ConstantPool {
 
 Function 'constr2', constructor, reflectable, debuggable
     parameters [raya:core::int 'x', raya:core::int 'y'] (required: 2)
-    return-type DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A
+    return-type DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::A
 
 Bytecode {
   Entry                0
@@ -101,13 +101,13 @@ Bytecode {
   PushNull
   ReturnTOS
 }
-Nullable fields: [DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A::foo2 (field), DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A::foo4 (field)]
+Nullable fields: [DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::A::foo2 (field), DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::A::foo4 (field)]
 ConstantPool {
-  [0] = InstanceField DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A::foo3 (field)
+  [0] = InstanceField DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::A::foo3 (field)
   [1] = Reserved
-  [2] = InstanceField DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A::foo1 (field)
+  [2] = InstanceField DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::A::foo1 (field)
   [3] = Reserved
-  [4] = InstanceField DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A::foo5 (field)
+  [4] = InstanceField DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::A::foo5 (field)
   [5] = Reserved
   [6] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [7] = Reserved
@@ -116,7 +116,7 @@ ConstantPool {
 
 Function 'redirecting1', constructor, reflectable, debuggable
     parameters [] (required: 0)
-    return-type DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A
+    return-type DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::A
 
 Bytecode {
   Entry                0
@@ -129,14 +129,14 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A:: (constructor)', ArgDesc num-args 2, num-type-args 0, names []
+  [0] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::A:: (constructor)', ArgDesc num-args 2, num-type-args 0, names []
   [1] = Reserved
 }
 
 
 Function 'redirecting2', constructor, reflectable, debuggable
     parameters [raya:core::int 'a', raya:core::int 'b', raya:core::int 'c'] (required: 3)
-    return-type DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A
+    return-type DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::A
 
 Bytecode {
   Entry                0
@@ -152,12 +152,12 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A::constr2 (constructor)', ArgDesc num-args 3, num-type-args 0, names []
+  [0] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::A::constr2 (constructor)', ArgDesc num-args 3, num-type-args 0, names []
   [1] = Reserved
 }
 
-Class 'B', script = 'DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart'
-    extends DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A
+Class 'B', script = 'DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray'
+    extends DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::A
 
 Field 'foo6', type = raya:core::int, getter = 'get:foo6', setter = 'set:foo6', reflectable, has-initializer
     value = const 46
@@ -170,7 +170,7 @@ Field 'foo8', type = raya:core::int, reflectable, static, const, final, is-late,
 
 Function '', constructor, reflectable, debuggable
     parameters [] (required: 0)
-    return-type DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::B
+    return-type DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::B
 
 Bytecode {
   Entry                0
@@ -186,16 +186,16 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = InstanceField DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::B::foo6 (field)
+  [0] = InstanceField DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::B::foo6 (field)
   [1] = Reserved
-  [2] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A:: (constructor)', ArgDesc num-args 2, num-type-args 0, names []
+  [2] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::A:: (constructor)', ArgDesc num-args 2, num-type-args 0, names []
   [3] = Reserved
 }
 
 
 Function 'c2', constructor, reflectable, debuggable
     parameters [raya:core::int 'i', raya:core::int 'j'] (required: 2)
-    return-type DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::B
+    return-type DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::B
 
 Bytecode {
   Entry                0
@@ -215,9 +215,9 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = InstanceField DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::B::foo6 (field)
+  [0] = InstanceField DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::B::foo6 (field)
   [1] = Reserved
-  [2] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A::redirecting2 (constructor)', ArgDesc num-args 4, num-type-args 0, names []
+  [2] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/field_initializers.ray::A::redirecting2 (constructor)', ArgDesc num-args 4, num-type-args 0, names []
   [3] = Reserved
 }
 

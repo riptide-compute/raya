@@ -1,6 +1,6 @@
 files:
-  - define_triple_shift_method.dart
-  - define_triple_shift_method_prime.dart
+  - define_triple_shift_method.ray
+  - define_triple_shift_method_prime.ray
 filters:
   - ignoreListenerArguments
 ignored:

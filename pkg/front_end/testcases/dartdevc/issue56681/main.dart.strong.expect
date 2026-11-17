@@ -1,9 +1,9 @@
 library;
 import self as self;
-import "main_lib.dart" as mai;
+import "main_lib.ray" as mai;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 static method main() → void {
   const mai::SomeEnum a = #C3;
@@ -49,8 +49,8 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///main_lib.dart:
-- SomeEnum. (from org-dartlang-testcase:///main_lib.dart:9:6)
-- _SomeEnum&_Enum&HasSomeField. (from org-dartlang-testcase:///main_lib.dart:9:6)
-- _Enum. (from org-dartlang-sdk:///lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
+org-dartlang-testcase:///main_lib.ray:
+- SomeEnum. (from org-dartlang-testcase:///main_lib.ray:9:6)
+- _SomeEnum&_Enum&HasSomeField. (from org-dartlang-testcase:///main_lib.ray:9:6)
+- _Enum. (from org-dartlang-sdk:///lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)

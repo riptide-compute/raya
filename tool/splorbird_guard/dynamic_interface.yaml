@@ -2,4 +2,4 @@ callable:
   - library: 'dart:core'
   - library: 'dart:async'
   - library: 'dart:typed_data'
-  - library: 'lib.dart'
+  - library: 'lib.ray'

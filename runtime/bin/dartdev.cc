@@ -419,7 +419,7 @@ static bool CheckForInvalidPath(const char* path) {
 class DartDev {
  public:
   // Return codes from dartdev.
-  // Note: keep in sync with pkg/dartdev/lib/vm_interop_handler.dart
+  // Note: keep in sync with pkg/dartdev/lib/vm_interop_handler.ray
   typedef enum {
     DartDev_Result_Unknown = -1,
     DartDev_Result_Run = 1,
@@ -562,7 +562,7 @@ class DartDev {
   }
 
   // Process the DartDev_Result_Run result message produced by
-  // VmInteropHandler in pkg/dartdev/lib/src/vm_interop_handler.dart
+  // VmInteropHandler in pkg/dartdev/lib/src/vm_interop_handler.ray
   static void RunResultCallback(Dart_CObject* message) {
     result_ = DartDev_Result_Run;
     ASSERT(GetArrayItem(message, 1)->type == Dart_CObject_kString);
@@ -597,7 +597,7 @@ class DartDev {
   }
 
   // Process the DartDev_Result_RunExec result message produced by
-  // VmInteropHandler in pkg/dartdev/lib/src/vm_interop_handler.dart
+  // VmInteropHandler in pkg/dartdev/lib/src/vm_interop_handler.ray
   static void RunExecResultCallback(Dart_CObject* message) {
     result_ = DartDev_Result_RunExec;
     auto dartvm_path = DartDev::ResolvedDartVmPath();
@@ -739,7 +739,7 @@ class DartDev {
   }
 
   // Process the DartDev_Result_Exit result message produced by
-  // VmInteropHandler in pkg/dartdev/lib/src/vm_interop_handler.dart
+  // VmInteropHandler in pkg/dartdev/lib/src/vm_interop_handler.ray
   static void ExitResultCallback(Dart_CObject* message) {
     ASSERT(GetArrayItem(message, 1)->type == Dart_CObject_kInt32);
     int32_t dartdev_exit_code = GetArrayItem(message, 1)->value.as_int32;

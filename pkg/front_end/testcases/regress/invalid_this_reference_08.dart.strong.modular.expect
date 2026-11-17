@@ -2,12 +2,12 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/invalid_this_reference_08.dart:7:7: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/regress/invalid_this_reference_08.ray:7:7: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   var foo = this();
 //       ^^^
 //
-// pkg/front_end/testcases/regress/invalid_this_reference_08.dart:7:13: Error: Expected identifier, but got 'this'.
+// pkg/front_end/testcases/regress/invalid_this_reference_08.ray:7:13: Error: Expected identifier, but got 'this'.
 //   var foo = this();
 //             ^^^^
 //

@@ -40,7 +40,7 @@ Algorithms that support graphs which are resolved asynchronously will have
 similar callbacks which return `FutureOr`.
 
 ```dart
-import 'package:graphs/graphs.dart';
+import 'package:graphs/graphs.ray';
 
 void sendMessage() {
   final network = AdjacencyListGraph();

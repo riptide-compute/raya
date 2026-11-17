@@ -1,9 +1,9 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "package:expect/expect.dart" as exp;
+import "package:expect/expect.ray" as exp;
 
-import "package:expect/expect.dart";
+import "package:expect/expect.ray";
 
 static const field core::int var1 = #C1;
 static const field core::int var1_1 = #C2;
@@ -82,5 +82,5 @@ constants  {
 }
 
 Extra constant evaluation status:
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///const_functions_variable_declarations.dart:77:23 -> IntConstant(-2)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///const_functions_variable_declarations.ray:77:23 -> IntConstant(-2)
 Extra constant evaluation: evaluated: 35, effectively constant: 1

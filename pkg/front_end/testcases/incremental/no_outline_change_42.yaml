@@ -8,54 +8,54 @@
 type: newworld
 forceLateLoweringForTesting: true
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      lib1.dart: |
+      lib1.ray: |
         void set property(int value) {}
-      lib2.dart: |
+      lib2.ray: |
         int get property => 87;
-      lib3.dart: |
-        export 'lib1.dart';
-        export 'lib2.dart';
-      main.dart: |
-        import 'lib3.dart';
+      lib3.ray: |
+        export 'lib1.ray';
+        export 'lib2.ray';
+      main.ray: |
+        import 'lib3.ray';
         main() {
           property = 42;
         }
     expectedLibraryCount: 4
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'lib3.dart';
+      main.ray: |
+        import 'lib3.ray';
         main() {
           property = 87;
         }
     expectedLibraryCount: 4
     advancedInvalidation: bodiesOnly
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - lib1.dart
+      - lib1.ray
     sources:
-      lib1.dart: |
+      lib1.ray: |
         void set property(int value) {
           print(123);
         }
     expectedLibraryCount: 4
     advancedInvalidation: bodiesOnly
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'lib3.dart';
+      main.ray: |
+        import 'lib3.ray';
         main() {
           property = property;
         }

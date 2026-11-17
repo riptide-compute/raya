@@ -1,2 +1,2 @@
-spec=pkg/compiler/test/member_usage/member_usage_test.dart
-prod=pkg/compiler/test/member_usage/member_usage_test.dart
+spec=pkg/compiler/test/member_usage/member_usage_test.ray
+prod=pkg/compiler/test/member_usage/member_usage_test.ray

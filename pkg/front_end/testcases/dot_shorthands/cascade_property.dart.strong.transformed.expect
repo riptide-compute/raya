@@ -33,13 +33,13 @@ constants  {
 }
 
 Extra constant evaluation status:
-Evaluated: VariableGet @ org-dartlang-testcase:///cascade_property.dart:8:17 -> InstanceConstant(const Color{_Enum.index: 1, _Enum._name: "blue"})
-Evaluated: VariableGet @ org-dartlang-testcase:///cascade_property.dart:8:17 -> InstanceConstant(const Color{_Enum.index: 1, _Enum._name: "blue"})
+Evaluated: VariableGet @ org-dartlang-testcase:///cascade_property.ray:8:17 -> InstanceConstant(const Color{_Enum.index: 1, _Enum._name: "blue"})
+Evaluated: VariableGet @ org-dartlang-testcase:///cascade_property.ray:8:17 -> InstanceConstant(const Color{_Enum.index: 1, _Enum._name: "blue"})
 Extra constant evaluation: evaluated: 10, effectively constant: 2
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///cascade_property.dart:
-- Color. (from org-dartlang-testcase:///cascade_property.dart:5:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///cascade_property.ray:
+- Color. (from org-dartlang-testcase:///cascade_property.ray:5:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

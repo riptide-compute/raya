@@ -37,7 +37,7 @@ for %%i in ("%SDK_DIR%\..\") do set DART_ROOT=%%~fi
 rem Remove trailing backslash if there is one
 if %DART_ROOT:~-1%==\ set DART_ROOT=%DART_ROOT:~0,-1%
 
-set DART2JS=%DART_ROOT%\pkg\compiler\lib\src\dart2js.dart
+set DART2JS=%DART_ROOT%\pkg\compiler\lib\src\dart2js.ray
 
 "%DART%" "--packages=%DART_ROOT%\.dart_tool\package_config.json" %EXTRA_VM_OPTIONS% "%DART2JS%" %EXTRA_OPTIONS% %*
 

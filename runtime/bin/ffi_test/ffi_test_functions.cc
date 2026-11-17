@@ -42,7 +42,7 @@ namespace dart {
 // Tests for Dart -> native calls.
 //
 // Note: If this interface is changed please also update
-// sdk/runtime/tools/dartfuzz/dartfuzz_ffi_api.dart
+// sdk/runtime/tools/dartfuzz/dartfuzz_ffi_api.ray
 
 DART_EXPORT void InduceACrash() {
   *reinterpret_cast<int*>(InduceACrash) = 123;

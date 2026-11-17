@@ -4,9 +4,9 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
+      main.ray: |
         extension E on String {
           external int field;
         }
@@ -14,13 +14,13 @@ worlds:
           "foo".field = "bar".field;
         }
     expectedLibraryCount: 1
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
+      main.ray: |
         extension E on String {
           external int field;
         }

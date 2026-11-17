@@ -9,9 +9,9 @@
 type: newworld
 omitPlatform: false
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
+      main.ray: |
         main() {
           print("Hello world");
         }
@@ -19,18 +19,18 @@ worlds:
     expectsPlatform: true
     expectInitializeFromDill: false
 
-  - entry: main.dart
+  - entry: main.ray
     noFullComponent: true
     worldType: updated
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import "lib.dart";
+      main.ray: |
+        import "lib.ray";
         main() {
           print(lib());
         }
-      lib.dart: |
+      lib.ray: |
         lib() {
           return "hello";
         }
@@ -39,14 +39,14 @@ worlds:
     expectInitializeFromDill: false
     advancedInvalidation: outlineChange
 
-  - entry: main.dart
+  - entry: main.ray
     noFullComponent: true
     worldType: updated
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import "lib.dart";
+      main.ray: |
+        import "lib.ray";
         main() {
           print(lib() + "!");
         }
@@ -55,14 +55,14 @@ worlds:
     expectInitializeFromDill: false
     advancedInvalidation: bodiesOnly
 
-  - entry: main.dart
+  - entry: main.ray
     noFullComponent: false
     worldType: updated
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import "lib.dart";
+      main.ray: |
+        import "lib.ray";
         main() {
           print(lib());
         }
@@ -71,17 +71,17 @@ worlds:
     expectInitializeFromDill: false
     advancedInvalidation: bodiesOnly
 
-  - entry: main.dart
+  - entry: main.ray
     noFullComponent: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import "lib.dart";
+      main.ray: |
+        import "lib.ray";
         main() {
           print(lib() + "!!");
         }
-      lib.dart: |
+      lib.ray: |
         lib() {
           return "hello";
         }

@@ -110,9 +110,9 @@ constants  {
 }
 
 Extra constant evaluation status:
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///switch_with_continue.dart:6:3 -> IntConstant(-1)
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///switch_with_continue.dart:23:14 -> IntConstant(-1)
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///switch_with_continue.dart:33:10 -> IntConstant(-1)
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///switch_with_continue.dart:35:10 -> IntConstant(-1)
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///switch_with_continue.dart:36:10 -> IntConstant(-1)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///switch_with_continue.ray:6:3 -> IntConstant(-1)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///switch_with_continue.ray:23:14 -> IntConstant(-1)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///switch_with_continue.ray:33:10 -> IntConstant(-1)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///switch_with_continue.ray:35:10 -> IntConstant(-1)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///switch_with_continue.ray:36:10 -> IntConstant(-1)
 Extra constant evaluation: evaluated: 63, effectively constant: 5

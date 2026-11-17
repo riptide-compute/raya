@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extension_types/issue54649_2.dart:25:11: Error: The 'await' expression can't be used for an expression with an extension type that is not a subtype of 'Future'.
+// pkg/front_end/testcases/extension_types/issue54649_2.ray:25:11: Error: The 'await' expression can't be used for an expression with an extension type that is not a subtype of 'Future'.
 //     await x; // Error.
 //           ^
 //
-// pkg/front_end/testcases/extension_types/issue54649_2.dart:41:11: Error: The 'await' expression can't be used for an expression with an extension type that is not a subtype of 'Future'.
+// pkg/front_end/testcases/extension_types/issue54649_2.ray:41:11: Error: The 'await' expression can't be used for an expression with an extension type that is not a subtype of 'Future'.
 //     await x; // Error.
 //           ^
 //
@@ -56,7 +56,7 @@ static method test1<X extends self::E1% /* erasure=asy::Future<core::int>, decla
 }
 static method test2<X extends FutureOr<self::E1% /* erasure=asy::Future<core::int>, declared=! */>, Y extends self::E1% /* erasure=asy::Future<core::int>, declared=! */>(self::test2::X% x) → dynamic async /* emittedValueType= dynamic */ {
   if(x is self::test2::Y%) {
-    await invalid-expression "pkg/front_end/testcases/extension_types/issue54649_2.dart:25:11: Error: The 'await' expression can't be used for an expression with an extension type that is not a subtype of 'Future'.
+    await invalid-expression "pkg/front_end/testcases/extension_types/issue54649_2.ray:25:11: Error: The 'await' expression can't be used for an expression with an extension type that is not a subtype of 'Future'.
     await x; // Error.
           ^" in x{self::test2::X% & self::test2::Y% /* '%' & '%' = '%' */} /* runtimeCheckType= asy::Future<self::E1% /* erasure=asy::Future<core::int>, declared=! */> */ ;
   }
@@ -68,7 +68,7 @@ static method test3<X extends self::E3? /* erasure=asy::Future<core::int>? */, Y
 }
 static method test4<X extends self::E1% /* erasure=asy::Future<core::int>, declared=! */, Y extends self::test4::X% = self::E1% /* erasure=asy::Future<core::int>, declared=! */>(self::test4::X% x) → dynamic async /* emittedValueType= dynamic */ {
   if(x is self::test4::Y%) {
-    await invalid-expression "pkg/front_end/testcases/extension_types/issue54649_2.dart:41:11: Error: The 'await' expression can't be used for an expression with an extension type that is not a subtype of 'Future'.
+    await invalid-expression "pkg/front_end/testcases/extension_types/issue54649_2.ray:41:11: Error: The 'await' expression can't be used for an expression with an extension type that is not a subtype of 'Future'.
     await x; // Error.
           ^" in x{self::test4::Y%} /* runtimeCheckType= asy::Future<self::test4::Y%> */ ;
   }

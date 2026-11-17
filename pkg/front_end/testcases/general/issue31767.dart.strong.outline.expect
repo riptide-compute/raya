@@ -2,16 +2,16 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue31767.dart:7:14: Error: Field 'sb' should be initialized because its type 'StringBuffer' doesn't allow null.
+// pkg/front_end/testcases/general/issue31767.ray:7:14: Error: Field 'sb' should be initialized because its type 'StringBuffer' doesn't allow null.
 //  - 'StringBuffer' is from 'raya:core'.
 // StringBuffer sb;
 //              ^^
 //
 import self as self;
 import "raya:core" as core;
-import "issue31767_lib.dart" as iss;
+import "issue31767_lib.ray" as iss;
 
-import "org-dartlang-testcase:///issue31767_lib.dart";
+import "org-dartlang-testcase:///issue31767_lib.ray";
 
 class C extends core::Object {
   final field core::int w;
@@ -52,7 +52,7 @@ library;
 import self as iss;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///issue31767.dart";
+import "org-dartlang-testcase:///issue31767.ray";
 
 class A extends core::Object {
   final field core::int w;
@@ -70,10 +70,10 @@ static const field core::int _private = 3;
 
 
 Extra constant evaluation status:
-Evaluated: StaticGet @ org-dartlang-testcase:///issue31767.dart:29:7 -> IntConstant(3)
-Evaluated: StaticGet @ org-dartlang-testcase:///issue31767.dart:29:7 -> IntConstant(3)
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue31767.dart:29:7 -> InstanceConstant(const _A{_A.field: 5})
-Evaluated: StaticGet @ org-dartlang-testcase:///issue31767_lib.dart:12:25 -> IntConstant(3)
-Evaluated: StaticGet @ org-dartlang-testcase:///issue31767_lib.dart:12:43 -> IntConstant(3)
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue31767_lib.dart:12:68 -> InstanceConstant(const _A{_A.field: 5})
+Evaluated: StaticGet @ org-dartlang-testcase:///issue31767.ray:29:7 -> IntConstant(3)
+Evaluated: StaticGet @ org-dartlang-testcase:///issue31767.ray:29:7 -> IntConstant(3)
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue31767.ray:29:7 -> InstanceConstant(const _A{_A.field: 5})
+Evaluated: StaticGet @ org-dartlang-testcase:///issue31767_lib.ray:12:25 -> IntConstant(3)
+Evaluated: StaticGet @ org-dartlang-testcase:///issue31767_lib.ray:12:43 -> IntConstant(3)
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue31767_lib.ray:12:68 -> InstanceConstant(const _A{_A.field: 5})
 Extra constant evaluation: evaluated: 18, effectively constant: 6

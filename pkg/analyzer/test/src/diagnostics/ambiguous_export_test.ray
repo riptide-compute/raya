@@ -1,0 +1,116 @@
+// Copyright (c) 2019, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import '../dart/resolution/context_collection_resolution.ray';
+import '../dart/resolution/node_text_expectations.ray';
+
+main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(AmbiguousExportTest);
+    defineReflectiveTests(UpdateNodeTextExpectations);
+  });
+}
+
+@reflectiveTest
+class AmbiguousExportTest extends PubPackageResolutionTest {
+  test_library_class() async {
+    newFile('$testPackageLibPath/lib1.ray', r'''
+class N {}
+''');
+    newFile('$testPackageLibPath/lib2.ray', r'''
+class N {}
+''');
+    await resolveTestCodeWithDiagnostics(r'''
+export 'lib1.ray';
+export 'lib2.ray';
+//     ^^^^^^^^^^^
+// [diag.ambiguousExport] The name 'N' is defined in the libraries 'package:test/lib1.ray' and 'package:test/lib2.ray'.
+''');
+  }
+
+  test_library_extensions_bothExported() async {
+    newFile('$testPackageLibPath/lib1.ray', r'''
+extension E on String {}
+''');
+    newFile('$testPackageLibPath/lib2.ray', r'''
+extension E on String {}
+''');
+    await resolveTestCodeWithDiagnostics(r'''
+export 'lib1.ray';
+export 'lib2.ray';
+//     ^^^^^^^^^^^
+// [diag.ambiguousExport] The name 'E' is defined in the libraries 'package:test/lib1.ray' and 'package:test/lib2.ray'.
+''');
+  }
+
+  test_library_extensions_localAndExported() async {
+    newFile('$testPackageLibPath/lib1.ray', r'''
+extension E on String {}
+''');
+    await resolveTestCodeWithDiagnostics(r'''
+export 'lib1.ray';
+
+extension E on String {}
+''');
+  }
+
+  test_part_library() async {
+    newFile('$testPackageLibPath/lib1.ray', r'''
+class N {}
+''');
+
+    newFile('$testPackageLibPath/lib2.ray', r'''
+class N {}
+''');
+
+    var a = getFile('$testPackageLibPath/a.ray');
+    var b = getFile('$testPackageLibPath/b.ray');
+
+    await resolveFilesWithDiagnostics({
+      a: r'''
+export 'lib1.ray';
+part 'b.ray';
+''',
+      b: r'''
+part of 'a.ray';
+export 'lib2.ray';
+//     ^^^^^^^^^^^
+// [diag.ambiguousExport] The name 'N' is defined in the libraries 'package:test/lib1.ray' and 'package:test/lib2.ray'.
+''',
+    });
+  }
+
+  test_part_part() async {
+    newFile('$testPackageLibPath/lib1.ray', r'''
+class N {}
+''');
+
+    newFile('$testPackageLibPath/lib2.ray', r'''
+class N {}
+''');
+
+    var a = getFile('$testPackageLibPath/a.ray');
+    var b = getFile('$testPackageLibPath/b.ray');
+    var c = getFile('$testPackageLibPath/c.ray');
+
+    await resolveFilesWithDiagnostics({
+      a: r'''
+part 'b.ray';
+part 'c.ray';
+''',
+      b: r'''
+part of 'a.ray';
+export 'lib1.ray';
+''',
+      c: r'''
+part of 'a.ray';
+export 'lib2.ray';
+//     ^^^^^^^^^^^
+// [diag.ambiguousExport] The name 'N' is defined in the libraries 'package:test/lib1.ray' and 'package:test/lib2.ray'.
+''',
+    });
+  }
+}

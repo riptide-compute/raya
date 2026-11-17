@@ -2,10 +2,10 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/const_vs_setter.dart:19:12: Error: Instance property 'e' conflicts with static property of the same name.
+// pkg/front_end/testcases/general/const_vs_setter.ray:19:12: Error: Instance property 'e' conflicts with static property of the same name.
 //   void set e(_) {}
 //            ^
-// pkg/front_end/testcases/general/const_vs_setter.dart:18:16: Context: Conflicting static property 'e'.
+// pkg/front_end/testcases/general/const_vs_setter.ray:18:16: Context: Conflicting static property 'e'.
 //   static const e = 123;
 //                ^
 //

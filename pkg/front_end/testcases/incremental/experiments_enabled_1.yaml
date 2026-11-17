@@ -7,9 +7,9 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
+      main.ray: |
         main() {
           dynamic x;
           print(x >>> 2);

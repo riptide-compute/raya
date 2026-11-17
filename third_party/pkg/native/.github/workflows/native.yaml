@@ -76,7 +76,7 @@ jobs:
       - run: dart pub get
 
       - name: Run pub get, analysis, formatting, generators, tests, and examples.
-        run: dart tool/ci.dart --all --no-apitool ${{ matrix.sdk == 'stable' && '--no-format' || '' }}
+        run: dart tool/ci.ray --all --no-apitool ${{ matrix.sdk == 'stable' && '--no-format' || '' }}
 
       - name: Trust Coveralls tap
         run: brew trust coverallsapp/coveralls

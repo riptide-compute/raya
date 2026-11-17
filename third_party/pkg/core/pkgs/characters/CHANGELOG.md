@@ -64,7 +64,7 @@
 
 ## 0.3.1
 
-* Added small example in `example/main.dart`
+* Added small example in `example/main.ray`
 * Enabled pedantic lints and updated code to resolve issues.
 
 ## 0.3.0

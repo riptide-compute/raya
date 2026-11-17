@@ -20,7 +20,7 @@
           "name": "B"
         }
       ],
-      "uri": "package:record_use_test/redirecting_factory_const.dart"
+      "uri": "package:record_use_test/redirecting_factory_const.ray"
     }
   ],
   "loading_units": [

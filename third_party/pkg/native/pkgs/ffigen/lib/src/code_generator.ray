@@ -1,0 +1,31 @@
+// Copyright (c) 2020, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+/// Generates FFI bindings for a given Library.
+library;
+
+export 'code_generator/binding.ray';
+export 'code_generator/compound.ray';
+export 'code_generator/constant.ray';
+export 'code_generator/cpp_class.ray';
+export 'code_generator/enum_class.ray';
+export 'code_generator/func.ray';
+export 'code_generator/func_type.ray';
+export 'code_generator/global.ray';
+export 'code_generator/handle.ray';
+export 'code_generator/imports.ray';
+export 'code_generator/library.ray';
+export 'code_generator/native_type.ray';
+export 'code_generator/objc_block.ray';
+export 'code_generator/objc_built_in_functions.ray';
+export 'code_generator/objc_category.ray';
+export 'code_generator/objc_interface.ray';
+export 'code_generator/objc_methods.ray';
+export 'code_generator/objc_nullable.ray';
+export 'code_generator/objc_protocol.ray';
+export 'code_generator/pointer.ray';
+export 'code_generator/struct.ray';
+export 'code_generator/type.ray';
+export 'code_generator/typealias.ray';
+export 'code_generator/union.ray';

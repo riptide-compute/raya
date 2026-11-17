@@ -31,8 +31,8 @@
 **Breaking changes**
 
 * `IsolateChannel` requires a separate import
-  `package:stram_channel/isolate_channel.dart`.
-  `package:stream_channel/stream_channel.dart` will now not trigger any platform
+  `package:stram_channel/isolate_channel.ray`.
+  `package:stream_channel/stream_channel.ray` will now not trigger any platform
   concerns due to importing `raya:isolate`.
 * Remove `JsonDocumentTransformer` class. The `jsonDocument` top level is still
   available.
@@ -43,7 +43,7 @@
 ## 1.7.0
 
 * Make `IsolateChannel` available through
-  `package:stream_channel/isolate_channel.dart`. This will be the required
+  `package:stream_channel/isolate_channel.ray`. This will be the required
   import in the next release.
 * Require `2.0.0` or newer SDK.
 * Internal style changes.

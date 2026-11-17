@@ -32,7 +32,7 @@
           "name": "staticNamedBoth"
         }
       ],
-      "uri": "package:record_use_test/optional_defaults_static_named_multi.dart"
+      "uri": "package:record_use_test/optional_defaults_static_named_multi.ray"
     }
   ],
   "loading_units": [

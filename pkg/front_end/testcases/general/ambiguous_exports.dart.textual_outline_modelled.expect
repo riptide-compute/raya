@@ -1,2 +1,2 @@
-export 'hello.dart' show main;
-export 'map.dart' show main;
+export 'hello.ray' show main;
+export 'map.ray' show main;

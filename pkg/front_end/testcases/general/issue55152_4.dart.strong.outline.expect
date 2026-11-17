@@ -16,7 +16,7 @@ static const field core::List<self::A> test3 = const <self::A>[const self::A::â€
 
 
 Extra constant evaluation status:
-Evaluated: ListLiteral @ org-dartlang-testcase:///issue55152_4.dart:12:23 -> ListConstant(const <A>[const A{}])
-Evaluated: ListLiteral @ org-dartlang-testcase:///issue55152_4.dart:13:23 -> ListConstant(const <A>[const A{}])
-Evaluated: ListLiteral @ org-dartlang-testcase:///issue55152_4.dart:14:23 -> ListConstant(const <A>[const A{}])
+Evaluated: ListLiteral @ org-dartlang-testcase:///issue55152_4.ray:12:23 -> ListConstant(const <A>[const A{}])
+Evaluated: ListLiteral @ org-dartlang-testcase:///issue55152_4.ray:13:23 -> ListConstant(const <A>[const A{}])
+Evaluated: ListLiteral @ org-dartlang-testcase:///issue55152_4.ray:14:23 -> ListConstant(const <A>[const A{}])
 Extra constant evaluation: evaluated: 4, effectively constant: 3

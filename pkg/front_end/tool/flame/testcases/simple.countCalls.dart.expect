@@ -1,9 +1,9 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "../instrumenter_lib_counter.dart" as ins;
+import "../instrumenter_lib_counter.ray" as ins;
 
-import "org-dartlang-testcase:///instrumenter_lib_counter.dart";
+import "org-dartlang-testcase:///instrumenter_lib_counter.ray";
 
 extension IterableExtension<T extends core::Object? = dynamic> on core::Iterable<T%> {
   method firstWhereOrNull = self::IterableExtension|firstWhereOrNull;
@@ -32,7 +32,7 @@ static method main(core::List<core::String> args) → void {
   try {
   }
   finally
-    ins::report(<dynamic>["org-dartlang-testcase:///testcases/simple.countCalls.dart:8:24", "org-dartlang-testcase:///testcases/simple.countCalls.dart:9:24", "org-dartlang-testcase:///testcases/simple.countCalls.dart:15:26", "org-dartlang-testcase:///testcases/simple.countCalls.dart:22:3"]);
+    ins::report(<dynamic>["org-dartlang-testcase:///testcases/simple.countCalls.ray:8:24", "org-dartlang-testcase:///testcases/simple.countCalls.ray:9:24", "org-dartlang-testcase:///testcases/simple.countCalls.ray:15:26", "org-dartlang-testcase:///testcases/simple.countCalls.ray:22:3"]);
 }
 static extension-member method IterableExtension|firstWhereOrNull<T extends core::Object? = dynamic>(lowered final core::Iterable<self::IterableExtension|firstWhereOrNull::T%> #this, (self::IterableExtension|firstWhereOrNull::T%) → core::bool test) → self::IterableExtension|firstWhereOrNull::T? {
   return null;

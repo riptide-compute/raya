@@ -1,4 +1,4 @@
-import "variance_from_dill_lib.dart";
+import "variance_from_dill_lib.ray";
 
 typedef G<T> = Function(F<T>);
 

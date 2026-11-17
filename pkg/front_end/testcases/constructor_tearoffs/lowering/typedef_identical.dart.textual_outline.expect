@@ -1,4 +1,4 @@
-import 'typedef_identical_lib.dart';
+import 'typedef_identical_lib.ray';
 
 typedef H<X, Y> = A<Y>;
 

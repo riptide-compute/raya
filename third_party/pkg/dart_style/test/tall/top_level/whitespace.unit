@@ -6,34 +6,34 @@
 <<< 3.7
 
 >>> Force at least one newline between directives.
-import 'a.dart';import 'b.dart';export 'c.dart';
+import 'a.ray';import 'b.ray';export 'c.ray';
 <<< 3.7
-import 'a.dart';
-import 'b.dart';
-export 'c.dart';
+import 'a.ray';
+import 'b.ray';
+export 'c.ray';
 >>> Remove leading and trailing blank lines.
 
 
 
-import 'a.dart';
+import 'a.ray';
 
 
 
 <<< 3.7
-import 'a.dart';
+import 'a.ray';
 >>> Preserve up to one blank line between directives.
-import 'a.dart';
-import 'b.dart';
+import 'a.ray';
+import 'b.ray';
 
-export 'c.dart';
+export 'c.ray';
 
 
 
-export 'd.dart';
+export 'd.ray';
 <<< 3.7
-import 'a.dart';
-import 'b.dart';
+import 'a.ray';
+import 'b.ray';
 
-export 'c.dart';
+export 'c.ray';
 
-export 'd.dart';
+export 'd.ray';

@@ -2,15 +2,15 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/enhanced_enums/issue48181.dart:15:6: Error: Couldn't find constructor 'F.foo'.
+// pkg/front_end/testcases/enhanced_enums/issue48181.ray:15:6: Error: Couldn't find constructor 'F.foo'.
 //   f3.foo();
 //      ^
 //
-// pkg/front_end/testcases/enhanced_enums/issue48181.dart:13:3: Error: Couldn't find constructor 'F'.
+// pkg/front_end/testcases/enhanced_enums/issue48181.ray:13:3: Error: Couldn't find constructor 'F'.
 //   f1,
 //   ^
 //
-// pkg/front_end/testcases/enhanced_enums/issue48181.dart:14:3: Error: Couldn't find constructor 'F'.
+// pkg/front_end/testcases/enhanced_enums/issue48181.ray:14:3: Error: Couldn't find constructor 'F'.
 //   f2(42),
 //   ^
 //
@@ -30,13 +30,13 @@ class E extends core::_Enum /*isEnum*/  {
     ;
 }
 class F extends core::_Enum /*isEnum*/  {
-  enum-element static const field self::F f1 = invalid-expression "pkg/front_end/testcases/enhanced_enums/issue48181.dart:13:3: Error: Couldn't find constructor 'F'.
+  enum-element static const field self::F f1 = invalid-expression "pkg/front_end/testcases/enhanced_enums/issue48181.ray:13:3: Error: Couldn't find constructor 'F'.
   f1,
   ^";
-  enum-element static const field self::F f2 = invalid-expression "pkg/front_end/testcases/enhanced_enums/issue48181.dart:14:3: Error: Couldn't find constructor 'F'.
+  enum-element static const field self::F f2 = invalid-expression "pkg/front_end/testcases/enhanced_enums/issue48181.ray:14:3: Error: Couldn't find constructor 'F'.
   f2(42),
   ^";
-  enum-element static const field self::F f3 = invalid-expression "pkg/front_end/testcases/enhanced_enums/issue48181.dart:15:6: Error: Couldn't find constructor 'F.foo'.
+  enum-element static const field self::F f3 = invalid-expression "pkg/front_end/testcases/enhanced_enums/issue48181.ray:15:6: Error: Couldn't find constructor 'F.foo'.
   f3.foo();
      ^^^";
   static const field core::List<self::F> values = const <self::F>[self::F::f1, self::F::f2, self::F::f3];
@@ -50,7 +50,7 @@ static method main() → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue48181.dart:6:3 -> InstanceConstant(const E{_Enum.index: 0, _Enum._name: "e1"})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue48181.dart:7:3 -> InstanceConstant(const E{_Enum.index: 1, _Enum._name: "e2"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///issue48181.dart:5:6 -> ListConstant(const <E>[const E{_Enum.index: 0, _Enum._name: "e1"}, const E{_Enum.index: 1, _Enum._name: "e2"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue48181.ray:6:3 -> InstanceConstant(const E{_Enum.index: 0, _Enum._name: "e1"})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue48181.ray:7:3 -> InstanceConstant(const E{_Enum.index: 1, _Enum._name: "e2"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///issue48181.ray:5:6 -> ListConstant(const <E>[const E{_Enum.index: 0, _Enum._name: "e1"}, const E{_Enum.index: 1, _Enum._name: "e2"}])
 Extra constant evaluation: evaluated: 15, effectively constant: 3

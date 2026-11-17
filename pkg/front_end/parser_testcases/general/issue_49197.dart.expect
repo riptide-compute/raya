@@ -1,7 +1,7 @@
 Problems reported:
 
 parser/general/issue_49197:1:27: Can't use 'Function' as a name here.
-import "Function.dart" as Function;
+import "Function.ray" as Function;
                           ^^^^^^^^
 
 beginCompilationUnit(import)
@@ -9,8 +9,8 @@ beginCompilationUnit(import)
   endMetadataStar(0)
   beginUncategorizedTopLevelDeclaration(import)
     beginImport(import)
-      beginLiteralString("Function.dart")
-      endLiteralString(0, "Function.dart")
+      beginLiteralString("Function.ray")
+      endLiteralString(0, "Function.ray")
       beginConditionalUris(as)
       endConditionalUris(0)
       handleRecoverableError(Message[Template(BuiltInIdentifierInDeclaration), Can't use 'Function' as a name here., null, {lexeme: Function}], Function, Function)

@@ -2,18 +2,18 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extensions/reexport.dart:8:3: Error: 'ClashingExtension' is exported from both 'pkg/front_end/testcases/extensions/reexport_lib1.dart' and 'pkg/front_end/testcases/extensions/reexport_lib2.dart'.
+// pkg/front_end/testcases/extensions/reexport.ray:8:3: Error: 'ClashingExtension' is exported from both 'pkg/front_end/testcases/extensions/reexport_lib1.ray' and 'pkg/front_end/testcases/extensions/reexport_lib2.ray'.
 //   ClashingExtension.staticMethod(); // Error
 //   ^^^^^^^^^^^^^^^^^
 //
 import self as self;
-import "reexport_lib1.dart" as ree;
-import "reexport_lib2.dart" as ree2;
+import "reexport_lib1.ray" as ree;
+import "reexport_lib2.ray" as ree2;
 
-import "org-dartlang-testcase:///reexport_lib.dart";
+import "org-dartlang-testcase:///reexport_lib.ray";
 
 static method test() → dynamic {
-  invalid-expression "pkg/front_end/testcases/extensions/reexport.dart:8:3: Error: 'ClashingExtension' is exported from both 'pkg/front_end/testcases/extensions/reexport_lib1.dart' and 'pkg/front_end/testcases/extensions/reexport_lib2.dart'.
+  invalid-expression "pkg/front_end/testcases/extensions/reexport.ray:8:3: Error: 'ClashingExtension' is exported from both 'pkg/front_end/testcases/extensions/reexport_lib1.ray' and 'pkg/front_end/testcases/extensions/reexport_lib2.ray'.
   ClashingExtension.staticMethod(); // Error
   ^^^^^^^^^^^^^^^^^"{dynamic}.staticMethod();
   ree::UniqueExtension1|staticMethod();
@@ -24,19 +24,19 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extensions/reexport_lib.dart:6:1: Error: 'ClashingExtension' is exported from both 'pkg/front_end/testcases/extensions/reexport_lib1.dart' and 'pkg/front_end/testcases/extensions/reexport_lib2.dart'.
-// export 'reexport_lib2.dart';
+// pkg/front_end/testcases/extensions/reexport_lib.ray:6:1: Error: 'ClashingExtension' is exported from both 'pkg/front_end/testcases/extensions/reexport_lib1.ray' and 'pkg/front_end/testcases/extensions/reexport_lib2.ray'.
+// export 'reexport_lib2.ray';
 // ^
 //
 import self as self2;
 import "raya:core" as core;
-import "reexport_lib1.dart" as ree;
-import "reexport_lib2.dart" as ree2;
+import "reexport_lib1.ray" as ree;
+import "reexport_lib2.ray" as ree2;
 additionalExports = (ree::UniqueExtension1,
   ree2::UniqueExtension2)
 
-export "org-dartlang-testcase:///reexport_lib1.dart";
-export "org-dartlang-testcase:///reexport_lib2.dart";
+export "org-dartlang-testcase:///reexport_lib1.ray";
+export "org-dartlang-testcase:///reexport_lib2.ray";
 
 static const field dynamic _exports# = #C1;
 
@@ -67,5 +67,5 @@ static extension-member method ClashingExtension|staticMethod() → dynamic {}
 static extension-member method UniqueExtension2|staticMethod() → dynamic {}
 
 constants  {
-  #C1 = "{\"ClashingExtension\":\"'ClashingExtension' is exported from both 'pkg/front_end/testcases/extensions/reexport_lib1.dart' and 'pkg/front_end/testcases/extensions/reexport_lib2.dart'.\"}"
+  #C1 = "{\"ClashingExtension\":\"'ClashingExtension' is exported from both 'pkg/front_end/testcases/extensions/reexport_lib1.ray' and 'pkg/front_end/testcases/extensions/reexport_lib2.ray'.\"}"
 }

@@ -1,10 +1,10 @@
 main = <No Member>;
-library from "org-dartlang-test:///lib.dart" as lib {
+library from "org-dartlang-test:///lib.ray" as lib {
 
-  import "org-dartlang-test:///usage.dart";
+  import "org-dartlang-test:///usage.ray";
 
-  part part.dart;
-  class Foo extends dart.core::Object { // from org-dartlang-test:///part.dart
+  part part.ray;
+  class Foo extends dart.core::Object { // from org-dartlang-test:///part.ray
     synthetic constructor •() → lib::Foo
       : super dart.core::Object::•()
       ;
@@ -14,9 +14,9 @@ library from "org-dartlang-test:///lib.dart" as lib {
     usa::foo(f);
   }
 }
-library from "org-dartlang-test:///usage.dart" as usa {
+library from "org-dartlang-test:///usage.ray" as usa {
 
-  import "org-dartlang-test:///lib.dart";
+  import "org-dartlang-test:///lib.ray";
 
   static method foo(lib::Foo foo) → void {}
 }

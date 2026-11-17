@@ -7,6 +7,6 @@ targets:
         # These are globs for the entrypoints you want to compile.
         generate_for:
           include:
-          - test/**.dart
+          - test/**.ray
           exclude:
-          - test/**vm_test.dart
+          - test/**vm_test.ray

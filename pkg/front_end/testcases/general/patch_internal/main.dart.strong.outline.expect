@@ -15,10 +15,10 @@ import "raya:_test_internal" as _te;
 import "raya:_internal";
 import "raya:_test_internal";
 
-@/* from org-dartlang-testcase:///patch_lib.dart */ _in::patch
+@/* from org-dartlang-testcase:///patch_lib.ray */ _in::patch
 class Class extends core::Object {
   @_in::patch
-  static factory /* from org-dartlang-testcase:///patch_lib.dart */ •() → self2::Class /* redirection-target: _te::ClassImpl::• */
+  static factory /* from org-dartlang-testcase:///patch_lib.ray */ •() → self2::Class /* redirection-target: _te::ClassImpl::• */
     return new _te::ClassImpl::•();
 }
 
@@ -36,6 +36,6 @@ class ClassImpl extends core::Object implements self2::Class {
 
 
 Extra constant evaluation status:
-Evaluated: FileUriExpression @ org-dartlang-testcase:///patch_lib.dart:9:1 -> InstanceConstant(const _Patch{})
-Evaluated: StaticGet @ org-dartlang-testcase:///patch_lib.dart:11:4 -> InstanceConstant(const _Patch{})
+Evaluated: FileUriExpression @ org-dartlang-testcase:///patch_lib.ray:9:1 -> InstanceConstant(const _Patch{})
+Evaluated: StaticGet @ org-dartlang-testcase:///patch_lib.ray:11:4 -> InstanceConstant(const _Patch{})
 Extra constant evaluation: evaluated: 3, effectively constant: 2

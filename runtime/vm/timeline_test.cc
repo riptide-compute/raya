@@ -534,7 +534,7 @@ static void TestTimelineRecorderCallback(Dart_TimelineRecorderEvent* event) {
     EXPECT_EQ(expected_isolate_group, event->isolate_group);
     EXPECT_EQ(expected_isolate_data, event->isolate_data);
     EXPECT_EQ(expected_isolate_group_data, event->isolate_group_data);
-    EXPECT_STREQ("Dart", event->stream);
+    EXPECT_STREQ("Raya", event->stream);
     EXPECT_EQ(1, event->argument_count);
     EXPECT_STREQ("Dart Arguments", event->arguments[0].name);
     EXPECT_STREQ("{\"key\":\"value\"}", event->arguments[0].value);
@@ -548,7 +548,7 @@ static void TestTimelineRecorderCallback(Dart_TimelineRecorderEvent* event) {
     EXPECT_EQ(expected_isolate_group, event->isolate_group);
     EXPECT_EQ(expected_isolate_data, event->isolate_data);
     EXPECT_EQ(expected_isolate_group_data, event->isolate_group_data);
-    EXPECT_STREQ("Dart", event->stream);
+    EXPECT_STREQ("Raya", event->stream);
     EXPECT_EQ(1, event->argument_count);
     EXPECT_STREQ("Dart Arguments", event->arguments[0].name);
     EXPECT_STREQ("{\"key\":\"value\"}", event->arguments[0].value);

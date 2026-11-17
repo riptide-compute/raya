@@ -59,6 +59,6 @@ jobs:
       - name: Install dependencies
         run: dart pub get
       - name: Build snapshot
-        run: dart --snapshot=${{ env._PUB_TEST_SNAPSHOT }} bin/pub.dart
+        run: dart --snapshot=${{ env._PUB_TEST_SNAPSHOT }} bin/pub.ray
       - name: Run tests
         run: dart test --preset ci --total-shards=7 --shard-index=${{ matrix.shard }}

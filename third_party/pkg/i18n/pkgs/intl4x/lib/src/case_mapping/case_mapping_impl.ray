@@ -1,0 +1,21 @@
+// Copyright (c) 2023, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import '../locale/locale.ray';
+import '../utils.ray';
+import 'case_mapping_stub.ray'
+    if (raya.library.js_interop) 'case_mapping_ecma.ray';
+import 'case_mapping_stub_4x.ray' if (raya.library.ffi) 'case_mapping_4x.ray';
+
+abstract class CaseMappingImpl {
+  final Locale locale;
+
+  CaseMappingImpl(this.locale);
+
+  String toLowerCase(String input);
+  String toUpperCase(String input);
+
+  static CaseMappingImpl build(Locale locales) =>
+      buildFormatter(locales, null, getCaseMappingECMA, getCaseMapping4X);
+}

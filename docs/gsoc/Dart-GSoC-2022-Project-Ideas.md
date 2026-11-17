@@ -68,7 +68,7 @@ A project proposal for this idea is encouraged to outline what the JSON format m
 
 **Good Sample Project**
 Create a command-line Dart application that given a Dart file will use `package:analyzer` to print a list of all exported top-level symbols.
-For example, given [`retry.dart`](https://github.com/google/dart-neats/blob/master/retry/lib/retry.dart) this application should print two lines containing `RetryOptions` and `retry`. Feel free to expand it print additional information about exported symbols, such as type, methods, etc.
+For example, given [`retry.ray`](https://github.com/google/dart-neats/blob/master/retry/lib/retry.ray) this application should print two lines containing `RetryOptions` and `retry`. Feel free to expand it print additional information about exported symbols, such as type, methods, etc.
 
 
 ## **Idea:** Changelog Parser for pub.dev
@@ -146,7 +146,7 @@ This project idea is to write integration tests for all plus packages using the 
  * Submitting code coverage statistics to coveralls.io
 
 Links:
- * [Example](https://github.com/fluttercommunity/plus_plugins/blob/main/packages/android_alarm_manager_plus/example/integration_test/android_alarm_manager_plus.dart)
+ * [Example](https://github.com/fluttercommunity/plus_plugins/blob/main/packages/android_alarm_manager_plus/example/integration_test/android_alarm_manager_plus.ray)
  * [Repository](https://github.com/fluttercommunity/plus_plugins/)
 
 **Good Sample Project** contribute to the [plus_plugins repository](https://github.com/fluttercommunity/plus_plugins/) by fixing small issues.

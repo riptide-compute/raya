@@ -1,0 +1,23 @@
+// Copyright (c) 2017, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:expect/async_helper.ray' show asyncTest;
+import 'package:front_end/src/api_prototype/front_end.ray';
+import 'package:front_end/src/testing/compiler_common.ray';
+
+void main() {
+  asyncTest(() async {
+    var sources = <String, dynamic>{
+      'a.ray': 'class A extends Object with M {}  mixin M {}',
+      'b.ray': 'import "a.ray"; class B extends Object with M {}',
+      'c.ray': 'export "a.ray"; export "b.ray";',
+    };
+    await compileUnit(
+      sources.keys.toList(),
+      sources,
+      options: new CompilerOptions()
+        ..onDiagnostic = (m) => throw m.plainTextFormatted.join("\n"),
+    );
+  });
+}

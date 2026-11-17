@@ -2,7 +2,7 @@ library;
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///weekly_bot_91_failure_lib.dart";
+import "org-dartlang-testcase:///weekly_bot_91_failure_lib.ray";
 
 extension /* unnamed */ _extension#0 on core::int {
   method _foo = self::_extension#0|_foo;
@@ -18,7 +18,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/error_recovery/weekly_bot_91_failure_lib.dart:8:5: Error: The method '_foo' isn't defined for the type 'int'.
+// pkg/front_end/testcases/general/error_recovery/weekly_bot_91_failure_lib.ray:8:5: Error: The method '_foo' isn't defined for the type 'int'.
 // Try correcting the name to the name of an existing method, or defining a method named '_foo'.
 //   i._foo(a: 0, (x) {
 //     ^^^^
@@ -26,10 +26,10 @@ library;
 import self as self2;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///weekly_bot_91_failure.dart";
+import "org-dartlang-testcase:///weekly_bot_91_failure.ray";
 
 static method bar(core::int i) → dynamic {
-  let final core::int #t1 = 0 in invalid-expression "pkg/front_end/testcases/general/error_recovery/weekly_bot_91_failure_lib.dart:8:5: Error: The method '_foo' isn't defined for the type 'int'.
+  let final core::int #t1 = 0 in invalid-expression "pkg/front_end/testcases/general/error_recovery/weekly_bot_91_failure_lib.ray:8:5: Error: The method '_foo' isn't defined for the type 'int'.
 Try correcting the name to the name of an existing method, or defining a method named '_foo'.
   i._foo(a: 0, (x) {
     ^^^^" in i{<unresolved>}._foo((dynamic x) → Null {

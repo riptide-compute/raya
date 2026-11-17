@@ -1,4 +1,4 @@
-package:analyzer_plugin/channel/channel.dart:
+package:analyzer_plugin/channel/channel.ray:
   PluginCommunicationChannel (class extends Object, abstract):
     new (constructor: PluginCommunicationChannel Function())
     close (method: void Function())
@@ -11,7 +11,7 @@ package:analyzer_plugin/channel/channel.dart:
     kill (method: void Function())
     listen (method: void Function(void Function(Response), void Function(Notification), {void Function()? onDone, void Function(dynamic)? onError}))
     sendRequest (method: void Function(Request))
-package:analyzer_plugin/plugin/assist_mixin.dart:
+package:analyzer_plugin/plugin/assist_mixin.ray:
   AssistsMixin (mixin on Object implements ServerPlugin):
     getAssistContributors (method: List<AssistContributor> Function(String))
     getAssistRequest (method: Future<AssistRequest> Function(EditGetAssistsParams))
@@ -19,7 +19,7 @@ package:analyzer_plugin/plugin/assist_mixin.dart:
   DartAssistsMixin (class extends Object implements AssistsMixin, abstract):
     new (constructor: DartAssistsMixin Function())
     getAssistRequest (method: Future<AssistRequest> Function(EditGetAssistsParams))
-package:analyzer_plugin/plugin/completion_mixin.dart:
+package:analyzer_plugin/plugin/completion_mixin.ray:
   CompletionMixin (mixin on Object implements ServerPlugin):
     getCompletionContributors (method: List<CompletionContributor> Function(String))
     getCompletionRequest (method: Future<CompletionRequest> Function(CompletionGetSuggestionsParams))
@@ -27,28 +27,28 @@ package:analyzer_plugin/plugin/completion_mixin.dart:
   DartCompletionMixin (class extends Object implements CompletionMixin, abstract):
     new (constructor: DartCompletionMixin Function())
     getCompletionRequest (method: Future<CompletionRequest> Function(CompletionGetSuggestionsParams))
-package:analyzer_plugin/plugin/fix_mixin.dart:
+package:analyzer_plugin/plugin/fix_mixin.ray:
   DartFixesMixin (mixin on Object implements FixesMixin):
     getFixesRequest (method: Future<FixesRequest> Function(EditGetFixesParams))
   FixesMixin (mixin on Object implements ServerPlugin):
     getFixContributors (method: List<FixContributor> Function(String))
     getFixesRequest (method: Future<FixesRequest> Function(EditGetFixesParams))
     handleEditGetFixes (method: Future<EditGetFixesResult> Function(EditGetFixesParams))
-package:analyzer_plugin/plugin/folding_mixin.dart:
+package:analyzer_plugin/plugin/folding_mixin.ray:
   DartFoldingMixin (mixin on Object implements FoldingMixin):
     getFoldingRequest (method: Future<FoldingRequest> Function(String))
   FoldingMixin (mixin on Object implements ServerPlugin):
     getFoldingContributors (method: List<FoldingContributor> Function(String))
     getFoldingRequest (method: Future<FoldingRequest> Function(String))
     sendFoldingNotification (method: Future<void> Function(String))
-package:analyzer_plugin/plugin/highlights_mixin.dart:
+package:analyzer_plugin/plugin/highlights_mixin.ray:
   DartHighlightsMixin (mixin on Object implements HighlightsMixin):
     getHighlightsRequest (method: Future<HighlightsRequest> Function(String))
   HighlightsMixin (mixin on Object implements ServerPlugin):
     getHighlightsContributors (method: List<HighlightsContributor> Function(String))
     getHighlightsRequest (method: Future<HighlightsRequest> Function(String))
     sendHighlightsNotification (method: Future<void> Function(String))
-package:analyzer_plugin/plugin/navigation_mixin.dart:
+package:analyzer_plugin/plugin/navigation_mixin.ray:
   DartNavigationMixin (mixin on Object implements NavigationMixin):
     getNavigationRequest (method: Future<NavigationRequest> Function(AnalysisGetNavigationParams))
   NavigationMixin (mixin on Object implements ServerPlugin):
@@ -56,21 +56,21 @@ package:analyzer_plugin/plugin/navigation_mixin.dart:
     getNavigationRequest (method: Future<NavigationRequest> Function(AnalysisGetNavigationParams))
     handleAnalysisGetNavigation (method: Future<AnalysisGetNavigationResult> Function(AnalysisGetNavigationParams))
     sendNavigationNotification (method: Future<void> Function(String))
-package:analyzer_plugin/plugin/occurrences_mixin.dart:
+package:analyzer_plugin/plugin/occurrences_mixin.ray:
   DartOccurrencesMixin (mixin on Object implements OccurrencesMixin):
     getOccurrencesRequest (method: Future<OccurrencesRequest> Function(String))
   OccurrencesMixin (mixin on Object implements ServerPlugin):
     getOccurrencesContributors (method: List<OccurrencesContributor> Function(String))
     getOccurrencesRequest (method: Future<OccurrencesRequest> Function(String))
     sendOccurrencesNotification (method: Future<void> Function(String))
-package:analyzer_plugin/plugin/outline_mixin.dart:
+package:analyzer_plugin/plugin/outline_mixin.ray:
   DartOutlineMixin (mixin on Object implements OutlineMixin):
     getOutlineRequest (method: Future<OutlineRequest> Function(String))
   OutlineMixin (mixin on Object implements ServerPlugin):
     getOutlineContributors (method: List<OutlineContributor> Function(String))
     getOutlineRequest (method: Future<OutlineRequest> Function(String))
     sendOutlineNotification (method: Future<void> Function(String))
-package:analyzer_plugin/plugin/plugin.dart:
+package:analyzer_plugin/plugin/plugin.ray:
   ServerPlugin (class extends Object, abstract):
     new (constructor: ServerPlugin Function({required ResourceProvider resourceProvider}))
     channel (getter: PluginCommunicationChannel)
@@ -115,7 +115,7 @@ package:analyzer_plugin/plugin/plugin.dart:
     sendOccurrencesNotification (method: Future<void> Function(String))
     sendOutlineNotification (method: Future<void> Function(String))
     start (method: void Function(PluginCommunicationChannel))
-package:analyzer_plugin/protocol/protocol.dart:
+package:analyzer_plugin/protocol/protocol.ray:
   Enum (class extends Object, abstract):
     new (constructor: Enum Function())
     name (getter: String)
@@ -164,7 +164,7 @@ package:analyzer_plugin/protocol/protocol.dart:
     result (getter: Map<String, Object?>?)
     result= (setter: Map<String, Object?>?)
     toJson (method: Map<String, Object> Function())
-package:analyzer_plugin/protocol/protocol_common.dart:
+package:analyzer_plugin/protocol/protocol_common.ray:
   AddContentOverlay (class extends Object implements HasToJson):
     new (constructor: AddContentOverlay Function(String, {int? version}))
     fromJson (constructor: AddContentOverlay Function(JsonDecoder, String, Object?, {ClientUriConverter? clientUriConverter}))
@@ -859,7 +859,7 @@ package:analyzer_plugin/protocol/protocol_common.dart:
     addAll (method: void Function(Iterable<SourceEdit>, {bool insertBeforeExisting}))
     toJson (method: Map<String, Object> Function({ClientUriConverter? clientUriConverter}))
     toString (method: String Function())
-package:analyzer_plugin/protocol/protocol_constants.dart:
+package:analyzer_plugin/protocol/protocol_constants.ray:
   ANALYSIS_NOTIFICATION_ERRORS (static getter: String)
   ANALYSIS_NOTIFICATION_ERRORS_ERRORS (static getter: String)
   ANALYSIS_NOTIFICATION_ERRORS_FILE (static getter: String)
@@ -953,7 +953,7 @@ package:analyzer_plugin/protocol/protocol_constants.dart:
   PLUGIN_RESPONSE_VERSION_CHECK_IS_COMPATIBLE (static getter: String)
   PLUGIN_RESPONSE_VERSION_CHECK_NAME (static getter: String)
   PLUGIN_RESPONSE_VERSION_CHECK_VERSION (static getter: String)
-package:analyzer_plugin/protocol/protocol_generated.dart:
+package:analyzer_plugin/protocol/protocol_generated.ray:
   AnalysisErrorFixes (class extends Object implements HasToJson):
     new (constructor: AnalysisErrorFixes Function(AnalysisError, {List<PrioritizedSourceChange>? fixes}))
     fromJson (constructor: AnalysisErrorFixes Function(JsonDecoder, String, Object?, {ClientUriConverter? clientUriConverter}))
@@ -1690,24 +1690,24 @@ package:analyzer_plugin/protocol/protocol_generated.dart:
     fromJson (constructor: WatchEventType Function(JsonDecoder, String, Object?, {ClientUriConverter? clientUriConverter}))
     toJson (method: String Function({ClientUriConverter? clientUriConverter}))
     toString (method: String Function())
-package:analyzer_plugin/src/protocol/protocol_internal.dart:
+package:analyzer_plugin/src/protocol/protocol_internal.ray:
   HasToJson (non-public)
   JsonDecoder (non-public)
   RequestParams (non-public)
   ResponseResult (non-public)
-package:analyzer_plugin/src/utilities/client_uri_converter.dart:
+package:analyzer_plugin/src/utilities/client_uri_converter.ray:
   ClientUriConverter (non-public)
-package:analyzer_plugin/src/utilities/completion/completion_target.dart:
+package:analyzer_plugin/src/utilities/completion/completion_target.ray:
   CompletionTarget (non-public)
-package:analyzer_plugin/src/utilities/completion/element_suggestion_builder.dart:
+package:analyzer_plugin/src/utilities/completion/element_suggestion_builder.ray:
   ElementSuggestionBuilder (non-public)
-package:analyzer_plugin/src/utilities/completion/optype.dart:
+package:analyzer_plugin/src/utilities/completion/optype.ray:
   OpType (non-public)
-package:analyzer_plugin/starter.dart:
+package:analyzer_plugin/starter.ray:
   ServerPluginStarter (class extends Object, abstract):
     new (constructor: ServerPluginStarter Function(ServerPlugin))
     start (method: void Function(SendPort))
-package:analyzer_plugin/utilities/analyzer_converter.dart:
+package:analyzer_plugin/utilities/analyzer_converter.ray:
   AnalyzerConverter (class extends Object):
     new (constructor: AnalyzerConverter Function())
     convertAnalysisError (method: AnalysisError Function(Diagnostic, {LineInfo? lineInfo, DiagnosticSeverity? severity}))
@@ -1722,7 +1722,7 @@ package:analyzer_plugin/utilities/analyzer_converter.dart:
     newLocation_fromElement (method: Location? Function(Element@2?))
   ElementKindExtensions (extension on ElementKind@2):
     toPluginElementKind (getter: ElementKind@1)
-package:analyzer_plugin/utilities/assist/assist.dart:
+package:analyzer_plugin/utilities/assist/assist.ray:
   AssistCollector (class extends Object, abstract):
     new (constructor: AssistCollector Function())
     addAssist (method: void Function(PrioritizedSourceChange))
@@ -1747,11 +1747,11 @@ package:analyzer_plugin/utilities/assist/assist.dart:
   DartAssistRequest (class extends Object implements AssistRequest, abstract):
     new (constructor: DartAssistRequest Function())
     result (getter: ResolvedUnitResult)
-package:analyzer_plugin/utilities/assist/assist_contributor_mixin.dart:
+package:analyzer_plugin/utilities/assist/assist_contributor_mixin.ray:
   AssistContributorMixin (mixin on AssistContributor):
     collector (getter: AssistCollector)
     addAssist (method: void Function(AssistKind, ChangeBuilder, {List<Object>? args}))
-package:analyzer_plugin/utilities/change_builder/change_builder_core.dart:
+package:analyzer_plugin/utilities/change_builder/change_builder_core.ray:
   ChangeBuilder (class extends Object, abstract):
     new (constructor: ChangeBuilder Function({String? defaultEol, AnalysisSession session, ChangeWorkspace workspace}))
     defaultEol (getter: String)
@@ -1785,7 +1785,7 @@ package:analyzer_plugin/utilities/change_builder/change_builder_core.dart:
     addSuggestions (method: void Function(LinkedEditSuggestionKind, Iterable<String>))
     write (method: void Function(String))
     writeln (method: void Function([String]))
-package:analyzer_plugin/utilities/change_builder/change_builder_dart.dart:
+package:analyzer_plugin/utilities/change_builder/change_builder_dart.ray:
   DartEditBuilder (class extends Object implements EditBuilder, abstract):
     new (constructor: DartEditBuilder Function())
     addLinkedEdit (method: void Function(String, void Function(DartLinkedEditBuilder)))
@@ -1841,7 +1841,7 @@ package:analyzer_plugin/utilities/change_builder/change_builder_dart.dart:
     new (constructor: ImportLibraryElementResult Function())
     prefix (getter: String?)
   ImportPrefixGenerator (type alias for String Function(Uri), deprecated)
-package:analyzer_plugin/utilities/change_builder/change_builder_yaml.dart:
+package:analyzer_plugin/utilities/change_builder/change_builder_yaml.ray:
   YamlEditBuilder (class extends Object implements EditBuilder, abstract):
     new (constructor: YamlEditBuilder Function())
     addLinkedEdit (method: void Function(String, void Function(YamlLinkedEditBuilder)))
@@ -1851,19 +1851,19 @@ package:analyzer_plugin/utilities/change_builder/change_builder_yaml.dart:
     addReplacement (method: void Function(SourceRange, void Function(YamlEditBuilder)))
   YamlLinkedEditBuilder (class extends Object implements LinkedEditBuilder, abstract):
     new (constructor: YamlLinkedEditBuilder Function())
-package:analyzer_plugin/utilities/change_builder/change_workspace.dart:
+package:analyzer_plugin/utilities/change_builder/change_workspace.ray:
   ChangeWorkspace (class extends Object, abstract):
     new (constructor: ChangeWorkspace Function())
     resourceProvider (getter: ResourceProvider)
     containsFile (method: bool Function(String))
     getSession (method: AnalysisSession? Function(String))
-package:analyzer_plugin/utilities/change_builder/conflicting_edit_exception.dart:
+package:analyzer_plugin/utilities/change_builder/conflicting_edit_exception.ray:
   ConflictingEditException (class extends Object implements Exception):
     new (constructor: ConflictingEditException Function({required SourceEdit existingEdit, required SourceEdit newEdit}))
     existingEdit (getter: SourceEdit)
     newEdit (getter: SourceEdit)
     toString (method: String Function())
-package:analyzer_plugin/utilities/completion/completion_core.dart:
+package:analyzer_plugin/utilities/completion/completion_core.ray:
   AbortCompletion (class extends Object):
     new (constructor: AbortCompletion Function())
   CompletionCollector (class extends Object, abstract):
@@ -1888,7 +1888,7 @@ package:analyzer_plugin/utilities/completion/completion_core.dart:
   DartCompletionRequest (class extends Object implements CompletionRequest, abstract):
     new (constructor: DartCompletionRequest Function())
     result (getter: ResolvedUnitResult)
-package:analyzer_plugin/utilities/completion/inherited_reference_contributor.dart:
+package:analyzer_plugin/utilities/completion/inherited_reference_contributor.ray:
   InheritedReferenceContributor (class extends Object with ElementSuggestionBuilder implements CompletionContributor):
     new (constructor: InheritedReferenceContributor Function())
     containingLibrary (getter: LibraryElement?)
@@ -1899,7 +1899,7 @@ package:analyzer_plugin/utilities/completion/inherited_reference_contributor.dar
     resourceProvider= (setter: ResourceProvider?)
     computeSuggestions (method: Future<void> Function(DartCompletionRequest, CompletionCollector))
     computeSuggestionsForClass (method: Future<void> Function(DartCompletionRequest, CompletionCollector, ClassElement?, {AstNode? entryPoint, OpType? optype, bool skipChildClass, CompletionTarget? target}))
-package:analyzer_plugin/utilities/completion/relevance.dart:
+package:analyzer_plugin/utilities/completion/relevance.ray:
   DART_RELEVANCE_DEFAULT (static getter: int)
   DART_RELEVANCE_HIGH (static getter: int)
   DART_RELEVANCE_LOW (static getter: int)
@@ -1922,16 +1922,16 @@ package:analyzer_plugin/utilities/completion/relevance.dart:
     availableDeclaration (static getter: int)
     availableEnumConstant (static getter: int)
     new (constructor: RelevanceBoost Function())
-package:analyzer_plugin/utilities/completion/suggestion_builder.dart:
+package:analyzer_plugin/utilities/completion/suggestion_builder.ray:
   SuggestionBuilder (class extends Object, abstract):
     new (constructor: SuggestionBuilder Function())
     forElement (method: CompletionSuggestion? Function(Element@2, {String? completion, CompletionSuggestionKind kind, int relevance}))
-package:analyzer_plugin/utilities/completion/type_member_contributor.dart:
+package:analyzer_plugin/utilities/completion/type_member_contributor.ray:
   TypeMemberContributor (class extends Object implements CompletionContributor):
     new (constructor: TypeMemberContributor Function())
     computeSuggestions (method: Future<void> Function(DartCompletionRequest, CompletionCollector))
     computeSuggestionsWithEntryPoint (method: Future<void> Function(DartCompletionRequest, CompletionCollector, AstNode))
-package:analyzer_plugin/utilities/fixes/fix_contributor_mixin.dart:
+package:analyzer_plugin/utilities/fixes/fix_contributor_mixin.ray:
   FixContributorMixin (class extends Object implements FixContributor, abstract):
     new (constructor: FixContributorMixin Function())
     collector (getter: FixCollector?)
@@ -1941,7 +1941,7 @@ package:analyzer_plugin/utilities/fixes/fix_contributor_mixin.dart:
     addFix (method: void Function(Diagnostic, FixKind, ChangeBuilder, {List<Object>? args}))
     computeFixes (method: Future<void> Function(DartFixesRequest, FixCollector))
     computeFixesForError (method: Future<void> Function(Diagnostic))
-package:analyzer_plugin/utilities/fixes/fixes.dart:
+package:analyzer_plugin/utilities/fixes/fixes.ray:
   DartFixesRequest (class extends Object implements FixesRequest, abstract):
     new (constructor: DartFixesRequest Function())
     result (getter: ResolvedUnitResult)
@@ -1968,7 +1968,7 @@ package:analyzer_plugin/utilities/fixes/fixes.dart:
     errorsToFix (getter: List<Diagnostic>)
     offset (getter: int)
     resourceProvider (getter: ResourceProvider)
-package:analyzer_plugin/utilities/folding/folding.dart:
+package:analyzer_plugin/utilities/folding/folding.ray:
   DartFoldingRequest (class extends Object implements FoldingRequest, abstract):
     new (constructor: DartFoldingRequest Function())
     result (getter: ResolvedUnitResult)
@@ -1987,13 +1987,13 @@ package:analyzer_plugin/utilities/folding/folding.dart:
     new (constructor: FoldingRequest Function())
     path (getter: String)
     resourceProvider (getter: ResourceProvider)
-package:analyzer_plugin/utilities/generator.dart:
+package:analyzer_plugin/utilities/generator.ray:
   GeneratorResult (class<T extends ResponseResult?> extends Object):
     new (constructor: GeneratorResult<T> Function(T, List<Notification>))
     notifications (getter: List<Notification>)
     result (getter: T)
     sendNotifications (method: void Function(PluginCommunicationChannel))
-package:analyzer_plugin/utilities/highlights/highlights.dart:
+package:analyzer_plugin/utilities/highlights/highlights.ray:
   DartHighlightsRequest (class extends Object implements HighlightsRequest, abstract):
     new (constructor: DartHighlightsRequest Function())
     result (getter: ResolvedUnitResult)
@@ -2012,7 +2012,7 @@ package:analyzer_plugin/utilities/highlights/highlights.dart:
     new (constructor: HighlightsRequest Function())
     path (getter: String)
     resourceProvider (getter: ResourceProvider)
-package:analyzer_plugin/utilities/navigation/document_links.dart:
+package:analyzer_plugin/utilities/navigation/document_links.ray:
   DartDocumentLinkVisitor (class extends RecursiveAstVisitor<void>):
     new (constructor: DartDocumentLinkVisitor Function(ResourceProvider, ParsedUnitResult))
     filePath (getter: String)
@@ -2027,7 +2027,7 @@ package:analyzer_plugin/utilities/navigation/document_links.dart:
     offset (getter: int)
     targetUri (getter: Uri)
   DartdocumentLink (type alias for DocumentLink)
-package:analyzer_plugin/utilities/navigation/navigation.dart:
+package:analyzer_plugin/utilities/navigation/navigation.ray:
   DartNavigationRequest (class extends Object implements NavigationRequest, abstract):
     new (constructor: DartNavigationRequest Function())
     result (getter: ResolvedUnitResult)
@@ -2049,7 +2049,7 @@ package:analyzer_plugin/utilities/navigation/navigation.dart:
     offset (getter: int)
     path (getter: String)
     resourceProvider (getter: ResourceProvider)
-package:analyzer_plugin/utilities/occurrences/occurrences.dart:
+package:analyzer_plugin/utilities/occurrences/occurrences.ray:
   DartOccurrencesRequest (class extends Object implements OccurrencesRequest, abstract):
     new (constructor: DartOccurrencesRequest Function())
     result (getter: ResolvedUnitResult)
@@ -2067,7 +2067,7 @@ package:analyzer_plugin/utilities/occurrences/occurrences.dart:
     new (constructor: OccurrencesRequest Function())
     path (getter: String)
     resourceProvider (getter: ResourceProvider)
-package:analyzer_plugin/utilities/outline/outline.dart:
+package:analyzer_plugin/utilities/outline/outline.ray:
   DartOutlineRequest (class extends Object implements OutlineRequest, abstract):
     new (constructor: DartOutlineRequest Function())
     result (getter: ResolvedUnitResult)
@@ -2086,7 +2086,7 @@ package:analyzer_plugin/utilities/outline/outline.dart:
     new (constructor: OutlineRequest Function())
     path (getter: String)
     resourceProvider (getter: ResourceProvider)
-package:analyzer_plugin/utilities/pair.dart:
+package:analyzer_plugin/utilities/pair.ray:
   Pair (class<E, F> extends Object):
     new (constructor: Pair<E, F> Function(E, F))
     first (getter: E)
@@ -2094,7 +2094,7 @@ package:analyzer_plugin/utilities/pair.dart:
     last (getter: F)
     == (method: bool Function(Object))
     toString (method: String Function())
-package:analyzer_plugin/utilities/range_factory.dart:
+package:analyzer_plugin/utilities/range_factory.ray:
   range (static getter: RangeFactory)
   RangeFactory (class extends Object):
     new (constructor: RangeFactory Function())
@@ -2117,7 +2117,7 @@ package:analyzer_plugin/utilities/range_factory.dart:
     startOffsetStart (method: SourceRange Function(int, SyntacticEntity))
     startStart (method: SourceRange Function(SyntacticEntity, SyntacticEntity))
     token (method: SourceRange Function(Token))
-package:analyzer_plugin/utilities/subscriptions/subscription_manager.dart:
+package:analyzer_plugin/utilities/subscriptions/subscription_manager.ray:
   SubscriptionManager (class extends Object):
     new (constructor: SubscriptionManager Function())
     hasSubscriptionForFile (method: bool Function(String, AnalysisService))
@@ -2142,29 +2142,29 @@ raya:core:
   int (referenced)
 raya:isolate:
   SendPort (referenced)
-package:_fe_analyzer_shared/src/base/errors.dart:
+package:_fe_analyzer_shared/src/base/errors.ray:
   DiagnosticSeverity (referenced)
   DiagnosticType (referenced)
-package:_fe_analyzer_shared/src/base/source_range.dart:
+package:_fe_analyzer_shared/src/base/source_range.ray:
   SourceRange (referenced)
-package:_fe_analyzer_shared/src/base/syntactic_entity.dart:
+package:_fe_analyzer_shared/src/base/syntactic_entity.ray:
   SyntacticEntity (referenced)
-package:_fe_analyzer_shared/src/scanner/token.dart:
+package:_fe_analyzer_shared/src/scanner/token.ray:
   Token (referenced)
-package:analyzer/dart/analysis/analysis_context.dart:
+package:analyzer/dart/analysis/analysis_context.ray:
   AnalysisContext (referenced)
-package:analyzer/dart/analysis/analysis_context_collection.dart:
+package:analyzer/dart/analysis/analysis_context_collection.ray:
   AnalysisContextCollection (referenced)
-package:analyzer/dart/analysis/analysis_options.dart:
+package:analyzer/dart/analysis/analysis_options.ray:
   AnalysisOptions (referenced)
-package:analyzer/dart/analysis/results.dart:
+package:analyzer/dart/analysis/results.ray:
   ParsedUnitResult (referenced)
   ResolvedUnitResult (referenced)
-package:analyzer/dart/analysis/session.dart:
+package:analyzer/dart/analysis/session.ray:
   AnalysisSession (referenced)
-package:analyzer/dart/ast/visitor.dart:
+package:analyzer/dart/ast/visitor.ray:
   RecursiveAstVisitor (referenced)
-package:analyzer/dart/element/element.dart:
+package:analyzer/dart/element/element.ray:
   ClassElement (referenced)
   Element@2 (referenced)
   ElementKind@2 (referenced)
@@ -2173,24 +2173,24 @@ package:analyzer/dart/element/element.dart:
   Fragment (referenced)
   LibraryElement (referenced)
   TypeParameterElement (referenced)
-package:analyzer/dart/element/type.dart:
+package:analyzer/dart/element/type.ray:
   DartType (referenced)
-package:analyzer/dart/element/type_provider.dart:
+package:analyzer/dart/element/type_provider.ray:
   TypeProvider (referenced)
-package:analyzer/dart/element/type_system.dart:
+package:analyzer/dart/element/type_system.ray:
   TypeSystem (referenced)
-package:analyzer/diagnostic/diagnostic.dart:
+package:analyzer/diagnostic/diagnostic.ray:
   Diagnostic (referenced)
-package:analyzer/file_system/file_system.dart:
+package:analyzer/file_system/file_system.ray:
   Folder (referenced)
   ResourceProvider (referenced)
-package:analyzer/file_system/overlay_file_system.dart:
+package:analyzer/file_system/overlay_file_system.ray:
   OverlayResourceProvider (referenced)
-package:analyzer/source/line_info.dart:
+package:analyzer/source/line_info.ray:
   LineInfo (referenced)
-package:analyzer/src/dart/analysis/byte_store.dart:
+package:analyzer/src/dart/analysis/byte_store.ray:
   ByteStore (referenced)
-package:analyzer/src/dart/ast/ast.dart:
+package:analyzer/src/dart/ast/ast.ray:
   ArgumentList (referenced)
   AstNode (referenced)
   ClassMember (referenced)
@@ -2200,7 +2200,7 @@ package:analyzer/src/dart/ast/ast.dart:
   FunctionBody (referenced)
   NodeList (referenced)
   TypeAnnotation (referenced)
-package:analyzer/src/diagnostic/diagnostic.dart:
+package:analyzer/src/diagnostic/diagnostic.ray:
   DiagnosticMessage@2 (referenced)
-package:pub_semver/src/version.dart:
+package:pub_semver/src/version.ray:
   Version (referenced)

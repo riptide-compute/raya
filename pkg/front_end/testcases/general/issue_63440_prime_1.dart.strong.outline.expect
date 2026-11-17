@@ -2,10 +2,10 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue_63440_prime_1.dart:9:12: Error: Conflicts with the implicit setter of the field 'c'.
+// pkg/front_end/testcases/general/issue_63440_prime_1.ray:9:12: Error: Conflicts with the implicit setter of the field 'c'.
 //   void set c(int _) {}
 //            ^
-// pkg/front_end/testcases/general/issue_63440_prime_1.dart:8:18: Context: Field 'c' with the implicit setter.
+// pkg/front_end/testcases/general/issue_63440_prime_1.ray:8:18: Context: Field 'c' with the implicit setter.
 //   late final int c;
 //                  ^
 //

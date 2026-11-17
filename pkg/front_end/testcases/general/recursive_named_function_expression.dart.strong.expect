@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/recursive_named_function_expression.dart:6:16: Error: A function expression can't have a name.
+// pkg/front_end/testcases/general/recursive_named_function_expression.ray:6:16: Error: A function expression can't have a name.
 //   var f = void foo() {
 //                ^^^
 //
@@ -13,7 +13,7 @@ static method test() → void {
     function foo() → void {
       foo(){() → void};
     }
-  } =>invalid-expression "pkg/front_end/testcases/general/recursive_named_function_expression.dart:6:11: Error: A function expression can't have a name.
+  } =>invalid-expression "pkg/front_end/testcases/general/recursive_named_function_expression.ray:6:11: Error: A function expression can't have a name.
   var f = void foo() {
           ^";
 }

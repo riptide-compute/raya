@@ -6,14 +6,14 @@ import("../aot_snapshot.gni")
 import("../application_snapshot.gni")
 
 aot_snapshot("analysis_server_aot") {
-  main_dart = "../../pkg/analysis_server/bin/server.dart"
+  main_dart = "../../pkg/analysis_server/bin/server.ray"
   name = "analysis_server_aot"
   output = "$root_gen_dir/analysis_server_aot.dart.snapshot"
   args = [ "-Dbuilt_as_aot=true" ]
 }
 
 aot_snapshot("analysis_server_aot_product") {
-  main_dart = "../../pkg/analysis_server/bin/server.dart"
+  main_dart = "../../pkg/analysis_server/bin/server.ray"
   name = "analysis_server_aot_product"
   output = "$root_gen_dir/analysis_server_aot_product.dart.snapshot"
   args = [ "-Dbuilt_as_aot=true" ]
@@ -28,7 +28,7 @@ aot_snapshot("analysis_server_aot_product") {
 }
 
 application_snapshot("analysis_server") {
-  main_dart = "../../pkg/analysis_server/bin/server.dart"
+  main_dart = "../../pkg/analysis_server/bin/server.ray"
   training_args = [
     "--sdk=" + rebase_path("../../sdk/", root_build_dir),
     "--train-using=" + rebase_path("../../pkg/compiler/lib", root_build_dir),

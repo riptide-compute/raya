@@ -762,9 +762,9 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///switch_encoding.dart:
-- E. (from org-dartlang-testcase:///switch_encoding.dart:5:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- PrimitiveEquals. (from org-dartlang-testcase:///switch_encoding.dart:10:9)
-- NonPrimitiveEquals. (from org-dartlang-testcase:///switch_encoding.dart:16:9)
+org-dartlang-testcase:///switch_encoding.ray:
+- E. (from org-dartlang-testcase:///switch_encoding.ray:5:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- PrimitiveEquals. (from org-dartlang-testcase:///switch_encoding.ray:10:9)
+- NonPrimitiveEquals. (from org-dartlang-testcase:///switch_encoding.ray:16:9)

@@ -2,99 +2,99 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:5:16: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:5:16: Error: A setter should have exactly one formal parameter.
 // set noParameter() /* Error */ {}
 //                ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:7:32: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:7:32: Error: A setter should have exactly one formal parameter.
 // set optionalPositionalParameter([a]) /* Error */ {
 //                                ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:11:27: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:11:27: Error: A setter should have exactly one formal parameter.
 // set optionalNamedParameter({a}) /* Error */ {
 //                           ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:15:23: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:15:23: Error: A setter should have exactly one formal parameter.
 // set multipleParameters(a, b) /* Error */ {
 //                       ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:20:33: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:20:33: Error: A setter should have exactly one formal parameter.
 // set multiplePositionalParameters(a, [b]) /* Error */ {
 //                                 ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:25:28: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:25:28: Error: A setter should have exactly one formal parameter.
 // set multipleNamedParameters(a, {b}) /* Error */ {
 //                            ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:31:18: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:31:18: Error: A setter should have exactly one formal parameter.
 //   set noParameter() /* Error */ {}
 //                  ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:33:34: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:33:34: Error: A setter should have exactly one formal parameter.
 //   set optionalPositionalParameter([a]) /* Error */ {
 //                                  ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:37:29: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:37:29: Error: A setter should have exactly one formal parameter.
 //   set optionalNamedParameter({a}) /* Error */ {
 //                             ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:41:25: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:41:25: Error: A setter should have exactly one formal parameter.
 //   set multipleParameters(a, b) /* Error */ {
 //                         ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:46:35: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:46:35: Error: A setter should have exactly one formal parameter.
 //   set multiplePositionalParameters(a, [b]) /* Error */ {
 //                                   ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:51:30: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:51:30: Error: A setter should have exactly one formal parameter.
 //   set multipleNamedParameters(a, {b}) /* Error */ {
 //                              ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:58:18: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:58:18: Error: A setter should have exactly one formal parameter.
 //   set noParameter() /* Error */ {}
 //                  ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:60:34: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:60:34: Error: A setter should have exactly one formal parameter.
 //   set optionalPositionalParameter([a]) /* Error */ {
 //                                  ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:64:29: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:64:29: Error: A setter should have exactly one formal parameter.
 //   set optionalNamedParameter({a}) /* Error */ {
 //                             ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:68:25: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:68:25: Error: A setter should have exactly one formal parameter.
 //   set multipleParameters(a, b) /* Error */ {
 //                         ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:73:35: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:73:35: Error: A setter should have exactly one formal parameter.
 //   set multiplePositionalParameters(a, [b]) /* Error */ {
 //                                   ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:78:30: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:78:30: Error: A setter should have exactly one formal parameter.
 //   set multipleNamedParameters(a, {b}) /* Error */ {
 //                              ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:85:18: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:85:18: Error: A setter should have exactly one formal parameter.
 //   set noParameter() /* Error */ {}
 //                  ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:87:34: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:87:34: Error: A setter should have exactly one formal parameter.
 //   set optionalPositionalParameter([a]) /* Error */ {
 //                                  ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:91:29: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:91:29: Error: A setter should have exactly one formal parameter.
 //   set optionalNamedParameter({a}) /* Error */ {
 //                             ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:95:25: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:95:25: Error: A setter should have exactly one formal parameter.
 //   set multipleParameters(a, b) /* Error */ {
 //                         ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:100:35: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:100:35: Error: A setter should have exactly one formal parameter.
 //   set multiplePositionalParameters(a, [b]) /* Error */ {
 //                                   ^
 //
-// pkg/front_end/testcases/general/setter_parameters.dart:105:30: Error: A setter should have exactly one formal parameter.
+// pkg/front_end/testcases/general/setter_parameters.ray:105:30: Error: A setter should have exactly one formal parameter.
 //   set multipleNamedParameters(a, {b}) /* Error */ {
 //                              ^
 //
@@ -106,32 +106,32 @@ class C extends core::Object {
     : super core::Object::•()
     ;
   set noParameter(dynamic #synthetic) → void {
-    invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:31:18: Error: A setter should have exactly one formal parameter.
+    invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:31:18: Error: A setter should have exactly one formal parameter.
   set noParameter() /* Error */ {}
                  ^";
   }
   set optionalPositionalParameter(dynamic #synthetic) → void {
-    invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:33:34: Error: A setter should have exactly one formal parameter.
+    invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:33:34: Error: A setter should have exactly one formal parameter.
   set optionalPositionalParameter([a]) /* Error */ {
                                  ^";
   }
   set optionalNamedParameter(dynamic #synthetic) → void {
-    invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:37:29: Error: A setter should have exactly one formal parameter.
+    invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:37:29: Error: A setter should have exactly one formal parameter.
   set optionalNamedParameter({a}) /* Error */ {
                             ^";
   }
   set multipleParameters(dynamic #synthetic) → void {
-    invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:41:25: Error: A setter should have exactly one formal parameter.
+    invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:41:25: Error: A setter should have exactly one formal parameter.
   set multipleParameters(a, b) /* Error */ {
                         ^";
   }
   set multiplePositionalParameters(dynamic #synthetic) → void {
-    invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:46:35: Error: A setter should have exactly one formal parameter.
+    invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:46:35: Error: A setter should have exactly one formal parameter.
   set multiplePositionalParameters(a, [b]) /* Error */ {
                                   ^";
   }
   set multipleNamedParameters(dynamic #synthetic) → void {
-    invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:51:30: Error: A setter should have exactly one formal parameter.
+    invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:51:30: Error: A setter should have exactly one formal parameter.
   set multipleNamedParameters(a, {b}) /* Error */ {
                              ^";
   }
@@ -156,62 +156,62 @@ extension type ET(core::int it) {
   constructor tearoff • = self::ET|constructor#_#new#tearOff;
 }
 static set noParameter(dynamic #synthetic) → void {
-  invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:5:16: Error: A setter should have exactly one formal parameter.
+  invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:5:16: Error: A setter should have exactly one formal parameter.
 set noParameter() /* Error */ {}
                ^";
 }
 static set optionalPositionalParameter(dynamic #synthetic) → void {
-  invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:7:32: Error: A setter should have exactly one formal parameter.
+  invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:7:32: Error: A setter should have exactly one formal parameter.
 set optionalPositionalParameter([a]) /* Error */ {
                                ^";
 }
 static set optionalNamedParameter(dynamic #synthetic) → void {
-  invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:11:27: Error: A setter should have exactly one formal parameter.
+  invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:11:27: Error: A setter should have exactly one formal parameter.
 set optionalNamedParameter({a}) /* Error */ {
                           ^";
 }
 static set multipleParameters(dynamic #synthetic) → void {
-  invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:15:23: Error: A setter should have exactly one formal parameter.
+  invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:15:23: Error: A setter should have exactly one formal parameter.
 set multipleParameters(a, b) /* Error */ {
                       ^";
 }
 static set multiplePositionalParameters(dynamic #synthetic) → void {
-  invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:20:33: Error: A setter should have exactly one formal parameter.
+  invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:20:33: Error: A setter should have exactly one formal parameter.
 set multiplePositionalParameters(a, [b]) /* Error */ {
                                 ^";
 }
 static set multipleNamedParameters(dynamic #synthetic) → void {
-  invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:25:28: Error: A setter should have exactly one formal parameter.
+  invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:25:28: Error: A setter should have exactly one formal parameter.
 set multipleNamedParameters(a, {b}) /* Error */ {
                            ^";
 }
 static extension-member method E|set#noParameter(lowered final core::int #this, dynamic #synthetic) → void {
-  invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:58:18: Error: A setter should have exactly one formal parameter.
+  invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:58:18: Error: A setter should have exactly one formal parameter.
   set noParameter() /* Error */ {}
                  ^";
 }
 static extension-member method E|set#optionalPositionalParameter(lowered final core::int #this, dynamic #synthetic) → void {
-  invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:60:34: Error: A setter should have exactly one formal parameter.
+  invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:60:34: Error: A setter should have exactly one formal parameter.
   set optionalPositionalParameter([a]) /* Error */ {
                                  ^";
 }
 static extension-member method E|set#optionalNamedParameter(lowered final core::int #this, dynamic #synthetic) → void {
-  invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:64:29: Error: A setter should have exactly one formal parameter.
+  invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:64:29: Error: A setter should have exactly one formal parameter.
   set optionalNamedParameter({a}) /* Error */ {
                             ^";
 }
 static extension-member method E|set#multipleParameters(lowered final core::int #this, dynamic #synthetic) → void {
-  invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:68:25: Error: A setter should have exactly one formal parameter.
+  invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:68:25: Error: A setter should have exactly one formal parameter.
   set multipleParameters(a, b) /* Error */ {
                         ^";
 }
 static extension-member method E|set#multiplePositionalParameters(lowered final core::int #this, dynamic #synthetic) → void {
-  invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:73:35: Error: A setter should have exactly one formal parameter.
+  invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:73:35: Error: A setter should have exactly one formal parameter.
   set multiplePositionalParameters(a, [b]) /* Error */ {
                                   ^";
 }
 static extension-member method E|set#multipleNamedParameters(lowered final core::int #this, dynamic #synthetic) → void {
-  invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:78:30: Error: A setter should have exactly one formal parameter.
+  invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:78:30: Error: A setter should have exactly one formal parameter.
   set multipleNamedParameters(a, {b}) /* Error */ {
                              ^";
 }
@@ -222,32 +222,32 @@ static extension-type-member method ET|constructor#(initializing-formal core::in
 static extension-type-member synthetic method ET|constructor#_#new#tearOff(core::int it) → self::ET% /* erasure=core::int, declared=! */
   return self::ET|constructor#(it);
 static extension-type-member method ET|set#noParameter(lowered final self::ET% /* erasure=core::int, declared=! */ #this, dynamic #synthetic) → void {
-  invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:85:18: Error: A setter should have exactly one formal parameter.
+  invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:85:18: Error: A setter should have exactly one formal parameter.
   set noParameter() /* Error */ {}
                  ^";
 }
 static extension-type-member method ET|set#optionalPositionalParameter(lowered final self::ET% /* erasure=core::int, declared=! */ #this, dynamic #synthetic) → void {
-  invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:87:34: Error: A setter should have exactly one formal parameter.
+  invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:87:34: Error: A setter should have exactly one formal parameter.
   set optionalPositionalParameter([a]) /* Error */ {
                                  ^";
 }
 static extension-type-member method ET|set#optionalNamedParameter(lowered final self::ET% /* erasure=core::int, declared=! */ #this, dynamic #synthetic) → void {
-  invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:91:29: Error: A setter should have exactly one formal parameter.
+  invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:91:29: Error: A setter should have exactly one formal parameter.
   set optionalNamedParameter({a}) /* Error */ {
                             ^";
 }
 static extension-type-member method ET|set#multipleParameters(lowered final self::ET% /* erasure=core::int, declared=! */ #this, dynamic #synthetic) → void {
-  invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:95:25: Error: A setter should have exactly one formal parameter.
+  invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:95:25: Error: A setter should have exactly one formal parameter.
   set multipleParameters(a, b) /* Error */ {
                         ^";
 }
 static extension-type-member method ET|set#multiplePositionalParameters(lowered final self::ET% /* erasure=core::int, declared=! */ #this, dynamic #synthetic) → void {
-  invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:100:35: Error: A setter should have exactly one formal parameter.
+  invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:100:35: Error: A setter should have exactly one formal parameter.
   set multiplePositionalParameters(a, [b]) /* Error */ {
                                   ^";
 }
 static extension-type-member method ET|set#multipleNamedParameters(lowered final self::ET% /* erasure=core::int, declared=! */ #this, dynamic #synthetic) → void {
-  invalid-expression "pkg/front_end/testcases/general/setter_parameters.dart:105:30: Error: A setter should have exactly one formal parameter.
+  invalid-expression "pkg/front_end/testcases/general/setter_parameters.ray:105:30: Error: A setter should have exactly one formal parameter.
   set multipleNamedParameters(a, {b}) /* Error */ {
                              ^";
 }

@@ -88,6 +88,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///implicit_constant_in_switch.dart:
-- Const. (from org-dartlang-testcase:///implicit_constant_in_switch.dart:10:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///implicit_constant_in_switch.ray:
+- Const. (from org-dartlang-testcase:///implicit_constant_in_switch.ray:10:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

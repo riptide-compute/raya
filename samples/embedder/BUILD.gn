@@ -297,7 +297,7 @@ sample("run_main") {
 }
 
 snapshots("hello") {
-  main_dart = "hello.dart"
+  main_dart = "hello.ray"
 }
 
 # Sample binary to run two snapshots simultaneously.
@@ -310,15 +310,15 @@ sample("run_two_programs") {
 }
 
 snapshots("program1") {
-  main_dart = "program1.dart"
+  main_dart = "program1.ray"
 }
 
 snapshots("program2") {
-  main_dart = "program2.dart"
+  main_dart = "program2.ray"
 }
 
 snapshots("timer") {
-  main_dart = "timer.dart"
+  main_dart = "timer.ray"
 }
 
 shims("timer_library") {
@@ -344,7 +344,7 @@ sample("run_timer_async") {
 # FFI can't execute on the VM's simulator
 if (dart_target_arch == host_cpu) {
   snapshots("futures") {
-    main_dart = "futures.dart"
+    main_dart = "futures.ray"
   }
 
   sample("run_futures") {

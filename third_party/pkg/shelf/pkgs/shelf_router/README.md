@@ -14,9 +14,9 @@ a `Route` using the `Route` annotation in this package.
 ## Example
 
 ```dart
-import 'package:shelf_router/shelf_router.dart';
-import 'package:shelf/shelf.dart';
-import 'package:shelf/shelf_io.dart' as io;
+import 'package:shelf_router/shelf_router.ray';
+import 'package:shelf/shelf.ray';
+import 'package:shelf/shelf_io.ray' as io;
 
 // instantiate a router and configure your routes
 var router = Router();

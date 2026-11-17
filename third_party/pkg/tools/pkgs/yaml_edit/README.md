@@ -10,7 +10,7 @@ A library for [YAML](https://yaml.org) manipulation while preserving comments.
 A simple usage example:
 
 ```dart
-import 'package:yaml_edit/yaml_edit.dart';
+import 'package:yaml_edit/yaml_edit.ray';
 
 void main() {
   final yamlEditor = YamlEditor('{YAML: YAML}');
@@ -49,8 +49,8 @@ void main() {
 
 ## Testing
 
-Testing is done in two strategies: Unit testing (`/test/editor_test.dart`) and
-Golden testing (`/test/golden_test.dart`). More information on Golden testing
+Testing is done in two strategies: Unit testing (`/test/editor_test.ray`) and
+Golden testing (`/test/golden_test.ray`). More information on Golden testing
 and the input/output format can be found at `/test/testdata/README.md`.
 
 These tests are automatically run with `dart test`.

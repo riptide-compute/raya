@@ -9,7 +9,7 @@ test runner will run full AOT pipeline (TFA + `gen_snapshot`), will instruct
 `pkg/vm/tool/compare_il` helper script to compare expectations. Here is how you
 create an IL test.
 
-IL tests are placed in files ending with `_il_test.dart`.
+IL tests are placed in files ending with `_il_test.ray`.
 
 To run an IL test you need to use `tools/test.py` runner with AOT configuration:
 
@@ -29,11 +29,11 @@ These functions will have their IL dumped at points specified by the
 _phases filter_ (if present, `]AllocateRegisters` by default), which follows
 the same syntax as `--compiler-passes=` flag and dumped IL will be compared
 against the expectations, which are specified programmatically using
-`package:vm/testing/il_matchers.dart` helpers. A function named `foo` has
+`package:vm/testing/il_matchers.ray` helpers. A function named `foo` has
 its IL expectations in the function called `matchIL$foo` in the same file.
 
 ```dart
-import 'package:vm/testing/il_matchers.dart';
+import 'package:vm/testing/il_matchers.ray';
 
 @pragma('vm:testing:print-flow-graph')
 void foo() {

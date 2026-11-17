@@ -10,8 +10,8 @@ jobs:
   health:
     uses: dart-lang/ecosystem/.github/workflows/health.yaml@main
     with:
-      ignore_coverage: "**.mock.dart,**.g.dart"
-      ignore_license: "**.mock.dart,**.g.dart,**.mocks.dart,pkgs/markdown/**"
+      ignore_coverage: "**.mock.ray,**.g.ray"
+      ignore_license: "**.mock.ray,**.g.ray,**.mocks.ray,pkgs/markdown/**"
       license_test_string: "// Copyright"
       license: |
         // Copyright (c) %YEAR%, the Dart project authors. Please see the AUTHORS file

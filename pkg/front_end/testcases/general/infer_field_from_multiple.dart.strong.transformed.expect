@@ -2,233 +2,233 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:53:7: Error: Can't infer a type for 'field2' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:53:7: Error: Can't infer a type for 'field2' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   var field2; // error
 //       ^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:7:7: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:7:7: Context: This is one of the overridden members.
 //   var field2 = 0;
 //       ^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:30:7: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:30:7: Context: This is one of the overridden members.
 //   var field2 = '';
 //       ^^^^^^
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:55:7: Error: Can't infer a type for 'field4' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:55:7: Error: Can't infer a type for 'field4' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   var field4 = 0; // error
 //       ^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:9:7: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:9:7: Context: This is one of the overridden members.
 //   var field4 = 0;
 //       ^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:32:7: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:32:7: Context: This is one of the overridden members.
 //   var field4 = '';
 //       ^^^^^^
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:57:7: Error: Can't infer a type for 'field6' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:57:7: Error: Can't infer a type for 'field6' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   var field6; // error
 //       ^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:11:8: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:11:8: Context: This is one of the overridden members.
 //   int? field6;
 //        ^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:34:11: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:34:11: Context: This is one of the overridden members.
 //   String? field6;
 //           ^^^^^^
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:59:7: Error: Can't infer a type for 'field8' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:59:7: Error: Can't infer a type for 'field8' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   var field8 = 0; // error
 //       ^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:13:8: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:13:8: Context: This is one of the overridden members.
 //   int? field8;
 //        ^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:36:11: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:36:11: Context: This is one of the overridden members.
 //   String? field8;
 //           ^^^^^^
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:62:7: Error: Can't infer a type for 'field11' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:62:7: Error: Can't infer a type for 'field11' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   var field11; // error
 //       ^^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:16:5: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:16:5: Context: This is one of the overridden members.
 //   T field11;
 //     ^^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:39:5: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:39:5: Context: This is one of the overridden members.
 //   S field11;
 //     ^^^^^^^
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:66:7: Error: Can't infer a type for 'field15' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:66:7: Error: Can't infer a type for 'field15' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   var field15;
 //       ^^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:20:7: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:20:7: Context: This is one of the overridden members.
 //   var field15 = 0;
 //       ^^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:43:8: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:43:8: Context: This is one of the overridden members.
 //   int? field15;
 //        ^^^^^^^
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:67:7: Error: Can't infer a type for 'field16' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:67:7: Error: Can't infer a type for 'field16' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   var field16;
 //       ^^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:21:8: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:21:8: Context: This is one of the overridden members.
 //   int? field16;
 //        ^^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:44:7: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:44:7: Context: This is one of the overridden members.
 //   var field16 = 0;
 //       ^^^^^^^
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:68:7: Error: Can't infer a type for 'field17' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:68:7: Error: Can't infer a type for 'field17' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   var field17; // error
 //       ^^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:22:7: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:22:7: Context: This is one of the overridden members.
 //   var field17 = 0;
 //       ^^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:45:11: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:45:11: Context: This is one of the overridden members.
 //   String? field17;
 //           ^^^^^^^
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:69:7: Error: Can't infer a type for 'field18' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:69:7: Error: Can't infer a type for 'field18' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   var field18; // error
 //       ^^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:23:8: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:23:8: Context: This is one of the overridden members.
 //   int? field18;
 //        ^^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:46:7: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:46:7: Context: This is one of the overridden members.
 //   var field18 = '';
 //       ^^^^^^^
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:95:7: Error: Can't infer a type for 'field2' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:95:7: Error: Can't infer a type for 'field2' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   var field2; // error
 //       ^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:7:7: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:7:7: Context: This is one of the overridden members.
 //   var field2 = 0;
 //       ^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:30:7: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:30:7: Context: This is one of the overridden members.
 //   var field2 = '';
 //       ^^^^^^
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:97:7: Error: Can't infer a type for 'field4' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:97:7: Error: Can't infer a type for 'field4' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   var field4 = 0; // error
 //       ^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:9:7: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:9:7: Context: This is one of the overridden members.
 //   var field4 = 0;
 //       ^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:32:7: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:32:7: Context: This is one of the overridden members.
 //   var field4 = '';
 //       ^^^^^^
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:99:7: Error: Can't infer a type for 'field6' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:99:7: Error: Can't infer a type for 'field6' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   var field6; // error
 //       ^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:11:8: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:11:8: Context: This is one of the overridden members.
 //   int? field6;
 //        ^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:34:11: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:34:11: Context: This is one of the overridden members.
 //   String? field6;
 //           ^^^^^^
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:101:7: Error: Can't infer a type for 'field8' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:101:7: Error: Can't infer a type for 'field8' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   var field8 = 0; // error
 //       ^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:13:8: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:13:8: Context: This is one of the overridden members.
 //   int? field8;
 //        ^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:36:11: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:36:11: Context: This is one of the overridden members.
 //   String? field8;
 //           ^^^^^^
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:108:7: Error: Can't infer a type for 'field15' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:108:7: Error: Can't infer a type for 'field15' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   var field15;
 //       ^^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:20:7: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:20:7: Context: This is one of the overridden members.
 //   var field15 = 0;
 //       ^^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:43:8: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:43:8: Context: This is one of the overridden members.
 //   int? field15;
 //        ^^^^^^^
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:109:7: Error: Can't infer a type for 'field16' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:109:7: Error: Can't infer a type for 'field16' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   var field16;
 //       ^^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:21:8: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:21:8: Context: This is one of the overridden members.
 //   int? field16;
 //        ^^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:44:7: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:44:7: Context: This is one of the overridden members.
 //   var field16 = 0;
 //       ^^^^^^^
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:110:7: Error: Can't infer a type for 'field17' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:110:7: Error: Can't infer a type for 'field17' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   var field17; // error
 //       ^^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:22:7: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:22:7: Context: This is one of the overridden members.
 //   var field17 = 0;
 //       ^^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:45:11: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:45:11: Context: This is one of the overridden members.
 //   String? field17;
 //           ^^^^^^^
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:111:7: Error: Can't infer a type for 'field18' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:111:7: Error: Can't infer a type for 'field18' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   var field18; // error
 //       ^^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:23:8: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:23:8: Context: This is one of the overridden members.
 //   int? field18;
 //        ^^^^^^^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:46:7: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:46:7: Context: This is one of the overridden members.
 //   var field18 = '';
 //       ^^^^^^^
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:63:8: Error: The return type of the method 'C.field12' is 'int?', which does not match the return type, 'int', of the overridden method, 'A.field12'.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:63:8: Error: The return type of the method 'C.field12' is 'int?', which does not match the return type, 'int', of the overridden method, 'A.field12'.
 // Change to a subtype of 'int'.
 //   int? field12;
 //        ^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:17:5: Context: This is the overridden method ('field12').
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:17:5: Context: This is the overridden method ('field12').
 //   T field12;
 //     ^
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:63:8: Error: The return type of the method 'C.field12' is 'int?', which does not match the return type, 'int', of the overridden method, 'B.field12'.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:63:8: Error: The return type of the method 'C.field12' is 'int?', which does not match the return type, 'int', of the overridden method, 'B.field12'.
 // Change to a subtype of 'int'.
 //   int? field12;
 //        ^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:40:5: Context: This is the overridden method ('field12').
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:40:5: Context: This is the overridden method ('field12').
 //   T field12;
 //     ^
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:65:8: Error: The return type of the method 'C.field14' is 'int?', which does not match the return type, 'int', of the overridden method, 'A.field14'.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:65:8: Error: The return type of the method 'C.field14' is 'int?', which does not match the return type, 'int', of the overridden method, 'A.field14'.
 // Change to a subtype of 'int'.
 //   int? field14; // error
 //        ^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:19:5: Context: This is the overridden method ('field14').
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:19:5: Context: This is the overridden method ('field14').
 //   T field14;
 //     ^
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:65:8: Error: The return type of the method 'C.field14' is 'int?', which does not match the return type, 'String', of the overridden method, 'B.field14'.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:65:8: Error: The return type of the method 'C.field14' is 'int?', which does not match the return type, 'String', of the overridden method, 'B.field14'.
 // Change to a subtype of 'String'.
 //   int? field14; // error
 //        ^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:42:5: Context: This is the overridden method ('field14').
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:42:5: Context: This is the overridden method ('field14').
 //   S field14;
 //     ^
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:65:8: Error: The field 'C.field14' has type 'int?', which does not match the corresponding type, 'String', in the overridden setter, 'B.field14'.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:65:8: Error: The field 'C.field14' has type 'int?', which does not match the corresponding type, 'String', in the overridden setter, 'B.field14'.
 //   int? field14; // error
 //        ^
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:42:5: Context: This is the overridden method ('field14').
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:42:5: Context: This is the overridden method ('field14').
 //   S field14;
 //     ^
 //
-// pkg/front_end/testcases/general/infer_field_from_multiple.dart:106:17: Error: A value of type 'Null' can't be assigned to a variable of type 'T'.
+// pkg/front_end/testcases/general/infer_field_from_multiple.ray:106:17: Error: A value of type 'Null' can't be assigned to a variable of type 'T'.
 //   var field13 = null; // error
 //                 ^
 //
@@ -317,7 +317,7 @@ class D<T extends core::Object? = dynamic> extends core::Object implements self:
   covariant-by-class field self::D::T% field10;
   covariant-by-class field self::D::T% field11;
   covariant-by-class field self::D::T% field12;
-  covariant-by-class field self::D::T% field13 = invalid-expression "pkg/front_end/testcases/general/infer_field_from_multiple.dart:106:17: Error: A value of type 'Null' can't be assigned to a variable of type 'T'.
+  covariant-by-class field self::D::T% field13 = invalid-expression "pkg/front_end/testcases/general/infer_field_from_multiple.ray:106:17: Error: A value of type 'Null' can't be assigned to a variable of type 'T'.
   var field13 = null; // error
                 ^" in let Null #t1 = null in #t1 == null ?{Never} #t1 as{TypeError} Never : #t1{Never};
   covariant-by-class field self::D::T% field14;

@@ -2,19 +2,19 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/external_constructor.dart:26:3: Error: Final field 'a2' is not initialized by this constructor.
+// pkg/front_end/testcases/general/external_constructor.ray:26:3: Error: Final field 'a2' is not initialized by this constructor.
 // Try to initialize the field using an initializing formal or a field initializer.
 //   D.named(this.a1); // Error
 //   ^^^^^
-// pkg/front_end/testcases/general/external_constructor.dart:23:11: Context: 'a2' is defined here.
+// pkg/front_end/testcases/general/external_constructor.ray:23:11: Context: 'a2' is defined here.
 //   final A a2;
 //           ^^
 //
-// pkg/front_end/testcases/general/external_constructor.dart:33:3: Error: Final field 'a1' is not initialized by this constructor.
+// pkg/front_end/testcases/general/external_constructor.ray:33:3: Error: Final field 'a1' is not initialized by this constructor.
 // Try to initialize the field using an initializing formal or a field initializer.
 //   E(this.a2); // Error
 //   ^
-// pkg/front_end/testcases/general/external_constructor.dart:30:11: Context: 'a1' is defined here.
+// pkg/front_end/testcases/general/external_constructor.ray:30:11: Context: 'a1' is defined here.
 //   final A a1;
 //           ^^
 //

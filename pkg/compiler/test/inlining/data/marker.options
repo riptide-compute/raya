@@ -1,2 +1,2 @@
-spec=pkg/compiler/test/inlining/inlining_test.dart
-prod=pkg/compiler/test/inlining/inlining_test.dart
+spec=pkg/compiler/test/inlining/inlining_test.ray
+prod=pkg/compiler/test/inlining/inlining_test.ray

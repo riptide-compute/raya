@@ -14,8 +14,8 @@ timing-dependent code.
 For example, you can use `clock` in your libraries like this:
 
 ```dart
-// run_with_timing.dart
-import 'package:clock/clock.dart';
+// run_with_timing.ray
+import 'package:clock/clock.ray';
 
 /// Runs [callback] and prints how long it took.
 T runWithTiming<T>(T Function() callback) {
@@ -32,11 +32,11 @@ automatically overrides the current clock:
 [`fake_async`]: https://pub.dartlang.org/packages/fake_async
 
 ```dart
-// run_with_timing_test.dart
-import 'run_with_timing.dart';
+// run_with_timing_test.ray
+import 'run_with_timing.ray';
 
-import 'package:fake_async/fake_async.dart';
-import 'package:test/test.dart';
+import 'package:fake_async/fake_async.ray';
+import 'package:test/test.ray';
 
 void main() {
   test('runWithTiming() prints the elapsed time', () {

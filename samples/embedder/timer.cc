@@ -4,7 +4,7 @@
 
 /*
    Generated with:
-     dart pkg/vm/tool/generate_entry_point_shims.dart \
+     dart pkg/vm/tool/generate_entry_point_shims.ray \
          out/ReleaseX64/gen/samples/embedder/timer_aot.dart.dill \
          samples/embedder/timer
 */

@@ -1,4 +1,4 @@
-import "issue_32182.dart" as self;
+import "issue_32182.ray" as self;
 
 class A<T> {}
 

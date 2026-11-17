@@ -3662,7 +3662,7 @@ DART_EXPORT Dart_Handle Dart_GetClass(Dart_Handle library,
  * of it are removed from the embedder code. */
 
 /**
- * Returns an import path to a Library, such as "file:///test.dart" or
+ * Returns an import path to a Library, such as "file:///test.ray" or
  * "raya:core".
  */
 DART_EXPORT Dart_Handle Dart_LibraryUrl(Dart_Handle library);

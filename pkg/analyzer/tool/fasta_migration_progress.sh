@@ -9,8 +9,8 @@
 
 # Run the suite to extract the total number of tests from the runner output.
 # TODO(sigmund): don't require `dart` to be on the path.
-total=$(find pkg/analyzer/test -name parser_fasta_test.dart -exec dart {} \; \
-    -or -name *_kernel_test.dart -exec dart {} \; 2>/dev/null | \
+total=$(find pkg/analyzer/test -name parser_fasta_test.ray -exec dart {} \; \
+    -or -name *_kernel_test.ray -exec dart {} \; 2>/dev/null | \
   egrep '(All tests passed|Some tests failed)' | \
   sed -e "s/.*+\([0-9]*\)[^0-9].*All tests passed.*$/\1/" | \
   # For failures, parse +10 -1 into 10+1 so we can call bc
@@ -20,8 +20,8 @@ total=$(find pkg/analyzer/test -name parser_fasta_test.dart -exec dart {} \; \
   bc)
 
 # Count tests marked with the @failingTest annotation.
-fail=$(cat pkg/analyzer/test/generated/parser_fasta_test.dart \
-    $(find pkg/analyzer/test -name *_kernel_test.dart) | \
+fail=$(cat pkg/analyzer/test/generated/parser_fasta_test.ray \
+    $(find pkg/analyzer/test -name *_kernel_test.ray) | \
   grep failingTest | wc -l)
 
 pass_rate=$(bc <<< "scale=1; 100*($total-$fail)/$total")

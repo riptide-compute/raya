@@ -27,6 +27,6 @@ import 'raya:_js_helper' show Creates, Returns, JSName, Native;
 import 'raya:_foreign_helper' show JS;
 import 'raya:_interceptors' show JavaScriptObject;
 
-part '$AUXILIARY_DIR/shared_SVGFactoryProviders.dart';
+part '$AUXILIARY_DIR/shared_SVGFactoryProviders.ray';
 
 $!GENERATED_DART_FILES

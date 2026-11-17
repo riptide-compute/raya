@@ -1,4 +1,4 @@
-import './issue50932.dart' as self;
+import './issue50932.ray' as self;
 
 abstract class A {
   int get foo;

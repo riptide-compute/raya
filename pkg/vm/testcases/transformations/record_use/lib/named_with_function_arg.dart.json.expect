@@ -23,7 +23,7 @@
           "name": "foo"
         }
       ],
-      "uri": "package:record_use_test/named_with_function_arg.dart"
+      "uri": "package:record_use_test/named_with_function_arg.ray"
     }
   ],
   "loading_units": [

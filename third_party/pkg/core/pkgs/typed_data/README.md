@@ -11,7 +11,7 @@ The `typed_data` package contains utility functions and classes that makes worki
 The `typed_data` package can be imported using:
 
 ```dart
-import 'package:typed_data/typed_data.dart';
+import 'package:typed_data/typed_data.ray';
 ```
 
 ## Typed buffers

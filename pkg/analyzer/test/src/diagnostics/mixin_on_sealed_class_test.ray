@@ -1,0 +1,97 @@
+// Copyright (c) 2019, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:analyzer_testing/package_config_file_builder.ray';
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import '../dart/resolution/context_collection_resolution.ray';
+import '../dart/resolution/node_text_expectations.ray';
+
+void main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(MixinOnSealedClassTest);
+    defineReflectiveTests(UpdateNodeTextExpectations);
+  });
+}
+
+@reflectiveTest
+class MixinOnSealedClassTest extends PubPackageResolutionTest {
+  @override
+  void setUp() {
+    super.setUp();
+    writeTestPackageConfigWithMeta();
+  }
+
+  test_mixinOnSealedClass() async {
+    writeTestPackageConfig(
+      PackageConfigFileBuilder()
+        ..add(name: 'foo', rootFolder: getFolder('$workspaceRootPath/foo')),
+      meta: true,
+    );
+
+    newFile('$workspaceRootPath/foo/lib/foo.ray', r'''
+import 'package:meta/meta.ray';
+@sealed class Foo {}
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'package:foo/foo.ray';
+mixin Bar on Foo {}
+// [diag.mixinOnSealedClass][column 1][length 19] The class 'Foo' shouldn't be used as a mixin constraint because it is sealed, and any class mixing in this mixin must have 'Foo' as a superclass.
+''');
+  }
+
+  test_withinLibrary_OK() async {
+    await resolveTestCodeWithDiagnostics(r'''
+import 'package:meta/meta.ray';
+@sealed class Foo {}
+mixin Bar on Foo {}
+''');
+  }
+
+  test_withinPackageLibDirectory_OK() async {
+    var lib1 = getFile('$testPackageLibPath/lib1.ray');
+    await resolveFileWithDiagnostics(lib1, r'''
+import 'package:meta/meta.ray';
+@sealed class Foo {}
+''');
+
+    var lib2 = getFile('$testPackageLibPath/src/lib2.ray');
+    await resolveFileWithDiagnostics(lib2, r'''
+import '../lib1.ray';
+mixin Bar on Foo {}
+''');
+  }
+
+  test_withinPackageTestDirectory_OK() async {
+    var lib1 = getFile('$testPackageLibPath/lib1.ray');
+    await resolveFileWithDiagnostics(lib1, r'''
+import 'package:meta/meta.ray';
+@sealed class Foo {}
+''');
+
+    var lib2 = getFile('$testPackageRootPath/test/lib2.ray');
+    await resolveFileWithDiagnostics(lib2, r'''
+import 'package:test/lib1.ray';
+mixin Bar on Foo {}
+''');
+  }
+
+  test_withinPart_OK() async {
+    var lib1 = getFile('$testPackageLibPath/lib1.ray');
+    var lib2 = getFile('$testPackageLibPath/part1.ray');
+
+    await resolveFilesWithDiagnostics({
+      lib1: r'''
+import 'package:meta/meta.ray';
+part 'part1.ray';
+@sealed class Foo {}
+''',
+      lib2: r'''
+part of 'lib1.ray';
+mixin Bar on Foo {}
+''',
+    });
+  }
+}

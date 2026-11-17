@@ -1,4 +1,4 @@
-part 'issue45330_lib.dart';
+part 'issue45330_lib.ray';
 
 void genericMethod<T>() {}
 

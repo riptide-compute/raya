@@ -2,18 +2,18 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/enhanced_enums/external_constructor.dart:9:25: Error: An external constructor can't initialize fields.
+// pkg/front_end/testcases/enhanced_enums/external_constructor.ray:9:25: Error: An external constructor can't initialize fields.
 // Try removing the field initializers, or removing the keyword 'external'.
 //   external const E(this.x);
 //                         ^
 //
-// pkg/front_end/testcases/enhanced_enums/external_constructor.dart:6:3: Error: Constant evaluation error:
+// pkg/front_end/testcases/enhanced_enums/external_constructor.ray:6:3: Error: Constant evaluation error:
 //   a(1);
 //   ^
-// pkg/front_end/testcases/enhanced_enums/external_constructor.dart:6:3: Context: External constructors can't be evaluated in constant expressions.
+// pkg/front_end/testcases/enhanced_enums/external_constructor.ray:6:3: Context: External constructors can't be evaluated in constant expressions.
 //   a(1);
 //   ^
-// pkg/front_end/testcases/enhanced_enums/external_constructor.dart:6:3: Context: While analyzing:
+// pkg/front_end/testcases/enhanced_enums/external_constructor.ray:6:3: Context: While analyzing:
 //   a(1);
 //   ^
 //

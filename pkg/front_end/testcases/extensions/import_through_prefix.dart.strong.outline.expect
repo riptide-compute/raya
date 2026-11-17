@@ -1,8 +1,8 @@
 library;
 import self as self;
 
-import "org-dartlang-testcase:///import_through_prefix_lib1.dart" as a;
-import "org-dartlang-testcase:///import_through_prefix_lib2.dart" as a;
+import "org-dartlang-testcase:///import_through_prefix_lib1.ray" as a;
+import "org-dartlang-testcase:///import_through_prefix_lib2.ray" as a;
 
 static method method() → dynamic
   ;

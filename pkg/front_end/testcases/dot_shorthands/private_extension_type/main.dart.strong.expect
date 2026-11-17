@@ -2,62 +2,62 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/dot_shorthands/private_extension_type/main.dart:9:8: Error: No type was provided to find the dot shorthand 'new'.
+// pkg/front_end/testcases/dot_shorthands/private_extension_type/main.ray:9:8: Error: No type was provided to find the dot shorthand 'new'.
 //   x = .new(1); // Error.
 //        ^^^
 //
-// pkg/front_end/testcases/dot_shorthands/private_extension_type/main.dart:10:8: Error: No type was provided to find the dot shorthand 'new'.
+// pkg/front_end/testcases/dot_shorthands/private_extension_type/main.ray:10:8: Error: No type was provided to find the dot shorthand 'new'.
 //   x = .new; // Error.
 //        ^^^
 //
-// pkg/front_end/testcases/dot_shorthands/private_extension_type/main.dart:11:8: Error: No type was provided to find the dot shorthand 'getter'.
+// pkg/front_end/testcases/dot_shorthands/private_extension_type/main.ray:11:8: Error: No type was provided to find the dot shorthand 'getter'.
 //   x = .getter; // Error.
 //        ^^^^^^
 //
-// pkg/front_end/testcases/dot_shorthands/private_extension_type/main.dart:12:8: Error: No type was provided to find the dot shorthand 'method'.
+// pkg/front_end/testcases/dot_shorthands/private_extension_type/main.ray:12:8: Error: No type was provided to find the dot shorthand 'method'.
 //   x = .method(); // Error.
 //        ^^^^^^
 //
-// pkg/front_end/testcases/dot_shorthands/private_extension_type/main.dart:13:8: Error: No type was provided to find the dot shorthand 'named'.
+// pkg/front_end/testcases/dot_shorthands/private_extension_type/main.ray:13:8: Error: No type was provided to find the dot shorthand 'named'.
 //   x = .named(1); // Error.
 //        ^^^^^
 //
-// pkg/front_end/testcases/dot_shorthands/private_extension_type/main.dart:17:19: Error: No type was provided to find the dot shorthand 'new'.
+// pkg/front_end/testcases/dot_shorthands/private_extension_type/main.ray:17:19: Error: No type was provided to find the dot shorthand 'new'.
 //   constX = const .new(1); // Error.
 //                   ^^^
 //
-// pkg/front_end/testcases/dot_shorthands/private_extension_type/main.dart:18:19: Error: No type was provided to find the dot shorthand 'named'.
+// pkg/front_end/testcases/dot_shorthands/private_extension_type/main.ray:18:19: Error: No type was provided to find the dot shorthand 'named'.
 //   constX = const .named(1); // Error.
 //                   ^^^^^
 //
 import self as self;
-import "main_lib.dart" as mai;
+import "main_lib.ray" as mai;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 static method test() → void {
   mai::_E% /* erasure=dart.core::int, declared=! */ x = mai::one;
-  x = invalid-expression "pkg/front_end/testcases/dot_shorthands/private_extension_type/main.dart:9:8: Error: No type was provided to find the dot shorthand 'new'.
+  x = invalid-expression "pkg/front_end/testcases/dot_shorthands/private_extension_type/main.ray:9:8: Error: No type was provided to find the dot shorthand 'new'.
   x = .new(1); // Error.
        ^^^" as{TypeError,ForDynamic} mai::_E% /* erasure=dart.core::int, declared=! */;
-  x = invalid-expression "pkg/front_end/testcases/dot_shorthands/private_extension_type/main.dart:10:8: Error: No type was provided to find the dot shorthand 'new'.
+  x = invalid-expression "pkg/front_end/testcases/dot_shorthands/private_extension_type/main.ray:10:8: Error: No type was provided to find the dot shorthand 'new'.
   x = .new; // Error.
        ^^^" as{TypeError,ForDynamic} mai::_E% /* erasure=dart.core::int, declared=! */;
-  x = invalid-expression "pkg/front_end/testcases/dot_shorthands/private_extension_type/main.dart:11:8: Error: No type was provided to find the dot shorthand 'getter'.
+  x = invalid-expression "pkg/front_end/testcases/dot_shorthands/private_extension_type/main.ray:11:8: Error: No type was provided to find the dot shorthand 'getter'.
   x = .getter; // Error.
        ^^^^^^" as{TypeError,ForDynamic} mai::_E% /* erasure=dart.core::int, declared=! */;
-  x = invalid-expression "pkg/front_end/testcases/dot_shorthands/private_extension_type/main.dart:12:8: Error: No type was provided to find the dot shorthand 'method'.
+  x = invalid-expression "pkg/front_end/testcases/dot_shorthands/private_extension_type/main.ray:12:8: Error: No type was provided to find the dot shorthand 'method'.
   x = .method(); // Error.
        ^^^^^^" as{TypeError,ForDynamic} mai::_E% /* erasure=dart.core::int, declared=! */;
-  x = invalid-expression "pkg/front_end/testcases/dot_shorthands/private_extension_type/main.dart:13:8: Error: No type was provided to find the dot shorthand 'named'.
+  x = invalid-expression "pkg/front_end/testcases/dot_shorthands/private_extension_type/main.ray:13:8: Error: No type was provided to find the dot shorthand 'named'.
   x = .named(1); // Error.
        ^^^^^" as{TypeError,ForDynamic} mai::_E% /* erasure=dart.core::int, declared=! */;
   x = mai::_E|constructor#(1);
   mai::_EConst% /* erasure=dart.core::int, declared=! */ constX = #C1;
-  constX = invalid-expression "pkg/front_end/testcases/dot_shorthands/private_extension_type/main.dart:17:19: Error: No type was provided to find the dot shorthand 'new'.
+  constX = invalid-expression "pkg/front_end/testcases/dot_shorthands/private_extension_type/main.ray:17:19: Error: No type was provided to find the dot shorthand 'new'.
   constX = const .new(1); // Error.
                   ^^^" as{TypeError,ForDynamic} mai::_EConst% /* erasure=dart.core::int, declared=! */;
-  constX = invalid-expression "pkg/front_end/testcases/dot_shorthands/private_extension_type/main.dart:18:19: Error: No type was provided to find the dot shorthand 'named'.
+  constX = invalid-expression "pkg/front_end/testcases/dot_shorthands/private_extension_type/main.ray:18:19: Error: No type was provided to find the dot shorthand 'named'.
   constX = const .named(1); // Error.
                   ^^^^^" as{TypeError,ForDynamic} mai::_EConst% /* erasure=dart.core::int, declared=! */;
   constX = #C1;

@@ -14,5 +14,5 @@ static method main() → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: StaticTearOff @ org-dartlang-testcase:///issue47108.dart:7:28 -> StaticTearOffConstant(C._#new#tearOff)
+Evaluated: StaticTearOff @ org-dartlang-testcase:///issue47108.ray:7:28 -> StaticTearOffConstant(C._#new#tearOff)
 Extra constant evaluation: evaluated: 2, effectively constant: 1

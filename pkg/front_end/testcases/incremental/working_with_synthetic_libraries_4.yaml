@@ -9,13 +9,13 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        part "package:foo/nonexisting.dart";
+      main.ray: |
+        part "package:foo/nonexisting.ray";
     expectedLibraryCount: 1
     expectedSyntheticLibraryCount: 1
     errors: true
-    # "Error: Couldn't resolve the package 'foo' in 'package:foo/nonexisting.dart'" is reported twice since directly
+    # "Error: Couldn't resolve the package 'foo' in 'package:foo/nonexisting.ray'" is reported twice since directly
     # from the uri-translator. Once for the file-uri and once for the import-uri.
     allowDuplicateErrors: true

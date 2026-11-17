@@ -45,7 +45,7 @@
           "name": "someStaticMethod"
         }
       ],
-      "uri": "package:record_use_test/map_complex_keys.dart"
+      "uri": "package:record_use_test/map_complex_keys.ray"
     }
   ],
   "loading_units": [

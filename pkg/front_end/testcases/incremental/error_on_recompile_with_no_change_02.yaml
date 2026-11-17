@@ -5,7 +5,7 @@
 type: newworld
 target: vm
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
       .dart_tool/package_config.json: |
         {
@@ -18,9 +18,9 @@ worlds:
             }
           ]
         }
-      main.dart: |
-        import 'package:flutter/object.dart';
-        import 'lib1.dart';
+      main.ray: |
+        import 'package:flutter/object.ray';
+        import 'lib1.ray';
 
         class AdaptorElement extends RenderObject {
           Adaptor get renderObject => super.renderObject as Adaptor;
@@ -28,14 +28,14 @@ worlds:
             print(renderObject.constraints.axis);
           }
         }
-      lib1.dart: |
-        import 'package:flutter/object.dart';
-        import 'lib2.dart';
+      lib1.ray: |
+        import 'package:flutter/object.ray';
+        import 'lib2.ray';
         abstract class Adaptor extends RenderFoo with LibMixin {}
-      lib2.dart: |
-        import 'package:flutter/object.dart';
+      lib2.ray: |
+        import 'package:flutter/object.ray';
         mixin LibMixin on RenderObject {}
-      flutter/object.dart: |
+      flutter/object.ray: |
         class RenderFoo extends RenderObject {
           FooConstraints get constraints => super.constraints as FooConstraints;
         }
@@ -49,11 +49,11 @@ worlds:
         }
     expectedLibraryCount: 4
 
-  - entry: main.dart
+  - entry: main.ray
     errors: false
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     expectedLibraryCount: 4
     advancedInvalidation: bodiesOnly

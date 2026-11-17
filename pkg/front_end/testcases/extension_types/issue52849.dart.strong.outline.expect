@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extension_types/issue52849.dart:7:37: Error: The representation type 'num' of extension type 'V' must be either a subtype of the representation type 'String' of the implemented extension type 'V1' or a subtype of 'V1' itself.
+// pkg/front_end/testcases/extension_types/issue52849.ray:7:37: Error: The representation type 'num' of extension type 'V' must be either a subtype of the representation type 'String' of the implemented extension type 'V1' or a subtype of 'V1' itself.
 // Try changing the representation type to a subtype of 'String'.
 // extension type V(num id) implements V1 /* Error */ {}
 //                                     ^

@@ -2,177 +2,177 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:5:7: Error: 'const' can only be used together with a primary constructor declaration.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:5:7: Error: 'const' can only be used together with a primary constructor declaration.
 // Try removing the 'const' keyword or adding a primary constructor declaration.
 // class const C {}
 //       ^^^^^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:6:6: Error: 'const' can only be used together with a primary constructor declaration.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:6:6: Error: 'const' can only be used together with a primary constructor declaration.
 // Try removing the 'const' keyword or adding a primary constructor declaration.
 // enum const E { a }
 //      ^^^^^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:7:22: Error: An extension type declaration must have a primary constructor declaration.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:7:22: Error: An extension type declaration must have a primary constructor declaration.
 // Try adding a primary constructor to the extension type declaration.
 // extension type const ET {}
 //                      ^^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:8:9: Error: Mixins can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:8:9: Error: Mixins can't have primary constructors.
 // Try removing the primary constructor or changing the mixin to a class.
 // mixin M1() {}
 //         ^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:9:9: Error: Mixins can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:9:9: Error: Mixins can't have primary constructors.
 // Try removing the primary constructor or changing the mixin to a class.
 // mixin M2(int i) {}
 //         ^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:10:9: Error: Mixins can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:10:9: Error: Mixins can't have primary constructors.
 // Try removing the primary constructor or changing the mixin to a class.
 // mixin M3.named() {}
 //         ^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:11:9: Error: Mixins can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:11:9: Error: Mixins can't have primary constructors.
 // Try removing the primary constructor or changing the mixin to a class.
 // mixin M4.named(int i) {}
 //         ^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:12:12: Error: Mixins can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:12:12: Error: Mixins can't have primary constructors.
 // Try removing the primary constructor or changing the mixin to a class.
 // mixin M5<T>() {}
 //            ^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:13:12: Error: Mixins can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:13:12: Error: Mixins can't have primary constructors.
 // Try removing the primary constructor or changing the mixin to a class.
 // mixin M6<T>(int i) {}
 //            ^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:14:12: Error: Mixins can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:14:12: Error: Mixins can't have primary constructors.
 // Try removing the primary constructor or changing the mixin to a class.
 // mixin M7<T>.named() {}
 //            ^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:15:12: Error: Mixins can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:15:12: Error: Mixins can't have primary constructors.
 // Try removing the primary constructor or changing the mixin to a class.
 // mixin M8<T>.named(int i) {}
 //            ^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:16:7: Error: Mixins can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:16:7: Error: Mixins can't have primary constructors.
 // Try removing the primary constructor or changing the mixin to a class.
 // mixin const M9() {}
 //       ^^^^^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:17:7: Error: Mixins can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:17:7: Error: Mixins can't have primary constructors.
 // Try removing the primary constructor or changing the mixin to a class.
 // mixin const M10(int i) {}
 //       ^^^^^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:18:7: Error: Mixins can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:18:7: Error: Mixins can't have primary constructors.
 // Try removing the primary constructor or changing the mixin to a class.
 // mixin const M11.named() {}
 //       ^^^^^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:19:7: Error: Mixins can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:19:7: Error: Mixins can't have primary constructors.
 // Try removing the primary constructor or changing the mixin to a class.
 // mixin const M12.named(int i) {}
 //       ^^^^^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:20:7: Error: Mixins can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:20:7: Error: Mixins can't have primary constructors.
 // Try removing the primary constructor or changing the mixin to a class.
 // mixin const M13<T>() {}
 //       ^^^^^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:21:7: Error: Mixins can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:21:7: Error: Mixins can't have primary constructors.
 // Try removing the primary constructor or changing the mixin to a class.
 // mixin const M14<T>(int i) {}
 //       ^^^^^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:22:7: Error: Mixins can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:22:7: Error: Mixins can't have primary constructors.
 // Try removing the primary constructor or changing the mixin to a class.
 // mixin const M15<T>.named() {}
 //       ^^^^^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:23:7: Error: Mixins can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:23:7: Error: Mixins can't have primary constructors.
 // Try removing the primary constructor or changing the mixin to a class.
 // mixin const M16<T>.named(int i) {}
 //       ^^^^^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:24:13: Error: Extensions can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:24:13: Error: Extensions can't have primary constructors.
 // Try removing the primary constructor or changing the extension to an extension type.
 // extension E1() on int {}
 //             ^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:25:13: Error: Extensions can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:25:13: Error: Extensions can't have primary constructors.
 // Try removing the primary constructor or changing the extension to an extension type.
 // extension E2(int i) on int {}
 //             ^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:26:13: Error: Extensions can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:26:13: Error: Extensions can't have primary constructors.
 // Try removing the primary constructor or changing the extension to an extension type.
 // extension E3.named() on int {}
 //             ^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:27:13: Error: Extensions can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:27:13: Error: Extensions can't have primary constructors.
 // Try removing the primary constructor or changing the extension to an extension type.
 // extension E4.named(int i) on int {}
 //             ^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:28:16: Error: Extensions can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:28:16: Error: Extensions can't have primary constructors.
 // Try removing the primary constructor or changing the extension to an extension type.
 // extension E5<T>() on int {}
 //                ^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:29:16: Error: Extensions can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:29:16: Error: Extensions can't have primary constructors.
 // Try removing the primary constructor or changing the extension to an extension type.
 // extension E6<T>(int i) on int {}
 //                ^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:30:16: Error: Extensions can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:30:16: Error: Extensions can't have primary constructors.
 // Try removing the primary constructor or changing the extension to an extension type.
 // extension E7<T>.named() on int {}
 //                ^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:31:16: Error: Extensions can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:31:16: Error: Extensions can't have primary constructors.
 // Try removing the primary constructor or changing the extension to an extension type.
 // extension E8<T>.named(int i) on int {}
 //                ^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:32:11: Error: Extensions can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:32:11: Error: Extensions can't have primary constructors.
 // Try removing the primary constructor or changing the extension to an extension type.
 // extension const E9() on int {}
 //           ^^^^^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:33:11: Error: Extensions can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:33:11: Error: Extensions can't have primary constructors.
 // Try removing the primary constructor or changing the extension to an extension type.
 // extension const E10(int i) on int {}
 //           ^^^^^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:34:11: Error: Extensions can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:34:11: Error: Extensions can't have primary constructors.
 // Try removing the primary constructor or changing the extension to an extension type.
 // extension const E11.named() on int {}
 //           ^^^^^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:35:11: Error: Extensions can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:35:11: Error: Extensions can't have primary constructors.
 // Try removing the primary constructor or changing the extension to an extension type.
 // extension const E12.named(int i) on int {}
 //           ^^^^^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:36:11: Error: Extensions can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:36:11: Error: Extensions can't have primary constructors.
 // Try removing the primary constructor or changing the extension to an extension type.
 // extension const E13<T>() on int {}
 //           ^^^^^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:37:11: Error: Extensions can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:37:11: Error: Extensions can't have primary constructors.
 // Try removing the primary constructor or changing the extension to an extension type.
 // extension const E14<T>(int i) on int {}
 //           ^^^^^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:38:11: Error: Extensions can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:38:11: Error: Extensions can't have primary constructors.
 // Try removing the primary constructor or changing the extension to an extension type.
 // extension const E15<T>.named() on int {}
 //           ^^^^^
 //
-// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.dart:39:11: Error: Extensions can't have primary constructors.
+// pkg/front_end/testcases/primary_constructors/invalid_primary_constructors.ray:39:11: Error: Extensions can't have primary constructors.
 // Try removing the primary constructor or changing the extension to an extension type.
 // extension const E16<T>.named(int i) on int {}
 //           ^^^^^
@@ -302,6 +302,6 @@ extension type ET(invalid-type #) {
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///invalid_primary_constructors.dart:6:16 -> InstanceConstant(const E{_Enum.index: 0, _Enum._name: "a"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///invalid_primary_constructors.dart:6:12 -> ListConstant(const <E>[const E{_Enum.index: 0, _Enum._name: "a"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///invalid_primary_constructors.ray:6:16 -> InstanceConstant(const E{_Enum.index: 0, _Enum._name: "a"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///invalid_primary_constructors.ray:6:12 -> ListConstant(const <E>[const E{_Enum.index: 0, _Enum._name: "a"}])
 Extra constant evaluation: evaluated: 7, effectively constant: 2

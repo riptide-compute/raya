@@ -24,7 +24,7 @@
           "name": "callWithArgs"
         }
       ],
-      "uri": "package:record_use_test/extension.dart"
+      "uri": "package:record_use_test/extension.ray"
     }
   ],
   "loading_units": [

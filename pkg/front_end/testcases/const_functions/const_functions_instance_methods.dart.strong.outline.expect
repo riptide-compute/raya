@@ -2,7 +2,7 @@ library;
 import self as self;
 import "raya:core" as core;
 
-import "package:expect/expect.dart";
+import "package:expect/expect.ray";
 
 class A extends core::Object /*hasConstConstructor*/  {
   const constructor •() → self::A
@@ -87,14 +87,14 @@ static method main() → void
 
 
 Extra constant evaluation status:
-Evaluated: StaticGet @ org-dartlang-testcase:///const_functions_instance_methods.dart:16:4 -> InstanceConstant(const _Override{})
-Evaluated: StaticGet @ org-dartlang-testcase:///const_functions_instance_methods.dart:34:4 -> InstanceConstant(const _Override{})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///const_functions_instance_methods.dart:54:25 -> InstanceConstant(const A{})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///const_functions_instance_methods.dart:59:25 -> InstanceConstant(const B{})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///const_functions_instance_methods.dart:66:22 -> InstanceConstant(const C{C.y: 0})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///const_functions_instance_methods.dart:67:22 -> InstanceConstant(const C{C.y: 1})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///const_functions_instance_methods.dart:72:22 -> InstanceConstant(const D{C.y: 1})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///const_functions_instance_methods.dart:77:22 -> InstanceConstant(const E{C.y: 0})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///const_functions_instance_methods.dart:82:22 -> InstanceConstant(const F<int, String, num>{})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///const_functions_instance_methods.dart:87:22 -> InstanceConstant(const G<int>{})
+Evaluated: StaticGet @ org-dartlang-testcase:///const_functions_instance_methods.ray:16:4 -> InstanceConstant(const _Override{})
+Evaluated: StaticGet @ org-dartlang-testcase:///const_functions_instance_methods.ray:34:4 -> InstanceConstant(const _Override{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///const_functions_instance_methods.ray:54:25 -> InstanceConstant(const A{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///const_functions_instance_methods.ray:59:25 -> InstanceConstant(const B{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///const_functions_instance_methods.ray:66:22 -> InstanceConstant(const C{C.y: 0})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///const_functions_instance_methods.ray:67:22 -> InstanceConstant(const C{C.y: 1})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///const_functions_instance_methods.ray:72:22 -> InstanceConstant(const D{C.y: 1})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///const_functions_instance_methods.ray:77:22 -> InstanceConstant(const E{C.y: 0})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///const_functions_instance_methods.ray:82:22 -> InstanceConstant(const F<int, String, num>{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///const_functions_instance_methods.ray:87:22 -> InstanceConstant(const G<int>{})
 Extra constant evaluation: evaluated: 29, effectively constant: 10

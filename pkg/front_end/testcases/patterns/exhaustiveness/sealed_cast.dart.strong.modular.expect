@@ -2,8 +2,8 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/sealed_cast.dart:15:24: Error: The type 'M' is not exhaustively matched by the switch cases since it doesn't match 'C()'.
-//  - 'M' is from 'pkg/front_end/testcases/patterns/exhaustiveness/sealed_cast.dart'.
+// pkg/front_end/testcases/patterns/exhaustiveness/sealed_cast.ray:15:24: Error: The type 'M' is not exhaustively matched by the switch cases since it doesn't match 'C()'.
+//  - 'M' is from 'pkg/front_end/testcases/patterns/exhaustiveness/sealed_cast.ray'.
 // Try adding a wildcard pattern or cases that match 'C()'.
 // method(M m) => switch (m) {
 //                        ^

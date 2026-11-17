@@ -7,7 +7,7 @@
     {
       "name": "messages",
       "kind": "Chain",
-      "source": "test/messages_suite.dart",
+      "source": "test/messages_suite.ray",
       "root": "../",
       "subRoots": [
         "_fe_analyzer_shared/",
@@ -18,11 +18,11 @@
     {
       "name": "textual_outline",
       "kind": "Chain",
-      "source": "test/textual_outline_suite.dart",
+      "source": "test/textual_outline_suite.ray",
       "root": "testcases/",
       "status": "testcases/textual_outline.status",
       "includeEndsWith": [
-        ".dart",
+        ".ray",
         ".crash_dart"
       ],
       "excludeContains": [
@@ -30,29 +30,29 @@
         "/testcases/expression/"
       ],
       "exclude": [
-        "/testcases/.*_part[0-9]*\\.dart$",
-        "/testcases/.*_lib[0-9]*\\.dart$"
+        "/testcases/.*_part[0-9]*\\.ray$",
+        "/testcases/.*_lib[0-9]*\\.ray$"
       ]
     },
     {
       "name": "instrumenter",
       "kind": "Chain",
-      "source": "tool/flame/instrumenter_suite.dart",
+      "source": "tool/flame/instrumenter_suite.ray",
       "root": "tool/flame/testcases/",
       "status": "tool/flame/instrumenter.status",
       "includeEndsWith": [
-        ".count.dart",
-        ".countCalls.dart"
+        ".count.ray",
+        ".countCalls.ray"
       ]
     },
     {
       "name": "outline",
       "kind": "Chain",
-      "source": "test/outline_suite.dart",
+      "source": "test/outline_suite.ray",
       "root": "testcases/",
       "status": "testcases/outline.status",
       "includeEndsWith": [
-        ".dart",
+        ".ray",
         ".crash_dart"
       ],
       "excludeContains": [
@@ -61,18 +61,18 @@
         "/testcases/expression/"
       ],
       "exclude": [
-        "/testcases/.*_part[0-9]*\\.dart$",
-        "/testcases/.*_lib[0-9]*\\.dart$"
+        "/testcases/.*_part[0-9]*\\.ray$",
+        "/testcases/.*_lib[0-9]*\\.ray$"
       ]
     },
     {
       "name": "strong",
       "kind": "Chain",
-      "source": "test/strong_suite.dart",
+      "source": "test/strong_suite.ray",
       "root": "testcases/",
       "status": "testcases/strong.status",
       "includeEndsWith": [
-        ".dart",
+        ".ray",
         ".crash_dart"
       ],
       "excludeContains": [
@@ -81,18 +81,18 @@
         "/testcases/nnbd_mixed/"
       ],
       "exclude": [
-        "/testcases/.*_part[0-9]*\\.dart$",
-        "/testcases/.*_lib[0-9]*\\.dart$"
+        "/testcases/.*_part[0-9]*\\.ray$",
+        "/testcases/.*_lib[0-9]*\\.ray$"
       ]
     },
     {
       "name": "modular",
       "kind": "Chain",
-      "source": "test/modular_suite.dart",
+      "source": "test/modular_suite.ray",
       "root": "testcases/",
       "status": "testcases/modular.status",
       "includeEndsWith": [
-        ".dart",
+        ".ray",
         ".crash_dart"
       ],
       "excludeContains": [
@@ -101,14 +101,14 @@
         "/testcases/expression/"
       ],
       "exclude": [
-        "/testcases/.*_part[0-9]*\\.dart$",
-        "/testcases/.*_lib[0-9]*\\.dart$"
+        "/testcases/.*_part[0-9]*\\.ray$",
+        "/testcases/.*_lib[0-9]*\\.ray$"
       ]
     },
     {
       "name": "incremental_dartino",
       "kind": "Chain",
-      "source": "test/incremental_dartino_suite.dart",
+      "source": "test/incremental_dartino_suite.ray",
       "root": "testcases/dartino",
       "status": "testcases/incremental_dartino.status",
       "includeEndsWith": [
@@ -118,7 +118,7 @@
     {
       "name": "expression",
       "kind": "Chain",
-      "source": "test/expression_suite.dart",
+      "source": "test/expression_suite.ray",
       "root": "testcases/expression/",
       "status": "testcases/expression.status",
       "includeEndsWith": [
@@ -128,7 +128,7 @@
     {
       "name": "incremental",
       "kind": "Chain",
-      "source": "test/incremental_suite.dart",
+      "source": "test/incremental_suite.ray",
       "root": "testcases/incremental/",
       "status": "testcases/incremental.status",
       "includeEndsWith": [
@@ -138,65 +138,65 @@
     {
       "name": "incremental_bulk_compiler_smoke",
       "kind": "Chain",
-      "source": "test/incremental_bulk_compiler_smoke_suite.dart",
+      "source": "test/incremental_bulk_compiler_smoke_suite.ray",
       "root": "../../tests/",
       "status": "testcases/incremental_bulk_compiler_smoke.status",
       "pattern": [
-        "/language/accessor_conflict_export2_test\\.dart$",
-        "/language/accessor_conflict_export_test\\.dart$",
-        "/language/regress_14348_test\\.dart$",
-        "/language/regress_18535_test\\.dart$",
-        "/language/deferred_super_dependency_test\\.dart$",
-        "/language/export_ambiguous_main_test\\.dart$",
-        "/language/export_double_same_main_test\\.dart$",
-        "/language/export_main_test\\.dart$",
-        "/language/import_nonexisting_dart_uri_test\\.dart$",
-        "/language/internal_library_test\\.dart$",
-        "/language/issue1578_negative_test\\.dart$",
-        "/language/missing_part_of_tag_test\\.dart$",
-        "/language/no_main_test\\.dart$",
-        "/language/part_refers_to_core_library_test\\.dart$",
-        "/language/regress_27957_test\\.dart$",
-        "/language/script1_negative_test\\.dart$",
-        "/language/script2_negative_test\\.dart$",
-        "/language/unbalanced_brace_test\\.dart$"
+        "/language/accessor_conflict_export2_test\\.ray$",
+        "/language/accessor_conflict_export_test\\.ray$",
+        "/language/regress_14348_test\\.ray$",
+        "/language/regress_18535_test\\.ray$",
+        "/language/deferred_super_dependency_test\\.ray$",
+        "/language/export_ambiguous_main_test\\.ray$",
+        "/language/export_double_same_main_test\\.ray$",
+        "/language/export_main_test\\.ray$",
+        "/language/import_nonexisting_dart_uri_test\\.ray$",
+        "/language/internal_library_test\\.ray$",
+        "/language/issue1578_negative_test\\.ray$",
+        "/language/missing_part_of_tag_test\\.ray$",
+        "/language/no_main_test\\.ray$",
+        "/language/part_refers_to_core_library_test\\.ray$",
+        "/language/regress_27957_test\\.ray$",
+        "/language/script1_negative_test\\.ray$",
+        "/language/script2_negative_test\\.ray$",
+        "/language/unbalanced_brace_test\\.ray$"
       ]
     },
     {
       "name": "incremental_bulk_compiler_full",
       "kind": "Chain",
-      "source": "test/incremental_bulk_compiler_full.dart",
+      "source": "test/incremental_bulk_compiler_full.ray",
       "root": "../../tests/language/",
       "status": "testcases/incremental_bulk_compiler_full.status",
       "includeEndsWith": [
-        "_test.dart"
+        "_test.ray"
       ]
     },
     {
       "name": "parser",
       "kind": "Chain",
-      "source": "test/parser_suite.dart",
+      "source": "test/parser_suite.ray",
       "root": "parser_testcases/",
       "status": "parser_testcases/parser.status",
       "includeEndsWith": [
-        ".dart",
+        ".ray",
         ".crash_dart"
       ]
     },
     {
       "name": "outline_extractor",
       "kind": "Chain",
-      "source": "test/outline_extractor_suite.dart",
+      "source": "test/outline_extractor_suite.ray",
       "root": "outline_extraction_testcases/",
       "status": "outline_extraction_testcases/outline_extractor.status",
       "includeEndsWith": [
-        "main.dart"
+        "main.ray"
       ]
     },
     {
       "name": "parser_equivalence",
       "kind": "Chain",
-      "source": "test/parser_equivalence_suite.dart",
+      "source": "test/parser_equivalence_suite.ray",
       "root": "parser_testcases/",
       "status": "parser_testcases/parser_equivalence.status",
       "includeEndsWith": [
@@ -206,7 +206,7 @@
     {
       "name": "parser_all",
       "kind": "Chain",
-      "source": "test/parser_all_suite.dart",
+      "source": "test/parser_all_suite.ray",
       "root": "../../",
       "subRoots": [
         "pkg/front_end/",
@@ -214,14 +214,14 @@
       ],
       "status": "parser_testcases/parser_all.status",
       "includeEndsWith": [
-        ".dart",
+        ".ray",
         ".crash_dart"
       ]
     },
     {
       "name": "lint",
       "kind": "Chain",
-      "source": "test/lint_suite.dart",
+      "source": "test/lint_suite.ray",
       "root": "../",
       "subRoots": [
         "_fe_analyzer_shared/lib/",
@@ -231,20 +231,20 @@
       ],
       "status": "test/lint_test.status",
       "includeEndsWith": [
-        ".dart"
+        ".ray"
       ],
       "excludeContains": [
         "kernel/lib/transformations/"
       ],
       "excludeEndsWith": [
-        "_fe_analyzer_shared/lib/src/messages/diagnostic.g.dart",
-        "front_end/lib/src/codes/diagnostic.g.dart"
+        "_fe_analyzer_shared/lib/src/messages/diagnostic.g.ray",
+        "front_end/lib/src/codes/diagnostic.g.ray"
       ]
     },
     {
       "name": "dartdoctest",
       "kind": "Chain",
-      "source": "test/dartdoctest_suite.dart",
+      "source": "test/dartdoctest_suite.ray",
       "root": "../",
       "subRoots": [
         "_fe_analyzer_shared/",
@@ -252,24 +252,24 @@
         "front_end/"
       ],
       "includeEndsWith": [
-        ".dart"
+        ".ray"
       ],
       "status": "test/dartdoctest_suite.status"
     },
     {
       "name": "coverage_merger",
       "kind": "Chain",
-      "source": "test/coverage_merger_suite.dart",
+      "source": "test/coverage_merger_suite.ray",
       "root": "test/coverage_merger_tests/",
       "includeEndsWith": [
-        ".dart"
+        ".ray"
       ],
       "status": "test/coverage_merger_suite.status"
     },
     {
       "name": "spelling_test_src",
       "kind": "Chain",
-      "source": "test/spelling_test_src_suite.dart",
+      "source": "test/spelling_test_src_suite.ray",
       "root": "../",
       "subRoots": [
         "_fe_analyzer_shared/lib/",
@@ -281,68 +281,68 @@
       ],
       "status": "test/spelling_test.status",
       "includeEndsWith": [
-        ".dart"
+        ".ray"
       ],
       "excludeEndsWith": [
-        "_fe_analyzer_shared/lib/src/messages/diagnostic.g.dart",
-        "front_end/lib/src/codes/diagnostic.g.dart"
+        "_fe_analyzer_shared/lib/src/messages/diagnostic.g.ray",
+        "front_end/lib/src/codes/diagnostic.g.ray"
       ]
     },
     {
       "name": "spelling_test_not_src",
       "kind": "Chain",
-      "source": "test/spelling_test_not_src_suite.dart",
+      "source": "test/spelling_test_not_src_suite.ray",
       "root": ".",
       "status": "test/spelling_test.status",
       "includeEndsWith": [
-        ".dart"
+        ".ray"
       ],
       "excludeContains": [
         "lib/"
       ],
       "excludeEndsWith": [
-        "test/types/subtypes_benchmark.dart",
-        "test/memory_file_system_test.dart",
-        "test/scanner_cfe_test.dart",
-        "test/scanner_test.dart",
-        "test/spell_checking_utils_test.dart",
-        "test/standard_file_system_test.dart",
-        "test/tool/reload.dart",
-        "test/type_labeler_test.dart",
-        "test/unit_test_suites.dart",
-        "test/unit_test_suites_impl.dart",
-        "testcases/expression/main.dart",
-        "testcases/general/DeltaBlue.dart",
-        "testcases/general/annotation_variable_declaration.dart",
-        "testcases/general/arithmetic.dart",
-        "testcases/general/bad_type_variable_uses_in_supertypes.dart",
-        "testcases/general/clone_function_type.dart",
-        "testcases/general/co19_language_metadata_syntax_t04.dart",
-        "testcases/general/complex_class_hierarchy.dart",
-        "testcases/general/issue34899.dart",
-        "testcases/general/micro.dart",
-        "testcases/general/redirecting_factory.dart",
-        "testcases/general/spread_collection_inference.dart",
-        "testcases/inference/downwards_inference_initializing_formal_default_formal.dart",
-        "testcases/inference/downwards_inference_on_generic_function_expressions.dart",
-        "testcases/inference/for_in_loop_promotion.dart",
-        "testcases/inference/future_union_upwards_generic_methods.dart",
-        "testcases/inference/generic_methods_infer_generic_instantiation.dart",
-        "testcases/inference/generic_methods_infer_generic_instantiation2.dart",
-        "testcases/inference/overloaded_int_operators.dart",
-        "testcases/instantiate_to_bound/non_simple_many.dart",
-        "testcases/instantiate_to_bound/non_simple_suppress_consequence.dart",
-        "testcases/rasta/switch_execution_case_t01.dart",
-        "testcases/rasta/switch_execution_case_t02.dart",
-        "testcases/set_literals/disambiguation_rule.dart",
-        "testcases/set_literals/disambiguation_rule2.dart",
-        "tool/abcompile.dart"
+        "test/types/subtypes_benchmark.ray",
+        "test/memory_file_system_test.ray",
+        "test/scanner_cfe_test.ray",
+        "test/scanner_test.ray",
+        "test/spell_checking_utils_test.ray",
+        "test/standard_file_system_test.ray",
+        "test/tool/reload.ray",
+        "test/type_labeler_test.ray",
+        "test/unit_test_suites.ray",
+        "test/unit_test_suites_impl.ray",
+        "testcases/expression/main.ray",
+        "testcases/general/DeltaBlue.ray",
+        "testcases/general/annotation_variable_declaration.ray",
+        "testcases/general/arithmetic.ray",
+        "testcases/general/bad_type_variable_uses_in_supertypes.ray",
+        "testcases/general/clone_function_type.ray",
+        "testcases/general/co19_language_metadata_syntax_t04.ray",
+        "testcases/general/complex_class_hierarchy.ray",
+        "testcases/general/issue34899.ray",
+        "testcases/general/micro.ray",
+        "testcases/general/redirecting_factory.ray",
+        "testcases/general/spread_collection_inference.ray",
+        "testcases/inference/downwards_inference_initializing_formal_default_formal.ray",
+        "testcases/inference/downwards_inference_on_generic_function_expressions.ray",
+        "testcases/inference/for_in_loop_promotion.ray",
+        "testcases/inference/future_union_upwards_generic_methods.ray",
+        "testcases/inference/generic_methods_infer_generic_instantiation.ray",
+        "testcases/inference/generic_methods_infer_generic_instantiation2.ray",
+        "testcases/inference/overloaded_int_operators.ray",
+        "testcases/instantiate_to_bound/non_simple_many.ray",
+        "testcases/instantiate_to_bound/non_simple_suppress_consequence.ray",
+        "testcases/rasta/switch_execution_case_t01.ray",
+        "testcases/rasta/switch_execution_case_t02.ray",
+        "testcases/set_literals/disambiguation_rule.ray",
+        "testcases/set_literals/disambiguation_rule2.ray",
+        "tool/abcompile.ray"
       ]
     },
     {
       "name": "spelling_test_external_targets",
       "kind": "Chain",
-      "source": "test/spelling_test_external_targets.dart",
+      "source": "test/spelling_test_external_targets.ray",
       "root": "../../",
       "subRoots": [
         "pkg/",
@@ -350,7 +350,7 @@
       ],
       "status": "test/spelling_test.status",
       "includeEndsWith": [
-        ".dart"
+        ".ray"
       ]
     }
   ],
@@ -366,7 +366,7 @@
     ],
     "git grep": {
       "pathspecs": [
-        "*.dart"
+        "*.ray"
       ],
       "patterns": [
         "package:front_end/",
@@ -375,7 +375,7 @@
       ]
     },
     "exclude": [
-      "^pkg/analysis_server/lib/src/analysis_server\\.dart",
+      "^pkg/analysis_server/lib/src/analysis_server\\.ray",
       "test/analyser_ignored/",
       "test/class_hierarchy/data/",
       "test/enable_non_nullable/data/",

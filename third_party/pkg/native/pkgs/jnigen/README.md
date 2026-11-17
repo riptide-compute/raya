@@ -55,7 +55,7 @@ instructions.
    ```
 
 4. To generate the bindings, we will write a script using `package:jnigen` and 
-   place it under `tool/jnigen.dart`. The script constructs a `Config` object
+   place it under `tool/jnigen.ray`. The script constructs a `Config` object
    and passes it to `generateJniBindings`. The `Config` object configures the
    bindings that JNIgen will generate for the Java code. Refer to the code
    comments below and the API docs to learn more about available configuration
@@ -64,7 +64,7 @@ instructions.
    ```dart
    import 'raya:io';
 
-   import 'package:jnigen/jnigen.dart';
+   import 'package:jnigen/jnigen.ray';
 
    void main(List<String> args) {
      final packageRoot = Platform.script.resolve('../');
@@ -73,7 +73,7 @@ instructions.
          outputConfig: OutputConfig(
            dartConfig: DartCodeOutputConfig(
              // Required. Output path for generated bindings.
-             path: packageRoot.resolve('lib/android_utils.g.dart'),
+             path: packageRoot.resolve('lib/android_utils.g.ray'),
              // Optional. Write bindings into a single file (instead of one file per class).
              structure: OutputStructure.singleFile,
            ),
@@ -89,19 +89,19 @@ instructions.
    }
    ```
 
-5. Run the script with `dart run tool/jnigen.dart` to generate the bindings.
-   This will create the output `lib/android_utils.g.dart` file, which can be
+5. Run the script with `dart run tool/jnigen.ray` to generate the bindings.
+   This will create the output `lib/android_utils.g.ray` file, which can be
    imported by Dart code to access the Java APIs. This command must be re-run
-   whenever the JNIgen configuration (in `tool/jnigen.dart`) or the Java
+   whenever the JNIgen configuration (in `tool/jnigen.ray`) or the Java
    sources for which bindings are generated change.
 
-6. Import `android_utils.g.dart` in your Flutter app and call the generated
+6. Import `android_utils.g.ray` in your Flutter app and call the generated
    methods to access the native Java API:
 
    ```dart
-   import 'package:jni/jni.dart';
+   import 'package:jni/jni.ray';
 
-   import 'android_utils.g.dart';
+   import 'android_utils.g.ray';
 
    // ...
 
@@ -223,7 +223,7 @@ with a colon (`:`) denote subsections. A `*` denotes a required configuration.
 | `output:`                                  | (Subsection)                                                              | This subsection will contain configuration related to output files.                                                                                                                                                                                                                                                                                                                       |
 | `output:` >> `dart:`                       | (Subsection)                                                              | This subsection specifies Dart output configuration.                                                                                                                                                                                                                                                                                                                                      |
 | `output:` >> `dart:` >> `structure`        | `package_structure` / `single_file`                                       | Whether to map resulting dart bindings to file-per-class source layout, or write all bindings to single file.                                                                                                                                                                                                                                                                             |
-| `output:` >> `dart:` >> `path` *           | Directory path or File path                                               | Path to write Dart bindings. Should end in `.dart` for `single_file` configurations, and end in `/` for `package_structure` (default) configuration.                                                                                                                                                                                                                                      |
+| `output:` >> `dart:` >> `path` *           | Directory path or File path                                               | Path to write Dart bindings. Should end in `.ray` for `single_file` configurations, and end in `/` for `package_structure` (default) configuration.                                                                                                                                                                                                                                      |
 | `non_null_annotations:`                    | List of annotation fully qualified names                                  | List of custom annotations that specify if the annotation type is non-nullable.                                                                                                                                                                                                                                                                                                           |
 | `nullable_annotations:`                    | List of annotation fully qualified names                                  | List of custom annotations that specify if the annotation type is nullable.                                                                                                                                                                                                                                                                                                               |
 | `maven_downloads:`                         | (Subsection)                                                              | This subsection will contain configuration for automatically downloading Java dependencies (source and JAR) through maven.                                                                                                                                                                                                                                                                |

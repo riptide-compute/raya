@@ -2,12 +2,12 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/bad_setter_abstract.dart:5:8: Error: Expected a function body or '=>'.
+// pkg/front_end/testcases/general/bad_setter_abstract.ray:5:8: Error: Expected a function body or '=>'.
 // Try adding {}.
 // set b();
 //        ^
 //
-// pkg/front_end/testcases/general/bad_setter_abstract.dart:7:12: Error: Expected a function body or '=>'.
+// pkg/front_end/testcases/general/bad_setter_abstract.ray:7:12: Error: Expected a function body or '=>'.
 // Try adding {}.
 // set c(x, y);
 //            ^

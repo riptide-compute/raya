@@ -9,7 +9,7 @@ to validate hot reload and hot restart.
 ## Test File Conventions
 
 - Different generations of files have a generation number after the file name
-e.g. `file_name.1.dart` is the generation 1-version of the file.
+e.g. `file_name.1.ray` is the generation 1-version of the file.
 - If a generation file is intended to be rejected, it should contain `.reject`
 in the file name. The `config.json` file should contain a key `"expectedErrors"`
 with its value being a map of generation number string to the error string.

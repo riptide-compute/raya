@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/late_lowering/compound.dart:20:3: Error: Late variable 'local' without initializer is definitely unassigned.
+// pkg/front_end/testcases/late_lowering/compound.ray:20:3: Error: Late variable 'local' without initializer is definitely unassigned.
 //   local += 0;
 //   ^^^^^
 //
@@ -38,7 +38,7 @@ static method error() → dynamic {
       return #local = local#param;
     else
       throw{for-error-handling} new _in::LateError::localAI("local");
-  #local#set(invalid-expression "pkg/front_end/testcases/late_lowering/compound.dart:20:3: Error: Late variable 'local' without initializer is definitely unassigned.
+  #local#set(invalid-expression "pkg/front_end/testcases/late_lowering/compound.ray:20:3: Error: Late variable 'local' without initializer is definitely unassigned.
   local += 0;
   ^^^^^" in #local#get(){() → core::int}.{core::num::+}(0){(core::num) → core::int}){(core::int) → dynamic};
 }

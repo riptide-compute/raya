@@ -1,27 +1,27 @@
 main = main::main;
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
   import "raya:core";
-  import "package:package1/lib1_a.dart";
+  import "package:package1/lib1_a.ray";
 
   static method main() → dynamic {
     lib::lib1();
   }
 }
-library from "package:package1/lib1_a.dart" as lib2 {
+library from "package:package1/lib1_a.ray" as lib2 {
 additionalExports = (lib::la,
   lib::lib1)
 
-  import "package:package3/lib3.dart" as lib3;
-  export "package:package1/lib1_b.dart";
+  import "package:package3/lib3.ray" as lib3;
+  export "package:package1/lib1_b.ray";
 
   static method lib1a() → dynamic {
     lib3::lib3();
   }
 }
-library from "package:package1/lib1_b.dart" as lib {
+library from "package:package1/lib1_b.ray" as lib {
 
-  import "package:package2/lib2.dart" as lib2;
+  import "package:package2/lib2.ray" as lib2;
 
   static method lib1() → dynamic {
     return lib::la(null);
@@ -30,7 +30,7 @@ library from "package:package1/lib1_b.dart" as lib {
     return 42;
   }
 }
-library from "package:package2/lib2.dart" as lib22 {
+library from "package:package2/lib2.ray" as lib22 {
 
   class Foo extends dart.core::Object {
     static field dart.core::int y = 42;
@@ -40,7 +40,7 @@ library from "package:package2/lib2.dart" as lib22 {
   }
   static field dart.core::int f = 42;
 }
-library from "package:package3/lib3.dart" as lib3 {
+library from "package:package3/lib3.ray" as lib3 {
 
   static method lib3() → dynamic {
     dart.core::print("lib3");

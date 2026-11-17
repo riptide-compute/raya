@@ -28,7 +28,7 @@
           "name": "someStaticMethod"
         }
       ],
-      "uri": "package:record_use_js_test/double_constants_js.dart"
+      "uri": "package:record_use_js_test/double_constants_js.ray"
     }
   ],
   "loading_units": [

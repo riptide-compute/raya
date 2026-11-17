@@ -8,24 +8,24 @@
 type: newworld
 target: dart2js
 worlds:
-  - entry: late_statics.dart
+  - entry: late_statics.ray
     sources:
-      late_statics.dart: |
-        import 'late_statics_lib.dart' as lib;
+      late_statics.ray: |
+        import 'late_statics_lib.ray' as lib;
         void testUninitializedNonFinalTopLevelField() {
           print(lib.a);
           lib.a = 42;
           print(lib.a);
         }
-      late_statics_lib.dart: |
+      late_statics_lib.ray: |
         late int a;
     expectedLibraryCount: 2
 
-  - entry: late_statics.dart
+  - entry: late_statics.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - late_statics.dart
+      - late_statics.ray
     expectedLibraryCount: 2
     advancedInvalidation: bodiesOnly
 

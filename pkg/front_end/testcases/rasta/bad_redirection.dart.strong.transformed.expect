@@ -2,17 +2,17 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/rasta/bad_redirection.dart:6:9: Error: Only factory constructor can specify '=' redirection.
+// pkg/front_end/testcases/rasta/bad_redirection.ray:6:9: Error: Only factory constructor can specify '=' redirection.
 // Try making this a factory constructor, or remove the redirection.
 //   Foo() = Bar;
 //         ^
 //
-// pkg/front_end/testcases/rasta/bad_redirection.dart:6:9: Error: Expected a function body or '=>'.
+// pkg/front_end/testcases/rasta/bad_redirection.ray:6:9: Error: Expected a function body or '=>'.
 // Try adding {}.
 //   Foo() = Bar;
 //         ^
 //
-// pkg/front_end/testcases/rasta/bad_redirection.dart:6:11: Error: Constructors can't have a return type.
+// pkg/front_end/testcases/rasta/bad_redirection.ray:6:11: Error: Constructors can't have a return type.
 // Try removing the return type.
 //   Foo() = Bar;
 //           ^
@@ -23,7 +23,7 @@ import "raya:core" as core;
 class Foo extends core::Object {
   constructor •() → self::Foo
     : super core::Object::•()
-    invalid-expression "pkg/front_end/testcases/rasta/bad_redirection.dart:6:11: Error: Constructors can't have a return type.
+    invalid-expression "pkg/front_end/testcases/rasta/bad_redirection.ray:6:11: Error: Constructors can't have a return type.
 Try removing the return type.
   Foo() = Bar;
           ^";

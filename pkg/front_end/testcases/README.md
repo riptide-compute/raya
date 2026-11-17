@@ -14,28 +14,28 @@ The source of truth for these configurations is the file [pkg/front_end/testing.
 ## Updating all expectations
 To update test expectations for all tests at once, run:
 ```bash
-dart pkg/front_end/tool/update_expectations.dart
+dart pkg/front_end/tool/update_expectations.ray
 ```
 Note that this takes a long time and should only be used when many tests need updating.
 
 ## Updating expectations for a single test
 To update the expectations for a specific test, provide the folder and test name as an argument.
 
-For example, if you want to update the test expectations for a test, such as `pkg/front_end/testcases/general/abstract_instantiation.dart`, then run:
+For example, if you want to update the test expectations for a test, such as `pkg/front_end/testcases/general/abstract_instantiation.ray`, then run:
 ```bash
-dart pkg/front_end/tool/update_expectations.dart general/abstract_instantiation
+dart pkg/front_end/tool/update_expectations.ray general/abstract_instantiation
 ```
 
 ## Updating expectations for all tests in a folder
 If you want to update the test expectations for a specific folder of tests such as the `pkg/front_end/testcases/general/` folder, then run:
 ```bash
-dart pkg/front_end/tool/update_expectations.dart general/...
+dart pkg/front_end/tool/update_expectations.ray general/...
 ```
 
 ## Dart 3.0 Outlines
 
 * Status file: [outline.status](outline.status)
-* Standalone test: [pkg/front_end/test/outline_sutie.dart](../test/outline_suite.dart)
+* Standalone test: [pkg/front_end/test/outline_sutie.ray](../test/outline_suite.ray)
 * Expectation prefix: `.outline.expect`
 * How to update expectations:
 
@@ -46,7 +46,7 @@ dart pkg/front_end/tool/update_expectations.dart general/...
 ## Dart 3.0 (strong mode)
 
 * Status file: [strong.status](strong.status)
-* Standalone test: [pkg/front_end/test/strong_suite.dart](../test/strong_suite.dart)
+* Standalone test: [pkg/front_end/test/strong_suite.ray](../test/strong_suite.ray)
 * Expectation prefix: `.strong.expect`
 * How to update expectations:
 

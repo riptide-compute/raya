@@ -18,31 +18,31 @@ import "raya:core" as core;
 
 import "raya:_internal";
 
-@/* from org-dartlang-testcase:///patch_lib.dart */ #C1
+@/* from org-dartlang-testcase:///patch_lib.ray */ #C1
 class Class extends core::Object {
   @#C1
-  constructor /* from org-dartlang-testcase:///patch_lib.dart */ patched() → test::Class
+  constructor /* from org-dartlang-testcase:///patch_lib.ray */ patched() → test::Class
     : this test::Class::_internal()
     ;
   constructor unpatched() → test::Class
     : super core::Object::•()
     ;
-  constructor /* from org-dartlang-testcase:///patch_lib.dart */ _internal({core::bool value = #C2}) → test::Class
+  constructor /* from org-dartlang-testcase:///patch_lib.ray */ _internal({core::bool value = #C2}) → test::Class
     : super core::Object::•()
     ;
 }
 abstract class Mixin extends core::Object /*isMixinDeclaration*/  {
 }
-@/* from org-dartlang-testcase:///patch_lib.dart */ #C1
+@/* from org-dartlang-testcase:///patch_lib.ray */ #C1
 class SubClass extends test::_SubClass&Class&Mixin {
   @#C1
-  constructor /* from org-dartlang-testcase:///patch_lib.dart */ patched() → test::SubClass
+  constructor /* from org-dartlang-testcase:///patch_lib.ray */ patched() → test::SubClass
     : this test::SubClass::_internal()
     ;
   constructor unpatched() → test::SubClass
     : super test::_SubClass&Class&Mixin::unpatched()
     ;
-  constructor /* from org-dartlang-testcase:///patch_lib.dart */ _internal() → test::SubClass
+  constructor /* from org-dartlang-testcase:///patch_lib.ray */ _internal() → test::SubClass
     : super test::_SubClass&Class&Mixin::_internal(value: true)
     ;
 }

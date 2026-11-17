@@ -5,7 +5,7 @@ summarizer:
 
 output:
   dart:
-    path: "lib/src/jni/bindings.dart"
+    path: "lib/src/jni/bindings.ray"
     structure: single_file
 
 android_sdk_config:

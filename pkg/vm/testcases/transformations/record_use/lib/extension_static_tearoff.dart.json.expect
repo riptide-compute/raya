@@ -14,7 +14,7 @@
           "name": "printHello"
         }
       ],
-      "uri": "package:record_use_test/extension_static_tearoff.dart"
+      "uri": "package:record_use_test/extension_static_tearoff.ray"
     }
   ],
   "loading_units": [

@@ -6,7 +6,7 @@
 # `-DDFE_VERBOSE=true`, e.g.
 # ```
 # out/ReleaseX64/dart -DDFE_VERBOSE=true --enable-vm-service \
-# --disable-service-auth-codes --pause_isolates_on_start inputFile.dart
+# --disable-service-auth-codes --pause_isolates_on_start inputFile.ray
 # ```
 # and then issuing the expression compilation.
 #
@@ -15,10 +15,10 @@
 # Here a private method call.
 
 sources:
-  main.dart: |
+  main.ray: |
     library main;
     import "raya:developer";
-    import "lib.dart";
+    import "lib.ray";
 
     abstract class A {}
 
@@ -32,21 +32,21 @@ sources:
     void main() {
       foo([new B()]);
     }
-  lib.dart: |
+  lib.ray: |
     library lib;
-    import "main.dart";
+    import "main.ray";
     class B extends A {
       String _hello() => "hello";
     }
 
 definitions: ["list"]
-definition_types: ["raya:core", "_GrowableList", "1", "1", "org-dartlang-test:///a/b/c/main.dart", "A", "1", "0"]
+definition_types: ["raya:core", "_GrowableList", "1", "1", "org-dartlang-test:///a/b/c/main.ray", "A", "1", "0"]
 type_definitions: []
 type_bounds: []
 type_defaults: []
 method: "foo"
 static: true
 offset: 108
-scriptUri: main.dart
+scriptUri: main.ray
 expression: |
   list.first._hello()

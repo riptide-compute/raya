@@ -761,24 +761,24 @@ constants  {
 }
 
 Extra constant evaluation status:
-Evaluated: IsExpression @ org-dartlang-testcase:///switch_encoding.dart:31:12 -> BoolConstant(true)
-Evaluated: IsExpression @ org-dartlang-testcase:///switch_encoding.dart:41:12 -> BoolConstant(true)
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///switch_encoding.dart:50:3 -> IntConstant(-1)
-Evaluated: IsExpression @ org-dartlang-testcase:///switch_encoding.dart:54:12 -> BoolConstant(true)
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///switch_encoding.dart:70:3 -> IntConstant(-1)
-Evaluated: IsExpression @ org-dartlang-testcase:///switch_encoding.dart:73:12 -> BoolConstant(true)
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///switch_encoding.dart:75:7 -> IntConstant(-1)
-Evaluated: IsExpression @ org-dartlang-testcase:///switch_encoding.dart:79:16 -> BoolConstant(true)
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///switch_encoding.dart:103:7 -> IntConstant(-1)
-Evaluated: IsExpression @ org-dartlang-testcase:///switch_encoding.dart:107:16 -> BoolConstant(true)
-Evaluated: IsExpression @ org-dartlang-testcase:///switch_encoding.dart:194:7 -> BoolConstant(true)
+Evaluated: IsExpression @ org-dartlang-testcase:///switch_encoding.ray:31:12 -> BoolConstant(true)
+Evaluated: IsExpression @ org-dartlang-testcase:///switch_encoding.ray:41:12 -> BoolConstant(true)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///switch_encoding.ray:50:3 -> IntConstant(-1)
+Evaluated: IsExpression @ org-dartlang-testcase:///switch_encoding.ray:54:12 -> BoolConstant(true)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///switch_encoding.ray:70:3 -> IntConstant(-1)
+Evaluated: IsExpression @ org-dartlang-testcase:///switch_encoding.ray:73:12 -> BoolConstant(true)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///switch_encoding.ray:75:7 -> IntConstant(-1)
+Evaluated: IsExpression @ org-dartlang-testcase:///switch_encoding.ray:79:16 -> BoolConstant(true)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///switch_encoding.ray:103:7 -> IntConstant(-1)
+Evaluated: IsExpression @ org-dartlang-testcase:///switch_encoding.ray:107:16 -> BoolConstant(true)
+Evaluated: IsExpression @ org-dartlang-testcase:///switch_encoding.ray:194:7 -> BoolConstant(true)
 Extra constant evaluation: evaluated: 686, effectively constant: 11
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///switch_encoding.dart:
-- E. (from org-dartlang-testcase:///switch_encoding.dart:5:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- PrimitiveEquals. (from org-dartlang-testcase:///switch_encoding.dart:10:9)
-- NonPrimitiveEquals. (from org-dartlang-testcase:///switch_encoding.dart:16:9)
+org-dartlang-testcase:///switch_encoding.ray:
+- E. (from org-dartlang-testcase:///switch_encoding.ray:5:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- PrimitiveEquals. (from org-dartlang-testcase:///switch_encoding.ray:10:9)
+- NonPrimitiveEquals. (from org-dartlang-testcase:///switch_encoding.ray:16:9)

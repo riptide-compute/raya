@@ -1,0 +1,51 @@
+// Copyright (c) 2023, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+/// IR types are considered logically immutable.
+// TODO(joshualitt): Make all of the ir types full immutable.
+library;
+
+export 'data_segment.ray' show BaseDataSegment, DataSegment;
+export 'data_segments.ray' show DataSegments;
+export 'element.ray'
+    show
+        ActiveElementSegment,
+        ActiveExpressionElementSegment,
+        ActiveFunctionElementSegment,
+        DeclarativeElementSegment,
+        ElementSegment;
+export 'elements.ray' show Elements;
+export 'exports.ray' show Export, Exportable, Exports;
+export 'finalizable.ray' show Finalizable, FinalizableIndex;
+export 'function.ray'
+    show BaseFunction, DefinedFunction, FunctionExport, ImportedFunction, Local;
+export 'functions.ray' show Functions;
+export 'global.ray' show DefinedGlobal, Global, GlobalExport, ImportedGlobal;
+export 'globals.ray' show Globals;
+export 'imports.ray' show Import, Imports;
+export 'indexable.ray' show Indexable;
+export 'instruction.ray';
+export 'instructions.ray' show Instructions;
+export 'memories.ray' show Memories;
+export 'memory.ray' show DefinedMemory, ImportedMemory, Memory, MemoryExport;
+export 'module.ray' show Module;
+export 'table.ray' show DefinedTable, ImportedTable, Table, TableExport;
+export 'tables.ray' show Tables;
+export 'tags.ray' show DefinedTag, ImportedTag, Tag, TagExport, Tags;
+export 'type.ray'
+    show
+        ArrayType,
+        DataType,
+        DefType,
+        FieldType,
+        FunctionType,
+        GlobalType,
+        HeapType,
+        NumType,
+        PackedType,
+        RefType,
+        StorageType,
+        StructType,
+        ValueType;
+export 'types.ray' show Types;

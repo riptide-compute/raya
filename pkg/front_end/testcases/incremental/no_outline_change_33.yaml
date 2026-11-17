@@ -7,25 +7,25 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "lib2.dart" show getter, setter, method, Bar;
-        import "lib1.dart" show getter, setter, method, Bar;
+      main.ray: |
+        import "lib2.ray" show getter, setter, method, Bar;
+        import "lib1.ray" show getter, setter, method, Bar;
         main() {
           Bar bar = new Bar();
           method();
           getter;
           setter = 42;
         }
-      lib1.dart: |
-        export "lib2.dart";
+      lib1.ray: |
+        export "lib2.ray";
         class Foo {
           Foo() {
 
           }
         }
-      lib2.dart: |
+      lib2.ray: |
         String get getter => "hello";
         void set setter(int i) {}
         void method() {}
@@ -35,14 +35,14 @@ worlds:
           }
         }
     expectedLibraryCount: 3
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - lib1.dart
+      - lib1.ray
     sources:
-      lib1.dart: |
-        export "lib2.dart";
+      lib1.ray: |
+        export "lib2.ray";
         class Foo {
           Foo() {
             print("Foo!");
@@ -50,13 +50,13 @@ worlds:
         }
     expectedLibraryCount: 3
     advancedInvalidation: bodiesOnly
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - lib2.dart
+      - lib2.ray
     sources:
-      lib2.dart: |
+      lib2.ray: |
         String get getter => "hello";
         void set setter(int i) {}
         void method() {}
@@ -67,15 +67,15 @@ worlds:
         }
     expectedLibraryCount: 3
     advancedInvalidation: bodiesOnly
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import "lib2.dart" show getter, setter, method, Bar;
-        import "lib1.dart" show getter, setter, method, Bar;
+      main.ray: |
+        import "lib2.ray" show getter, setter, method, Bar;
+        import "lib1.ray" show getter, setter, method, Bar;
         main() {
           Bar bar = new Bar();
           method();

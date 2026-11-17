@@ -1,17 +1,17 @@
 {
-  "org-dartlang-sdk:///lib/_internal/js_runtime/lib/js_helper.dart": {
+  "org-dartlang-sdk:///lib/_internal/js_runtime/lib/js_helper.ray": {
     "Dynamic access of 'length'.": 2
   },
-  "org-dartlang-sdk:///lib/_internal/js_runtime/lib/js_patch.dart": {
+  "org-dartlang-sdk:///lib/_internal/js_runtime/lib/js_patch.ray": {
     "Dynamic invocation of '[]'.": 1
   },
-  "org-dartlang-sdk:///lib/convert/json.dart": {
+  "org-dartlang-sdk:///lib/convert/json.ray": {
     "Dynamic invocation of 'toJson'.": 1
   },
-  "org-dartlang-sdk:///lib/core/errors.dart": {
+  "org-dartlang-sdk:///lib/core/errors.ray": {
     "Dynamic access of 'length'.": 2
   },
-  "org-dartlang-sdk:///lib/html/dart2js/html_dart2js.dart": {
+  "org-dartlang-sdk:///lib/html/dart2js/html_dart2js.ray": {
     "Dynamic access of 'attributes'.": 1,
     "Dynamic invocation of '[]'.": 1,
     "Dynamic invocation of 'call'.": 2,

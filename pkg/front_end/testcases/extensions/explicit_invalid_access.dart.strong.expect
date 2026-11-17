@@ -2,28 +2,28 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extensions/explicit_invalid_access.dart:10:3: Error: Explicit extension application cannot be used as an expression.
+// pkg/front_end/testcases/extensions/explicit_invalid_access.ray:10:3: Error: Explicit extension application cannot be used as an expression.
 //   Extension(c);
 //   ^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/explicit_invalid_access.dart:11:13: Error: A pattern field in an object pattern must be named.
+// pkg/front_end/testcases/extensions/explicit_invalid_access.ray:11:13: Error: A pattern field in an object pattern must be named.
 // Try adding a pattern name or ':' before the pattern.
 //   Extension(c) = 42;
 //             ^
 //
-// pkg/front_end/testcases/extensions/explicit_invalid_access.dart:11:3: Error: 'Extension' isn't a type.
+// pkg/front_end/testcases/extensions/explicit_invalid_access.ray:11:3: Error: 'Extension' isn't a type.
 //   Extension(c) = 42;
 //   ^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/explicit_invalid_access.dart:12:3: Error: Explicit extension application cannot be used as an expression.
+// pkg/front_end/testcases/extensions/explicit_invalid_access.ray:12:3: Error: Explicit extension application cannot be used as an expression.
 //   Extension(c) += 42;
 //   ^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/explicit_invalid_access.dart:13:3: Error: Explicit extension application cannot be used as an expression.
+// pkg/front_end/testcases/extensions/explicit_invalid_access.ray:13:3: Error: Explicit extension application cannot be used as an expression.
 //   Extension(c)++;
 //   ^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/explicit_invalid_access.dart:14:5: Error: Explicit extension application cannot be used as an expression.
+// pkg/front_end/testcases/extensions/explicit_invalid_access.ray:14:5: Error: Explicit extension application cannot be used as an expression.
 //   ++Extension(c);
 //     ^^^^^^^^^
 //
@@ -38,7 +38,7 @@ class Class extends core::Object {
 extension Extension on self::Class {
 }
 static method errors(self::Class c) → dynamic {
-  invalid-expression "pkg/front_end/testcases/extensions/explicit_invalid_access.dart:10:3: Error: Explicit extension application cannot be used as an expression.
+  invalid-expression "pkg/front_end/testcases/extensions/explicit_invalid_access.ray:10:3: Error: Explicit extension application cannot be used as an expression.
   Extension(c);
   ^^^^^^^^^";
   {
@@ -46,13 +46,13 @@ static method errors(self::Class c) → dynamic {
     if(!true)
       throw{for-error-handling} new core::StateError::•("Pattern matching error");
   }
-  invalid-expression "pkg/front_end/testcases/extensions/explicit_invalid_access.dart:12:3: Error: Explicit extension application cannot be used as an expression.
+  invalid-expression "pkg/front_end/testcases/extensions/explicit_invalid_access.ray:12:3: Error: Explicit extension application cannot be used as an expression.
   Extension(c) += 42;
   ^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/extensions/explicit_invalid_access.dart:13:3: Error: Explicit extension application cannot be used as an expression.
+  invalid-expression "pkg/front_end/testcases/extensions/explicit_invalid_access.ray:13:3: Error: Explicit extension application cannot be used as an expression.
   Extension(c)++;
   ^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/extensions/explicit_invalid_access.dart:14:5: Error: Explicit extension application cannot be used as an expression.
+  invalid-expression "pkg/front_end/testcases/extensions/explicit_invalid_access.ray:14:5: Error: Explicit extension application cannot be used as an expression.
   ++Extension(c);
     ^^^^^^^^^";
 }

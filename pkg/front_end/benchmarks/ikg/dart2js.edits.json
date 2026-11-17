@@ -2,13 +2,13 @@
   {
     "name": "mainlib",
     "edits": [
-      ["pkg/front_end/benchmarks/ikg/dart2js.dart", "args", "arguments"]
+      ["pkg/front_end/benchmarks/ikg/dart2js.ray", "args", "arguments"]
     ]
   },
   {
     "name": "optionslib",
     "edits": [
-      ["package:compiler/src/options.dart", "_extractStringOption", "_extractStringOptionReplacement"]
+      ["package:compiler/src/options.ray", "_extractStringOption", "_extractStringOptionReplacement"]
     ]
   }
 ]

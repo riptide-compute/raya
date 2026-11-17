@@ -1,0 +1,3 @@
+import 'b.ray';
+
+var item = b;

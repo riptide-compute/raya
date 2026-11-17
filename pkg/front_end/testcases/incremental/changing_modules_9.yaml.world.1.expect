@@ -1,16 +1,16 @@
 main = main::main;
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "package:moduleA/a.dart";
+  import "package:moduleA/a.ray";
 
   static method main() → dynamic {
     a::A a = new a::A::•();
   }
 }
-library from "package:moduleA/a.dart" as a {
+library from "package:moduleA/a.ray" as a {
 additionalExports = (b::B)
 
-  export "package:moduleB/b.dart";
+  export "package:moduleB/b.ray";
 
   class A extends dart.core::Object {
     synthetic constructor •() → a::A
@@ -18,7 +18,7 @@ additionalExports = (b::B)
       ;
   }
 }
-library from "package:moduleB/b.dart" as b {
+library from "package:moduleB/b.ray" as b {
 
   class B extends dart.core::Object {
     field dart.core::int foo = 42;

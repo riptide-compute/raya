@@ -9,23 +9,23 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "package:example/b.dart";
+      main.ray: |
+        import "package:example/b.ray";
         main() {
           print("hello");
           b();
         }
-      package_0.1.0/a.dart: |
+      package_0.1.0/a.ray: |
         a() {
           la1();
         }
         la1() {
           print("v0.1.0");
         }
-      package_0.1.0/b.dart: |
-        import "a.dart";
+      package_0.1.0/b.ray: |
+        import "a.ray";
         b() {
           a();
         }
@@ -41,14 +41,14 @@ worlds:
         }
     expectedLibraryCount: 3
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     checkInvalidatedFiles: false
     invalidate:
       - .dart_tool/package_config.json
     sources:
-      package_0.1.1/b.dart: |
+      package_0.1.1/b.ray: |
         b() {
           print("hello from v0.1.1");
         }

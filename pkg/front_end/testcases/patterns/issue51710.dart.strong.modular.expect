@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/patterns/issue51710.dart:8:4: Error: Can't assign to the final variable 'b'.
+// pkg/front_end/testcases/patterns/issue51710.ray:8:4: Error: Can't assign to the final variable 'b'.
 //   (b, a) = (a, b);
 //    ^
 //
-// pkg/front_end/testcases/patterns/issue51710.dart:8:7: Error: Can't assign to the final variable 'a'.
+// pkg/front_end/testcases/patterns/issue51710.ray:8:7: Error: Can't assign to the final variable 'a'.
 //   (b, a) = (a, b);
 //       ^
 //
@@ -24,9 +24,9 @@ static method test() → void {
   core::print("${a} ${b}");
   {
     final synthesized(core::String, core::String) #1#0 = (a, b);
-    if(!(invalid-expression "pkg/front_end/testcases/patterns/issue51710.dart:8:4: Error: Can't assign to the final variable 'b'.
+    if(!(invalid-expression "pkg/front_end/testcases/patterns/issue51710.ray:8:4: Error: Can't assign to the final variable 'b'.
   (b, a) = (a, b);
-   ^" && invalid-expression "pkg/front_end/testcases/patterns/issue51710.dart:8:7: Error: Can't assign to the final variable 'a'.
+   ^" && invalid-expression "pkg/front_end/testcases/patterns/issue51710.ray:8:7: Error: Can't assign to the final variable 'a'.
   (b, a) = (a, b);
       ^"))
       throw{for-error-handling} new core::StateError::•("Pattern matching error");

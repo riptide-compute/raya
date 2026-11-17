@@ -1,7 +1,7 @@
 library;
 import self as self;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 static method main() → void
   ;
@@ -34,7 +34,7 @@ abstract class _SomeEnum&_Enum&HasSomeField = core::_Enum with self2::HasSomeFie
 
 
 Extra constant evaluation status:
-Evaluated: StaticGet @ org-dartlang-testcase:///main_lib.dart:12:4 -> InstanceConstant(const _Override{})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib.dart:10:3 -> InstanceConstant(const SomeEnum{_Enum.index: 0.0, _Enum._name: "value"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///main_lib.dart:9:6 -> ListConstant(const <SomeEnum>[const SomeEnum{_Enum.index: 0.0, _Enum._name: "value"}])
+Evaluated: StaticGet @ org-dartlang-testcase:///main_lib.ray:12:4 -> InstanceConstant(const _Override{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib.ray:10:3 -> InstanceConstant(const SomeEnum{_Enum.index: 0.0, _Enum._name: "value"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///main_lib.ray:9:6 -> ListConstant(const <SomeEnum>[const SomeEnum{_Enum.index: 0.0, _Enum._name: "value"}])
 Extra constant evaluation: evaluated: 10, effectively constant: 3

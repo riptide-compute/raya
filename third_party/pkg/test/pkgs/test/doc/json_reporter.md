@@ -28,7 +28,7 @@ The JSON stream will be emitted via standard output. It will be a stream of JSON
 objects, separated by newlines.
 
 See `json_reporter.schema.json` for a formal description of the protocol schema.
-See `test/runner/json_reporter_test.dart` for some sample output.
+See `test/runner/json_reporter_test.ray` for some sample output.
 
 ## Compatibility
 

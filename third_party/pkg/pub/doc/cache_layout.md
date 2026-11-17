@@ -8,7 +8,7 @@ understanding the cache, but we strongly encourage all manipulation of the cache
 happens though the `dart pub`/`flutter pub` commands to avoid relying on
 accidental properties of the cache that might be broken in the future.
 
-See [system_cache](../lib/src/system_cache.dart) for implementation of top-level
+See [system_cache](../lib/src/system_cache.ray) for implementation of top-level
 cache conventions.
 
 ## Location
@@ -56,7 +56,7 @@ stored in a platform specific config dir:
 
 The `hosted/` folder contains one folder per repository that Pub has retrieved packages from.
 
-See [hosted](../lib/src/source/hosted.dart) for details.
+See [hosted](../lib/src/source/hosted.ray) for details.
 
 ```plaintext
 $PUB_CACHE/hosted
@@ -138,7 +138,7 @@ the cache.
 
 The `$PUB_CACHE/git/` folder has checkouts of the git repositories containing git dependencies.
 
-See [git](../lib/src/source/git.dart) for details.
+See [git](../lib/src/source/git.ray) for details.
 
 A git dependency is declared using:
  * `url` (required)
@@ -174,7 +174,7 @@ folders checked out at a specific `ref`. The name is `$PUB_CACHE/git/$name-$reso
 The `$PUB_CACHE/global_packages/` folder contains the globally activated
 packages.
 
-See [global_packages](../lib/src/global_packages.dart) for the implementation
+See [global_packages](../lib/src/global_packages.ray) for the implementation
 the global package conventions.
 
 The folder is laid out like in this example:
@@ -207,7 +207,7 @@ Each globally installed package has its own folder with a `pubspec.lock` and a
 The `pubspec.lock` holds the current resolution for the activated package.
 
 The `bin/` folder contains precompiled snapshots - these are compilations of
-`bin/*.dart` files from the activated packages, suffixed by
+`bin/*.ray` files from the activated packages, suffixed by
 `-$sdkVersion.snapshot`. Several snapshots can exist if the same globally
 activated package is used by several sdk-versions (TODO: This does have some
 limitations, and we should probably rethink this). A re-activation of the

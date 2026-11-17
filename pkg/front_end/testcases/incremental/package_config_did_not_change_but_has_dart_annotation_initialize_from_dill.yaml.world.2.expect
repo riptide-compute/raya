@@ -1,5 +1,5 @@
 main = main::main;
-library from "package:foo/a.dart" as a {
+library from "package:foo/a.ray" as a {
 
   class A extends dart.core::Object {
     constructor •() → a::A
@@ -8,9 +8,9 @@ library from "package:foo/a.dart" as a {
     }
   }
 }
-library from "package:foo/main.dart" as main {
+library from "package:foo/main.ray" as main {
 
-  import "package:foo/a.dart";
+  import "package:foo/a.ray";
 
   static method main() → void {
     dart.core::print("hello");

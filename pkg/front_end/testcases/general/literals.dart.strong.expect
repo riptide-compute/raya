@@ -44,6 +44,6 @@ static method main() → dynamic {
 
 constants  {
   #C1 = #fisk
-  #C2 = #org-dartlang-testcase:///literals.dart::_fisk
+  #C2 = #org-dartlang-testcase:///literals.ray::_fisk
   #C3 = #fisk.hest.ko
 }

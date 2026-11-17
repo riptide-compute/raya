@@ -138,7 +138,7 @@ For quick investigation you can do
 Implementation of crash dump archiving consists of two parts:
 
 * Code in the testing framework (`UnexpectedCrashLogger` in
-`pkg/test_runner/lib/src/test_progress.dart`) that detects unexpected crashes,
+`pkg/test_runner/lib/src/test_progress.ray`) that detects unexpected crashes,
 that is situations when test _unexpectedly_ completes with a `Crash` status. In
 this case it logs a line about this crash into `unexpected-crashes` file in the
 root of the SDK checkout. This line has format `test,pid,binary` and identifies
@@ -216,6 +216,6 @@ See `WindowsCoreDumpEnabler` and `WindowsCoreDumpArchiver` in `tools/utils.py`.
 
 **Note: `DART_CRASHPAD_CRASHES_DIR` is set by `WindowsCoreDumpEnabler` in
 `tools/utils.py`, while `DART_CRASHPAD_HANDLER` is set by `TestSuite` in
-`pkg/test_runner/lib/src/test_suite.dart`.**
+`pkg/test_runner/lib/src/test_suite.ray`.**
 
 **Note: Crashpad is optimized for end-user crash reporting use case and does not write full crash dumps.**

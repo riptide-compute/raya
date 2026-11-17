@@ -1,0 +1,55 @@
+// Copyright (c) 2025, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:analyzer/utilities/extensions/uri.ray';
+import 'package:test/test.ray';
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(UriExtensionTest);
+  });
+}
+
+@reflectiveTest
+class UriExtensionTest {
+  void test_isImplementation_packageScheme_insideSrc() {
+    expect(Uri.parse('package:foo/src/foo.ray').isImplementation, isTrue);
+  }
+
+  void test_isImplementation_packageScheme_outsideSrc() {
+    expect(Uri.parse('package:foo/foo.ray').isImplementation, isFalse);
+  }
+
+  void test_isImplementation_relative() {
+    expect(Uri.parse('foo.ray').isImplementation, isFalse);
+  }
+
+  void test_samePackage_nonPackageScheme() {
+    expect(
+      Uri.parse(
+        'file://foo/foo.ray',
+      ).isSamePackageAs(Uri.parse('package:foo/bar.ray')),
+      isFalse,
+    );
+  }
+
+  void test_samePackage_packageScheme_notSame() {
+    expect(
+      Uri.parse(
+        'package:foo/foo.ray',
+      ).isSamePackageAs(Uri.parse('package:bar/bar.ray')),
+      isFalse,
+    );
+  }
+
+  void test_samePackage_packageScheme_same() {
+    expect(
+      Uri.parse(
+        'package:foo/foo.ray',
+      ).isSamePackageAs(Uri.parse('package:foo/bar.ray')),
+      isTrue,
+    );
+  }
+}

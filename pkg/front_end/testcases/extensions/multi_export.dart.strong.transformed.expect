@@ -1,15 +1,15 @@
 library;
 import self as self;
-import "multi_export_lib1.dart" as mul;
-import "multi_export_lib.dart" as mul2;
-import "multi_export_lib2.dart" as mul3;
-import "multi_export_lib3.dart" as mul4;
-import "multi_export_lib4.dart" as mul5;
+import "multi_export_lib1.ray" as mul;
+import "multi_export_lib.ray" as mul2;
+import "multi_export_lib2.ray" as mul3;
+import "multi_export_lib3.ray" as mul4;
+import "multi_export_lib4.ray" as mul5;
 
-import "org-dartlang-testcase:///multi_export_lib1.dart" as lib;
-import "org-dartlang-testcase:///multi_export_lib2.dart" as lib;
-import "org-dartlang-testcase:///multi_export_lib3.dart" as lib;
-import "org-dartlang-testcase:///multi_export_lib4.dart" as lib;
+import "org-dartlang-testcase:///multi_export_lib1.ray" as lib;
+import "org-dartlang-testcase:///multi_export_lib2.ray" as lib;
+import "org-dartlang-testcase:///multi_export_lib3.ray" as lib;
+import "org-dartlang-testcase:///multi_export_lib4.ray" as lib;
 
 static method main() → dynamic {
   let final mul::SubClass1 #t1 = new mul::SubClass1::•() in block {
@@ -28,9 +28,9 @@ static method main() → dynamic {
 
 library;
 import self as mul;
-import "multi_export_lib.dart" as mul2;
+import "multi_export_lib.ray" as mul2;
 
-import "org-dartlang-testcase:///multi_export_lib.dart";
+import "org-dartlang-testcase:///multi_export_lib.ray";
 
 class SubClass1 extends mul2::Class {
   synthetic constructor •() → mul::SubClass1
@@ -40,11 +40,11 @@ class SubClass1 extends mul2::Class {
 
 library;
 import self as mul3;
-import "multi_export_lib.dart" as mul2;
+import "multi_export_lib.ray" as mul2;
 additionalExports = (mul2::Extension)
 
-import "org-dartlang-testcase:///multi_export_lib.dart";
-export "org-dartlang-testcase:///multi_export_lib.dart" show Extension;
+import "org-dartlang-testcase:///multi_export_lib.ray";
+export "org-dartlang-testcase:///multi_export_lib.ray" show Extension;
 
 class SubClass2 extends mul2::Class {
   synthetic constructor •() → mul3::SubClass2
@@ -54,11 +54,11 @@ class SubClass2 extends mul2::Class {
 
 library;
 import self as mul4;
-import "multi_export_lib.dart" as mul2;
+import "multi_export_lib.ray" as mul2;
 additionalExports = (mul2::Extension)
 
-import "org-dartlang-testcase:///multi_export_lib.dart";
-export "org-dartlang-testcase:///multi_export_lib.dart" show Extension;
+import "org-dartlang-testcase:///multi_export_lib.ray";
+export "org-dartlang-testcase:///multi_export_lib.ray" show Extension;
 
 class SubClass3 extends mul2::Class {
   synthetic constructor •() → mul4::SubClass3
@@ -68,11 +68,11 @@ class SubClass3 extends mul2::Class {
 
 library;
 import self as mul5;
-import "multi_export_lib.dart" as mul2;
+import "multi_export_lib.ray" as mul2;
 additionalExports = (mul2::Extension)
 
-import "org-dartlang-testcase:///multi_export_lib.dart";
-export "org-dartlang-testcase:///multi_export_lib.dart" show Extension;
+import "org-dartlang-testcase:///multi_export_lib.ray";
+export "org-dartlang-testcase:///multi_export_lib.ray" show Extension;
 
 class SubClass4 extends mul2::Class {
   synthetic constructor •() → mul5::SubClass4

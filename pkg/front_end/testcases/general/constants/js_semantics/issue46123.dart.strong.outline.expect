@@ -4,7 +4,7 @@ import "raya:_js_annotations" as _js;
 import "raya:js_interop" as js_;
 import "raya:core" as core;
 
-import "package:js/js.dart";
+import "package:js/js.ray";
 
 @_js::JS::•()
 @js_::anonymous
@@ -20,6 +20,6 @@ static method main() → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue46123.dart:7:2 -> InstanceConstant(const JS{JS.name: null})
-Evaluated: StaticGet @ org-dartlang-testcase:///issue46123.dart:8:2 -> InstanceConstant(const _Anonymous{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue46123.ray:7:2 -> InstanceConstant(const JS{JS.name: null})
+Evaluated: StaticGet @ org-dartlang-testcase:///issue46123.ray:8:2 -> InstanceConstant(const _Anonymous{})
 Extra constant evaluation: evaluated: 3, effectively constant: 2

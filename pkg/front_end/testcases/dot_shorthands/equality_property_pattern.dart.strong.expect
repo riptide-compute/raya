@@ -34,7 +34,7 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///equality_property_pattern.dart:
-- Color. (from org-dartlang-testcase:///equality_property_pattern.dart:5:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///equality_property_pattern.ray:
+- Color. (from org-dartlang-testcase:///equality_property_pattern.ray:5:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

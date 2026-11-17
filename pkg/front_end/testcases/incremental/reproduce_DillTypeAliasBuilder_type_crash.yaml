@@ -6,23 +6,23 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "lib.dart";
+      main.ray: |
+        import "lib.ray";
         typedef Bar = Foo;
         main() {
           print("hello");
         }
-      lib.dart: |
+      lib.ray: |
         typedef Foo = R Function<R>(R Function() f);
     expectedLibraryCount: 2
-  - entry: main.dart
+  - entry: main.ray
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import "lib.dart";
+      main.ray: |
+        import "lib.ray";
         typedef Bar = Foo;
         main() {
           print("hello $Bar");

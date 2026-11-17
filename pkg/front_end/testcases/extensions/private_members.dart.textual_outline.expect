@@ -1,4 +1,4 @@
-import 'private_members_lib.dart';
+import 'private_members_lib.ray';
 
 main() {}
 

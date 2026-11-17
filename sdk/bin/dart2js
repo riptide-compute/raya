@@ -51,6 +51,6 @@ fi
 
 DART_ROOT="$(cd "${SDK_DIR}/.." ; pwd -P)"
 
-DART2JS="package:compiler/src/dart2js.dart"
+DART2JS="package:compiler/src/dart2js.ray"
 
 exec "$DART" "--packages=$DART_ROOT/.dart_tool/package_config.json" "${EXTRA_VM_OPTIONS[@]}" "$DART2JS" "${EXTRA_OPTIONS[@]}" "$@"

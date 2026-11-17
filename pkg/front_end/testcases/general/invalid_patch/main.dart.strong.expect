@@ -9,45 +9,45 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/invalid_patch/patch_lib.dart:9:7: Error: A patch class must have the same number of type variables as its origin class.
+// pkg/front_end/testcases/general/invalid_patch/patch_lib.ray:9:7: Error: A patch class must have the same number of type variables as its origin class.
 // class InvalidClassTypeParameterCount1<T> /* Error */ {}
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/invalid_patch/origin_lib.dart:5:7: Context: This is the origin class.
+// pkg/front_end/testcases/general/invalid_patch/origin_lib.ray:5:7: Context: This is the origin class.
 // class InvalidClassTypeParameterCount1 {}
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/invalid_patch/patch_lib.dart:12:7: Error: A patch class must have the same number of type variables as its origin class.
+// pkg/front_end/testcases/general/invalid_patch/patch_lib.ray:12:7: Error: A patch class must have the same number of type variables as its origin class.
 // class InvalidClassTypeParameterCount2 /* Error */ {}
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/invalid_patch/origin_lib.dart:7:7: Context: This is the origin class.
+// pkg/front_end/testcases/general/invalid_patch/origin_lib.ray:7:7: Context: This is the origin class.
 // class InvalidClassTypeParameterCount2<T> {}
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/invalid_patch/patch_lib.dart:15:7: Error: A patch class must have the same number of type variables as its origin class.
+// pkg/front_end/testcases/general/invalid_patch/patch_lib.ray:15:7: Error: A patch class must have the same number of type variables as its origin class.
 // class InvalidClassTypeParameterCount3<T> /* Error */ {}
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/invalid_patch/origin_lib.dart:9:7: Context: This is the origin class.
+// pkg/front_end/testcases/general/invalid_patch/origin_lib.ray:9:7: Context: This is the origin class.
 // class InvalidClassTypeParameterCount3<T, S> {}
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/invalid_patch/patch_lib.dart:18:11: Error: A patch extension must have the same number of type variables as its origin extension.
+// pkg/front_end/testcases/general/invalid_patch/patch_lib.ray:18:11: Error: A patch extension must have the same number of type variables as its origin extension.
 // extension InvalidExtensionTypeParameterCount1<T> on int /* Error */ {}
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/invalid_patch/origin_lib.dart:11:11: Context: This is the origin extension.
+// pkg/front_end/testcases/general/invalid_patch/origin_lib.ray:11:11: Context: This is the origin extension.
 // extension InvalidExtensionTypeParameterCount1 on int {}
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/invalid_patch/patch_lib.dart:21:11: Error: A patch extension must have the same number of type variables as its origin extension.
+// pkg/front_end/testcases/general/invalid_patch/patch_lib.ray:21:11: Error: A patch extension must have the same number of type variables as its origin extension.
 // extension InvalidExtensionTypeParameterCount2 on int /* Error */ {}
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/invalid_patch/origin_lib.dart:13:11: Context: This is the origin extension.
+// pkg/front_end/testcases/general/invalid_patch/origin_lib.ray:13:11: Context: This is the origin extension.
 // extension InvalidExtensionTypeParameterCount2<T> on int {}
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/invalid_patch/patch_lib.dart:24:11: Error: A patch extension must have the same number of type variables as its origin extension.
+// pkg/front_end/testcases/general/invalid_patch/patch_lib.ray:24:11: Error: A patch extension must have the same number of type variables as its origin extension.
 // extension InvalidExtensionTypeParameterCount3<T> on int /* Error */ {}
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/invalid_patch/origin_lib.dart:15:11: Context: This is the origin extension.
+// pkg/front_end/testcases/general/invalid_patch/origin_lib.ray:15:11: Context: This is the origin extension.
 // extension InvalidExtensionTypeParameterCount3<T, S> on int {}
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
@@ -57,31 +57,31 @@ import "raya:core" as core;
 
 import "raya:_internal";
 
-@/* from org-dartlang-testcase:///patch_lib.dart */ #C1
+@/* from org-dartlang-testcase:///patch_lib.ray */ #C1
 class InvalidClassTypeParameterCount1 extends core::Object {
   synthetic constructor •() → self2::InvalidClassTypeParameterCount1
     : super core::Object::•()
     ;
 }
-@/* from org-dartlang-testcase:///patch_lib.dart */ #C1
+@/* from org-dartlang-testcase:///patch_lib.ray */ #C1
 class InvalidClassTypeParameterCount2<T extends core::Object? = dynamic> extends core::Object {
   synthetic constructor •() → self2::InvalidClassTypeParameterCount2<self2::InvalidClassTypeParameterCount2::T%>
     : super core::Object::•()
     ;
 }
-@/* from org-dartlang-testcase:///patch_lib.dart */ #C1
+@/* from org-dartlang-testcase:///patch_lib.ray */ #C1
 class InvalidClassTypeParameterCount3<T extends core::Object? = dynamic, S extends core::Object? = dynamic> extends core::Object {
   synthetic constructor •() → self2::InvalidClassTypeParameterCount3<self2::InvalidClassTypeParameterCount3::T%, self2::InvalidClassTypeParameterCount3::S%>
     : super core::Object::•()
     ;
 }
-@/* from org-dartlang-testcase:///patch_lib.dart */ #C1
+@/* from org-dartlang-testcase:///patch_lib.ray */ #C1
 extension InvalidExtensionTypeParameterCount1 on core::int {
 }
-@/* from org-dartlang-testcase:///patch_lib.dart */ #C1
+@/* from org-dartlang-testcase:///patch_lib.ray */ #C1
 extension InvalidExtensionTypeParameterCount2<T extends core::Object? = dynamic> on core::int {
 }
-@/* from org-dartlang-testcase:///patch_lib.dart */ #C1
+@/* from org-dartlang-testcase:///patch_lib.ray */ #C1
 extension InvalidExtensionTypeParameterCount3<T extends core::Object? = dynamic, S extends core::Object? = dynamic> on core::int {
 }
 

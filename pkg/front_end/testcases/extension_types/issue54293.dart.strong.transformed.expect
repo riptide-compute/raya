@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extension_types/issue54293.dart:16:9: Error: A value of type 'int' can't be assigned to a variable of type 'Int'.
+// pkg/front_end/testcases/extension_types/issue54293.ray:16:9: Error: A value of type 'int' can't be assigned to a variable of type 'Int'.
 //   b = a + b; /* Error */
 //         ^
 //
@@ -28,7 +28,7 @@ static method test() → void {
   core::int a = 2;
   self::Int /* erasure=core::int */ b = self::Int|constructor#(8);
   b = self::Int|+(b, a);
-  b = invalid-expression "pkg/front_end/testcases/extension_types/issue54293.dart:16:9: Error: A value of type 'int' can't be assigned to a variable of type 'Int'.
+  b = invalid-expression "pkg/front_end/testcases/extension_types/issue54293.ray:16:9: Error: A value of type 'int' can't be assigned to a variable of type 'Int'.
   b = a + b; /* Error */
         ^" in a.{core::num::+}(b){(core::num) → core::int} as{TypeError} self::Int /* erasure=core::int */;
   a = a.{core::num::+}(b){(core::num) → core::int};

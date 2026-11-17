@@ -55,6 +55,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///bug33099.dart:
-- _FailingTest. (from org-dartlang-testcase:///bug33099.dart:10:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///bug33099.ray:
+- _FailingTest. (from org-dartlang-testcase:///bug33099.ray:10:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

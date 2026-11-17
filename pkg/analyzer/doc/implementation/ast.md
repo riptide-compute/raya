@@ -70,7 +70,7 @@ code.
 ### Define the public API
 
 The next step is to define the public API for the new AST nodes. We do that by
-defining abstract classes in `analyzer/lib/dart/ast/ast.dart`. Every member of
+defining abstract classes in `analyzer/lib/dart/ast/ast.ray`. Every member of
 the class should also be abstract because we're using the class as an interface.
 That means that you can define getters and methods, but shouldn't define fields.
 And because the AST is always read-only from a client's perspective, there also
@@ -93,7 +93,7 @@ structure changes as a result of the code review.
 ### Define the implementation
 
 After the public API is defined you'll need to implement the nodes. The
-implementation should be defined in `analyzer/lib/src/dart/ast/ast.dart`.
+implementation should be defined in `analyzer/lib/src/dart/ast/ast.ray`.
 
 There will typically be one concrete implementation class for each of the
 abstract public classes defined above. The concrete class must implement the
@@ -126,7 +126,7 @@ commas (unless those trailing commas are semantically meaningful).
 ### Add linter support
 
 In order for lints to be able to visit the new node classes you also need to
-update the classes in `analyzer/lib/src/lint/linter_visitor.dart`.
+update the classes in `analyzer/lib/src/lint/linter_visitor.ray`.
 
 For each class of node that was added you need to add one field and one `add`
 method in `NodeLintRegistry`. You then need to add visit methods to
@@ -139,4 +139,4 @@ Many of the tests use a utility class named `FindNode` to locate nodes of
 interest within an AST structure. That class has a separate method for each
 concrete subclass of `AstNode`, so you'll want to add methods to it for each of
 the classes you've added. The class is in
-`analyzer/lib/src/test_utilities/find_node.dart`.
+`analyzer/lib/src/test_utilities/find_node.ray`.

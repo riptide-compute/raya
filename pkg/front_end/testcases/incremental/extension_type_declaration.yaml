@@ -6,9 +6,9 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
+      main.ray: |
         extension type ExtensionType(int i)  {
           factory ExtensionType.f(int i) => ExtensionType(i);
           factory ExtensionType.r(int i) = ExtensionType;
@@ -26,11 +26,11 @@ worlds:
           ExtensionType.staticField = ExtensionType.staticField + 1;
         }
     expectedLibraryCount: 1
-  - entry: main.dart
+  - entry: main.ray
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
+      main.ray: |
         extension type ExtensionType(int i)  {
           factory ExtensionType.f(int i) => ExtensionType(i);
           factory ExtensionType.r(int i) = ExtensionType;

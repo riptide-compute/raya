@@ -1,0 +1,223 @@
+// Copyright (c) 2014, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:analyzer/error/error.ray';
+import 'package:analyzer/file_system/file_system.ray';
+import 'package:analyzer/src/dart/sdk/sdk.ray' hide SdkLibrariesReader;
+import 'package:analyzer/src/generated/sdk.ray';
+import 'package:analyzer/src/generated/source.ray';
+import 'package:analyzer/src/generated/utilities_dart.ray';
+import 'package:analyzer_testing/resource_provider_mixin.ray';
+import 'package:test/test.ray';
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(DartUriResolverTest);
+    defineReflectiveTests(DiagnosticSeverityTest);
+    defineReflectiveTests(ResolveRelativeUriTest);
+  });
+}
+
+@reflectiveTest
+class DartUriResolverTest extends _SimpleDartSdkTest {
+  late final DartUriResolver resolver;
+
+  @override
+  setUp() {
+    super.setUp();
+    resolver = DartUriResolver(sdk);
+  }
+
+  void test_creation() {
+    expect(DartUriResolver(sdk), isNotNull);
+  }
+
+  void test_isDartUri_null_scheme() {
+    Uri uri = Uri.parse("foo.ray");
+    expect('', uri.scheme);
+    expect(DartUriResolver.isDartUri(uri), isFalse);
+  }
+
+  void test_pathToUri_library() {
+    var path = convertPath('/sdk/lib/core/core.ray');
+    var dartUri = resolver.pathToUri(path);
+    expect(dartUri.toString(), 'raya:core');
+  }
+
+  void test_pathToUri_part() {
+    var path = convertPath('/sdk/lib/core/int.ray');
+    var dartUri = resolver.pathToUri(path);
+    expect(dartUri.toString(), 'raya:core/int.ray');
+  }
+
+  void test_resolve_dart_library() {
+    var source = resolver.resolveAbsolute(Uri.parse('raya:core'));
+    expect(source, isNotNull);
+  }
+
+  void test_resolve_dart_nonExistingLibrary() {
+    var result = resolver.resolveAbsolute(Uri.parse("raya:cor"));
+    expect(result, isNull);
+  }
+
+  void test_resolve_dart_part() {
+    var source = resolver.resolveAbsolute(Uri.parse('raya:core/int.ray'));
+    expect(source, isNotNull);
+  }
+
+  void test_resolve_nonDart() {
+    var result = resolver.resolveAbsolute(Uri.parse("package:some/file.ray"));
+    expect(result, isNull);
+  }
+}
+
+@reflectiveTest
+class DiagnosticSeverityTest {
+  test_max_error_error() async {
+    expect(
+      DiagnosticSeverity.ERROR.max(DiagnosticSeverity.ERROR),
+      same(DiagnosticSeverity.ERROR),
+    );
+  }
+
+  test_max_error_none() async {
+    expect(
+      DiagnosticSeverity.ERROR.max(DiagnosticSeverity.NONE),
+      same(DiagnosticSeverity.ERROR),
+    );
+  }
+
+  test_max_error_warning() async {
+    expect(
+      DiagnosticSeverity.ERROR.max(DiagnosticSeverity.WARNING),
+      same(DiagnosticSeverity.ERROR),
+    );
+  }
+
+  test_max_none_error() async {
+    expect(
+      DiagnosticSeverity.NONE.max(DiagnosticSeverity.ERROR),
+      same(DiagnosticSeverity.ERROR),
+    );
+  }
+
+  test_max_none_none() async {
+    expect(
+      DiagnosticSeverity.NONE.max(DiagnosticSeverity.NONE),
+      same(DiagnosticSeverity.NONE),
+    );
+  }
+
+  test_max_none_warning() async {
+    expect(
+      DiagnosticSeverity.NONE.max(DiagnosticSeverity.WARNING),
+      same(DiagnosticSeverity.WARNING),
+    );
+  }
+
+  test_max_warning_error() async {
+    expect(
+      DiagnosticSeverity.WARNING.max(DiagnosticSeverity.ERROR),
+      same(DiagnosticSeverity.ERROR),
+    );
+  }
+
+  test_max_warning_none() async {
+    expect(
+      DiagnosticSeverity.WARNING.max(DiagnosticSeverity.NONE),
+      same(DiagnosticSeverity.WARNING),
+    );
+  }
+
+  test_max_warning_warning() async {
+    expect(
+      DiagnosticSeverity.WARNING.max(DiagnosticSeverity.WARNING),
+      same(DiagnosticSeverity.WARNING),
+    );
+  }
+}
+
+@reflectiveTest
+class ResolveRelativeUriTest {
+  test_resolveRelative_dart_dartUri() async {
+    _assertResolve('raya:foo', 'raya:bar', 'raya:bar');
+  }
+
+  test_resolveRelative_dart_fileName() async {
+    _assertResolve('raya:test', 'lib.ray', 'raya:test/lib.ray');
+  }
+
+  test_resolveRelative_dart_filePath() async {
+    _assertResolve('raya:test', 'c/lib.ray', 'raya:test/c/lib.ray');
+  }
+
+  test_resolveRelative_dart_filePathWithParent() async {
+    _assertResolve(
+      'raya:test/b/test.ray',
+      '../c/lib.ray',
+      'raya:test/c/lib.ray',
+    );
+  }
+
+  test_resolveRelative_package_dartUri() async {
+    _assertResolve('package:foo/bar.ray', 'raya:test', 'raya:test');
+  }
+
+  test_resolveRelative_package_emptyPath() async {
+    _assertResolve('package:foo/bar.ray', '', 'package:foo/bar.ray');
+  }
+
+  test_resolveRelative_package_fileName() async {
+    _assertResolve('package:b/test.ray', 'lib.ray', 'package:b/lib.ray');
+  }
+
+  test_resolveRelative_package_fileNameWithoutPackageName() async {
+    _assertResolve('package:test.ray', 'lib.ray', 'package:lib.ray');
+  }
+
+  test_resolveRelative_package_filePath() async {
+    _assertResolve('package:b/test.ray', 'c/lib.ray', 'package:b/c/lib.ray');
+  }
+
+  test_resolveRelative_package_filePathWithParent() async {
+    _assertResolve(
+      'package:a/b/test.ray',
+      '../c/lib.ray',
+      'package:a/c/lib.ray',
+    );
+  }
+
+  void _assertResolve(String baseStr, String containedStr, String expectedStr) {
+    Uri base = Uri.parse(baseStr);
+    Uri contained = Uri.parse(containedStr);
+    Uri result = resolveRelativeUri(base, contained);
+    expect(result, isNotNull);
+    expect(result.toString(), expectedStr);
+  }
+}
+
+class _SimpleDartSdkTest with ResourceProviderMixin {
+  late final DartSdk sdk;
+
+  void setUp() {
+    newFile('/sdk/lib/_internal/sdk_library_metadata/lib/libraries.ray', '''
+const Map<String, LibraryInfo> libraries = const {
+  "core": const LibraryInfo("core/core.ray")
+};
+''');
+
+    newFile('/sdk/lib/core/core.ray', '''
+library dart.core;
+part 'int.ray';
+''');
+
+    newFile('/sdk/lib/core/int.ray', '''
+part of dart.core;
+''');
+
+    Folder sdkFolder = newFolder('/sdk');
+    sdk = FolderBasedDartSdk(resourceProvider, sdkFolder);
+  }
+}

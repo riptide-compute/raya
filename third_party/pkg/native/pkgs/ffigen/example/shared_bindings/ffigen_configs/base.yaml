@@ -7,11 +7,11 @@
 name: NativeLibraryBase
 description: Bindings to `headers/base.h`.
 output:
-  bindings: '../lib/generated/base_gen.dart'
+  bindings: '../lib/generated/base_gen.ray'
   symbol-file:
     # Although file paths are supported here, prefer Package Uri's here.
     output: 'package:shared_bindings/generated/base_symbols.yaml'
-    import-path: 'package:shared_bindings/generated/base_gen.dart'
+    import-path: 'package:shared_bindings/generated/base_gen.ray'
 headers:
   entry-points:
     - '../headers/base.h'

@@ -109,9 +109,9 @@ void analyzeSingleFile(AnalysisContext context, String path) {
 ```
 
 The files returned this way will include _all_ of the files in all of the
-directories, including those that are not '.dart' files, except for those files
+directories, including those that are not '.ray' files, except for those files
 that have explicitly been excluded or that are in directories that have been
-explicitly excluded. If you're only interested in analyzing `.dart` files, then
+explicitly excluded. If you're only interested in analyzing `.ray` files, then
 you would need to manually filter out other files.
 
 ## Accessing Analysis Results

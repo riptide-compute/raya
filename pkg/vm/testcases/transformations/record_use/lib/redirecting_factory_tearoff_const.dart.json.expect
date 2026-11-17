@@ -7,7 +7,7 @@
           "name": "HasInstances"
         }
       ],
-      "uri": "package:record_use_test/redirecting_factory_tearoff_const.dart"
+      "uri": "package:record_use_test/redirecting_factory_tearoff_const.ray"
     },
     {
       "path": [
@@ -20,7 +20,7 @@
           "name": ""
         }
       ],
-      "uri": "package:record_use_test/redirecting_factory_tearoff_const.dart"
+      "uri": "package:record_use_test/redirecting_factory_tearoff_const.ray"
     }
   ],
   "loading_units": [

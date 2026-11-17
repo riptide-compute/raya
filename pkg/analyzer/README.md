@@ -33,9 +33,9 @@ Here is an example file that instructs the analyzer to ignore two files:
 ```yaml
 analyzer:
   exclude:
-    - test/_data/p4/lib/lib1.dart
-    - test/_data/p5/p5.dart
-    - test/_data/bad*.dart
+    - test/_data/p4/lib/lib1.ray
+    - test/_data/p5/p5.ray
+    - test/_data/bad*.ray
     - test/_brokendata/**
 ```
 
@@ -58,7 +58,7 @@ configuration. Here is an example:
 ```yaml
 analyzer:
   exclude:
-    - test/_data/p4/lib/lib1.dart
+    - test/_data/p4/lib/lib1.ray
 linter:
   rules:
     - camel_case_types

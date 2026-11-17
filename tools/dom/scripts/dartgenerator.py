@@ -74,8 +74,8 @@ class DartGenerator(object):
 
         for (dirname, _, names) in os.walk(auxiliary_dir):
             for name in names:
-                if name.endswith('.dart'):
-                    name = name[0:-5]  # strip off ".dart"
+                if name.endswith('.ray'):
+                    name = name[0:-5]  # strip off ".ray"
                 self._auxiliary_files[name] = os.path.join(dirname, name)
 
     def FilterMembersWithUnidentifiedTypes(self, database):

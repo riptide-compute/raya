@@ -2,12 +2,12 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/super_initializing_parameters_in_redirecting_generative_constructors.dart:12:13: Error: Super parameters can only be used in non-redirecting generative constructors.
+// pkg/front_end/testcases/general/super_initializing_parameters_in_redirecting_generative_constructors.ray:12:13: Error: Super parameters can only be used in non-redirecting generative constructors.
 //   C.r(super._) : this(0); // Error.
 //             ^
 //
-// pkg/front_end/testcases/general/super_initializing_parameters_in_redirecting_generative_constructors.dart:13:27: Error: The constructor function type 'C Function(int)' isn't a subtype of 'C Function(dynamic)'.
-//  - 'C' is from 'pkg/front_end/testcases/general/super_initializing_parameters_in_redirecting_generative_constructors.dart'.
+// pkg/front_end/testcases/general/super_initializing_parameters_in_redirecting_generative_constructors.ray:13:27: Error: The constructor function type 'C Function(int)' isn't a subtype of 'C Function(dynamic)'.
+//  - 'C' is from 'pkg/front_end/testcases/general/super_initializing_parameters_in_redirecting_generative_constructors.ray'.
 //   factory C.r2(super._) = C; // Error.
 //                           ^
 //
@@ -25,8 +25,8 @@ class C extends self::A {
   erroneous constructor r(wildcard super-initializing-formal core::int _#wc1#formal) → self::C
     ;
   static factory r2(wildcard super-initializing-formal dynamic _#wc2#formal) → self::C
-    return invalid-expression "pkg/front_end/testcases/general/super_initializing_parameters_in_redirecting_generative_constructors.dart:13:27: Error: The constructor function type 'C Function(int)' isn't a subtype of 'C Function(dynamic)'.
- - 'C' is from 'pkg/front_end/testcases/general/super_initializing_parameters_in_redirecting_generative_constructors.dart'.
+    return invalid-expression "pkg/front_end/testcases/general/super_initializing_parameters_in_redirecting_generative_constructors.ray:13:27: Error: The constructor function type 'C Function(int)' isn't a subtype of 'C Function(dynamic)'.
+ - 'C' is from 'pkg/front_end/testcases/general/super_initializing_parameters_in_redirecting_generative_constructors.ray'.
   factory C.r2(super._) = C; // Error.
                           ^";
 }

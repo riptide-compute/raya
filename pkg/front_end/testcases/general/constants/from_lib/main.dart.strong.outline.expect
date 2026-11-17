@@ -1,9 +1,9 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "main_lib.dart" as mai;
+import "main_lib.ray" as mai;
 
-import "org-dartlang-testcase:///main_lib.dart" as a;
+import "org-dartlang-testcase:///main_lib.ray" as a;
 
 static const field core::Map<core::int, core::String> map = mai::map;
 static const field core::Set<core::int> set = mai::set + mai::list;
@@ -21,10 +21,10 @@ static const field core::List<core::int> list = const <core::int>[3];
 
 
 Extra constant evaluation status:
-Evaluated: MapConcatenation @ org-dartlang-testcase:///main.dart:7:7 -> MapConstant(const <int, String>{1: "a"})
-Evaluated: SetConcatenation @ org-dartlang-testcase:///main.dart:9:18 -> SetConstant(const <int>{2, 3})
-Evaluated: ListConcatenation @ org-dartlang-testcase:///main.dart:11:19 -> ListConstant(const <int>[3, 2])
-Evaluated: MapLiteral @ org-dartlang-testcase:///main_lib.dart:5:26 -> MapConstant(const <int, String>{1: "a"})
-Evaluated: SetLiteral @ org-dartlang-testcase:///main_lib.dart:7:18 -> SetConstant(const <int>{2})
-Evaluated: ListLiteral @ org-dartlang-testcase:///main_lib.dart:9:19 -> ListConstant(const <int>[3])
+Evaluated: MapConcatenation @ org-dartlang-testcase:///main.ray:7:7 -> MapConstant(const <int, String>{1: "a"})
+Evaluated: SetConcatenation @ org-dartlang-testcase:///main.ray:9:18 -> SetConstant(const <int>{2, 3})
+Evaluated: ListConcatenation @ org-dartlang-testcase:///main.ray:11:19 -> ListConstant(const <int>[3, 2])
+Evaluated: MapLiteral @ org-dartlang-testcase:///main_lib.ray:5:26 -> MapConstant(const <int, String>{1: "a"})
+Evaluated: SetLiteral @ org-dartlang-testcase:///main_lib.ray:7:18 -> SetConstant(const <int>{2})
+Evaluated: ListLiteral @ org-dartlang-testcase:///main_lib.ray:9:19 -> ListConstant(const <int>[3])
 Extra constant evaluation: evaluated: 6, effectively constant: 6

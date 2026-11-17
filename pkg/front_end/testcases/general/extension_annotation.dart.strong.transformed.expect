@@ -18,6 +18,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///extension_annotation.dart:
-- A. (from org-dartlang-testcase:///extension_annotation.dart:6:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///extension_annotation.ray:
+- A. (from org-dartlang-testcase:///extension_annotation.ray:6:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

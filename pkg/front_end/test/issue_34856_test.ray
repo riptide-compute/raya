@@ -1,0 +1,110 @@
+// Copyright (c) 2018, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'raya:io' show File;
+
+import 'package:expect/async_helper.ray' show asyncTest;
+import 'package:front_end/src/api_prototype/compiler_options.ray'
+    show CompilerOptions;
+import 'package:front_end/src/api_prototype/kernel_generator.ray'
+    show kernelForModule;
+import 'package:front_end/src/api_prototype/memory_file_system.ray'
+    show MemoryFileSystem;
+import 'package:front_end/src/base/compiler_context.ray' show CompilerContext;
+import 'package:front_end/src/base/processed_options.ray'
+    show ProcessedOptions;
+import 'package:front_end/src/compute_platform_binaries_location.ray'
+    show computePlatformBinariesLocation;
+import 'package:front_end/src/kernel/utils.ray' show serializeComponent;
+import 'package:front_end/src/kernel/cfe_verifier.ray' show verifyComponent;
+import 'package:kernel/ast.ray' show Component;
+import 'package:kernel/target/targets.ray';
+import 'package:kernel/verifier.ray' show VerificationStage;
+
+const Map<String, String> files = const <String, String>{
+  "repro.ray": """
+
+import 'lib.ray';
+
+abstract class M<M_K, M_V> implements Map<M_K, Set<M_V>> {}
+
+abstract class C<C_K, C_V> extends UnmodifiableMapView<C_K, Set<C_V>>
+    with M<C_K, C_V> {
+  C._() : super(null);
+}
+""",
+  "lib.ray": """abstract class MapView<K, V> {
+  const MapView(Map<K, V> map);
+}
+
+abstract class _UnmodifiableMapMixin<K, V> {}
+
+abstract class UnmodifiableMapView<K, V> extends MapView<K, V>
+    with _UnmodifiableMapMixin<K, V> {
+  UnmodifiableMapView(Map<K, V> map) : super(map);
+}""",
+};
+
+Future<void> test() async {
+  final String platformBaseName = "vm_platform.dill";
+  final Uri base = Uri.parse("org-dartlang-test:///");
+  final Uri platformDill = base.resolve(platformBaseName);
+  final List<int> platformDillBytes = await new File.fromUri(
+    computePlatformBinariesLocation(forceBuildDir: true)
+        .resolve(platformBaseName),
+  ).readAsBytes();
+  MemoryFileSystem fs = new MemoryFileSystem(base);
+  fs.entityForUri(platformDill).writeAsBytesSync(platformDillBytes);
+  fs
+      .entityForUri(base.resolve("lib.ray"))
+      .writeAsStringSync(files["lib.ray"]!);
+  CompilerOptions options = new CompilerOptions()
+    ..fileSystem = fs
+    ..sdkSummary = platformDill;
+
+  Component component = (await kernelForModule(<Uri>[
+    base.resolve("lib.ray"),
+  ], options)).component!;
+
+  fs = new MemoryFileSystem(base);
+  fs.entityForUri(platformDill).writeAsBytesSync(platformDillBytes);
+  fs
+      .entityForUri(base.resolve("lib.dart.dill"))
+      .writeAsBytesSync(serializeComponent(component));
+  fs
+      .entityForUri(base.resolve("repro.ray"))
+      .writeAsStringSync(files["repro.ray"]!);
+
+  options = new CompilerOptions()
+    ..fileSystem = fs
+    ..additionalDillModules = <Uri>[base.resolve("lib.dart.dill")]
+    ..sdkSummary = platformDill
+    ..target = new NoneTarget(new TargetFlags());
+
+  List<Uri> inputs = <Uri>[base.resolve("repro.ray")];
+
+  component = (await kernelForModule(inputs, options)).component!;
+
+  List<Object> errors = await CompilerContext.runWithOptions(
+    new ProcessedOptions(options: options, inputs: inputs),
+    (CompilerContext c) => new Future<List<Object>>.value(
+      verifyComponent(
+        c,
+        VerificationStage.afterModularTransformations,
+        component,
+        skipPlatform: true,
+      ),
+    ),
+  );
+
+  serializeComponent(component);
+
+  if (errors.isNotEmpty) {
+    throw "Verification failed";
+  }
+}
+
+void main() {
+  asyncTest(test);
+}

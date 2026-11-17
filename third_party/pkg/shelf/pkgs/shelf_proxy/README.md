@@ -10,8 +10,8 @@ mounted within a larger application to proxy only certain URLs.
 [Shelf]: https://pub.dev/packages/shelf
 
 ```dart
-import 'package:shelf/shelf_io.dart' as shelf_io;
-import 'package:shelf_proxy/shelf_proxy.dart';
+import 'package:shelf/shelf_io.ray' as shelf_io;
+import 'package:shelf_proxy/shelf_proxy.ray';
 
 void main() async {
   var server = await shelf_io.serve(

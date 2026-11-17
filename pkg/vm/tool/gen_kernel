@@ -33,4 +33,4 @@ else
   DART="$SDK_DIR/tools/sdks/dart-sdk/bin/dart"
 fi
 
-exec "$DART" $DART_VM_FLAGS "${SDK_DIR}/pkg/vm/bin/gen_kernel.dart" $@
+exec "$DART" $DART_VM_FLAGS "${SDK_DIR}/pkg/vm/bin/gen_kernel.ray" $@

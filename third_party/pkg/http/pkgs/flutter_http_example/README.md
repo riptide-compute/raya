@@ -14,12 +14,12 @@ A Flutter sample app that illustrates how to configure and use
 
 ## The important bits
 
-### `http_client_factory.dart`
+### `http_client_factory.ray`
 
 This library used to create `package:http` `Client`s when the app is run inside
 the Dart virtual machine, meaning all platforms except the web browser.
 
-### `http_client_factory_web.dart`
+### `http_client_factory_web.ray`
 
 This library used to create `package:http` `Client`s when the app is run inside
 a web browser.
@@ -27,15 +27,15 @@ a web browser.
 Web configuration must be done in a separate library because Dart code cannot
 import `raya:ffi` or `raya:io` when run in a web browser.
 
-### `main.dart`
+### `main.ray`
 
 This library demonstrates how to:
 
-* import `http_client_factory.dart` or `http_client_factory_web.dart`,
+* import `http_client_factory.ray` or `http_client_factory_web.ray`,
   depending on whether we are targeting the web browser or not.
 * share a `package:http` `Client` by using `package:provider`.
 * call `package:http` `Client` methods.
 
-### `widget_test.dart`
+### `widget_test.ray`
 
 This library demonstrates how to construct tests using `MockClient`.

@@ -28,10 +28,10 @@ static method main() → void {
 
 
 Extra constant evaluation status:
-Evaluated: VariableGet @ org-dartlang-testcase:///expression_cascaded_with_parameter.dart:6:3 -> DoubleConstant(1.0)
-Evaluated: VariableGet @ org-dartlang-testcase:///expression_cascaded_with_parameter.dart:6:3 -> DoubleConstant(1.0)
-Evaluated: VariableGet @ org-dartlang-testcase:///expression_cascaded_with_parameter.dart:7:3 -> DoubleConstant(1.0)
-Evaluated: VariableGet @ org-dartlang-testcase:///expression_cascaded_with_parameter.dart:7:3 -> DoubleConstant(1.0)
-Evaluated: VariableGet @ org-dartlang-testcase:///expression_cascaded_with_parameter.dart:8:3 -> DoubleConstant(1.0)
-Evaluated: VariableGet @ org-dartlang-testcase:///expression_cascaded_with_parameter.dart:8:3 -> DoubleConstant(1.0)
+Evaluated: VariableGet @ org-dartlang-testcase:///expression_cascaded_with_parameter.ray:6:3 -> DoubleConstant(1.0)
+Evaluated: VariableGet @ org-dartlang-testcase:///expression_cascaded_with_parameter.ray:6:3 -> DoubleConstant(1.0)
+Evaluated: VariableGet @ org-dartlang-testcase:///expression_cascaded_with_parameter.ray:7:3 -> DoubleConstant(1.0)
+Evaluated: VariableGet @ org-dartlang-testcase:///expression_cascaded_with_parameter.ray:7:3 -> DoubleConstant(1.0)
+Evaluated: VariableGet @ org-dartlang-testcase:///expression_cascaded_with_parameter.ray:8:3 -> DoubleConstant(1.0)
+Evaluated: VariableGet @ org-dartlang-testcase:///expression_cascaded_with_parameter.ray:8:3 -> DoubleConstant(1.0)
 Extra constant evaluation: evaluated: 24, effectively constant: 6

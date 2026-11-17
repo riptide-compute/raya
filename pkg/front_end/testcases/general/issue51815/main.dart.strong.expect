@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "main_lib.dart" as mai;
+import "main_lib.ray" as mai;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 static method foo(() → void f) → dynamic {}
 static method test() → dynamic

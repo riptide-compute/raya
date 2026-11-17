@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.dart:37:7: Error: The non-abstract class 'ConcreteSub' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.ray:37:7: Error: The non-abstract class 'ConcreteSub' is missing implementations for these members:
 //  - Interface1.extendedAbstractImplementedGetter
 //  - Interface1.extendedAbstractImplementedMultipleGetter
 //  - Interface2.extendedAbstractImplementedMultipleGetter
@@ -16,26 +16,26 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ConcreteSub extends AbstractClass {}
 //       ^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.dart:22:11: Context: 'Interface1.extendedAbstractImplementedGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.ray:22:11: Context: 'Interface1.extendedAbstractImplementedGetter' is defined here.
 //   int get extendedAbstractImplementedGetter => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.dart:26:11: Context: 'Interface1.extendedAbstractImplementedMultipleGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.ray:26:11: Context: 'Interface1.extendedAbstractImplementedMultipleGetter' is defined here.
 //   int get extendedAbstractImplementedMultipleGetter => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.dart:32:11: Context: 'Interface2.extendedAbstractImplementedMultipleGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.ray:32:11: Context: 'Interface2.extendedAbstractImplementedMultipleGetter' is defined here.
 //   int get extendedAbstractImplementedMultipleGetter => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.dart:8:11: Context: 'Super.extendedAbstractGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.ray:8:11: Context: 'Super.extendedAbstractGetter' is defined here.
 //   int get extendedAbstractGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.dart:12:11: Context: 'Super.extendedAbstractImplementedGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.ray:12:11: Context: 'Super.extendedAbstractImplementedGetter' is defined here.
 //   int get extendedAbstractImplementedGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.dart:16:11: Context: 'Super.extendedAbstractImplementedMultipleGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.ray:16:11: Context: 'Super.extendedAbstractImplementedMultipleGetter' is defined here.
 //   int get extendedAbstractImplementedMultipleGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.dart:39:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.ray:39:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
 //  - Interface1.extendedAbstractImplementedGetter
 //  - Interface1.extendedAbstractImplementedMultipleGetter
 //  - Interface2.extendedAbstractImplementedMultipleGetter
@@ -49,22 +49,22 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ConcreteClass extends Super implements Interface1, Interface2 {}
 //       ^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.dart:22:11: Context: 'Interface1.extendedAbstractImplementedGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.ray:22:11: Context: 'Interface1.extendedAbstractImplementedGetter' is defined here.
 //   int get extendedAbstractImplementedGetter => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.dart:26:11: Context: 'Interface1.extendedAbstractImplementedMultipleGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.ray:26:11: Context: 'Interface1.extendedAbstractImplementedMultipleGetter' is defined here.
 //   int get extendedAbstractImplementedMultipleGetter => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.dart:32:11: Context: 'Interface2.extendedAbstractImplementedMultipleGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.ray:32:11: Context: 'Interface2.extendedAbstractImplementedMultipleGetter' is defined here.
 //   int get extendedAbstractImplementedMultipleGetter => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.dart:8:11: Context: 'Super.extendedAbstractGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.ray:8:11: Context: 'Super.extendedAbstractGetter' is defined here.
 //   int get extendedAbstractGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.dart:12:11: Context: 'Super.extendedAbstractImplementedGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.ray:12:11: Context: 'Super.extendedAbstractImplementedGetter' is defined here.
 //   int get extendedAbstractImplementedGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.dart:16:11: Context: 'Super.extendedAbstractImplementedMultipleGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_getter.ray:16:11: Context: 'Super.extendedAbstractImplementedMultipleGetter' is defined here.
 //   int get extendedAbstractImplementedMultipleGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //

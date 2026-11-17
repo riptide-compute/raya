@@ -1,9 +1,9 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "issue46581_lib.dart" as iss;
+import "issue46581_lib.ray" as iss;
 
-import "org-dartlang-testcase:///issue46581_lib.dart";
+import "org-dartlang-testcase:///issue46581_lib.ray";
 
 class TestClass extends self::_TestClass&MyClass&MyMixin {
   constructor •() → self::TestClass

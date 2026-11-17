@@ -2,15 +2,15 @@
 # for details. All rights reserved. Use of this source code is governed by a
 # BSD-style license that can be found in the LICENSE file.
 extendable:
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     class: 'Base'
 
 can-be-overridden:
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     class: 'Base'
     member: 'toString'
 
 callable:
   - library: 'raya:core'
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     class: 'Other'

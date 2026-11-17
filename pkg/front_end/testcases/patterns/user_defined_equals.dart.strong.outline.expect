@@ -29,6 +29,6 @@ static method expect(dynamic expected, dynamic actual) → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///user_defined_equals.dart:13:25 -> InstanceConstant(const Class1{})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///user_defined_equals.dart:32:25 -> InstanceConstant(const Class2{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///user_defined_equals.ray:13:25 -> InstanceConstant(const Class1{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///user_defined_equals.ray:32:25 -> InstanceConstant(const Class2{})
 Extra constant evaluation: evaluated: 2, effectively constant: 2

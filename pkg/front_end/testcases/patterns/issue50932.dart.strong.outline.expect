@@ -2,7 +2,7 @@ library;
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///issue50932.dart" as self;
+import "org-dartlang-testcase:///issue50932.ray" as self;
 
 abstract class A extends core::Object {
   synthetic constructor •() → self::A

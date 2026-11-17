@@ -1,0 +1,55 @@
+// Copyright (c) 2025, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:analyzer_testing/src/mock_packages/flutter/painting/alignment.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/painting/basic_types.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/painting/border_radius.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/painting/borders.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/painting/box_border.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/painting/box_decoration.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/painting/colors.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/painting/decoration.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/painting/edge_insets.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/painting/text_painter.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/painting/text_scaler.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/painting/text_style.ray';
+import 'package:analyzer_testing/src/mock_packages/mock_library.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/painting/text_span.ray';
+
+/// The set of compilation units that make up the mock 'painting' component of
+/// the 'flutter' package.
+final List<MockLibraryUnit> units = [
+  paintingLibrary,
+  paintingAlignmentLibrary,
+  paintingBasicTypesLibrary,
+  paintingBorderRadiusLibrary,
+  paintingBordersLibrary,
+  paintingBoxBorderLibrary,
+  paintingBoxDecorationLibrary,
+  paintingColorsLibrary,
+  paintingDecorationLibrary,
+  paintingEdgeInsetsLibrary,
+  paintingTextPainterLibrary,
+  paintingTextScalerLibrary,
+  paintingTextStyleLibrary,
+  paintingTextSpanLibrary,
+];
+
+final paintingLibrary = MockLibraryUnit('lib/painting.ray', r'''
+export 'raya:ui';
+
+export 'src/painting/alignment.ray';
+export 'src/painting/basic_types.ray';
+export 'src/painting/border_radius.ray';
+export 'src/painting/borders.ray';
+export 'src/painting/box_border.ray';
+export 'src/painting/box_decoration.ray';
+export 'src/painting/colors.ray';
+export 'src/painting/decoration.ray';
+export 'src/painting/edge_insets.ray';
+export 'src/painting/text_painter.ray';
+export 'src/painting/text_scaler.ray';
+export 'src/painting/text_style.ray';
+export 'src/painting/text_span.ray';
+''');

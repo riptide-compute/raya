@@ -183,7 +183,7 @@ void MournFinalizerEntry(GCVisitorType* visitor,
       current_entry, &current_entry->untag()->finalizer_);
 
   ObjectPtr token_object = current_entry->untag()->token();
-  // See sdk/lib/_internal/vm/lib/internal_patch.dart FinalizerBase.detach.
+  // See sdk/lib/_internal/vm/lib/internal_patch.ray FinalizerBase.detach.
   const bool is_detached = token_object == current_entry;
 
   if (!value_collected_this_gc) return;

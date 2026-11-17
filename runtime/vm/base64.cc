@@ -9,7 +9,7 @@
 
 namespace dart {
 
-// Taken from lib/_http/crypto.dart
+// Taken from lib/_http/crypto.ray
 
 // Lookup table used for finding Base 64 alphabet index of a given byte.
 // -2 : Outside Base 64 alphabet.

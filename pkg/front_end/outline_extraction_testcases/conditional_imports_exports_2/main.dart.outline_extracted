@@ -1,17 +1,17 @@
-org-dartlang-testcase:///main.dart:
-import 'nonexisting.dart' if (raya.library.io) 'exists.dart';
-export 'nonexisting.dart' if (raya.library.html) 'exists2.dart' if (raya.library.io) 'exists.dart';
+org-dartlang-testcase:///main.ray:
+import 'nonexisting.ray' if (raya.library.io) 'exists.ray';
+export 'nonexisting.ray' if (raya.library.html) 'exists2.ray' if (raya.library.io) 'exists.ray';
 Foo x() {}
 
 
 
 
-org-dartlang-testcase:///exists2.dart:
+org-dartlang-testcase:///exists2.ray:
 class Foo2 {}
 
 
 
 
-org-dartlang-testcase:///exists.dart:
-export 'nonexisting.dart' if (raya.library.io) 'exists2.dart';
+org-dartlang-testcase:///exists.ray:
+export 'nonexisting.ray' if (raya.library.io) 'exists2.ray';
 class Foo {}

@@ -2,131 +2,131 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:7:12: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_uses.ray:7:12: Error: Type variables can't be used in static members.
 //   static C<T> staticMethod() {
 //            ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:8:11: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_uses.ray:8:11: Error: Type variables can't be used in static members.
 //     print(T); // Error
 //           ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:9:5: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_uses.ray:9:5: Error: Type variables can't be used in static members.
 //     T t; // Error
 //     ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:10:7: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_uses.ray:10:7: Error: Type variables can't be used in static members.
 //     C<T> l; // Error
 //       ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:11:9: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_uses.ray:11:9: Error: Type variables can't be used in static members.
 //     C<C<T>> ll; // Error
 //         ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:12:7: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_uses.ray:12:7: Error: Type variables can't be used in static members.
 //     <(T, int)>[]; // Error
 //       ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:13:8: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_uses.ray:13:8: Error: Type variables can't be used in static members.
 //     <({T a, int b})>[]; // Error
 //        ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:14:30: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_uses.ray:14:30: Error: Type variables can't be used in static members.
 //     <void Function<S extends T>()>[]; // Error
 //                              ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:15:13: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_uses.ray:15:13: Error: Type variables can't be used in static members.
 //     const C<T>(); // Error
 //             ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:16:12: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_uses.ray:16:12: Error: Type variables can't be used in static members.
 //     const <T>[]; // Error
 //            ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:17:14: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_uses.ray:17:14: Error: Type variables can't be used in static members.
 //     const <C<T>>[]; // Error
 //              ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:18:20: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_uses.ray:18:20: Error: Type variables can't be used in static members.
 //     const <Object>[T]; // Error
 //                    ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:19:28: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_uses.ray:19:28: Error: Type variables can't be used in static members.
 //     const <Object>[const C<T>()]; // Error
 //                            ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:20:13: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_uses.ray:20:13: Error: Type variables can't be used in static members.
 //     const <(T, int)>[]; // Error
 //             ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:21:14: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_uses.ray:21:14: Error: Type variables can't be used in static members.
 //     const <({T a, int b})>[]; // Error
 //              ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:22:36: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_uses.ray:22:36: Error: Type variables can't be used in static members.
 //     const <void Function<S extends T>()>[]; // Error
 //                                    ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:23:14: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_uses.ray:23:14: Error: Type variables can't be used in static members.
 //     const C<(T, int)>(); // Error
 //              ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:24:15: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_uses.ray:24:15: Error: Type variables can't be used in static members.
 //     const C<({T a, int b})>(); // Error
 //               ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:25:37: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_uses.ray:25:37: Error: Type variables can't be used in static members.
 //     const C<void Function<S extends T>()>(); // Error
 //                                     ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:37:13: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/type_variable_uses.ray:37:13: Error: Type variables can't be used as constants.
 //     const C<T>(); // Error
 //             ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:38:12: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/type_variable_uses.ray:38:12: Error: Type variables can't be used as constants.
 //     const <T>[]; // Error
 //            ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:39:14: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/type_variable_uses.ray:39:14: Error: Type variables can't be used as constants.
 //     const <C<T>>[]; // Error
 //              ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:40:20: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/type_variable_uses.ray:40:20: Error: Type variables can't be used as constants.
 //     const <Object>[T]; // Error
 //                    ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:41:28: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/type_variable_uses.ray:41:28: Error: Type variables can't be used as constants.
 //     const <Object>[const C<T>()]; // Error
 //                            ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:42:13: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/type_variable_uses.ray:42:13: Error: Type variables can't be used as constants.
 //     const <(T, int)>[]; // Error
 //             ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:43:14: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/type_variable_uses.ray:43:14: Error: Type variables can't be used as constants.
 //     const <({T a, int b})>[]; // Error
 //              ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:44:36: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/type_variable_uses.ray:44:36: Error: Type variables can't be used as constants.
 //     const <void Function<S extends T>()>[]; // Error
 //                                    ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:45:14: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/type_variable_uses.ray:45:14: Error: Type variables can't be used as constants.
 //     const C<(T, int)>(); // Error
 //              ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:46:15: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/type_variable_uses.ray:46:15: Error: Type variables can't be used as constants.
 //     const C<({T a, int b})>(); // Error
 //               ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:47:37: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/type_variable_uses.ray:47:37: Error: Type variables can't be used as constants.
 //     const C<void Function<S extends T>()>(); // Error
 //                                     ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:44:5: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/type_variable_uses.ray:44:5: Error: Type variables can't be used as constants.
 //     const <void Function<S extends T>()>[]; // Error
 //     ^
 //
-// pkg/front_end/testcases/general/type_variable_uses.dart:47:11: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/type_variable_uses.ray:47:11: Error: Type variables can't be used as constants.
 //     const C<void Function<S extends T>()>(); // Error
 //           ^
 //
@@ -199,6 +199,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///type_variable_uses.dart:
-- C. (from org-dartlang-testcase:///type_variable_uses.dart:6:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///type_variable_uses.ray:
+- C. (from org-dartlang-testcase:///type_variable_uses.ray:6:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

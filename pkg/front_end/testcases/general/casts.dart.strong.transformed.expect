@@ -19,16 +19,16 @@ static method main() → dynamic {
 
 
 Extra constant evaluation status:
-Evaluated: AsExpression @ org-dartlang-testcase:///casts.dart:6:12 -> StringConstant("")
-Evaluated: AsExpression @ org-dartlang-testcase:///casts.dart:7:11 -> IntConstant(1)
-Evaluated: AsExpression @ org-dartlang-testcase:///casts.dart:8:13 -> DoubleConstant(1.0)
-Evaluated: IsExpression @ org-dartlang-testcase:///casts.dart:10:12 -> BoolConstant(true)
-Evaluated: IsExpression @ org-dartlang-testcase:///casts.dart:11:12 -> BoolConstant(false)
-Evaluated: IsExpression @ org-dartlang-testcase:///casts.dart:12:12 -> BoolConstant(false)
-Evaluated: IsExpression @ org-dartlang-testcase:///casts.dart:14:11 -> BoolConstant(false)
-Evaluated: IsExpression @ org-dartlang-testcase:///casts.dart:15:11 -> BoolConstant(true)
-Evaluated: IsExpression @ org-dartlang-testcase:///casts.dart:16:11 -> BoolConstant(false)
-Evaluated: IsExpression @ org-dartlang-testcase:///casts.dart:18:13 -> BoolConstant(false)
-Evaluated: IsExpression @ org-dartlang-testcase:///casts.dart:19:13 -> BoolConstant(false)
-Evaluated: IsExpression @ org-dartlang-testcase:///casts.dart:20:13 -> BoolConstant(true)
+Evaluated: AsExpression @ org-dartlang-testcase:///casts.ray:6:12 -> StringConstant("")
+Evaluated: AsExpression @ org-dartlang-testcase:///casts.ray:7:11 -> IntConstant(1)
+Evaluated: AsExpression @ org-dartlang-testcase:///casts.ray:8:13 -> DoubleConstant(1.0)
+Evaluated: IsExpression @ org-dartlang-testcase:///casts.ray:10:12 -> BoolConstant(true)
+Evaluated: IsExpression @ org-dartlang-testcase:///casts.ray:11:12 -> BoolConstant(false)
+Evaluated: IsExpression @ org-dartlang-testcase:///casts.ray:12:12 -> BoolConstant(false)
+Evaluated: IsExpression @ org-dartlang-testcase:///casts.ray:14:11 -> BoolConstant(false)
+Evaluated: IsExpression @ org-dartlang-testcase:///casts.ray:15:11 -> BoolConstant(true)
+Evaluated: IsExpression @ org-dartlang-testcase:///casts.ray:16:11 -> BoolConstant(false)
+Evaluated: IsExpression @ org-dartlang-testcase:///casts.ray:18:13 -> BoolConstant(false)
+Evaluated: IsExpression @ org-dartlang-testcase:///casts.ray:19:13 -> BoolConstant(false)
+Evaluated: IsExpression @ org-dartlang-testcase:///casts.ray:20:13 -> BoolConstant(true)
 Extra constant evaluation: evaluated: 24, effectively constant: 12

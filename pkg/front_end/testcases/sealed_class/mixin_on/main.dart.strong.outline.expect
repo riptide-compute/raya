@@ -2,23 +2,23 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/sealed_class/mixin_on/main.dart:7:17: Error: The class 'SealedClass' can't be extended, implemented, or mixed in outside of its library because it's a sealed class.
+// pkg/front_end/testcases/sealed_class/mixin_on/main.ray:7:17: Error: The class 'SealedClass' can't be extended, implemented, or mixed in outside of its library because it's a sealed class.
 // mixin MClass on SealedClass {} /* Error */
 //                 ^
 //
-// pkg/front_end/testcases/sealed_class/mixin_on/main.dart:9:25: Error: The class 'SealedClass' can't be extended, implemented, or mixed in outside of its library because it's a sealed class.
+// pkg/front_end/testcases/sealed_class/mixin_on/main.ray:9:25: Error: The class 'SealedClass' can't be extended, implemented, or mixed in outside of its library because it's a sealed class.
 // mixin MClassMultiple on SealedClass, SealedClass2 {} /* Error */
 //                         ^
 //
-// pkg/front_end/testcases/sealed_class/mixin_on/main.dart:9:38: Error: The class 'SealedClass2' can't be extended, implemented, or mixed in outside of its library because it's a sealed class.
+// pkg/front_end/testcases/sealed_class/mixin_on/main.ray:9:38: Error: The class 'SealedClass2' can't be extended, implemented, or mixed in outside of its library because it's a sealed class.
 // mixin MClassMultiple on SealedClass, SealedClass2 {} /* Error */
 //                                      ^
 //
 import self as self;
-import "main_lib.dart" as mai;
+import "main_lib.ray" as mai;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 abstract class MClass extends mai::SealedClass /*isMixinDeclaration*/  {
 }

@@ -17,10 +17,10 @@ import "raya:_test_internal" as _te;
 import "raya:_internal";
 import "raya:_test_internal";
 
-@/* from org-dartlang-testcase:///patch_lib.dart */ #C1
+@/* from org-dartlang-testcase:///patch_lib.ray */ #C1
 class Class extends core::Object {
   @#C1
-  static factory /* from org-dartlang-testcase:///patch_lib.dart */ •() → self2::Class /* redirection-target: _te::ClassImpl::• */
+  static factory /* from org-dartlang-testcase:///patch_lib.ray */ •() → self2::Class /* redirection-target: _te::ClassImpl::• */
     return new _te::ClassImpl::•();
 }
 

@@ -59,7 +59,7 @@ peer request instead of sending an empty Map value.
 ## 2.1.0
 
 - Added `getProjectRoots` API.
-- Expose constant values from `dtd.dart`.
+- Expose constant values from `dtd.ray`.
 
 ## 2.0.0
 

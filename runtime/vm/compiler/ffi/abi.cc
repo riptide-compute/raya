@@ -13,7 +13,7 @@ namespace compiler {
 
 namespace ffi {
 
-// See pkg/vm/lib/transformations/ffi/abi.dart, which makes these assumptions.
+// See pkg/vm/lib/transformations/ffi/abi.ray, which makes these assumptions.
 struct AbiAlignmentDouble {
   int8_t use_one_byte;
   double d;

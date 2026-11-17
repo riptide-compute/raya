@@ -6,31 +6,31 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "lib.dart";
+      main.ray: |
+        import "lib.ray";
         void main() {
           var c = new C.e4();
         }
-      lib.dart: |
+      lib.ray: |
         class C {
           C();
           factory C.e4() async = C;
         }
     expectedLibraryCount: 2
     errors: true
-  - entry: main.dart
+  - entry: main.ray
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import "lib.dart";
+      main.ray: |
+        import "lib.ray";
         void main() {
           var c = new C.e4();
           print(c);
         }
-      lib.dart: |
+      lib.ray: |
         class C {
           C();
           factory C.e4() async = C;

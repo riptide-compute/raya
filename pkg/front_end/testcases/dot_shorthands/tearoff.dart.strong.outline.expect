@@ -35,5 +35,5 @@ static method main() → void
 
 
 Extra constant evaluation status:
-Evaluated: StaticGet @ org-dartlang-testcase:///tearoff.dart:11:4 -> InstanceConstant(const _Override{})
+Evaluated: StaticGet @ org-dartlang-testcase:///tearoff.ray:11:4 -> InstanceConstant(const _Override{})
 Extra constant evaluation: evaluated: 3, effectively constant: 1

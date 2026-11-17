@@ -5,13 +5,13 @@
 To see a list of all available benchmarks, run:
 
 ```
-dart benchmark/benchmarks.dart list
+dart benchmark/benchmarks.ray list
 ```
 
 To run an individual benchmark, run:
 
 ```
-dart benchmark/benchmarks.dart run <benchmark-id>
+dart benchmark/benchmarks.ray run <benchmark-id>
 ```
 
 ## How they're tested
@@ -23,7 +23,7 @@ as part of our normal CI test suite.
 To save time on the CI, we only run one iteration of each benchmark
 (`--repeat=1`), and we run the benchmark on a smaller data set (`--quick`).
 
-See `test/benchmark_test.dart`.
+See `test/benchmark_test.ray`.
 
 ## To add a new benchmark
 

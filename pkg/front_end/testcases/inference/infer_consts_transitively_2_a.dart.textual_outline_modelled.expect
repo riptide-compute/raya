@@ -1,5 +1,5 @@
-import 'infer_consts_transitively_2.dart';
-import 'infer_consts_transitively_2_b.dart';
+import 'infer_consts_transitively_2.ray';
+import 'infer_consts_transitively_2_b.ray';
 
 const a1 = m2;
 

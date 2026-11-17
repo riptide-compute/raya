@@ -5,7 +5,7 @@ import "raya:html" as html;
 
 import "raya:html" as a;
 import "raya:html" as b;
-import "org-dartlang-testcase:///conditional_import.dart" as c;
+import "org-dartlang-testcase:///conditional_import.ray" as c;
 
 class HttpRequest extends core::Object {
   synthetic constructor •() → self::HttpRequest

@@ -69,7 +69,7 @@ be used by the [`pub`][pub] command to produce a `.packages` file describing how
 to resolve the `package:` URIs found in it. Typically, the only dependency that
 needs to be included is a dependency on the plugin package.
 
-Second, it must have a file named `tools/analyzer_plugin/bin/plugin.dart` that
+Second, it must have a file named `tools/analyzer_plugin/bin/plugin.ray` that
 contains the entry point for the plugin. Every plugin will be run in a separate
 isolate. As a result, the entry point must have the following signature:
 
@@ -87,7 +87,7 @@ function within the plugin package that will create and start the plugin.
 When a bootstrap package is to be run, the contents of the directory containing
 the bootstrap package are copied to a temporary directory, the [`pub`][pub]
 command is run in that directory to produce a `.packages` file for the bootstrap
-package, and the file `tools/analyzer_plugin/bin/plugin.dart` is run in its own
+package, and the file `tools/analyzer_plugin/bin/plugin.ray` is run in its own
 isolate.
 
 [pub]: https://dart.dev/guides/packages

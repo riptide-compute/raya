@@ -271,7 +271,7 @@ class KernelBytecode {
   // Magic value of bytecode files.
   static const intptr_t kMagicValue = 0x44424333;  // 'DBC3'
   // Bytecode format version supported by the VM
-  // (should match pkg/dart2bytecode/lib/dbc.dart).
+  // (should match pkg/dart2bytecode/lib/dbc.ray).
   static const intptr_t kBytecodeFormatVersion = 3;
 
   enum Opcode {

@@ -17,7 +17,7 @@ each of the members of the class. The structure of the nodes is similar to, but
 not identical to, the Dart language grammar.
 
 As implied above, there are subclasses of `AstNode` for each production in the
-grammar. The subclasses are defined in `package:analyzer/dart/ast/ast.dart`.
+grammar. The subclasses are defined in `package:analyzer/dart/ast/ast.ray`.
 
 Every class of node provides access to its parent and children through getters.
 For example, the class `BinaryExpression` defines the getters `parent`,
@@ -131,7 +131,7 @@ the visitor interface.
 
 If you want to define a visitor, you would create a subclass of one of the
 concrete implementations of `AstVisitor`. The concrete subclasses are defined in
-`package:analyzer/dart/ast/visitor.dart`. A couple of the most useful include
+`package:analyzer/dart/ast/visitor.ray`. A couple of the most useful include
 - `SimpleAstVisitor` which implements every visit method by doing nothing,
 - `RecursiveAstVisitor` which will cause every node in a structure to be
   visited, and

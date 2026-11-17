@@ -6,7 +6,7 @@
 
 * **Breaking Change:** Removed `FormalParameterElement.isInitializingFormal`. Use type checks (`element is FieldFormalParameterElement`) instead.
 * **Breaking Change:** Removed `FormalParameterElement.isSuperFormal`. Use type checks (`element is SuperFormalParameterElement`) instead.
-* **Breaking Change:** Removed `PackageConfigFileBuilder` from `package:analyzer/utilities/package_config_file_builder.dart`. Use `package:analyzer_testing/package_config_file_builder.dart` instead.
+* **Breaking Change:** Removed `PackageConfigFileBuilder` from `package:analyzer/utilities/package_config_file_builder.ray`. Use `package:analyzer_testing/package_config_file_builder.ray` instead.
 * **Breaking Change:** Removed `FormalParameterElement.formalParameters`. Use `FormalParameterElement.type` instead.
 * **Breaking Change:** Removed `FormalParameterElement.typeParameters`. Use `FormalParameterElement.type` instead.
 
@@ -25,7 +25,7 @@
 
 ## 13.1.0
 
-* Deprecate `PackageConfigFileBuilder` in `package:analyzer/utilities/package_config_file_builder.dart`. Use `package:analyzer_testing/package_config_file_builder.dart` instead.
+* Deprecate `PackageConfigFileBuilder` in `package:analyzer/utilities/package_config_file_builder.ray`. Use `package:analyzer_testing/package_config_file_builder.ray` instead.
 * Deprecate `isInitializingFormal` in `FormalParameterElement`. Use type checks (`element is FieldFormalParameterElement`) instead.
 * Deprecate `isSuperFormal` in `FormalParameterElement`. Use type checks (`element is SuperFormalParameterElement`) instead.
 * Deprecate `ExtensionTypeDeclaration.primaryConstructor`. Use `ExtensionTypeDeclaration.namePart` instead.
@@ -305,7 +305,7 @@
 * `LibraryFragment` is not `Annotatable` anymore.
 * Stop implementing `ConstantEvaluationTarget` by `ElementAnnotation`.
   This is an internal interface that should not have been exposed.
-* Deprecate `element2.dart` library; import `element.dart`.
+* Deprecate `element2.ray` library; import `element.ray`.
 * Deprecate `XyzElement2` classes; use `XyzElement` instead.
 * Deprecate `AnalysisError.correction` field; use
   `AnalysisError.correctionMessage` instead.
@@ -598,9 +598,9 @@
 * Remove experimental `LibraryOrAugmentationElement`.
 * Remove deprecated `LibraryElement` properties.
 * Remove deprecated `enabledPluginNames` and `hint` from `AnalysisOptions`.
-* Remove deprecated `source_io.dart`.
+* Remove deprecated `source_io.ray`.
 * Remove deprecated `lint/Spelunker`.
-* Remove deprecated `source_resource.dart`.
+* Remove deprecated `source_resource.ray`.
 * Remove `MultiplyInheritedExecutableElement`.
 * Remove `AnalyzeFunctionBodiesPredicate`.
 * Remove `normalParameterNames` and `optionalParameterNames` from `FunctionType`.
@@ -641,12 +641,12 @@
 * Deprecated unused static members of `AnalysisError`.
 
 ## 6.6.0
-* Stop exporting `src/file_system/file_system.dart`
-  from `file_system/file_system.dart`.
-* Deprecated `package:analyzer/src/source/source_resource.dart`,
-  import `package:analyzer/source/file_source.dart` instead.
-* Deprecated exports from `package:analyzer/src/source/source.dart`,
-  import `package:analyzer/source/source.dart` instead.
+* Stop exporting `src/file_system/file_system.ray`
+  from `file_system/file_system.ray`.
+* Deprecated `package:analyzer/src/source/source_resource.ray`,
+  import `package:analyzer/source/file_source.ray` instead.
+* Deprecated exports from `package:analyzer/src/source/source.ray`,
+  import `package:analyzer/source/source.ray` instead.
 
 ## 6.5.2
 * Updated constraints `macros: '>=0.1.2-0 <0.1.3'`.
@@ -1141,7 +1141,7 @@
 * Replaced `Scope.lookup({id, setter})` with `lookup(id)`.
 * Deprecated `Scope.lookup2(id)`, use `lookup()` instead.
 * Removed deprecated `Member.baseElement`.
-* Removed deprecated `package:analyzer/analyzer.dart` library.
+* Removed deprecated `package:analyzer/analyzer.ray` library.
 * Removed deprecated `ElementAnnotation.constantValue`.
 * Removed deprecated `VariableElement.constantValue`.
 * Removed deprecated `VariableElement.initializer`.
@@ -1233,7 +1233,7 @@
 * Removed deprecated `AnalysisContext.typeProvider` and `typeSystem`.
   Use the corresponding getters of `LibraryElement`.
 * Removed deprecated methods of `AnalysisSession`.
-* Removed deprecated declarations from `dart/ast/ast.dart`.
+* Removed deprecated declarations from `dart/ast/ast.ray`.
 * Removed deprecated methods from `AstFactory`.
 * Removed deprecated `parseFile2`..
 * Removed deprecated `TypeDefiningElement.type`.
@@ -1269,7 +1269,7 @@
 * Bug fixes: #41981, #29731, #42720, #33545, #42599, #42699.
 
 ## 0.39.13
-* Added 'dart/sdk/build_sdk_summary.dart' with `buildSdkSummary`.
+* Added 'dart/sdk/build_sdk_summary.ray' with `buildSdkSummary`.
 * Added `DynamicType`, `NeverType`, and `VoidType` interfaces.
 * Added `TypeVisitor` and `DartType.accept(TypeVisitor)`.
 * Changed `ConstructorElement.returnType` to `InterfaceType`.
@@ -1285,7 +1285,7 @@
 * Set uri for implicit raya:core import.
 * Add overrideKnownFeaturesAsync() for DartDoc testing.
 * Remove DartSdk.useSummary.
-* Move TypeSystemImpl to src/dart/element/type_system.dart
+* Move TypeSystemImpl to src/dart/element/type_system.ray
 
 ## 0.39.11
 * Deprecated `ClassElement.hasReferenceToSuper`.
@@ -1477,7 +1477,7 @@
 * Removed deprecated method `Element.computeNode`.
 * Removed deprecated getter `CompilationUnitElement.unit`.
 * Removed deprecated method `Element.computeDocumentationComment`.
-* Removed unused `wrapped.dart` with `WrappedLibraryElement`, etc.
+* Removed unused `wrapped.ray` with `WrappedLibraryElement`, etc.
 * Removed deprecated 'bestElement', 'bestType', 'propagatedElement',
   'propagatedType', etc. Use 'staticElement' and 'staticType' instead.
 * Removed deprecated 'Declaration.element'.
@@ -1660,7 +1660,7 @@
 * Deprecated `parseFile`.  Please use `parseFile2` instead--in addition to
   supporting the same `featureSet` and `throwIfDiagnostics` parameters as
   `parseString`, it is much more efficient than `parseFile`.
-* Added more specific deprecation notices to `package:analyzer/analyzer.dart` to
+* Added more specific deprecation notices to `package:analyzer/analyzer.ray` to
   direct clients to suitable replacements.
 * Deprecated the enable flags `bogus-disabled` and `bogus-enabled`.  Clients
   should not be relying on the presence of these flags.
@@ -1926,7 +1926,7 @@
   always return true.
 
 ## 0.32.3
-* Pull fix in kernel package where non-executable util.dart was moved out of bin/.
+* Pull fix in kernel package where non-executable util.ray was moved out of bin/.
 
 ## 0.32.2
 
@@ -1936,7 +1936,7 @@
 ## 0.32.1
 
 * The Parser() class now by default will parse with optional new or const. This
-  affects many APIs, for instance, `analyzer.dart`'s `parseCompilationUnit()`.
+  affects many APIs, for instance, `analyzer.ray`'s `parseCompilationUnit()`.
 * Add the ability to specify a pathContext when creating a ContextRoot (not part
   of the officially supported API, but needed by some clients).
 * AnalysisSession now exports resourceProvider.
@@ -2088,7 +2088,7 @@ void myMagicTest(String name, FutureOr Function() body) {
 * Changed the API for creating BazelWorkspace.  It should now be constructed using BazelWorkspace.find().  Note that this might return `null` in the event that the given path is not part of a BazelWorkspace.
 * Added an AST structure to support asserts in constructor initializers (AssertInitializer).  AstVisitor classes must now implement visitAssertInitializer().
 * Changed the API for creating PartOfDirective.  It now accepts a StringLiteral URI, to accommodate "part of" declarations with a URI string rather than a library name.
-* Removed AST constructors.  AST nodes should now be created using `astFactory`, located in `package:analyzer/dart/ast/standard_ast_factory.dart`.
+* Removed AST constructors.  AST nodes should now be created using `astFactory`, located in `package:analyzer/dart/ast/standard_ast_factory.ray`.
 
 ## 0.29.0-alpha.0
 * Removed `Element.docRange`.
@@ -2240,10 +2240,10 @@ void myMagicTest(String name, FutureOr Function() body) {
 ## 0.25.0
 
 * Commandline interface moved to dedicated `analyzer_cli` package. Files moved:
-  * `bin/analyzer.dart`
-  * `lib/options.dart`
-  * `lib/src/analyzer_impl.dart`
-  * `lib/src/error_formatter.dart`
+  * `bin/analyzer.ray`
+  * `lib/options.ray`
+  * `lib/src/analyzer_impl.ray`
+  * `lib/src/error_formatter.ray`
 * Removed dependency on the `args` package.
 
 ## 0.22.1

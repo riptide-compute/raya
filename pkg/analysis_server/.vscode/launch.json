@@ -11,7 +11,7 @@
             "name": "test: all",
             "request": "launch",
             "type": "dart",
-            "program": "test/test_all.dart",
+            "program": "test/test_all.ray",
         },
         {
             "name": "Dart - Integration Tests",

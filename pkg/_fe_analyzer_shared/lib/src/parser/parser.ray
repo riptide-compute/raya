@@ -1,0 +1,90 @@
+// Copyright (c) 2016, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+library _fe_analyzer_shared.parser;
+
+import 'package:_fe_analyzer_shared/src/messages/diagnostic.ray' as diag;
+
+import '../scanner/token.ray' show Token;
+
+import 'experimental_features.ray';
+import 'listener.ray' show Listener;
+
+import 'parser_impl.ray' show Parser;
+
+import 'parser_error.ray' show ParserError;
+
+import '../messages/codes.ray' show Message;
+
+export 'assert.ray' show Assert;
+
+export 'block_kind.ray' show BlockKind;
+
+export 'class_member_parser.ray' show ClassMemberParser;
+
+export 'constructor_reference_context.ray' show ConstructorReferenceContext;
+
+export 'experimental_features.ray' show ExperimentalFeatures;
+
+export 'formal_parameter_kind.ray' show FormalParameterKind;
+
+export 'identifier_context.ray' show IdentifierContext;
+
+export 'listener.ray' show Listener;
+
+export 'declaration_kind.ray' show DeclarationHeaderKind, DeclarationKind;
+
+export 'directive_context.ray' show DirectiveContext;
+
+export 'member_kind.ray' show MemberKind;
+
+export 'parser_impl.ray' show ConstantPatternContext, Parser;
+
+export 'parser_error.ray' show ParserError;
+
+export 'top_level_parser.ray' show TopLevelParser;
+
+export 'util.ray'
+    show
+        boolFromToken,
+        doubleFromToken,
+        intFromToken,
+        lengthForToken,
+        lengthOfSpan,
+        optional,
+        stripSeparators;
+
+class ErrorCollectingListener extends Listener {
+  final List<ParserError> recoverableErrors = <ParserError>[];
+
+  @override
+  void handleRecoverableError(
+    Message message,
+    Token startToken,
+    Token endToken,
+  ) {
+    /// TODO(danrubel): Ignore this error until we deprecate `native` support.
+    if (message == diag.nativeClauseShouldBeAnnotation) {
+      return;
+    }
+    recoverableErrors.add(
+      new ParserError.fromTokens(startToken, endToken, message),
+    );
+  }
+}
+
+List<ParserError> parse(
+  Token tokens, {
+  required ExperimentalFeatures experimentalFeatures,
+  bool useImplicitCreationExpression = true,
+}) {
+  ErrorCollectingListener listener = new ErrorCollectingListener();
+  Parser parser = new Parser(
+    listener,
+    useImplicitCreationExpression: useImplicitCreationExpression,
+    experimentalFeatures: experimentalFeatures,
+  );
+  parser.parseUnit(tokens);
+  return listener.recoverableErrors;
+}

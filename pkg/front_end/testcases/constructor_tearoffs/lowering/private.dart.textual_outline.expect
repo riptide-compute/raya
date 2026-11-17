@@ -1,4 +1,4 @@
-import 'private_lib.dart';
+import 'private_lib.ray';
 
 mixin M {}
 

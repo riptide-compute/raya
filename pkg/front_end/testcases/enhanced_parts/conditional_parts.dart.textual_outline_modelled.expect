@@ -1,3 +1,3 @@
-part 'conditional_parts_part2.dart' if (raya.library.io) 'conditional_parts_part1.dart';
+part 'conditional_parts_part2.ray' if (raya.library.io) 'conditional_parts_part1.ray';
 
 test() {}

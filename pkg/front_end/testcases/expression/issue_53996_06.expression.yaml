@@ -8,7 +8,7 @@
 # `-DDFE_VERBOSE=true`, e.g.
 # ```
 # out/ReleaseX64/dart -DDFE_VERBOSE=true --enable-vm-service \
-# --disable-service-auth-codes --pause_isolates_on_start inputFile.dart
+# --disable-service-auth-codes --pause_isolates_on_start inputFile.ray
 # ```
 # and then issuing the expression compilation.
 
@@ -37,6 +37,6 @@ method: "A.named"
 position: "#A"
 static: false
 offset: 76
-scriptUri: main.dart
+scriptUri: main.ray
 expression: |
   list

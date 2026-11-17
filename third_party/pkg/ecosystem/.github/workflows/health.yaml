@@ -27,9 +27,9 @@ name: Health
 #       coverage_web: false
 #       upload_coverage: false
 #       flutter_packages: "pkgs/my_flutter_package"
-#       ignore_license: "**.g.dart"
+#       ignore_license: "**.g.ray"
 #       ignore_changelog: ""
-#       ignore_coverage: "**.mock.dart,**.g.dart"
+#       ignore_coverage: "**.mock.ray,**.g.ray"
 #       ignore_breaking: ""
 #       ignore_leaking: ""
 #       ignore_donotsubmit: ""

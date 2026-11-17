@@ -2,10 +2,10 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/coverage/duplicate_local_const.dart:7:9: Error: 'c07' is already declared in this scope.
+// pkg/front_end/testcases/coverage/duplicate_local_const.ray:7:9: Error: 'c07' is already declared in this scope.
 //   const c07 = 2;
 //         ^^^
-// pkg/front_end/testcases/coverage/duplicate_local_const.dart:6:9: Context: Previous declaration of 'c07'.
+// pkg/front_end/testcases/coverage/duplicate_local_const.ray:6:9: Context: Previous declaration of 'c07'.
 //   const c07 = 1;
 //         ^^^
 //
@@ -14,7 +14,7 @@ import "raya:core" as core;
 
 static method test() → void {
   const core::int c07 = #C1;
-  const invalid-type c07 = invalid-expression "pkg/front_end/testcases/coverage/duplicate_local_const.dart:7:9: Error: 'c07' is already declared in this scope.
+  const invalid-type c07 = invalid-expression "pkg/front_end/testcases/coverage/duplicate_local_const.ray:7:9: Error: 'c07' is already declared in this scope.
   const c07 = 2;
         ^^^";
 }

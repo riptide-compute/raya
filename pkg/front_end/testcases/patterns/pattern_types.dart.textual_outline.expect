@@ -1,6 +1,6 @@
-import 'pattern_types_lib1.dart';
+import 'pattern_types_lib1.ray';
 
-import 'pattern_types_lib2.dart';
+import 'pattern_types_lib2.ray';
 
 typedef Dynamic = dynamic;
 

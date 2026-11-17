@@ -331,7 +331,7 @@ class BytecodeReaderHelper : public ValueObject {
 
  private:
   // These constants should match corresponding constants in class ObjectHandle
-  // (pkg/dart2bytecode/lib/object_table.dart).
+  // (pkg/dart2bytecode/lib/object_table.ray).
   static const int kReferenceBit = 1 << 0;
   static const int kIndexShift = 1;
   static const int kKindShift = 1;
@@ -606,7 +606,7 @@ class BytecodeReader : public AllStatic {
 
 class BytecodeSourcePositionsIterator : ValueObject {
   // These constants should match corresponding constants in class
-  // SourcePositions (pkg/dart2bytecode/lib/source_positions.dart).
+  // SourcePositions (pkg/dart2bytecode/lib/source_positions.ray).
   static const intptr_t kNoSourcePosition = -1;
   static const intptr_t kSyntheticFlag = 1 << 0;
   static const intptr_t kYieldPointFlag = 1 << 1;

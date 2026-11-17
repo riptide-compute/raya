@@ -1,9 +1,9 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "main_lib.dart" as mai;
+import "main_lib.ray" as mai;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 class SliverConstraints extends core::Object {
   synthetic constructor •() → self::SliverConstraints
@@ -34,7 +34,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/crashes/crash_01/main_lib.dart:6:3: Error: Type 'Constraints' not found.
+// pkg/front_end/testcases/general/crashes/crash_01/main_lib.ray:6:3: Error: Type 'Constraints' not found.
 //   Constraints get constraints {}
 //   ^^^^^^^^^^^
 //

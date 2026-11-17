@@ -2,22 +2,22 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/class_modifiers/invalid_enum_modifiers.dart:5:1: Error: Enums can't be declared to be 'base'.
+// pkg/front_end/testcases/class_modifiers/invalid_enum_modifiers.ray:5:1: Error: Enums can't be declared to be 'base'.
 // Try removing the keyword 'base'.
 // base enum Base { v }
 // ^^^^
 //
-// pkg/front_end/testcases/class_modifiers/invalid_enum_modifiers.dart:6:1: Error: Enums can't be declared to be 'final'.
+// pkg/front_end/testcases/class_modifiers/invalid_enum_modifiers.ray:6:1: Error: Enums can't be declared to be 'final'.
 // Try removing the keyword 'final'.
 // final enum Final { v }
 // ^^^^^
 //
-// pkg/front_end/testcases/class_modifiers/invalid_enum_modifiers.dart:7:1: Error: Enums can't be declared to be 'interface'.
+// pkg/front_end/testcases/class_modifiers/invalid_enum_modifiers.ray:7:1: Error: Enums can't be declared to be 'interface'.
 // Try removing the keyword 'interface'.
 // interface enum Interface { v }
 // ^^^^^^^^^
 //
-// pkg/front_end/testcases/class_modifiers/invalid_enum_modifiers.dart:8:1: Error: Enums can't be declared to be 'sealed'.
+// pkg/front_end/testcases/class_modifiers/invalid_enum_modifiers.ray:8:1: Error: Enums can't be declared to be 'sealed'.
 // Try removing the keyword 'sealed'.
 // sealed enum Sealed { v }
 // ^^^^^^
@@ -77,10 +77,10 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///invalid_enum_modifiers.dart:
-- Base. (from org-dartlang-testcase:///invalid_enum_modifiers.dart:5:11)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- Final. (from org-dartlang-testcase:///invalid_enum_modifiers.dart:6:12)
-- Interface. (from org-dartlang-testcase:///invalid_enum_modifiers.dart:7:16)
-- Sealed. (from org-dartlang-testcase:///invalid_enum_modifiers.dart:8:13)
+org-dartlang-testcase:///invalid_enum_modifiers.ray:
+- Base. (from org-dartlang-testcase:///invalid_enum_modifiers.ray:5:11)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- Final. (from org-dartlang-testcase:///invalid_enum_modifiers.ray:6:12)
+- Interface. (from org-dartlang-testcase:///invalid_enum_modifiers.ray:7:16)
+- Sealed. (from org-dartlang-testcase:///invalid_enum_modifiers.ray:8:13)

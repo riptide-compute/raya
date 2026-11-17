@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/issue42459.dart:10:7: Error: A value must be explicitly returned from a non-void function.
+// pkg/front_end/testcases/nnbd/issue42459.ray:10:7: Error: A value must be explicitly returned from a non-void function.
 //       return;
 //       ^
 //
@@ -15,7 +15,7 @@ static method test() → dynamic {
       return 1;
     }
     else {
-      return invalid-expression "pkg/front_end/testcases/nnbd/issue42459.dart:10:7: Error: A value must be explicitly returned from a non-void function.
+      return invalid-expression "pkg/front_end/testcases/nnbd/issue42459.ray:10:7: Error: A value must be explicitly returned from a non-void function.
       return;
       ^" in null;
     }

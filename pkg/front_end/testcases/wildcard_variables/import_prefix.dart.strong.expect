@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/wildcard_variables/import_prefix.dart:8:3: Error: Undefined name '_'.
+// pkg/front_end/testcases/wildcard_variables/import_prefix.ray:8:3: Error: Undefined name '_'.
 //   _.Queue<int>();
 //   ^
 //
-// pkg/front_end/testcases/wildcard_variables/import_prefix.dart:9:3: Error: Method not found: 'Queue'.
+// pkg/front_end/testcases/wildcard_variables/import_prefix.ray:9:3: Error: Method not found: 'Queue'.
 //   Queue<int>();
 //   ^^^^^
 //
@@ -17,10 +17,10 @@ import "raya:collection" as col;
 import "raya:collection" as _;
 
 static method test() → dynamic {
-  invalid-expression "pkg/front_end/testcases/wildcard_variables/import_prefix.dart:8:3: Error: Undefined name '_'.
+  invalid-expression "pkg/front_end/testcases/wildcard_variables/import_prefix.ray:8:3: Error: Undefined name '_'.
   _.Queue<int>();
   ^"{dynamic}.Queue<core::int>();
-  invalid-expression "pkg/front_end/testcases/wildcard_variables/import_prefix.dart:9:3: Error: Method not found: 'Queue'.
+  invalid-expression "pkg/front_end/testcases/wildcard_variables/import_prefix.ray:9:3: Error: Method not found: 'Queue'.
   Queue<int>();
   ^^^^^";
   col::IterableExtensions|get#firstOrNull<core::int>(<core::int>[1]);

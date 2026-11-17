@@ -2,15 +2,15 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/inc_dec.dart:27:13: Error: A value of type 'E' can't be assigned to a variable of type 'F?'.
-//  - 'E' is from 'pkg/front_end/testcases/general/inc_dec.dart'.
-//  - 'F' is from 'pkg/front_end/testcases/general/inc_dec.dart'.
+// pkg/front_end/testcases/general/inc_dec.ray:27:13: Error: A value of type 'E' can't be assigned to a variable of type 'F?'.
+//  - 'E' is from 'pkg/front_end/testcases/general/inc_dec.ray'.
+//  - 'F' is from 'pkg/front_end/testcases/general/inc_dec.ray'.
 //   F? f = D?.staticE++; // Error
 //             ^
 //
-// pkg/front_end/testcases/general/inc_dec.dart:28:15: Error: A value of type 'G' can't be assigned to a variable of type 'H?'.
-//  - 'G' is from 'pkg/front_end/testcases/general/inc_dec.dart'.
-//  - 'H' is from 'pkg/front_end/testcases/general/inc_dec.dart'.
+// pkg/front_end/testcases/general/inc_dec.ray:28:15: Error: A value of type 'G' can't be assigned to a variable of type 'H?'.
+//  - 'G' is from 'pkg/front_end/testcases/general/inc_dec.ray'.
+//  - 'H' is from 'pkg/front_end/testcases/general/inc_dec.ray'.
 //   H? h = ++D?.staticE; // Error
 //               ^
 //
@@ -54,14 +54,14 @@ class I extends self::G implements self::H {
     ;
 }
 static method method() → dynamic {
-  self::F? f = invalid-expression "pkg/front_end/testcases/general/inc_dec.dart:27:13: Error: A value of type 'E' can't be assigned to a variable of type 'F?'.
- - 'E' is from 'pkg/front_end/testcases/general/inc_dec.dart'.
- - 'F' is from 'pkg/front_end/testcases/general/inc_dec.dart'.
+  self::F? f = invalid-expression "pkg/front_end/testcases/general/inc_dec.ray:27:13: Error: A value of type 'E' can't be assigned to a variable of type 'F?'.
+ - 'E' is from 'pkg/front_end/testcases/general/inc_dec.ray'.
+ - 'F' is from 'pkg/front_end/testcases/general/inc_dec.ray'.
   F? f = D?.staticE++; // Error
             ^" in (let final self::E #t1 = self::D::staticE in let final void #t2 = self::D::staticE = #t1.{self::E::+}(1){(core::int) → self::G} in #t1) as{TypeError} self::F?;
-  self::H? h = invalid-expression "pkg/front_end/testcases/general/inc_dec.dart:28:15: Error: A value of type 'G' can't be assigned to a variable of type 'H?'.
- - 'G' is from 'pkg/front_end/testcases/general/inc_dec.dart'.
- - 'H' is from 'pkg/front_end/testcases/general/inc_dec.dart'.
+  self::H? h = invalid-expression "pkg/front_end/testcases/general/inc_dec.ray:28:15: Error: A value of type 'G' can't be assigned to a variable of type 'H?'.
+ - 'G' is from 'pkg/front_end/testcases/general/inc_dec.ray'.
+ - 'H' is from 'pkg/front_end/testcases/general/inc_dec.ray'.
   H? h = ++D?.staticE; // Error
               ^" in (self::D::staticE = self::D::staticE.{self::E::+}(1){(core::int) → self::G}) as{TypeError} self::H?;
 }

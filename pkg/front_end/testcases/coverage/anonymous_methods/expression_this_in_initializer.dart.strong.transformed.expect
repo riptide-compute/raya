@@ -31,8 +31,8 @@ constants  {
 }
 
 Extra constant evaluation status:
-Evaluated: Let @ org-dartlang-testcase:///expression_this_in_initializer.dart:9:16 -> IntConstant(42)
-Evaluated: Let @ org-dartlang-testcase:///expression_this_in_initializer.dart:10:16 -> IntConstant(3)
-Evaluated: VariableGet @ org-dartlang-testcase:///expression_this_in_initializer.dart:11:21 -> StaticTearOffConstant(f)
-Evaluated: VariableGet @ org-dartlang-testcase:///expression_this_in_initializer.dart:12:25 -> StringConstant("def")
+Evaluated: Let @ org-dartlang-testcase:///expression_this_in_initializer.ray:9:16 -> IntConstant(42)
+Evaluated: Let @ org-dartlang-testcase:///expression_this_in_initializer.ray:10:16 -> IntConstant(3)
+Evaluated: VariableGet @ org-dartlang-testcase:///expression_this_in_initializer.ray:11:21 -> StaticTearOffConstant(f)
+Evaluated: VariableGet @ org-dartlang-testcase:///expression_this_in_initializer.ray:12:25 -> StringConstant("def")
 Extra constant evaluation: evaluated: 13, effectively constant: 4

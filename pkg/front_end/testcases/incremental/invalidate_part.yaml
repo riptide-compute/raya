@@ -5,20 +5,20 @@
 # Invalidate a part file.
 
 type: basic
-entry: a.dart
+entry: a.ray
 invalidate:
-  - b.dart
+  - b.ray
 sources:
-  a.dart: |
+  a.ray: |
     library a;
-    import 'c.dart';
-    part 'b.dart';
-  b.dart: |
+    import 'c.ray';
+    part 'b.ray';
+  b.ray: |
     part of a;
     b() { print("b"); }
-  c.dart: |
+  c.ray: |
     library c;
-    part 'd.dart';
-  d.dart: |
+    part 'd.ray';
+  d.ray: |
     part of c;
     d() { print("d"); }

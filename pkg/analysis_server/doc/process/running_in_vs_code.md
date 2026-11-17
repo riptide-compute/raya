@@ -15,7 +15,7 @@ server from source.
 - Add a `dart.analyzerPath` setting, pointing to the analysis servers's entry
   script:
   ```
-  "dart.analyzerPath": "/Users/developer/dart-sdk/sdk/pkg/analysis_server/bin/server.dart"
+  "dart.analyzerPath": "/Users/developer/dart-sdk/sdk/pkg/analysis_server/bin/server.ray"
   ```
 - Add `dart.sdkPath` pointing to an SDK that is compatible with the version of
   the source code being run (such as a recent [bleeding edge build][1]):
@@ -105,7 +105,7 @@ This should connect the debugger to the server running in the other VS Code
 window. If everything has worked you can add breakpoints in the server code and
 trigger them by interacting with the server in the test project. To test this is
 working, add a breakpoint to the top of `TextDocumentChangeHandler._changeFile`
-in `lib/src/lsp/handlers/handler_text_document_changes.dart` and modify a file
+in `lib/src/lsp/handlers/handler_text_document_changes.ray` and modify a file
 in the test project to ensure the breakpoint is hit and you can evaluate
 values using the Debug Console, watch window or hovering over a variable.
 

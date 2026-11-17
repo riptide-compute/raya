@@ -182,7 +182,7 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///issue54070.dart:
-- AssertIdentical. (from org-dartlang-testcase:///issue54070.dart:15:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- AssertIdentical.not (from org-dartlang-testcase:///issue54070.dart:17:9)
+org-dartlang-testcase:///issue54070.ray:
+- AssertIdentical. (from org-dartlang-testcase:///issue54070.ray:15:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- AssertIdentical.not (from org-dartlang-testcase:///issue54070.ray:17:9)

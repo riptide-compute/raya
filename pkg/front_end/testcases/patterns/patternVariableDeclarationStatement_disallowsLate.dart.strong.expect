@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/patterns/patternVariableDeclarationStatement_disallowsLate.dart:6:3: Error: A pattern variable declaration may not use the `late` keyword.
+// pkg/front_end/testcases/patterns/patternVariableDeclarationStatement_disallowsLate.ray:6:3: Error: A pattern variable declaration may not use the `late` keyword.
 // Try removing the keyword `late`.
 //   late var (_) = x;
 //   ^^^^

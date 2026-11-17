@@ -14,11 +14,11 @@ protoc \
     google/protobuf/*.proto
 
 # Remove empty .pbenum files.
-rm lib/well_known_types/google/protobuf/any.pbenum.dart
-rm lib/well_known_types/google/protobuf/api.pbenum.dart
-rm lib/well_known_types/google/protobuf/duration.pbenum.dart
-rm lib/well_known_types/google/protobuf/empty.pbenum.dart
-rm lib/well_known_types/google/protobuf/field_mask.pbenum.dart
-rm lib/well_known_types/google/protobuf/source_context.pbenum.dart
-rm lib/well_known_types/google/protobuf/timestamp.pbenum.dart
-rm lib/well_known_types/google/protobuf/wrappers.pbenum.dart
+rm lib/well_known_types/google/protobuf/any.pbenum.ray
+rm lib/well_known_types/google/protobuf/api.pbenum.ray
+rm lib/well_known_types/google/protobuf/duration.pbenum.ray
+rm lib/well_known_types/google/protobuf/empty.pbenum.ray
+rm lib/well_known_types/google/protobuf/field_mask.pbenum.ray
+rm lib/well_known_types/google/protobuf/source_context.pbenum.ray
+rm lib/well_known_types/google/protobuf/timestamp.pbenum.ray
+rm lib/well_known_types/google/protobuf/wrappers.pbenum.ray

@@ -50,6 +50,6 @@ static method throws(() → void f) → dynamic {
 
 
 Extra constant evaluation status:
-Evaluated: VariableGet @ org-dartlang-testcase:///covariant_generic.dart:43:44 -> IntConstant(3)
-Evaluated: VariableGet @ org-dartlang-testcase:///covariant_generic.dart:44:44 -> DoubleConstant(2.5)
+Evaluated: VariableGet @ org-dartlang-testcase:///covariant_generic.ray:43:44 -> IntConstant(3)
+Evaluated: VariableGet @ org-dartlang-testcase:///covariant_generic.ray:44:44 -> DoubleConstant(2.5)
 Extra constant evaluation: evaluated: 73, effectively constant: 2

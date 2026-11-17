@@ -6,7 +6,7 @@ description: |
   Regenerate bindings with `dart run ffigen --config ffigen.yaml`.
 language: 'objc'
 output:
-  bindings: 'lib/src/native_cupertino_bindings.dart'
+  bindings: 'lib/src/native_cupertino_bindings.ray'
   objc-bindings: 'src/native_cupertino_bindings.m'
 headers:
   entry-points:

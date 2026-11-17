@@ -1,16 +1,16 @@
 library;
 import self as self;
-import "main_lib1.dart" as mai;
+import "main_lib1.ray" as mai;
 additionalExports = (mai::main)
 
-export "org-dartlang-testcase:///main_lib1.dart";
+export "org-dartlang-testcase:///main_lib1.ray";
 
 
 library;
 import self as mai;
-import "main_lib2.dart" as mai2;
+import "main_lib2.ray" as mai2;
 
-import "org-dartlang-testcase:///main_lib2.dart";
+import "org-dartlang-testcase:///main_lib2.ray";
 
 static method main() → dynamic {
   new mai2::_Class::•();

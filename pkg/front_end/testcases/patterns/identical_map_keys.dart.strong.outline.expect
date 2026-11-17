@@ -20,6 +20,6 @@ static method test() → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///identical_map_keys.dart:11:12 -> InstanceConstant(const C{})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///identical_map_keys.dart:12:12 -> InstanceConstant(const C{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///identical_map_keys.ray:11:12 -> InstanceConstant(const C{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///identical_map_keys.ray:12:12 -> InstanceConstant(const C{})
 Extra constant evaluation: evaluated: 2, effectively constant: 2

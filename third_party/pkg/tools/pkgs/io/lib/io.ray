@@ -1,0 +1,10 @@
+// Copyright (c) 2017, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+export 'src/copy_path.ray' show copyPath, copyPathSync;
+export 'src/exit_code.ray' show ExitCode;
+export 'src/permissions.ray' show isExecutable;
+export 'src/process_manager.ray' show ProcessManager, Spawn, StartProcess;
+export 'src/shared_stdin.ray' show SharedStdIn, sharedStdIn;
+export 'src/shell_words.ray' show shellSplit;

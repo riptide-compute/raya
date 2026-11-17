@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:41:7: Error: The non-abstract class 'ConcreteSub' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:41:7: Error: The non-abstract class 'ConcreteSub' is missing implementations for these members:
 //  - Interface1.extendedAbstractCovariantImplementedField
 //  - Interface1.extendedAbstractImplementedCovariantField
 //  - Interface1.implementsMultipleCovariantField1
@@ -22,44 +22,44 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ConcreteSub extends AbstractClass {}
 //       ^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:22:7: Context: 'Interface1.extendedAbstractCovariantImplementedField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:22:7: Context: 'Interface1.extendedAbstractCovariantImplementedField' is defined here.
 //   int extendedAbstractCovariantImplementedField = 0;
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:26:17: Context: 'Interface1.extendedAbstractImplementedCovariantField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:26:17: Context: 'Interface1.extendedAbstractImplementedCovariantField' is defined here.
 //   covariant int extendedAbstractImplementedCovariantField = 0;
 //                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:28:17: Context: 'Interface1.implementsMultipleCovariantField1' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:28:17: Context: 'Interface1.implementsMultipleCovariantField1' is defined here.
 //   covariant int implementsMultipleCovariantField1 = 0;
 //                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:30:7: Context: 'Interface1.implementsMultipleCovariantField2' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:30:7: Context: 'Interface1.implementsMultipleCovariantField2' is defined here.
 //   int implementsMultipleCovariantField2 = 0;
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:34:7: Context: 'Interface2.implementsMultipleCovariantField1' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:34:7: Context: 'Interface2.implementsMultipleCovariantField1' is defined here.
 //   int implementsMultipleCovariantField1 = 0;
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:36:17: Context: 'Interface2.implementsMultipleCovariantField2' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:36:17: Context: 'Interface2.implementsMultipleCovariantField2' is defined here.
 //   covariant int implementsMultipleCovariantField2 = 0;
 //                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:8:26: Context: 'Super.extendedAbstractCovariantField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:8:26: Context: 'Super.extendedAbstractCovariantField' is defined here.
 //   abstract covariant int extendedAbstractCovariantField;
 //                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:8:26: Context: 'Super.extendedAbstractCovariantField=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:8:26: Context: 'Super.extendedAbstractCovariantField=' is defined here.
 //   abstract covariant int extendedAbstractCovariantField;
 //                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:12:26: Context: 'Super.extendedAbstractCovariantImplementedField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:12:26: Context: 'Super.extendedAbstractCovariantImplementedField' is defined here.
 //   abstract covariant int extendedAbstractCovariantImplementedField;
 //                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:12:26: Context: 'Super.extendedAbstractCovariantImplementedField=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:12:26: Context: 'Super.extendedAbstractCovariantImplementedField=' is defined here.
 //   abstract covariant int extendedAbstractCovariantImplementedField;
 //                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:16:16: Context: 'Super.extendedAbstractImplementedCovariantField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:16:16: Context: 'Super.extendedAbstractImplementedCovariantField' is defined here.
 //   abstract int extendedAbstractImplementedCovariantField;
 //                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:16:16: Context: 'Super.extendedAbstractImplementedCovariantField=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:16:16: Context: 'Super.extendedAbstractImplementedCovariantField=' is defined here.
 //   abstract int extendedAbstractImplementedCovariantField;
 //                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:43:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:43:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
 //  - Interface1.extendedAbstractCovariantImplementedField
 //  - Interface1.extendedAbstractImplementedCovariantField
 //  - Interface1.implementsMultipleCovariantField1
@@ -79,40 +79,40 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ConcreteClass extends Super implements Interface1, Interface2 {}
 //       ^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:22:7: Context: 'Interface1.extendedAbstractCovariantImplementedField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:22:7: Context: 'Interface1.extendedAbstractCovariantImplementedField' is defined here.
 //   int extendedAbstractCovariantImplementedField = 0;
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:26:17: Context: 'Interface1.extendedAbstractImplementedCovariantField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:26:17: Context: 'Interface1.extendedAbstractImplementedCovariantField' is defined here.
 //   covariant int extendedAbstractImplementedCovariantField = 0;
 //                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:28:17: Context: 'Interface1.implementsMultipleCovariantField1' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:28:17: Context: 'Interface1.implementsMultipleCovariantField1' is defined here.
 //   covariant int implementsMultipleCovariantField1 = 0;
 //                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:30:7: Context: 'Interface1.implementsMultipleCovariantField2' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:30:7: Context: 'Interface1.implementsMultipleCovariantField2' is defined here.
 //   int implementsMultipleCovariantField2 = 0;
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:34:7: Context: 'Interface2.implementsMultipleCovariantField1' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:34:7: Context: 'Interface2.implementsMultipleCovariantField1' is defined here.
 //   int implementsMultipleCovariantField1 = 0;
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:36:17: Context: 'Interface2.implementsMultipleCovariantField2' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:36:17: Context: 'Interface2.implementsMultipleCovariantField2' is defined here.
 //   covariant int implementsMultipleCovariantField2 = 0;
 //                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:8:26: Context: 'Super.extendedAbstractCovariantField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:8:26: Context: 'Super.extendedAbstractCovariantField' is defined here.
 //   abstract covariant int extendedAbstractCovariantField;
 //                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:8:26: Context: 'Super.extendedAbstractCovariantField=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:8:26: Context: 'Super.extendedAbstractCovariantField=' is defined here.
 //   abstract covariant int extendedAbstractCovariantField;
 //                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:12:26: Context: 'Super.extendedAbstractCovariantImplementedField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:12:26: Context: 'Super.extendedAbstractCovariantImplementedField' is defined here.
 //   abstract covariant int extendedAbstractCovariantImplementedField;
 //                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:12:26: Context: 'Super.extendedAbstractCovariantImplementedField=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:12:26: Context: 'Super.extendedAbstractCovariantImplementedField=' is defined here.
 //   abstract covariant int extendedAbstractCovariantImplementedField;
 //                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:16:16: Context: 'Super.extendedAbstractImplementedCovariantField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:16:16: Context: 'Super.extendedAbstractImplementedCovariantField' is defined here.
 //   abstract int extendedAbstractImplementedCovariantField;
 //                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.dart:16:16: Context: 'Super.extendedAbstractImplementedCovariantField=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_field.ray:16:16: Context: 'Super.extendedAbstractImplementedCovariantField=' is defined here.
 //   abstract int extendedAbstractImplementedCovariantField;
 //                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //

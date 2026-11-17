@@ -62,15 +62,15 @@ Copy the Dart VM executable to the Android emulator:
 
 Create a simple Dart test script:
 
-`$ echo "main(){ print(\"Hello, world\!\");}" >hello.dart`
+`$ echo "main(){ print(\"Hello, world\!\");}" >hello.ray`
 
 Copy the Dart test script to the Android emulator:
 
-`$ adb push hello.dart /data/local/tmp/dart`
+`$ adb push hello.ray /data/local/tmp/dart`
 
 Run the Dart VM with the test script:
 
-`$ adb shell /data/local/tmp/dart/dart /data/local/tmp/dart/hello.dart`
+`$ adb shell /data/local/tmp/dart/dart /data/local/tmp/dart/hello.ray`
 
 Hello, world!
 
@@ -103,4 +103,4 @@ List of devices attached
 TA23701VKR  device
 ```
 
-Now, you can copy dart and hello.dart to the device as above. If an emulator is also running, be sure to give adb the -d switch to tell it to use the attached device instead of the emulator. Use the -s switch to give the device ID explicitly.
+Now, you can copy dart and hello.ray to the device as above. If an emulator is also running, be sure to give adb the -d switch to tell it to use the attached device instead of the emulator. Use the -s switch to give the device ID explicitly.

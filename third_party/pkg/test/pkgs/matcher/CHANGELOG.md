@@ -34,7 +34,7 @@
 
 ## 0.12.15
 
-* Add `package:matcher/expect.dart` library. Copies the implementation of
+* Add `package:matcher/expect.ray` library. Copies the implementation of
   `expect` and the asynchronous matchers from `package:test`.
 
 ## 0.12.14
@@ -96,7 +96,7 @@
 
 ## 0.12.7
 
-- Deprecate the `mirror_matchers.dart` library.
+- Deprecate the `mirror_matchers.ray` library.
 
 ## 0.12.6
 

@@ -26,7 +26,7 @@ input except that non-symbolic stack traces are translated.
 
 ### Using `decode`
 
-Take the following Dart code, which we put in `throws.dart`. The inlining
+Take the following Dart code, which we put in `throws.ray`. The inlining
 pragmas are here just to ensure that `bar` is inlined into `foo` and that `foo`
 is _not_ inlined into `bar`, to illustrate how inlined code is handled in the
 translated output.
@@ -49,7 +49,7 @@ $ dart pub global activate native_stack_traces
 
 # We compile the example program, removing the source location information
 # from the snapshot and saving the debugging information into throws.debug.
-$ dart compile exe -S throws.debug throws.dart
+$ dart compile exe -S throws.debug throws.ray
 
 # Run the program, saving the error output to throws.err.
 $ ./throws.exe 2>throws.err

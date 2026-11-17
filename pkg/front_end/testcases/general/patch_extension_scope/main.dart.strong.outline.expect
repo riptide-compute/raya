@@ -15,12 +15,12 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/patch_extension_scope/patch_lib1.dart:45:11: Error: Can't inject public 'NamedInjectedExtension1' into 'raya:test'.
+// pkg/front_end/testcases/general/patch_extension_scope/patch_lib1.ray:45:11: Error: Can't inject public 'NamedInjectedExtension1' into 'raya:test'.
 // Make 'NamedInjectedExtension1' private, or make sure injected library has "dart" scheme and is private (e.g. "raya:_internal").
 // extension NamedInjectedExtension1 on Class /* Error */ {
 //           ^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/patch_extension_scope/patch_lib2.dart:45:11: Error: Can't inject public 'NamedInjectedExtension2' into 'raya:test'.
+// pkg/front_end/testcases/general/patch_extension_scope/patch_lib2.ray:45:11: Error: Can't inject public 'NamedInjectedExtension2' into 'raya:test'.
 // Make 'NamedInjectedExtension2' private, or make sure injected library has "dart" scheme and is private (e.g. "raya:_internal").
 // extension NamedInjectedExtension2 on Class /* Error */ {
 //           ^^^^^^^^^^^^^^^^^^^^^^^
@@ -32,16 +32,16 @@ import "raya:core" as core;
 import "raya:_internal";
 import "raya:_internal";
 
-@/* from org-dartlang-testcase:///patch_lib1.dart */ _in::patch
-@/* from org-dartlang-testcase:///patch_lib2.dart */ _in::patch
+@/* from org-dartlang-testcase:///patch_lib1.ray */ _in::patch
+@/* from org-dartlang-testcase:///patch_lib2.ray */ _in::patch
 class Class extends core::Object {
   synthetic constructor •() → test::Class
     ;
   method _method() → void
     ;
-  method /* from org-dartlang-testcase:///patch_lib1.dart */ _method1() → void
+  method /* from org-dartlang-testcase:///patch_lib1.ray */ _method1() → void
     ;
-  method /* from org-dartlang-testcase:///patch_lib2.dart */ _method2() → void
+  method /* from org-dartlang-testcase:///patch_lib2.ray */ _method2() → void
     ;
 }
 extension Extension on test::Class {
@@ -56,25 +56,25 @@ extension /* unnamed */ _extension#1 on test::Class {
   method _unnamedExtensionPrivateMethod = test::_extension#1|_unnamedExtensionPrivateMethod;
   method tearoff _unnamedExtensionPrivateMethod = test::_extension#1|get#_unnamedExtensionPrivateMethod;
 }
-extension /* unnamed */ _extension#2 on test::Class { // from org-dartlang-testcase:///patch_lib1.dart
+extension /* unnamed */ _extension#2 on test::Class { // from org-dartlang-testcase:///patch_lib1.ray
   method unnamedInjectedExtensionMethod1 = test::_extension#2|unnamedInjectedExtensionMethod1;
   method tearoff unnamedInjectedExtensionMethod1 = test::_extension#2|get#unnamedInjectedExtensionMethod1;
   method _unnamedInjectedExtensionPrivateMethod1 = test::_extension#2|_unnamedInjectedExtensionPrivateMethod1;
   method tearoff _unnamedInjectedExtensionPrivateMethod1 = test::_extension#2|get#_unnamedInjectedExtensionPrivateMethod1;
 }
-extension /* unnamed */ _extension#3 on test::Class { // from org-dartlang-testcase:///patch_lib2.dart
+extension /* unnamed */ _extension#3 on test::Class { // from org-dartlang-testcase:///patch_lib2.ray
   method unnamedInjectedExtensionMethod2 = test::_extension#3|unnamedInjectedExtensionMethod2;
   method tearoff unnamedInjectedExtensionMethod2 = test::_extension#3|get#unnamedInjectedExtensionMethod2;
   method _unnamedInjectedExtensionPrivateMethod2 = test::_extension#3|_unnamedInjectedExtensionPrivateMethod2;
   method tearoff _unnamedInjectedExtensionPrivateMethod2 = test::_extension#3|get#_unnamedInjectedExtensionPrivateMethod2;
 }
-extension NamedInjectedExtension1 on test::Class { // from org-dartlang-testcase:///patch_lib1.dart
+extension NamedInjectedExtension1 on test::Class { // from org-dartlang-testcase:///patch_lib1.ray
   method namedInjectedExtensionMethod1 = test::NamedInjectedExtension1|namedInjectedExtensionMethod1;
   method tearoff namedInjectedExtensionMethod1 = test::NamedInjectedExtension1|get#namedInjectedExtensionMethod1;
   method _namedInjectedExtensionPrivateMethod1 = test::NamedInjectedExtension1|_namedInjectedExtensionPrivateMethod1;
   method tearoff _namedInjectedExtensionPrivateMethod1 = test::NamedInjectedExtension1|get#_namedInjectedExtensionPrivateMethod1;
 }
-extension NamedInjectedExtension2 on test::Class { // from org-dartlang-testcase:///patch_lib2.dart
+extension NamedInjectedExtension2 on test::Class { // from org-dartlang-testcase:///patch_lib2.ray
   method namedInjectedExtensionMethod2 = test::NamedInjectedExtension2|namedInjectedExtensionMethod2;
   method tearoff namedInjectedExtensionMethod2 = test::NamedInjectedExtension2|get#namedInjectedExtensionMethod2;
   method _namedInjectedExtensionPrivateMethod2 = test::NamedInjectedExtension2|_namedInjectedExtensionPrivateMethod2;
@@ -98,45 +98,45 @@ static extension-member method _extension#1|_unnamedExtensionPrivateMethod(lower
   ;
 static extension-member method _extension#1|get#_unnamedExtensionPrivateMethod(lowered final test::Class #this) → () → void
   return () → void => test::_extension#1|_unnamedExtensionPrivateMethod(#this);
-static method /* from org-dartlang-testcase:///patch_lib1.dart */ _method1(test::Class c) → void
+static method /* from org-dartlang-testcase:///patch_lib1.ray */ _method1(test::Class c) → void
   ;
-static extension-member method /* from org-dartlang-testcase:///patch_lib1.dart */ NamedInjectedExtension1|namedInjectedExtensionMethod1(lowered final test::Class #this) → void
+static extension-member method /* from org-dartlang-testcase:///patch_lib1.ray */ NamedInjectedExtension1|namedInjectedExtensionMethod1(lowered final test::Class #this) → void
   ;
-static extension-member method /* from org-dartlang-testcase:///patch_lib1.dart */ NamedInjectedExtension1|get#namedInjectedExtensionMethod1(lowered final test::Class #this) → () → void
+static extension-member method /* from org-dartlang-testcase:///patch_lib1.ray */ NamedInjectedExtension1|get#namedInjectedExtensionMethod1(lowered final test::Class #this) → () → void
   return () → void => test::NamedInjectedExtension1|namedInjectedExtensionMethod1(#this);
-static extension-member method /* from org-dartlang-testcase:///patch_lib1.dart */ NamedInjectedExtension1|_namedInjectedExtensionPrivateMethod1(lowered final test::Class #this) → void
+static extension-member method /* from org-dartlang-testcase:///patch_lib1.ray */ NamedInjectedExtension1|_namedInjectedExtensionPrivateMethod1(lowered final test::Class #this) → void
   ;
-static extension-member method /* from org-dartlang-testcase:///patch_lib1.dart */ NamedInjectedExtension1|get#_namedInjectedExtensionPrivateMethod1(lowered final test::Class #this) → () → void
+static extension-member method /* from org-dartlang-testcase:///patch_lib1.ray */ NamedInjectedExtension1|get#_namedInjectedExtensionPrivateMethod1(lowered final test::Class #this) → () → void
   return () → void => test::NamedInjectedExtension1|_namedInjectedExtensionPrivateMethod1(#this);
-static extension-member method /* from org-dartlang-testcase:///patch_lib1.dart */ _extension#2|unnamedInjectedExtensionMethod1(lowered final test::Class #this) → void
+static extension-member method /* from org-dartlang-testcase:///patch_lib1.ray */ _extension#2|unnamedInjectedExtensionMethod1(lowered final test::Class #this) → void
   ;
-static extension-member method /* from org-dartlang-testcase:///patch_lib1.dart */ _extension#2|get#unnamedInjectedExtensionMethod1(lowered final test::Class #this) → () → void
+static extension-member method /* from org-dartlang-testcase:///patch_lib1.ray */ _extension#2|get#unnamedInjectedExtensionMethod1(lowered final test::Class #this) → () → void
   return () → void => test::_extension#2|unnamedInjectedExtensionMethod1(#this);
-static extension-member method /* from org-dartlang-testcase:///patch_lib1.dart */ _extension#2|_unnamedInjectedExtensionPrivateMethod1(lowered final test::Class #this) → void
+static extension-member method /* from org-dartlang-testcase:///patch_lib1.ray */ _extension#2|_unnamedInjectedExtensionPrivateMethod1(lowered final test::Class #this) → void
   ;
-static extension-member method /* from org-dartlang-testcase:///patch_lib1.dart */ _extension#2|get#_unnamedInjectedExtensionPrivateMethod1(lowered final test::Class #this) → () → void
+static extension-member method /* from org-dartlang-testcase:///patch_lib1.ray */ _extension#2|get#_unnamedInjectedExtensionPrivateMethod1(lowered final test::Class #this) → () → void
   return () → void => test::_extension#2|_unnamedInjectedExtensionPrivateMethod1(#this);
-static method /* from org-dartlang-testcase:///patch_lib2.dart */ _method2(test::Class c) → void
+static method /* from org-dartlang-testcase:///patch_lib2.ray */ _method2(test::Class c) → void
   ;
-static extension-member method /* from org-dartlang-testcase:///patch_lib2.dart */ NamedInjectedExtension2|namedInjectedExtensionMethod2(lowered final test::Class #this) → void
+static extension-member method /* from org-dartlang-testcase:///patch_lib2.ray */ NamedInjectedExtension2|namedInjectedExtensionMethod2(lowered final test::Class #this) → void
   ;
-static extension-member method /* from org-dartlang-testcase:///patch_lib2.dart */ NamedInjectedExtension2|get#namedInjectedExtensionMethod2(lowered final test::Class #this) → () → void
+static extension-member method /* from org-dartlang-testcase:///patch_lib2.ray */ NamedInjectedExtension2|get#namedInjectedExtensionMethod2(lowered final test::Class #this) → () → void
   return () → void => test::NamedInjectedExtension2|namedInjectedExtensionMethod2(#this);
-static extension-member method /* from org-dartlang-testcase:///patch_lib2.dart */ NamedInjectedExtension2|_namedInjectedExtensionPrivateMethod2(lowered final test::Class #this) → void
+static extension-member method /* from org-dartlang-testcase:///patch_lib2.ray */ NamedInjectedExtension2|_namedInjectedExtensionPrivateMethod2(lowered final test::Class #this) → void
   ;
-static extension-member method /* from org-dartlang-testcase:///patch_lib2.dart */ NamedInjectedExtension2|get#_namedInjectedExtensionPrivateMethod2(lowered final test::Class #this) → () → void
+static extension-member method /* from org-dartlang-testcase:///patch_lib2.ray */ NamedInjectedExtension2|get#_namedInjectedExtensionPrivateMethod2(lowered final test::Class #this) → () → void
   return () → void => test::NamedInjectedExtension2|_namedInjectedExtensionPrivateMethod2(#this);
-static extension-member method /* from org-dartlang-testcase:///patch_lib2.dart */ _extension#3|unnamedInjectedExtensionMethod2(lowered final test::Class #this) → void
+static extension-member method /* from org-dartlang-testcase:///patch_lib2.ray */ _extension#3|unnamedInjectedExtensionMethod2(lowered final test::Class #this) → void
   ;
-static extension-member method /* from org-dartlang-testcase:///patch_lib2.dart */ _extension#3|get#unnamedInjectedExtensionMethod2(lowered final test::Class #this) → () → void
+static extension-member method /* from org-dartlang-testcase:///patch_lib2.ray */ _extension#3|get#unnamedInjectedExtensionMethod2(lowered final test::Class #this) → () → void
   return () → void => test::_extension#3|unnamedInjectedExtensionMethod2(#this);
-static extension-member method /* from org-dartlang-testcase:///patch_lib2.dart */ _extension#3|_unnamedInjectedExtensionPrivateMethod2(lowered final test::Class #this) → void
+static extension-member method /* from org-dartlang-testcase:///patch_lib2.ray */ _extension#3|_unnamedInjectedExtensionPrivateMethod2(lowered final test::Class #this) → void
   ;
-static extension-member method /* from org-dartlang-testcase:///patch_lib2.dart */ _extension#3|get#_unnamedInjectedExtensionPrivateMethod2(lowered final test::Class #this) → () → void
+static extension-member method /* from org-dartlang-testcase:///patch_lib2.ray */ _extension#3|get#_unnamedInjectedExtensionPrivateMethod2(lowered final test::Class #this) → () → void
   return () → void => test::_extension#3|_unnamedInjectedExtensionPrivateMethod2(#this);
 
 
 Extra constant evaluation status:
-Evaluated: FileUriExpression @ org-dartlang-testcase:///patch_lib1.dart:8:1 -> InstanceConstant(const _Patch{})
-Evaluated: FileUriExpression @ org-dartlang-testcase:///patch_lib2.dart:8:1 -> InstanceConstant(const _Patch{})
+Evaluated: FileUriExpression @ org-dartlang-testcase:///patch_lib1.ray:8:1 -> InstanceConstant(const _Patch{})
+Evaluated: FileUriExpression @ org-dartlang-testcase:///patch_lib2.ray:8:1 -> InstanceConstant(const _Patch{})
 Extra constant evaluation: evaluated: 38, effectively constant: 2

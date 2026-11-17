@@ -2,12 +2,12 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/super_parameters/circular_dependency_inference.dart:17:7: Error: Can't infer the type of 'foo': circularity found during type inference.
+// pkg/front_end/testcases/super_parameters/circular_dependency_inference.ray:17:7: Error: Can't infer the type of 'foo': circularity found during type inference.
 // Specify the type explicitly.
 //   var foo = B2.new; // Error.
 //       ^^^
 //
-// pkg/front_end/testcases/super_parameters/circular_dependency_inference.dart:26:7: Error: Can't infer the type of 'foo': circularity found during type inference.
+// pkg/front_end/testcases/super_parameters/circular_dependency_inference.ray:26:7: Error: Can't infer the type of 'foo': circularity found during type inference.
 // Specify the type explicitly.
 //   var foo = C3.new; // Error.
 //       ^^^

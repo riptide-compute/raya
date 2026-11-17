@@ -2,74 +2,74 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/private_member_access.dart:8:5: Error: The getter '_privateField' isn't defined for the type 'Class'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.dart'.
+// pkg/front_end/testcases/general/private_member_access.ray:8:5: Error: The getter '_privateField' isn't defined for the type 'Class'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.ray'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named '_privateField'.
 //   c._privateField;
 //     ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/private_member_access.dart:9:5: Error: The setter '_privateField' isn't defined for the type 'Class'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.dart'.
+// pkg/front_end/testcases/general/private_member_access.ray:9:5: Error: The setter '_privateField' isn't defined for the type 'Class'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.ray'.
 // Try correcting the name to the name of an existing setter, or defining a setter or field named '_privateField'.
 //   c._privateField = 42;
 //     ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/private_member_access.dart:10:5: Error: The getter '_privateMethod' isn't defined for the type 'Class'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.dart'.
+// pkg/front_end/testcases/general/private_member_access.ray:10:5: Error: The getter '_privateMethod' isn't defined for the type 'Class'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.ray'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named '_privateMethod'.
 //   c._privateMethod;
 //     ^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/private_member_access.dart:11:5: Error: The method '_privateMethod' isn't defined for the type 'Class'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.dart'.
+// pkg/front_end/testcases/general/private_member_access.ray:11:5: Error: The method '_privateMethod' isn't defined for the type 'Class'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.ray'.
 // Try correcting the name to the name of an existing method, or defining a method named '_privateMethod'.
 //   c._privateMethod();
 //     ^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/private_member_access.dart:12:5: Error: The getter '_privateField' isn't defined for the type 'Class'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.dart'.
+// pkg/front_end/testcases/general/private_member_access.ray:12:5: Error: The getter '_privateField' isn't defined for the type 'Class'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.ray'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named '_privateField'.
 //   c._privateField += 42;
 //     ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/private_member_access.dart:12:5: Error: The setter '_privateField' isn't defined for the type 'Class'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.dart'.
+// pkg/front_end/testcases/general/private_member_access.ray:12:5: Error: The setter '_privateField' isn't defined for the type 'Class'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.ray'.
 // Try correcting the name to the name of an existing setter, or defining a setter or field named '_privateField'.
 //   c._privateField += 42;
 //     ^^^^^^^^^^^^^
 //
 import self as self;
-import "private_member_access_lib.dart" as pri;
+import "private_member_access_lib.ray" as pri;
 
-import "org-dartlang-testcase:///private_member_access_lib.dart";
+import "org-dartlang-testcase:///private_member_access_lib.ray";
 
 static method method(pri::Class c) → dynamic {
-  invalid-expression "pkg/front_end/testcases/general/private_member_access.dart:8:5: Error: The getter '_privateField' isn't defined for the type 'Class'.
- - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.dart'.
+  invalid-expression "pkg/front_end/testcases/general/private_member_access.ray:8:5: Error: The getter '_privateField' isn't defined for the type 'Class'.
+ - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.ray'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named '_privateField'.
   c._privateField;
     ^^^^^^^^^^^^^" in c{<unresolved>}._privateField;
-  invalid-expression "pkg/front_end/testcases/general/private_member_access.dart:9:5: Error: The setter '_privateField' isn't defined for the type 'Class'.
- - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.dart'.
+  invalid-expression "pkg/front_end/testcases/general/private_member_access.ray:9:5: Error: The setter '_privateField' isn't defined for the type 'Class'.
+ - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.ray'.
 Try correcting the name to the name of an existing setter, or defining a setter or field named '_privateField'.
   c._privateField = 42;
     ^^^^^^^^^^^^^" in c.{<unresolved>}_privateField = 42;
-  invalid-expression "pkg/front_end/testcases/general/private_member_access.dart:10:5: Error: The getter '_privateMethod' isn't defined for the type 'Class'.
- - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.dart'.
+  invalid-expression "pkg/front_end/testcases/general/private_member_access.ray:10:5: Error: The getter '_privateMethod' isn't defined for the type 'Class'.
+ - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.ray'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named '_privateMethod'.
   c._privateMethod;
     ^^^^^^^^^^^^^^" in c{<unresolved>}._privateMethod;
-  invalid-expression "pkg/front_end/testcases/general/private_member_access.dart:11:5: Error: The method '_privateMethod' isn't defined for the type 'Class'.
- - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.dart'.
+  invalid-expression "pkg/front_end/testcases/general/private_member_access.ray:11:5: Error: The method '_privateMethod' isn't defined for the type 'Class'.
+ - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.ray'.
 Try correcting the name to the name of an existing method, or defining a method named '_privateMethod'.
   c._privateMethod();
     ^^^^^^^^^^^^^^" in c{<unresolved>}._privateMethod();
-  let final pri::Class #t1 = c in invalid-expression "pkg/front_end/testcases/general/private_member_access.dart:12:5: Error: The setter '_privateField' isn't defined for the type 'Class'.
- - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.dart'.
+  let final pri::Class #t1 = c in invalid-expression "pkg/front_end/testcases/general/private_member_access.ray:12:5: Error: The setter '_privateField' isn't defined for the type 'Class'.
+ - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.ray'.
 Try correcting the name to the name of an existing setter, or defining a setter or field named '_privateField'.
   c._privateField += 42;
-    ^^^^^^^^^^^^^" in #t1.{<unresolved>}_privateField = invalid-expression "pkg/front_end/testcases/general/private_member_access.dart:12:5: Error: The getter '_privateField' isn't defined for the type 'Class'.
- - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.dart'.
+    ^^^^^^^^^^^^^" in #t1.{<unresolved>}_privateField = invalid-expression "pkg/front_end/testcases/general/private_member_access.ray:12:5: Error: The getter '_privateField' isn't defined for the type 'Class'.
+ - 'Class' is from 'pkg/front_end/testcases/general/private_member_access_lib.ray'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named '_privateField'.
   c._privateField += 42;
     ^^^^^^^^^^^^^" in #t1{<unresolved>}._privateField{dynamic}.+(42);

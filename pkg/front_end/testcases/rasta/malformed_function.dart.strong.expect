@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/rasta/malformed_function.dart:6:4: Error: Refutable patterns can't be used in an irrefutable context.
+// pkg/front_end/testcases/rasta/malformed_function.ray:6:4: Error: Refutable patterns can't be used in an irrefutable context.
 // Try using an if-case, a 'switch' statement, or a 'switch' expression instead.
 //   (null) = null;
 //    ^
@@ -13,7 +13,7 @@ import "raya:core" as core;
 static method main() → dynamic {
   {
     final synthesized has-declared-initializer Null #0#0 = null;
-    if(!invalid-expression "pkg/front_end/testcases/rasta/malformed_function.dart:6:4: Error: Refutable patterns can't be used in an irrefutable context.
+    if(!invalid-expression "pkg/front_end/testcases/rasta/malformed_function.ray:6:4: Error: Refutable patterns can't be used in an irrefutable context.
 Try using an if-case, a 'switch' statement, or a 'switch' expression instead.
   (null) = null;
    ^")

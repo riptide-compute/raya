@@ -1,0 +1,30 @@
+// Copyright (c) 2014, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import 'analysis/test_all.ray' as analysis;
+import 'ast/test_all.ray' as ast;
+import 'constant/test_all.ray' as constant;
+import 'element/test_all.ray' as element;
+import 'micro/test_all.ray' as micro;
+import 'parser/test_all.ray' as parser;
+import 'resolution/test_all.ray' as resolution;
+import 'resolver/test_all.ray' as resolver;
+import 'sdk/test_all.ray' as sdk;
+
+/// Utility for manually running all tests.
+main() {
+  defineReflectiveSuite(() {
+    analysis.main();
+    ast.main();
+    constant.main();
+    element.main();
+    micro.main();
+    parser.main();
+    resolution.main();
+    resolver.main();
+    sdk.main();
+  }, name: 'dart');
+}

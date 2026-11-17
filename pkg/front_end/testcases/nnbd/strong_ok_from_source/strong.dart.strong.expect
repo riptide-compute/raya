@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "strong_lib.dart" as str;
+import "strong_lib.ray" as str;
 
-import "org-dartlang-testcase:///strong_lib.dart";
+import "org-dartlang-testcase:///strong_lib.ray";
 
 static method main() → dynamic {
   str::foo();

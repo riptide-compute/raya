@@ -1,5 +1,5 @@
-part 'issue48765_part1.dart';
+part 'issue48765_part1.ray';
 
-part 'issue48765_part2.dart';
+part 'issue48765_part2.ray';
 
 void main() {}

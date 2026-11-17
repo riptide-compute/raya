@@ -20,7 +20,7 @@
           "name": "MyClass"
         }
       ],
-      "uri": "package:record_use_test/unsupported_instance.dart"
+      "uri": "package:record_use_test/unsupported_instance.ray"
     },
     {
       "path": [
@@ -32,7 +32,7 @@
           "name": "recorded"
         }
       ],
-      "uri": "package:record_use_test/unsupported_instance.dart"
+      "uri": "package:record_use_test/unsupported_instance.ray"
     }
   ],
   "loading_units": [

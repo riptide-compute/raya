@@ -1344,7 +1344,7 @@ void FUNCTION_NAME(Socket_GetRawOption)(Dart_NativeArguments args) {
   }
 }
 
-// Keep in sync with _RawSocketOptions in socket.dart
+// Keep in sync with _RawSocketOptions in socket.ray
 enum _RawSocketOptions : int64_t {
   DART_SOL_SOCKET = 0,
   DART_IPPROTO_IP = 1,

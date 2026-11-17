@@ -2,7 +2,7 @@ library;
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///for_in.dart" deferred as defer hide Extension, IndexExtension;
+import "org-dartlang-testcase:///for_in.ray" deferred as defer hide Extension, IndexExtension;
 
 class Class extends core::Object {
   field core::int intField;

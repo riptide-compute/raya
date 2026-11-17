@@ -4,10 +4,10 @@
   "vm": {
     "libraries": {
       "_vmservice": {
-        "uri": "vmservice/vmservice.dart"
+        "uri": "vmservice/vmservice.ray"
       },
       "vmservice_io": {
-        "uri": "_internal/vm/bin/vmservice_io.dart"
+        "uri": "_internal/vm/bin/vmservice_io.ray"
       }
     }
   }

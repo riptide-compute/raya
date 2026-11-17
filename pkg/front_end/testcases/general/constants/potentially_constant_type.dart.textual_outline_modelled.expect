@@ -1,4 +1,4 @@
-import 'potentially_constant_type_lib1.dart';
+import 'potentially_constant_type_lib1.ray';
 
 T id<T>(T t) => t;
 

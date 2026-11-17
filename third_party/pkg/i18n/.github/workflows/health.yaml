@@ -9,7 +9,7 @@ jobs:
     uses: dart-lang/ecosystem/.github/workflows/health.yaml@main
     with:
       sdk: main
-      ignore_license: "**.g.dart,pkgs/intl_translation/example/lib/generated/**,pkgs/intl_translation/test/generate_localized/**,pkgs/intl_translation/test/two_components/**"
-      ignore_coverage: "**.g.dart"
+      ignore_license: "**.g.ray,pkgs/intl_translation/example/lib/generated/**,pkgs/intl_translation/test/generate_localized/**,pkgs/intl_translation/test/two_components/**"
+      ignore_coverage: "**.g.ray"
     permissions:
       pull-requests: write

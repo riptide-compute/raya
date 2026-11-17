@@ -2,47 +2,47 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue49697_2/main.dart:17:11: Error: The type 'A?' is not exhaustively matched by the switch cases since it doesn't match 'null'.
-//  - 'A' is from 'pkg/front_end/testcases/general/issue49697_2/main.dart'.
+// pkg/front_end/testcases/general/issue49697_2/main.ray:17:11: Error: The type 'A?' is not exhaustively matched by the switch cases since it doesn't match 'null'.
+//  - 'A' is from 'pkg/front_end/testcases/general/issue49697_2/main.ray'.
 // Try adding a default case or cases that match 'null'.
 //   switch (a) {
 //           ^
 //
-// pkg/front_end/testcases/general/issue49697_2/main.dart:24:11: Error: The type 'A?' is not exhaustively matched by the switch cases since it doesn't match 'A.b'.
-//  - 'A' is from 'pkg/front_end/testcases/general/issue49697_2/main.dart'.
+// pkg/front_end/testcases/general/issue49697_2/main.ray:24:11: Error: The type 'A?' is not exhaustively matched by the switch cases since it doesn't match 'A.b'.
+//  - 'A' is from 'pkg/front_end/testcases/general/issue49697_2/main.ray'.
 // Try adding a default case or cases that match 'A.b'.
 //   switch (a) {
 //           ^
 //
-// pkg/front_end/testcases/general/issue49697_2/main.dart:42:11: Error: The type 'B?' is not exhaustively matched by the switch cases since it doesn't match 'B.b'.
-//  - 'B' is from 'pkg/front_end/testcases/general/issue49697_2/main.dart'.
+// pkg/front_end/testcases/general/issue49697_2/main.ray:42:11: Error: The type 'B?' is not exhaustively matched by the switch cases since it doesn't match 'B.b'.
+//  - 'B' is from 'pkg/front_end/testcases/general/issue49697_2/main.ray'.
 // Try adding a default case or cases that match 'B.b'.
 //   switch (b) {
 //           ^
 //
-// pkg/front_end/testcases/general/issue49697_2/main.dart:51:11: Error: The type 'C?' is not exhaustively matched by the switch cases since it doesn't match 'null'.
-//  - 'C' is from 'pkg/front_end/testcases/general/issue49697_2/main_lib.dart'.
+// pkg/front_end/testcases/general/issue49697_2/main.ray:51:11: Error: The type 'C?' is not exhaustively matched by the switch cases since it doesn't match 'null'.
+//  - 'C' is from 'pkg/front_end/testcases/general/issue49697_2/main_lib.ray'.
 // Try adding a default case or cases that match 'null'.
 //   switch (c) {
 //           ^
 //
-// pkg/front_end/testcases/general/issue49697_2/main.dart:58:11: Error: The type 'C?' is not exhaustively matched by the switch cases since it doesn't match 'C.b'.
-//  - 'C' is from 'pkg/front_end/testcases/general/issue49697_2/main_lib.dart'.
+// pkg/front_end/testcases/general/issue49697_2/main.ray:58:11: Error: The type 'C?' is not exhaustively matched by the switch cases since it doesn't match 'C.b'.
+//  - 'C' is from 'pkg/front_end/testcases/general/issue49697_2/main_lib.ray'.
 // Try adding a default case or cases that match 'C.b'.
 //   switch (c) {
 //           ^
 //
-// pkg/front_end/testcases/general/issue49697_2/main.dart:76:11: Error: The type 'D?' is not exhaustively matched by the switch cases since it doesn't match 'D.b'.
-//  - 'D' is from 'pkg/front_end/testcases/general/issue49697_2/main_lib.dart'.
+// pkg/front_end/testcases/general/issue49697_2/main.ray:76:11: Error: The type 'D?' is not exhaustively matched by the switch cases since it doesn't match 'D.b'.
+//  - 'D' is from 'pkg/front_end/testcases/general/issue49697_2/main_lib.ray'.
 // Try adding a default case or cases that match 'D.b'.
 //   switch (d) {
 //           ^
 //
 import self as self;
 import "raya:core" as core;
-import "main_lib.dart" as mai;
+import "main_lib.ray" as mai;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 class A extends core::_Enum /*isEnum*/  {
   enum-element static const field self::A a = #C3;
@@ -234,14 +234,14 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///main_lib.dart:
-- C. (from org-dartlang-testcase:///main_lib.dart:5:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- D. (from org-dartlang-testcase:///main_lib.dart:7:6)
+org-dartlang-testcase:///main_lib.ray:
+- C. (from org-dartlang-testcase:///main_lib.ray:5:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- D. (from org-dartlang-testcase:///main_lib.ray:7:6)
 
-org-dartlang-testcase:///main.dart:
-- A. (from org-dartlang-testcase:///main.dart:7:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- B. (from org-dartlang-testcase:///main.dart:9:6)
+org-dartlang-testcase:///main.ray:
+- A. (from org-dartlang-testcase:///main.ray:7:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- B. (from org-dartlang-testcase:///main.ray:9:6)

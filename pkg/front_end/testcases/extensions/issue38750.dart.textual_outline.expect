@@ -1,6 +1,6 @@
-import 'issue38750_lib1.dart';
+import 'issue38750_lib1.ray';
 
-import 'issue38750_lib2.dart';
+import 'issue38750_lib2.ray';
 
 main() {}
 

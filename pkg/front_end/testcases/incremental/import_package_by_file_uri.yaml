@@ -7,7 +7,7 @@
 
 type: newworld
 worlds:
-  - entry: package:foo/main.dart
+  - entry: package:foo/main.ray
     checkEntries: false
     sources:
       .dart_tool/package_config.json: |
@@ -21,18 +21,18 @@ worlds:
             }
           ]
         }
-      foo/main.dart: |
-        import "package:foo/lib.dart";
-      foo/lib.dart: |
-        import "org-dartlang-test:///foo/main.dart";
+      foo/main.ray: |
+        import "package:foo/lib.ray";
+      foo/lib.ray: |
+        import "org-dartlang-test:///foo/main.ray";
     expectedLibraryCount: 3 # main twice --- one for the package and one for the file uri.
 
-  - entry: package:foo/main.dart
+  - entry: package:foo/main.ray
     checkEntries: false
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - foo/main.dart
+      - foo/main.ray
     expectedLibraryCount: 3
     advancedInvalidation: bodiesOnly
     checkInvalidatedFiles: false

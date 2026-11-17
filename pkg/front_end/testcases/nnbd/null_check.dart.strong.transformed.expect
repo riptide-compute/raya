@@ -32,5 +32,5 @@ static method main() → dynamic {
 
 
 Extra constant evaluation status:
-Evaluated: AsExpression @ org-dartlang-testcase:///null_check.dart:25:18 -> BoolConstant(true)
+Evaluated: AsExpression @ org-dartlang-testcase:///null_check.ray:25:18 -> BoolConstant(true)
 Extra constant evaluation: evaluated: 71, effectively constant: 1

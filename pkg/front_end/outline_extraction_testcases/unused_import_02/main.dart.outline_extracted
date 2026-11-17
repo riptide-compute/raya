@@ -1,14 +1,14 @@
-org-dartlang-testcase:///main.dart:
+org-dartlang-testcase:///main.ray:
 import "raya:core";
-import "foo.dart";
-export "bar.dart";
+import "foo.ray";
+export "bar.ray";
 void main() {}
 
 
 
 
-org-dartlang-testcase:///bar.dart:
-import "baz.dart";
+org-dartlang-testcase:///bar.ray:
+import "baz.ray";
 class Bar {
   void bar() {}
 }
@@ -16,9 +16,9 @@ class Bar {
 
 
 
-org-dartlang-testcase:///foo.dart:
+org-dartlang-testcase:///foo.ray:
 
 
 
 
-org-dartlang-testcase:///baz.dart:
+org-dartlang-testcase:///baz.ray:

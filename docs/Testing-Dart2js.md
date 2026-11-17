@@ -76,7 +76,7 @@ The full test matrix is so huge that we recommend you use minimal local testing 
 ./tools/test.py -mrelease -cdart2js -rd8,drt --use-sdk --time -pcolor --report
 ```
 
-(The version above uses --use-sdk which means it starts from the dart2js snapshot.  This means that changes to .dart files in dart2js won't be tested unless you remember to run the build.py command first.)
+(The version above uses --use-sdk which means it starts from the dart2js snapshot.  This means that changes to .ray files in dart2js won't be tested unless you remember to run the build.py command first.)
 
 The bare minimum follows (but you risk breaking the build):
 
@@ -84,18 +84,18 @@ Mac:
 
 ```
 ./tools/build.py -mrelease dart2js
-./sdk/bin/dart2js_developer -v --categories=all --package-root=out/ReleaseIA32/packages/ tests/utils/dummy_compiler_test.dart
+./sdk/bin/dart2js_developer -v --categories=all --package-root=out/ReleaseIA32/packages/ tests/utils/dummy_compiler_test.ray
 ```
 
 Linux:
 
 ```
 ./tools/build.py -mrelease dart2js
-./sdk/bin/dart2js_developer -v --categories=all --package-root=out/ReleaseIA32/packages/ tests/utils/dummy_compiler_test.dart
+./sdk/bin/dart2js_developer -v --categories=all --package-root=out/ReleaseIA32/packages/ tests/utils/dummy_compiler_test.ray
 ```
 
 Windows:
 
 ```
 python ./tools/build.py -mrelease dart2js
-sdk\bin\dart2js_developer.bat -v --categories=all --package-root=out/ReleaseIA32/packages/ tests/utils/dummy_compiler_test.dart
+sdk\bin\dart2js_developer.bat -v --categories=all --package-root=out/ReleaseIA32/packages/ tests/utils/dummy_compiler_test.ray

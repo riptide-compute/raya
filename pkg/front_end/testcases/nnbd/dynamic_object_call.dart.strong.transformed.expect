@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/dynamic_object_call.dart:21:22: Error: 'hashCode' isn't a function or method and can't be invoked.
+// pkg/front_end/testcases/nnbd/dynamic_object_call.ray:21:22: Error: 'hashCode' isn't a function or method and can't be invoked.
 //   var v5 = c.hashCode();
 //                      ^^^^...
 //
-// pkg/front_end/testcases/nnbd/dynamic_object_call.dart:23:27: Error: The argument type 'String' can't be assigned to the parameter type 'Invocation'.
+// pkg/front_end/testcases/nnbd/dynamic_object_call.ray:23:27: Error: The argument type 'String' can't be assigned to the parameter type 'Invocation'.
 //  - 'Invocation' is from 'raya:core'.
 //   var v6 = c.noSuchMethod("foo");
 //                           ^
@@ -32,10 +32,10 @@ static method test() → dynamic {
   dynamic v2 = c{dynamic}.toString(foo: 42);
   () → core::String v3 = c.{core::Object::toString}{<object>}.{() → core::String};
   core::int v4 = c.{core::Object::hashCode}{<object>}.{core::int};
-  dynamic v5 = invalid-expression "pkg/front_end/testcases/nnbd/dynamic_object_call.dart:21:22: Error: 'hashCode' isn't a function or method and can't be invoked.
+  dynamic v5 = invalid-expression "pkg/front_end/testcases/nnbd/dynamic_object_call.ray:21:22: Error: 'hashCode' isn't a function or method and can't be invoked.
   var v5 = c.hashCode();
                      ^^^^..." in c.{core::Object::hashCode}{<object>}.{core::int}{<unresolved>}.call();
-  dynamic v6 = c.{core::Object::noSuchMethod}{<object>}.(invalid-expression "pkg/front_end/testcases/nnbd/dynamic_object_call.dart:23:27: Error: The argument type 'String' can't be assigned to the parameter type 'Invocation'.
+  dynamic v6 = c.{core::Object::noSuchMethod}{<object>}.(invalid-expression "pkg/front_end/testcases/nnbd/dynamic_object_call.ray:23:27: Error: The argument type 'String' can't be assigned to the parameter type 'Invocation'.
  - 'Invocation' is from 'raya:core'.
   var v6 = c.noSuchMethod(\"foo\");
                           ^" in "foo" as{TypeError} core::Invocation){(core::Invocation) → dynamic};

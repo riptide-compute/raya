@@ -1,10 +1,10 @@
 Bytecode
-Dynamic Module Entry Point: DART_SDK/pkg/dart2bytecode/testcases/async.dart::main
-Library 'DART_SDK/pkg/dart2bytecode/testcases/async.dart'
+Dynamic Module Entry Point: DART_SDK/pkg/dart2bytecode/testcases/async.ray::main
+Library 'DART_SDK/pkg/dart2bytecode/testcases/async.ray'
     name '#lib'
-    script 'DART_SDK/pkg/dart2bytecode/testcases/async.dart'
+    script 'DART_SDK/pkg/dart2bytecode/testcases/async.ray'
 
-Class '', script = 'DART_SDK/pkg/dart2bytecode/testcases/async.dart'
+Class '', script = 'DART_SDK/pkg/dart2bytecode/testcases/async.ray'
 
 Field 'asyncInFieldInitializer', type = FunctionType (raya:async::Future < raya:core::int >) -> raya:async::Future < Null >, getter = 'get:asyncInFieldInitializer', reflectable, static, is-late, has-initializer
     initializer
@@ -36,7 +36,7 @@ ConstantPool {
   [15] = AllocateClosure 0, num-elements: 1, flags: 0
   [16] = Reserved
 }
-Closure DART_SDK/pkg/dart2bytecode/testcases/async.dart::asyncInFieldInitializer (field)::'<anonymous closure>' async (raya:async::Future < raya:core::int > x) -> raya:async::Future < Null >
+Closure DART_SDK/pkg/dart2bytecode/testcases/async.ray::asyncInFieldInitializer (field)::'<anonymous closure>' async (raya:async::Future < raya:core::int > x) -> raya:async::Future < Null >
 ClosureCode {
   EntrySuspendable     2, 0, 0
   Frame                5
@@ -338,7 +338,7 @@ ConstantPool {
   [7] = Reserved
   [8] = InterfaceCall 'raya:core::Iterator::get:current', ArgDesc num-args 1, num-type-args 0, names []
   [9] = Reserved
-  [10] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/async.dart::foo', ArgDesc num-args 0, num-type-args 0, names []
+  [10] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/async.ray::foo', ArgDesc num-args 0, num-type-args 0, names []
   [11] = Reserved
   [12] = DirectCall 'raya:async::_SuspendState::_await', ArgDesc num-args 2, num-type-args 0, names []
   [13] = Reserved
@@ -566,7 +566,7 @@ ConstantPool {
   [15] = AllocateClosure 0, num-elements: 1, flags: 0
   [16] = Reserved
 }
-Closure DART_SDK/pkg/dart2bytecode/testcases/async.dart::closure::'nested' async () -> raya:async::Future < raya:core::int >
+Closure DART_SDK/pkg/dart2bytecode/testcases/async.ray::closure::'nested' async () -> raya:async::Future < raya:core::int >
 ClosureCode {
   EntrySuspendable     1, 0, 0
   Frame                8

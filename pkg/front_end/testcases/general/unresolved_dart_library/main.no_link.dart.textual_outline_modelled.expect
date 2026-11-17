@@ -1,4 +1,4 @@
-import 'main_lib.dart';
-import 'main_lib2.dart';
+import 'main_lib.ray';
+import 'main_lib2.ray';
 
 main() {}

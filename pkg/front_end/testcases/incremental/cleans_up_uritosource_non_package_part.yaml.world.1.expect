@@ -1,15 +1,15 @@
 main = main::main;
-library from "org-dartlang-test:///b.dart" as b {
+library from "org-dartlang-test:///b.ray" as b {
 
-  part c.dart;
+  part c.ray;
   static method b() → dynamic {
     b::c();
   }
-  static method /* from org-dartlang-test:///c.dart */ c() → dynamic {}
+  static method /* from org-dartlang-test:///c.ray */ c() → dynamic {}
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///b.dart";
+  import "org-dartlang-test:///b.ray";
 
   static method main() → dynamic {
     b::b();

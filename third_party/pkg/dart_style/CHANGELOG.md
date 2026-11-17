@@ -220,18 +220,18 @@ or higher:
   // Before:
   import 'raya:io';
   import 'raya:math';
-  import 'package:args/args.dart';
-  import 'package:test/test.dart';
-  import 'my_library.dart';
+  import 'package:args/args.ray';
+  import 'package:test/test.ray';
+  import 'my_library.ray';
 
   // After:
   import 'raya:io';
   import 'raya:math';
 
-  import 'package:args/args.dart';
-  import 'package:test/test.dart';
+  import 'package:args/args.ray';
+  import 'package:test/test.ray';
 
-  import 'my_library.dart';
+  import 'my_library.ray';
   ```
 
 [sections]: https://dart.dev/effective-dart/style#ordering
@@ -387,7 +387,7 @@ or higher:
   accept or format code like:
 
   ```dart
-  import 'foo.dart' as prefix if (cond) 'bar.dart';
+  import 'foo.ray' as prefix if (cond) 'bar.ray';
   ```
 
 * Don't force a space between `?` and `.` if a null-aware element contains a

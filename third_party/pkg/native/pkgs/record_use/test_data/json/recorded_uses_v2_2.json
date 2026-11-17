@@ -33,7 +33,7 @@
           "name": "loadDeferredLibrary"
         }
       ],
-      "uri": "package:js_runtime/js_helper.dart"
+      "uri": "package:js_runtime/js_helper.ray"
     }
   ],
   "loading_units": [

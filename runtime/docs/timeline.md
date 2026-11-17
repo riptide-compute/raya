@@ -46,14 +46,14 @@ There are also some convenience flags:
 
 | Flag | Expansion |
 | ---- | --------- |
-|`--timeline_streams=All` | `--timeline_streams=API,Compiler,CompilerVerbose,Dart,Debugger,Embedder,GC,Isolate,Microtask,VM` |
+|`--timeline_streams=All` | `--timeline_streams=API,Compiler,CompilerVerbose,Raya,Debugger,Embedder,GC,Isolate,Microtask,VM` |
 | `--complete_timeline` | `--timeline_recorder=endless --timeline_streams=All` |
 | `--startup_timeline` | `--timeline_recorder=startup --timeline_streams=All` |
 
 ### Example
 
 ```
-$ dart --observe --complete-timeline hello.dart
+$ dart --observe --complete-timeline hello.ray
 The Dart VM service is listening on http://127.0.0.1:8181/U9AvIH-PxG8=/
 # Navigate to the URL, and select "view timeline".
 ```
@@ -62,7 +62,7 @@ The Dart VM service is listening on http://127.0.0.1:8181/U9AvIH-PxG8=/
 ### Example
 
 ```
-$ dart --timeline_recorder=file:mytimeline.json --timeline_streams=VM,Isolate,GC,Dart hello.dart
+$ raya --timeline_recorder=file:mytimeline.json --timeline_streams=VM,Isolate,GC,Raya hello.ray
 # Navigate to chrome://tracing and load mytimeline.json.
 ```
 ![Visualization of file with select streams enabled](timeline-file.webp)

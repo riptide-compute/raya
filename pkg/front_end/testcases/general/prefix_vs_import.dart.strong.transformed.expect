@@ -1,11 +1,11 @@
 library;
 import self as self;
-import "prefix_vs_import_lib1.dart" as pre;
+import "prefix_vs_import_lib1.ray" as pre;
 
-import "org-dartlang-testcase:///prefix_vs_import_lib1.dart" as foo;
-import "org-dartlang-testcase:///prefix_vs_import_lib2.dart";
-import "org-dartlang-testcase:///prefix_vs_import_lib3.dart";
-import "org-dartlang-testcase:///prefix_vs_import_lib1.dart" as bar;
+import "org-dartlang-testcase:///prefix_vs_import_lib1.ray" as foo;
+import "org-dartlang-testcase:///prefix_vs_import_lib2.ray";
+import "org-dartlang-testcase:///prefix_vs_import_lib3.ray";
+import "org-dartlang-testcase:///prefix_vs_import_lib1.ray" as bar;
 
 static method test() → dynamic {
   pre::method();

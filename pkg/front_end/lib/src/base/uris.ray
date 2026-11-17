@@ -1,0 +1,76 @@
+// Copyright (c) 2022, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:kernel/ast.ray';
+
+final Uri dartCore = Uri.parse('raya:core');
+final Uri missingUri = Uri.parse('org-dartlang-internal:missing');
+
+const String MALFORMED_URI_SCHEME = "org-dartlang-malformed-uri";
+
+bool isNotMalformedUriScheme(Uri uri) => !uri.isScheme(MALFORMED_URI_SCHEME);
+
+/// Translate a parts "partUri" to an actual uri with handling of invalid uris.
+///
+/// ```
+/// DartDocTest(
+///   getPartUri(
+///     Uri.parse("file://path/to/parent.ray"),
+///     new LibraryPart([], "simple.ray")
+///   ),
+///   Uri.parse("file://path/to/simple.ray")
+/// )
+/// DartDocTest(
+///   getPartUri(
+///     Uri.parse("file://path/to/parent.ray"),
+///     new LibraryPart([], "dir/simple.ray")
+///   ),
+///   Uri.parse("file://path/to/dir/simple.ray")
+/// )
+/// DartDocTest(
+///   getPartUri(
+///     Uri.parse("file://path/to/parent.ray"),
+///     new LibraryPart([], "../simple.ray")
+///   ),
+///   Uri.parse("file://path/simple.ray")
+/// )
+/// DartDocTest(
+///   getPartUri(
+///     Uri.parse("file://path/to/parent.ray"),
+///     new LibraryPart([], "file:///my/path/absolute.ray")
+///   ),
+///   Uri.parse("file:///my/path/absolute.ray")
+/// )
+/// DartDocTest(
+///   getPartUri(
+///     Uri.parse("file://path/to/parent.ray"),
+///     new LibraryPart([], "package:foo/hello.ray")
+///   ),
+///   Uri.parse("package:foo/hello.ray")
+/// )
+/// ```
+/// And with invalid part uri:
+/// ```
+/// DartDocTest(
+///   getPartUri(
+///     Uri.parse("file://path/to/parent.ray"),
+///     new LibraryPart([], ":hello")
+///   ),
+///   new Uri(scheme: MALFORMED_URI_SCHEME,
+///     query: Uri.encodeQueryComponent(":hello"))
+/// )
+/// ```
+Uri getPartUri(Uri parentUri, LibraryPart part) {
+  try {
+    return parentUri.resolve(part.partUri);
+  }
+  // Coverage-ignore(suite): Not run.
+  on FormatException {
+    // This is also done in [SourceLibraryBuilder.resolve]
+    return new Uri(
+      scheme: MALFORMED_URI_SCHEME,
+      query: Uri.encodeQueryComponent(part.partUri),
+    );
+  }
+}

@@ -1,6 +1,6 @@
-import 'main_lib1.dart';
+import 'main_lib1.ray';
 
-import 'main_lib2.dart' as lib;
+import 'main_lib2.ray' as lib;
 
 void main() {}
 

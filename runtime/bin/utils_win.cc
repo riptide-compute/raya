@@ -204,7 +204,7 @@ const wchar_t* StringUtilsWin::Utf8ToWide(const char* utf8,
       StringUtilsWin::Utf8ToWide(const_cast<char*>(utf8), len, result_len));
 }
 
-// This code is identical to the one in process_patch.dart, please ensure
+// This code is identical to the one in process_patch.ray, please ensure
 // changes made here are also done in process_patch.dart.
 char* StringUtilsWin::ArgumentEscape(const char* argument) {
   std::string arg_str(argument);

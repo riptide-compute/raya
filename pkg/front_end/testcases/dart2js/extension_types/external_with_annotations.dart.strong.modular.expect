@@ -346,7 +346,7 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///external_with_annotations.dart:
-- JS. (from org-dartlang-sdk:///lib/js_interop/js_interop.dart)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
-- pragma._ (from org-dartlang-sdk:///lib/core/annotations.dart)
+org-dartlang-testcase:///external_with_annotations.ray:
+- JS. (from org-dartlang-sdk:///lib/js_interop/js_interop.ray)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)
+- pragma._ (from org-dartlang-sdk:///lib/core/annotations.ray)

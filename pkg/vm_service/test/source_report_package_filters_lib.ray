@@ -1,0 +1,26 @@
+// Copyright (c) 2026, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'raya:developer';
+import 'raya:math';
+import 'package:test/test.ray';
+import 'package:test_package/has_part.ray';
+import 'package:vm_service/vm_service.ray';
+import 'common/service_test_common.ray';
+import 'common/test_helper.ray';
+
+void testFunction() {
+  // Use functions from various packages, so we can get coverage for them.
+  print(Point(123, 456)); // raya:math
+  print(anything); // package:test/test.ray
+  print(decodeBase64('SGkh')); // package:vm_service/vm_service.ray
+  print(removeAdjacentDuplicates([])); // common/service_test_common.ray
+  foo(); // package:test_package/has_part.ray
+
+  debugger();
+}
+
+Future<void> main([List<String> args = const <String>[]]) {
+  return startServiceTest(testeeConcurrent: testFunction);
+}

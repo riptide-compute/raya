@@ -1,12 +1,12 @@
 library;
 import self as self;
 
-import "org-dartlang-testcase:///part_with_import_lib.dart";
+import "org-dartlang-testcase:///part_with_import_lib.ray";
 
-part part_with_import_part.dart;
+part part_with_import_part.ray;
 static method method1() → dynamic
   ;
-static method /* from org-dartlang-testcase:///part_with_import_part.dart */ method2() → dynamic
+static method /* from org-dartlang-testcase:///part_with_import_part.ray */ method2() → dynamic
   ;
 
 library;

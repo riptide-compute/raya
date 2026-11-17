@@ -3,20 +3,20 @@
 # BSD-style license that can be found in the LICENSE file.
 
 callable:
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     class: 'C1'
-  - library: 'shared/shared2.dart'
+  - library: 'shared/shared2.ray'
     class: 'C2'
   - library: 'raya:core'
 
 can-be-used-as-type:
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     class: 'L1A'
 
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     class: ['L1B', 'L1C', 'L1Ec', 'L1Fc', 'L1Gc']
 
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     extension_type: 'L1D'
 
-  - library: 'shared/shared2.dart'
+  - library: 'shared/shared2.ray'

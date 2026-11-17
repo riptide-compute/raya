@@ -82,7 +82,7 @@ static const ADD_FINAL = FixKind(
 To implement the fix you'll create a subclass of `CorrectionProducer`. Most of
 the existing correction producers are in the directory
 `analysis_server/lib/src/services/correction/dart`, so we'll start by creating
-a file named `add_final.dart` in that directory that contains the following
+a file named `add_final.ray` in that directory that contains the following
 (with the year updated appropriately):
 
 ```dart
@@ -90,10 +90,10 @@ a file named `add_final.dart` in that directory that contains the following
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'package:analysis_server/src/services/correction/dart/abstract_producer.dart';
-import 'package:analysis_server/src/services/correction/fix.dart';
-import 'package:analyzer_plugin/utilities/change_builder/change_builder_core.dart';
-import 'package:analyzer_plugin/utilities/fixes/fixes.dart';
+import 'package:analysis_server/src/services/correction/dart/abstract_producer.ray';
+import 'package:analysis_server/src/services/correction/fix.ray';
+import 'package:analyzer_plugin/utilities/change_builder/change_builder_core.ray';
+import 'package:analyzer_plugin/utilities/fixes/fixes.ray';
 
 class AddFinal extends CorrectionProducer {
   @override
@@ -137,19 +137,19 @@ recommend it when writing fixes because writing the tests can help you think of
 corner cases that the implementation will need to handle. The corresponding
 tests are in the directory `analysis_server/test/src/services/correction/fix`,
 so we'll
-create a file named `add_final_test.dart` that contains the following:
+create a file named `add_final_test.ray` that contains the following:
 
 ```dart
 // Copyright (c) 2022, the Dart project authors. Please see the AUTHORS file
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'package:analysis_server/src/services/correction/fix.dart';
-import 'package:analyzer_plugin/utilities/fixes/fixes.dart';
-import 'package:linter/src/lint_names.dart';
-import 'package:test_reflective_loader/test_reflective_loader.dart';
+import 'package:analysis_server/src/services/correction/fix.ray';
+import 'package:analyzer_plugin/utilities/fixes/fixes.ray';
+import 'package:linter/src/lint_names.ray';
+import 'package:test_reflective_loader/test_reflective_loader.ray';
 
-import 'fix_processor.dart';
+import 'fix_processor.ray';
 
 void main() {
   defineReflectiveSuite(() {
@@ -361,7 +361,7 @@ Future<void> compute(ChangeBuilder builder) async {
 }
 ```
 
-In both cases we're using `addDartFileEdit` to create an edit in a `.dart` file.
+In both cases we're using `addDartFileEdit` to create an edit in a `.ray` file.
 If we only need to insert the keyword, then we'll use `addSimpleInsertion` to do
 the insertion, but if we need to replace the existing keyword, then we'll use
 `addSimpleReplacement` to do the replacement.
@@ -510,7 +510,7 @@ You should, of course, write tests for the fix. Those tests will be similar in
 structure to those written to test the single application use case, but will be
 in a subclass of `FixInFileProcessorTest`. They should be added to the test file
 you created earlier for the single-site fixes
-(`analysis_server/test/src/services/correction/fix/add_final_test.dart`).
+(`analysis_server/test/src/services/correction/fix/add_final_test.ray`).
 
 The most important distinction between the two is that for the fix-in-file tests
 you'll need to ensure that there are at least two diagnostics produced for the
@@ -561,7 +561,7 @@ You should, of course, write tests for bulk application of the fix. Those tests
 will be identical in nature to those written to test the fix-in-file use case,
 but will be in a subclass of `BulkFixProcessorTest`. They should also be added
 to the test file you created earlier for the single-site and fix-in-file fixes
-(`analysis_server/test/src/services/correction/fix/add_final_test.dart`).
+(`analysis_server/test/src/services/correction/fix/add_final_test.ray`).
 
 [lintmap]: https://github.com/dart-lang/sdk/blob/cc461910af5f138bb54025e33f539835262b02bc/pkg/analysis_server/lib/src/services/correction/fix_internal.dart#L394
 [nonlintmap]: https://github.com/dart-lang/sdk/blob/cc461910af5f138bb54025e33f539835262b02bc/pkg/analysis_server/lib/src/services/correction/fix_internal.dart#L959

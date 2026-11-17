@@ -1,4 +1,4 @@
-import 'const_lib.dart';
+import 'const_lib.ray';
 
 const crossModule = B();
 

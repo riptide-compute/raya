@@ -20,7 +20,7 @@
           "name": "SomeClass"
         }
       ],
-      "uri": "package:record_use_test/const_argument_instance.dart"
+      "uri": "package:record_use_test/const_argument_instance.ray"
     },
     {
       "path": [
@@ -32,7 +32,7 @@
           "name": "someStaticMethod2"
         }
       ],
-      "uri": "package:record_use_test/const_argument_instance.dart"
+      "uri": "package:record_use_test/const_argument_instance.ray"
     }
   ],
   "loading_units": [

@@ -2,9 +2,9 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/redirecting_factory.dart:7:28: Error: The constructor function type 'Foo<Tf> Function(int)' isn't a subtype of 'FooBase<Tf> Function(int)'.
-//  - 'Foo' is from 'pkg/front_end/testcases/general/redirecting_factory.dart'.
-//  - 'FooBase' is from 'pkg/front_end/testcases/general/redirecting_factory.dart'.
+// pkg/front_end/testcases/general/redirecting_factory.ray:7:28: Error: The constructor function type 'Foo<Tf> Function(int)' isn't a subtype of 'FooBase<Tf> Function(int)'.
+//  - 'Foo' is from 'pkg/front_end/testcases/general/redirecting_factory.ray'.
+//  - 'FooBase' is from 'pkg/front_end/testcases/general/redirecting_factory.ray'.
 //   factory FooBase(int x) = Foo<Tf>;
 //                            ^
 //
@@ -14,9 +14,9 @@ import "raya:core" as core;
 abstract class FooBase<Tf extends core::Object? = dynamic> extends core::Object {
   abstract get x() → core::int;
   static factory •<Tf extends core::Object? = dynamic>(core::int x) → self::FooBase<self::FooBase::•::Tf%>
-    return invalid-expression "pkg/front_end/testcases/general/redirecting_factory.dart:7:28: Error: The constructor function type 'Foo<Tf> Function(int)' isn't a subtype of 'FooBase<Tf> Function(int)'.
- - 'Foo' is from 'pkg/front_end/testcases/general/redirecting_factory.dart'.
- - 'FooBase' is from 'pkg/front_end/testcases/general/redirecting_factory.dart'.
+    return invalid-expression "pkg/front_end/testcases/general/redirecting_factory.ray:7:28: Error: The constructor function type 'Foo<Tf> Function(int)' isn't a subtype of 'FooBase<Tf> Function(int)'.
+ - 'Foo' is from 'pkg/front_end/testcases/general/redirecting_factory.ray'.
+ - 'FooBase' is from 'pkg/front_end/testcases/general/redirecting_factory.ray'.
   factory FooBase(int x) = Foo<Tf>;
                            ^";
 }
@@ -36,9 +36,9 @@ class Builder<X extends core::Object? = dynamic> extends core::Object {
     : super core::Object::•()
     ;
   method method() → dynamic {
-    return invalid-expression "pkg/front_end/testcases/general/redirecting_factory.dart:7:28: Error: The constructor function type 'Foo<Tf> Function(int)' isn't a subtype of 'FooBase<Tf> Function(int)'.
- - 'Foo' is from 'pkg/front_end/testcases/general/redirecting_factory.dart'.
- - 'FooBase' is from 'pkg/front_end/testcases/general/redirecting_factory.dart'.
+    return invalid-expression "pkg/front_end/testcases/general/redirecting_factory.ray:7:28: Error: The constructor function type 'Foo<Tf> Function(int)' isn't a subtype of 'FooBase<Tf> Function(int)'.
+ - 'Foo' is from 'pkg/front_end/testcases/general/redirecting_factory.ray'.
+ - 'FooBase' is from 'pkg/front_end/testcases/general/redirecting_factory.ray'.
   factory FooBase(int x) = Foo<Tf>;
                            ^";
   }
@@ -69,9 +69,9 @@ class Mix<M extends core::Object? = dynamic> extends self::Base<self::Mix::M%> i
     ;
 }
 static method main() → dynamic {
-  core::print(invalid-expression "pkg/front_end/testcases/general/redirecting_factory.dart:7:28: Error: The constructor function type 'Foo<Tf> Function(int)' isn't a subtype of 'FooBase<Tf> Function(int)'.
- - 'Foo' is from 'pkg/front_end/testcases/general/redirecting_factory.dart'.
- - 'FooBase' is from 'pkg/front_end/testcases/general/redirecting_factory.dart'.
+  core::print(invalid-expression "pkg/front_end/testcases/general/redirecting_factory.ray:7:28: Error: The constructor function type 'Foo<Tf> Function(int)' isn't a subtype of 'FooBase<Tf> Function(int)'.
+ - 'Foo' is from 'pkg/front_end/testcases/general/redirecting_factory.ray'.
+ - 'FooBase' is from 'pkg/front_end/testcases/general/redirecting_factory.ray'.
   factory FooBase(int x) = Foo<Tf>;
                            ^".{self::FooBase::x}{core::int});
   new self::SimpleCaseImpl2::•<core::int, core::double>();

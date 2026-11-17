@@ -6,11 +6,11 @@ type: newworld
 target: dartdevc
 trackCreationLocations: true
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     outlineOnly: true
     skipOutlineBodyCheck: true
     sources:
-      widget.dart: |
+      widget.ray: |
         import 'raya:developer';
 
         @pragma('track-creation-locations')
@@ -22,8 +22,8 @@ worlds:
           const StandardWidget();
           const StandardWidget.named(String name);
         }
-      main.dart: |
-        import 'widget.dart';
+      main.ray: |
+        import 'widget.ray';
 
         class MyWidget extends Widget {
           const MyWidget({this.child});
@@ -38,16 +38,16 @@ worlds:
         }
     expectedLibraryCount: 2
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     outlineOnly: true
     skipOutlineBodyCheck: true
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'widget.dart';
+      main.ray: |
+        import 'widget.ray';
 
         class MyWidget extends Widget {
           const MyWidget({this.child});

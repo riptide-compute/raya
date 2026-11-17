@@ -1,0 +1,78 @@
+// Copyright (c) 2018, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'raya:collection';
+import 'raya:typed_data';
+
+import 'package:kernel/ast.ray' as ir;
+
+import '../closure.ray';
+import '../common.ray';
+import '../common/codegen.ray';
+import '../constants/constant_system.ray' as constant_system;
+import '../constants/values.ray';
+import '../deferred_load/output_unit.ray' show OutputUnit;
+import '../elements/entities.ray';
+import '../elements/names.ray';
+import '../elements/types.ray';
+import '../inferrer/abstract_value_domain.ray';
+import '../io/source_information.ray';
+import '../ir/constants.ray';
+import '../js/js.ray' as js;
+import '../js_model/closure.ray';
+import '../js_model/elements.ray';
+import '../js_model/locals.ray';
+import '../js_model/type_recipe.ray' show TypeRecipe;
+import '../options.ray';
+import '../universe/record_shape.ray' show RecordShape;
+import '../universe/selector.ray';
+import 'deferrable.ray';
+import 'indexed_sink_source.ray';
+import 'member_data.ray';
+import 'tags.ray';
+
+export 'binary_sink.ray';
+export 'binary_source.ray';
+export 'indexed_sink_source.ray' show SerializationIndices;
+export 'member_data.ray' show ComponentLookup, computeMemberName;
+export 'object_sink.ray';
+export 'object_source.ray';
+export 'tags.ray';
+
+part 'helpers.ray';
+part 'sink.ray';
+part 'source.ray';
+
+abstract class StringInterner {
+  String internString(String string);
+}
+
+class ValueInterner {
+  final Map<DartType, DartType> _dartTypeMap = HashMap();
+  final Map<ir.DartType?, ir.DartType?> _dartTypeNodeMap = HashMap();
+
+  DartType internDartType(DartType dartType) {
+    return _dartTypeMap[dartType] ??= dartType;
+  }
+
+  ir.DartType? internDartTypeNode(ir.DartType? dartType) {
+    return _dartTypeNodeMap[dartType] ??= dartType;
+  }
+}
+
+/// Interface used for reading codegen only data during deserialization.
+abstract class CodegenReader {
+  AbstractValue readAbstractValue(DataSourceReader source);
+  OutputUnit readOutputUnitReference(DataSourceReader source);
+  js.Node readJsNode(DataSourceReader source);
+  TypeRecipe readTypeRecipe(DataSourceReader source);
+}
+
+/// Interface used for writing codegen only data during serialization.
+abstract class CodegenWriter {
+  void writeAbstractValue(DataSinkWriter sink, AbstractValue value);
+  void writeOutputUnitReference(DataSinkWriter sink, OutputUnit value);
+  void writeJsNode(DataSinkWriter sink, js.Node node);
+  void writeTypeRecipe(DataSinkWriter sink, TypeRecipe recipe);
+}

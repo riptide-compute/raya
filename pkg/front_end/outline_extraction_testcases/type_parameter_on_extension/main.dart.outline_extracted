@@ -1,4 +1,4 @@
-org-dartlang-testcase:///main.dart:
+org-dartlang-testcase:///main.ray:
 class Foo<E> {}
 extension HiExtension<T extends Foo> on T {
   void sayHi() {}

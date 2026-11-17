@@ -1,6 +1,6 @@
-import 'late_statics_lib.dart' as lib;
+import 'late_statics_lib.ray' as lib;
 
-export 'late_statics_lib.dart';
+export 'late_statics_lib.ray';
 
 void main() {}
 

@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/constructor_tearoffs/issue46719.dart:24:10: Error: A constructor tear-off can't have type arguments after the constructor name.
+// pkg/front_end/testcases/constructor_tearoffs/issue46719.ray:24:10: Error: A constructor tear-off can't have type arguments after the constructor name.
 // Try removing the type arguments or placing them after the class name.
 //   A.named<int>.toString(); // error
 //          ^
@@ -10,7 +10,7 @@ library;
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///issue46719.dart" as self;
+import "org-dartlang-testcase:///issue46719.ray" as self;
 
 class A<T extends core::Object? = dynamic> extends core::Object {
   constructor •() → self::A<self::A::T%>
@@ -35,7 +35,7 @@ static extension-member method FunctionApplier|applyAndPrint(lowered final core:
 static extension-member method FunctionApplier|get#applyAndPrint(lowered final core::Function #this) → (core::List<core::Object?>) → void
   return (core::List<core::Object?> positionalArguments) → void => self::FunctionApplier|applyAndPrint(#this, positionalArguments);
 static method test() → dynamic {
-  invalid-expression "pkg/front_end/testcases/constructor_tearoffs/issue46719.dart:24:10: Error: A constructor tear-off can't have type arguments after the constructor name.
+  invalid-expression "pkg/front_end/testcases/constructor_tearoffs/issue46719.ray:24:10: Error: A constructor tear-off can't have type arguments after the constructor name.
 Try removing the type arguments or placing them after the class name.
   A.named<int>.toString(); // error
          ^";

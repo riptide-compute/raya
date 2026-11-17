@@ -80,7 +80,7 @@ Since `record_use` integrates closely with `native_rev` updates, these tests mus
 
 1. Build the required target backends and run all record use tests:
    ```bash
-   RBE_exec_strategy=racing tools/build.py -mrelease create_sdk dart2wasm runtime ffi_test_functions runtime_precompiled && xcodebuild/ReleaseARM64/dart-sdk/bin/dart pkg/compiler/test/record_use/record_use_test.dart && xcodebuild/ReleaseARM64/dart-sdk/bin/dart pkg/dart2wasm/test/record_use_test.dart && xcodebuild/ReleaseARM64/dart-sdk/bin/dart pkg/vm/test/transformations/record_use_test.dart
+   RBE_exec_strategy=racing tools/build.py -mrelease create_sdk dart2wasm runtime ffi_test_functions runtime_precompiled && xcodebuild/ReleaseARM64/dart-sdk/bin/dart pkg/compiler/test/record_use/record_use_test.ray && xcodebuild/ReleaseARM64/dart-sdk/bin/dart pkg/dart2wasm/test/record_use_test.ray && xcodebuild/ReleaseARM64/dart-sdk/bin/dart pkg/vm/test/transformations/record_use_test.ray
    ```
 2. **Updating Expectations**:
    > [!IMPORTANT]
@@ -89,13 +89,13 @@ Since `record_use` integrates closely with `native_rev` updates, these tests mus
    If the user confirms that the expectations should be updated to match the new behavior:
    * Run the test command with `-DupdateExpectations=true`:
      ```bash
-     RBE_exec_strategy=racing tools/build.py -mrelease create_sdk dart2wasm runtime ffi_test_functions runtime_precompiled && xcodebuild/ReleaseARM64/dart-sdk/bin/dart pkg/compiler/test/record_use/record_use_test.dart -DupdateExpectations=true && xcodebuild/ReleaseARM64/dart-sdk/bin/dart pkg/dart2wasm/test/record_use_test.dart -DupdateExpectations=true && xcodebuild/ReleaseARM64/dart-sdk/bin/dart pkg/vm/test/transformations/record_use_test.dart -DupdateExpectations=true
+     RBE_exec_strategy=racing tools/build.py -mrelease create_sdk dart2wasm runtime ffi_test_functions runtime_precompiled && xcodebuild/ReleaseARM64/dart-sdk/bin/dart pkg/compiler/test/record_use/record_use_test.ray -DupdateExpectations=true && xcodebuild/ReleaseARM64/dart-sdk/bin/dart pkg/dart2wasm/test/record_use_test.ray -DupdateExpectations=true && xcodebuild/ReleaseARM64/dart-sdk/bin/dart pkg/vm/test/transformations/record_use_test.ray -DupdateExpectations=true
      ```
    * **Note**: Always run the VM test one last when updating expectations. The expect files are stored in the VM directory.
 3. **Running Individual Tests**:
    To debug or verify a single test:
    ```bash
-   python3 tools/test.py -n wasm-unittest-asserts-mac pkg/dart2wasm/test/record_use_test.dart
+   python3 tools/test.py -n wasm-unittest-asserts-mac pkg/dart2wasm/test/record_use_test.ray
    ```
 
 ## 4. Pre-Completion Protocol
@@ -108,7 +108,7 @@ Follow these final validation steps before announcing completion:
 4. **Update Coverage (Front-End changes only)**:
    If any related changes were also introduced in the `front_end` directory, regenerate test coverage:
    ```bash
-   dart --enable-asserts pkg/front_end/test/coverage_suite.dart --tasks=5 --add-and-remove-comments
+   dart --enable-asserts pkg/front_end/test/coverage_suite.ray --tasks=5 --add-and-remove-comments
    ```
    * *Critical*: Revert the coverage comment changes in any files that you did not otherwise modify.
 

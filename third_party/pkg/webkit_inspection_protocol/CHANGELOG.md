@@ -76,7 +76,7 @@
 - fixed a bug in reading type of `WipScope`
 
 ## 0.5.0
-- removed the bin/multiplex.dart binary to the example/ directory
+- removed the bin/multiplex.ray binary to the example/ directory
 - remove dependencies on `package:args`, package:shelf`, and `package:shelf_web_socket`
 
 ## 0.4.2

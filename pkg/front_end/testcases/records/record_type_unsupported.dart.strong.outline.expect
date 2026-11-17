@@ -2,27 +2,27 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/records/record_type_unsupported.dart:9:1: Error: This requires the experimental 'records' language feature to be enabled.
+// pkg/front_end/testcases/records/record_type_unsupported.ray:9:1: Error: This requires the experimental 'records' language feature to be enabled.
 // Try passing the '--enable-experiment=records' command line option.
 // (int, String b) topLevelFieldType = throw '';
 // ^
 //
-// pkg/front_end/testcases/records/record_type_unsupported.dart:10:1: Error: This requires the experimental 'records' language feature to be enabled.
+// pkg/front_end/testcases/records/record_type_unsupported.ray:10:1: Error: This requires the experimental 'records' language feature to be enabled.
 // Try passing the '--enable-experiment=records' command line option.
 // (int a, String b) get topLevelGetterType => throw '';
 // ^
 //
-// pkg/front_end/testcases/records/record_type_unsupported.dart:11:1: Error: This requires the experimental 'records' language feature to be enabled.
+// pkg/front_end/testcases/records/record_type_unsupported.ray:11:1: Error: This requires the experimental 'records' language feature to be enabled.
 // Try passing the '--enable-experiment=records' command line option.
 // (int, {String b}) topLevelMethodReturnType() => throw '';
 // ^
 //
-// pkg/front_end/testcases/records/record_type_unsupported.dart:12:25: Error: This requires the experimental 'records' language feature to be enabled.
+// pkg/front_end/testcases/records/record_type_unsupported.ray:12:25: Error: This requires the experimental 'records' language feature to be enabled.
 // Try passing the '--enable-experiment=records' command line option.
 // void topLevelSetterType(({@annotation int a, String b}) value) {}
 //                         ^
 //
-// pkg/front_end/testcases/records/record_type_unsupported.dart:13:34: Error: This requires the experimental 'records' language feature to be enabled.
+// pkg/front_end/testcases/records/record_type_unsupported.ray:13:34: Error: This requires the experimental 'records' language feature to be enabled.
 // Try passing the '--enable-experiment=records' command line option.
 // void topLevelMethodParameterType((String, @annotation int) o) {}
 //                                  ^

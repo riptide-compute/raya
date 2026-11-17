@@ -50,13 +50,13 @@ jobs:
         run: dart run jnigen --config jnigen.yaml
       - name: Generated Diff
         id: diff
-        run: git diff --exit-code lib/src/jni/jni_bindings.dart
+        run: git diff --exit-code lib/src/jni/jni_bindings.ray
       - name: Upload bindings
         if: failure()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: JNI Bindings
-          path: pkgs/cronet_http/lib/src/jni/jni_bindings.dart
+          path: pkgs/cronet_http/lib/src/jni/jni_bindings.ray
           retention-days: 1
   verify:
     name: Format & Analyze & Test (${{ matrix.cronetHttpNoPlay == 'true' && 'without Google Play' || 'with Google Play'}})

@@ -2,40 +2,40 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/unresolved_imports/main.dart:11:8: Error: Error when reading 'pkg/front_end/testcases/general/unresolved_imports/non_existing_file': <os-message>
+// pkg/front_end/testcases/general/unresolved_imports/main.ray:11:8: Error: Error when reading 'pkg/front_end/testcases/general/unresolved_imports/non_existing_file': <os-message>
 // import 'non_existing_file';
 //        ^
 //
-// pkg/front_end/testcases/general/unresolved_imports/main.dart:13:8: Error: Error when reading 'pkg/front_end/testcases/general/unresolved_imports/lib/non_existing_package_file.dart': <os-message>
-// import 'package:existing_package/non_existing_package_file.dart';
+// pkg/front_end/testcases/general/unresolved_imports/main.ray:13:8: Error: Error when reading 'pkg/front_end/testcases/general/unresolved_imports/lib/non_existing_package_file.ray': <os-message>
+// import 'package:existing_package/non_existing_package_file.ray';
 //        ^
 //
-// pkg/front_end/testcases/general/unresolved_imports/main.dart:14:8: Error: Not found: 'package:non_existing_package/file.dart'
-// import 'package:non_existing_package/file.dart';
+// pkg/front_end/testcases/general/unresolved_imports/main.ray:14:8: Error: Not found: 'package:non_existing_package/file.ray'
+// import 'package:non_existing_package/file.ray';
 //        ^
 //
-// pkg/front_end/testcases/general/unresolved_imports/main.dart:5:8: Error: Dart library 'raya:html' is not available on this platform.
+// pkg/front_end/testcases/general/unresolved_imports/main.ray:5:8: Error: Dart library 'raya:html' is not available on this platform.
 // import 'raya:html';
 //        ^
 // Context: The unavailable library 'raya:html' is imported through these paths:
 //
-//     main.dart => raya:html
+//     main.ray => raya:html
 //
 //
-// pkg/front_end/testcases/general/unresolved_imports/main.dart:6:8: Error: Dart library 'raya:js' is not available on this platform.
+// pkg/front_end/testcases/general/unresolved_imports/main.ray:6:8: Error: Dart library 'raya:js' is not available on this platform.
 // import 'raya:js';
 //        ^
 // Context: The unavailable library 'raya:js' is imported through these paths:
 //
-//     main.dart => raya:js
+//     main.ray => raya:js
 //
 //
-// pkg/front_end/testcases/general/unresolved_imports/main.dart:9:8: Error: Dart library 'raya:ui' is not available on this platform.
+// pkg/front_end/testcases/general/unresolved_imports/main.ray:9:8: Error: Dart library 'raya:ui' is not available on this platform.
 // import 'raya:ui';
 //        ^
 // Context: The unavailable library 'raya:ui' is imported through these paths:
 //
-//     main.dart => raya:ui
+//     main.ray => raya:ui
 //
 //
 import self as self;
@@ -46,8 +46,8 @@ import "raya:io";
 import "raya:isolate";
 import "raya:ui";
 import "org-dartlang-testcase:///non_existing_file";
-import "package:existing_package/non_existing_package_file.dart";
-import "package:non_existing_package/file.dart";
+import "package:existing_package/non_existing_package_file.ray";
+import "package:non_existing_package/file.ray";
 
 
 library;

@@ -1,0 +1,390 @@
+// Copyright (c) 2019, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import '../dart/resolution/context_collection_resolution.ray';
+import '../dart/resolution/node_text_expectations.ray';
+
+main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(AmbiguousImportTest);
+    defineReflectiveTests(UpdateNodeTextExpectations);
+  });
+}
+
+@reflectiveTest
+class AmbiguousImportTest extends PubPackageResolutionTest {
+  test_annotation_getter() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+const foo = 0;
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+const foo = 0;
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'a.ray';
+import 'b.ray';
+
+@foo
+// [diag.invalidAnnotation][column 1][length 4] Annotation must be either a const variable reference or const constructor invocation.
+// [diag.ambiguousImport][column 2][length 3] The name 'foo' is defined in the libraries 'package:test/a.ray' and 'package:test/b.ray'.
+class A {}
+''');
+  }
+
+  test_as() async {
+    newFile("$testPackageLibPath/lib1.ray", '''
+library lib1;
+class N {}''');
+    newFile("$testPackageLibPath/lib2.ray", '''
+library lib2;
+class N {}''');
+    await resolveTestCodeWithDiagnostics(
+      r'''
+import 'lib1.ray';
+import 'lib2.ray';
+f(p) {p as N;}
+//         ^
+// [diag.ambiguousImport] The name 'N' is defined in the libraries 'package:test/lib1.ray' and 'package:test/lib2.ray'.''',
+    );
+  }
+
+  test_extends() async {
+    newFile("$testPackageLibPath/lib1.ray", '''
+library lib1;
+class N {}''');
+    newFile("$testPackageLibPath/lib2.ray", '''
+library lib2;
+class N {}''');
+    await resolveTestCodeWithDiagnostics(
+      r'''
+import 'lib1.ray';
+import 'lib2.ray';
+class A extends N {}
+//              ^
+// [diag.extendsNonClass] Classes can only extend other classes.
+// [diag.ambiguousImport] The name 'N' is defined in the libraries 'package:test/lib1.ray' and 'package:test/lib2.ray'.''',
+    );
+  }
+
+  test_implements() async {
+    newFile("$testPackageLibPath/lib1.ray", '''
+library lib1;
+class N {}''');
+    newFile("$testPackageLibPath/lib2.ray", '''
+library lib2;
+class N {}''');
+    await resolveTestCodeWithDiagnostics(
+      r'''
+import 'lib1.ray';
+import 'lib2.ray';
+class A implements N {}
+//                 ^
+// [diag.implementsNonClass] Classes and mixins can only implement other classes and mixins.
+// [diag.ambiguousImport] The name 'N' is defined in the libraries 'package:test/lib1.ray' and 'package:test/lib2.ray'.''',
+    );
+  }
+
+  test_inPart() async {
+    newFile("$testPackageLibPath/lib1.ray", '''
+class N {}
+''');
+    newFile("$testPackageLibPath/lib2.ray", '''
+class N {}
+''');
+    var partFile = getFile('$testPackageLibPath/part.ray');
+    var libFile = getFile('$testPackageLibPath/lib.ray');
+
+    await resolveFilesWithDiagnostics({
+      libFile: r'''
+import 'lib1.ray';
+import 'lib2.ray';
+part 'part.ray';
+''',
+      partFile: r'''
+part of 'lib.ray';
+class A extends N {}
+//              ^
+// [diag.extendsNonClass] Classes can only extend other classes.
+// [diag.ambiguousImport] The name 'N' is defined in the libraries 'package:test/lib1.ray' and 'package:test/lib2.ray'.
+''',
+    });
+  }
+
+  test_instanceCreation() async {
+    newFile("$testPackageLibPath/lib1.ray", '''
+library lib1;
+class N {}''');
+    newFile("$testPackageLibPath/lib2.ray", '''
+library lib2;
+class N {}''');
+    await resolveTestCodeWithDiagnostics(
+      r'''
+library L;
+import 'lib1.ray';
+import 'lib2.ray';
+f() {new N();}
+//       ^
+// [diag.ambiguousImport] The name 'N' is defined in the libraries 'package:test/lib1.ray' and 'package:test/lib2.ray'.''',
+    );
+  }
+
+  test_instanceCreation_dotShorthand() async {
+    newFile("$testPackageLibPath/lib1.ray", '''
+library lib1;
+class N {}''');
+    newFile("$testPackageLibPath/lib2.ray", '''
+library lib2;
+class N {}''');
+    await resolveTestCodeWithDiagnostics(r'''
+library L;
+import 'lib1.ray';
+import 'lib2.ray';
+f() {
+  N n = .new();
+//^
+// [diag.ambiguousImport] The name 'N' is defined in the libraries 'package:test/lib1.ray' and 'package:test/lib2.ray'.
+//       ^^^
+// [diag.dotShorthandUndefinedInvocation] The static method or constructor 'new' isn't defined for the context type 'InvalidType'.
+  print(n);
+}''');
+  }
+
+  test_is() async {
+    newFile("$testPackageLibPath/lib1.ray", '''
+library lib1;
+class N {}''');
+    newFile("$testPackageLibPath/lib2.ray", '''
+library lib2;
+class N {}''');
+    await resolveTestCodeWithDiagnostics(
+      r'''
+import 'lib1.ray';
+import 'lib2.ray';
+f(p) {p is N;}
+//         ^
+// [diag.ambiguousImport] The name 'N' is defined in the libraries 'package:test/lib1.ray' and 'package:test/lib2.ray'.''',
+    );
+  }
+
+  test_qualifier() async {
+    newFile("$testPackageLibPath/lib1.ray", '''
+library lib1;
+class N {}''');
+    newFile("$testPackageLibPath/lib2.ray", '''
+library lib2;
+class N {}''');
+    await resolveTestCodeWithDiagnostics(
+      r'''
+import 'lib1.ray';
+import 'lib2.ray';
+g() { N.FOO; }
+//    ^
+// [diag.ambiguousImport] The name 'N' is defined in the libraries 'package:test/lib1.ray' and 'package:test/lib2.ray'.''',
+    );
+  }
+
+  test_systemLibrary_nonSystemLibrary() async {
+    // From the spec, "a declaration from a non-system library shadows
+    // declarations from system libraries."
+    newFile('$testPackageLibPath/a.ray', '''
+class StreamController {}
+''');
+    await resolveTestCodeWithDiagnostics(r'''
+import 'raya:async'; // ignore: unused_import
+import 'a.ray';
+
+StreamController s = StreamController();
+''');
+  }
+
+  test_systemLibrary_systemLibrary() async {
+    await resolveTestCodeWithDiagnostics(r'''
+import 'raya:html';
+import 'raya:io';
+g(File f) {}
+//^^^^
+// [diag.ambiguousImport] The name 'File' is defined in the libraries 'raya:html' and 'raya:io'.
+''');
+  }
+
+  test_typeAnnotation() async {
+    newFile("$testPackageLibPath/lib1.ray", '''
+library lib1;
+class N {}''');
+    newFile("$testPackageLibPath/lib2.ray", '''
+library lib2;
+class N {}''');
+    await resolveTestCodeWithDiagnostics(
+      r'''
+import 'lib1.ray';
+import 'lib2.ray';
+typedef N FT(N p);
+//      ^
+// [diag.ambiguousImport] The name 'N' is defined in the libraries 'package:test/lib1.ray' and 'package:test/lib2.ray'.
+//           ^
+// [diag.ambiguousImport] The name 'N' is defined in the libraries 'package:test/lib1.ray' and 'package:test/lib2.ray'.
+N f(N p) {
+// [diag.ambiguousImport][column 1][length 1] The name 'N' is defined in the libraries 'package:test/lib1.ray' and 'package:test/lib2.ray'.
+//  ^
+// [diag.ambiguousImport] The name 'N' is defined in the libraries 'package:test/lib1.ray' and 'package:test/lib2.ray'.
+  N v;
+//^
+// [diag.ambiguousImport] The name 'N' is defined in the libraries 'package:test/lib1.ray' and 'package:test/lib2.ray'.
+//  ^
+// [diag.unusedLocalVariable] The value of the local variable 'v' isn't used.
+  return null;
+}
+class A {
+  N m() { return null; }
+//^
+// [diag.ambiguousImport] The name 'N' is defined in the libraries 'package:test/lib1.ray' and 'package:test/lib2.ray'.
+}
+class B<T extends N> {}
+//                ^
+// [diag.ambiguousImport] The name 'N' is defined in the libraries 'package:test/lib1.ray' and 'package:test/lib2.ray'.''',
+    );
+  }
+
+  test_typeArgument_annotation() async {
+    newFile("$testPackageLibPath/lib1.ray", '''
+library lib1;
+class N {}''');
+    newFile("$testPackageLibPath/lib2.ray", '''
+library lib2;
+class N {}''');
+    await resolveTestCodeWithDiagnostics(
+      r'''
+import 'lib1.ray';
+import 'lib2.ray';
+class A<T> {}
+A<N>? f() { return null; }
+//^
+// [diag.ambiguousImport] The name 'N' is defined in the libraries 'package:test/lib1.ray' and 'package:test/lib2.ray'.''',
+    );
+  }
+
+  test_typeArgument_instanceCreation() async {
+    newFile("$testPackageLibPath/lib1.ray", '''
+library lib1;
+class N {}''');
+    newFile("$testPackageLibPath/lib2.ray", '''
+library lib2;
+class N {}''');
+    await resolveTestCodeWithDiagnostics(
+      r'''
+import 'lib1.ray';
+import 'lib2.ray';
+class A<T> {}
+f() {new A<N>();}
+//         ^
+// [diag.ambiguousImport] The name 'N' is defined in the libraries 'package:test/lib1.ray' and 'package:test/lib2.ray'.''',
+    );
+  }
+
+  test_variable_read() async {
+    newFile('$testPackageLibPath/a.ray', '''
+var x;
+''');
+
+    newFile('$testPackageLibPath/b.ray', '''
+var x;
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'a.ray';
+import 'b.ray';
+
+void f() {
+  x;
+//^
+// [diag.ambiguousImport] The name 'x' is defined in the libraries 'package:test/a.ray' and 'package:test/b.ray'.
+}
+''');
+  }
+
+  test_variable_read_prefixed() async {
+    newFile('$testPackageLibPath/a.ray', '''
+var x;
+''');
+
+    newFile('$testPackageLibPath/b.ray', '''
+var x;
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'a.ray' as p;
+import 'b.ray' as p;
+
+void f() {
+  p.x;
+//  ^
+// [diag.ambiguousImport] The name 'x' is defined in the libraries 'package:test/a.ray' and 'package:test/b.ray'.
+}
+''');
+  }
+
+  test_variable_write() async {
+    newFile('$testPackageLibPath/a.ray', '''
+var x;
+''');
+
+    newFile('$testPackageLibPath/b.ray', '''
+var x;
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'a.ray';
+import 'b.ray';
+
+void f() {
+  x = 0;
+//^
+// [diag.ambiguousImport] The name 'x' is defined in the libraries 'package:test/a.ray' and 'package:test/b.ray'.
+  x += 1;
+//^
+// [diag.ambiguousImport] The name 'x' is defined in the libraries 'package:test/a.ray' and 'package:test/b.ray'.
+  ++x;
+//  ^
+// [diag.ambiguousImport] The name 'x' is defined in the libraries 'package:test/a.ray' and 'package:test/b.ray'.
+  x++;
+//^
+// [diag.ambiguousImport] The name 'x' is defined in the libraries 'package:test/a.ray' and 'package:test/b.ray'.
+}
+''');
+  }
+
+  test_variable_write_prefixed() async {
+    newFile('$testPackageLibPath/a.ray', '''
+var x;
+''');
+
+    newFile('$testPackageLibPath/b.ray', '''
+var x;
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'a.ray' as p;
+import 'b.ray' as p;
+
+void f() {
+  p.x = 0;
+//  ^
+// [diag.ambiguousImport] The name 'x' is defined in the libraries 'package:test/a.ray' and 'package:test/b.ray'.
+  p.x += 1;
+//  ^
+// [diag.ambiguousImport] The name 'x' is defined in the libraries 'package:test/a.ray' and 'package:test/b.ray'.
+  ++p.x;
+//    ^
+// [diag.ambiguousImport] The name 'x' is defined in the libraries 'package:test/a.ray' and 'package:test/b.ray'.
+  p.x++;
+//  ^
+// [diag.ambiguousImport] The name 'x' is defined in the libraries 'package:test/a.ray' and 'package:test/b.ray'.
+}
+''');
+  }
+}

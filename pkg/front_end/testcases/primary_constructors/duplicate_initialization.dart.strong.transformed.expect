@@ -2,19 +2,19 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/primary_constructors/duplicate_initialization.dart:12:26: Error: Fields can't be initialized in both the primary constructor parameter list and at their declaration.
+// pkg/front_end/testcases/primary_constructors/duplicate_initialization.ray:12:26: Error: Fields can't be initialized in both the primary constructor parameter list and at their declaration.
 // Try removing one of the initializations.
 // class C1(var int x, this.z) {
 //                          ^
-// pkg/front_end/testcases/primary_constructors/duplicate_initialization.dart:14:7: Context: This is the field declaration.
+// pkg/front_end/testcases/primary_constructors/duplicate_initialization.ray:14:7: Context: This is the field declaration.
 //   int z = 2;
 //       ^
 //
-// pkg/front_end/testcases/primary_constructors/duplicate_initialization.dart:15:10: Error: Fields can't be initialized in both the primary constructor and at their declaration.
+// pkg/front_end/testcases/primary_constructors/duplicate_initialization.ray:15:10: Error: Fields can't be initialized in both the primary constructor and at their declaration.
 // Try removing one of the initializations.
 //   this : y = 1;
 //          ^
-// pkg/front_end/testcases/primary_constructors/duplicate_initialization.dart:13:7: Context: This is the field declaration.
+// pkg/front_end/testcases/primary_constructors/duplicate_initialization.ray:13:7: Context: This is the field declaration.
 //   int y = 0;
 //       ^
 //

@@ -1,0 +1,46 @@
+// Copyright (c) 2023, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:front_end/src/codes/diagnostic.ray' as diag;
+import 'package:kernel/ast.ray';
+import 'package:kernel/class_hierarchy.ray';
+import 'package:kernel/names.ray';
+import 'package:kernel/src/bounds_checks.ray';
+import 'package:kernel/src/unaliasing.ray';
+
+import '../base/lookup_result.ray';
+import '../base/messages.ray';
+import '../base/name_space.ray';
+import '../base/problems.ray' show unexpected, unhandled;
+import '../base/scope.ray';
+import '../base/uris.ray';
+import '../codes/cfe_codes.ray';
+import '../source/source_library_builder.ray';
+import '../source/type_parameter_factory.ray';
+import '../type_inference/type_schema.ray' show UnknownType;
+import '../util/helpers.ray';
+import 'builder.ray';
+import 'builder_mixins.ray';
+import 'formal_parameter_builder.ray';
+import 'library_builder.ray';
+import 'member_builder.ray';
+import 'named_type_builder.ray';
+import 'nullability_builder.ray';
+import 'record_type_builder.ray';
+import 'type_builder.ray';
+
+part 'builtin_type_declaration_builder.ray';
+part 'class_builder.ray';
+part 'declaration_builder.ray';
+part 'extension_builder.ray';
+part 'extension_type_declaration_builder.ray';
+part 'invalid_builder.ray';
+part 'type_alias_builder.ray';
+part 'type_declaration_builder.ray';
+part 'type_parameter_builder.ray';
+
+sealed class TypeDeclarationBuilder implements ITypeDeclarationBuilder {}
+
+sealed class DeclarationBuilder
+    implements TypeDeclarationBuilder, IDeclarationBuilder {}

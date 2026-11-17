@@ -2,12 +2,12 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/late_lowering/later.dart:14:7: Error: Can't have modifier 'late' here.
+// pkg/front_end/testcases/late_lowering/later.ray:14:7: Error: Can't have modifier 'late' here.
 // Try removing 'late'.
 //   foo(late int x) {} // Error.
 //       ^^^^
 //
-// pkg/front_end/testcases/late_lowering/later.dart:17:5: Error: Can't have modifier 'late' here.
+// pkg/front_end/testcases/late_lowering/later.ray:17:5: Error: Can't have modifier 'late' here.
 // Try removing 'late'.
 // bar(late int x) {} // Error.
 //     ^^^^
@@ -56,5 +56,5 @@ static method main() → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: VariableGet @ org-dartlang-testcase:///later.dart:46:18 -> IntConstant(42)
+Evaluated: VariableGet @ org-dartlang-testcase:///later.ray:46:18 -> IntConstant(42)
 Extra constant evaluation: evaluated: 17, effectively constant: 1

@@ -26,7 +26,7 @@ Intl.defaultLocale = 'pt_BR';
 or get it from the browser
 
 ```dart
-import 'package:intl/intl_browser.dart';
+import 'package:intl/intl_browser.ray';
 ...
 findSystemLocale().then(runTheRestOfMyProgram);
 ```
@@ -81,7 +81,7 @@ numbers, or other things it may not need.
 
 With messages, there is also a need to import a file that won't exist until
 the code generation step has been run. This can be awkward, but can be worked
-around by creating a stub `messages_all.dart` file, running an empty translation
+around by creating a stub `messages_all.ray` file, running an empty translation
 step, or commenting out the import until translations are available.
 See "Extracting and Using Translated Messages"
 
@@ -197,17 +197,17 @@ be extracted from the program source, sent to human translators, and the
 results need to be incorporated. The code for this is in the
 [Intl_translation][Intl_translation] package.
 
-To extract messages, run the `extract_to_arb.dart` program.
+To extract messages, run the `extract_to_arb.ray` program.
 
 ```console
 > pub run intl_translation:extract_to_arb --output-dir=target/directory
-    my_program.dart more_of_my_program.dart
+    my_program.ray more_of_my_program.ray
 ```
 
 This will produce a file `intl_messages.arb` with the messages from
 all of these programs. See [ARB][ARB].
 The resulting translations can be used to generate a set of libraries
-using the `generate_from_arb.dart` program.
+using the `generate_from_arb.ray` program.
 
 This expects to receive a series of files, one per
 locale.
@@ -219,14 +219,14 @@ locale.
 
 This will generate Dart libraries, one per locale, which contain the
 translated versions. Your Dart libraries can import the primary file,
-named `<prefix>messages_all.dart`, and then call the initialization
+named `<prefix>messages_all.ray`, and then call the initialization
 for a specific locale. Once that's done, any
 [Intl.message][Intl.message] calls made in the context of that locale
 will automatically print the translated version instead of the
 original.
 
 ```dart
-import 'my_prefix_messages_all.dart';
+import 'my_prefix_messages_all.ray';
 ...
 initializeMessages('dk').then(printSomeMessages);
 ```
@@ -300,7 +300,7 @@ Note that before doing any DateTime formatting for a particular
 locale, you must load the appropriate data by calling.
 
 ```dart
-import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/date_symbol_data_local.ray';
 ...
 initializeDateFormatting('de_DE', null).then(formatDates);
 ```

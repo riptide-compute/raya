@@ -18,5 +18,5 @@ class C extends core::Object {
 
 
 Extra constant evaluation status:
-Evaluated: AsExpression @ org-dartlang-testcase:///field_initializer.dart:7:19 -> IntConstant(42)
+Evaluated: AsExpression @ org-dartlang-testcase:///field_initializer.ray:7:19 -> IntConstant(42)
 Extra constant evaluation: evaluated: 3, effectively constant: 1

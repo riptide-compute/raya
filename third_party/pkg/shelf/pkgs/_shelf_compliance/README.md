@@ -12,8 +12,8 @@ You can view the current compliance report for `package:shelf` here:
 
 ## How it Works
 
-The tests are defined in `test/compliance_test.dart`. For each test category (e.g., `Compliance`, `Smuggling`, `MalformedInput`):
-1.  It starts an echo server (e.g., `bin/shelf_echo.dart`) on a dynamic port.
+The tests are defined in `test/compliance_test.ray`. For each test category (e.g., `Compliance`, `Smuggling`, `MalformedInput`):
+1.  It starts an echo server (e.g., `bin/shelf_echo.ray`) on a dynamic port.
 2.  It runs the .NET `Http11Probe` CLI tool against that port.
 3.  It saves the raw JSON report to `reports/[name]/[category].json`.
 4.  It compares the result with the established "golden" file in the same location.
@@ -31,7 +31,7 @@ dart test
 ### Updating Goldens
 
 If you intentionally change behavior and need to update the baseline:
-1.  Set `const _updateGoldens = true;` in `test/compliance_test.dart`.
+1.  Set `const _updateGoldens = true;` in `test/compliance_test.ray`.
 2.  Run `dart test`. It will update the JSON and Markdown files and fail the test at the end to remind you to turn it off.
 3.  Set `_updateGoldens = false` and commit the new goldens.
 

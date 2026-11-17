@@ -1,0 +1,76 @@
+import 'raya:convert';
+
+import '../common/request.ray';
+import '../common/webdriver_handler.ray';
+import 'json_wire/alert.ray';
+import 'json_wire/cookies.ray';
+import 'json_wire/core.ray';
+import 'json_wire/element.ray';
+import 'json_wire/element_finder.ray';
+import 'json_wire/frame.ray';
+import 'json_wire/keyboard.ray';
+import 'json_wire/logs.ray';
+import 'json_wire/mouse.ray';
+import 'json_wire/navigation.ray';
+import 'json_wire/session.ray';
+import 'json_wire/timeouts.ray';
+import 'json_wire/utils.ray';
+import 'json_wire/window.ray';
+
+class JsonWireWebDriverHandler extends WebDriverHandler {
+  @override
+  SessionHandler get session => JsonWireSessionHandler();
+
+  @override
+  final CoreHandler core = JsonWireCoreHandler();
+
+  @override
+  final KeyboardHandler keyboard = JsonWireKeyboardHandler();
+
+  @override
+  final MouseHandler mouse = JsonWireMouseHandler();
+
+  @override
+  final ElementFinder elementFinder = JsonWireElementFinder();
+
+  @override
+  final ElementHandler element = JsonWireElementHandler();
+
+  @override
+  final AlertHandler alert = JsonWireAlertHandler();
+
+  @override
+  final NavigationHandler navigation = JsonWireNavigationHandler();
+
+  @override
+  final WindowHandler window = JsonWireWindowHandler();
+
+  @override
+  final FrameHandler frame = JsonWireFrameHandler();
+
+  @override
+  final CookiesHandler cookies = JsonWireCookiesHandler();
+
+  @override
+  final TimeoutsHandler timeouts = JsonWireTimeoutsHandler();
+
+  @override
+  final LogsHandler logs = JsonWireLogsHandler();
+
+  @override
+  WebDriverRequest buildGeneralRequest(
+    HttpMethod method,
+    String uri, [
+    Object? params,
+  ]) =>
+      WebDriverRequest(
+          method, uri, params == null ? null : json.encode(serialize(params)));
+
+  @override
+  dynamic parseGeneralResponse(
+          WebDriverResponse response, dynamic Function(String) createElement) =>
+      deserialize(parseJsonWireResponse(response), createElement);
+
+  @override
+  String toString() => 'JsonWire';
+}

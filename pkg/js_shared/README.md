@@ -10,4 +10,4 @@ libraries.
 
 *Important*: all code under `pkg/js_shared/lib/synced` must be kept in sync with
 the runtime (in `sdk/lib/_internal/js_shared/lib/synced`) at all times. The
-`test/in_sync_test.dart` test verifies this.
+`test/in_sync_test.ray` test verifies this.

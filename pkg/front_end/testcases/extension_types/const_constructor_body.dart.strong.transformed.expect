@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extension_types/const_constructor_body.dart:6:3: Error: A const constructor can't have a body.
+// pkg/front_end/testcases/extension_types/const_constructor_body.ray:6:3: Error: A const constructor can't have a body.
 // Try removing either the 'const' keyword or the body.
 //   const ET.named(this.i) /* Error */ {
 //   ^^^^^

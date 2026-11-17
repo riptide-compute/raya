@@ -1,0 +1,9 @@
+import "d.ray";
+
+class C {
+  D d() {
+    return new D();
+  }
+}
+
+class CPrime {}

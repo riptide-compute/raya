@@ -1,0 +1,526 @@
+// Copyright (c) 2022, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import '../dart/resolution/context_collection_resolution.ray';
+
+main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(DeprecatedExportUseTest);
+  });
+}
+
+@reflectiveTest
+class DeprecatedExportUseTest extends PubPackageResolutionTest {
+  test_deprecated_class_asExpression() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+class A {}
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+library b;
+
+@deprecated
+export 'a.ray';
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'b.ray';
+
+void f() {
+  A;
+//^
+// [diag.deprecatedExportUse] The ability to import 'A' indirectly is deprecated.
+}
+''');
+  }
+
+  test_deprecated_class_asExpression_prefixed() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+class A {}
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+library b;
+
+@deprecated
+export 'a.ray';
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'b.ray' as prefix;
+
+void f() {
+  prefix.A;
+//       ^
+// [diag.deprecatedExportUse] The ability to import 'A' indirectly is deprecated.
+}
+''');
+  }
+
+  test_deprecated_class_asType() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+class A {}
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+library b;
+
+@deprecated
+export 'a.ray';
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'b.ray';
+
+void f(A a) {}
+//     ^
+// [diag.deprecatedExportUse] The ability to import 'A' indirectly is deprecated.
+''');
+  }
+
+  test_deprecated_class_asType_prefixed() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+class A {}
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+library b;
+
+@deprecated
+export 'a.ray';
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'b.ray' as prefix;
+
+void f(prefix.A a) {}
+//            ^
+// [diag.deprecatedExportUse] The ability to import 'A' indirectly is deprecated.
+''');
+  }
+
+  test_deprecated_class_import_show() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+class A {}
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+library b;
+
+@deprecated
+export 'a.ray';
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'b.ray' show A;
+
+void f(A a) {}
+//     ^
+// [diag.deprecatedExportUse] The ability to import 'A' indirectly is deprecated.
+''');
+  }
+
+  test_deprecated_function() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+void foo() {}
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+library b;
+
+@deprecated
+export 'a.ray';
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'b.ray';
+
+void f() {
+  foo();
+//^^^
+// [diag.deprecatedExportUse] The ability to import 'foo' indirectly is deprecated.
+}
+''');
+  }
+
+  test_deprecated_function_prefixed() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+void foo() {}
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+library b;
+
+@deprecated
+export 'a.ray';
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'b.ray' as prefix;
+
+void f() {
+  prefix.foo();
+//       ^^^
+// [diag.deprecatedExportUse] The ability to import 'foo' indirectly is deprecated.
+}
+''');
+  }
+
+  test_deprecated_getter() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+int get foo => 0;
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+library b;
+
+@deprecated
+export 'a.ray';
+
+/// Does not prevent the hint.
+set foo(int _) {}
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'b.ray';
+
+void f() {
+  foo;
+//^^^
+// [diag.deprecatedExportUse] The ability to import 'foo' indirectly is deprecated.
+}
+''');
+  }
+
+  test_deprecated_getter_prefixed() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+int get foo => 0;
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+library b;
+
+@deprecated
+export 'a.ray';
+
+/// Does not prevent the hint.
+set foo(int _) {}
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'b.ray' as prefix;
+
+void f() {
+  prefix.foo;
+//       ^^^
+// [diag.deprecatedExportUse] The ability to import 'foo' indirectly is deprecated.
+}
+''');
+  }
+
+  /// While linking `b.ray` and `c.ray` library cycle, we build their
+  /// import scopes, and while doing this we access `hasDeprecated` on the
+  /// `export a.ray` in `b.ray`. But because the metadata is not resolved
+  /// yet (we are still linking!), we cache metadata flags that don't
+  /// reflect the actual state. So, we need to reset them after linking.
+  /// If we don't, we will fail to report the hint.
+  test_deprecated_libraryCycle() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+void foo() {}
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+import 'c.ray';
+
+@deprecated
+export 'a.ray';
+''');
+
+    newFile('$testPackageLibPath/c.ray', r'''
+import 'b.ray';
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'b.ray';
+
+void f() {
+  foo();
+//^^^
+// [diag.deprecatedExportUse] The ability to import 'foo' indirectly is deprecated.
+}
+''');
+  }
+
+  test_deprecated_setter() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+void set foo(int _) {}
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+library b;
+
+@deprecated
+export 'a.ray';
+
+/// Does not prevent the hint.
+int get foo => 0;
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'b.ray';
+
+void f() {
+  foo = 0;
+//^^^
+// [diag.deprecatedExportUse] The ability to import 'foo' indirectly is deprecated.
+}
+''');
+  }
+
+  test_deprecated_setter_prefixed() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+void set foo(int _) {}
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+library b;
+
+@deprecated
+export 'a.ray';
+
+/// Does not prevent the hint.
+int get foo => 0;
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'b.ray' as prefix;
+
+void f() {
+  prefix.foo = 0;
+//       ^^^
+// [diag.deprecatedExportUse] The ability to import 'foo' indirectly is deprecated.
+}
+''');
+  }
+
+  test_deprecated_variable() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+var foo = 0;
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+library b;
+
+@deprecated
+export 'a.ray';
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'b.ray';
+
+void f() {
+  foo;
+//^^^
+// [diag.deprecatedExportUse] The ability to import 'foo' indirectly is deprecated.
+}
+''');
+  }
+
+  test_notDeprecated_class_exportedFromPart() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+class A {}
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+part of 'c.ray';
+export 'a.ray';
+''');
+
+    newFile('$testPackageLibPath/c.ray', r'''
+part 'b.ray';
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'c.ray';
+
+void f(A a) {}
+''');
+  }
+
+  test_notDeprecated_class_hasDirectImport() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+class A {}
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+library;
+
+@deprecated
+export 'a.ray';
+
+class B {}
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'a.ray';
+import 'b.ray';
+
+void f(A a, B b) {}
+''');
+  }
+
+  test_notDeprecated_class_hasNotDeprecatedExport() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+class A {}
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+library b;
+
+@deprecated
+export 'a.ray';
+
+// Not deprecated.
+export 'a.ray';
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'b.ray';
+
+void f(A a) {}
+''');
+  }
+
+  test_notDeprecated_class_import_hide() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+class A {}
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+library b;
+
+@deprecated
+export 'a.ray';
+
+class B {}
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'a.ray';
+import 'b.ray' hide A;
+
+void f(A a, B b) {}
+''');
+  }
+
+  test_notDeprecated_class_onlyNotDeprecatedExport() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+class A {}
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+export 'a.ray';
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'b.ray';
+
+void f(A a) {}
+''');
+  }
+
+  test_notDeprecated_getter_useSetter() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+int get foo => 0;
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+library b;
+
+@deprecated
+export 'a.ray';
+
+set foo(int _) {}
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'b.ray';
+
+void f() {
+  foo = 0;
+}
+''');
+  }
+
+  test_notDeprecated_getter_useSetter_prefixed() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+int get foo => 0;
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+library b;
+
+@deprecated
+export 'a.ray';
+
+set foo(int _) {}
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'b.ray' as prefix;
+
+void f() {
+  prefix.foo = 0;
+}
+''');
+  }
+
+  test_notDeprecated_setter_useGetter() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+set foo(int _) {}
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+library b;
+
+@deprecated
+export 'a.ray';
+
+int get foo => 0;
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'b.ray';
+
+void f() {
+  foo;
+}
+''');
+  }
+
+  test_notDeprecated_setter_useGetter_prefixed() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+set foo(int _) {}
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+library b;
+
+@deprecated
+export 'a.ray';
+
+int get foo => 0;
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+import 'b.ray' as prefix;
+
+void f() {
+  prefix.foo;
+}
+''');
+  }
+}

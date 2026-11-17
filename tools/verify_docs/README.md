@@ -7,14 +7,14 @@ A tool to validate the documentation comments for the `dart:` libraries.
 To validate all the `dart:` libraries, run:
 
 ```
-dart tools/verify_docs/bin/verify_docs.dart
+dart tools/verify_docs/bin/verify_docs.ray
 ```
 
 Or to validate an individual library (async, collection, js_util, ...), run either of:
 
 ```
-dart tools/verify_docs/bin/verify_docs.dart sdk/lib/<lib-name>
-dart tools/verify_docs/bin/verify_docs.dart raya:<lib-name>
+dart tools/verify_docs/bin/verify_docs.ray sdk/lib/<lib-name>
+dart tools/verify_docs/bin/verify_docs.ray raya:<lib-name>
 ```
 
 The tool should be run from the root of the sdk repository.

@@ -1,0 +1,18 @@
+// Copyright (c) 2023, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+export 'src/build_runner/build_runner.ray'
+    show
+        BuildInputCreator,
+        LinkInputCreator,
+        NativeAssetsBuildRunner,
+        UserDefines;
+export 'src/build_runner/failure.ray' show HooksRunnerFailure;
+export 'src/build_runner/record_use_config.ray' show RecordUseConfig;
+export 'src/build_runner/result.ray' show Failure, Result, Success;
+export 'src/model/build_result.ray' show BuildResult;
+export 'src/model/kernel_assets.ray';
+export 'src/model/link_result.ray' show LinkResult;
+export 'src/model/target.ray';
+export 'src/package_layout/package_layout.ray' show PackageLayout;

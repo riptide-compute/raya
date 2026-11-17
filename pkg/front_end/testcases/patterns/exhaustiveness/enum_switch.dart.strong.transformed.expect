@@ -2,44 +2,44 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.dart:22:11: Error: The type 'Enum' is not exhaustively matched by the switch cases since it doesn't match 'Enum.c'.
-//  - 'Enum' is from 'pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.dart'.
+// pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.ray:22:11: Error: The type 'Enum' is not exhaustively matched by the switch cases since it doesn't match 'Enum.c'.
+//  - 'Enum' is from 'pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.ray'.
 // Try adding a default case or cases that match 'Enum.c'.
 //   switch (e) /* Error */ {
 //           ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.dart:33:11: Error: The type 'Enum' is not exhaustively matched by the switch cases since it doesn't match 'Enum.b'.
-//  - 'Enum' is from 'pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.dart'.
+// pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.ray:33:11: Error: The type 'Enum' is not exhaustively matched by the switch cases since it doesn't match 'Enum.b'.
+//  - 'Enum' is from 'pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.ray'.
 // Try adding a default case or cases that match 'Enum.b'.
 //   switch (e) /* Error */ {
 //           ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.dart:44:11: Error: The type 'Enum' is not exhaustively matched by the switch cases since it doesn't match 'Enum.a'.
-//  - 'Enum' is from 'pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.dart'.
+// pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.ray:44:11: Error: The type 'Enum' is not exhaustively matched by the switch cases since it doesn't match 'Enum.a'.
+//  - 'Enum' is from 'pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.ray'.
 // Try adding a default case or cases that match 'Enum.a'.
 //   switch (e) /* Error */ {
 //           ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.dart:55:11: Error: The type 'Enum' is not exhaustively matched by the switch cases since it doesn't match 'Enum.a'.
-//  - 'Enum' is from 'pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.dart'.
+// pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.ray:55:11: Error: The type 'Enum' is not exhaustively matched by the switch cases since it doesn't match 'Enum.a'.
+//  - 'Enum' is from 'pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.ray'.
 // Try adding a default case or cases that match 'Enum.a'.
 //   switch (e) /* Error */ {
 //           ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.dart:91:11: Error: The type 'Enum?' is not exhaustively matched by the switch cases since it doesn't match 'null'.
-//  - 'Enum' is from 'pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.dart'.
+// pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.ray:91:11: Error: The type 'Enum?' is not exhaustively matched by the switch cases since it doesn't match 'null'.
+//  - 'Enum' is from 'pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.ray'.
 // Try adding a default case or cases that match 'null'.
 //   switch (e) /* Error */ {
 //           ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.dart:105:11: Error: The type 'Enum?' is not exhaustively matched by the switch cases since it doesn't match 'Enum.b'.
-//  - 'Enum' is from 'pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.dart'.
+// pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.ray:105:11: Error: The type 'Enum?' is not exhaustively matched by the switch cases since it doesn't match 'Enum.b'.
+//  - 'Enum' is from 'pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.ray'.
 // Try adding a default case or cases that match 'Enum.b'.
 //   switch (e) /* Error */ {
 //           ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.dart:136:11: Error: The type 'Enum' is not exhaustively matched by the switch cases since it doesn't match 'Enum.c'.
-//  - 'Enum' is from 'pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.dart'.
+// pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.ray:136:11: Error: The type 'Enum' is not exhaustively matched by the switch cases since it doesn't match 'Enum.c'.
+//  - 'Enum' is from 'pkg/front_end/testcases/patterns/exhaustiveness/enum_switch.ray'.
 // Try adding a default case or cases that match 'Enum.c'.
 //   switch (e) /* Non-exhaustive */ {
 //           ^
@@ -417,8 +417,8 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///enum_switch.dart:
-- Enum. (from org-dartlang-testcase:///enum_switch.dart:5:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- GenericEnum. (from org-dartlang-testcase:///enum_switch.dart:187:6)
+org-dartlang-testcase:///enum_switch.ray:
+- Enum. (from org-dartlang-testcase:///enum_switch.ray:5:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- GenericEnum. (from org-dartlang-testcase:///enum_switch.ray:187:6)

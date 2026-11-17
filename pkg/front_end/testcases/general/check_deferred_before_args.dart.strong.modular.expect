@@ -1,9 +1,9 @@
 library;
 import self as self;
-import "deferred_lib.dart" as def;
+import "deferred_lib.ray" as def;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///deferred_lib.dart" deferred as lib;
+import "org-dartlang-testcase:///deferred_lib.ray" deferred as lib;
 
 static method main() → dynamic {}
 static method test() → dynamic {

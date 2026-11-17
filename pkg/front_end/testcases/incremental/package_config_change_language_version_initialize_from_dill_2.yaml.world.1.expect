@@ -1,5 +1,5 @@
 main = a::main;
-library from "package:foo/a.dart" as a {
+library from "package:foo/a.ray" as a {
 
   class A extends dart.core::Object {
     constructor •() → a::A

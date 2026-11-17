@@ -1,9 +1,9 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "nsm_covariance_lib.dart" as nsm;
+import "nsm_covariance_lib.ray" as nsm;
 
-import "org-dartlang-testcase:///nsm_covariance_lib.dart";
+import "org-dartlang-testcase:///nsm_covariance_lib.ray";
 
 abstract class D1 extends core::Object implements nsm::A<core::int>, nsm::B {
   synthetic constructor •() → self::D1
@@ -133,19 +133,19 @@ class C4 extends core::Object implements nsm::B, nsm::A<core::int> {
 constants  {
   #C1 = null
   #C2 = core::_Override {}
-  #C3 = #org-dartlang-testcase:///nsm_covariance.dart::_method1
+  #C3 = #org-dartlang-testcase:///nsm_covariance.ray::_method1
   #C4 = <core::Type>[]
   #C5 = <core::Symbol, dynamic>{}
-  #C6 = #org-dartlang-testcase:///nsm_covariance.dart::_method2
+  #C6 = #org-dartlang-testcase:///nsm_covariance.ray::_method2
   #C7 = <dynamic>[]
   #C8 = #a
   #C9 = #b
   #C10 = #c
   #C11 = #d
-  #C12 = #org-dartlang-testcase:///nsm_covariance.dart::_method3
-  #C13 = #org-dartlang-testcase:///nsm_covariance.dart::_method4
-  #C14 = #org-dartlang-testcase:///nsm_covariance_lib.dart::_method1
-  #C15 = #org-dartlang-testcase:///nsm_covariance_lib.dart::_method2
-  #C16 = #org-dartlang-testcase:///nsm_covariance_lib.dart::_method3
-  #C17 = #org-dartlang-testcase:///nsm_covariance_lib.dart::_method4
+  #C12 = #org-dartlang-testcase:///nsm_covariance.ray::_method3
+  #C13 = #org-dartlang-testcase:///nsm_covariance.ray::_method4
+  #C14 = #org-dartlang-testcase:///nsm_covariance_lib.ray::_method1
+  #C15 = #org-dartlang-testcase:///nsm_covariance_lib.ray::_method2
+  #C16 = #org-dartlang-testcase:///nsm_covariance_lib.ray::_method3
+  #C17 = #org-dartlang-testcase:///nsm_covariance_lib.ray::_method4
 }

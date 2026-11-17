@@ -4,12 +4,12 @@ import self as self;
 import "raya:core" as core;
 
 @#C1
-import "org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart" as self;
+import "org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray" as self;
 @#C1
-export "org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart";
+export "org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray";
 
 @#C1
-part redirecting_factory_invocation_metadata_lib.dart;
+part redirecting_factory_invocation_metadata_lib.ray;
 @#C1
 typedef Typedef1<@#C1 unrelated T extends core::Object? = dynamic> = <T extends core::Object? = dynamic>(self::Class<dynamic>, [self::Class<dynamic>]) → dynamic;
 @#C1
@@ -101,6 +101,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:
-- Const.internal (from org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:19:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:
+- Const.internal (from org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:19:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

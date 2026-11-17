@@ -1,4 +1,4 @@
-import './foo_lib.dart';
+import './foo_lib.ray';
 
 const Set<Foo> foo = <Foo>{Foo.bar()};
 

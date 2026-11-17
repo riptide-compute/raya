@@ -6,19 +6,19 @@ type: newworld
 target: dartdevc
 trackCreationLocations: true
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'foo.dart';
+      main.ray: |
+        import 'foo.ray';
         Foo newFoo = new Foo();
         Bar newBar = new Bar();
         Bar constBar = const Bar();
         Baz newBaz = new Baz();
         Boz newBoz = new Boz(createNew: true);
         Boz constBoz = new Boz(createNew: false);
-      foo.dart:
-        import 'package:flutter/src/widgets/framework.dart';
-        import 'package:flutter/src/widgets/widget_inspector.dart';
+      foo.ray:
+        import 'package:flutter/src/widgets/framework.ray';
+        import 'package:flutter/src/widgets/widget_inspector.ray';
 
         class Foo extends Widget {
           factory Foo() => const Foo._();
@@ -51,14 +51,14 @@ worlds:
 
           const Boz._();
         }
-      flutter/lib/src/widgets/framework.dart: |
+      flutter/lib/src/widgets/framework.ray: |
         abstract class Bar {
           const Bar();
         }
         abstract class Widget extends Bar {
           const Widget();
         }
-      flutter/lib/src/widgets/widget_inspector.dart: |
+      flutter/lib/src/widgets/widget_inspector.ray: |
         abstract class _HasCreationLocation {
           _Location get _location;
         }
@@ -96,25 +96,25 @@ worlds:
         }
     expectedLibraryCount: 4
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     invalidate:
-      - main.dart
+      - main.ray
     expectInitializeFromDill: false
     sources:
-      main.dart: |
-        import 'foo.dart';
+      main.ray: |
+        import 'foo.ray';
     expectedLibraryCount: 4
     advancedInvalidation: outlineChange
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     invalidate:
-      - main.dart
+      - main.ray
     expectInitializeFromDill: false
     sources:
-      main.dart: |
-        import 'foo.dart';
+      main.ray: |
+        import 'foo.ray';
         Foo newFoo = new Foo();
         Bar newBar = new Bar();
         Bar constBar = const Bar();

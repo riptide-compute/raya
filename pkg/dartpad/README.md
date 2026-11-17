@@ -28,7 +28,7 @@ files to provide an absolute URL for `DartPad.create`.
 ## Example
 
 ```dart
-import 'package:dartpad/dartpad.dart';
+import 'package:dartpad/dartpad.ray';
 
 Future<void> main() async {
   final dartpad = await DartPad.create(
@@ -39,7 +39,7 @@ Future<void> main() async {
 
   final ws = await dartpad.createWorkspace();
   await ws.writeFileFromText(
-    'main.dart',
+    'main.ray',
     'void main() => print("hello world");',
   );
 }

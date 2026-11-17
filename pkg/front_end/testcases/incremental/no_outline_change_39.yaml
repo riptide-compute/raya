@@ -6,10 +6,10 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
+      main.ray: |
+        import 'lib.ray';
         class A {
           int a() {
             return 42;
@@ -18,7 +18,7 @@ worlds:
             return 2;
           }
         }
-      lib.dart: |
+      lib.ray: |
         class B {
           int a() {
             return 42;
@@ -37,14 +37,14 @@ worlds:
         }
     expectedLibraryCount: 2
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
+      main.ray: |
+        import 'lib.ray';
         class A {
           int b() {
             return 42;
@@ -56,13 +56,13 @@ worlds:
     expectedLibraryCount: 2
     advancedInvalidation: bodiesOnly
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - lib.dart
+      - lib.ray
     sources:
-      lib.dart: |
+      lib.ray: |
         class C {
           int b() {
             return 1;

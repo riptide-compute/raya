@@ -3,7 +3,7 @@
 # Copyright (c) 2014, the Dart project authors.  Please see the AUTHORS file
 # for details. All rights reserved. Use of this source code is governed by a
 # BSD-style license that can be found in the LICENSE file.
-"""Generates sdk/lib/_blink/dartium/_blink_dartium.dart file."""
+"""Generates sdk/lib/_blink/dartium/_blink_dartium.ray file."""
 
 import os
 from generator import AnalyzeOperation, AnalyzeConstructor, ConstantOutputOrder
@@ -430,7 +430,7 @@ def Select_Stub(template, is_native):
 
 
 def Generate_Blink(output_dir, database, type_registry):
-    blink_filename = os.path.join(output_dir, '_blink_dartium.dart')
+    blink_filename = os.path.join(output_dir, '_blink_dartium.ray')
     blink_file = open(blink_filename, 'w')
 
     blink_file.write(HEADER)

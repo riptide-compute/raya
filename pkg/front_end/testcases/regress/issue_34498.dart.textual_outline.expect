@@ -1,4 +1,4 @@
-import 'issue_34498_lib.dart' as lib;
+import 'issue_34498_lib.ray' as lib;
 
 class A {
   lib.MyClass? get lib => null;

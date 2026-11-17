@@ -72,7 +72,7 @@ If we wanted to allow other packages to provide additional languages by
 extending the `hello_world` package. Then we could do:
 
 ```dart
-import 'package:extension_discovery/extension_discovery.dart';
+import 'package:extension_discovery/extension_discovery.ray';
 
 Future<void> sayHello(String language) async {
   // Find extensions for the "hello_world" package.
@@ -150,11 +150,11 @@ environment:
   sdk: ^3.4.0
 ```
 
-Then I can write a `bin/hello.dart` as follows:
+Then I can write a `bin/hello.ray` as follows:
 
 ```dart
-// bin/hello.dart
-import 'package:hello_world/hello_world.dart';
+// bin/hello.ray
+import 'package:hello_world/hello_world.ray';
 
 Future<void> main() async {
   await sayHello('german');

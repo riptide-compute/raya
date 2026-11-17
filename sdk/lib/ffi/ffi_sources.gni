@@ -3,17 +3,17 @@
 # BSD-style license that can be found in the LICENSE file.
 
 ffi_sdk_sources = [
-  "ffi.dart",
+  "ffi.ray",
 
   # The above file needs to be first as it lists the parts below.
-  "abi.dart",
-  "abi_specific.dart",
-  "allocation.dart",
-  "annotations.dart",
-  "c_type.dart",
-  "dynamic_library.dart",
-  "native_finalizer.dart",
-  "native_type.dart",
-  "struct.dart",
-  "union.dart",
+  "abi.ray",
+  "abi_specific.ray",
+  "allocation.ray",
+  "annotations.ray",
+  "c_type.ray",
+  "dynamic_library.ray",
+  "native_finalizer.ray",
+  "native_type.ray",
+  "struct.ray",
+  "union.ray",
 ]

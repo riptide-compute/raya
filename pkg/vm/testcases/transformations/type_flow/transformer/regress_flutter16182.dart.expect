@@ -2,9 +2,9 @@ library #lib;
 import self as self;
 import "raya:core" as core;
 import "raya:_internal" as _in;
-import "package:expect/expect.dart" as exp;
+import "package:expect/expect.ray" as exp;
 
-import "package:expect/expect.dart";
+import "package:expect/expect.ray";
 
 class T1 extends core::Object {
   synthetic constructor •() → self::T1

@@ -2,14 +2,14 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extension_types/field_access.dart:82:36: Error: Each extension type should have exactly one representation field.
+// pkg/front_end/testcases/extension_types/field_access.ray:82:36: Error: Each extension type should have exactly one representation field.
 // extension type ErroneousInlineClass(int a, String b) {
 //                                    ^
 //
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///field_access_lib.dart";
+import "org-dartlang-testcase:///field_access_lib.ray";
 
 extension /* unnamed */ _extension#0 on dynamic {
   set it = self::_extension#0|set#it;

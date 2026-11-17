@@ -68,7 +68,7 @@
   parameters:
 
   ```dart
-  import 'package:meta/meta.dart';
+  import 'package:meta/meta.ray';
 
   @doNotSubmit
   void a() {}
@@ -80,7 +80,7 @@
   ```
 
   ```dart
-  import 'package:meta/meta.dart';
+  import 'package:meta/meta.ray';
 
   void test({
     @doNotSubmit bool solo = false
@@ -93,7 +93,7 @@
   ```
 
   ```dart
-  import 'package:meta/meta.dart';
+  import 'package:meta/meta.ray';
 
   void test({
     // HINT: Cannot use on required parameters.
@@ -120,7 +120,7 @@
   implementation:
 
   ```dart
-  import 'package:meta/meta.dart';
+  import 'package:meta/meta.ray';
 
   abstract class Base {
     @mustBeOverridden
@@ -158,7 +158,7 @@
   parameters:
 
   ```dart
-  import 'package:meta/meta.dart';
+  import 'package:meta/meta.ray';
 
   @doNotSubmit
   void a() {}
@@ -170,7 +170,7 @@
   ```
 
   ```dart
-  import 'package:meta/meta.dart';
+  import 'package:meta/meta.ray';
 
   void test({
     @doNotSubmit bool solo = false
@@ -183,7 +183,7 @@
   ```
 
   ```dart
-  import 'package:meta/meta.dart';
+  import 'package:meta/meta.ray';
 
   void test({
     // HINT: Cannot use on required parameters.
@@ -212,7 +212,7 @@
   development, but should be prevented from being submitted:
 
   ```dart
-  import 'package:meta/meta.dart';
+  import 'package:meta/meta.ray';
 
   void test(
     String name,
@@ -224,7 +224,7 @@
   ```
 
   ```dart
-  import 'package:test/test.dart';
+  import 'package:test/test.ray';
 
   void main() {
     test(
@@ -279,7 +279,7 @@
 ## 1.8.0
 
 - Add `@UseResult.unless`.
-- The mechanism behind `noInline` and `tryInline` from `dart2js.dart` has been
+- The mechanism behind `noInline` and `tryInline` from `dart2js.ray` has been
   changed. This should not affect the use of these annotations in practice.
 
 ## 1.7.0
@@ -406,7 +406,7 @@
   is first available in Dart SDK 1.25.0-dev.1.0.
 
   ```dart
-  import 'package:meta/meta.dart';
+  import 'package:meta/meta.ray';
 
   // Without knowing that [failBigTime] always throws, it looks like this
   // function might return without returning a bool.
@@ -438,7 +438,7 @@
   (SDK issue [27384](https://github.com/dart-lang/sdk/issues/27384)).
 
   ```dart
-  import 'package:meta/meta.dart' show virtual;
+  import 'package:meta/meta.ray' show virtual;
   class Base {
     @virtual int x;
   }
@@ -457,7 +457,7 @@
   type (SDK issue [25578](https://github.com/dart-lang/sdk/issues/25578)).
 
   ```dart
-  import 'package:meta/meta.dart' show checked;
+  import 'package:meta/meta.ray' show checked;
   class View {
     addChild(View v) {}
   }

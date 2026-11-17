@@ -1,11 +1,11 @@
 library;
 import self as self;
-import "mixin_from_dill_lib1.dart" as mix;
+import "mixin_from_dill_lib1.ray" as mix;
 import "raya:core" as core;
-import "mixin_from_dill_lib2.dart" as mix2;
+import "mixin_from_dill_lib2.ray" as mix2;
 
-import "org-dartlang-testcase:///mixin_from_dill_lib1.dart" as lib1;
-import "org-dartlang-testcase:///mixin_from_dill_lib2.dart" as lib2;
+import "org-dartlang-testcase:///mixin_from_dill_lib1.ray" as lib1;
+import "org-dartlang-testcase:///mixin_from_dill_lib2.ray" as lib2;
 
 static method main() → dynamic {
   mix::Foo foo1 = new mix::Foo::•();

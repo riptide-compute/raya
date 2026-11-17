@@ -2,15 +2,15 @@ library test;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/inference/infer_assign_to_implicit_this.dart:31:12: Error: A value of type 'A' can't be assigned to a variable of type 'B'.
-//  - 'A' is from 'pkg/front_end/testcases/inference/infer_assign_to_implicit_this.dart'.
-//  - 'B' is from 'pkg/front_end/testcases/inference/infer_assign_to_implicit_this.dart'.
+// pkg/front_end/testcases/inference/infer_assign_to_implicit_this.ray:31:12: Error: A value of type 'A' can't be assigned to a variable of type 'B'.
+//  - 'A' is from 'pkg/front_end/testcases/inference/infer_assign_to_implicit_this.ray'.
+//  - 'B' is from 'pkg/front_end/testcases/inference/infer_assign_to_implicit_this.ray'.
 //     member += f();
 //            ^
 //
-// pkg/front_end/testcases/inference/infer_assign_to_implicit_this.dart:45:21: Error: A value of type 'A' can't be assigned to a variable of type 'B'.
-//  - 'A' is from 'pkg/front_end/testcases/inference/infer_assign_to_implicit_this.dart'.
-//  - 'B' is from 'pkg/front_end/testcases/inference/infer_assign_to_implicit_this.dart'.
+// pkg/front_end/testcases/inference/infer_assign_to_implicit_this.ray:45:21: Error: A value of type 'A' can't be assigned to a variable of type 'B'.
+//  - 'A' is from 'pkg/front_end/testcases/inference/infer_assign_to_implicit_this.ray'.
+//  - 'B' is from 'pkg/front_end/testcases/inference/infer_assign_to_implicit_this.ray'.
 //     var v3 = member += f();
 //                     ^
 //
@@ -49,9 +49,9 @@ class Test extends core::Object {
   method test() → void {
     this.{self::Test::member} = self::f<self::B>();
     this.{self::Test::member2}{self::B?} == null ?{self::B?} this.{self::Test::member2} = self::f<self::B?>() : null;
-    this.{self::Test::member} = invalid-expression "pkg/front_end/testcases/inference/infer_assign_to_implicit_this.dart:31:12: Error: A value of type 'A' can't be assigned to a variable of type 'B'.
- - 'A' is from 'pkg/front_end/testcases/inference/infer_assign_to_implicit_this.dart'.
- - 'B' is from 'pkg/front_end/testcases/inference/infer_assign_to_implicit_this.dart'.
+    this.{self::Test::member} = invalid-expression "pkg/front_end/testcases/inference/infer_assign_to_implicit_this.ray:31:12: Error: A value of type 'A' can't be assigned to a variable of type 'B'.
+ - 'A' is from 'pkg/front_end/testcases/inference/infer_assign_to_implicit_this.ray'.
+ - 'B' is from 'pkg/front_end/testcases/inference/infer_assign_to_implicit_this.ray'.
     member += f();
            ^" in this.{self::Test::member}{self::B}.{self::B::+}(self::f<self::C>()){(self::C) → self::A} as{TypeError} self::B;
     this.{self::Test::member} = this.{self::Test::member}{self::B}.{self::B::*}(self::f<self::B>()){(self::B) → self::B};
@@ -60,9 +60,9 @@ class Test extends core::Object {
     this.{self::Test::member} = this.{self::Test::member}{self::B}.{self::B::-}(1){(core::int) → self::B};
     self::B v1 = this.{self::Test::member} = self::f<self::B>();
     self::B? v2 = let final self::B? #t1 = this.{self::Test::member2}{self::B?} in #t1 == null ?{self::B?} this.{self::Test::member2} = self::f<self::B?>() : #t1{self::B};
-    self::A v3 = this.{self::Test::member} = invalid-expression "pkg/front_end/testcases/inference/infer_assign_to_implicit_this.dart:45:21: Error: A value of type 'A' can't be assigned to a variable of type 'B'.
- - 'A' is from 'pkg/front_end/testcases/inference/infer_assign_to_implicit_this.dart'.
- - 'B' is from 'pkg/front_end/testcases/inference/infer_assign_to_implicit_this.dart'.
+    self::A v3 = this.{self::Test::member} = invalid-expression "pkg/front_end/testcases/inference/infer_assign_to_implicit_this.ray:45:21: Error: A value of type 'A' can't be assigned to a variable of type 'B'.
+ - 'A' is from 'pkg/front_end/testcases/inference/infer_assign_to_implicit_this.ray'.
+ - 'B' is from 'pkg/front_end/testcases/inference/infer_assign_to_implicit_this.ray'.
     var v3 = member += f();
                     ^" in this.{self::Test::member}{self::B}.{self::B::+}(self::f<self::C>()){(self::C) → self::A} as{TypeError} self::B;
     self::B v4 = this.{self::Test::member} = this.{self::Test::member}{self::B}.{self::B::*}(self::f<self::B>()){(self::B) → self::B};

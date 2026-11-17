@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extension_types/const_collection.dart:15:31: Error: A value of type 'ET Function(int)' can't be assigned to a variable of type 'int Function(int)'.
+// pkg/front_end/testcases/extension_types/const_collection.ray:15:31: Error: A value of type 'ET Function(int)' can't be assigned to a variable of type 'int Function(int)'.
 // const f = <int Function(int)>[ET.new]; // Error
 //                               ^
 //
@@ -20,7 +20,7 @@ static const field core::List<(core::int) → self::ET% /* erasure=core::int, de
 static const field core::List<(core::int) → core::int> c = #C3;
 static const field core::List<(core::int) → self::ET% /* erasure=core::int, declared=! */> d = #C3;
 static const field core::List<(core::int) → self::ET% /* erasure=core::int, declared=! */> e = #C3;
-static const field core::List<(core::int) → core::int> f = invalid-expression "pkg/front_end/testcases/extension_types/const_collection.dart:15:31: Error: A value of type 'ET Function(int)' can't be assigned to a variable of type 'int Function(int)'.
+static const field core::List<(core::int) → core::int> f = invalid-expression "pkg/front_end/testcases/extension_types/const_collection.ray:15:31: Error: A value of type 'ET Function(int)' can't be assigned to a variable of type 'int Function(int)'.
 const f = <int Function(int)>[ET.new]; // Error
                               ^";
 static extension-type-member method ET|constructor#(initializing-formal core::int i) → self::ET% /* erasure=core::int, declared=! */ {

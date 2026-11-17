@@ -86,7 +86,7 @@
           "name": "someStaticMethod"
         }
       ],
-      "uri": "package:record_use_test/types_of_arguments.dart"
+      "uri": "package:record_use_test/types_of_arguments.ray"
     }
   ],
   "loading_units": [

@@ -2,18 +2,18 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/primary_constructors/enum_primary_declaring_parameters.dart:31:15: Error: Can't find '}' to match '{'.
+// pkg/front_end/testcases/primary_constructors/enum_primary_declaring_parameters.ray:31:15: Error: Can't find '}' to match '{'.
 // enum const E7({int? a, required int b, int c = 42]) {
 //               ^
 //
-// pkg/front_end/testcases/primary_constructors/enum_primary_declaring_parameters.dart:31:50: Error: Expected '}' before this.
+// pkg/front_end/testcases/primary_constructors/enum_primary_declaring_parameters.ray:31:50: Error: Expected '}' before this.
 // enum const E7({int? a, required int b, int c = 42]) {
 //                                                  ^
 //
-// pkg/front_end/testcases/primary_constructors/enum_primary_declaring_parameters.dart:7:14: Error: Enum constructors are constant so all fields must be final.
+// pkg/front_end/testcases/primary_constructors/enum_primary_declaring_parameters.ray:7:14: Error: Enum constructors are constant so all fields must be final.
 // enum const E2(var int i) { x(0) } // Error
 //              ^
-// pkg/front_end/testcases/primary_constructors/enum_primary_declaring_parameters.dart:7:23: Context: Field isn't final, but constructor is 'const'.
+// pkg/front_end/testcases/primary_constructors/enum_primary_declaring_parameters.ray:7:23: Context: Field isn't final, but constructor is 'const'.
 // enum const E2(var int i) { x(0) } // Error
 //                       ^
 //
@@ -135,13 +135,13 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///enum_primary_declaring_parameters.dart:
-- E1. (from org-dartlang-testcase:///enum_primary_declaring_parameters.dart:5:14)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- E2. (from org-dartlang-testcase:///enum_primary_declaring_parameters.dart:7:14)
-- E3. (from org-dartlang-testcase:///enum_primary_declaring_parameters.dart:9:14)
-- E4. (from org-dartlang-testcase:///enum_primary_declaring_parameters.dart:11:14)
-- E5. (from org-dartlang-testcase:///enum_primary_declaring_parameters.dart:17:14)
-- E6. (from org-dartlang-testcase:///enum_primary_declaring_parameters.dart:24:14)
-- E7. (from org-dartlang-testcase:///enum_primary_declaring_parameters.dart:31:14)
+org-dartlang-testcase:///enum_primary_declaring_parameters.ray:
+- E1. (from org-dartlang-testcase:///enum_primary_declaring_parameters.ray:5:14)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- E2. (from org-dartlang-testcase:///enum_primary_declaring_parameters.ray:7:14)
+- E3. (from org-dartlang-testcase:///enum_primary_declaring_parameters.ray:9:14)
+- E4. (from org-dartlang-testcase:///enum_primary_declaring_parameters.ray:11:14)
+- E5. (from org-dartlang-testcase:///enum_primary_declaring_parameters.ray:17:14)
+- E6. (from org-dartlang-testcase:///enum_primary_declaring_parameters.ray:24:14)
+- E7. (from org-dartlang-testcase:///enum_primary_declaring_parameters.ray:31:14)

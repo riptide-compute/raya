@@ -1,4 +1,4 @@
-import 'deferred_lib.dart' deferred as lib;
+import 'deferred_lib.ray' deferred as lib;
 
 main() => test();
 

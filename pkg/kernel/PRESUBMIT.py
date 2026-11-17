@@ -34,7 +34,7 @@ def runSmokeTest(input_api, output_api):
     utils = load_source('utils', os.path.join(local_root, 'tools', 'utils.py'))
     dart = os.path.join(utils.CheckedInSdkPath(), 'bin', 'dart')
     test_helper = os.path.join(local_root, 'pkg', 'front_end',
-                               'presubmit_helper.dart')
+                               'presubmit_helper.ray')
 
     windows = utils.GuessOS() == 'win32'
     if windows:

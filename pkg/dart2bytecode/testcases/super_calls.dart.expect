@@ -1,10 +1,10 @@
 Bytecode
-Dynamic Module Entry Point: DART_SDK/pkg/dart2bytecode/testcases/super_calls.dart::main
-Library 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.dart'
+Dynamic Module Entry Point: DART_SDK/pkg/dart2bytecode/testcases/super_calls.ray::main
+Library 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.ray'
     name '#lib'
-    script 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.dart'
+    script 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.ray'
 
-Class '', script = 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.dart'
+Class '', script = 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.ray'
 
 
 Function 'main', static, reflectable, debuggable
@@ -20,13 +20,13 @@ Bytecode {
 ConstantPool {
 }
 
-Class 'Base1', script = 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.dart'
+Class 'Base1', script = 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.ray'
     extends raya:core::Object
 
 
 Function '', constructor, reflectable
     parameters [] (required: 0)
-    return-type DART_SDK/pkg/dart2bytecode/testcases/super_calls.dart::Base1
+    return-type DART_SDK/pkg/dart2bytecode/testcases/super_calls.ray::Base1
 
 Bytecode {
   Entry                0
@@ -45,7 +45,7 @@ ConstantPool {
 
 Function 'foo', reflectable, debuggable
     type-params <'T' extends raya:core::Object? (default dynamic)>
-    parameters [DART_SDK/pkg/dart2bytecode/testcases/super_calls.dart::Base1::foo::TypeParam/0 'a1', raya:core::int 'a2'] (required: 2)
+    parameters [DART_SDK/pkg/dart2bytecode/testcases/super_calls.ray::Base1::foo::TypeParam/0 'a1', raya:core::int 'a2'] (required: 2)
     return-type void
 
 Bytecode {
@@ -86,13 +86,13 @@ Bytecode {
 ConstantPool {
 }
 
-Class 'A', script = 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.dart'
-    extends DART_SDK/pkg/dart2bytecode/testcases/super_calls.dart::Base1
+Class 'A', script = 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.ray'
+    extends DART_SDK/pkg/dart2bytecode/testcases/super_calls.ray::Base1
 
 
 Function '', constructor, reflectable
     parameters [] (required: 0)
-    return-type DART_SDK/pkg/dart2bytecode/testcases/super_calls.dart::A
+    return-type DART_SDK/pkg/dart2bytecode/testcases/super_calls.ray::A
 
 Bytecode {
   Entry                0
@@ -104,7 +104,7 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.dart::Base1:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.ray::Base1:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
@@ -126,7 +126,7 @@ Bytecode {
 ConstantPool {
   [0] = ObjectRef < raya:core::String >
   [1] = ObjectRef 'a1'
-  [2] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.dart::Base1::foo', ArgDesc num-args 3, num-type-args 1, names []
+  [2] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.ray::Base1::foo', ArgDesc num-args 3, num-type-args 1, names []
   [3] = Reserved
 }
 
@@ -143,7 +143,7 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.dart::Base1::get:foo', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.ray::Base1::get:foo', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
@@ -160,7 +160,7 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.dart::Base1::get:bar', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.ray::Base1::get:bar', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
@@ -181,7 +181,7 @@ Bytecode {
 }
 ConstantPool {
   [0] = ObjectRef < raya:core::int >
-  [1] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.dart::Base1::get:bar', ArgDesc num-args 1, num-type-args 0, names []
+  [1] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.ray::Base1::get:bar', ArgDesc num-args 1, num-type-args 0, names []
   [2] = Reserved
   [3] = ObjectRef 'param'
   [4] = DynamicCall 'implicit:call', ArgDesc num-args 2, num-type-args 1, names []
@@ -204,17 +204,17 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.dart::Base1::set:bazz', ArgDesc num-args 2, num-type-args 0, names []
+  [0] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.ray::Base1::set:bazz', ArgDesc num-args 2, num-type-args 0, names []
   [1] = Reserved
 }
 
-Class 'Base2', script = 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.dart', abstract
+Class 'Base2', script = 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.ray', abstract
     extends raya:core::Object
 
 
 Function '', constructor, reflectable
     parameters [] (required: 0)
-    return-type DART_SDK/pkg/dart2bytecode/testcases/super_calls.dart::Base2
+    return-type DART_SDK/pkg/dart2bytecode/testcases/super_calls.ray::Base2
 
 Bytecode {
   Entry                0
@@ -233,7 +233,7 @@ ConstantPool {
 
 Function 'foo', abstract, reflectable, debuggable
     type-params <'T' extends raya:core::Object? (default dynamic)>
-    parameters [raya:core::String 'a1', DART_SDK/pkg/dart2bytecode/testcases/super_calls.dart::Base2::foo::TypeParam/0 'a2', raya:core::int 'a3'] (required: 3)
+    parameters [raya:core::String 'a1', DART_SDK/pkg/dart2bytecode/testcases/super_calls.ray::Base2::foo::TypeParam/0 'a2', raya:core::int 'a3'] (required: 3)
     return-type void
 
 Function 'get:bar', getter, abstract, reflectable, debuggable
@@ -243,8 +243,8 @@ Function 'get:bar', getter, abstract, reflectable, debuggable
 Function 'set:bazz', setter, abstract, reflectable, debuggable
     parameters [raya:core::int 'x'] (required: 1)
     return-type void
-Class 'B', script = 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.dart', abstract
-    extends DART_SDK/pkg/dart2bytecode/testcases/super_calls.dart::Base2
+Class 'B', script = 'DART_SDK/pkg/dart2bytecode/testcases/super_calls.ray', abstract
+    extends DART_SDK/pkg/dart2bytecode/testcases/super_calls.ray::Base2
 
 
 Function 'testSuperCall', reflectable, debuggable

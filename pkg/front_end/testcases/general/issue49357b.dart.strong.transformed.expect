@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue49357b.dart:6:3: Error: The superclass, 'B', has no unnamed constructor that takes no arguments.
+// pkg/front_end/testcases/general/issue49357b.ray:6:3: Error: The superclass, 'B', has no unnamed constructor that takes no arguments.
 //   A({required super.field});
 //   ^
 //
@@ -11,7 +11,7 @@ import "raya:core" as core;
 
 class A extends self::B {
   constructor •({required super-initializing-formal invalid-type field}) → self::A
-    : invalid-initializer "pkg/front_end/testcases/general/issue49357b.dart:6:3: Error: The superclass, 'B', has no unnamed constructor that takes no arguments.
+    : invalid-initializer "pkg/front_end/testcases/general/issue49357b.ray:6:3: Error: The superclass, 'B', has no unnamed constructor that takes no arguments.
   A({required super.field});
   ^"
     ;

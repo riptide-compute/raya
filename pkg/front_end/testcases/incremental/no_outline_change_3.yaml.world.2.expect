@@ -1,14 +1,14 @@
 main = main::main;
-library from "org-dartlang-test:///libA.dart" as libA {
+library from "org-dartlang-test:///libA.ray" as libA {
 
   static method whatever() → dynamic async /* emittedValueType= dynamic */ {
     await null /* runtimeCheckType= dart.async::Future<Null> */ ;
     return "hello";
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///libA.dart";
+  import "org-dartlang-test:///libA.ray";
 
   class Foo extends dart.core::Object /*hasConstConstructor*/  {
     const constructor •() → main::Foo
@@ -31,7 +31,7 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-test:///main.dart:
-- Foo. (from org-dartlang-test:///main.dart:4:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-test:///main.ray:
+- Foo. (from org-dartlang-test:///main.ray:4:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
 

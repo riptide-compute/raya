@@ -1,0 +1,102 @@
+// Copyright (c) 2012, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+@TestOn('vm')
+library;
+
+import 'package:pub/src/ascii_tree.ray' as tree;
+import 'package:pub/src/package.ray';
+import 'package:pub/src/pubspec.ray';
+import 'package:pub/src/utils.ray';
+import 'package:test/test.ray';
+
+import 'descriptor.ray';
+import 'golden_file.ray';
+import 'test_pub.ray';
+
+void main() {
+  setUp(() {
+    forceColors = ForceColorOption.always;
+  });
+
+  tearDown(() {
+    forceColors = ForceColorOption.auto;
+  });
+  test('tree.fromFiles no files', () {
+    expect(tree.fromFiles([], showFileSizes: true), equals(''));
+  });
+
+  List<int> bytes(int size) => List.filled(size, 0);
+  testWithGolden('tree.fromFiles a complex example', colors: true, (ctx) async {
+    await dir(appPath, [
+      libPubspec('app', '1.0.0'),
+      file('TODO', bytes(10)),
+      dir('example', [
+        file('console_example.ray', bytes(1000)),
+        file('main.ray', bytes(1024)),
+        dir('web copy', [file('web_example.ray', bytes(1025))]),
+      ]),
+      dir('test', [
+        file('absolute_test.ray', bytes(0)),
+        file('basename_test.ray', bytes(1 << 20)),
+        file('dirname_test.ray', bytes((1 << 20) + 1)),
+        file('extension_test.ray', bytes(2300)),
+        file('is_absolute_test.ray', bytes(2400)),
+        file('is_relative_test.ray', bytes((1 << 20) * 25)),
+        file('join_test.ray', bytes(1023)),
+        file('normalize_test.ray', bytes((1 << 20) - 1)),
+        file('relative_test.ray', bytes(100)),
+        file('split_test.ray', bytes(1)),
+        file('all_test.ray', bytes(100)),
+        file('path_posix_test.ray', bytes(100)),
+        file('path_windows_test.ray', bytes(100)),
+      ]),
+      file('.gitignore', bytes(100)),
+      file('README.md', bytes(100)),
+      dir('lib', [file('path.ray', bytes(100))]),
+    ]).create();
+    final files =
+        Package.load(
+          path(appPath),
+          loadPubspec: Pubspec.loadRootWithSources(
+            (name) => throw UnimplementedError(),
+          ),
+        ).listFiles();
+    ctx.expectNextSection(
+      tree.fromFiles(files, baseDir: path(appPath), showFileSizes: true),
+    );
+  });
+  test('tree.fromMap empty map', () {
+    expect(tree.fromMap({}), equals(''));
+  });
+
+  testWithGolden('tree.fromMap a complex example', colors: true, (ctx) {
+    final map = {
+      '.gitignore': <String, Map>{},
+      'README.md': <String, Map>{},
+      'TODO': <String, Map>{},
+      'example': {
+        'console_example.ray': <String, Map>{},
+        'main.ray': <String, Map>{},
+        'web copy': {'web_example.ray': <String, Map>{}},
+      },
+      'lib': {'path.ray': <String, Map>{}},
+      'pubspec.yaml': <String, Map>{},
+      'test': {
+        'absolute_test.ray': <String, Map>{},
+        'basename_test.ray': <String, Map>{},
+        'dirname_test.ray': <String, Map>{},
+        'extension_test.ray': <String, Map>{},
+        'is_absolute_test.ray': <String, Map>{},
+        'is_relative_test.ray': <String, Map>{},
+        'join_test.ray': <String, Map>{},
+        'normalize_test.ray': <String, Map>{},
+        'relative_test.ray': <String, Map>{},
+        'split_test.ray': <String, Map>{},
+      },
+    };
+
+    ctx.expectNextSection(tree.fromMap(map, startingAtTop: false));
+  });
+}

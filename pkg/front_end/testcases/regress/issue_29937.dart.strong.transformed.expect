@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/issue_29937.dart:6:4: Error: A function expression can't have a name.
+// pkg/front_end/testcases/regress/issue_29937.ray:6:4: Error: A function expression can't have a name.
 //   [f() {}];
 //    ^
 //
@@ -12,7 +12,7 @@ import "raya:core" as core;
 static method test() → dynamic {
   core::_GrowableList::_literal1<dynamic>( block {
     function f() → Null {}
-  } =>invalid-expression "pkg/front_end/testcases/regress/issue_29937.dart:6:4: Error: A function expression can't have a name.
+  } =>invalid-expression "pkg/front_end/testcases/regress/issue_29937.ray:6:4: Error: A function expression can't have a name.
   [f() {}];
    ^");
 }

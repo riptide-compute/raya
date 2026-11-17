@@ -18,7 +18,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/patch_getter/patch_lib.dart:29:1: Error: Can't inject public 'methodInPatch' into 'raya:test'.
+// pkg/front_end/testcases/general/patch_getter/patch_lib.ray:29:1: Error: Can't inject public 'methodInPatch' into 'raya:test'.
 // Make 'methodInPatch' private, or make sure injected library has "dart" scheme and is private (e.g. "raya:_internal").
 // methodInPatch() {
 // ^^^^^^^^^^^^^
@@ -29,19 +29,19 @@ import "raya:core" as core;
 
 import "raya:_internal";
 
-@/* from org-dartlang-testcase:///patch_lib.dart */ #C1
+@/* from org-dartlang-testcase:///patch_lib.ray */ #C1
 class Class extends core::Object {
   constructor •() → test::Class
     : super core::Object::•()
     ;
   @#C1
-  get /* from org-dartlang-testcase:///patch_lib.dart */ instanceGetter() → core::int
+  get /* from org-dartlang-testcase:///patch_lib.ray */ instanceGetter() → core::int
     return 42;
   @#C1
-  static get /* from org-dartlang-testcase:///patch_lib.dart */ staticGetter() → core::int
+  static get /* from org-dartlang-testcase:///patch_lib.ray */ staticGetter() → core::int
     return 42;
 }
-@/* from org-dartlang-testcase:///patch_lib.dart */ #C1
+@/* from org-dartlang-testcase:///patch_lib.ray */ #C1
 extension Extension on core::int {
   get instanceGetter = test::Extension|get#instanceGetter;
   static get staticGetter = get test::Extension|staticGetter;
@@ -55,15 +55,15 @@ static method methodInOrigin() → dynamic {
   test::Extension|get#instanceGetter(0);
 }
 @#C1
-static get /* from org-dartlang-testcase:///patch_lib.dart */ topLevelGetter() → core::int
+static get /* from org-dartlang-testcase:///patch_lib.ray */ topLevelGetter() → core::int
   return 42;
 @#C1
-static extension-member method /* from org-dartlang-testcase:///patch_lib.dart */ Extension|get#instanceGetter(lowered final core::int #this) → core::int
+static extension-member method /* from org-dartlang-testcase:///patch_lib.ray */ Extension|get#instanceGetter(lowered final core::int #this) → core::int
   return 42;
 @#C1
-static extension-member get /* from org-dartlang-testcase:///patch_lib.dart */ Extension|staticGetter() → core::int
+static extension-member get /* from org-dartlang-testcase:///patch_lib.ray */ Extension|staticGetter() → core::int
   return 42;
-static method /* from org-dartlang-testcase:///patch_lib.dart */ methodInPatch() → dynamic {
+static method /* from org-dartlang-testcase:///patch_lib.ray */ methodInPatch() → dynamic {
   test::topLevelGetter;
   test::Class::staticGetter;
   test::Extension|staticGetter;

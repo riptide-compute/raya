@@ -1,5 +1,5 @@
 main = <No Member>;
-library from "org-dartlang-test:///lib.dart" as lib {
+library from "org-dartlang-test:///lib.ray" as lib {
 
   class FooX extends dart.core::Object implements lib::BarX /*hasConstConstructor*/  {
     final field lib::HelperClassX bar;
@@ -17,10 +17,10 @@ library from "org-dartlang-test:///lib.dart" as lib {
       ;
   }
 }
-library from "org-dartlang-test:///lib2.dart" as lib2 {
+library from "org-dartlang-test:///lib2.ray" as lib2 {
 
-  import "org-dartlang-test:///main.dart";
-  import "org-dartlang-test:///lib.dart";
+  import "org-dartlang-test:///main.ray";
+  import "org-dartlang-test:///lib.ray";
 
   static method baz() → void {
     main::Bar bar = new main::Foo::•(bar: new main::HelperClass::•());
@@ -29,11 +29,11 @@ library from "org-dartlang-test:///lib2.dart" as lib2 {
     dart.core::print(barX);
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
   import "raya:ffi";
-  import "org-dartlang-test:///lib.dart";
-  import "org-dartlang-test:///lib2.dart";
+  import "org-dartlang-test:///lib.ray";
+  import "org-dartlang-test:///lib2.ray";
 
   class Foo extends dart.core::Object implements main::Bar /*hasConstConstructor*/  {
     final field main::HelperClass bar;

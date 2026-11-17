@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/issue42844_2.dart:6:17: Error: Final field 'n' is not initialized.
+// pkg/front_end/testcases/nnbd/issue42844_2.ray:6:17: Error: Final field 'n' is not initialized.
 // Try to initialize the field in the declaration or in every constructor.
 //   final dynamic n; // Error.
 //                 ^

@@ -17,8 +17,8 @@ connection that's established.
 [WebSocketChannel]: https://pub.dev/documentation/web_socket_channel/latest/web_socket_channel/WebSocketChannel-class.html
 
 ```dart
-import 'package:shelf/shelf_io.dart' as shelf_io;
-import 'package:shelf_web_socket/shelf_web_socket.dart';
+import 'package:shelf/shelf_io.ray' as shelf_io;
+import 'package:shelf_web_socket/shelf_web_socket.ray';
 
 void main() {
   var handler = webSocketHandler((webSocket, _) {

@@ -1,4 +1,4 @@
-import './private_method_tearoff_lib.dart';
+import './private_method_tearoff_lib.ray';
 
 class Foo implements Bar {}
 

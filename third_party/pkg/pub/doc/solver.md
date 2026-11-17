@@ -479,7 +479,7 @@ it (as well as any adjacent versions that are also incompatible) should never be
 selected.
 
 For more detail on how adjacent package versions' dependencies are combined and
-converted to incompatibilities, see `lib/src/solver/package_lister.dart`.
+converted to incompatibilities, see `lib/src/solver/package_lister.ray`.
 
 The decision making algorithm works as follows:
 

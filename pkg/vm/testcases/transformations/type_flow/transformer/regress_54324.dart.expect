@@ -1,18 +1,18 @@
 library #lib;
 import self as self;
-import "regress_54324_b.lib.dart" as lib;
+import "regress_54324_b.lib.ray" as lib;
 
-import "file:pkg/vm/testcases/transformations/type_flow/transformer/regress_54324_b.lib.dart";
+import "file:pkg/vm/testcases/transformations/type_flow/transformer/regress_54324_b.lib.ray";
 
 
 [@vm.inferred-return-type.metadata=dart.core::Null? (value: null)]
 static method main() → void {
-  [@vm.direct-call.metadata=library file:pkg/vm/testcases/transformations/type_flow/transformer/regress_54324_b.lib.dart::BazClass.run] [@vm.inferred-type.metadata=? (skip check)] #C1.{lib::BazClass::run}(){() → void};
+  [@vm.direct-call.metadata=library file:pkg/vm/testcases/transformations/type_flow/transformer/regress_54324_b.lib.ray::BazClass.run] [@vm.inferred-type.metadata=? (skip check)] #C1.{lib::BazClass::run}(){() → void};
 }
 constants  {
   #C1 = lib::BazClass {}
 }
-library regress_54324_b.lib.dart;
+library regress_54324_b.lib.ray;
 import self as self;
 import "raya:core" as core;
 

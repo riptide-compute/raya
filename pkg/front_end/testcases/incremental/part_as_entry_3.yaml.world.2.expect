@@ -1,13 +1,13 @@
 main = <No Member>;
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
   static method main() → dynamic {
     dart.core::print("Hello, World!");
   }
 }
-library from "org-dartlang-test:///maybe_part.dart" as may {
+library from "org-dartlang-test:///maybe_part.ray" as may {
 
-  import "org-dartlang-test:///main.dart";
+  import "org-dartlang-test:///main.ray";
 
   class Foo extends dart.core::Object {
     synthetic constructor •() → may::Foo

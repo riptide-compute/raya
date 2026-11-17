@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_final_field.dart:5:7: Error: The non-abstract class 'ConcreteSuper' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_final_field.ray:5:7: Error: The non-abstract class 'ConcreteSuper' is missing implementations for these members:
 //  - ConcreteSuper.declaredAbstractExtendsAbstractField
 //  - ConcreteSuper.declaredConcreteExtendsAbstractField
 //  - ConcreteSuper.extendedAbstractField
@@ -13,17 +13,17 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ConcreteSuper {
 //       ^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_final_field.dart:16:22: Context: 'ConcreteSuper.declaredAbstractExtendsAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_final_field.ray:16:22: Context: 'ConcreteSuper.declaredAbstractExtendsAbstractField' is defined here.
 //   abstract final int declaredAbstractExtendsAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_final_field.dart:14:22: Context: 'ConcreteSuper.declaredConcreteExtendsAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_final_field.ray:14:22: Context: 'ConcreteSuper.declaredConcreteExtendsAbstractField' is defined here.
 //   abstract final int declaredConcreteExtendsAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_final_field.dart:8:22: Context: 'ConcreteSuper.extendedAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_final_field.ray:8:22: Context: 'ConcreteSuper.extendedAbstractField' is defined here.
 //   abstract final int extendedAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_final_field.dart:19:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_final_field.ray:19:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
 //  - ConcreteClass.declaredAbstractExtendsAbstractField
 //  - ConcreteClass.declaredAbstractField
 //  - ConcreteSuper.extendedAbstractField
@@ -34,13 +34,13 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ConcreteClass extends ConcreteSuper {
 //       ^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_final_field.dart:30:22: Context: 'ConcreteClass.declaredAbstractExtendsAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_final_field.ray:30:22: Context: 'ConcreteClass.declaredAbstractExtendsAbstractField' is defined here.
 //   abstract final int declaredAbstractExtendsAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_final_field.dart:22:22: Context: 'ConcreteClass.declaredAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_final_field.ray:22:22: Context: 'ConcreteClass.declaredAbstractField' is defined here.
 //   abstract final int declaredAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_final_field.dart:8:22: Context: 'ConcreteSuper.extendedAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_final_field.ray:8:22: Context: 'ConcreteSuper.extendedAbstractField' is defined here.
 //   abstract final int extendedAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^
 //

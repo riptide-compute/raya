@@ -19,16 +19,16 @@ good place to discuss alternatives.
 
 ## Overview
 
- * Instances of [__Server__](lib/server.dart) manage a connection to an analysis server process,
+ * Instances of [__Server__](lib/server.ray) manage a connection to an analysis server process,
    and facilitate communication to and from the server.
 
- * The [__Protocol__](lib/protocol.dart) library provides constants and classes
+ * The [__Protocol__](lib/protocol.ray) library provides constants and classes
    to build requests for the server and decode responses and notifications from the server.
 
 ## Example
 
-The [example](example/example.dart) uses the [__Server__](lib/server.dart) to
-launch the analysis server, analyze all *.dart files in the specified directory,
+The [example](example/example.ray) uses the [__Server__](lib/server.ray) to
+launch the analysis server, analyze all *.ray files in the specified directory,
 display the results, and shutdown the analysis server.
 
 ## References

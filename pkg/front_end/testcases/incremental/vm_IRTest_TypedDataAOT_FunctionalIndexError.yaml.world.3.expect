@@ -1,5 +1,5 @@
 main = <No Member>;
-library from "org-dartlang-test:///set-Uint8List.dart" as set {
+library from "org-dartlang-test:///set-Uint8List.ray" as set {
 
   import "raya:typed_data";
 

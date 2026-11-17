@@ -1,7 +1,7 @@
 files:
-  - missing_identifier_in_type_argument_ok.dart
-  - missing_identifier_in_type_argument_bad_1.dart
-  - missing_identifier_in_type_argument_bad_2.dart
+  - missing_identifier_in_type_argument_ok.ray
+  - missing_identifier_in_type_argument_bad_1.ray
+  - missing_identifier_in_type_argument_bad_2.ray
 filters:
   - ignoreListenerArguments
 ignored:

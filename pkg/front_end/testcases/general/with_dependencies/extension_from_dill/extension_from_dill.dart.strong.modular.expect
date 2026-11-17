@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "extension_from_dill_lib2.dart" as ext;
+import "extension_from_dill_lib2.ray" as ext;
 
-import "org-dartlang-testcase:///extension_from_dill_lib.dart";
+import "org-dartlang-testcase:///extension_from_dill_lib.ray";
 
 static method main() → dynamic {
   ext::Extension|foo("");

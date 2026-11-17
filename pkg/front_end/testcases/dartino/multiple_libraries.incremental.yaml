@@ -2,10 +2,10 @@
 # for details. All rights reserved. Use of this source code is governed by a
 # BSD-style license that can be found in the LICENSE file.
 
-main.dart: |
+main.ray: |
   // Test that changes in multiple libraries is handled
-  import 'library1.dart' as lib1;
-  import 'library2.dart' as lib2;
+  import 'library1.ray' as lib1;
+  import 'library2.ray' as lib2;
 
   main() {
     lib1.method();

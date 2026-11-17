@@ -9,14 +9,14 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
+      main.ray: |
+        import 'lib.ray';
         main() {
           foo();
         }
-      lib.dart: |
+      lib.ray: |
         class Foo {
           const Foo(int i) : assert(i > 0);
         }
@@ -26,20 +26,20 @@ worlds:
     expectedLibraryCount: 2
     errors: false
 
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     worldType: updated
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
-        import 'lib2.dart';
+      main.ray: |
+        import 'lib.ray';
+        import 'lib2.ray';
         main() {
           foo();
         }
-      lib2.dart: |
-        import 'lib.dart';
+      lib2.ray: |
+        import 'lib.ray';
         bar() {
           const Foo(0);
         }
@@ -47,14 +47,14 @@ worlds:
     expectedLibraryCount: 3
     advancedInvalidation: outlineChange
 
-  - entry: main.dart
+  - entry: main.ray
     errors: false
     worldType: updated
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
+      main.ray: |
+        import 'lib.ray';
         main() {
           foo();
         }

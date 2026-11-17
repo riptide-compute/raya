@@ -99,15 +99,15 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///constant_collections.dart:
-- Verifier.test1 (from org-dartlang-testcase:///constant_collections.dart:43:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- Verifier.test2 (from org-dartlang-testcase:///constant_collections.dart:44:9)
-- Verifier.test3a (from org-dartlang-testcase:///constant_collections.dart:45:9)
-- Verifier.test3b (from org-dartlang-testcase:///constant_collections.dart:46:9)
-- Verifier.test4a (from org-dartlang-testcase:///constant_collections.dart:47:9)
-- Verifier.test4b (from org-dartlang-testcase:///constant_collections.dart:48:9)
-- Verifier.test5aa (from org-dartlang-testcase:///constant_collections.dart:49:9)
-- Verifier.test5ab (from org-dartlang-testcase:///constant_collections.dart:50:9)
-- Verifier.test5ba (from org-dartlang-testcase:///constant_collections.dart:51:9)
-- Verifier.test5bb (from org-dartlang-testcase:///constant_collections.dart:52:9)
+org-dartlang-testcase:///constant_collections.ray:
+- Verifier.test1 (from org-dartlang-testcase:///constant_collections.ray:43:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- Verifier.test2 (from org-dartlang-testcase:///constant_collections.ray:44:9)
+- Verifier.test3a (from org-dartlang-testcase:///constant_collections.ray:45:9)
+- Verifier.test3b (from org-dartlang-testcase:///constant_collections.ray:46:9)
+- Verifier.test4a (from org-dartlang-testcase:///constant_collections.ray:47:9)
+- Verifier.test4b (from org-dartlang-testcase:///constant_collections.ray:48:9)
+- Verifier.test5aa (from org-dartlang-testcase:///constant_collections.ray:49:9)
+- Verifier.test5ab (from org-dartlang-testcase:///constant_collections.ray:50:9)
+- Verifier.test5ba (from org-dartlang-testcase:///constant_collections.ray:51:9)
+- Verifier.test5bb (from org-dartlang-testcase:///constant_collections.ray:52:9)

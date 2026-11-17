@@ -1,0 +1,8 @@
+import 'a.ray' if (raya.library.html) 'b.ray' if (raya.library.io) 'c.ray';
+export 'a2.ray'
+    if (raya.library.html) 'b2.ray'
+    if (raya.library.io) 'c2.ray';
+
+Foo x() {
+  return new Foo();
+}

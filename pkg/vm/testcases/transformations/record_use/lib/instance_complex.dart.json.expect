@@ -76,7 +76,7 @@
           "name": "MyClass"
         }
       ],
-      "uri": "package:record_use_test/instance_complex.dart"
+      "uri": "package:record_use_test/instance_complex.ray"
     }
   ],
   "loading_units": [

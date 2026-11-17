@@ -2,34 +2,34 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/class_modifiers/ffi_exception.dart:11:7: Error: Can't use 'Double' as a mixin because it has constructors.
+// pkg/front_end/testcases/class_modifiers/ffi_exception.ray:11:7: Error: Can't use 'Double' as a mixin because it has constructors.
 // class WithFinal with Double {} /* Error */
 //       ^
-// sdk/lib/ffi/native_type.dart:*: Context: This constructor prevents using 'Double' as a mixin.
+// sdk/lib/ffi/native_type.ray:*: Context: This constructor prevents using 'Double' as a mixin.
 //   const Double();
 //         ^
 //
-// pkg/front_end/testcases/class_modifiers/ffi_exception.dart:11:22: Error: The class 'Double' can't be used as a mixin because it isn't a mixin class nor a mixin.
+// pkg/front_end/testcases/class_modifiers/ffi_exception.ray:11:22: Error: The class 'Double' can't be used as a mixin because it isn't a mixin class nor a mixin.
 // class WithFinal with Double {} /* Error */
 //                      ^
 //
-// pkg/front_end/testcases/class_modifiers/ffi_exception.dart:13:34: Error: The class 'Double' can't be implemented outside of its library because it's a final class.
+// pkg/front_end/testcases/class_modifiers/ffi_exception.ray:13:34: Error: The class 'Double' can't be implemented outside of its library because it's a final class.
 // class ImplementsFinal implements Double {} /* Error */
 //                                  ^
 //
-// pkg/front_end/testcases/class_modifiers/ffi_exception.dart:15:28: Error: The class 'Double' can't be extended outside of its library because it's a final class.
+// pkg/front_end/testcases/class_modifiers/ffi_exception.ray:15:28: Error: The class 'Double' can't be extended outside of its library because it's a final class.
 // class ExtendsFinal extends Double {} /* Error */
 //                            ^
 //
-// pkg/front_end/testcases/class_modifiers/ffi_exception.dart:22:33: Error: The class 'Opaque' can't be implemented outside of its library because it's a base class.
+// pkg/front_end/testcases/class_modifiers/ffi_exception.ray:22:33: Error: The class 'Opaque' can't be implemented outside of its library because it's a base class.
 // class ImplementsBase implements Opaque {} /* Error */
 //                                 ^
 //
-// pkg/front_end/testcases/class_modifiers/ffi_exception.dart:26:32: Error: The class 'Finalizable' can't be extended outside of its library because it's an interface class.
+// pkg/front_end/testcases/class_modifiers/ffi_exception.ray:26:32: Error: The class 'Finalizable' can't be extended outside of its library because it's an interface class.
 // class ExtendsInterface extends Finalizable {} /* Error */
 //                                ^
 //
-// pkg/front_end/testcases/class_modifiers/ffi_exception.dart:26:7: Error: The superclass, 'Finalizable', has no unnamed constructor that takes no arguments.
+// pkg/front_end/testcases/class_modifiers/ffi_exception.ray:26:7: Error: The superclass, 'Finalizable', has no unnamed constructor that takes no arguments.
 // class ExtendsInterface extends Finalizable {} /* Error */
 //       ^
 //
@@ -66,7 +66,7 @@ class ImplementsBase extends core::Object implements ffi::Opaque {
 }
 class ExtendsInterface extends ffi::Finalizable {
   synthetic constructor •() → self::ExtendsInterface
-    : invalid-initializer "pkg/front_end/testcases/class_modifiers/ffi_exception.dart:26:7: Error: The superclass, 'Finalizable', has no unnamed constructor that takes no arguments.
+    : invalid-initializer "pkg/front_end/testcases/class_modifiers/ffi_exception.ray:26:7: Error: The superclass, 'Finalizable', has no unnamed constructor that takes no arguments.
 class ExtendsInterface extends Finalizable {} /* Error */
       ^"
     ;

@@ -1,0 +1,14 @@
+// Copyright (c) 2023, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+export 'jboolean.ray';
+export 'jbyte.ray';
+export 'jcharacter.ray';
+export 'jdouble.ray';
+export 'jfloat.ray';
+export 'jinteger.ray';
+export 'jlong.ray';
+export 'jnumber.ray';
+export 'jshort.ray';
+export 'jstring.ray';

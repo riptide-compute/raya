@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "main_lib.dart" as sta;
+import "main_lib.ray" as sta;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 static method main() → void {
   sta::setUp();

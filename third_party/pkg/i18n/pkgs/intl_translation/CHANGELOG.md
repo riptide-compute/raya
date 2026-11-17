@@ -8,8 +8,8 @@
 
 ## 0.20.1
   * Add topics to `pubspec.yaml`
-  * Update to `dart_style `2.3.7`. `bin/make_examples_const.dart` and
-    `rewrite_intl_messages.dart` will now look for a surrounding
+  * Update to `dart_style `2.3.7`. `bin/make_examples_const.ray` and
+    `rewrite_intl_messages.ray` will now look for a surrounding
     `.dart_tool/package_config.json` file to infer the language version of the
     files updated by the script.
   * Upgrade dep on `package:intl`.
@@ -150,7 +150,7 @@
     calls be const. DDC does not optimize non-const maps well, so it's a
     significant performance issue if these are non-const.
   * Added a utility to convert examples in calls to be const. See
-    bin/make_examples_const.dart
+    bin/make_examples_const.ray
   * Add a codegen_mode flag, which can be either release or debug. In release
     mode a missing translation throws an exception, in debug mode it returns the
     original text, which was the previous behavior.
@@ -175,7 +175,7 @@
   * Move barback to being a normal rather than a dev dependency.
   * Add a check for invalid select keywords.
   * Added a post-message construction validate, moved
-    IntlMessageExtractionException into intl_message.dart
+    IntlMessageExtractionException into intl_message.ray
   * Make use of analyzer's new AstFactory class (requires analyzer version
     0.29.1).
   * Fix error in transformer, pass the path instead of the asset id.

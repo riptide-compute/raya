@@ -2,10 +2,10 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/private_named_parameters/private_named_argument.dart:11:5: Error: No named parameter with the name '_x'.
+// pkg/front_end/testcases/private_named_parameters/private_named_argument.ray:11:5: Error: No named parameter with the name '_x'.
 //   C(_x: 123); // Error
 //     ^^
-// pkg/front_end/testcases/private_named_parameters/private_named_argument.dart:7:3: Context: Found this candidate, but the arguments don't match.
+// pkg/front_end/testcases/private_named_parameters/private_named_argument.ray:7:3: Context: Found this candidate, but the arguments don't match.
 //   C({this._x});
 //   ^
 //
@@ -19,7 +19,7 @@ class C extends core::Object {
     ;
 }
 static method test() → dynamic {
-  invalid-expression "pkg/front_end/testcases/private_named_parameters/private_named_argument.dart:11:5: Error: No named parameter with the name '_x'.
+  invalid-expression "pkg/front_end/testcases/private_named_parameters/private_named_argument.ray:11:5: Error: No named parameter with the name '_x'.
   C(_x: 123); // Error
     ^^";
 }

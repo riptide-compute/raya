@@ -16,5 +16,5 @@ class Class extends core::Object {
 
 
 Extra constant evaluation status:
-Evaluated: VariableGet @ org-dartlang-testcase:///hoist_in_this_invocation.dart:7:16 -> BoolConstant(true)
+Evaluated: VariableGet @ org-dartlang-testcase:///hoist_in_this_invocation.ray:7:16 -> BoolConstant(true)
 Extra constant evaluation: evaluated: 7, effectively constant: 1

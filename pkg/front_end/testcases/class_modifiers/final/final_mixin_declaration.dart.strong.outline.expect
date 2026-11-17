@@ -2,12 +2,12 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/class_modifiers/final/final_mixin_declaration.dart:5:1: Error: A mixin class can't be declared 'final'.
+// pkg/front_end/testcases/class_modifiers/final/final_mixin_declaration.ray:5:1: Error: A mixin class can't be declared 'final'.
 // Try removing the 'final' keyword.
 // final mixin class A {}
 // ^^^^^
 //
-// pkg/front_end/testcases/class_modifiers/final/final_mixin_declaration.dart:7:1: Error: A mixin can't be declared 'final'.
+// pkg/front_end/testcases/class_modifiers/final/final_mixin_declaration.ray:7:1: Error: A mixin can't be declared 'final'.
 // Try removing the 'final' keyword.
 // final mixin B {}
 // ^^^^^

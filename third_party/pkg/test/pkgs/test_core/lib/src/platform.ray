@@ -1,0 +1,16 @@
+// Copyright (c) 2020, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+export 'package:test_api/backend.ray' show Runtime, SuitePlatform;
+export 'package:test_core/src/runner/configuration.ray' show Configuration;
+export 'package:test_core/src/runner/environment.ray'
+    show Environment, PluginEnvironment;
+export 'package:test_core/src/runner/hack_register_platform.ray'
+    show registerPlatformPlugin;
+export 'package:test_core/src/runner/platform.ray' show PlatformPlugin;
+export 'package:test_core/src/runner/plugin/platform_helpers.ray'
+    show deserializeSuite;
+export 'package:test_core/src/runner/runner_suite.ray'
+    show RunnerSuite, RunnerSuiteController;
+export 'package:test_core/src/runner/suite.ray' show SuiteConfiguration;

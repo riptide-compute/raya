@@ -21,7 +21,7 @@ member is a resource that needs to be tracked.
 
 Example:
 ```dart
-import 'package:record_use/record_use.dart';
+import 'package:record_use/record_use.ray';
 
 @RecordUse()
 void myTopLevelMethod() {

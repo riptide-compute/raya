@@ -7,9 +7,9 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
+      main.ray: |
         abstract class A {
           a() {
             print("Class A method a");
@@ -43,13 +43,13 @@ worlds:
           print("top level method topLevelD");
         }
     expectedLibraryCount: 1
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
+      main.ray: |
         abstract class A {
           a() {
             print("Class A method a!");

@@ -7,32 +7,32 @@
 type: newworld
 worlds:
   - entry:
-      - part.dart
-      - usage.dart
+      - part.ray
+      - usage.ray
     checkEntries: false
     sources:
-      part.dart: |
-        part of "lib.dart";
+      part.ray: |
+        part of "lib.ray";
         class Foo {}
-      lib.dart: |
-        import 'usage.dart';
-        part 'part.dart';
+      lib.ray: |
+        import 'usage.ray';
+        part 'part.ray';
         void hmm() {
           Foo f = new Foo();
           foo(f);
         }
-      usage.dart: |
-        import "lib.dart";
+      usage.ray: |
+        import "lib.ray";
         void foo(Foo foo) {}
     expectedLibraryCount: 2
 
   - entry:
-      - part.dart
-      - usage.dart
+      - part.ray
+      - usage.ray
     checkEntries: false
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - part.dart
+      - part.ray
     expectedLibraryCount: 2
     advancedInvalidation: bodiesOnly

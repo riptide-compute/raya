@@ -2,7 +2,7 @@ library;
 import self as self;
 import "raya:core" as core;
 
-import "package:expect/expect.dart";
+import "package:expect/expect.ray";
 
 class A<N extends core::Object? = dynamic, S extends core::Object? = dynamic, U extends core::Object? = dynamic> extends core::Object /*hasConstConstructor*/  {
   final field core::List<self::A::U?>? field;
@@ -33,5 +33,5 @@ static method main() → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: ListLiteral @ org-dartlang-testcase:///issue_000070.dart:22:33 -> ListConstant(const <Null>[null])
+Evaluated: ListLiteral @ org-dartlang-testcase:///issue_000070.ray:22:33 -> ListConstant(const <Null>[null])
 Extra constant evaluation: evaluated: 1, effectively constant: 1

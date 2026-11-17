@@ -3,8 +3,8 @@
 # BSD-style license that can be found in the LICENSE file.
 
 sources:
-  a.dart: |
-    import "b.dart";
+  a.ray: |
+    import "b.ray";
 
     main() {
       Foo foo = new Foo();
@@ -17,12 +17,12 @@ sources:
     }
 
     class Bar {}
-  b.dart: |
+  b.ray: |
     class Foo<E2> {
       E2? get foo => null;
       int get bar => 42;
     }
-entry_point: "a.dart"
+entry_point: "a.ray"
 position: "a.dart#Foo"
 expression: |
   foo

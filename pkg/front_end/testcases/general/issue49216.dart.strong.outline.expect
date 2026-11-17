@@ -19,6 +19,6 @@ static method main() → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue49216.dart:6:3 -> InstanceConstant(const E{_Enum.index: 0, _Enum._name: "foo"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///issue49216.dart:5:6 -> ListConstant(const <E>[const E{_Enum.index: 0, _Enum._name: "foo"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue49216.ray:6:3 -> InstanceConstant(const E{_Enum.index: 0, _Enum._name: "foo"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///issue49216.ray:5:6 -> ListConstant(const <E>[const E{_Enum.index: 0, _Enum._name: "foo"}])
 Extra constant evaluation: evaluated: 9, effectively constant: 2

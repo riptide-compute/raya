@@ -1,8 +1,8 @@
 library;
 import self as self;
 
-import "org-dartlang-testcase:///issue34515_lib1.dart";
-import "org-dartlang-testcase:///issue34515_lib2.dart";
+import "org-dartlang-testcase:///issue34515_lib1.ray";
+import "org-dartlang-testcase:///issue34515_lib2.ray";
 
 static method test() → void
   ;

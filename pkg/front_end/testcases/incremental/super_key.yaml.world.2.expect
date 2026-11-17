@@ -1,5 +1,5 @@
 main = <No Member>;
-library from "package:flutter/src/widgets/framework.dart" as fra {
+library from "package:flutter/src/widgets/framework.ray" as fra {
 
   abstract class Bar extends dart.core::Object /*hasConstConstructor*/  {
     const constructor •() → fra::Bar
@@ -27,9 +27,9 @@ library from "package:flutter/src/widgets/framework.dart" as fra {
       return new fra::StatefulWidget::•(key: key);
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "package:flutter/src/widgets/framework.dart";
+  import "package:flutter/src/widgets/framework.ray";
 
   class GalleryApp extends fra::StatefulWidget /*hasConstConstructor*/  {
     const constructor •({super-initializing-formal fra::Key? key = #C1}) → main::GalleryApp

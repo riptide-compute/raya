@@ -1,7 +1,7 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "late_statics_lib.dart" as lat;
+import "late_statics_lib.ray" as lat;
 additionalExports = (lat::a,
   lat::a,
   lat::b,
@@ -10,8 +10,8 @@ additionalExports = (lat::a,
   lat::c,
   lat::d)
 
-import "org-dartlang-testcase:///late_statics_lib.dart" as lib;
-export "org-dartlang-testcase:///late_statics_lib.dart";
+import "org-dartlang-testcase:///late_statics_lib.ray" as lib;
+export "org-dartlang-testcase:///late_statics_lib.ray";
 
 class Statics extends core::Object {
   late static field core::int a;

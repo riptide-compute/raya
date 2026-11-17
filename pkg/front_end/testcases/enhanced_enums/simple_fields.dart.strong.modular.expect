@@ -52,10 +52,10 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///simple_fields.dart:
-- E1. (from org-dartlang-testcase:///simple_fields.dart:11:9)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- E1.named (from org-dartlang-testcase:///simple_fields.dart:13:9)
-- E2. (from org-dartlang-testcase:///simple_fields.dart:24:9)
-- E2.named (from org-dartlang-testcase:///simple_fields.dart:25:9)
+org-dartlang-testcase:///simple_fields.ray:
+- E1. (from org-dartlang-testcase:///simple_fields.ray:11:9)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- E1.named (from org-dartlang-testcase:///simple_fields.ray:13:9)
+- E2. (from org-dartlang-testcase:///simple_fields.ray:24:9)
+- E2.named (from org-dartlang-testcase:///simple_fields.ray:25:9)

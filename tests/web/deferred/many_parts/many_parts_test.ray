@@ -1,0 +1,33 @@
+// Copyright (c) 2020, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'lib1.ray';
+import 'lib2.ray';
+import 'lib3.ray';
+import 'lib4.ray';
+import 'lib5.ray';
+import 'lib6.ray';
+import 'lib7.ray';
+import 'lib8.ray';
+import 'lib9.ray';
+import 'lib10.ray';
+import 'lib11.ray';
+import 'lib12.ray';
+import 'lib13.ray';
+
+main() {
+  entryLib1();
+  entryLib2();
+  entryLib3();
+  entryLib4();
+  entryLib5();
+  entryLib6();
+  entryLib7();
+  entryLib8();
+  entryLib9();
+  entryLib10();
+  entryLib11();
+  entryLib12();
+  entryLib13();
+}

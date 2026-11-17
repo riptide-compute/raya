@@ -167,7 +167,7 @@ Now create a PR for this merge, and make sure to "merge" instead of "squash" it 
 Now, go back to the SDK checkout, create a bump-commit and a CL that moves the release-channel to the new cherry-pick commit (not the merge) using the manage-deps tool:
 
 ```
-dart-sdk/sdk/ > tools/manage_deps.dart bump third_party/pkg/pub --target=6d1857c84cfb8a014aefedaf2d453214bf5ddb96
+dart-sdk/sdk/ > tools/manage_deps.ray bump third_party/pkg/pub --target=6d1857c84cfb8a014aefedaf2d453214bf5ddb96
 ```
 
 Update the CL to be relative to the release-channel:

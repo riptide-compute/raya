@@ -304,7 +304,7 @@
   fix a ref counting bug: https://github.com/dart-lang/native/issues/835.
     - If you have listener blocks affected by this ref count bug, a .m file will
       be generated containing the trampoline. You must compile this .m file into
-      your package. If you already have a flutter plugin or build.dart, you can
+      your package. If you already have a flutter plugin or build.ray, you can
       simply add this generated file to that build.
     - If you don't use listener blocks, you can ignore the .m file.
     - You can choose where the generated .m file is placed with the

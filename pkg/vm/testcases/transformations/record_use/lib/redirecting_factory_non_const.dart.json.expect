@@ -13,7 +13,7 @@
           "name": "B"
         }
       ],
-      "uri": "package:record_use_test/redirecting_factory_non_const.dart"
+      "uri": "package:record_use_test/redirecting_factory_non_const.ray"
     },
     {
       "path": [
@@ -26,7 +26,7 @@
           "name": ""
         }
       ],
-      "uri": "package:record_use_test/redirecting_factory_non_const.dart"
+      "uri": "package:record_use_test/redirecting_factory_non_const.ray"
     }
   ],
   "loading_units": [

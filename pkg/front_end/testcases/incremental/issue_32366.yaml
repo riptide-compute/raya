@@ -5,9 +5,9 @@
 # Reproduction of https://github.com/dart-lang/sdk/issues/32366.
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
+      main.ray: |
         abstract class AIterator implements Iterator {
         }
         class Foo {
@@ -19,12 +19,12 @@ worlds:
           return 1;
         }
     expectedLibraryCount: 1
-  - entry: main.dart
+  - entry: main.ray
     invalidate:
-      - main.dart
+      - main.ray
     errors: true
     sources:
-      main.dart: |
+      main.ray: |
         abstract class BIterator implements Iterator {
         }
         class Foo {

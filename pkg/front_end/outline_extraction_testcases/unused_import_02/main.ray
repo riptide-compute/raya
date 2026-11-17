@@ -1,0 +1,9 @@
+import "raya:core";
+
+import "foo.ray";
+export "bar.ray";
+
+void main() {
+  Foo foo = new Foo();
+  print(foo);
+}

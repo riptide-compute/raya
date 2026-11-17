@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "stub_or_not_lib1.dart" as stu;
+import "stub_or_not_lib1.ray" as stu;
 
-import "org-dartlang-testcase:///stub_or_not_lib1.dart";
+import "org-dartlang-testcase:///stub_or_not_lib1.ray";
 
 class ProblemClass extends stu::Foo {
   synthetic constructor •() → self::ProblemClass

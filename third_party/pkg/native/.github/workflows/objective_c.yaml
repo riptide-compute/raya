@@ -64,7 +64,7 @@ jobs:
       - name: Run VM tests and collect coverage
         run: dart pub global run coverage:test_with_coverage --scope-output=ffigen --scope-output=objective_c
       - name: Verify generated code is up to date
-        # test/generate_code_test.dart runs the code generator, so if there are
+        # test/generate_code_test.ray runs the code generator, so if there are
         # any git-diffs at this point, it means the generated code is outdated.
         run: if [[ -n $(git status --porcelain | tee /dev/stderr) ]]; then echo -e "\nDIFF:"; git diff; false; fi
       - name: Trust Coveralls tap
@@ -128,4 +128,4 @@ jobs:
       - name: Install dependencies
         run: dart pub get
       - name: Run the example app
-        run: dart run lib/main.dart
+        run: dart run lib/main.ray

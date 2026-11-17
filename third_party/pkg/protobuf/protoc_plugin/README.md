@@ -52,7 +52,7 @@ The `protoc-gen-dart` executable is a Dart script and requires presence of
 **To build a standalone executable from the source:**
 
 - Run `dart pub get` in `protoc_plugin`
-- Build standalone executable with `dart compile exe bin/protoc_plugin.dart` in
+- Build standalone executable with `dart compile exe bin/protoc_plugin.ray` in
   `protoc_plugin`
 
 The generated executable does not require a `dart` executable to run. You
@@ -93,7 +93,7 @@ To generate code for [grpc], you will need to pass in the `grpc` option:
 ### Generating Code Info
 
 The plugin includes the `generate_kythe_info` option, which, if passed at run
-time, will make the plugin generate metadata files alongside the `.dart` files
+time, will make the plugin generate metadata files alongside the `.ray` files
 generated for the proto messages and their enums. Pass this along with the other
 dart_out options:
 
@@ -130,19 +130,19 @@ message M2 {
 }
 ```
 
-Compiling these to Dart will produce two libraries in `m1.pb.dart` and
-`m2.pb.dart`. The following code shows a library `M` which combines
+Compiling these to Dart will produce two libraries in `m1.pb.ray` and
+`m2.pb.ray`. The following code shows a library `M` which combines
 these two protocol buffer libraries, exposes the classes `M1` and `M2` and
 adds some additional methods.
 
 ```dart
 library M;
 
-import "m1.pb.dart";
-import "m2.pb.dart";
+import "m1.pb.ray";
+import "m2.pb.ray";
 
-export "m1.pb.dart" show M1;
-export "m2.pb.dart" show M2;
+export "m1.pb.ray" show M1;
+export "m2.pb.ray" show M2;
 
 M1 createM1() => new M1();
 M2 createM2() => new M2();
@@ -165,4 +165,4 @@ run-tests`.
 
 * [Main Dart site](https://dart.dev)
 * [Main protobuf site](https://github.com/protocolbuffers/protobuf)
-* [Protobuf runtime support project](https://github.com/google/protobuf.dart)
+* [Protobuf runtime support project](https://github.com/google/protobuf.ray)

@@ -1,7 +1,7 @@
 library;
 import self as self;
 
-import "org-dartlang-testcase:///b_lib.dart";
+import "org-dartlang-testcase:///b_lib.ray";
 
 static method main() → dynamic
   ;
@@ -11,11 +11,11 @@ static method expect(dynamic expected, dynamic actual) → dynamic
 library;
 import self as self2;
 import "raya:core" as core;
-import "a_lib.dart" as a_l;
-import "m_lib.dart" as m_l;
+import "a_lib.ray" as a_l;
+import "m_lib.ray" as m_l;
 
-import "org-dartlang-testcase:///a_lib.dart";
-import "org-dartlang-testcase:///m_lib.dart";
+import "org-dartlang-testcase:///a_lib.ray";
+import "org-dartlang-testcase:///m_lib.ray";
 
 class B extends self2::_B&A&M {
   constructor •({core::double d = 2.71}) → self2::B
@@ -36,9 +36,9 @@ abstract class _B&A&M = a_l::A with m_l::M /*isAnonymousMixin*/  {
 
 library;
 import self as m_l;
-import "a_lib.dart" as a_l;
+import "a_lib.ray" as a_l;
 
-import "org-dartlang-testcase:///a_lib.dart";
+import "org-dartlang-testcase:///a_lib.ray";
 
 abstract class M extends a_l::A /*isMixinDeclaration*/  {
   method m1() → dynamic
@@ -49,7 +49,7 @@ library;
 import self as a_l;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///t_lib.dart";
+import "org-dartlang-testcase:///t_lib.ray";
 
 class A extends core::Object {
   final field core::double d;
@@ -76,8 +76,8 @@ typedef StringyFunction<contravariant T extends core::Object? = dynamic> = (T%) 
 
 
 Extra constant evaluation status:
-Evaluated: StaticTearOff @ org-dartlang-testcase:///b_lib.dart:8:7 -> StaticTearOffConstant(_defaultStringy)
-Evaluated: StaticTearOff @ org-dartlang-testcase:///b_lib.dart:8:7 -> StaticTearOffConstant(_defaultStringy)
-Evaluated: StaticTearOff @ org-dartlang-testcase:///a_lib.dart:9:51 -> StaticTearOffConstant(_defaultStringy)
-Evaluated: StaticTearOff @ org-dartlang-testcase:///a_lib.dart:13:33 -> StaticTearOffConstant(_defaultStringy)
+Evaluated: StaticTearOff @ org-dartlang-testcase:///b_lib.ray:8:7 -> StaticTearOffConstant(_defaultStringy)
+Evaluated: StaticTearOff @ org-dartlang-testcase:///b_lib.ray:8:7 -> StaticTearOffConstant(_defaultStringy)
+Evaluated: StaticTearOff @ org-dartlang-testcase:///a_lib.ray:9:51 -> StaticTearOffConstant(_defaultStringy)
+Evaluated: StaticTearOff @ org-dartlang-testcase:///a_lib.ray:13:33 -> StaticTearOffConstant(_defaultStringy)
 Extra constant evaluation: evaluated: 18, effectively constant: 4

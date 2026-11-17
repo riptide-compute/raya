@@ -8,7 +8,7 @@
 
 name: NativeLibrary
 description: 'Native tests.'
-output: '_expected_native_test_bindings.dart'
+output: '_expected_native_test_bindings.ray'
 ffi-native:
   asset-id: 'package:ffigen/native_test'
 headers:

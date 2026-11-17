@@ -1,7 +1,7 @@
 main = fir::main;
-library from "org-dartlang-test:///first.dart" as fir {
+library from "org-dartlang-test:///first.ray" as fir {
 
-  import "org-dartlang-test:///second.dart";
+  import "org-dartlang-test:///second.ray";
 
   static method main() → dynamic {
     fir::method1();
@@ -9,7 +9,7 @@ library from "org-dartlang-test:///first.dart" as fir {
   }
   static method method1() → dynamic {}
 }
-library from "org-dartlang-test:///second.dart" as sec {
+library from "org-dartlang-test:///second.ray" as sec {
 
   static method method2() → dynamic {}
 }

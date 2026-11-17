@@ -4,7 +4,7 @@
 
 // This file has been automatically generated.  Please do not edit it manually.
 // To regenerate the file, use the SDK script
-// "pkg/analyzer/tool/summary/generate.dart $IDL_FILE_PATH",
+// "pkg/analyzer/tool/summary/generate.ray $IDL_FILE_PATH",
 // or "pkg/analyzer/tool/generate_files" for the analyzer package IDL/sources.
 
 

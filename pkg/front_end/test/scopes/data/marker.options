@@ -1,2 +1,2 @@
-cfe=pkg/front_end/test/scopes/scope_test.dart
-ddc=pkg/dev_compiler/test/scopes/scope_test.dart
+cfe=pkg/front_end/test/scopes/scope_test.ray
+ddc=pkg/dev_compiler/test/scopes/scope_test.ray

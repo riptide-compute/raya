@@ -1,0 +1,44 @@
+// Copyright (c) 2019, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import '../dart/resolution/context_collection_resolution.ray';
+
+main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(ExportOfNonLibraryTest);
+  });
+}
+
+@reflectiveTest
+class ExportOfNonLibraryTest extends PubPackageResolutionTest {
+  test_export_of_non_library() async {
+    newFile('$testPackageLibPath/lib1.ray', '''
+part of lib;
+''');
+    await resolveTestCodeWithDiagnostics(r'''
+library L;
+export 'lib1.ray';
+//     ^^^^^^^^^^^
+// [diag.exportOfNonLibrary] The exported library 'lib1.ray' can't have a part-of directive.
+''');
+  }
+
+  test_libraryDeclared() async {
+    newFile('$testPackageLibPath/lib1.ray', "library lib1;");
+    await resolveTestCodeWithDiagnostics(r'''
+library L;
+export 'lib1.ray';
+''');
+  }
+
+  test_libraryNotDeclared() async {
+    newFile('$testPackageLibPath/lib1.ray', '');
+    await resolveTestCodeWithDiagnostics(r'''
+library L;
+export 'lib1.ray';
+''');
+  }
+}

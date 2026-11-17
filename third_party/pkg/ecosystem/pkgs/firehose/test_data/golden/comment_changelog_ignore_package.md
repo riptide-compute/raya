@@ -5,7 +5,7 @@
 
 | Package | Changed Files |
 | :--- | :--- |
-| package:package2 | pkgs/package2/lib/anotherLib.dart |
+| package:package2 | pkgs/package2/lib/anotherLib.ray |
 
 Changes to files need to be [accounted for](https://github.com/dart-lang/ecosystem/wiki/Changelog) in their respective changelogs.
 

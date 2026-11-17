@@ -1,43 +1,43 @@
 40 columns                              |
 >>> require at least one newline between directives
-import 'a.dart';import 'b.dart';export 'c.dart';
+import 'a.ray';import 'b.ray';export 'c.ray';
 <<< 3.6
-import 'a.dart';
-import 'b.dart';
-export 'c.dart';
+import 'a.ray';
+import 'b.ray';
+export 'c.ray';
 >>> allow an extra newline between directives
-import 'a.dart';
+import 'a.ray';
 
-import 'b.dart';
-export 'c.dart';
+import 'b.ray';
+export 'c.ray';
 <<< 3.6
-import 'a.dart';
+import 'a.ray';
 
-import 'b.dart';
-export 'c.dart';
+import 'b.ray';
+export 'c.ray';
 >>> collapse any other newlines
-import 'a.dart';
+import 'a.ray';
 
 
-import 'b.dart';
+import 'b.ray';
 
 
 
 
-export 'c.dart';
+export 'c.ray';
 <<< 3.6
-import 'a.dart';
+import 'a.ray';
 
-import 'b.dart';
+import 'b.ray';
 
-export 'c.dart';
+export 'c.ray';
 >>> deferred
-import 'a.dart'
+import 'a.ray'
 deferred
 as
 a;
 <<< 3.6
-import 'a.dart' deferred as a;
+import 'a.ray' deferred as a;
 >>> part of
 part of foo;
 <<< 3.6
@@ -63,12 +63,12 @@ export'a'if(b  . c=='d'   )'e';
 <<< 3.6
 export 'a' if (b.c == 'd') 'e';
 >>> part-of with uri
-part   of'uri.dart'     ;
+part   of'uri.ray'     ;
 <<< 3.6
-part of 'uri.dart';
+part of 'uri.ray';
 >>> Both configuration and prefix.
-import 'foo.dart' if (config == 'value') 'other.dart' as foo;
+import 'foo.ray' if (config == 'value') 'other.ray' as foo;
 <<< 3.6
-import 'foo.dart'
-    if (config == 'value') 'other.dart'
+import 'foo.ray'
+    if (config == 'value') 'other.ray'
     as foo;

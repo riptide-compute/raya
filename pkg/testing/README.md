@@ -35,7 +35,7 @@ Similarly, to test dartanalyzer, there's also a single step:
 
 In general, a tool chain can have more steps, for example, a pub transformer.
 
-Furthermore, multiple tool chains may share the input sources and should agree on the behavior. For example, you should be able to compile `hello-world.dart` with dart2js and run it on d8 and it shouldn't throw an exception, running `hello-world.dart` on the Dart VM shouldn't throw an exception, and analysing it with dartanalyzer should report nothing.
+Furthermore, multiple tool chains may share the input sources and should agree on the behavior. For example, you should be able to compile `hello-world.ray` with dart2js and run it on d8 and it shouldn't throw an exception, running `hello-world.ray` on the Dart VM shouldn't throw an exception, and analysing it with dartanalyzer should report nothing.
 
 In addition, parts of the tool chain may have been implemented in Dart and have unit tests written in Dart, for example, using [package:test](https://github.com/dart-lang/test). We want to run these unit tests, and have noticed that compiler unit tests in general run faster when run from the same Dart VM process (due to dynamic optimizations kicking in). For this reason, it's convenient to have a single Dart program that runs all tests. On the other hand, when developing, it's often convenient to run just a single test.
 
@@ -53,7 +53,7 @@ A test suite is a collection of tests. Based on the above motivation, we have tw
 
   1. Create a [configuration file](#Configuration) named `testing.json`.
 
-  2. Run `bin/run_tests.dart`.
+  2. Run `bin/run_tests.ray`.
 
 ## Configuration
 
@@ -76,11 +76,11 @@ Here a complete example of a `Chain` suite:
     {
       "name": "golden",
       "kind": "Chain",
-      "source": "test/golden_suite.dart",
+      "source": "test/golden_suite.ray",
       "path": "test/golden/",
       "status": "test/golden.status",
       "pattern": [
-        "\\.dart$"
+        "\\.ray$"
       ],
       "exclude": [
       ]
@@ -120,7 +120,7 @@ A step is a subclass of `Step`. The input to the first step is a `TestDescriptio
 Here is an example of a suite that runs tests on the Dart VM:
 
 ```dart
-import 'testing.dart';
+import 'testing.ray';
 
 Future<ChainContext> createContext(
     Chain suite, Map<String, String> environment) async {
@@ -145,7 +145,7 @@ class DartVmStep extends Step<TestDescription, int, VmContext> {
 main(List<String> arguments) => runMe(arguments, createContext);
 ```
 
-An example with multiple steps in the chain can be found in the Kernel package's [suite](https://github.com/dart-lang/kernel/blob/closure_conversion/test/closures/suite.dart). Notice how this suite stores an `AnalysisContext` in its `TestContext` and is this way able to reuse the same `AnalysisContext` in all tests.
+An example with multiple steps in the chain can be found in the Kernel package's [suite](https://github.com/dart-lang/kernel/blob/closure_conversion/test/closures/suite.ray). Notice how this suite stores an `AnalysisContext` in its `TestContext` and is this way able to reuse the same `AnalysisContext` in all tests.
 
 ### Dart
 
@@ -165,7 +165,7 @@ Here is a complete example of a `Dart` suite:
       "path": "test/",
       "kind": "Dart",
       "pattern": [
-        "_test\\.dart$"
+        "_test\\.ray$"
       ],
       "exclude": [
         "/test/golden/"
@@ -215,7 +215,7 @@ By default, all tests in `Dart` suites are analyzed by the `dartanalyzer`. It is
       "path": "test/",
       "kind": "Dart",
       "pattern": [
-        "_test\\.dart$"
+        "_test\\.ray$"
       ],
       "exclude": [
         "/test/golden/"
@@ -241,23 +241,23 @@ The properties of the `analyze` section are:
 
 ## Integrating with Other Test Runners
 
-### `test.dart`
+### `test.ray`
 
-To run the suite `my_suite` from `test.dart`, create a file named `mysuite_test.dart` with this content:
+To run the suite `my_suite` from `test.ray`, create a file named `mysuite_test.ray` with this content:
 
-    import 'package:expect/async_helper.dart' show asyncTest;
+    import 'package:expect/async_helper.ray' show asyncTest;
 
-    import 'package:testing/testing.dart' show run;
+    import 'package:testing/testing.ray' show run;
 
     main(List<String> arguments) => asyncTest(run(arguments, ["my_suite"]));
 
 ### `package:test`
 
-To run the suite `my_suite` from `package:test`, create a file named `mysuite_test.dart` with this content:
+To run the suite `my_suite` from `package:test`, create a file named `mysuite_test.ray` with this content:
 
-    import 'package:test/test.dart' show Timeout, test;
+    import 'package:test/test.ray' show Timeout, test;
 
-    import 'package:testing/testing.dart' show run;
+    import 'package:testing/testing.ray' show run;
 
     main() {
       test("my_suite", () => run([], ["my_suite"]),

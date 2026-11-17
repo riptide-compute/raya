@@ -1,6 +1,6 @@
 files:
-  - issue_45848_01.dart
-  - issue_45848_01_prime.dart
+  - issue_45848_01.ray
+  - issue_45848_01_prime.ray
 filters:
   - ignoreListenerArguments
 ignored:

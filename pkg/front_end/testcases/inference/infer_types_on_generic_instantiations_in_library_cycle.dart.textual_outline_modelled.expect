@@ -1,6 +1,6 @@
 library test;
 
-import 'infer_types_on_generic_instantiations_in_library_cycle_a.dart';
+import 'infer_types_on_generic_instantiations_in_library_cycle_a.ray';
 
 abstract class A<E> implements I<E> {
   final E value = throw '';

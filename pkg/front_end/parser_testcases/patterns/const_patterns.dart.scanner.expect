@@ -1,4 +1,4 @@
-import 'const_patterns.dart' as prefix;
+import 'const_patterns.ray' as prefix;
 
 const int value = 42;
 
@@ -118,7 +118,7 @@ const GenericClass({a});
 }
 
 
-import[KeywordToken] 'const_patterns.dart'[StringToken] as[KeywordToken] prefix[StringToken];[SimpleToken]
+import[KeywordToken] 'const_patterns.ray'[StringToken] as[KeywordToken] prefix[StringToken];[SimpleToken]
 
 const[KeywordToken] int[StringToken] value[StringToken] =[SimpleToken] 42[StringToken];[SimpleToken]
 

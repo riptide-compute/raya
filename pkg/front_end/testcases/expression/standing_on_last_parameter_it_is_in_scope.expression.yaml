@@ -24,6 +24,6 @@ position: ""
 method: "foo"
 static: false
 offset: 60 # on the "c" in the parameters.
-scriptUri: main.dart
+scriptUri: main.ray
 expression: |
   () { return b.isEven && c.isEven; }()

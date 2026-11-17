@@ -1,0 +1,5 @@
+library foo.a;
+
+export 'b.ray';
+export 'c.ray';
+export 'd.ray';

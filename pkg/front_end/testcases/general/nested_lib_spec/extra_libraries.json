@@ -9,9 +9,9 @@
     "libraries": {
       "extra": {
         "patches": [
-          "extra_patch_lib.dart"
+          "extra_patch_lib.ray"
         ],
-        "uri": "extra_lib.dart"
+        "uri": "extra_lib.ray"
       }
     }
   }

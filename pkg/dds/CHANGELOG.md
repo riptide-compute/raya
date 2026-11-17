@@ -75,12 +75,12 @@
 # 4.2.5
 - Fixed DevTools URI not including a trailing '/' before the query parameters, which could prevent DevTools from loading properly.
 - [DAP] Fixed an issue where format specifiers and `format.hex` in `variablesRequest` would not apply to values from lists such as `Uint8List` from `raya:typed_data`.
-- Added `package:dds/dds_launcher.dart`, a library which can be used to launch DDS instances using `dart development-service`.
+- Added `package:dds/dds_launcher.ray`, a library which can be used to launch DDS instances using `dart development-service`.
 
 # 4.2.4+1
 - Added missing type to `Event` in `postEvent`.
 - [DAP] Instaces with both fields and getters of the same name will no longer show duplicates in `variables` responses.
-- `bin/dds.dart` now closes the `stderr` pipe after writing its JSON to the stream.
+- `bin/dds.ray` now closes the `stderr` pipe after writing its JSON to the stream.
 
 # 4.2.3
 - Added missing await of `WebSocketChannel.ready` in `startDartDevelopmentService`.
@@ -307,7 +307,7 @@ Hot-fix release of changes in 3.1.2 without the changes in 3.1.1
 - Reduce latency of `streamListen` calls through improved locking behavior.
 
 # 2.2.0
-- Add support for serving DevTools via `package:dds/devtools_server.dart`.
+- Add support for serving DevTools via `package:dds/devtools_server.ray`.
 
 # 2.1.7
 - Re-release 2.1.6+1.
@@ -331,7 +331,7 @@ Hot-fix release of changes in 3.1.2 without the changes in 3.1.1
   by utf8 content on the stream.
 
 # 2.1.4
-- A new library `package:dds/dap.dart` exposes classes required to build a custom DAP
+- A new library `package:dds/dap.ray` exposes classes required to build a custom DAP
   debug-adapter on top of the base Dart DAP functionality in DDS.
   For more details on DAP support in Dart see
   [this README](https://github.com/dart-lang/sdk/blob/main/pkg/dds/tool/dap/README.md).
@@ -387,7 +387,7 @@ Hot-fix release of changes in 3.1.2 without the changes in 3.1.1
 - Fixed issue where DartDevelopmentServiceException could have a null message.
 
 # 1.7.0
-- Added `package:dds/vm_service_extensions.dart`, which adds DDS functionality to
+- Added `package:dds/vm_service_extensions.ray`, which adds DDS functionality to
   `package:vm_service` when imported.
   - Added `onEventWithHistory` method and `onLoggingEventWithHistory`, 
     `onStdoutEventWithHistory`, `onStderrEventWithHistory`, and 

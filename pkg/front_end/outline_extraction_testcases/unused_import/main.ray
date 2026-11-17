@@ -1,0 +1,6 @@
+import "foo.ray";
+
+void main() {
+  Foo foo = new Foo();
+  print(foo);
+}

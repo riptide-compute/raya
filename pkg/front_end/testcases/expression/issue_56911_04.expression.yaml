@@ -25,7 +25,7 @@ type_defaults: ["raya:core", "String", "1", "0"]
 method: "ExtensionType.value"
 static: true
 offset: 205 # at the 'value' of 'int get value => s.codeUnitAt(0);' line.
-scriptUri: main.dart
+scriptUri: main.ray
 expression: |
   () {
     s;

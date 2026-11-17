@@ -2,25 +2,25 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/instantiate_to_bound/non_simple_many_libs_same_name_cycle.dart:11:7: Error: Generic type 'A' can't be used without type arguments in the bounds of its own type variables. It is referenced indirectly through 'A'.
+// pkg/front_end/testcases/instantiate_to_bound/non_simple_many_libs_same_name_cycle.ray:11:7: Error: Generic type 'A' can't be used without type arguments in the bounds of its own type variables. It is referenced indirectly through 'A'.
 // Try providing type arguments to 'A' here or to some other raw types in the bounds along the reference chain.
 // class A<TypeX extends lib.A> {}
 //       ^
-// pkg/front_end/testcases/instantiate_to_bound/non_simple_many_libs_same_name_cycle.dart:11:9: Context: Bound of this variable references raw type 'A'.
+// pkg/front_end/testcases/instantiate_to_bound/non_simple_many_libs_same_name_cycle.ray:11:9: Context: Bound of this variable references raw type 'A'.
 // class A<TypeX extends lib.A> {}
 //         ^^^^^
-// pkg/front_end/testcases/instantiate_to_bound/non_simple_many_libs_same_name_cycle_lib.dart:16:9: Context: Bound of this variable references raw type 'A'.
+// pkg/front_end/testcases/instantiate_to_bound/non_simple_many_libs_same_name_cycle_lib.ray:16:9: Context: Bound of this variable references raw type 'A'.
 // class A<TypeY extends lib.A> {}
 //         ^^^^^
 //
-// pkg/front_end/testcases/instantiate_to_bound/non_simple_many_libs_same_name_cycle.dart:13:9: Error: The typedef 'C' has a reference to itself.
+// pkg/front_end/testcases/instantiate_to_bound/non_simple_many_libs_same_name_cycle.ray:13:9: Error: The typedef 'C' has a reference to itself.
 // typedef C<TypeX extends lib.C> = int;
 //         ^
 //
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///non_simple_many_libs_same_name_cycle_lib.dart" as lib;
+import "org-dartlang-testcase:///non_simple_many_libs_same_name_cycle_lib.ray" as lib;
 
 typedef C<unrelated TypeX extends invalid-type> = invalid-type;
 class A<TypeX extends core::Object? = dynamic> extends core::Object {
@@ -34,15 +34,15 @@ library non_simple_many_libs_same_name_cycle_lib;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/instantiate_to_bound/non_simple_many_libs_same_name_cycle_lib.dart:18:9: Error: The typedef 'C' has a reference to itself.
+// pkg/front_end/testcases/instantiate_to_bound/non_simple_many_libs_same_name_cycle_lib.ray:18:9: Error: The typedef 'C' has a reference to itself.
 // typedef C<TypeY extends lib.C> = int;
 //         ^
 //
 import self as self2;
 import "raya:core" as core;
-import "non_simple_many_libs_same_name_cycle.dart" as self;
+import "non_simple_many_libs_same_name_cycle.ray" as self;
 
-import "org-dartlang-testcase:///non_simple_many_libs_same_name_cycle.dart" as lib;
+import "org-dartlang-testcase:///non_simple_many_libs_same_name_cycle.ray" as lib;
 
 typedef C<unrelated TypeY extends invalid-type> = core::int;
 class A<TypeY extends self::A<dynamic>> extends core::Object {
@@ -50,7 +50,7 @@ class A<TypeY extends self::A<dynamic>> extends core::Object {
     : super core::Object::•()
     ;
 }
-static synthetic method /* from org-dartlang-sdk:///sdk/lib/_internal/vm_shared/lib/integers_patch.dart */ _#C#fromEnvironment#tearOff<unrelated TypeY extends invalid-type>(core::String name, {core::int defaultValue = #C1}) → core::int
+static synthetic method /* from org-dartlang-sdk:///sdk/lib/_internal/vm_shared/lib/integers_patch.ray */ _#C#fromEnvironment#tearOff<unrelated TypeY extends invalid-type>(core::String name, {core::int defaultValue = #C1}) → core::int
   return core::int::fromEnvironment(name, defaultValue: defaultValue);
 
 constants  {

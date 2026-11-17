@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/sdk_diagnostic.dart:5:7: Error: The non-abstract class 'C' is missing implementations for these members:
+// pkg/front_end/testcases/general/sdk_diagnostic.ray:5:7: Error: The non-abstract class 'C' is missing implementations for these members:
 //  - Iterable.iterator
 // Try to either
 //  - provide an implementation,
@@ -11,7 +11,7 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class C extends Iterable<Object> {
 //       ^
-// sdk/lib/core/iterable.dart:*: Context: 'Iterable.iterator' is defined here.
+// sdk/lib/core/iterable.ray:*: Context: 'Iterable.iterator' is defined here.
 //   Iterator<E> get iterator;
 //                   ^^^^^^^^
 //

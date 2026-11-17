@@ -17,13 +17,13 @@ sdk_root = "../../sdk"
 pkg_root = "../../pkg"
 
 aot_snapshot("dartdevc_aot") {
-  main_dart = "../../pkg/dev_compiler/bin/dartdevc.dart"
+  main_dart = "../../pkg/dev_compiler/bin/dartdevc.ray"
   name = "dartdevc_aot"
   output = "$root_gen_dir/dartdevc_aot.dart.snapshot"
 }
 
 aot_snapshot("dartdevc_aot_product") {
-  main_dart = "../../pkg/dev_compiler/bin/dartdevc.dart"
+  main_dart = "../../pkg/dev_compiler/bin/dartdevc.ray"
   name = "dartdevc_aot_product"
   output = "$root_gen_dir/dartdevc_aot_product.dart.snapshot"
 
@@ -37,7 +37,7 @@ aot_snapshot("dartdevc_aot_product") {
 }
 
 application_snapshot("dartdevc") {
-  main_dart = "../../pkg/dev_compiler/bin/dartdevc.dart"
+  main_dart = "../../pkg/dev_compiler/bin/dartdevc.ray"
 
   training_args = [
     "--packages",
@@ -46,7 +46,7 @@ application_snapshot("dartdevc") {
     rebase_path(sdk_outline_dill, root_build_dir),
     "-o",
     "dartdevc.js",
-    rebase_path("../../pkg/dev_compiler/bin/dartdevc.dart", root_build_dir),
+    rebase_path("../../pkg/dev_compiler/bin/dartdevc.ray", root_build_dir),
   ]
 
   training_deps = [ ":ddc_platform" ]
@@ -71,7 +71,7 @@ template("dart2js_compile") {
     ]
     outputs = [ out ]
 
-    script = "../../pkg/compiler/lib/src/dart2js.dart"
+    script = "../../pkg/compiler/lib/src/dart2js.ray"
 
     packages = "../../.dart_tool/package_config.json"
 
@@ -89,7 +89,7 @@ template("dart2js_compile") {
 }
 
 dart2js_compile("stack_trace_mapper") {
-  main = rebase_path("../../pkg/dev_compiler/web/stack_trace_mapper.dart")
+  main = rebase_path("../../pkg/dev_compiler/web/stack_trace_mapper.ray")
   out = "$root_out_dir/dev_compiler/build/web/dart_stack_trace_mapper.js"
   deps = [ ":ddc_files_stamp" ]
 }
@@ -113,7 +113,7 @@ group("ddc_canary_test") {
 }
 
 # Builds everything needed to run tests with DDC (stable) locally using
-# test.dart without --use-sdk.
+# test.ray without --use-sdk.
 #
 # This is the same as ddc_stable_test, but skips the targets that depend on
 # building the Dart VM and create_sdk.
@@ -125,7 +125,7 @@ group("ddc_stable_test_local") {
 }
 
 # Builds everything needed to run tests with DDC (stable) locally using
-# test.dart without --use-sdk.
+# test.ray without --use-sdk.
 #
 # This is the same as ddc_stable_test,but skips the targets that depend on
 # building the Dart VM and create_sdk.
@@ -194,8 +194,8 @@ template("ddc_compile") {
 
   # Other optional invoker parameters:
   #   * extra_libraries: entrypoints to include in the module as
-  #     "package:package_name/library_name.dart" (the rule implicitly adds
-  #     the default import "package:package_name/package_name.dart").
+  #     "package:package_name/library_name.ray" (the rule implicitly adds
+  #     the default import "package:package_name/package_name.ray").
   #   * package_dependencies: the name of other packages this package depends
   #     on. When providing `name`, a separate `ddc_compile` target
   #     named `${name}_js` must exist.
@@ -203,7 +203,7 @@ template("ddc_compile") {
 
   prebuilt_dart_action(target_name) {
     mnemonic = "DDC"
-    script = "../../pkg/dev_compiler/bin/dartdevc.dart"
+    script = "../../pkg/dev_compiler/bin/dartdevc.ray"
     package_name = invoker.package
     sdk_path = rebase_path(sdk_outline_dill, root_build_dir)
     pkg_root = rebase_path("../../pkg", root_build_dir)
@@ -239,12 +239,12 @@ template("ddc_compile") {
       "--no-summarize",
       "--multi-root-output-path=$pkg_root",
       "--dart-sdk-summary=$sdk_path",
-      "package:$package_name/$package_name.dart",
+      "package:$package_name/$package_name.ray",
     ]
 
     if (defined(invoker.extra_libraries)) {
       foreach(lib, invoker.extra_libraries) {
-        args += [ "package:$package_name/$lib.dart" ]
+        args += [ "package:$package_name/$lib.ray" ]
       }
     }
 
@@ -282,7 +282,7 @@ template("package_kernel_outline") {
       ":ddc_platform",
       "../bazel:kernel_worker_files_stamp",
     ]
-    script = "../bazel/kernel_worker.dart"
+    script = "../bazel/kernel_worker.ray"
     outputs = [ output ]
     args = [
       "--packages-file",
@@ -293,7 +293,7 @@ template("package_kernel_outline") {
       "--dart-sdk-summary",
       sdk_outline,
       "--source",
-      "package:$module/$module.dart",
+      "package:$module/$module.ray",
       "--output",
       rebase_path(output, root_build_dir),
     ]
@@ -301,7 +301,7 @@ template("package_kernel_outline") {
       foreach(lib, invoker.extra_libraries) {
         args += [
           "--source",
-          "package:$module/$lib.dart",
+          "package:$module/$lib.ray",
         ]
       }
     }
@@ -468,7 +468,7 @@ template("ddc_compile_sdk") {
 
     vm_args = [ "-Dsdk_hash=$sdk_hash" ]
 
-    script = "../../pkg/dev_compiler/bin/dartdevc.dart"
+    script = "../../pkg/dev_compiler/bin/dartdevc.ray"
 
     args += [
       "--multi-root-scheme",

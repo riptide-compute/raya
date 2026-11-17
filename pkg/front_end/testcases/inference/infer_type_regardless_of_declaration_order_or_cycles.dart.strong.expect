@@ -2,15 +2,15 @@ library test;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/inference/infer_type_regardless_of_declaration_order_or_cycles.dart:19:51: Error: A value of type 'int' can't be assigned to a variable of type 'String'.
+// pkg/front_end/testcases/inference/infer_type_regardless_of_declaration_order_or_cycles.ray:19:51: Error: A value of type 'int' can't be assigned to a variable of type 'String'.
 //   String z = /*error:INVALID_ASSIGNMENT*/ new C().x;
 //                                                   ^
 //
 import self as self;
-import "infer_type_regardless_of_declaration_order_or_cycles_b.dart" as inf;
+import "infer_type_regardless_of_declaration_order_or_cycles_b.ray" as inf;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///infer_type_regardless_of_declaration_order_or_cycles_b.dart";
+import "org-dartlang-testcase:///infer_type_regardless_of_declaration_order_or_cycles_b.ray";
 
 class C extends inf::B {
   synthetic constructor •() → self::C
@@ -28,7 +28,7 @@ class A extends core::Object {
 }
 static method foo() → dynamic {
   core::int y = new self::C::•().{self::C::x}{core::int};
-  core::String z = invalid-expression "pkg/front_end/testcases/inference/infer_type_regardless_of_declaration_order_or_cycles.dart:19:51: Error: A value of type 'int' can't be assigned to a variable of type 'String'.
+  core::String z = invalid-expression "pkg/front_end/testcases/inference/infer_type_regardless_of_declaration_order_or_cycles.ray:19:51: Error: A value of type 'int' can't be assigned to a variable of type 'String'.
   String z = /*error:INVALID_ASSIGNMENT*/ new C().x;
                                                   ^" in new self::C::•().{self::C::x}{core::int} as{TypeError} core::String;
 }
@@ -38,9 +38,9 @@ static method main() → dynamic {
 
 library;
 import self as inf;
-import "infer_type_regardless_of_declaration_order_or_cycles.dart" as self;
+import "infer_type_regardless_of_declaration_order_or_cycles.ray" as self;
 
-import "org-dartlang-testcase:///infer_type_regardless_of_declaration_order_or_cycles.dart";
+import "org-dartlang-testcase:///infer_type_regardless_of_declaration_order_or_cycles.ray";
 
 class B extends self::A {
   synthetic constructor •() → inf::B

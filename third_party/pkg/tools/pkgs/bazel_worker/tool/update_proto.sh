@@ -15,11 +15,11 @@ rm -rf "$BAZEL_REPO"
 git clone --depth 1 https://github.com/bazelbuild/bazel.git "$BAZEL_REPO"
 
 protoc --proto_path="${BAZEL_REPO}/src/main/protobuf" --dart_out="lib/src" worker_protocol.proto
-dart format lib/src/worker_protocol.pb.dart
+dart format lib/src/worker_protocol.pb.ray
 
-# We only care about the *.pb.dart file, not the extra files
-rm lib/src/worker_protocol.pbenum.dart
-rm lib/src/worker_protocol.pbjson.dart
-rm lib/src/worker_protocol.pbserver.dart
+# We only care about the *.pb.ray file, not the extra files
+rm lib/src/worker_protocol.pbenum.ray
+rm lib/src/worker_protocol.pbjson.ray
+rm lib/src/worker_protocol.pbserver.ray
 
 rm -rf "$BAZEL_REPO"

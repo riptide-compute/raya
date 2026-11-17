@@ -2,42 +2,42 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/primary_constructors/primary_and_generative.dart:6:3: Error: Classes with primary constructors can't have non-redirecting generative constructors.
+// pkg/front_end/testcases/primary_constructors/primary_and_generative.ray:6:3: Error: Classes with primary constructors can't have non-redirecting generative constructors.
 // Try making the constructor redirect to the primary constructor, or remove the primary constructor.
 //   C1.other(); // Error
 //   ^
 //
-// pkg/front_end/testcases/primary_constructors/primary_and_generative.dart:10:7: Error: Classes with primary constructors can't have non-redirecting generative constructors.
+// pkg/front_end/testcases/primary_constructors/primary_and_generative.ray:10:7: Error: Classes with primary constructors can't have non-redirecting generative constructors.
 // Try making the constructor redirect to the primary constructor, or remove the primary constructor.
 //   new other1(); // Error
 //       ^
 //
-// pkg/front_end/testcases/primary_constructors/primary_and_generative.dart:11:7: Error: Classes with primary constructors can't have non-redirecting generative constructors.
+// pkg/front_end/testcases/primary_constructors/primary_and_generative.ray:11:7: Error: Classes with primary constructors can't have non-redirecting generative constructors.
 // Try making the constructor redirect to the primary constructor, or remove the primary constructor.
 //   new other2(); // Error
 //       ^
 //
-// pkg/front_end/testcases/primary_constructors/primary_and_generative.dart:23:3: Error: Classes with primary constructors can't have non-redirecting generative constructors.
+// pkg/front_end/testcases/primary_constructors/primary_and_generative.ray:23:3: Error: Classes with primary constructors can't have non-redirecting generative constructors.
 // Try making the constructor redirect to the primary constructor, or remove the primary constructor.
 //   new(); // Error
 //   ^
 //
-// pkg/front_end/testcases/primary_constructors/primary_and_generative.dart:34:9: Error: Classes with primary constructors can't have non-redirecting generative constructors.
+// pkg/front_end/testcases/primary_constructors/primary_and_generative.ray:34:9: Error: Classes with primary constructors can't have non-redirecting generative constructors.
 // Try making the constructor redirect to the primary constructor, or remove the primary constructor.
 //   const E1.other(); // Error
 //         ^
 //
-// pkg/front_end/testcases/primary_constructors/primary_and_generative.dart:42:13: Error: Classes with primary constructors can't have non-redirecting generative constructors.
+// pkg/front_end/testcases/primary_constructors/primary_and_generative.ray:42:13: Error: Classes with primary constructors can't have non-redirecting generative constructors.
 // Try making the constructor redirect to the primary constructor, or remove the primary constructor.
 //   const new other1(); // Error
 //             ^
 //
-// pkg/front_end/testcases/primary_constructors/primary_and_generative.dart:43:13: Error: Classes with primary constructors can't have non-redirecting generative constructors.
+// pkg/front_end/testcases/primary_constructors/primary_and_generative.ray:43:13: Error: Classes with primary constructors can't have non-redirecting generative constructors.
 // Try making the constructor redirect to the primary constructor, or remove the primary constructor.
 //   const new other2(); // Error
 //             ^
 //
-// pkg/front_end/testcases/primary_constructors/primary_and_generative.dart:64:9: Error: Classes with primary constructors can't have non-redirecting generative constructors.
+// pkg/front_end/testcases/primary_constructors/primary_and_generative.ray:64:9: Error: Classes with primary constructors can't have non-redirecting generative constructors.
 // Try making the constructor redirect to the primary constructor, or remove the primary constructor.
 //   const new(); // Error
 //         ^
@@ -287,19 +287,19 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///primary_and_generative.dart:
-- E1. (from org-dartlang-testcase:///primary_and_generative.dart:30:8)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- E1.other (from org-dartlang-testcase:///primary_and_generative.dart:34:9)
-- E2. (from org-dartlang-testcase:///primary_and_generative.dart:37:8)
-- E2.other1 (from org-dartlang-testcase:///primary_and_generative.dart:42:13)
-- E2.other2 (from org-dartlang-testcase:///primary_and_generative.dart:43:13)
-- E3. (from org-dartlang-testcase:///primary_and_generative.dart:46:8)
-- E3.other (from org-dartlang-testcase:///primary_and_generative.dart:50:13)
-- E4. (from org-dartlang-testcase:///primary_and_generative.dart:53:8)
-- E4.other (from org-dartlang-testcase:///primary_and_generative.dart:57:13)
-- E5. (from org-dartlang-testcase:///primary_and_generative.dart:64:9)
-- E5.primary (from org-dartlang-testcase:///primary_and_generative.dart:60:9)
-- E6. (from org-dartlang-testcase:///primary_and_generative.dart:71:9)
-- E6.primary (from org-dartlang-testcase:///primary_and_generative.dart:67:9)
+org-dartlang-testcase:///primary_and_generative.ray:
+- E1. (from org-dartlang-testcase:///primary_and_generative.ray:30:8)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- E1.other (from org-dartlang-testcase:///primary_and_generative.ray:34:9)
+- E2. (from org-dartlang-testcase:///primary_and_generative.ray:37:8)
+- E2.other1 (from org-dartlang-testcase:///primary_and_generative.ray:42:13)
+- E2.other2 (from org-dartlang-testcase:///primary_and_generative.ray:43:13)
+- E3. (from org-dartlang-testcase:///primary_and_generative.ray:46:8)
+- E3.other (from org-dartlang-testcase:///primary_and_generative.ray:50:13)
+- E4. (from org-dartlang-testcase:///primary_and_generative.ray:53:8)
+- E4.other (from org-dartlang-testcase:///primary_and_generative.ray:57:13)
+- E5. (from org-dartlang-testcase:///primary_and_generative.ray:64:9)
+- E5.primary (from org-dartlang-testcase:///primary_and_generative.ray:60:9)
+- E6. (from org-dartlang-testcase:///primary_and_generative.ray:71:9)
+- E6.primary (from org-dartlang-testcase:///primary_and_generative.ray:67:9)

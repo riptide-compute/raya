@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "package:fruits/main_lib.dart" as mai;
+import "package:fruits/main_lib.ray" as mai;
 
-import "package:fruits/main_lib.dart";
+import "package:fruits/main_lib.ray";
 
 static method main() → dynamic {
   mai::method();

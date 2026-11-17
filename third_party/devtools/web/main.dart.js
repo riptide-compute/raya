@@ -18745,7 +18745,7 @@ _.d=e},
 ri:function ri(a,b,c){this.c=a
 this.a=b
 this.b=c},
-cxR(){var s,r,q="WidgetInspectorService",p="ext.flutter.inspector",o="package:flutter/src/widgets/widget_inspector.dart",n=A.a([],t.s),m=$.a0(),l=t.c,k=l.a($.f.h(0,B.f)).a
+cxR(){var s,r,q="WidgetInspectorService",p="ext.flutter.inspector",o="package:flutter/src/widgets/widget_inspector.ray",n=A.a([],t.s),m=$.a0(),l=t.c,k=l.a($.f.h(0,B.f)).a
 k===$&&A.b()
 k=k.e.y
 s=l.a($.f.h(0,B.f)).a
@@ -24529,7 +24529,7 @@ case 7:s=2
 break
 case 10:s=5
 break
-case 6:case 4:f=B.d.kH(a,A.aK("\\/(lib|bin|integration_test|test|benchmark|example)\\/.+\\.dart",!0,!1,!1))
+case 6:case 4:f=B.d.kH(a,A.aK("\\/(lib|bin|integration_test|test|benchmark|example)\\/.+\\.ray",!0,!1,!1))
 q=f!==-1?B.d.X(a,0,f):a
 s=1
 break
@@ -94583,7 +94583,7 @@ q=q==null?null:q.geR()
 if(q!==!1)r.push(A.I4(!1,"core-flutter",new A.aSO(),"Hide core Flutter libraries",s))
 return r},
 TH(){var s=t.s,r=t.fY
-return A.P(["cpu-profiler-uri-filter",new A.hO(A.a(["uri","u"],s),new A.aSL(),!0,A.a(["uri:my_dart_package/some_lib.dart","-u:some_lib_to_hide"],s),B.kb,r)],t.N,r)},
+return A.P(["cpu-profiler-uri-filter",new A.hO(A.a(["uri","u"],s),new A.aSL(),!0,A.a(["uri:my_dart_package/some_lib.ray","-u:some_lib_to_hide"],s),B.kb,r)],t.N,r)},
 asi(a,b){var s,r,q=this
 q.y=a
 s=q.z
@@ -110440,7 +110440,7 @@ s=a.b
 r=B.b.gP(a.a).a
 if(s.b!=null&&s.n(0,p.d)&&r.n(0,p.e))return
 q=s.a
-if(!B.d.dM(q,".dart")){p.f.sm(new A.a8C([null,q,null,A.a([],t.r2),null,A.a([],t.C5)]))
+if(!B.d.dM(q,".ray")){p.f.sm(new A.a8C([null,q,null,A.a([],t.r2),null,A.a([],t.C5)]))
 return}q=p.w
 q===$&&A.b()
 q.lO(new A.bj7(p,s,r))},
@@ -110897,7 +110897,7 @@ q=s[5]
 p=s[2]
 o=s[0]
 n=s[1]
-if(n!=null&&!B.d.dM(n,".dart"))return A.a([B.aib,B.r8],t.p)
+if(n!=null&&!B.d.dM(n,".ray"))return A.a([B.aib,B.r8],t.p)
 s=t.p
 m=A.a([],s)
 l=p!=null
@@ -111530,7 +111530,7 @@ for(;;)switch(s){case 0:o=p.d
 s=o==null?3:5
 break
 case 3:s=6
-return A.e(p.a.KR("package:flutter/src/widgets/binding.dart"),$async$gzc)
+return A.e(p.a.KR("package:flutter/src/widgets/binding.ray"),$async$gzc)
 case 6:b=p.d=b
 s=4
 break
@@ -113564,7 +113564,7 @@ return A.e(p.Ee(a),$async$ys)
 case 3:m=c
 l=$.CP()
 l.aO(B.aG,"[connectedAppPackageRoot] root package directory for main isolate: "+A.o(m),null,null)
-o=m==null?null:B.d.dM(m,".dart")
+o=m==null?null:B.d.dM(m,".ray")
 s=o===!0?4:5
 break
 case 4:s=6
@@ -195289,7 +195289,7 @@ B.Ar=s([0.8,0.2],t.n)
 B.a7E=s([2954,2956,2958,2962,2970,2986,3018,3082,3212,3468,3980,5004],t.t)
 B.a7G=s([B.y6],t.p)
 B.As=s(["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],t.s)
-B.a7L=s(["string.interpolated.double.dart","string.interpolated.single.dart","string.interpolated.triple.double.dart","string.interpolated.triple.single.dart","string.quoted.double.dart","string.quoted.single.dart","string.quoted.triple.double.dart","string.quoted.triple.single.dart"],t.s)
+B.a7L=s(["string.interpolated.double.ray","string.interpolated.single.ray","string.interpolated.triple.double.ray","string.interpolated.triple.single.ray","string.quoted.double.ray","string.quoted.single.ray","string.quoted.triple.double.ray","string.quoted.triple.single.ray"],t.s)
 B.Au=s([280,256,256,256,40],t.t)
 B.a0X=new A.h9(0,"RegularFunction")
 B.a0Y=new A.h9(1,"ClosureFunction")
@@ -195340,7 +195340,7 @@ B.rz=s(["FuncRef","NativeFunction"],t.s)
 B.kB=new A.i6("Save as DevTools .json file",0,"devtools")
 B.rA=s([B.kB],t.OZ)
 B.a86=s(["Noto Color Emoji","Noto Sans Symbols","Noto Sans SC","Noto Sans TC","Noto Sans HK","Noto Sans JP","Noto Sans KR"],t.s)
-B.a8a=s(["comment.block.dart","comment.block.documentation.dart","comment.block.empty.dart","comment.line.double-slash.dart"],t.s)
+B.a8a=s(["comment.block.ray","comment.block.documentation.ray","comment.block.empty.ray","comment.line.double-slash.ray"],t.s)
 B.a8g=s([B.yK,B.qL,B.qM],A.aa("A<Ee>"))
 B.a8i=s([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13],t.t)
 B.a8q=s(["IdZone"],t.s)
@@ -195355,7 +195355,7 @@ B.a8y=s(["IsolateFlag"],t.s)
 B.a8z=s(["IsolateGroup"],t.s)
 B.mH=s(["IsolateGroupRef"],t.s)
 B.k8=s(["IsolateRef"],t.s)
-B.a8A=s(["support.class.dart","variable.language.dart"],t.s)
+B.a8A=s(["support.class.ray","variable.language.ray"],t.s)
 B.a8U=s([254,253,251,247,239,223,191,127],t.t)
 B.Ay=s([A.cRp(),A.cRh(),A.cRw(),A.cRu(),A.cRr(),A.cRq(),A.cRs()],t.ox)
 B.a8W=s(["InstanceRef","TypeArgumentsRef","Sentinel"],t.s)
@@ -195725,7 +195725,7 @@ B.AR=s([B.rs,B.a68,B.a57,B.A5,B.rs,B.Ad,B.a5G,B.A5],t.q)
 B.abm=s([0,0,1048576,531441,1048576,390625,279936,823543,262144,531441,1e6,161051,248832,371293,537824,759375,1048576,83521,104976,130321,16e4,194481,234256,279841,331776,390625,456976,531441,614656,707281,81e4,923521,1048576,35937,39304,42875,46656],t.t)
 B.QR=new A.Ka(3,"BUILTIN_CLOCK_MONOTONIC")
 B.abn=s([B.QR],A.aa("A<Ka>"))
-B.abp=s(["variable.name.source.dart","variable.other.source.dart","variable.parameter.dart"],t.s)
+B.abp=s(["variable.name.source.ray","variable.other.source.ray","variable.parameter.ray"],t.s)
 B.AS=s([0.6,0.4],t.n)
 B.azF=new A.aD("Bottom Pane Splitter",t.O)
 B.YF=new A.VZ(!1,B.azF)
@@ -195926,7 +195926,7 @@ B.PJ=new A.jR(11,"cmyk")
 B.PK=new A.jR(12,"cmykRle8")
 B.PL=new A.jR(13,"cmykRle4")
 B.Bc=s([B.vS,B.PH,B.PM,B.oH,B.PN,B.PO,B.oI,B.PP,B.PQ,B.PR,B.PI,B.PJ,B.PK,B.PL],A.aa("A<jR>"))
-B.adl=s(["constant.numeric.dart"],t.s)
+B.adl=s(["constant.numeric.ray"],t.s)
 B.aqT=new A.be("Click the refresh button ",null,null,B.I,null,null,null,null,null,null,null)
 B.a2Y=new A.fA(B.io,14,null,null,null)
 B.dQ=new A.wR(4,"bottom")
@@ -195934,7 +195934,7 @@ B.aAm=new A.rK(B.a2Y,B.dQ,null,null)
 B.aqI=new A.be(" to take a new snapshot of the selected isolate's microtask queue.",null,null,B.I,null,null,null,null,null,null,null)
 B.adq=s([B.aqT,B.aAm,B.aqI],t.R)
 B.kd=s([B.fI,B.e0,B.lf,B.lg,B.ow],t.QP)
-B.ads=s(["entity.name.function.dart"],t.s)
+B.ads=s(["entity.name.function.ray"],t.s)
 B.rP=s([0,128,192,224,240,248,252,254,255],t.t)
 B.Bd=s([137,80,78,71,13,10,26,10],t.t)
 B.avJ=new A.b7("This domain has an AASA file but it's missing in local settings. If you want to set up deep linking for iOS, you need to add this domain to your info.Plist file.",null,null,null,null,null,null,null,null,null,null,null)
@@ -195983,7 +195983,7 @@ B.T2=new A.ik(B.ZO,"10 Minutes",3,"tenMinutes")
 B.T4=new A.ik(null,"All",4,"all")
 B.Bh=s([B.oV,B.T3,B.T5,B.T2,B.T4],A.aa("A<ik>"))
 B.ae_=s([120,120,20,45,20,15,20,120,120],t.n)
-B.ae0=s(["constant.language.dart","keyword.cast.dart","keyword.declaration.dart","keyword.other.import.dart","storage.modifier.dart","storage.type.annotation.dart","storage.type.primitive.dart"],t.s)
+B.ae0=s(["constant.language.ray","keyword.cast.ray","keyword.declaration.ray","keyword.other.import.ray","storage.modifier.ray","storage.type.annotation.ray","storage.type.primitive.ray"],t.s)
 B.ae2=s(["requiresConnection"],t.s)
 B.bB=new A.me(0,"touch")
 B.cD=new A.me(1,"mouse")
@@ -196053,7 +196053,7 @@ B.a0T=new A.n0(800)
 B.z9=new A.n0(900)
 B.aeH=s([B.r2,B.a0R,B.a0S,B.a0,B.bh,B.jV,B.b8,B.a0T,B.z9],A.aa("A<n0>"))
 B.aeI=s(["@Code"],t.s)
-B.aeK=s(["keyword.control.catch-exception.dart","keyword.control.dart","keyword.control.return.dart","keyword.control.new.dart"],t.s)
+B.aeK=s(["keyword.control.catch-exception.ray","keyword.control.ray","keyword.control.return.ray","keyword.control.new.ray"],t.s)
 B.aeN=s([0.015176349177441876,0.045529047532325624,0.07588174588720938,0.10623444424209313,0.13658714259697685,0.16693984095186062,0.19729253930674434,0.2276452376616281,0.2579979360165119,0.28835063437139563,0.3188300904430532,0.350925934958123,0.3848314933096426,0.42057480301049466,0.458183274052838,0.4976837250274023,0.5391024159806381,0.5824650784040898,0.6277969426914107,0.6751227633498623,0.7244668422128921,0.775853049866786,0.829304845476233,0.8848452951698498,0.942497089126609,1.0022825574869039,1.0642236851973577,1.1283421258858297,1.1946592148522128,1.2631959812511864,1.3339731595349034,1.407011200216447,1.4823302800086415,1.5599503113873272,1.6398909516233677,1.7221716113234105,1.8068114625156377,1.8938294463134073,1.9832442801866852,2.075074464868551,2.1693382909216234,2.2660538449872063,2.36523901573795,2.4669114995532007,2.5710888059345764,2.6777882626779785,2.7870270208169257,2.898822059350997,3.0131901897720907,3.1301480604002863,3.2497121605402226,3.3718988244681087,3.4967242352587946,3.624204428461639,3.754355295633311,3.887192587735158,4.022731918402185,4.160988767090289,4.301978482107941,4.445716283538092,4.592217266055746,4.741496401646282,4.893568542229298,5.048448422192488,5.20615066083972,5.3666897647573375,5.5300801301023865,5.696336044816294,5.865471690767354,6.037501145825082,6.212438385869475,6.390297286737924,6.571091626112461,6.7548350853498045,6.941541251256611,7.131223617812143,7.323895587840543,7.5195704746346665,7.7182615035334345,7.919981813454504,8.124744458384042,8.332562408825165,8.543448553206703,8.757415699253682,8.974476575321063,9.194643831691977,9.417930041841839,9.644347703669503,9.873909240696694,10.106627003236781,10.342513269534024,10.58158024687427,10.8238400726681,11.069304815507364,11.317986476196008,11.569896988756009,11.825048221409341,12.083451977536606,12.345119996613247,12.610063955123938,12.878295467455942,13.149826086772048,13.42466730586372,13.702830557985108,13.984327217668513,14.269168601521828,14.55736596900856,14.848930523210871,15.143873411576273,15.44220572664832,15.743938506781891,16.04908273684337,16.35764934889634,16.66964922287304,16.985093187232053,17.30399201960269,17.62635644741625,17.95219714852476,18.281524751807332,18.614349837764564,18.95068293910138,19.290534541298456,19.633915083172692,19.98083495742689,20.331304511189067,20.685334046541502,21.042933821039977,21.404114048223256,21.76888489811322,22.137256497705877,22.50923893145328,22.884842241736916,23.264076429332462,23.6469514538663,24.033477234264016,24.42366364919083,24.817520537484558,25.21505769858089,25.61628489293138,26.021211842414342,26.429848230738664,26.842203703840827,27.258287870275353,27.678110301598522,28.10168053274597,28.529008062403893,28.96010235337422,29.39497283293396,29.83362889318845,30.276079891419332,30.722335150426627,31.172403958865512,31.62629557157785,32.08401920991837,32.54558406207592,33.010999283389665,33.4802739966603,33.953417292456834,34.430438229418264,34.911345834551085,35.39614910352207,35.88485700094671,36.37747846067349,36.87402238606382,37.37449765026789,37.87891309649659,38.38727753828926,38.89959975977785,39.41588851594697,39.93615253289054,40.460400508064545,40.98864111053629,41.520882981230194,42.05713473317016,42.597404951718396,43.141702194811224,43.6900349931913,44.24241185063697,44.798841244188324,45.35933162437017,45.92389141541209,46.49252901546552,47.065252796817916,47.64207110610409,48.22299226451468,48.808024568002054,49.3971762874833,49.9904556690408,50.587870934119984,51.189430279724725,51.79514187861014,52.40501387947288,53.0190544071392,53.637271562750364,54.259673423945976,54.88626804504493,55.517063457223934,56.15206766869424,56.79128866487574,57.43473440856916,58.08241284012621,58.734331877617365,59.39049941699807,60.05092333227251,60.715611475655585,61.38457167773311,62.057811747619894,62.7353394731159,63.417162620860914,64.10328893648692,64.79372614476921,65.48848194977529,66.18756403501224,66.89098006357258,67.59873767827808,68.31084450182222,69.02730813691093,69.74813616640164,70.47333615344107,71.20291564160104,71.93688215501312,72.67524319850172,73.41800625771542,74.16517879925733,74.9167682708136,75.67278210128072,76.43322770089146,77.1981124613393,77.96744375590167,78.74122893956174,79.51947534912904,80.30219030335869,81.08938110306934,81.88105503125999,82.67721935322541,83.4778813166706,84.28304815182372,85.09272707154808,85.90692527145302,86.72564993000343,87.54890820862819,88.3767072518277,89.2090541872801,90.04595612594655,90.88742016217518,91.73345337380438,92.58406282226491,93.43925555268066,94.29903859396902,95.16341895893969,96.03240364439274,96.9059996312159,97.78421388448044,98.6670533535366,99.55452497210776],t.n)
 B.W7=new A.G(1,1,0.9215686274509803,0.9333333333333333,B.h)
 B.Uv=new A.G(1,1,0.803921568627451,0.8235294117647058,B.h)
@@ -199731,7 +199731,7 @@ s($,"cTa","clt",()=>A.c0D(A.cjh(),"memorySaveLoad"))
 s($,"cT9","c_n",()=>A.c0D(!0,"devToolsExtensions"))
 s($,"cT8","c_m",()=>A.c0D(A.cjh(),"dapDebugging"))
 s($,"cZx","cpi",()=>A.dC("app_error_handling"))
-s($,"cZy","cpn",()=>A.dC("screen.dart"))
+s($,"cZy","cpn",()=>A.dC("screen.ray"))
 s($,"cZz","c_L",()=>A.dC("http_request_data"))
 s($,"cTW","c_p",()=>new A.am6(A.it(null,A.aa("wA"))))
 s($,"cZA","qt",()=>A.dC("dtd_manager"))

@@ -1,17 +1,17 @@
-org-dartlang-testcase:///main.dart:
-import 'a.dart' as x;
-import 'b.dart' as x;
+org-dartlang-testcase:///main.ray:
+import 'a.ray' as x;
+import 'b.ray' as x;
 var foo = x.foo();
 var bar = x.bar();
 
 
 
 
-org-dartlang-testcase:///a.dart:
+org-dartlang-testcase:///a.ray:
 String foo() {}
 
 
 
 
-org-dartlang-testcase:///b.dart:
+org-dartlang-testcase:///b.ray:
 String bar() {}

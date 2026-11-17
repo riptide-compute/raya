@@ -2,31 +2,31 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/redirect_to_duplicate.dart:7:3: Error: 'C1' is already declared in this scope.
+// pkg/front_end/testcases/general/redirect_to_duplicate.ray:7:3: Error: 'C1' is already declared in this scope.
 //   C1();
 //   ^^
-// pkg/front_end/testcases/general/redirect_to_duplicate.dart:6:3: Context: Previous declaration of 'C1'.
+// pkg/front_end/testcases/general/redirect_to_duplicate.ray:6:3: Context: Previous declaration of 'C1'.
 //   C1();
 //   ^^
 //
-// pkg/front_end/testcases/general/redirect_to_duplicate.dart:13:3: Error: 'C2.named' is already declared in this scope.
+// pkg/front_end/testcases/general/redirect_to_duplicate.ray:13:3: Error: 'C2.named' is already declared in this scope.
 //   C2.named();
 //   ^^^^^^^^
-// pkg/front_end/testcases/general/redirect_to_duplicate.dart:12:3: Context: Previous declaration of 'C2.named'.
+// pkg/front_end/testcases/general/redirect_to_duplicate.ray:12:3: Context: Previous declaration of 'C2.named'.
 //   C2.named();
 //   ^^^^^^^^
 //
-// pkg/front_end/testcases/general/redirect_to_duplicate.dart:18:3: Error: 'ET1' is already declared in this scope.
+// pkg/front_end/testcases/general/redirect_to_duplicate.ray:18:3: Error: 'ET1' is already declared in this scope.
 //   ET1(this.i);
 //   ^^^
-// pkg/front_end/testcases/general/redirect_to_duplicate.dart:17:19: Context: Previous declaration of 'ET1'.
+// pkg/front_end/testcases/general/redirect_to_duplicate.ray:17:19: Context: Previous declaration of 'ET1'.
 // extension type ET1(int i) {
 //                   ^
 //
-// pkg/front_end/testcases/general/redirect_to_duplicate.dart:23:3: Error: 'ET2.named' is already declared in this scope.
+// pkg/front_end/testcases/general/redirect_to_duplicate.ray:23:3: Error: 'ET2.named' is already declared in this scope.
 //   ET2.named(this.i);
 //   ^^^^^^^^^
-// pkg/front_end/testcases/general/redirect_to_duplicate.dart:22:20: Context: Previous declaration of 'ET2.named'.
+// pkg/front_end/testcases/general/redirect_to_duplicate.ray:22:20: Context: Previous declaration of 'ET2.named'.
 // extension type ET2.named(int i) {
 //                    ^
 //
@@ -38,7 +38,7 @@ class C1 extends core::Object {
     : super core::Object::•()
     ;
   constructor named() → self::C1
-    : invalid-initializer "pkg/front_end/testcases/general/redirect_to_duplicate.dart:8:16: Error: Can't use 'new' because it is declared more than once.
+    : invalid-initializer "pkg/front_end/testcases/general/redirect_to_duplicate.ray:8:16: Error: Can't use 'new' because it is declared more than once.
   C1.named() : this();
                ^"
     ;
@@ -48,7 +48,7 @@ class C2 extends core::Object {
     : super core::Object::•()
     ;
   constructor •() → self::C2
-    : invalid-initializer "pkg/front_end/testcases/general/redirect_to_duplicate.dart:14:15: Error: Can't use 'named' because it is declared more than once.
+    : invalid-initializer "pkg/front_end/testcases/general/redirect_to_duplicate.ray:14:15: Error: Can't use 'named' because it is declared more than once.
   C2() : this.named();
               ^"
     ;
@@ -75,7 +75,7 @@ static extension-type-member synthetic method ET1|constructor#_#new#tearOff(core
   return self::ET1|constructor#(i);
 static extension-type-member method ET1|constructor#named(core::int i) → self::ET1% /* erasure=core::int, declared=! */ {
   lowered final self::ET1% /* erasure=core::int, declared=! */ #this;
-  invalid-expression "pkg/front_end/testcases/general/redirect_to_duplicate.dart:19:22: Error: Can't use 'new' because it is declared more than once.
+  invalid-expression "pkg/front_end/testcases/general/redirect_to_duplicate.ray:19:22: Error: Can't use 'new' because it is declared more than once.
   ET1.named(int i) : this(i);
                      ^";
   return #this;
@@ -90,7 +90,7 @@ static extension-type-member synthetic method ET2|constructor#_#named#tearOff(co
   return self::ET2|constructor#named(i);
 static extension-type-member method ET2|constructor#(core::int i) → self::ET2% /* erasure=core::int, declared=! */ {
   lowered final self::ET2% /* erasure=core::int, declared=! */ #this;
-  invalid-expression "pkg/front_end/testcases/general/redirect_to_duplicate.dart:24:21: Error: Can't use 'named' because it is declared more than once.
+  invalid-expression "pkg/front_end/testcases/general/redirect_to_duplicate.ray:24:21: Error: Can't use 'named' because it is declared more than once.
   ET2(int i) : this.named(i);
                     ^";
   return #this;

@@ -7,11 +7,11 @@
 # ends up including the same source code.
 
 type: basic
-entry: a.dart
+entry: a.ray
 invalidate:
-  - a.dart
+  - a.ray
 sources:
-  a.dart: |
+  a.ray: |
     import 'raya:collection';
 
     class Foo extends Object with ListMixin<int> {

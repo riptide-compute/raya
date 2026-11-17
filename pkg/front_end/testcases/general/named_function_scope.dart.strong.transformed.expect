@@ -2,94 +2,94 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/named_function_scope.dart:26:13: Error: A function expression can't have a name.
+// pkg/front_end/testcases/general/named_function_scope.ray:26:13: Error: A function expression can't have a name.
 //     var x = T() {};
 //             ^
 //
-// pkg/front_end/testcases/general/named_function_scope.dart:29:5: Error: Local variable 'V' can't be referenced before it is declared.
+// pkg/front_end/testcases/general/named_function_scope.ray:29:5: Error: Local variable 'V' can't be referenced before it is declared.
 //     V v;
 //     ^
-// pkg/front_end/testcases/general/named_function_scope.dart:31:9: Context: This is the declaration of the variable 'V'.
+// pkg/front_end/testcases/general/named_function_scope.ray:31:9: Context: This is the declaration of the variable 'V'.
 //     var V;
 //         ^
 //
-// pkg/front_end/testcases/general/named_function_scope.dart:34:5: Error: Local variable 'V' can't be referenced before it is declared.
+// pkg/front_end/testcases/general/named_function_scope.ray:34:5: Error: Local variable 'V' can't be referenced before it is declared.
 //     V v;
 //     ^
-// pkg/front_end/testcases/general/named_function_scope.dart:36:9: Context: This is the declaration of the variable 'V'.
+// pkg/front_end/testcases/general/named_function_scope.ray:36:9: Context: This is the declaration of the variable 'V'.
 //     var V = null;
 //         ^
 //
-// pkg/front_end/testcases/general/named_function_scope.dart:41:15: Error: A function expression can't have a name.
+// pkg/front_end/testcases/general/named_function_scope.ray:41:15: Error: A function expression can't have a name.
 //     var x = T T() {};
 //               ^
 //
-// pkg/front_end/testcases/general/named_function_scope.dart:41:13: Error: Local variable 'T' can't be referenced before it is declared.
+// pkg/front_end/testcases/general/named_function_scope.ray:41:13: Error: Local variable 'T' can't be referenced before it is declared.
 //     var x = T T() {};
 //             ^
-// pkg/front_end/testcases/general/named_function_scope.dart:41:15: Context: This is the declaration of the variable 'T'.
+// pkg/front_end/testcases/general/named_function_scope.ray:41:15: Context: This is the declaration of the variable 'T'.
 //     var x = T T() {};
 //               ^
 //
-// pkg/front_end/testcases/general/named_function_scope.dart:47:5: Error: Local variable 'V' can't be referenced before it is declared.
+// pkg/front_end/testcases/general/named_function_scope.ray:47:5: Error: Local variable 'V' can't be referenced before it is declared.
 //     V V;
 //     ^
-// pkg/front_end/testcases/general/named_function_scope.dart:47:7: Context: This is the declaration of the variable 'V'.
+// pkg/front_end/testcases/general/named_function_scope.ray:47:7: Context: This is the declaration of the variable 'V'.
 //     V V;
 //       ^
 //
-// pkg/front_end/testcases/general/named_function_scope.dart:52:13: Error: A function expression can't have a name.
+// pkg/front_end/testcases/general/named_function_scope.ray:52:13: Error: A function expression can't have a name.
 //     var x = T<T>() {};
 //             ^
 //
-// pkg/front_end/testcases/general/named_function_scope.dart:55:5: Error: Local variable 'T' can't be referenced before it is declared.
+// pkg/front_end/testcases/general/named_function_scope.ray:55:5: Error: Local variable 'T' can't be referenced before it is declared.
 //     T t;
 //     ^
-// pkg/front_end/testcases/general/named_function_scope.dart:56:7: Context: This is the declaration of the variable 'T'.
+// pkg/front_end/testcases/general/named_function_scope.ray:56:7: Context: This is the declaration of the variable 'T'.
 //     T T() => throw '';
 //       ^
 //
-// pkg/front_end/testcases/general/named_function_scope.dart:56:5: Error: Local variable 'T' can't be referenced before it is declared.
+// pkg/front_end/testcases/general/named_function_scope.ray:56:5: Error: Local variable 'T' can't be referenced before it is declared.
 //     T T() => throw '';
 //     ^
-// pkg/front_end/testcases/general/named_function_scope.dart:56:7: Context: This is the declaration of the variable 'T'.
+// pkg/front_end/testcases/general/named_function_scope.ray:56:7: Context: This is the declaration of the variable 'T'.
 //     T T() => throw '';
 //       ^
 //
-// pkg/front_end/testcases/general/named_function_scope.dart:59:5: Error: Local variable 'T' can't be referenced before it is declared.
+// pkg/front_end/testcases/general/named_function_scope.ray:59:5: Error: Local variable 'T' can't be referenced before it is declared.
 //     T T() => throw '';
 //     ^
-// pkg/front_end/testcases/general/named_function_scope.dart:59:7: Context: This is the declaration of the variable 'T'.
+// pkg/front_end/testcases/general/named_function_scope.ray:59:7: Context: This is the declaration of the variable 'T'.
 //     T T() => throw '';
 //       ^
 //
-// pkg/front_end/testcases/general/named_function_scope.dart:62:5: Error: Local variable 'T' can't be referenced before it is declared.
+// pkg/front_end/testcases/general/named_function_scope.ray:62:5: Error: Local variable 'T' can't be referenced before it is declared.
 //     T t;
 //     ^
-// pkg/front_end/testcases/general/named_function_scope.dart:63:7: Context: This is the declaration of the variable 'T'.
+// pkg/front_end/testcases/general/named_function_scope.ray:63:7: Context: This is the declaration of the variable 'T'.
 //     T T(T t) => t;
 //       ^
 //
-// pkg/front_end/testcases/general/named_function_scope.dart:63:5: Error: Local variable 'T' can't be referenced before it is declared.
+// pkg/front_end/testcases/general/named_function_scope.ray:63:5: Error: Local variable 'T' can't be referenced before it is declared.
 //     T T(T t) => t;
 //     ^
-// pkg/front_end/testcases/general/named_function_scope.dart:63:7: Context: This is the declaration of the variable 'T'.
+// pkg/front_end/testcases/general/named_function_scope.ray:63:7: Context: This is the declaration of the variable 'T'.
 //     T T(T t) => t;
 //       ^
 //
-// pkg/front_end/testcases/general/named_function_scope.dart:66:5: Error: Local variable 'T' can't be referenced before it is declared.
+// pkg/front_end/testcases/general/named_function_scope.ray:66:5: Error: Local variable 'T' can't be referenced before it is declared.
 //     T T(T t) => t;
 //     ^
-// pkg/front_end/testcases/general/named_function_scope.dart:66:7: Context: This is the declaration of the variable 'T'.
+// pkg/front_end/testcases/general/named_function_scope.ray:66:7: Context: This is the declaration of the variable 'T'.
 //     T T(T t) => t;
 //       ^
 //
-// pkg/front_end/testcases/general/named_function_scope.dart:69:12: Error: 'T' isn't a type.
+// pkg/front_end/testcases/general/named_function_scope.ray:69:12: Error: 'T' isn't a type.
 //     void T(T t) {}
 //            ^
 //
-// pkg/front_end/testcases/general/named_function_scope.dart:41:13: Error: A non-null value must be returned since the return type 'T' doesn't allow null.
-//  - 'T' is from 'pkg/front_end/testcases/general/named_function_scope.dart'.
+// pkg/front_end/testcases/general/named_function_scope.ray:41:13: Error: A non-null value must be returned since the return type 'T' doesn't allow null.
+//  - 'T' is from 'pkg/front_end/testcases/general/named_function_scope.ray'.
 //     var x = T T() {};
 //             ^
 //
@@ -119,7 +119,7 @@ static method test() → dynamic {
     self::T t;
     invalid-type x = block {
       function T() → Null {}
-    } =>invalid-expression "pkg/front_end/testcases/general/named_function_scope.dart:26:13: Error: A function expression can't have a name.
+    } =>invalid-expression "pkg/front_end/testcases/general/named_function_scope.ray:26:13: Error: A function expression can't have a name.
     var x = T() {};
             ^";
   }
@@ -134,12 +134,12 @@ static method test() → dynamic {
   {
     invalid-type x = block {
       function T() → self::T {
-        return invalid-expression "pkg/front_end/testcases/general/named_function_scope.dart:41:13: Error: A non-null value must be returned since the return type 'T' doesn't allow null.
- - 'T' is from 'pkg/front_end/testcases/general/named_function_scope.dart'.
+        return invalid-expression "pkg/front_end/testcases/general/named_function_scope.ray:41:13: Error: A non-null value must be returned since the return type 'T' doesn't allow null.
+ - 'T' is from 'pkg/front_end/testcases/general/named_function_scope.ray'.
     var x = T T() {};
             ^" in null;
       }
-    } =>invalid-expression "pkg/front_end/testcases/general/named_function_scope.dart:41:13: Error: A function expression can't have a name.
+    } =>invalid-expression "pkg/front_end/testcases/general/named_function_scope.ray:41:13: Error: A function expression can't have a name.
     var x = T T() {};
             ^";
   }
@@ -149,7 +149,7 @@ static method test() → dynamic {
   {
     invalid-type x = block {
       function T<T extends core::Object? = dynamic>() → Null {}
-    } =>invalid-expression "pkg/front_end/testcases/general/named_function_scope.dart:52:13: Error: A function expression can't have a name.
+    } =>invalid-expression "pkg/front_end/testcases/general/named_function_scope.ray:52:13: Error: A function expression can't have a name.
     var x = T<T>() {};
             ^";
   }

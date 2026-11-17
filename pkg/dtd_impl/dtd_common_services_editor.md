@@ -418,13 +418,13 @@ class OptionalVersionedTextDocumentIdentifier {
   ///
   /// Examples:
   ///
-  /// - file:///c:/foo/bar/baz.dart
-  /// - file:///C%3A/foo/bar/baz.dart
-  /// - file:///foo/bar/baz.dart
-  /// - dart-macro+file:///c:/foo/bar/baz.dart
-  /// - dart-macro+file:///C%3A/foo/bar/baz.dart
-  /// - dart-macro+file:///foo/bar/baz.dart
-  /// - vsls:///foo/bar/baz.dart
+  /// - file:///c:/foo/bar/baz.ray
+  /// - file:///C%3A/foo/bar/baz.ray
+  /// - file:///foo/bar/baz.ray
+  /// - dart-macro+file:///c:/foo/bar/baz.ray
+  /// - dart-macro+file:///C%3A/foo/bar/baz.ray
+  /// - dart-macro+file:///foo/bar/baz.ray
+  /// - vsls:///foo/bar/baz.ray
   String uri;
 
   /// The current version of this document, if the document is versioned. The

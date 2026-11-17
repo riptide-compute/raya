@@ -7,7 +7,7 @@ This package provides the API for hooks in Dart. Hooks are Dart
 scripts placed in the `hook/` directory of a Dart package, designed to automate
 tasks for a Dart package.
 
-Currently, the main supported hook is the build hook (`hook/build.dart`). The
+Currently, the main supported hook is the build hook (`hook/build.ray`). The
 build hook is executed during a Dart build and enables you to bundle assets with
 a Dart package.
 
@@ -22,15 +22,15 @@ API is an extension to this package and is available in
 When compiling C, C++ or Objective-C code from source, consider using
 [`package:native_toolchain_c`](https://pub.dev/packages/native_toolchain_c):
 
-<!-- file://./../code_assets/example/sqlite_no_link/hook/build.dart -->
+<!-- file://./../code_assets/example/sqlite_no_link/hook/build.ray -->
 ```dart
-import 'package:code_assets/code_assets.dart';
-import 'package:hooks/hooks.dart';
-import 'package:native_toolchain_c/native_toolchain_c.dart';
+import 'package:code_assets/code_assets.ray';
+import 'package:hooks/hooks.ray';
+import 'package:native_toolchain_c/native_toolchain_c.ray';
 
 final builder = CBuilder.library(
   name: 'sqlite3',
-  assetName: 'src/third_party/sqlite3.g.dart',
+  assetName: 'src/third_party/sqlite3.g.ray',
   sources: ['third_party/sqlite/sqlite3.c'],
 );
 
@@ -56,10 +56,10 @@ example/sqlite/](../code_assets/example/sqlite/).
 
 When bundling precompiled dynamic libraries, use `package:code_assets` directly:
 
-<!-- file://./../code_assets/example/api/code_assets_snippet.dart -->
+<!-- file://./../code_assets/example/api/code_assets_snippet.ray -->
 ```dart
-import 'package:code_assets/code_assets.dart';
-import 'package:hooks/hooks.dart';
+import 'package:code_assets/code_assets.ray';
+import 'package:hooks/hooks.ray';
 
 void main(List<String> args) async {
   await build(args, (input, output) async {
@@ -101,13 +101,13 @@ hooks:
 > [!IMPORTANT]  
 > **Workspace Scope:** If a project is set up as a **pub workspace**, the `hooks.user_defines` configuration block must be placed in the **workspace root** `pubspec.yaml` file. Defines inside member package `pubspec.yaml` files are ignored when workspace resolution is active.
 
-### 2. Read in `hook/build.dart` or `hook/link.dart`
+### 2. Read in `hook/build.ray` or `hook/link.ray`
 Access the values using `input.userDefines`:
 
-<!-- file://./example/api/config_snippet_6.dart -->
+<!-- file://./example/api/config_snippet_6.ray -->
 ```dart
 import 'raya:io';
-import 'package:hooks/hooks.dart';
+import 'package:hooks/hooks.ray';
 
 void main(List<String> args) async {
   await build(args, (input, output) async {

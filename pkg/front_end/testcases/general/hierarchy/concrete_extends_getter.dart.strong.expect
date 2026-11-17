@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_getter.dart:5:7: Error: The non-abstract class 'ConcreteSuper' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_getter.ray:5:7: Error: The non-abstract class 'ConcreteSuper' is missing implementations for these members:
 //  - ConcreteSuper.declaredAbstractExtendsAbstractGetter
 //  - ConcreteSuper.declaredConcreteExtendsAbstractGetter
 //  - ConcreteSuper.extendedAbstractGetter
@@ -13,17 +13,17 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ConcreteSuper {
 //       ^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_getter.dart:16:11: Context: 'ConcreteSuper.declaredAbstractExtendsAbstractGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_getter.ray:16:11: Context: 'ConcreteSuper.declaredAbstractExtendsAbstractGetter' is defined here.
 //   int get declaredAbstractExtendsAbstractGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_getter.dart:14:11: Context: 'ConcreteSuper.declaredConcreteExtendsAbstractGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_getter.ray:14:11: Context: 'ConcreteSuper.declaredConcreteExtendsAbstractGetter' is defined here.
 //   int get declaredConcreteExtendsAbstractGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_getter.dart:8:11: Context: 'ConcreteSuper.extendedAbstractGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_getter.ray:8:11: Context: 'ConcreteSuper.extendedAbstractGetter' is defined here.
 //   int get extendedAbstractGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_getter.dart:19:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_getter.ray:19:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
 //  - ConcreteClass.declaredAbstractExtendsAbstractGetter
 //  - ConcreteClass.declaredAbstractGetter
 //  - ConcreteSuper.extendedAbstractGetter
@@ -34,13 +34,13 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ConcreteClass extends ConcreteSuper {
 //       ^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_getter.dart:30:11: Context: 'ConcreteClass.declaredAbstractExtendsAbstractGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_getter.ray:30:11: Context: 'ConcreteClass.declaredAbstractExtendsAbstractGetter' is defined here.
 //   int get declaredAbstractExtendsAbstractGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_getter.dart:22:11: Context: 'ConcreteClass.declaredAbstractGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_getter.ray:22:11: Context: 'ConcreteClass.declaredAbstractGetter' is defined here.
 //   int get declaredAbstractGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_getter.dart:8:11: Context: 'ConcreteSuper.extendedAbstractGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_getter.ray:8:11: Context: 'ConcreteSuper.extendedAbstractGetter' is defined here.
 //   int get extendedAbstractGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^
 //

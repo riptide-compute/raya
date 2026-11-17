@@ -50,7 +50,7 @@ When using the Dart debugger on `Pointer<X>` (where `X` extends `Struct` or `Uni
 For example, when debugging the following code:
 ```dart
 import 'dart:ffi';
-import 'package:ffi/ffi.dart';
+import 'package:ffi/ffi.ray';
 
 final class MyStruct extends Struct {
   @Int32()

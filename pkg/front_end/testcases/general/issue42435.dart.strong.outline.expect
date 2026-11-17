@@ -2,147 +2,147 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue42435.dart:7:22: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
+// pkg/front_end/testcases/general/issue42435.ray:7:22: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
 // Try providing type arguments to 'A' here.
 // typedef F = Function<Y extends A>();
 //                      ^
-// pkg/front_end/testcases/general/issue42435.dart:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
+// pkg/front_end/testcases/general/issue42435.ray:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
 // class A<X extends A<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/issue42435.dart:10:14: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
+// pkg/front_end/testcases/general/issue42435.ray:10:14: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
 // Try providing type arguments to 'A' here.
 //   B(Function<Z extends A>() a);
 //              ^
-// pkg/front_end/testcases/general/issue42435.dart:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
+// pkg/front_end/testcases/general/issue42435.ray:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
 // class A<X extends A<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/issue42435.dart:11:26: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
+// pkg/front_end/testcases/general/issue42435.ray:11:26: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
 // Try providing type arguments to 'A' here.
 //   factory B.foo(Function<Z extends A>() a) => new B(a);
 //                          ^
-// pkg/front_end/testcases/general/issue42435.dart:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
+// pkg/front_end/testcases/general/issue42435.ray:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
 // class A<X extends A<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/issue42435.dart:12:17: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
+// pkg/front_end/testcases/general/issue42435.ray:12:17: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
 // Try providing type arguments to 'A' here.
 //   foo2(Function<Z extends A>() a) {}
 //                 ^
-// pkg/front_end/testcases/general/issue42435.dart:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
+// pkg/front_end/testcases/general/issue42435.ray:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
 // class A<X extends A<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/issue42435.dart:13:12: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
+// pkg/front_end/testcases/general/issue42435.ray:13:12: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
 // Try providing type arguments to 'A' here.
 //   Function<Z extends A>() foo3() => throw 42;
 //            ^
-// pkg/front_end/testcases/general/issue42435.dart:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
+// pkg/front_end/testcases/general/issue42435.ray:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
 // class A<X extends A<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/issue42435.dart:14:12: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
+// pkg/front_end/testcases/general/issue42435.ray:14:12: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
 // Try providing type arguments to 'A' here.
 //   Function<Z extends A>() get foo4 => throw 42;
 //            ^
-// pkg/front_end/testcases/general/issue42435.dart:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
+// pkg/front_end/testcases/general/issue42435.ray:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
 // class A<X extends A<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/issue42435.dart:15:26: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
+// pkg/front_end/testcases/general/issue42435.ray:15:26: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
 // Try providing type arguments to 'A' here.
 //   void set foo5(Function<Z extends A>() a) {}
 //                          ^
-// pkg/front_end/testcases/general/issue42435.dart:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
+// pkg/front_end/testcases/general/issue42435.ray:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
 // class A<X extends A<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/issue42435.dart:16:12: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
+// pkg/front_end/testcases/general/issue42435.ray:16:12: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
 // Try providing type arguments to 'A' here.
 //   Function<Z extends A>() foo6 = (() => throw 42)();
 //            ^
-// pkg/front_end/testcases/general/issue42435.dart:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
+// pkg/front_end/testcases/general/issue42435.ray:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
 // class A<X extends A<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/issue42435.dart:19:15: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
+// pkg/front_end/testcases/general/issue42435.ray:19:15: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
 // Try providing type arguments to 'A' here.
 // bar2(Function<Z extends A>() a) {}
 //               ^
-// pkg/front_end/testcases/general/issue42435.dart:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
+// pkg/front_end/testcases/general/issue42435.ray:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
 // class A<X extends A<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/issue42435.dart:20:10: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
+// pkg/front_end/testcases/general/issue42435.ray:20:10: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
 // Try providing type arguments to 'A' here.
 // Function<Z extends A>() bar3() => throw 42;
 //          ^
-// pkg/front_end/testcases/general/issue42435.dart:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
+// pkg/front_end/testcases/general/issue42435.ray:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
 // class A<X extends A<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/issue42435.dart:21:10: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
+// pkg/front_end/testcases/general/issue42435.ray:21:10: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
 // Try providing type arguments to 'A' here.
 // Function<Z extends A>() get bar4 => throw 42;
 //          ^
-// pkg/front_end/testcases/general/issue42435.dart:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
+// pkg/front_end/testcases/general/issue42435.ray:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
 // class A<X extends A<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/issue42435.dart:22:24: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
+// pkg/front_end/testcases/general/issue42435.ray:22:24: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
 // Try providing type arguments to 'A' here.
 // void set bar5(Function<Z extends A>() a) {}
 //                        ^
-// pkg/front_end/testcases/general/issue42435.dart:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
+// pkg/front_end/testcases/general/issue42435.ray:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
 // class A<X extends A<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/issue42435.dart:23:10: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
+// pkg/front_end/testcases/general/issue42435.ray:23:10: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
 // Try providing type arguments to 'A' here.
 // Function<Z extends A>() bar6 = (() => throw 42)();
 //          ^
-// pkg/front_end/testcases/general/issue42435.dart:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
+// pkg/front_end/testcases/general/issue42435.ray:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
 // class A<X extends A<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/issue42435.dart:26:17: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
+// pkg/front_end/testcases/general/issue42435.ray:26:17: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
 // Try providing type arguments to 'A' here.
 //   baz2(Function<Z extends A>() a) {}
 //                 ^
-// pkg/front_end/testcases/general/issue42435.dart:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
+// pkg/front_end/testcases/general/issue42435.ray:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
 // class A<X extends A<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/issue42435.dart:27:12: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
+// pkg/front_end/testcases/general/issue42435.ray:27:12: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
 // Try providing type arguments to 'A' here.
 //   Function<Z extends A>() baz3() => throw 42;
 //            ^
-// pkg/front_end/testcases/general/issue42435.dart:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
+// pkg/front_end/testcases/general/issue42435.ray:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
 // class A<X extends A<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/issue42435.dart:28:12: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
+// pkg/front_end/testcases/general/issue42435.ray:28:12: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
 // Try providing type arguments to 'A' here.
 //   Function<Z extends A>() get baz4 => throw 42;
 //            ^
-// pkg/front_end/testcases/general/issue42435.dart:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
+// pkg/front_end/testcases/general/issue42435.ray:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
 // class A<X extends A<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/issue42435.dart:29:26: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
+// pkg/front_end/testcases/general/issue42435.ray:29:26: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
 // Try providing type arguments to 'A' here.
 //   void set baz5(Function<Z extends A>() a) {}
 //                          ^
-// pkg/front_end/testcases/general/issue42435.dart:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
+// pkg/front_end/testcases/general/issue42435.ray:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
 // class A<X extends A<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/issue42435.dart:30:19: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
+// pkg/front_end/testcases/general/issue42435.ray:30:19: Error: Generic type 'A' can't be used without type arguments in a type variable bound.
 // Try providing type arguments to 'A' here.
 //   static Function<Z extends A>() baz6 = (() => throw 42)();
 //                   ^
-// pkg/front_end/testcases/general/issue42435.dart:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
+// pkg/front_end/testcases/general/issue42435.ray:5:9: Context: Bound of this variable references variable 'X' from the same declaration.
 // class A<X extends A<X>> {}
 //         ^
 //

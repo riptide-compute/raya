@@ -11,7 +11,7 @@ LSP). When the request is received the appropriate handler is invoked. The
 handler will compute a list of completion suggestions and will then translate
 the suggestions into the form required by the protocol.
 
-Code completion is supported in `.dart` files as well as in the `pubspec.yaml`,
+Code completion is supported in `.ray` files as well as in the `pubspec.yaml`,
 `analysis_options.yaml`, and `fix_data.yaml` files.
 
 Dart completion suggestions are computed using the `DartCompletionManager` by
@@ -66,7 +66,7 @@ Changes to either the set of features or the computation of a specific feature
 should only be done if a statistical analysis indicates that the change will
 produce a better overall ranking (as measured by the MRR of the suggestion
 compared to the actual selection). The tool in
-`analysis_server/tool/code_completion/completion_metrics.dart` can be used to
+`analysis_server/tool/code_completion/completion_metrics.ray` can be used to
 compare the quality of one or more experiments compared to the current
 implementation.
 

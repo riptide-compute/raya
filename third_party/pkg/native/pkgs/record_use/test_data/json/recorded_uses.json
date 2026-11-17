@@ -90,7 +90,7 @@
           "name": "Color"
         }
       ],
-      "uri": "package:record_use_test/color.dart"
+      "uri": "package:record_use_test/color.ray"
     },
     {
       "path": [
@@ -106,7 +106,7 @@
           "name": "generate"
         }
       ],
-      "uri": "package:record_use_test/complex.dart"
+      "uri": "package:record_use_test/complex.ray"
     },
     {
       "path": [
@@ -115,7 +115,7 @@
           "name": "MyClass"
         }
       ],
-      "uri": "package:record_use_test/instance_class.dart"
+      "uri": "package:record_use_test/instance_class.ray"
     }
   ],
   "loading_units": [

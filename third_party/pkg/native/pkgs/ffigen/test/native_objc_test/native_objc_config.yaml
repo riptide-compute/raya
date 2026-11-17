@@ -9,7 +9,7 @@
 name: NativeObjCLibrary
 description: 'Native Objective C test'
 language: objc
-output: 'native_objc_test_bindings.dart'
+output: 'native_objc_test_bindings.ray'
 exclude-all-by-default: true
 objc-interfaces:
   include:

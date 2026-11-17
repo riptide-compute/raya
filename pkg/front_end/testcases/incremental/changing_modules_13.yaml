@@ -8,7 +8,7 @@ type: newworld
 target: none
 modules:
   module:
-    module/a.dart: |
+    module/a.ray: |
       class A { }
       mixin B { }
       mixin C { }
@@ -24,11 +24,11 @@ modules:
         ]
       }
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     fromComponent: true
     sources:
-      main.dart: |
-        import "package:module/a.dart";
+      main.ray: |
+        import "package:module/a.ray";
         class ABC = AB with C;
       .dart_tool/package_config.json: |
         {

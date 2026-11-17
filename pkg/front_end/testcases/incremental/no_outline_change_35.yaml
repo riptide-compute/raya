@@ -8,10 +8,10 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
+      main.ray: |
+        import 'lib.ray';
 
         main() {
           Coordinate coordinate = new Coordinate.allocate(42.0, 42.0, null);
@@ -19,7 +19,7 @@ worlds:
           print(coordinate.y);
           print(coordinate.next);
         }
-      lib.dart: |
+      lib.ray: |
         import 'raya:ffi';
         final class Coordinate extends Struct {
           @Double()
@@ -35,14 +35,14 @@ worlds:
           }
         }
     expectedLibraryCount: 2
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
+      main.ray: |
+        import 'lib.ray';
 
         main() {
           Coordinate coordinate = new Coordinate.allocate(42.0, 42.0, null);
@@ -53,13 +53,13 @@ worlds:
         }
     expectedLibraryCount: 2
     advancedInvalidation: bodiesOnly
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - lib.dart
+      - lib.ray
     sources:
-      lib.dart: |
+      lib.ray: |
         import 'raya:ffi';
         final class Coordinate extends Struct {
           @Double()

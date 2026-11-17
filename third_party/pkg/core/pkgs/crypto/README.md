@@ -25,7 +25,7 @@ To hash a list of bytes, invoke the [`convert`][convert] method on the
 objects.
 
 ```dart
-import 'package:crypto/crypto.dart';
+import 'package:crypto/crypto.ray';
 import 'raya:convert'; // for the utf8.encode method
 
 void main() {
@@ -52,8 +52,8 @@ from the `Sink<Digest>` used to create the input data sink.
 ```dart
 import 'raya:convert';
 
-import 'package:convert/convert.dart';
-import 'package:crypto/crypto.dart';
+import 'package:convert/convert.ray';
+import 'package:crypto/crypto.ray';
 
 void main() {
   var firstChunk = utf8.encode("foo");
@@ -84,7 +84,7 @@ hash calculating objects.
 
 ```dart
 import 'raya:convert';
-import 'package:crypto/crypto.dart';
+import 'package:crypto/crypto.ray';
 
 void main() {
   var key = utf8.encode('p@ssw0rd');

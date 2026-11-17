@@ -2,27 +2,27 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/patterns/assignment_in_guard.dart:7:22: Error: Pattern variables can't be assigned inside the guard of the enclosing guarded pattern.
+// pkg/front_end/testcases/patterns/assignment_in_guard.ray:7:22: Error: Pattern variables can't be assigned inside the guard of the enclosing guarded pattern.
 // Try assigning to a different variable.
 //     case var v when (v = 1) > 0:
 //                      ^
 //
-// pkg/front_end/testcases/patterns/assignment_in_guard.dart:16:17: Error: Pattern variables can't be assigned inside the guard of the enclosing guarded pattern.
+// pkg/front_end/testcases/patterns/assignment_in_guard.ray:16:17: Error: Pattern variables can't be assigned inside the guard of the enclosing guarded pattern.
 // Try assigning to a different variable.
 //     int v when (v = 1) >= 0 => v,
 //                 ^
 //
-// pkg/front_end/testcases/patterns/assignment_in_guard.dart:23:27: Error: Pattern variables can't be assigned inside the guard of the enclosing guarded pattern.
+// pkg/front_end/testcases/patterns/assignment_in_guard.ray:23:27: Error: Pattern variables can't be assigned inside the guard of the enclosing guarded pattern.
 // Try assigning to a different variable.
 //   if (42 case var v when (v = 1) > 0) {
 //                           ^
 //
-// pkg/front_end/testcases/patterns/assignment_in_guard.dart:29:40: Error: Pattern variables can't be assigned inside the guard of the enclosing guarded pattern.
+// pkg/front_end/testcases/patterns/assignment_in_guard.ray:29:40: Error: Pattern variables can't be assigned inside the guard of the enclosing guarded pattern.
 // Try assigning to a different variable.
 //   List l = [1, if (42 case int v when (v = 1) > 0) v else 1, 3];
 //                                        ^
 //
-// pkg/front_end/testcases/patterns/assignment_in_guard.dart:36:17: Error: Pattern variables can't be assigned inside the guard of the enclosing guarded pattern.
+// pkg/front_end/testcases/patterns/assignment_in_guard.ray:36:17: Error: Pattern variables can't be assigned inside the guard of the enclosing guarded pattern.
 // Try assigning to a different variable.
 //         5 when (a = 4) < 1 => true,
 //                 ^
@@ -137,5 +137,5 @@ constants  {
 }
 
 Extra constant evaluation status:
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///assignment_in_guard.dart:17:10 -> IntConstant(-1)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///assignment_in_guard.ray:17:10 -> IntConstant(-1)
 Extra constant evaluation: evaluated: 79, effectively constant: 1

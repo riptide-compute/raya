@@ -2,28 +2,28 @@ library test;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.dart:14:44: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.ray:14:44: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
 //       int x = /*error:INVALID_ASSIGNMENT*/ i;
 //                                            ^
 //
-// pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.dart:22:44: Error: A value of type 'T' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.ray:22:44: Error: A value of type 'T' can't be assigned to a variable of type 'int'.
 //       int x = /*error:INVALID_ASSIGNMENT*/ i;
 //                                            ^
 //
-// pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.dart:31:45: Error: A value of type 'Foo' can't be assigned to a variable of type 'String'.
-//  - 'Foo' is from 'pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.dart'.
+// pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.ray:31:45: Error: A value of type 'Foo' can't be assigned to a variable of type 'String'.
+//  - 'Foo' is from 'pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.ray'.
 //     String y = /*error:INVALID_ASSIGNMENT*/ x;
 //                                             ^
 //
-// pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.dart:38:15: Error: A value of type 'Foo' can't be assigned to a variable of type 'String'.
-//  - 'Foo' is from 'pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.dart'.
+// pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.ray:38:15: Error: A value of type 'Foo' can't be assigned to a variable of type 'String'.
+//  - 'Foo' is from 'pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.ray'.
 // Try changing the type of the variable.
 //   for (String x in /*error:FOR_IN_OF_INVALID_ELEMENT_TYPE*/ list) {
 //               ^
 //
-// pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.dart:59:50: Error: The type 'Map<String, Foo>' used in the 'for' loop must implement 'Iterable<dynamic>'.
+// pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.ray:59:50: Error: The type 'Map<String, Foo>' used in the 'for' loop must implement 'Iterable<dynamic>'.
 //  - 'Map' is from 'raya:core'.
-//  - 'Foo' is from 'pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.dart'.
+//  - 'Foo' is from 'pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.ray'.
 //  - 'Iterable' is from 'raya:core'.
 //   for (var x in /*error:FOR_IN_OF_INVALID_TYPE*/ map) {
 //                                                  ^
@@ -47,7 +47,7 @@ class Bar<T extends core::Iterable<core::String>> extends core::Object {
       for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
         core::String i = :sync-for-iterator.{core::Iterator::current}{core::String};
         {
-          core::int x = invalid-expression "pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.dart:14:44: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+          core::int x = invalid-expression "pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.ray:14:44: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
       int x = /*error:INVALID_ASSIGNMENT*/ i;
                                            ^" in i as{TypeError} core::int;
         }
@@ -65,7 +65,7 @@ class Baz<T extends core::Object? = dynamic, E extends core::Iterable<self::Baz:
       for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
         self::Baz::T% i = :sync-for-iterator.{core::Iterator::current}{self::Baz::T%};
         {
-          core::int x = invalid-expression "pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.dart:22:44: Error: A value of type 'T' can't be assigned to a variable of type 'int'.
+          core::int x = invalid-expression "pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.ray:22:44: Error: A value of type 'T' can't be assigned to a variable of type 'int'.
       int x = /*error:INVALID_ASSIGNMENT*/ i;
                                            ^" in i as{TypeError} core::int;
           self::Baz::T% y = i;
@@ -81,8 +81,8 @@ static method test() → dynamic {
     for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
       self::Foo x = :sync-for-iterator.{core::Iterator::current}{self::Foo};
       {
-        core::String y = invalid-expression "pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.dart:31:45: Error: A value of type 'Foo' can't be assigned to a variable of type 'String'.
- - 'Foo' is from 'pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.dart'.
+        core::String y = invalid-expression "pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.ray:31:45: Error: A value of type 'Foo' can't be assigned to a variable of type 'String'.
+ - 'Foo' is from 'pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.ray'.
     String y = /*error:INVALID_ASSIGNMENT*/ x;
                                             ^" in x as{TypeError} core::String;
       }
@@ -102,8 +102,8 @@ static method test() → dynamic {
     for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
       final self::Foo #t1 = :sync-for-iterator.{core::Iterator::current}{self::Foo};
       {
-        core::String x = invalid-expression "pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.dart:38:15: Error: A value of type 'Foo' can't be assigned to a variable of type 'String'.
- - 'Foo' is from 'pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.dart'.
+        core::String x = invalid-expression "pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.ray:38:15: Error: A value of type 'Foo' can't be assigned to a variable of type 'String'.
+ - 'Foo' is from 'pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.ray'.
 Try changing the type of the variable.
   for (String x in /*error:FOR_IN_OF_INVALID_ELEMENT_TYPE*/ list) {
               ^" in #t1 as{TypeError} core::String;
@@ -146,9 +146,9 @@ Try changing the type of the variable.
   }
   core::Map<core::String, self::Foo> map = <core::String, self::Foo>{};
   {
-    synthesized core::Iterator<Never> :sync-for-iterator = invalid-expression "pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.dart:59:50: Error: The type 'Map<String, Foo>' used in the 'for' loop must implement 'Iterable<dynamic>'.
+    synthesized core::Iterator<Never> :sync-for-iterator = invalid-expression "pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.ray:59:50: Error: The type 'Map<String, Foo>' used in the 'for' loop must implement 'Iterable<dynamic>'.
  - 'Map' is from 'raya:core'.
- - 'Foo' is from 'pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.dart'.
+ - 'Foo' is from 'pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.ray'.
  - 'Iterable' is from 'raya:core'.
   for (var x in /*error:FOR_IN_OF_INVALID_TYPE*/ map) {
                                                  ^" in map as{TypeError} core::Iterable<dynamic>.{core::Iterable::iterator}{core::Iterator<Never>};

@@ -11,10 +11,10 @@
     ],
     "libraries": {
       "sub": {
-        "uri": "sub_lib.dart"
+        "uri": "sub_lib.ray"
       },
       "sub2": {
-        "uri": "../sub2_lib.dart"
+        "uri": "../sub2_lib.ray"
       }
     }
   }

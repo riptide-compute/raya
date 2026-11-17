@@ -55,7 +55,7 @@
 
 ## 0.3.2+1
 
-* `ansi.dart`
+* `ansi.ray`
 
   * The "forScript" code paths now ignore the `ansiOutputEnabled` value. Affects
     the `escapeForScript` property on `AnsiCode` and the `wrap` and `wrapWith`
@@ -63,7 +63,7 @@
 
 ## 0.3.2
 
-* `ansi.dart`
+* `ansi.ray`
 
   * Added `forScript` named argument to top-level `wrapWith` function.
 
@@ -129,4 +129,4 @@ main() {
    - `ExitCode`
    - `ProcessManager` and `Spawn`
    - `sharedStdIn` and `SharedStdIn`
-   - `ansi.dart` library with support for formatting terminal output
+   - `ansi.ray` library with support for formatting terminal output

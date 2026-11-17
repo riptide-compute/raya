@@ -1,5 +1,5 @@
 {
-  "main.dart": {
+  "main.ray": {
     "name": "<unnamed>",
     "imports": {
       "1": [
@@ -15,7 +15,7 @@
       "b": "2"
     }
   },
-  "a.dart": {
+  "a.ray": {
     "name": "<unnamed>",
     "imports": {
       "3": [

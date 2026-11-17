@@ -11,23 +11,23 @@ set -ex
 dpkg -i "$1"
 
 # Write test program
-echo 'main() { print("Hello, world!"); }' > /tmp/hello.dart
+echo 'main() { print("Hello, world!"); }' > /tmp/hello.ray
 
 # Test dart2js
-dart compile js /tmp/hello.dart
+dart compile js /tmp/hello.ray
 
 # Test analyzer
-dart analyze /tmp/hello.dart
+dart analyze /tmp/hello.ray
 
 # Test VM JIT
-dart /tmp/hello.dart
+dart /tmp/hello.ray
 
 # Test VM AOT - proper library, dartaotruntime on PATH
-dart compile aot-snapshot -o /tmp/libhello.so /tmp/hello.dart
+dart compile aot-snapshot -o /tmp/libhello.so /tmp/hello.ray
 dartaotruntime /tmp/libhello.so
 
 # Test VM AOT - self-contained executable
-dart compile exe -o /tmp/hello.exe /tmp/hello.dart
+dart compile exe -o /tmp/hello.exe /tmp/hello.ray
 /tmp/hello.exe
 
 # Uninstall package

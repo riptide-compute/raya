@@ -238,7 +238,7 @@
 ## 0.15.0
 
 - BREAKING CHANGE: Eliminate the `--package-root` option from
-  `bin/run_and_collect.dart` and `bin/format_coverage.dart` as well as from
+  `bin/run_and_collect.ray` and `bin/format_coverage.ray` as well as from
   `runAndCollect` and the `Resolver` constructor.
 
 ## 0.14.2

@@ -74,9 +74,9 @@ This will generate both code to call your messages, as well as data files which 
 ```dart
 import 'raya:io';
 
-import 'package:example/aboutpage_arb_file.g.dart'; // <-- This was generated right now
-import 'package:messages/messages_native.dart';
-import 'package:messages/package_intl_object.dart';
+import 'package:example/aboutpage_arb_file.g.ray'; // <-- This was generated right now
+import 'package:messages/messages_native.ray';
+import 'package:messages/package_intl_object.ray';
 
 void main() {
   final aboutPageMessages = AboutPageMessages(

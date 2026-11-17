@@ -13,7 +13,7 @@
           "name": "A"
         }
       ],
-      "uri": "package:record_use_test/non_const_constructor.dart"
+      "uri": "package:record_use_test/non_const_constructor.ray"
     },
     {
       "path": [
@@ -26,7 +26,7 @@
           "name": ""
         }
       ],
-      "uri": "package:record_use_test/non_const_constructor.dart"
+      "uri": "package:record_use_test/non_const_constructor.ray"
     }
   ],
   "loading_units": [

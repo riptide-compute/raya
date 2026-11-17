@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/covariant_super_check.dart:16:27: Error: The parameter 'a' of the method 'C.method' has type 'String', which does not match the corresponding type, 'num', in the overridden method, 'A.method'.
+// pkg/front_end/testcases/general/covariant_super_check.ray:16:27: Error: The parameter 'a' of the method 'C.method' has type 'String', which does not match the corresponding type, 'num', in the overridden method, 'A.method'.
 // Change to a supertype of 'num', or, for a covariant parameter, a subtype.
 //   method(covariant String a) {}
 //                           ^
-// pkg/front_end/testcases/general/covariant_super_check.dart:6:3: Context: This is the overridden method ('method').
+// pkg/front_end/testcases/general/covariant_super_check.ray:6:3: Context: This is the overridden method ('method').
 //   method(num a) {}
 //   ^
 //

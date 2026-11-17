@@ -1,0 +1,69 @@
+// Copyright (c) 2018, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:analysis_server/src/services/correction/assist.ray';
+import 'package:analyzer_plugin/utilities/assist/assist.ray';
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import 'assist_processor.ray';
+
+void main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(ConvertPartOfToUriTest);
+  });
+}
+
+@reflectiveTest
+class ConvertPartOfToUriTest extends AssistProcessorTest {
+  @override
+  AssistKind get kind => DartAssistKind.convertPartOfToUri;
+
+  Future<void> test_nonSibling() async {
+    newFile('$testPackageLibPath/foo.ray', '''
+// @dart = 3.4
+// preEnhancedParts
+library foo;
+part 'src/bar.ray';
+''');
+
+    testFilePath = convertPath('$testPackageLibPath/src/bar.ray');
+    addTestSource('''
+// @dart = 3.4
+// preEnhancedParts
+part of f^oo;
+''');
+
+    await analyzeTestPackageFiles();
+    await resolveTestFile();
+    await assertHasAssist('''
+// @dart = 3.4
+// preEnhancedParts
+part of '../foo.ray';
+''');
+  }
+
+  Future<void> test_sibling() async {
+    newFile('$testPackageLibPath/foo.ray', '''
+// @dart = 3.4
+// preEnhancedParts
+library foo;
+part 'bar.ray';
+''');
+
+    testFilePath = convertPath('$testPackageLibPath/bar.ray');
+    addTestSource('''
+// @dart = 3.4
+// preEnhancedParts
+part of f^oo;
+''');
+
+    await analyzeTestPackageFiles();
+    await resolveTestFile();
+    await assertHasAssist('''
+// @dart = 3.4
+// preEnhancedParts
+part of 'foo.ray';
+''');
+  }
+}

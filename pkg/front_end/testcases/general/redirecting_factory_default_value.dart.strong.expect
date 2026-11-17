@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/redirecting_factory_default_value.dart:10:35: Error: Can't have a default value here because any default values of 'A' would be used instead.
+// pkg/front_end/testcases/general/redirecting_factory_default_value.ray:10:35: Error: Can't have a default value here because any default values of 'A' would be used instead.
 // Try removing the default value.
 //   factory A.redirect([int field = 87]) = A;
 //                                   ^

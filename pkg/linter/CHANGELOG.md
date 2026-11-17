@@ -935,7 +935,7 @@
 
 # 0.1.83
 
-- updated `file_names` to skip prefixed-extension Dart files (e.g., `.css.dart`, `.g.dart`)
+- updated `file_names` to skip prefixed-extension Dart files (e.g., `.css.ray`, `.g.ray`)
 - updated SDK constraint to `2.2.0`
 - miscellaneous rule documentation fixes
 - (internal) updated sources to use Set literals
@@ -1194,7 +1194,7 @@
 
 # 0.1.43
 
-- new `prefer_const_declarations.dart` lint
+- new `prefer_const_declarations.ray` lint
 - new `prefer_const_literals_to_create_immutables` lint
 - miscellaneous documentation improvements
 

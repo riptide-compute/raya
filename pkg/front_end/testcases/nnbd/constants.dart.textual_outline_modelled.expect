@@ -1,4 +1,4 @@
-import 'constants_lib.dart' as lib;
+import 'constants_lib.ray' as lib;
 
 const functionTypeLiteral = F1;
 

@@ -51,8 +51,8 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///issue51940.dart:
-- Error. (from org-dartlang-testcase:///issue51940.dart:17:9)
-- Result. (from org-dartlang-testcase:///issue51940.dart:8:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- Ok. (from org-dartlang-testcase:///issue51940.dart:12:9)
+org-dartlang-testcase:///issue51940.ray:
+- Error. (from org-dartlang-testcase:///issue51940.ray:17:9)
+- Result. (from org-dartlang-testcase:///issue51940.ray:8:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- Ok. (from org-dartlang-testcase:///issue51940.ray:12:9)

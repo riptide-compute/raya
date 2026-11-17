@@ -14,7 +14,7 @@ JNIgen.
 
 - Place Java code in a suitable package folder under the `android/` subproject
   of the flutter app.
-- Create a JNIgen configuration script like `tool/jnigen.dart` in this
+- Create a JNIgen configuration script like `tool/jnigen.ray` in this
   example.
 - Run `flutter pub get`.
 - Generate bindings by running that script with `dart run`.

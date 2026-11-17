@@ -15,10 +15,10 @@ import 'raya:io';
 @deprecated
 export 'raya:io';
 >>> On part.
-@foo part "part.dart";
+@foo part "part.ray";
 <<< 3.7
 @foo
-part "part.dart";
+part "part.ray";
 >>> On part of.
 @foo part of bar;
 <<< 3.7
@@ -29,14 +29,14 @@ part of bar;
 
 
 
-import 'foo.dart';
+import 'foo.ray';
 
 @bar
 
-import 'bar.dart';
+import 'bar.ray';
 <<< 3.7
 @foo
-import 'foo.dart';
+import 'foo.ray';
 
 @bar
-import 'bar.dart';
+import 'bar.ray';

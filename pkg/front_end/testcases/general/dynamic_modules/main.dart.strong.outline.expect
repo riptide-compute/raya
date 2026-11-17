@@ -1,13 +1,13 @@
 library;
 import self as self;
-import "main_lib1.dart" as mai;
+import "main_lib1.ray" as mai;
 import "raya:core" as core;
-import "main_lib5.dart" as mai2;
+import "main_lib5.ray" as mai2;
 
-import "org-dartlang-testcase:///main_lib1.dart";
-import "org-dartlang-testcase:///main_lib2.dart";
-import "org-dartlang-testcase:///main_lib4.dart";
-import "org-dartlang-testcase:///main_lib5.dart";
+import "org-dartlang-testcase:///main_lib1.ray";
+import "org-dartlang-testcase:///main_lib2.ray";
+import "org-dartlang-testcase:///main_lib4.ray";
+import "org-dartlang-testcase:///main_lib5.ray";
 
 class D3 extends mai::C3 {
   synthetic constructor •() → self::D3
@@ -486,7 +486,7 @@ static extension-type-member synthetic method ExtType13|constructor#_#new#tearOf
 
 library;
 import self as self2;
-import "main_lib3.dart" as mai3;
+import "main_lib3.ray" as mai3;
 additionalExports = (mai3::Lib3Class,
   mai3::lib3Method,
   mai3::lib3Field,
@@ -494,7 +494,7 @@ additionalExports = (mai3::Lib3Class,
   mai3::Lib3ExtType,
   mai3::Lib3Ext)
 
-export "org-dartlang-testcase:///main_lib3.dart";
+export "org-dartlang-testcase:///main_lib3.ray";
 
 
 library;
@@ -556,15 +556,15 @@ static field core::int? g1;
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.dart:59:16 -> InstanceConstant(const _ConstForC6{_ConstForC6._f: _privateMethodForC6})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.dart:65:16 -> InstanceConstant(const _ConstForC7{_ConstForC7._f: _privateMethodForC7})
-Evaluated: StaticGet @ org-dartlang-testcase:///main.dart:293:4 -> InstanceConstant(const _Override{})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib1.dart:79:28 -> InstanceConstant(const _ConstForC6{_ConstForC6._f: _privateMethodForC6})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib1.dart:90:28 -> InstanceConstant(const _ConstForC7{_ConstForC7._f: _privateMethodForC7})
-Evaluated: StaticGet @ org-dartlang-testcase:///main_lib1.dart:192:4 -> InstanceConstant(const _Override{})
-Evaluated: StaticGet @ org-dartlang-testcase:///main_lib1.dart:197:4 -> InstanceConstant(const _Override{})
-Evaluated: StaticGet @ org-dartlang-testcase:///main_lib1.dart:206:4 -> InstanceConstant(const _Override{})
-Evaluated: StaticGet @ org-dartlang-testcase:///main_lib1.dart:213:4 -> InstanceConstant(const _Override{})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib1.dart:68:16 -> InstanceConstant(const _C5{_C5.func: _privateMethod1})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib1.dart:69:16 -> InstanceConstant(const _C5{_C5.func: _privateMethod2})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.ray:59:16 -> InstanceConstant(const _ConstForC6{_ConstForC6._f: _privateMethodForC6})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.ray:65:16 -> InstanceConstant(const _ConstForC7{_ConstForC7._f: _privateMethodForC7})
+Evaluated: StaticGet @ org-dartlang-testcase:///main.ray:293:4 -> InstanceConstant(const _Override{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib1.ray:79:28 -> InstanceConstant(const _ConstForC6{_ConstForC6._f: _privateMethodForC6})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib1.ray:90:28 -> InstanceConstant(const _ConstForC7{_ConstForC7._f: _privateMethodForC7})
+Evaluated: StaticGet @ org-dartlang-testcase:///main_lib1.ray:192:4 -> InstanceConstant(const _Override{})
+Evaluated: StaticGet @ org-dartlang-testcase:///main_lib1.ray:197:4 -> InstanceConstant(const _Override{})
+Evaluated: StaticGet @ org-dartlang-testcase:///main_lib1.ray:206:4 -> InstanceConstant(const _Override{})
+Evaluated: StaticGet @ org-dartlang-testcase:///main_lib1.ray:213:4 -> InstanceConstant(const _Override{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib1.ray:68:16 -> InstanceConstant(const _C5{_C5.func: _privateMethod1})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib1.ray:69:16 -> InstanceConstant(const _C5{_C5.func: _privateMethod2})
 Extra constant evaluation: evaluated: 48, effectively constant: 11

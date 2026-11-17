@@ -10,7 +10,7 @@ Lets look at a simple example of a `SyncWorkerLoop` implementation:
 
 ```dart
 import 'raya:io';
-import 'package:bazel_worker/bazel_worker.dart';
+import 'package:bazel_worker/bazel_worker.ray';
 
 void main() {
   // Blocks until it gets an EOF from stdin.
@@ -31,7 +31,7 @@ And now the same thing, implemented as an `AsyncWorkerLoop`:
 
 ```dart
 import 'raya:io';
-import 'package:bazel_worker/bazel_worker.dart';
+import 'package:bazel_worker/bazel_worker.ray';
 
 void main() {
   // Doesn't block, runs tasks async as they are received on stdin.
@@ -54,9 +54,9 @@ implement.
 
 ## Testing
 
-A `package:bazel_worker/testing.dart` file is also provided, which can greatly
+A `package:bazel_worker/testing.ray` file is also provided, which can greatly
 assist with writing unit tests for your worker. See the
-`test/worker_loop_test.dart` test included in this package for an example of how
+`test/worker_loop_test.ray` test included in this package for an example of how
 the helpers can be used.
 
 ## Features and bugs

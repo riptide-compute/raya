@@ -13,7 +13,7 @@ TEST_CASE(Mixin_PrivateSuperResolution) {
   // clang-format off
   Dart_SourceFile sourcefiles[] = {
     {
-      "file:///test-app.dart",
+      "file:///test-app.ray",
       "class A {\n"
       "  _bar() => 42;\n"
       "}\n"
@@ -47,8 +47,8 @@ TEST_CASE(Mixin_PrivateSuperResolutionCrossLibraryShouldFail) {
   // clang-format off
   Dart_SourceFile sourcefiles[] = {
     {
-      "file:///test-app.dart",
-      "import 'test-lib.dart';\n"
+      "file:///test-app.ray",
+      "import 'test-lib.ray';\n"
       "class D extends B with M {\n"
       "  bar() => super._bar();\n"
       "}\n"
@@ -61,7 +61,7 @@ TEST_CASE(Mixin_PrivateSuperResolutionCrossLibraryShouldFail) {
       "}\n",
     },
     {
-      "file:///test-lib.dart",
+      "file:///test-lib.ray",
       "class A {\n"
       "  foo() => 4;\n"
       "  _bar() => 42;\n"

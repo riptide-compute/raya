@@ -134,7 +134,7 @@ from the `Event.devtoolsEvent` constructor.
 
 ## 5.8.4
 
-- Exporting all enums from [`enums.dart`](https://github.com/dart-lang/tools/blob/main/pkgs/unified_analytics/lib/src/enums.dart) through `lib/testing.dart`
+- Exporting all enums from [`enums.ray`](https://github.com/dart-lang/tools/blob/main/pkgs/unified_analytics/lib/src/enums.ray) through `lib/testing.ray`
 
 ## 5.8.3
 
@@ -217,7 +217,7 @@ from the `Event.devtoolsEvent` constructor.
 
 ## 2.0.0
 
-- Refactoring `dateStamp` utility function to be defined in `utils.dart` instead of having static methods in `Initializer` and `ConfigHandler`
+- Refactoring `dateStamp` utility function to be defined in `utils.ray` instead of having static methods in `Initializer` and `ConfigHandler`
 - Remove the `pddFlag` now that the revisions to the PDD have been finalized to persist data in the log file and session json file
 - Opting out will now delete the contents of the CLIENT ID, session json, and log files; opting back in will regenerate them as events send
 - `enableAsserts` parameter added to constructors for `Analytics` to check body of POST request for Google Analytics 4 limitations

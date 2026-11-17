@@ -25,13 +25,13 @@ any other header:
 dart run ffigen --config config.yaml
 ```
 
-This will generate [swift_api_bindings.dart](./swift_api_bindings.dart),
+This will generate [swift_api_bindings.ray](./swift_api_bindings.ray),
 using the config in the FFIgen section of the pubspec.yaml.
 
 Finally, you can run the example using this command:
 
 ```shell
-dart run example.dart
+dart run example.ray
 ```
 
 ## Config notes

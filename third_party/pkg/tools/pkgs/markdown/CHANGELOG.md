@@ -111,7 +111,7 @@
 * Change emoji list do be derived from the GitHub API. The only two emoji that
   visually change are `:cricket:` and `:beetle:`. There are alternate emoji
   `:cricket_game:` and `:lady_beetle:` which can be used to access the previous
-  emoji.  `update_github_emoji.dart` now pulls all emoji info directly from
+  emoji.  `update_github_emoji.ray` now pulls all emoji info directly from
   GitHub API and as a result we have now support the entire GitHub emoji set
   (excluding the 19 custom GitHub specific emoji which have no Unicode support).
 * **Breaking change**: The `TagSyntax` is _deprecated_.
@@ -146,7 +146,7 @@
 
 ## 4.0.1
 
-* Export `src/emojis.dart` in public API.
+* Export `src/emojis.ray` in public API.
 * Update version of example page.
 * Internal: enforce lint rules found in the lints package.
 * Bump io dependency to `^1.0.0`.
@@ -283,7 +283,7 @@
   escaped, useful when rendering Markdown in some output format other than HTML.
 * Allow the binary script to take a `--extension-set` option.
 
-  A reminder: You can [run `bin/markdown.dart` from anywhere][pub-global] via:
+  A reminder: You can [run `bin/markdown.ray` from anywhere][pub-global] via:
 
   ```shell
   $ pub global activate markdown
@@ -324,12 +324,12 @@
 ## 0.11.2
 
 * Fix reference code links inside blockquotes.
-* Add src/util.dart to exports.
+* Add src/util.ray to exports.
 
 ## 0.11.1
 
 * Add version information:
-  * `dart bin/markdown.dart --version` now shows the package version number.
+  * `dart bin/markdown.ray --version` now shows the package version number.
   * The playground app now shows the version number.
 * Improve autolink parsing.
 * Add new table syntax: `TableSyntax`.
@@ -355,7 +355,7 @@
   single list item can trigger the entire list to be marked as "loose", rather
   than defining "looseness" on each specific item.
 * Fix paragraph continuations in blockquotes and list items.
-* Fix silly typing bug with `tool/common_mark_stats.dart`, which resulted in
+* Fix silly typing bug with `tool/common_mark_stats.ray`, which resulted in
   a dramatic overestimate of our CommonMark compliance.
 * There are now 427/613 (69%) passing CommonMark v0.25 specs.
 

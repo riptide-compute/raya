@@ -4,28 +4,28 @@
 	"fileTypes": [
 		"dart"
 	],
-	"scopeName": "source.dart",
+	"scopeName": "source.ray",
 
 	"foldingStartMarker": "\\{\\s*$",
 	"foldingStopMarker": "^\\s*\\}",
 
 	"patterns": [
 		{
-			"name": "meta.preprocessor.script.dart",
+			"name": "meta.preprocessor.script.ray",
 			"match": "^(#!.*)$"
 		},
 		{
-			"name": "meta.declaration.dart",
+			"name": "meta.declaration.ray",
 			"begin": "^\\w*\\b(augment\\s+library|library|import\\s+augment|import|part\\s+of|part|export)\\b",
 			"beginCaptures": {
 				"0": {
-					"name": "keyword.other.import.dart"
+					"name": "keyword.other.import.ray"
 				}
 			},
 			"end": ";",
 			"endCaptures": {
 				"0": {
-					"name": "punctuation.terminator.dart"
+					"name": "punctuation.terminator.ray"
 				}
 			},
 			"patterns": [
@@ -36,11 +36,11 @@
 					"include": "#comments"
 				},
 				{
-					"name": "keyword.other.import.dart",
+					"name": "keyword.other.import.ray",
 					"match": "\\b(as|show|hide)\\b"
 				},
 				{
-					"name": "keyword.control.dart",
+					"name": "keyword.control.ray",
 					"match": "\\b(if)\\b"
 				}
 			]
@@ -72,12 +72,12 @@
 		"dartdoc-codeblock-triple": {
 			"begin": "^\\s*///\\s*(?!\\s*```)",
 			"end": "\n",
-			"contentName": "variable.other.source.dart"
+			"contentName": "variable.other.source.ray"
 		},
 		"dartdoc-codeblock-block": {
 			"begin": "^\\s*\\*\\s*(?!(\\s*```|\/))",
 			"end": "\n",
-			"contentName": "variable.other.source.dart"
+			"contentName": "variable.other.source.ray"
 		},
 		"dartdoc": {
 			"patterns": [
@@ -85,7 +85,7 @@
 					"match": "(\\[.*?\\])",
 					"captures": {
 						"0": {
-							"name": "variable.name.source.dart"
+							"name": "variable.name.source.ray"
 						}
 					}
 				},
@@ -109,13 +109,13 @@
 				},
 				{
 					"match": "`[^`\n]+`",
-					"name": "variable.other.source.dart"
+					"name": "variable.other.source.ray"
 				},
 				{
 					"match": "(?:\\*|\\/\\/)\\s{4,}(.*?)(?=($|\\*\\/))",
 					"captures": {
 						"1": {
-							"name": "variable.other.source.dart"
+							"name": "variable.other.source.ray"
 						}
 					}
 				}
@@ -124,11 +124,11 @@
 		"comments": {
 			"patterns": [
 				{
-					"name": "comment.block.empty.dart",
+					"name": "comment.block.empty.ray",
 					"match": "/\\*\\*/",
 					"captures": {
 						"0": {
-							"name": "punctuation.definition.comment.dart"
+							"name": "punctuation.definition.comment.ray"
 						}
 					}
 				},
@@ -146,7 +146,7 @@
 		"comments-doc-oldschool": {
 			"patterns": [
 				{
-					"name": "comment.block.documentation.dart",
+					"name": "comment.block.documentation.ray",
 					"begin": "/\\*\\*",
 					"end": "\\*/",
 					"patterns": [
@@ -166,7 +166,7 @@
 		"comments-doc": {
 			"patterns": [
 				{
-					"name": "comment.block.documentation.dart",
+					"name": "comment.block.documentation.ray",
 					"begin": "///",
 					"end": "^(?!\\s*///)",
 					"patterns": [
@@ -186,7 +186,7 @@
 					"match": "((//).*)$",
 					"captures": {
 						"1": {
-							"name": "comment.line.double-slash.dart"
+							"name": "comment.line.double-slash.ray"
 						}
 					}
 				}
@@ -195,7 +195,7 @@
 		"comments-block": {
 			"patterns": [
 				{
-					"name": "comment.block.dart",
+					"name": "comment.block.ray",
 					"begin": "/\\*",
 					"end": "\\*/",
 					"patterns": [
@@ -209,7 +209,7 @@
 		"annotations": {
 			"patterns": [
 				{
-					"name": "storage.type.annotation.dart",
+					"name": "storage.type.annotation.ray",
 					"match": "@[a-zA-Z]+"
 				}
 			]
@@ -217,15 +217,15 @@
 		"constants-and-special-vars": {
 			"patterns": [
 				{
-					"name": "constant.language.dart",
+					"name": "constant.language.ray",
 					"match": "(?<!\\$)\\b(true|false|null)\\b(?!\\$)"
 				},
 				{
-					"name": "variable.language.dart",
+					"name": "variable.language.ray",
 					"match": "(?<!\\$)\\b(this|super|augmented)\\b(?!\\$)"
 				},
 				{
-					"name": "constant.numeric.dart",
+					"name": "constant.numeric.ray",
 					"match": "(?<!\\$)\\b((0(x|X)[0-9a-fA-F][0-9a-fA-F_]*)|(([0-9][0-9_]*\\.?[0-9_]*)|(\\.[0-9][0-9_]*))((e|E)(\\+|-)?[0-9][0-9_]*)?)\\b(?!\\$)"
 				},
 				{
@@ -241,18 +241,18 @@
 			"patterns": [
 				{
 					"match": "(?<!\\$)\\b(bool|num|int|double|dynamic)\\b(?!\\$)",
-					"name": "support.class.dart"
+					"name": "support.class.ray"
 				},
 				{
 					"match": "(?<!\\$)\\bvoid\\b(?!\\$)",
-					"name": "storage.type.primitive.dart"
+					"name": "storage.type.primitive.ray"
 				},
 				{
 					"begin": "(?<![a-zA-Z0-9_$])([_$]*[A-Z][a-zA-Z0-9_$]*)\\b",
 					"end": "(?!<)",
 					"beginCaptures": {
 						"1": {
-							"name": "support.class.dart"
+							"name": "support.class.ray"
 						}
 					},
 					"patterns": [
@@ -269,7 +269,7 @@
 					"match": "([_$]*[a-z][a-zA-Z0-9_$]*)(<(?:[a-zA-Z0-9_$<>?]|,\\s*|\\s+extends\\s+)+>)?[!?]?\\(",
 					"captures": {
 						"1": {
-							"name": "entity.name.function.dart"
+							"name": "entity.name.function.ray"
 						},
 						"2": {
 							"patterns": [
@@ -287,12 +287,12 @@
 			"end": "(>)",
 			"beginCaptures": {
 				"1": {
-					"name": "other.source.dart"
+					"name": "other.source.ray"
 				}
 			},
 			"endCaptures": {
 				"1": {
-					"name": "other.source.dart"
+					"name": "other.source.ray"
 				}
 			},
 			"patterns": [
@@ -303,7 +303,7 @@
 					"match": ","
 				},
 				{
-					"name": "keyword.declaration.dart",
+					"name": "keyword.declaration.ray",
 					"match": "extends"
 				},
 				{
@@ -314,43 +314,43 @@
 		"keywords": {
 			"patterns": [
 				{
-					"name": "keyword.cast.dart",
+					"name": "keyword.cast.ray",
 					"match": "(?<!\\$)\\bas\\b(?!\\$)"
 				},
 				{
-					"name": "keyword.control.catch-exception.dart",
+					"name": "keyword.control.catch-exception.ray",
 					"match": "(?<!\\$)\\b(try|on|catch|finally|throw|rethrow)\\b(?!\\$)"
 				},
 				{
-					"name": "keyword.control.dart",
+					"name": "keyword.control.ray",
 					"match": "(?<!\\$)\\b(break|case|continue|default|do|else|for|if|in|switch|while|when)\\b(?!\\$)"
 				},
 				{
-					"name": "keyword.control.dart",
+					"name": "keyword.control.ray",
 					"match": "(?<!\\$)\\b(sync(\\*)?|async(\\*)?|await|yield(\\*)?)\\b(?!\\$)"
 				},
 				{
-					"name": "keyword.control.dart",
+					"name": "keyword.control.ray",
 					"match": "(?<!\\$)\\bassert\\b(?!\\$)"
 				},
 				{
-					"name": "keyword.control.new.dart",
+					"name": "keyword.control.new.ray",
 					"match": "(?<!\\$)\\b(new)\\b(?!\\$)"
 				},
 				{
-					"name": "keyword.control.return.dart",
+					"name": "keyword.control.return.ray",
 					"match": "(?<!\\$)\\b(return)\\b(?!\\$)"
 				},
 				{
-					"name": "keyword.declaration.dart",
+					"name": "keyword.declaration.ray",
 					"match": "(?<!\\$)\\b(abstract|sealed|base|interface|class|enum|extends|extension\\s+type|extension|external|factory|implements|get(?![(<])|mixin|native|operator|set(?![(<])|typedef|with|covariant)\\b(?!\\$)"
 				},
 				{
-					"name": "storage.modifier.dart",
+					"name": "storage.modifier.ray",
 					"match": "(?<!\\$)\\b(macro|augment|static|final|const|required|late)\\b(?!\\$)"
 				},
 				{
-					"name": "storage.type.primitive.dart",
+					"name": "storage.type.primitive.ray",
 					"match": "(?<!\\$)\\b(?:void|var)\\b(?!\\$)"
 				}
 			]
@@ -358,47 +358,47 @@
 		"operators": {
 			"patterns": [
 				{
-					"name": "keyword.operator.dart",
+					"name": "keyword.operator.ray",
 					"match": "(?<!\\$)\\b(is\\!?)\\b(?!\\$)"
 				},
 				{
-					"name": "keyword.operator.ternary.dart",
+					"name": "keyword.operator.ternary.ray",
 					"match": "\\?|:"
 				},
 				{
-					"name": "keyword.operator.bitwise.dart",
+					"name": "keyword.operator.bitwise.ray",
 					"match": "(<<|>>>?|~|\\^|\\||&)"
 				},
 				{
-					"name": "keyword.operator.assignment.bitwise.dart",
+					"name": "keyword.operator.assignment.bitwise.ray",
 					"match": "((&|\\^|\\||<<|>>>?)=)"
 				},
 				{
-					"name": "keyword.operator.closure.dart",
+					"name": "keyword.operator.closure.ray",
 					"match": "(=>)"
 				},
 				{
-					"name": "keyword.operator.comparison.dart",
+					"name": "keyword.operator.comparison.ray",
 					"match": "(==|!=|<=?|>=?)"
 				},
 				{
-					"name": "keyword.operator.assignment.arithmetic.dart",
+					"name": "keyword.operator.assignment.arithmetic.ray",
 					"match": "(([+*/%-]|\\~)=)"
 				},
 				{
-					"name": "keyword.operator.assignment.dart",
+					"name": "keyword.operator.assignment.ray",
 					"match": "(=)"
 				},
 				{
-					"name": "keyword.operator.increment-decrement.dart",
+					"name": "keyword.operator.increment-decrement.ray",
 					"match": "(\\-\\-|\\+\\+)"
 				},
 				{
-					"name": "keyword.operator.arithmetic.dart",
+					"name": "keyword.operator.arithmetic.ray",
 					"match": "(\\-|\\+|\\*|\\/|\\~\\/|%)"
 				},
 				{
-					"name": "keyword.operator.logical.dart",
+					"name": "keyword.operator.logical.ray",
 					"match": "(!|&&|\\|\\|)"
 				}
 			]
@@ -412,7 +412,7 @@
 					"include": "#strings"
 				},
 				{
-					"name": "variable.parameter.dart",
+					"name": "variable.parameter.ray",
 					"match": "[a-zA-Z0-9_]+"
 				},
 				{
@@ -429,16 +429,16 @@
 		"string-interp": {
 			"patterns": [
 				{
-					"name": "meta.embedded.expression.dart",
+					"name": "meta.embedded.expression.ray",
 					"match": "\\$([a-zA-Z0-9_]+)",
 					"captures": {
 						"1": {
-							"name": "variable.parameter.dart"
+							"name": "variable.parameter.ray"
 						}
 					}
 				},
 				{
-					"name": "meta.embedded.expression.dart",
+					"name": "meta.embedded.expression.ray",
 					"begin": "\\$\\{",
 					"end": "\\}",
 					"patterns": [
@@ -448,7 +448,7 @@
 					]
 				},
 				{
-					"name": "constant.character.escape.dart",
+					"name": "constant.character.escape.ray",
 					"match": "\\\\."
 				}
 			]
@@ -456,7 +456,7 @@
 		"strings": {
 			"patterns": [
 				{
-					"name": "string.interpolated.triple.double.dart",
+					"name": "string.interpolated.triple.double.ray",
 					"begin": "(?<!r)\"\"\"",
 					"end": "\"\"\"(?!\")",
 					"patterns": [
@@ -466,7 +466,7 @@
 					]
 				},
 				{
-					"name": "string.interpolated.triple.single.dart",
+					"name": "string.interpolated.triple.single.ray",
 					"begin": "(?<!r)'''",
 					"end": "'''(?!')",
 					"patterns": [
@@ -476,17 +476,17 @@
 					]
 				},
 				{
-					"name": "string.quoted.triple.double.dart",
+					"name": "string.quoted.triple.double.ray",
 					"begin": "r\"\"\"",
 					"end": "\"\"\"(?!\")"
 				},
 				{
-					"name": "string.quoted.triple.single.dart",
+					"name": "string.quoted.triple.single.ray",
 					"begin": "r'''",
 					"end": "'''(?!')"
 				},
 				{
-					"name": "string.interpolated.double.dart",
+					"name": "string.interpolated.double.ray",
 					"begin": "(?<!\\|r)\"",
 					"end": "\"",
 					"patterns": [
@@ -500,7 +500,7 @@
 					]
 				},
 				{
-					"name": "string.quoted.double.dart",
+					"name": "string.quoted.double.ray",
 					"begin": "r\"",
 					"end": "\"",
 					"patterns": [
@@ -511,7 +511,7 @@
 					]
 				},
 				{
-					"name": "string.interpolated.single.dart",
+					"name": "string.interpolated.single.ray",
 					"begin": "(?<!\\|r)'",
 					"end": "'",
 					"patterns": [
@@ -525,7 +525,7 @@
 					]
 				},
 				{
-					"name": "string.quoted.single.dart",
+					"name": "string.quoted.single.ray",
 					"begin": "r'",
 					"end": "'",
 					"patterns": [
@@ -540,15 +540,15 @@
 		"punctuation": {
 			"patterns": [
 				{
-					"name": "punctuation.comma.dart",
+					"name": "punctuation.comma.ray",
 					"match": ","
 				},
 				{
-					"name": "punctuation.terminator.dart",
+					"name": "punctuation.terminator.ray",
 					"match": ";"
 				},
 				{
-					"name": "punctuation.dot.dart",
+					"name": "punctuation.dot.ray",
 					"match": "\\."
 				}
 			]

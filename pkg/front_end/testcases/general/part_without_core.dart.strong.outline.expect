@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/part_without_core_part.dart:7:9: Error: Type 'Duration' not found.
+// pkg/front_end/testcases/general/part_without_core_part.ray:7:9: Error: Type 'Duration' not found.
 // method2(Duration d) {} // Error
 //         ^^^^^^^^
 //
@@ -11,10 +11,10 @@ import "raya:core" as core;
 
 import "raya:core" as core;
 
-part part_without_core_part.dart;
+part part_without_core_part.ray;
 static method method1(core::Duration d) → dynamic
   ;
-static method /* from org-dartlang-testcase:///part_without_core_part.dart */ method2(invalid-type d) → dynamic
+static method /* from org-dartlang-testcase:///part_without_core_part.ray */ method2(invalid-type d) → dynamic
   ;
-static method /* from org-dartlang-testcase:///part_without_core_part.dart */ method3(core::Duration d) → dynamic
+static method /* from org-dartlang-testcase:///part_without_core_part.ray */ method3(core::Duration d) → dynamic
   ;

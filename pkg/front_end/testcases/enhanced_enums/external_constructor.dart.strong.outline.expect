@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/enhanced_enums/external_constructor.dart:9:25: Error: An external constructor can't initialize fields.
+// pkg/front_end/testcases/enhanced_enums/external_constructor.ray:9:25: Error: An external constructor can't initialize fields.
 // Try removing the field initializers, or removing the keyword 'external'.
 //   external const E(this.x);
 //                         ^

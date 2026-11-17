@@ -2,35 +2,35 @@ library test.qualified.main;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/qualified.dart:15:11: Error: The name of a constructor must match the name of the enclosing class.
+// pkg/front_end/testcases/general/qualified.ray:15:11: Error: The name of a constructor must match the name of the enclosing class.
 //   factory WrongName() => throw '';
 //           ^^^^^^^^^
-// pkg/front_end/testcases/general/qualified.dart:13:7: Context: The name of the enclosing class is 'Bad'.
+// pkg/front_end/testcases/general/qualified.ray:13:7: Context: The name of the enclosing class is 'Bad'.
 // class Bad extends lib.Missing {
 //       ^^^
 //
-// pkg/front_end/testcases/general/qualified.dart:13:19: Error: Type 'lib.Missing' not found.
+// pkg/front_end/testcases/general/qualified.ray:13:19: Error: Type 'lib.Missing' not found.
 // class Bad extends lib.Missing {
 //                   ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/qualified.dart:14:3: Error: Type 'lib.Missing' not found.
+// pkg/front_end/testcases/general/qualified.ray:14:3: Error: Type 'lib.Missing' not found.
 //   lib.Missing method() {}
 //   ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/qualified.dart:20:32: Error: The type 'lib.VoidFunction' which is an alias of 'void Function()' can't be used as supertype.
+// pkg/front_end/testcases/general/qualified.ray:20:32: Error: The type 'lib.VoidFunction' which is an alias of 'void Function()' can't be used as supertype.
 // class IllegalSupertype extends lib.VoidFunction {}
 //                                ^
-// pkg/front_end/testcases/general/qualified_lib.dart:27:9: Context: The issue arises via this type alias.
+// pkg/front_end/testcases/general/qualified_lib.ray:27:9: Context: The issue arises via this type alias.
 // typedef VoidFunction = void Function();
 //         ^
 //
 import self as self;
 import "raya:core" as core;
-import "qualified_lib.dart" as lib;
+import "qualified_lib.ray" as lib;
 
-import "org-dartlang-testcase:///qualified_lib.dart" as lib;
+import "org-dartlang-testcase:///qualified_lib.ray" as lib;
 
-part qualified_part.dart;
+part qualified_part.ray;
 class Bad extends core::Object {
   method method() → invalid-type
     ;
@@ -45,7 +45,7 @@ class IllegalSupertype extends core::Object {
   synthetic constructor •() → self::IllegalSupertype
     ;
 }
-class C<T extends core::Object? = dynamic> extends core::Object { // from org-dartlang-testcase:///qualified_part.dart
+class C<T extends core::Object? = dynamic> extends core::Object { // from org-dartlang-testcase:///qualified_part.ray
   constructor •() → self::C<self::C::T%>
     ;
   constructor a() → self::C<self::C::T%>
@@ -66,9 +66,9 @@ static method main() → dynamic
 library test.qualified.lib;
 import self as lib;
 import "raya:core" as core;
-import "qualified.dart" as self;
+import "qualified.ray" as self;
 
-import "org-dartlang-testcase:///qualified.dart" as main;
+import "org-dartlang-testcase:///qualified.ray" as main;
 
 typedef VoidFunction = () → void;
 class C<T extends core::Object? = dynamic> extends self::C<lib::C::T%> {

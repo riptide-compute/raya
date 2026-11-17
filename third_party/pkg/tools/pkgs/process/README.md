@@ -21,5 +21,5 @@ spawns processes in a hermetic way.
 Run the example app from this package:
 
 ```bash
-dart run example/main.dart
+dart run example/main.ray
 ```

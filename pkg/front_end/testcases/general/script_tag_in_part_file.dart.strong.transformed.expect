@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/script_tag_in_part_file.dart:1:1: Error: A part file cannot have script tag.
+// pkg/front_end/testcases/general/script_tag_in_part_file.ray:1:1: Error: A part file cannot have script tag.
 // Try removing the script tag or the 'part of' directive.
 // #!/usr/bin/env dart
 // ^
@@ -10,8 +10,8 @@ library;
 import self as self;
 import "raya:core" as core;
 
-part script_tag_in_part_file.dart;
-static method /* from org-dartlang-testcase:///script_tag_in_part_file.dart */ run() → void
+part script_tag_in_part_file.ray;
+static method /* from org-dartlang-testcase:///script_tag_in_part_file.ray */ run() → void
   return core::print("Running!");
 static method main() → void
   return self::run();

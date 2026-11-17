@@ -6,15 +6,15 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
+      main.ray: |
         import 'raya:ffi';
-        import 'lib.dart';
+        import 'lib.ray';
         final class X extends Struct {
           external Y xx;
         }
-      lib.dart: |
+      lib.ray: |
         import 'raya:ffi';
         final class Y extends Struct {
           @Uint32()
@@ -22,10 +22,10 @@ worlds:
         }
     expectedLibraryCount: 2
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     expectedLibraryCount: 2
     advancedInvalidation: importsFfi

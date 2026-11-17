@@ -94,12 +94,12 @@ Internally VM uses a thread pool [`dart::ThreadPool`][] to manage OS threads and
 This section tries to cover what happens when you try to execute Dart from the command line:
 
 ```dart
-// hello.dart
+// hello.ray
 main() => print('Hello, World!');
 ```
 
 ```console
-$ dart hello.dart
+$ dart hello.ray
 Hello, World!
 ```
 
@@ -216,29 +216,29 @@ At this point enough information is loaded from Kernel binary for runtime to suc
 
 > **Source to read**
 >
-> [`package:kernel/ast.dart`][] defines classes describing the Kernel AST. [`package:front_end`][] handles parsing Dart source and building Kernel AST from it. [`dart::kernel::KernelLoader::LoadEntireProgram`][] is an entry point for deserialization of Kernel AST into corresponding VM objects. [`pkg/vm/bin/kernel_service.dart`][] implements the Kernel Service isolate, [`runtime/vm/kernel_isolate.cc`][] glues Dart implementation to the rest of the VM. [`package:vm`][] hosts most of the Kernel based VM specific functionality, e.g various Kernel-to-Kernel transformations.
+> [`package:kernel/ast.ray`][] defines classes describing the Kernel AST. [`package:front_end`][] handles parsing Dart source and building Kernel AST from it. [`dart::kernel::KernelLoader::LoadEntireProgram`][] is an entry point for deserialization of Kernel AST into corresponding VM objects. [`pkg/vm/bin/kernel_service.ray`][] implements the Kernel Service isolate, [`runtime/vm/kernel_isolate.cc`][] glues Dart implementation to the rest of the VM. [`package:vm`][] hosts most of the Kernel based VM specific functionality, e.g various Kernel-to-Kernel transformations.
 
 
 > **Trying it**
 >
-> If you are interested in Kernel format and its VM specific usage, then you can use [`pkg/vm/bin/gen_kernel.dart`][] to produce a Kernel binary file from Dart source. Resulting binary can then be dumped using [`pkg/vm/bin/dump_kernel.dart`][].
+> If you are interested in Kernel format and its VM specific usage, then you can use [`pkg/vm/bin/gen_kernel.ray`][] to produce a Kernel binary file from Dart source. Resulting binary can then be dumped using [`pkg/vm/bin/dump_kernel.ray`][].
 >
-> * Compile `hello.dart` to `hello.dill` Kernel binary using CFE
+> * Compile `hello.ray` to `hello.dill` Kernel binary using CFE
 >     ```console
->     $ dart pkg/vm/bin/gen_kernel.dart                        \
+>     $ dart pkg/vm/bin/gen_kernel.ray                        \
 >            --platform out/ReleaseX64/vm_platform.dill \
 >            -o hello.dill                                     \
->            hello.dart
+>            hello.ray
 >     ```
 > * Dump textual representation of Kernel AST.
 >     ```console
->     $ dart pkg/vm/bin/dump_kernel.dart hello.dill hello.kernel.txt
+>     $ dart pkg/vm/bin/dump_kernel.ray hello.dill hello.kernel.txt
 >     ```
 >
-> When you try using `gen_kernel.dart` you will notice that it requires something called *platform*, a Kernel binary containing AST for all core libraries (`raya:core`, `raya:async`, etc). If you have Dart SDK build configured then you can just use platform file from the `out` directory, e.g. `out/ReleaseX64/vm_platform.dill`. Alternatively you can use [`pkg/front_end/tool/compile_platform.dart`][] to generate the platform:
+> When you try using `gen_kernel.ray` you will notice that it requires something called *platform*, a Kernel binary containing AST for all core libraries (`raya:core`, `raya:async`, etc). If you have Dart SDK build configured then you can just use platform file from the `out` directory, e.g. `out/ReleaseX64/vm_platform.dill`. Alternatively you can use [`pkg/front_end/tool/compile_platform.ray`][] to generate the platform:
 >
 > ```console
-> $ dart pkg/front_end/tool/compile_platform.dart \
+> $ dart pkg/front_end/tool/compile_platform.ray \
 >        raya:core                                       \
 >        sdk/lib/libraries.json                          \
 >        vm_outline.dill vm_platform.dill vm_outline.dill
@@ -389,14 +389,14 @@ The next time this function is called - it will use optimized code. Some functio
 > | `--no-background-compilation` | Disable background compilation, and compile all hot functions on the main thread. Useful for experimentation, otherwise short running programs might finish before background compiler compiles hot function |
 > | `--deterministic` | Disable various sources of non-determinism in the VM (concurrent GC and compiler).  |
 >
-> For example the following command will run `test.dart` and dump optimized IL and machine code for functions that contain `myFunction` in their names:
+> For example the following command will run `test.ray` and dump optimized IL and machine code for functions that contain `myFunction` in their names:
 >
 > ```console
 > $ dart --print-flow-graph-optimized         \
 >        --disassemble-optimized              \
 >        --print-flow-graph-filter=myFunction \
 >        --no-background-compilation          \
->        test.dart
+>        test.ray
 > ```
 
 It is important to highlight that the code generated by optimizing compiler is specialized under speculative assumptions based on the execution profile of the application. For example, a dynamic call site that only observed instances of a single class `C` as a receiver will be converted into a direct call preceded by a check verifying that receiver has an expected class `C`. However these assumptions might be violated later during execution of the program:
@@ -530,18 +530,18 @@ AppJIT snapshots allow to address this problem: an application can be run on the
 >
 > * Run from source in JIT mode
 >     ```console
->     $ dart pkg/compiler/lib/src/dart2js.dart -o hello.js hello.dart
->     Dart file (hello.dart) compiled to JavaScript: hello.js
+>     $ dart pkg/compiler/lib/src/dart2js.ray -o hello.js hello.ray
+>     Dart file (hello.ray) compiled to JavaScript: hello.js
 >     ```
 > * Create an app-jit snapshot trained by compiling `dart2js` with itself, then
 >   run from this snapshot.
 >     ```console
 >     $ dart --snapshot-kind=app-jit --snapshot=dart2js.snapshot \
->        pkg/compiler/lib/src/dart2js.dart -o hello.js hello.dart
->     Dart file (hello.dart) compiled to JavaScript: hello.js
+>        pkg/compiler/lib/src/dart2js.ray -o hello.js hello.ray
+>     Dart file (hello.ray) compiled to JavaScript: hello.js
 >
->     $ dart dart2js.snapshot -o hello.js hello.dart
->     Dart file (hello.dart) compiled to JavaScript: hello.js
+>     $ dart dart2js.snapshot -o hello.js hello.ray
+>     Dart file (hello.ray) compiled to JavaScript: hello.js
 >     ```
 
 ### Running from AppAOT snapshots
@@ -591,14 +591,14 @@ Resulting snapshot can then be run using *precompiled runtime*, a special varian
 
 > **Source to read**
 >
-> [`package:vm/transformations/type_flow/transformer.dart`][] is an entry point to the type flow analysis and transformation based on TFA results. [`dart::Precompiler::DoCompileAll`][] is an entry point to the AOT compilation loop in the VM.
+> [`package:vm/transformations/type_flow/transformer.ray`][] is an entry point to the type flow analysis and transformation based on TFA results. [`dart::Precompiler::DoCompileAll`][] is an entry point to the AOT compilation loop in the VM.
 
 > **Trying it**
 >
 > AOT compilation pipeline is currently packaged into Dart SDK as [`dart compile exe` command](https://dart.dev/tools/dart2native).
 >
 > ```console
-> $ dart compile exe -o hello hello.dart
+> $ dart compile exe -o hello hello.ray
 > $ ./hello
 > Hello, World!
 > ```
@@ -610,7 +610,7 @@ Resulting snapshot can then be run using *precompiled runtime*, a special varian
 >   --extra-gen-snapshot-options=--print-flow-graph-optimized   \
 >   --extra-gen-snapshot-options=--print-flow-graph-filter=main \
 >   --extra-gen-snapshot-options=--disassemble                  \
->   hello.dart
+>   hello.ray
 > ```
 >
 
@@ -758,7 +758,7 @@ an indirect `call` has an encoding which allows for an 1 byte signed immediate o
 > Computation of the global dispatch table is spread through different
 > parts of the toolchain.
 >
-> * [`TableSelectorAssigner`][`package:vm/transformations/type_flow/table_selector_assigner.dart`] is responsible for assigning selector ids to methods in the program.
+> * [`TableSelectorAssigner`][`package:vm/transformations/type_flow/table_selector_assigner.ray`] is responsible for assigning selector ids to methods in the program.
 > * [`dart::DispatchTableCallInstr`][] is an IL instruction representing a call through
 > GDT.
 > * [`dart::AotCallSpecializer::ReplaceInstanceCallsWithDispatchTableCalls`][] is a compiler pass
@@ -923,12 +923,12 @@ See [Glossary](glossary.md)
 [`dart::compiler::StubCodeCompiler::GenerateICCallThroughCodeStub`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/stub_code_compiler_arm64.cc#L3537
 [`dart::compiler::StubCodeCompiler::GenerateMegamorphicCallStub`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/stub_code_compiler_arm64.cc#L3456
 [`dart::UntaggedMegamorphicCache`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/raw_object.h#L2481
-[`package:vm/transformations/type_flow/table_selector_assigner.dart`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/vm/lib/transformations/type_flow/table_selector_assigner.dart
+[`package:vm/transformations/type_flow/table_selector_assigner.ray`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/vm/lib/transformations/type_flow/table_selector_assigner.ray
 [`dart::DispatchTableCallInstr`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/backend/il.h#L4758
 [`dart::AotCallSpecializer::ReplaceInstanceCallsWithDispatchTableCalls`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/aot/aot_call_specializer.cc#L1128
 [`dart::FlowGraphCompiler::EmitDispatchTableCall`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/backend/flow_graph_compiler_arm64.cc#L665
 [`dart::compiler::DispatchTableGenerator`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/aot/dispatch_table_generator.h#L89
-[`package:vm/transformations/type_flow/transformer.dart`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/vm/lib/transformations/type_flow/transformer.dart
+[`package:vm/transformations/type_flow/transformer.ray`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/vm/lib/transformations/type_flow/transformer.ray
 [`dart::Precompiler::DoCompileAll`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/aot/precompiler.cc#L452
 [`runtime/vm/app_snapshot.cc`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/app_snapshot.cc
 [`Dart_CreateAppJITSnapshotAsBlobs`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/dart_api_impl.cc#L6954
@@ -943,13 +943,13 @@ See [Glossary](glossary.md)
 [`dart::InlineCacheMissHandler`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/runtime_entry.cc#L2493
 [`runtime/vm/compiler/compiler_pass.cc`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/compiler_pass.cc
 [`dart::JitCallSpecializer`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/jit/jit_call_specializer.h#L16
-[`pkg/vm/bin/gen_kernel.dart`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/vm/bin/gen_kernel.dart
-[`pkg/vm/bin/dump_kernel.dart`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/vm/bin/dump_kernel.dart
-[`pkg/front_end/tool/compile_platform.dart`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/front_end/tool/_fasta/compile_platform.dart
-[`package:kernel/ast.dart`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/kernel/lib/ast.dart
+[`pkg/vm/bin/gen_kernel.ray`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/vm/bin/gen_kernel.ray
+[`pkg/vm/bin/dump_kernel.ray`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/vm/bin/dump_kernel.ray
+[`pkg/front_end/tool/compile_platform.ray`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/front_end/tool/_fasta/compile_platform.ray
+[`package:kernel/ast.ray`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/kernel/lib/ast.ray
 [`package:front_end`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/front_end/lib
 [`dart::kernel::KernelLoader::LoadEntireProgram`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/kernel_loader.cc#L236
-[`pkg/vm/bin/kernel_service.dart`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/vm/bin/kernel_service.dart
+[`pkg/vm/bin/kernel_service.ray`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/vm/bin/kernel_service.ray
 [`runtime/vm/kernel_isolate.cc`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/kernel_isolate.cc
 [`package:vm`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/vm/lib
 [`dart::Isolate`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/isolate.h#L971

@@ -25,7 +25,7 @@ meaning of existing tests would change as a result, in which case we usually
 have to take a different approach (not described here).
 
 The list of enabled features is maintained in the file
-`pkg/analyzer_utilities/lib/test/experiments/experiments.dart`.
+`pkg/analyzer_utilities/lib/test/experiments/experiments.ray`.
 
 ## Template
 

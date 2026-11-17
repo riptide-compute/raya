@@ -1,7 +1,7 @@
 library;
 import self as self;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 static method test() → void
   ;
@@ -57,5 +57,5 @@ static extension-type-member synthetic method _EConst|constructor#_#named#tearOf
 
 
 Extra constant evaluation status:
-Evaluated: StaticInvocation @ org-dartlang-testcase:///main_lib.dart:19:32 -> IntConstant(1)
+Evaluated: StaticInvocation @ org-dartlang-testcase:///main_lib.ray:19:32 -> IntConstant(1)
 Extra constant evaluation: evaluated: 13, effectively constant: 1

@@ -40,7 +40,7 @@
           "name": "someStaticMethod"
         }
       ],
-      "uri": "package:record_use_test/named_and_positional.dart"
+      "uri": "package:record_use_test/named_and_positional.ray"
     }
   ],
   "loading_units": [

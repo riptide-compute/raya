@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/coverage/generic_usage_function_error_test.dart:12:14: Error: The class 'Function' is abstract and can't be instantiated.
+// pkg/front_end/testcases/coverage/generic_usage_function_error_test.ray:12:14: Error: The class 'Function' is abstract and can't be instantiated.
 //   C() : v7 = T(); // Error
 //              ^^^^^^^^
 //

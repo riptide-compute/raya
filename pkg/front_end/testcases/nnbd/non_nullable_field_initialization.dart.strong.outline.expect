@@ -2,19 +2,19 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/non_nullable_field_initialization.dart:7:5: Error: Field 'topLevelField' should be initialized because its type 'int' doesn't allow null.
+// pkg/front_end/testcases/nnbd/non_nullable_field_initialization.ray:7:5: Error: Field 'topLevelField' should be initialized because its type 'int' doesn't allow null.
 // int topLevelField; // Error.
 //     ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/non_nullable_field_initialization.dart:10:14: Error: Field 'staticFieldOfA' should be initialized because its type 'int' doesn't allow null.
+// pkg/front_end/testcases/nnbd/non_nullable_field_initialization.ray:10:14: Error: Field 'staticFieldOfA' should be initialized because its type 'int' doesn't allow null.
 //   static int staticFieldOfA; // Error.
 //              ^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/non_nullable_field_initialization.dart:24:14: Error: Field 'staticFieldOfM' should be initialized because its type 'int' doesn't allow null.
+// pkg/front_end/testcases/nnbd/non_nullable_field_initialization.ray:24:14: Error: Field 'staticFieldOfM' should be initialized because its type 'int' doesn't allow null.
 //   static int staticFieldOfM; // Error.
 //              ^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/non_nullable_field_initialization.dart:34:14: Error: Field 'staticFieldOfE' should be initialized because its type 'int' doesn't allow null.
+// pkg/front_end/testcases/nnbd/non_nullable_field_initialization.ray:34:14: Error: Field 'staticFieldOfE' should be initialized because its type 'int' doesn't allow null.
 //   static int staticFieldOfE; // Error.
 //              ^^^^^^^^^^^^^^
 //

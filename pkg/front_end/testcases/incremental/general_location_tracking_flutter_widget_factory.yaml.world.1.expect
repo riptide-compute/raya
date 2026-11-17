@@ -1,8 +1,8 @@
 main = <No Member>;
-library from "package:flutter/src/widgets/framework.dart" as fra {
+library from "package:flutter/src/widgets/framework.ray" as fra {
 additionalExports = (wid::widgetFactory)
 
-  export "package:flutter/src/widgets/widget_inspector.dart" show widgetFactory;
+  export "package:flutter/src/widgets/widget_inspector.ray" show widgetFactory;
 
   abstract class Bar extends dart.core::Object /*hasConstConstructor*/  {
     const constructor •() → fra::Bar
@@ -17,13 +17,13 @@ additionalExports = (wid::widgetFactory)
       ;
   }
 }
-library from "package:flutter/src/widgets/widget_inspector.dart" as wid {
+library from "package:flutter/src/widgets/widget_inspector.ray" as wid {
 
   static const field dart.core::pragma widgetFactory = #C3;
 }
-library from "org-dartlang-test:///foo.dart" as foo {
+library from "org-dartlang-test:///foo.ray" as foo {
 
-  import "package:flutter/src/widgets/framework.dart";
+  import "package:flutter/src/widgets/framework.ray";
 
   class Foo extends fra::Widget /*hasConstConstructor*/  {
     const constructor _({dart.developer::CreationLocation? $creationLocationd_0dea112b090073317d4 = #C2}) → foo::Foo
@@ -93,9 +93,9 @@ library from "org-dartlang-test:///foo.dart" as foo {
   static extension-member method FooExtension|staticFoo() → foo::Foo
     return new foo::Foo::_($creationLocationd_0dea112b090073317d4: #C34);
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///foo.dart";
+  import "org-dartlang-test:///foo.ray";
 
   static field foo::Foo newFoo = foo::Foo::•($creationLocationd_0dea112b090073317d4: #C38);
   static field () → foo::Foo newFooFunction = #C39;
@@ -116,7 +116,7 @@ constants  {
   #C1 = "track-creation-locations"
   #C2 = null
   #C3 = dart.core::pragma {name:#C1, options:#C2}
-  #C4 = "org-dartlang-test:///foo.dart"
+  #C4 = "org-dartlang-test:///foo.ray"
   #C5 = 8.0
   #C6 = 26.0
   #C7 = "Foo"
@@ -147,7 +147,7 @@ constants  {
   #C32 = 39.0
   #C33 = 33.0
   #C34 = dart.developer::CreationLocation {file:#C4, line:#C32, column:#C33, name:#C7}
-  #C35 = "org-dartlang-test:///main.dart"
+  #C35 = "org-dartlang-test:///main.ray"
   #C36 = 2.0
   #C37 = 18.0
   #C38 = dart.developer::CreationLocation {file:#C35, line:#C36, column:#C37, name:#C7}
@@ -173,22 +173,22 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-test:///main.dart:
-- CreationLocation._ (from org-dartlang-sdk:///lib/developer/creation_tracking.dart)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
+org-dartlang-test:///main.ray:
+- CreationLocation._ (from org-dartlang-sdk:///lib/developer/creation_tracking.ray)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)
 
-org-dartlang-test:///foo.dart:
-- CreationLocation._ (from org-dartlang-sdk:///lib/developer/creation_tracking.dart)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
-- Foo._ (from org-dartlang-test:///foo.dart:10:9)
-- Widget. (from org-dartlang-test:///flutter/lib/src/widgets/framework.dart:9:9)
-- Bar. (from org-dartlang-test:///flutter/lib/src/widgets/framework.dart:4:9)
+org-dartlang-test:///foo.ray:
+- CreationLocation._ (from org-dartlang-sdk:///lib/developer/creation_tracking.ray)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)
+- Foo._ (from org-dartlang-test:///foo.ray:10:9)
+- Widget. (from org-dartlang-test:///flutter/lib/src/widgets/framework.ray:9:9)
+- Bar. (from org-dartlang-test:///flutter/lib/src/widgets/framework.ray:4:9)
 
-org-dartlang-test:///flutter/lib/src/widgets/framework.dart:
-- pragma._ (from org-dartlang-sdk:///lib/core/annotations.dart)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
+org-dartlang-test:///flutter/lib/src/widgets/framework.ray:
+- pragma._ (from org-dartlang-sdk:///lib/core/annotations.ray)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)
 
-org-dartlang-test:///flutter/lib/src/widgets/widget_inspector.dart:
-- pragma._ (from org-dartlang-sdk:///lib/core/annotations.dart)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
+org-dartlang-test:///flutter/lib/src/widgets/widget_inspector.ray:
+- pragma._ (from org-dartlang-sdk:///lib/core/annotations.ray)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)
 

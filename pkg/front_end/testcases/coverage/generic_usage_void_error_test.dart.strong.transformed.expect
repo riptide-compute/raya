@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/coverage/generic_usage_void_error_test.dart:17:14: Error: Couldn't find constructor 'T'.
+// pkg/front_end/testcases/coverage/generic_usage_void_error_test.ray:17:14: Error: Couldn't find constructor 'T'.
 //   C() : v7 = T(); // Error
 //              ^
 //
@@ -13,7 +13,7 @@ typedef T<unrelated X extends core::Object? = dynamic> = void;
 abstract class C extends core::Object {
   final field void v7;
   constructor •() → self::C
-    : self::C::v7 = invalid-expression "pkg/front_end/testcases/coverage/generic_usage_void_error_test.dart:17:14: Error: Couldn't find constructor 'T'.
+    : self::C::v7 = invalid-expression "pkg/front_end/testcases/coverage/generic_usage_void_error_test.ray:17:14: Error: Couldn't find constructor 'T'.
   C() : v7 = T(); // Error
              ^", super core::Object::•()
     ;

@@ -69,7 +69,7 @@
 
 ## 0.11.2
 
-- Use locally modified build_tools.dart for building icu4x libs.
+- Use locally modified build_tools.ray for building icu4x libs.
 
 ## 0.11.1
 
@@ -100,7 +100,7 @@
 
 ## 0.9.0
 
-- Update for `icu4x` and `build.dart` changes.
+- Update for `icu4x` and `build.ray` changes.
 - Fix leaking API.
 
 ## 0.8.2

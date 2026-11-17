@@ -2,9 +2,9 @@ library test;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/inference/constructors_infer_from_arguments_argument_not_assignable.dart:20:43: Error: The argument type 'NotA Function()' can't be assigned to the parameter type 'A Function()'.
-//  - 'NotA' is from 'pkg/front_end/testcases/inference/constructors_infer_from_arguments_argument_not_assignable.dart'.
-//  - 'A' is from 'pkg/front_end/testcases/inference/constructors_infer_from_arguments_argument_not_assignable.dart'.
+// pkg/front_end/testcases/inference/constructors_infer_from_arguments_argument_not_assignable.ray:20:43: Error: The argument type 'NotA Function()' can't be assigned to the parameter type 'A Function()'.
+//  - 'NotA' is from 'pkg/front_end/testcases/inference/constructors_infer_from_arguments_argument_not_assignable.ray'.
+//  - 'A' is from 'pkg/front_end/testcases/inference/constructors_infer_from_arguments_argument_not_assignable.ray'.
 //   var x = new /*error:COULD_NOT_INFER*/ C(myF);
 //                                           ^
 //
@@ -30,9 +30,9 @@ class NotA extends core::Object {
 static method myF() → self::NotA
   return throw "";
 static method test() → dynamic {
-  self::C<self::A> x = new self::C::•<self::A>(invalid-expression "pkg/front_end/testcases/inference/constructors_infer_from_arguments_argument_not_assignable.dart:20:43: Error: The argument type 'NotA Function()' can't be assigned to the parameter type 'A Function()'.
- - 'NotA' is from 'pkg/front_end/testcases/inference/constructors_infer_from_arguments_argument_not_assignable.dart'.
- - 'A' is from 'pkg/front_end/testcases/inference/constructors_infer_from_arguments_argument_not_assignable.dart'.
+  self::C<self::A> x = new self::C::•<self::A>(invalid-expression "pkg/front_end/testcases/inference/constructors_infer_from_arguments_argument_not_assignable.ray:20:43: Error: The argument type 'NotA Function()' can't be assigned to the parameter type 'A Function()'.
+ - 'NotA' is from 'pkg/front_end/testcases/inference/constructors_infer_from_arguments_argument_not_assignable.ray'.
+ - 'A' is from 'pkg/front_end/testcases/inference/constructors_infer_from_arguments_argument_not_assignable.ray'.
   var x = new /*error:COULD_NOT_INFER*/ C(myF);
                                           ^" in #C1 as{TypeError} () → self::A);
 }

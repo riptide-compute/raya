@@ -13,16 +13,16 @@ import "raya:core" as core;
 
 import "raya:_internal";
 
-@/* from org-dartlang-testcase:///patch_lib.dart */ _in::patch
+@/* from org-dartlang-testcase:///patch_lib.ray */ _in::patch
 class Class extends core::Object {
-  late field core::int foo /* from org-dartlang-testcase:///patch_lib.dart */;
-  constructor /* from org-dartlang-testcase:///patch_lib.dart */ bar() → self2::Class
+  late field core::int foo /* from org-dartlang-testcase:///patch_lib.ray */;
+  constructor /* from org-dartlang-testcase:///patch_lib.ray */ bar() → self2::Class
     ;
-  constructor /* from org-dartlang-testcase:///patch_lib.dart */ baz(initializing-formal core::int foo) → self2::Class
+  constructor /* from org-dartlang-testcase:///patch_lib.ray */ baz(initializing-formal core::int foo) → self2::Class
     ;
 }
 
 
 Extra constant evaluation status:
-Evaluated: FileUriExpression @ org-dartlang-testcase:///patch_lib.dart:8:1 -> InstanceConstant(const _Patch{})
+Evaluated: FileUriExpression @ org-dartlang-testcase:///patch_lib.ray:8:1 -> InstanceConstant(const _Patch{})
 Extra constant evaluation: evaluated: 1, effectively constant: 1

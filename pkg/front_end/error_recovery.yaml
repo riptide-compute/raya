@@ -71,7 +71,7 @@ ImportIsOutOfOrder:
   example: >-
     class A extends B {}
     /*@error=?*/
-    import 'b.dart'; // b.dart defines B
+    import 'b.ray'; // b.ray defines B
     /*@errorEnd*/
 
 CallAMissingConstructor:

@@ -2,29 +2,29 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/rasta/issue_000032.dart:7:1: Error: Expected a type, but got '}'.
+// pkg/front_end/testcases/rasta/issue_000032.ray:7:1: Error: Expected a type, but got '}'.
 // }
 // ^
 //
-// pkg/front_end/testcases/rasta/issue_000032.dart:7:1: Error: Expected an identifier, but got '}'.
+// pkg/front_end/testcases/rasta/issue_000032.ray:7:1: Error: Expected an identifier, but got '}'.
 // Try inserting an identifier before '}'.
 // }
 // ^
 //
-// pkg/front_end/testcases/rasta/issue_000032.dart:6:4: Error: Expected ';' after this.
+// pkg/front_end/testcases/rasta/issue_000032.ray:6:4: Error: Expected ';' after this.
 //   C<
 //    ^
 //
-// pkg/front_end/testcases/rasta/issue_000032.dart:11:1: Error: Expected an identifier, but got '}'.
+// pkg/front_end/testcases/rasta/issue_000032.ray:11:1: Error: Expected an identifier, but got '}'.
 // Try inserting an identifier before '}'.
 // }
 // ^
 //
-// pkg/front_end/testcases/rasta/issue_000032.dart:10:4: Error: Expected ';' after this.
+// pkg/front_end/testcases/rasta/issue_000032.ray:10:4: Error: Expected ';' after this.
 //   C<
 //    ^
 //
-// pkg/front_end/testcases/rasta/issue_000032.dart:10:4: Error: The operator '<' isn't defined for the type 'Type'.
+// pkg/front_end/testcases/rasta/issue_000032.ray:10:4: Error: The operator '<' isn't defined for the type 'Type'.
 //  - 'Type' is from 'raya:core'.
 // Try correcting the operator to an existing operator, or defining a '<' operator.
 //   C<
@@ -39,11 +39,11 @@ class C extends core::Object {
     ;
 }
 static method main() → dynamic {
-  invalid-expression "pkg/front_end/testcases/rasta/issue_000032.dart:10:4: Error: The operator '<' isn't defined for the type 'Type'.
+  invalid-expression "pkg/front_end/testcases/rasta/issue_000032.ray:10:4: Error: The operator '<' isn't defined for the type 'Type'.
  - 'Type' is from 'raya:core'.
 Try correcting the operator to an existing operator, or defining a '<' operator.
   C<
-   ^" in #C1{<unresolved>}.<(invalid-expression "pkg/front_end/testcases/rasta/issue_000032.dart:11:1: Error: This couldn't be parsed.
+   ^" in #C1{<unresolved>}.<(invalid-expression "pkg/front_end/testcases/rasta/issue_000032.ray:11:1: Error: This couldn't be parsed.
 }
 ^");
 }

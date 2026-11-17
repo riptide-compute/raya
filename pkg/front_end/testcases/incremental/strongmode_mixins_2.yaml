@@ -5,14 +5,14 @@
 # Compile. Use mixins.
 
 type: basic
-entry: a.dart
+entry: a.ray
 invalidate:
-  - a.dart
+  - a.ray
 sources:
-  a.dart: |
-    import 'b.dart';
+  a.ray: |
+    import 'b.ray';
     class A extends Object with B<C>, D {}
-  b.dart: |
+  b.ray: |
     mixin B<ChildType extends Object> {
       ChildType get child => throw '';
       set child(ChildType value) {}

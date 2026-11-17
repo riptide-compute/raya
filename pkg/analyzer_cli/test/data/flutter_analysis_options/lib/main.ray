@@ -1,0 +1,7 @@
+import 'package:flutter/material.ray';
+
+void main() {
+  new FloatingActionButton(
+    //child: new Icon(Icons.add), <<<<<<<< missing required param
+  );
+}

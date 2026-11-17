@@ -10,8 +10,8 @@ part '${true}';
 
 part 'the${1}thing';
 
-part 'part_$foo${'a'}.dart';
+part 'part_$foo${'a'}.ray';
 
-part 'part_${'a'}_$foo.dart';
+part 'part_${'a'}_$foo.ray';
 
 main() {}

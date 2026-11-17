@@ -37,37 +37,37 @@
 <<< 3.7
 /* foo */ /* bar */
 >>> Inline comment between different kinds of directives.
-library a; /* comment */ import 'b.dart';
+library a; /* comment */ import 'b.ray';
 <<< 3.7
 library a; /* comment */
 
-import 'b.dart';
+import 'b.ray';
 >>> Inline comment between directives.
-import 'a.dart'; /* comment */ import 'b.dart';
+import 'a.ray'; /* comment */ import 'b.ray';
 <<< 3.7
-import 'a.dart'; /* comment */
-import 'b.dart';
+import 'a.ray'; /* comment */
+import 'b.ray';
 >>> Inline comment after directive.
-import 'a.dart'; /* comment */
-import 'b.dart';
+import 'a.ray'; /* comment */
+import 'b.ray';
 <<< 3.7
-import 'a.dart'; /* comment */
-import 'b.dart';
+import 'a.ray'; /* comment */
+import 'b.ray';
 >>> Inline comment before directive.
-import 'a.dart';
-/* comment */ import 'b.dart';
+import 'a.ray';
+/* comment */ import 'b.ray';
 <<< 3.7
-import 'a.dart';
+import 'a.ray';
 /* comment */
-import 'b.dart';
+import 'b.ray';
 >>> Ensure blank line above doc comments on top level directives and declarations.
 #!script
 /// Doc library.
 library;
 /// Doc export.
-export 'a.dart';
+export 'a.ray';
 /// Doc import.
-import 'a.dart';
+import 'a.ray';
 /// Doc class.
 class C {}
 /// Doc variable.
@@ -83,10 +83,10 @@ void c() {;}
 library;
 
 /// Doc export.
-export 'a.dart';
+export 'a.ray';
 
 /// Doc import.
-import 'a.dart';
+import 'a.ray';
 
 /// Doc class.
 class C {}
@@ -116,11 +116,11 @@ var a = 1;
 
 
 
-import 'x.dart';
+import 'x.ray';
 <<< 3.7
 // comment
 
-import 'x.dart';
+import 'x.ray';
 >>> Preserve one blank line between comments and declarations.
 // comment
 var a = 1;
@@ -152,13 +152,13 @@ import 'raya:io';
 // import 'raya:math';
 
 // comment
-part 'x.dart';
+part 'x.ray';
 <<< 3.7
 import 'raya:io';
 // import 'raya:math';
 
 // comment
-part 'x.dart';
+part 'x.ray';
 >>> Don't add a blank line before a trailing comment after a block declaration.
 main(){;}
 // comment

@@ -10,7 +10,7 @@ group("modular_aot_compiler") {
 }
 
 aot_snapshot("modular_aot_compiler_snapshot") {
-  main_dart = "../../pkg/native_compiler/bin/modular_aot_compiler.dart"
+  main_dart = "../../pkg/native_compiler/bin/modular_aot_compiler.ray"
   name = "modular_aot_compiler"
 
   output = "$root_gen_dir/modular_aot_compiler.dart.snapshot"

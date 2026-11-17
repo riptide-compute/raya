@@ -2,12 +2,12 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/extension_type_declared_instance_field_04.dart:10:7: Error: A class member can't have the same name as the enclosing class.
+// pkg/front_end/testcases/regress/extension_type_declared_instance_field_04.ray:10:7: Error: A class member can't have the same name as the enclosing class.
 // Try renaming the member.
 //   int foo = 42;
 //       ^^^
 //
-// pkg/front_end/testcases/regress/extension_type_declared_instance_field_04.dart:10:7: Error: Extension types can't declare instance fields
+// pkg/front_end/testcases/regress/extension_type_declared_instance_field_04.ray:10:7: Error: Extension types can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   int foo = 42;
 //       ^^^

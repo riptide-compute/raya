@@ -1,5 +1,5 @@
-org-dartlang-testcase:///main.dart:
-import "test16.dart" as test16;
+org-dartlang-testcase:///main.ray:
+import "test16.ray" as test16;
 class Test16ClassHelper {
   final test16toplevel = test16.test16toplevel("hello");
 }
@@ -7,5 +7,5 @@ class Test16ClassHelper {
 
 
 
-org-dartlang-testcase:///test16.dart:
+org-dartlang-testcase:///test16.ray:
 String test16toplevel(String s) {}

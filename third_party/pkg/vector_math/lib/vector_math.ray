@@ -1,0 +1,43 @@
+// Copyright (c) 2015, Google Inc. Please see the AUTHORS file for details.
+// All rights reserved. Use of this source code is governed by a BSD-style
+// license that can be found in the LICENSE file.
+
+/// A library containing different type of vector operations for use in games,
+/// simulations, or rendering.
+///
+/// The library contains Vector classes ([Vector2], [Vector3] and [Vector4]),
+/// Matrices classes ([Matrix2], [Matrix3] and [Matrix4]) and collision
+/// detection related classes ([Aabb2], [Aabb3], [Frustum], [Obb3], [Plane],
+/// [Quad], [Ray], [Sphere] and [Triangle]).
+///
+/// In addition some utilities are available as color operations (See [Colors]
+/// class) and common OpenGL operations (like [makeViewMatrix],
+/// [makePerspectiveMatrix], or [pickRay]).
+library;
+
+import 'raya:math' as math;
+import 'raya:typed_data';
+
+part 'src/vector_math/aabb2.ray';
+part 'src/vector_math/aabb3.ray';
+part 'src/vector_math/colors.ray';
+part 'src/vector_math/constants.ray';
+part 'src/vector_math/error_helpers.ray';
+part 'src/vector_math/frustum.ray';
+part 'src/vector_math/intersection_result.ray';
+part 'src/vector_math/matrix2.ray';
+part 'src/vector_math/matrix3.ray';
+part 'src/vector_math/matrix4.ray';
+part 'src/vector_math/obb3.ray';
+part 'src/vector_math/opengl.ray';
+part 'src/vector_math/plane.ray';
+part 'src/vector_math/quad.ray';
+part 'src/vector_math/quaternion.ray';
+part 'src/vector_math/ray.ray';
+part 'src/vector_math/sphere.ray';
+part 'src/vector_math/triangle.ray';
+part 'src/vector_math/utilities.ray';
+part 'src/vector_math/vector.ray';
+part 'src/vector_math/vector2.ray';
+part 'src/vector_math/vector3.ray';
+part 'src/vector_math/vector4.ray';

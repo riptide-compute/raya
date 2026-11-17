@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_method.dart:5:7: Error: The non-abstract class 'Super' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/mix_in_method.ray:5:7: Error: The non-abstract class 'Super' is missing implementations for these members:
 //  - Super.extendedAbstractMethod
 //  - Super.extendedAbstractMixedInAbstractMethod
 //  - Super.extendedAbstractMixedInConcreteMethod
@@ -13,17 +13,17 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class Super {
 //       ^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_method.dart:8:8: Context: 'Super.extendedAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_method.ray:8:8: Context: 'Super.extendedAbstractMethod' is defined here.
 //   void extendedAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_method.dart:16:8: Context: 'Super.extendedAbstractMixedInAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_method.ray:16:8: Context: 'Super.extendedAbstractMixedInAbstractMethod' is defined here.
 //   void extendedAbstractMixedInAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_method.dart:12:8: Context: 'Super.extendedAbstractMixedInConcreteMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_method.ray:12:8: Context: 'Super.extendedAbstractMixedInConcreteMethod' is defined here.
 //   void extendedAbstractMixedInConcreteMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_method.dart:19:13: Error: The non-abstract class 'Mixin' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/mix_in_method.ray:19:13: Error: The non-abstract class 'Mixin' is missing implementations for these members:
 //  - Mixin.extendedAbstractMixedInAbstractMethod
 //  - Mixin.extendedConcreteMixedInAbstractMethod
 //  - Mixin.mixedInAbstractMethod
@@ -34,17 +34,17 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // mixin class Mixin {
 //             ^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_method.dart:30:8: Context: 'Mixin.extendedAbstractMixedInAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_method.ray:30:8: Context: 'Mixin.extendedAbstractMixedInAbstractMethod' is defined here.
 //   void extendedAbstractMixedInAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_method.dart:28:8: Context: 'Mixin.extendedConcreteMixedInAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_method.ray:28:8: Context: 'Mixin.extendedConcreteMixedInAbstractMethod' is defined here.
 //   void extendedConcreteMixedInAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_method.dart:22:8: Context: 'Mixin.mixedInAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_method.ray:22:8: Context: 'Mixin.mixedInAbstractMethod' is defined here.
 //   void mixedInAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_method.dart:33:7: Error: The non-abstract class 'ClassMixin' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/mix_in_method.ray:33:7: Error: The non-abstract class 'ClassMixin' is missing implementations for these members:
 //  - Mixin.extendedAbstractMixedInAbstractMethod
 //  - Mixin.mixedInAbstractMethod
 //  - Super.extendedAbstractMethod
@@ -56,20 +56,20 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ClassMixin extends Super with Mixin {}
 //       ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_method.dart:30:8: Context: 'Mixin.extendedAbstractMixedInAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_method.ray:30:8: Context: 'Mixin.extendedAbstractMixedInAbstractMethod' is defined here.
 //   void extendedAbstractMixedInAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_method.dart:22:8: Context: 'Mixin.mixedInAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_method.ray:22:8: Context: 'Mixin.mixedInAbstractMethod' is defined here.
 //   void mixedInAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_method.dart:8:8: Context: 'Super.extendedAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_method.ray:8:8: Context: 'Super.extendedAbstractMethod' is defined here.
 //   void extendedAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_method.dart:16:8: Context: 'Super.extendedAbstractMixedInAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_method.ray:16:8: Context: 'Super.extendedAbstractMixedInAbstractMethod' is defined here.
 //   void extendedAbstractMixedInAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_method.dart:35:7: Error: The non-abstract class 'NamedMixin' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/mix_in_method.ray:35:7: Error: The non-abstract class 'NamedMixin' is missing implementations for these members:
 //  - Mixin.extendedAbstractMixedInAbstractMethod
 //  - Mixin.mixedInAbstractMethod
 //  - Super.extendedAbstractMethod
@@ -81,16 +81,16 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class NamedMixin = Super with Mixin;
 //       ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_method.dart:30:8: Context: 'Mixin.extendedAbstractMixedInAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_method.ray:30:8: Context: 'Mixin.extendedAbstractMixedInAbstractMethod' is defined here.
 //   void extendedAbstractMixedInAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_method.dart:22:8: Context: 'Mixin.mixedInAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_method.ray:22:8: Context: 'Mixin.mixedInAbstractMethod' is defined here.
 //   void mixedInAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_method.dart:8:8: Context: 'Super.extendedAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_method.ray:8:8: Context: 'Super.extendedAbstractMethod' is defined here.
 //   void extendedAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_method.dart:16:8: Context: 'Super.extendedAbstractMixedInAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_method.ray:16:8: Context: 'Super.extendedAbstractMixedInAbstractMethod' is defined here.
 //   void extendedAbstractMixedInAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //

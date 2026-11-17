@@ -1,6 +1,6 @@
-import 'lookup.dart' as prefix;
+import 'lookup.ray' as prefix;
 
-import 'lookup.dart' deferred as deferred;
+import 'lookup.ray' deferred as deferred;
 
 typedef Typedef<T> = Class<T>;
 

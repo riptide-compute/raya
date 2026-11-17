@@ -1,6 +1,6 @@
 NOTICE: Stream was rewritten by parser!
 
-import 'const_patterns_binary.dart' as prefix;
+import 'const_patterns_binary.ray' as prefix;
 
 const value = 1;
 
@@ -89,7 +89,7 @@ case --o:
 }
 
 
-import[KeywordToken] 'const_patterns_binary.dart'[StringToken] as[KeywordToken] prefix[StringToken];[SimpleToken]
+import[KeywordToken] 'const_patterns_binary.ray'[StringToken] as[KeywordToken] prefix[StringToken];[SimpleToken]
 
 const[KeywordToken] value[StringToken] =[SimpleToken] 1[StringToken];[SimpleToken]
 

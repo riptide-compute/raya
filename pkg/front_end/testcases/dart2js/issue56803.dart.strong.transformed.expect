@@ -30,16 +30,16 @@ static method main() → void {
 
 constants  {
   #C1 = "not there"
-  #C2 = eval /* from org-dartlang-testcase:///issue56803.dart */ const core::bool::fromEnvironment(#C1)
+  #C2 = eval /* from org-dartlang-testcase:///issue56803.ray */ const core::bool::fromEnvironment(#C1)
   #C3 = "string"
   #C4 = null
-  #C5 = eval /* from org-dartlang-testcase:///issue56803.dart */ #C2 ?{core::String?} #C3 : #C4
-  #C6 = eval /* from org-dartlang-testcase:///issue56803.dart */ const self::Ext|constructor#()
+  #C5 = eval /* from org-dartlang-testcase:///issue56803.ray */ #C2 ?{core::String?} #C3 : #C4
+  #C6 = eval /* from org-dartlang-testcase:///issue56803.ray */ const self::Ext|constructor#()
 }
 
 Extra constant evaluation status:
-Evaluated with empty environment: Not @ org-dartlang-testcase:///issue56803.dart:8:30 -> BoolConstant(false)
-Evaluated with empty environment: EqualsNull @ org-dartlang-testcase:///issue56803.dart:8:30 -> BoolConstant(true)
-Evaluated with empty environment: ConstantExpression @ org-dartlang-testcase:///issue56803.dart:8:24 -> NullConstant(null)
-Evaluated with empty environment: ConstantExpression @ org-dartlang-testcase:///issue56803.dart:5:57 -> NullConstant(null)
+Evaluated with empty environment: Not @ org-dartlang-testcase:///issue56803.ray:8:30 -> BoolConstant(false)
+Evaluated with empty environment: EqualsNull @ org-dartlang-testcase:///issue56803.ray:8:30 -> BoolConstant(true)
+Evaluated with empty environment: ConstantExpression @ org-dartlang-testcase:///issue56803.ray:8:24 -> NullConstant(null)
+Evaluated with empty environment: ConstantExpression @ org-dartlang-testcase:///issue56803.ray:5:57 -> NullConstant(null)
 Extra constant evaluation: evaluated: 13, effectively constant: 4

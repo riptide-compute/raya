@@ -2,155 +2,155 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/patterns/primitive_equality.dart:27:16: Error: Constant evaluation error:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:27:16: Error: Constant evaluation error:
 // const a1 = A() == Const(); // Error
 //                ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:27:16: Context: Binary operator '==' requires receiver constant 'A {}' of a type with primitive equality or type 'double', but was of type 'A'.
-//  - 'A' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.
+// pkg/front_end/testcases/patterns/primitive_equality.ray:27:16: Context: Binary operator '==' requires receiver constant 'A {}' of a type with primitive equality or type 'double', but was of type 'A'.
+//  - 'A' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.
 // const a1 = A() == Const(); // Error
 //                ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:27:7: Context: While analyzing:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:27:7: Context: While analyzing:
 // const a1 = A() == Const(); // Error
 //       ^
 //
-// pkg/front_end/testcases/patterns/primitive_equality.dart:29:16: Error: Constant evaluation error:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:29:16: Error: Constant evaluation error:
 // const a3 = A() != Const(); // Error
 //                ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:29:16: Context: Binary operator '==' requires receiver constant 'A {}' of a type with primitive equality or type 'double', but was of type 'A'.
-//  - 'A' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.
+// pkg/front_end/testcases/patterns/primitive_equality.ray:29:16: Context: Binary operator '==' requires receiver constant 'A {}' of a type with primitive equality or type 'double', but was of type 'A'.
+//  - 'A' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.
 // const a3 = A() != Const(); // Error
 //                ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:29:7: Context: While analyzing:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:29:7: Context: While analyzing:
 // const a3 = A() != Const(); // Error
 //       ^
 //
-// pkg/front_end/testcases/patterns/primitive_equality.dart:36:16: Error: Constant evaluation error:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:36:16: Error: Constant evaluation error:
 // const b1 = B() == Const(); // Error
 //                ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:36:16: Context: Binary operator '==' requires receiver constant 'B {}' of a type with primitive equality or type 'double', but was of type 'B'.
-//  - 'B' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.
+// pkg/front_end/testcases/patterns/primitive_equality.ray:36:16: Context: Binary operator '==' requires receiver constant 'B {}' of a type with primitive equality or type 'double', but was of type 'B'.
+//  - 'B' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.
 // const b1 = B() == Const(); // Error
 //                ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:36:7: Context: While analyzing:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:36:7: Context: While analyzing:
 // const b1 = B() == Const(); // Error
 //       ^
 //
-// pkg/front_end/testcases/patterns/primitive_equality.dart:38:16: Error: Constant evaluation error:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:38:16: Error: Constant evaluation error:
 // const b3 = B() != Const(); // Error
 //                ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:38:16: Context: Binary operator '==' requires receiver constant 'B {}' of a type with primitive equality or type 'double', but was of type 'B'.
-//  - 'B' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.
+// pkg/front_end/testcases/patterns/primitive_equality.ray:38:16: Context: Binary operator '==' requires receiver constant 'B {}' of a type with primitive equality or type 'double', but was of type 'B'.
+//  - 'B' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.
 // const b3 = B() != Const(); // Error
 //                ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:38:7: Context: While analyzing:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:38:7: Context: While analyzing:
 // const b3 = B() != Const(); // Error
 //       ^
 //
-// pkg/front_end/testcases/patterns/primitive_equality.dart:45:16: Error: Constant evaluation error:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:45:16: Error: Constant evaluation error:
 // const c1 = C() == Const(); // Error
 //                ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:45:16: Context: Binary operator '==' requires receiver constant 'C {}' of a type with primitive equality or type 'double', but was of type 'C'.
-//  - 'C' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.
+// pkg/front_end/testcases/patterns/primitive_equality.ray:45:16: Context: Binary operator '==' requires receiver constant 'C {}' of a type with primitive equality or type 'double', but was of type 'C'.
+//  - 'C' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.
 // const c1 = C() == Const(); // Error
 //                ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:45:7: Context: While analyzing:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:45:7: Context: While analyzing:
 // const c1 = C() == Const(); // Error
 //       ^
 //
-// pkg/front_end/testcases/patterns/primitive_equality.dart:47:16: Error: Constant evaluation error:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:47:16: Error: Constant evaluation error:
 // const c3 = C() != Const(); // Error
 //                ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:47:16: Context: Binary operator '==' requires receiver constant 'C {}' of a type with primitive equality or type 'double', but was of type 'C'.
-//  - 'C' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.
+// pkg/front_end/testcases/patterns/primitive_equality.ray:47:16: Context: Binary operator '==' requires receiver constant 'C {}' of a type with primitive equality or type 'double', but was of type 'C'.
+//  - 'C' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.
 // const c3 = C() != Const(); // Error
 //                ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:47:7: Context: While analyzing:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:47:7: Context: While analyzing:
 // const c3 = C() != Const(); // Error
 //       ^
 //
-// pkg/front_end/testcases/patterns/primitive_equality.dart:124:14: Error: Constant evaluation error:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:124:14: Error: Constant evaluation error:
 // const set2 = {
 //              ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:125:3: Context: The element 'A {}' does not have a primitive equality.
-//  - 'A' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.
+// pkg/front_end/testcases/patterns/primitive_equality.ray:125:3: Context: The element 'A {}' does not have a primitive equality.
+//  - 'A' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.
 //   A(), // Error
 //   ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:124:7: Context: While analyzing:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:124:7: Context: While analyzing:
 // const set2 = {
 //       ^
 //
-// pkg/front_end/testcases/patterns/primitive_equality.dart:128:14: Error: Constant evaluation error:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:128:14: Error: Constant evaluation error:
 // const set3 = {
 //              ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:129:3: Context: The element 'B {}' does not have a primitive equality.
-//  - 'B' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.
+// pkg/front_end/testcases/patterns/primitive_equality.ray:129:3: Context: The element 'B {}' does not have a primitive equality.
+//  - 'B' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.
 //   B(), // Error
 //   ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:128:7: Context: While analyzing:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:128:7: Context: While analyzing:
 // const set3 = {
 //       ^
 //
-// pkg/front_end/testcases/patterns/primitive_equality.dart:132:14: Error: Constant evaluation error:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:132:14: Error: Constant evaluation error:
 // const set4 = {
 //              ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:133:3: Context: The element 'C {}' does not have a primitive equality.
-//  - 'C' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.
+// pkg/front_end/testcases/patterns/primitive_equality.ray:133:3: Context: The element 'C {}' does not have a primitive equality.
+//  - 'C' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.
 //   C(), // Error
 //   ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:132:7: Context: While analyzing:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:132:7: Context: While analyzing:
 // const set4 = {
 //       ^
 //
-// pkg/front_end/testcases/patterns/primitive_equality.dart:136:14: Error: Constant evaluation error:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:136:14: Error: Constant evaluation error:
 // const set5 = {
 //              ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:137:3: Context: The element '0.5' does not have a primitive equality.
+// pkg/front_end/testcases/patterns/primitive_equality.ray:137:3: Context: The element '0.5' does not have a primitive equality.
 //   0.5, // Error,
 //   ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:136:7: Context: While analyzing:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:136:7: Context: While analyzing:
 // const set5 = {
 //       ^
 //
-// pkg/front_end/testcases/patterns/primitive_equality.dart:155:14: Error: Constant evaluation error:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:155:14: Error: Constant evaluation error:
 // const map2 = {
 //              ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:156:3: Context: The key 'A {}' does not have a primitive equality.
-//  - 'A' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.
+// pkg/front_end/testcases/patterns/primitive_equality.ray:156:3: Context: The key 'A {}' does not have a primitive equality.
+//  - 'A' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.
 //   A(): 0, // Error
 //   ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:155:7: Context: While analyzing:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:155:7: Context: While analyzing:
 // const map2 = {
 //       ^
 //
-// pkg/front_end/testcases/patterns/primitive_equality.dart:159:14: Error: Constant evaluation error:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:159:14: Error: Constant evaluation error:
 // const map3 = {
 //              ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:160:3: Context: The key 'B {}' does not have a primitive equality.
-//  - 'B' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.
+// pkg/front_end/testcases/patterns/primitive_equality.ray:160:3: Context: The key 'B {}' does not have a primitive equality.
+//  - 'B' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.
 //   B(): 0, // Error
 //   ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:159:7: Context: While analyzing:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:159:7: Context: While analyzing:
 // const map3 = {
 //       ^
 //
-// pkg/front_end/testcases/patterns/primitive_equality.dart:163:14: Error: Constant evaluation error:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:163:14: Error: Constant evaluation error:
 // const map4 = {
 //              ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:164:3: Context: The key 'C {}' does not have a primitive equality.
-//  - 'C' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.
+// pkg/front_end/testcases/patterns/primitive_equality.ray:164:3: Context: The key 'C {}' does not have a primitive equality.
+//  - 'C' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.
 //   C(): 0, // Error
 //   ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:163:7: Context: While analyzing:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:163:7: Context: While analyzing:
 // const map4 = {
 //       ^
 //
-// pkg/front_end/testcases/patterns/primitive_equality.dart:167:14: Error: Constant evaluation error:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:167:14: Error: Constant evaluation error:
 // const map5 = {
 //              ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:168:3: Context: The key '0.5' does not have a primitive equality.
+// pkg/front_end/testcases/patterns/primitive_equality.ray:168:3: Context: The key '0.5' does not have a primitive equality.
 //   0.5: 0, // Error,
 //   ^
-// pkg/front_end/testcases/patterns/primitive_equality.dart:167:7: Context: While analyzing:
+// pkg/front_end/testcases/patterns/primitive_equality.ray:167:7: Context: While analyzing:
 // const map5 = {
 //       ^
 //
@@ -186,30 +186,30 @@ class C extends core::Object /*hasConstConstructor*/  {
     return super.{core::Object::==}(other);
 }
 static const field core::bool a1 = invalid-expression "Binary operator '==' requires receiver constant 'A {}' of a type with primitive equality or type 'double', but was of type 'A'.
- - 'A' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.";
+ - 'A' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.";
 static const field core::bool a2 = #C1;
 static const field core::bool a3 = invalid-expression "Binary operator '==' requires receiver constant 'A {}' of a type with primitive equality or type 'double', but was of type 'A'.
- - 'A' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.";
+ - 'A' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.";
 static const field core::bool a4 = #C2;
 static const field core::bool a5 = #C1;
 static const field core::bool a6 = #C1;
 static const field core::bool a7 = #C2;
 static const field core::bool a8 = #C2;
 static const field core::bool b1 = invalid-expression "Binary operator '==' requires receiver constant 'B {}' of a type with primitive equality or type 'double', but was of type 'B'.
- - 'B' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.";
+ - 'B' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.";
 static const field core::bool b2 = #C1;
 static const field core::bool b3 = invalid-expression "Binary operator '==' requires receiver constant 'B {}' of a type with primitive equality or type 'double', but was of type 'B'.
- - 'B' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.";
+ - 'B' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.";
 static const field core::bool b4 = #C2;
 static const field core::bool b5 = #C1;
 static const field core::bool b6 = #C1;
 static const field core::bool b7 = #C2;
 static const field core::bool b8 = #C2;
 static const field core::bool c1 = invalid-expression "Binary operator '==' requires receiver constant 'C {}' of a type with primitive equality or type 'double', but was of type 'C'.
- - 'C' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.";
+ - 'C' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.";
 static const field core::bool c2 = #C1;
 static const field core::bool c3 = invalid-expression "Binary operator '==' requires receiver constant 'C {}' of a type with primitive equality or type 'double', but was of type 'C'.
- - 'C' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.";
+ - 'C' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.";
 static const field core::bool c4 = #C2;
 static const field core::bool c5 = #C1;
 static const field core::bool c6 = #C1;
@@ -261,19 +261,19 @@ static const field core::bool o3 = #C2;
 static const field core::bool o4 = #C2;
 static const field core::Set<core::Object?> set1 = #C14;
 static const field core::Set<self::A> set2 = invalid-expression "The element 'A {}' does not have a primitive equality.
- - 'A' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.";
+ - 'A' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.";
 static const field core::Set<self::B> set3 = invalid-expression "The element 'B {}' does not have a primitive equality.
- - 'B' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.";
+ - 'B' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.";
 static const field core::Set<self::C> set4 = invalid-expression "The element 'C {}' does not have a primitive equality.
- - 'C' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.";
+ - 'C' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.";
 static const field core::Set<core::double> set5 = invalid-expression "The element '0.5' does not have a primitive equality.";
 static const field core::Map<core::Object?, core::int> map1 = #C15;
 static const field core::Map<self::A, core::int> map2 = invalid-expression "The key 'A {}' does not have a primitive equality.
- - 'A' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.";
+ - 'A' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.";
 static const field core::Map<self::B, core::int> map3 = invalid-expression "The key 'B {}' does not have a primitive equality.
- - 'B' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.";
+ - 'B' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.";
 static const field core::Map<self::C, core::int> map4 = invalid-expression "The key 'C {}' does not have a primitive equality.
- - 'C' is from 'pkg/front_end/testcases/patterns/primitive_equality.dart'.";
+ - 'C' is from 'pkg/front_end/testcases/patterns/primitive_equality.ray'.";
 static const field core::Map<core::double, core::int> map5 = invalid-expression "The key '0.5' does not have a primitive equality.";
 static method topLevel() → void {}
 
@@ -297,9 +297,9 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///primitive_equality.dart:
-- A. (from org-dartlang-testcase:///primitive_equality.dart:12:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- Const. (from org-dartlang-testcase:///primitive_equality.dart:8:9)
-- B. (from org-dartlang-testcase:///primitive_equality.dart:17:9)
-- C. (from org-dartlang-testcase:///primitive_equality.dart:22:9)
+org-dartlang-testcase:///primitive_equality.ray:
+- A. (from org-dartlang-testcase:///primitive_equality.ray:12:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- Const. (from org-dartlang-testcase:///primitive_equality.ray:8:9)
+- B. (from org-dartlang-testcase:///primitive_equality.ray:17:9)
+- C. (from org-dartlang-testcase:///primitive_equality.ray:22:9)

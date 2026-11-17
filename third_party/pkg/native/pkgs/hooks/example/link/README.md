@@ -5,5 +5,5 @@ treeshaking to "link" assets.
   from `package_with_assets`.
 * [package_with_assets/](package_with_assets/) contains a library with two
   assets and code which uses these assets. It declares these assets in a
-  `build.dart` hook, and treeshakes them based on the "resources" collected
+  `build.ray` hook, and treeshakes them based on the "resources" collected
   during the kernel compilation.

@@ -6,8 +6,8 @@
 # deferred import works.
 
 sources:
-  main.dart: |
-    import 'import.dart' deferred as d;
+  main.ray: |
+    import 'import.ray' deferred as d;
 
     void main() {
       print('hello');
@@ -17,11 +17,11 @@ sources:
       d.deferredPrintLocal();
     }
 
-  import.dart: |
+  import.ray: |
     void deferredPrintLocal() {
       print('hello from deferred library');
     }
 definitions: []
-position: "main.dart"
+position: "main.ray"
 expression: |
   d.deferredPrintLocal()

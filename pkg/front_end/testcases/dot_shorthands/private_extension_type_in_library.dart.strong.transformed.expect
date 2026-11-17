@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/dot_shorthands/private_extension_type_in_library.dart:24:7: Error: A value of type '_E Function(int)' can't be assigned to a variable of type '_E'.
+// pkg/front_end/testcases/dot_shorthands/private_extension_type_in_library.ray:24:7: Error: A value of type '_E Function(int)' can't be assigned to a variable of type '_E'.
 //   x = .new; // Error. Can't be assigned, but we're able to use the `_E` type.
 //       ^
 //
@@ -60,7 +60,7 @@ static extension-type-member synthetic method _EConst|constructor#_#named#tearOf
 static method test() → void {
   self::_E% /* erasure=core::int, declared=! */ x = self::one;
   x = self::_E|constructor#(1);
-  x = invalid-expression "pkg/front_end/testcases/dot_shorthands/private_extension_type_in_library.dart:24:7: Error: A value of type '_E Function(int)' can't be assigned to a variable of type '_E'.
+  x = invalid-expression "pkg/front_end/testcases/dot_shorthands/private_extension_type_in_library.ray:24:7: Error: A value of type '_E Function(int)' can't be assigned to a variable of type '_E'.
   x = .new; // Error. Can't be assigned, but we're able to use the `_E` type.
       ^" in #C2 as{TypeError} self::_E% /* erasure=core::int, declared=! */;
   x = self::_E|getter;

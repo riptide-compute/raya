@@ -7,7 +7,7 @@
           "name": "C"
         }
       ],
-      "uri": "package:record_use_test/typedef_tearoff.dart"
+      "uri": "package:record_use_test/typedef_tearoff.ray"
     },
     {
       "path": [
@@ -20,7 +20,7 @@
           "name": ""
         }
       ],
-      "uri": "package:record_use_test/typedef_tearoff.dart"
+      "uri": "package:record_use_test/typedef_tearoff.ray"
     }
   ],
   "loading_units": [

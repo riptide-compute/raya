@@ -1,0 +1,9 @@
+library CyclicImportTest;
+
+import 'sub/sub.ray';
+
+var value = 42;
+
+main() {
+  subMain();
+}

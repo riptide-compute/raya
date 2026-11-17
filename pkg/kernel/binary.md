@@ -246,7 +246,7 @@ type Library {
   UInt languageVersionMinor;
   CanonicalNameReference canonicalName;
   StringReference name;
-  // An absolute path URI to the .dart file from which the library was created.
+  // An absolute path URI to the .ray file from which the library was created.
   UriReference fileUri;
   List<String> problemsAsJson; // Described in problems.md.
   List<Expression> annotations;
@@ -312,7 +312,7 @@ abstract type Node {
 type Class extends Node {
   Byte tag = 2;
   CanonicalNameReference canonicalName;
-  // An absolute path URI to the .dart file from which the class was created.
+  // An absolute path URI to the .ray file from which the class was created.
   UriReference fileUri;
   FileOffset startFileOffset; // Offset of the start of the class including any annotations.
   FileOffset fileOffset; // Offset of the name of the class.
@@ -394,7 +394,7 @@ type Field extends Member {
   CanonicalNameReference canonicalNameField;
   CanonicalNameReference canonicalNameGetter;
   CanonicalNameReference canonicalNameSetter;
-  // An absolute path URI to the .dart file from which the field was created.
+  // An absolute path URI to the .ray file from which the field was created.
   UriReference fileUri;
   FileOffset fileOffset;
   FileOffset fileEndOffset;
@@ -450,7 +450,7 @@ enum ProcedureStubKind {
 type Procedure extends Member {
   Byte tag = 6;
   CanonicalNameReference canonicalName;
-  // An absolute path URI to the .dart file from which the class was created.
+  // An absolute path URI to the .ray file from which the class was created.
   UriReference fileUri;
   FileOffset startFileOffset; // Offset of the start of the procedure including any annotations.
   FileOffset fileOffset; // Offset of the procedure name.

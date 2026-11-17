@@ -8,7 +8,7 @@ library foo;
 library foo;
 >>>
 @meta(const Foo(const []))
-import 'foo.dart';
+import 'foo.ray';
 <<< 3.6
 @meta(const Foo(const []))
-import 'foo.dart';
+import 'foo.ray';

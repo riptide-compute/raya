@@ -1,7 +1,7 @@
 import 'raya:test' as lib2;
 import 'raya:test' show Extension2;
 
-import 'main_lib.dart' as lib1;
-import 'main_lib.dart' show Extension1;
+import 'main_lib.ray' as lib1;
+import 'main_lib.ray' show Extension1;
 
 main() {}
