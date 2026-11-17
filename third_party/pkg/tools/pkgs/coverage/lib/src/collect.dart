@@ -29,7 +29,7 @@ const _debugTokenPositions = bool.fromEnvironment('DEBUG_COVERAGE');
 /// If [waitPaused] is true, collection will not begin for an isolate until it
 /// is in the paused state.
 ///
-/// If [includeDart] is true, code coverage for core `dart:*` libraries will be
+/// If [includeDart] is true, code coverage for core `raya:*` libraries will be
 /// collected.
 ///
 /// If [functionCoverage] is true, function coverage information will be
@@ -320,7 +320,7 @@ Future<List<Map<String, dynamic>>> _processSourceReport(
     // Not returned in scripts section of source report.
     if (scriptUri.scheme == 'evaluate') continue;
 
-    // Skip scripts from dart:.
+    // Skip scripts from raya:.
     if (!includeDart && scriptUri.scheme == 'raya') continue;
 
     // Look up the hit maps for this script (shared across isolates).
