@@ -23,6 +23,11 @@
 // constructors, no primary constructor) leave the token stream untouched, so
 // `data` is reported as a syntax error.
 //
+// SP-016: non-generic data classes also get `Map<String, Object?> toJson()`
+// and `factory C.fromJson(Map<String, Object?> json)`, marked
+// `@pragma('raya:json')`; pkg/vm's data_json transformation writes their
+// bodies.
+//
 // copyWith: every parameter is `Object?` and defaults to a private sentinel,
 // so leaving a parameter out keeps the field and an explicit `null` clears a
 // nullable field. The value is cast to the field's declared type, so a wrong
@@ -332,6 +337,12 @@ void _collectDeclared(Token open, Token close, Set<String> declared) {
     } else if (t.lexeme == 'copyWith' &&
         t.next!.type == TokenType.OPEN_PAREN) {
       declared.add('copyWith');
+    } else if (t.lexeme == 'toJson' &&
+        t.next!.type == TokenType.OPEN_PAREN) {
+      declared.add('toJson');
+    } else if (t.lexeme == 'fromJson' &&
+        t.previous!.type == TokenType.PERIOD) {
+      declared.add('fromJson');
     }
     if (t is BeginToken && t.endGroup != null && t.type != TokenType.LT) {
       // Skip member bodies and parameter lists.
@@ -402,6 +413,20 @@ String _generate(
       }
       String args = (positional + named).join(', ');
       out.write('$self copyWith({$params}) => $self($args); ');
+    }
+  }
+  // SP-016: JSON. Only the signatures are written here; the VM's data_json
+  // transformation fills in the bodies from the field types. Generic data
+  // classes don't get JSON yet (fromJson would need the type arguments).
+  if (typeArgs.isEmpty) {
+    if (!declared.contains('toJson')) {
+      out.write("@pragma('raya:json') Map<String, Object?> toJson() => "
+          "throw new UnsupportedError('$name.toJson needs the Raya VM'); ");
+    }
+    if (!declared.contains('fromJson')) {
+      out.write("@pragma('raya:json') factory $name.fromJson("
+          "Map<String, Object?> json) => "
+          "throw new UnsupportedError('$name.fromJson needs the Raya VM'); ");
     }
   }
   return out.toString();

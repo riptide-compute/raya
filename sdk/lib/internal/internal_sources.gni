@@ -16,6 +16,7 @@ internal_sdk_sources = [
   "list.dart",
   "lowering.dart",
   "print.dart",
+  "data_json.dart",
   "sort.dart",
   "symbol.dart",
 ]
