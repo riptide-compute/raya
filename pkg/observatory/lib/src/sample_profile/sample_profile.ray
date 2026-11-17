@@ -590,7 +590,7 @@ class ProfileCode implements M.ProfileCode {
 
     if (code.kind == M.CodeKind.stub) {
       attributes.add('stub');
-    } else if (code.kind == M.CodeKind.dart) {
+    } else if (code.kind == M.CodeKind.ray) {
       if (code.isNative!) {
         attributes.add('ffi'); // Not to be confused with a C function.
       } else {

@@ -9,67 +9,67 @@ class ClassID {
   @pragma("wasm:intrinsic")
   external static WasmI32 getID(Object value);
 
-  @pragma("wasm:class-id", "dart.typed_data#_ExternalUint8Array")
+  @pragma("wasm:class-id", "ray.typed_data#_ExternalUint8Array")
   external static WasmI32 get cidExternalUint8Array;
-  @pragma("wasm:class-id", "dart.typed_data#_Uint8List")
+  @pragma("wasm:class-id", "ray.typed_data#_Uint8List")
   external static WasmI32 get cidUint8Array;
-  @pragma("wasm:class-id", "dart.typed_data#_Uint8ArrayView")
+  @pragma("wasm:class-id", "ray.typed_data#_Uint8ArrayView")
   external static WasmI32 get cidUint8ArrayView;
-  @pragma("wasm:class-id", "dart.typed_data#Uint8ClampedList")
+  @pragma("wasm:class-id", "ray.typed_data#Uint8ClampedList")
   external static WasmI32 get cidUint8ClampedList;
-  @pragma("wasm:class-id", "dart.typed_data#_Uint8ClampedList")
+  @pragma("wasm:class-id", "ray.typed_data#_Uint8ClampedList")
   external static WasmI32 get cid_Uint8ClampedList;
-  @pragma("wasm:class-id", "dart.typed_data#_Uint8ClampedArrayView")
+  @pragma("wasm:class-id", "ray.typed_data#_Uint8ClampedArrayView")
   external static WasmI32 get cidUint8ClampedArrayView;
-  @pragma("wasm:class-id", "dart.typed_data#Int8List")
+  @pragma("wasm:class-id", "ray.typed_data#Int8List")
   external static WasmI32 get cidInt8List;
-  @pragma("wasm:class-id", "dart.typed_data#_Int8List")
+  @pragma("wasm:class-id", "ray.typed_data#_Int8List")
   external static WasmI32 get cid_Int8List;
-  @pragma("wasm:class-id", "dart.typed_data#_Int8ArrayView")
+  @pragma("wasm:class-id", "ray.typed_data#_Int8ArrayView")
   external static WasmI32 get cidInt8ArrayView;
-  @pragma("wasm:class-id", "dart.async#Future")
+  @pragma("wasm:class-id", "ray.async#Future")
   external static WasmI32 get cidFuture;
-  @pragma("wasm:class-id", "dart.core#Function")
+  @pragma("wasm:class-id", "ray.core#Function")
   external static WasmI32 get cidFunction;
-  @pragma("wasm:class-id", "dart.core#_Closure")
+  @pragma("wasm:class-id", "ray.core#_Closure")
   external static WasmI32 get cid_Closure;
-  @pragma("wasm:class-id", "dart.core#List")
+  @pragma("wasm:class-id", "ray.core#List")
   external static WasmI32 get cidList;
-  @pragma("wasm:class-id", "dart._list#ModifiableFixedLengthList")
+  @pragma("wasm:class-id", "ray._list#ModifiableFixedLengthList")
   external static WasmI32 get cidFixedLengthList;
-  @pragma("wasm:class-id", "dart._list#WasmListBase")
+  @pragma("wasm:class-id", "ray._list#WasmListBase")
   external static WasmI32 get cidListBase;
-  @pragma("wasm:class-id", "dart._list#GrowableList")
+  @pragma("wasm:class-id", "ray._list#GrowableList")
   external static WasmI32 get cidGrowableList;
-  @pragma("wasm:class-id", "dart._list#ImmutableList")
+  @pragma("wasm:class-id", "ray._list#ImmutableList")
   external static WasmI32 get cidImmutableList;
-  @pragma("wasm:class-id", "dart.core#Record")
+  @pragma("wasm:class-id", "ray.core#Record")
   external static WasmI32 get cidRecord;
-  @pragma("wasm:class-id", "dart.core#Symbol")
+  @pragma("wasm:class-id", "ray.core#Symbol")
   external static WasmI32 get cidSymbol;
 
   // Class IDs for RTI Types.
-  @pragma("wasm:class-id", "dart.core#_BottomType")
+  @pragma("wasm:class-id", "ray.core#_BottomType")
   external static WasmI32 get cidBottomType;
-  @pragma("wasm:class-id", "dart.core#_TopType")
+  @pragma("wasm:class-id", "ray.core#_TopType")
   external static WasmI32 get cidTopType;
-  @pragma("wasm:class-id", "dart.core#_FutureOrType")
+  @pragma("wasm:class-id", "ray.core#_FutureOrType")
   external static WasmI32 get cidFutureOrType;
-  @pragma("wasm:class-id", "dart.core#_InterfaceType")
+  @pragma("wasm:class-id", "ray.core#_InterfaceType")
   external static WasmI32 get cidInterfaceType;
-  @pragma("wasm:class-id", "dart.core#_AbstractFunctionType")
+  @pragma("wasm:class-id", "ray.core#_AbstractFunctionType")
   external static WasmI32 get cidAbstractFunctionType;
-  @pragma("wasm:class-id", "dart.core#_FunctionType")
+  @pragma("wasm:class-id", "ray.core#_FunctionType")
   external static WasmI32 get cidFunctionType;
-  @pragma("wasm:class-id", "dart.core#_FunctionTypeParameterType")
+  @pragma("wasm:class-id", "ray.core#_FunctionTypeParameterType")
   external static WasmI32 get cidFunctionTypeParameterType;
-  @pragma("wasm:class-id", "dart.core#_InterfaceTypeParameterType")
+  @pragma("wasm:class-id", "ray.core#_InterfaceTypeParameterType")
   external static WasmI32 get cidInterfaceTypeParameterType;
-  @pragma("wasm:class-id", "dart.core#_AbstractRecordType")
+  @pragma("wasm:class-id", "ray.core#_AbstractRecordType")
   external static WasmI32 get cidAbstractRecordType;
-  @pragma("wasm:class-id", "dart.core#_RecordType")
+  @pragma("wasm:class-id", "ray.core#_RecordType")
   external static WasmI32 get cidRecordType;
-  @pragma("wasm:class-id", "dart.core#_NamedParameter")
+  @pragma("wasm:class-id", "ray.core#_NamedParameter")
   external static WasmI32 get cidNamedParameter;
 
   // From this class id onwards, all concrete classes are interface classes and

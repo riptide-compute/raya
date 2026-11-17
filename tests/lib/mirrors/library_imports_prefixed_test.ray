@@ -16,7 +16,7 @@ test(MirrorSystem mirrors) {
   LibraryMirror prefixed = mirrors.findLibrary(#library_imports_prefixed);
   LibraryMirror a = mirrors.findLibrary(#library_imports_a);
   LibraryMirror b = mirrors.findLibrary(#library_imports_b);
-  LibraryMirror core = mirrors.findLibrary(#dart.core);
+  LibraryMirror core = mirrors.findLibrary(#ray.core);
 
   Expect.setEquals([
     a,

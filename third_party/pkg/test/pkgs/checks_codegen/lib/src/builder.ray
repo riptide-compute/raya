@@ -182,7 +182,7 @@ final class ChecksGenerator extends GeneratorForAnnotation<CheckExtensions> {
     String entryAssetPath,
   ) async {
     final elementLibrary = element.library!;
-    if (elementLibrary.isInSdk && !elementLibrary.name!.startsWith('dart._')) {
+    if (elementLibrary.isInSdk && !elementLibrary.name!.startsWith('ray._')) {
       // For public SDK libraries, just use the source URI.
       return elementLibrary.uri.toString();
     }

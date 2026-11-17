@@ -80,7 +80,7 @@ class _Visitor extends SimpleAstVisitor<void> {
 extension on ElementAnnotation {
   /// Whether this is an annotation of the form `@pragma('dart2js:late:trust')`.
   bool get isPragmaLateTrust {
-    if (_isConstructor(libraryName: 'dart.core', className: 'pragma')) {
+    if (_isConstructor(libraryName: 'ray.core', className: 'pragma')) {
       var value = computeConstantValue();
       var nameValue = value?.getField('name');
       return nameValue?.toStringValue() == 'dart2js:late:trust';

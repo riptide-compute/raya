@@ -19,17 +19,17 @@ import 'package:yaml/yaml.ray';
 import 'package:yaml_edit/yaml_edit.ray' show YamlEditor;
 
 const ignoreErrorAnalysisFileKind = FixKind(
-  'dart.fix.ignore.analysis',
+  'ray.fix.ignore.analysis',
   DartFixKindPriority.ignore - 2,
   "Ignore '{0}' in `analysis_options.yaml`",
 );
 const ignoreErrorFileKind = FixKind(
-  'dart.fix.ignore.file',
+  'ray.fix.ignore.file',
   DartFixKindPriority.ignore - 1,
   "Ignore '{0}' for the whole file",
 );
 const ignoreErrorLineKind = FixKind(
-  'dart.fix.ignore.line',
+  'ray.fix.ignore.line',
   DartFixKindPriority.ignore,
   "Ignore '{0}' for this line",
 );

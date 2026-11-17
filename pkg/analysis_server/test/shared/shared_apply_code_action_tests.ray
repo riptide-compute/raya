@@ -46,7 +46,7 @@ var a = [!!]1;
           'textDocument': {'uri': testFileUri.toString(), 'version': 1},
           'range': code.range.range.toJson(),
           'kind': 'refactor.convert.toDoubleQuotedString',
-          'loggedAction': 'dart.assist.convert.toDoubleQuotedString',
+          'loggedAction': 'ray.assist.convert.toDoubleQuotedString',
         },
       ],
     );
@@ -104,7 +104,7 @@ var a = [!!]1;
         isResponseError(
           ServerErrorCodes.invalidCommandArguments,
           message:
-              'dart.edit.codeAction.apply requires 3 parameters: '
+              'ray.edit.codeAction.apply requires 3 parameters: '
               'textDocument: Map<String, Object?> (OptionalVersionedTextDocumentIdentifier), '
               'range: Map<String, Object?> (Range), '
               'kind: String (CodeActionKind) '
@@ -137,7 +137,7 @@ var a = [!!]1;
           },
           'range': code.range.range.toJson(),
           'kind': 'refactor.convert.toDoubleQuotedString',
-          'loggedAction': 'dart.assist.convert.toDoubleQuotedString',
+          'loggedAction': 'ray.assist.convert.toDoubleQuotedString',
         },
       ],
     );
@@ -169,7 +169,7 @@ var a = [!!]'';
           'textDocument': {'uri': testFileUri.toString(), 'version': 1},
           'range': code.range.range.toJson(),
           'kind': 'refactor.convert.toDoubleQuotedString',
-          'loggedAction': 'dart.assist.convert.toDoubleQuotedString',
+          'loggedAction': 'ray.assist.convert.toDoubleQuotedString',
         },
       ],
     );
@@ -182,6 +182,6 @@ var a = "";
 ''');
 
     expectCommandLogged(Commands.applyCodeAction);
-    expectCommandLogged('dart.assist.convert.toDoubleQuotedString');
+    expectCommandLogged('ray.assist.convert.toDoubleQuotedString');
   }
 }

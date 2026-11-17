@@ -10,12 +10,12 @@ import 'raya:_internal' show patch, unsafeCast;
 import 'raya:_isolate_helper' show TimerImpl;
 import 'raya:_foreign_helper'
     show JS, JS_RAW_EXCEPTION, JSExportName, RAW_DART_FUNCTION_REF;
-import 'raya:_runtime' as dart;
+import 'raya:_runtime' as ray;
 
 @patch
 void _trySetStackTrace(Object error, StackTrace stackTrace) {
   if (error is Error) {
-    dart.trySetStackTrace(error, stackTrace);
+    ray.trySetStackTrace(error, stackTrace);
   }
 }
 
@@ -69,7 +69,7 @@ _async<T>(Function() initGenerator) {
       '',
       '#.throw(#)',
       iter,
-      dart.createErrorWithStack(value, stackTrace),
+      ray.createErrorWithStack(value, stackTrace),
     );
     value = JS('', '#.value', iteratorResult);
     return JS<bool>('!', '#.done', iteratorResult) ? value : onAwait(value);
@@ -162,7 +162,7 @@ class _AsyncRun {
     // d8 support, see preambles/d8.js for the definition of `scheduleImmediate`.
     //
     // TODO(jmesserly): do we need this? It's only for our d8 stack trace test.
-    if (JS('', '#.scheduleImmediate', dart.global_) != null) {
+    if (JS('', '#.scheduleImmediate', ray.global_) != null) {
       return _scheduleImmediateJSOverride;
     }
     return _scheduleImmediateWithPromise;
@@ -170,17 +170,17 @@ class _AsyncRun {
 
   @ReifyFunctionTypes(false)
   static void _scheduleImmediateJSOverride(void Function() callback) {
-    final createdGeneration = dart.hotRestartGeneration();
-    JS('void', '#.scheduleImmediate(#)', dart.global_, () {
-      if (createdGeneration == dart.hotRestartGeneration()) callback();
+    final createdGeneration = ray.hotRestartGeneration();
+    JS('void', '#.scheduleImmediate(#)', ray.global_, () {
+      if (createdGeneration == ray.hotRestartGeneration()) callback();
     });
   }
 
   @ReifyFunctionTypes(false)
   static void _scheduleImmediateWithPromise(void Function() callback) {
-    final createdGeneration = dart.hotRestartGeneration();
-    JS('', '#.Promise.resolve(null).then(#)', dart.global_, () {
-      if (createdGeneration == dart.hotRestartGeneration()) callback();
+    final createdGeneration = ray.hotRestartGeneration();
+    JS('', '#.Promise.resolve(null).then(#)', ray.global_, () {
+      if (createdGeneration == ray.hotRestartGeneration()) callback();
     });
   }
 }
@@ -291,7 +291,7 @@ class _AsyncStarImpl<T> {
             '',
             '#.throw(#)',
             jsIterator,
-            dart.createErrorWithStack(error, stackTrace),
+            ray.createErrorWithStack(error, stackTrace),
           );
         } catch (e, newStack) {
           // The generator didn't catch the error, or it threw a new one.
@@ -574,7 +574,7 @@ void _asyncReturn(Object? object, _AsyncAwaitCompleter completer) {
 /// This function is used when the `async` function re-throws an exception.
 void _asyncRethrow(Object? object, _AsyncAwaitCompleter completer) {
   // The error is a js-error.
-  completer.completeError(dart.getThrown(object)!, dart.stackTrace(object));
+  completer.completeError(ray.getThrown(object)!, ray.stackTrace(object));
 }
 
 /// Awaits on the given [object].
@@ -589,7 +589,7 @@ void _awaitOnObject(Object? object, _WrappedAsyncBody bodyFunction) {
       bodyFunction(async_status_codes.SUCCESS, result);
 
   Function errorCallback = (dynamic error, StackTrace stackTrace) {
-    final wrappedException = dart.createErrorWithStack(error, stackTrace);
+    final wrappedException = ray.createErrorWithStack(error, stackTrace);
     bodyFunction(async_status_codes.ERROR, wrappedException);
   };
 
@@ -700,11 +700,11 @@ void _asyncStarHelper(
     // The error is a js-error.
     if (controller.isCanceled) {
       controller.cancelationFuture!._completeError(
-        dart.getThrown(object)!,
-        dart.stackTrace(object),
+        ray.getThrown(object)!,
+        ray.stackTrace(object),
       );
     } else {
-      controller.addError(dart.getThrown(object)!, dart.stackTrace(object));
+      controller.addError(ray.getThrown(object)!, ray.stackTrace(object));
       controller.close();
     }
     return;

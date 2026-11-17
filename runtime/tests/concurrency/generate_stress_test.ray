@@ -17,7 +17,7 @@ final generatedTest = path.join(
 final List<String> testFiles = List<String>.from(
   json.decode(File(stressTestListJson).readAsStringSync()),
 );
-final dart = 'tools/sdks/dart-sdk/bin/dart';
+final ray = 'tools/sdks/dart-sdk/bin/dart';
 
 main(List<String> args) async {
   File(generatedTest).writeAsStringSync(await generateStressTest(testFiles));
@@ -184,7 +184,7 @@ main() async {
 
 Future<String> format(String generatedSource) async {
   try {
-    final result = await Process.start(dart, ['format']);
+    final result = await Process.start(ray, ['format']);
     result.stdin.writeln(generatedSource);
 
     final results = await Future.wait([

@@ -1,4 +1,4 @@
-#!/usr/bin/env dart
+#!/usr/bin/env ray
 
 // Copyright (c) 2014, the Dart project authors.  Please see the AUTHORS file
 // for details. All rights reserved. Use of this source code is governed by a
@@ -142,7 +142,7 @@ testSameDVI(String tmpDirPath) {
   final specDviPath = path.join(tmpDirPath, specDviFileName);
 
   // file names/paths for associated sty
-  const styFileName = "dart.sty";
+  const styFileName = "ray.sty";
   final styPath = path.join(specDirPath, styFileName);
   final tmpStyPath = path.join(tmpDirPath, styFileName);
 

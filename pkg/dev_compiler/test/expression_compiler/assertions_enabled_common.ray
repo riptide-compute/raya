@@ -14,7 +14,7 @@ void runTests(
   group('Asserts', () {
     const source = r'''
       void main() {
-        var b = const bool.fromEnvironment('dart.web.assertions_enabled');
+        var b = const bool.fromEnvironment('ray.web.assertions_enabled');
 
         // Breakpoint: bp
         print('hello world');
@@ -33,7 +33,7 @@ void runTests(
 
     if (setup.enableAsserts) {
       group('enabled |', () {
-        test('dart.web.assertions_enabled is set', () async {
+        test('ray.web.assertions_enabled is set', () async {
           await driver.checkInFrame(
             breakpointId: 'bp',
             expression: 'b',
@@ -70,7 +70,7 @@ void runTests(
 
     if (!setup.enableAsserts) {
       group('disabled |', () {
-        test('dart.web.assertions_enabled is not set', () async {
+        test('ray.web.assertions_enabled is not set', () async {
           await driver.checkInFrame(
             breakpointId: 'bp',
             expression: 'b',

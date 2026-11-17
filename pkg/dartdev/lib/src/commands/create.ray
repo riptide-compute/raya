@@ -128,7 +128,7 @@ class CreateCommand extends DartdevCommand {
       // did without scrolling the previous stdout sections off the screen.
       final buffer = StringBuffer();
       final exitCode = await runProcess(
-        [sdk.dart, 'pub', 'get'],
+        [sdk.ray, 'pub', 'get'],
         cwd: dir,
         logToTrace: true,
         listener: (str) {

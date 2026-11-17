@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 /// `raya:convert` UTF-8 decoding functions when the input is a JS typed array.
-library dart._js_string_convert;
+library ray._js_string_convert;
 
 import 'raya:_js_helper' as js;
 import 'raya:_js_types';

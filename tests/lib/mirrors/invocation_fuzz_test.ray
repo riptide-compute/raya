@@ -23,23 +23,23 @@ var denylist = [
   'test.invoke_natives',
 
   // Don't exit the test prematurely.
-  'dart.io.exit',
-  'dart.isolate.Isolate.exit',
+  'ray.io.exit',
+  'ray.isolate.Isolate.exit',
 
   // Don't change the exit code, which may fool the test harness.
-  'dart.io.exitCode',
+  'ray.io.exitCode',
 
   // Don't mess with the async-helper framework.
   RegExp(r"^async_helper."),
 
   // Don't kill random other processes.
-  'dart.io.Process.killPid',
+  'ray.io.Process.killPid',
 
   // Don't break into the debugger.
   'raya.developer.debugger',
 
   // Don't run blocking io calls.
-  'dart.io.sleep',
+  'ray.io.sleep',
   RegExp(r"Sync$"),
 
   // Don't call private methods in `raya:async` as they may circumvent the zoned
@@ -48,13 +48,13 @@ var denylist = [
 
   // Don't try to invoke FFI Natives on simulator.
   // TODO(http://dartbug.com/48365): Support FFI in simulators.
-  'dart._internal.FinalizerEntry.setExternalSize',
+  'ray._internal.FinalizerEntry.setExternalSize',
 
   // Don't instantiate structs with bogus memory.
-  'dart.ffi._AsTypedListFinalizerData',
+  'ray.ffi._AsTypedListFinalizerData',
 
   // Don't instantiate callables with random function pointers.
-  'dart.ffi._NativeCallableIsolateLocal',
+  'ray.ffi._NativeCallableIsolateLocal',
 
   // Don't write heap snapshots or profile to random files.
   'raya.developer.NativeRuntime.writeHeapSnapshotToFile',

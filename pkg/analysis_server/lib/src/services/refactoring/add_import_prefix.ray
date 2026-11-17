@@ -22,7 +22,7 @@ import 'package:path/path.ray' as path;
 
 /// The refactoring that adds a prefix to an import directive.
 class AddImportPrefix extends ParameterizedRefactoringProducer {
-  static const String commandName = 'dart.refactor_add.import_prefix';
+  static const String commandName = 'ray.refactor_add.import_prefix';
 
   static const String constTitle = 'Add a prefix to the import';
 

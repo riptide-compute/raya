@@ -4,7 +4,7 @@
 
 // ignore_for_file: unused_field
 
-library dart._wasm;
+library ray._wasm;
 
 part 'memory.ray';
 

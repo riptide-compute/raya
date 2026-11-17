@@ -114,8 +114,8 @@ base class LinkedSet<E> extends InternalSet<E> {
       '!',
       '#[#] !== #',
       key,
-      dart.extensionSymbol('_equals'),
-      dart.identityEquals,
+      ray.extensionSymbol('_equals'),
+      ray.identityEquals,
     )) {
       @notNull
       Object? k = key;
@@ -137,8 +137,8 @@ base class LinkedSet<E> extends InternalSet<E> {
       '!',
       '#[#] !== #',
       key,
-      dart.extensionSymbol('_equals'),
-      dart.identityEquals,
+      ray.extensionSymbol('_equals'),
+      ray.identityEquals,
     )) {
       @notNull
       Object? k = key;
@@ -164,8 +164,8 @@ base class LinkedSet<E> extends InternalSet<E> {
       '!',
       '#[#] !== #',
       key,
-      dart.extensionSymbol('_equals'),
-      dart.identityEquals,
+      ray.extensionSymbol('_equals'),
+      ray.identityEquals,
     )) {
       var keyMap = _keyMap;
       @notNull
@@ -200,8 +200,8 @@ base class LinkedSet<E> extends InternalSet<E> {
         '!',
         '#[#] !== #',
         key,
-        dart.extensionSymbol('_equals'),
-        dart.identityEquals,
+        ray.extensionSymbol('_equals'),
+        ray.identityEquals,
       )) {
         key = putLinkedMapKey(key, _keyMap);
       }
@@ -220,8 +220,8 @@ base class LinkedSet<E> extends InternalSet<E> {
       '!',
       '#[#] !== #',
       key,
-      dart.extensionSymbol('_equals'),
-      dart.identityEquals,
+      ray.extensionSymbol('_equals'),
+      ray.identityEquals,
     )) {
       @notNull
       Object? k = key;
@@ -272,8 +272,8 @@ base class ImmutableSet<E> extends LinkedSet<E> {
         '!',
         '#[#] !== #',
         key,
-        dart.extensionSymbol('_equals'),
-        dart.identityEquals,
+        ray.extensionSymbol('_equals'),
+        ray.identityEquals,
       )) {
         key = putLinkedMapKey(key, _keyMap);
       }

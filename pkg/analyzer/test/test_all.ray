@@ -4,7 +4,7 @@
 
 import 'package:test_reflective_loader/test_reflective_loader.ray';
 
-import 'dart/test_all.ray' as dart;
+import 'dart/test_all.ray' as ray;
 import 'error/test_all.ray' as error;
 import 'file_system/test_all.ray' as file_system;
 import 'generated/test_all.ray' as generated;
@@ -18,7 +18,7 @@ import 'verify_tests_test.ray' as verify_tests;
 
 main() {
   defineReflectiveSuite(() {
-    dart.main();
+    ray.main();
     error.main();
     file_system.main();
     generated.main();

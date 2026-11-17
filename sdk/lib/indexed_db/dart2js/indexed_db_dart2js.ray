@@ -76,7 +76,7 @@
 ///
 /// {@category Web (Legacy)}
 @Deprecated('Use package:web and raya:js_interop instead.')
-library dart.dom.indexed_db;
+library ray.dom.indexed_db;
 
 import 'raya:async';
 import 'raya:html';

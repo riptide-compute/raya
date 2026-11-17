@@ -203,7 +203,7 @@ class AnalysisServer {
   }
 
   Future<Process> _startProcess() {
-    final executable = _useAotSnapshot ? sdk.dartAotRuntime : sdk.dart;
+    final executable = _useAotSnapshot ? sdk.dartAotRuntime : sdk.ray;
     final arguments = [
       if (_useAotSnapshot)
         sdk.analysisServerAotSnapshot

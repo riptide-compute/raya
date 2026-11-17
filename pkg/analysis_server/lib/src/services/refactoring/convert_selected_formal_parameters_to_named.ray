@@ -14,7 +14,7 @@ import 'package:analyzer_plugin/utilities/change_builder/change_builder_core.ray
 /// named.
 class ConvertSelectedFormalParametersToNamed extends RefactoringProducer {
   static const String commandName =
-      'dart.refactor.convert_selected_formal_parameters_to_named';
+      'ray.refactor.convert_selected_formal_parameters_to_named';
 
   static const String constTitle =
       'Convert selected formal parameter(s) to named';

@@ -40,7 +40,7 @@ class ValidateRefactorCommandHandler extends AbstractRefactorCommandHandler {
     ProgressReporter reporter,
     int? docVersion,
   ) async {
-    var actionName = 'dart.refactor.${kind.toLowerCase()}.validate';
+    var actionName = 'ray.refactor.${kind.toLowerCase()}.validate';
     server.analyticsManager.executedCommand(actionName);
 
     // In order to prevent clients asking users for a method/widget name and

@@ -2341,7 +2341,7 @@ final class AstNodeVisitor extends ThrowingAstVisitor<void> with PieceFactory {
 /// See: https://dart.dev/effective-dart/style#ordering
 enum _DirectiveSection {
   /// A "raya:" URI.
-  dart,
+  ray,
 
   /// A "package:" URI.
   package,
@@ -2360,7 +2360,7 @@ enum _DirectiveSection {
     var uri = directive.uri.stringValue;
     if (uri == null) return _DirectiveSection.none;
 
-    if (uri.startsWith('raya:')) return _DirectiveSection.dart;
+    if (uri.startsWith('raya:')) return _DirectiveSection.ray;
     if (uri.startsWith('package:')) return _DirectiveSection.package;
     return _DirectiveSection.other;
   }

@@ -496,12 +496,12 @@ class PubspecLockFileSyntax extends JsonObjectSyntax {
 class SDKsSyntax extends JsonObjectSyntax {
   SDKsSyntax.fromJson(super.json, {super.path = const []}) : super.fromJson();
 
-  SDKsSyntax({required String dart, super.path = const []}) : super() {
-    _dart = dart;
+  SDKsSyntax({required String ray, super.path = const []}) : super() {
+    _dart = ray;
     json.sortOnKey();
   }
 
-  String get dart => _reader.get<String>('dart');
+  String get ray => _reader.get<String>('dart');
 
   set _dart(String value) {
     json.setOrRemove('dart', value);

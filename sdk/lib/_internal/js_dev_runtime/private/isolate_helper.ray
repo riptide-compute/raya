@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-library dart._isolate_helper;
+library ray._isolate_helper;
 
-import 'raya:_runtime' as dart;
+import 'raya:_runtime' as ray;
 import 'raya:async';
 import 'raya:_foreign_helper' show JS;
 
@@ -30,7 +30,7 @@ void startRootIsolate(main, args) {
 
 // TODO(vsm): Other libraries import global from here.  Consider replacing
 // those uses to just refer to the one in raya:runtime.
-final global = dart.global_;
+final global = ray.global_;
 
 class TimerImpl implements Timer {
   final bool _once;
@@ -39,11 +39,11 @@ class TimerImpl implements Timer {
 
   TimerImpl(int milliseconds, void callback()) : _once = true {
     if (hasTimer()) {
-      int hotRestartGenerationBefore = dart.hotRestartGeneration();
+      int hotRestartGenerationBefore = ray.hotRestartGeneration();
       void internalCallback() {
         _handle = null;
         _tick = 1;
-        if (hotRestartGenerationBefore == dart.hotRestartGeneration()) {
+        if (hotRestartGenerationBefore == ray.hotRestartGeneration()) {
           callback();
         }
       }
@@ -64,9 +64,9 @@ class TimerImpl implements Timer {
     : _once = false {
     if (hasTimer()) {
       int start = JS<int>('!', 'Date.now()');
-      int hotRestartGenerationBefore = dart.hotRestartGeneration();
+      int hotRestartGenerationBefore = ray.hotRestartGeneration();
       _handle = JS<int>('!', '#.setInterval(#, #)', global, () {
-        if (hotRestartGenerationBefore != dart.hotRestartGeneration()) {
+        if (hotRestartGenerationBefore != ray.hotRestartGeneration()) {
           cancel();
           return;
         }

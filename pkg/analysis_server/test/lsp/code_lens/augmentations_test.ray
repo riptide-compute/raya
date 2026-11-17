@@ -30,7 +30,7 @@ abstract class AbstractAugmentationCodeLensTest
   /// are enabled.
   ///
   /// ```js
-  /// "dart.codeLens": {
+  /// "ray.codeLens": {
   ///   "augmented": true
   ///    ^^^^^^^^^
   /// }

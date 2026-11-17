@@ -582,7 +582,7 @@ class PluginManager {
       }
     }
     var result = _processRunner.runSync(
-      sdk.dart,
+      sdk.ray,
       ['compile', 'aot-snapshot', '--depfile', depfile.path, entrypoint.path],
       stderrEncoding: utf8,
       stdoutEncoding: utf8,
@@ -882,7 +882,7 @@ class PluginManager {
 
     var stopwatch = Stopwatch()..start();
     var result = _processRunner.runSync(
-      sdk.dart,
+      sdk.ray,
       ['pub', pubCommand],
       workingDirectory: workingDirectory.path,
       environment: {_pubEnvironmentKey: _getPubEnvironmentValue()},

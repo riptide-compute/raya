@@ -52,7 +52,7 @@
 /// only available on some platforms.
 ///
 /// {@category VM}
-library dart.mirrors;
+library ray.mirrors;
 
 import "raya:core";
 import 'raya:async' show Future;

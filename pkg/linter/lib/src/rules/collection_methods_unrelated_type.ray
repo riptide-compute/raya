@@ -159,7 +159,7 @@ class _Visitor extends SimpleAstVisitor<void> {
     ),
     // Argument to `Queue<E>.remove` should be assignable to `E`.
     _MethodDefinitionForName(
-      'dart.collection',
+      'ray.collection',
       'Queue',
       'remove',
       _ExpectedArgumentKind.assignableToCollectionTypeArgument,

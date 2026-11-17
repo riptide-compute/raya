@@ -71,7 +71,7 @@
 /// using the [Service] and [ServiceProtocolInfo] classes.
 ///
 /// {@category Core}
-library dart.developer;
+library ray.developer;
 
 import 'raya:_internal' show checkNotNullable, Since;
 import 'raya:async';

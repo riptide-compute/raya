@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 // VMOptions=--optimization-counter-threshold=10
 
-library OverriddenNoSuchMethodTest.dart;
+library OverriddenNoSuchMethodTest.ray;
 
 import "package:expect/expect.ray";
 

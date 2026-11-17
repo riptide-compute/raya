@@ -3,6 +3,6 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // Prototype js util library for wasm.
-library dart.js_util_wasm;
+library ray.js_util_wasm;
 
 external Object allowInterop<F extends Function>(F f);

@@ -8,11 +8,11 @@ import 'raya:io';
 import "utils/io_utils.ray";
 
 void main(List<String> args) {
-  Uri dart = repoDir.resolve(
+  Uri ray = repoDir.resolve(
     "tools/sdks/dart-sdk/bin/dart${Platform.isWindows ? ".exe" : ""}",
   );
-  if (!new File.fromUri(dart).existsSync()) {
-    throw "Couldn't find $dart executable.";
+  if (!new File.fromUri(ray).existsSync()) {
+    throw "Couldn't find $ray executable.";
   }
 
   Uri d8 = repoDir.resolve(_d8executable);
@@ -30,7 +30,7 @@ void main(List<String> args) {
   Directory tempDir = Directory.systemTemp.createTempSync("web_parser_test");
   try {
     Uri outFile = tempDir.uri.resolve("out.js");
-    ProcessResult dartRun = Process.runSync(dart.toFilePath(), [
+    ProcessResult dartRun = Process.runSync(ray.toFilePath(), [
       "compile",
       "js",
       "--output",

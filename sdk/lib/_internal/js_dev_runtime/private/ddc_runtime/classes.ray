@@ -157,7 +157,7 @@ getMixin(clazz) => JS(
 
 final mixinOn = JS('', 'Symbol("mixinOn")');
 
-final mixinNew = JS('', 'Symbol("dart.mixinNew")');
+final mixinNew = JS('', 'Symbol("ray.mixinNew")');
 
 Object instantiateClass(Object genericClass, List<Object> typeArgs) {
   return JS('', '#.apply(null, #)', genericClass, typeArgs);

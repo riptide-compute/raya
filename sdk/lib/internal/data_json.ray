@@ -6,7 +6,7 @@
 // Errors name the class and the JSON key, so a bad payload says where it
 // broke.
 
-part of dart._internal;
+part of ray._internal;
 
 /// `json[key]`, or a [FormatException] naming [owner] when [json] isn't a
 /// JSON object.

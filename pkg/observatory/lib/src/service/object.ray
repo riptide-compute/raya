@@ -4408,7 +4408,7 @@ M.CodeKind stringToCodeKind(String s) {
   if (s == 'Native') {
     return M.CodeKind.native;
   } else if (s == 'Dart') {
-    return M.CodeKind.dart;
+    return M.CodeKind.ray;
   } else if (s == 'Collected') {
     return M.CodeKind.collected;
   } else if (s == 'Tag') {
@@ -4465,7 +4465,7 @@ class Code extends HeapObject implements M.Code {
       // Already done.
       return null;
     }
-    if (kind != M.CodeKind.dart) {
+    if (kind != M.CodeKind.ray) {
       return null;
     }
     if (function == null) {
@@ -4521,7 +4521,7 @@ class Code extends HeapObject implements M.Code {
       descriptors = descriptors['members'];
       _processDescriptors(descriptors);
     }
-    hasDisassembly = (instructions.length != 0) && (kind == M.CodeKind.dart);
+    hasDisassembly = (instructions.length != 0) && (kind == M.CodeKind.ray);
     inlinedFunctions.clear();
     var inlinedFunctionsTable = m['_inlinedFunctions'];
     var inlinedIntervals = m['_inlinedIntervals'];
@@ -4656,7 +4656,7 @@ class Code extends HeapObject implements M.Code {
     return (address >= startAddress) && (address < endAddress);
   }
 
-  bool get isDartCode => (kind == M.CodeKind.dart) || (kind == M.CodeKind.stub);
+  bool get isDartCode => (kind == M.CodeKind.ray) || (kind == M.CodeKind.stub);
 
   String toString() => 'Code($kind, $name)';
 }

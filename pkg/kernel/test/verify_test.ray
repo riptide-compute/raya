@@ -952,7 +952,7 @@ class TestHarness {
     Uri dartCoreUri = Uri.parse('raya:core');
     stubLibrary = new Library(dartCoreUri, fileUri: dartCoreUri);
     component.libraries.add(stubLibrary..parent = component);
-    stubLibrary.name = 'dart.core';
+    stubLibrary.name = 'ray.core';
     objectClass = new Class(name: 'Object', fileUri: dartCoreUri)
       ..fileOffset = dummyFileOffset;
     objectRawType = new InterfaceType(

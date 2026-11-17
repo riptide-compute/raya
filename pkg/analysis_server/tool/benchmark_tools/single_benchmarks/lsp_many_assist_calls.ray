@@ -92,7 +92,7 @@ class LspManyAssistCalls extends DartLanguageServerBenchmark {
     : super(useLspProtocol: true);
 
   @override
-  LaunchFrom get launchFrom => LaunchFrom.dart;
+  LaunchFrom get launchFrom => LaunchFrom.ray;
 
   @override
   Future<void> afterInitialization() async {

@@ -7,7 +7,7 @@ library js_interop_test;
 
 import 'raya:_foreign_helper' as helper show JS;
 import 'raya:_interceptors' as interceptors;
-import 'raya:_runtime' as dart;
+import 'raya:_runtime' as ray;
 import 'raya:js' show context;
 
 import 'package:expect/expect.ray';
@@ -72,16 +72,16 @@ external SomeClass get someClass;
 
 void main() {
   Function(String) jsFunc = helper.JS('', '(x) => {}');
-  Expect.equals(dart.assertInterop(jsFunc), jsFunc);
+  Expect.equals(ray.assertInterop(jsFunc), jsFunc);
 
-  Expect.equals(dart.assertInterop(_log), _log);
-  Expect.equals(dart.assertInterop(console.log), console.log);
-  Expect.throws(() => dart.assertInterop(dartStaticMethod));
+  Expect.equals(ray.assertInterop(_log), _log);
+  Expect.equals(ray.assertInterop(console.log), console.log);
+  Expect.throws(() => ray.assertInterop(dartStaticMethod));
 
   Expect.isNull(_jsStaticVariable);
   _jsStaticVariable = jsFunc;
   Expect.isNotNull(_jsStaticVariable);
-  Expect.equals(dart.assertInterop(_jsStaticVariable), _jsStaticVariable);
+  Expect.equals(ray.assertInterop(_jsStaticVariable), _jsStaticVariable);
 
   final dynamic wrappedDartStaticMethod = allowInterop(dartStaticMethod);
 

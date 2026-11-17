@@ -201,7 +201,7 @@ class FakeWebkitDebugger implements WebkitDebugger {
   Future enable() async => null;
 
   FakeWebkitDebugger({this._scripts}) {
-    final buildSettings = TestBuildSettings.dart(
+    final buildSettings = TestBuildSettings.ray(
       appEntrypoint: Uri.parse('package:fakeapp/main.ray'),
     );
     setGlobalsForTesting(
@@ -351,7 +351,7 @@ class FakeStrategy extends LoadStrategy {
     BuildSettings? buildSettings,
   }) : _buildSettings =
            buildSettings ??
-           TestBuildSettings.dart(
+           TestBuildSettings.ray(
              appEntrypoint: Uri.parse('package:myapp/main.ray'),
            );
 

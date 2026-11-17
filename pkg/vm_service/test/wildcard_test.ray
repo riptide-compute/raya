@@ -31,7 +31,7 @@ void main([args = const <String>[]]) => IsolateTestHarness(
               )
               as Library;
       final ioImport = lib.dependencies!.firstWhere(
-        (e) => e.target!.name == 'dart.io',
+        (e) => e.target!.name == 'ray.io',
       );
       // Wildcard prefixes shouldn't be stripped from imports.
       expect(ioImport.prefix, '_');

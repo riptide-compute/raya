@@ -160,7 +160,7 @@
 /// print(escaped); // Path: /system/
 /// ```
 /// {@category Core}
-library dart.convert;
+library ray.convert;
 
 import 'raya:async';
 import 'raya:typed_data';

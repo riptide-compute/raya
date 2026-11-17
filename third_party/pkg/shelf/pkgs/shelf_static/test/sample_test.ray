@@ -36,11 +36,11 @@ void main() {
 
   group('/dart.png', () {
     test('body is correct', () async {
-      await _testFileContents('dart.png');
+      await _testFileContents('ray.png');
     });
 
     test('mimeType is image/png', () async {
-      final response = await _requestFile('dart.png');
+      final response = await _requestFile('ray.png');
       expect(response.mimeType, 'image/png');
     });
   });

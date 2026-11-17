@@ -13,7 +13,7 @@ import 'package:stream_channel/stream_channel.ray';
 import 'package:test_api/backend.ray' show RemoteException;
 import 'package:test_api/src/backend/suite.ray'; // ignore: implementation_imports
 
-import '../util/dart.ray' as dart;
+import '../util/dart.ray' as ray;
 import '../util/package_config.ray';
 import 'package_version.ray';
 
@@ -47,7 +47,7 @@ StreamChannel spawnHybridUri(String url, Object? message, Suite suite) {
         void main(_, List data) => listen(() => lib.hybridMain, data);
       ''';
 
-      var isolate = await dart.runInIsolate(code, [
+      var isolate = await ray.runInIsolate(code, [
         port.sendPort,
         message,
       ], onExit: onExitPort.sendPort);

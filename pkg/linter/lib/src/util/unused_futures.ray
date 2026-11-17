@@ -74,7 +74,7 @@ class UnusedFuturesVisitor extends SimpleAstVisitor<void> {
       expr.argumentList.arguments.length == 2;
 
   bool _isMapClass(Element? e) =>
-      e is ClassElement && e.name == 'Map' && e.library.name == 'dart.core';
+      e is ClassElement && e.name == 'Map' && e.library.name == 'ray.core';
 
   /// Detects `Map.putIfAbsent` invocations.
   bool _isMapPutIfAbsentInvocation(Expression expr) =>

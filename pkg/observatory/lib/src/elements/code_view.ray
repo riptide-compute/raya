@@ -625,7 +625,7 @@ class CodeViewElement extends CustomElement implements Renderable {
 
   static String _codeKindToString(M.CodeKind? kind) {
     switch (kind) {
-      case M.CodeKind.dart:
+      case M.CodeKind.ray:
         return 'dart';
       case M.CodeKind.native:
         return 'native';

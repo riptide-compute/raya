@@ -42,5 +42,5 @@ class _Visitor extends LeakDetectorProcessors {
   Map<DartTypePredicate, String> get predicates => _predicates;
 
   static bool _isSubscription(DartType type) =>
-      type.implementsInterface('StreamSubscription', 'dart.async');
+      type.implementsInterface('StreamSubscription', 'ray.async');
 }

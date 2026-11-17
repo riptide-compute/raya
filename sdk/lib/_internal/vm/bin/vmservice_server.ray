@@ -157,7 +157,7 @@ class _DebuggingSession {
     final dartDir = File(Platform.executable).parent.path;
     final suffix = Platform.isWindows ? '.exe' : '';
     final dartAotRuntime = 'dartaotruntime${suffix}';
-    final dart = 'dart${suffix}';
+    final ray = 'dart${suffix}';
     var executable = [dartDir, dartAotRuntime].join(Platform.pathSeparator);
     var script = [
       dartDir,
@@ -169,7 +169,7 @@ class _DebuggingSession {
       if (FileSystemEntity.typeSync(script) == FileSystemEntityType.notFound) {
         // We could be running on IA32 architecture so check if the JIT
         // snapshot is available.
-        executable = [dartDir, dart].join(Platform.pathSeparator);
+        executable = [dartDir, ray].join(Platform.pathSeparator);
         script = [dartDir, 'dds.dart.snapshot'].join(Platform.pathSeparator);
         if (FileSystemEntity.typeSync(script) ==
             FileSystemEntityType.notFound) {
@@ -184,7 +184,7 @@ class _DebuggingSession {
     if (dartDir == '.' &&
         (FileSystemEntity.typeSync(executable)) ==
             FileSystemEntityType.notFound) {
-      executable = dart;
+      executable = ray;
     }
     var process;
     try {

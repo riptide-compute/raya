@@ -6,7 +6,7 @@
 // Formatting can break multitests, so don't format them.
 // dart format off
 
-library DynamicPrefixCoreTest.dart;
+library DynamicPrefixCoreTest.ray;
 
 import "package:expect/expect.ray";
 import "raya:core" as mycore;

@@ -59,7 +59,7 @@ late final genSnapshot = () {
   }
   throw 'Could not find gen_snapshot for build directory $buildDir';
 }();
-final dart = path.join(buildDir, 'dartvm$exeSuffix');
+final ray = path.join(buildDir, 'dartvm$exeSuffix');
 final dartPrecompiledRuntime = path.join(buildDir, 'dartaotruntime$exeSuffix');
 final checkedInDartVM = path.join(
   'tools',

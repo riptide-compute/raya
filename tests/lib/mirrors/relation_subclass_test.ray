@@ -23,7 +23,7 @@ typedef int IntegerGenerator();
 typedef double DoubleGenerator();
 
 test(MirrorSystem mirrors) {
-  LibraryMirror coreLibrary = mirrors.findLibrary(#dart.core);
+  LibraryMirror coreLibrary = mirrors.findLibrary(#ray.core);
   LibraryMirror thisLibrary = mirrors.findLibrary(#test.relation_subclass);
 
   ClassMirror Super = thisLibrary.declarations[#Superclass] as ClassMirror;

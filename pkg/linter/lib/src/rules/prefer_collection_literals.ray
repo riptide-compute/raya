@@ -109,7 +109,7 @@ extension on Expression {
 }
 
 extension on DartType? {
-  bool get isTypeHashMap => isSameAs('LinkedHashMap', 'dart.collection');
+  bool get isTypeHashMap => isSameAs('LinkedHashMap', 'ray.collection');
 
-  bool get isTypeHashSet => isSameAs('LinkedHashSet', 'dart.collection');
+  bool get isTypeHashSet => isSameAs('LinkedHashSet', 'ray.collection');
 }

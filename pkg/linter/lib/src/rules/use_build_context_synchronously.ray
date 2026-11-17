@@ -970,36 +970,36 @@ class _Visitor extends SimpleAstVisitor<void> {
   static const protectedConstructors = [
     // Future constructors.
     // Protect the unnamed constructor as both `Future()` and `Future.new()`.
-    ProtectedFunction('dart.async', 'Future', null, positional: [0]),
-    ProtectedFunction('dart.async', 'Future', 'new', positional: [0]),
-    ProtectedFunction('dart.async', 'Future', 'delayed', positional: [1]),
-    ProtectedFunction('dart.async', 'Future', 'microtask', positional: [0]),
+    ProtectedFunction('ray.async', 'Future', null, positional: [0]),
+    ProtectedFunction('ray.async', 'Future', 'new', positional: [0]),
+    ProtectedFunction('ray.async', 'Future', 'delayed', positional: [1]),
+    ProtectedFunction('ray.async', 'Future', 'microtask', positional: [0]),
 
     // Stream constructors.
     ProtectedFunction(
-      'dart.async',
+      'ray.async',
       'Stream',
       'eventTransformed',
       positional: [1],
     ),
-    ProtectedFunction('dart.async', 'Stream', 'multi', positional: [0]),
-    ProtectedFunction('dart.async', 'Stream', 'periodic', positional: [1]),
+    ProtectedFunction('ray.async', 'Stream', 'multi', positional: [0]),
+    ProtectedFunction('ray.async', 'Stream', 'periodic', positional: [1]),
 
     // StreamController constructors.
     ProtectedFunction(
-      'dart.async',
+      'ray.async',
       'StreamController',
       null,
       named: ['onListen', 'onPause', 'onResume', 'onCancel'],
     ),
     ProtectedFunction(
-      'dart.async',
+      'ray.async',
       'StreamController',
       'new',
       named: ['onListen', 'onPause', 'onResume', 'onCancel'],
     ),
     ProtectedFunction(
-      'dart.async',
+      'ray.async',
       'StreamController',
       'broadcast',
       named: ['onListen', 'onCancel'],
@@ -1009,100 +1009,100 @@ class _Visitor extends SimpleAstVisitor<void> {
   static const protectedInstanceMethods = [
     // Future instance methods.
     ProtectedFunction(
-      'dart.async',
+      'ray.async',
       'Future',
       'catchError',
       positional: [0],
       named: ['test'],
     ),
     ProtectedFunction(
-      'dart.async',
+      'ray.async',
       'Future',
       'onError',
       positional: [0],
       named: ['test'],
     ),
     ProtectedFunction(
-      'dart.async',
+      'ray.async',
       'Future',
       'then',
       positional: [0],
       named: ['onError'],
     ),
-    ProtectedFunction('dart.async', 'Future', 'timeout', named: ['onTimeout']),
-    ProtectedFunction('dart.async', 'Future', 'whenComplete', positional: [0]),
+    ProtectedFunction('ray.async', 'Future', 'timeout', named: ['onTimeout']),
+    ProtectedFunction('ray.async', 'Future', 'whenComplete', positional: [0]),
 
     // Stream instance methods.
-    ProtectedFunction('dart.async', 'Stream', 'any', positional: [0]),
+    ProtectedFunction('ray.async', 'Stream', 'any', positional: [0]),
     ProtectedFunction(
-      'dart.async',
+      'ray.async',
       'Stream',
       'asBroadcastStream',
       named: ['onListen', 'onCancel'],
     ),
-    ProtectedFunction('dart.async', 'Stream', 'asyncExpand', positional: [0]),
-    ProtectedFunction('dart.async', 'Stream', 'asyncMap', positional: [0]),
-    ProtectedFunction('dart.async', 'Stream', 'distinct', positional: [0]),
-    ProtectedFunction('dart.async', 'Stream', 'expand', positional: [0]),
+    ProtectedFunction('ray.async', 'Stream', 'asyncExpand', positional: [0]),
+    ProtectedFunction('ray.async', 'Stream', 'asyncMap', positional: [0]),
+    ProtectedFunction('ray.async', 'Stream', 'distinct', positional: [0]),
+    ProtectedFunction('ray.async', 'Stream', 'expand', positional: [0]),
     ProtectedFunction(
-      'dart.async',
+      'ray.async',
       'Stream',
       'firstWhere',
       positional: [0],
       named: ['orElse'],
     ),
-    ProtectedFunction('dart.async', 'Stream', 'fold', positional: [1]),
-    ProtectedFunction('dart.async', 'Stream', 'forEach', positional: [0]),
+    ProtectedFunction('ray.async', 'Stream', 'fold', positional: [1]),
+    ProtectedFunction('ray.async', 'Stream', 'forEach', positional: [0]),
     ProtectedFunction(
-      'dart.async',
+      'ray.async',
       'Stream',
       'handleError',
       positional: [0],
       named: ['test'],
     ),
     ProtectedFunction(
-      'dart.async',
+      'ray.async',
       'Stream',
       'lastWhere',
       positional: [0],
       named: ['orElse'],
     ),
     ProtectedFunction(
-      'dart.async',
+      'ray.async',
       'Stream',
       'listen',
       positional: [0],
       named: ['onError', 'onDone'],
     ),
-    ProtectedFunction('dart.async', 'Stream', 'map', positional: [0]),
-    ProtectedFunction('dart.async', 'Stream', 'reduce', positional: [0]),
+    ProtectedFunction('ray.async', 'Stream', 'map', positional: [0]),
+    ProtectedFunction('ray.async', 'Stream', 'reduce', positional: [0]),
     ProtectedFunction(
-      'dart.async',
+      'ray.async',
       'Stream',
       'singleWhere',
       positional: [0],
       named: ['orElse'],
     ),
-    ProtectedFunction('dart.async', 'Stream', 'skipWhile', positional: [0]),
-    ProtectedFunction('dart.async', 'Stream', 'takeWhile', positional: [0]),
-    ProtectedFunction('dart.async', 'Stream', 'timeout', named: ['onTimeout']),
-    ProtectedFunction('dart.async', 'Stream', 'where', positional: [0]),
+    ProtectedFunction('ray.async', 'Stream', 'skipWhile', positional: [0]),
+    ProtectedFunction('ray.async', 'Stream', 'takeWhile', positional: [0]),
+    ProtectedFunction('ray.async', 'Stream', 'timeout', named: ['onTimeout']),
+    ProtectedFunction('ray.async', 'Stream', 'where', positional: [0]),
 
     // StreamSubscription instance methods.
     ProtectedFunction(
-      'dart.async',
+      'ray.async',
       'StreamSubscription',
       'onData',
       positional: [0],
     ),
     ProtectedFunction(
-      'dart.async',
+      'ray.async',
       'StreamSubscription',
       'onDone',
       positional: [0],
     ),
     ProtectedFunction(
-      'dart.async',
+      'ray.async',
       'StreamSubscription',
       'onError',
       positional: [0],
@@ -1111,9 +1111,9 @@ class _Visitor extends SimpleAstVisitor<void> {
 
   static const protectedStaticMethods = [
     // Future static methods.
-    ProtectedFunction('dart.async', 'Future', 'doWhile', positional: [0]),
-    ProtectedFunction('dart.async', 'Future', 'forEach', positional: [1]),
-    ProtectedFunction('dart.async', 'Future', 'wait', named: ['cleanUp']),
+    ProtectedFunction('ray.async', 'Future', 'doWhile', positional: [0]),
+    ProtectedFunction('ray.async', 'Future', 'forEach', positional: [1]),
+    ProtectedFunction('ray.async', 'Future', 'wait', named: ['cleanUp']),
   ];
 
   final MultiAnalysisRule rule;

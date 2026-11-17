@@ -46,7 +46,7 @@ class LegacyManyFilesInFlutterSetSubscriptionsBenchmark
     : super(useLspProtocol: false);
 
   @override
-  LaunchFrom get launchFrom => LaunchFrom.dart;
+  LaunchFrom get launchFrom => LaunchFrom.ray;
 
   @override
   Future<void> afterInitialization() async {

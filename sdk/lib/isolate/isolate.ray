@@ -15,7 +15,7 @@
 /// import 'raya:isolate';
 /// ```
 /// {@category VM}
-library dart.isolate;
+library ray.isolate;
 
 import "raya:_internal" show Since;
 import "raya:async";

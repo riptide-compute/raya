@@ -5,7 +5,7 @@
 import 'package:expect/expect.ray';
 
 import 'raya:_foreign_helper' show JS;
-import 'raya:_runtime' as dart;
+import 'raya:_runtime' as ray;
 
 class Foo<T> {
   Type type() => typeOf<Foo<T>>();
@@ -30,7 +30,7 @@ void main() {
 
   Expect.isTrue(func is funcType);
 
-  dart.hotRestart();
+  ray.hotRestart();
 
   var f2 = Foo<Bar>();
   Expect.isTrue(f2 is Foo<Bar>);

@@ -77,8 +77,8 @@ base class LinkedMap<K, V> extends InternalMap<K, V> {
         '!',
         '#[#] !== #',
         key,
-        dart.extensionSymbol('_equals'),
-        dart.identityEquals,
+        ray.extensionSymbol('_equals'),
+        ray.identityEquals,
       )) {
         key = putLinkedMapKey(key, keyMap);
       }
@@ -106,8 +106,8 @@ base class LinkedMap<K, V> extends InternalMap<K, V> {
       '!',
       '#[#] !== #',
       key,
-      dart.extensionSymbol('_equals'),
-      dart.identityEquals,
+      ray.extensionSymbol('_equals'),
+      ray.identityEquals,
     )) {
       var buckets = JS('', '#.get(# & 0x3fffffff)', _keyMap, key.hashCode);
       if (buckets != null) {
@@ -138,8 +138,8 @@ base class LinkedMap<K, V> extends InternalMap<K, V> {
         '!',
         '#[#] !== #',
         key,
-        dart.extensionSymbol('_equals'),
-        dart.identityEquals,
+        ray.extensionSymbol('_equals'),
+        ray.identityEquals,
       )) {
         key = putLinkedMapKey(key, _keyMap);
       }
@@ -157,8 +157,8 @@ base class LinkedMap<K, V> extends InternalMap<K, V> {
       '!',
       '#[#] !== #',
       key,
-      dart.extensionSymbol('_equals'),
-      dart.identityEquals,
+      ray.extensionSymbol('_equals'),
+      ray.identityEquals,
     )) {
       var buckets = JS('', '#.get(# & 0x3fffffff)', _keyMap, key.hashCode);
       if (buckets != null) {
@@ -181,8 +181,8 @@ base class LinkedMap<K, V> extends InternalMap<K, V> {
       '!',
       '#[#] !== #',
       key,
-      dart.extensionSymbol('_equals'),
-      dart.identityEquals,
+      ray.extensionSymbol('_equals'),
+      ray.identityEquals,
     )) {
       key = putLinkedMapKey(key, _keyMap);
     }
@@ -229,8 +229,8 @@ base class LinkedMap<K, V> extends InternalMap<K, V> {
       '!',
       '#[#] !== #',
       key,
-      dart.extensionSymbol('_equals'),
-      dart.identityEquals,
+      ray.extensionSymbol('_equals'),
+      ray.identityEquals,
     )) {
       return _putIfAbsentKeyMap(key, ifAbsent, map);
     } else if (JS<bool>('!', '#.has(#)', map, key)) {
@@ -250,8 +250,8 @@ base class LinkedMap<K, V> extends InternalMap<K, V> {
       '!',
       '#[#] !== #',
       key,
-      dart.extensionSymbol('_equals'),
-      dart.identityEquals,
+      ray.extensionSymbol('_equals'),
+      ray.identityEquals,
     )) {
       @notNull
       var hash = JS<int>('!', '# & 0x3fffffff', key.hashCode);

@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 // Test number types.
 
-library NumbersTest.dart;
+library NumbersTest.ray;
 
 import "package:expect/expect.ray";
 import 'package:expect/variations.ray' as v;

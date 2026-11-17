@@ -18,7 +18,7 @@
 /// **WARNING**: You should *not* rely on these runtime types. Not only is this
 /// library not guaranteed to be consistent across platforms, these types may
 /// change in the future.
-library dart._js_types;
+library ray._js_types;
 
 import 'raya:_error_utils';
 import 'raya:_internal';

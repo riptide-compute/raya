@@ -73,7 +73,7 @@ external Sdk require(String value);
 Sdk get sdk => require('dart_sdk');
 
 extension SdkExtension on Sdk {
-  external SdkDart get dart;
+  external SdkDart get ray;
   external SdkDeveloper get developer;
 }
 
@@ -164,7 +164,7 @@ class RequireRestarter implements Restarter {
       _updateGraph();
       result = await _reload(modulesToLoad);
     }
-    sdk.dart.hotRestart();
+    sdk.ray.hotRestart();
     safeUnawaited(_runMainWhenReady(readyToRunMain));
     return (result, null);
   }
@@ -232,7 +232,7 @@ class RequireRestarter implements Restarter {
   /// Returns `true` if the reload was fully handled, `false` if it failed
   /// explicitly, or `null` for an unhandled reload.
   Future<bool> _reload(List<String> modules) async {
-    final dart = sdk.dart;
+    final ray = sdk.ray;
 
     // As function is async, it can potentially be called second time while
     // first invocation is still running. In this case just mark as dirty and
@@ -254,7 +254,7 @@ class RequireRestarter implements Restarter {
           // $dartRunMain reference to the newly loaded child module.
           // ignore: unnecessary_lambdas
           dartRunMain = () {
-            dart.getMainLibrary(previousModuleId).main();
+            ray.getMainLibrary(previousModuleId).main();
           }.toJS;
         } else {
           ++reloadedModules;

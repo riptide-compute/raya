@@ -1883,7 +1883,7 @@ class ElementAnnotationImpl
   /// Return `true` if this is an annotation of the form
   /// `@pragma("vm:entry-point")`.
   bool get isPragmaVmEntryPoint {
-    if (_isConstructor(libraryName: 'dart.core', className: 'pragma')) {
+    if (_isConstructor(libraryName: 'ray.core', className: 'pragma')) {
       var value = computeConstantValue();
       var nameValue = value?.getField('name');
       return nameValue?.toStringValue() == 'vm:entry-point';
@@ -2000,7 +2000,7 @@ class ElementAnnotationImpl
   }
 
   bool _isDartCoreGetter(String name) {
-    return _isTopGetter(libraryName: 'dart.core', name: name);
+    return _isTopGetter(libraryName: 'ray.core', name: name);
   }
 
   bool _isPackageMetaConstructor(String className) {
@@ -7026,11 +7026,11 @@ class LibraryElementImpl extends ElementImpl
 
   @override
   @trackedIndirectly
-  bool get isDartAsync => name == "dart.async";
+  bool get isDartAsync => name == "ray.async";
 
   @override
   @trackedIndirectly
-  bool get isDartCore => name == "dart.core";
+  bool get isDartCore => name == "ray.core";
 
   @override
   @trackedIndirectly

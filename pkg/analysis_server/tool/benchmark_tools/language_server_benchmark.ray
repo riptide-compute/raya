@@ -282,7 +282,7 @@ abstract class DartLanguageServerBenchmark {
           '--port=9102',
           ...cacheFolderArgs,
         ]);
-      case LaunchFrom.dart:
+      case LaunchFrom.ray:
         // TODO(jensj): Option of wrapping in `perf record -g` call.
         p = await Process.start(executableToUse, [
           'language-server',
@@ -301,8 +301,8 @@ abstract class DartLanguageServerBenchmark {
         }
 
         // TODO(jensj): Option of passing --profiler
-        Uri dart = Uri.base.resolveUri(Uri.file(executableToUse));
-        File aotRuntime = File.fromUri(dart.resolve('dartaotruntime'));
+        Uri ray = Uri.base.resolveUri(Uri.file(executableToUse));
+        File aotRuntime = File.fromUri(ray.resolve('dartaotruntime'));
         if (!aotRuntime.existsSync()) {
           throw "Couldn't find 'dartaotruntime' expected it at $aotRuntime";
         }
@@ -504,7 +504,7 @@ class DurationInfo {
   new(this.name, this.duration);
 }
 
-enum LaunchFrom { source, dart, aot, aotWithPerf }
+enum LaunchFrom { source, ray, aot, aotWithPerf }
 
 class MemoryInfo {
   final String name;

@@ -246,9 +246,9 @@ Matcher _isRune(String char) {
 
 /// Parses [dart], which should be a string literal, into a
 /// [StringLiteralIterator].
-StringLiteralIterator _parse(String dart) {
+StringLiteralIterator _parse(String ray) {
   var declaration =
-      parseString(content: 'final str = $dart;').unit.declarations.single
+      parseString(content: 'final str = $ray;').unit.declarations.single
           as TopLevelVariableDeclaration;
   var literal = declaration.variables.variables.single.initializer;
   return StringLiteralIterator(literal as StringLiteral);

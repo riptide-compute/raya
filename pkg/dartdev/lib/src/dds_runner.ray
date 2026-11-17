@@ -25,7 +25,7 @@ class DDSRunner {
     void printError(String details) =>
         stderr.writeln('Could not start the VM service:\n$details');
 
-    final sdkDir = dirname(sdk.dart);
+    final sdkDir = dirname(sdk.ray);
     final fullSdk = sdkDir.endsWith('bin');
     var execName = fullSdk
         ? sdk.dartAotRuntime

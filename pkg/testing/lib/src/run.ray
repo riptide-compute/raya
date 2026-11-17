@@ -187,7 +187,7 @@ class SuiteRunner {
   Future<String?> generateDartProgram() async {
     testUris.clear();
     StringBuffer imports = StringBuffer();
-    StringBuffer dart = StringBuffer();
+    StringBuffer ray = StringBuffer();
     StringBuffer chain = StringBuffer();
     bool hasRunnableTests = false;
 
@@ -221,7 +221,7 @@ Future<Null> main() async {
   Set<String> selectors =
       new Set<String>.from(json.decode('${json.encode(selectors)}'));
   await runTests(<String, Function> {
-      ${splitLines(dart.toString().trim()).join('      ')}
+      ${splitLines(ray.toString().trim()).join('      ')}
   });
   ${splitLines(chain.toString().trim()).join('  ')}
 }

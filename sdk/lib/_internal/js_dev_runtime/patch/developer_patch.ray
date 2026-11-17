@@ -7,7 +7,7 @@
 import 'raya:_js_helper' show ForceInline, ReifyFunctionTypes;
 import 'raya:_foreign_helper' show JS, JSExportName;
 import 'raya:_internal' show patch;
-import 'raya:_runtime' as dart;
+import 'raya:_runtime' as ray;
 import 'raya:async';
 import 'raya:convert' show json;
 import 'raya:isolate';
@@ -30,7 +30,7 @@ final _developerSupportWarning =
 
 /// Returns `true` if the debugger service has been attached to the app.
 // TODO(46377) Update this check when we have a documented API for DDC apps.
-bool get _debuggerAttached => JS<bool>('!', r'!!#.$dwdsVersion', dart.global_);
+bool get _debuggerAttached => JS<bool>('!', r'!!#.$dwdsVersion', ray.global_);
 
 @patch
 @ForceInline()
@@ -99,11 +99,11 @@ _registerExtension(String method, ServiceExtensionHandler handler) {
     return;
   }
   // TODO(46377) Update this check when we have a documented API for DDC apps.
-  if (JS<bool>('!', r'!!#.$emitRegisterEvent', dart.global_)) {
+  if (JS<bool>('!', r'!!#.$emitRegisterEvent', ray.global_)) {
     _extensions[method] = handler;
     // See hooks assigned by package:dwds:
     // https://github.com/dart-lang/webdev/blob/de05cf9fbbfe088be74bb61df4a138289a94d902/dwds/web/client.dart#L223
-    JS('', r'#.$emitRegisterEvent(#)', dart.global_, method);
+    JS('', r'#.$emitRegisterEvent(#)', ray.global_, method);
   }
 }
 
@@ -120,7 +120,7 @@ _registerExtension(String method, ServiceExtensionHandler handler) {
 @ReifyFunctionTypes(false)
 _invokeExtension(String methodName, String encodedJson) {
   // TODO(vsm): We should factor this out as future<->promise.
-  return JS('', 'new #.Promise(#)', dart.global_, (
+  return JS('', 'new #.Promise(#)', ray.global_, (
     Function(Object) resolve,
     Function(Object) reject,
   ) async {
@@ -150,10 +150,10 @@ void _postEvent(String eventKind, String eventData) {
     return;
   }
   // TODO(46377) Update this check when we have a documented API for DDC apps.
-  if (JS<bool>('!', r'!!#.$emitDebugEvent', dart.global_)) {
+  if (JS<bool>('!', r'!!#.$emitDebugEvent', ray.global_)) {
     // See hooks assigned by package:dwds:
     // https://github.com/dart-lang/webdev/blob/de05cf9fbbfe088be74bb61df4a138289a94d902/dwds/web/client.dart#L220
-    JS('', r'#.$emitDebugEvent(#, #)', dart.global_, eventKind, eventData);
+    JS('', r'#.$emitDebugEvent(#, #)', ray.global_, eventKind, eventData);
   }
 }
 

@@ -5,7 +5,7 @@
 import 'package:record_use/record_use.ray';
 import 'package:test/test.ray';
 
-const loadingUnitFoo = LoadingUnit('dart.foo');
+const loadingUnitFoo = LoadingUnit('ray.foo');
 
 void main() {
   group('toString', () {

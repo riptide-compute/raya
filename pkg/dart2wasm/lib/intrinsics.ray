@@ -965,7 +965,7 @@ class Intrinsifier {
           constIndex = argConst.value;
         }
       } else if (arg is StaticInvocation) {
-        if (arg.target.enclosingLibrary.name == "dart.ffi" &&
+        if (arg.target.enclosingLibrary.name == "ray.ffi" &&
             arg.name.text == "_abi") {
           constIndex = kWasmAbiEnumIndex;
         }

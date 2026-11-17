@@ -25,11 +25,11 @@ enum InlayHintsParameterNamesMode {
 /// all, disabling all, or setting their own preferences.
 ///
 /// ```js
-/// "dart.codeLens": true, // Enables all CodeLens
+/// "ray.codeLens": true, // Enables all CodeLens
 ///
-/// "dart.codeLens": false, // Disables all CodeLens
+/// "ray.codeLens": false, // Disables all CodeLens
 ///
-/// "dart.codeLens": {
+/// "ray.codeLens": {
 ///   "augmented": false, // Disables augmented but otherwise keeps defaults.
 /// }
 /// ```
@@ -179,11 +179,11 @@ class LspClientConfiguration {
 /// enabling all, disabling all, or setting their own individual preferences.
 ///
 /// ```js
-/// "dart.inlayHints": true, // Enables all Inlay Hints
+/// "ray.inlayHints": true, // Enables all Inlay Hints
 ///
-/// "dart.inlayHints": false, // Disables all Inlay Hints
+/// "ray.inlayHints": false, // Disables all Inlay Hints
 ///
-/// "dart.inlayHints": {
+/// "ray.inlayHints": {
 ///   "dotShorthandTypes": { "enabled": true },
 ///   "parameterNames": { "enabled": "literal" },
 ///   "parameterTypes": { "enabled": true },

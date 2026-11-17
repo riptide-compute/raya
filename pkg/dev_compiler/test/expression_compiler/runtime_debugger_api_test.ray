@@ -199,7 +199,7 @@ void runSharedTests(
           breakpointId: 'OnScheduleMain',
           // Query a user definition to test if it's initialized.
           expression:
-              'dart.getClassMetadata("package:eval_test/test.ray", "DerivedClass")',
+              'ray.getClassMetadata("package:eval_test/test.ray", "DerivedClass")',
           expectedResult: {
             'className': 'DerivedClass',
             'superClassName': 'BaseClass',
@@ -261,7 +261,7 @@ void runSharedTests(
     test('getClassMetadata (object)', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getClassMetadata("raya:core", "Object")',
+        expression: 'ray.getClassMetadata("raya:core", "Object")',
         expectedResult: {
           'className': 'Object',
           'fields': {},
@@ -283,7 +283,7 @@ void runSharedTests(
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
         expression:
-            'dart.getClassMetadata("package:eval_test/test.ray", "BaseClass", base)',
+            'ray.getClassMetadata("package:eval_test/test.ray", "BaseClass", base)',
         expectedResult: {
           'className': 'BaseClass',
           'superClassName': 'Object',
@@ -344,7 +344,7 @@ void runSharedTests(
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
         expression:
-            'dart.getClassMetadata("package:eval_test/test.ray", "DerivedClass")',
+            'ray.getClassMetadata("package:eval_test/test.ray", "DerivedClass")',
         expectedResult: {
           'className': 'DerivedClass',
           'superClassName': 'BaseClass',
@@ -379,7 +379,7 @@ void runSharedTests(
     test('getClassMetadata (Record)', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getClassMetadata("raya:core", "Record")',
+        expression: 'ray.getClassMetadata("raya:core", "Record")',
         expectedResult: {
           'className': 'Record',
           'superClassName': 'Object',
@@ -402,7 +402,7 @@ void runSharedTests(
     test('getObjectMetadata (int)', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getObjectMetadata(x)',
+        expression: 'ray.getObjectMetadata(x)',
         expectedResult: {},
       );
     });
@@ -410,7 +410,7 @@ void runSharedTests(
     test('getObjectMetadata (object)', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getObjectMetadata(object)',
+        expression: 'ray.getObjectMetadata(object)',
         expectedResult: {
           'className': 'Object',
           'libraryId': 'raya:core',
@@ -423,7 +423,7 @@ void runSharedTests(
     test('getObjectMetadata (object of derived class)', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getObjectMetadata(base)',
+        expression: 'ray.getObjectMetadata(base)',
         expectedResult: {
           'className': 'BaseClass<int>',
           'libraryId': 'package:eval_test/test.ray',
@@ -436,7 +436,7 @@ void runSharedTests(
     test('getObjectMetadata (Set)', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getObjectMetadata(set)',
+        expression: 'ray.getObjectMetadata(set)',
         expectedResult: {
           'className': 'LinkedSet<String>',
           'libraryId': 'raya:_js_helper',
@@ -449,7 +449,7 @@ void runSharedTests(
     test('getObjectMetadata (List)', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getObjectMetadata(list)',
+        expression: 'ray.getObjectMetadata(list)',
         expectedResult: {
           'className': 'JSArray<int>',
           'libraryId': 'raya:_interceptors',
@@ -462,7 +462,7 @@ void runSharedTests(
     test('getObjectMetadata (Map)', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getObjectMetadata(map)',
+        expression: 'ray.getObjectMetadata(map)',
         expectedResult: {
           'className': 'IdentityMap<String, int>',
           'libraryId': 'raya:_js_helper',
@@ -475,7 +475,7 @@ void runSharedTests(
     test('getObjectMetadata (Stream)', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getObjectMetadata(stream)',
+        expression: 'ray.getObjectMetadata(stream)',
         expectedResult: {
           'className': '_MultiStream<int>',
           'libraryId': 'raya:async',
@@ -488,7 +488,7 @@ void runSharedTests(
     test('getObjectMetadata (Record)', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getObjectMetadata(record)',
+        expression: 'ray.getObjectMetadata(record)',
         expectedResult: {
           'className': 'Record',
           'libraryId': 'raya:core',
@@ -501,7 +501,7 @@ void runSharedTests(
     test('getObjectMetadata (LegacyJavaScriptObject)', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getObjectMetadata({})',
+        expression: 'ray.getObjectMetadata({})',
         expectedResult: {
           'className': 'LegacyJavaScriptObject',
           'libraryId': 'raya:_interceptors',
@@ -513,7 +513,7 @@ void runSharedTests(
     test('getObjectMetadata (NativeError)', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getObjectMetadata(new Error())',
+        expression: 'ray.getObjectMetadata(new Error())',
         expectedResult: {
           'className': 'NativeError',
           'libraryId': 'raya:_interceptors',
@@ -525,7 +525,7 @@ void runSharedTests(
     test('getObjectMetadata (DartError)', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getObjectMetadata(error)',
+        expression: 'ray.getObjectMetadata(error)',
         expectedResult: {
           'className': 'NativeError',
           'libraryId': 'raya:_interceptors',
@@ -557,7 +557,7 @@ void runSharedTests(
       );
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getObjectMetadata(xType)',
+        expression: 'ray.getObjectMetadata(xType)',
         expectedResult: {
           'className': 'Type',
           'libraryId': 'raya:core',
@@ -574,7 +574,7 @@ void runSharedTests(
       );
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getObjectMetadata(baseType)',
+        expression: 'ray.getObjectMetadata(baseType)',
         expectedResult: {
           'className': 'Type',
           'libraryId': 'raya:core',
@@ -591,7 +591,7 @@ void runSharedTests(
       );
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getObjectMetadata(baseTypeType)',
+        expression: 'ray.getObjectMetadata(baseTypeType)',
         expectedResult: {
           'className': 'Type',
           'libraryId': 'raya:core',
@@ -608,7 +608,7 @@ void runSharedTests(
       );
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getObjectMetadata(setType)',
+        expression: 'ray.getObjectMetadata(setType)',
         expectedResult: {
           'className': 'Type',
           'libraryId': 'raya:core',
@@ -625,7 +625,7 @@ void runSharedTests(
       );
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getObjectMetadata(listType)',
+        expression: 'ray.getObjectMetadata(listType)',
         expectedResult: {
           'className': 'Type',
           'libraryId': 'raya:core',
@@ -642,7 +642,7 @@ void runSharedTests(
       );
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getObjectMetadata(mapType)',
+        expression: 'ray.getObjectMetadata(mapType)',
         expectedResult: {
           'className': 'Type',
           'libraryId': 'raya:core',
@@ -661,7 +661,7 @@ void runSharedTests(
 
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getObjectMetadata(recordType)',
+        expression: 'ray.getObjectMetadata(recordType)',
         expectedResult: {
           'className': 'Type',
           'libraryId': 'raya:core',
@@ -686,7 +686,7 @@ void runSharedTests(
     test('getObjectFieldNames (object)', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getObjectFieldNames(object)',
+        expression: 'ray.getObjectFieldNames(object)',
         expectedResult: [],
       );
     });
@@ -694,7 +694,7 @@ void runSharedTests(
     test('getObjectFieldNames (derived class)', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getObjectFieldNames(derived)',
+        expression: 'ray.getObjectFieldNames(derived)',
         expectedResult: [
           '_field',
           '_newPrivateField',
@@ -715,7 +715,7 @@ void runSharedTests(
     test('getObjectFieldNames (base class)', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getObjectFieldNames(base)',
+        expression: 'ray.getObjectFieldNames(base)',
         expectedResult: [
           '_field',
           '_privateExtensionTypeField',
@@ -734,7 +734,7 @@ void runSharedTests(
     test('getSetElements', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getSetElements(set)',
+        expression: 'ray.getSetElements(set)',
         expectedResult: {
           'entries': ['a', 'b', 'c'],
         },
@@ -744,7 +744,7 @@ void runSharedTests(
     test('getMapElements', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getMapElements(map)',
+        expression: 'ray.getMapElements(map)',
         expectedResult: {
           'keys': ['a', 'b'],
           'values': [1, 2],
@@ -755,7 +755,7 @@ void runSharedTests(
     test('getRecordFields', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getRecordFields(record)',
+        expression: 'ray.getRecordFields(record)',
         expectedResult: {
           'positionalCount': 2,
           'named': ['name'],
@@ -768,7 +768,7 @@ void runSharedTests(
     test('getRecordTypeFields', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getRecordTypeFields(recordType)',
+        expression: 'ray.getRecordTypeFields(recordType)',
         expectedResult: {
           'positionalCount': 2,
           'named': ['name'],
@@ -816,19 +816,19 @@ void runSharedTests(
     test('getSubRange (set)', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getSubRange(set, 0, 3)',
+        expression: 'ray.getSubRange(set, 0, 3)',
         expectedResult: ['a', 'b', 'c'],
       );
 
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getSubRange(set, 1, 2)',
+        expression: 'ray.getSubRange(set, 1, 2)',
         expectedResult: ['b', 'c'],
       );
 
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getSubRange(set, 1, 5)',
+        expression: 'ray.getSubRange(set, 1, 5)',
         expectedResult: ['b', 'c'],
       );
     });
@@ -836,19 +836,19 @@ void runSharedTests(
     test('getSubRange (list)', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getSubRange(list, 0, 3)',
+        expression: 'ray.getSubRange(list, 0, 3)',
         expectedResult: [1, 2, 3],
       );
 
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getSubRange(list, 1, 2)',
+        expression: 'ray.getSubRange(list, 1, 2)',
         expectedResult: [2, 3],
       );
 
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getSubRange(list, 1, 5)',
+        expression: 'ray.getSubRange(list, 1, 5)',
         expectedResult: [2, 3],
       );
     });
@@ -856,7 +856,7 @@ void runSharedTests(
     test('getSubRange (map)', () async {
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getSubRange(map, 0, 3)',
+        expression: 'ray.getSubRange(map, 0, 3)',
         expectedResult: isA<List>().having(
           (p) => p.length,
           'length',
@@ -866,7 +866,7 @@ void runSharedTests(
 
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getSubRange(map, 1, 2)',
+        expression: 'ray.getSubRange(map, 1, 2)',
         expectedResult: isA<List>().having(
           (p) => p.length,
           'length',
@@ -876,7 +876,7 @@ void runSharedTests(
 
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
-        expression: 'dart.getSubRange(map, 1, 5)',
+        expression: 'ray.getSubRange(map, 1, 5)',
         expectedResult: isA<List>().having(
           (p) => p.length,
           'length',
@@ -889,7 +889,7 @@ void runSharedTests(
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
         expression:
-            "dart.getObjectMetadata(dart.callLibraryMethod('package:eval_test/test.ray', 'globalFunction', [1, 3]))",
+            "ray.getObjectMetadata(dart.callLibraryMethod('package:eval_test/test.ray', 'globalFunction', [1, 3]))",
         expectedResult: {
           'className': 'DerivedClass',
           'libraryId': 'package:eval_test/test.ray',
@@ -903,7 +903,7 @@ void runSharedTests(
       await driver.checkRuntimeInFrame(
         breakpointId: 'BP',
         expression:
-            "dart.callInstanceMethod(dart.callLibraryMethod('package:eval_test/test.ray', 'globalFunction', [1, 3]), 'stringLength', ['hello'])",
+            "ray.callInstanceMethod(dart.callLibraryMethod('package:eval_test/test.ray', 'globalFunction', [1, 3]), 'stringLength', ['hello'])",
         expectedResult: 5,
       );
     }, skip: !setup.emitLibraryBundle);

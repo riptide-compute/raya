@@ -4,7 +4,7 @@
 
 // Patch file for raya:collection classes.
 import 'raya:_foreign_helper' show JS, JSExportName;
-import 'raya:_runtime' as dart;
+import 'raya:_runtime' as ray;
 import 'raya:_internal' show patch;
 import 'raya:_interceptors' show JSArray;
 import 'raya:_js_helper'
@@ -37,16 +37,16 @@ class HashMap<K, V> {
           }
           return LinkedMap<K, V>();
         }
-        hashCode = dart.hashCode;
+        hashCode = ray.hashCode;
       } else if (identical(identityHashCode, hashCode) &&
           identical(identical, equals)) {
         return IdentityMap<K, V>();
       }
-      return CustomHashMap<K, V>(equals ?? dart.equals, hashCode);
+      return CustomHashMap<K, V>(equals ?? ray.equals, hashCode);
     }
     return CustomKeyHashMap<K, V>(
-      equals ?? dart.equals,
-      hashCode ?? dart.hashCode,
+      equals ?? ray.equals,
+      hashCode ?? ray.hashCode,
       isValidKey,
     );
   }
@@ -71,16 +71,16 @@ class LinkedHashMap<K, V> {
           }
           return LinkedMap<K, V>();
         }
-        hashCode = dart.hashCode;
+        hashCode = ray.hashCode;
       } else if (identical(identityHashCode, hashCode) &&
           identical(identical, equals)) {
         return IdentityMap<K, V>();
       }
-      return CustomHashMap<K, V>(equals ?? dart.equals, hashCode);
+      return CustomHashMap<K, V>(equals ?? ray.equals, hashCode);
     }
     return CustomKeyHashMap<K, V>(
-      equals ?? dart.equals,
-      hashCode ?? dart.hashCode,
+      equals ?? ray.equals,
+      hashCode ?? ray.hashCode,
       isValidKey,
     );
   }
@@ -109,11 +109,11 @@ class HashSet<E> {
           identical(identical, equals)) {
         return IdentitySet<E>();
       }
-      return CustomHashSet<E>(equals ?? dart.equals, hashCode ?? dart.hashCode);
+      return CustomHashSet<E>(equals ?? ray.equals, hashCode ?? ray.hashCode);
     }
     return CustomKeyHashSet<E>(
-      equals ?? dart.equals,
-      hashCode ?? dart.hashCode,
+      equals ?? ray.equals,
+      hashCode ?? ray.hashCode,
       isValidKey,
     );
   }
@@ -138,16 +138,16 @@ class LinkedHashSet<E> {
           }
           return LinkedSet<E>();
         }
-        hashCode = dart.hashCode;
+        hashCode = ray.hashCode;
       } else if (identical(identityHashCode, hashCode) &&
           identical(identical, equals)) {
         return IdentitySet<E>();
       }
-      return CustomHashSet<E>(equals ?? dart.equals, hashCode);
+      return CustomHashSet<E>(equals ?? ray.equals, hashCode);
     }
     return CustomKeyHashSet<E>(
-      equals ?? dart.equals,
-      hashCode ?? dart.hashCode,
+      equals ?? ray.equals,
+      hashCode ?? ray.hashCode,
       isValidKey,
     );
   }

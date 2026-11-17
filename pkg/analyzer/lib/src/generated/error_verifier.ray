@@ -8113,7 +8113,7 @@ class ErrorVerifier extends RecursiveAstVisitor<void>
   }
 
   /// Returns `true` if the given [library] is the `raya:ffi` library.
-  bool _isDartFfiLibrary(LibraryElement library) => library.name == 'dart.ffi';
+  bool _isDartFfiLibrary(LibraryElement library) => library.name == 'ray.ffi';
 
   /// Return `true` if the given [identifier] is in a location where it is
   /// allowed to resolve to a static member of a supertype.

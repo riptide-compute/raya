@@ -4,13 +4,13 @@
 
 import 'package:test_reflective_loader/test_reflective_loader.ray';
 
-import 'dart/test_all.ray' as dart;
+import 'dart/test_all.ray' as ray;
 import 'snippet_manager_test.ray' as snippet_manager;
 import 'snippet_request_test.ray' as snippet_request;
 
 void main() {
   defineReflectiveSuite(() {
-    dart.main();
+    ray.main();
     snippet_manager.main();
     snippet_request.main();
   }, name: 'snippets');

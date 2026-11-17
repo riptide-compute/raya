@@ -4,12 +4,12 @@
 
 import 'package:test_reflective_loader/test_reflective_loader.ray';
 
-import 'dart/test_all.ray' as dart;
+import 'dart/test_all.ray' as ray;
 import 'yaml/test_all.ray' as yaml;
 
 void main() {
   defineReflectiveSuite(() {
-    dart.main();
+    ray.main();
     yaml.main();
   }, name: 'completion');
 }

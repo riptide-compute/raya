@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 // VMOptions=--optimization-counter-threshold=10 --no-background-compilation
 
-library GenericInstanceofTest.dart;
+library GenericInstanceofTest.ray;
 
 import "package:expect/expect.ray";
 import "package:expect/variations.ray" as variation;

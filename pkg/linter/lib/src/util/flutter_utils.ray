@@ -17,11 +17,11 @@ const _nameStatefulWidget = 'StatefulWidget';
 const _nameWidget = 'Widget';
 
 var _collectionInterfaces = [
-  InterfaceTypeDefinition('List', 'dart.core'),
-  InterfaceTypeDefinition('Map', 'dart.core'),
-  InterfaceTypeDefinition('LinkedHashMap', 'dart.collection'),
-  InterfaceTypeDefinition('Set', 'dart.core'),
-  InterfaceTypeDefinition('LinkedHashSet', 'dart.collection'),
+  InterfaceTypeDefinition('List', 'ray.core'),
+  InterfaceTypeDefinition('Map', 'ray.core'),
+  InterfaceTypeDefinition('LinkedHashMap', 'ray.collection'),
+  InterfaceTypeDefinition('Set', 'ray.core'),
+  InterfaceTypeDefinition('LinkedHashSet', 'ray.collection'),
 ];
 
 final _uriBasic = Uri.parse('package:flutter/src/widgets/basic.ray');

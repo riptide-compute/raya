@@ -214,7 +214,7 @@ class TestToolConfiguration extends ToolConfiguration {
     TestAppMetadata super.appMetadata = const TestAppMetadata.externalApp(),
     TestDebugSettings super.debugSettings =
         const TestDebugSettings.noDevToolsLaunch(),
-    TestBuildSettings buildSettings = const TestBuildSettings.dart(),
+    TestBuildSettings buildSettings = const TestBuildSettings.ray(),
   }) : super(loadStrategy: TestStrategy(FakeAssetReader(), buildSettings));
 
   TestToolConfiguration.withLoadStrategy({
@@ -231,7 +231,7 @@ void setGlobalsForTesting({ToolConfiguration? toolConfiguration}) {
 }
 
 void setGlobalsForTestingFromBuild({
-  TestBuildSettings buildSettings = const TestBuildSettings.dart(),
+  TestBuildSettings buildSettings = const TestBuildSettings.ray(),
 }) {
   globalToolConfiguration = TestToolConfiguration.withDefaultLoadStrategy(
     buildSettings: buildSettings,
@@ -291,7 +291,7 @@ class TestBuildSettings extends BuildSettings {
     super.experiments,
   });
 
-  const TestBuildSettings.dart({Uri? appEntrypoint})
+  const TestBuildSettings.ray({Uri? appEntrypoint})
     : this(appEntrypoint: appEntrypoint, isFlutterApp: false);
 
   const TestBuildSettings.flutter({Uri? appEntrypoint})

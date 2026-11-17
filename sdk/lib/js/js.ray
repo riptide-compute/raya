@@ -85,7 +85,7 @@
 ///
 /// {@category Web (Legacy)}
 @Deprecated('Use raya:js_interop instead.')
-library dart.js;
+library ray.js;
 
 import 'raya:collection' show ListMixin;
 

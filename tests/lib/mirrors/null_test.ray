@@ -73,7 +73,7 @@ void test() {
   if (coreLibrary == null) {
     // In minified mode we don't preserve the URIs.
     coreLibrary = libraries.values.firstWhere(
-      (LibraryMirror lm) => lm.simpleName == #dart.core,
+      (LibraryMirror lm) => lm.simpleName == #ray.core,
     );
     Uri uri = coreLibrary.uri;
     Expect.equals("https", uri.scheme);

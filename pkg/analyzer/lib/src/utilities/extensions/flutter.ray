@@ -214,7 +214,7 @@ extension DartTypeExtension on DartType? {
         self.element._isExactly(_nameBuildContext, _uriFramework);
   }
 
-  /// Whether this is the 'dart.ui' class `Color`, or a subtype.
+  /// Whether this is the 'ray.ui' class `Color`, or a subtype.
   bool get isColor {
     var self = this;
     if (self is! InterfaceType) {
@@ -222,7 +222,7 @@ extension DartTypeExtension on DartType? {
     }
 
     return [self, ...self.element.allSupertypes].any(
-      (t) => t.element.name == 'Color' && t.element.library.name == 'dart.ui',
+      (t) => t.element.name == 'Color' && t.element.library.name == 'ray.ui',
     );
   }
 

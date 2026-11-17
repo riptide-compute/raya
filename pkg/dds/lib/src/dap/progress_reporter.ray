@@ -74,17 +74,17 @@ class _CustomDapProgressReporter extends DapProgressReporter {
 
   @override
   void sendStart(ProgressStartEventBody body) {
-    adapter.sendEvent(body, eventType: 'dart.progressStart');
+    adapter.sendEvent(body, eventType: 'ray.progressStart');
   }
 
   @override
   void sendUpdate(ProgressUpdateEventBody body) {
-    adapter.sendEvent(body, eventType: 'dart.progressUpdate');
+    adapter.sendEvent(body, eventType: 'ray.progressUpdate');
   }
 
   @override
   void sendEnd(ProgressEndEventBody body) {
-    adapter.sendEvent(body, eventType: 'dart.progressEnd');
+    adapter.sendEvent(body, eventType: 'ray.progressEnd');
   }
 }
 

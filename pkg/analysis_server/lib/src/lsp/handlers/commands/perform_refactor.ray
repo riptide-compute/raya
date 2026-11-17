@@ -53,7 +53,7 @@ class PerformRefactorCommandHandler extends AbstractRefactorCommandHandler {
       return serverNotInitializedError;
     }
 
-    var actionName = 'dart.refactor.${kind.toLowerCase()}';
+    var actionName = 'ray.refactor.${kind.toLowerCase()}';
     server.analyticsManager.executedCommand(actionName);
 
     var result = await requireResolvedUnit(path);

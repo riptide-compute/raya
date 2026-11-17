@@ -1,4 +1,4 @@
-#!/usr/bin/env dart
+#!/usr/bin/env ray
 
 // Copyright (c) 2017, the Dart project authors.  Please see the AUTHORS file
 // for details. All rights reserved. Use of this source code is governed by a
@@ -32,7 +32,7 @@ void main(args) async {
   int part = 1;
   for (int i = 0; i < binary.libraries.length; ++i) {
     Library lib = binary.libraries[i];
-    if (lib.name?.startsWith("dart.") == true ||
+    if (lib.name?.startsWith("ray.") == true ||
         lib.name == "builtin" ||
         lib.name == "nativewrappers") {
       continue;

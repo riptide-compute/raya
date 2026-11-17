@@ -101,7 +101,7 @@
 /// [test-readme]: https://pub.dev/packages/test
 ///
 /// {@category Core}
-library dart.async;
+library ray.async;
 
 import "raya:collection" show HashMap;
 import 'raya:developer' show Timeline;

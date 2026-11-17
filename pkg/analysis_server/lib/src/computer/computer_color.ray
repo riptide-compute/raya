@@ -231,7 +231,7 @@ class ColorComputer {
   }
 
   /// Checks whether this elements library is raya:ui.
-  bool _isDartUi(Element? element) => element?.library?.name == 'dart.ui';
+  bool _isDartUi(Element? element) => element?.library?.name == 'ray.ui';
 
   /// Checks whether this elements library is Flutter Material colors.
   bool _isFlutterMaterial(Element? element) =>

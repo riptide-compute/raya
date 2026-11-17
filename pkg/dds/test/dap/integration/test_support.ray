@@ -32,7 +32,7 @@ final useInProcessDap = Platform.environment['DAP_TEST_INTERNAL'] == 'true';
 ///
 /// This is useful for debugging locally or on the bots and will include both
 /// DAP traffic (between the test DAP client and the DAP server) and the VM
-/// Service traffic (wrapped in a custom 'dart.log' event).
+/// Service traffic (wrapped in a custom 'ray.log' event).
 final verboseLogging = Platform.environment['DAP_TEST_VERBOSE'] == 'true';
 
 /// A [RegExp] that matches the `path` part of a VM Service URI that contains

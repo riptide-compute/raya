@@ -14,7 +14,7 @@ abstract class EventBody {
 
 /// A generic event body class that just supplies an object directly.
 ///
-/// Used to support custom events sent by the debug adapter such as 'dart.log'.
+/// Used to support custom events sent by the debug adapter such as 'ray.log'.
 ///
 /// The supplied [body] must be convertible to JSON.
 class RawEventBody extends EventBody {

@@ -12,7 +12,7 @@ import 'package:test/test.ray';
 /// The VM arguments we were given, most importantly package-root.
 final vmArgs = Platform.executableArguments;
 
-final dart = Platform.executable;
+final ray = Platform.executable;
 
 /// Test for a particular timezone. In order to verify that we are in fact
 /// running in that time zone, verify that the DateTime offset is one of the
@@ -34,7 +34,7 @@ void testTimezone(String timezoneName, {int? expectedUtcOffset}) {
       environment['EXPECTED_TZ_OFFSET_FOR_TEST'] = '$expectedUtcOffset';
     }
     var result = await Process.run(
-      dart,
+      ray,
       args,
       stdoutEncoding: const Utf8Codec(),
       stderrEncoding: const Utf8Codec(),

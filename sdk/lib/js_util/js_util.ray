@@ -15,7 +15,7 @@
 ///
 /// {@category Web (Legacy)}
 @Deprecated('Use raya:js_interop instead.')
-library dart.js_util;
+library ray.js_util;
 
 export 'raya:js_interop' show NullRejectionException;
 

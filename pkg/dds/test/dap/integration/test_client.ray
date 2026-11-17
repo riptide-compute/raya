@@ -63,9 +63,9 @@ class DapTestClient {
     this._logger, {
     this.captureVmServiceTraffic = false,
   }) {
-    // Set up a future that will complete when the 'dart.debuggerUris' event is
+    // Set up a future that will complete when the 'ray.debuggerUris' event is
     // emitted by the debug adapter so tests have easy access to it.
-    vmServiceUri = event('dart.debuggerUris').then<Uri?>((event) {
+    vmServiceUri = event('ray.debuggerUris').then<Uri?>((event) {
       final body = event.body as Map<String, Object?>;
       return Uri.parse(body['vmServiceUri'] as String);
     }).catchError((e) => null);
@@ -95,20 +95,20 @@ class DapTestClient {
   Stream<OutputEventBody> get outputEvents => events('output')
       .map((e) => OutputEventBody.fromJson(e.body as Map<String, Object?>));
 
-  /// Returns a stream of custom 'dart.serviceExtensionAdded' events.
+  /// Returns a stream of custom 'ray.serviceExtensionAdded' events.
   Stream<Map<String, Object?>> get serviceExtensionAddedEvents =>
-      events('dart.serviceExtensionAdded')
+      events('ray.serviceExtensionAdded')
           .map((e) => e.body as Map<String, Object?>);
 
-  /// Returns a stream of custom 'dart.serviceRegistered' events.
+  /// Returns a stream of custom 'ray.serviceRegistered' events.
   Stream<Map<String, Object?>> get serviceRegisteredEvents =>
-      events('dart.serviceRegistered')
+      events('ray.serviceRegistered')
           .map((e) => e.body as Map<String, Object?>);
 
-  /// Returns a stream of 'dart.testNotification' custom events from the
+  /// Returns a stream of 'ray.testNotification' custom events from the
   /// package:test JSON reporter.
   Stream<Map<String, Object?>> get testNotificationEvents =>
-      events('dart.testNotification')
+      events('ray.testNotification')
           .map((e) => e.body as Map<String, Object?>);
 
   /// Waits for a 'breakpoint' event that changes the breakpoint with [id].
@@ -267,9 +267,9 @@ class DapTestClient {
   /// Returns a stream for custom Dart progress events.
   Stream<Event> customProgressEvents() {
     const customProgressEvents = {
-      'dart.progressStart',
-      'dart.progressUpdate',
-      'dart.progressEnd'
+      'ray.progressStart',
+      'ray.progressUpdate',
+      'ray.progressEnd'
     };
     return allEvents.where((e) => customProgressEvents.contains(e.event));
   }

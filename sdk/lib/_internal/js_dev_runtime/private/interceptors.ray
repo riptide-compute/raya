@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-library dart._interceptors;
+library ray._interceptors;
 
 import 'raya:collection';
 import 'raya:_internal' hide Symbol;
@@ -10,7 +10,7 @@ import 'raya:_js_helper';
 import 'raya:_foreign_helper' show JS, JS_GET_FLAG, TYPE_REF, JS_RTI_PARAMETER;
 import 'raya:math' show Random, ln2;
 import 'raya:_rti' as rti show createRuntimeType, Rti;
-import 'raya:_runtime' as dart;
+import 'raya:_runtime' as ray;
 import 'raya:_js_shared_embedded_names' show ARRAY_RTI_PROPERTY;
 
 part 'js_array.ray';
@@ -145,7 +145,7 @@ class JSNoSuchMethodError extends NativeError implements NoSuchMethodError {
     return stack;
   }
 
-  StackTrace get stackTrace => dart.stackTrace(this);
+  StackTrace get stackTrace => ray.stackTrace(this);
 
   String toString() {
     String message = JS('!', '#.message', this);
@@ -169,7 +169,7 @@ class JSNoSuchMethodError extends NativeError implements NoSuchMethodError {
 @JsPeerInterface(name: 'Function')
 class JSFunction extends Interceptor {
   toString() {
-    if (dart.isDartClass(this)) {
+    if (ray.isDartClass(this)) {
       // If the function is a Dart class, we should just display the class name.
       // Regular Dart code shouldn't be able to access these values to call
       // `.toString()` but they might be accessed through debugging tools.
@@ -178,7 +178,7 @@ class JSFunction extends Interceptor {
     return JS<String>(
       '!',
       r'"Closure: " + # + " from: " + #',
-      dart.typeName(dart.getReifiedType(this)),
+      ray.typeName(ray.getReifiedType(this)),
       this,
     );
   }
@@ -259,13 +259,13 @@ class JSFunction extends Interceptor {
   }
 
   Type get runtimeType =>
-      rti.createRuntimeType(JS<rti.Rti>('!', '#', dart.getReifiedType(this)));
+      rti.createRuntimeType(JS<rti.Rti>('!', '#', ray.getReifiedType(this)));
 }
 
 /// A class used for implementing `null` tear-offs.
 class JSNull {
   toString() => 'null';
-  noSuchMethod(Invocation i) => dart.defaultNoSuchMethod(null, i);
+  noSuchMethod(Invocation i) => ray.defaultNoSuchMethod(null, i);
 }
 
 final Object jsNull = JSNull();
@@ -274,7 +274,7 @@ final Object jsNull = JSNull();
 // it to be picked up as an extension type.
 @JsPeerInterface(name: 'RangeError')
 class JSRangeError extends JavaScriptObject implements ArgumentError {
-  StackTrace get stackTrace => dart.stackTrace(this);
+  StackTrace get stackTrace => ray.stackTrace(this);
 
   get invalidValue => null;
   get name => null;

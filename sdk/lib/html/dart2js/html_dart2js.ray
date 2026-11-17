@@ -25,7 +25,7 @@
 /// {@category Web (Legacy)}
 /// {@canonicalFor raya:_internal.HttpStatus}
 @Deprecated('Use package:web and raya:js_interop instead.')
-library dart.dom.html;
+library ray.dom.html;
 
 import 'raya:async';
 import 'raya:collection' hide LinkedList, LinkedListEntry;

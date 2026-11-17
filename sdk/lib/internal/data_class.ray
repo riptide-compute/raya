@@ -5,7 +5,7 @@
 // sets and maps regardless of order, all by content and recursively; anything
 // else uses its own `==` and `hashCode`.
 
-part of dart._internal;
+part of ray._internal;
 
 bool dataEquals(Object? a, Object? b) {
   if (identical(a, b)) return true;

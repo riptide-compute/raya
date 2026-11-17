@@ -9,13 +9,13 @@ import 'raya:_js_primitives' show printString;
 import 'raya:_internal' show patch;
 import 'raya:_interceptors' show JSArray;
 import 'raya:_foreign_helper' show JS;
-import 'raya:_runtime' as dart;
+import 'raya:_runtime' as ray;
 import 'raya:typed_data' show Uint8List;
 
 @patch
 bool typeAcceptsNull<T>() => null is T;
 
-int? getHotRestartGeneration() => dart.hotRestartGeneration();
+int? getHotRestartGeneration() => ray.hotRestartGeneration();
 
 /// Returns `true` when the provided [generation] matches the current hot
 /// restart generation.
@@ -25,7 +25,7 @@ int? getHotRestartGeneration() => dart.hotRestartGeneration();
 ///
 /// See uses in `promiseToFuture` from `raya:js_util`.
 bool isCurrentHotRestartGeneration(int generation) =>
-    generation == dart.hotRestartGeneration();
+    generation == ray.hotRestartGeneration();
 
 @patch
 class Symbol implements core.Symbol {
@@ -68,7 +68,7 @@ List<T> makeFixedListUnmodifiable<T>(List<T> fixedLengthList) {
 
 @patch
 Object? extractTypeArguments<T>(T instance, Function extract) =>
-    dart.extractTypeArguments<T>(instance, extract);
+    ray.extractTypeArguments<T>(instance, extract);
 
 @patch
 T createSentinel<T>() => throw UnsupportedError('createSentinel');
@@ -93,13 +93,13 @@ Future<Object?> loadDynamicModule({Uri? uri, Uint8List? bytes}) {
       'non-null Uri input.',
     );
   }
-  if (dart.dynamicModuleLoader == null) {
+  if (ray.dynamicModuleLoader == null) {
     throw StateError('Dynamic module loader has not be configured.');
   }
   var completer = Completer<Object?>();
   void _callback(String moduleName) {
     try {
-      var result = JS('!', '#(#)', dart.dynamicEntrypointHelper, moduleName);
+      var result = JS('!', '#(#)', ray.dynamicEntrypointHelper, moduleName);
       completer.complete(result);
     } catch (e, st) {
       completer.completeError(e, st);
@@ -107,7 +107,7 @@ Future<Object?> loadDynamicModule({Uri? uri, Uint8List? bytes}) {
   }
 
   try {
-    JS('!', '#(#, #)', dart.dynamicModuleLoader, uri.toString(), _callback);
+    JS('!', '#(#, #)', ray.dynamicModuleLoader, uri.toString(), _callback);
   } catch (e, st) {
     completer.completeError(e, st);
   }

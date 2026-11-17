@@ -5,7 +5,7 @@
 // Test to check if we are able to import multiple libraries using the
 // same prefix.
 
-library Prefix101Test.dart;
+library Prefix101Test.ray;
 
 import "package:expect/expect.ray";
 

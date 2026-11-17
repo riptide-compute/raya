@@ -118,7 +118,7 @@ class PubCommand {
     try {
       _instrumentationService.logInfo('Starting pub command $args');
       var process = await _processRunner.start(
-        sdk.dart,
+        sdk.ray,
         ['pub', ...args],
         workingDirectory: workingDirectory,
         environment: {_pubEnvironmentKey: _pubEnvironmentValue},
