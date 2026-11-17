@@ -458,7 +458,7 @@ Future<Object?> loadDynamicModule({Uri? uri, Uint8List? bytes}) {
 @pragma("vm:external-name", "Internal_loadDynamicModule")
 external Object? _loadDynamicModule(Uint8List bytes);
 
-// Splart (SP-009, Splorbird): replaces release functions with patch bytecode.
+// Raya (SP-009, Splorbird): replaces release functions with patch bytecode.
 // [pairs] is (release function, replacement) static tear-offs; returns the
 // number replaced. Used by package:dynamic_modules/splorbird.dart.
 int splorbirdRedirect(List<Object?> pairs) =>
@@ -467,7 +467,7 @@ int splorbirdRedirect(List<Object?> pairs) =>
 @pragma("vm:external-name", "Internal_splorbirdRedirect")
 external int _splorbirdRedirect(List<Object?> pairs);
 
-// Splart (SP-011, Splorbird): applies a patch (bytecode from splorbird_link);
+// Raya (SP-011, Splorbird): applies a patch (bytecode from splorbird_link);
 // returns the number of replaced release functions, throws StateError when the
 // patch is rejected (nothing changes then).
 @pragma("vm:external-name", "Internal_splorbirdApplyPatch")

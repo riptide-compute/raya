@@ -79,7 +79,7 @@ void main() {}
       final exitCode = await process.exitCode;
       if (Platform.version.contains('(main)') ||
           Platform.version.contains('(dev)') ||
-          // Splart (SP-003): shared data is allowed on stable builds too.
+          // Raya (SP-003): shared data is allowed on stable builds too.
           Platform.version.contains('(stable)')) {
         Expect.equals(0, exitCode);
       } else {

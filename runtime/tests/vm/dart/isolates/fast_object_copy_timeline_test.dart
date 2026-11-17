@@ -93,9 +93,16 @@ List<ObjectCopyOperation> getCopyOperations(
   TimelineEvent? start = null;
   bool underMarker = false;
 
+  // Raya (#2154): a copy takes about a microsecond, so its end and the next copy's begin
+  // can share a timestamp. List.sort isn't stable: break ties by the order
+  // the recorder wrote the events (each thread's events are in emission
+  // order), or an 'E' can land before its 'B'.
+  final fileOrder = {for (var i = 0; i < events.length; i++) events[i]: i};
   events.sort((a, b) {
-    if (a.tid == b.tid) return a.ts.compareTo(b.ts);
-    return a.tid.compareTo(b.tid);
+    if (a.tid != b.tid) return a.tid.compareTo(b.tid);
+    final byTime = a.ts.compareTo(b.ts);
+    if (byTime != 0) return byTime;
+    return fileOrder[a]!.compareTo(fileOrder[b]!);
   });
   for (final e in events) {
     if (e.isolateId != isolateId) continue;

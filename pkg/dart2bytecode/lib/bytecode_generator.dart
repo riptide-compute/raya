@@ -64,7 +64,7 @@ import 'source_positions.dart'
 // exception.
 const String symbolForTypeCast = ' in type cast';
 
-/// Splart (SP-010, Splorbird): what a patch emits. Libraries and classes the
+/// Raya (SP-010, Splorbird): what a patch emits. Libraries and classes the
 /// release already has are written with only the selected members (and no
 /// fields: a patch never changes a release class's layout); the VM's patch-mode
 /// loader merges them into the release's. Everything else is written whole.
@@ -180,7 +180,7 @@ class BytecodeGenerator extends RecursiveVisitor {
 
   bool isInDeeplyImmutableClass = false;
 
-  /// Splart (SP-010): set when generating a Splorbird patch.
+  /// Raya (SP-010): set when generating a Splorbird patch.
   SplorbirdPatchFilter? splorbird;
 
   late final Set<Library> allLibraries = {

@@ -1,0 +1,17 @@
+# SDK test selectors run by tool/raya_sync.sh, one per line: <patch-id> <tools/test.py selector>
+# Each patch adds the suites for the areas it touches.
+SP-002 vm/dart/sc_value
+SP-003 vm/dart/sc_shared_data
+SP-004 language/sc_data_classes
+SP-005 vm/dart/sc_(struct|value_inline)
+SP-006 vm/dart/sc_checks
+SP-007 vm/dart/sc_value_(escape|loops)
+SP-008 vm/dart/sc_simd
+SP-009 vm/dart/sc_splorbird
+SP-015 vm/dart/sc_parallel_aot
+SP-016 language/async/sc_return_await_in_try
+SP-016 standalone/io/sc_ipv4_leading_zero
+SP-016 language/string/sc_interpolation_order
+SP-016 standalone/io/(sc_socket_bool_options|raw_datagram_socket|empty_path)
+SP-016 standalone/io/web_socket_test
+SP-016 standalone/package/scenarios/invalid

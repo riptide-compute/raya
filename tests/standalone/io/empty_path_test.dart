@@ -3,311 +3,155 @@
 // BSD-style license that can be found in the LICENSE file.
 //
 // Dart test program for testing empty file pathname parameter.
+//
+// Raya (#2154): every operation given an empty path must fail with a
+// FileSystemException. The checks used to sit inside `try { ...;
+// Expect.equals(1, 0); } catch (e) {}`, which also caught the Expect failure,
+// so nothing was checked: `Link(p).create('')` succeeded on macOS (an empty
+// symlink target) and left a broken link named `test` in the working
+// directory. Every non-empty path is now in a temporary directory.
 
 import 'dart:io';
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 
+late Directory temp;
+late String missing; // Never created.
+late String existing; // A file.
+
+Future<void> fails(Future<Object?> Function() f, String what) async {
+  await asyncExpectThrows<FileSystemException>(f(), what);
+}
+
+void failsSync(Object? Function() f, String what) {
+  Expect.throws<FileSystemException>(f, null, what);
+}
+
 Future<void> testOpen() async {
-  try {
-    await File('').open();
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
+  await fails(() => File('').open(), "open('')");
+  failsSync(() => File('').openSync(), "openSync('')");
 }
 
 Future<void> testExists() async {
-  try {
-    var retval = await File('').exists();
-    Expect.equals(retval, false);
-  } catch (e) {
-    Expect.equals(1, 0);
-  }
-  try {
-    var retval = File('').existsSync();
-    Expect.equals(retval, false);
-  } catch (e) {
-    Expect.equals(1, 0);
-  }
+  Expect.isFalse(await File('').exists());
+  Expect.isFalse(File('').existsSync());
+  Expect.isFalse(await Link('').exists());
+  Expect.isFalse(Link('').existsSync());
 }
 
 Future<void> testCreate() async {
-  try {
-    await File('').create();
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    File('').createSync();
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
+  await fails(() => File('').create(), "create('')");
+  failsSync(() => File('').createSync(), "createSync('')");
 }
 
 Future<void> testCreateLink() async {
-  try {
-    await Link('').create('test');
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    await Link('test').create('');
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    Link('').createSync('test');
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    Link('test').createSync('');
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
+  await fails(() => Link('').create(existing), "Link('').create");
+  failsSync(() => Link('').createSync(existing), "Link('').createSync");
+  await fails(() => Link(missing).create(''), "Link.create('')");
+  Expect.isFalse(Link(missing).existsSync(), "Link.create('') made a link");
+  failsSync(() => Link(missing).createSync(''), "Link.createSync('')");
+  Expect.isFalse(Link(missing).existsSync(), "Link.createSync('') made a link");
+}
+
+// `update` deletes the link and then creates it (documented), so a failed
+// update leaves no link; it must never leave one with an empty target.
+Future<void> testUpdateLink() async {
+  final link = Link('${temp.path}/link')..createSync(existing);
+  await fails(() => link.update(''), "Link.update('')");
+  Expect.isFalse(link.existsSync(), "Link.update('') left a link");
+  link.createSync(existing);
+  failsSync(() => link.updateSync(''), "Link.updateSync('')");
+  Expect.isFalse(link.existsSync(), "Link.updateSync('') left a link");
 }
 
 Future<void> testDelete() async {
-  try {
-    await File('').delete();
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    File('').deleteSync();
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
+  await fails(() => File('').delete(), "delete('')");
+  failsSync(() => File('').deleteSync(), "deleteSync('')");
 }
 
 Future<void> testDeleteLink() async {
-  try {
-    await Link('').delete();
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    Link('').deleteSync();
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
+  await fails(() => Link('').delete(), "Link('').delete");
+  failsSync(() => Link('').deleteSync(), "Link('').deleteSync");
 }
 
 Future<void> testRename() async {
-  try {
-    await File('').rename('test');
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  late File file;
-  Directory directory = Directory.systemTemp.createTempSync(
-    'dart_test_directory',
-  );
-  try {
-    file = File('${directory.path}/test');
-    file.createSync();
-    await file.rename('');
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  } finally {
-    file.deleteSync();
-  }
-  try {
-    File('').renameSync('test');
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    file = File('${directory.path}/test');
-    file.createSync();
-    file.renameSync('');
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  } finally {
-    file.deleteSync();
-  }
-  directory.deleteSync(recursive: true);
+  await fails(() => File('').rename(missing), "File('').rename");
+  failsSync(() => File('').renameSync(missing), "File('').renameSync");
+  await fails(() => File(existing).rename(''), "rename('')");
+  Expect.isTrue(File(existing).existsSync(), "rename('') moved the file");
+  failsSync(() => File(existing).renameSync(''), "renameSync('')");
+  Expect.isTrue(File(existing).existsSync(), "renameSync('') moved the file");
 }
 
 Future<void> testCopy() async {
-  try {
-    await File('').copy('test');
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    await File('test').copy('');
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    File('').copySync('test');
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    File('test').copySync('');
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
+  await fails(() => File('').copy(missing), "File('').copy");
+  failsSync(() => File('').copySync(missing), "File('').copySync");
+  await fails(() => File(existing).copy(''), "copy('')");
+  failsSync(() => File(existing).copySync(''), "copySync('')");
+  Expect.isFalse(File(missing).existsSync());
 }
 
 Future<void> testLength() async {
-  try {
-    var len = await File('').length();
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    var len = File('').lengthSync();
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
+  await fails(() => File('').length(), "length('')");
+  failsSync(() => File('').lengthSync(), "lengthSync('')");
 }
 
 Future<void> testStat() async {
   final now = DateTime.now();
-  try {
-    var len = await File('').stat();
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    var len = File('').statSync();
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    var len = await File('').lastAccessed();
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    var len = File('').lastAccessedSync();
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    var len = await File('').setLastAccessed(now);
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    var len = File('').setLastAccessedSync(now);
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    var len = await File('').lastModified();
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    var len = File('').lastModifiedSync();
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    var len = await File('').setLastModified(now);
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    var len = File('').setLastModifiedSync(now);
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
+  // stat reports a missing entity instead of throwing.
+  Expect.equals(FileSystemEntityType.notFound, (await File('').stat()).type);
+  Expect.equals(FileSystemEntityType.notFound, File('').statSync().type);
+  await fails(() => File('').lastAccessed(), "lastAccessed('')");
+  failsSync(() => File('').lastAccessedSync(), "lastAccessedSync('')");
+  await fails(() => File('').setLastAccessed(now), "setLastAccessed('')");
+  failsSync(() => File('').setLastAccessedSync(now), "setLastAccessedSync('')");
+  await fails(() => File('').lastModified(), "lastModified('')");
+  failsSync(() => File('').lastModifiedSync(), "lastModifiedSync('')");
+  await fails(() => File('').setLastModified(now), "setLastModified('')");
+  failsSync(() => File('').setLastModifiedSync(now), "setLastModifiedSync('')");
 }
 
 Future<void> testResolveSymbolicLinks() async {
-  try {
-    var str = await File('').resolveSymbolicLinks();
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    var str = File('').resolveSymbolicLinksSync();
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
+  await fails(() => File('').resolveSymbolicLinks(), "resolveSymbolicLinks");
+  failsSync(() => File('').resolveSymbolicLinksSync(), "resolveSymbolicLinksSync");
 }
 
 Future<void> testType() async {
-  try {
-    var val = await FileSystemEntity.isDirectory('');
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    var val = FileSystemEntity.isDirectorySync('');
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
+  Expect.isFalse(await FileSystemEntity.isDirectory(''));
+  Expect.isFalse(FileSystemEntity.isDirectorySync(''));
+  Expect.equals(FileSystemEntityType.notFound, await FileSystemEntity.type(''));
+  Expect.equals(FileSystemEntityType.notFound, FileSystemEntity.typeSync(''));
 }
 
 Future<void> testIdentical() async {
-  try {
-    var val = await FileSystemEntity.identical('', 'test');
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
-  try {
-    var val = FileSystemEntity.identicalSync('test', '');
-    Expect.equals(1, 0);
-  } catch (e) {
-    Expect.equals(1, 1);
-  }
+  await fails(() => FileSystemEntity.identical('', existing), "identical");
+  failsSync(() => FileSystemEntity.identicalSync(existing, ''), "identicalSync");
 }
 
 main() async {
-  await testOpen();
-  await testExists();
-  await testCreate();
-  await testCreateLink();
-  await testDelete();
-  await testDeleteLink();
-  await testRename();
-  await testCopy();
-  await testLength();
-  await testStat();
-  await testResolveSymbolicLinks();
-  await testType();
-  await testIdentical();
+  asyncStart();
+  temp = Directory.systemTemp.createTempSync('raya_empty_path');
+  missing = '${temp.path}/missing';
+  existing = '${temp.path}/existing';
+  File(existing).writeAsStringSync('x');
+  try {
+    await testOpen();
+    await testExists();
+    await testCreate();
+    await testCreateLink();
+    await testUpdateLink();
+    await testDelete();
+    await testDeleteLink();
+    await testRename();
+    await testCopy();
+    await testLength();
+    await testStat();
+    await testResolveSymbolicLinks();
+    await testType();
+    await testIdentical();
+  } finally {
+    temp.deleteSync(recursive: true);
+  }
+  asyncEnd();
 }

@@ -14,6 +14,7 @@
 #include "platform/globals.h"
 #include "vm/allocation.h"
 #include "vm/compiler/backend/locations.h"
+#include "vm/heap/weak_table.h"
 
 namespace dart {
 
@@ -160,7 +161,7 @@ class FlowGraphSerializer : public ValueObject {
   void WriteFlowGraph(const FlowGraph& flow_graph,
                       const ZoneGrowableArray<Definition*>& detached_defs);
 
-  // Splart (SP-006): writes [blocks] (a region of a flow graph, without
+  // Raya (SP-006): writes [blocks] (a region of a flow graph, without
   // environments) so that FlowGraphDeserializer::ReadBlocks can clone it.
   void WriteBlocks(const GrowableArray<BlockEntryInstr*>& blocks);
 
@@ -311,6 +312,17 @@ class FlowGraphSerializer : public ValueObject {
   Heap* heap() const { return heap_; }
   bool can_write_refs() const { return can_write_refs_; }
 
+  // Raya (SP-015): object ids of the objects written so far. Each
+  // serializer has its own table rather than the heap's, so that parallel AOT
+  // workers can serialize concurrently. Nothing is allocated while
+  // serializing, so objects do not move.
+  intptr_t GetObjectId(ObjectPtr obj) {
+    return object_ids_.GetValueExclusive(obj);
+  }
+  void SetObjectId(ObjectPtr obj, intptr_t id) {
+    object_ids_.SetValueExclusive(obj, id);
+  }
+
  private:
   void AddBaseObject(const Object& x);
   void WriteObjectImpl(const Object& x, intptr_t cid, intptr_t object_index);
@@ -325,6 +337,7 @@ class FlowGraphSerializer : public ValueObject {
   Thread* thread_;
   IsolateGroup* isolate_group_;
   Heap* heap_;
+  WeakTable object_ids_;
   intptr_t object_counter_ = 0;
   bool can_write_refs_ = false;
   intptr_t num_free_fun_type_params_ = kMaxInt;
@@ -372,7 +385,7 @@ class FlowGraphDeserializer : public ValueObject {
 
   FlowGraph* ReadFlowGraph();
 
-  // Splart (SP-006): reads blocks written by FlowGraphSerializer::WriteBlocks.
+  // Raya (SP-006): reads blocks written by FlowGraphSerializer::WriteBlocks.
   // [defs] (by SSA temp index) and [blocks] (by block id) hold everything
   // outside the region and are null for the region's own definitions and
   // blocks; on return those slots hold the copies, which still carry the

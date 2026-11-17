@@ -1,4 +1,4 @@
-// Splart (SP-008) guarding test: the arm64 AOT graph has
+// Raya (SP-008) guarding test: the arm64 AOT graph has
 //  - a vector loop (Float64x2 arithmetic, FCVTL/FCVTN conversions) in front of
 //    an element-wise Float32List loop, and compare + select for its if;
 //  - no vector loop when an array is a view (aliasing can't be proven);

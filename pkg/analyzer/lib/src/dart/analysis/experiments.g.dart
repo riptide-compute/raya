@@ -658,7 +658,7 @@ class ExperimentalFeatures {
     isEnabledByDefault: IsEnabledByDefault.sc_data_classes,
     isExpired: IsExpired.sc_data_classes,
     documentation:
-        'Splart (SP-004): `data class` synthesizes ==, hashCode, toString and copyWith.',
+        'Raya (SP-004): `data class` synthesizes ==, hashCode, toString and copyWith.',
     experimentalReleaseVersion: null,
     releaseVersion: null,
     channels: ["stable", "beta", "dev", "main"],

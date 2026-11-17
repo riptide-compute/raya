@@ -21,6 +21,31 @@ class Types with StandardBounds {
 
   new(this.hierarchy);
 
+  /// Raya (#2154): the `X <: T` checks that are expanding `X`'s bound right
+  /// now. With an F-bound such as `X extends FutureOr<X>`, proving `X <: T`
+  /// through the bound can need `X <: T` again; no finite derivation exists,
+  /// so the re-entered check fails instead of recursing until the stack runs
+  /// out.
+  final List<(Object, DartType)> _boundExpansions = [];
+
+  IsSubtypeOf _boundSubtypeCheck(
+    Object parameter,
+    DartType bound,
+    DartType t,
+  ) {
+    for (final (Object p, DartType q) in _boundExpansions) {
+      if (identical(p, parameter) && q == t) {
+        return const IsSubtypeOf.failure();
+      }
+    }
+    _boundExpansions.add((parameter, t));
+    try {
+      return performSubtypeCheck(bound, t);
+    } finally {
+      _boundExpansions.removeLast();
+    }
+  }
+
   @override
   CoreTypes get coreTypes => hierarchy.coreTypes;
 
@@ -147,7 +172,8 @@ class Types with StandardBounds {
             : const IsSubtypeOf.failure();
 
       case (TypeParameterType sTypeParameterType, InterfaceType tInterfaceType):
-        return performSubtypeCheck(
+        return _boundSubtypeCheck(
+          sTypeParameterType.parameter,
           sTypeParameterType.parameter.bound,
           tInterfaceType,
         ).and(
@@ -161,7 +187,8 @@ class Types with StandardBounds {
         StructuralParameterType sStructuralParameterType,
         InterfaceType tInterfaceType,
       ):
-        return performSubtypeCheck(
+        return _boundSubtypeCheck(
+          sStructuralParameterType.parameter,
           sStructuralParameterType.parameter.bound,
           tInterfaceType,
         ).and(
@@ -927,7 +954,7 @@ class Types with StandardBounds {
         //
         //          X <: Y OR (X <: Future<Y> AND Future<X> <: Y)
         //
-        return performSubtypeCheck(sArgument, tArgument)
+        IsSubtypeOf result = performSubtypeCheck(sArgument, tArgument)
             .or(
               performSubtypeCheck(
                 sArgument,
@@ -940,6 +967,18 @@ class Types with StandardBounds {
                 tFutureOrType,
               ),
             );
+        // Raya (#2154): the steps above compare X with Y and drop the `?` of
+        // a nullable right side, so `FutureOr<Object?> <: FutureOr<Object>?`
+        // failed although both are top types. For `FutureOr<Y>?`, fall back
+        // to the Left FutureOr rule: Future<X> <: T and X <: T.
+        if (!result.isSuccess() &&
+            tFutureOrType.declaredNullability == Nullability.nullable) {
+          return performSubtypeCheck(
+            sFutureOfArgument,
+            tFutureOrType,
+          ).andSubtypeCheckFor(sArgument, tFutureOrType, this);
+        }
+        return result;
 
       case (RecordType sRecordType, FutureOrType tFutureOr):
         return performSubtypeCheck(

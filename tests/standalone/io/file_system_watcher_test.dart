@@ -10,6 +10,15 @@ import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 import "package:path/path.dart";
 
+// Raya (#2154): on macOS, FSEvents may report changes made shortly before `watch` was
+// called (see `FileSystemEntity.watch`). Since macOS 13 the kernel tags new
+// files and directories with the `com.apple.provenance` extended attribute, so
+// the creation of the watched temp directory itself can arrive as a
+// `FileSystemModifyEvent` (attribute change) for `dir.path`. The tests below
+// only look at events for the entries they change.
+bool isWatchedDir(FileSystemEvent event, Directory dir) =>
+    event.path == dir.path;
+
 void testWatchCreateFile() {
   var dir = Directory.systemTemp.createTempSync('dart_file_system_watcher');
   var file = new File(join(dir.path, 'file'));
@@ -73,7 +82,7 @@ void testWatchModifyFile() {
   var sub;
   sub = watcher.listen(
     (event) {
-      if (event is FileSystemModifyEvent) {
+      if (event is FileSystemModifyEvent && !isWatchedDir(event, dir)) {
         Expect.isTrue(event.path.endsWith('file'));
         sub.cancel();
         asyncEnd();
@@ -101,7 +110,7 @@ void testWatchTruncateFile() {
   var sub;
   sub = watcher.listen(
     (event) {
-      if (event is FileSystemModifyEvent) {
+      if (event is FileSystemModifyEvent && !isWatchedDir(event, dir)) {
         Expect.isTrue(event.path.endsWith('file'));
         Expect.isTrue(event.contentChanged);
         sub.cancel();
@@ -211,6 +220,7 @@ void testWatchOnlyModifyFile() {
   var sub;
   sub = watcher.listen(
     (event) {
+      if (isWatchedDir(event, dir)) return;
       Expect.isTrue(event is FileSystemModifyEvent);
       Expect.isTrue(event.path.endsWith('file'));
       sub.cancel();
@@ -424,7 +434,7 @@ testWatchConsistentModifiedFile() async {
       var subscription;
       // Wait for event and check the type
       subscription = watcher.listen((data) async {
-        if (data is FileSystemModifyEvent) {
+        if (data is FileSystemModifyEvent && !isWatchedDir(data, dir)) {
           Expect.isTrue(data.path.endsWith('file'));
           await subscription.cancel();
           modificationEventReceived.complete(true);

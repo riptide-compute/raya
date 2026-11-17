@@ -1,4 +1,4 @@
-// Splart (SP-005) guarding test: reading and writing StructList<C> elements
+// Raya (SP-005) guarding test: reading and writing StructList<C> elements
 // of a @pragma('sc:value') class in a loop allocates nothing and leaves no
 // bounds checks (one index check per access, in its throwing branch).
 

@@ -1,4 +1,4 @@
-# Splart SP-004: data classes (#1065)
+# Raya SP-004: data classes (#1065)
 
 `data class`, enabled with `--enable-experiment=sc-data-classes`. Builds on
 primary constructors (Dart 3.13):
@@ -38,7 +38,7 @@ leaves the file unchanged. Phase 2: teach dart_style the modifier.
 
 Guarding tests:
 - `tests/language/sc_data_classes/data_class_test.dart` (run by
-  `tool/splart_check_data_classes.sh <sdk>`: JIT, AOT, `dart analyze`, and
+  `tool/raya_check_data_classes.sh <sdk>`: JIT, AOT, `dart analyze`, and
   rejected without the flag);
 - `pkg/_fe_analyzer_shared/test/parser/sc_data_class_test.dart`;
-- `pkg/analyzer/test/src/splart/sc_data_class_test.dart`.
+- `pkg/analyzer/test/src/raya/sc_data_class_test.dart`.

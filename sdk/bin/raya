@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Raya: SplitClub's fork of the Dart SDK. `raya` is an alias for `dart`:
+# the same CLI, the same dart: libraries, the same arguments.
+
+function follow_links() {
+  file="$1"
+  while [ -h "$file" ]; do
+    file="$(readlink "$file")"
+  done
+  echo "$file"
+}
+
+PROG_NAME="$(follow_links "$BASH_SOURCE")"
+CUR_DIR="$(cd "${PROG_NAME%/*}" ; pwd -P)"
+exec "$CUR_DIR/dart" "$@"

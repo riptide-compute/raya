@@ -302,6 +302,8 @@ class FactoryEncoding implements InferredTypeListener {
           target,
           typeArguments,
           _procedure.function,
+          // Raya (#2154).
+          deferredDependency: _redirectionTarget.deferredDependency,
         ),
       );
       _procedure.function.redirectingFactoryTarget =
@@ -508,7 +510,13 @@ class FactoryEncoding implements InferredTypeListener {
     }
 
     _procedure.function.registerFunctionBody(
-      createRedirectingFactoryBody(target, typeArguments, _procedure.function),
+      createRedirectingFactoryBody(
+        target,
+        typeArguments,
+        _procedure.function,
+        // Raya (#2154).
+        deferredDependency: _redirectionTarget?.deferredDependency,
+      ),
     );
     _procedure.function.redirectingFactoryTarget = new RedirectingFactoryTarget(
       target,

@@ -1,4 +1,4 @@
-// Splart (SP-002, memory lane) guarding test: values of values split in
+// Raya (SP-002, memory lane) guarding test: values of values split in
 // rounds, records split like value classes, and a value allocation whose only
 // escapes are on other, non-repeating paths is moved to those escapes. Each
 // case checks the IL (where the allocation is) and the result.

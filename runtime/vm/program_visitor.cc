@@ -1403,7 +1403,7 @@ void ProgramVisitor::Dedup(Thread* thread) {
   DedupLists(thread);
 
   // Reduces binary size but obfuscates profiler results.
-  // Splart (SP-011, Splorbird): a patch finds a replaced method's dispatch
+  // Raya (SP-011, Splorbird): a patch finds a replaced method's dispatch
   // table entries by its entry point, so no two functions may share one.
   if (FLAG_dedup_instructions && !FLAG_splorbird_patchable_calls) {
     DedupInstructions(thread);

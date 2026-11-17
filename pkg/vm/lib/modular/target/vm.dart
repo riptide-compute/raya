@@ -13,10 +13,14 @@ import 'package:kernel/transformations/track_widget_constructor_locations.dart';
 
 import '../transformations/call_site_annotator.dart' as callSiteAnnotator;
 import '../transformations/deeply_immutable.dart' as deeply_immutable;
-// Splart (SP-002).
+// Raya (SP-002).
 import '../transformations/sc_value.dart' as sc_value;
-// Splart (SP-007).
+// Raya (SP-007).
 import '../transformations/sc_loops.dart' as sc_loops;
+// Raya (#2154).
+import '../transformations/sc_async_return.dart' as sc_async_return;
+import '../transformations/sc_string_interpolation.dart'
+    as sc_string_interpolation;
 import '../transformations/lowering.dart'
     as lowering
     show transformLibraries, transformProcedure;
@@ -256,7 +260,7 @@ class VmTarget extends Target {
     );
     logger?.call("Validated deeply immutable");
 
-    // Splart (SP-002): check @pragma('sc:value') classes, generate their
+    // Raya (SP-002): check @pragma('sc:value') classes, generate their
     // field-wise ==/hashCode, compile identical() on them as ==.
     sc_value.transformLibraries(
       libraries,
@@ -266,13 +270,23 @@ class VmTarget extends Target {
     );
     logger?.call("Transformed sc:value classes");
 
-    // Splart (SP-007): for-in and forEach over typed-data lists become indexed
+    // Raya (SP-007): for-in and forEach over typed-data lists become indexed
     // loops (no iterator, no boxed element). The upstream for-in lowering keeps
     // them when closure context lowering is on.
     if (!flags.isClosureContextLoweringEnabled) {
       sc_loops.transformLibraries(libraries, coreTypes, hierarchy);
       logger?.call("Transformed sc loops");
     }
+
+    // Raya (#2154): inside `try`, an async `return` awaits a returned future,
+    // so the `try` sees its error and a `finally` runs after it.
+    sc_async_return.transformLibraries(libraries, coreTypes, hierarchy);
+    logger?.call("Transformed sc async returns");
+
+    // Raya (#2154): each interpolated part is converted to a string before
+    // the next part is evaluated.
+    sc_string_interpolation.transformLibraries(libraries, coreTypes, hierarchy);
+    logger?.call("Transformed sc string interpolations");
 
     bool productMode = environmentDefines!["dart.vm.product"] == "true";
     lowering.transformLibraries(

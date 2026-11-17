@@ -1,4 +1,4 @@
-// Splart (SP-004): `data class const` gives a data class a const primary
+// Raya (SP-004): `data class const` gives a data class a const primary
 // constructor. Const instances are canonicalized and use the synthesized
 // ==, hashCode, toString and copyWith like any other instance.
 // SharedOptions=--enable-experiment=sc-data-classes

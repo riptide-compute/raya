@@ -17,15 +17,16 @@ import 'dart:io';
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 import 'package:path/path.dart';
+import '../child_dart.dart';
 
 main() {
   asyncStart();
-  var executable = Platform.executable;
+  var executable = dartExecutable;
   var script = Platform.script.resolve('regress_7191_script.dart').toFilePath();
   Process.start(
     executable,
     []
-      ..addAll(Platform.executableArguments)
+      ..addAll(dartExecutableArguments)
       ..add(script),
   ).then((process) {
     process.stdin.add([0]);

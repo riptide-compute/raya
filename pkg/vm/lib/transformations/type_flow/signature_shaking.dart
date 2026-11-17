@@ -48,7 +48,7 @@ import '../../metadata/procedure_attributes.dart';
 /// 4. All named parameters that are not always passed and can't be
 ///    eliminated, as named parameters in alphabetical order.
 class SignatureShaker {
-  /// Splart (SP-010, Splorbird): leave the signatures of app (non-dart:)
+  /// Raya (SP-010, Splorbird): leave the signatures of app (non-dart:)
   /// functions alone, so iOS code-push patches can replace and call them.
   static bool keepAppSignatures = false;
 

@@ -10,13 +10,16 @@ import 'dart:io';
 import 'package:expect/expect.dart';
 import 'package:path/path.dart' as p;
 
+import '../../../../tests/standalone/child_dart.dart';
+
 void main() async {
   Directory tmp = await Directory.systemTemp.createTemp("b162922506");
   File testBody = File(p.join(tmp.path, 'test.dart'));
   try {
     generateTestBody(testBody);
-    final result = await Process.run(Platform.executable, [
-      ...Platform.executableArguments,
+    // Raya (SP-017): the JIT `dart` in AOT too (the flags below drive the JIT).
+    final result = await Process.run(dartExecutable, [
+      ...dartExecutableArguments,
       '--deterministic',
       '--optimization-counter-threshold=10',
       '--no-use-osr',

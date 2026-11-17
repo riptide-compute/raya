@@ -9162,6 +9162,42 @@ Message _withArgumentsMissingVariablePattern({required String variableName}) {
 // DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
 const Template<
   Message Function({
+    required String memberName,
+    required DartType mixinMemberType,
+    required DartType concreteMemberType,
+  })
+>
+mixinApplicationConcreteSuperInvokedMemberType = const Template(
+  "MixinApplicationConcreteSuperInvokedMemberType",
+  withArguments: _withArgumentsMixinApplicationConcreteSuperInvokedMemberType,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsMixinApplicationConcreteSuperInvokedMemberType({
+  required String memberName,
+  required DartType mixinMemberType,
+  required DartType concreteMemberType,
+}) {
+  var memberName_0 = conversions.validateAndDemangleName(memberName);
+  TypeLabeler labeler = new TypeLabeler();
+  var mixinMemberType_0 = labeler.labelType(mixinMemberType);
+  var concreteMemberType_0 = labeler.labelType(concreteMemberType);
+  return new Message(
+    mixinApplicationConcreteSuperInvokedMemberType,
+    problemMessage:
+        """The super-invoked member '${memberName_0}' has the type '${mixinMemberType_0}', and the concrete member in the class has the type '${concreteMemberType_0}'.""" +
+        labeler.originMessages,
+    arguments: {
+      'memberName': memberName,
+      'mixinMemberType': mixinMemberType,
+      'concreteMemberType': concreteMemberType,
+    },
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<
+  Message Function({
     required DartType supertype,
     required DartType requiredInterfaceType,
     required DartType mixedInType,

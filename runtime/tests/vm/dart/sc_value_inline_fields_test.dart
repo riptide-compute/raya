@@ -1,4 +1,4 @@
-// Splart (SP-005) guarding test: fields of @pragma('sc:value') type in an
+// Raya (SP-005) guarding test: fields of @pragma('sc:value') type in an
 // ordinary class are stored inline (one slot per scalar field) in AOT; the
 // program sees the same values, through getters, setters, constructors, field
 // initializers, super and dynamic access.

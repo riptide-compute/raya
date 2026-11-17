@@ -1,4 +1,4 @@
-// Splart (SP-004): `data class` guarding test (#1065).
+// Raya (SP-004): `data class` guarding test (#1065).
 // SharedOptions=--enable-experiment=sc-data-classes
 
 import 'package:expect/expect.dart';

@@ -5,12 +5,12 @@
  */
 
 /*
- * Splart (SP-013, Splorbird): iOS code push. Embedder API.
+ * Raya (SP-013, Splorbird): iOS code push. Embedder API.
  *
  * A Splorbird patch replaces functions of an AOT release (built with
  * gen_snapshot --splorbird-patchable-calls) with bytecode that runs in the VM's
  * interpreter (runtime built with dart_dynamic_modules = true). No machine code
- * is created or changed. Patches are produced by Splart's splorbird_link and
+ * is created or changed. Patches are produced by Raya's splorbird_link and
  * delivered (signed, verified) by the engine's updater.
  */
 

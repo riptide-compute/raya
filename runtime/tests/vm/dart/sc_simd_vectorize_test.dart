@@ -1,4 +1,4 @@
-// Splart (SP-008) guarding test: loops the AOT vectoriser rewrites give the
+// Raya (SP-008) guarding test: loops the AOT vectoriser rewrites give the
 // same results, bit for bit, as the same loop run one element at a time (the
 // reference calls a never-inlined function per element, so it can't be
 // vectorised), for every length and start (vector body + scalar tail), when

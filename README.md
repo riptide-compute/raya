@@ -1,16 +1,16 @@
-# Splart
+# Raya
 
-**Splart: SplitClub's fork of the Dart SDK, not affiliated with Google.**
+**Raya: SplitClub's fork of the Dart SDK, not affiliated with Google.**
 
-Splart is Dart with a small, listed set of patches on top of an upstream release
+Raya is Dart with a small, listed set of patches on top of an upstream release
 (value types for engine math first). It keeps the `dart` CLI, the `dart:`
 libraries and language and package compatibility, so every pub package works
-unchanged; `splart` is an alias for `dart`. This repository is private.
+unchanged; `raya` is an alias for `dart`. This repository is private.
 
-- Patches, owners and guarding tests: [SPLART_PATCHES.md](SPLART_PATCHES.md)
-- Upstream sync: `tool/splart_sync.sh <upstream-tag>` (never fast-forwards
-  `splart/main` unless every gate is green)
-- Policy and design: `docs/engine/splart.md` in the SplitClub monorepo
+- Patches, owners and guarding tests: [RAYA_PATCHES.md](RAYA_PATCHES.md)
+- Upstream sync: `tool/raya_sync.sh <upstream-tag>` (never fast-forwards
+  `raya/main` unless every gate is green)
+- Policy and design: `docs/engine/raya.md` in the SplitClub monorepo
 
 Upstream Dart's README follows.
 

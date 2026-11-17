@@ -12,6 +12,7 @@
 import 'dart:io';
 
 import "package:expect/expect.dart";
+import "../child_dart.dart";
 
 final nl = Platform.isWindows ? [13, 10] : [10];
 
@@ -19,9 +20,9 @@ final nl = Platform.isWindows ? [13, 10] : [10];
 /// the commands stdout as a list of bytes.
 List<int> runTest(String command) {
   final result = Process.runSync(
-    Platform.executable,
+    dartExecutable,
     []
-      ..addAll(Platform.executableArguments)
+      ..addAll(dartExecutableArguments)
       ..add('--verbosity=warning')
       ..add(Platform.script.resolve('print_test_script.dart').toFilePath())
       ..add(command),

@@ -9,6 +9,7 @@ import 'dart:math';
 import 'package:expect/expect.dart';
 import 'package:path/path.dart' as p;
 
+import '../../../../tests/standalone/child_dart.dart' as child;
 import 'use_flag_test_helper.dart';
 export 'use_flag_test_helper.dart';
 
@@ -60,9 +61,11 @@ Future<Result> runDart(
     ..addAll(Platform.executableArguments)
     ..add('--verbosity=warning')
     ..addAll(arguments);
+  // Raya (SP-017): the JIT `dart` when this test runs in AOT (dartaotruntime
+  // can't run source, kernel or app-jit snapshots).
   return runBinary(
     prefix,
-    dartExecutable ?? Platform.executable,
+    dartExecutable ?? child.dartExecutable,
     augmentedArguments,
     printOut: printOut,
   );
@@ -138,7 +141,17 @@ ${processResult.stderr}''');
   return result;
 }
 
-checkDeterministicSnapshot(String snapshotKind, String expectedStdout) async {
+// Raya (SP-017): [source] is the test's path from the SDK root, used when the
+// test runs in AOT (`Platform.script` is then the compiled snapshot, and the
+// test runner runs every test from the SDK root).
+checkDeterministicSnapshot(
+  String snapshotKind,
+  String expectedStdout, {
+  required String source,
+}) async {
+  final script = Platform.script.path.endsWith('.dart')
+      ? Platform.script.toFilePath()
+      : File(source).absolute.path;
   await withTempDir('snapshot', (String temp) async {
     final snapshot1Path = p.join(temp, 'snapshot1');
     final snapshot2Path = p.join(temp, 'snapshot2');
@@ -154,7 +167,7 @@ checkDeterministicSnapshot(String snapshotKind, String expectedStdout) async {
       '--verbosity=warning',
       '--snapshot=$snapshot1Path',
       '--snapshot-kind=$snapshotKind',
-      Platform.script.toFilePath(),
+      script,
       '--child',
     ]);
     expectOutput(expectedStdout, generate1Result);
@@ -168,7 +181,7 @@ checkDeterministicSnapshot(String snapshotKind, String expectedStdout) async {
       '--verbosity=warning',
       '--snapshot=$snapshot2Path',
       '--snapshot-kind=$snapshotKind',
-      Platform.script.toFilePath(),
+      script,
       '--child',
     ]);
     expectOutput(expectedStdout, generate2Result);

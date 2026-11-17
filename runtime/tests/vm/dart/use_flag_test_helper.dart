@@ -148,10 +148,29 @@ Future<void> assembleSnapshot(
     ccFlags.add('-g');
   }
 
+  // Raya (#2154): on macOS the dylib must name libSystem: since macOS 27, dyld refuses an
+  // image without an LC_LOAD_DYLIB ("must link with at least
+  // libSystem.dylib"). The snapshot uses no libSystem symbols, and
+  // //buildtools' lld can't read the macOS 27 SDK's libSystem.tbd, so link a
+  // symbol-less stub of it. (Xcode's ld would read the SDK, but its debug map
+  // records the object as a Swift module and dsymutil then drops the DWARF.)
+  ldFlags.add('-nostdlib');
+  if (Platform.isMacOS) {
+    final stubDir = path.join(path.dirname(snapshotPath), 'libsystem_stub');
+    Directory(stubDir).createSync(recursive: true);
+    File(path.join(stubDir, 'libSystem.tbd')).writeAsStringSync('''
+--- !tapi-tbd
+tbd-version: 4
+targets: [ arm64-macos, x86_64-macos ]
+install-name: '/usr/lib/libSystem.B.dylib'
+...
+''');
+    ldFlags.addAll(['-L$stubDir', '-lSystem']);
+  }
+
   await run(cc, <String>[
     ...ccFlags,
     ...ldFlags,
-    '-nostdlib',
     shared,
     '-o',
     snapshotPath,

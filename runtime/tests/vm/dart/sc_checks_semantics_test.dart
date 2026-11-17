@@ -1,4 +1,4 @@
-// Splart (SP-006) guarding test: loop versioning and check combining never
+// Raya (SP-006) guarding test: loop versioning and check combining never
 // change what a program observes. Every out-of-range access still throws the
 // same RangeError (same index, same length), in the same iteration, after the
 // same side effects. Runs in JIT (no SP-006) and AOT (SP-006): the expectations

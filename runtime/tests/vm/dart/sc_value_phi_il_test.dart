@@ -1,4 +1,4 @@
-// Splart (SP-002) guarding test: a loop-carried @pragma('sc:value') instance
+// Raya (SP-002) guarding test: a loop-carried @pragma('sc:value') instance
 // is split into field phis, so the loop allocates nothing.
 
 import 'package:expect/expect.dart';

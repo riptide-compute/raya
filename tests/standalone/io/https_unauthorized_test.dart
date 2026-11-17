@@ -18,6 +18,8 @@ import "package:path/path.dart";
 import "dart:async";
 import "dart:io";
 
+import "../child_dart.dart";
+
 const HOST_NAME = "localhost";
 const CERTIFICATE = "localhost_cert";
 
@@ -61,9 +63,9 @@ void main() {
   var clientScript = localFile('https_unauthorized_client.dart');
   Future clientProcess(int port) {
     return Process.run(
-      Platform.executable,
+      dartExecutable,
       []
-        ..addAll(Platform.executableArguments)
+        ..addAll(dartExecutableArguments)
         ..addAll([clientScript, port.toString()]),
     ).then((ProcessResult result) {
       if (result.exitCode != 0 || !result.stdout.contains('SUCCESS')) {

@@ -146,7 +146,7 @@ class Interpreter {
   ObjectPtr special_[KernelBytecode::kSpecialIndexCount];
 
   LookupCache lookup_cache_;
-  // Splart (SP-014): new-space headers of the box classes.
+  // Raya (SP-014): new-space headers of the box classes.
   uword double_tags_ = 0;
   uword mint_tags_ = 0;
   uword float32x4_tags_ = 0;
@@ -259,7 +259,7 @@ class Interpreter {
   void SetupEntryFrame(Thread* thread);
 
   ObjectPtr Run(Thread* thread, ObjectPtr* sp, bool rethrow_exception);
-  // Splart (SP-014).
+  // Raya (SP-014).
   enum RunMode { kRunStart, kRunRethrow, kRunResumeHandler };
   ObjectPtr RunLoop(Thread* thread,
                     ObjectPtr* sp,
@@ -267,7 +267,7 @@ class Interpreter {
                     uword vm_tag,
                     StackResource* top_resource);
 
-  // Splart (SP-014): boxes (Double, Mint, Float32x4, Float64x2) get a header
+  // Raya (SP-014): boxes (Double, Mint, Float32x4, Float64x2) get a header
   // computed once instead of per allocation.
   DART_FORCE_INLINE static bool TryAllocateBox(Thread* thread,
                                                intptr_t class_id,

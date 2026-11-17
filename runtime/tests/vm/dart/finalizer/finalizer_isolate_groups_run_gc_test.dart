@@ -7,17 +7,31 @@
 // VMOptions=--use_compactor --force_evacuation
 
 import 'dart:async';
+import 'dart:io';
 import 'dart:isolate';
 
 import 'package:async/async.dart';
 import 'package:expect/expect.dart';
 
+import '../spawn_uri_helper.dart';
 import 'helpers.dart';
 
+// Raya (SP-017): the helper program, an AOT snapshot of it in AOT.
+late Uri helperUri;
+
 void main() async {
-  await testFinalizerInOtherIsolateGroupGCBeforeExit();
-  await testFinalizerInOtherIsolateGroupGCAfterExit();
-  await testFinalizerInOtherIsolateGroupNoGC();
+  final temp = Directory.systemTemp.createTempSync('finalizer_isolate_groups');
+  try {
+    helperUri = await spawnableUri(
+      'runtime/tests/vm/dart/finalizer/finalizer_isolate_groups_run_gc_helper.dart',
+      temp.path,
+    );
+    await testFinalizerInOtherIsolateGroupGCBeforeExit();
+    await testFinalizerInOtherIsolateGroupGCAfterExit();
+    await testFinalizerInOtherIsolateGroupNoGC();
+  } finally {
+    temp.deleteSync(recursive: true);
+  }
 
   print('$name: End of test, shutting down.');
 }
@@ -31,7 +45,7 @@ Future<void> testFinalizerInOtherIsolateGroupGCBeforeExit() async {
   final messagesQueue = StreamQueue(receivePort);
 
   await Isolate.spawnUri(
-    Uri.parse('finalizer_isolate_groups_run_gc_helper.dart'),
+    helperUri,
     ['helper 1'],
     receivePort.sendPort,
   );
@@ -55,7 +69,7 @@ Future<void> testFinalizerInOtherIsolateGroupGCAfterExit() async {
   final receivePort = ReceivePort();
   final messagesQueue = StreamQueue(receivePort);
   await Isolate.spawnUri(
-    Uri.parse('finalizer_isolate_groups_run_gc_helper.dart'),
+    helperUri,
     ['helper 2'],
     receivePort.sendPort,
   );
@@ -78,7 +92,7 @@ Future<void> testFinalizerInOtherIsolateGroupNoGC() async {
   final messagesQueue = StreamQueue(receivePort);
 
   await Isolate.spawnUri(
-    Uri.parse('finalizer_isolate_groups_run_gc_helper.dart'),
+    helperUri,
     ['helper 3'],
     receivePort.sendPort,
   );

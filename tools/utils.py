@@ -959,14 +959,21 @@ class IncreasedNumberOfFileDescriptors(object):
 
     def __init__(self, nofiles):
         self._old_limits = None
-        self._limits = (nofiles, nofiles)
+        self._nofiles = nofiles
 
+    # Raya (SP-017): raise only the soft limit, and never lower either limit
+    # (this set both to 10000, so a test could not raise its own soft limit
+    # past that), and restore RLIMIT_NOFILE on exit (it restored RLIMIT_CORE).
     def __enter__(self):
         self._old_limits = resource.getrlimit(resource.RLIMIT_NOFILE)
-        resource.setrlimit(resource.RLIMIT_NOFILE, self._limits)
+        soft, hard = self._old_limits
+        if soft != resource.RLIM_INFINITY and soft < self._nofiles:
+            soft = self._nofiles if hard == resource.RLIM_INFINITY else min(
+                self._nofiles, hard)
+            resource.setrlimit(resource.RLIMIT_NOFILE, (soft, hard))
 
     def __exit__(self, *_):
-        resource.setrlimit(resource.RLIMIT_CORE, self._old_limits)
+        resource.setrlimit(resource.RLIMIT_NOFILE, self._old_limits)
 
 
 @contextlib.contextmanager

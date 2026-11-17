@@ -22,6 +22,7 @@ import 'package:kernel/core_types.dart' show CoreTypes;
 import 'package:kernel/reference_from_index.dart'
     show IndexedLibrary, ReferenceFromIndex;
 import 'package:kernel/target/targets.dart';
+import 'package:kernel/type_algebra.dart' show Substitution;
 import 'package:kernel/type_environment.dart';
 import 'package:kernel/util/graph.dart';
 import 'package:package_config/package_config.dart' as package_config;
@@ -2911,6 +2912,7 @@ severity: $severity
                     entry.value,
                     procedure,
                     superMemberCache,
+                    typeEnvironment,
                   ),
                 );
               }
@@ -2924,6 +2926,7 @@ severity: $severity
                     entry.value,
                     field,
                     superMemberCache,
+                    typeEnvironment,
                   ),
                 );
               }
@@ -3611,6 +3614,8 @@ class _CheckSuperAccess extends RecursiveVisitor {
   final TypeBuilder _typeBuilder;
   final Member _enclosingMember;
   final _SuperMemberCache cache;
+  // Raya (#2154).
+  final TypeEnvironment _typeEnvironment;
 
   new(
     this._sourceLibraryBuilder,
@@ -3618,9 +3623,55 @@ class _CheckSuperAccess extends RecursiveVisitor {
     this._typeBuilder,
     this._enclosingMember,
     this.cache,
+    this._typeEnvironment,
   );
 
-  void _checkMember(
+  /// Raya (#2154): the concrete [concrete] that `super.name(...)` reaches in
+  /// the mixin application must be a valid override of the mixin's
+  /// super-invoked [superInvoked] (as the analyzer checks), both seen from the
+  /// mixin application. Covariant parameters are left to the runtime check.
+  void _checkSuperInvokedType(Procedure superInvoked, Procedure concrete) {
+    if (concrete.function.positionalParameters.any(_isCovariant) ||
+        concrete.function.namedParameters.any(_isCovariant)) {
+      return;
+    }
+    ClassHierarchy hierarchy = _typeEnvironment.hierarchy;
+    InterfaceType thisType = _mixinApplicationClass.getThisType(
+      _typeEnvironment.coreTypes,
+      Nullability.nonNullable,
+    );
+    DartType? seen(Procedure member) {
+      InterfaceType? owner = hierarchy.getInterfaceTypeAsInstanceOfClass(
+        thisType,
+        member.enclosingClass!,
+      );
+      if (owner == null) return null;
+      return Substitution.fromInterfaceType(owner).substituteType(
+        member.function.computeThisFunctionType(Nullability.nonNullable),
+      );
+    }
+
+    DartType? superInvokedType = seen(superInvoked);
+    DartType? concreteType = seen(concrete);
+    if (superInvokedType == null || concreteType == null) return;
+    if (!_typeEnvironment.isSubtypeOf(concreteType, superInvokedType)) {
+      _sourceLibraryBuilder.addProblem(
+        diag.mixinApplicationConcreteSuperInvokedMemberType.withArguments(
+          memberName: superInvoked.name.text,
+          mixinMemberType: superInvokedType,
+          concreteMemberType: concreteType,
+        ),
+        _typeBuilder.charOffset!,
+        noLength,
+        _typeBuilder.fileUri!,
+      );
+    }
+  }
+
+  static bool _isCovariant(FunctionParameter parameter) =>
+      parameter.isCovariantByDeclaration || parameter.isCovariantByClass;
+
+  Member? _checkMember(
     Name name, {
     required Template<Message Function({required String memberName})> template,
     required bool isSetter,
@@ -3646,17 +3697,26 @@ class _CheckSuperAccess extends RecursiveVisitor {
         ],
       );
     }
+    return member;
   }
 
   @override
   void visitSuperMethodInvocation(SuperMethodInvocation node) {
     super.visitSuperMethodInvocation(node);
-    _checkMember(
+    Member? concrete = _checkMember(
       node.interfaceTarget.name,
       isSetter: false,
       template: diag.mixinApplicationNoConcreteMethod,
       accessFileOffset: node.fileOffset,
     );
+    // Raya (#2154).
+    Member superInvoked = node.interfaceTarget;
+    if (concrete is Procedure &&
+        concrete.kind == ProcedureKind.Method &&
+        superInvoked is Procedure &&
+        superInvoked.kind == ProcedureKind.Method) {
+      _checkSuperInvokedType(superInvoked, concrete);
+    }
   }
 
   @override

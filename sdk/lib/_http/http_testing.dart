@@ -35,6 +35,8 @@ part of "dart:_http";
 /// ```
 
 typedef TestingClass$_Cookie = _Cookie;
+// Raya (SP-017): http_redirect_test calls `shouldCopyHeaderOnRedirect` without dart:mirrors (AOT has none).
+typedef TestingClass$_HttpClient = _HttpClient;
 typedef TestingClass$_HttpHeaders = _HttpHeaders;
 typedef TestingClass$_HttpParser = _HttpParser;
 typedef TestingClass$_HttpRequest = _HttpRequest;

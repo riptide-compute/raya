@@ -8,6 +8,7 @@ import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 
 import "process_test_util.dart";
+import "../child_dart.dart" as child;
 
 runEnvironmentProcess(
   Map<String, String> environment,
@@ -15,7 +16,7 @@ runEnvironmentProcess(
   includeParent,
   callback,
 ) {
-  var dartExecutable = Platform.executable;
+  var dartExecutable = child.dartExecutable;
   var printEnv = 'tests/standalone/io/print_env.dart';
   if (!new File(printEnv).existsSync()) {
     printEnv = '../$printEnv';
@@ -23,7 +24,7 @@ runEnvironmentProcess(
   Process.run(
     dartExecutable,
     []
-      ..addAll(Platform.executableArguments)
+      ..addAll(child.dartExecutableArguments)
       ..add('--verbosity=warning')
       ..addAll([printEnv, name]),
     environment: environment,

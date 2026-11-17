@@ -63,7 +63,7 @@ DEFINE_FLAG(bool,
             false,
             "Do not emit PC relative calls.");
 
-// Splart (SP-009, Splorbird): iOS code push. In a release built with
+// Raya (SP-009, Splorbird): iOS code push. In a release built with
 // --splorbird-patchable-calls, static calls to app functions go through the
 // target's Function object, so a patch can point that Function at the
 // interpreter (InterpretCall stub) without changing any machine code.
@@ -3529,7 +3529,7 @@ void FlowGraphCompiler::EmitMoveConst(const compiler::ffi::NativeLocation& dst,
   return;
 }
 
-// Splart (SP-009): see FLAG_splorbird_patchable_calls.
+// Raya (SP-009): see FLAG_splorbird_patchable_calls.
 bool FlowGraphCompiler::IsSplorbirdPatchableCall(const Function& target) const {
   if (!FLAG_precompiled_mode || !FLAG_splorbird_patchable_calls) return false;
   if (target.IsClosureFunction() || target.is_native() ||
@@ -3546,7 +3546,7 @@ bool FlowGraphCompiler::IsSplorbirdPatchableCall(const Function& target) const {
     default:
       return false;
   }
-  // Splart (SP-011): unboxed conventions are patchable too: a redirected
+  // Raya (SP-011): unboxed conventions are patchable too: a redirected
   // function enters the interpreter through InterpretCall, which boxes the
   // raw arguments and unboxes the result (int64 in R0, double in V0) by the
   // convention recorded in the snapshot. Unboxed record returns (several

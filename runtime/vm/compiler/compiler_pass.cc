@@ -15,7 +15,7 @@
 #include "vm/compiler/backend/range_analysis.h"
 #include "vm/compiler/backend/redundancy_elimination.h"
 #include "vm/compiler/backend/sc_checks.h"
-#include "vm/compiler/backend/sc_simd.h"  // Splart (SP-008)
+#include "vm/compiler/backend/sc_simd.h"  // Raya (SP-008)
 #include "vm/compiler/backend/sc_value.h"
 #include "vm/compiler/backend/type_propagator.h"
 #include "vm/compiler/call_specializer.h"
@@ -309,7 +309,7 @@ FlowGraph* CompilerPass::RunPipeline(PipelineMode mode,
   INVOKE_PASS(IfConvert);
   INVOKE_PASS(Canonicalize);
   INVOKE_PASS(ConstantPropagation);
-  // Splart (SP-002): split phis of @pragma('sc:value') instances.
+  // Raya (SP-002): split phis of @pragma('sc:value') instances.
   INVOKE_PASS_AOT(ScValuePhiSplitting);
   INVOKE_PASS(OptimisticallySpecializeSmiPhis);
   INVOKE_PASS(TypePropagation);
@@ -331,13 +331,13 @@ FlowGraph* CompilerPass::RunPipeline(PipelineMode mode,
   INVOKE_PASS(TypePropagation);
   INVOKE_PASS(TryCatchOptimization);
   INVOKE_PASS(EliminateEnvironments);
-  // Splart (SP-006): loop versioning and check combining for bounds checks.
+  // Raya (SP-006): loop versioning and check combining for bounds checks.
   INVOKE_PASS_AOT(ScChecks);
   INVOKE_PASS(EliminateDeadPhis);
   // Currently DCE assumes that EliminateEnvironments has already been run,
   // so it should not be lifted earlier than that pass.
   INVOKE_PASS(DCE);
-  // Splart (SP-008): shuffle fusion and (AOT) loop vectorisation, on unboxed
+  // Raya (SP-008): shuffle fusion and (AOT) loop vectorisation, on unboxed
   // values, after LICM and range analysis.
   INVOKE_PASS(ScSimd);
   INVOKE_PASS(Canonicalize);
@@ -411,17 +411,17 @@ COMPILER_PASS(Canonicalize, {
   }
 });
 
-// Splart (SP-008).
+// Raya (SP-008).
 COMPILER_PASS(ScSimd, { ScSimd::Optimize(flow_graph); });
 
-// Splart (SP-002).
+// Raya (SP-002).
 COMPILER_PASS(ScValuePhiSplitting, {
   if (ScValuePhiSplitting::Optimize(flow_graph)) {
     flow_graph->Canonicalize();
   }
 });
 
-// Splart (SP-006).
+// Raya (SP-006).
 COMPILER_PASS(ScChecks, { ScChecks::Optimize(flow_graph); });
 
 COMPILER_PASS(BranchSimplify, { BranchSimplifier::Simplify(flow_graph); });
@@ -560,7 +560,8 @@ COMPILER_PASS(FinalizeGraph, {
                                      /*constants_count*/ 0,
                                      /*force*/ true, &instruction_count,
                                      &call_site_count);
-  flow_graph->function().set_inlining_depth(state->inlining_depth);
+  InliningHeuristics::SetInliningDepth(flow_graph->function(),
+                                       state->inlining_depth);
   // Remove redefinitions for the rest of the pipeline.
   flow_graph->RemoveRedefinitions();
 });

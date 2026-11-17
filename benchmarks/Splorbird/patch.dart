@@ -1,5 +1,5 @@
 // Splorbird prototype patch: the same kernels compiled to bytecode, plus a changed version().
-// Built with dart2bytecode against the release's kernel; run by Splart's interpreter.
+// Built with dart2bytecode against the release's kernel; run by Raya's interpreter.
 import 'dart:math' as math;
 import 'dart:typed_data';
 

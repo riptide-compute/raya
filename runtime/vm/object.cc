@@ -2653,6 +2653,12 @@ ObjectPtr Object::Allocate(intptr_t cls_id,
     Profiler::SampleAllocation(thread, cls_id, hash);
   }
 #endif  // !defined(PRODUCT)
+#if defined(DART_PRECOMPILER)
+  // Raya (SP-015): see AotSpeculation in compiler/aot/precompiler.cc.
+  if (UNLIKELY(thread->aot_speculation() != nullptr)) {
+    AotSpeculationAfterAllocate(thread, raw_obj);
+  }
+#endif  // defined(DART_PRECOMPILER)
   return raw_obj;
 }
 
@@ -2972,7 +2978,7 @@ void Class::set_is_deeply_immutable(bool value) const {
   set_state_bits(IsDeeplyImmutableBit::update(value, state_bits()));
 }
 
-// Splart (SP-002).
+// Raya (SP-002).
 void Class::set_is_sc_value_class(bool value) const {
   ASSERT(IsolateGroup::Current()->program_lock()->IsCurrentThreadWriter());
   set_state_bits(IsScValueClassBit::update(value, state_bits()));
@@ -8152,7 +8158,7 @@ void Function::AttachBytecode(const Bytecode& value) const {
   SetInstructions(StubCode::InterpretCall());
 }
 
-// Splart (SP-009, Splorbird).
+// Raya (SP-009, Splorbird).
 void Function::SplorbirdRedirectTo(const Function& replacement,
                                    bool unboxed_convention) const {
   ASSERT(IsolateGroup::Current()->program_lock()->IsCurrentThreadWriter());
@@ -10662,6 +10668,13 @@ FunctionPtr Function::ImplicitClosureFunction() const {
 #else
   ASSERT(!IsClosureFunction());
   Thread* thread = Thread::Current();
+#if defined(DART_PRECOMPILER)
+  // Raya (SP-015): creating it creates a closure function, whose order
+  // matters: a parallel AOT worker waits for its turn here (AotSpeculation).
+  if (thread->aot_speculation() != nullptr) {
+    AotSpeculationBeforeOrderedWrite(thread);
+  }
+#endif  // defined(DART_PRECOMPILER)
   SafepointWriteRwLocker ml(thread, thread->isolate_group()->program_lock());
 
   if (implicit_closure_function() != Function::null()) {
@@ -11801,7 +11814,7 @@ bool Function::HasDynamicCallers(Zone* zone) const {
 bool Function::PrologueNeedsArgumentsDescriptor() const {
 #if defined(DART_DYNAMIC_MODULES)
   // Entering interpreter needs arguments descriptor.
-  // Splart (SP-011): so does a release function a Splorbird patch redirected
+  // Raya (SP-011): so does a release function a Splorbird patch redirected
   // to bytecode (switchable calls then go through the IC stubs, which pass the
   // Function and the arguments descriptor, never monomorphic to the stub).
   if (is_declared_in_bytecode() || IsInterpreted(ptr())) {
@@ -21899,8 +21912,22 @@ AbstractTypePtr AbstractType::NormalizeFutureOrType(Heap::Space space) const {
       ASSERT(object_store->nullable_future_null_type() != Type::null());
       return object_store->nullable_future_null_type();
     }
-    if (IsNullable() && unwrapped_type.IsNullable()) {
-      return Type::Cast(*this).ToNullability(Nullability::kNonNullable, space);
+    // Raya (#2154): NORM(FutureOr<T>?) is FutureOr<T> when T itself is
+    // nullable. T is the direct argument: FutureOr<FutureOr<String>?>? is
+    // FutureOr<FutureOr<String>?> although the innermost String isn't
+    // nullable (type_object/futureor_tostring_test).
+    if (IsNullable()) {
+      bool argument_is_nullable = unwrapped_type.IsNullable();
+      if (!argument_is_nullable && arguments() != TypeArguments::null()) {
+        argument_is_nullable =
+            AbstractType::Handle(zone, TypeArguments::Handle(zone, arguments())
+                                           .TypeAt(0))
+                .IsNullable();
+      }
+      if (argument_is_nullable) {
+        return Type::Cast(*this).ToNullability(Nullability::kNonNullable,
+                                               space);
+      }
     }
   }
   return ptr();

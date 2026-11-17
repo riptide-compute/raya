@@ -8893,7 +8893,7 @@ bool SimdOpInstr::HasMask() const {
   return simd_op_information[kind()].has_mask;
 }
 
-// Splart (SP-008): kind names for IL tests.
+// Raya (SP-008): kind names for IL tests.
 const char* SimdOpInstr::KindName() const {
   static const char* const kNames[] = {
 #define CASE(Arity, Mask, Name, ...) #Name,

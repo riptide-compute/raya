@@ -1,4 +1,4 @@
-// Splart (SP-002, B3 #1097) guarding test: value classes have no identity.
+// Raya (SP-002, B3 #1097) guarding test: value classes have no identity.
 // The front end generates field-wise `==` and `hashCode` (lane-wise for SIMD
 // fields) when a value class declares neither, and compiles `identical` on
 // value-class static types as `==`. Values that escape into lists, maps,

@@ -601,7 +601,7 @@ void FlowGraphCompiler::EmitOptimizedStaticCall(
     Code::EntryKind entry_kind) {
   ASSERT(CanCallDart());
   ASSERT(!function.IsClosureFunction());
-  // Splart (SP-009, Splorbird): call through Function::entry_point so a patch
+  // Raya (SP-009, Splorbird): call through Function::entry_point so a patch
   // can redirect it to the InterpretCall stub (R0: Function, R4: arguments
   // descriptor). Unpatched, the entry point is the function's own AOT code.
   if (IsSplorbirdPatchableCall(function)) {

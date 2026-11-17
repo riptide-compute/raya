@@ -79,7 +79,7 @@ DECLARE_FLAG(bool, print_class_table);
 DEFINE_FLAG(bool,
             trace_splorbird_patch,
             false,
-            "Splart (SP-013): print what Dart_SplorbirdApplyPatch did.");
+            "Raya (SP-013): print what Dart_SplorbirdApplyPatch did.");
 #if defined(DEBUG) && !defined(DART_PRECOMPILED_RUNTIME)
 DEFINE_FLAG(bool,
             check_function_fingerprints,
@@ -5960,7 +5960,7 @@ static Dart_Handle LoadLibrary(Thread* T, const ExternalTypedData& td) {
 }
 #endif  // !defined(DART_PRECOMPILED_RUNTIME)
 
-// Splart (SP-013, Splorbird).
+// Raya (SP-013, Splorbird).
 DART_EXPORT bool Dart_SplorbirdApplyPatch(const uint8_t* bytes,
                                           intptr_t length,
                                           intptr_t* replaced,
@@ -6833,9 +6833,18 @@ static void CreateAppAOTUnitSnapshot(
     GrowableArray<LoadingUnitSerializationData*>* units,
     LoadingUnitSerializationData* unit,
     uint32_t program_hash) {
+  // Raya (#2154): a Mach-O dylib needs a non-empty install name
+  // (LC_ID_DYLIB); give each loading unit its own.
+  const char* identifier = nullptr;
+  if (format == Dart_AotBinaryFormat_MachO_Dylib) {
+    identifier = unit->id() == LoadingUnit::kRootId
+                     ? "aot.snapshot"
+                     : OS::SCreate(Thread::Current()->zone(),
+                                   "aot.snapshot-%" Pd ".part", unit->id());
+  }
   CreateAppAOTSnapshotHelper(callback, callback_data, strip, format,
                              debug_callback_data, units, unit, program_hash,
-                             /*identifier=*/nullptr, /*path=*/nullptr,
+                             identifier, /*path=*/nullptr,
                              /*object_callback_data=*/nullptr);
 }
 
@@ -7006,6 +7015,32 @@ Dart_CreateAppAOTSnapshotAsElfs(Dart_CreateLoadingUnitCallback next_callback,
 
   Split(next_callback, next_callback_data, strip, Dart_AotBinaryFormat_Elf,
         write_callback, close_callback);
+
+  return Api::Success();
+#endif
+}
+
+// Raya (#2154): deferred loading units as Mach-O dylibs.
+DART_EXPORT Dart_Handle Dart_CreateAppAOTSnapshotAsMachODylibs(
+    Dart_CreateLoadingUnitCallback next_callback,
+    void* next_callback_data,
+    bool strip,
+    Dart_StreamingWriteCallback write_callback,
+    Dart_StreamingCloseCallback close_callback) {
+#if defined(TARGET_ARCH_IA32)
+  return Api::NewError("AOT compilation is not supported on IA32.");
+#elif !defined(DART_PRECOMPILER)
+  return Api::NewError(
+      "This VM was built without support for AOT compilation.");
+#else
+  DARTSCOPE(Thread::Current());
+  API_TIMELINE_DURATION(T);
+  CHECK_NULL(next_callback);
+  CHECK_NULL(write_callback);
+  CHECK_NULL(close_callback);
+
+  Split(next_callback, next_callback_data, strip,
+        Dart_AotBinaryFormat_MachO_Dylib, write_callback, close_callback);
 
   return Api::Success();
 #endif
