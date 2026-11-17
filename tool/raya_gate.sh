@@ -76,14 +76,14 @@ echo "== monorepo pure-Dart packages"
 mono="${RAYA_MONOREPO:?set RAYA_MONOREPO}"
 # An APFS clone of packages/ with the other top-level entries symlinked (for tests that read repo files); the checkout
 # itself is untouched. Raya (SP-001): the copy is a pub workspace of the monorepo's pure-Dart members
-# (tool/raya_gate_workspace.py), so members that reach each other through the workspace resolve as in the monorepo.
+# (tool/raya_gate_workspace.ray), so members that reach each other through the workspace resolve as in the monorepo.
 # If that workspace doesn't resolve, each package resolves on its own with `resolution: workspace` dropped, as before.
 copy="$(mktemp -d)/mono"; mkdir -p "$copy"; cp -c -R "$mono/packages" "$copy/"
 for e in "$mono"/* "$mono"/.[!.]*; do
   case "$(basename "$e")" in packages|pubspec.yaml|pubspec.lock|.dart_tool|.git) continue ;; esac
   [ -e "$e" ] && ln -s "$e" "$copy/$(basename "$e")"
 done
-pkgs="$(python3 -I "$root/tool/raya_gate_workspace.py" "$mono" "$copy")"
+pkgs="$("$sdk/bin/raya" "$root/tool/raya_gate_workspace.ray" "$mono" "$copy")"
 if (cd "$copy" && "$sdk/bin/dart" pub get --no-example) > "$log_dir/mono-workspace.log" 2>&1; then
   for pkg in $pkgs; do
     (cd "$pkg" && "$sdk/bin/dart" test -j "$jobs") > "$log_dir/mono-$(basename "$pkg").log" 2>&1 \
