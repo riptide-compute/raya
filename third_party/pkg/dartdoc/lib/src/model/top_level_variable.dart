@@ -1,0 +1,67 @@
+// Copyright (c) 2019, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:analyzer/dart/element/element.dart';
+import 'package:dartdoc/src/model/attribute.dart';
+import 'package:dartdoc/src/model/kind.dart';
+import 'package:dartdoc/src/model/model.dart';
+
+/// Top-level variables. But also picks up getters and setters?
+class TopLevelVariable extends ModelElement with GetterSetterCombo, HasLibrary {
+  @override
+  final TopLevelVariableElement element;
+
+  @override
+  final Accessor? getter;
+  @override
+  final Accessor? setter;
+
+  TopLevelVariable(this.element, Library super.library, super.packageGraph,
+      this.getter, this.setter) {
+    getter?.enclosingCombo = this;
+    setter?.enclosingCombo = this;
+  }
+
+  @override
+  bool get isInherited => false;
+
+  @override
+  Library get enclosingElement => library;
+
+  @override
+  String get aboveSidebarPath => canonicalLibraryOrThrow.sidebarPath;
+
+  @override
+  String? get belowSidebarPath => null;
+
+  @override
+  bool get isConst => element.isConst;
+
+  @override
+  bool get isFinal {
+    /// isFinal returns true for the variable even if it has an explicit getter
+    /// (which means we should not document it as "final").
+    if (hasExplicitGetter) return false;
+    return element.isFinal;
+  }
+
+  @override
+  bool get isLate => isFinal && element.isLate;
+
+  // For use in templates.
+  bool get isProvidedByExtension => false;
+
+  // For use in templates.
+  Extension get enclosingExtension => throw UnsupportedError(
+      'Top-level variables are not provided by extensions');
+
+  @override
+  Kind get kind => isConst ? Kind.topLevelConstant : Kind.topLevelProperty;
+
+  @override
+  Set<Attribute> get attributes => {...super.attributes, ...comboAttributes};
+
+  @override
+  Iterable<Referable> get referenceParents => [library];
+}

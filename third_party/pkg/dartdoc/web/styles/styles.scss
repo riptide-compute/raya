@@ -1,0 +1,20 @@
+// Copyright (c) 2024, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+// Theme must be included before others as it
+// contains the CSS property declarations.
+@use "theme";
+
+@use "base";
+@use "breadcrumbs";
+@use "code";
+@use "content";
+@use "dartdoc";
+@use "footer";
+@use "gfm";
+@use "header";
+@use "navbar";
+@use "print";
+@use "search";
+@use "sidebar";

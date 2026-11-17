@@ -1,0 +1,28 @@
+name: intl_translation
+version: 0.21.1-wip
+description: >-
+  Contains code to deal with internationalized/localized messages,
+  date and number formatting and parsing, bi-directional text, and
+  other internationalization issues.
+repository: https://github.com/dart-lang/i18n/tree/main/pkgs/intl_translation
+issue_tracker: https://github.com/dart-lang/i18n/issues?q=is%3Aissue+is%3Aopen+label%3Apackage%3Aintl_translation
+
+topics:
+  - i18n
+  - intl
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  analyzer: ^13.3.0
+  args: ^2.7.0
+  dart_style: ^3.1.2
+  intl: ^0.20.2
+  package_config: ^2.2.0
+  path: ^1.9.1
+  pub_semver: ^2.2.0
+
+dev_dependencies:
+  lints: ^6.1.0
+  test: ^1.31.0

@@ -1,0 +1,55 @@
+name: Unicode Conformance Testing
+on:
+  pull_request:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/conformance.yml'
+      - 'pkgs/intl4x/**'
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/conformance.yml'
+      - 'pkgs/intl4x/**'
+  schedule:
+    - cron: '0 0 * * *' # daily
+    
+jobs:
+    run_all:
+      # disable until fixed upstream
+      if: false 
+      runs-on: ubuntu-latest
+      steps:
+        - uses: dart-lang/setup-dart@65eb853c7ba17dde3be364c3d2858773e7144260
+          with:
+            sdk: dev
+
+        - uses: actions/checkout@7739b9ba2efcda9dde65ad1e3c2dbe65b41dfba7
+                
+        - uses: actions/checkout@7739b9ba2efcda9dde65ad1e3c2dbe65b41dfba7
+          with:
+            repository: unicode-org/conformance
+            path: 'conformance'
+        
+        - run: mv pkgs/intl4x/test/tools/conformance_config.json conformance/conformance_config.json
+
+        - run: (cd conformance; bash generateDataAndRun.sh conformance_config.json)
+
+        - name: Download Reference Exec Summary
+          if: github.ref != 'refs/heads/main'
+          continue-on-error: true
+          uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+          with:
+            name: reference_exec_summary
+
+        - run: (cd pkgs/intl4x; dart pub get)
+          if: github.ref != 'refs/heads/main'
+
+        - run: dart run pkgs/intl4x/test/tools/conformance_parser.dart --current-path conformance/TEMP_DATA/testReports/exec_summary.json --reference-path reference_exec_summary >> $GITHUB_STEP_SUMMARY
+          if: github.ref != 'refs/heads/main'
+
+        - name: Upload Reference Summary iff on main branch
+          if: github.ref == 'refs/heads/main'
+          uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+          with:
+            name: reference_exec_summary
+            path: conformance/TEMP_DATA/testReports/exec_summary.json

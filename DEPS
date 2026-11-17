@@ -185,13 +185,6 @@ deps = {
            "@" + Var("benchmarks_internal_rev"),
     "condition": "checkout_benchmarks_internal",
   },
-  Var("dart_root") + "/tools/sdks/dart-sdk": {
-      "packages": [{
-          "package": "dart/dart-sdk/${{platform}}",
-          "version": Var("sdk_tag"),
-      }],
-      "dep_type": "cipd",
-  },
   Var("dart_root") + "/third_party/d8/linux/x64": {
       "packages": [{
           "package": "dart/third_party/d8/linux-amd64",
@@ -330,59 +323,17 @@ deps = {
       Var('chromium_git') + '/external/github.com/mdn/browser-compat-data' +
       "@" + Var("browser-compat-data_tag"),
 
-  Var("dart_root") + "/third_party/pkg/core":
-      Var("dart_git") + "core.git" + "@" + Var("core_rev"),
-  Var("dart_root") + "/third_party/pkg/dart_style":
-      Var("dart_git") + "dart_style.git" + "@" + Var("dart_style_rev"),
-  Var("dart_root") + "/third_party/pkg/dartdoc":
-      Var("dart_git") + "dartdoc.git" + "@" + Var("dartdoc_rev"),
-  Var("dart_root") + "/third_party/pkg/ecosystem":
-      Var("dart_git") + "ecosystem.git" + "@" + Var("ecosystem_rev"),
   Var("dart_root") + "/third_party/flute": {
     "url": Var("dart_git") + "flute.git" + "@" + Var("flute_rev"),
     "condition": "checkout_flute",
   },
 
-  Var("dart_root") + "/third_party/pkg/http":
-      Var("dart_git") + "http.git" + "@" + Var("http_rev"),
-  Var("dart_root") + "/third_party/pkg/i18n":
-      Var("dart_git") + "i18n.git" + "@" + Var("i18n_rev"),
-  Var("dart_root") + "/third_party/pkg/leak_tracker":
-      Var("dart_git") + "leak_tracker.git" + "@" + Var("leak_tracker_rev"),
   Var("dart_root") + "/third_party/pkg/material_color_utilities": {
     "url": Var("dart_git") +
            "external/github.com/material-foundation/material-color-utilities.git" +
            "@" + Var("material_color_utilities_rev"),
     "condition": "checkout_flute",
   },
-  Var("dart_root") + "/third_party/pkg/native":
-      Var("dart_git") + "native.git" + "@" + Var("native_rev"),
-  Var("dart_root") + "/third_party/pkg/protobuf":
-       Var("dart_git") + "protobuf.git" + "@" + Var("protobuf_rev"),
-  Var("dart_root") + "/third_party/pkg/pub":
-      Var("dart_git") + "pub.git" + "@" + Var("pub_rev"),
-  Var("dart_root") + "/third_party/pkg/shelf":
-      Var("dart_git") + "shelf.git" + "@" + Var("shelf_rev"),
-  Var("dart_root") + "/third_party/pkg/sync_http":
-      Var("dart_git") + "sync_http.git" + "@" + Var("sync_http_rev"),
-  Var("dart_root") + "/third_party/pkg/tar":
-      Var("dart_git") + "external/github.com/simolus3/tar.git" +
-      "@" + Var("tar_rev"),
-  Var("dart_root") + "/third_party/pkg/test":
-      Var("dart_git") + "test.git" + "@" + Var("test_rev"),
-  Var("dart_root") + "/third_party/pkg/tools":
-      Var("dart_git") + "tools.git" + "@" + Var("tools_rev"),
-  Var("dart_root") + "/third_party/pkg/vector_math":
-      Var("dart_git") + "external/github.com/google/vector_math.dart.git" +
-      "@" + Var("vector_math_rev"),
-  Var("dart_root") + "/third_party/pkg/webdriver":
-      Var("dart_git") + "external/github.com/google/webdriver.dart.git" +
-      "@" + Var("webdriver_rev"),
-  Var("dart_root") + "/third_party/pkg/webkit_inspection_protocol":
-      Var("dart_git") + "external/github.com/google/webkit_inspection_protocol.dart.git" +
-      "@" + Var("webkit_inspection_protocol_rev"),
-  Var("dart_root") + "/third_party/pkg/web":
-      Var("dart_git") + "web.git" + "@" + Var("web_rev"),
 
   Var("dart_root") + "/buildtools/sysroot/linux": {
       "packages": [
