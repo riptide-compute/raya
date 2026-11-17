@@ -45,7 +45,7 @@ class UriCache {
     _prune();
     var result = _map[uriStr]?.target;
     if (result == null) {
-      result = Uri.tryParse(uriStr);
+      result = _raya(Uri.tryParse(uriStr));
       if (result != null) {
         _put(uriStr, result);
       }
@@ -58,11 +58,16 @@ class UriCache {
     _prune();
     var result = _map[uriStr]?.target;
     if (result == null) {
-      result = uri ?? Uri.parse(uriStr);
+      result = uri ?? _raya(Uri.parse(uriStr))!;
       _put(uriStr, result);
     }
     return result;
   }
+
+  /// Raya: `raya:core` and the other `raya:` libraries are the platform
+  /// libraries.
+  static Uri? _raya(Uri? uri) =>
+      uri != null && uri.isScheme('raya') ? uri.replace(scheme: 'dart') : uri;
 
   void _prune() {
     if (_getCount++ < _getCountBeforePruning) {

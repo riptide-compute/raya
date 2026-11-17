@@ -5,6 +5,8 @@
 #ifndef RUNTIME_BIN_COMMON_OPTIONS_H_
 #define RUNTIME_BIN_COMMON_OPTIONS_H_
 
+#include <string.h>
+
 #include "include/dart_api.h"
 #include "platform/assert.h"
 #include "platform/globals.h"
@@ -13,16 +15,26 @@
 namespace dart {
 namespace bin {
 
+// Raya: the version people see. The language version underneath
+// (Dart_VersionString, tools/VERSION) stays as it is: language features and
+// package constraints are keyed to it.
+#define RAYA_SDK_VERSION "0.0.1"
+
 static void _PrintVersion() {
-  Syslog::Print("Dart SDK version: %s\n", Dart_VersionString());
+  // Dart_VersionString() is "<lang> (<channel>) (<date>) on "<os_arch>"";
+  // show the Raya version with the build date and platform.
+  const char* rest = Dart_VersionString();
+  const char* date = strstr(rest, ") (");
+  Syslog::Print("Raya SDK version: %s %s\n", RAYA_SDK_VERSION,
+                date != nullptr ? date + 2 : "");
 }
 
 // clang-format off
 static void _PrintUsage() {
   Syslog::Print(
-      "Usage: dartvm [<vm-flags>] <dart-script-file> [<script-arguments>]\n"
+      "Usage: raya [<vm-flags>] <script.ray> [<script-arguments>]\n"
       "\n"
-      "Executes the Dart script <dart-script-file> with "
+      "Runs the Raya script <script.ray> with "
       "the given list of <script-arguments>.\n"
       "\n");
 }

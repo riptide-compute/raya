@@ -184,7 +184,7 @@ class CompletionHandler
           .maxCompletionItems;
       CompletionPerformance? completionPerformance;
       Future<ErrorOr<_CompletionResults>>? serverResultsFuture;
-      if (fileExtension == '.dart') {
+      if (fileExtension == '.ray') {
         unit.ifResult((unit) {
           var performance = message.performance;
           serverResultsFuture = performance.runAsync('request[completion]', (

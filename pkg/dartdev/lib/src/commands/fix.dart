@@ -275,7 +275,7 @@ To use the tool, run either ['dart fix --dry-run'] for a preview of the proposed
         result.failCount += childResult.failCount;
       } else if (child is io.File) {
         var name = child.name;
-        if (name.endsWith('.dart')) {
+        if (isRayaSource(name)) {
           dartFiles.add(child);
         } else if (name.endsWith('.expect')) {
           expectFileMap[child.path] = child;

@@ -288,7 +288,7 @@ class DartdevRunner extends CommandRunner<int> {
         topLevelResults.arguments.isNotEmpty) {
       final firstArg = topLevelResults.arguments.first;
       // If we make it this far, it means the VM couldn't find the file on disk.
-      if (firstArg.endsWith('.dart')) {
+      if (isRayaSource(firstArg)) {
         io.stderr.writeln(
           "Error when reading '$firstArg': No such file or directory.",
         );
