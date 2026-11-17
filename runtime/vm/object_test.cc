@@ -469,10 +469,10 @@ ISOLATE_UNIT_TEST_CASE(StringCompareTo) {
 
 ISOLATE_UNIT_TEST_CASE(StringEncodeIRI) {
   const char* kInput =
-      "file:///usr/local/johnmccutchan/workspace/dart-repo/dart/test.dart";
+      "file:///usr/local/johnmccutchan/workspace/dart-repo/dart/test.ray";
   const char* kOutput =
       "file%3A%2F%2F%2Fusr%2Flocal%2Fjohnmccutchan%2Fworkspace%2F"
-      "dart-repo%2Fdart%2Ftest.dart";
+      "dart-repo%2Fdart%2Ftest.ray";
   const String& input = String::Handle(String::New(kInput));
   const char* encoded = String::EncodeIRI(input);
   EXPECT(strcmp(encoded, kOutput) == 0);
@@ -480,10 +480,10 @@ ISOLATE_UNIT_TEST_CASE(StringEncodeIRI) {
 
 ISOLATE_UNIT_TEST_CASE(StringDecodeIRI) {
   const char* kOutput =
-      "file:///usr/local/johnmccutchan/workspace/dart-repo/dart/test.dart";
+      "file:///usr/local/johnmccutchan/workspace/dart-repo/dart/test.ray";
   const char* kInput =
       "file%3A%2F%2F%2Fusr%2Flocal%2Fjohnmccutchan%2Fworkspace%2F"
-      "dart-repo%2Fdart%2Ftest.dart";
+      "dart-repo%2Fdart%2Ftest.ray";
   const String& input = String::Handle(String::New(kInput));
   const String& output = String::Handle(String::New(kOutput));
   const String& decoded = String::Handle(String::DecodeIRI(input));
@@ -5920,7 +5920,7 @@ ISOLATE_UNIT_TEST_CASE(PrintJSONPrimitives) {
         "{\"type\":\"@Class\",\"fixedId\":true,\"id\":\"\",\"name\":\"bool\","
         "\"location\":{\"type\":\"SourceLocation\",\"script\":{\"type\":\"@"
         "Script\","
-        "\"fixedId\":true,\"id\":\"\",\"uri\":\"raya:core\\/bool.dart\","
+        "\"fixedId\":true,\"id\":\"\",\"uri\":\"raya:core\\/bool.ray\","
         "\"_kind\":\"kernel\"}},"
         "\"library\":{\"type\":\"@Library\",\"fixedId\":true,\"id\":\"\","
         "\"name\":\"dart.core\",\"uri\":\"raya:core\"}}",
@@ -5948,7 +5948,7 @@ ISOLATE_UNIT_TEST_CASE(PrintJSONPrimitives) {
         "\"fixedId\":true,\"id\":\"\",\"name\":\"bool\","
         "\"location\":{\"type\":\"SourceLocation\","
         "\"script\":{\"type\":\"@Script\",\"fixedId\":true,"
-        "\"id\":\"\",\"uri\":\"raya:core\\/bool.dart\","
+        "\"id\":\"\",\"uri\":\"raya:core\\/bool.ray\","
         "\"_kind\":\"kernel\"}},"
         "\"library\":{\"type\":\"@Library\",\"fixedId\":true,\"id\":\"\","
         "\"name\":\"dart.core\",\"uri\":\"raya:core\"}},"
@@ -5957,7 +5957,7 @@ ISOLATE_UNIT_TEST_CASE(PrintJSONPrimitives) {
         "\"_intrinsic\":false,\"_native\":false,\"isGetter\":false,"
         "\"isSetter\":false,\"location\":{\"type\":\"SourceLocation\","
         "\"script\":{\"type\":\"@Script\",\"fixedId\":true,\"id\":\"\","
-        "\"uri\":\"raya:core\\/bool.dart\",\"_kind\":\"kernel\"}}}",
+        "\"uri\":\"raya:core\\/bool.ray\",\"_kind\":\"kernel\"}}}",
         buffer);
   }
   // Library reference
@@ -5989,7 +5989,7 @@ ISOLATE_UNIT_TEST_CASE(PrintJSONPrimitives) {
         "{\"type\":\"@Instance\",\"_vmType\":\"Bool\",\"class\":{\"type\":\"@"
         "Class\",\"fixedId\":true,\"id\":\"\",\"name\":\"bool\",\"location\":{"
         "\"type\":\"SourceLocation\",\"script\":{\"type\":\"@Script\","
-        "\"fixedId\":true,\"id\":\"\",\"uri\":\"raya:core\\/bool.dart\",\"_"
+        "\"fixedId\":true,\"id\":\"\",\"uri\":\"raya:core\\/bool.ray\",\"_"
         "kind\":\"kernel\"}},\"library\":"
         "{\"type\":\"@Library\",\"fixedId\":true,\"id\":\"\",\"name\":\"dart."
         "core\",\"uri\":\"raya:core\"}},\"identityHashCode\":0,\"kind\":"
@@ -6014,7 +6014,7 @@ ISOLATE_UNIT_TEST_CASE(PrintJSONPrimitives) {
         "Class\",\"fixedId\":true,\"id\":\"\",\"name\":\"_Smi\",\"_vmName\":"
         "\"\",\"location\":{\"type\":\"SourceLocation\",\"script\":{\"type\":"
         "\"@Script\",\"fixedId\":true,\"id\":\"\",\"uri\":\"raya:core-"
-        "patch\\/integers.dart\",\"_kind\":\"kernel\"}"
+        "patch\\/integers.ray\",\"_kind\":\"kernel\"}"
         "},\"library\":{\"type\":\"@Library\",\"fixedId\":"
         "true,\"id\":\"\",\"name\":\"dart.core\",\"uri\":\"raya:core\"}},"
         "\"identityHashCode\":0,\"kind\":\"Int\",\"fixedId\":true,\"id\":"
@@ -6039,7 +6039,7 @@ ISOLATE_UNIT_TEST_CASE(PrintJSONPrimitives) {
         "Class\",\"fixedId\":true,\"id\":\"\",\"name\":\"_Mint\",\"_vmName\":"
         "\"\",\"location\":{\"type\":\"SourceLocation\",\"script\":{\"type\":"
         "\"@Script\",\"fixedId\":true,\"id\":\"\",\"uri\":\"raya:core-"
-        "patch\\/integers.dart\",\"_kind\":\"kernel\"}"
+        "patch\\/integers.ray\",\"_kind\":\"kernel\"}"
         "},\"library\":{\"type\":\"@Library\",\"fixedId\":"
         "true,\"id\":\"\",\"name\":\"dart.core\",\"uri\":\"raya:core\"}},"
         "\"identityHashCode\":0,\"id\":\"\",\"kind\":\"Int\",\"valueAsString\":"
@@ -6064,7 +6064,7 @@ ISOLATE_UNIT_TEST_CASE(PrintJSONPrimitives) {
         "Class\",\"fixedId\":true,\"id\":\"\",\"name\":\"_Double\",\"_vmName\":"
         "\"\",\"location\":{\"type\":\"SourceLocation\",\"script\":{\"type\":"
         "\"@Script\",\"fixedId\":true,\"id\":\"\",\"uri\":\"raya:core-"
-        "patch\\/double.dart\",\"_kind\":\"kernel\"}"
+        "patch\\/double.ray\",\"_kind\":\"kernel\"}"
         "},\"library\":{\"type\":\"@Library\",\"fixedId\":"
         "true,\"id\":\"\",\"name\":\"dart.core\",\"uri\":\"raya:core\"}},"
         "\"identityHashCode\":0,\"id\":\"\",\"kind\":\"Double\","
@@ -6089,7 +6089,7 @@ ISOLATE_UNIT_TEST_CASE(PrintJSONPrimitives) {
         "Class\",\"fixedId\":true,\"id\":\"\",\"name\":\"_OneByteString\",\"_"
         "vmName\":\"\",\"location\":{\"type\":\"SourceLocation\",\"script\":{"
         "\"type\":\"@Script\",\"fixedId\":true,\"id\":\"\",\"uri\":\"raya:core-"
-        "patch\\/string_patch.dart\",\"_kind\":\"kernel\"}"
+        "patch\\/string_patch.ray\",\"_kind\":\"kernel\"}"
         "},\"library\":{\"type\":\"@Library\",\"fixedId\":"
         "true,\"id\":\"\",\"name\":\"dart.core\",\"uri\":\"raya:core\"}},"
         "\"identityHashCode\":0,\"id\":\"\",\"kind\":\"String\",\"length\":2,"
@@ -6115,7 +6115,7 @@ ISOLATE_UNIT_TEST_CASE(PrintJSONPrimitives) {
         "Class\",\"fixedId\":true,\"id\":\"\",\"name\":\"_List\",\"_vmName\":"
         "\"\",\"location\":{\"type\":\"SourceLocation\",\"script\":{\"type\":"
         "\"@Script\",\"fixedId\":true,\"id\":\"\",\"uri\":\"raya:core-patch\\/"
-        "array.dart\",\"_kind\":\"kernel\"}},"
+        "array.ray\",\"_kind\":\"kernel\"}},"
         "\"library\":{\"type\":\"@Library\",\"fixedId\":true,\"id\":\"\","
         "\"name\":\"dart.core\",\"uri\":\"raya:core\"},\"typeParameters\":[{"
         "\"type\":\"@"
@@ -6124,7 +6124,7 @@ ISOLATE_UNIT_TEST_CASE(PrintJSONPrimitives) {
         "vmName\":\"\",\"location\":{\"type\":"
         "\"SourceLocation\",\"script\":{\"type\":\"@Script\",\"fixedId\":true,"
         "\"id\":\"\",\"uri\":\"raya:core-patch\\/"
-        "type_patch.dart\",\"_kind\":\"kernel\"}},"
+        "type_patch.ray\",\"_kind\":\"kernel\"}},"
         "\"library\":{\"type\":\"@Library\",\"fixedId\":"
         "true,\"id\":\"\",\"name\":\"dart.core\",\"uri\":\"raya:core\"}},"
         "\"identityHashCode\":",
@@ -6137,7 +6137,7 @@ ISOLATE_UNIT_TEST_CASE(PrintJSONPrimitives) {
         "\"Null\",\"location\":{\"type\":\"SourceLocation\",\"script\":{"
         "\"type\":\"@Script\",\"fixedId\":true,\"id\":\"\",\"uri\":\"raya:"
         "core\\/"
-        "null.dart\",\"_kind\":\"kernel\"}},"
+        "null.ray\",\"_kind\":\"kernel\"}},"
         "\"library\":{\"type\":\"@Library\",\"fixedId\":true,\"id\":\"\","
         "\"name\":\"dart.core\",\"uri\":\"raya:core\"}},\"kind\":\"Null\","
         "\"fixedId\":true,\"id\":\"\",\"valueAsString\":\"null\"}}]},"
@@ -6166,7 +6166,7 @@ ISOLATE_UNIT_TEST_CASE(PrintJSONPrimitives) {
         "GrowableList\",\"_vmName\":\"\",\"location\":{\"type\":"
         "\"SourceLocation\",\"script\":{\"type\":\"@Script\",\"fixedId\":true,"
         "\"id\":\"\",\"uri\":\"raya:core-patch\\/"
-        "growable_array.dart\",\"_kind\":\"kernel\"}"
+        "growable_array.ray\",\"_kind\":\"kernel\"}"
         "},\"library\":{\"type\":\"@Library\",\"fixedId\":"
         "true,\"id\":\"\",\"name\":\"dart.core\",\"uri\":\"raya:core\"},"
         "\"typeParameters\":[{\"type\":\"@Instance\",\"_vmType\":"
@@ -6175,7 +6175,7 @@ ISOLATE_UNIT_TEST_CASE(PrintJSONPrimitives) {
         "\",\"location\":{\"type\":\"SourceLocation\",\"script\":{"
         "\"type\":\"@Script\",\"fixedId\":true,\"id\":\"\",\"uri\":\"raya:core-"
         "patch\\/"
-        "type_patch.dart\",\"_kind\":\"kernel\"}"
+        "type_patch.ray\",\"_kind\":\"kernel\"}"
         "},\"library\":{\"type\":\"@Library\",\"fixedId\":"
         "true,\"id\":\"\",\"name\":\"dart.core\",\"uri\":\"raya:core\"}},"
         "\"identityHashCode\":",
@@ -6188,7 +6188,7 @@ ISOLATE_UNIT_TEST_CASE(PrintJSONPrimitives) {
         "\"id\":\"\",\"name\":\"Null\",\"location\":{\"type\":"
         "\"SourceLocation\",\"script\":{\"type\":\"@Script\",\"fixedId\":true,"
         "\"id\":\"\",\"uri\":\"raya:core\\/"
-        "null.dart\",\"_kind\":\"kernel\"}"
+        "null.ray\",\"_kind\":\"kernel\"}"
         "},\"library\":{\"type\":\"@Library\",\"fixedId\":true,\"id\":\"\","
         "\"name\":\"dart.core\",\"uri\":\"raya:core\"}},\"kind\":\"Null\","
         "\"fixedId\":true,\"id\":\"\",\"valueAsString\":\"null\"}}]},"
@@ -6225,7 +6225,7 @@ ISOLATE_UNIT_TEST_CASE(PrintJSONPrimitives) {
         "\",\"location\":{\"type\":\"SourceLocation\",\"script\":{"
         "\"type\":\"@Script\",\"fixedId\":true,\"id\":\"\",\"uri\":\"raya:core-"
         "patch\\/"
-        "type_patch.dart\",\"_kind\":\"kernel\"}"
+        "type_patch.ray\",\"_kind\":\"kernel\"}"
         "},\"library\":{\"type\":\"@Library\",\"fixedId\":"
         "true,\"id\":\"\",\"name\":\"dart.core\",\"uri\":\"raya:core\"}},"
         "\"identityHashCode\":",
@@ -6238,7 +6238,7 @@ ISOLATE_UNIT_TEST_CASE(PrintJSONPrimitives) {
         "\"id\":\"\",\"name\":\"Null\",\"location\":{\"type\":"
         "\"SourceLocation\",\"script\":{\"type\":\"@Script\",\"fixedId\":true,"
         "\"id\":\"\",\"uri\":\"raya:core\\/"
-        "null.dart\",\"_kind\":\"kernel\"}"
+        "null.ray\",\"_kind\":\"kernel\"}"
         "},\"library\":{\"type\":\"@Library\",\"fixedId\":true,\"id\":\"\","
         "\"name\":\"dart.core\",\"uri\":\"raya:core\"}},\"kind\":\"Null\","
         "\"fixedId\":true,\"id\":\"\",\"valueAsString\":\"null\"}},{\"type\":"
@@ -6247,7 +6247,7 @@ ISOLATE_UNIT_TEST_CASE(PrintJSONPrimitives) {
         "vmName\":\"\",\"location\":{\"type\":"
         "\"SourceLocation\",\"script\":{\"type\":\"@Script\",\"fixedId\":true,"
         "\"id\":\"\",\"uri\":\"raya:core-patch\\/"
-        "type_patch.dart\",\"_kind\":\"kernel\"}"
+        "type_patch.ray\",\"_kind\":\"kernel\"}"
         "},\"library\":{\"type\":\"@Library\",\"fixedId\":"
         "true,\"id\":\"\",\"name\":\"dart.core\",\"uri\":\"raya:core\"}},"
         "\"identityHashCode\":",
@@ -6260,7 +6260,7 @@ ISOLATE_UNIT_TEST_CASE(PrintJSONPrimitives) {
         "\"id\":\"\",\"name\":\"Null\",\"location\":{\"type\":"
         "\"SourceLocation\",\"script\":{\"type\":\"@Script\",\"fixedId\":true,"
         "\"id\":\"\",\"uri\":\"raya:core\\/"
-        "null.dart\",\"_kind\":\"kernel\"}"
+        "null.ray\",\"_kind\":\"kernel\"}"
         "},\"library\":{\"type\":\"@Library\",\"fixedId\":true,\"id\":\"\","
         "\"name\":\"dart.core\",\"uri\":\"raya:core\"}},\"kind\":\"Null\","
         "\"fixedId\":true,\"id\":\"\",\"valueAsString\":\"null\"}}]},"
@@ -6286,7 +6286,7 @@ ISOLATE_UNIT_TEST_CASE(PrintJSONPrimitives) {
         "vmName\":\"\",\"location\":{\"type\":\"SourceLocation\",\"script\":{"
         "\"type\":\"@Script\",\"fixedId\":true,\"id\":\"\",\"uri\":\"raya:"
         "developer-patch\\/"
-        "profiler.dart\",\"_kind\":\"kernel\"}},\"library\":{\"type\":\"@"
+        "profiler.ray\",\"_kind\":\"kernel\"}},\"library\":{\"type\":\"@"
         "Library\","
         "\"fixedId\":true,\"id\":\"\",\"name\":\"dart.developer\",\"uri\":"
         "\"raya:developer\"}},"
@@ -6318,7 +6318,7 @@ ISOLATE_UNIT_TEST_CASE(PrintJSONPrimitives) {
         "Class\",\"fixedId\":true,\"id\":\"\",\"name\":\"_Type\",\"_vmName\":"
         "\"\",\"location\":{\"type\":\"SourceLocation\",\"script\":{\"type\":"
         "\"@Script\",\"fixedId\":true,\"id\":\"\",\"uri\":\"raya:core-"
-        "patch\\/type_patch.dart\",\"_kind\":\"kernel\"}"
+        "patch\\/type_patch.ray\",\"_kind\":\"kernel\"}"
         "},\"library\":{\"type\":\"@Library\",\"fixedId\":"
         "true,\"id\":\"\",\"name\":\"dart.core\",\"uri\":\"raya:core\"}},"
         // Handle non-zero identity hash.
@@ -6330,7 +6330,7 @@ ISOLATE_UNIT_TEST_CASE(PrintJSONPrimitives) {
         "\"typeClass\":{\"type\":\"@Class\",\"fixedId\":true,\"id\":\"\","
         "\"name\":\"bool\",\"location\":{\"type\":\"SourceLocation\","
         "\"script\":{\"type\":\"@Script\",\"fixedId\":true,\"id\":\"\",\"uri\":"
-        "\"raya:core\\/bool.dart\",\"_kind\":\"kernel\"}"
+        "\"raya:core\\/bool.ray\",\"_kind\":\"kernel\"}"
         "},\"library\":{\"type\":\"@Library\",\"fixedId\":"
         "true,\"id\":\"\",\"name\":\"dart.core\",\"uri\":\"raya:core\"}},"
         "\"name\":\"bool\"}",
@@ -6350,7 +6350,7 @@ ISOLATE_UNIT_TEST_CASE(PrintJSONPrimitives) {
         "{\"type\":\"@Instance\",\"_vmType\":\"null\",\"class\":{\"type\":\"@"
         "Class\",\"fixedId\":true,\"id\":\"\",\"name\":\"Null\",\"location\":{"
         "\"type\":\"SourceLocation\",\"script\":{\"type\":\"@Script\","
-        "\"fixedId\":true,\"id\":\"\",\"uri\":\"raya:core\\/null.dart\",\"_"
+        "\"fixedId\":true,\"id\":\"\",\"uri\":\"raya:core\\/null.ray\",\"_"
         "kind\":\"kernel\"}},\"library\":"
         "{\"type\":\"@Library\",\"fixedId\":true,\"id\":\"\",\"name\":\"dart."
         "core\",\"uri\":\"raya:core\"}},\"kind\":\"Null\",\"fixedId\":true,"

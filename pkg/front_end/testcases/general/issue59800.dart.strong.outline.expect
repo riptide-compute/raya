@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue59800.dart:19:16: Error: Not a constant expression.
+// pkg/front_end/testcases/general/issue59800.ray:19:16: Error: Not a constant expression.
 // const int C5 = CAInt.foo!; // Error.
 //                ^^^^^
 //
-// pkg/front_end/testcases/general/issue59800.dart:20:16: Error: Not a constant expression.
+// pkg/front_end/testcases/general/issue59800.ray:20:16: Error: Not a constant expression.
 // const int C6 = CANull.foo!; // Error.
 //                ^^^^^^
 //
@@ -39,11 +39,11 @@ static method main() → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue59800.dart:12:24 -> InstanceConstant(const A{A.foo: null})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue59800.dart:13:23 -> InstanceConstant(const A{A.foo: 0})
-Evaluated: StaticGet @ org-dartlang-testcase:///issue59800.dart:17:16 -> IntConstant(0)
-Evaluated: StaticGet @ org-dartlang-testcase:///issue59800.dart:18:16 -> NullConstant(null)
-Evaluated: StaticGet @ org-dartlang-testcase:///issue59800.dart:19:16 -> InstanceConstant(const A{A.foo: 0})
-Evaluated: StaticGet @ org-dartlang-testcase:///issue59800.dart:20:16 -> InstanceConstant(const A{A.foo: null})
-Evaluated: InstanceGet @ org-dartlang-testcase:///issue59800.dart:21:19 -> IntConstant(0)
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue59800.ray:12:24 -> InstanceConstant(const A{A.foo: null})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue59800.ray:13:23 -> InstanceConstant(const A{A.foo: 0})
+Evaluated: StaticGet @ org-dartlang-testcase:///issue59800.ray:17:16 -> IntConstant(0)
+Evaluated: StaticGet @ org-dartlang-testcase:///issue59800.ray:18:16 -> NullConstant(null)
+Evaluated: StaticGet @ org-dartlang-testcase:///issue59800.ray:19:16 -> InstanceConstant(const A{A.foo: 0})
+Evaluated: StaticGet @ org-dartlang-testcase:///issue59800.ray:20:16 -> InstanceConstant(const A{A.foo: null})
+Evaluated: InstanceGet @ org-dartlang-testcase:///issue59800.ray:21:19 -> IntConstant(0)
 Extra constant evaluation: evaluated: 22, effectively constant: 7

@@ -39,7 +39,7 @@
           "name": "SomeClass"
         }
       ],
-      "uri": "package:record_use_test/optional_defaults_constructor_positional_multi.dart"
+      "uri": "package:record_use_test/optional_defaults_constructor_positional_multi.ray"
     },
     {
       "path": [
@@ -52,7 +52,7 @@
           "name": "positionalBoth"
         }
       ],
-      "uri": "package:record_use_test/optional_defaults_constructor_positional_multi.dart"
+      "uri": "package:record_use_test/optional_defaults_constructor_positional_multi.ray"
     }
   ],
   "loading_units": [

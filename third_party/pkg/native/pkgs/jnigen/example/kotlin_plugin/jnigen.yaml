@@ -7,7 +7,7 @@ summarizer:
 
 output:
   dart:
-    path: lib/kotlin_bindings.dart
+    path: lib/kotlin_bindings.ray
     structure: single_file
 
 log_level: all

@@ -1017,7 +1017,7 @@ For more details see the [hooks documentation](https://dart.dev/tools/hooks).
   of the AOT tools in the same process, for the 'run' and 'test'
   commands it execs a process which runs `dartvm`.
 
-  `dart hello.dart` execs the `dartvm` process and runs the `hello.dart` file.
+  `dart hello.ray` execs the `dartvm` process and runs the `hello.ray` file.
 
   The Dart CLI is not generated for ia32 as we are not shipping a
   Dart SDK for ia32 anymore (support to execute the `dartvm` for ia32
@@ -1110,7 +1110,7 @@ For more details see the [hooks documentation](https://dart.dev/tools/hooks).
 
 - dart2wasm no longer supports `dart:js_util` and will throw an
   `UnsupportedError` if any API from this library is invoked. This also applies
-  to `package:js/js_util.dart`. `package:js/js.dart` continues to be supported.
+  to `package:js/js_util.ray`. `package:js/js.ray` continues to be supported.
   See [#61550][] for more details.
 
 [#61550]: https://github.com/dart-lang/sdk/issues/61550
@@ -7485,7 +7485,7 @@ https://medium.com/dartlang/extension-methods-2d466cd8b308
   with a prefix.
 
       ```dart
-        // "thing.dart"
+        // "thing.ray"
         class Thing {
         }
         extension Show on Thing {
@@ -7493,8 +7493,8 @@ https://medium.com/dartlang/extension-methods-2d466cd8b308
             print("This is a thing");
           }
        }
-       // "client.dart"
-       import "thing.dart" as p;
+       // "client.ray"
+       import "thing.ray" as p;
        void test() {
          p.Thing().show(); // Previously an error, now resolves to Show.show
        }
@@ -8305,8 +8305,8 @@ The Linter was updated to `0.1.86`, which includes the following changes:
   `prefer_for_elements_to_map_fromIterable`,
   `prefer_if_elements_to_conditional_expressions`,
   `diagnostic_describe_all_properties`.
-- Updated `file_names` to skip prefixed-extension Dart files (`.css.dart`,
-  `.g.dart`, etc.).
+- Updated `file_names` to skip prefixed-extension Dart files (`.css.ray`,
+  `.g.ray`, etc.).
 - Fixed false positives in `unnecessary_parenthesis`.
 
 #### Pub
@@ -9184,7 +9184,7 @@ significant changes across all areas of the platform. Large changes include:
   Or:
 
   ```dart
-  part of "uriReferenceOfLibrary.dart";
+  part of "uriReferenceOfLibrary.ray";
   ```
 
   This allows libraries with no library declarations (and therefore no name) to
@@ -10006,7 +10006,7 @@ Still need entries for all changes to dart:web_audio,web_gl,web_sql since 1.x
   different library. (SDK issue
   [28809](https://github.com/dart-lang/sdk/issues/28809)).
 
-lib1.dart:
+lib1.ray:
 
 ```dart
 class A {
@@ -10018,16 +10018,16 @@ class B {
 }
 ```
 
-lib2.dart:
+lib2.ray:
 
 ```dart
-import 'lib1.dart';
+import 'lib1.ray';
 
 class C extends A with B {}
 ```
 
 ```
-    error • The private name _x, defined by B, conflicts with the same name defined by A at tmp/lib2.dart:3:24 • private_collision_in_mixin_application
+    error • The private name _x, defined by B, conflicts with the same name defined by A at tmp/lib2.ray:3:24 • private_collision_in_mixin_application
 ```
 
 - Breaking change - strong mode will prefer the expected type to infer generic
@@ -10215,11 +10215,11 @@ Patch release, resolves two issues:
 
   ```
   Unhandled exception:
-  'file:///Users/mit/tmp/tool/bin/main.dart': Failed assertion: line 9 pos 10:
+  'file:///Users/mit/tmp/tool/bin/main.ray': Failed assertion: line 9 pos 10:
   'configFile != null': Tool config missing. Please see https://goo.gl/k8iAi for details.
-  #0      _AssertionError._doThrowNew (dart:core-patch/errors_patch.dart:33)
-  #1      _AssertionError._throwNew (dart:core-patch/errors_patch.dart:29)
-  #2      main (file:///Users/mit/tmp/tool/bin/main.dart:9:10)
+  #0      _AssertionError._doThrowNew (dart:core-patch/errors_patch.ray:33)
+  #1      _AssertionError._throwNew (dart:core-patch/errors_patch.ray:29)
+  #2      main (file:///Users/mit/tmp/tool/bin/main.ray:9:10)
   ```
 
 - The `Null` type has been moved to the bottom of the type hierarchy. As such,
@@ -10589,7 +10589,7 @@ Patch release, resolves one issue:
   (SDK issue [25578](https://github.com/dart-lang/sdk/issues/25578)).
 
   ```dart
-  import 'package:meta/meta.dart' show checked;
+  import 'package:meta/meta.ray' show checked;
   class View {
     addChild(View v) {}
   }
@@ -10608,7 +10608,7 @@ Patch release, resolves one issue:
   issue [27384](https://github.com/dart-lang/sdk/issues/27384)).
 
   ```dart
-  import 'package:meta/meta.dart' show virtual;
+  import 'package:meta/meta.ray' show virtual;
   class Base {
     @virtual int x;
   }
@@ -10963,17 +10963,17 @@ If part file uses the `@JS()` annotation, the library that uses the part should
 have the `@JS()` annotation e.g.,
 
 ```dart
-// library_1.dart
+// library_1.ray
 @JS()
 library library_1;
 
-import 'package:js/js.dart';
+import 'package:js/js.ray';
 
-part 'part_1.dart';
+part 'part_1.ray';
 ```
 
 ```dart
-// part_1.dart
+// part_1.ray
 part of library_1;
 
 @JS("frameworkStabilizers")
@@ -11595,7 +11595,7 @@ Patch release, resolves three issues:
 
   - Replaces the deprecated `dart:profiler` library.
   - Adds new functions `debugger` and `inspect`.
-    [6e42aec](https://github.com/dart-lang/sdk/blob/6e42aec4f64cf356dde7bad9426e07e0ea5b58d5/sdk/lib/developer/developer.dart)
+    [6e42aec](https://github.com/dart-lang/sdk/blob/6e42aec4f64cf356dde7bad9426e07e0ea5b58d5/sdk/lib/developer/developer.ray)
 
 - `dart:io`
 

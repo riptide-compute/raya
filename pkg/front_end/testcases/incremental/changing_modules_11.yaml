@@ -9,12 +9,12 @@
 type: newworld
 modules:
   module:
-    module/a.dart: |
-      import 'package:module/b.dart';
+    module/a.ray: |
+      import 'package:module/b.ray';
 
       class A implements A2<B> { }
       class A2<T> { }
-    module/b.dart: |
+    module/b.ray: |
       class B { }
     module/.dart_tool/package_config.json: |
       {
@@ -27,11 +27,11 @@ modules:
         ]
       }
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     fromComponent: true
     sources:
-      main.dart: |
-        import 'package:module/a.dart';
+      main.ray: |
+        import 'package:module/a.ray';
         class Foo extends A {}
       .dart_tool/package_config.json: |
         {
@@ -47,19 +47,19 @@ worlds:
       - module
     expectedLibraryCount: 3
     neededDillLibraries:
-      - package:module/a.dart
-      - package:module/b.dart
+      - package:module/a.ray
+      - package:module/b.ray
     expectedContent:
-      org-dartlang-test:///main.dart:
+      org-dartlang-test:///main.ray:
         - Class Foo
-      package:module/a.dart:
+      package:module/a.ray:
         - Class A
         - Class A2
-      package:module/b.dart:
+      package:module/b.ray:
         - Class B
     advancedInvalidation: modulesToLoad
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     # Nothing actually updated, as such everything is expected as before.
@@ -67,14 +67,14 @@ worlds:
       - module
     expectedLibraryCount: 3
     neededDillLibraries:
-      - package:module/a.dart
-      - package:module/b.dart
+      - package:module/a.ray
+      - package:module/b.ray
     expectedContent:
-      org-dartlang-test:///main.dart:
+      org-dartlang-test:///main.ray:
         - Class Foo
-      package:module/a.dart:
+      package:module/a.ray:
         - Class A
         - Class A2
-      package:module/b.dart:
+      package:module/b.ray:
         - Class B
     advancedInvalidation: modulesToLoad

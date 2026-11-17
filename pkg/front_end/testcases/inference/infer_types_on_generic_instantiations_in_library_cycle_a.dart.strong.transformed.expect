@@ -1,9 +1,9 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "infer_types_on_generic_instantiations_in_library_cycle.dart" as test;
+import "infer_types_on_generic_instantiations_in_library_cycle.ray" as test;
 
-import "org-dartlang-testcase:///infer_types_on_generic_instantiations_in_library_cycle.dart";
+import "org-dartlang-testcase:///infer_types_on_generic_instantiations_in_library_cycle.ray";
 
 abstract class I<E extends core::Object? = dynamic> extends core::Object {
   synthetic constructor •() → self::I<self::I::E%>
@@ -17,15 +17,15 @@ library test;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/inference/infer_types_on_generic_instantiations_in_library_cycle.dart:27:8: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/inference/infer_types_on_generic_instantiations_in_library_cycle.ray:27:8: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
 //       .value;
 //        ^
 //
 import self as test;
 import "raya:core" as core;
-import "infer_types_on_generic_instantiations_in_library_cycle_a.dart" as self;
+import "infer_types_on_generic_instantiations_in_library_cycle_a.ray" as self;
 
-import "org-dartlang-testcase:///infer_types_on_generic_instantiations_in_library_cycle_a.dart";
+import "org-dartlang-testcase:///infer_types_on_generic_instantiations_in_library_cycle_a.ray";
 
 abstract class A<E extends core::Object? = dynamic> extends core::Object implements self::I<test::A::E%> {
   final field test::A::E% value = throw "";
@@ -49,7 +49,7 @@ class B<E extends core::Object? = dynamic> extends test::A<test::B::E%> implemen
     return throw "";
 }
 static method foo() → dynamic {
-  core::int y = invalid-expression "pkg/front_end/testcases/inference/infer_types_on_generic_instantiations_in_library_cycle.dart:27:8: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+  core::int y = invalid-expression "pkg/front_end/testcases/inference/infer_types_on_generic_instantiations_in_library_cycle.ray:27:8: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
       .value;
        ^" in new test::B::•<core::String>().{test::B::m}(throw "", throw ""){(dynamic, (dynamic, core::int) → dynamic) → test::A<core::String>}.{test::A::value}{core::String} as{TypeError} core::int;
   core::String z = new test::B::•<core::String>().{test::B::m}(throw "", throw ""){(dynamic, (dynamic, core::int) → dynamic) → test::A<core::String>}.{test::A::value}{core::String};

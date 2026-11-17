@@ -3,7 +3,7 @@ name: JniExtensions
 description: |
   This config is for use by the script that generates extension methods in C.
   This config only scans jni.h and does not do renaming etc..
-output: 'unused.dart'
+output: 'unused.ray'
 headers:
   entry-points:
     - 'third_party/jni.h' # Exports majority of JNI functions

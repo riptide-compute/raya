@@ -6,43 +6,43 @@
 
 type: newworld
 worlds:
-  - entry: actualMain.dart
+  - entry: actualMain.ray
     sources:
-      actualMain.dart: |
-        import 'main.dart' as m;
+      actualMain.ray: |
+        import 'main.ray' as m;
         main() {
           m.main();
         }
-      main.dart: |
-        import 'libA.dart';
+      main.ray: |
+        import 'libA.ray';
 
         main() {
           whatever();
         }
         mainHello() {}
-      libA.dart: |
-        import 'main.dart';
-        import 'libB.dart';
+      libA.ray: |
+        import 'main.ray';
+        import 'libB.ray';
         class Foo {}
         whatever() {
           Bar bar = new Bar(new Foo());
           mainHello();
         }
-      libB.dart: |
-        import 'libA.dart';
+      libB.ray: |
+        import 'libA.ray';
         class Bar {
           Foo foo;
           Bar(this.foo);
         }
     expectedLibraryCount: 4
-  - entry: actualMain.dart
+  - entry: actualMain.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'libA.dart';
+      main.ray: |
+        import 'libA.ray';
 
         main() {
           whatever();

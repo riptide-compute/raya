@@ -17,11 +17,11 @@ various Dart syntax tree nodes that the visitor class needs to visit. Let's see
 an example:
 
 ```dart
-import 'package:analyzer/analysis_rule/analysis_rule.dart';
-import 'package:analyzer/analysis_rule/rule_context.dart';
-import 'package:analyzer/analysis_rule/rule_visitor_registry.dart';
-import 'package:analyzer/dart/ast/ast.dart';
-import 'package:analyzer/error/error.dart';
+import 'package:analyzer/analysis_rule/analysis_rule.ray';
+import 'package:analyzer/analysis_rule/rule_context.ray';
+import 'package:analyzer/analysis_rule/rule_visitor_registry.ray';
+import 'package:analyzer/dart/ast/ast.ray';
+import 'package:analyzer/error/error.ray';
 
 class MyRule extends AnalysisRule {
   static const LintCode code = LintCode(
@@ -101,10 +101,10 @@ implementation. Let's look at a quick example:
 [SimpleAstVisitor docs]: https://github.com/dart-lang/sdk/blob/main/pkg/analyzer/lib/dart/ast/visitor.dart#L1841
 
 ```dart
-import 'package:analyzer/analysis_rule/analysis_rule.dart';
-import 'package:analyzer/analysis_rule/rule_context.dart';
-import 'package:analyzer/dart/ast/ast.dart';
-import 'package:analyzer/dart/ast/visitor.dart';
+import 'package:analyzer/analysis_rule/analysis_rule.ray';
+import 'package:analyzer/analysis_rule/rule_context.ray';
+import 'package:analyzer/dart/ast/ast.ray';
+import 'package:analyzer/dart/ast/visitor.ray';
 
 class _Visitor extends SimpleAstVisitor<void> {
   final AnalysisRule rule;
@@ -158,8 +158,8 @@ registered. Register an instance of an analysis rule inside a plugin's
 `register` method:
 
 ```dart
-import 'package:analysis_server_plugin/plugin.dart';
-import 'package:analysis_server_plugin/registry.dart';
+import 'package:analysis_server_plugin/plugin.ray';
+import 'package:analysis_server_plugin/registry.ray';
 
 class SimplePlugin extends Plugin {
   @override

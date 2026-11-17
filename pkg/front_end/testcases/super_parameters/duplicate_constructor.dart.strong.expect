@@ -2,10 +2,10 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/super_parameters/duplicate_constructor.dart:9:3: Error: 'Super' is already declared in this scope.
+// pkg/front_end/testcases/super_parameters/duplicate_constructor.ray:9:3: Error: 'Super' is already declared in this scope.
 //   Super(this.field);
 //   ^^^^^
-// pkg/front_end/testcases/super_parameters/duplicate_constructor.dart:8:3: Context: Previous declaration of 'Super'.
+// pkg/front_end/testcases/super_parameters/duplicate_constructor.ray:8:3: Context: Previous declaration of 'Super'.
 //   Super(this.field);
 //   ^^^^^
 //
@@ -20,7 +20,7 @@ class Super extends core::Object {
 }
 class Sub extends self::Super {
   constructor •(super-initializing-formal invalid-type field) → self::Sub
-    : invalid-initializer "pkg/front_end/testcases/super_parameters/duplicate_constructor.dart:13:3: Error: Can't use 'new' because it is declared more than once.
+    : invalid-initializer "pkg/front_end/testcases/super_parameters/duplicate_constructor.ray:13:3: Error: Can't use 'new' because it is declared more than once.
   Sub(super.field);
   ^"
     ;

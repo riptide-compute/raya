@@ -2,12 +2,12 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/sealed_class/sealed_mixin_declaration.dart:5:1: Error: A mixin class can't be declared 'sealed'.
+// pkg/front_end/testcases/sealed_class/sealed_mixin_declaration.ray:5:1: Error: A mixin class can't be declared 'sealed'.
 // Try removing the 'sealed' keyword.
 // sealed mixin class A {}
 // ^^^^^^
 //
-// pkg/front_end/testcases/sealed_class/sealed_mixin_declaration.dart:7:1: Error: A mixin can't be declared 'sealed'.
+// pkg/front_end/testcases/sealed_class/sealed_mixin_declaration.ray:7:1: Error: A mixin can't be declared 'sealed'.
 // Try removing the 'sealed' keyword.
 // sealed mixin B {}
 // ^^^^^^

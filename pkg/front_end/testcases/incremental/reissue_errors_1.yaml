@@ -8,58 +8,58 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "b.dart";
-      b.dart: |
+      main.ray: |
+        import "b.ray";
+      b.ray: |
         asdf
     expectedLibraryCount: 2
     errors: true
 
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     worldType: updated
     expectInitializeFromDill: false
     expectedLibraryCount: 2
     advancedInvalidation: noDirectlyInvalidated
 
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "b.dart";
-      b.dart: |
+      main.ray: |
+        import "b.ray";
+      b.ray: |
         asdf
     expectedLibraryCount: 2
     errors: true
     advancedInvalidation: noDirectlyInvalidated
 
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     worldType: updated
     invalidate:
-      - main.dart
+      - main.ray
     expectedLibraryCount: 2
     advancedInvalidation: bodiesOnly
 
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     worldType: updated
     invalidate:
-      - b.dart
+      - b.ray
     sources:
-      b.dart: |
+      b.ray: |
         asdf;
     expectedLibraryCount: 2
     advancedInvalidation: problemsInLibrary
 
-  - entry: main.dart
+  - entry: main.ray
     errors: false
     worldType: updated
     invalidate:
-      - b.dart
+      - b.ray
     sources:
-      b.dart: |
+      b.ray: |
         asdf() {}
     expectedLibraryCount: 2
     advancedInvalidation: problemsInLibrary

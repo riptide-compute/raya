@@ -1,5 +1,5 @@
-org-dartlang-testcase:///main.dart:
-import "b.dart";
+org-dartlang-testcase:///main.ray:
+import "b.ray";
 var x = A.b().c().d;
 class A {
   static B b() {}
@@ -8,8 +8,8 @@ class A {
 
 
 
-org-dartlang-testcase:///b.dart:
-import "c.dart";
+org-dartlang-testcase:///b.ray:
+import "c.ray";
 class B {
   C c() {}
 }
@@ -17,8 +17,8 @@ class B {
 
 
 
-org-dartlang-testcase:///c.dart:
-import "d.dart";
+org-dartlang-testcase:///c.ray:
+import "d.ray";
 class C {
   D d() {}
 }
@@ -26,7 +26,7 @@ class C {
 
 
 
-org-dartlang-testcase:///d.dart:
+org-dartlang-testcase:///d.ray:
 class D {
   String d() {}
 }

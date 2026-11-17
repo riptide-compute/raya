@@ -23,6 +23,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///issue54489.dart:
-- Chk. (from org-dartlang-testcase:///issue54489.dart:16:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///issue54489.ray:
+- Chk. (from org-dartlang-testcase:///issue54489.ray:16:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

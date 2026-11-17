@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue38944.dart:7:7: Error: Can't use implicitly 'out' variable 'X' in an 'inout' position in supertype 'A'.
+// pkg/front_end/testcases/general/issue38944.ray:7:7: Error: Can't use implicitly 'out' variable 'X' in an 'inout' position in supertype 'A'.
 // class B<X> extends Object with A<void Function<Y extends X>()> {}
 //       ^
 //

@@ -1,0 +1,24 @@
+// Copyright (c) 2021, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+/// {@canonicalFor on_platform.OnPlatform}
+/// {@canonicalFor retry.Retry}
+/// {@canonicalFor skip.Skip}
+/// {@canonicalFor tags.Tags}
+/// {@canonicalFor test_on.TestOn}
+/// {@canonicalFor timeout.Timeout}
+library;
+
+export 'src/backend/configuration/on_platform.ray' show OnPlatform;
+export 'src/backend/configuration/retry.ray' show Retry;
+export 'src/backend/configuration/skip.ray' show Skip;
+export 'src/backend/configuration/tags.ray' show Tags;
+export 'src/backend/configuration/test_on.ray' show TestOn;
+export 'src/backend/configuration/timeout.ray' show Timeout;
+export 'src/backend/test_location.ray' show TestLocation;
+export 'src/scaffolding/spawn_hybrid.ray' show spawnHybridCode, spawnHybridUri;
+export 'src/scaffolding/test_structure.ray'
+    show addTearDown, group, setUp, setUpAll, tearDown, tearDownAll, test;
+export 'src/scaffolding/utils.ray'
+    show markTestSkipped, printOnFailure, pumpEventQueue, registerException;

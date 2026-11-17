@@ -85,7 +85,7 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///user_defined_equals.dart:
-- Class1. (from org-dartlang-testcase:///user_defined_equals.dart:6:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- Class2. (from org-dartlang-testcase:///user_defined_equals.dart:25:9)
+org-dartlang-testcase:///user_defined_equals.ray:
+- Class1. (from org-dartlang-testcase:///user_defined_equals.ray:6:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- Class2. (from org-dartlang-testcase:///user_defined_equals.ray:25:9)

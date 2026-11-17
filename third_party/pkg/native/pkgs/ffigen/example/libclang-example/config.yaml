@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../ffigen.schema.json
 
-output: 'generated_bindings.dart'
+output: 'generated_bindings.ray'
 
 # This will sort the bindings alphabetically.
 # sort: true
@@ -40,7 +40,7 @@ enums:
     - 'CXGlobalOptFlags'
 
 library-imports:
-  custom_import: 'custom_import.dart'
+  custom_import: 'custom_import.ray'
 
 # These can be used to map any typedef to a specific native type.
 type-map:

@@ -15,10 +15,10 @@ The tests work by starting a series of test servers and running the provided
 of a `package:web_socket` `WebSocket` like:
 
 ```dart
-import 'package:web_socket/web_socket.dart';
-import 'package:test/test.dart';
+import 'package:web_socket/web_socket.ray';
+import 'package:test/test.ray';
 
-import 'package:web_socket_conformance_tests/web_socket_conformance_tests.dart';
+import 'package:web_socket_conformance_tests/web_socket_conformance_tests.ray';
 
 class MyWebSocket implements WebSocket {
   // Your implementation here.

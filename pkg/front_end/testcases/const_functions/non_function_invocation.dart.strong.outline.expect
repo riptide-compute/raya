@@ -8,5 +8,5 @@ static method main() → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: StaticGet @ org-dartlang-testcase:///non_function_invocation.dart:6:19 -> NullConstant(null)
+Evaluated: StaticGet @ org-dartlang-testcase:///non_function_invocation.ray:6:19 -> NullConstant(null)
 Extra constant evaluation: evaluated: 2, effectively constant: 1

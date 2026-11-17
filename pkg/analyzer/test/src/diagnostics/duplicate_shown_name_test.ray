@@ -1,0 +1,47 @@
+// Copyright (c) 2019, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import '../dart/resolution/context_collection_resolution.ray';
+import '../dart/resolution/node_text_expectations.ray';
+
+main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(DuplicateShownNameTest);
+    defineReflectiveTests(UpdateNodeTextExpectations);
+  });
+}
+
+@reflectiveTest
+class DuplicateShownNameTest extends PubPackageResolutionTest {
+  test_library_shown() async {
+    newFile('$testPackageLibPath/lib1.ray', r'''
+class A {}
+class B {}
+''');
+    await resolveTestCodeWithDiagnostics(r'''
+export 'lib1.ray' show A, B, A;
+//                            ^
+// [diag.duplicateShownName] Duplicate shown name.
+''');
+  }
+
+  test_part_shown() async {
+    var a = getFile('$testPackageLibPath/a.ray');
+    var b = getFile('$testPackageLibPath/b.ray');
+
+    await resolveFilesWithDiagnostics({
+      a: r'''
+part 'b.ray';
+''',
+      b: r'''
+part of 'a.ray';
+export 'raya:math' show pi, Random, pi;
+//                                  ^^
+// [diag.duplicateShownName] Duplicate shown name.
+''',
+    });
+  }
+}

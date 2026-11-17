@@ -2,30 +2,30 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extensions/prefix.dart:11:8: Error: Undefined name 'HiddenExtension1'.
+// pkg/front_end/testcases/extensions/prefix.ray:11:8: Error: Undefined name 'HiddenExtension1'.
 //   lib1.HiddenExtension1.staticMethod(); // Error
 //        ^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/prefix.dart:13:8: Error: Undefined name 'HiddenExtension2'.
+// pkg/front_end/testcases/extensions/prefix.ray:13:8: Error: Undefined name 'HiddenExtension2'.
 //   lib2.HiddenExtension2.staticMethod(); // Error
 //        ^^^^^^^^^^^^^^^^
 //
 import self as self;
-import "prefix_lib1.dart" as pre;
-import "prefix_lib2.dart" as pre2;
-import "prefix_lib3.dart" as pre3;
+import "prefix_lib1.ray" as pre;
+import "prefix_lib2.ray" as pre2;
+import "prefix_lib3.ray" as pre3;
 
-import "org-dartlang-testcase:///prefix_lib1.dart" as lib1 show ShownExtension1;
-import "org-dartlang-testcase:///prefix_lib2.dart" as lib2 hide HiddenExtension2;
-import "org-dartlang-testcase:///prefix_lib3.dart" as lib3;
+import "org-dartlang-testcase:///prefix_lib1.ray" as lib1 show ShownExtension1;
+import "org-dartlang-testcase:///prefix_lib2.ray" as lib2 hide HiddenExtension2;
+import "org-dartlang-testcase:///prefix_lib3.ray" as lib3;
 
 static method test() → dynamic {
   pre::ShownExtension1|staticMethod();
-  invalid-expression "pkg/front_end/testcases/extensions/prefix.dart:11:8: Error: Undefined name 'HiddenExtension1'.
+  invalid-expression "pkg/front_end/testcases/extensions/prefix.ray:11:8: Error: Undefined name 'HiddenExtension1'.
   lib1.HiddenExtension1.staticMethod(); // Error
        ^^^^^^^^^^^^^^^^"{dynamic}.staticMethod();
   pre2::ShownExtension2|staticMethod();
-  invalid-expression "pkg/front_end/testcases/extensions/prefix.dart:13:8: Error: Undefined name 'HiddenExtension2'.
+  invalid-expression "pkg/front_end/testcases/extensions/prefix.ray:13:8: Error: Undefined name 'HiddenExtension2'.
   lib2.HiddenExtension2.staticMethod(); // Error
        ^^^^^^^^^^^^^^^^"{dynamic}.staticMethod();
   pre3::ShownExtension3|staticMethod();

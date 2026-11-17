@@ -5,18 +5,18 @@
 # Test that invalidating a part of a package works with file URI.
 
 type: basic
-entry: "package:example/main.dart"
+entry: "package:example/main.ray"
 invalidate:
-  - pkg/example/b.dart
+  - pkg/example/b.ray
 sources:
-  pkg/example/main.dart: |
-    part "b.dart";
+  pkg/example/main.ray: |
+    part "b.ray";
     main() {
       print("hello");
       b();
     }
-  pkg/example/b.dart: |
-    part of "main.dart";
+  pkg/example/b.ray: |
+    part of "main.ray";
     b() {
       print("b1");
     }

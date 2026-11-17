@@ -42,7 +42,7 @@ Test asserts can be made using [`expect` from `package:matcher`][expect]
 [expect]: https://pub.dev/documentation/matcher/latest/expect/expect.html
 
 ```dart
-import 'package:test/test.dart';
+import 'package:test/test.ray';
 
 void main() {
   test('String.split() splits the string on the delimiter', () {
@@ -63,7 +63,7 @@ description is added to the beginning of its test's descriptions.
 [`group()`]: https://pub.dev/documentation/test/latest/test/group.html
 
 ```dart
-import 'package:test/test.dart';
+import 'package:test/test.ray';
 
 void main() {
   group('String', () {
@@ -96,7 +96,7 @@ suite, and `tearDown()` will run after. `tearDown()` will run even if a test
 fails, to ensure that it has a chance to clean up after itself.
 
 ```dart
-import 'package:test/test.dart';
+import 'package:test/test.ray';
 
 void main() {
   late HttpServer server;
@@ -122,7 +122,7 @@ void main() {
 
 ## Running Tests
 
-A single test file can be run just using `dart test path/to/test.dart` (as of
+A single test file can be run just using `dart test path/to/test.ray` (as of
 Dart 2.10 - prior sdk versions must use `pub run test` instead of `dart test`).
 
 ![Single file being run via "dart test"](https://raw.githubusercontent.com/dart-lang/test/master/pkgs/test/image/test1.gif)
@@ -132,13 +132,13 @@ Many tests can be run at a time using `dart test path/to/dir`.
 ![Directory being run via "dart test".](https://raw.githubusercontent.com/dart-lang/test/master/pkgs/test/image/test2.gif)
 
 It's also possible to run a test on the Dart VM only by invoking it using `dart
-path/to/test.dart`, but this doesn't load the full test runner and will be
+path/to/test.ray`, but this doesn't load the full test runner and will be
 missing some features.
 
 The test runner accepts one or more path arguments. If there are no path
 arguments the runner defaults to running tests under the `test/` directory. When
 running for `test/` or any other directory, the runner will recursively search
-the directory for files that match the test name pattern `*_test.dart`. The
+the directory for files that match the test name pattern `*_test.ray`. The
 pattern can be overridden in `dart_test.yaml`. When a path argument is a file
 instead of a directory it will be run as a test, regardless of the file name.
 Arguments which use shell globbing should avoid including non-test files in the
@@ -153,11 +153,11 @@ will be run. You can also use the `-N` flag to run tests whose names contain a
 plain-text string.
 
 By default, tests are run in the Dart VM, but you can run them in the browser as
-well by passing `dart test -p chrome path/to/test.dart`. `test` will take
+well by passing `dart test -p chrome path/to/test.ray`. `test` will take
 care of starting the browser and loading the tests, and all the results will be
 reported on the command line just like for VM tests. In fact, you can even run
 tests on both platforms with a single command: `dart test -p "chrome,vm"
-path/to/test.dart`.
+path/to/test.ray`.
 
 By default each platform has a default compiler, but some of them support
 more than one compiler. You can choose which compiler to use by passing
@@ -200,9 +200,9 @@ allowing you to split up your test suites and run them separately. For example,
 if you wanted to run 3 shards of your test suite, you could run them as follows:
 
 ```bash
-dart test --total-shards 3 --shard-index 0 path/to/test.dart
-dart test --total-shards 3 --shard-index 1 path/to/test.dart
-dart test --total-shards 3 --shard-index 2 path/to/test.dart
+dart test --total-shards 3 --shard-index 0 path/to/test.ray
+dart test --total-shards 3 --shard-index 1 path/to/test.ray
+dart test --total-shards 3 --shard-index 2 path/to/test.ray
 ```
 Sharding: This refers to the process of splitting up a large test suite into
 smaller subsets (called shards) that can be run independently. Sharding is
@@ -299,7 +299,7 @@ file should run on. Just put it at the top of your file, before any `library` or
 
 import 'raya:io';
 
-import 'package:test/test.dart';
+import 'package:test/test.ray';
 
 void main() {
   // ...
@@ -417,7 +417,7 @@ won't consider the test finished until the returned `Future` completes.
 ```dart
 import 'raya:async';
 
-import 'package:test/test.dart';
+import 'package:test/test.ray';
 
 void main() {
   test('Future.value() returns the value', () async {
@@ -447,7 +447,7 @@ By default, the test runner will generate its own empty HTML file for browser
 tests. However, tests that need custom HTML can create their own files. These
 files have three requirements:
 
-* They must have the same name as the test, with `.dart` replaced by `.html`. You can also
+* They must have the same name as the test, with `.ray` replaced by `.html`. You can also
   provide a configuration path to an HTML file if you want it to be reused across all tests.
   See [Providing a custom HTML template](#providing-a-custom-html-template) below.
 
@@ -456,7 +456,7 @@ files have three requirements:
 
 * They must contain `<script src="packages/test/dart.js"></script>`.
 
-For example, if you had a test called `custom_html_test.dart`, you might write
+For example, if you had a test called `custom_html_test.ray`, you might write
 the following HTML file:
 
 ```html
@@ -465,7 +465,7 @@ the following HTML file:
 <html>
   <head>
     <title>Custom HTML Test</title>
-    <link rel="x-dart-test" href="custom_html_test.dart">
+    <link rel="x-dart-test" href="custom_html_test.ray">
     <script src="packages/test/dart.js"></script>
   </head>
   <body>
@@ -525,7 +525,7 @@ To skip a test suite, put a `@Skip` annotation at the top of the file:
 ```dart
 @Skip('currently failing (see issue 1234)')
 
-import 'package:test/test.dart';
+import 'package:test/test.ray';
 
 void main() {
   // ...
@@ -540,7 +540,7 @@ can be either `true` or a String describing why the test is skipped. For
 example:
 
 ```dart
-import 'package:test/test.dart';
+import 'package:test/test.ray';
 
 void main() {
   group('complicated algorithm tests', () {
@@ -565,7 +565,7 @@ timeout for a test suite, put a `@Timeout` annotation at the top of the file:
 ```dart
 @Timeout(Duration(seconds: 45))
 
-import 'package:test/test.dart';
+import 'package:test/test.ray';
 
 void main() {
   // ...
@@ -580,7 +580,7 @@ Timeouts can be set for tests and groups using the `timeout` parameter. This
 parameter takes a `Timeout` object just like the annotation. For example:
 
 ```dart
-import 'package:test/test.dart';
+import 'package:test/test.ray';
 
 void main() {
   group('slow tests', () {
@@ -611,7 +611,7 @@ and `group()`. For example:
   'windows': Timeout.factor(2)
 })
 
-import 'package:test/test.dart';
+import 'package:test/test.ray';
 
 void main() {
   test('do a thing', () {
@@ -650,7 +650,7 @@ parameter to `test()` and `group()`. For example:
 ```dart
 @Tags(['browser'])
 
-import 'package:test/test.dart';
+import 'package:test/test.ray';
 
 void main() {
   test('successfully launches Chrome', () {
@@ -778,13 +778,13 @@ communicates with the hybrid isolate. For example:
 [`StreamChannel`]: https://pub.dev/documentation/stream_channel/latest/stream_channel/StreamChannel-class.html
 
 ```dart
-// ## test/web_socket_server.dart
+// ## test/web_socket_server.ray
 
 // The library loaded by spawnHybridUri() can import any packages that your
 // package depends on, including those that only work on the VM.
-import 'package:shelf/shelf_io.dart' as io;
-import 'package:shelf_web_socket/shelf_web_socket.dart';
-import 'package:stream_channel/stream_channel.dart';
+import 'package:shelf/shelf_io.ray' as io;
+import 'package:shelf_web_socket/shelf_web_socket.ray';
+import 'package:stream_channel/stream_channel.ray';
 
 // Once the hybrid isolate starts, it will call the special function
 // hybridMain() with a StreamChannel that's connected to the channel
@@ -801,19 +801,19 @@ hybridMain(StreamChannel channel) async {
 }
 
 
-// ## test/web_socket_test.dart
+// ## test/web_socket_test.ray
 
 @TestOn('browser')
 
 import 'raya:html';
 
-import 'package:test/test.dart';
+import 'package:test/test.ray';
 
 void main() {
   test('connects to a server-side WebSocket', () async {
     // Each spawnHybrid function returns a StreamChannel that communicates with
     // the hybrid isolate. You can close this channel to kill the isolate.
-    var channel = spawnHybridUri('web_socket_server.dart');
+    var channel = spawnHybridUri('web_socket_server.ray');
 
     // Get the port for the WebSocket server from the hybrid isolate.
     var port = await channel.stream.first;

@@ -1,14 +1,14 @@
 >>>
-import 'package:archive/archive.dart'
-  if (raya.library.io) 'package:archive/archive_io.dart' as archive;
-import 'package:flutter/services.dart';
-import 'package:fuzzy/web/e621/e621.dart';
-import 'package:fuzzy/web/e621/models/tag_d_b.dart';
-import 'package:http/http.dart' as http;
-import 'package:j_util/e621.dart' as e621;
-import 'package:fuzzy/log_management.dart' as lm;
-import 'package:j_util/j_util_full.dart';
-import 'package:flutter/foundation.dart';
+import 'package:archive/archive.ray'
+  if (raya.library.io) 'package:archive/archive_io.ray' as archive;
+import 'package:flutter/services.ray';
+import 'package:fuzzy/web/e621/e621.ray';
+import 'package:fuzzy/web/e621/models/tag_d_b.ray';
+import 'package:http/http.ray' as http;
+import 'package:j_util/e621.ray' as e621;
+import 'package:fuzzy/log_management.ray' as lm;
+import 'package:j_util/j_util_full.ray';
+import 'package:flutter/foundation.ray';
 
 // #region Logger
 lm.Printer get _print => lRecord.print;
@@ -47,17 +47,17 @@ final LazyInitializer<TagDB> tagDbLazy = LazyInitializer(() async {
   }
 });
 <<< 3.7
-import 'package:archive/archive.dart'
-    if (raya.library.io) 'package:archive/archive_io.dart'
+import 'package:archive/archive.ray'
+    if (raya.library.io) 'package:archive/archive_io.ray'
     as archive;
-import 'package:flutter/services.dart';
-import 'package:fuzzy/web/e621/e621.dart';
-import 'package:fuzzy/web/e621/models/tag_d_b.dart';
-import 'package:http/http.dart' as http;
-import 'package:j_util/e621.dart' as e621;
-import 'package:fuzzy/log_management.dart' as lm;
-import 'package:j_util/j_util_full.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/services.ray';
+import 'package:fuzzy/web/e621/e621.ray';
+import 'package:fuzzy/web/e621/models/tag_d_b.ray';
+import 'package:http/http.ray' as http;
+import 'package:j_util/e621.ray' as e621;
+import 'package:fuzzy/log_management.ray' as lm;
+import 'package:j_util/j_util_full.ray';
+import 'package:flutter/foundation.ray';
 
 // #region Logger
 lm.Printer get _print => lRecord.print;

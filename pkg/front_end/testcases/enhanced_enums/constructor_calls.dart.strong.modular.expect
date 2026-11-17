@@ -2,56 +2,56 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:21:26: Error: Enum factory constructors can't redirect to generative constructors.
+// pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:21:26: Error: Enum factory constructors can't redirect to generative constructors.
 //   const factory E.f3() = E; // Error.
 //                          ^
 //
-// pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:23:20: Error: Enum factory constructors can't redirect to generative constructors.
+// pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:23:20: Error: Enum factory constructors can't redirect to generative constructors.
 //   factory E.f4() = E; // Error.
 //                    ^
 //
-// pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:8:9: Error: Couldn't find constructor 'E.f'.
+// pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:8:9: Error: Couldn't find constructor 'E.f'.
 //   three.f(), // Error.
 //         ^
 //
-// pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:9:8: Error: Couldn't find constructor 'E.f2'.
+// pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:9:8: Error: Couldn't find constructor 'E.f2'.
 //   four.f2(); // Error.
 //        ^^
 //
-// pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:27:29: Error: The constructor function type 'E Function()' isn't a subtype of 'E Function(int)'.
-//  - 'E' is from 'pkg/front_end/testcases/enhanced_enums/constructor_calls.dart'.
+// pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:27:29: Error: The constructor function type 'E Function()' isn't a subtype of 'E Function(int)'.
+//  - 'E' is from 'pkg/front_end/testcases/enhanced_enums/constructor_calls.ray'.
 //   factory E.f6(int value) = E.f; // Error.
 //                             ^
 //
-// pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:18:18: Error: Enums can't be instantiated.
+// pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:18:18: Error: Enums can't be instantiated.
 //     return const E(); // Error.
 //                  ^
 //
-// pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:31:7: Error: Enums can't be instantiated.
+// pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:31:7: Error: Enums can't be instantiated.
 //   new E(); // Error.
 //       ^
 //
-// pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:32:9: Error: Enums can't be instantiated.
+// pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:32:9: Error: Enums can't be instantiated.
 //   const E(); // Error.
 //         ^
 //
-// pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:33:5: Error: Enum constructors can't be torn off.
+// pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:33:5: Error: Enum constructors can't be torn off.
 //   E.new; // Error.
 //     ^^^
 //
-// pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:35:7: Error: Enums can't be instantiated.
+// pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:35:7: Error: Enums can't be instantiated.
 //   new E.named(); // Error.
 //       ^
 //
-// pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:36:9: Error: Enums can't be instantiated.
+// pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:36:9: Error: Enums can't be instantiated.
 //   const E().named(); // Error.
 //         ^
 //
-// pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:37:5: Error: Enum constructors can't be torn off.
+// pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:37:5: Error: Enum constructors can't be torn off.
 //   E.named; // Error.
 //     ^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:40:9: Error: Cannot invoke a non-'const' factory where a const expression is expected.
+// pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:40:9: Error: Cannot invoke a non-'const' factory where a const expression is expected.
 // Try using a constructor or factory that is 'const'.
 //   const E.f(); // Error.
 //         ^
@@ -62,13 +62,13 @@ import "raya:core" as core;
 class E extends core::_Enum /*isEnum*/  {
   enum-element static const field self::E one = #C3;
   enum-element static const field self::E two = #C6;
-  enum-element static const field self::E three = invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:8:9: Error: Couldn't find constructor 'E.f'.
+  enum-element static const field self::E three = invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:8:9: Error: Couldn't find constructor 'E.f'.
   three.f(), // Error.
         ^";
-  enum-element static const field self::E four = invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:9:8: Error: Couldn't find constructor 'E.f2'.
+  enum-element static const field self::E four = invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:9:8: Error: Couldn't find constructor 'E.f2'.
   four.f2(); // Error.
        ^^";
-  static const field core::List<self::E> values = invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:8:9: Error: Couldn't find constructor 'E.f'.
+  static const field core::List<self::E> values = invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:8:9: Error: Couldn't find constructor 'E.f'.
   three.f(), // Error.
         ^";
   const constructor •(core::int #index, core::String #name) → self::E
@@ -80,51 +80,51 @@ class E extends core::_Enum /*isEnum*/  {
   method core::_enumToString() → core::String
     return "E.${this.{core::_Enum::_name}{core::String}}";
   static factory f() → self::E
-    return invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:8:9: Error: Couldn't find constructor 'E.f'.
+    return invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:8:9: Error: Couldn't find constructor 'E.f'.
   three.f(), // Error.
         ^".{core::Iterable::first}{self::E};
   static factory f2() → self::E {
-    return invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:18:18: Error: Enums can't be instantiated.
+    return invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:18:18: Error: Enums can't be instantiated.
     return const E(); // Error.
                  ^";
   }
   static const factory f3() → self::E
-    return invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:21:26: Error: Enum factory constructors can't redirect to generative constructors.
+    return invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:21:26: Error: Enum factory constructors can't redirect to generative constructors.
   const factory E.f3() = E; // Error.
                          ^";
   static factory f4() → self::E
-    return invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:23:20: Error: Enum factory constructors can't redirect to generative constructors.
+    return invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:23:20: Error: Enum factory constructors can't redirect to generative constructors.
   factory E.f4() = E; // Error.
                    ^";
   static factory f5() → self::E /* redirection-target: self::E::f */
     return self::E::f();
   static factory f6(core::int value) → self::E
-    return invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:27:29: Error: The constructor function type 'E Function()' isn't a subtype of 'E Function(int)'.
- - 'E' is from 'pkg/front_end/testcases/enhanced_enums/constructor_calls.dart'.
+    return invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:27:29: Error: The constructor function type 'E Function()' isn't a subtype of 'E Function(int)'.
+ - 'E' is from 'pkg/front_end/testcases/enhanced_enums/constructor_calls.ray'.
   factory E.f6(int value) = E.f; // Error.
                             ^";
 }
 static method test() → dynamic {
-  invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:31:7: Error: Enums can't be instantiated.
+  invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:31:7: Error: Enums can't be instantiated.
   new E(); // Error.
       ^";
-  invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:32:9: Error: Enums can't be instantiated.
+  invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:32:9: Error: Enums can't be instantiated.
   const E(); // Error.
         ^";
-  invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:33:5: Error: Enum constructors can't be torn off.
+  invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:33:5: Error: Enum constructors can't be torn off.
   E.new; // Error.
     ^^^";
-  invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:35:7: Error: Enums can't be instantiated.
+  invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:35:7: Error: Enums can't be instantiated.
   new E.named(); // Error.
       ^";
-  invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:36:9: Error: Enums can't be instantiated.
+  invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:36:9: Error: Enums can't be instantiated.
   const E().named(); // Error.
         ^"{dynamic}.named();
-  invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:37:5: Error: Enum constructors can't be torn off.
+  invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:37:5: Error: Enum constructors can't be torn off.
   E.named; // Error.
     ^^^^^";
   self::E::f();
-  invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.dart:40:9: Error: Cannot invoke a non-'const' factory where a const expression is expected.
+  invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_calls.ray:40:9: Error: Cannot invoke a non-'const' factory where a const expression is expected.
 Try using a constructor or factory that is 'const'.
   const E.f(); // Error.
         ^";
@@ -144,8 +144,8 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///constructor_calls.dart:
-- E. (from org-dartlang-testcase:///constructor_calls.dart:11:9)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- E.named (from org-dartlang-testcase:///constructor_calls.dart:13:9)
+org-dartlang-testcase:///constructor_calls.ray:
+- E. (from org-dartlang-testcase:///constructor_calls.ray:11:9)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- E.named (from org-dartlang-testcase:///constructor_calls.ray:13:9)

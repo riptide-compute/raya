@@ -15,4 +15,4 @@ flutter run --release ## Opens the files list from home directory
 
 It may take some time for PDFBox to process all PDFs in a directory. In the interest of simplicity, this example application displays the list after all PDFs are processed.
 
-Follow along the code in `lib/main.dart` to see how generated bindings are used.
+Follow along the code in `lib/main.ray` to see how generated bindings are used.

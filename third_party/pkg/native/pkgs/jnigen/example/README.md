@@ -23,7 +23,7 @@ We intend to cover few more use cases in future.
 
 - In the CLI project which uses this package, add this package, and `jni` as a dependency.
 - Run `dart run jni:setup` to build native libraries for JNI base library and JNIgen generated package.
-- Import the package. See [pdf_info.dart](https://github.com/dart-lang/native/tree/main/pkgs/jnigen/example/pdfbox_plugin/dart_example/bin/pdf_info.dart) for an example of using JNI from dart standalone.
+- Import the package. See [pdf_info.ray](https://github.com/dart-lang/native/tree/main/pkgs/jnigen/example/pdfbox_plugin/dart_example/bin/pdf_info.ray) for an example of using JNI from dart standalone.
 
 ### Flutter FFI plugin
 

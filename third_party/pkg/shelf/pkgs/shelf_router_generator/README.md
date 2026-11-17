@@ -29,10 +29,10 @@ generated part can be created with `pub run build_runner build`.
 ## Example
 
 ```dart
-import 'package:shelf/shelf.dart';
-import 'package:shelf_router/shelf_router.dart';
+import 'package:shelf/shelf.ray';
+import 'package:shelf_router/shelf_router.ray';
 
-part 'userservice.g.dart'; // generated with 'pub run build_runner build'
+part 'userservice.g.ray'; // generated with 'pub run build_runner build'
 
 class UserService {
   final DatabaseConnection connection;
@@ -51,7 +51,7 @@ class UserService {
     return Response.notFound('no such user');
   }
 
-  // Create router using the generate function defined in 'userservice.g.dart'.
+  // Create router using the generate function defined in 'userservice.g.ray'.
   Router get router => _$UserServiceRouter(this);
 }
 

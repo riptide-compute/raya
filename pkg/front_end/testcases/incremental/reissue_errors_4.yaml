@@ -8,7 +8,7 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
       .dart_tool/package_config.json: |
         {
@@ -20,31 +20,31 @@ worlds:
             }
           ]
         }
-      main.dart: |
-        import "package:mypackage/a.dart";
-      mypackage/a.dart: |
-        import "package:mypackage/b.dart";
+      main.ray: |
+        import "package:mypackage/a.ray";
+      mypackage/a.ray: |
+        import "package:mypackage/b.ray";
 
         class Foo<T> {}
         class Bar<T> extends Foo<T> {}
-      mypackage/b.dart: |
-        import "package:mypackage/a.dart";
-        part "package:mypackage/c.dart";
-      mypackage/c.dart: |
-        part of "package:mypackage/b.dart";
+      mypackage/b.ray: |
+        import "package:mypackage/a.ray";
+        part "package:mypackage/c.ray";
+      mypackage/c.ray: |
+        part of "package:mypackage/b.ray";
 
         class Baz extends Bar<int> implements Foo<String> {}
     expectedLibraryCount: 3
     errors: true
 
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     worldType: updated
     expectInitializeFromDill: false
     expectedLibraryCount: 3
     advancedInvalidation: noDirectlyInvalidated
 
-  - entry: main.dart
+  - entry: main.ray
     sources:
       .dart_tool/package_config.json: |
         {
@@ -56,43 +56,43 @@ worlds:
             }
           ]
         }
-      main.dart: |
-        import "package:mypackage/a.dart";
-      mypackage/a.dart: |
-        import "package:mypackage/b.dart";
+      main.ray: |
+        import "package:mypackage/a.ray";
+      mypackage/a.ray: |
+        import "package:mypackage/b.ray";
 
         class Foo<T> {}
         class Bar<T> extends Foo<T> {}
-      mypackage/b.dart: |
-        import "package:mypackage/a.dart";
-        part "package:mypackage/c.dart";
-      mypackage/c.dart: |
-        part of "package:mypackage/b.dart";
+      mypackage/b.ray: |
+        import "package:mypackage/a.ray";
+        part "package:mypackage/c.ray";
+      mypackage/c.ray: |
+        part of "package:mypackage/b.ray";
 
         class Baz extends Bar<int> implements Foo<String> {}
     expectedLibraryCount: 3
     errors: true
     advancedInvalidation: noDirectlyInvalidated
 
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     worldType: updated
     invalidate:
-      - main.dart
+      - main.ray
     expectedLibraryCount: 3
     advancedInvalidation: bodiesOnly
 
-  - entry: main.dart
+  - entry: main.ray
     errors: false
     worldType: updated
     invalidate:
-      - mypackage/c.dart
+      - mypackage/c.ray
     sources:
-      mypackage/b.dart: |
-        import "package:mypackage/a.dart";
-        part "package:mypackage/c.dart";
-      mypackage/c.dart: |
-        part of "package:mypackage/b.dart";
+      mypackage/b.ray: |
+        import "package:mypackage/a.ray";
+        part "package:mypackage/c.ray";
+      mypackage/c.ray: |
+        part of "package:mypackage/b.ray";
 
         class Baz extends Bar<int> {}
     expectedLibraryCount: 3

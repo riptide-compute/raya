@@ -27,7 +27,7 @@ def is_cpp_file(path):
 
 
 def is_dart_file(path):
-    return path.endswith('.dart')
+    return path.endswith('.ray')
 
 
 def get_old_contents(input_api, path):
@@ -124,7 +124,7 @@ def _CheckDartFormat(input_api, output_api):
         # sensitive to whitespace, many cannot be reformatted without breaking
         # them.
         def skip_file(path):
-            if path.endswith('_test.dart'):
+            if path.endswith('_test.ray'):
                 with open(path, encoding='utf-8') as f:
                     contents = f.read()
                     if '//#' in contents:
@@ -148,7 +148,7 @@ def _CheckDartFormat(input_api, output_api):
                 encoding='utf-8',
                 delete=False,
                 mode='w',
-                suffix='.dart',
+                suffix='.ray',
             )
             try:
                 f.write(contents)
@@ -172,7 +172,7 @@ def _CheckDartFormat(input_api, output_api):
         # parsed and formatted. Don't treat those as errors.
         return process.returncode == 1
 
-    unformatted_files = _CheckFormat(input_api, "dart format", ".dart", windows,
+    unformatted_files = _CheckFormat(input_api, "dart format", ".ray", windows,
                                      HasFormatErrors, [])
 
     if unformatted_files:
@@ -194,7 +194,7 @@ def _CheckStatusFiles(input_api, output_api):
     utils = load_source('utils', os.path.join(local_root, 'tools', 'utils.py'))
 
     dart = os.path.join(utils.CheckedInSdkPath(), 'bin', 'dart')
-    lint = os.path.join(local_root, 'pkg', 'status_file', 'bin', 'lint.dart')
+    lint = os.path.join(local_root, 'pkg', 'status_file', 'bin', 'lint.ray')
 
     windows = utils.GuessOS() == 'win32'
     if windows:
@@ -227,7 +227,7 @@ def _CheckStatusFiles(input_api, output_api):
 
     if unformatted_files:
         normalize = os.path.join(local_root, 'pkg', 'status_file', 'bin',
-                                 'normalize.dart')
+                                 'normalize.ray')
         lineSep = " \\\n"
         if windows:
             lineSep = " ^\n"
@@ -309,7 +309,7 @@ def _CheckClangTidy(input_api, output_api):
 
     args = [
         'tools/sdks/dart-sdk/bin/dart',
-        'runtime/tools/run_clang_tidy.dart',
+        'runtime/tools/run_clang_tidy.ray',
     ]
     args.extend(files)
     stdout = input_api.subprocess.check_output(args).strip()
@@ -380,14 +380,14 @@ def _CheckAnalyzerFiles(input_api, output_api):
 
     # Verify the "error fix status" file.
     code_files = [
-        "pkg/analyzer/lib/src/diagnostic/diagnostic_code_values.g.dart",
-        "pkg/linter/lib/src/rules.dart",
+        "pkg/analyzer/lib/src/diagnostic/diagnostic_code_values.g.ray",
+        "pkg/linter/lib/src/rules.ray",
     ]
 
     if any(f.LocalPath() in code_files for f in input_api.AffectedFiles()):
         args = [
             "tools/sdks/dart-sdk/bin/dart",
-            "pkg/analysis_server/tool/presubmit/verify_error_fix_status.dart",
+            "pkg/analysis_server/tool/presubmit/verify_error_fix_status.ray",
         ]
         stdout = input_api.subprocess.check_output(args).strip()
         if not stdout:
@@ -404,9 +404,9 @@ def _CheckAnalyzerFiles(input_api, output_api):
     #   Analyzer-team-owned directories.
     # * "verify_tests" for individual modified (not deleted) test files in
     #   Analyzer-team-owned directories.
-    # * Verify that `messages/generate.dart` does not produce different
+    # * Verify that `messages/generate.ray` does not produce different
     #   content, when `pkg/analyzer/messages.yaml` is modified.
-    # * Verify that `diagnostics/generate.dart` does not produce different
+    # * Verify that `diagnostics/generate.ray` does not produce different
     #   content, when `pkg/analyzer/messages.yaml` is modified.
     # * Maybe "verify_no_solo" for individual modified (not deleted test files
     #   in Analyzer-team-owned directories.
@@ -423,7 +423,7 @@ def _CheckTestMatrixValid(input_api, output_api):
            validates it was modified."""
         path = affected_file.LocalPath()
         return (path == 'tools/bots/test_matrix.json' or
-                path == 'tools/validate_test_matrix.dart' or
+                path == 'tools/validate_test_matrix.ray' or
                 path.startswith('pkg/smith/'))
 
     if len(
@@ -433,7 +433,7 @@ def _CheckTestMatrixValid(input_api, output_api):
 
     command = [
         'tools/sdks/dart-sdk/bin/dart',
-        'tools/validate_test_matrix.dart',
+        'tools/validate_test_matrix.ray',
     ]
     stdout = input_api.subprocess.check_output(command).strip()
     if not stdout:
@@ -472,11 +472,11 @@ def _CheckCopyrightYear(input_api, output_api):
 def _CheckDevCompilerSync(input_api, output_api):
     """Make sure that any changes in the original and the temporary forked
     version of the DDC compiler are kept in sync. If a CL touches the
-    compiler.dart there should probably be in a change in compiler_new.dart
+    compiler.ray there should probably be in a change in compiler_new.ray
     as well.
     """
-    OLD = "pkg/dev_compiler/lib/src/kernel/compiler.dart"
-    NEW = "pkg/dev_compiler/lib/src/kernel/compiler_new.dart"
+    OLD = "pkg/dev_compiler/lib/src/kernel/compiler.ray"
+    NEW = "pkg/dev_compiler/lib/src/kernel/compiler_new.ray"
 
     files = [git_file.LocalPath() for git_file in input_api.AffectedTextFiles()]
 
@@ -484,7 +484,7 @@ def _CheckDevCompilerSync(input_api, output_api):
         return [
             output_api.PresubmitPromptWarning(
                 "Make sure to keep the original and temporary forked versions "
-                "of compiler.dart in sync.\n"
+                "of compiler.ray in sync.\n"
                 "You may need to copy or adapt changes between these files:\n" +
                 "\n".join([OLD, NEW]))
         ]
@@ -494,7 +494,7 @@ def _CheckDevCompilerSync(input_api, output_api):
 
 def _CheckDartApiWinCSync(input_api, output_api):
     """Ensure that dart_api_win.c is up-to-date."""
-    GENERATOR = "runtime/tools/generate_dart_api_win_c.dart"
+    GENERATOR = "runtime/tools/generate_dart_api_win_c.ray"
     DART_API_H = "runtime/include/dart_api.h"
     DART_NATIVe_API_H = "runtime/include/dart_native_api.h"
 

@@ -1,15 +1,15 @@
 main = main::main;
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 //
 // Problems in library:
 //
-// org-dartlang-test:///main.dart:2:3: Error: 'await' can only be used in 'async' or 'async*' methods.
+// org-dartlang-test:///main.ray:2:3: Error: 'await' can only be used in 'async' or 'async*' methods.
 //   await foo();
 //   ^^^^^
 //
 
   static method main() → dynamic {
-    invalid-expression "org-dartlang-test:///main.dart:2:3: Error: 'await' can only be used in 'async' or 'async*' methods.\n  await foo();\n  ^^^^^";
+    invalid-expression "org-dartlang-test:///main.ray:2:3: Error: 'await' can only be used in 'async' or 'async*' methods.\n  await foo();\n  ^^^^^";
   }
   static method foo() → dynamic {}
 }

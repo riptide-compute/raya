@@ -2,7 +2,7 @@
 
 Example of Android plugin project with JNIgen.
 
-This plugin project contains [custom code](android/src/main/java/com/example/notification_plugin) which uses the Android libraries. The bindings are generated using [JNIgen config](jnigen.yaml) and then used in [flutter example](example/lib/main.dart), with help of `package:jni` APIs.
+This plugin project contains [custom code](android/src/main/java/com/example/notification_plugin) which uses the Android libraries. The bindings are generated using [JNIgen config](jnigen.yaml) and then used in [flutter example](example/lib/main.ray), with help of `package:jni` APIs.
 
 The command to regenerate JNI bindings is:
 ```

@@ -6,7 +6,7 @@
 # `-DDFE_VERBOSE=true`, e.g.
 # ```
 # out/ReleaseX64/dart -DDFE_VERBOSE=true --enable-vm-service \
-# --disable-service-auth-codes --pause_isolates_on_start inputFile.dart
+# --disable-service-auth-codes --pause_isolates_on_start inputFile.ray
 # ```
 # and then issuing the expression compilation.
 #
@@ -39,5 +39,5 @@ type_defaults: []
 method: "bar"
 static: true
 offset: 83
-scriptUri: main.dart
+scriptUri: main.ray
 expression: "this"

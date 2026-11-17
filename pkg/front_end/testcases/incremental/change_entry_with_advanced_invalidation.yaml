@@ -11,45 +11,45 @@
 
 type: newworld
 worlds:
-  - entry: main1.dart
+  - entry: main1.ray
     sources:
-      main1.dart: |
-        import 'lib1.dart';
+      main1.ray: |
+        import 'lib1.ray';
         main() {
           new Lib1Class();
         }
-      lib1.dart: |
+      lib1.ray: |
         class Lib1Class {}
     expectedLibraryCount: 2
-  - entry: main2.dart
+  - entry: main2.ray
     worldType: updated
     # Compiling this world twice will fix the issue, so disable that here.
     noFullComponent: true
     expectInitializeFromDill: false
     invalidate:
-      - main1.dart
+      - main1.ray
     sources:
-      main1.dart: |
-        import 'lib1.dart';
+      main1.ray: |
+        import 'lib1.ray';
         main() {
           print("Updated!");
           new Lib1Class();
         }
-      main2.dart: |
+      main2.ray: |
         main() {
           print("I'm main2!");
         }
     expectedLibraryCount: 1
     advancedInvalidation: bodiesOnly
-  - entry: main1.dart
+  - entry: main1.ray
     worldType: updated
     # Compiling this world twice will fix the issue, so disable that here.
     noFullComponent: true
     expectInitializeFromDill: false
     invalidate:
-      - main2.dart
+      - main2.ray
     sources:
-      main2.dart: |
+      main2.ray: |
         main() {
           print("I'm the updated main2!");
         }

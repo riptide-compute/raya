@@ -1,16 +1,16 @@
 main = act::main;
-library from "org-dartlang-test:///actualMain.dart" as act {
+library from "org-dartlang-test:///actualMain.ray" as act {
 
-  import "org-dartlang-test:///main.dart" as m;
+  import "org-dartlang-test:///main.ray" as m;
 
   static method main() → dynamic {
     main::main();
   }
 }
-library from "org-dartlang-test:///libA.dart" as libA {
+library from "org-dartlang-test:///libA.ray" as libA {
 
-  import "org-dartlang-test:///main.dart";
-  import "org-dartlang-test:///libB.dart";
+  import "org-dartlang-test:///main.ray";
+  import "org-dartlang-test:///libB.ray";
 
   class Foo extends dart.core::Object {
     synthetic constructor •() → libA::Foo
@@ -22,9 +22,9 @@ library from "org-dartlang-test:///libA.dart" as libA {
     main::mainHello();
   }
 }
-library from "org-dartlang-test:///libB.dart" as libB {
+library from "org-dartlang-test:///libB.ray" as libB {
 
-  import "org-dartlang-test:///libA.dart";
+  import "org-dartlang-test:///libA.ray";
 
   class Bar extends dart.core::Object {
     field libA::Foo foo;
@@ -33,9 +33,9 @@ library from "org-dartlang-test:///libB.dart" as libB {
       ;
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///libA.dart";
+  import "org-dartlang-test:///libA.ray";
 
   static method main() → dynamic {
     libA::whatever();

@@ -2,16 +2,16 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extension_types/issue53625.dart:6:29: Error: Primary constructors in extension types can't use initializing formals.
+// pkg/front_end/testcases/extension_types/issue53625.ray:6:29: Error: Primary constructors in extension types can't use initializing formals.
 // Try removing `this.` from the formal parameter.
 // extension type E07(int this.x) /* Error */ {}
 //                             ^
 //
-// pkg/front_end/testcases/extension_types/issue53625.dart:9:30: Error: Extension type constructors can't declare super formal parameters.
+// pkg/front_end/testcases/extension_types/issue53625.ray:9:30: Error: Extension type constructors can't declare super formal parameters.
 // extension type E08(int super.x) /* Error */ {}
 //                              ^
 //
-// pkg/front_end/testcases/extension_types/issue53625.dart:12:24: Error: Primary constructors in extension types can't use function formal parameter syntax.
+// pkg/front_end/testcases/extension_types/issue53625.ray:12:24: Error: Primary constructors in extension types can't use function formal parameter syntax.
 // Try rewriting with an explicit function type, like `int Function() f`.
 // extension type E11(int x()) /* Error */ {}
 //                        ^

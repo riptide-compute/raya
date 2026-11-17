@@ -1,0 +1,191 @@
+// Copyright (c) 2014, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:analysis_server/src/services/correction/dart/add_diagnostic_property_reference.ray';
+import 'package:analysis_server/src/services/correction/dart/add_digit_separators.ray';
+import 'package:analysis_server/src/services/correction/dart/add_late.ray';
+import 'package:analysis_server/src/services/correction/dart/add_return_type.ray';
+import 'package:analysis_server/src/services/correction/dart/add_type_annotation.ray';
+import 'package:analysis_server/src/services/correction/dart/add_type_name.ray';
+import 'package:analysis_server/src/services/correction/dart/assign_to_local_variable.ray';
+import 'package:analysis_server/src/services/correction/dart/bind_all_to_fields.ray';
+import 'package:analysis_server/src/services/correction/dart/bind_to_field.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_add_all_to_spread.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_class_to_enum.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_class_to_mixin.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_conditional_expression_to_if_element.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_documentation_into_block.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_documentation_into_line.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_field_formal_to_normal.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_into_async_body.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_into_block_body.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_into_final_field.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_into_for_index.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_into_getter.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_into_is_not.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_into_is_not_empty.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_map_from_iterable_to_for_literal.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_part_of_to_uri.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_quotes.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_to_declaring_parameter.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_to_dot_shorthand.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_to_expression_function_body.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_to_generic_function_syntax.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_to_if_case_statement.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_to_if_case_statement_chain.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_to_in_body_constructor.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_to_initializing_formal.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_to_int_literal.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_to_map_literal.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_to_multiline_string.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_to_null_aware.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_to_package_import.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_to_primary_constructor.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_to_relative_import.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_to_set_literal.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_to_super_parameters.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_to_switch_expression.ray';
+import 'package:analysis_server/src/services/correction/dart/convert_to_switch_statement.ray';
+import 'package:analysis_server/src/services/correction/dart/destructure_local_variable_assignment.ray';
+import 'package:analysis_server/src/services/correction/dart/encapsulate_field.ray';
+import 'package:analysis_server/src/services/correction/dart/exchange_operands.ray';
+import 'package:analysis_server/src/services/correction/dart/flutter_convert_to_children.ray';
+import 'package:analysis_server/src/services/correction/dart/flutter_convert_to_stateful_widget.ray';
+import 'package:analysis_server/src/services/correction/dart/flutter_convert_to_stateless_widget.ray';
+import 'package:analysis_server/src/services/correction/dart/flutter_move_down.ray';
+import 'package:analysis_server/src/services/correction/dart/flutter_move_up.ray';
+import 'package:analysis_server/src/services/correction/dart/flutter_remove_widget.ray';
+import 'package:analysis_server/src/services/correction/dart/flutter_swap_with_child.ray';
+import 'package:analysis_server/src/services/correction/dart/flutter_swap_with_parent.ray';
+import 'package:analysis_server/src/services/correction/dart/flutter_wrap.ray';
+import 'package:analysis_server/src/services/correction/dart/flutter_wrap_builder.ray';
+import 'package:analysis_server/src/services/correction/dart/flutter_wrap_generic.ray';
+import 'package:analysis_server/src/services/correction/dart/import_add_show.ray';
+import 'package:analysis_server/src/services/correction/dart/inline_invocation.ray';
+import 'package:analysis_server/src/services/correction/dart/invert_conditional_expression.ray';
+import 'package:analysis_server/src/services/correction/dart/invert_if_statement.ray';
+import 'package:analysis_server/src/services/correction/dart/join_else_with_if.ray';
+import 'package:analysis_server/src/services/correction/dart/join_if_with_inner.ray';
+import 'package:analysis_server/src/services/correction/dart/join_if_with_outer.ray';
+import 'package:analysis_server/src/services/correction/dart/join_variable_declaration.ray';
+import 'package:analysis_server/src/services/correction/dart/move_initialization_to_field_declaration.ray';
+import 'package:analysis_server/src/services/correction/dart/remove_async.ray';
+import 'package:analysis_server/src/services/correction/dart/remove_digit_separators.ray';
+import 'package:analysis_server/src/services/correction/dart/remove_type_annotation.ray';
+import 'package:analysis_server/src/services/correction/dart/remove_unnecessary_name.ray';
+import 'package:analysis_server/src/services/correction/dart/replace_conditional_with_if_else.ray';
+import 'package:analysis_server/src/services/correction/dart/replace_if_else_with_conditional.ray';
+import 'package:analysis_server/src/services/correction/dart/replace_with_var.ray';
+import 'package:analysis_server/src/services/correction/dart/shadow_field.ray';
+import 'package:analysis_server/src/services/correction/dart/sort_child_property_last.ray';
+import 'package:analysis_server/src/services/correction/dart/split_and_condition.ray';
+import 'package:analysis_server/src/services/correction/dart/split_variable_declaration.ray';
+import 'package:analysis_server/src/services/correction/dart/surround_with.ray';
+import 'package:analysis_server/src/services/correction/dart/use_curly_braces.ray';
+import 'package:analysis_server_plugin/src/correction/assist_generators.ray';
+import 'package:analysis_server_plugin/src/correction/fix_generators.ray';
+
+/// The set of built-in generators used to produce assists.
+const Set<ProducerGenerator> _builtInGenerators = {
+  AddDiagnosticPropertyReference.new,
+  AddDigitSeparatorEveryThreeDigits.new,
+  AddDigitSeparatorEveryTwoDigits.new,
+  AddLate.new,
+  AddReturnType.new,
+  AddTypeAnnotation.bulkFixable,
+  AddTypeName.new,
+  AssignToLocalVariable.new,
+  BindAllToFields.new,
+  BindToField.new,
+  ConvertAddAllToSpread.new,
+  ConvertClassToEnum.new,
+  ConvertClassToMixin.new,
+  ConvertConditionalExpressionToIfElement.new,
+  ConvertDocumentationIntoBlock.new,
+  ConvertDocumentationIntoLine.new,
+  ConvertFieldFormalToNormal.new,
+  ConvertToDeclaringParameter.new,
+  ConvertIfStatementToSwitchStatement.new,
+  ConvertIntoAsyncBody.new,
+  ConvertIntoBlockBody.missingBody,
+  ConvertIntoFinalField.new,
+  ConvertIntoForIndex.new,
+  ConvertIntoGetter.new,
+  ConvertIntoIsNot.new,
+  ConvertIntoIsNotEmpty.new,
+  ConvertMapFromIterableToForLiteral.new,
+  ConvertPartOfToUri.new,
+  ConvertSwitchExpressionToSwitchStatement.new,
+  ConvertToDotShorthand.new,
+  ConvertToDoubleQuotes.new,
+  ConvertToExpressionFunctionBody.new,
+  ConvertToGenericFunctionSyntax.new,
+  ConvertToIfCaseStatement.new,
+  ConvertToIfCaseStatementChain.new,
+  ConvertToInitializingFormal.new,
+  ConvertToIntLiteral.new,
+  ConvertToMapLiteral.new,
+  ConvertToMultilineString.new,
+  ConvertToNullAware.new,
+  ConvertToPackageImport.new,
+  ConvertToPrimaryConstructor.new,
+  ConvertToRelativeImport.new,
+  ConvertToInBodyConstructor.new,
+  ConvertToSetLiteral.new,
+  ConvertToSingleQuotes.new,
+  ConvertToSuperParameters.new,
+  ConvertToSwitchExpression.new,
+  DestructureLocalVariableAssignment.new,
+  EncapsulateField.new,
+  ExchangeOperands.new,
+  FlutterConvertToChildren.new,
+  FlutterConvertToStatefulWidget.new,
+  FlutterConvertToStatelessWidget.new,
+  FlutterMoveDown.new,
+  FlutterMoveUp.new,
+  FlutterRemoveWidget.new,
+  FlutterSwapWithChild.new,
+  FlutterSwapWithParent.new,
+  FlutterWrapGeneric.new,
+  ImportAddShow.new,
+  InlineInvocation.new,
+  InvertConditionalExpression.new,
+  InvertIfStatement.new,
+  JoinElseWithIf.new,
+  JoinIfWithElse.new,
+  JoinIfWithInner.new,
+  JoinIfWithOuter.new,
+  JoinVariableDeclaration.new,
+  MoveInitializationToFieldDeclaration.new,
+  RemoveAsync.new,
+  RemoveUnnecessaryName.new,
+  RemoveDigitSeparators.new,
+  RemoveTypeAnnotation.other,
+  ReplaceConditionalWithIfElse.new,
+  ReplaceIfElseWithConditional.new,
+  ReplaceWithVar.new,
+  ShadowField.new,
+  SortChildPropertyLast.new,
+  SplitAndCondition.new,
+  SplitVariableDeclaration.new,
+  UseCurlyBraces.new,
+};
+
+/// The set of built-in multi-generators used to produce assists.
+const Set<MultiProducerGenerator> _builtInMultiGenerators = {
+  FlutterWrap.new,
+  FlutterWrapBuilders.new,
+  SurroundWith.new,
+};
+
+/// Registers each list of producer generators with [AssistProcessor].
+void registerBuiltInAssistGenerators() {
+  // This function can be called many times during test runs so these statements
+  // should not result in duplicate producers (i.e. they should only add to maps
+  // or sets or otherwise ensure producers that already exist are not added).
+  _builtInGenerators.forEach(registeredAssistGenerators.registerGenerator);
+  _builtInMultiGenerators.forEach(
+    registeredAssistGenerators.registerMultiGenerator,
+  );
+}

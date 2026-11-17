@@ -2,10 +2,10 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/invalid_this_reference_06.dart:6:3: Error: 'Foo' is already declared in this scope.
+// pkg/front_end/testcases/regress/invalid_this_reference_06.ray:6:3: Error: 'Foo' is already declared in this scope.
 //   Foo([foo = foo]) => 42;
 //   ^^^
-// pkg/front_end/testcases/regress/invalid_this_reference_06.dart:5:19: Context: Previous declaration of 'Foo'.
+// pkg/front_end/testcases/regress/invalid_this_reference_06.ray:5:19: Context: Previous declaration of 'Foo'.
 // extension type Foo(int foo) {
 //                   ^
 //

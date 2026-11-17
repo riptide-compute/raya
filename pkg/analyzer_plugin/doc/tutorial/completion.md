@@ -32,7 +32,7 @@ returning a response that contains the available suggestions.
 
 The easiest way to implement this method is by adding the classes
 `CompletionMixin` and `DartCompletionMixin` (from
-`package:analyzer_plugin/plugin/completion_mixin.dart`) to the list of mixins
+`package:analyzer_plugin/plugin/completion_mixin.ray`) to the list of mixins
 for your subclass of `ServerPlugin`. This will leave you with one abstract
 method that you need to implement: `getCompletionContributors`. That method is
 responsible for returning a list of `CompletionContributor`s. It is the

@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/coverage/label5_test.dart:10:21: Error: Can't break to 'L'.
+// pkg/front_end/testcases/coverage/label5_test.ray:10:21: Error: Can't break to 'L'.
 //     if (true) break L; // Error
 //                     ^
 //
@@ -11,7 +11,7 @@ import "raya:core" as core;
 
 static method foo() → void {
   core::int L = 33;
-  invalid-expression "pkg/front_end/testcases/coverage/label5_test.dart:10:21: Error: Can't break to 'L'.
+  invalid-expression "pkg/front_end/testcases/coverage/label5_test.ray:10:21: Error: Can't break to 'L'.
     if (true) break L; // Error
                     ^";
 }

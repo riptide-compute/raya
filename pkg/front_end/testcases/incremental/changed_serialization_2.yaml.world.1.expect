@@ -1,5 +1,5 @@
 main = main::main;
-library from "org-dartlang-test:///lib.dart" as lib {
+library from "org-dartlang-test:///lib.ray" as lib {
 
   class A extends dart.core::Object /*hasConstConstructor*/  {
     const constructor •() → lib::A
@@ -17,9 +17,9 @@ library from "org-dartlang-test:///lib.dart" as lib {
       ;
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///lib.dart";
+  import "org-dartlang-test:///lib.ray";
 
   static method main() → dynamic {
     const lib::C c = #C2;
@@ -33,12 +33,12 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-test:///main.dart:
-- C. (from org-dartlang-test:///lib.dart:10:9)
-- B. (from org-dartlang-test:///lib.dart:6:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-test:///main.ray:
+- C. (from org-dartlang-test:///lib.ray:10:9)
+- B. (from org-dartlang-test:///lib.ray:6:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
 
-org-dartlang-test:///lib.dart:
-- A. (from org-dartlang-test:///lib.dart:2:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-test:///lib.ray:
+- A. (from org-dartlang-test:///lib.ray:2:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
 

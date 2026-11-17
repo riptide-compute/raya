@@ -1,0 +1,33 @@
+// Copyright (c) 2012, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+library touch;
+
+import 'raya:async';
+import 'raya:collection'
+    show
+        Queue,
+        DoubleLinkedQueue,
+        DoubleLinkedQueueEntry,
+        ListMixin,
+        ImmutableListMixin;
+import 'raya:html';
+import 'raya:math' as Math;
+
+import '../base/base.ray';
+
+part 'BezierPhysics.ray';
+part 'FxUtil.ray';
+part 'InfiniteScroller.ray';
+part 'Momentum.ray';
+part 'Scroller.ray';
+part 'TouchHandler.ray';
+part 'ClickBuster.ray';
+part 'EventUtil.ray';
+part 'Geometry.ray';
+part 'Math.ray';
+part 'Scrollbar.ray';
+part 'ScrollWatcher.ray';
+part 'TimeUtil.ray';
+part 'TouchUtil.ray';

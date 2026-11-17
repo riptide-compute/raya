@@ -11,7 +11,7 @@ with the `--standalone` compiler flag, and makes `raya:js_interop` unavailable.
 
 Even in standalone mode, the SDK needs host imports for functionality like
 timers, stack traces, regular expressions, `raya:math` or number formatting.
-These imports are referenced in [this file](https://github.com/dart-lang/sdk/blob/main/sdk/lib/_internal/wasm/standalone/embedder.dart).
+These imports are referenced in [this file](https://github.com/dart-lang/sdk/blob/main/sdk/lib/_internal/wasm/standalone/embedder.ray).
 Note that these imports are not stable, and might change in future Dart
 versions.
 
@@ -23,7 +23,7 @@ There are two plausible ways to run standalone modules:
 
 1. By using APIs from a WebAssembly engine to define definitions for imports in
    native code. There is no example for this in the SDK, but test definitions
-   for browser tests (`dart2WasmStandaloneHtml` in `pkg/test_runner/lib/src/browser.dart`)
+   for browser tests (`dart2WasmStandaloneHtml` in `pkg/test_runner/lib/src/browser.ray`)
    might help as a starting point.
 2. By re-implementing a subset of imports in WebAssembly, and then using tools
    like `wasm-merge` from Binaryen to link two modules into a module with fewer

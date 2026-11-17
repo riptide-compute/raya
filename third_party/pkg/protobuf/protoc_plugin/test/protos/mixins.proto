@@ -11,15 +11,15 @@ import "dart_options.proto";
 option (dart_options.imports) = {
   mixins: [{
     name: "Mixin1"
-    import_from: "package:protoc_plugin/testing/mixins.dart"
+    import_from: "package:protoc_plugin/testing/mixins.ray"
   },
   {
     name: "Mixin2"
-    import_from: "package:protoc_plugin/testing/mixins.dart"
+    import_from: "package:protoc_plugin/testing/mixins.ray"
   },
   {
     name: "Mixin3"
-    import_from: "package:protoc_plugin/testing/mixins.dart"
+    import_from: "package:protoc_plugin/testing/mixins.ray"
     parent: "Mixin1"
   }];
 };

@@ -1,5 +1,5 @@
-org-dartlang-testcase:///main.dart:
-import "foo.dart";
+org-dartlang-testcase:///main.ray:
+import "foo.ray";
 class A<T extends Bar, U extends Baz> {
   T? aMethod1() {}
   U? aMethod2() {}
@@ -16,8 +16,8 @@ extension A3<T extends Bar3, U extends Baz3> on Object {
 
 
 
-org-dartlang-testcase:///foo.dart:
-export "bar.dart";
+org-dartlang-testcase:///foo.ray:
+export "bar.ray";
 class Baz {}
 class Baz2 {}
 class Baz3 {}
@@ -25,7 +25,7 @@ class Baz3 {}
 
 
 
-org-dartlang-testcase:///bar.dart:
+org-dartlang-testcase:///bar.ray:
 class Bar {}
 class Bar2 {}
 class Bar3 {}

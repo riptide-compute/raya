@@ -2,45 +2,45 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/issue43354.dart:8:18: Error: Can't have a late final field in a class with a const constructor.
+// pkg/front_end/testcases/nnbd/issue43354.ray:8:18: Error: Can't have a late final field in a class with a const constructor.
 //   late final int foo = 42;
 //                  ^^^
-// pkg/front_end/testcases/nnbd/issue43354.dart:9:9: Context: This constructor is const.
+// pkg/front_end/testcases/nnbd/issue43354.ray:9:9: Context: This constructor is const.
 //   const A();
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43354.dart:13:18: Error: Can't have a late final field in a class with a const constructor.
+// pkg/front_end/testcases/nnbd/issue43354.ray:13:18: Error: Can't have a late final field in a class with a const constructor.
 //   late final int foo = 42;
 //                  ^^^
-// pkg/front_end/testcases/nnbd/issue43354.dart:15:9: Context: This constructor is const.
+// pkg/front_end/testcases/nnbd/issue43354.ray:15:9: Context: This constructor is const.
 //   const B();
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43354.dart:14:21: Error: Can't have a late final field in a class with a const constructor.
+// pkg/front_end/testcases/nnbd/issue43354.ray:14:21: Error: Can't have a late final field in a class with a const constructor.
 //   late final String bar = "foobar";
 //                     ^^^
-// pkg/front_end/testcases/nnbd/issue43354.dart:15:9: Context: This constructor is const.
+// pkg/front_end/testcases/nnbd/issue43354.ray:15:9: Context: This constructor is const.
 //   const B();
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43354.dart:19:18: Error: Can't have a late final field in a class with a const constructor.
+// pkg/front_end/testcases/nnbd/issue43354.ray:19:18: Error: Can't have a late final field in a class with a const constructor.
 //   late final int foo = 42;
 //                  ^^^
-// pkg/front_end/testcases/nnbd/issue43354.dart:20:9: Context: This constructor is const.
+// pkg/front_end/testcases/nnbd/issue43354.ray:20:9: Context: This constructor is const.
 //   const C();
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43354.dart:25:18: Error: Can't have a late final field in a class with a const constructor.
+// pkg/front_end/testcases/nnbd/issue43354.ray:25:18: Error: Can't have a late final field in a class with a const constructor.
 //   late final int foo = 42;
 //                  ^^^
-// pkg/front_end/testcases/nnbd/issue43354.dart:27:9: Context: This constructor is const.
+// pkg/front_end/testcases/nnbd/issue43354.ray:27:9: Context: This constructor is const.
 //   const D();
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43354.dart:26:21: Error: Can't have a late final field in a class with a const constructor.
+// pkg/front_end/testcases/nnbd/issue43354.ray:26:21: Error: Can't have a late final field in a class with a const constructor.
 //   late final String bar = "foobar";
 //                     ^^^
-// pkg/front_end/testcases/nnbd/issue43354.dart:27:9: Context: This constructor is const.
+// pkg/front_end/testcases/nnbd/issue43354.ray:27:9: Context: This constructor is const.
 //   const D();
 //         ^
 //

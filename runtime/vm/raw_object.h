@@ -1432,10 +1432,10 @@ class UntaggedFunction : public UntaggedObject {
  public:
   // When you add a new kind, please also update the observatory to account
   // for the new string returned by KindToCString().
-  // - runtime/observatory/lib/src/models/objects/function.dart (FunctionKind)
-  // - runtime/observatory/lib/src/elements/function_view.dart
+  // - runtime/observatory/lib/src/models/objects/function.ray (FunctionKind)
+  // - runtime/observatory/lib/src/elements/function_view.ray
   //   (_functionKindToString)
-  // - runtime/observatory/lib/src/service/object.dart (stringToFunctionKind)
+  // - runtime/observatory/lib/src/service/object.ray (stringToFunctionKind)
 #define FOR_EACH_RAW_FUNCTION_KIND(V)                                          \
   /* an ordinary or operator method */                                         \
   V(RegularFunction)                                                           \

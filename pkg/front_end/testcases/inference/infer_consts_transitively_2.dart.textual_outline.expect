@@ -1,6 +1,6 @@
 library test;
 
-import 'infer_consts_transitively_2_a.dart';
+import 'infer_consts_transitively_2_a.ray';
 
 const m1 = a1;
 

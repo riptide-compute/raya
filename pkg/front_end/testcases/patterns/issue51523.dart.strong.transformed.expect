@@ -24,11 +24,11 @@ constants  {
 }
 
 Extra constant evaluation status:
-Evaluated: LogicalExpression @ org-dartlang-testcase:///issue51523.dart:10:17 -> BoolConstant(false)
+Evaluated: LogicalExpression @ org-dartlang-testcase:///issue51523.ray:10:17 -> BoolConstant(false)
 Extra constant evaluation: evaluated: 34, effectively constant: 1
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///issue51523.dart:
-- C. (from org-dartlang-testcase:///issue51523.dart:6:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///issue51523.ray:
+- C. (from org-dartlang-testcase:///issue51523.ray:6:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

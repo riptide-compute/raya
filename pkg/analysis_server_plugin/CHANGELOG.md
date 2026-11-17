@@ -123,7 +123,7 @@
 
 ## 0.3.2
 
-- Fix support for automatic re-analysis of '*.dart' files _added_, both on-disk
+- Fix support for automatic re-analysis of '*.ray' files _added_, both on-disk
   and for files added in the IDE.
 
 ## 0.3.1

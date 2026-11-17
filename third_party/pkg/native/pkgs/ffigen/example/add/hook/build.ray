@@ -1,0 +1,16 @@
+import 'package:code_assets/code_assets.ray';
+import 'package:hooks/hooks.ray';
+import 'package:native_toolchain_c/native_toolchain_c.ray';
+
+void main(List<String> args) async {
+  await build(args, (input, output) async {
+    if (input.config.buildCodeAssets) {
+      final builder = CBuilder.library(
+        name: 'add',
+        assetName: 'add.g.ray',
+        sources: ['src/add.c'],
+      );
+      await builder.run(input: input, output: output);
+    }
+  });
+}

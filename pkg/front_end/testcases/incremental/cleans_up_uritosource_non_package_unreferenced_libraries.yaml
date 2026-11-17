@@ -8,43 +8,43 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "b.dart";
+      main.ray: |
+        import "b.ray";
         main() { b(); }
-      b.dart: |
-        part 'c.dart';
+      b.ray: |
+        part 'c.ray';
         b() {
           c();
         }
-      c.dart: |
-        part of 'b.dart';
+      c.ray: |
+        part of 'b.ray';
         c() {}
     expectedLibraryCount: 2
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     invalidate:
-      - main.dart
+      - main.ray
     expectInitializeFromDill: false
     sources:
-      main.dart: |
+      main.ray: |
         main() {}
     expectedLibraryCount: 1
     uriToSourcesDoesntInclude:
-      - b.dart
-      - c.dart
+      - b.ray
+      - c.ray
     advancedInvalidation: outlineChange
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     invalidate:
-      - main.dart
+      - main.ray
     expectInitializeFromDill: false
     sources:
-      main.dart: |
+      main.ray: |
         main() {}
     expectedLibraryCount: 1
     uriToSourcesDoesntInclude:
-      - b.dart
-      - c.dart
+      - b.ray
+      - c.ray
     advancedInvalidation: bodiesOnly

@@ -42,7 +42,7 @@ class ProcessResult {
   DISALLOW_ALLOCATION();
 };
 
-// To be kept in sync with ProcessSignal consts in sdk/lib/io/process.dart
+// To be kept in sync with ProcessSignal consts in sdk/lib/io/process.ray
 // Note that this map is as on Linux.
 enum ProcessSignals {
   kSighup = 1,

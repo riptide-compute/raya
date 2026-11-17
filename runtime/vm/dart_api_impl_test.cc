@@ -8145,9 +8145,9 @@ TEST_CASE(DartAPI_LookupLibrary) {
   EXPECT(Dart_IsError(result));
   EXPECT_STREQ("incoming error", Dart_GetError(result));
 
-  url = NewString("noodles.dart");
+  url = NewString("noodles.ray");
   result = Dart_LookupLibrary(url);
-  EXPECT_ERROR(result, "Dart_LookupLibrary: library 'noodles.dart' not found.");
+  EXPECT_ERROR(result, "Dart_LookupLibrary: library 'noodles.ray' not found.");
 }
 
 TEST_CASE(DartAPI_LibraryUrl) {
@@ -8395,13 +8395,13 @@ TEST_CASE(DartAPI_ImportLibrary4) {
 
 TEST_CASE(DartAPI_ImportLibrary5) {
   const char* kScriptChars =
-      "import 'lib.dart';\n"
+      "import 'lib.ray';\n"
       "abstract class Y {\n"
       "  void set handler(void callback(List<int> x));\n"
       "}\n"
       "void main() {}\n";
   const char* kLibraryChars =
-      "library lib.dart;\n"
+      "library lib.ray;\n"
       "abstract class X {\n"
       "  void set handler(void callback(List<int> x));\n"
       "}\n";
@@ -8411,7 +8411,7 @@ TEST_CASE(DartAPI_ImportLibrary5) {
   // Create a test library and Load up a test script in it.
   Dart_SourceFile sourcefiles[] = {
       {RESOLVED_USER_TEST_URI, kScriptChars},
-      {"file:///lib.dart", kLibraryChars},
+      {"file:///lib.ray", kLibraryChars},
   };
   int sourcefiles_count = sizeof(sourcefiles) / sizeof(Dart_SourceFile);
   lib = TestCase::LoadTestScriptWithDFE(sourcefiles_count, sourcefiles, nullptr,
@@ -8426,21 +8426,21 @@ TEST_CASE(DartAPI_ImportLibrary5) {
 
 TEST_CASE(DartAPI_Multiroot_Valid) {
   const char* kScriptChars =
-      "import 'lib.dart';\n"
+      "import 'lib.ray';\n"
       "void main() {}\n";
-  const char* kLibraryChars = "library lib.dart;\n";
+  const char* kLibraryChars = "library lib.ray;\n";
   Dart_Handle result;
   Dart_Handle lib;
 
   Dart_SourceFile sourcefiles[] = {
-      {"file:///bar/main.dart", kScriptChars},
-      {"file:///baz/lib.dart", kLibraryChars},
+      {"file:///bar/main.ray", kScriptChars},
+      {"file:///baz/lib.ray", kLibraryChars},
       {"file:///bar/.packages", ""},
   };
   int sourcefiles_count = sizeof(sourcefiles) / sizeof(Dart_SourceFile);
   lib = TestCase::LoadTestScriptWithDFE(
       sourcefiles_count, sourcefiles, nullptr, /* finalize= */ true,
-      /* incrementally= */ true, "foo:///main.dart",
+      /* incrementally= */ true, "foo:///main.ray",
       /* multiroot_filepaths= */ "/bar,/baz",
       /* multiroot_scheme= */ "foo");
   EXPECT_VALID(lib);
@@ -8448,7 +8448,7 @@ TEST_CASE(DartAPI_Multiroot_Valid) {
     TransitionNativeToVM transition(thread);
     Library& lib_obj = Library::Handle();
     lib_obj ^= Api::UnwrapHandle(lib);
-    EXPECT_STREQ("foo:///main.dart", String::Handle(lib_obj.url()).ToCString());
+    EXPECT_STREQ("foo:///main.ray", String::Handle(lib_obj.url()).ToCString());
     const Array& lib_scripts = Array::Handle(lib_obj.LoadedScripts());
     Script& script = Script::Handle();
     String& uri = String::Handle();
@@ -8467,20 +8467,20 @@ TEST_CASE(DartAPI_Multiroot_Valid) {
 
 TEST_CASE(DartAPI_Multiroot_FailWhenUriIsWrong) {
   const char* kScriptChars =
-      "import 'lib.dart';\n"
+      "import 'lib.ray';\n"
       "void main() {}\n";
-  const char* kLibraryChars = "library lib.dart;\n";
+  const char* kLibraryChars = "library lib.ray;\n";
   Dart_Handle lib;
 
   Dart_SourceFile sourcefiles[] = {
-      {"file:///bar/main.dart", kScriptChars},
-      {"file:///baz/lib.dart", kLibraryChars},
+      {"file:///bar/main.ray", kScriptChars},
+      {"file:///baz/lib.ray", kLibraryChars},
       {"file:///bar/.packages", "untitled:/"},
   };
   int sourcefiles_count = sizeof(sourcefiles) / sizeof(Dart_SourceFile);
   lib = TestCase::LoadTestScriptWithDFE(
       sourcefiles_count, sourcefiles, nullptr, /* finalize= */ true,
-      /* incrementally= */ true, "foo1:///main.dart",
+      /* incrementally= */ true, "foo1:///main.ray",
       /* multiroot_filepaths= */ "/bar,/baz",
       /* multiroot_scheme= */ "foo");
   EXPECT_ERROR(lib,
@@ -10776,7 +10776,7 @@ static void ReportTimelineEvents() {
 
 TEST_CASE(DartAPI_TimelineEvents_Serialization) {
   // We do not check the contents of the JSON output here because we have
-  // pkg/vm_service/test/get_perfetto_vm_timeline_rpc_test.dart for that.
+  // pkg/vm_service/test/get_perfetto_vm_timeline_rpc_test.ray for that.
   // This test is used to ensure that assertions in timeline code are checked
   // by debug tryjobs, and that the sanitizers run on the timeline code.
 

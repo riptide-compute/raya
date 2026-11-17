@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy.dart:24:7: Error: The non-abstract class 'A6' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy.ray:24:7: Error: The non-abstract class 'A6' is missing implementations for these members:
 //  - A1.extendedInterfaceMember
 // Try to either
 //  - provide an implementation,
@@ -11,11 +11,11 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class A6 extends A1 implements A1 {}
 //       ^^
-// pkg/front_end/testcases/general/hierarchy.dart:7:8: Context: 'A1.extendedInterfaceMember' is defined here.
+// pkg/front_end/testcases/general/hierarchy.ray:7:8: Context: 'A1.extendedInterfaceMember' is defined here.
 //   void extendedInterfaceMember();
 //        ^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy.dart:41:7: Error: The non-abstract class 'B5' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy.ray:41:7: Error: The non-abstract class 'B5' is missing implementations for these members:
 //  - B1.twiceInterfaceMember
 //  - B2.twiceInterfaceMember
 // Try to either
@@ -25,14 +25,14 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class B5 extends B4 {}
 //       ^^
-// pkg/front_end/testcases/general/hierarchy.dart:27:8: Context: 'B1.twiceInterfaceMember' is defined here.
+// pkg/front_end/testcases/general/hierarchy.ray:27:8: Context: 'B1.twiceInterfaceMember' is defined here.
 //   void twiceInterfaceMember() {}
 //        ^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy.dart:32:8: Context: 'B2.twiceInterfaceMember' is defined here.
+// pkg/front_end/testcases/general/hierarchy.ray:32:8: Context: 'B2.twiceInterfaceMember' is defined here.
 //   void twiceInterfaceMember() {}
 //        ^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy.dart:43:7: Error: The non-abstract class 'B6' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy.ray:43:7: Error: The non-abstract class 'B6' is missing implementations for these members:
 //  - B1.twiceInterfaceMember
 //  - B2.twiceInterfaceMember
 // Try to either
@@ -42,14 +42,14 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class B6 extends B3 implements B1, B2 {}
 //       ^^
-// pkg/front_end/testcases/general/hierarchy.dart:27:8: Context: 'B1.twiceInterfaceMember' is defined here.
+// pkg/front_end/testcases/general/hierarchy.ray:27:8: Context: 'B1.twiceInterfaceMember' is defined here.
 //   void twiceInterfaceMember() {}
 //        ^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy.dart:32:8: Context: 'B2.twiceInterfaceMember' is defined here.
+// pkg/front_end/testcases/general/hierarchy.ray:32:8: Context: 'B2.twiceInterfaceMember' is defined here.
 //   void twiceInterfaceMember() {}
 //        ^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy.dart:57:7: Error: The non-abstract class 'C4' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy.ray:57:7: Error: The non-abstract class 'C4' is missing implementations for these members:
 //  - C1.mixedInAndImplementedInterfaceMember
 //  - C2.mixedInAndImplementedInterfaceMember
 // Try to either
@@ -59,14 +59,14 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class C4 extends C3 {}
 //       ^^
-// pkg/front_end/testcases/general/hierarchy.dart:47:8: Context: 'C1.mixedInAndImplementedInterfaceMember' is defined here.
+// pkg/front_end/testcases/general/hierarchy.ray:47:8: Context: 'C1.mixedInAndImplementedInterfaceMember' is defined here.
 //   void mixedInAndImplementedInterfaceMember();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy.dart:52:8: Context: 'C2.mixedInAndImplementedInterfaceMember' is defined here.
+// pkg/front_end/testcases/general/hierarchy.ray:52:8: Context: 'C2.mixedInAndImplementedInterfaceMember' is defined here.
 //   void mixedInAndImplementedInterfaceMember() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy.dart:59:7: Error: The non-abstract class 'C5' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy.ray:59:7: Error: The non-abstract class 'C5' is missing implementations for these members:
 //  - C1.mixedInAndImplementedInterfaceMember
 //  - C2.mixedInAndImplementedInterfaceMember
 // Try to either
@@ -76,14 +76,14 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class C5 with C1 implements C2 {}
 //       ^^
-// pkg/front_end/testcases/general/hierarchy.dart:47:8: Context: 'C1.mixedInAndImplementedInterfaceMember' is defined here.
+// pkg/front_end/testcases/general/hierarchy.ray:47:8: Context: 'C1.mixedInAndImplementedInterfaceMember' is defined here.
 //   void mixedInAndImplementedInterfaceMember();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy.dart:52:8: Context: 'C2.mixedInAndImplementedInterfaceMember' is defined here.
+// pkg/front_end/testcases/general/hierarchy.ray:52:8: Context: 'C2.mixedInAndImplementedInterfaceMember' is defined here.
 //   void mixedInAndImplementedInterfaceMember() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy.dart:24:7: Error: 'A1' can't be used in both 'extends' and 'implements' clauses.
+// pkg/front_end/testcases/general/hierarchy.ray:24:7: Error: 'A1' can't be used in both 'extends' and 'implements' clauses.
 // Try removing one of the occurrences.
 // class A6 extends A1 implements A1 {}
 //       ^

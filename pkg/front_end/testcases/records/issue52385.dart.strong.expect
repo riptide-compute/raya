@@ -37,8 +37,8 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///issue52385.dart:
-- Foo. (from org-dartlang-testcase:///issue52385.dart:8:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- Generic. (from org-dartlang-testcase:///issue52385.dart:14:9)
-- NotGeneric. (from org-dartlang-testcase:///issue52385.dart:20:9)
+org-dartlang-testcase:///issue52385.ray:
+- Foo. (from org-dartlang-testcase:///issue52385.ray:8:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- Generic. (from org-dartlang-testcase:///issue52385.ray:14:9)
+- NotGeneric. (from org-dartlang-testcase:///issue52385.ray:20:9)

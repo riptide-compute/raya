@@ -2,8 +2,8 @@
 void main() {
   test("synchronized files are up-to-date", () {
     ({
-      'lib/src/visitor/async_evaluate.dart': 'lib/src/visitor/evaluate.dart',
-      'lib/src/async_environment.dart': 'lib/src/environment.dart'
+      'lib/src/visitor/async_evaluate.ray': 'lib/src/visitor/evaluate.ray',
+      'lib/src/async_environment.ray': 'lib/src/environment.ray'
     })
         .forEach((sourcePath, targetPath) {
       var source = new File(sourcePath).readAsStringSync();
@@ -21,8 +21,8 @@ void main() {
 void main() {
   test("synchronized files are up-to-date", () {
     ({
-      'lib/src/visitor/async_evaluate.dart': 'lib/src/visitor/evaluate.dart',
-      'lib/src/async_environment.dart': 'lib/src/environment.dart'
+      'lib/src/visitor/async_evaluate.ray': 'lib/src/visitor/evaluate.ray',
+      'lib/src/async_environment.ray': 'lib/src/environment.ray'
     }).forEach((sourcePath, targetPath) {
       var source = new File(sourcePath).readAsStringSync();
       var target = new File(targetPath).readAsStringSync();

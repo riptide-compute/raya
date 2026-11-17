@@ -1,9 +1,9 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "field_promotion_and_no_such_method_lib.dart" as fie;
+import "field_promotion_and_no_such_method_lib.ray" as fie;
 
-import "org-dartlang-testcase:///field_promotion_and_no_such_method_lib.dart" as otherLib;
+import "org-dartlang-testcase:///field_promotion_and_no_such_method_lib.ray" as otherLib;
 
 abstract class C extends core::Object {
   final field core::int? _f1;
@@ -54,14 +54,14 @@ class C extends core::Object {
 
 
 Extra constant evaluation status:
-Evaluated: StaticGet @ org-dartlang-testcase:///field_promotion_and_no_such_method.dart:26:4 -> InstanceConstant(const _Override{})
-Evaluated: SymbolLiteral @ org-dartlang-testcase:///field_promotion_and_no_such_method.dart:23:7 -> SymbolConstant(#_f1)
-Evaluated: ListLiteral @ org-dartlang-testcase:///field_promotion_and_no_such_method.dart:23:7 -> ListConstant(const <Type>[])
-Evaluated: ListLiteral @ org-dartlang-testcase:///field_promotion_and_no_such_method.dart:23:7 -> ListConstant(const <dynamic>[])
-Evaluated: MapLiteral @ org-dartlang-testcase:///field_promotion_and_no_such_method.dart:23:7 -> MapConstant(const <Symbol, dynamic>{})
-Evaluated: StaticGet @ org-dartlang-testcase:///field_promotion_and_no_such_method.dart:34:4 -> InstanceConstant(const _Override{})
-Evaluated: SymbolLiteral @ org-dartlang-testcase:///field_promotion_and_no_such_method.dart:30:7 -> SymbolConstant(#_f2)
-Evaluated: ListLiteral @ org-dartlang-testcase:///field_promotion_and_no_such_method.dart:30:7 -> ListConstant(const <Type>[])
-Evaluated: ListLiteral @ org-dartlang-testcase:///field_promotion_and_no_such_method.dart:30:7 -> ListConstant(const <dynamic>[])
-Evaluated: MapLiteral @ org-dartlang-testcase:///field_promotion_and_no_such_method.dart:30:7 -> MapConstant(const <Symbol, dynamic>{})
+Evaluated: StaticGet @ org-dartlang-testcase:///field_promotion_and_no_such_method.ray:26:4 -> InstanceConstant(const _Override{})
+Evaluated: SymbolLiteral @ org-dartlang-testcase:///field_promotion_and_no_such_method.ray:23:7 -> SymbolConstant(#_f1)
+Evaluated: ListLiteral @ org-dartlang-testcase:///field_promotion_and_no_such_method.ray:23:7 -> ListConstant(const <Type>[])
+Evaluated: ListLiteral @ org-dartlang-testcase:///field_promotion_and_no_such_method.ray:23:7 -> ListConstant(const <dynamic>[])
+Evaluated: MapLiteral @ org-dartlang-testcase:///field_promotion_and_no_such_method.ray:23:7 -> MapConstant(const <Symbol, dynamic>{})
+Evaluated: StaticGet @ org-dartlang-testcase:///field_promotion_and_no_such_method.ray:34:4 -> InstanceConstant(const _Override{})
+Evaluated: SymbolLiteral @ org-dartlang-testcase:///field_promotion_and_no_such_method.ray:30:7 -> SymbolConstant(#_f2)
+Evaluated: ListLiteral @ org-dartlang-testcase:///field_promotion_and_no_such_method.ray:30:7 -> ListConstant(const <Type>[])
+Evaluated: ListLiteral @ org-dartlang-testcase:///field_promotion_and_no_such_method.ray:30:7 -> ListConstant(const <dynamic>[])
+Evaluated: MapLiteral @ org-dartlang-testcase:///field_promotion_and_no_such_method.ray:30:7 -> MapConstant(const <Symbol, dynamic>{})
 Extra constant evaluation: evaluated: 20, effectively constant: 10

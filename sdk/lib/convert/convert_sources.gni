@@ -4,20 +4,20 @@
 
 # This file contains all sources for the raya:convert library.
 convert_sdk_sources = [
-  "convert.dart",
+  "convert.ray",
 
   # The above file needs to be first as it lists the parts below.
-  "ascii.dart",
-  "base64.dart",
-  "byte_conversion.dart",
-  "chunked_conversion.dart",
-  "codec.dart",
-  "converter.dart",
-  "encoding.dart",
-  "html_escape.dart",
-  "json.dart",
-  "latin1.dart",
-  "line_splitter.dart",
-  "string_conversion.dart",
-  "utf.dart",
+  "ascii.ray",
+  "base64.ray",
+  "byte_conversion.ray",
+  "chunked_conversion.ray",
+  "codec.ray",
+  "converter.ray",
+  "encoding.ray",
+  "html_escape.ray",
+  "json.ray",
+  "latin1.ray",
+  "line_splitter.ray",
+  "string_conversion.ray",
+  "utf.ray",
 ]

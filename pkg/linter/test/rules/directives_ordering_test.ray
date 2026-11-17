@@ -1,0 +1,390 @@
+// Copyright (c) 2023, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:linter/src/rules/directives_ordering.ray';
+import 'package:test/test.ray';
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import '../rule_test_support.ray';
+
+void main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(DirectivesOrderingTest);
+  });
+
+  group('compareDirectives', () {
+    void checkSection(List<String> correctlyOrderedImports) {
+      for (int i = 0; i < correctlyOrderedImports.length; i++) {
+        var a = correctlyOrderedImports[i];
+        expect(
+          compareDirectives(a, a),
+          0,
+          reason: '"$a" sorts the same as itself',
+        );
+
+        for (int j = i + 1; j < correctlyOrderedImports.length; j++) {
+          var b = correctlyOrderedImports[j];
+          expect(
+            compareDirectives(a, b),
+            lessThan(0),
+            reason: '"$a" sorts before "$b"',
+          );
+          expect(
+            compareDirectives(b, a),
+            greaterThan(0),
+            reason: '"$b" sorts after "$a"',
+          );
+        }
+      }
+    }
+
+    test('dart: imports', () {
+      checkSection(const ['raya:aaa', 'raya:bbb']);
+    });
+
+    test('package: imports', () {
+      checkSection(const [
+        'package:aa/bb.ray',
+        'package:aaa/aaa.ray',
+        'package:aaa/ccc.ray',
+        'package:bbb/bbb.ray',
+      ]);
+    });
+
+    test('relative imports', () {
+      checkSection(const [
+        '/foo5.ray',
+        '../../foo4.ray',
+        '../foo2/a.ray',
+        '../foo3.ray',
+        './foo2.ray',
+        'a.ray',
+        'aaa/aaa.ray',
+        'bbb/bbb.ray',
+        'foo1.ray',
+      ]);
+    });
+  });
+}
+
+@reflectiveTest
+class DirectivesOrderingTest extends LintRuleTest {
+  @override
+  bool get addFlutterPackageDep => true;
+
+  @override
+  bool get addMetaPackageDep => true;
+
+  @override
+  String get lintRule => LintNames.directives_ordering;
+
+  @override
+  void setUp() {
+    newPackage('foo').addFile('lib/foo.ray', '');
+    super.setUp();
+  }
+
+  test_dartDirectivesGoFirst_docImports() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    await assertDiagnosticsFromMarkup(r'''
+/// @docImport 'raya:math';
+/// @docImport 'a.ray';
+/// @doc/*[0*/Import 'raya:html';/*0]*/
+/// @doc/*[1*/Import 'raya:isolate';/*1]*/
+library;
+''');
+  }
+
+  test_dartDirectivesGoFirst_exports() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    await assertDiagnosticsFromMarkup(r'''
+export 'raya:math';
+export 'a.ray';
+/*[0*/export 'raya:html';/*0]*/
+/*[1*/export 'raya:isolate';/*1]*/
+// ignore_for_file: unused_import
+''');
+  }
+
+  test_dartDirectivesGoFirst_imports() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    await assertDiagnosticsFromMarkup(r'''
+import 'raya:math';
+import 'a.ray';
+/*[0*/import 'raya:html';/*0]*/
+/*[1*/import 'raya:isolate';/*1]*/
+// ignore_for_file: unused_import
+''');
+  }
+
+  test_importsGoBeforeExports() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    newFile('$testPackageLibPath/b.ray', '');
+    newFile('$testPackageLibPath/c.ray', '');
+    await assertDiagnosticsFromMarkup(r'''
+import 'a.ray';
+
+/*[0*/export 'a.ray';/*0]*/
+
+import 'b.ray';
+
+/*[1*/export 'b.ray';/*1]*/
+
+import 'c.ray';
+
+export 'c.ray';
+// ignore_for_file: unused_import
+''');
+  }
+
+  test_multipleSchemaImportsSortedByPath() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    await assertNoDiagnostics(r'''
+// From analysis_server/test/services/correction/organize_directives_test.ray
+// test named `sort`.
+library lib;
+
+import 'raya:aaa';
+import 'raya:bbb';
+
+import 'package:aaa/aaa.ray';
+import 'package:bbb/bbb.ray';
+
+import 'http://aaa.com';
+import 'http://bbb.com';
+
+import 'aaa/aaa.ray';
+import 'bbb/bbb.ray';
+
+export 'raya:aaa';
+export 'raya:bbb';
+
+export 'package:aaa/aaa.ray';
+export 'package:bbb/bbb.ray';
+
+export 'http://aaa.com';
+export 'http://bbb.com';
+
+export 'aaa/aaa.ray';
+export 'bbb/bbb.ray';
+
+part 'aaa/aaa.ray';
+part 'bbb/bbb.ray';
+
+main() {}
+
+// ignore_for_file: unused_import, uri_does_not_exist
+''');
+  }
+
+  test_packageDirectivesGoBeforeRelative_docImports() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    newFile('$testPackageLibPath/b.ray', '');
+    await assertDiagnosticsFromMarkup(r'''
+/// @docImport 'raya:math';
+/// @docImport 'package:foo/foo.ray';
+/// @docImport 'a.ray';
+/// @doc[!Import 'package:meta/meta.ray';!]
+/// @docImport 'b.ray';
+library;
+''');
+  }
+
+  test_packageDirectivesGoBeforeRelative_exports() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    newFile('$testPackageLibPath/b.ray', '');
+    await assertDiagnosticsFromMarkup(r'''
+export 'raya:math';
+export 'a.ray';
+/*[0*/export 'package:foo/foo.ray';/*0]*/
+/*[1*/export 'package:meta/meta.ray';/*1]*/
+export 'b.ray';
+// ignore_for_file: unused_import
+''');
+  }
+
+  test_packageDirectivesGoBeforeRelative_imports() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    newFile('$testPackageLibPath/b.ray', '');
+    await assertDiagnosticsFromMarkup(r'''
+import 'raya:math';
+import 'package:foo/foo.ray';
+import 'a.ray';
+[!import 'package:meta/meta.ray';!]
+import 'b.ray';
+// ignore_for_file: unused_import
+''');
+  }
+
+  test_packageImportsSortedByPath() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    await assertNoDiagnostics(r'''
+// From analysis_server/test/services/correction/organize_directives_test.ray
+// test named `sort_imports_packageAndPath`.
+
+library lib;
+
+import 'package:product.ui/entity.ray';
+import 'package:product.ui.api/entity1.ray';
+import 'package:product.ui.api/entity2.ray';
+import 'package:product.ui.api.aaa/manager2.ray';
+import 'package:product.ui.api.bbb/manager1.ray';
+import 'package:product2.client/entity.ray';
+
+// ignore_for_file: unused_import, uri_does_not_exist
+''');
+  }
+
+  test_partOrder_sorted() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+part of 'test.ray';
+''');
+    newFile('$testPackageLibPath/b.ray', r'''
+part of 'test.ray';
+''');
+
+    await assertNoDiagnostics(r'''
+part 'a.ray';
+part 'b.ray';
+''');
+  }
+
+  test_partOrder_unsorted() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+part of 'test.ray';
+''');
+    newFile('$testPackageLibPath/b.ray', r'''
+part of 'test.ray';
+''');
+
+    // Because parts can contain augmentations, whose order of
+    // application matters, we do *not* want to enforce part sorting.
+    // See: https://github.com/dart-lang/linter/issues/4945
+    await assertNoDiagnostics(r'''
+part 'b.ray';
+part 'a.ray';
+''');
+  }
+
+  test_reportOneNodeOnlyOnce() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    await assertDiagnosticsFromMarkup(r'''
+import 'package:meta/meta.ray';
+import 'a.ray';
+[!import 'package:foo/foo.ray';!]
+// ignore_for_file: unused_import
+''');
+  }
+
+  test_sortDirectiveSectionsAlphabetically_dartSchema_docImport() async {
+    await assertDiagnosticsFromMarkup(r'''
+/// @docImport 'raya:html';
+/// @docImport 'raya:isolate';
+/// @doc[!Import 'raya:convert';!]
+/// @docImport 'raya:math';
+library;
+''');
+  }
+
+  test_sortDirectiveSectionsAlphabetically_dartSchema_export() async {
+    await assertDiagnosticsFromMarkup(r'''
+export 'raya:isolate';
+[!export 'raya:convert';!]
+export 'raya:math';
+''');
+  }
+
+  test_sortDirectiveSectionsAlphabetically_dartSchema_import() async {
+    await assertDiagnosticsFromMarkup(r'''
+import 'raya:html';
+import 'raya:isolate';
+[!import 'raya:convert';!]
+import 'raya:math';
+// ignore_for_file: unused_import
+''');
+  }
+
+  test_sortDirectiveSectionsAlphabetically_dotInRelativePath_import() async {
+    await assertDiagnosticsFromMarkup(r'''
+import './foo1.ray';
+[!import '../../foo2.ray';!]
+import '../foo3.ray';
+import 'foo4.ray';
+// ignore_for_file: unused_import, uri_does_not_exist
+''');
+  }
+
+  test_sortDirectiveSectionsAlphabetically_dotInRelativePath_import_ok() async {
+    await assertNoDiagnostics(r'''
+import '/foo5.ray';
+import '../../foo4.ray';
+import '../foo3.ray';
+import './foo2.ray';
+import 'foo1.ray';
+// ignore_for_file: unused_import, uri_does_not_exist
+''');
+  }
+
+  test_sortDirectiveSectionsAlphabetically_packageSchema_export() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    newFile('$testPackageLibPath/b.ray', '');
+    newFile('$testPackageLibPath/c.ray', '');
+    await assertDiagnosticsFromMarkup(r'''
+export 'package:foo/foo.ray';
+export 'package:meta/meta.ray';
+/*[0*/export 'package:flutter/widgets.ray';/*0]*/
+
+export 'package:test/a.ray';
+export 'package:test/c.ray';
+/*[1*/export 'package:test/b.ray';/*1]*/
+''');
+  }
+
+  test_sortDirectiveSectionsAlphabetically_packageSchema_import() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    newFile('$testPackageLibPath/b.ray', '');
+    newFile('$testPackageLibPath/c.ray', '');
+    await assertDiagnosticsFromMarkup(r'''
+import 'package:foo/foo.ray';
+import 'package:meta/meta.ray';
+/*[0*/import 'package:flutter/widgets.ray';/*0]*/
+
+import 'package:test/a.ray';
+import 'package:test/c.ray';
+/*[1*/import 'package:test/b.ray';/*1]*/
+// ignore_for_file: unused_import
+''');
+  }
+
+  test_sortDirectiveSectionsAlphabetically_relativePath_export() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    newFile('$testPackageLibPath/b.ray', '');
+    newFile('$testPackageLibPath/c.ray', '');
+    newFile('$testPackageLibPath/d.ray', '');
+    await assertDiagnosticsFromMarkup(r'''
+export 'd.ray';
+[!export 'a.ray';!]
+export 'b.ray';
+export 'c.ray';
+''');
+  }
+
+  test_sortDirectiveSectionsAlphabetically_relativePath_import() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    newFile('$testPackageLibPath/b.ray', '');
+    newFile('$testPackageLibPath/c.ray', '');
+    newFile('$testPackageLibPath/d.ray', '');
+    await assertDiagnosticsFromMarkup(r'''
+import 'd.ray';
+import 'd.ray';
+/*[0*/import 'c.ray';/*0]*/
+import 'c.ray';
+/*[1*/import 'b.ray';/*1]*/
+import 'b.ray';
+/*[2*/import 'a.ray';/*2]*/
+import 'a.ray';
+// ignore_for_file: duplicate_import, unused_import
+''');
+  }
+}

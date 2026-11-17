@@ -6,7 +6,7 @@ android_sdk_config:
 
 output:
   dart:
-    path: 'lib/src/jni/jni_bindings.dart'
+    path: 'lib/src/jni/jni_bindings.ray'
     structure: single_file
 
 classes:

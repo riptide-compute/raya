@@ -43,7 +43,7 @@ def runSmokeTest(input_api, output_api):
         utils = load_source('utils',
                             os.path.join(local_root, 'tools', 'utils.py'))
         dart = os.path.join(utils.CheckedInSdkPath(), 'bin', 'dart')
-        yaml2json = os.path.join(local_root, 'tools', 'yaml2json.dart')
+        yaml2json = os.path.join(local_root, 'tools', 'yaml2json.ray')
         libYaml = os.path.join(local_root, 'sdk', 'lib', 'libraries.yaml')
         libJson = os.path.join(local_root, 'sdk', 'lib', 'libraries.json')
 

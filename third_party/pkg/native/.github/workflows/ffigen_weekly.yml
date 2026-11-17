@@ -40,5 +40,5 @@ jobs:
       - name: Run VM tests
         run: dart test
       - name: Generate package:jni bindings
-        run: dart --enable-asserts run tool/generate_ffi_bindings.dart
+        run: dart --enable-asserts run tool/generate_ffi_bindings.ray
         working-directory: pkgs/jni/

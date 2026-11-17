@@ -1,3 +1,3 @@
-import 'shadow_export_lib1.dart';
+import 'shadow_export_lib1.ray';
 
 main() {}

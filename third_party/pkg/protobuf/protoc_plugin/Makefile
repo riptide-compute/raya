@@ -1,6 +1,6 @@
 PLUGIN_SRC = \
-	bin/protoc_plugin.dart \
-	lib/**/*.dart
+	bin/protoc_plugin.ray \
+	lib/**/*.ray
 
 OUTPUT_DIR=test/gen
 PLUGIN_NAME=protoc-gen-dart-debug
@@ -62,9 +62,9 @@ TEST_PROTO_LIST = \
 	using_any
 TEST_PROTO_DIR=$(OUTPUT_DIR)
 TEST_PROTO_LIBS=$(foreach f, $(TEST_PROTO_LIST), \
-	$(TEST_PROTO_DIR)/$(f).pb.dart \
-	$(TEST_PROTO_DIR)/$(f).pbenum.dart \
-	$(TEST_PROTO_DIR)/$(f).pbjson.dart)
+	$(TEST_PROTO_DIR)/$(f).pb.ray \
+	$(TEST_PROTO_DIR)/$(f).pbenum.ray \
+	$(TEST_PROTO_DIR)/$(f).pbjson.ray)
 TEST_PROTO_SRC_DIR=test/protos
 TEST_PROTO_SRCS=$(foreach proto, $(TEST_PROTO_LIST), \
 	$(TEST_PROTO_SRC_DIR)/$(proto).proto)
@@ -85,7 +85,7 @@ update-pregenerated: $(PLUGIN_PATH) $(PREGENERATED_SRCS)
 	protoc --dart_out=lib/src/gen \
 		-Iprotos \
 		--plugin=protoc-gen-dart=$(realpath $(PLUGIN_PATH)) $(PREGENERATED_SRCS)
-	find lib/src/gen -name '*.pbjson.dart' -delete
+	find lib/src/gen -name '*.pbjson.ray' -delete
 
 protos: $(PLUGIN_PATH) $(TEST_PROTO_LIBS)
 

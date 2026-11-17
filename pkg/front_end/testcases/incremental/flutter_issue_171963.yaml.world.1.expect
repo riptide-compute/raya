@@ -1,7 +1,7 @@
 main = <No Member>;
-library from "org-dartlang-test:///a.dart" as a {
+library from "org-dartlang-test:///a.ray" as a {
 
-  import "org-dartlang-test:///b.dart";
+  import "org-dartlang-test:///b.ray";
 
   abstract class MyClassA<C extends b::MyClassB> extends dart.core::Object {
     synthetic constructor •() → a::MyClassA<a::MyClassA::C>
@@ -9,9 +9,9 @@ library from "org-dartlang-test:///a.dart" as a {
       ;
   }
 }
-library from "org-dartlang-test:///b.dart" as b {
+library from "org-dartlang-test:///b.ray" as b {
 
-  import "org-dartlang-test:///a.dart";
+  import "org-dartlang-test:///a.ray";
 
   abstract class MyClassB extends dart.core::Object {
     synthetic constructor •() → b::MyClassB

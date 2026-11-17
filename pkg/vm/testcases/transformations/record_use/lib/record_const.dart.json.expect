@@ -57,7 +57,7 @@
           "name": "MyClass"
         }
       ],
-      "uri": "package:record_use_test/record_const.dart"
+      "uri": "package:record_use_test/record_const.ray"
     },
     {
       "path": [
@@ -69,7 +69,7 @@
           "name": "doSomething"
         }
       ],
-      "uri": "package:record_use_test/record_const.dart"
+      "uri": "package:record_use_test/record_const.ray"
     }
   ],
   "loading_units": [

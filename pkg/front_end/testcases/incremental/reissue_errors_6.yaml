@@ -8,43 +8,43 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
+      main.ray: |
+        import 'lib.ray';
         class Foo<X extends Bar> {}
-      lib.dart: |
+      lib.ray: |
         // The error is here: Foo is unknown
         // (although it might give some other error instead)
         class Bar<X extends Foo<Never>> {}
     expectedLibraryCount: 2
     errors: true
 
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     worldType: updated
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
+      main.ray: |
+        import 'lib.ray';
         class Foo {}
     expectInitializeFromDill: false
     expectedLibraryCount: 2
     advancedInvalidation: outlineChange
 
-  - entry: main.dart
+  - entry: main.ray
     errors: false
     worldType: updated
     invalidate:
-      - main.dart
-      - lib.dart
+      - main.ray
+      - lib.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
+      main.ray: |
+        import 'lib.ray';
         class Foo<X extends Bar> {}
-      lib.dart: |
-        import 'main.dart';
+      lib.ray: |
+        import 'main.ray';
         class Bar<X extends Foo<Never>> {}
     expectInitializeFromDill: false
     expectedLibraryCount: 2

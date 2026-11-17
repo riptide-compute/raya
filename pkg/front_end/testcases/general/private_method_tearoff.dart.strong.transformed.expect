@@ -1,9 +1,9 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "private_method_tearoff_lib.dart" as pri;
+import "private_method_tearoff_lib.ray" as pri;
 
-import "org-dartlang-testcase:///private_method_tearoff_lib.dart";
+import "org-dartlang-testcase:///private_method_tearoff_lib.ray";
 
 class Foo extends core::Object implements pri::Bar {
   synthetic constructor •() → self::Foo
@@ -36,7 +36,7 @@ static method baz(pri::Bar bar) → void {
 }
 
 constants  {
-  #C1 = #org-dartlang-testcase:///private_method_tearoff.dart::_f
+  #C1 = #org-dartlang-testcase:///private_method_tearoff.ray::_f
   #C2 = <core::Type>[]
   #C3 = <dynamic>[]
   #C4 = <core::Symbol, dynamic>{}

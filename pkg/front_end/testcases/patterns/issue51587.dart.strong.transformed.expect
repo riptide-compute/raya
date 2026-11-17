@@ -35,7 +35,7 @@ static method test3() → dynamic {
 
 
 Extra constant evaluation status:
-Evaluated: RecordLiteral @ org-dartlang-testcase:///issue51587.dart:9:10 -> RecordConstant(const (3.14))
-Evaluated: RecordLiteral @ org-dartlang-testcase:///issue51587.dart:17:17 -> RecordConstant(const (3.14, {foo: "foo"}))
-Evaluated: RecordLiteral @ org-dartlang-testcase:///issue51587.dart:25:14 -> RecordConstant(const ({foo: 3.14}))
+Evaluated: RecordLiteral @ org-dartlang-testcase:///issue51587.ray:9:10 -> RecordConstant(const (3.14))
+Evaluated: RecordLiteral @ org-dartlang-testcase:///issue51587.ray:17:17 -> RecordConstant(const (3.14, {foo: "foo"}))
+Evaluated: RecordLiteral @ org-dartlang-testcase:///issue51587.ray:25:14 -> RecordConstant(const ({foo: 3.14}))
 Extra constant evaluation: evaluated: 27, effectively constant: 3

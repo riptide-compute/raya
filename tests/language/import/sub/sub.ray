@@ -1,0 +1,9 @@
+library sub;
+
+import '../cyclic_test.ray';
+
+import 'package:expect/expect.ray';
+
+subMain() {
+  Expect.equals(42, value);
+}

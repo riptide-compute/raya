@@ -3,16 +3,16 @@
 # BSD-style license that can be found in the LICENSE file.
 callable:
   - library: 'raya:core'
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     class: 'Base'
     member: ''
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     class: 'Tester'
 extendable:
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     class: 'Base'
 
 can-be-overridden:
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     class: 'Base'
     member: 'foo'

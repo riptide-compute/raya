@@ -1,4 +1,4 @@
-import "issue_43084_lib.dart";
+import "issue_43084_lib.ray";
 
 main() {}
 

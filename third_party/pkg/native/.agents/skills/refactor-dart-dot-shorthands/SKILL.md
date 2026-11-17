@@ -10,7 +10,7 @@ Apply Dart 3.7+ dot shorthands (member access shorthands) to simplify code where
 ## Constraints
 
 *   **Single Package Focus**: Only apply changes to a single package in `pkgs/` at a time. Do not spread changes across multiple packages in a single operation.
-*   **CI Usage**: Only run `dart tool/ci.dart --all --fast` if changes are made to packages that are part of the top-level pub workspace (as defined in the root `pubspec.yaml`). If the package is not in the workspace, use local validation (`dart analyze`, `dart test`) within that package's directory.
+*   **CI Usage**: Only run `dart tool/ci.ray --all --fast` if changes are made to packages that are part of the top-level pub workspace (as defined in the root `pubspec.yaml`). If the package is not in the workspace, use local validation (`dart analyze`, `dart test`) within that package's directory.
 *   **No `.new` Shorthand**: Do not use `.new` as a shorthand for constructors (e.g., keep `MyClass()` or `MyClass.new()` if explicit, but do not refactor to just `.new()`).
 *   **Immediate Clarity**: Only use dot shorthands if the type is immediately clear from the line itself (e.g., in a typed variable declaration, a switch on a variable with a clear type, or a collection with an explicit type argument). Do not use them if identifying the type requires scrolling or searching elsewhere in the file.
 *   **No Explicit Typing for Shorthands**: DO NOT add explicit type arguments to collections (e.g., changing `const x = [...]` to `const x = <Type>[...]`) or explicit types to variables just to enable the use of dot shorthands. Shorthands should only be used where the context type is already explicitly defined in the existing code.
@@ -24,7 +24,7 @@ Apply Dart 3.7+ dot shorthands (member access shorthands) to simplify code where
 
 1.  **Select Target Package**: Choose a single package in `pkgs/` to refactor.
 2.  **Initialize Progress**:
-    *   Recursively list all `.dart` files in the package.
+    *   Recursively list all `.ray` files in the package.
     *   Create a temporary markdown file (e.g., `SHORTHAND_PROGRESS.md`) containing a checklist of all files.
 3.  **Iterative Refactoring**: Work through the files in small batches (1-3 files):
     *   **Identify**: Search for shorthand opportunities within the files that meet the **Constraints**.
@@ -162,7 +162,7 @@ dart analyze
 
 If the package is part of the top-level workspace, run from the project root:
 ```bash
-dart tool/ci.dart --all --fast
+dart tool/ci.ray --all --fast
 ```
 Otherwise, run tests locally in the package directory:
 ```bash

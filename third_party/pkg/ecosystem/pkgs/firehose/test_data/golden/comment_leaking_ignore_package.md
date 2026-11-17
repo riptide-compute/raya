@@ -7,9 +7,9 @@ The following packages contain symbols visible in the public API, but not export
 
 | Package | Leaked API symbol | Leaking sources |
 | :--- | :--- | :--- |
-|package5|NonExported|package5_base.dart::Awesome::myClass|
-|package5|NonExported2|package5_base.dart::Awesome::myClass2|
-|package5|TransitiveNonExported|package5_base.dart::NonExported2::myClass|
+|package5|NonExported|package5_base.ray::Awesome::myClass|
+|package5|NonExported2|package5_base.ray::Awesome::myClass2|
+|package5|TransitiveNonExported|package5_base.ray::NonExported2::myClass|
 
 
 This check can be disabled by tagging the PR with `skip-leaking-check`.

@@ -1,8 +1,8 @@
 library;
 import self as self;
 
-import "org-dartlang-testcase:///main_lib1.dart";
-import "org-dartlang-testcase:///main_lib2.dart";
+import "org-dartlang-testcase:///main_lib1.ray";
+import "org-dartlang-testcase:///main_lib2.ray";
 
 
 library;
@@ -28,10 +28,10 @@ class EnumLike extends core::Object /*hasConstConstructor*/  {
 
 library;
 import self as self3;
-import "main_lib1.dart" as self2;
+import "main_lib1.ray" as self2;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///main_lib1.dart";
+import "org-dartlang-testcase:///main_lib1.ray";
 
 static method method(self2::EnumLike e) → dynamic {
   switch(e) /* self2::EnumLike */ {
@@ -54,6 +54,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///main_lib1.dart:
-- EnumLike._ (from org-dartlang-testcase:///main_lib1.dart:8:9)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
+org-dartlang-testcase:///main_lib1.ray:
+- EnumLike._ (from org-dartlang-testcase:///main_lib1.ray:8:9)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)

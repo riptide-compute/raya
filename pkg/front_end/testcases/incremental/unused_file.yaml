@@ -9,29 +9,29 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "b.dart";
+      main.ray: |
+        import "b.ray";
         main() {
           print("hello");
           b();
         }
-      b.dart: |
+      b.ray: |
         b() {
           print("b");
         }
     expectedLibraryCount: 2
 
-  - entry: main.dart
+  - entry: main.ray
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
+      main.ray: |
         main() {
           print("hello");
         }
-      b.dart: |
+      b.ray: |
         b() {
           print("b");
         }

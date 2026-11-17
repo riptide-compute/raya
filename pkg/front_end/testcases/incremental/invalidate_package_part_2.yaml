@@ -6,16 +6,16 @@
 
 type: newworld
 worlds:
-  - entry: "package:example/main.dart"
+  - entry: "package:example/main.ray"
     sources:
-      pkg/example/main.dart: |
-        part "b.dart";
+      pkg/example/main.ray: |
+        part "b.ray";
         main() {
           print("hello");
           b();
         }
-      pkg/example/b.dart: |
-        part of "main.dart";
+      pkg/example/b.ray: |
+        part of "main.ray";
         b() {
           print("b1");
         }
@@ -30,16 +30,16 @@ worlds:
           ]
         }
     expectedLibraryCount: 1
-  - entry: "package:example/main.dart"
+  - entry: "package:example/main.ray"
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - pkg/example/b.dart
+      - pkg/example/b.ray
     expectedInvalidatedUri:
-      - "package:example/b.dart"
+      - "package:example/b.ray"
     sources:
-      pkg/example/b.dart: |
-        part of "main.dart";
+      pkg/example/b.ray: |
+        part of "main.ray";
         b() {
           print("b2");
         }
@@ -55,16 +55,16 @@ worlds:
         }
     expectedLibraryCount: 1
     advancedInvalidation: bodiesOnly
-  - entry: "package:example/main.dart"
+  - entry: "package:example/main.ray"
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - "package:example/b.dart"
+      - "package:example/b.ray"
     expectedInvalidatedUri:
-      - "package:example/b.dart"
+      - "package:example/b.ray"
     sources:
-      pkg/example/b.dart: |
-        part of "main.dart";
+      pkg/example/b.ray: |
+        part of "main.ray";
         b() {
           print("b3");
         }

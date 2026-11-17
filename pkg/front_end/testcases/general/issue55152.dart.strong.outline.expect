@@ -23,6 +23,6 @@ class E extends core::_Enum /*isEnum*/  {
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue55152.dart:14:3 -> InstanceConstant(const E{E.a: const A<String>{}, _Enum.index: 0, _Enum._name: "element"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///issue55152.dart:12:6 -> ListConstant(const <E>[const E{E.a: const A<String>{}, _Enum.index: 0, _Enum._name: "element"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue55152.ray:14:3 -> InstanceConstant(const E{E.a: const A<String>{}, _Enum.index: 0, _Enum._name: "element"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///issue55152.ray:12:6 -> ListConstant(const <E>[const E{E.a: const A<String>{}, _Enum.index: 0, _Enum._name: "element"}])
 Extra constant evaluation: evaluated: 9, effectively constant: 2

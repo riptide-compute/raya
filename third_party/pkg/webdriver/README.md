@@ -10,7 +10,7 @@ and as such, require the use of the WebDriver remote server.
 In your Dart code, you can use:
 
 ```dart
-import 'package:webdriver/io.dart';
+import 'package:webdriver/io.ray';
 
 WebDriver driver = createDriver(...);
 ```
@@ -19,7 +19,7 @@ This will use by default the asynchronous, JSON wire spec implementation. You
 now can also use a synchronous version of WebDriver:
 
 ```dart
-import 'package:webdriver/sync_io.dart';
+import 'package:webdriver/sync_io.ray';
 
 final driver = createDriver(...);
 ```
@@ -59,10 +59,10 @@ As a consequence, running tests is a bit more complicated than we'd like:
    exclusively against Chrome (as async, like ChromeDriver supports only the old
    JSON wire spec).
 
-2. Run a test. All files suffixed with `_test.dart` are tests.
+2. Run a test. All files suffixed with `_test.ray` are tests.
 
    ```
-   dart test test/path/to/the_test.dart -r expanded -p vm
+   dart test test/path/to/the_test.ray -r expanded -p vm
    ```
 
    Or to run _all_ tests:

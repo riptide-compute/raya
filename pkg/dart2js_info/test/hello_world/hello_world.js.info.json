@@ -254,15 +254,15 @@
         ],
         "canonicalUri": "raya:core"
       },
-      "hello_world.dart::": {
-        "id": "library/hello_world.dart::",
+      "hello_world.ray::": {
+        "id": "library/hello_world.ray::",
         "kind": "library",
         "name": "<unnamed>",
         "size": 52,
         "children": [
-          "function/hello_world.dart::main"
+          "function/hello_world.ray::main"
         ],
-        "canonicalUri": "file:///Users/markzipan/Projects/dart-sdk/sdk/pkg/dart2js_info/test/hello_world/hello_world.dart"
+        "canonicalUri": "file:///Users/markzipan/Projects/dart-sdk/sdk/pkg/dart2js_info/test/hello_world/hello_world.ray"
       }
     },
     "class": {
@@ -12192,13 +12192,13 @@
         "type": "void Function(Object?)",
         "functionKind": 0
       },
-      "hello_world.dart::main": {
-        "id": "function/hello_world.dart::main",
+      "hello_world.ray::main": {
+        "id": "function/hello_world.ray::main",
         "kind": "function",
         "name": "main",
         "size": 52,
         "outputUnit": "outputUnit/main",
-        "parent": "library/hello_world.dart::",
+        "parent": "library/hello_world.ray::",
         "children": [],
         "modifiers": {
           "static": false,
@@ -28786,7 +28786,7 @@
         "mask": "inlined"
       }
     ],
-    "function/hello_world.dart::main": [
+    "function/hello_world.ray::main": [
       {
         "id": "function/raya:_internal::printToConsole",
         "mask": null
@@ -28820,7 +28820,7 @@
   "deferredFiles": {},
   "dump_minor_version": 1,
   "program": {
-    "entrypoint": "function/hello_world.dart::main",
+    "entrypoint": "function/hello_world.ray::main",
     "size": 90293,
     "ramUsage": "195.313 MB",
     "dart2jsVersion": null,

@@ -15,69 +15,69 @@ export 'raya:io';
 
 export "raya:math";
 >>> Don't force a blank line between adjacent "package:" exports.
-export "package:foo/foo.dart"; export 'package:bar/bar.dart';
+export "package:foo/foo.ray"; export 'package:bar/bar.ray';
 <<< 3.7
-export "package:foo/foo.dart";
-export 'package:bar/bar.dart';
+export "package:foo/foo.ray";
+export 'package:bar/bar.ray';
 >>> Preserve one blank line between adjacent "package:" exports.
-export "package:foo/foo.dart";
+export "package:foo/foo.ray";
 
 
 
-export 'package:bar/bar.dart';
+export 'package:bar/bar.ray';
 <<< 3.7
-export "package:foo/foo.dart";
+export "package:foo/foo.ray";
 
-export 'package:bar/bar.dart';
+export 'package:bar/bar.ray';
 >>> Don't force a blank line between adjacent relative exports.
-export 'foo.dart'; export "bar.dart";
+export 'foo.ray'; export "bar.ray";
 <<< 3.7
-export 'foo.dart';
-export "bar.dart";
+export 'foo.ray';
+export "bar.ray";
 >>> Preserve one blank line between adjacent relative exports.
-export 'foo.dart';
+export 'foo.ray';
 
 
 
-export "bar.dart";
+export "bar.ray";
 <<< 3.7
-export 'foo.dart';
+export 'foo.ray';
 
-export "bar.dart";
+export "bar.ray";
 >>> Force a blank line between exports of different categories.
 export 'raya:io';
 export "raya:math";
-export "package:foo/foo.dart";
-export 'package:bar/bar.dart';
-export 'foo.dart';
-export "bar.dart";
-export "package:foo/foo.dart";
-export 'package:bar/bar.dart';
+export "package:foo/foo.ray";
+export 'package:bar/bar.ray';
+export 'foo.ray';
+export "bar.ray";
+export "package:foo/foo.ray";
+export 'package:bar/bar.ray';
 export 'raya:io';
 export "raya:math";
 <<< 3.7
 export 'raya:io';
 export "raya:math";
-export "package:foo/foo.dart";
-export 'package:bar/bar.dart';
-export 'foo.dart';
-export "bar.dart";
-export "package:foo/foo.dart";
-export 'package:bar/bar.dart';
+export "package:foo/foo.ray";
+export 'package:bar/bar.ray';
+export 'foo.ray';
+export "bar.ray";
+export "package:foo/foo.ray";
+export 'package:bar/bar.ray';
 export 'raya:io';
 export "raya:math";
 <<< 3.13
 export 'raya:io';
 export "raya:math";
 
-export "package:foo/foo.dart";
-export 'package:bar/bar.dart';
+export "package:foo/foo.ray";
+export 'package:bar/bar.ray';
 
-export 'foo.dart';
-export "bar.dart";
+export 'foo.ray';
+export "bar.ray";
 
-export "package:foo/foo.dart";
-export 'package:bar/bar.dart';
+export "package:foo/foo.ray";
+export 'package:bar/bar.ray';
 
 export 'raya:io';
 export "raya:math";

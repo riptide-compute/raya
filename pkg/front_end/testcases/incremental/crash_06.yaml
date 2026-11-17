@@ -6,10 +6,10 @@
 
 type: newworld
 worlds:
-  - entry: structs.dart
+  - entry: structs.ray
     errors: true
     sources:
-      structs.dart: |
+      structs.ray: |
         import 'raya:ffi';
         final class A extends Struct {
           external Y yy;
@@ -19,12 +19,12 @@ worlds:
         }
     expectedLibraryCount: 1
 
-  - entry: structs.dart
+  - entry: structs.ray
     errors: true
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - structs.dart
+      - structs.ray
     expectedLibraryCount: 1
     advancedInvalidation: problemsInLibrary
 

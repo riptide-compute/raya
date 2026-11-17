@@ -9,20 +9,20 @@
 type: newworld
 worlds:
   - entry:
-      - bar.dart
+      - bar.ray
     sources:
-      foo.dart: |
-        export 'bar.dart';
-      bar.dart: |
-        import 'foo.dart';
+      foo.ray: |
+        export 'bar.ray';
+      bar.ray: |
+        import 'foo.ray';
         extension type Baz(String qux) {}
     expectedLibraryCount: 2
 
   - entry:
-      - bar.dart
+      - bar.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - bar.dart
+      - bar.ray
     expectedLibraryCount: 2
     advancedInvalidation: bodiesOnly # or something else?

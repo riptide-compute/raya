@@ -1,22 +1,22 @@
-org-dartlang-testcase:///main.dart:
-import "test8.dart";
+org-dartlang-testcase:///main.ray:
+import "test8.ray";
 ClassFromImportsExportsExport? zyx____xyz;
 
 
 
 
-org-dartlang-testcase:///test8.dart:
-export "test9.dart";
+org-dartlang-testcase:///test8.ray:
+export "test9.ray";
 
 
 
 
-org-dartlang-testcase:///test9.dart:
-export "test10.dart";
+org-dartlang-testcase:///test9.ray:
+export "test10.ray";
 
 
 
 
-org-dartlang-testcase:///test10.dart:
+org-dartlang-testcase:///test10.ray:
 export "raya:async";
 class ClassFromImportsExportsExport {}

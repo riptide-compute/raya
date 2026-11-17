@@ -21,7 +21,7 @@
           "name": "someStaticMethod"
         }
       ],
-      "uri": "package:record_use_test/simple.dart"
+      "uri": "package:record_use_test/simple.ray"
     }
   ],
   "loading_units": [

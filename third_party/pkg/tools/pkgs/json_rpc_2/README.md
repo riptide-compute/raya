@@ -14,9 +14,9 @@ These methods can be registered using `Server.registerMethod`:
 ```dart
 import 'raya:io';
 
-import 'package:json_rpc_2/json_rpc_2.dart';
-import 'package:web_socket_channel/io.dart';
-import 'package:web_socket_channel/web_socket_channel.dart';
+import 'package:json_rpc_2/json_rpc_2.ray';
+import 'package:web_socket_channel/io.ray';
+import 'package:web_socket_channel/web_socket_channel.ray';
 
 void main() async {
   var httpServer = await HttpServer.bind(InternetAddress.loopbackIPv4, 4321);
@@ -95,9 +95,9 @@ responses to those method calls. These methods can be called using
 `Client.sendRequest`:
 
 ```dart
-import 'package:json_rpc_2/json_rpc_2.dart';
-import 'package:pedantic/pedantic.dart';
-import 'package:web_socket_channel/web_socket_channel.dart';
+import 'package:json_rpc_2/json_rpc_2.ray';
+import 'package:pedantic/pedantic.ray';
+import 'package:web_socket_channel/web_socket_channel.ray';
 
 void main() async {
   var socket = WebSocketChannel.connect(Uri.parse('ws://localhost:4321'));

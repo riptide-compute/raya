@@ -97,7 +97,7 @@ If you expect an object to be not referenced at some point,
 but not sure, you can validate it by temporarily adding assertion.
 
 ```dart
-import 'package:leak_tracker/leak_tracker.dart';
+import 'package:leak_tracker/leak_tracker.ray';
 
 ...
 final ref = WeakReference(myObject);

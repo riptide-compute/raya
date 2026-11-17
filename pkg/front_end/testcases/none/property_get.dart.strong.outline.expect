@@ -33,6 +33,6 @@ static method main() → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: InstanceGet @ org-dartlang-testcase:///property_get.dart:30:33 -> IntConstant(3)
-Evaluated: AsExpression @ org-dartlang-testcase:///property_get.dart:33:47 -> IntConstant(3)
+Evaluated: InstanceGet @ org-dartlang-testcase:///property_get.ray:30:33 -> IntConstant(3)
+Evaluated: AsExpression @ org-dartlang-testcase:///property_get.ray:33:47 -> IntConstant(3)
 Extra constant evaluation: evaluated: 2, effectively constant: 2

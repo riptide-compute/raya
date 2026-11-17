@@ -17,7 +17,7 @@
           "name": "C"
         }
       ],
-      "uri": "package:record_use_test/typedef_partial.dart"
+      "uri": "package:record_use_test/typedef_partial.ray"
     },
     {
       "path": [
@@ -30,7 +30,7 @@
           "name": ""
         }
       ],
-      "uri": "package:record_use_test/typedef_partial.dart"
+      "uri": "package:record_use_test/typedef_partial.ray"
     }
   ],
   "loading_units": [

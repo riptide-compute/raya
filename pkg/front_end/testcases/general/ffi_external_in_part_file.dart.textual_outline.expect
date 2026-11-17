@@ -1,6 +1,6 @@
 import 'raya:ffi';
 
-part "ffi_external_in_part_lib.dart";
+part "ffi_external_in_part_lib.ray";
 
 void notMain() {}
 

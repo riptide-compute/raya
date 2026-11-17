@@ -89,13 +89,13 @@
 
 ## 0.6.0
 
-- Remove the `package:test_api/expect.dart' library. `test`will export from`package:matcher` directly.
+- Remove the `package:test_api/expect.ray' library. `test`will export from`package:matcher` directly.
 - Fix compatibility with wasm number semantics.
 
 ## 0.5.2
 
-- Remove deprecation for the `scaffolding.dart` and `backend.dart` libraries.
-- Export `registerException` from the `scaffolding.dart` library.
+- Remove deprecation for the `scaffolding.ray` and `backend.ray` libraries.
+- Export `registerException` from the `scaffolding.ray` library.
 
 ## 0.5.1
 
@@ -107,16 +107,16 @@
 
 ## 0.5.0
 
-- Add `Compiler` class, exposed through `backend.dart`.
+- Add `Compiler` class, exposed through `backend.ray`.
 - Support compiler identifiers in platform selectors.
 - Add `compiler` field to `SuitePlatform`. This will become required in the next
   major release.
 - **BREAKING** Add required `defaultCompiler` and `supportedCompilers` fields
   to `Runtime`.
-- Add `package:test_api/hooks_testing.dart` library for writing tests against
-  code that uses `package:test_api/hooks.dart`.
+- Add `package:test_api/hooks_testing.ray` library for writing tests against
+  code that uses `package:test_api/hooks.ray`.
 - **BREAKING** Remove `ErrorFormatter`, `expectAsync`, `throws`, and `Throws`
-  from `package:test_api/test_api.dart`.
+  from `package:test_api/test_api.ray`.
 
 ## 0.4.18
 
@@ -209,15 +209,15 @@
 
 ## 0.4.0
 
-- Add libraries `scaffolding.dart`, and `expect.dart` to allow importing as
+- Add libraries `scaffolding.ray`, and `expect.ray` to allow importing as
   subset of the normal surface area.
-- Add new APIs in `hooks.dart` to allow writing custom expectation frameworks
+- Add new APIs in `hooks.ray` to allow writing custom expectation frameworks
   which integrate with the test runner.
 - Add examples to `throwsA` and make top-level `throws...` matchers refer to it.
 - Disable stack trace chaining by default.
 - Fix `expectAsync` function type checks.
 - Add `RemoteException`, `RemoteListener`, `StackTraceFormatter`, and
-  `StackTraceMapper` to `backend.dart`.
+  `StackTraceMapper` to `backend.ray`.
 - **Breaking** remove `Runtime.phantomJS`
 - **Breaking** Add callback to get the suite channel in the `beforeLoad`
   callback of `RemoteListener.start`. This is now used in place of using zones
@@ -271,12 +271,12 @@
     behavior of the code regarding to handling of nulls.
   - **Breaking Change**: `GroupEntry.name` is no longer nullable, the root
     group now has the empty string as its name.
-- Add the `Fake` class, available through `package:test_api/fake.dart`. This
+- Add the `Fake` class, available through `package:test_api/fake.ray`. This
   was previously part of the Mockito package, but with null safety it is useful
   enough that we decided to make it available through `package:test`. In a
   future release it will be made available directly through
-  `package:test_api/test_api.dart` (and hence through
-  `package:test_core/test_core.dart` and `package:test/test.dart`).
+  `package:test_api/test_api.ray` (and hence through
+  `package:test_core/test_core.ray` and `package:test/test.ray`).
 
 ## 0.2.18+1 (Backport)
 
@@ -354,7 +354,7 @@
 ## 0.2.5
 
 - Expose the `Metadata`, `PlatformSelector`, `Runtime`, and `SuitePlatform`
-  classes publicly through a new `backend.dart` import.
+  classes publicly through a new `backend.ray` import.
 
 ## 0.2.4
 
@@ -370,7 +370,7 @@
 
 ## 0.2.1
 
-- Add `remote_listener.dart` and `suite_channel_manager.dart`.
+- Add `remote_listener.ray` and `suite_channel_manager.ray`.
 
 ## 0.2.0
 

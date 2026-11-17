@@ -1,11 +1,11 @@
 Bytecode
-Dynamic Module Entry Point: DART_SDK/pkg/dart2bytecode/testcases/ffi.dart::main
-Library 'DART_SDK/pkg/dart2bytecode/testcases/ffi.dart'
+Dynamic Module Entry Point: DART_SDK/pkg/dart2bytecode/testcases/ffi.ray::main
+Library 'DART_SDK/pkg/dart2bytecode/testcases/ffi.ray'
     name '#lib'
-    script 'DART_SDK/pkg/dart2bytecode/testcases/ffi.dart'
+    script 'DART_SDK/pkg/dart2bytecode/testcases/ffi.ray'
     uses raya:ffi
 
-Class '', script = 'DART_SDK/pkg/dart2bytecode/testcases/ffi.dart'
+Class '', script = 'DART_SDK/pkg/dart2bytecode/testcases/ffi.ray'
 
 
 Function 'testVoidNoArg', static, reflectable, debuggable
@@ -54,7 +54,7 @@ ConstantPool {
   [8] = Reserved
   [9] = ObjectRef ArgDesc num-args 1, num-type-args 0, names []
 }
-Closure DART_SDK/pkg/dart2bytecode/testcases/ffi.dart::testVoidNoArg::'#ffiClosure0' annotations const List<dynamic> [const raya:core::pragma {raya:core::pragma::name (field): 'vm:ffi:call-closure', raya:core::pragma::options (field): const raya:ffi::_FfiCall < FunctionType () -> raya:ffi::Void > {raya:ffi::_FfiCall::isLeaf (field): const false}}]
+Closure DART_SDK/pkg/dart2bytecode/testcases/ffi.ray::testVoidNoArg::'#ffiClosure0' annotations const List<dynamic> [const raya:core::pragma {raya:core::pragma::name (field): 'vm:ffi:call-closure', raya:core::pragma::options (field): const raya:ffi::_FfiCall < FunctionType () -> raya:ffi::Void > {raya:ffi::_FfiCall::isLeaf (field): const false}}]
  () -> void
 ClosureCode {
   Entry                2
@@ -117,7 +117,7 @@ ConstantPool {
   [11] = Reserved
   [12] = ObjectRef ArgDesc num-args 2, num-type-args 0, names []
 }
-Closure DART_SDK/pkg/dart2bytecode/testcases/ffi.dart::testIntInt::'#ffiClosure1' annotations const List<dynamic> [const raya:core::pragma {raya:core::pragma::name (field): 'vm:ffi:call-closure', raya:core::pragma::options (field): const raya:ffi::_FfiCall < FunctionType (raya:ffi::Int64) -> raya:ffi::Int32 > {raya:ffi::_FfiCall::isLeaf (field): const false}}]
+Closure DART_SDK/pkg/dart2bytecode/testcases/ffi.ray::testIntInt::'#ffiClosure1' annotations const List<dynamic> [const raya:core::pragma {raya:core::pragma::name (field): 'vm:ffi:call-closure', raya:core::pragma::options (field): const raya:ffi::_FfiCall < FunctionType (raya:ffi::Int64) -> raya:ffi::Int32 > {raya:ffi::_FfiCall::isLeaf (field): const false}}]
  (raya:core::int arg1) -> raya:core::int
 ClosureCode {
   Entry                2
@@ -159,9 +159,9 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/ffi.dart::testVoidNoArg', ArgDesc num-args 0, num-type-args 0, names []
+  [0] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/ffi.ray::testVoidNoArg', ArgDesc num-args 0, num-type-args 0, names []
   [1] = Reserved
-  [2] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/ffi.dart::testIntInt', ArgDesc num-args 0, num-type-args 0, names []
+  [2] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/ffi.ray::testIntInt', ArgDesc num-args 0, num-type-args 0, names []
   [3] = Reserved
 }
 

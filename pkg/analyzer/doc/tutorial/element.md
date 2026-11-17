@@ -12,7 +12,7 @@ constructor declarations. Elements that are implicitly declared are referred to
 as _synthetic_ elements.
 
 There are a few elements that represent entities that are not declared. For
-example, there is an element representing a compilation unit (`.dart` file) and
+example, there is an element representing a compilation unit (`.ray` file) and
 another representing a library.
 
 ## The Structure of the Element Model
@@ -121,7 +121,7 @@ visitor interface.
 
 If you want to define a visitor, you'll probably want to subclass one of the
 concrete implementations of `ElementVisitor`. The concrete subclasses are
-defined in `package:analyzer/dart/element/visitor.dart`. A couple of the most
+defined in `package:analyzer/dart/element/visitor.ray`. A couple of the most
 useful include
 - `SimpleElementVisitor` which implements every visit method by doing nothing,
 - `RecursiveElementVisitor` which will cause every element in a structure to be

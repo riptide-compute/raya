@@ -1,0 +1,21 @@
+// Copyright (c) 2014, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import 'basic_test.ray' as basic;
+import 'blaze_test.ray' as blaze;
+import 'blaze_watcher_test.ray' as blaze_watcher;
+import 'gn_test.ray' as gn;
+import 'pub_test.ray' as pub;
+
+main() {
+  defineReflectiveSuite(() {
+    basic.main();
+    blaze.main();
+    blaze_watcher.main();
+    gn.main();
+    pub.main();
+  }, name: 'workspace');
+}

@@ -2,27 +2,27 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extension_types/aliased_member_access.dart:55:9: Error: Couldn't find constructor 'A.method'.
+// pkg/front_end/testcases/extension_types/aliased_member_access.ray:55:9: Error: Couldn't find constructor 'A.method'.
 //   new A.method(2); // Error
 //         ^^^^^^
 //
-// pkg/front_end/testcases/extension_types/aliased_member_access.dart:59:9: Error: Couldn't find constructor 'B.method'.
+// pkg/front_end/testcases/extension_types/aliased_member_access.ray:59:9: Error: Couldn't find constructor 'B.method'.
 //   new B.method(2); // Error
 //         ^^^^^^
 //
-// pkg/front_end/testcases/extension_types/aliased_member_access.dart:63:9: Error: Couldn't find constructor 'C.method'.
+// pkg/front_end/testcases/extension_types/aliased_member_access.ray:63:9: Error: Couldn't find constructor 'C.method'.
 //   new C.method(2); // Error
 //         ^^^^^^
 //
-// pkg/front_end/testcases/extension_types/aliased_member_access.dart:67:9: Error: Couldn't find constructor 'D.method'.
+// pkg/front_end/testcases/extension_types/aliased_member_access.ray:67:9: Error: Couldn't find constructor 'D.method'.
 //   new D.method(2); // Error
 //         ^^^^^^
 //
-// pkg/front_end/testcases/extension_types/aliased_member_access.dart:71:9: Error: Couldn't find constructor 'E.method'.
+// pkg/front_end/testcases/extension_types/aliased_member_access.ray:71:9: Error: Couldn't find constructor 'E.method'.
 //   new E.method(2); // Error
 //         ^^^^^^
 //
-// pkg/front_end/testcases/extension_types/aliased_member_access.dart:75:9: Error: Couldn't find constructor 'F.method'.
+// pkg/front_end/testcases/extension_types/aliased_member_access.ray:75:9: Error: Couldn't find constructor 'F.method'.
 //   new F.method(2); // Error
 //         ^^^^^^
 //
@@ -107,32 +107,32 @@ static method method() → dynamic {
   self::F::method<core::int>(2);
   self::B|constructor#(0);
   self::B|constructor#named(1);
-  invalid-expression "pkg/front_end/testcases/extension_types/aliased_member_access.dart:55:9: Error: Couldn't find constructor 'A.method'.
+  invalid-expression "pkg/front_end/testcases/extension_types/aliased_member_access.ray:55:9: Error: Couldn't find constructor 'A.method'.
   new A.method(2); // Error
         ^^^^^^";
   self::B|constructor#(0);
   self::B|constructor#named(1);
-  invalid-expression "pkg/front_end/testcases/extension_types/aliased_member_access.dart:59:9: Error: Couldn't find constructor 'B.method'.
+  invalid-expression "pkg/front_end/testcases/extension_types/aliased_member_access.ray:59:9: Error: Couldn't find constructor 'B.method'.
   new B.method(2); // Error
         ^^^^^^";
   self::D|constructor#<core::int>(0);
   self::D|constructor#named<core::int>(1);
-  invalid-expression "pkg/front_end/testcases/extension_types/aliased_member_access.dart:63:9: Error: Couldn't find constructor 'C.method'.
+  invalid-expression "pkg/front_end/testcases/extension_types/aliased_member_access.ray:63:9: Error: Couldn't find constructor 'C.method'.
   new C.method(2); // Error
         ^^^^^^";
   self::D|constructor#<core::int>(0);
   self::D|constructor#named<core::int>(1);
-  invalid-expression "pkg/front_end/testcases/extension_types/aliased_member_access.dart:67:9: Error: Couldn't find constructor 'D.method'.
+  invalid-expression "pkg/front_end/testcases/extension_types/aliased_member_access.ray:67:9: Error: Couldn't find constructor 'D.method'.
   new D.method(2); // Error
         ^^^^^^";
   new self::F::•<core::int>(0);
   new self::F::named<core::int>(1);
-  invalid-expression "pkg/front_end/testcases/extension_types/aliased_member_access.dart:71:9: Error: Couldn't find constructor 'E.method'.
+  invalid-expression "pkg/front_end/testcases/extension_types/aliased_member_access.ray:71:9: Error: Couldn't find constructor 'E.method'.
   new E.method(2); // Error
         ^^^^^^";
   new self::F::•<core::int>(0);
   new self::F::named<core::int>(1);
-  invalid-expression "pkg/front_end/testcases/extension_types/aliased_member_access.dart:75:9: Error: Couldn't find constructor 'F.method'.
+  invalid-expression "pkg/front_end/testcases/extension_types/aliased_member_access.ray:75:9: Error: Couldn't find constructor 'F.method'.
   new F.method(2); // Error
         ^^^^^^";
 }

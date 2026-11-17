@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "issue41436c_lib.dart" as iss;
+import "issue41436c_lib.ray" as iss;
 
-import "org-dartlang-testcase:///issue41436c_lib.dart";
+import "org-dartlang-testcase:///issue41436c_lib.ray";
 
 class C extends iss::B {
   synthetic constructor •() → self::C

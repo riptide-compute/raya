@@ -1,4 +1,4 @@
-import "implicit_new.dart" as prefix;
+import "implicit_new.ray" as prefix;
 
 class Foo {
   operator +(other) => null;

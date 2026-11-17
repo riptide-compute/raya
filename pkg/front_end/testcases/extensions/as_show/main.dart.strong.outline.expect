@@ -1,8 +1,8 @@
 library;
 import self as self;
 
-import "org-dartlang-testcase:///main_lib.dart" as lib1;
-import "org-dartlang-testcase:///main_lib.dart" show Extension1;
+import "org-dartlang-testcase:///main_lib.ray" as lib1;
+import "org-dartlang-testcase:///main_lib.ray" show Extension1;
 import "raya:test" as lib2;
 import "raya:test" show Extension2;
 

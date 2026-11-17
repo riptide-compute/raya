@@ -2,10 +2,10 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue37776.dart:11:7: Error: 'X' is already declared in this scope.
+// pkg/front_end/testcases/general/issue37776.ray:11:7: Error: 'X' is already declared in this scope.
 // class X {
 //       ^
-// pkg/front_end/testcases/general/issue37776.dart:7:7: Context: Previous declaration of 'X'.
+// pkg/front_end/testcases/general/issue37776.ray:7:7: Context: Previous declaration of 'X'.
 // class X {
 //       ^
 //
@@ -23,7 +23,7 @@ class X#1 extends core::Object /*hasConstConstructor*/  {
     ;
 }
 static method main() → void {
-  invalid-expression "pkg/front_end/testcases/general/issue37776.dart:16:9: Error: Couldn't find constructor 'X.foo'.
+  invalid-expression "pkg/front_end/testcases/general/issue37776.ray:16:9: Error: Couldn't find constructor 'X.foo'.
   const X.foo();
         ^";
 }

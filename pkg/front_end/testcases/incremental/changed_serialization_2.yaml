@@ -8,16 +8,16 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "lib.dart";
+      main.ray: |
+        import "lib.ray";
 
         main() {
           const c = const C();
           print(c);
         }
-      lib.dart: |
+      lib.ray: |
         class A {
           const A();
         }
@@ -31,14 +31,14 @@ worlds:
         }
 
     expectedLibraryCount: 2
-  - entry: main.dart
+  - entry: main.ray
     compareWithFromScratch: true
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
+      main.ray: |
+        import 'lib.ray';
     expectedLibraryCount: 2
     advancedInvalidation: outlineChange

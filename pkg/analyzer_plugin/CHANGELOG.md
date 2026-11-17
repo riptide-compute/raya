@@ -123,8 +123,8 @@
 
 - Breaking changes to `DartFileEditBuilder`: `convertFunctionFromSyncToAsync`
   and `replaceTypeWithFuture`.
-- Breaking changes to all classes in `lib/protocol/protocol_common.dart` and
-  `lib/protocol/protocol_generated.dart` that implement `Enum`: These classes
+- Breaking changes to all classes in `lib/protocol/protocol_common.ray` and
+  `lib/protocol/protocol_generated.ray` that implement `Enum`: These classes
   are all now proper Dart enums. Each such enum no longer has a static `VALUES`
   field, no a public constructor. Each enum value also no longer has an
   instance getter, `name` (though the `EnumName` extension in `raya:core`

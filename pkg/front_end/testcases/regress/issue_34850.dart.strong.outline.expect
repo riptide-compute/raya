@@ -2,43 +2,43 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/issue_34850.dart:5:1: Error: Expected a declaration, but got '<'.
+// pkg/front_end/testcases/regress/issue_34850.ray:5:1: Error: Expected a declaration, but got '<'.
 // <foo<
 // ^
 //
-// pkg/front_end/testcases/regress/issue_34850.dart:7:1: Error: Expected '>' after this.
+// pkg/front_end/testcases/regress/issue_34850.ray:7:1: Error: Expected '>' after this.
 // int f1() {
 // ^^^
 //
-// pkg/front_end/testcases/regress/issue_34850.dart:12:8: Error: Expected '>' after this.
+// pkg/front_end/testcases/regress/issue_34850.ray:12:8: Error: Expected '>' after this.
 // Future<List<int>> f2() async => null;
 //        ^^^^
 //
-// pkg/front_end/testcases/regress/issue_34850.dart:12:1: Error: A function declaration needs an explicit list of parameters.
+// pkg/front_end/testcases/regress/issue_34850.ray:12:1: Error: A function declaration needs an explicit list of parameters.
 // Try adding a parameter list to the function declaration.
 // Future<List<int>> f2() async => null;
 // ^^^^^^
 //
-// pkg/front_end/testcases/regress/issue_34850.dart:12:19: Error: Expected '{' before this.
+// pkg/front_end/testcases/regress/issue_34850.ray:12:19: Error: Expected '{' before this.
 // Future<List<int>> f2() async => null;
 //                   ^^
 //
-// pkg/front_end/testcases/regress/issue_34850.dart:14:13: Error: Expected a type, but got '>>'.
+// pkg/front_end/testcases/regress/issue_34850.ray:14:13: Error: Expected a type, but got '>>'.
 // Future<List<>> f3() async {
 //             ^^
 //
-// pkg/front_end/testcases/regress/issue_34850.dart:5:2: Error: Type 'foo' not found.
+// pkg/front_end/testcases/regress/issue_34850.ray:5:2: Error: Type 'foo' not found.
 // <foo<
 //  ^^^
 //
-// pkg/front_end/testcases/regress/issue_34850.dart:11:1: Error: Type 'foo' not found.
+// pkg/front_end/testcases/regress/issue_34850.ray:11:1: Error: Type 'foo' not found.
 // foo
 // ^^^
 //
-// pkg/front_end/testcases/regress/issue_34850.dart:14:1: Error: 'Future' isn't a type.
+// pkg/front_end/testcases/regress/issue_34850.ray:14:1: Error: 'Future' isn't a type.
 // Future<List<>> f3() async {
 // ^^^^^^
-// pkg/front_end/testcases/regress/issue_34850.dart:12:1: Context: This isn't a type.
+// pkg/front_end/testcases/regress/issue_34850.ray:12:1: Context: This isn't a type.
 // Future<List<int>> f2() async => null;
 // ^^^^^^
 //

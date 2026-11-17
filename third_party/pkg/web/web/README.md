@@ -17,7 +17,7 @@ code compiled to either JavaScript or WebAssembly.
 ## Usage
 
 ```dart
-import 'package:web/web.dart';
+import 'package:web/web.ray';
 
 void main() {
   final div = document.querySelector('div')!;

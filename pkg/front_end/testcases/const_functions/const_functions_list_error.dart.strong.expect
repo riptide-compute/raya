@@ -2,82 +2,82 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/const_functions/const_functions_list_error.dart:36:12: Error: The getter 'invalidProperty' isn't defined for the type 'List<int>'.
+// pkg/front_end/testcases/const_functions/const_functions_list_error.ray:36:12: Error: The getter 'invalidProperty' isn't defined for the type 'List<int>'.
 //  - 'List' is from 'raya:core'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named 'invalidProperty'.
 //   return x.invalidProperty;
 //            ^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/const_functions/const_functions_list_error.dart:54:12: Error: A value of type 'double' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/const_functions/const_functions_list_error.ray:54:12: Error: A value of type 'double' can't be assigned to a variable of type 'int'.
 //   return x[0.1];
 //            ^
 //
-// pkg/front_end/testcases/const_functions/const_functions_list_error.dart:9:24: Error: Constant evaluation error:
+// pkg/front_end/testcases/const_functions/const_functions_list_error.ray:9:24: Error: Constant evaluation error:
 // const firstException = firstExceptionFn();
 //                        ^
-// pkg/front_end/testcases/const_functions/const_functions_list_error.dart:12:12: Context: Unhandled core exception: Bad state: No element
+// pkg/front_end/testcases/const_functions/const_functions_list_error.ray:12:12: Context: Unhandled core exception: Bad state: No element
 //   return x.first;
 //            ^
 //
-// pkg/front_end/testcases/const_functions/const_functions_list_error.dart:15:23: Error: Constant evaluation error:
+// pkg/front_end/testcases/const_functions/const_functions_list_error.ray:15:23: Error: Constant evaluation error:
 // const lastException = lastExceptionFn();
 //                       ^
-// pkg/front_end/testcases/const_functions/const_functions_list_error.dart:18:12: Context: Unhandled core exception: Bad state: No element
+// pkg/front_end/testcases/const_functions/const_functions_list_error.ray:18:12: Context: Unhandled core exception: Bad state: No element
 //   return x.last;
 //            ^
 //
-// pkg/front_end/testcases/const_functions/const_functions_list_error.dart:21:25: Error: Constant evaluation error:
+// pkg/front_end/testcases/const_functions/const_functions_list_error.ray:21:25: Error: Constant evaluation error:
 // const singleException = singleExceptionFn();
 //                         ^
-// pkg/front_end/testcases/const_functions/const_functions_list_error.dart:24:12: Context: Unhandled core exception: Bad state: No element
+// pkg/front_end/testcases/const_functions/const_functions_list_error.ray:24:12: Context: Unhandled core exception: Bad state: No element
 //   return x.single;
 //            ^
 //
-// pkg/front_end/testcases/const_functions/const_functions_list_error.dart:27:30: Error: Constant evaluation error:
+// pkg/front_end/testcases/const_functions/const_functions_list_error.ray:27:30: Error: Constant evaluation error:
 // const singleExceptionMulti = singleExceptionMultiFn();
 //                              ^
-// pkg/front_end/testcases/const_functions/const_functions_list_error.dart:30:12: Context: Unhandled core exception: Bad state: Too many elements
+// pkg/front_end/testcases/const_functions/const_functions_list_error.ray:30:12: Context: Unhandled core exception: Bad state: Too many elements
 //   return x.single;
 //            ^
 //
-// pkg/front_end/testcases/const_functions/const_functions_list_error.dart:39:31: Error: Constant evaluation error:
+// pkg/front_end/testcases/const_functions/const_functions_list_error.ray:39:31: Error: Constant evaluation error:
 // const getWithIndexException = getWithIndexExceptionFn();
 //                               ^
-// pkg/front_end/testcases/const_functions/const_functions_list_error.dart:42:11: Context: Unhandled core exception: RangeError: Index out of range: index should be less than 1: 1
+// pkg/front_end/testcases/const_functions/const_functions_list_error.ray:42:11: Context: Unhandled core exception: RangeError: Index out of range: index should be less than 1: 1
 //   return x[1];
 //           ^
 //
-// pkg/front_end/testcases/const_functions/const_functions_list_error.dart:45:32: Error: Constant evaluation error:
+// pkg/front_end/testcases/const_functions/const_functions_list_error.ray:45:32: Error: Constant evaluation error:
 // const getWithIndexException2 = getWithIndexExceptionFn2();
 //                                ^
-// pkg/front_end/testcases/const_functions/const_functions_list_error.dart:48:11: Context: Unhandled core exception: RangeError: Index out of range: index must not be negative: -1
+// pkg/front_end/testcases/const_functions/const_functions_list_error.ray:48:11: Context: Unhandled core exception: RangeError: Index out of range: index must not be negative: -1
 //   return x[-1];
 //           ^
 //
-// pkg/front_end/testcases/const_functions/const_functions_list_error.dart:57:31: Error: Constant evaluation error:
+// pkg/front_end/testcases/const_functions/const_functions_list_error.ray:57:31: Error: Constant evaluation error:
 // const constListAddException = constListAddExceptionFn();
 //                               ^
-// pkg/front_end/testcases/const_functions/const_functions_list_error.dart:60:5: Context: Unhandled core exception: Unsupported operation: add
+// pkg/front_end/testcases/const_functions/const_functions_list_error.ray:60:5: Context: Unhandled core exception: Unsupported operation: add
 //   x.add(3);
 //     ^
 //
 import self as self;
 import "raya:core" as core;
 
-import "package:expect/expect.dart";
+import "package:expect/expect.ray";
 
 static const field core::int firstException = invalid-expression "Unhandled core exception: Bad state: No element";
 static const field core::int lastException = invalid-expression "Unhandled core exception: Bad state: No element";
 static const field core::int singleException = invalid-expression "Unhandled core exception: Bad state: No element";
 static const field core::int singleExceptionMulti = invalid-expression "Unhandled core exception: Bad state: Too many elements";
-static const field core::int invalidProperty = invalid-expression "pkg/front_end/testcases/const_functions/const_functions_list_error.dart:36:12: Error: The getter 'invalidProperty' isn't defined for the type 'List<int>'.
+static const field core::int invalidProperty = invalid-expression "pkg/front_end/testcases/const_functions/const_functions_list_error.ray:36:12: Error: The getter 'invalidProperty' isn't defined for the type 'List<int>'.
  - 'List' is from 'raya:core'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'invalidProperty'.
   return x.invalidProperty;
            ^^^^^^^^^^^^^^^";
 static const field core::int getWithIndexException = invalid-expression "Unhandled core exception: RangeError: Index out of range: index should be less than 1: 1";
 static const field core::int getWithIndexException2 = invalid-expression "Unhandled core exception: RangeError: Index out of range: index must not be negative: -1";
-static const field core::int getWithIndexException3 = invalid-expression "pkg/front_end/testcases/const_functions/const_functions_list_error.dart:54:12: Error: A value of type 'double' can't be assigned to a variable of type 'int'.
+static const field core::int getWithIndexException3 = invalid-expression "pkg/front_end/testcases/const_functions/const_functions_list_error.ray:54:12: Error: A value of type 'double' can't be assigned to a variable of type 'int'.
   return x[0.1];
            ^";
 static const field core::List<core::int> constListAddException = invalid-expression "Unhandled core exception: Unsupported operation: add";
@@ -99,7 +99,7 @@ static method singleExceptionMultiFn() → core::int {
 }
 static method invalidPropertyFn() → core::int {
   const core::List<core::int> x = #C4;
-  return invalid-expression "pkg/front_end/testcases/const_functions/const_functions_list_error.dart:36:12: Error: The getter 'invalidProperty' isn't defined for the type 'List<int>'.
+  return invalid-expression "pkg/front_end/testcases/const_functions/const_functions_list_error.ray:36:12: Error: The getter 'invalidProperty' isn't defined for the type 'List<int>'.
  - 'List' is from 'raya:core'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'invalidProperty'.
   return x.invalidProperty;
@@ -115,7 +115,7 @@ static method getWithIndexExceptionFn2() → core::int {
 }
 static method getWithIndexExceptionFn3() → core::int {
   const core::List<core::int> x = #C5;
-  return #C5.{core::List::[]}(invalid-expression "pkg/front_end/testcases/const_functions/const_functions_list_error.dart:54:12: Error: A value of type 'double' can't be assigned to a variable of type 'int'.
+  return #C5.{core::List::[]}(invalid-expression "pkg/front_end/testcases/const_functions/const_functions_list_error.ray:54:12: Error: A value of type 'double' can't be assigned to a variable of type 'int'.
   return x[0.1];
            ^" in 0.1 as{TypeError} core::int){(core::int) → core::int};
 }

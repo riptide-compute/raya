@@ -2,146 +2,146 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:115:12: Error: The setter conflicts with declaration 'declaredMethodAndSetter'.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:115:12: Error: The setter conflicts with declaration 'declaredMethodAndSetter'.
 //   void set declaredMethodAndSetter(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:114:8: Context: Conflicting declaration 'declaredMethodAndSetter'.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:114:8: Context: Conflicting declaration 'declaredMethodAndSetter'.
 //   void declaredMethodAndSetter() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:90:16: Error: Can't inherit members that conflict with each other.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:90:16: Error: Can't inherit members that conflict with each other.
 // abstract class Class extends Super
 //                ^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:13:8: Context: This is one inherited member.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:13:8: Context: This is one inherited member.
 //   void extendedMethodMixedInGetter() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:43:11: Context: This is the other inherited member.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:43:11: Context: This is the other inherited member.
 //   int get extendedMethodMixedInGetter => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:93:11: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:93:11: Error: Can't declare a member that conflicts with an inherited one.
 //   int get extendedMethodDeclaredGetter => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:6:8: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:6:8: Context: This is the inherited member.
 //   void extendedMethodDeclaredGetter() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:94:12: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:94:12: Error: Can't declare a member that conflicts with an inherited one.
 //   void set extendedMethodDeclaredSetter(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:7:8: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:7:8: Context: This is the inherited member.
 //   void extendedMethodDeclaredSetter() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:95:7: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:95:7: Error: Can't declare a member that conflicts with an inherited one.
 //   int extendedMethodDeclaredField = 0;
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:8:8: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:8:8: Context: This is the inherited member.
 //   void extendedMethodDeclaredField() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:96:8: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:96:8: Error: Can't declare a member that conflicts with an inherited one.
 //   void extendedGetterDeclaredMethod() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:9:11: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:9:11: Context: This is the inherited member.
 //   int get extendedGetterDeclaredMethod => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:97:8: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:97:8: Error: Can't declare a member that conflicts with an inherited one.
 //   void extendedSetterDeclaredMethod() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:10:12: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:10:12: Context: This is the inherited member.
 //   void set extendedSetterDeclaredMethod(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:98:8: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:98:8: Error: Can't declare a member that conflicts with an inherited one.
 //   void extendedFieldDeclaredMethod() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:11:7: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:11:7: Context: This is the inherited member.
 //   int extendedFieldDeclaredMethod = 0;
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:100:11: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:100:11: Error: Can't declare a member that conflicts with an inherited one.
 //   int get mixedInMethodDeclaredGetter => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:29:8: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:29:8: Context: This is the inherited member.
 //   void mixedInMethodDeclaredGetter() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:101:12: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:101:12: Error: Can't declare a member that conflicts with an inherited one.
 //   void set mixedInMethodDeclaredSetter(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:30:8: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:30:8: Context: This is the inherited member.
 //   void mixedInMethodDeclaredSetter() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:102:7: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:102:7: Error: Can't declare a member that conflicts with an inherited one.
 //   int mixedInMethodDeclaredField = 0;
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:31:8: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:31:8: Context: This is the inherited member.
 //   void mixedInMethodDeclaredField() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:103:8: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:103:8: Error: Can't declare a member that conflicts with an inherited one.
 //   void mixedInGetterDeclaredMethod() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:32:11: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:32:11: Context: This is the inherited member.
 //   int get mixedInGetterDeclaredMethod => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:104:8: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:104:8: Error: Can't declare a member that conflicts with an inherited one.
 //   void mixedInSetterDeclaredMethod() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:33:12: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:33:12: Context: This is the inherited member.
 //   void set mixedInSetterDeclaredMethod(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:105:8: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:105:8: Error: Can't declare a member that conflicts with an inherited one.
 //   void mixedInFieldDeclaredMethod() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:34:7: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:34:7: Context: This is the inherited member.
 //   int mixedInFieldDeclaredMethod = 0;
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:107:11: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:107:11: Error: Can't declare a member that conflicts with an inherited one.
 //   int get implementedMethodDeclaredGetter => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:52:8: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:52:8: Context: This is the inherited member.
 //   void implementedMethodDeclaredGetter() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:108:12: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:108:12: Error: Can't declare a member that conflicts with an inherited one.
 //   void set implementedMethodDeclaredSetter(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:53:8: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:53:8: Context: This is the inherited member.
 //   void implementedMethodDeclaredSetter() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:109:7: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:109:7: Error: Can't declare a member that conflicts with an inherited one.
 //   int implementedMethodDeclaredField = 0;
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:54:8: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:54:8: Context: This is the inherited member.
 //   void implementedMethodDeclaredField() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:110:8: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:110:8: Error: Can't declare a member that conflicts with an inherited one.
 //   void implementedGetterDeclaredMethod() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:55:11: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:55:11: Context: This is the inherited member.
 //   int get implementedGetterDeclaredMethod => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:111:8: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:111:8: Error: Can't declare a member that conflicts with an inherited one.
 //   void implementedSetterDeclaredMethod() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:56:12: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:56:12: Context: This is the inherited member.
 //   void set implementedSetterDeclaredMethod(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:112:8: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:112:8: Error: Can't declare a member that conflicts with an inherited one.
 //   void implementedFieldDeclaredMethod() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/conflict.dart:57:7: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/conflict.ray:57:7: Context: This is the inherited member.
 //   int implementedFieldDeclaredMethod = 0;
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //

@@ -9,23 +9,23 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     warnings: false
     sources:
-      main.dart: |
+      main.ray: |
         // @dart=2.9
         main() {
           int? i;
         }
     expectedLibraryCount: 1
-  - entry: main.dart
+  - entry: main.ray
     invalidate:
-      - main.dart
+      - main.ray
     errors: false
     warnings: false
     sources:
-      main.dart: |
+      main.ray: |
         main() {
           int? i;
         }

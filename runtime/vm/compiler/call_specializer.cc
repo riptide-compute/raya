@@ -1735,7 +1735,7 @@ static bool InlineTypedDataIndexCheck(FlowGraph* flow_graph,
   if (CompilerState::Current().is_aot()) {
     // Add a null-check in case the index argument is known to be compatible
     // but possibly nullable. We don't need to do the same for length
-    // because all callers in typed_data_patch.dart retrieve the length
+    // because all callers in typed_data_patch.ray retrieve the length
     // from the typed data object.
     auto* const null_check =
         new (Z) CheckNullInstr(new (Z) Value(index), symbol, call->deopt_id(),

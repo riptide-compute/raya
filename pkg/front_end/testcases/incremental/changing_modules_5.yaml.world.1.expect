@@ -1,14 +1,14 @@
 main = <No Member>;
-library from "org-dartlang-test:///a.dart" as a {
+library from "org-dartlang-test:///a.ray" as a {
 
-  import "package:moduleB/b.dart";
+  import "package:moduleB/b.ray";
 
   static field dart.core::int foo = b::bVar;
   static field dart.core::String foo2 = b::bVarFromC;
 }
-library from "package:moduleB/b.dart" as b {
+library from "package:moduleB/b.ray" as b {
 
-  import "package:moduleC/c.dart";
+  import "package:moduleC/c.ray";
 
   class A2 extends c::A3 {
     field dart.core::int bar = 42;
@@ -20,9 +20,9 @@ library from "package:moduleB/b.dart" as b {
   static field dart.core::String bVarFromC = c::baz2;
   static field b::A2 mya2 = new b::A2::•();
 }
-library from "package:moduleC/c.dart" as c {
+library from "package:moduleC/c.ray" as c {
 
-  import "package:moduleD/d.dart";
+  import "package:moduleD/d.ray";
 
   class A3 extends dart.core::Object {
     field dart.core::int foo = 42;
@@ -33,7 +33,7 @@ library from "package:moduleC/c.dart" as c {
   static field dart.core::String baz = "42";
   static field dart.core::String baz2 = d::baz3;
 }
-library from "package:moduleD/d.dart" as d {
+library from "package:moduleD/d.ray" as d {
 
   static field dart.core::String baz3 = "baz3";
 }

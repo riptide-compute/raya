@@ -17,6 +17,6 @@ static method main() → dynamic {}
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///issue45376.dart:
-- MyClass. (from org-dartlang-testcase:///issue45376.dart:8:9)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
+org-dartlang-testcase:///issue45376.ray:
+- MyClass. (from org-dartlang-testcase:///issue45376.ray:8:9)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)

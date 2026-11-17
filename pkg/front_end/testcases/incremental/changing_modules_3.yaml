@@ -8,7 +8,7 @@
 type: newworld
 modules:
   foo:
-    foo/foo.dart: |
+    foo/foo.ray: |
       var foo = true;
     foo/.dart_tool/package_config.json: |
       {
@@ -21,7 +21,7 @@ modules:
         ]
       }
   foo2:
-    foo2/foo.dart: |
+    foo2/foo.ray: |
       var foo2 = true;
     foo2/.dart_tool/package_config.json: |
       {
@@ -34,12 +34,12 @@ modules:
         ]
       }
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     fromComponent: true
     simulateTransformer: true
     sources:
-      main.dart: |
-        import "package:foo/foo.dart";
+      main.ray: |
+        import "package:foo/foo.ray";
         main() {
           print(foo);
         }
@@ -57,22 +57,22 @@ worlds:
       - foo
     expectedLibraryCount: 2
     expectedContent:
-      org-dartlang-test:///main.dart:
+      org-dartlang-test:///main.ray:
         - Procedure main
         - Field unique_SimulateTransformer
-      package:foo/foo.dart:
+      package:foo/foo.ray:
         - Field foo
         - Field unique_SimulateTransformer
     neededDillLibraries:
-      - package:foo/foo.dart
+      - package:foo/foo.ray
     advancedInvalidation: modulesToLoad
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     simulateTransformer: true
     sources:
-      main.dart: |
-        import "package:foo/foo.dart";
+      main.ray: |
+        import "package:foo/foo.ray";
         main() {
           print(foo2);
         }
@@ -90,12 +90,12 @@ worlds:
       - foo2
     expectedLibraryCount: 2
     neededDillLibraries:
-      - package:foo/foo.dart
+      - package:foo/foo.ray
     expectedContent:
-      org-dartlang-test:///main.dart:
+      org-dartlang-test:///main.ray:
         - Procedure main
         - Field unique_SimulateTransformer
-      package:foo/foo.dart:
+      package:foo/foo.ray:
         - Field foo2
         - Field unique_SimulateTransformer
     advancedInvalidation: modulesToLoad

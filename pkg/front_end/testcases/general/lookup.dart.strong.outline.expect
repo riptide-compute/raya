@@ -2,20 +2,20 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/lookup.dart:6:34: Error: Can't use 'deferred' as a name here.
-// import 'lookup.dart' deferred as deferred;
+// pkg/front_end/testcases/general/lookup.ray:6:34: Error: Can't use 'deferred' as a name here.
+// import 'lookup.ray' deferred as deferred;
 //                                  ^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:6:1: Error: Extension 'Extension' cannot be imported through a deferred import.
+// pkg/front_end/testcases/general/lookup.ray:6:1: Error: Extension 'Extension' cannot be imported through a deferred import.
 // Try adding the `hide Extension` to the import.
-// import 'lookup.dart' deferred as deferred;
+// import 'lookup.ray' deferred as deferred;
 // ^
 //
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///lookup.dart" as prefix;
-import "org-dartlang-testcase:///lookup.dart" deferred as deferred;
+import "org-dartlang-testcase:///lookup.ray" as prefix;
+import "org-dartlang-testcase:///lookup.ray" deferred as deferred;
 
 typedef Typedef<T extends core::Object? = dynamic> = self::Class<T%>;
 class SuperClass extends core::Object {

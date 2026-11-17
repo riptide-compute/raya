@@ -1,9 +1,9 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "mixin_library.dart" as mix;
+import "mixin_library.ray" as mix;
 
-import "org-dartlang-testcase:///mixin_library.dart" show Mixin;
+import "org-dartlang-testcase:///mixin_library.ray" show Mixin;
 
 class Super<S extends core::Object? = dynamic> extends core::Object {
   synthetic constructor •() → self::Super<self::Super::S%>
@@ -165,7 +165,7 @@ library test.mixin_library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/rasta/mixin_library.dart:16:18: Error: Superclass has no method named 'foo'.
+// pkg/front_end/testcases/rasta/mixin_library.ray:16:18: Error: Superclass has no method named 'foo'.
 //   foo() => super.foo() + f();
 //                  ^^^
 //
@@ -178,7 +178,7 @@ abstract class Mixin<T extends core::Object? = dynamic> extends core::Object /*i
   field dynamic z = null;
   covariant-by-class field mix::Mixin::T? t = null;
   method foo() → dynamic
-    return invalid-expression "pkg/front_end/testcases/rasta/mixin_library.dart:16:18: Error: Superclass has no method named 'foo'.
+    return invalid-expression "pkg/front_end/testcases/rasta/mixin_library.ray:16:18: Error: Superclass has no method named 'foo'.
   foo() => super.foo() + f();
                  ^^^"{<invalid>}.+(mix::f());
   method g(covariant-by-class mix::Mixin::T% a) → mix::Mixin::T?

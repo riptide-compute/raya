@@ -2,96 +2,96 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:8:41: Error: Duplicated parameter name '_foo'.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:8:41: Error: Duplicated parameter name '_foo'.
 //   C1({required this._foo, required this._foo}) {}
 //                                         ^^^^
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:8:21: Context: Other parameter named '_foo'.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:8:21: Context: Other parameter named '_foo'.
 //   C1({required this._foo, required this._foo}) {}
 //                     ^^^^
 //
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:14:35: Error: A named parameter that doesn't refer to an instance variable can't start with an underscore ('_').
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:14:35: Error: A named parameter that doesn't refer to an instance variable can't start with an underscore ('_').
 //   C2({required this._foo, String? _foo}) {}
 //                                   ^^^^
 //
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:14:35: Error: Duplicated parameter name '_foo'.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:14:35: Error: Duplicated parameter name '_foo'.
 //   C2({required this._foo, String? _foo}) {}
 //                                   ^^^^
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:14:21: Context: Other parameter named '_foo'.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:14:21: Context: Other parameter named '_foo'.
 //   C2({required this._foo, String? _foo}) {}
 //                     ^^^^
 //
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:20:21: Error: The corresponding public name 'foo' is already the name of another parameter.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:20:21: Error: The corresponding public name 'foo' is already the name of another parameter.
 //   C3({required this._foo, String? foo}) {}
 //                     ^^^^
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:20:35: Context: Other parameter named 'foo'.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:20:35: Context: Other parameter named 'foo'.
 //   C3({required this._foo, String? foo}) {}
 //                                   ^^^
 //
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:26:15: Error: A named parameter that doesn't refer to an instance variable can't start with an underscore ('_').
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:26:15: Error: A named parameter that doesn't refer to an instance variable can't start with an underscore ('_').
 //   C4({String? _foo, required this._foo}) {}
 //               ^^^^
 //
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:26:35: Error: Duplicated parameter name '_foo'.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:26:35: Error: Duplicated parameter name '_foo'.
 //   C4({String? _foo, required this._foo}) {}
 //                                   ^^^^
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:26:15: Context: Other parameter named '_foo'.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:26:15: Context: Other parameter named '_foo'.
 //   C4({String? _foo, required this._foo}) {}
 //               ^^^^
 //
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:32:34: Error: Duplicated parameter name '_foo'.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:32:34: Error: Duplicated parameter name '_foo'.
 //   C5(String _foo, {required this._foo}) {}
 //                                  ^^^^
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:32:13: Context: Other parameter named '_foo'.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:32:13: Context: Other parameter named '_foo'.
 //   C5(String _foo, {required this._foo}) {}
 //             ^^^^
 //
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:39:40: Error: The corresponding public name 'foo' is already the name of another parameter.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:39:40: Error: The corresponding public name 'foo' is already the name of another parameter.
 //   C6({required this.foo, required this._foo}) {}
 //                                        ^^^^
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:39:21: Context: Other parameter named 'foo'.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:39:21: Context: Other parameter named 'foo'.
 //   C6({required this.foo, required this._foo}) {}
 //                     ^^^
 //
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:45:34: Error: The corresponding public name 'foo' is already the name of another parameter.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:45:34: Error: The corresponding public name 'foo' is already the name of another parameter.
 //   C7({String? foo, required this._foo}) {}
 //                                  ^^^^
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:45:15: Context: Other parameter named 'foo'.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:45:15: Context: Other parameter named 'foo'.
 //   C7({String? foo, required this._foo}) {}
 //               ^^^
 //
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:51:34: Error: The corresponding public name 'foo' is already the name of another parameter.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:51:34: Error: The corresponding public name 'foo' is already the name of another parameter.
 //   C8(String? foo, {required this._foo}) {}
 //                                  ^^^^
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:51:14: Context: Other parameter named 'foo'.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:51:14: Context: Other parameter named 'foo'.
 //   C8(String? foo, {required this._foo}) {}
 //              ^^^
 //
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:57:45: Error: A named parameter that doesn't refer to an instance variable can't start with an underscore ('_').
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:57:45: Error: A named parameter that doesn't refer to an instance variable can't start with an underscore ('_').
 //   C9(String? foo, {required this._foo, int? _foo, int? foo}) {}
 //                                             ^^^^
 //
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:57:45: Error: Duplicated parameter name '_foo'.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:57:45: Error: Duplicated parameter name '_foo'.
 //   C9(String? foo, {required this._foo, int? _foo, int? foo}) {}
 //                                             ^^^^
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:57:34: Context: Other parameter named '_foo'.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:57:34: Context: Other parameter named '_foo'.
 //   C9(String? foo, {required this._foo, int? _foo, int? foo}) {}
 //                                  ^^^^
 //
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:57:56: Error: Duplicated parameter name 'foo'.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:57:56: Error: Duplicated parameter name 'foo'.
 //   C9(String? foo, {required this._foo, int? _foo, int? foo}) {}
 //                                                        ^^^
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:57:14: Context: Other parameter named 'foo'.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:57:14: Context: Other parameter named 'foo'.
 //   C9(String? foo, {required this._foo, int? _foo, int? foo}) {}
 //              ^^^
 //
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:57:34: Error: The corresponding public name 'foo' is already the name of another parameter.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:57:34: Error: The corresponding public name 'foo' is already the name of another parameter.
 //   C9(String? foo, {required this._foo, int? _foo, int? foo}) {}
 //                                  ^^^^
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:57:14: Context: Other parameter named 'foo'.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:57:14: Context: Other parameter named 'foo'.
 //   C9(String? foo, {required this._foo, int? _foo, int? foo}) {}
 //              ^^^
 //
-// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:8:41: Error: '_foo' was already initialized by this constructor.
+// pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:8:41: Error: '_foo' was already initialized by this constructor.
 //   C1({required this._foo, required this._foo}) {}
 //                                         ^
 //
@@ -101,7 +101,7 @@ import "raya:core" as core;
 class C1 extends core::Object {
   final field core::String? _foo;
   constructor •({required initializing-formal renamed-private-named-parameter core::String? foo, required initializing-formal renamed-private-named-parameter core::String? foo}) → self::C1
-    : self::C1::_foo = foo, invalid-initializer "pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.dart:8:41: Error: '_foo' was already initialized by this constructor.
+    : self::C1::_foo = foo, invalid-initializer "pkg/front_end/testcases/private_named_parameters/initializing_formal_collision.ray:8:41: Error: '_foo' was already initialized by this constructor.
   C1({required this._foo, required this._foo}) {}
                                         ^" {}
 }

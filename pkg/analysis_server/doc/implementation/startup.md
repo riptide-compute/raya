@@ -2,7 +2,7 @@
 
 The analysis server is run by executing the `dart language_server` command,
 which is implemented in the `dartdev` package. That command invokes the `main`
-function in `bin/server.dart`. The only thing `main` does is to create an
+function in `bin/server.ray`. The only thing `main` does is to create an
 instance of `ServerStarter` and pass the command-line arguments to it.
 
 The starter interprets the command-line arguments in order to create and

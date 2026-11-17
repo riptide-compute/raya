@@ -2,7 +2,7 @@ name: BlockAnnotationTestLibrary
 description: 'Tests block annotations'
 language: objc
 output:
-  bindings: 'block_annotation_test_bindings.dart'
+  bindings: 'block_annotation_test_bindings.ray'
   objc-bindings: 'block_annotation_test_bindings.m'
 exclude-all-by-default: true
 functions:

@@ -6,43 +6,43 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'file2.dart';
+      main.ray: |
+        import 'file2.ray';
         class A extends B implements C {}
-      file1.dart: |
+      file1.ray: |
         class D {
           D? parent;
         }
-      file2.dart: |
-        import 'file1.dart';
+      file2.ray: |
+        import 'file1.ray';
         abstract class C implements D {}
         class B extends D {
           D? parent;
         }
     expectedLibraryCount: 3
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     expectedLibraryCount: 3
     advancedInvalidation: bodiesOnly
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - file1.dart
+      - file1.ray
     expectedLibraryCount: 3
     advancedInvalidation: bodiesOnly
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     expectedLibraryCount: 3
     advancedInvalidation: bodiesOnly

@@ -2,47 +2,47 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/issue43256.dart:16:17: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
+// pkg/front_end/testcases/nnbd/issue43256.ray:16:17: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
 //   if (i > 0) ...nullableMap, // error
 //                 ^
 //
-// pkg/front_end/testcases/nnbd/issue43256.dart:23:17: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
+// pkg/front_end/testcases/nnbd/issue43256.ray:23:17: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
 //   if (i > 0) ...nullableList, // error
 //                 ^
 //
-// pkg/front_end/testcases/nnbd/issue43256.dart:29:17: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
+// pkg/front_end/testcases/nnbd/issue43256.ray:29:17: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
 //   if (i > 0) ...nullableList, // error
 //                 ^
 //
-// pkg/front_end/testcases/nnbd/issue43256.dart:40:19: Error: Unexpected type 'X' of a map spread entry.  Expected 'dynamic' or a Map.
+// pkg/front_end/testcases/nnbd/issue43256.ray:40:19: Error: Unexpected type 'X' of a map spread entry.  Expected 'dynamic' or a Map.
 //     if (i > 0) ...x, // error
 //                   ^
 //
-// pkg/front_end/testcases/nnbd/issue43256.dart:41:19: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
+// pkg/front_end/testcases/nnbd/issue43256.ray:41:19: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
 //     if (i > 0) ...y, // error
 //                   ^
 //
-// pkg/front_end/testcases/nnbd/issue43256.dart:54:19: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
+// pkg/front_end/testcases/nnbd/issue43256.ray:54:19: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
 //     if (i > 0) ...x, // error
 //                   ^
 //
-// pkg/front_end/testcases/nnbd/issue43256.dart:54:19: Error: Unexpected type 'X' of a spread.  Expected 'dynamic' or an Iterable.
+// pkg/front_end/testcases/nnbd/issue43256.ray:54:19: Error: Unexpected type 'X' of a spread.  Expected 'dynamic' or an Iterable.
 //     if (i > 0) ...x, // error
 //                   ^
 //
-// pkg/front_end/testcases/nnbd/issue43256.dart:55:19: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
+// pkg/front_end/testcases/nnbd/issue43256.ray:55:19: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
 //     if (i > 0) ...y, // error
 //                   ^
 //
-// pkg/front_end/testcases/nnbd/issue43256.dart:59:19: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
+// pkg/front_end/testcases/nnbd/issue43256.ray:59:19: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
 //     if (i > 0) ...x, // error
 //                   ^
 //
-// pkg/front_end/testcases/nnbd/issue43256.dart:59:19: Error: Unexpected type 'X' of a spread.  Expected 'dynamic' or an Iterable.
+// pkg/front_end/testcases/nnbd/issue43256.ray:59:19: Error: Unexpected type 'X' of a spread.  Expected 'dynamic' or an Iterable.
 //     if (i > 0) ...x, // error
 //                   ^
 //
-// pkg/front_end/testcases/nnbd/issue43256.dart:60:19: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
+// pkg/front_end/testcases/nnbd/issue43256.ray:60:19: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
 //     if (i > 0) ...y, // error
 //                   ^
 //
@@ -58,7 +58,7 @@ static field dynamic dynamicList = <core::int>[1, 2, 3];
 static field core::Map<dynamic, dynamic> map1 = block {
   final core::Map<dynamic, dynamic> #t1 = <dynamic, dynamic>{};
   if(self::i.{core::num::>}(0){(core::num) → core::bool})
-    #t1.{core::Map::[]=}{Invariant}(invalid-expression "pkg/front_end/testcases/nnbd/issue43256.dart:16:17: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
+    #t1.{core::Map::[]=}{Invariant}(invalid-expression "pkg/front_end/testcases/nnbd/issue43256.ray:16:17: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
   if (i > 0) ...nullableMap, // error
                 ^", null){(dynamic, dynamic) → void};
   if(self::i.{core::num::>}(0){(core::num) → core::bool})
@@ -70,7 +70,7 @@ static field core::Set<dynamic> set1 = block {
   final core::Set<dynamic> #t2 = col::LinkedHashSet::•<dynamic>();
   #t2.{core::Set::add}{Invariant}(0){(dynamic) → core::bool};
   if(self::i.{core::num::>}(0){(core::num) → core::bool})
-    #t2.{core::Set::add}{Invariant}(invalid-expression "pkg/front_end/testcases/nnbd/issue43256.dart:23:17: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
+    #t2.{core::Set::add}{Invariant}(invalid-expression "pkg/front_end/testcases/nnbd/issue43256.ray:23:17: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
   if (i > 0) ...nullableList, // error
                 ^"){(dynamic) → core::bool};
   if(self::i.{core::num::>}(0){(core::num) → core::bool})
@@ -81,7 +81,7 @@ static field core::Set<dynamic> set1 = block {
 static field core::List<dynamic> list1 = block {
   final core::List<dynamic> #t3 = <dynamic>[];
   if(self::i.{core::num::>}(0){(core::num) → core::bool})
-    #t3.{core::List::add}{Invariant}(invalid-expression "pkg/front_end/testcases/nnbd/issue43256.dart:29:17: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
+    #t3.{core::List::add}{Invariant}(invalid-expression "pkg/front_end/testcases/nnbd/issue43256.ray:29:17: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
   if (i > 0) ...nullableList, // error
                 ^"){(dynamic) → void};
   if(self::i.{core::num::>}(0){(core::num) → core::bool})
@@ -93,11 +93,11 @@ static method testMap<X extends dynamic, Y extends core::Map<core::int, core::St
   core::Map<dynamic, dynamic> map2 = block {
     final core::Map<dynamic, dynamic> #t4 = <dynamic, dynamic>{};
     if(self::i.{core::num::>}(0){(core::num) → core::bool})
-      #t4.{core::Map::[]=}{Invariant}(invalid-expression "pkg/front_end/testcases/nnbd/issue43256.dart:40:19: Error: Unexpected type 'X' of a map spread entry.  Expected 'dynamic' or a Map.
+      #t4.{core::Map::[]=}{Invariant}(invalid-expression "pkg/front_end/testcases/nnbd/issue43256.ray:40:19: Error: Unexpected type 'X' of a map spread entry.  Expected 'dynamic' or a Map.
     if (i > 0) ...x, // error
                   ^", null){(dynamic, dynamic) → void};
     if(self::i.{core::num::>}(0){(core::num) → core::bool})
-      #t4.{core::Map::[]=}{Invariant}(invalid-expression "pkg/front_end/testcases/nnbd/issue43256.dart:41:19: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
+      #t4.{core::Map::[]=}{Invariant}(invalid-expression "pkg/front_end/testcases/nnbd/issue43256.ray:41:19: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
     if (i > 0) ...y, // error
                   ^", null){(dynamic, dynamic) → void};
     if(self::i.{core::num::>}(0){(core::num) → core::bool})
@@ -111,11 +111,11 @@ static method testIterables<X extends dynamic, Y extends core::List<core::int>?,
     final core::Set<dynamic> #t5 = col::LinkedHashSet::•<dynamic>();
     #t5.{core::Set::add}{Invariant}(0){(dynamic) → core::bool};
     if(self::i.{core::num::>}(0){(core::num) → core::bool})
-      #t5.{core::Set::add}{Invariant}(invalid-expression "pkg/front_end/testcases/nnbd/issue43256.dart:54:19: Error: Unexpected type 'X' of a spread.  Expected 'dynamic' or an Iterable.
+      #t5.{core::Set::add}{Invariant}(invalid-expression "pkg/front_end/testcases/nnbd/issue43256.ray:54:19: Error: Unexpected type 'X' of a spread.  Expected 'dynamic' or an Iterable.
     if (i > 0) ...x, // error
                   ^"){(dynamic) → core::bool};
     if(self::i.{core::num::>}(0){(core::num) → core::bool})
-      #t5.{core::Set::add}{Invariant}(invalid-expression "pkg/front_end/testcases/nnbd/issue43256.dart:55:19: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
+      #t5.{core::Set::add}{Invariant}(invalid-expression "pkg/front_end/testcases/nnbd/issue43256.ray:55:19: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
     if (i > 0) ...y, // error
                   ^"){(dynamic) → core::bool};
     if(self::i.{core::num::>}(0){(core::num) → core::bool})
@@ -124,11 +124,11 @@ static method testIterables<X extends dynamic, Y extends core::List<core::int>?,
   core::List<dynamic> list2 = block {
     final core::List<dynamic> #t6 = <dynamic>[];
     if(self::i.{core::num::>}(0){(core::num) → core::bool})
-      #t6.{core::List::add}{Invariant}(invalid-expression "pkg/front_end/testcases/nnbd/issue43256.dart:59:19: Error: Unexpected type 'X' of a spread.  Expected 'dynamic' or an Iterable.
+      #t6.{core::List::add}{Invariant}(invalid-expression "pkg/front_end/testcases/nnbd/issue43256.ray:59:19: Error: Unexpected type 'X' of a spread.  Expected 'dynamic' or an Iterable.
     if (i > 0) ...x, // error
                   ^"){(dynamic) → void};
     if(self::i.{core::num::>}(0){(core::num) → core::bool})
-      #t6.{core::List::add}{Invariant}(invalid-expression "pkg/front_end/testcases/nnbd/issue43256.dart:60:19: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
+      #t6.{core::List::add}{Invariant}(invalid-expression "pkg/front_end/testcases/nnbd/issue43256.ray:60:19: Error: An expression whose value can be 'null' must be null-checked before it can be dereferenced.
     if (i > 0) ...y, // error
                   ^"){(dynamic) → void};
     if(self::i.{core::num::>}(0){(core::num) → core::bool})

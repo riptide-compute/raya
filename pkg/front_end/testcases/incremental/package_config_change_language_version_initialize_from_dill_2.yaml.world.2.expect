@@ -1,9 +1,9 @@
 main = a::main;
-library from "package:foo/a.dart" as a {
+library from "package:foo/a.ray" as a {
 //
 // Problems in library:
 //
-// org-dartlang-test:///foo/lib/a.dart:2:3: Error: The 'primary-constructors' language feature is disabled for this library.
+// org-dartlang-test:///foo/lib/a.ray:2:3: Error: The 'primary-constructors' language feature is disabled for this library.
 // Try removing the package language version or setting the language version to 3.13 or higher.
 //   new() {
 //   ^^^

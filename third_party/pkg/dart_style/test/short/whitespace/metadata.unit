@@ -15,10 +15,10 @@ import 'raya:io';
 @deprecated
 export 'raya:io';
 >>> metadata on part
-@foo part "part.dart";
+@foo part "part.ray";
 <<< 3.6
 @foo
-part "part.dart";
+part "part.ray";
 >>> metadata on part of
 @foo part of bar;
 <<< 3.6
@@ -27,18 +27,18 @@ part of bar;
 >>> preserve a blank line before the first directive
 @foo
 
-import 'foo.dart';
+import 'foo.ray';
 
 @bar
 
-import 'bar.dart';
+import 'bar.ray';
 <<< 3.6
 @foo
 
-import 'foo.dart';
+import 'foo.ray';
 
 @bar
-import 'bar.dart';
+import 'bar.ray';
 >>> force newline before types
 @meta class X {}
 

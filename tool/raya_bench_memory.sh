@@ -12,13 +12,13 @@
 #   gen_kernel and build (e.g. raya/main, for the before numbers).
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"; cd "$root"
-src="$root/benchmarks/RayaMemory/dart/RayaMemory.dart"
+src="$root/benchmarks/RayaMemory/dart/RayaMemory.ray"
 cd "${RAYA_BENCH_SDK:-$root}"
 out="${1:-xcodebuild/ReleaseARM64}"; shift || true
 only="${1:-all}"; shift || true
 [[ "${1:-}" == "--" ]] && shift
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
-"$out/dart" pkg/vm/bin/gen_kernel.dart --platform "$out/vm_platform.dill" --aot \
+"$out/dart" pkg/vm/bin/gen_kernel.ray --platform "$out/vm_platform.dill" --aot \
   --packages="$PWD/.dart_tool/package_config.json" -o "$tmp/bench.dill" "$src" > "$tmp/compile.log" 2>&1 \
   || { cat "$tmp/compile.log"; exit 1; }
 "$out/gen_snapshot" --snapshot-kind=app-aot-macho-dylib --macho="$tmp/bench.so" "$@" "$tmp/bench.dill" \

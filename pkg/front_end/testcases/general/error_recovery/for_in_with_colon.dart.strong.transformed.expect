@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/error_recovery/for_in_with_colon.dart:6:13: Error: For-in loops use 'in' rather than a colon.
+// pkg/front_end/testcases/general/error_recovery/for_in_with_colon.ray:6:13: Error: For-in loops use 'in' rather than a colon.
 // Try replacing the colon with the keyword 'in'.
 //   for(int i : [1, 2, 3]) {
 //             ^

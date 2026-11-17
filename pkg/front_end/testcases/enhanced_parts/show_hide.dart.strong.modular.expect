@@ -2,319 +2,319 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide.dart:14:3: Error: Undefined name 'y1'.
+// pkg/front_end/testcases/enhanced_parts/show_hide.ray:14:3: Error: Undefined name 'y1'.
 //   y1; // Error
 //   ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide.dart:15:3: Error: Undefined name 'z1'.
+// pkg/front_end/testcases/enhanced_parts/show_hide.ray:15:3: Error: Undefined name 'z1'.
 //   z1; // Error
 //   ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide.dart:17:3: Error: Undefined name 'y2'.
+// pkg/front_end/testcases/enhanced_parts/show_hide.ray:17:3: Error: Undefined name 'y2'.
 //   y2; // Error
 //   ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide.dart:20:7: Error: Undefined name 'y1'.
+// pkg/front_end/testcases/enhanced_parts/show_hide.ray:20:7: Error: Undefined name 'y1'.
 //   lib.y1; // Error
 //       ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide.dart:21:7: Error: Undefined name 'z1'.
+// pkg/front_end/testcases/enhanced_parts/show_hide.ray:21:7: Error: Undefined name 'z1'.
 //   lib.z1; // Error
 //       ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide.dart:23:7: Error: Undefined name 'y2'.
+// pkg/front_end/testcases/enhanced_parts/show_hide.ray:23:7: Error: Undefined name 'y2'.
 //   lib.y2; // Error
 //       ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:16:3: Error: Undefined name 'y1'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:16:3: Error: Undefined name 'y1'.
 //   y1; // Error
 //   ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:17:3: Error: Undefined name 'z1'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:17:3: Error: Undefined name 'z1'.
 //   z1; // Error
 //   ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:19:3: Error: Undefined name 'y2'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:19:3: Error: Undefined name 'y2'.
 //   y2; // Error
 //   ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:22:7: Error: Undefined name 'y1'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:22:7: Error: Undefined name 'y1'.
 //   lib.y1; // Error
 //       ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:23:7: Error: Undefined name 'z1'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:23:7: Error: Undefined name 'z1'.
 //   lib.z1; // Error
 //       ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:25:7: Error: Undefined name 'y2'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:25:7: Error: Undefined name 'y2'.
 //   lib.y2; // Error
 //       ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:29:3: Error: Undefined name 'y3'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:29:3: Error: Undefined name 'y3'.
 //   y3; // Error
 //   ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:30:3: Error: Undefined name 'z3'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:30:3: Error: Undefined name 'z3'.
 //   z3; // Error
 //   ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:32:3: Error: Undefined name 'y4'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:32:3: Error: Undefined name 'y4'.
 //   y4; // Error
 //   ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:35:7: Error: Undefined name 'y3'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:35:7: Error: Undefined name 'y3'.
 //   lib.y3; // Error
 //       ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:36:7: Error: Undefined name 'z3'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:36:7: Error: Undefined name 'z3'.
 //   lib.z3; // Error
 //       ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:38:7: Error: Undefined name 'y4'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:38:7: Error: Undefined name 'y4'.
 //   lib.y4; // Error
 //       ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:14:3: Error: Undefined name 'y1'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:14:3: Error: Undefined name 'y1'.
 //   y1; // Error
 //   ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:15:3: Error: Undefined name 'z1'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:15:3: Error: Undefined name 'z1'.
 //   z1; // Error
 //   ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:17:3: Error: Undefined name 'y2'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:17:3: Error: Undefined name 'y2'.
 //   y2; // Error
 //   ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:20:7: Error: Undefined name 'y1'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:20:7: Error: Undefined name 'y1'.
 //   lib.y1; // Error
 //       ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:21:7: Error: Undefined name 'z1'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:21:7: Error: Undefined name 'z1'.
 //   lib.z1; // Error
 //       ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:23:7: Error: Undefined name 'y2'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:23:7: Error: Undefined name 'y2'.
 //   lib.y2; // Error
 //       ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:27:3: Error: Undefined name 'y3'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:27:3: Error: Undefined name 'y3'.
 //   y3; // Error
 //   ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:28:3: Error: Undefined name 'z3'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:28:3: Error: Undefined name 'z3'.
 //   z3; // Error
 //   ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:30:3: Error: Undefined name 'y4'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:30:3: Error: Undefined name 'y4'.
 //   y4; // Error
 //   ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:33:7: Error: Undefined name 'y3'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:33:7: Error: Undefined name 'y3'.
 //   lib.y3; // Error
 //       ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:34:7: Error: Undefined name 'z3'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:34:7: Error: Undefined name 'z3'.
 //   lib.z3; // Error
 //       ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:36:7: Error: Undefined name 'y4'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:36:7: Error: Undefined name 'y4'.
 //   lib.y4; // Error
 //       ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:40:3: Error: Undefined name 'y5'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:40:3: Error: Undefined name 'y5'.
 //   y5; // Error
 //   ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:41:3: Error: Undefined name 'z5'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:41:3: Error: Undefined name 'z5'.
 //   z5; // Error
 //   ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:43:3: Error: Undefined name 'y6'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:43:3: Error: Undefined name 'y6'.
 //   y6; // Error
 //   ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:46:7: Error: Undefined name 'y5'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:46:7: Error: Undefined name 'y5'.
 //   lib.y5; // Error
 //       ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:47:7: Error: Undefined name 'z5'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:47:7: Error: Undefined name 'z5'.
 //   lib.z5; // Error
 //       ^^
 //
-// pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:49:7: Error: Undefined name 'y6'.
+// pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:49:7: Error: Undefined name 'y6'.
 //   lib.y6; // Error
 //       ^^
 //
 import self as self;
-import "show_hide_lib1.dart" as sho;
-import "show_hide_lib2.dart" as sho2;
-import "show_hide_lib3.dart" as sho3;
-import "show_hide_lib4.dart" as sho4;
-import "show_hide_lib5.dart" as sho5;
-import "show_hide_lib6.dart" as sho6;
+import "show_hide_lib1.ray" as sho;
+import "show_hide_lib2.ray" as sho2;
+import "show_hide_lib3.ray" as sho3;
+import "show_hide_lib4.ray" as sho4;
+import "show_hide_lib5.ray" as sho5;
+import "show_hide_lib6.ray" as sho6;
 
-import "org-dartlang-testcase:///show_hide_lib1.dart" show x1;
-import "org-dartlang-testcase:///show_hide_lib1.dart" as lib show x1;
-import "org-dartlang-testcase:///show_hide_lib2.dart" hide y2;
-import "org-dartlang-testcase:///show_hide_lib2.dart" as lib hide y2;
-import "org-dartlang-testcase:///show_hide_lib3.dart" show x3;
-import "org-dartlang-testcase:///show_hide_lib3.dart" as lib show x3;
-import "org-dartlang-testcase:///show_hide_lib4.dart" hide y4;
-import "org-dartlang-testcase:///show_hide_lib4.dart" as lib hide y4;
-import "org-dartlang-testcase:///show_hide_lib5.dart" show x5;
-import "org-dartlang-testcase:///show_hide_lib5.dart" as lib show x5;
-import "org-dartlang-testcase:///show_hide_lib6.dart" hide y6;
-import "org-dartlang-testcase:///show_hide_lib6.dart" as lib hide y6;
+import "org-dartlang-testcase:///show_hide_lib1.ray" show x1;
+import "org-dartlang-testcase:///show_hide_lib1.ray" as lib show x1;
+import "org-dartlang-testcase:///show_hide_lib2.ray" hide y2;
+import "org-dartlang-testcase:///show_hide_lib2.ray" as lib hide y2;
+import "org-dartlang-testcase:///show_hide_lib3.ray" show x3;
+import "org-dartlang-testcase:///show_hide_lib3.ray" as lib show x3;
+import "org-dartlang-testcase:///show_hide_lib4.ray" hide y4;
+import "org-dartlang-testcase:///show_hide_lib4.ray" as lib hide y4;
+import "org-dartlang-testcase:///show_hide_lib5.ray" show x5;
+import "org-dartlang-testcase:///show_hide_lib5.ray" as lib show x5;
+import "org-dartlang-testcase:///show_hide_lib6.ray" hide y6;
+import "org-dartlang-testcase:///show_hide_lib6.ray" as lib hide y6;
 
-part show_hide_part1.dart;
-part show_hide_part2.dart;
+part show_hide_part1.ray;
+part show_hide_part2.ray;
 static method method1() → dynamic {
   sho::x1;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide.dart:14:3: Error: Undefined name 'y1'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide.ray:14:3: Error: Undefined name 'y1'.
   y1; // Error
   ^^";
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide.dart:15:3: Error: Undefined name 'z1'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide.ray:15:3: Error: Undefined name 'z1'.
   z1; // Error
   ^^";
   sho2::x2;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide.dart:17:3: Error: Undefined name 'y2'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide.ray:17:3: Error: Undefined name 'y2'.
   y2; // Error
   ^^";
   sho2::z2;
   sho::x1;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide.dart:20:7: Error: Undefined name 'y1'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide.ray:20:7: Error: Undefined name 'y1'.
   lib.y1; // Error
       ^^";
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide.dart:21:7: Error: Undefined name 'z1'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide.ray:21:7: Error: Undefined name 'z1'.
   lib.z1; // Error
       ^^";
   sho2::x2;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide.dart:23:7: Error: Undefined name 'y2'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide.ray:23:7: Error: Undefined name 'y2'.
   lib.y2; // Error
       ^^";
   sho2::z2;
 }
-static method /* from org-dartlang-testcase:///show_hide_part1.dart */ method2() → dynamic {
+static method /* from org-dartlang-testcase:///show_hide_part1.ray */ method2() → dynamic {
   sho::x1;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:16:3: Error: Undefined name 'y1'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:16:3: Error: Undefined name 'y1'.
   y1; // Error
   ^^";
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:17:3: Error: Undefined name 'z1'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:17:3: Error: Undefined name 'z1'.
   z1; // Error
   ^^";
   sho2::x2;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:19:3: Error: Undefined name 'y2'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:19:3: Error: Undefined name 'y2'.
   y2; // Error
   ^^";
   sho2::z2;
   sho::x1;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:22:7: Error: Undefined name 'y1'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:22:7: Error: Undefined name 'y1'.
   lib.y1; // Error
       ^^";
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:23:7: Error: Undefined name 'z1'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:23:7: Error: Undefined name 'z1'.
   lib.z1; // Error
       ^^";
   sho2::x2;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:25:7: Error: Undefined name 'y2'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:25:7: Error: Undefined name 'y2'.
   lib.y2; // Error
       ^^";
   sho2::z2;
   sho3::x3;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:29:3: Error: Undefined name 'y3'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:29:3: Error: Undefined name 'y3'.
   y3; // Error
   ^^";
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:30:3: Error: Undefined name 'z3'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:30:3: Error: Undefined name 'z3'.
   z3; // Error
   ^^";
   sho4::x4;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:32:3: Error: Undefined name 'y4'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:32:3: Error: Undefined name 'y4'.
   y4; // Error
   ^^";
   sho4::z4;
   sho3::x3;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:35:7: Error: Undefined name 'y3'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:35:7: Error: Undefined name 'y3'.
   lib.y3; // Error
       ^^";
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:36:7: Error: Undefined name 'z3'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:36:7: Error: Undefined name 'z3'.
   lib.z3; // Error
       ^^";
   sho4::x4;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.dart:38:7: Error: Undefined name 'y4'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part1.ray:38:7: Error: Undefined name 'y4'.
   lib.y4; // Error
       ^^";
   sho4::z4;
 }
-static method /* from org-dartlang-testcase:///show_hide_part2.dart */ method3() → dynamic {
+static method /* from org-dartlang-testcase:///show_hide_part2.ray */ method3() → dynamic {
   sho::x1;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:14:3: Error: Undefined name 'y1'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:14:3: Error: Undefined name 'y1'.
   y1; // Error
   ^^";
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:15:3: Error: Undefined name 'z1'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:15:3: Error: Undefined name 'z1'.
   z1; // Error
   ^^";
   sho2::x2;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:17:3: Error: Undefined name 'y2'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:17:3: Error: Undefined name 'y2'.
   y2; // Error
   ^^";
   sho2::z2;
   sho::x1;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:20:7: Error: Undefined name 'y1'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:20:7: Error: Undefined name 'y1'.
   lib.y1; // Error
       ^^";
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:21:7: Error: Undefined name 'z1'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:21:7: Error: Undefined name 'z1'.
   lib.z1; // Error
       ^^";
   sho2::x2;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:23:7: Error: Undefined name 'y2'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:23:7: Error: Undefined name 'y2'.
   lib.y2; // Error
       ^^";
   sho2::z2;
   sho3::x3;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:27:3: Error: Undefined name 'y3'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:27:3: Error: Undefined name 'y3'.
   y3; // Error
   ^^";
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:28:3: Error: Undefined name 'z3'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:28:3: Error: Undefined name 'z3'.
   z3; // Error
   ^^";
   sho4::x4;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:30:3: Error: Undefined name 'y4'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:30:3: Error: Undefined name 'y4'.
   y4; // Error
   ^^";
   sho4::z4;
   sho3::x3;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:33:7: Error: Undefined name 'y3'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:33:7: Error: Undefined name 'y3'.
   lib.y3; // Error
       ^^";
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:34:7: Error: Undefined name 'z3'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:34:7: Error: Undefined name 'z3'.
   lib.z3; // Error
       ^^";
   sho4::x4;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:36:7: Error: Undefined name 'y4'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:36:7: Error: Undefined name 'y4'.
   lib.y4; // Error
       ^^";
   sho4::z4;
   sho5::x5;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:40:3: Error: Undefined name 'y5'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:40:3: Error: Undefined name 'y5'.
   y5; // Error
   ^^";
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:41:3: Error: Undefined name 'z5'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:41:3: Error: Undefined name 'z5'.
   z5; // Error
   ^^";
   sho6::x6;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:43:3: Error: Undefined name 'y6'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:43:3: Error: Undefined name 'y6'.
   y6; // Error
   ^^";
   sho6::z6;
   sho5::x5;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:46:7: Error: Undefined name 'y5'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:46:7: Error: Undefined name 'y5'.
   lib.y5; // Error
       ^^";
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:47:7: Error: Undefined name 'z5'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:47:7: Error: Undefined name 'z5'.
   lib.z5; // Error
       ^^";
   sho6::x6;
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.dart:49:7: Error: Undefined name 'y6'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/show_hide_part2.ray:49:7: Error: Undefined name 'y6'.
   lib.y6; // Error
       ^^";
   sho6::z6;

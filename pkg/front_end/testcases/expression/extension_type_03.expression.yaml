@@ -26,6 +26,6 @@ type_defaults: []
 method: "main"
 static: true
 offset: 76 # at the start of the 'foos.first.printValue();' line.
-scriptUri: main.dart
+scriptUri: main.ray
 expression: |
   foos.first.value

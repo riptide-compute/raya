@@ -3,9 +3,9 @@
 # BSD-style license that can be found in the LICENSE file.
 
 sources:
-  foo.dart: |
+  foo.ray: |
     //@dart=3.3
-    part    'bar.dart';
+    part    'bar.ray';
 
     void foo() {
       Foo x = new Foo(42);
@@ -19,9 +19,9 @@ sources:
         print("This foos value is '$value'");
       }
     }
-  bar.dart: |
+  bar.ray: |
     //@dart=3.3
-    part of 'foo.dart';
+    part of 'foo.ray';
 
     void bar() {
       Bar x = new Bar('');
@@ -42,10 +42,10 @@ definition_types: ["raya:core", "int", "1", "0"]
 type_definitions: []
 type_bounds: []
 type_defaults: []
-entry_point: "foo.dart" # the main library
+entry_point: "foo.ray" # the main library
 method: "main"
 static: true
 offset: 83 # at the start of the 'print(x.value);' line. In both files!
-scriptUri: foo.dart
+scriptUri: foo.ray
 expression: |
   x.printFoo()

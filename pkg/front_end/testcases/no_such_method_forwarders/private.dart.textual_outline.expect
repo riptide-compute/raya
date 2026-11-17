@@ -1,6 +1,6 @@
 library private;
 
-import './private_module.dart' show Fisk;
+import './private_module.ray' show Fisk;
 
 abstract class Foo {
   dynamic noSuchMethod(Invocation invocation) => 42;

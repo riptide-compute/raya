@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/super_set_abstract.dart:15:20: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/general/super_set_abstract.ray:15:20: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
 //     super.setter = '$o';
 //                    ^
 //
@@ -26,7 +26,7 @@ class SubClass extends self::Class {
     : super self::Class::•()
     ;
   set setter(core::Object o) → void {
-    super.{self::SuperClass::setter} = invalid-expression "pkg/front_end/testcases/general/super_set_abstract.dart:15:20: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+    super.{self::SuperClass::setter} = invalid-expression "pkg/front_end/testcases/general/super_set_abstract.ray:15:20: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
     super.setter = '\$o';
                    ^" in "${o}" as{TypeError} core::int;
   }

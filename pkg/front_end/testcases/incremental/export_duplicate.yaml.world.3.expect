@@ -1,19 +1,19 @@
 main = main::main;
-library from "org-dartlang-test:///lib1.dart" as lib1 {
+library from "org-dartlang-test:///lib1.ray" as lib1 {
 //
 // Problems in library:
 //
-// org-dartlang-test:///lib1.dart:2:1: Error: 'Duplicate' is exported from both 'org-dartlang-test:///lib2.dart' and 'org-dartlang-test:///lib3.dart'.
-// export 'lib3.dart';
+// org-dartlang-test:///lib1.ray:2:1: Error: 'Duplicate' is exported from both 'org-dartlang-test:///lib2.ray' and 'org-dartlang-test:///lib3.ray'.
+// export 'lib3.ray';
 // ^
 //
 
-  export "org-dartlang-test:///lib2.dart";
-  export "org-dartlang-test:///lib3.dart";
+  export "org-dartlang-test:///lib2.ray";
+  export "org-dartlang-test:///lib3.ray";
 
   static const field dynamic _exports# = #C1;
 }
-library from "org-dartlang-test:///lib2.dart" as lib2 {
+library from "org-dartlang-test:///lib2.ray" as lib2 {
 
   class Duplicate extends dart.core::Object {
     synthetic constructor •() → lib2::Duplicate
@@ -21,7 +21,7 @@ library from "org-dartlang-test:///lib2.dart" as lib2 {
       ;
   }
 }
-library from "org-dartlang-test:///lib3.dart" as lib3 {
+library from "org-dartlang-test:///lib3.ray" as lib3 {
 
   class Duplicate extends dart.core::Object {
     synthetic constructor •() → lib3::Duplicate
@@ -29,14 +29,14 @@ library from "org-dartlang-test:///lib3.dart" as lib3 {
       ;
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///lib1.dart" as prefix;
+  import "org-dartlang-test:///lib1.ray" as prefix;
 
   static method main() → dynamic {
     invalid-type d;
   }
 }
 constants  {
-  #C1 = "{\"Duplicate\":\"'Duplicate' is exported from both 'org-dartlang-test:///lib2.dart' and 'org-dartlang-test:///lib3.dart'.\"}"
+  #C1 = "{\"Duplicate\":\"'Duplicate' is exported from both 'org-dartlang-test:///lib2.ray' and 'org-dartlang-test:///lib3.ray'.\"}"
 }

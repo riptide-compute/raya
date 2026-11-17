@@ -2,7 +2,7 @@ library test;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/inference/future_then_downwards_method_target.dart:12:8: Error: A value of type 'Future<List<dynamic>>' can't be assigned to a variable of type 'Future<List<int>>'.
+// pkg/front_end/testcases/inference/future_then_downwards_method_target.ray:12:8: Error: A value of type 'Future<List<dynamic>>' can't be assigned to a variable of type 'Future<List<int>>'.
 //  - 'Future' is from 'raya:async'.
 //  - 'List' is from 'raya:core'.
 //       .whenComplete(() {});
@@ -15,7 +15,7 @@ import "raya:core" as core;
 import "raya:async";
 
 static method test(asy::Future<core::int> f) → dynamic {
-  asy::Future<core::List<core::int>> b = invalid-expression "pkg/front_end/testcases/inference/future_then_downwards_method_target.dart:12:8: Error: A value of type 'Future<List<dynamic>>' can't be assigned to a variable of type 'Future<List<int>>'.
+  asy::Future<core::List<core::int>> b = invalid-expression "pkg/front_end/testcases/inference/future_then_downwards_method_target.ray:12:8: Error: A value of type 'Future<List<dynamic>>' can't be assigned to a variable of type 'Future<List<int>>'.
  - 'Future' is from 'raya:async'.
  - 'List' is from 'raya:core'.
       .whenComplete(() {});

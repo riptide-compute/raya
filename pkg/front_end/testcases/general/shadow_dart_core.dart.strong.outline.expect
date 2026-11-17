@@ -1,13 +1,13 @@
 library;
 import self as self;
-import "shadow_dart_core_lib.dart" as sha;
+import "shadow_dart_core_lib.ray" as sha;
 
-import "org-dartlang-testcase:///shadow_dart_core_lib.dart";
+import "org-dartlang-testcase:///shadow_dart_core_lib.ray";
 
-part shadow_dart_core_part.dart;
+part shadow_dart_core_part.ray;
 static method method1(sha::Duration d) → void
   ;
-static method /* from org-dartlang-testcase:///shadow_dart_core_part.dart */ method2(sha::Duration d) → void
+static method /* from org-dartlang-testcase:///shadow_dart_core_part.ray */ method2(sha::Duration d) → void
   ;
 
 library;

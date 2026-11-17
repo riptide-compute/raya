@@ -2,66 +2,66 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/static.dart:58:15: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/static.ray:58:15: Error: Can't declare a member that conflicts with an inherited one.
 //   static void extendedInstanceDeclaredStaticMethod() {}
 //               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/static.dart:7:8: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/static.ray:7:8: Context: This is the inherited member.
 //   void extendedInstanceDeclaredStaticMethod() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/static.dart:61:19: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/static.ray:61:19: Error: Can't declare a member that conflicts with an inherited one.
 //   static void set extendedInstanceDeclaredStaticSetter(int value) {}
 //                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/static.dart:10:12: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/static.ray:10:12: Context: This is the inherited member.
 //   void set extendedInstanceDeclaredStaticSetter(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/static.dart:64:19: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/static.ray:64:19: Error: Can't declare a member that conflicts with an inherited one.
 //   static void set extendedInstanceGetterDeclaredStaticSetter(int value) {}
 //                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/static.dart:13:11: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/static.ray:13:11: Context: This is the inherited member.
 //   int get extendedInstanceGetterDeclaredStaticSetter => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/static.dart:67:18: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/static.ray:67:18: Error: Can't declare a member that conflicts with an inherited one.
 //   static int get extendedInstanceSetterDeclaredStaticGetter => 0;
 //                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/static.dart:16:12: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/static.ray:16:12: Context: This is the inherited member.
 //   void set extendedInstanceSetterDeclaredStaticGetter(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/static.dart:70:15: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/static.ray:70:15: Error: Can't declare a member that conflicts with an inherited one.
 //   static void mixedInInstanceDeclaredStaticMethod() {}
 //               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/static.dart:27:8: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/static.ray:27:8: Context: This is the inherited member.
 //   void mixedInInstanceDeclaredStaticMethod() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/static.dart:73:15: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/static.ray:73:15: Error: Can't declare a member that conflicts with an inherited one.
 //   static void implementedInstanceDeclaredStaticMethod() {}
 //               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/static.dart:38:8: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/static.ray:38:8: Context: This is the inherited member.
 //   void implementedInstanceDeclaredStaticMethod() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/static.dart:76:19: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/static.ray:76:19: Error: Can't declare a member that conflicts with an inherited one.
 //   static void set implementedInstanceDeclaredStaticSetter(int value) {}
 //                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/static.dart:41:12: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/static.ray:41:12: Context: This is the inherited member.
 //   void set implementedInstanceDeclaredStaticSetter(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/static.dart:79:19: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/static.ray:79:19: Error: Can't declare a member that conflicts with an inherited one.
 //   static void set implementedInstanceGetterDeclaredStaticSetter(int value) {}
 //                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/static.dart:44:11: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/static.ray:44:11: Context: This is the inherited member.
 //   int get implementedInstanceGetterDeclaredStaticSetter => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/static.dart:82:18: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/hierarchy/static.ray:82:18: Error: Can't declare a member that conflicts with an inherited one.
 //   static int get implementedInstanceSetterDeclaredStaticGetter => 0;
 //                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/static.dart:47:12: Context: This is the inherited member.
+// pkg/front_end/testcases/general/hierarchy/static.ray:47:12: Context: This is the inherited member.
 //   void set implementedInstanceSetterDeclaredStaticGetter(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //

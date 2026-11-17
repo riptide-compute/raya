@@ -7,15 +7,15 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "lib1.dart";
+      main.ray: |
+        import "lib1.ray";
         main() {
           libMethod();
         }
-      lib1.dart: |
-        import "lib2.dart";
+      lib1.ray: |
+        import "lib2.ray";
         class Foo {
           factory Foo() = Bar;
         }
@@ -23,20 +23,20 @@ worlds:
           Foo foo = new Foo();
           Bar bar = new Bar();
         }
-      lib2.dart: |
-        import "lib1.dart";
+      lib2.ray: |
+        import "lib1.ray";
         class Bar implements Foo {
           Bar();
         }
     expectedLibraryCount: 3
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - lib1.dart
+      - lib1.ray
     sources:
-      lib1.dart: |
-        import "lib2.dart";
+      lib1.ray: |
+        import "lib2.ray";
         class Foo {
           factory Foo() = Bar;
         }

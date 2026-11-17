@@ -39,7 +39,7 @@
           "name": "someStaticMethod"
         }
       ],
-      "uri": "package:record_use_test/named_both.dart"
+      "uri": "package:record_use_test/named_both.ray"
     }
   ],
   "loading_units": [

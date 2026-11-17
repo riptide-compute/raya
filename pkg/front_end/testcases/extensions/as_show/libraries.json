@@ -3,7 +3,7 @@
     "comment:0": "This adds to the default libraries found in the platform.",
     "libraries": {
       "test": {
-        "uri": "origin_lib.dart"
+        "uri": "origin_lib.ray"
       }
     }
   }

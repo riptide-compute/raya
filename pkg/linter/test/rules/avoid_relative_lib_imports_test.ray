@@ -1,0 +1,61 @@
+// Copyright (c) 2023, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import '../rule_test_support.ray';
+
+void main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(AvoidRelativeLibImportsTest);
+  });
+}
+
+@reflectiveTest
+class AvoidRelativeLibImportsTest extends LintRuleTest {
+  @override
+  String get lintRule => LintNames.avoid_relative_lib_imports;
+
+  @override
+  void setUp() {
+    newPackage('foo').addFile('lib/foo.ray', r'''
+class Foo {}
+''');
+    super.setUp();
+  }
+
+  test_externalPackage() async {
+    await assertNoDiagnostics(r'''
+/// This provides [Foo].
+import 'package:foo/foo.ray';
+''');
+  }
+
+  test_samePackage_relativeUri() async {
+    newFile('$testPackageLibPath/lib.ray', r'''
+class C {}
+''');
+    await assertDiagnosticsInTestDirFromMarkup(r'''
+/// This provides [C].
+import [!'../lib/lib.ray'!];
+''');
+  }
+
+  test_samePackage_relativeUri_inPart() async {
+    newFile('$testPackageLibPath/lib.ray', r'''
+class C {}
+''');
+
+    newFile('$testPackageRootPath/test/a.ray', r'''
+part 'test.ray';
+''');
+
+    await assertDiagnosticsInTestDirFromMarkup(r'''
+part of 'a.ray';
+
+/// This provides [C].
+import [!'../lib/lib.ray'!];
+''');
+  }
+}

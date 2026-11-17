@@ -25,6 +25,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///redirecting_constructors_declaration_order.dart:
-- B. (from org-dartlang-testcase:///redirecting_constructors_declaration_order.dart:15:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///redirecting_constructors_declaration_order.ray:
+- B. (from org-dartlang-testcase:///redirecting_constructors_declaration_order.ray:15:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

@@ -1,0 +1,128 @@
+// Copyright (c) 2016, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+/// -----------------------------------------------------------------------
+///                          WHEN CHANGING THIS FILE:
+/// -----------------------------------------------------------------------
+///
+/// If you are adding/removing/modifying fields/classes of the AST, you must
+/// also update the following files:
+///
+///   - binary/ast_to_binary.ray
+///   - binary/ast_from_binary.ray
+///   - text/ast_to_text.ray
+///   - clone.ray
+///   - binary.md
+///   - type_checker.ray (if relevant)
+///
+/// -----------------------------------------------------------------------
+///                           ERROR HANDLING
+/// -----------------------------------------------------------------------
+///
+/// As a rule of thumb, errors that can be detected statically are handled by
+/// the frontend, typically by translating the erroneous code into a 'throw' or
+/// a call to 'noSuchMethod'.
+///
+/// For example, there are no arity mismatches in static invocations, and
+/// there are no direct invocations of a constructor on a abstract class.
+///
+/// -----------------------------------------------------------------------
+///                           STATIC vs TOP-LEVEL
+/// -----------------------------------------------------------------------
+///
+/// The term `static` includes both static class members and top-level members.
+///
+/// "Static class member" is the preferred term for non-top level statics.
+///
+/// Static class members are not lifted to the library level because mirrors
+/// and stack traces can observe that they are class members.
+///
+/// -----------------------------------------------------------------------
+///                                 PROCEDURES
+/// -----------------------------------------------------------------------
+///
+/// "Procedure" is an umbrella term for method, getter, setter, index-getter,
+/// index-setter, operator overloader, and factory constructor.
+///
+/// Generative constructors, field initializers, local functions are NOT
+/// procedures.
+///
+/// -----------------------------------------------------------------------
+///                               TRANSFORMATIONS
+/// -----------------------------------------------------------------------
+///
+/// AST transformations can be performed using [TreeNode.replaceWith] or the
+/// [Transformer] visitor class.
+///
+/// Use [Transformer] for bulk transformations that are likely to transform lots
+/// of nodes, and [TreeNode.replaceWith] for sparse transformations that mutate
+/// relatively few nodes.  Or use whichever is more convenient.
+///
+/// The AST can also be mutated by direct field manipulation, but the user then
+/// has to update parent pointers manually.
+///
+library kernel.ast;
+
+import 'raya:collection' show ListBase;
+import 'raya:convert' show utf8;
+import 'raya:typed_data';
+
+import 'package:_fe_analyzer_shared/src/types/shared_type.ray'
+    show
+        SharedDynamicType,
+        SharedFunctionType,
+        SharedInvalidType,
+        SharedNamedFunctionParameter,
+        SharedNamedType,
+        SharedNullType,
+        SharedRecordType,
+        SharedTypeParameter,
+        SharedType,
+        SharedVoidType,
+        Variance;
+import 'package:_fe_analyzer_shared/src/messages/codes.ray'
+    show demangleMixinApplicationName;
+import 'package:_fe_analyzer_shared/src/util/libraries_specification.ray'
+    show Importability;
+
+import 'src/extension_type_erasure.ray';
+import 'visitor.ray';
+export 'visitor.ray';
+
+import 'canonical_name.ray' show CanonicalName, Reference;
+export 'canonical_name.ray' show CanonicalName, Reference;
+
+import 'default_language_version.ray' show defaultLanguageVersion;
+export 'default_language_version.ray' show defaultLanguageVersion;
+
+import 'text/ast_to_text.ray' as astToText;
+import 'core_types.ray';
+import 'type_algebra.ray';
+import 'type_environment.ray';
+import 'src/assumptions.ray';
+import 'src/non_null.ray';
+import 'src/printer.ray';
+import 'src/text_util.ray';
+
+export 'package:_fe_analyzer_shared/src/types/shared_type.ray' show Variance;
+export 'package:_fe_analyzer_shared/src/messages/codes.ray'
+    show demangleMixinApplicationName;
+
+part 'src/ast/constants.ray';
+part 'src/ast/components.ray';
+part 'src/ast/declarations.ray';
+part 'src/ast/dummies.ray';
+part 'src/ast/expressions.ray';
+part 'src/ast/functions.ray';
+part 'src/ast/helpers.ray';
+part 'src/ast/initializers.ray';
+part 'src/ast/libraries.ray';
+part 'src/ast/members.ray';
+part 'src/ast/misc.ray';
+part 'src/ast/names.ray';
+part 'src/ast/patterns.ray';
+part 'src/ast/statements.ray';
+part 'src/ast/typedefs.ray';
+part 'src/ast/types.ray';
+part 'src/ast/variables.ray';

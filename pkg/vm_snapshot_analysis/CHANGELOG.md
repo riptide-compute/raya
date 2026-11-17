@@ -57,7 +57,7 @@ object from precompiler trace.
 a `Map` object containing the diff data.
 
 ## 0.5.2
-- Add support for package paths that look like `package:foo.bar.baz/src/foobar.dart`
+- Add support for package paths that look like `package:foo.bar.baz/src/foobar.ray`
 - Move `commands` back to lib.
 
 ## 0.5.0+1
@@ -77,7 +77,7 @@ information is available.
 - Add `buildComparisonTreemap` for constructing treemap representing the diff
 between two size profiles.
 - Implemented support for extracting call graph information from the AOT
-compiler trace (`--trace-precompiler-to` flag), see `precompiler_trace.dart`.
+compiler trace (`--trace-precompiler-to` flag), see `precompiler_trace.ray`.
 - New command `explain dynamic-calls` which estimates the impact of different
 dynamic calls on the resulting AOT snapshot size using information from the
 size dump (e.g. V8 snapshot profile) and AOT compiler trace.

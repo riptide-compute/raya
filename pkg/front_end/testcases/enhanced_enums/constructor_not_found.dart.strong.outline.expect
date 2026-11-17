@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/enhanced_enums/constructor_not_found.dart:6:3: Error: Couldn't find constructor 'T'.
+// pkg/front_end/testcases/enhanced_enums/constructor_not_found.ray:6:3: Error: Couldn't find constructor 'T'.
 //   t;
 //   ^
 //
-// pkg/front_end/testcases/enhanced_enums/constructor_not_found.dart:12:5: Error: Couldn't find constructor 'S.named'.
+// pkg/front_end/testcases/enhanced_enums/constructor_not_found.ray:12:5: Error: Couldn't find constructor 'S.named'.
 //   s.named();
 //     ^
 //
@@ -14,7 +14,7 @@ import self as self;
 import "raya:core" as core;
 
 class T extends core::_Enum /*isEnum*/  {
-  enum-element static const field self::T t = invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_not_found.dart:6:3: Error: Couldn't find constructor 'T'.
+  enum-element static const field self::T t = invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_not_found.ray:6:3: Error: Couldn't find constructor 'T'.
   t;
   ^";
   static const field core::List<self::T> values = const <self::T>[self::T::t];
@@ -25,7 +25,7 @@ class T extends core::_Enum /*isEnum*/  {
     return "T.${this.{core::_Enum::_name}{core::String}}";
 }
 class S extends core::_Enum /*isEnum*/  {
-  enum-element static const field self::S s = invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_not_found.dart:12:5: Error: Couldn't find constructor 'S.named'.
+  enum-element static const field self::S s = invalid-expression "pkg/front_end/testcases/enhanced_enums/constructor_not_found.ray:12:5: Error: Couldn't find constructor 'S.named'.
   s.named();
     ^^^^^";
   static const field core::List<self::S> values = const <self::S>[self::S::s];

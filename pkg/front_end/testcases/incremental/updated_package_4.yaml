@@ -8,15 +8,15 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "package:example/b.dart";
+      main.ray: |
+        import "package:example/b.ray";
         main() {
           print("hello");
           b();
         }
-      package/b.dart: |
+      package/b.ray: |
         b() {
           print("hello from package");
         }
@@ -32,7 +32,7 @@ worlds:
         }
     expectedLibraryCount: 2
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     checkInvalidatedFiles: false

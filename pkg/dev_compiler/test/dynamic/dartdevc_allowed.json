@@ -1,8 +1,8 @@
 {
-  "pkg/dev_compiler/lib/src/kernel/expression_compiler_worker.dart": {
+  "pkg/dev_compiler/lib/src/kernel/expression_compiler_worker.ray": {
     "Dynamic invocation of '[]'.": 3
   },
-  "pkg/dev_compiler/lib/src/js_ast/template.dart": {
+  "pkg/dev_compiler/lib/src/js_ast/template.ray": {
     "Dynamic invocation of '[]'.": 10,
     "Dynamic invocation of 'toAssignExpression'.": 1
   }

@@ -161,6 +161,6 @@ constants  {
 }
 
 Extra constant evaluation status:
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///issue50931.dart:6:3 -> IntConstant(-1)
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///issue50931.dart:25:3 -> IntConstant(-1)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///issue50931.ray:6:3 -> IntConstant(-1)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///issue50931.ray:25:3 -> IntConstant(-1)
 Extra constant evaluation: evaluated: 107, effectively constant: 2

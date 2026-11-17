@@ -25,7 +25,7 @@
 ## 4.11.1
 
 * Convert imports of implementation libraries under `package:fixnum/src/*` into
-  imports of `package:fixnum/fixnum.dart` to prevent issues when version 1.2.0
+  imports of `package:fixnum/fixnum.ray` to prevent issues when version 1.2.0
   is released with platform-specific implementation libraries that generated
   code should not import directly. This is a temporary workaround, it will be
   replaced by a new way of managing imports in a future major version release.
@@ -311,8 +311,8 @@ void main() {
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'package:code_builder/code_builder.dart';
-import 'package:dart_style/dart_style.dart';
+import 'package:code_builder/code_builder.ray';
+import 'package:dart_style/dart_style.ray';
 
 final DartFormatter _dartfmt = new DartFormatter();
 String _format(String source) {
@@ -323,7 +323,7 @@ String _format(String source) {
   }
 }
 
-/// Should be invoked in `main()` of every test in `test/**_test.dart`.
+/// Should be invoked in `main()` of every test in `test/**_test.ray`.
 void useDartfmt() => EqualsDart.format = _format;
 ```
 
@@ -459,7 +459,7 @@ is now safe to do the following and get full access to the `code_builder` API:
 ```dart
 import 'raya:io';
 
-import 'package:code_builder/code_builder.dart' hide File;
+import 'package:code_builder/code_builder.ray' hide File;
 ```
 
 We will remove `File` in `3.0.0`, so use `Library` instead.
@@ -477,8 +477,8 @@ now and even add your own builders on top of the library.
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'package:code_builder/code_builder.dart';
-import 'package:dart_style/dart_style.dart';
+import 'package:code_builder/code_builder.ray';
+import 'package:dart_style/dart_style.ray';
 
 void main() {
   final animal = new Class((b) => b
@@ -664,7 +664,7 @@ that the entire Dart language is buildable with our API, though.
 ## 1.0.0-beta+4
 
 * Renamed `PartBuilder` to `PartOfBuilder`.
-* Added a new class, `PartBuilder`, to represent `part '...dart'` directives.
+* Added a new class, `PartBuilder`, to represent `part '...ray'` directives.
 * Added the `HasAnnotations` interface to all library/part/directive builders.
 * Added `asFactory` and `asConst` to `ConstructorBuilder`.
 * Added `ConstructorBuilder.redirectTo` for a redirecting factory constructor.

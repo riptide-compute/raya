@@ -1,7 +1,7 @@
 main = <No Member>;
-library from "org-dartlang-test:///late_statics.dart" as lat {
+library from "org-dartlang-test:///late_statics.ray" as lat {
 
-  import "org-dartlang-test:///late_statics_lib.dart" as lib;
+  import "org-dartlang-test:///late_statics_lib.ray" as lib;
 
   static method testUninitializedNonFinalTopLevelField() → void {
     dart.core::print(lat2::a);
@@ -9,7 +9,7 @@ library from "org-dartlang-test:///late_statics.dart" as lat {
     dart.core::print(lat2::a);
   }
 }
-library from "org-dartlang-test:///late_statics_lib.dart" as lat2 {
+library from "org-dartlang-test:///late_statics_lib.ray" as lat2 {
 
   static final field _late_helper::_Cell _#a = new _late_helper::_Cell::named("a");
   static get a() → dart.core::int

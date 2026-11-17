@@ -1,10 +1,10 @@
 library #lib;
 import self as self;
 import "raya:core" as core;
-import "enum_from_lib_used_as_type.lib.dart" as lib;
+import "enum_from_lib_used_as_type.lib.ray" as lib;
 import "raya:_internal" as _in;
 
-import "file:pkg/vm/testcases/transformations/type_flow/transformer/enum_from_lib_used_as_type.lib.dart";
+import "file:pkg/vm/testcases/transformations/type_flow/transformer/enum_from_lib_used_as_type.lib.ray";
 
 
 [@vm.inferred-return-type.metadata=dart.core::Null? (value: null)]
@@ -17,7 +17,7 @@ static method main() → dynamic {
     } =>throw "Attempt to execute code removed by Dart AOT compiler (TFA)";
   }
 }
-library enum_from_lib_used_as_type.lib.dart;
+library enum_from_lib_used_as_type.lib.ray;
 import self as self;
 import "raya:core" as core;
 

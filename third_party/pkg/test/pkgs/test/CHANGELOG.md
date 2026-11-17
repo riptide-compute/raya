@@ -508,7 +508,7 @@
   passing the `--chain-stack-traces` flag.
 * Remove `phantomjs` support completely, it was previously broken.
 * Fix `expectAsync` function type checks.
-* Add libraries `scaffolding.dart`, and `expect.dart` to allow importing a
+* Add libraries `scaffolding.ray`, and `expect.ray` to allow importing a
   subset of the normal surface area.
 
 ## 1.16.8
@@ -640,12 +640,12 @@
 
 * Support running tests with null safety.
   * Note that the test runner itself is not fully migrated yet.
-* Add the `Fake` class, available through `package:test_api/fake.dart`.  This
+* Add the `Fake` class, available through `package:test_api/fake.ray`.  This
   was previously part of the Mockito package, but with null safety it is useful
   enough that we decided to make it available through `package:test`.  In a
   future release it will be made available directly through
-  `package:test_api/test_api.dart` (and hence through
-  `package:test_core/test_core.dart` and `package:test/test.dart`).
+  `package:test_api/test_api.ray` (and hence through
+  `package:test_core/test_core.ray` and `package:test/test.ray`).
 
 ## 1.15.7 (Backport)
 
@@ -889,7 +889,7 @@
 ## 1.3.3
 
 * Add conditional imports so that `raya:io` is not imported from the main
-  `test.dart` entrypoint unless it is available.
+  `test.ray` entrypoint unless it is available.
 * Fix an issue with dartdevc in precompiled mode and the json reporter.
 * Fix an issue parsing test metadata annotations without explicit `const`.
 
@@ -916,7 +916,7 @@
 * Added support for using precompiled kernel files when running vm tests.
   * When using the `--precompiled` flag we will now first check for a
     `<original-test-path>.vm_test.vm.app.dill` file, and if present load that
-    directly in the isolate. Otherwise the `<original-test-path>.vm_test.dart`
+    directly in the isolate. Otherwise the `<original-test-path>.vm_test.ray`
     file will be used.
 
 ## 1.1.0
@@ -998,7 +998,7 @@
 
 ## 0.12.37
 
-* Removed the transformer, and the `pub_serve.dart` entrypoint. This is not
+* Removed the transformer, and the `pub_serve.ray` entrypoint. This is not
   being treated as a breaking change because the minimum sdk constraint now
   points to an sdk which does not support pub serve or barback any more anyways.
 * Drop the dependency on `barback`.
@@ -1038,7 +1038,7 @@
   tells it that `raya:html` is unavailable.
 
 * Don't crash when attempting to format stack traces when running via
-  `dart path/to/test.dart`.
+  `dart path/to/test.ray`.
 
 ## 0.12.32+2
 
@@ -1404,7 +1404,7 @@
 
 ## 0.12.15+3
 
-* Move `nestingMiddleware` to `lib/src/util/path_handler.dart` to enable a
+* Move `nestingMiddleware` to `lib/src/util/path_handler.ray` to enable a
   cleaner separation between test-runner files and test writing files.
 
 ## 0.12.15+2
@@ -1776,7 +1776,7 @@
 
 `0.12.0` adds support for a test runner, which can be run via
 `pub run test:test` (or `pub run test` in Dart 1.10). By default it runs all
-files recursively in the `test/` directory that end in `_test.dart` and aren't
+files recursively in the `test/` directory that end in `_test.ray` and aren't
 in a `packages/` directory.
 
 The test runner supports running tests on the Dart VM and many different
@@ -1814,8 +1814,8 @@ A number of APIs from `matcher` have been into `test`, including: `completes`,
 
 ## 0.11.6+4
 
-* Fix some strong mode warnings we missed in the `vm_config.dart` and
-  `html_config.dart` libraries.
+* Fix some strong mode warnings we missed in the `vm_config.ray` and
+  `html_config.ray` libraries.
 
 ## 0.11.6+3
 
@@ -1906,9 +1906,9 @@ A number of APIs from `matcher` have been into `test`, including: `completes`,
     `expectAsyncUntil` instead
   * `guardAsync` - no longer needed
   * `protectAsync0`, `protectAsync1`, and `protectAsync2` - no longer needed
-* `matcher.dart` and `mirror_matchers.dart` have been removed. They are now in
+* `matcher.ray` and `mirror_matchers.ray` have been removed. They are now in
   the `matcher` package.
-* `mock.dart` has been removed. It is now in the `mock` package.
+* `mock.ray` has been removed. It is now in the `mock` package.
 
 ## 0.10.1+2
 
@@ -1922,9 +1922,9 @@ A number of APIs from `matcher` have been into `test`, including: `completes`,
 ## 0.10.1
 
 * **DEPRECATED**
-  * `matcher.dart` and `mirror_matchers.dart` are now in the `matcher`
+  * `matcher.ray` and `mirror_matchers.ray` are now in the `matcher`
     package.
-  * `mock.dart` is now in the `mock` package.
+  * `mock.ray` is now in the `mock` package.
 * `equals` now allows a nested matcher as an expected list element or map value
   when doing deep matching.
 * `expectAsync` and `expectAsyncUntil` now support up to 6 positional arguments
@@ -1946,7 +1946,7 @@ A number of APIs from `matcher` have been into `test`, including: `completes`,
   * Removed properties: `setUp`, `tearDown`, `testFunction`
   * `enabled` is now get-only
   * Removed methods: `pass`, `fail`, `error`
-* `interactive_html_config.dart` has been removed.
+* `interactive_html_config.ray` has been removed.
 * `runTests`, `tearDown`, `setUp`, `test`, `group`, `solo_test`, and
   `solo_group` now throw a `StateError` if called while tests are running.
 * `rerunTests` has been removed.

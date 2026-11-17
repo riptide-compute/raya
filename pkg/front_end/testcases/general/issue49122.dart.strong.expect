@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue49122.dart:8:8: Error: A function expression can't have a name.
+// pkg/front_end/testcases/general/issue49122.ray:8:8: Error: A function expression can't have a name.
 //   test(bar() { print(bar); });
 //        ^^^
 //
@@ -16,7 +16,7 @@ static method test2() → void {
     function bar() → Null {
       core::print(bar);
     }
-  } =>invalid-expression "pkg/front_end/testcases/general/issue49122.dart:8:8: Error: A function expression can't have a name.
+  } =>invalid-expression "pkg/front_end/testcases/general/issue49122.ray:8:8: Error: A function expression can't have a name.
   test(bar() { print(bar); });
        ^");
 }

@@ -2,10 +2,10 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/invalid_override_fewer_named.dart:10:3: Error: The method 'Sub.foo' has fewer named arguments than those of overridden method 'Super.foo'.
+// pkg/front_end/testcases/general/invalid_override_fewer_named.ray:10:3: Error: The method 'Sub.foo' has fewer named arguments than those of overridden method 'Super.foo'.
 //   foo({num? x}) {}
 //   ^
-// pkg/front_end/testcases/general/invalid_override_fewer_named.dart:6:3: Context: This is the overridden method ('foo').
+// pkg/front_end/testcases/general/invalid_override_fewer_named.ray:6:3: Context: This is the overridden method ('foo').
 //   foo({num? x, String? y}) {}
 //   ^
 //

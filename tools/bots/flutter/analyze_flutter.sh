@@ -43,7 +43,7 @@ analyze_flutter_sdk() {
 
   echo Analyzing mega gallery...
   mkdir gallery
-  $dart dev/tools/mega_gallery.dart --out gallery
+  $dart dev/tools/mega_gallery.ray --out gallery
   pushd gallery
   ../bin/flutter analyze --watch --benchmark --dart-sdk $sdk
   popd
@@ -71,7 +71,7 @@ analyze_flutter_packages() {
   # Use --downgrade to avoid potential breakage from transitive
   # dependency publishing. See
   # https://github.com/flutter/flutter/issues/129633
-  $dart run script/tool/bin/flutter_plugin_tools.dart analyze \
+  $dart run script/tool/bin/flutter_plugin_tools.ray analyze \
     --downgrade \
     --analysis-sdk $sdk \
     --custom-analysis=script/configs/custom_analysis.yaml \

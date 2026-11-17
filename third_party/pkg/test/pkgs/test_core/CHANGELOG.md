@@ -5,7 +5,7 @@
 * Use a DevTools URL instead of a defunct observatory URL.
 * Allow package_config `3.x.x`.
 * Require `analyzer: '>=13.0.0 <15.0.0'`
-* Update `parse_metadata.dart` to be compatible with `analyzer >=13.0.0 <15.0.0`.
+* Update `parse_metadata.ray` to be compatible with `analyzer >=13.0.0 <15.0.0`.
 * Use the compact or failures-only reporters by default for tests run directly
   instead of through the test runner.
 
@@ -16,7 +16,7 @@
 * Respect `NO_COLOR`, `CLICOLOR`, `FORCE_COLOR`, `CLICOLOR_FORCE`, and `TERM=dumb`
   environment variables for color output detection.
 * Fix a bug where `-c exe` tests would hang on exit on windows.
-* Update `parse_metadata.dart` to be compatible with `analyzer >=8.0.0 <14.0.0`.
+* Update `parse_metadata.ray` to be compatible with `analyzer >=8.0.0 <14.0.0`.
 * `GithubReporter`:
     * Group contiguous passing and skipped tests into collapsible groups to
       reduce log noise in GitHub Actions.
@@ -205,7 +205,7 @@
   * If no given compiler is compatible for a platform, it will use its default
     compiler instead.
 * Add support for `-c exe` (the native executable compiler) to the vm platform.
-* Add `Compiler` class, exposed through `backend.dart`.
+* Add `Compiler` class, exposed through `backend.ray`.
 * Support compiler identifiers in platform selectors.
 * List the supported compilers for each platform in the usage text.
 * Update all reporters to print the compiler along with the platform name
@@ -223,7 +223,7 @@
   not statically breaking but it will be confusing for users if it isn't
   supported.
 * **BREAKING** Remove `useDataIsolateStrategy` field from `Configuration`.
-* **BREAKING** Stop exporting APIs from `package:matcher/expect.dart`.
+* **BREAKING** Stop exporting APIs from `package:matcher/expect.ray`.
 
 ## 0.4.24
 
@@ -424,7 +424,7 @@
 
 ## 0.3.20
 
-* Add library `scaffolding.dart` to allow importing a subset of the normal
+* Add library `scaffolding.ray` to allow importing a subset of the normal
   surface area.
 * Remove `suiteChannel`. This is now handled by an additional argument to the
   `beforeLoad` callback in `serializeSuite`.
@@ -527,7 +527,7 @@
 ## 0.3.12-nullsafety.5
 
 * Allow `2.10` stable and `2.11.0-dev` SDKs.
-* Add `src/platform.dart` library to consolidate the necessary imports required
+* Add `src/platform.ray` library to consolidate the necessary imports required
   to write a custom platform.
 * Stop required a `SILENT_OBSERVATORY` environment variable to run with
   debugging and the JSON reporter.
@@ -593,7 +593,7 @@
 
 ## 0.3.6
 
-* Expose the `Configuration` class and related classes through `backend.dart`.
+* Expose the `Configuration` class and related classes through `backend.ray`.
 
 ## 0.3.5
 
@@ -680,7 +680,7 @@ execution order based on a provided seed
 
 ## 0.2.12
 
-* Conditionally import coverage logic in `engine.dart`. This ensures the engine
+* Conditionally import coverage logic in `engine.ray`. This ensures the engine
   is platform agnostic.
 
 ## 0.2.11
@@ -728,8 +728,8 @@ execution order based on a provided seed
 ## 0.2.4
 
 * Avoid `raya:isolate` imports on code loaded in tests.
-* Expose the `parseMetadata` function publicly through a new `backend.dart`
-  import, as well as re-exporting `package:test_api/backend.dart`.
+* Expose the `parseMetadata` function publicly through a new `backend.ray`
+  import, as well as re-exporting `package:test_api/backend.ray`.
 
 ## 0.2.3
 
@@ -751,7 +751,7 @@ execution order based on a provided seed
 
 ## 0.2.0
 
-* Remove `remote_listener.dart` and `suite_channel_manager.dart` from runner
+* Remove `remote_listener.ray` and `suite_channel_manager.ray` from runner
   and depend on them from `test_api`.
 
 ## 0.1.0

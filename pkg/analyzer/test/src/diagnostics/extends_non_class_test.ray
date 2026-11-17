@@ -1,0 +1,421 @@
+// Copyright (c) 2019, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import '../dart/resolution/context_collection_resolution.ray';
+
+main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(ExtendsNonClassTest);
+  });
+}
+
+@reflectiveTest
+class ExtendsNonClassTest extends PubPackageResolutionTest {
+  test_class_dynamic() async {
+    var result = await resolveTestCodeWithDiagnostics(r'''
+class A extends dynamic {}
+//              ^^^^^^^
+// [diag.extendsNonClass] Classes can only extend other classes.
+''');
+
+    var node = result.findNode.singleExtendsClause;
+    assertResolvedNodeText(node, r'''
+ExtendsClause
+  extendsKeyword: extends
+  superclass: NamedType
+    name: dynamic
+    element: dynamic
+    type: dynamic
+''');
+  }
+
+  test_class_enum() async {
+    var result = await resolveTestCodeWithDiagnostics(r'''
+enum E { ONE }
+class A extends E {}
+//              ^
+// [diag.extendsNonClass] Classes can only extend other classes.
+''');
+
+    var node = result.findNode.singleExtendsClause;
+    assertResolvedNodeText(node, r'''
+ExtendsClause
+  extendsKeyword: extends
+  superclass: NamedType
+    name: E
+    element: <testLibrary>::@enum::E
+    type: E
+''');
+  }
+
+  test_class_extensionType() async {
+    var result = await resolveTestCodeWithDiagnostics(r'''
+extension type A(int it) {}
+class B extends A {}
+//              ^
+// [diag.extendsNonClass] Classes can only extend other classes.
+''');
+
+    var node = result.findNode.singleExtendsClause;
+    assertResolvedNodeText(node, r'''
+ExtendsClause
+  extendsKeyword: extends
+  superclass: NamedType
+    name: A
+    element: <testLibrary>::@extensionType::A
+    type: A
+''');
+  }
+
+  test_class_mixin() async {
+    var result = await resolveTestCodeWithDiagnostics(r'''
+mixin M {}
+class A extends M {}
+//              ^
+// [diag.extendsNonClass] Classes can only extend other classes.
+''');
+
+    var node = result.findNode.singleExtendsClause;
+    assertResolvedNodeText(node, r'''
+ExtendsClause
+  extendsKeyword: extends
+  superclass: NamedType
+    name: M
+    element: <testLibrary>::@mixin::M
+    type: M
+''');
+  }
+
+  test_class_variable() async {
+    var result = await resolveTestCodeWithDiagnostics(r'''
+int v = 0;
+class A extends v {}
+//              ^
+// [diag.extendsNonClass] Classes can only extend other classes.
+''');
+
+    var node = result.findNode.singleExtendsClause;
+    assertResolvedNodeText(node, r'''
+ExtendsClause
+  extendsKeyword: extends
+  superclass: NamedType
+    name: v
+    element: <testLibrary>::@getter::v
+    type: InvalidType
+''');
+  }
+
+  test_class_variable_generic() async {
+    var result = await resolveTestCodeWithDiagnostics(r'''
+int v = 0;
+class A extends v<int> {}
+//              ^
+// [diag.extendsNonClass] Classes can only extend other classes.
+''');
+
+    var node = result.findNode.singleExtendsClause;
+    assertResolvedNodeText(node, r'''
+ExtendsClause
+  extendsKeyword: extends
+  superclass: NamedType
+    name: v
+    typeArguments: TypeArgumentList
+      leftBracket: <
+      arguments
+        NamedType
+          name: int
+          element: raya:core::@class::int
+          type: int
+      rightBracket: >
+    element: <testLibrary>::@getter::v
+    type: InvalidType
+''');
+  }
+
+  test_Never() async {
+    var result = await resolveTestCodeWithDiagnostics(r'''
+class A extends Never {}
+//              ^^^^^
+// [diag.extendsNonClass] Classes can only extend other classes.
+''');
+
+    var node = result.findNode.singleExtendsClause;
+    assertResolvedNodeText(node, r'''
+ExtendsClause
+  extendsKeyword: extends
+  superclass: NamedType
+    name: Never
+    element: Never
+    type: Never
+''');
+  }
+
+  test_undefined() async {
+    var result = await resolveTestCodeWithDiagnostics(r'''
+class C extends A {}
+//              ^
+// [diag.extendsNonClass] Classes can only extend other classes.
+''');
+
+    var node = result.findNode.singleExtendsClause;
+    assertResolvedNodeText(node, r'''
+ExtendsClause
+  extendsKeyword: extends
+  superclass: NamedType
+    name: A
+    element: <null>
+    type: InvalidType
+''');
+  }
+
+  test_undefined_ignore_import_prefix() async {
+    var result = await resolveTestCodeWithDiagnostics(r'''
+import 'a.ray' as p;
+//     ^^^^^^^^
+// [diag.uriDoesNotExist] Target of URI doesn't exist: 'a.ray'.
+
+class C extends p.A {}
+''');
+
+    var node = result.findNode.singleExtendsClause;
+    assertResolvedNodeText(node, r'''
+ExtendsClause
+  extendsKeyword: extends
+  superclass: NamedType
+    importPrefix: ImportPrefixReference
+      name: p
+      period: .
+      element: <testLibraryFragment>::@prefix::p
+    name: A
+    element: <null>
+    type: InvalidType
+''');
+  }
+
+  test_undefined_ignore_import_prefix_part() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+import 'x.ray' as p;
+part 'test.ray';
+''');
+
+    var result = await resolveTestCodeWithDiagnostics(r'''
+part of 'a.ray';
+class C extends p.A {}
+''');
+
+    var node = result.findNode.singleExtendsClause;
+    assertResolvedNodeText(node, r'''
+ExtendsClause
+  extendsKeyword: extends
+  superclass: NamedType
+    importPrefix: ImportPrefixReference
+      name: p
+      period: .
+      element: package:test/a.dart::<fragment>::@prefix::p
+    name: A
+    element: <null>
+    type: InvalidType
+''');
+  }
+
+  test_undefined_ignore_import_prefix_part2() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+part 'test.ray';
+''');
+
+    var result = await resolveTestCodeWithDiagnostics(r'''
+part of 'a.ray';
+import 'x.ray' as p;
+//     ^^^^^^^^
+// [diag.uriDoesNotExist] Target of URI doesn't exist: 'x.ray'.
+class C extends p.A {}
+''');
+
+    var node = result.findNode.singleExtendsClause;
+    assertResolvedNodeText(node, r'''
+ExtendsClause
+  extendsKeyword: extends
+  superclass: NamedType
+    importPrefix: ImportPrefixReference
+      name: p
+      period: .
+      element: package:test/a.dart::@fragment::package:test/test.dart::@prefix::p
+    name: A
+    element: <null>
+    type: InvalidType
+''');
+  }
+
+  test_undefined_ignore_import_show_it() async {
+    await resolveTestCodeWithDiagnostics(r'''
+import 'a.ray' show A;
+//     ^^^^^^^^
+// [diag.uriDoesNotExist] Target of URI doesn't exist: 'a.ray'.
+
+class C extends A {}
+''');
+  }
+
+  test_undefined_ignore_import_show_it_part() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+part 'test.ray';
+import 'x.ray' show A;
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+part of 'a.ray';
+class C extends A {}
+''');
+  }
+
+  test_undefined_ignore_import_show_it_part2() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+part 'test.ray';
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+part of 'a.ray';
+import 'x.ray' show A;
+//     ^^^^^^^^
+// [diag.uriDoesNotExist] Target of URI doesn't exist: 'x.ray'.
+class C extends A {}
+''');
+  }
+
+  test_undefined_ignore_import_show_it_part3() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+part 'b.ray';
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+part of 'a.ray';
+import 'x.ray' show A;
+part 'test.ray';
+''');
+
+    // This file is on the path with `b.ray`, so no error.
+    await resolveTestCodeWithDiagnostics(r'''
+part of 'b.ray';
+class C extends A {}
+''');
+  }
+
+  test_undefined_ignore_import_show_it_part4() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+part 'b.ray';
+part 'test.ray';
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+part of 'a.ray';
+import 'x.ray' show A;
+''');
+
+    // This file is not on the path with `b.ray`, so the error.
+    await resolveTestCodeWithDiagnostics(r'''
+part of 'a.ray';
+class C extends A {}
+//              ^
+// [diag.extendsNonClass] Classes can only extend other classes.
+''');
+  }
+
+  test_undefined_ignore_import_show_other() async {
+    await resolveTestCodeWithDiagnostics(r'''
+import 'a.ray' show B;
+//     ^^^^^^^^
+// [diag.uriDoesNotExist] Target of URI doesn't exist: 'a.ray'.
+
+class C extends A {}
+//              ^
+// [diag.extendsNonClass] Classes can only extend other classes.
+''');
+  }
+
+  test_undefined_ignore_part_exists_uriGenerated_nameIgnorable() async {
+    newFile('$testPackageLibPath/a.g.ray', r'''
+part of 'test.ray';
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+part 'a.g.ray';
+
+class C extends _$A {}
+//              ^^^
+// [diag.extendsNonClass] Classes can only extend other classes.
+''');
+  }
+
+  test_undefined_ignore_part_notExist_uriGenerated_nameIgnorable() async {
+    await resolveTestCodeWithDiagnostics(r'''
+part 'a.g.ray';
+//   ^^^^^^^^^^
+// [diag.uriHasNotBeenGenerated] Target of URI hasn't been generated: 'package:test/a.g.ray'.
+
+class C extends _$A {}
+''');
+  }
+
+  test_undefined_ignore_part_notExist_uriGenerated_nameNotIgnorable() async {
+    await resolveTestCodeWithDiagnostics(r'''
+part 'a.g.ray';
+//   ^^^^^^^^^^
+// [diag.uriHasNotBeenGenerated] Target of URI hasn't been generated: 'package:test/a.g.ray'.
+
+class C extends A {}
+//              ^
+// [diag.extendsNonClass] Classes can only extend other classes.
+''');
+  }
+
+  test_undefined_ignore_part_notExist_uriNotGenerated_nameIgnorable() async {
+    await resolveTestCodeWithDiagnostics(r'''
+part 'a.ray';
+//   ^^^^^^^^
+// [diag.uriDoesNotExist] Target of URI doesn't exist: 'package:test/a.ray'.
+
+class C extends _$A {}
+//              ^^^
+// [diag.extendsNonClass] Classes can only extend other classes.
+''');
+  }
+
+  test_undefined_ignore_part_notExist_uriNotGenerated_nameNotIgnorable() async {
+    await resolveTestCodeWithDiagnostics(r'''
+part 'a.ray';
+//   ^^^^^^^^
+// [diag.uriDoesNotExist] Target of URI doesn't exist: 'package:test/a.ray'.
+
+class C extends A {}
+//              ^
+// [diag.extendsNonClass] Classes can only extend other classes.
+''');
+  }
+
+  test_undefined_import_exists_prefixed() async {
+    var result = await resolveTestCodeWithDiagnostics(r'''
+import 'raya:math' as p;
+
+class C extends p.A {}
+//              ^^^
+// [diag.extendsNonClass] Classes can only extend other classes.
+''');
+
+    var node = result.findNode.singleExtendsClause;
+    assertResolvedNodeText(node, r'''
+ExtendsClause
+  extendsKeyword: extends
+  superclass: NamedType
+    importPrefix: ImportPrefixReference
+      name: p
+      period: .
+      element: <testLibraryFragment>::@prefix::p
+    name: A
+    element: <null>
+    type: InvalidType
+''');
+  }
+}

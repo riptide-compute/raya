@@ -1,8 +1,8 @@
 library test;
 
-import 'infer_statics_transitively3_a.dart' show a1, A;
+import 'infer_statics_transitively3_a.ray' show a1, A;
 
-import 'infer_statics_transitively3_a.dart' as p show a2, A;
+import 'infer_statics_transitively3_a.ray' as p show a2, A;
 
 const t1 = 1;
 

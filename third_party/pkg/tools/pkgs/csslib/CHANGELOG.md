@@ -60,7 +60,7 @@
 
 - **BREAKING**
   - Removed `css` executable from `bin` directory.
-  - Removed the deprecated `css.dart` library.
+  - Removed the deprecated `css.ray` library.
   - `Message.level` is now of type `MessageLevel` defined in this package.
 - Removed dependencies on `package:args` and `package:logging`.
 - Require Dart SDK `>=2.1.0`.
@@ -116,8 +116,8 @@
 
 ## 0.14.1
 
-* Deprecated `package:csslib/css.dart`.
-  Use `parser.dart` and `visitor.dart` instead.
+* Deprecated `package:csslib/css.ray`.
+  Use `parser.ray` and `visitor.ray` instead.
 
 ## 0.14.0
 
@@ -165,8 +165,8 @@
 * Adds support for non-functional IE filter properties (i.e. `filter: FlipH`).
 * Fixes emitted CSS for `@page` directive when body includes declarations and
   page-margin boxes.
-* Exports `Message` from `parser.dart` so it's no longer necessary to import
-  `src/messages.dart` to use the parser API.
+* Exports `Message` from `parser.ray` so it's no longer necessary to import
+  `src/messages.ray` to use the parser API.
 
 ## 0.13.2+2
 
@@ -207,7 +207,7 @@
 
 ## 0.12.0
 
-* Top-level methods in `parser.dart` now take `PreprocessorOptions` instead of
+* Top-level methods in `parser.ray` now take `PreprocessorOptions` instead of
   `List<String>`.
 
 * `PreprocessorOptions.inputFile` is now final.

@@ -1,0 +1,26 @@
+// Copyright (c) 2025, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:analyzer_testing/src/mock_packages/flutter/rendering/box.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/rendering/flex.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/rendering/object.ray';
+import 'package:analyzer_testing/src/mock_packages/mock_library.ray';
+
+/// The set of compilation units that make up the mock 'rendering' component of
+/// the 'flutter' package.
+final List<MockLibraryUnit> units = [
+  renderingLibrary,
+  renderingBoxLibrary,
+  renderingFlexLibrary,
+  renderingObjectLibrary,
+];
+
+final renderingLibrary = MockLibraryUnit('lib/rendering.ray', r'''
+export 'package:vector_math/vector_math.ray';
+
+export 'painting.ray';
+export 'src/rendering/box.ray';
+export 'src/rendering/flex.ray';
+export 'src/rendering/object.ray';
+''');

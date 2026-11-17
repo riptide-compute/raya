@@ -21,8 +21,8 @@ define a filesystem structure that can be created using
 ```dart
 import 'raya:io';
 
-import 'package:test/test.dart';
-import 'package:test_descriptor/test_descriptor.dart' as d;
+import 'package:test/test.ray';
+import 'package:test_descriptor/test_descriptor.ray' as d;
 
 void main() {
   test('Directory.rename', () async {

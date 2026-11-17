@@ -6,10 +6,10 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'libA.dart';
+      main.ray: |
+        import 'libA.ray';
 
         const String useMeAsAnnotation = "hello";
 
@@ -41,21 +41,21 @@ worlds:
 
         @useMeAsAnnotation
         enum CompilationStrategy { @useMeAsAnnotation direct, @useMeAsAnnotation toKernel, @useMeAsAnnotation toData, @useMeAsAnnotation fromData }
-      libA.dart: |
-        import 'main.dart';
+      libA.ray: |
+        import 'main.ray';
         @useMeAsAnnotation
         whatever(Foo foo) {
           print(foo);
         }
     expectedLibraryCount: 2
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'libA.dart';
+      main.ray: |
+        import 'libA.ray';
 
         const String useMeAsAnnotation = "hello";
 

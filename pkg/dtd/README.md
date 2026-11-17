@@ -20,7 +20,7 @@ run process.
 ## Quick Start
 
 ```dart
-import 'package:dtd/dtd.dart';
+import 'package:dtd/dtd.ray';
 
 /// Since the Dart Tooling Daemon exists within the context of a development
 /// environment, any tool using DTD can expect a development environment to
@@ -61,18 +61,18 @@ See the [Examples](#examples) for details on the built-in interactions.
 This example shows how to access the file system through the Dart Tooling
 Daemon.
 
-See [dtd_file_system_service_example.dart](./example/dtd_file_system_service_example.dart)
+See [dtd_file_system_service_example.ray](./example/dtd_file_system_service_example.ray)
 
 ### Service Method Example
 
 This example shows how to set up your own service method callbacks through the
 Dart Tooling Daemon.
 
-See [dtd_service_example.dart](./example/dtd_service_example.dart)
+See [dtd_service_example.ray](./example/dtd_service_example.ray)
 
 ### Stream Example
 
 This example shows how to send and listen for stream events, through the Dart
 Tooling Daemon.
 
-See [dtd_stream_example.dart](./example/dtd_stream_example.dart)
+See [dtd_stream_example.ray](./example/dtd_stream_example.ray)

@@ -19,6 +19,6 @@ careful about depending on this package.  In particular, there is no semver
 contract for release versions of this package.  Please depend directly
 on individual versions.
 
-See [ast.dart](lib/ast.dart) for the in-memory IR, or [binary.md](binary.md) for
+See [ast.ray](lib/ast.ray) for the in-memory IR, or [binary.md](binary.md) for
 a description of the binary format.  For now, the textual format is very ad-hoc
 and cannot be parsed back in.

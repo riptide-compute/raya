@@ -6,12 +6,12 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
+      main.ray: |
         import 'raya:ffi';
-        import 'lib.dart';
-        import 'lib2.dart';
+        import 'lib.ray';
+        import 'lib2.ray';
         class Foo implements Bar {
           const Foo({required this.bar});
           final HelperClass bar;
@@ -20,7 +20,7 @@ worlds:
           const factory Bar({required HelperClass bar}) = Foo;
         }
         class HelperClass implements Finalizable {}
-      lib.dart: |
+      lib.ray: |
         class FooX implements BarX {
           const FooX({required this.bar});
           final HelperClassX bar;
@@ -29,9 +29,9 @@ worlds:
           const factory BarX({required HelperClassX bar}) = FooX;
         }
         class HelperClassX {}
-      lib2.dart: |
-        import "main.dart";
-        import "lib.dart";
+      lib2.ray: |
+        import "main.ray";
+        import "lib.ray";
         void baz() {
           Bar bar = new Bar(bar: new HelperClass());
           print(bar);
@@ -41,41 +41,41 @@ worlds:
     expectedLibraryCount: 3
 
   # By having `worldType: updated` we force loading from "memory kernel".
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     compareWithFromScratch: true
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     expectedLibraryCount: 3
     advancedInvalidation: importsFfi
 
   # By having `worldType: updated` we force loading from "memory kernel".
-  # By invalidating lib2.dart we ensure we can use the redirecting factory that
+  # By invalidating lib2.ray we ensure we can use the redirecting factory that
   # is "from dill".
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     compareWithFromScratch: true
     expectInitializeFromDill: false
     invalidate:
-      - lib2.dart
+      - lib2.ray
     expectedLibraryCount: 3
     advancedInvalidation: bodiesOnly
 
   # By *NOT* having `worldType: updated` we force loading from
   # "serialized kernel".
-  # By invalidating lib2.dart we ensure we can use the redirecting factory that
+  # By invalidating lib2.ray we ensure we can use the redirecting factory that
   # is "from dill".
-  - entry: main.dart
+  - entry: main.ray
     expectInitializeFromDill: true
     compareWithFromScratch: true
     invalidate:
-      - lib2.dart
+      - lib2.ray
     sources:
-      main.dart: |
+      main.ray: |
         import 'raya:ffi';
-        import 'lib.dart';
-        import 'lib2.dart';
+        import 'lib.ray';
+        import 'lib2.ray';
         class Foo implements Bar {
           const Foo({required this.bar});
           final HelperClass bar;
@@ -84,7 +84,7 @@ worlds:
           const factory Bar({required HelperClass bar}) = Foo;
         }
         class HelperClass implements Finalizable {}
-      lib.dart: |
+      lib.ray: |
         class FooX implements BarX {
           const FooX({required this.bar});
           final HelperClassX bar;
@@ -93,9 +93,9 @@ worlds:
           const factory BarX({required HelperClassX bar}) = FooX;
         }
         class HelperClassX {}
-      lib2.dart: |
-        import "main.dart";
-        import "lib.dart";
+      lib2.ray: |
+        import "main.ray";
+        import "lib.ray";
         void baz() {
           Bar bar = new Bar(bar: new HelperClass());
           print(bar);

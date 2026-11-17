@@ -46,7 +46,7 @@ This release contains several **breaking changes**:
 
 * Split the json codec from info.dart.
 
-* Introduced `lib/binary_serialization.dart` a lighterweight
+* Introduced `lib/binary_serialization.ray` a lighterweight
   serialization/deserialization implementation. This will eventually be used by
   default by dart2js.
 
@@ -70,7 +70,7 @@ This release contains several **breaking changes**:
 
 ## 0.5.16
 
-* Split out IO dependency from `util.dart`, so all other utilities can be used
+* Split out IO dependency from `util.ray`, so all other utilities can be used
   on any platform.
 
 ## 0.5.15
@@ -78,7 +78,7 @@ This release contains several **breaking changes**:
 * Add `BasicInfo.resetIds` to free internal cache used for id uniqueness.
 
 ## 0.5.14
-* Updates `coverage_log_server.dart` and `live_code_size_analysis.dart` to make
+* Updates `coverage_log_server.ray` and `live_code_size_analysis.ray` to make
   them strong clean and match the latest changes in dart2js.
 
 ## 0.5.13

@@ -78,89 +78,89 @@ library foo;
 
 class C {}
 >>>
-import 'a.dart'; // a comment
+import 'a.ray'; // a comment
 class Foo {}
 <<< 3.6
-import 'a.dart'; // a comment
+import 'a.ray'; // a comment
 
 class Foo {}
 >>>
-import 'a.dart'; // a comment
+import 'a.ray'; // a comment
                  // comment
 class Foo {}
 <<< 3.6
-import 'a.dart'; // a comment
+import 'a.ray'; // a comment
 
 // comment
 class Foo {}
 >>>
-import 'a.dart'; /* a */ // b
+import 'a.ray'; /* a */ // b
 /* c */ // d
 class Foo {}
 <<< 3.6
-import 'a.dart'; /* a */ // b
+import 'a.ray'; /* a */ // b
 
 /* c */ // d
 class Foo {}
 >>>
-import 'a.dart';
+import 'a.ray';
 // a comment
 class Foo {}
 <<< 3.6
-import 'a.dart';
+import 'a.ray';
 
 // a comment
 class Foo {}
 >>>
-import 'a.dart';
-// import 'b.dart';
+import 'a.ray';
+// import 'b.ray';
 class Foo {}
 <<< 3.6
-import 'a.dart';
+import 'a.ray';
 
-// import 'b.dart';
+// import 'b.ray';
 class Foo {}
 >>>
-import 'a.dart';
+import 'a.ray';
 
 // a comment
 class Foo {}
 <<< 3.6
-import 'a.dart';
+import 'a.ray';
 
 // a comment
 class Foo {}
 >>>
-import 'a.dart';
+import 'a.ray';
 // a comment
 
 class Foo {}
 <<< 3.6
-import 'a.dart';
+import 'a.ray';
 // a comment
 
 class Foo {}
 >>> two lines between library and import
 library foo;
-import 'a.dart';
+import 'a.ray';
 <<< 3.6
 library foo;
 
-import 'a.dart';
+import 'a.ray';
 >>> two lines between library and export
 library foo;
-export 'a.dart';
+export 'a.ray';
 <<< 3.6
 library foo;
 
-export 'a.dart';
+export 'a.ray';
 >>> two lines between library and part
 library foo;
-part 'a.dart';
+part 'a.ray';
 <<< 3.6
 library foo;
 
-part 'a.dart';
+part 'a.ray';
 >>> before library name
 library/* c */foo;
 <<< 3.6
@@ -190,22 +190,22 @@ library/* c */;
 <<< 3.6
 library /* c */;
 >>> inline block comment between different kinds of directives
-library a; /* comment */ import 'b.dart';
+library a; /* comment */ import 'b.ray';
 <<< 3.6
 library a;
 
-/* comment */ import 'b.dart';
+/* comment */ import 'b.ray';
 >>> inline block comment between directives
-import 'a.dart'; /* comment */ import 'b.dart';
+import 'a.ray'; /* comment */ import 'b.ray';
 <<< 3.6
-import 'a.dart';
-/* comment */ import 'b.dart';
+import 'a.ray';
+/* comment */ import 'b.ray';
 >>> block comment between directives
-import 'a.dart'; /* comment */
-import 'b.dart';
+import 'a.ray'; /* comment */
+import 'b.ray';
 <<< 3.6
-import 'a.dart'; /* comment */
-import 'b.dart';
+import 'a.ray'; /* comment */
+import 'b.ray';
 >>> ensure blank line above doc comments
 var a = 1;
 /// doc

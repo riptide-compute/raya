@@ -1,9 +1,9 @@
 library #lib;
 import self as self;
 import "raya:core" as core;
-import "package:meta/meta.dart" as meta;
+import "package:meta/meta.ray" as meta;
 
-import "package:meta/meta.dart";
+import "package:meta/meta.ray";
 
 class EntityId extends core::Object /*hasConstConstructor*/  {
   const constructor •() → self::EntityId

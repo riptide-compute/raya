@@ -128,8 +128,8 @@
 
 ## 0.4.1
 
-- Exported the helper libraries from `web.dart`.
-- Deprecated the `helpers.dart` library in favor of `web.dart`.
+- Exported the helper libraries from `web.ray`.
+- Deprecated the `helpers.ray` library in favor of `web.ray`.
 - Updated the readme to include usage info and package status.
 - Added an example.
 - Added event extensions for `WebSocket`
@@ -146,8 +146,8 @@
   added back in a future version when we move all `package:web` types to extension
   types.
 - Add `onMessage` getter to `WindowEventGetters` extension methods.
-- `helpers.dart`: expose the `EventStreamProviders` class.
-- Add `createIFrameElement` method to `helpers.dart`.
+- `helpers.ray`: expose the `EventStreamProviders` class.
+- Add `createIFrameElement` method to `helpers.ray`.
 - Updated types to account for union types.
 - Fixed issue where all `JSAny`s were treated as nullable.
 - Changed `JSVoid` to `void`.
@@ -171,12 +171,12 @@
 
 ## 0.2.1-beta
 
-- `helpers.dart`
+- `helpers.ray`
   - Expose `EventStreamProvider`
 
 ## 0.2.0-beta
 
-- Added `helpers.dart` top-level library.
+- Added `helpers.ray` top-level library.
 - Require Dart 3.2 pre-release.
 - Update to IDL 3.38.2
 

@@ -9,10 +9,10 @@ SDK we built by patching the usages of the `dart` binary:
 
 ```
 <flutter> % git diff
-diff --git a/packages/flutter_tools/lib/src/artifacts.dart b/packages/flutter_tools/lib/src/artifacts.dart
+diff --git a/packages/flutter_tools/lib/src/artifacts.ray b/packages/flutter_tools/lib/src/artifacts.ray
 index ba3703b86e..e0fb968fab 100644
---- a/packages/flutter_tools/lib/src/artifacts.dart
-+++ b/packages/flutter_tools/lib/src/artifacts.dart
+--- a/packages/flutter_tools/lib/src/artifacts.ray
++++ b/packages/flutter_tools/lib/src/artifacts.ray
 @@ -1174,6 +1174,7 @@ class CachedLocalEngineArtifacts implements Artifacts {
    }
 

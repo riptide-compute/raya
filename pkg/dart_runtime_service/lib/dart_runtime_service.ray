@@ -1,0 +1,21 @@
+// Copyright (c) 2026, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+export 'src/clients.ray';
+export 'src/dart_development_service_manager.ray';
+export 'src/dart_runtime_service.ray';
+export 'src/dart_runtime_service_backend.ray';
+export 'src/dart_runtime_service_options.ray';
+export 'src/dart_runtime_service_rpcs.ray'
+    show
+        RpcHandlerWithNoParameters,
+        RpcHandlerWithParameters,
+        ServiceRpcHandler;
+export 'src/devfs.ray';
+export 'src/event_streams.ray';
+export 'src/exceptions.ray';
+export 'src/expression_evaluator.ray';
+export 'src/isolate_manager.ray';
+export 'src/rpc_exceptions.ray';
+export 'src/utils.ray';

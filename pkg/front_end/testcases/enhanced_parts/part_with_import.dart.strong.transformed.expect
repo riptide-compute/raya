@@ -2,22 +2,22 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/enhanced_parts/part_with_import.dart:8:3: Error: Method not found: 'foo'.
+// pkg/front_end/testcases/enhanced_parts/part_with_import.ray:8:3: Error: Method not found: 'foo'.
 //   foo(); // Error
 //   ^^^
 //
 import self as self;
-import "part_with_import_lib.dart" as par;
+import "part_with_import_lib.ray" as par;
 
-import "org-dartlang-testcase:///part_with_import_lib.dart";
+import "org-dartlang-testcase:///part_with_import_lib.ray";
 
-part part_with_import_part.dart;
+part part_with_import_part.ray;
 static method method1() → dynamic {
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/part_with_import.dart:8:3: Error: Method not found: 'foo'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/part_with_import.ray:8:3: Error: Method not found: 'foo'.
   foo(); // Error
   ^^^";
 }
-static method /* from org-dartlang-testcase:///part_with_import_part.dart */ method2() → dynamic {
+static method /* from org-dartlang-testcase:///part_with_import_part.ray */ method2() → dynamic {
   par::foo();
 }
 

@@ -4332,7 +4332,7 @@ main() {
 >>>
 main() {
   new LibraryBuilder()
-            .addImport((i) => i.setUri('coffee_app.dart'))
+            .addImport((i) => i.setUri('coffee_app.ray'))
             .addClass((c) => c
                 .setName('Coffee\$Injector')
                 .setImplements(['Coffee'])
@@ -4363,7 +4363,7 @@ main() {
 <<< 3.7
 main() {
   new LibraryBuilder()
-      .addImport((i) => i.setUri('coffee_app.dart'))
+      .addImport((i) => i.setUri('coffee_app.ray'))
       .addClass(
         (c) => c
             .setName('Coffee\$Injector')

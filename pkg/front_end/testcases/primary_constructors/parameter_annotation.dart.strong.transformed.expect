@@ -26,6 +26,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///parameter_annotation.dart:
-- Self. (from org-dartlang-testcase:///parameter_annotation.dart:5:17)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///parameter_annotation.ray:
+- Self. (from org-dartlang-testcase:///parameter_annotation.ray:5:17)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

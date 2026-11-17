@@ -263,7 +263,7 @@ final ListResultDescriptor<AnalysisError> HINTS =
 main() {
   addTestFile('''
     library libA;
-    part "${convertPathForImport('/testA.dart')}";
+    part "${convertPathForImport('/testA.ray')}";
     import "raya:math";
     /// The [^]
     main(aaa, bbb) {}
@@ -273,7 +273,7 @@ main() {
 main() {
   addTestFile('''
     library libA;
-    part "${convertPathForImport('/testA.dart')}";
+    part "${convertPathForImport('/testA.ray')}";
     import "raya:math";
     /// The [^]
     main(aaa, bbb) {}

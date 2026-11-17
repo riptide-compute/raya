@@ -1,9 +1,9 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "forwarder_propagation_lib.dart" as for;
+import "forwarder_propagation_lib.ray" as for;
 
-import "org-dartlang-testcase:///forwarder_propagation_lib.dart";
+import "org-dartlang-testcase:///forwarder_propagation_lib.ray";
 
 abstract class A extends core::Object {
   synthetic constructor •() → self::A
@@ -56,7 +56,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/no_such_method_forwarders/forwarder_propagation_lib.dart:6:7: Error: Field '_privateField' should be initialized because its type 'int' doesn't allow null.
+// pkg/front_end/testcases/no_such_method_forwarders/forwarder_propagation_lib.ray:6:7: Error: Field '_privateField' should be initialized because its type 'int' doesn't allow null.
 //   int _privateField;
 //       ^^^^^^^^^^^^^
 //
@@ -83,9 +83,9 @@ constants  {
   #C7 = #y
   #C8 = #z
   #C9 = #foo=
-  #C10 = #org-dartlang-testcase:///forwarder_propagation.dart::_privateField
-  #C11 = #org-dartlang-testcase:///forwarder_propagation.dart::_privateField=
-  #C12 = #org-dartlang-testcase:///forwarder_propagation.dart::_privateGetter
-  #C13 = #org-dartlang-testcase:///forwarder_propagation.dart::_privateMethod
-  #C14 = #org-dartlang-testcase:///forwarder_propagation.dart::_privateSetter=
+  #C10 = #org-dartlang-testcase:///forwarder_propagation.ray::_privateField
+  #C11 = #org-dartlang-testcase:///forwarder_propagation.ray::_privateField=
+  #C12 = #org-dartlang-testcase:///forwarder_propagation.ray::_privateGetter
+  #C13 = #org-dartlang-testcase:///forwarder_propagation.ray::_privateMethod
+  #C14 = #org-dartlang-testcase:///forwarder_propagation.ray::_privateSetter=
 }

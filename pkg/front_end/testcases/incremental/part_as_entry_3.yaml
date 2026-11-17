@@ -6,14 +6,14 @@
 
 type: newworld
 worlds:
-  - entry: maybe_part.dart
+  - entry: maybe_part.ray
     checkEntries: false
     sources:
-      maybe_part.dart: |
-        part of "main.dart";
+      maybe_part.ray: |
+        part of "main.ray";
         class Foo {}
-      main.dart: |
-        part 'maybe_part.dart';
+      main.ray: |
+        part 'maybe_part.ray';
         main() {
           Foo foo = new Foo();
           print("Hello, World!");
@@ -21,18 +21,18 @@ worlds:
         }
     expectedLibraryCount: 1
 
-  - entry: maybe_part.dart
+  - entry: maybe_part.ray
     checkEntries: false
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
-      - maybe_part.dart
+      - main.ray
+      - maybe_part.ray
     sources:
-      maybe_part.dart: |
-        import "main.dart";
+      maybe_part.ray: |
+        import "main.ray";
         class Foo {}
-      main.dart: |
+      main.ray: |
         main() {
           print("Hello, World!");
         }

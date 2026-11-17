@@ -7,9 +7,9 @@ _**WARNING: This tooling is deprecated and maintained on a best-effort basis by 
 To easily serve Observatory without having to manually run `webdev serve` in this project, Observatory can be activated as a
 global `pub` package and run via the `observatory` tool.
 
-To do this, run `dart bin/activate.dart`, which will create the `observatory` script at `$PUB_CACHE/bin`.
+To do this, run `dart bin/activate.ray`, which will create the `observatory` script at `$PUB_CACHE/bin`.
 
-**Note:** If any changes are made to `bin/observatory.dart`, `dart bin/activate.dart` must be re-run to pick up the changes.
+**Note:** If any changes are made to `bin/observatory.ray`, `dart bin/activate.ray` must be re-run to pick up the changes.
 
 ## Serving Observatory
 

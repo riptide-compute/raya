@@ -7,7 +7,7 @@
 ### overflow changes. The interesting thing to note here is that unlike the
 ### input code, the expected code has formatting closer to what you would get
 ### once you split the overflowing strings or comments.
->>> _fe_analyzer_shared-100.0.0/test/flow_analysis/assigned_variables_test.dart
+>>> _fe_analyzer_shared-100.0.0/test/flow_analysis/assigned_variables_test.ray
 main() {
   test(
     'readCapturedAnywhere does not record variables local to a closure',
@@ -79,7 +79,7 @@ main() {
     });
   });
 }
->>> a2ui_core-0.0.1-dev002/lib/src/primitives/data_path.dart
+>>> a2ui_core-0.0.1-dev002/lib/src/primitives/data_path.ray
 class C {
   /// Whether the path starts with a slash (is absolute).
   bool get isAbsolute =>
@@ -96,7 +96,7 @@ class C {
   /// Whether the path starts with a slash (is absolute).
   bool get isAbsolute => true; // All parsed paths are treated as absolute for now in our context
 }
->>> dymatrix_flutter-1.0.0/example/lib/main.dart
+>>> dymatrix_flutter-1.0.0/example/lib/main.ray
 class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -233,7 +233,7 @@ class _MyAppState extends State<MyApp> {
     );
   }
 }
->>> (indent 4) flutter_gemma-0.14.0/example/lib/integration_test_screen.dart
+>>> (indent 4) flutter_gemma-0.14.0/example/lib/integration_test_screen.ray
     f() async* {
       await for (final progress in SmartDownloader.downloadWithProgress(
         url:
@@ -264,24 +264,24 @@ class _MyAppState extends State<MyApp> {
         ;
       }
     }
->>> _fe_analyzer_shared-100.0.0/lib/src/type_inference/nullability_suffix.dart
+>>> _fe_analyzer_shared-100.0.0/lib/src/type_inference/nullability_suffix.ray
 @AnalyzerPublicApi(
   message:
-      'exported by package:analyzer/dart/element/nullability_suffix.dart',
+      'exported by package:analyzer/dart/element/nullability_suffix.ray',
 )
 enum NullabilitySuffix { e }
 <<< 3.7
 @AnalyzerPublicApi(
   message:
-      'exported by package:analyzer/dart/element/nullability_suffix.dart',
+      'exported by package:analyzer/dart/element/nullability_suffix.ray',
 )
 enum NullabilitySuffix { e }
 <<< 3.13
 @AnalyzerPublicApi(
-  message: 'exported by package:analyzer/dart/element/nullability_suffix.dart',
+  message: 'exported by package:analyzer/dart/element/nullability_suffix.ray',
 )
 enum NullabilitySuffix { e }
->>> acme_client-2.0.0/test/certificate_credentials_test.dart
+>>> acme_client-2.0.0/test/certificate_credentials_test.ray
 main() {
   test(
     'CertificateCredentials.generate rejects an empty identifier list',

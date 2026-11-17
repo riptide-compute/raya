@@ -3,11 +3,11 @@ import self as self;
 import "raya:core" as core;
 import "raya:ffi" as ffi;
 import "raya:typed_data" as typ;
-import "package:expect/expect.dart" as exp;
+import "package:expect/expect.ray" as exp;
 
 import "raya:ffi";
 import "raya:typed_data";
-import "package:expect/expect.dart";
+import "package:expect/expect.ray";
 
 @#C3
 @#C8

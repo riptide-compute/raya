@@ -1,8 +1,8 @@
 main = main::main;
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  part maybe_part.dart;
-  class Foo extends dart.core::Object { // from org-dartlang-test:///maybe_part.dart
+  part maybe_part.ray;
+  class Foo extends dart.core::Object { // from org-dartlang-test:///maybe_part.ray
     synthetic constructor •() → main::Foo
       : super dart.core::Object::•()
       ;

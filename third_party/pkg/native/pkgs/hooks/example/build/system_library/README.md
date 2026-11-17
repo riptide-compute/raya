@@ -17,5 +17,5 @@ Run tests with `dart --enable-experiment=native-assets test`.
 
 A typical layout of a package which uses system libraries:
 
-* `hook/build.dart` declares the system libraries used.
+* `hook/build.ray` declares the system libraries used.
 * `lib/` contains Dart code which uses the system libraries.

@@ -94,7 +94,7 @@ $outputFile = "integration_output.txt"
 if (Test-Path $outputFile) { Remove-Item $outputFile }
 
 # Start Dart process
-$process = Start-Process dart -ArgumentList "test/bin/echo_stdin.dart", $outputFile -NoNewWindow -PassThru
+$process = Start-Process dart -ArgumentList "test/bin/echo_stdin.ray", $outputFile -NoNewWindow -PassThru
 
 # Wait for READY
 $timeout = 10

@@ -1,7 +1,7 @@
-import 'part_with_prefix_expanded_lib1.dart' as foo;
+import 'part_with_prefix_expanded_lib1.ray' as foo;
 
-import 'part_with_prefix_expanded_lib1.dart' as bar;
+import 'part_with_prefix_expanded_lib1.ray' as bar;
 
-part 'part_with_prefix_expanded_part1.dart';
+part 'part_with_prefix_expanded_part1.ray';
 
 method1() {}

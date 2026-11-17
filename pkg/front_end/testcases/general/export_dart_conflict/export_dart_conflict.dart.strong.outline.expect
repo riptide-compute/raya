@@ -1,20 +1,20 @@
 library;
 import self as self;
-import "export_dart_conflict_lib2.dart" as exp;
+import "export_dart_conflict_lib2.ray" as exp;
 
-import "org-dartlang-testcase:///export_dart_conflict_lib1.dart";
+import "org-dartlang-testcase:///export_dart_conflict_lib1.ray";
 
 static field exp::Random random;
 static field exp::int i;
 
 library;
 import self as self2;
-import "export_dart_conflict_lib2.dart" as exp;
+import "export_dart_conflict_lib2.ray" as exp;
 additionalExports = (exp::Random,
   exp::int)
 
 export "raya:core" show int;
-export "org-dartlang-testcase:///export_dart_conflict_lib2.dart";
+export "org-dartlang-testcase:///export_dart_conflict_lib2.ray";
 export "raya:math" show Random;
 
 

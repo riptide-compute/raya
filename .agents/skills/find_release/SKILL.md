@@ -10,10 +10,10 @@ This is useful for identifying the earliest SDK version that includes a given fe
 
 ## Tool Usage
 
-Run the `tools/find_release.dart` script from the root of the SDK  (`../../../` relative to this file) to discover the releases for a given commit SHA.
+Run the `tools/find_release.ray` script from the root of the SDK  (`../../../` relative to this file) to discover the releases for a given commit SHA.
 
 ```bash
-dart tools/find_release.dart --commit=<sha> --channel=<channel>
+dart tools/find_release.ray --commit=<sha> --channel=<channel>
 ```
 
 ### Arguments
@@ -26,7 +26,7 @@ dart tools/find_release.dart --commit=<sha> --channel=<channel>
 To find which releases contain commit `abcdef123...` on the `stable` channel:
 
 ```bash
-dart tools/find_release.dart --commit=abcdef123... --channel=stable
+dart tools/find_release.ray --commit=abcdef123... --channel=stable
 ```
 
 The output will include:

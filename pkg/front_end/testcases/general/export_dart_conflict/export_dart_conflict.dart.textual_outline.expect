@@ -1,4 +1,4 @@
-import 'export_dart_conflict_lib1.dart';
+import 'export_dart_conflict_lib1.ray';
 
 Random random = new Random();
 

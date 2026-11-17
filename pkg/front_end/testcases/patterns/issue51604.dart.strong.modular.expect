@@ -2,75 +2,75 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/patterns/issue51604.dart:9:14: Error: The variable 'i' is available in some, but not all cases that share this body.
+// pkg/front_end/testcases/patterns/issue51604.ray:9:14: Error: The variable 'i' is available in some, but not all cases that share this body.
 //       return i; // Error.
 //              ^
 //
-// pkg/front_end/testcases/patterns/issue51604.dart:12:14: Error: The variable 's' is available in some, but not all cases that share this body.
+// pkg/front_end/testcases/patterns/issue51604.ray:12:14: Error: The variable 's' is available in some, but not all cases that share this body.
 //       return s; // Error.
 //              ^
 //
-// pkg/front_end/testcases/patterns/issue51604.dart:15:14: Error: The variable 'd' is available in some, but not all cases that share this body.
+// pkg/front_end/testcases/patterns/issue51604.ray:15:14: Error: The variable 'd' is available in some, but not all cases that share this body.
 //       return d; // Error.
 //              ^
 //
-// pkg/front_end/testcases/patterns/issue51604.dart:18:14: Error: The variable 'b' is available in some, but not all cases that share this body.
+// pkg/front_end/testcases/patterns/issue51604.ray:18:14: Error: The variable 'b' is available in some, but not all cases that share this body.
 //       return b; // Error.
 //              ^
 //
-// pkg/front_end/testcases/patterns/issue51604.dart:30:14: Error: The variable 'i2' is not available because there is a label or 'default' case.
+// pkg/front_end/testcases/patterns/issue51604.ray:30:14: Error: The variable 'i2' is not available because there is a label or 'default' case.
 //       return i2; // Error.
 //              ^^
 //
-// pkg/front_end/testcases/patterns/issue51604.dart:33:14: Error: The variable 's2' is not available because there is a label or 'default' case.
+// pkg/front_end/testcases/patterns/issue51604.ray:33:14: Error: The variable 's2' is not available because there is a label or 'default' case.
 //       return s2; // Error.
 //              ^^
 //
-// pkg/front_end/testcases/patterns/issue51604.dart:30:14: Error: Non-nullable variable 'i2' must be assigned before it can be used.
+// pkg/front_end/testcases/patterns/issue51604.ray:30:14: Error: Non-nullable variable 'i2' must be assigned before it can be used.
 //       return i2; // Error.
 //              ^^
 //
-// pkg/front_end/testcases/patterns/issue51604.dart:33:14: Error: Non-nullable variable 's2' must be assigned before it can be used.
+// pkg/front_end/testcases/patterns/issue51604.ray:33:14: Error: Non-nullable variable 's2' must be assigned before it can be used.
 //       return s2; // Error.
 //              ^^
 //
-// pkg/front_end/testcases/patterns/issue51604.dart:44:14: Error: The variable 'i3' is not available because there is a label or 'default' case.
+// pkg/front_end/testcases/patterns/issue51604.ray:44:14: Error: The variable 'i3' is not available because there is a label or 'default' case.
 //       return i3; // Error.
 //              ^^
 //
-// pkg/front_end/testcases/patterns/issue51604.dart:48:14: Error: The variable 's3' is not available because there is a label or 'default' case.
+// pkg/front_end/testcases/patterns/issue51604.ray:48:14: Error: The variable 's3' is not available because there is a label or 'default' case.
 //       return s3; // Error.
 //              ^^
 //
-// pkg/front_end/testcases/patterns/issue51604.dart:59:14: Error: The variable 'i4' is not available because there is a label or 'default' case.
+// pkg/front_end/testcases/patterns/issue51604.ray:59:14: Error: The variable 'i4' is not available because there is a label or 'default' case.
 //       return i4; // Error.
 //              ^^
 //
-// pkg/front_end/testcases/patterns/issue51604.dart:63:14: Error: Variable pattern 's4' doesn't have the same type or finality in all cases.
+// pkg/front_end/testcases/patterns/issue51604.ray:63:14: Error: Variable pattern 's4' doesn't have the same type or finality in all cases.
 //       return s4; // Error.
 //              ^^
 //
-// pkg/front_end/testcases/patterns/issue51604.dart:63:14: Error: The variable 's4' is not available because there is a label or 'default' case.
+// pkg/front_end/testcases/patterns/issue51604.ray:63:14: Error: The variable 's4' is not available because there is a label or 'default' case.
 //       return s4; // Error.
 //              ^^
 //
-// pkg/front_end/testcases/patterns/issue51604.dart:59:14: Error: Variable pattern 'i4' doesn't have the same type or finality in all cases.
+// pkg/front_end/testcases/patterns/issue51604.ray:59:14: Error: Variable pattern 'i4' doesn't have the same type or finality in all cases.
 //       return i4; // Error.
 //              ^
 //
-// pkg/front_end/testcases/patterns/issue51604.dart:87:16: Error: The variable 'i6' is not available because there is a label or 'default' case.
+// pkg/front_end/testcases/patterns/issue51604.ray:87:16: Error: The variable 'i6' is not available because there is a label or 'default' case.
 //         return i6; // Error.
 //                ^^
 //
-// pkg/front_end/testcases/patterns/issue51604.dart:93:18: Error: The variable 's6' is not available because there is a label or 'default' case.
+// pkg/front_end/testcases/patterns/issue51604.ray:93:18: Error: The variable 's6' is not available because there is a label or 'default' case.
 //           return s6; // Error.
 //                  ^^
 //
-// pkg/front_end/testcases/patterns/issue51604.dart:87:16: Error: Non-nullable variable 'i6' must be assigned before it can be used.
+// pkg/front_end/testcases/patterns/issue51604.ray:87:16: Error: Non-nullable variable 'i6' must be assigned before it can be used.
 //         return i6; // Error.
 //                ^^
 //
-// pkg/front_end/testcases/patterns/issue51604.dart:93:18: Error: Non-nullable variable 's6' must be assigned before it can be used.
+// pkg/front_end/testcases/patterns/issue51604.ray:93:18: Error: Non-nullable variable 's6' must be assigned before it can be used.
 //           return s6; // Error.
 //                  ^^
 //
@@ -161,7 +161,7 @@ static method test2(dynamic x) → dynamic {
         hoisted core::String s2;
         if(#0#0 is core::String && (let final dynamic #t15 = s2 = #0#0{core::String} in true) || true) {
           {
-            return invalid-expression "pkg/front_end/testcases/patterns/issue51604.dart:33:14: Error: Non-nullable variable 's2' must be assigned before it can be used.
+            return invalid-expression "pkg/front_end/testcases/patterns/issue51604.ray:33:14: Error: Non-nullable variable 's2' must be assigned before it can be used.
       return s2; // Error.
              ^^" in s2;
           }
@@ -173,7 +173,7 @@ static method test2(dynamic x) → dynamic {
       case #C1:
         {
           {
-            return invalid-expression "pkg/front_end/testcases/patterns/issue51604.dart:30:14: Error: Non-nullable variable 'i2' must be assigned before it can be used.
+            return invalid-expression "pkg/front_end/testcases/patterns/issue51604.ray:30:14: Error: Non-nullable variable 'i2' must be assigned before it can be used.
       return i2; // Error.
              ^^" in i2;
           }
@@ -281,7 +281,7 @@ static method test4(dynamic x) → dynamic {
       #L10:
       case #C1:
         {
-          core::int i4 = invalid-expression "pkg/front_end/testcases/patterns/issue51604.dart:59:14: Error: Variable pattern 'i4' doesn't have the same type or finality in all cases.
+          core::int i4 = invalid-expression "pkg/front_end/testcases/patterns/issue51604.ray:59:14: Error: Variable pattern 'i4' doesn't have the same type or finality in all cases.
       return i4; // Error.
              ^";
           {
@@ -363,7 +363,7 @@ static method test6(dynamic x, core::bool b) → dynamic {
           {
             if(b) {
               if(b) {
-                return invalid-expression "pkg/front_end/testcases/patterns/issue51604.dart:93:18: Error: Non-nullable variable 's6' must be assigned before it can be used.
+                return invalid-expression "pkg/front_end/testcases/patterns/issue51604.ray:93:18: Error: Non-nullable variable 's6' must be assigned before it can be used.
           return s6; // Error.
                  ^^" in s6;
               }
@@ -378,7 +378,7 @@ static method test6(dynamic x, core::bool b) → dynamic {
         {
           {
             if(b) {
-              return invalid-expression "pkg/front_end/testcases/patterns/issue51604.dart:87:16: Error: Non-nullable variable 'i6' must be assigned before it can be used.
+              return invalid-expression "pkg/front_end/testcases/patterns/issue51604.ray:87:16: Error: Non-nullable variable 'i6' must be assigned before it can be used.
         return i6; // Error.
                ^^" in i6;
             }

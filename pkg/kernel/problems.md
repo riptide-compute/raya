@@ -15,7 +15,7 @@ colors) problem-texts as reported by the compiler.
 problem-texts as reported by the compiler.
 
 `severity`: An integer representing severity. This should match the index in
-`package:_fe_analyzer_shared/src/messages/severity.dart`.
+`package:_fe_analyzer_shared/src/messages/severity.ray`.
 
 `uri`: A possibly null uri that this problem relates to. This is the main uri.
 Normally this is not null (but it can be).
@@ -27,4 +27,4 @@ Normally this is null.
 
 These values are subject to change, but this file will be updated along with any
 such changes. On the code-side these are defined in
-`package:front_end/src/codes/cfe_codes.dart`.
+`package:front_end/src/codes/cfe_codes.ray`.

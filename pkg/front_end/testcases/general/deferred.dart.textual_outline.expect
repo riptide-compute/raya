@@ -1,4 +1,4 @@
-import "deferred_lib2.dart" deferred as d;
+import "deferred_lib2.ray" deferred as d;
 
 class B extends d.A {}
 

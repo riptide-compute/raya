@@ -2,15 +2,15 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/super_parameters/default_values_2.dart:8:17: Error: Type 'int' of the optional super-initializer parameter 'x' doesn't allow 'null', but the parameter doesn't have a default value, and the default value can't be copied from the corresponding parameter of the super constructor.
+// pkg/front_end/testcases/super_parameters/default_values_2.ray:8:17: Error: Type 'int' of the optional super-initializer parameter 'x' doesn't allow 'null', but the parameter doesn't have a default value, and the default value can't be copied from the corresponding parameter of the super constructor.
 //   C5([int super.x]); // Error.
 //                 ^
 //
 import self as self;
-import "default_values_2_lib.dart" as def;
+import "default_values_2_lib.ray" as def;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///default_values_2_lib.dart";
+import "org-dartlang-testcase:///default_values_2_lib.ray";
 
 class C5 extends def::S5 {
   constructor •([super-initializing-formal erroneously-initialized core::int x = null]) → self::C5

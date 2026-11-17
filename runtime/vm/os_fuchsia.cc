@@ -365,7 +365,7 @@ intptr_t OS::ProcessId() {
   return static_cast<intptr_t>(getpid());
 }
 
-// TODO(FL-98): Change this to talk to fuchsia.dart to get timezone service to
+// TODO(FL-98): Change this to talk to fuchsia.ray to get timezone service to
 // directly get timezone.
 //
 // Putting this hack right now due to CP-120 as I need to remove

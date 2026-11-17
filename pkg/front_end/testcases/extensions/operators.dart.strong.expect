@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extensions/operators.dart:125:3: Error: Explicit extension application cannot be used as an expression.
+// pkg/front_end/testcases/extensions/operators.ray:125:3: Error: Explicit extension application cannot be used as an expression.
 //   Operators(c) == c;
 //   ^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/operators.dart:126:3: Error: Explicit extension application cannot be used as an expression.
+// pkg/front_end/testcases/extensions/operators.ray:126:3: Error: Explicit extension application cannot be used as an expression.
 //   Operators(c) != c;
 //   ^^^^^^^^^
 //
@@ -126,10 +126,10 @@ static method explicit() → dynamic {
   self::expect(c0, self::Operators|unary-(c0));
 }
 static method errors(self::Complex c) → void {
-  invalid-expression "pkg/front_end/testcases/extensions/operators.dart:125:3: Error: Explicit extension application cannot be used as an expression.
+  invalid-expression "pkg/front_end/testcases/extensions/operators.ray:125:3: Error: Explicit extension application cannot be used as an expression.
   Operators(c) == c;
   ^^^^^^^^^" =={core::Object::==}{(core::Object) → core::bool} c;
-  !(invalid-expression "pkg/front_end/testcases/extensions/operators.dart:126:3: Error: Explicit extension application cannot be used as an expression.
+  !(invalid-expression "pkg/front_end/testcases/extensions/operators.ray:126:3: Error: Explicit extension application cannot be used as an expression.
   Operators(c) != c;
   ^^^^^^^^^" =={core::Object::==}{(core::Object) → core::bool} c);
 }

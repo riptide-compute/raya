@@ -1,5 +1,5 @@
 main = foo::main;
-library from "org-dartlang-test:///foo.dart" as foo {
+library from "org-dartlang-test:///foo.ray" as foo {
 
   abstract class Key extends dart.core::Object /*hasConstConstructor*/  {
     const constructor empty() → foo::Key

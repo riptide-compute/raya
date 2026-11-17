@@ -8,10 +8,10 @@ List of tests on this form:
 
     ```
     TEST_NAME
-    ==> a_test_file.dart <==
-    ... source code for a_test_file.dart ...
+    ==> a_test_file.ray <==
+    ... source code for a_test_file.ray ...
     ==> another_test_file.dart.patch <==
-    ... source code for another_test_file.dart ...
+    ... source code for another_test_file.ray ...
     ```
 
 Filenames ending with ".patch" are special and are expanded into multiple

@@ -1,5 +1,5 @@
 main = <No Member>;
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
   import "raya:typed_data";
 

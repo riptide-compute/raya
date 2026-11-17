@@ -2,27 +2,27 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/patterns/or_pattern_errors.dart:13:10: Error: Variable pattern 's2' is missing in this branch of the logical-or pattern.
+// pkg/front_end/testcases/patterns/or_pattern_errors.ray:13:10: Error: Variable pattern 's2' is missing in this branch of the logical-or pattern.
 // Try declaring this variable pattern in the branch.
 //     case Class(field1: var s1) || Class(field1: var s2):
 //          ^
 //
-// pkg/front_end/testcases/patterns/or_pattern_errors.dart:13:35: Error: Variable pattern 's1' is missing in this branch of the logical-or pattern.
+// pkg/front_end/testcases/patterns/or_pattern_errors.ray:13:35: Error: Variable pattern 's1' is missing in this branch of the logical-or pattern.
 // Try declaring this variable pattern in the branch.
 //     case Class(field1: var s1) || Class(field1: var s2):
 //                                   ^
 //
-// pkg/front_end/testcases/patterns/or_pattern_errors.dart:15:35: Error: Variable pattern 's1' is missing in this branch of the logical-or pattern.
+// pkg/front_end/testcases/patterns/or_pattern_errors.ray:15:35: Error: Variable pattern 's1' is missing in this branch of the logical-or pattern.
 // Try declaring this variable pattern in the branch.
 //     case Class(field1: var s1) || Class(field1: _):
 //                                   ^
 //
-// pkg/front_end/testcases/patterns/or_pattern_errors.dart:17:10: Error: Variable pattern 'field2' is missing in this branch of the logical-or pattern.
+// pkg/front_end/testcases/patterns/or_pattern_errors.ray:17:10: Error: Variable pattern 'field2' is missing in this branch of the logical-or pattern.
 // Try declaring this variable pattern in the branch.
 //     case Class(field1: var field1, field2: var f) ||
 //          ^
 //
-// pkg/front_end/testcases/patterns/or_pattern_errors.dart:18:9: Error: Variable pattern 'f' is missing in this branch of the logical-or pattern.
+// pkg/front_end/testcases/patterns/or_pattern_errors.ray:18:9: Error: Variable pattern 'f' is missing in this branch of the logical-or pattern.
 // Try declaring this variable pattern in the branch.
 //         Class(:var field1, :var field2):
 //         ^

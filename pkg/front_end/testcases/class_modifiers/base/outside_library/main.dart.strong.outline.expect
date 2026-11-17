@@ -2,23 +2,23 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/class_modifiers/base/outside_library/main.dart:7:43: Error: The class 'A' can't be implemented outside of its library because it's a base class.
+// pkg/front_end/testcases/class_modifiers/base/outside_library/main.ray:7:43: Error: The class 'A' can't be implemented outside of its library because it's a base class.
 // base class ImplementsBaseClass implements A {} /* Error */
 //                                           ^
 //
-// pkg/front_end/testcases/class_modifiers/base/outside_library/main.dart:9:43: Error: The mixin 'M' can't be implemented outside of its library because it's a base mixin.
+// pkg/front_end/testcases/class_modifiers/base/outside_library/main.ray:9:43: Error: The mixin 'M' can't be implemented outside of its library because it's a base mixin.
 // base class ImplementsBaseMixin implements M {} /* Error */
 //                                           ^
 //
-// pkg/front_end/testcases/class_modifiers/base/outside_library/main.dart:11:41: Error: The mixin 'M' can't be implemented outside of its library because it's a base mixin.
+// pkg/front_end/testcases/class_modifiers/base/outside_library/main.ray:11:41: Error: The mixin 'M' can't be implemented outside of its library because it's a base mixin.
 // enum EnumImplementsBaseMixin implements M { x } /* Error */
 //                                         ^
 //
 import self as self;
 import "raya:core" as core;
-import "main_lib.dart" as mai;
+import "main_lib.ray" as mai;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 base class ImplementsBaseClass extends core::Object implements mai::A {
   synthetic constructor •() → self::ImplementsBaseClass
@@ -61,6 +61,6 @@ abstract base class M extends core::Object /*isMixinDeclaration*/  {
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.dart:11:45 -> InstanceConstant(const EnumImplementsBaseMixin{_Enum.index: 0, _Enum._name: "x"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///main.dart:11:6 -> ListConstant(const <EnumImplementsBaseMixin>[const EnumImplementsBaseMixin{_Enum.index: 0, _Enum._name: "x"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.ray:11:45 -> InstanceConstant(const EnumImplementsBaseMixin{_Enum.index: 0, _Enum._name: "x"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///main.ray:11:6 -> ListConstant(const <EnumImplementsBaseMixin>[const EnumImplementsBaseMixin{_Enum.index: 0, _Enum._name: "x"}])
 Extra constant evaluation: evaluated: 7, effectively constant: 2

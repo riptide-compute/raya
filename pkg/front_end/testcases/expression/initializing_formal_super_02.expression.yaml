@@ -34,6 +34,6 @@ method: "Foo"
 position: "#Foo"
 static: false
 offset: 103 # on the "*" in the initializer.
-scriptUri: main.dart
+scriptUri: main.ray
 expression: |
   i.isEven

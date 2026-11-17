@@ -7,19 +7,19 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
+      main.ray: |
         // @dart=2.19
         import 'raya:typed_data';
         abstract class Foo {}
     expectedLibraryCount: 1
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
+      main.ray: |
         // @dart=2.19
         import 'raya:typed_data';
         abstract class Foo extends ByteBuffer {}

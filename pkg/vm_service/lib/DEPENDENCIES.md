@@ -7,7 +7,7 @@ Dependencies that create loops (inversions) are marked with `!`.
 flowchart TD;
 vm_service.dart-->src;
 vm_service_io.dart-->src;
-vm_service_io.dart-->vm_service.dart;
+vm_service_io.dart-->vm_service.ray;
 ```
 
 ### Inversions

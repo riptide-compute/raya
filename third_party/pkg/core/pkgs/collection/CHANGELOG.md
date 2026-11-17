@@ -98,7 +98,7 @@
 
 * Add a large number of extension methods on `Iterable` and `List` types,
   and on a few other types.
-  These either provide easy access to the operations from `algorithms.dart`,
+  These either provide easy access to the operations from `algorithms.ray`,
   or provide convenience variants of existing `Iterable` and `List` methods
   like `singleWhereOrNull` or `forEachIndexed`.
 
@@ -296,7 +296,7 @@ appear in the null safety allow list.
 * Add a `new PriorityQueue()` constructor that forwards to `new
   HeapPriorityQueue()`.
 
-* Deprecate top-level libraries other than `package:collection/collection.dart`,
+* Deprecate top-level libraries other than `package:collection/collection.ray`,
   which exports these libraries' interfaces.
 
 ## 1.3.0

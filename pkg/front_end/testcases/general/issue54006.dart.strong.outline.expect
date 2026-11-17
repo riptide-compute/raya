@@ -2,59 +2,59 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue54006.dart:12:7: Error: A method declaration needs an explicit list of parameters.
+// pkg/front_end/testcases/general/issue54006.ray:12:7: Error: A method declaration needs an explicit list of parameters.
 // Try adding a parameter list to the method declaration.
 //   set field = 0;
 //       ^^^^^
 //
-// pkg/front_end/testcases/general/issue54006.dart:12:13: Error: Only factory constructor can specify '=' redirection.
+// pkg/front_end/testcases/general/issue54006.ray:12:13: Error: Only factory constructor can specify '=' redirection.
 // Try making this a factory constructor, or remove the redirection.
 //   set field = 0;
 //             ^
 //
-// pkg/front_end/testcases/general/issue54006.dart:12:15: Error: Expected an identifier, but got '0'.
+// pkg/front_end/testcases/general/issue54006.ray:12:15: Error: Expected an identifier, but got '0'.
 // Try inserting an identifier before '0'.
 //   set field = 0;
 //               ^
 //
-// pkg/front_end/testcases/general/issue54006.dart:12:13: Error: Expected ';' after this.
+// pkg/front_end/testcases/general/issue54006.ray:12:13: Error: Expected ';' after this.
 //   set field = 0;
 //             ^
 //
-// pkg/front_end/testcases/general/issue54006.dart:12:15: Error: Expected a class member, but got '0'.
+// pkg/front_end/testcases/general/issue54006.ray:12:15: Error: Expected a class member, but got '0'.
 //   set field = 0;
 //               ^
 //
-// pkg/front_end/testcases/general/issue54006.dart:12:16: Error: Expected a class member, but got ';'.
+// pkg/front_end/testcases/general/issue54006.ray:12:16: Error: Expected a class member, but got ';'.
 //   set field = 0;
 //                ^
 //
-// pkg/front_end/testcases/general/issue54006.dart:18:12: Error: A getter can't have formal parameters.
+// pkg/front_end/testcases/general/issue54006.ray:18:12: Error: A getter can't have formal parameters.
 // Try removing '(...)'.
 //   get field() => 0;
 //            ^
 //
-// pkg/front_end/testcases/general/issue54006.dart:23:12: Error: A getter can't have formal parameters.
+// pkg/front_end/testcases/general/issue54006.ray:23:12: Error: A getter can't have formal parameters.
 // Try removing '(...)'.
 //   get field(a, b) => 0;
 //            ^
 //
-// pkg/front_end/testcases/general/issue54006.dart:28:12: Error: A getter can't have formal parameters.
+// pkg/front_end/testcases/general/issue54006.ray:28:12: Error: A getter can't have formal parameters.
 // Try removing '(...)'.
 //   get field([a]) => 0;
 //            ^
 //
-// pkg/front_end/testcases/general/issue54006.dart:33:12: Error: A getter can't have formal parameters.
+// pkg/front_end/testcases/general/issue54006.ray:33:12: Error: A getter can't have formal parameters.
 // Try removing '(...)'.
 //   get field({a}) => 0;
 //            ^
 //
-// pkg/front_end/testcases/general/issue54006.dart:37:7: Error: A method declaration needs an explicit list of parameters.
+// pkg/front_end/testcases/general/issue54006.ray:37:7: Error: A method declaration needs an explicit list of parameters.
 // Try adding a parameter list to the method declaration.
 //   set field {}
 //       ^^^^^
 //
-// pkg/front_end/testcases/general/issue54006.dart:38:12: Error: A getter can't have formal parameters.
+// pkg/front_end/testcases/general/issue54006.ray:38:12: Error: A getter can't have formal parameters.
 // Try removing '(...)'.
 //   get field(a) => 0;
 //            ^

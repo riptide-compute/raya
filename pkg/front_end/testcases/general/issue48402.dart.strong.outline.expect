@@ -2,45 +2,45 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue48402.dart:19:17: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/issue48402.ray:19:17: Error: Can't declare a member that conflicts with an inherited one.
 //   static String member1 = "member1"; // Error.
 //                 ^^^^^^^
-// pkg/front_end/testcases/general/issue48402.dart:6:14: Context: This is the inherited member.
+// pkg/front_end/testcases/general/issue48402.ray:6:14: Context: This is the inherited member.
 //   String get member1;
 //              ^^^^^^^
 //
-// pkg/front_end/testcases/general/issue48402.dart:22:15: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/issue48402.ray:22:15: Error: Can't declare a member that conflicts with an inherited one.
 //   static void procedure() {} // Error.
 //               ^^^^^^^^^
-// pkg/front_end/testcases/general/issue48402.dart:7:14: Context: This is the inherited member.
+// pkg/front_end/testcases/general/issue48402.ray:7:14: Context: This is the inherited member.
 //   String get procedure;
 //              ^^^^^^^^^
 //
-// pkg/front_end/testcases/general/issue48402.dart:24:19: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/issue48402.ray:24:19: Error: Can't declare a member that conflicts with an inherited one.
 //   static void set setter(String value) {} // Error.
 //                   ^^^^^^
-// pkg/front_end/testcases/general/issue48402.dart:8:12: Context: This is the inherited member.
+// pkg/front_end/testcases/general/issue48402.ray:8:12: Context: This is the inherited member.
 //   void set setter(String value);
 //            ^^^^^^
 //
-// pkg/front_end/testcases/general/issue48402.dart:26:17: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/issue48402.ray:26:17: Error: Can't declare a member that conflicts with an inherited one.
 //   static String fieldSetter = "fieldSetter"; // Error.
 //                 ^^^^^^^^^^^
-// pkg/front_end/testcases/general/issue48402.dart:9:12: Context: This is the inherited member.
+// pkg/front_end/testcases/general/issue48402.ray:9:12: Context: This is the inherited member.
 //   void set fieldSetter(String value);
 //            ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/issue48402.dart:28:18: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/issue48402.ray:28:18: Error: Can't declare a member that conflicts with an inherited one.
 //   static num get setterVsGetter => 0; // Error.
 //                  ^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/issue48402.dart:10:12: Context: This is the inherited member.
+// pkg/front_end/testcases/general/issue48402.ray:10:12: Context: This is the inherited member.
 //   void set setterVsGetter(num value);
 //            ^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/issue48402.dart:30:19: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/issue48402.ray:30:19: Error: Can't declare a member that conflicts with an inherited one.
 //   static void set getterVsSetter(double value) {} // Error.
 //                   ^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/issue48402.dart:11:14: Context: This is the inherited member.
+// pkg/front_end/testcases/general/issue48402.ray:11:14: Context: This is the inherited member.
 //   double get getterVsSetter;
 //              ^^^^^^^^^^^^^^
 //
@@ -86,11 +86,11 @@ static method main() → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: SymbolLiteral @ org-dartlang-testcase:///issue48402.dart:14:7 -> SymbolConstant(#setterVsGetter=)
-Evaluated: ListLiteral @ org-dartlang-testcase:///issue48402.dart:14:7 -> ListConstant(const <Type>[])
-Evaluated: MapLiteral @ org-dartlang-testcase:///issue48402.dart:14:7 -> MapConstant(const <Symbol, dynamic>{})
-Evaluated: SymbolLiteral @ org-dartlang-testcase:///issue48402.dart:14:7 -> SymbolConstant(#getterVsSetter)
-Evaluated: ListLiteral @ org-dartlang-testcase:///issue48402.dart:14:7 -> ListConstant(const <Type>[])
-Evaluated: ListLiteral @ org-dartlang-testcase:///issue48402.dart:14:7 -> ListConstant(const <dynamic>[])
-Evaluated: MapLiteral @ org-dartlang-testcase:///issue48402.dart:14:7 -> MapConstant(const <Symbol, dynamic>{})
+Evaluated: SymbolLiteral @ org-dartlang-testcase:///issue48402.ray:14:7 -> SymbolConstant(#setterVsGetter=)
+Evaluated: ListLiteral @ org-dartlang-testcase:///issue48402.ray:14:7 -> ListConstant(const <Type>[])
+Evaluated: MapLiteral @ org-dartlang-testcase:///issue48402.ray:14:7 -> MapConstant(const <Symbol, dynamic>{})
+Evaluated: SymbolLiteral @ org-dartlang-testcase:///issue48402.ray:14:7 -> SymbolConstant(#getterVsSetter)
+Evaluated: ListLiteral @ org-dartlang-testcase:///issue48402.ray:14:7 -> ListConstant(const <Type>[])
+Evaluated: ListLiteral @ org-dartlang-testcase:///issue48402.ray:14:7 -> ListConstant(const <dynamic>[])
+Evaluated: MapLiteral @ org-dartlang-testcase:///issue48402.ray:14:7 -> MapConstant(const <Symbol, dynamic>{})
 Extra constant evaluation: evaluated: 19, effectively constant: 7

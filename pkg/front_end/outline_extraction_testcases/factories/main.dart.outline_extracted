@@ -1,5 +1,5 @@
-org-dartlang-testcase:///main.dart:
-import 'package:foo/test11.dart';
+org-dartlang-testcase:///main.ray:
+import 'package:foo/test11.ray';
 class Abc {
   Abc() {}
   factory Abc.a() {}
@@ -11,8 +11,8 @@ class Abc {
 
 
 
-org-dartlang-testcase:///test11.dart:
-import 'package:foo/main.dart';
+org-dartlang-testcase:///test11.ray:
+import 'package:foo/main.ray';
 class Abc3 extends Abc {
   Abc3() {}
 }

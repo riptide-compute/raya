@@ -2,9 +2,9 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/dart2js/invalid_redirection.dart:13:40: Error: The constructor function type 'A<T> Function()' isn't a subtype of 'B<T> Function(int)'.
-//  - 'A' is from 'pkg/front_end/testcases/dart2js/invalid_redirection.dart'.
-//  - 'B' is from 'pkg/front_end/testcases/dart2js/invalid_redirection.dart'.
+// pkg/front_end/testcases/dart2js/invalid_redirection.ray:13:40: Error: The constructor function type 'A<T> Function()' isn't a subtype of 'B<T> Function(int)'.
+//  - 'A' is from 'pkg/front_end/testcases/dart2js/invalid_redirection.ray'.
+//  - 'B' is from 'pkg/front_end/testcases/dart2js/invalid_redirection.ray'.
 //   factory B.test05(int incompatible) = A<T>;
 //                                        ^
 //
@@ -21,22 +21,22 @@ class A<T extends core::Object? = dynamic> extends core::Object implements self:
 }
 class B<T extends core::Object? = dynamic> extends core::Object {
   static factory test05<T extends core::Object? = dynamic>(core::int incompatible) → self::B<self::B::test05::T%>
-    return invalid-expression "pkg/front_end/testcases/dart2js/invalid_redirection.dart:13:40: Error: The constructor function type 'A<T> Function()' isn't a subtype of 'B<T> Function(int)'.
- - 'A' is from 'pkg/front_end/testcases/dart2js/invalid_redirection.dart'.
- - 'B' is from 'pkg/front_end/testcases/dart2js/invalid_redirection.dart'.
+    return invalid-expression "pkg/front_end/testcases/dart2js/invalid_redirection.ray:13:40: Error: The constructor function type 'A<T> Function()' isn't a subtype of 'B<T> Function(int)'.
+ - 'A' is from 'pkg/front_end/testcases/dart2js/invalid_redirection.ray'.
+ - 'B' is from 'pkg/front_end/testcases/dart2js/invalid_redirection.ray'.
   factory B.test05(int incompatible) = A<T>;
                                        ^";
   static synthetic method _#test05#tearOff<T extends core::Object? = dynamic>(core::int incompatible) → self::B<self::B::_#test05#tearOff::T%>
-    return invalid-expression "pkg/front_end/testcases/dart2js/invalid_redirection.dart:13:40: Error: The constructor function type 'A<T> Function()' isn't a subtype of 'B<T> Function(int)'.
- - 'A' is from 'pkg/front_end/testcases/dart2js/invalid_redirection.dart'.
- - 'B' is from 'pkg/front_end/testcases/dart2js/invalid_redirection.dart'.
+    return invalid-expression "pkg/front_end/testcases/dart2js/invalid_redirection.ray:13:40: Error: The constructor function type 'A<T> Function()' isn't a subtype of 'B<T> Function(int)'.
+ - 'A' is from 'pkg/front_end/testcases/dart2js/invalid_redirection.ray'.
+ - 'B' is from 'pkg/front_end/testcases/dart2js/invalid_redirection.ray'.
   factory B.test05(int incompatible) = A<T>;
                                        ^";
 }
 static method test() → dynamic {
-  invalid-expression "pkg/front_end/testcases/dart2js/invalid_redirection.dart:13:40: Error: The constructor function type 'A<T> Function()' isn't a subtype of 'B<T> Function(int)'.
- - 'A' is from 'pkg/front_end/testcases/dart2js/invalid_redirection.dart'.
- - 'B' is from 'pkg/front_end/testcases/dart2js/invalid_redirection.dart'.
+  invalid-expression "pkg/front_end/testcases/dart2js/invalid_redirection.ray:13:40: Error: The constructor function type 'A<T> Function()' isn't a subtype of 'B<T> Function(int)'.
+ - 'A' is from 'pkg/front_end/testcases/dart2js/invalid_redirection.ray'.
+ - 'B' is from 'pkg/front_end/testcases/dart2js/invalid_redirection.ray'.
   factory B.test05(int incompatible) = A<T>;
                                        ^";
 }

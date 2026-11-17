@@ -5,7 +5,7 @@
 # Copy of (parts of) pkg/vm_service/test/evaluate_type_arguments_test.dart.
 
 sources:
-  main.dart: |
+  main.ray: |
     import "raya:developer";
 
     void testFunction2<E extends String>(List<E> x) {
@@ -37,7 +37,7 @@ type_defaults: ["raya:core", "String", "1", "0"]
 method: "testFunction2"
 static: true
 offset: 78
-scriptUri: main.dart
+scriptUri: main.ray
 expression: |
   () {
     List<E> y = [];

@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/coverage/const_field_without_initializer.dart:8:7: Error: The const variable 'F1' must be initialized.
+// pkg/front_end/testcases/coverage/const_field_without_initializer.ray:8:7: Error: The const variable 'F1' must be initialized.
 // Try adding an initializer ('= expression') to the declaration.
 // const F1; // Error
 //       ^^

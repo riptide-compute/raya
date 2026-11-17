@@ -2,147 +2,147 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extensions/ambiguous.dart:28:5: Error: The method 'method' is defined in multiple extensions for 'C' and neither is more specific.
-//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+// pkg/front_end/testcases/extensions/ambiguous.ray:28:5: Error: The method 'method' is defined in multiple extensions for 'C' and neither is more specific.
+//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 // Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
 //   c.method();
 //     ^^^^^^
-// pkg/front_end/testcases/extensions/ambiguous.dart:6:8: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:6:8: Context: This is one of the extension members.
 //   void method() {}
 //        ^^^^^^
-// pkg/front_end/testcases/extensions/ambiguous.dart:16:8: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:16:8: Context: This is one of the extension members.
 //   void method() {}
 //        ^^^^^^
 //
-// pkg/front_end/testcases/extensions/ambiguous.dart:29:5: Error: The property 'method' is defined in multiple extensions for 'C' and neither is more specific.
-//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+// pkg/front_end/testcases/extensions/ambiguous.ray:29:5: Error: The property 'method' is defined in multiple extensions for 'C' and neither is more specific.
+//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 // Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
 //   c.method;
 //     ^^^^^^
-// pkg/front_end/testcases/extensions/ambiguous.dart:6:8: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:6:8: Context: This is one of the extension members.
 //   void method() {}
 //        ^^^^^^
-// pkg/front_end/testcases/extensions/ambiguous.dart:16:8: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:16:8: Context: This is one of the extension members.
 //   void method() {}
 //        ^^^^^^
 //
-// pkg/front_end/testcases/extensions/ambiguous.dart:30:5: Error: The property 'getter' is defined in multiple extensions for 'C' and neither is more specific.
-//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+// pkg/front_end/testcases/extensions/ambiguous.ray:30:5: Error: The property 'getter' is defined in multiple extensions for 'C' and neither is more specific.
+//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 // Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
 //   c.getter;
 //     ^^^^^^
-// pkg/front_end/testcases/extensions/ambiguous.dart:7:11: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:7:11: Context: This is one of the extension members.
 //   int get getter => 42;
 //           ^^^^^^
-// pkg/front_end/testcases/extensions/ambiguous.dart:17:11: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:17:11: Context: This is one of the extension members.
 //   int get getter => 42;
 //           ^^^^^^
 //
-// pkg/front_end/testcases/extensions/ambiguous.dart:31:5: Error: The property 'setter' is defined in multiple extensions for 'C' and neither is more specific.
-//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+// pkg/front_end/testcases/extensions/ambiguous.ray:31:5: Error: The property 'setter' is defined in multiple extensions for 'C' and neither is more specific.
+//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 // Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
 //   c.setter;
 //     ^^^^^^
-// pkg/front_end/testcases/extensions/ambiguous.dart:8:12: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:8:12: Context: This is one of the extension members.
 //   void set setter(int value) {}
 //            ^^^^^^
-// pkg/front_end/testcases/extensions/ambiguous.dart:18:12: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:18:12: Context: This is one of the extension members.
 //   void set setter(int value) {}
 //            ^^^^^^
 //
-// pkg/front_end/testcases/extensions/ambiguous.dart:32:5: Error: The property 'getter' is defined in multiple extensions for 'C' and neither is more specific.
-//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+// pkg/front_end/testcases/extensions/ambiguous.ray:32:5: Error: The property 'getter' is defined in multiple extensions for 'C' and neither is more specific.
+//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 // Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
 //   c.getter = 42;
 //     ^^^^^^
-// pkg/front_end/testcases/extensions/ambiguous.dart:7:11: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:7:11: Context: This is one of the extension members.
 //   int get getter => 42;
 //           ^^^^^^
-// pkg/front_end/testcases/extensions/ambiguous.dart:17:11: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:17:11: Context: This is one of the extension members.
 //   int get getter => 42;
 //           ^^^^^^
 //
-// pkg/front_end/testcases/extensions/ambiguous.dart:33:5: Error: The property 'setter' is defined in multiple extensions for 'C' and neither is more specific.
-//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+// pkg/front_end/testcases/extensions/ambiguous.ray:33:5: Error: The property 'setter' is defined in multiple extensions for 'C' and neither is more specific.
+//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 // Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
 //   c.setter = 42;
 //     ^^^^^^
-// pkg/front_end/testcases/extensions/ambiguous.dart:8:12: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:8:12: Context: This is one of the extension members.
 //   void set setter(int value) {}
 //            ^^^^^^
-// pkg/front_end/testcases/extensions/ambiguous.dart:18:12: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:18:12: Context: This is one of the extension members.
 //   void set setter(int value) {}
 //            ^^^^^^
 //
-// pkg/front_end/testcases/extensions/ambiguous.dart:34:5: Error: The property 'property' is defined in multiple extensions for 'C' and neither is more specific.
-//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+// pkg/front_end/testcases/extensions/ambiguous.ray:34:5: Error: The property 'property' is defined in multiple extensions for 'C' and neither is more specific.
+//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 // Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
 //   c.property;
 //     ^^^^^^^^
-// pkg/front_end/testcases/extensions/ambiguous.dart:9:11: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:9:11: Context: This is one of the extension members.
 //   int get property => 42;
 //           ^^^^^^^^
-// pkg/front_end/testcases/extensions/ambiguous.dart:19:12: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:19:12: Context: This is one of the extension members.
 //   void set property(int value) {}
 //            ^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/ambiguous.dart:35:5: Error: The property 'property' is defined in multiple extensions for 'C' and neither is more specific.
-//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+// pkg/front_end/testcases/extensions/ambiguous.ray:35:5: Error: The property 'property' is defined in multiple extensions for 'C' and neither is more specific.
+//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 // Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
 //   c.property = 42;
 //     ^^^^^^^^
-// pkg/front_end/testcases/extensions/ambiguous.dart:9:11: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:9:11: Context: This is one of the extension members.
 //   int get property => 42;
 //           ^^^^^^^^
-// pkg/front_end/testcases/extensions/ambiguous.dart:19:12: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:19:12: Context: This is one of the extension members.
 //   void set property(int value) {}
 //            ^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/ambiguous.dart:36:5: Error: The operator '+' is defined in multiple extensions for 'C' and neither is more specific.
-//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+// pkg/front_end/testcases/extensions/ambiguous.ray:36:5: Error: The operator '+' is defined in multiple extensions for 'C' and neither is more specific.
+//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 // Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
 //   c + 0;
 //     ^
-// pkg/front_end/testcases/extensions/ambiguous.dart:10:16: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:10:16: Context: This is one of the extension members.
 //   int operator +(int i) => i;
 //                ^
-// pkg/front_end/testcases/extensions/ambiguous.dart:20:16: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:20:16: Context: This is one of the extension members.
 //   int operator +(int i) => i;
 //                ^
 //
-// pkg/front_end/testcases/extensions/ambiguous.dart:37:3: Error: The operator 'unary-' is defined in multiple extensions for 'C' and neither is more specific.
-//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+// pkg/front_end/testcases/extensions/ambiguous.ray:37:3: Error: The operator 'unary-' is defined in multiple extensions for 'C' and neither is more specific.
+//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 // Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
 //   -c;
 //   ^
-// pkg/front_end/testcases/extensions/ambiguous.dart:11:16: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:11:16: Context: This is one of the extension members.
 //   int operator -() => 0;
 //                ^
-// pkg/front_end/testcases/extensions/ambiguous.dart:21:16: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:21:16: Context: This is one of the extension members.
 //   int operator -() => 0;
 //                ^
 //
-// pkg/front_end/testcases/extensions/ambiguous.dart:38:4: Error: The operator '[]' is defined in multiple extensions for 'C' and neither is more specific.
-//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+// pkg/front_end/testcases/extensions/ambiguous.ray:38:4: Error: The operator '[]' is defined in multiple extensions for 'C' and neither is more specific.
+//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 // Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
 //   c[42];
 //    ^
-// pkg/front_end/testcases/extensions/ambiguous.dart:12:16: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:12:16: Context: This is one of the extension members.
 //   int operator [](int i) => i;
 //                ^^
-// pkg/front_end/testcases/extensions/ambiguous.dart:22:17: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:22:17: Context: This is one of the extension members.
 //   void operator []=(int i, int j) {}
 //                 ^^^
 //
-// pkg/front_end/testcases/extensions/ambiguous.dart:39:4: Error: The operator '[]=' is defined in multiple extensions for 'C' and neither is more specific.
-//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+// pkg/front_end/testcases/extensions/ambiguous.ray:39:4: Error: The operator '[]=' is defined in multiple extensions for 'C' and neither is more specific.
+//  - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 // Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
 //   c[42] = 0;
 //    ^
-// pkg/front_end/testcases/extensions/ambiguous.dart:12:16: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:12:16: Context: This is one of the extension members.
 //   int operator [](int i) => i;
 //                ^^
-// pkg/front_end/testcases/extensions/ambiguous.dart:22:17: Context: This is one of the extension members.
+// pkg/front_end/testcases/extensions/ambiguous.ray:22:17: Context: This is one of the extension members.
 //   void operator []=(int i, int j) {}
 //                 ^^^
 //
@@ -201,63 +201,63 @@ static extension-member method B|unary-(lowered final self::C #this) → core::i
   return 0;
 static extension-member method B|[]=(lowered final self::C #this, core::int i, core::int j) → void {}
 static method errors(self::C c) → dynamic {
-  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.dart:28:5: Error: The method 'method' is defined in multiple extensions for 'C' and neither is more specific.
- - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.ray:28:5: Error: The method 'method' is defined in multiple extensions for 'C' and neither is more specific.
+ - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
   c.method();
     ^^^^^^" in c{<unresolved>}.method();
-  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.dart:29:5: Error: The property 'method' is defined in multiple extensions for 'C' and neither is more specific.
- - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.ray:29:5: Error: The property 'method' is defined in multiple extensions for 'C' and neither is more specific.
+ - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
   c.method;
     ^^^^^^" in c{<unresolved>}.method;
-  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.dart:30:5: Error: The property 'getter' is defined in multiple extensions for 'C' and neither is more specific.
- - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.ray:30:5: Error: The property 'getter' is defined in multiple extensions for 'C' and neither is more specific.
+ - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
   c.getter;
     ^^^^^^" in c{<unresolved>}.getter;
-  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.dart:31:5: Error: The property 'setter' is defined in multiple extensions for 'C' and neither is more specific.
- - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.ray:31:5: Error: The property 'setter' is defined in multiple extensions for 'C' and neither is more specific.
+ - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
   c.setter;
     ^^^^^^" in c{<unresolved>}.setter;
-  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.dart:32:5: Error: The property 'getter' is defined in multiple extensions for 'C' and neither is more specific.
- - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.ray:32:5: Error: The property 'getter' is defined in multiple extensions for 'C' and neither is more specific.
+ - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
   c.getter = 42;
     ^^^^^^" in c.{<unresolved>}getter = 42;
-  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.dart:33:5: Error: The property 'setter' is defined in multiple extensions for 'C' and neither is more specific.
- - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.ray:33:5: Error: The property 'setter' is defined in multiple extensions for 'C' and neither is more specific.
+ - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
   c.setter = 42;
     ^^^^^^" in c.{<unresolved>}setter = 42;
-  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.dart:34:5: Error: The property 'property' is defined in multiple extensions for 'C' and neither is more specific.
- - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.ray:34:5: Error: The property 'property' is defined in multiple extensions for 'C' and neither is more specific.
+ - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
   c.property;
     ^^^^^^^^" in c{<unresolved>}.property;
-  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.dart:35:5: Error: The property 'property' is defined in multiple extensions for 'C' and neither is more specific.
- - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.ray:35:5: Error: The property 'property' is defined in multiple extensions for 'C' and neither is more specific.
+ - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
   c.property = 42;
     ^^^^^^^^" in c.{<unresolved>}property = 42;
-  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.dart:36:5: Error: The operator '+' is defined in multiple extensions for 'C' and neither is more specific.
- - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.ray:36:5: Error: The operator '+' is defined in multiple extensions for 'C' and neither is more specific.
+ - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
   c + 0;
     ^" in c{<unresolved>}.+(0);
-  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.dart:37:3: Error: The operator 'unary-' is defined in multiple extensions for 'C' and neither is more specific.
- - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.ray:37:3: Error: The operator 'unary-' is defined in multiple extensions for 'C' and neither is more specific.
+ - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
   -c;
   ^" in c{<unresolved>}.unary-();
-  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.dart:38:4: Error: The operator '[]' is defined in multiple extensions for 'C' and neither is more specific.
- - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.ray:38:4: Error: The operator '[]' is defined in multiple extensions for 'C' and neither is more specific.
+ - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
   c[42];
    ^" in c{<unresolved>}.[](42);
-  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.dart:39:4: Error: The operator '[]=' is defined in multiple extensions for 'C' and neither is more specific.
- - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.dart'.
+  invalid-expression "pkg/front_end/testcases/extensions/ambiguous.ray:39:4: Error: The operator '[]=' is defined in multiple extensions for 'C' and neither is more specific.
+ - 'C' is from 'pkg/front_end/testcases/extensions/ambiguous.ray'.
 Try using an explicit extension application of the wanted extension or hiding unwanted extensions from scope.
   c[42] = 0;
    ^" in c{<unresolved>}.[]=(42, 0);

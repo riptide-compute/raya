@@ -2,443 +2,443 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:105:3: Error: Extensions can't declare constructors.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:105:3: Error: Extensions can't declare constructors.
 // Try removing the constructor declaration.
 //   Extension(T t);
 //   ^^^^^^^^^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:107:3: Error: Extensions can't declare constructors.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:107:3: Error: Extensions can't declare constructors.
 // Try removing the constructor declaration.
 //   factory Extension.fact(T t) => null;
 //   ^^^^^^^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:113:5: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:113:5: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   T field1;
 //     ^^^^^^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:130:3: Error: Mixins can't declare constructors.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:130:3: Error: Mixins can't declare constructors.
 //   Mixin(T t);
 //   ^^^^^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:132:3: Error: Mixins can't declare constructors.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:132:3: Error: Mixins can't declare constructors.
 //   factory Mixin.fact(T t) => null;
 //   ^^^^^^^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:19:10: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:19:10: Error: Type variables can't be used in static members.
 //   @Class<T>()
 //          ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:28:16: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:28:16: Error: Type variables can't be used in static members.
 //   @Class<Class<T>>()
 //                ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:37:6: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:37:6: Error: Type variables can't be used in static members.
 //   @A<T>()
 //      ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:46:8: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:46:8: Error: Type variables can't be used in static members.
 //   @A<A<T>>()
 //        ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:55:6: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:55:6: Error: Type variables can't be used in static members.
 //   @B<T>()
 //      ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:64:8: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:64:8: Error: Type variables can't be used in static members.
 //   @A<B<T>>()
 //        ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:80:10: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:80:10: Error: Type variables can't be used in static members.
 //   static T field0;
 //          ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:82:10: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:82:10: Error: Type variables can't be used in static members.
 //   @Class<T>()
 //          ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:83:16: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:83:16: Error: Type variables can't be used in static members.
 //   static Class<T>? field1;
 //                ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:85:16: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:85:16: Error: Type variables can't be used in static members.
 //   @Class<Class<T>>()
 //                ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:88:6: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:88:6: Error: Type variables can't be used in static members.
 //   @A<T>()
 //      ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:91:6: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:91:6: Error: Type variables can't be used in static members.
 //   @B<T>()
 //      ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:13:10: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:13:10: Error: Type variables can't be used in static members.
 //   static T? method0<S extends T>(T arg) {
 //          ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:13:31: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:13:31: Error: Type variables can't be used in static members.
 //   static T? method0<S extends T>(T arg) {
 //                               ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:13:34: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:13:34: Error: Type variables can't be used in static members.
 //   static T? method0<S extends T>(T arg) {
 //                                  ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:20:16: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:20:16: Error: Type variables can't be used in static members.
 //   static Class<T>? method1<S extends Class<T>>(Class<T> arg) {
 //                ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:20:44: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:20:44: Error: Type variables can't be used in static members.
 //   static Class<T>? method1<S extends Class<T>>(Class<T> arg) {
 //                                            ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:20:54: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:20:54: Error: Type variables can't be used in static members.
 //   static Class<T>? method1<S extends Class<T>>(Class<T> arg) {
 //                                                      ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:29:22: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:29:22: Error: Type variables can't be used in static members.
 //   static Class<Class<T>>? method2<S extends Class<Class<T>>>(Class<Class<T>> arg) {
 //                      ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:29:57: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:29:57: Error: Type variables can't be used in static members.
 //   static Class<Class<T>>? method2<S extends Class<Class<T>>>(Class<Class<T>> arg) {
 //                                                         ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:29:74: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:29:74: Error: Type variables can't be used in static members.
 //   static Class<Class<T>>? method2<S extends Class<Class<T>>>(Class<Class<T>> arg) {
 //                                                                          ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:38:12: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:38:12: Error: Type variables can't be used in static members.
 //   static A<T>? method3<S extends A<T>>(A<T> arg) {
 //            ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:38:36: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:38:36: Error: Type variables can't be used in static members.
 //   static A<T>? method3<S extends A<T>>(A<T> arg) {
 //                                    ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:38:42: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:38:42: Error: Type variables can't be used in static members.
 //   static A<T>? method3<S extends A<T>>(A<T> arg) {
 //                                          ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:47:14: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:47:14: Error: Type variables can't be used in static members.
 //   static A<A<T>>? method4<S extends A<A<T>>>(A<A<T>> arg) {
 //              ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:47:41: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:47:41: Error: Type variables can't be used in static members.
 //   static A<A<T>>? method4<S extends A<A<T>>>(A<A<T>> arg) {
 //                                         ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:47:50: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:47:50: Error: Type variables can't be used in static members.
 //   static A<A<T>>? method4<S extends A<A<T>>>(A<A<T>> arg) {
 //                                                  ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:56:12: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:56:12: Error: Type variables can't be used in static members.
 //   static B<T>? method5<S extends B<T>>(B<T> arg) {
 //            ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:56:36: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:56:36: Error: Type variables can't be used in static members.
 //   static B<T>? method5<S extends B<T>>(B<T> arg) {
 //                                    ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:56:42: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:56:42: Error: Type variables can't be used in static members.
 //   static B<T>? method5<S extends B<T>>(B<T> arg) {
 //                                          ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:65:14: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:65:14: Error: Type variables can't be used in static members.
 //   static A<B<T>>? method6<S extends A<B<T>>>(A<B<T>> arg) {
 //              ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:65:41: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:65:41: Error: Type variables can't be used in static members.
 //   static A<B<T>>? method6<S extends A<B<T>>>(A<B<T>> arg) {
 //                                         ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:65:50: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:65:50: Error: Type variables can't be used in static members.
 //   static A<B<T>>? method6<S extends A<B<T>>>(A<B<T>> arg) {
 //                                                  ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:73:34: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:73:34: Error: Type variables can't be used in static members.
 //   @Class<void Function<S extends T>()>()
 //                                  ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:74:34: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:74:34: Error: Type variables can't be used in static members.
 //   static void Function<S extends T>()? method7<U extends void Function<S extends T>()>(void Function<S extends T>() arg) {
 //                                  ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:74:82: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:74:82: Error: Type variables can't be used in static members.
 //   static void Function<S extends T>()? method7<U extends void Function<S extends T>()>(void Function<S extends T>() arg) {
 //                                                                                  ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:74:112: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:74:112: Error: Type variables can't be used in static members.
 //   static void Function<S extends T>()? method7<U extends void Function<S extends T>()>(void Function<S extends T>() arg) {
 //                                                                                                                ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:110:10: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:110:10: Error: Type variables can't be used in static members.
 //   static T field0;
 //          ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:116:10: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:116:10: Error: Type variables can't be used in static members.
 //   static T? staticMethod<S extends T>(T arg) {
 //          ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:116:36: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:116:36: Error: Type variables can't be used in static members.
 //   static T? staticMethod<S extends T>(T arg) {
 //                                    ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:116:39: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:116:39: Error: Type variables can't be used in static members.
 //   static T? staticMethod<S extends T>(T arg) {
 //                                       ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:135:10: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:135:10: Error: Type variables can't be used in static members.
 //   static T field0;
 //          ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:138:10: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:138:10: Error: Type variables can't be used in static members.
 //   static T? staticMethod<S extends T>(T arg) {
 //          ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:138:36: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:138:36: Error: Type variables can't be used in static members.
 //   static T? staticMethod<S extends T>(T arg) {
 //                                    ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:138:39: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:138:39: Error: Type variables can't be used in static members.
 //   static T? staticMethod<S extends T>(T arg) {
 //                                       ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:92:24: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:92:24: Error: Type variables can't be used in static members.
 //   static var field4 = (T t) => T;
 //                        ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:92:32: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:92:32: Error: Type variables can't be used in static members.
 //   static var field4 = (T t) => T;
 //                                ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:12:4: Error: Couldn't find constructor 'T'.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:12:4: Error: Couldn't find constructor 'T'.
 //   @T()
 //    ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:79:4: Error: Couldn't find constructor 'T'.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:79:4: Error: Couldn't find constructor 'T'.
 //   @T()
 //    ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:94:4: Error: Couldn't find constructor 'T'.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:94:4: Error: Couldn't find constructor 'T'.
 //   @T()
 //    ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:97:4: Error: Couldn't find constructor 'T'.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:97:4: Error: Couldn't find constructor 'T'.
 //   @T()
 //    ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:109:4: Error: Couldn't find constructor 'T'.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:109:4: Error: Couldn't find constructor 'T'.
 //   @T()
 //    ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:112:4: Error: Couldn't find constructor 'T'.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:112:4: Error: Couldn't find constructor 'T'.
 //   @T()
 //    ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:115:4: Error: Couldn't find constructor 'T'.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:115:4: Error: Couldn't find constructor 'T'.
 //   @T()
 //    ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:122:4: Error: Couldn't find constructor 'T'.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:122:4: Error: Couldn't find constructor 'T'.
 //   @T()
 //    ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:134:4: Error: Couldn't find constructor 'T'.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:134:4: Error: Couldn't find constructor 'T'.
 //   @T()
 //    ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:137:4: Error: Couldn't find constructor 'T'.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:137:4: Error: Couldn't find constructor 'T'.
 //   @T()
 //    ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:144:4: Error: Couldn't find constructor 'T'.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:144:4: Error: Couldn't find constructor 'T'.
 //   @T()
 //    ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:147:4: Error: Couldn't find constructor 'T'.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:147:4: Error: Couldn't find constructor 'T'.
 //   @T()
 //    ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:14:5: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:14:5: Error: Type variables can't be used in static members.
 //     T? local;
 //     ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:15:5: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:15:5: Error: Type variables can't be used in static members.
 //     T;
 //     ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:16:24: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:16:24: Error: Type variables can't be used in static members.
 //     void fun<U extends T>() {}
 //                        ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:21:11: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:21:11: Error: Type variables can't be used in static members.
 //     Class<T>? local;
 //           ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:22:15: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:22:15: Error: Type variables can't be used in static members.
 //     new Class<T>();
 //               ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:23:11: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:23:11: Error: Type variables can't be used in static members.
 //     Class<T>;
 //           ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:24:11: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:24:11: Error: Type variables can't be used in static members.
 //     Class<T>.new;
 //           ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:25:30: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:25:30: Error: Type variables can't be used in static members.
 //     void fun<U extends Class<T>>() {}
 //                              ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:30:17: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:30:17: Error: Type variables can't be used in static members.
 //     Class<Class<T>>? local;
 //                 ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:31:21: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:31:21: Error: Type variables can't be used in static members.
 //     new Class<Class<T>>();
 //                     ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:32:17: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:32:17: Error: Type variables can't be used in static members.
 //     Class<Class<T>>;
 //                 ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:33:17: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:33:17: Error: Type variables can't be used in static members.
 //     Class<Class<T>>.new;
 //                 ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:34:36: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:34:36: Error: Type variables can't be used in static members.
 //     void fun<U extends Class<Class<T>>>() {}
 //                                    ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:39:7: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:39:7: Error: Type variables can't be used in static members.
 //     A<T>? local;
 //       ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:40:11: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:40:11: Error: Type variables can't be used in static members.
 //     new A<T>();
 //           ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:41:7: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:41:7: Error: Type variables can't be used in static members.
 //     A<T>;
 //       ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:42:7: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:42:7: Error: Type variables can't be used in static members.
 //     A<T>.new;
 //       ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:43:26: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:43:26: Error: Type variables can't be used in static members.
 //     void fun<U extends A<T>>() {}
 //                          ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:48:9: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:48:9: Error: Type variables can't be used in static members.
 //     A<A<T>>? local;
 //         ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:49:13: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:49:13: Error: Type variables can't be used in static members.
 //     new A<A<T>>();
 //             ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:50:9: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:50:9: Error: Type variables can't be used in static members.
 //     A<A<T>>;
 //         ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:51:9: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:51:9: Error: Type variables can't be used in static members.
 //     A<A<T>>.new;
 //         ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:52:28: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:52:28: Error: Type variables can't be used in static members.
 //     void fun<U extends A<A<T>>>() {}
 //                            ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:57:7: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:57:7: Error: Type variables can't be used in static members.
 //     B<T>? local;
 //       ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:58:11: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:58:11: Error: Type variables can't be used in static members.
 //     new B<T>();
 //           ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:59:7: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:59:7: Error: Type variables can't be used in static members.
 //     B<T>;
 //       ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:60:7: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:60:7: Error: Type variables can't be used in static members.
 //     B<T>.new;
 //       ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:61:26: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:61:26: Error: Type variables can't be used in static members.
 //     void fun<U extends B<T>>() {}
 //                          ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:66:9: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:66:9: Error: Type variables can't be used in static members.
 //     A<B<T>>? local;
 //         ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:67:13: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:67:13: Error: Type variables can't be used in static members.
 //     new A<B<T>>();
 //             ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:68:9: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:68:9: Error: Type variables can't be used in static members.
 //     A<B<T>>;
 //         ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:69:9: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:69:9: Error: Type variables can't be used in static members.
 //     A<B<T>>.new;
 //         ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:70:28: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:70:28: Error: Type variables can't be used in static members.
 //     void fun<U extends A<B<T>>>() {}
 //                            ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:75:29: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:75:29: Error: Type variables can't be used in static members.
 //     void Function<S extends T>()? local;
 //                             ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:76:48: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:76:48: Error: Type variables can't be used in static members.
 //     void fun<V extends void Function<S extends T>()>() {}
 //                                                ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:86:24: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:86:24: Error: Type variables can't be used in static members.
 //   static Type field2 = T;
 //                        ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:89:30: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:89:30: Error: Type variables can't be used in static members.
 //   static Type field3 = Class<T>;
 //                              ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:117:5: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:117:5: Error: Type variables can't be used in static members.
 //     T? local;
 //     ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:118:5: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:118:5: Error: Type variables can't be used in static members.
 //     T;
 //     ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:119:24: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:119:24: Error: Type variables can't be used in static members.
 //     void fun<U extends T>() {}
 //                        ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:132:30: Error: A value of type 'Null' can't be returned from a function with return type 'Mixin<T>'.
-//  - 'Mixin' is from 'pkg/front_end/testcases/general/type_variable_in_static_context.dart'.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:132:30: Error: A value of type 'Null' can't be returned from a function with return type 'Mixin<T>'.
+//  - 'Mixin' is from 'pkg/front_end/testcases/general/type_variable_in_static_context.ray'.
 //   factory Mixin.fact(T t) => null;
 //                              ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:139:5: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:139:5: Error: Type variables can't be used in static members.
 //     T? local;
 //     ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:140:5: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:140:5: Error: Type variables can't be used in static members.
 //     T;
 //     ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:141:24: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:141:24: Error: Type variables can't be used in static members.
 //     void fun<U extends T>() {}
 //                        ^
 //
-// pkg/front_end/testcases/general/type_variable_in_static_context.dart:95:12: Error: Final field 'instanceField' is not initialized.
+// pkg/front_end/testcases/general/type_variable_in_static_context.ray:95:12: Error: Final field 'instanceField' is not initialized.
 // Try to initialize the field in the declaration or in every constructor.
 //   final T? instanceField;
 //            ^^^^^^^^^^^^^
@@ -449,7 +449,7 @@ import "raya:core" as core;
 typedef A<T extends core::Object? = dynamic> = self::Class<T%>;
 typedef B<T extends core::num> = self::Class<T>;
 class Class<T extends core::Object? = dynamic> extends core::Object /*hasConstConstructor*/  {
-  @invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.dart:79:4: Error: Couldn't find constructor 'T'.
+  @invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.ray:79:4: Error: Couldn't find constructor 'T'.
   @T()
    ^"
   static field invalid-type field0 = null;
@@ -461,14 +461,14 @@ class Class<T extends core::Object? = dynamic> extends core::Object /*hasConstCo
   static field core::Type field3 = #C5;
   @#C2
   static field (invalid-type) → core::Type field4 = (invalid-type t) → core::Type => #C4;
-  @invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.dart:94:4: Error: Couldn't find constructor 'T'.
+  @invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.ray:94:4: Error: Couldn't find constructor 'T'.
   @T()
    ^"
   final field self::Class::T? instanceField = null;
   const constructor •() → self::Class<self::Class::T%>
     : super core::Object::•()
     ;
-  @invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.dart:12:4: Error: Couldn't find constructor 'T'.
+  @invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.ray:12:4: Error: Couldn't find constructor 'T'.
   @T()
    ^"
   static method method0<S extends invalid-type>(invalid-type arg) → invalid-type {
@@ -529,7 +529,7 @@ class Class<T extends core::Object? = dynamic> extends core::Object /*hasConstCo
     <S extends invalid-type>() →? void local;
     function fun<V extends <S extends invalid-type>() → void>() → void {}
   }
-  @invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.dart:97:4: Error: Couldn't find constructor 'T'.
+  @invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.ray:97:4: Error: Couldn't find constructor 'T'.
   @T()
    ^"
   method instanceMethod<covariant-by-class S extends self::Class::T%>(covariant-by-class self::Class::T% t) → self::Class::T% {
@@ -538,11 +538,11 @@ class Class<T extends core::Object? = dynamic> extends core::Object /*hasConstCo
   }
 }
 abstract class Mixin<T extends core::Object? = dynamic> extends core::Object /*isMixinDeclaration*/  {
-  @invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.dart:134:4: Error: Couldn't find constructor 'T'.
+  @invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.ray:134:4: Error: Couldn't find constructor 'T'.
   @T()
    ^"
   static field invalid-type field0 = null;
-  @invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.dart:144:4: Error: Couldn't find constructor 'T'.
+  @invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.ray:144:4: Error: Couldn't find constructor 'T'.
   @T()
    ^"
   covariant-by-class field self::Mixin::T? instanceField = null;
@@ -550,11 +550,11 @@ abstract class Mixin<T extends core::Object? = dynamic> extends core::Object /*i
     : super core::Object::•()
     ;
   static factory fact<T extends core::Object? = dynamic>(self::Mixin::fact::T% t) → self::Mixin<self::Mixin::fact::T%>
-    return invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.dart:132:30: Error: A value of type 'Null' can't be returned from a function with return type 'Mixin<T>'.
- - 'Mixin' is from 'pkg/front_end/testcases/general/type_variable_in_static_context.dart'.
+    return invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.ray:132:30: Error: A value of type 'Null' can't be returned from a function with return type 'Mixin<T>'.
+ - 'Mixin' is from 'pkg/front_end/testcases/general/type_variable_in_static_context.ray'.
   factory Mixin.fact(T t) => null;
                              ^" in let Null #t1 = null in #t1 == null ?{Never} #t1 as{TypeError} Never : #t1{Never};
-  @invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.dart:137:4: Error: Couldn't find constructor 'T'.
+  @invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.ray:137:4: Error: Couldn't find constructor 'T'.
   @T()
    ^"
   static method staticMethod<S extends invalid-type>(invalid-type arg) → invalid-type {
@@ -562,7 +562,7 @@ abstract class Mixin<T extends core::Object? = dynamic> extends core::Object /*i
     #C4;
     function fun<U extends invalid-type>() → void {}
   }
-  @invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.dart:147:4: Error: Couldn't find constructor 'T'.
+  @invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.ray:147:4: Error: Couldn't find constructor 'T'.
   @T()
    ^"
   method instanceMethod<covariant-by-class S extends self::Mixin::T%>(covariant-by-class self::Mixin::T% t) → self::Mixin::T% {
@@ -578,19 +578,19 @@ extension Extension<T extends core::Object? = dynamic> on T% {
   method instanceMethod = self::Extension|instanceMethod;
   method tearoff instanceMethod = self::Extension|get#instanceMethod;
 }
-@invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.dart:109:4: Error: Couldn't find constructor 'T'.
+@invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.ray:109:4: Error: Couldn't find constructor 'T'.
   @T()
    ^"
 static field invalid-type Extension|field0 = null;
-@invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.dart:112:4: Error: Couldn't find constructor 'T'.
+@invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.ray:112:4: Error: Couldn't find constructor 'T'.
   @T()
    ^"
 static abstract extension-member method Extension|get#field1<T extends core::Object? = dynamic>(lowered self::Extension|get#field1::T% #this) → invalid-type;
-@invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.dart:112:4: Error: Couldn't find constructor 'T'.
+@invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.ray:112:4: Error: Couldn't find constructor 'T'.
   @T()
    ^"
 static abstract extension-member method Extension|set#field1<T extends core::Object? = dynamic>(lowered self::Extension|set#field1::T% #this, synthesized invalid-type #externalFieldValue) → void;
-@invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.dart:115:4: Error: Couldn't find constructor 'T'.
+@invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.ray:115:4: Error: Couldn't find constructor 'T'.
   @T()
    ^"
 static extension-member method Extension|staticMethod<S extends invalid-type>(invalid-type arg) → invalid-type {
@@ -598,7 +598,7 @@ static extension-member method Extension|staticMethod<S extends invalid-type>(in
   #C4;
   function fun<U extends invalid-type>() → void {}
 }
-@invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.dart:122:4: Error: Couldn't find constructor 'T'.
+@invalid-expression "pkg/front_end/testcases/general/type_variable_in_static_context.ray:122:4: Error: Couldn't find constructor 'T'.
   @T()
    ^"
 static extension-member method Extension|instanceMethod<T extends core::Object? = dynamic, S extends self::Extension|instanceMethod::T% = dynamic>(lowered final self::Extension|instanceMethod::T% #this, self::Extension|instanceMethod::T% t) → self::Extension|instanceMethod::T% {
@@ -626,6 +626,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///type_variable_in_static_context.dart:
-- Class. (from org-dartlang-testcase:///type_variable_in_static_context.dart:10:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///type_variable_in_static_context.ray:
+- Class. (from org-dartlang-testcase:///type_variable_in_static_context.ray:10:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

@@ -1,5 +1,5 @@
 main = <No Member>;
-library from "package:flutter/src/widgets/framework.dart" as fra {
+library from "package:flutter/src/widgets/framework.ray" as fra {
 
   abstract class Bar extends dart.core::Object /*hasConstConstructor*/  {
     const constructor •() → fra::Bar
@@ -19,7 +19,7 @@ library from "package:flutter/src/widgets/framework.dart" as fra {
       ;
   }
 }
-library from "package:flutter/src/widgets/widget_inspector.dart" as wid {
+library from "package:flutter/src/widgets/widget_inspector.ray" as wid {
 
   abstract class _HasCreationLocation extends dart.core::Object {
     synthetic constructor •() → wid::_HasCreationLocation
@@ -40,10 +40,10 @@ library from "package:flutter/src/widgets/widget_inspector.dart" as wid {
       return new wid::_Location::•(file: file, line: line, column: column, name: name, parameterLocations: parameterLocations);
   }
 }
-library from "org-dartlang-test:///foo.dart" as foo {
+library from "org-dartlang-test:///foo.ray" as foo {
 
-  import "package:flutter/src/widgets/framework.dart";
-  import "package:flutter/src/widgets/widget_inspector.dart";
+  import "package:flutter/src/widgets/framework.ray";
+  import "package:flutter/src/widgets/widget_inspector.ray";
 
   class Foo extends fra::StatelessWidget /*hasConstConstructor*/  {
     const constructor •([dart.core::Object? key = #C1]) → foo::Foo
@@ -53,9 +53,9 @@ library from "org-dartlang-test:///foo.dart" as foo {
       return new foo::Foo::•(key);
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///foo.dart";
+  import "org-dartlang-test:///foo.ray";
 
 }
 constants  {

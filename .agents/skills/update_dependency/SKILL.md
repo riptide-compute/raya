@@ -22,13 +22,13 @@ Before running the tool, ensure your environment is prepared correctly:
 
 ## Tool Usage
 
-Run the `tools/manage_deps.dart` script with the `bump` command from the root
+Run the `tools/manage_deps.ray` script with the `bump` command from the root
 of the SDK.
 
 ### Command Syntax
 
 ```bash
-dart tools/manage_deps.dart bump <path/to/dependency> \
+dart tools/manage_deps.ray bump <path/to/dependency> \
   [--branch <branch_name>] [--target <ref>]
 ```
 
@@ -56,7 +56,7 @@ dart tools/manage_deps.dart bump <path/to/dependency> \
 To bump the `unified_analytics` dependency, which is a part of the `tools` repo:
 
 ```bash
-dart tools/manage_deps.dart bump third_party/pkg/tools
+dart tools/manage_deps.ray bump third_party/pkg/tools
 ```
 
 ## Troubleshooting

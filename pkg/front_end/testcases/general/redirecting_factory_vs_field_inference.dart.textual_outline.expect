@@ -1,4 +1,4 @@
-import 'redirecting_factory_vs_field_inference_lib.dart';
+import 'redirecting_factory_vs_field_inference_lib.ray';
 
 class Element {}
 

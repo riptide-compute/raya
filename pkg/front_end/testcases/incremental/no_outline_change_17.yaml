@@ -7,27 +7,27 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "lib.dart" deferred as foo;
+      main.ray: |
+        import "lib.ray" deferred as foo;
         main() {
           var f = foo.loadLibrary;
           f();
         }
-      lib.dart: |
+      lib.ray: |
         foo() {
           print("foo!");
         }
     expectedLibraryCount: 2
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import "lib.dart" deferred as foo;
+      main.ray: |
+        import "lib.ray" deferred as foo;
         main() {
           var f = foo.loadLibrary;
           f();

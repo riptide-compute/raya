@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/coverage/set_literal_test.dart:9:18: Error: Expected ',' before this.
+// pkg/front_end/testcases/coverage/set_literal_test.ray:9:18: Error: Expected ',' before this.
 //   var y = <int>{1: 1}; // Error
 //                  ^
 //

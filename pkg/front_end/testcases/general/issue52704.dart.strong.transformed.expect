@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue52704.dart:7:14: Error: Can't assign to the final variable 'x'.
+// pkg/front_end/testcases/general/issue52704.ray:7:14: Error: Can't assign to the final variable 'x'.
 //   await for (x in Stream.fromIterable([1])) {} // Error.
 //              ^
 //
@@ -19,7 +19,7 @@ static method test() → dynamic async /* emittedValueType= dynamic */ {
       while (let dynamic #t1 = asy::_asyncStarMoveNextHelper(:stream) in await :for-iterator.{asy::_StreamIterator::moveNext}(){() → asy::Future<core::bool>}) {
         final core::int #t2 = :for-iterator.{asy::_StreamIterator::current}{core::int};
         {
-          x = invalid-expression "pkg/front_end/testcases/general/issue52704.dart:7:14: Error: Can't assign to the final variable 'x'.
+          x = invalid-expression "pkg/front_end/testcases/general/issue52704.ray:7:14: Error: Can't assign to the final variable 'x'.
   await for (x in Stream.fromIterable([1])) {} // Error.
              ^";
         }

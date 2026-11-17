@@ -2,22 +2,22 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/casts.dart:20:52: Error: The type 'dynamic' is not exhaustively matched by the switch cases since it doesn't match 'Object()'.
+// pkg/front_end/testcases/patterns/exhaustiveness/casts.ray:20:52: Error: The type 'dynamic' is not exhaustively matched by the switch cases since it doesn't match 'Object()'.
 // Try adding a wildcard pattern or cases that match 'Object()'.
 // nonExhaustiveDynamicAsStringOrDouble(o) => switch (o) {
 //                                                    ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/casts.dart:30:59: Error: The type 'dynamic' is not exhaustively matched by the switch cases since it doesn't match 'Object()'.
+// pkg/front_end/testcases/patterns/exhaustiveness/casts.ray:30:59: Error: The type 'dynamic' is not exhaustively matched by the switch cases since it doesn't match 'Object()'.
 // Try adding a wildcard pattern or cases that match 'Object()'.
 // nonExhaustiveDynamicAsStringOrIntRestricted(o) => switch (o) {
 //                                                           ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/casts.dart:55:57: Error: The type 'dynamic' is not exhaustively matched by the switch cases since it doesn't match 'Object()'.
+// pkg/front_end/testcases/patterns/exhaustiveness/casts.ray:55:57: Error: The type 'dynamic' is not exhaustively matched by the switch cases since it doesn't match 'Object()'.
 // Try adding a wildcard pattern or cases that match 'Object()'.
 // nonExhaustiveDynamicAsMRestricted(dynamic m) => switch (m) {
 //                                                         ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/casts.dart:68:33: Error: The type 'dynamic' is not exhaustively matched by the switch cases since it doesn't match 'Object()'.
+// pkg/front_end/testcases/patterns/exhaustiveness/casts.ray:68:33: Error: The type 'dynamic' is not exhaustively matched by the switch cases since it doesn't match 'Object()'.
 // Try adding a wildcard pattern or cases that match 'Object()'.
 // nonExhaustiveList(o) => switch (o) {
 //                                 ^
@@ -308,5 +308,5 @@ constants  {
 }
 
 Extra constant evaluation status:
-Evaluated: LogicalExpression @ org-dartlang-testcase:///casts.dart:60:15 -> BoolConstant(true)
+Evaluated: LogicalExpression @ org-dartlang-testcase:///casts.ray:60:15 -> BoolConstant(true)
 Extra constant evaluation: evaluated: 256, effectively constant: 1

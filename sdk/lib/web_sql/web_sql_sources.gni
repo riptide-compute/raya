@@ -3,5 +3,5 @@
 # BSD-style license that can be found in the LICENSE file.
 
 web_sql_sdk_sources = [
-    "dart2js/web_sql_dart2js.dart",
+    "dart2js/web_sql_dart2js.ray",
 ]

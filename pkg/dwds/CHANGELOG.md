@@ -46,10 +46,10 @@
 ## 27.0.0
 
 - Remove `package:built_value`, `package:built_value_generator`, and `package:built_collection` dependencies.
-- Remove `serializers.dart` and `data_serializers.dart`.
+- Remove `serializers.ray` and `data_serializers.ray`.
 - Remove `package:built_value` dependency from `ConnectFailure`, `DebugStateChange`, `DevToolsOpener`, `DevToolsUrl`, `IsolateStart`, `IsolateExit`, `DevToolsRequest`, `DevToolsResponse`, `ExtensionRequest`, `ExtensionResponse`, `ExtensionEvent`, and `BatchedEvents`; switch to standard Dart JSON serialization.
 - Update `ConnectFailure`, `DebugStateChange`, `DevToolsOpener`, `DevToolsUrl`, `DevToolsRequest`, `DevToolsResponse`, `ExtensionRequest`, `ExtensionResponse`, `ExtensionEvent`, `BatchedEvents` and `DebugInfo` serialization to mimic `built_value`'s list-based format to resolve compatibility issues with the debug extension.
-- Remove `build`, `build_daemon`, `build_runner`, `build_version`, `build_web_compilers`, and `pubspec_parse` dependencies, along with `build.yaml` which originally generated `client.js` using `build_runner`. `client.js` is now compiled via `dart compile js` in a new `tool/build.dart` script.
+- Remove `build`, `build_daemon`, `build_runner`, `build_version`, `build_web_compilers`, and `pubspec_parse` dependencies, along with `build.yaml` which originally generated `client.js` using `build_runner`. `client.js` is now compiled via `dart compile js` in a new `tool/build.ray` script.
 - Throw `RPCError` when providing invalid `pause_isolates_on_start` values to the Chrome Proxy Service.
 - Fix deserialization of `HotRestartRequest`, `HotReloadResponse`, `HotRestartResponse`, and `ServiceExtensionResponse` in the `DevHandler`.
 - Add and export `BuildRunnerDdcLibraryBundleStrategyProvider`.
@@ -289,7 +289,7 @@
 ## 23.2.0
 
 - Send untruncated `raya:developer` logs to debugging clients. - [#2333](https://github.com/dart-lang/webdev/pull/2333)
-- Enabling tests that run with the DDC module system and exposing `utilities/ddc_names.dart` - [#2295](https://github.com/dart-lang/webdev/pull/2295)
+- Enabling tests that run with the DDC module system and exposing `utilities/ddc_names.ray` - [#2295](https://github.com/dart-lang/webdev/pull/2295)
 
 ## 23.1.1
 
@@ -388,7 +388,7 @@
   - Update `package:dds` constraint to `^2.7.1`.
   - Fill `BoundField.name` for records.
   - Display records as a container of fields.
-- Remove test-only code from `sdk_configuration.dart`.
+- Remove test-only code from `sdk_configuration.ray`.
 - Move shared test-only code to a new `test_common` package.
 - Convert unnecessary async code to sync.
 - Allow empty scopes in expression evaluation in a frame.
@@ -491,7 +491,7 @@
 - Add the `setIsolatePauseMode` method to Chrome Proxy Service.
 - Batch extension `Debugger.scriptParsed` events and send batches every 1000ms
   to the server.
-- Move `batched_stream.dart` into shared utilities.
+- Move `batched_stream.ray` into shared utilities.
 - Update the method signature for `lookupResolvedPackageUris`.
 
 ## 14.0.2
@@ -1043,9 +1043,9 @@
   require a similar abstraction provided by this package.
 - `AssetHandler` has been renamed to `AssetReader` and no longer provides a
   generic resource handler. Specific methods for the required resources are now
-  clearly defined. The new abstraction is now consumed through `dwds.dart`.
+  clearly defined. The new abstraction is now consumed through `dwds.ray`.
 - `BuildRunnerAssetHandler` has been renamed to `ProxyServerAssetReader` and is
-  now consumed through `dwds.dart`.
+  now consumed through `dwds.ray`.
 
 ## 0.9.0
 
@@ -1229,7 +1229,7 @@ pipeline.
 - Move `data` abstractions from `package:webdev` into `package:dwds`.
 - Move debugging related handlers from `package:webdev` into `package:dwds`.
 - Move injected client from `package:webdev` into `package:dwds`.
-- Create new public entrypoint `dwds.dart`. Existing public API `services.dart`
+- Create new public entrypoint `dwds.ray`. Existing public API `services.ray`
   is now private.
 
 ## 0.3.3

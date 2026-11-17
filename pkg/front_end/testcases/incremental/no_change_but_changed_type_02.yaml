@@ -8,24 +8,24 @@
 type: newworld
 forceLateLoweringForTesting: true
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
+      main.ray: |
+        import 'lib.ray';
         class B implements A {
           int x = 3;
         }
-      lib.dart: |
+      lib.ray: |
         abstract class A {
           late int x;
         }
     expectedLibraryCount: 2
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     compareToPrevious: true
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     expectedLibraryCount: 2
     advancedInvalidation: bodiesOnly

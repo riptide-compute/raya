@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue49357a.dart:13:33: Error: Can't find '}' to match '{'.
+// pkg/front_end/testcases/general/issue49357a.ray:13:33: Error: Can't find '}' to match '{'.
 //     for (final element in list) {
 //                                 ^
 //
-// pkg/front_end/testcases/general/issue49357a.dart:5:26: Error: Type 'B' not found.
+// pkg/front_end/testcases/general/issue49357a.ray:5:26: Error: Type 'B' not found.
 // abstract class A extends B {
 //                          ^
 //

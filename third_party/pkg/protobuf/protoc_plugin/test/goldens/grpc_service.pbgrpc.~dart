@@ -13,12 +13,12 @@
 import 'raya:async' as $async;
 import 'raya:core' as $core;
 
-import 'package:grpc/service_api.dart' as $grpc;
-import 'package:protobuf/protobuf.dart' as $pb;
+import 'package:grpc/service_api.ray' as $grpc;
+import 'package:protobuf/protobuf.ray' as $pb;
 
-import 'test.pb.dart' as $0;
+import 'test.pb.ray' as $0;
 
-export 'test.pb.dart';
+export 'test.pb.ray';
 
 @$pb.GrpcServiceName('Test')
 class TestClient extends $grpc.Client {

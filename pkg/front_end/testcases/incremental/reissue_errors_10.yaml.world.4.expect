@@ -1,5 +1,5 @@
 main = main::main;
-library from "org-dartlang-test:///lib.dart" as lib {
+library from "org-dartlang-test:///lib.ray" as lib {
 
   class Foo extends dart.core::Object /*hasConstConstructor*/  {
     const constructor •(dart.core::int i) → lib::Foo
@@ -10,36 +10,36 @@ library from "org-dartlang-test:///lib.dart" as lib {
     new lib::Foo::•(0);
   }
 }
-library from "org-dartlang-test:///lib2.dart" as lib2 {
+library from "org-dartlang-test:///lib2.ray" as lib2 {
 //
 // Problems in library:
 //
-// org-dartlang-test:///lib2.dart:2:24: Error: Constant evaluation error:
+// org-dartlang-test:///lib2.ray:2:24: Error: Constant evaluation error:
 // const fooField = const Foo(0);
 //                        ^
-// org-dartlang-test:///lib.dart:2:31: Context: This assertion failed.
+// org-dartlang-test:///lib.ray:2:31: Context: This assertion failed.
 //   const Foo(int i) : assert(i > 0);
 //                               ^
-// org-dartlang-test:///lib2.dart:2:7: Context: While analyzing:
+// org-dartlang-test:///lib2.ray:2:7: Context: While analyzing:
 // const fooField = const Foo(0);
 //       ^
 //
 
-  import "org-dartlang-test:///lib.dart";
+  import "org-dartlang-test:///lib.ray";
 
   static const field lib::Foo fooField = invalid-expression "This assertion failed.";
 }
-library from "org-dartlang-test:///lib3.dart" as lib3 {
+library from "org-dartlang-test:///lib3.ray" as lib3 {
 
-  import "org-dartlang-test:///lib.dart";
+  import "org-dartlang-test:///lib.ray";
 
   static const field lib::Foo fooField2 = #C1;
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///lib.dart";
-  import "org-dartlang-test:///lib2.dart";
-  import "org-dartlang-test:///lib3.dart";
+  import "org-dartlang-test:///lib.ray";
+  import "org-dartlang-test:///lib2.ray";
+  import "org-dartlang-test:///lib3.ray";
 
   static method main() → dynamic {
     lib::foo();
@@ -52,10 +52,10 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-test:///lib2.dart:
-- Foo. (from org-dartlang-test:///lib.dart:2:9)
+org-dartlang-test:///lib2.ray:
+- Foo. (from org-dartlang-test:///lib.ray:2:9)
 
-org-dartlang-test:///lib3.dart:
-- Foo. (from org-dartlang-test:///lib.dart:2:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-test:///lib3.ray:
+- Foo. (from org-dartlang-test:///lib.ray:2:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
 

@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/patterns/issue51739.dart:7:19: Error: Variable pattern 'x' doesn't have the same type or finality in all cases.
+// pkg/front_end/testcases/patterns/issue51739.ray:7:19: Error: Variable pattern 'x' doesn't have the same type or finality in all cases.
 //   if (q case (var x! || String x)) {
 //                   ^
 //

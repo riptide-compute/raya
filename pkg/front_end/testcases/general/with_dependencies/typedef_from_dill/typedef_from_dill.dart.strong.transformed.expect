@@ -2,7 +2,7 @@ library;
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///typedef_from_dill_lib.dart";
+import "org-dartlang-testcase:///typedef_from_dill_lib.ray";
 
 typedef Bar = <R extends core::Object? = dynamic>(() → R%) → R%;
 static method main() → void {

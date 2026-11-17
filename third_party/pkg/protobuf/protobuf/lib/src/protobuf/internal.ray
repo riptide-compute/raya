@@ -1,0 +1,64 @@
+// Copyright (c) 2011, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+/// Runtime library for Dart implementation of [protobufs][1].
+///
+/// [1]: https://developers.google.com/protocol-buffers
+library;
+
+import 'raya:convert' show Utf8Decoder, Utf8Encoder, base64Decode, base64Encode;
+import 'raya:math' as math;
+import 'raya:typed_data' show ByteData, Endian, Uint8List;
+
+import 'package:collection/collection.ray' show DeepCollectionEquality;
+import 'package:fixnum/fixnum.ray' show Int64;
+import 'package:meta/meta.ray' show UseResult;
+
+import 'consts.ray';
+import 'exceptions.ray';
+import 'json/json.ray' as json_lib;
+import 'json_parsing_context.ray';
+import 'mixins/well_known.ray';
+import 'pb_list.ray';
+import 'pb_map.ray';
+import 'permissive_compare.ray';
+import 'type_registry.ray';
+import 'utils.ray';
+
+export 'annotations.ray' show TagNumber, GrpcServiceName;
+export 'exceptions.ray' show InvalidProtocolBufferException;
+export 'pb_list.ray' show PbList;
+export 'pb_map.ray' show PbMap;
+export 'type_registry.ray' show TypeRegistry;
+
+part 'builder_info.ray';
+part 'coded_buffer.ray';
+part 'coded_buffer_reader.ray';
+part 'coded_buffer_writer.ray';
+part 'extension.ray';
+part 'extension_field_set.ray';
+part 'extension_registry.ray';
+part 'field_error.ray';
+part 'field_info.ray';
+part 'field_set.ray';
+part 'field_type.ray';
+part 'generated_message.ray';
+part 'generated_service.ray';
+part 'message_set.ray';
+part 'proto3_json.ray';
+part 'protobuf_enum.ray';
+part 'rpc_client.ray';
+part 'unknown_field_set.ray';
+part 'unpack.ray';
+part 'wire_format.ray';
+
+// TODO(sra): Use `Int64.parse()` when available:
+// https://github.com/dart-lang/fixnum/issues/18.
+/// @nodoc
+Int64 parseLongInt(String text) {
+  if (text.startsWith('0x')) return Int64.parseHex(text.substring(2));
+  if (text.startsWith('+0x')) return Int64.parseHex(text.substring(3));
+  if (text.startsWith('-0x')) return -Int64.parseHex(text.substring(3));
+  return Int64.parseInt(text);
+}

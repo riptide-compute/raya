@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:17:7: Error: The non-abstract class 'FromSuperAbstract' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:17:7: Error: The non-abstract class 'FromSuperAbstract' is missing implementations for these members:
 //  - Interface.field
 //  - Interface.finalField
 //  - Interface.getter
@@ -15,23 +15,23 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class FromSuperAbstract extends SuperAbstract implements Interface {}
 //       ^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:9:7: Context: 'Interface.field' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:9:7: Context: 'Interface.field' is defined here.
 //   int field;
 //       ^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:10:13: Context: 'Interface.finalField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:10:13: Context: 'Interface.finalField' is defined here.
 //   final int finalField;
 //             ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:7:11: Context: 'Interface.getter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:7:11: Context: 'Interface.getter' is defined here.
 //   int get getter;
 //           ^^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:6:8: Context: 'Interface.method' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:6:8: Context: 'Interface.method' is defined here.
 //   void method();
 //        ^^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:8:12: Context: 'Interface.setter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:8:12: Context: 'Interface.setter=' is defined here.
 //   void set setter(int value);
 //            ^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:35:7: Error: The non-abstract class 'FromMixinAbstract' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:35:7: Error: The non-abstract class 'FromMixinAbstract' is missing implementations for these members:
 //  - Interface.field
 //  - Interface.finalField
 //  - Interface.getter
@@ -44,23 +44,23 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class FromMixinAbstract extends MixinAbstract implements Interface {}
 //       ^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:9:7: Context: 'Interface.field' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:9:7: Context: 'Interface.field' is defined here.
 //   int field;
 //       ^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:10:13: Context: 'Interface.finalField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:10:13: Context: 'Interface.finalField' is defined here.
 //   final int finalField;
 //             ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:7:11: Context: 'Interface.getter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:7:11: Context: 'Interface.getter' is defined here.
 //   int get getter;
 //           ^^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:6:8: Context: 'Interface.method' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:6:8: Context: 'Interface.method' is defined here.
 //   void method();
 //        ^^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:8:12: Context: 'Interface.setter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:8:12: Context: 'Interface.setter=' is defined here.
 //   void set setter(int value);
 //            ^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:54:7: Error: The non-abstract class 'FromInterfaceAbstract' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:54:7: Error: The non-abstract class 'FromInterfaceAbstract' is missing implementations for these members:
 //  - Interface.field
 //  - Interface.finalField
 //  - Interface.getter
@@ -73,23 +73,23 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class FromInterfaceAbstract implements InterfaceAbstract, Interface {}
 //       ^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:9:7: Context: 'Interface.field' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:9:7: Context: 'Interface.field' is defined here.
 //   int field;
 //       ^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:10:13: Context: 'Interface.finalField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:10:13: Context: 'Interface.finalField' is defined here.
 //   final int finalField;
 //             ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:7:11: Context: 'Interface.getter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:7:11: Context: 'Interface.getter' is defined here.
 //   int get getter;
 //           ^^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:6:8: Context: 'Interface.method' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:6:8: Context: 'Interface.method' is defined here.
 //   void method();
 //        ^^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:8:12: Context: 'Interface.setter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:8:12: Context: 'Interface.setter=' is defined here.
 //   void set setter(int value);
 //            ^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:63:7: Error: The non-abstract class 'FromInterfaceConcrete' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:63:7: Error: The non-abstract class 'FromInterfaceConcrete' is missing implementations for these members:
 //  - Interface.field
 //  - Interface.finalField
 //  - Interface.getter
@@ -102,23 +102,23 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class FromInterfaceConcrete implements InterfaceConcrete, Interface {}
 //       ^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:9:7: Context: 'Interface.field' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:9:7: Context: 'Interface.field' is defined here.
 //   int field;
 //       ^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:10:13: Context: 'Interface.finalField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:10:13: Context: 'Interface.finalField' is defined here.
 //   final int finalField;
 //             ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:7:11: Context: 'Interface.getter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:7:11: Context: 'Interface.getter' is defined here.
 //   int get getter;
 //           ^^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:6:8: Context: 'Interface.method' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:6:8: Context: 'Interface.method' is defined here.
 //   void method();
 //        ^^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:8:12: Context: 'Interface.setter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:8:12: Context: 'Interface.setter=' is defined here.
 //   void set setter(int value);
 //            ^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:65:7: Error: The non-abstract class 'DeclaredAbstract' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:65:7: Error: The non-abstract class 'DeclaredAbstract' is missing implementations for these members:
 //  - Interface.field
 //  - Interface.finalField
 //  - Interface.getter
@@ -131,27 +131,27 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class DeclaredAbstract implements Interface {
 //       ^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:9:7: Context: 'Interface.field' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:9:7: Context: 'Interface.field' is defined here.
 //   int field;
 //       ^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:10:13: Context: 'Interface.finalField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:10:13: Context: 'Interface.finalField' is defined here.
 //   final int finalField;
 //             ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:7:11: Context: 'Interface.getter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:7:11: Context: 'Interface.getter' is defined here.
 //   int get getter;
 //           ^^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:6:8: Context: 'Interface.method' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:6:8: Context: 'Interface.method' is defined here.
 //   void method();
 //        ^^^^^^
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:8:12: Context: 'Interface.setter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:8:12: Context: 'Interface.setter=' is defined here.
 //   void set setter(int value);
 //            ^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:9:7: Error: Field 'field' should be initialized because its type 'int' doesn't allow null.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:9:7: Error: Field 'field' should be initialized because its type 'int' doesn't allow null.
 //   int field;
 //       ^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/no_such_method.dart:10:13: Error: Final field 'finalField' is not initialized.
+// pkg/front_end/testcases/general/hierarchy/no_such_method.ray:10:13: Error: Final field 'finalField' is not initialized.
 // Try to initialize the field in the declaration or in every constructor.
 //   final int finalField;
 //             ^^^^^^^^^^

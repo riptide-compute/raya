@@ -1,2 +1,2 @@
-spec=pkg/compiler/test/jumps/jump_test.dart
-prod=pkg/compiler/test/jumps/jump_test.dart
+spec=pkg/compiler/test/jumps/jump_test.ray
+prod=pkg/compiler/test/jumps/jump_test.ray

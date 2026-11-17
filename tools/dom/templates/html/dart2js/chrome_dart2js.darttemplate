@@ -21,10 +21,10 @@ import 'raya:_js_helper';
 import 'raya:html_common';
 import 'raya:html';
 
-part "$AUXILIARY_DIR/_chrome/utils.dart";
-part "$AUXILIARY_DIR/_chrome/_chrome.dart";
+part "$AUXILIARY_DIR/_chrome/utils.ray";
+part "$AUXILIARY_DIR/_chrome/_chrome.ray";
 
 // Generated files below this line.
-part "$AUXILIARY_DIR/_chrome/app_window.dart";
-part "$AUXILIARY_DIR/_chrome/app_runtime.dart";
-part "$AUXILIARY_DIR/_chrome/file_system.dart";
+part "$AUXILIARY_DIR/_chrome/app_window.ray";
+part "$AUXILIARY_DIR/_chrome/app_runtime.ray";
+part "$AUXILIARY_DIR/_chrome/file_system.ray";

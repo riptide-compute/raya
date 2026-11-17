@@ -21090,7 +21090,7 @@ bool Symbol::IsSymbolCid(Thread* thread, classid_t class_id) {
   return Class::GetClassId(object_store->symbol_class()) == class_id;
 }
 
-// Must be kept in sync with Symbol.hashCode in symbol_patch.dart
+// Must be kept in sync with Symbol.hashCode in symbol_patch.ray
 uint32_t Symbol::CanonicalizeHash(Thread* thread, const Instance& instance) {
   ASSERT(IsSymbolCid(thread, instance.GetClassId()));
 

@@ -2,17 +2,17 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/invalid_this_reference_07.dart:7:7: Error: Extension types can't declare instance fields
+// pkg/front_end/testcases/regress/invalid_this_reference_07.ray:7:7: Error: Extension types can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   var foo = this();
 //       ^^^
 //
-// pkg/front_end/testcases/regress/invalid_this_reference_07.dart:7:13: Error: Expected identifier, but got 'this'.
+// pkg/front_end/testcases/regress/invalid_this_reference_07.ray:7:13: Error: Expected identifier, but got 'this'.
 //   var foo = this();
 //             ^^^^
 //
-// pkg/front_end/testcases/regress/invalid_this_reference_07.dart:17:13: Error: The method 'call' isn't defined for the type 'FooClass'.
-//  - 'FooClass' is from 'pkg/front_end/testcases/regress/invalid_this_reference_07.dart'.
+// pkg/front_end/testcases/regress/invalid_this_reference_07.ray:17:13: Error: The method 'call' isn't defined for the type 'FooClass'.
+//  - 'FooClass' is from 'pkg/front_end/testcases/regress/invalid_this_reference_07.ray'.
 // Try correcting the name to the name of an existing method, or defining a method named 'call'.
 //   var foo = this();
 //             ^

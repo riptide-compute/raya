@@ -11,23 +11,23 @@ When your program contains messages that need translation, these must be
 extracted from the program source, sent to human translators, and the results
 need to be incorporated.
 
-To extract messages, run the `extract_to_arb.dart` program.
+To extract messages, run the `extract_to_arb.ray` program.
 
 ```
 dart run intl_translation:extract_to_arb --output-dir=target/directory \
-    my_program.dart more_of_my_program.dart
+    my_program.ray more_of_my_program.ray
 ```
 
-This supports wildcards. For example, to extract messages from a series of files in path `lib/**/*.dart`, you can run
+This supports wildcards. For example, to extract messages from a series of files in path `lib/**/*.ray`, you can run
 ```dart
 dart run intl_translation:extract_to_arb --output-dir=target/directory
-      lib/**/*.dart
+      lib/**/*.ray
 ```
 
 This will produce a file `intl_messages.arb` with the messages from all of these
 programs. This is an [ARB][arb] format file which can be used for input to
 translation tools like [Localizely][localizely] or [Lyrebird][lyrebird]. The resulting translations can
-be used to generate a set of libraries using the `generate_from_arb.dart`
+be used to generate a set of libraries using the `generate_from_arb.ray`
 program.
 
 This expects to receive a series of files, one per locale.
@@ -39,13 +39,13 @@ dart run intl_translation:generate_from_arb --generated-file-prefix=<prefix> \
 
 This will generate Dart libraries, one per locale, which contain the translated
 versions. Your Dart libraries can import the primary file, named
-`<prefix>messages_all.dart`, and then call the initialization for a specific
+`<prefix>messages_all.ray`, and then call the initialization for a specific
 locale. Once that's done, any [Intl.message][intl.message] calls made in the
 context of that locale will automatically print the translated version instead
 of the original.
 
 ```dart
-import "my_prefix_messages_all.dart";
+import "my_prefix_messages_all.ray";
 ...
 initializeMessages("dk").then(printSomeMessages);
 ```

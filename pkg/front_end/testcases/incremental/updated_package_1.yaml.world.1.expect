@@ -1,14 +1,14 @@
 main = main::main;
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "package:example/b.dart";
+  import "package:example/b.ray";
 
   static method main() → dynamic {
     dart.core::print("hello");
     b::b();
   }
 }
-library from "package:example/a.dart" as a {
+library from "package:example/a.ray" as a {
 
   static method a() → dynamic {
     a::la1();
@@ -17,9 +17,9 @@ library from "package:example/a.dart" as a {
     dart.core::print("v0.1.0");
   }
 }
-library from "package:example/b.dart" as b {
+library from "package:example/b.ray" as b {
 
-  import "package:example/a.dart";
+  import "package:example/a.ray";
 
   static method b() → dynamic {
     a::a();

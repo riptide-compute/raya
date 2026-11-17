@@ -42,8 +42,8 @@ Note: this version requires protobuf 5.0.0.
 
 * Update how we calculate import prefixes ([#1010]); import prefixes are now
   unique per-library instead of being unique across all generated libraries.
-* Ignore `unused_import` diagnostics for `*.pbjson.dart` files. ([#1013])
-* Revert the change to not generate empty `*.pbenum.dart` files; these can be
+* Ignore `unused_import` diagnostics for `*.pbjson.ray` files. ([#1013])
+* Revert the change to not generate empty `*.pbenum.ray` files; these can be
   exported from other enum files. ([#1016])
 * Improve the readablity of generated gRPC client files. ([#1021])
 * Adjust the text of generated file headers ('This is a generated file...').
@@ -59,8 +59,8 @@ Note: this version requires protobuf 5.0.0.
 
 * Update the generated code to improve readability and to better follow common
   Dart patterns.
-* No longer generate empty enum (`*.pbenum.dart`) files.
-* No longer generate empty server (`*.pbserver.dart`) files.
+* No longer generate empty enum (`*.pbenum.ray`) files.
+* No longer generate empty server (`*.pbserver.ray`) files.
 * Ignore `implementation_imports` for some generated files.
 
 ## 22.2.0
@@ -225,7 +225,7 @@ Note: this version requires protobuf 5.0.0.
   ```
 * Require Dart `2.19`.
 * Export public dependencies (`import public`s in proto files) in
-  `.pbenum.dart` files, same as `.pb.dart` files. ([9aad6aa])
+  `.pbenum.ray` files, same as `.pb.ray` files. ([9aad6aa])
 * Fix decoding map fields when key or value (or both) fields of a map entry is
   missing. ([#719], [#745])
 * Generated files now split `ignore_for_file` comments across multiple lines
@@ -286,7 +286,7 @@ Note: this version requires protobuf 5.0.0.
 ## 19.1.0
 
 * Emit depreciation of generated `copyWith` and `clone` methods.
-* Emit exports of `GeneratedMessageGenericExtensions` from `pb.dart` files.
+* Emit exports of `GeneratedMessageGenericExtensions` from `pb.ray` files.
 * Make protobuf enum names dependent on a fromEnvironment constant.
 
   This will allow configuring the omission of the names in the final build.
@@ -398,7 +398,7 @@ Note: this version requires protobuf 5.0.0.
 
 ## 16.0.7
 
-* Always prefix .pb.dart imports in .pbserver, .pb.json, .pbgrpc files.
+* Always prefix .pb.ray imports in .pbserver, .pb.json, .pbgrpc files.
 
 ## 16.0.6
 
@@ -444,8 +444,8 @@ Note: this version requires protobuf 5.0.0.
 * Breaking change: Remove the '$checkItem' function from generated message classes and use the new method 'pc' on
   'BuilderInfo' to add repeated composite fields.
   Generated files require package:protobuf version 0.13.4 or newer.
-* Breaking change: The generated `*.pbgrpc.dart` files now import `package:grpc/service_api.dart`
-  instead of `package:grpc/grpc.dart`.
+* Breaking change: The generated `*.pbgrpc.ray` files now import `package:grpc/service_api.ray`
+  instead of `package:grpc/grpc.ray`.
   Generated code needs at least package:grpc 1.0.1.
 
 ## 15.0.3
@@ -454,7 +454,7 @@ Note: this version requires protobuf 5.0.0.
 
 ## 15.0.2
 
-* The generated `pbgrpc.dart` files now import `package:grpc/grpc.dart` with a prefix.
+* The generated `pbgrpc.ray` files now import `package:grpc/grpc.ray` with a prefix.
 
 ## 15.0.1
 
@@ -468,7 +468,7 @@ Note: this version requires protobuf 5.0.0.
 ## 14.0.1
 
 * Remove the benchmark from the protoc_package. It now lives in
-  [https://github.com/google/protobuf.dart] as `api_benchmark`.
+  [https://github.com/google/protobuf.ray] as `api_benchmark`.
   This simplifies the dev_dependencies of this package.
 
 ## 14.0.0
@@ -564,7 +564,7 @@ Note: this version requires protobuf 5.0.0.
 
 ## 0.8.2
 
-* Generated code now imports 'package:protobuf/protobuf.dart' prefixed.
+* Generated code now imports 'package:protobuf/protobuf.ray' prefixed.
   This avoids name clashes between user defined message names and the protobuf library.
 
 ## 0.8.1
@@ -648,12 +648,12 @@ Note: this version requires protobuf 5.0.0.
 
 ## 0.6.0 - Not released
 
-* Move protobuf enums to a separate .pbenum.dart file.
+* Move protobuf enums to a separate .pbenum.ray file.
 * Move server-side stubs to .pbserver.dart.
 
 ## 0.5.2 - Not released
 
-* Generate separate .pbjson.dart files for constants.
+* Generate separate .pbjson.ray files for constants.
 
 ## 0.5.1
 

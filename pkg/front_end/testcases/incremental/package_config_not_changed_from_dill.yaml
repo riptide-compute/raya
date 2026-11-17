@@ -9,7 +9,7 @@
 
 type: newworld
 worlds:
-  - entry: package:foo/a.dart
+  - entry: package:foo/a.ray
     sources:
       .dart_tool/package_config.json: |
         {
@@ -27,12 +27,12 @@ worlds:
             }
           ]
         }
-      foo/lib/a.dart: |
-        import "package:bar/a.dart";
+      foo/lib/a.ray: |
+        import "package:bar/a.ray";
         void main() {
           A();
         }
-      bar/lib/a.dart: |
+      bar/lib/a.ray: |
         class A {
           new() {
             print("A");
@@ -40,7 +40,7 @@ worlds:
         }
     expectedLibraryCount: 2
 
-  - entry: package:foo/a.dart
+  - entry: package:foo/a.ray
     expectInitializeFromDill: true
     invalidate:
       - .dart_tool/package_config.json

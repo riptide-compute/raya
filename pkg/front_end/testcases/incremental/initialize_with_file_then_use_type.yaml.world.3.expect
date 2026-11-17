@@ -1,5 +1,5 @@
 main = main::main;
-library from "org-dartlang-test:///foo.dart" as foo {
+library from "org-dartlang-test:///foo.ray" as foo {
 
   class Foo extends dart.core::Object {
     synthetic constructor •() → foo::Foo
@@ -10,9 +10,9 @@ library from "org-dartlang-test:///foo.dart" as foo {
     }
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///foo.dart";
+  import "org-dartlang-test:///foo.ray";
 
   static method main() → dynamic {
     foo::Foo foo = new foo::Foo::•();

@@ -75,17 +75,17 @@ LanguageFeatures/Augmentations/complete_declarations_A04_t07: SkipByDesign # Non
 LanguageFeatures/Augmentations/complete_declarations_A05_t05: SkipByDesign # Non-JS-interop external members are not supported
 LanguageFeatures/Augmentations/complete_declarations_A05_t06: SkipByDesign # Non-JS-interop external members are not supported
 LanguageFeatures/Augmentations/complete_declarations_A05_t07: SkipByDesign # Non-JS-interop external members are not supported
-LanguageFeatures/Augmentations/metadata_A01_t01.dart: SkipByDesign # raya:mirrors is not supported
-LanguageFeatures/Augmentations/metadata_A01_t02.dart: SkipByDesign # raya:mirrors is not supported
-LanguageFeatures/Augmentations/metadata_A01_t03.dart: SkipByDesign # raya:mirrors is not supported
-LanguageFeatures/Augmentations/metadata_A01_t04.dart: SkipByDesign # raya:mirrors is not supported
-LanguageFeatures/Augmentations/metadata_A01_t05.dart: SkipByDesign # raya:mirrors is not supported
-LanguageFeatures/Augmentations/metadata_A01_t06.dart: SkipByDesign # raya:mirrors is not supported
-LanguageFeatures/Augmentations/metadata_A01_t07.dart: SkipByDesign # raya:mirrors is not supported
-LanguageFeatures/Augmentations/metadata_A01_t08.dart: SkipByDesign # raya:mirrors is not supported
-LanguageFeatures/Augmentations/metadata_A01_t09.dart: SkipByDesign # raya:mirrors is not supported
-LanguageFeatures/Augmentations/metadata_A01_t10.dart: SkipByDesign # raya:mirrors is not supported
-LanguageFeatures/Augmentations/metadata_A01_t11.dart: SkipByDesign # raya:mirrors is not supported
+LanguageFeatures/Augmentations/metadata_A01_t01.ray: SkipByDesign # raya:mirrors is not supported
+LanguageFeatures/Augmentations/metadata_A01_t02.ray: SkipByDesign # raya:mirrors is not supported
+LanguageFeatures/Augmentations/metadata_A01_t03.ray: SkipByDesign # raya:mirrors is not supported
+LanguageFeatures/Augmentations/metadata_A01_t04.ray: SkipByDesign # raya:mirrors is not supported
+LanguageFeatures/Augmentations/metadata_A01_t05.ray: SkipByDesign # raya:mirrors is not supported
+LanguageFeatures/Augmentations/metadata_A01_t06.ray: SkipByDesign # raya:mirrors is not supported
+LanguageFeatures/Augmentations/metadata_A01_t07.ray: SkipByDesign # raya:mirrors is not supported
+LanguageFeatures/Augmentations/metadata_A01_t08.ray: SkipByDesign # raya:mirrors is not supported
+LanguageFeatures/Augmentations/metadata_A01_t09.ray: SkipByDesign # raya:mirrors is not supported
+LanguageFeatures/Augmentations/metadata_A01_t10.ray: SkipByDesign # raya:mirrors is not supported
+LanguageFeatures/Augmentations/metadata_A01_t11.ray: SkipByDesign # raya:mirrors is not supported
 LanguageFeatures/Constructor-tear-offs/unnamed_constructor_A06_t01: SkipByDesign # raya:mirrors is not supported
 LanguageFeatures/Enhanced-Enum/grammar_A07_t01: SkipByDesign # Non-JS-interop external members are not supported
 LanguageFeatures/Extension-methods/syntax_member_declarations_t04: SkipByDesign # Non-JS-interop external members are not supported

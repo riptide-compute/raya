@@ -48,6 +48,6 @@ static method expectDoesntThrow(() → dynamic f) → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///simple_positive_enum.dart:6:3 -> InstanceConstant(const A{_Enum.index: 0, _Enum._name: "element"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///simple_positive_enum.dart:5:6 -> ListConstant(const <A>[const A{_Enum.index: 0, _Enum._name: "element"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///simple_positive_enum.ray:6:3 -> InstanceConstant(const A{_Enum.index: 0, _Enum._name: "element"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///simple_positive_enum.ray:5:6 -> ListConstant(const <A>[const A{_Enum.index: 0, _Enum._name: "element"}])
 Extra constant evaluation: evaluated: 7, effectively constant: 2

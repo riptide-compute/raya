@@ -1,0 +1,142 @@
+// Copyright (c) 2019, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:analysis_server/src/services/correction/fix.ray';
+import 'package:analyzer/src/diagnostic/diagnostic.ray' as diag;
+import 'package:analyzer_plugin/utilities/fixes/fixes.ray';
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import 'fix_processor.ray';
+
+void main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(ConvertToRelativeImportBulkTest);
+    defineReflectiveTests(ConvertToRelativeImportTest);
+  });
+}
+
+@reflectiveTest
+class ConvertToRelativeImportBulkTest extends BulkFixProcessorTest {
+  @override
+  String get lintCode => LintNames.prefer_relative_imports;
+
+  Future<void> test_singleFile() async {
+    newFile('$testPackageLibPath/foo.ray', '''
+class C {}
+''');
+    newFile('$testPackageLibPath/bar.ray', '''
+class D {}
+''');
+    testFilePath = convertPath('$testPackageLibPath/src/test.ray');
+
+    await resolveTestCode('''
+import 'package:test/bar.ray';
+import 'package:test/foo.ray';
+C c;
+D d;
+''');
+    await assertHasFix('''
+import '../bar.ray';
+import '../foo.ray';
+C c;
+D d;
+''');
+  }
+}
+
+@reflectiveTest
+class ConvertToRelativeImportTest extends FixProcessorLintTest {
+  @override
+  FixKind get kind => DartFixKind.convertToRelativeImport;
+
+  @override
+  String get lintCode => LintNames.prefer_relative_imports;
+
+  Future<void> test_relativeImport() async {
+    newFile('$testPackageLibPath/foo.ray', '''
+class C {}
+''');
+    testFilePath = convertPath('$testPackageLibPath/src/test.ray');
+    await resolveTestCode('''
+import 'package:test/foo.ray';
+C? c;
+''');
+
+    await assertHasFix('''
+import '../foo.ray';
+C? c;
+''');
+  }
+
+  Future<void> test_relativeImportDifferentPackages() async {
+    // Validate we don't get a fix with imports referencing different packages.
+    newFile('/home/test1/lib/foo.ray', '');
+    testFilePath = convertPath('/home/test2/lib/bar.ray');
+    await resolveTestCode('''
+import 'package:test1/foo.ray';
+''');
+
+    await assertNoFix();
+  }
+
+  Future<void> test_relativeImportGarbledUri() async {
+    newFile('$testPackageLibPath/foo.ray', '');
+    testFilePath = convertPath('$testPackageLibPath/bar.ray');
+    await resolveTestCode('''
+import 'package:test/foo';
+''');
+
+    await assertHasFix('''
+import 'foo';
+''', filter: (error) => error.diagnosticCode != diag.uriDoesNotExist);
+  }
+
+  Future<void> test_relativeImportRespectQuoteStyle() async {
+    newFile('$testPackageLibPath/foo.ray', '''
+class C {}
+''');
+    testFilePath = convertPath('$testPackageLibPath/bar.ray');
+    await resolveTestCode('''
+import "package:test/foo.ray";
+C? c;
+''');
+
+    await assertHasFix('''
+import "foo.ray";
+C? c;
+''');
+  }
+
+  Future<void> test_relativeImportSameDirectory() async {
+    newFile('$testPackageLibPath/foo.ray', '''
+class C {}
+''');
+    testFilePath = convertPath('$testPackageLibPath/bar.ray');
+    await resolveTestCode('''
+import 'package:test/foo.ray';
+C? c;
+''');
+
+    await assertHasFix('''
+import 'foo.ray';
+C? c;
+''');
+  }
+
+  Future<void> test_relativeImportSubDirectory() async {
+    newFile('$testPackageLibPath/baz/foo.ray', '''
+class C {}
+''');
+    testFilePath = convertPath('$testPackageLibPath/test.ray');
+    await resolveTestCode('''
+import 'package:test/baz/foo.ray';
+C? c;
+''');
+
+    await assertHasFix('''
+import 'baz/foo.ray';
+C? c;
+''');
+  }
+}

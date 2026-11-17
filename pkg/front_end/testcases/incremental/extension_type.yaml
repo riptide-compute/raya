@@ -6,20 +6,20 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     noFullComponent: true
     sources:
-      main.dart: |
+      main.ray: |
         extension type const _Foo._(int _foo) {
           _Foo operator +(_Foo other) => throw "hello";
         }
     expectedLibraryCount: 1
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     noFullComponent: true
     invalidate:
-      - main.dart
+      - main.ray
     expectedLibraryCount: 1
     advancedInvalidation: bodiesOnly

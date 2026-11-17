@@ -2,13 +2,13 @@
 library name;
 
 @Const()
-import 'redirecting_factory_invocation_metadata.dart' as self;
+import 'redirecting_factory_invocation_metadata.ray' as self;
 
 @Const()
-export 'redirecting_factory_invocation_metadata.dart';
+export 'redirecting_factory_invocation_metadata.ray';
 
 @Const()
-part 'redirecting_factory_invocation_metadata_lib.dart';
+part 'redirecting_factory_invocation_metadata_lib.ray';
 
 @Const()
 class Const {

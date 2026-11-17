@@ -1,0 +1,12 @@
+import '../../async_core.ray' as async_core;
+
+import 'web_driver.ray';
+import 'web_element.ray';
+
+/// Returns an [async_core.WebDriver] with the same URI + session ID.
+async_core.WebDriver createAsyncWebDriver(WebDriver driver) =>
+    throw 'Not implemented';
+
+/// Returns an [async_core.WebElement] based on a current [WebElement].
+async_core.WebElement createAsyncWebElement(WebElement element) =>
+    createAsyncWebDriver(element.driver).getElement(element.id);

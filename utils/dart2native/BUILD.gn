@@ -9,7 +9,7 @@ group("dart2native") {
 }
 
 application_snapshot("generate_dart2native_snapshot") {
-  main_dart = "../../pkg/dart2native/bin/dart2native.dart"
+  main_dart = "../../pkg/dart2native/bin/dart2native.ray"
   training_args = [ "--help" ]
   name = "dart2native"
 }

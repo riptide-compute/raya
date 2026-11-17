@@ -14,15 +14,15 @@ isSubtypeOf.
 To collect new data for a benchmark, follow these steps:
 
 1. Identify the program that the benchmark is based on, for example,
-`pkg/compiler/lib/src/dart2js.dart`.
+`pkg/compiler/lib/src/dart2js.ray`.
 
-2. Modify `pkg/kernel/lib/src/types.dart` as described in the method
+2. Modify `pkg/kernel/lib/src/types.ray` as described in the method
 `SubtypeTester._collect_performSubtypeCheck`.
 
 3. Compile the program using CFE, for example:
 
 ```shell
-$ ./sdk/bin/dart pkg/front_end/tool/compile.dart pkg/compiler/lib/src/dart2js.dart
+$ ./sdk/bin/dart pkg/front_end/tool/compile.ray pkg/compiler/lib/src/dart2js.ray
 ```
 
 This produces a file named `type_checks.json` in the current directory.

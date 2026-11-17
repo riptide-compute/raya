@@ -25,7 +25,7 @@ will be invoked. This method is responsible for returning a response that
 contains the available assists.
 
 The easiest way to implement this method is by adding the classes `AssistsMixin`
-and `DartAssistsMixin` (from `package:analyzer_plugin/plugin/assist_mixin.dart`)
+and `DartAssistsMixin` (from `package:analyzer_plugin/plugin/assist_mixin.ray`)
 to the list of mixins for your subclass of `ServerPlugin`. This will leave you
 with one abstract method that you need to implement: `getAssistContributors`.
 That method is responsible for returning a list of `AssistContributor`s. It is

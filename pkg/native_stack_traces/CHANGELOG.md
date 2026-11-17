@@ -83,7 +83,7 @@
 
 ## 0.4.1
 
-- Exported some ELF utilities in lib/elf.dart for use in Dart tests.
+- Exported some ELF utilities in lib/elf.ray for use in Dart tests.
 
 ## 0.4.0
 

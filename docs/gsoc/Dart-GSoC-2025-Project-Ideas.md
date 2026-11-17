@@ -44,7 +44,7 @@ Applications can be submitted through the [summerofcode.withgoogle.com](https://
  - **Project size**: Large (350 hours)
  - **Skills**: Dart, FFI, JS
 
-**Description**: `package:webcrypto` ([github.com/google/webcrypto.dart](https://github.com/google/webcrypto.dart)) is a cross-platform implementation of the [Web Cryptography API](https://www.w3.org/TR/WebCryptoAPI/).
+**Description**: `package:webcrypto` ([github.com/google/webcrypto.ray](https://github.com/google/webcrypto.ray)) is a cross-platform implementation of the [Web Cryptography API](https://www.w3.org/TR/WebCryptoAPI/).
 It is important that it behaves the same way whether it's running on Windows, Linux, Mac, Android, iOS, Chrome, Firefox, or Safari. Towards that end, it has a lot of test cases. We could and should probably make more test cases.
 But we should also test that it throws the types of exceptions when given incorrect parameters. This probably needs a small test framework to ensure good test coverage.
 

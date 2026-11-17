@@ -1,5 +1,5 @@
 main = main::main;
-library from "org-dartlang-test:///lib1.dart" as lib1 {
+library from "org-dartlang-test:///lib1.ray" as lib1 {
 
   static field dart.core::int? _#field = null;
   static get field() → dart.core::int
@@ -10,17 +10,17 @@ library from "org-dartlang-test:///lib1.dart" as lib1 {
     dart.core::print("bar");
   }
 }
-library from "org-dartlang-test:///lib2.dart" as lib2 {
+library from "org-dartlang-test:///lib2.ray" as lib2 {
 additionalExports = (lib1::field,
   lib1::field,
   lib1::method)
 
-  export "org-dartlang-test:///lib1.dart";
+  export "org-dartlang-test:///lib1.ray";
 
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///lib2.dart";
+  import "org-dartlang-test:///lib2.ray";
 
   static method main() → dynamic {
     lib1::field = 87;

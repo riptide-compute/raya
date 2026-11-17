@@ -2,17 +2,17 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/super_parameters/super_parameters_outside_constructor.dart:11:17: Error: Super-initializer formal parameters can only be used in generative constructors.
+// pkg/front_end/testcases/super_parameters/super_parameters_outside_constructor.ray:11:17: Error: Super-initializer formal parameters can only be used in generative constructors.
 // Try removing 'super.'.
 //   factory B.foo(super.x) => new B();
 //                 ^^^^^
 //
-// pkg/front_end/testcases/super_parameters/super_parameters_outside_constructor.dart:14:5: Error: Super-initializer formal parameters can only be used in generative constructors.
+// pkg/front_end/testcases/super_parameters/super_parameters_outside_constructor.ray:14:5: Error: Super-initializer formal parameters can only be used in generative constructors.
 // Try removing 'super.'.
 // foo(super.x) {}
 //     ^^^^^
 //
-// pkg/front_end/testcases/super_parameters/super_parameters_outside_constructor.dart:17:16: Error: Super-initializer formal parameters can only be used in generative constructors.
+// pkg/front_end/testcases/super_parameters/super_parameters_outside_constructor.ray:17:16: Error: Super-initializer formal parameters can only be used in generative constructors.
 // Try removing 'super.'.
 //   void set foo(super.value) {}
 //                ^^^^^

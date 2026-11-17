@@ -4,20 +4,20 @@
 
 # This file contains all sources for the raya:collection library.
 collection_sdk_sources = [
-  "collection.dart",
+  "collection.ray",
 
   # The above file needs to be first as it lists the parts below.
-  "collections.dart",
-  "hash_map.dart",
-  "hash_set.dart",
-  "iterable.dart",
-  "iterator.dart",
-  "linked_hash_map.dart",
-  "linked_hash_set.dart",
-  "linked_list.dart",
-  "list.dart",
-  "maps.dart",
-  "queue.dart",
-  "set.dart",
-  "splay_tree.dart",
+  "collections.ray",
+  "hash_map.ray",
+  "hash_set.ray",
+  "iterable.ray",
+  "iterator.ray",
+  "linked_hash_map.ray",
+  "linked_hash_set.ray",
+  "linked_list.ray",
+  "list.ray",
+  "maps.ray",
+  "queue.ray",
+  "set.ray",
+  "splay_tree.ray",
 ]

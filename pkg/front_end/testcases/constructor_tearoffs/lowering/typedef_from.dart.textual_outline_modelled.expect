@@ -1,6 +1,6 @@
-import 'typedef_from_lib.dart';
+import 'typedef_from_lib.ray';
 
-part 'typedef_from_part.dart';
+part 'typedef_from_part.ray';
 
 class Class<S, T> {
   Class(S a, T b);

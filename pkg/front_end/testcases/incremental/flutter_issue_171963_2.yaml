@@ -6,13 +6,13 @@
 
 type: newworld
 worlds:
-  - entry: a.dart
+  - entry: a.ray
     sources:
-      a.dart: |
-        import 'b.dart';
+      a.ray: |
+        import 'b.ray';
         abstract class MyClassA<C extends MyExtensionTypeB> {}
-      b.dart: |
-        import 'a.dart';
+      b.ray: |
+        import 'a.ray';
         extension type MyExtensionTypeB(int i) {}
         class MyInstance<C extends MyExtensionTypeB, A extends MyClassA> {
           final C? myClassC;
@@ -21,10 +21,10 @@ worlds:
         }
     expectedLibraryCount: 2
 
-  - entry: a.dart
+  - entry: a.ray
     expectInitializeFromDill: false
     worldType: updated
-    invalidate: [b.dart]
+    invalidate: [b.ray]
     sources:
     expectedLibraryCount: 2
     advancedInvalidation: bodiesOnly

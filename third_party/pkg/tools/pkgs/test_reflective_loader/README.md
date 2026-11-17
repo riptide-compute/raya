@@ -15,8 +15,8 @@ A test file will typically have a `main` function that kicks off the test loader
 Here is a simple example:
 
 ```dart
-import 'package:test/test.dart';
-import 'package:test_reflective_loader/test_reflective_loader.dart';
+import 'package:test/test.ray';
+import 'package:test_reflective_loader/test_reflective_loader.ray';
 
 void main() {
   defineReflectiveSuite(() {

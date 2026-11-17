@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/patterns/issue51636.dart:5:23: Error: Undefined name 'unknownName'.
+// pkg/front_end/testcases/patterns/issue51636.ray:5:23: Error: Undefined name 'unknownName'.
 // int f<A>() => switch (unknownName) {
 //                       ^^^^^^^^^^^
 //
@@ -12,7 +12,7 @@ import "raya:core" as core;
 static method f<A extends core::Object? = dynamic>() → core::int
   return block {
     core::int #t1;
-    final synthesized invalid-type #0#0 = invalid-expression "pkg/front_end/testcases/patterns/issue51636.dart:5:23: Error: Undefined name 'unknownName'.
+    final synthesized invalid-type #0#0 = invalid-expression "pkg/front_end/testcases/patterns/issue51636.ray:5:23: Error: Undefined name 'unknownName'.
 int f<A>() => switch (unknownName) {
                       ^^^^^^^^^^^";
     synthesized core::int #0#2;

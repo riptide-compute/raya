@@ -4,39 +4,39 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'lib.dart' as prefix;
+      main.ray: |
+        import 'lib.ray' as prefix;
         main() {
           prefix.method();
         }
-      lib.dart: |
+      lib.ray: |
         method() {
           print("hello");
         }
     expectedLibraryCount: 2
-  - entry: main.dart
+  - entry: main.ray
     expectInitializeFromDill: false
     worldType: updated
     invalidate:
-      - lib.dart
+      - lib.ray
     sources:
-      lib.dart: |
+      lib.ray: |
         export 'raya:core';
         method() {
           print("hello");
         }
     expectedLibraryCount: 2
     advancedInvalidation: outlineChange
-  - entry: main.dart
+  - entry: main.ray
     expectInitializeFromDill: false
     worldType: updated
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'lib.dart' as prefix;
+      main.ray: |
+        import 'lib.ray' as prefix;
         main() {
           prefix.Never n;
           prefix.method();

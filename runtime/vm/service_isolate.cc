@@ -39,7 +39,7 @@ DEFINE_FLAG(bool,
             false,
             "Provide extra service tracing information.");
 
-// These must be kept in sync with service/constants.dart
+// These must be kept in sync with service/constants.ray
 #define VM_SERVICE_ISOLATE_EXIT_MESSAGE_ID 0
 #define VM_SERVICE_ISOLATE_STARTUP_MESSAGE_ID 1
 #define VM_SERVICE_ISOLATE_SHUTDOWN_MESSAGE_ID 2

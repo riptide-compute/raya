@@ -2,22 +2,22 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/duplicated_bad_prefix.dart:10:7: Error: 'Dupe' is already declared in this scope.
+// pkg/front_end/testcases/general/duplicated_bad_prefix.ray:10:7: Error: 'Dupe' is already declared in this scope.
 // class Dupe {}
 //       ^^^^
-// pkg/front_end/testcases/general/duplicated_bad_prefix.dart:8:7: Context: Previous declaration of 'Dupe'.
+// pkg/front_end/testcases/general/duplicated_bad_prefix.ray:8:7: Context: Previous declaration of 'Dupe'.
 // class Dupe {}
 //       ^^^^
 //
-// pkg/front_end/testcases/general/duplicated_bad_prefix.dart:6:45: Error: 'C' is imported from both 'pkg/front_end/testcases/general/duplicated_bad_prefix_lib1.dart' and 'pkg/front_end/testcases/general/duplicated_bad_prefix_lib2.dart'.
-// import 'duplicated_bad_prefix_lib2.dart' as dupe;
+// pkg/front_end/testcases/general/duplicated_bad_prefix.ray:6:45: Error: 'C' is imported from both 'pkg/front_end/testcases/general/duplicated_bad_prefix_lib1.ray' and 'pkg/front_end/testcases/general/duplicated_bad_prefix_lib2.ray'.
+// import 'duplicated_bad_prefix_lib2.ray' as dupe;
 //                                             ^
 //
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///duplicated_bad_prefix_lib1.dart" as dupe;
-import "org-dartlang-testcase:///duplicated_bad_prefix_lib2.dart" as dupe;
+import "org-dartlang-testcase:///duplicated_bad_prefix_lib1.ray" as dupe;
+import "org-dartlang-testcase:///duplicated_bad_prefix_lib2.ray" as dupe;
 
 class Dupe extends core::Object {
   synthetic constructor •() → self::Dupe

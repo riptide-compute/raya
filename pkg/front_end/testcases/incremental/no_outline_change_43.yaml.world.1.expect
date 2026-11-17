@@ -1,25 +1,25 @@
 main = <No Member>;
-library from "org-dartlang-test:///lib.dart" as lib {
+library from "org-dartlang-test:///lib.ray" as lib {
 
-  import "org-dartlang-test:///libExporter.dart";
+  import "org-dartlang-test:///libExporter.ray";
 
   static field dart.core::int libField = 42;
   static method requireStuffFromLibExporter() → void {
     dart.core::print(lib2::fromLibExporter);
   }
 }
-library from "org-dartlang-test:///libExporter.dart" as lib2 {
+library from "org-dartlang-test:///libExporter.ray" as lib2 {
 additionalExports = (lib::libField,
   lib::libField,
   lib::requireStuffFromLibExporter)
 
-  export "org-dartlang-test:///lib.dart";
+  export "org-dartlang-test:///lib.ray";
 
   static field dart.core::String fromLibExporter = "hello";
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///libExporter.dart";
+  import "org-dartlang-test:///libExporter.ray";
 
   static method foo() → void {
     dart.core::int value = lib::libField;

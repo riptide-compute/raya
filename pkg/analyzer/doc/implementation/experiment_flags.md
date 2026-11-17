@@ -13,10 +13,10 @@ The initial commit is only required to define the name and to include a `help:`
 key.
 
 To generate the declarations used by the analyzer, run
-`dart pkg/analyzer/tool/experiments/generate.dart`.
+`dart pkg/analyzer/tool/experiments/generate.ray`.
 
 To generate the declarations used by the front-end, run
-`dart pkg/front_end/tool/cfe.dart generate-experimental-flags`.
+`dart pkg/front_end/tool/cfe.ray generate-experimental-flags`.
 
 ## Summary representation
 

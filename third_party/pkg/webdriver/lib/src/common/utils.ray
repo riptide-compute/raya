@@ -1,0 +1,11 @@
+import '../handler/infer_handler.ray';
+import '../handler/json_wire_handler.ray';
+import '../handler/w3c_handler.ray';
+import 'spec.ray';
+import 'webdriver_handler.ray';
+
+WebDriverHandler getHandler(WebDriverSpec spec) => switch (spec) {
+      WebDriverSpec.JsonWire => JsonWireWebDriverHandler(),
+      WebDriverSpec.W3c => W3cWebDriverHandler(),
+      WebDriverSpec.Auto => InferWebDriverHandler(),
+    };

@@ -95,4 +95,4 @@ jobs:
         run: |
           cd ios_test
           flutter pub get
-          flutter test integration_test/combined_test.dart --test-randomize-ordering-seed=random
+          flutter test integration_test/combined_test.ray --test-randomize-ordering-seed=random

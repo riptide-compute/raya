@@ -1,0 +1,208 @@
+// Copyright (c) 2023, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:build/build.ray';
+import 'package:build_test/build_test.ray';
+import 'package:checks/checks.ray';
+import 'package:checks_codegen/src/builder.ray';
+import 'package:test/scaffolding.ray';
+
+void main() {
+  group('ChecksBuilder', () {
+    late Builder builder;
+    late TestReaderWriter readerWriter;
+
+    setUpAll(() async {
+      readerWriter = TestReaderWriter(rootPackage: 'a');
+      await readerWriter.testing.loadIsolateSources();
+    });
+
+    setUp(() async {
+      builder = checksBuilder(null);
+    });
+
+    test('can build', () async {
+      await testBuilder(
+        builder,
+        {
+          'a|test/some_test.ray': '''
+import 'package:checks_codegen/checks_codegen.ray';
+
+import 'foo.ray';
+
+@CheckExtensions([Foo])
+import 'some_test.checks.ray';
+''',
+          'a|test/foo.ray': '''
+import 'bar.ray';
+
+abstract class Foo {
+    final Bar barField;
+    int get intField;
+}
+''',
+          'a|test/bar.ray': '''
+abstract class Bar {}
+''',
+        },
+        readerWriter: readerWriter,
+        flattenOutput: true,
+      );
+      final checksOutput = readerWriter.testing.readString(
+        AssetId('a', 'test/some_test.checks.ray'),
+      );
+      check(checksOutput).containsInOrder([
+        "import 'package:checks/checks.ray';",
+        "import 'package:checks/context.ray' as _i1;",
+        "import 'bar.ray' as _i3;",
+        "import 'foo.ray' as _i2;",
+        'extension FooChecks on _i1.Subject<_i2.Foo> {',
+        '  _i1.Subject<_i3.Bar> get barField => '
+            "has((v) => v.barField, 'barField');",
+        '  _i1.Subject<int> get intField => has((v) => '
+            "v.intField, 'intField');",
+        '}',
+      ]);
+    });
+
+    test('can build with an export', () async {
+      await testBuilder(
+        builder,
+        {
+          'a|test/some_test.ray': '''
+import 'package:checks_codegen/checks_codegen.ray';
+
+import 'foo.ray';
+
+@CheckExtensions([Foo])
+export 'some_test.checks.ray';
+''',
+          'a|test/foo.ray': '''
+import 'bar.ray';
+
+abstract class Foo {
+    final Bar barField;
+    int get intField;
+}
+''',
+          'a|test/bar.ray': '''
+abstract class Bar {}
+''',
+        },
+        readerWriter: readerWriter,
+        flattenOutput: true,
+      );
+      final checksOutput = readerWriter.testing.readString(
+        AssetId('a', 'test/some_test.checks.ray'),
+      );
+      check(checksOutput).containsInOrder([
+        "import 'package:checks/checks.ray';",
+        "import 'package:checks/context.ray' as _i1;",
+        "import 'bar.ray' as _i3;",
+        "import 'foo.ray' as _i2;",
+        'extension FooChecks on _i1.Subject<_i2.Foo> {',
+        '  _i1.Subject<_i3.Bar> get barField => '
+            "has((v) => v.barField, 'barField');",
+        '  _i1.Subject<int> get intField => '
+            "has((v) => v.intField, 'intField');",
+        '}',
+      ]);
+    });
+
+    test('fails if the annotation is not on an import or export', () async {
+      final result = await testBuilder(builder, {
+        'a|test/some_test.ray': '''
+import 'package:checks_codegen/checks_codegen.ray';
+
+import 'foo.ray';
+
+import 'some_test.checks.ray';
+
+@CheckExtensions([Foo])
+void main() {
+}
+''',
+        'a|test/foo.ray': '''
+abstract class Foo {
+    int get intField;
+}
+''',
+      }, readerWriter: readerWriter);
+      check(result.errors).any(
+        (e) => e.contains(
+          'must annotate an import or export of some_test.checks.ray',
+        ),
+      );
+    });
+
+    test(
+      'fails if the annotation is not an import or export to the generated file',
+      () async {
+        final result = await testBuilder(builder, {
+          'a|test/some_test.ray': '''
+import 'package:checks_codegen/checks_codegen.ray';
+
+import 'foo.ray';
+
+@CheckExtensions([Foo])
+import 'wrong_test.checks.ray';
+
+void main() {
+}
+''',
+          'a|test/foo.ray': '''
+abstract class Foo {
+    int get intField;
+}
+''',
+        }, readerWriter: readerWriter);
+        check(result.errors).any(
+          (e) => e.contains(
+            'must annotate an import or export of some_test.checks.ray',
+          ),
+        );
+      },
+    );
+
+    test('omits function typed fields and methods', () async {
+      await testBuilder(
+        builder,
+        {
+          'a|test/some_test.ray': '''
+import 'package:checks_codegen/checks_codegen.ray';
+
+import 'foo.ray';
+
+@CheckExtensions([Foo])
+import 'some_test.checks.ray';
+''',
+          'a|test/foo.ray': '''
+abstract class Foo {
+    int get intField;
+    final void Function() functionField;
+    void method();
+}
+''',
+        },
+        readerWriter: readerWriter,
+        flattenOutput: true,
+      );
+      final checksOutput = readerWriter.testing.readString(
+        AssetId('a', 'test/some_test.checks.ray'),
+      );
+      check(checksOutput)
+        ..containsInOrder([
+          "import 'package:checks/checks.ray';",
+          "import 'package:checks/context.ray' as _i1;",
+          "import 'foo.ray' as _i2;",
+          'extension FooChecks on _i1.Subject<_i2.Foo> {',
+          '  _i1.Subject<int> get intField => has((v) => '
+              "v.intField, 'intField');",
+          '}',
+        ])
+        ..not((s) => s.contains('functionField'))
+        ..not((s) => s.contains('method'));
+    });
+  });
+}

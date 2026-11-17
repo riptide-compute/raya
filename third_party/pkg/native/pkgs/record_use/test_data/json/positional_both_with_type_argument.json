@@ -33,7 +33,7 @@
           "name": "someStaticMethod"
         }
       ],
-      "uri": "package:record_use_test/positional_both_with_type_argument.dart"
+      "uri": "package:record_use_test/positional_both_with_type_argument.ray"
     }
   ],
   "loading_units": [

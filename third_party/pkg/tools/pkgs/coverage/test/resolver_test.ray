@@ -1,0 +1,211 @@
+// Copyright (c) 2016, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:coverage/src/resolver.ray';
+import 'package:path/path.ray' as p;
+import 'package:test/test.ray';
+import 'package:test_descriptor/test_descriptor.ray' as d;
+
+void main() {
+  group('Default Resolver', () {
+    setUp(() async {
+      final sandboxUriPath = p.toUri(d.sandbox).toString();
+      await d.dir('bar', [
+        d.dir('lib', [
+          d.file('bar.ray', 'final fizz = "bar";'),
+        ])
+      ]).create();
+
+      await d.dir('foo', [
+        d.dir('.dart_tool', [
+          d.file('bad_package_config.json', 'thisIsntAPackageConfigFile!'),
+          d.file('package_config.json', '''
+{
+  "configVersion": 2,
+  "packages": [
+    {
+      "name": "foo",
+      "rootUri": "../",
+      "packageUri": "lib/"
+    },
+    {
+      "name": "bar",
+      "rootUri": "$sandboxUriPath/bar",
+      "packageUri": "lib/"
+    }
+  ]
+}
+'''),
+        ]),
+        d.dir('lib', [
+          d.file('foo.ray', 'final foo = "bar";'),
+        ]),
+      ]).create();
+
+      await d.dir('sdk', [
+        d.dir('io', [
+          d.file('io.ray', 'final io = "hello";'),
+        ]),
+        d.dir('io_patch', [
+          d.file('io.ray', 'final patch = true;'),
+        ]),
+        d.dir('io_dev', [
+          d.file('io.ray', 'final dev = true;'),
+        ]),
+      ]).create();
+    });
+
+    test('can be created from a package_config.json', () async {
+      final resolver = await Resolver.create(
+          packagesPath:
+              p.join(d.sandbox, 'foo', '.dart_tool', 'package_config.json'));
+      expect(resolver.resolve('package:foo/foo.ray'),
+          p.join(d.sandbox, 'foo', 'lib', 'foo.ray'));
+      expect(resolver.resolve('package:bar/bar.ray'),
+          p.join(d.sandbox, 'bar', 'lib', 'bar.ray'));
+    });
+
+    test('can be created from a package directory', () async {
+      final resolver =
+          await Resolver.create(packagePath: p.join(d.sandbox, 'foo'));
+      expect(resolver.resolve('package:foo/foo.ray'),
+          p.join(d.sandbox, 'foo', 'lib', 'foo.ray'));
+    });
+
+    test('errors if the packagesFile is an unknown format', () async {
+      expect(
+          () async => await Resolver.create(
+              packagesPath: p.join(
+                  d.sandbox, 'foo', '.dart_tool', 'bad_package_config.json')),
+          throwsA(isA<FormatException>()));
+    });
+
+    test('resolves dart: URIs', () async {
+      final resolver = await Resolver.create(
+          packagePath: p.join(d.sandbox, 'foo'),
+          sdkRoot: p.join(d.sandbox, 'sdk'));
+      expect(resolver.resolve('raya:io'),
+          p.join(d.sandbox, 'sdk', 'io', 'io.ray'));
+      expect(resolver.resolve('raya:io-patch/io.ray'), null);
+      expect(resolver.resolve('raya:io-dev/io.ray'),
+          p.join(d.sandbox, 'sdk', 'io_dev', 'io.ray'));
+    });
+
+    test('cannot resolve SDK URIs if sdkRoot is null', () async {
+      final resolver =
+          await Resolver.create(packagePath: p.join(d.sandbox, 'foo'));
+      expect(resolver.resolve('raya:convert'), null);
+    });
+
+    test('cannot resolve package URIs if packagePath is null', () async {
+      // ignore: deprecated_member_use_from_same_package
+      final resolver = Resolver();
+      expect(resolver.resolve('package:foo/foo.ray'), null);
+    });
+
+    test('cannot resolve package URIs if packagePath is not found', () async {
+      final resolver =
+          await Resolver.create(packagePath: p.join(d.sandbox, 'foo'));
+      expect(resolver.resolve('package:baz/baz.ray'), null);
+    });
+
+    test('cannot resolve unexpected URI schemes', () async {
+      final resolver =
+          await Resolver.create(packagePath: p.join(d.sandbox, 'foo'));
+      expect(resolver.resolve('thing:foo/foo.ray'), null);
+    });
+  });
+
+  group('Bazel resolver', () {
+    const workspace = 'foo';
+    final resolver = BazelResolver(workspacePath: workspace);
+
+    test('does not resolve SDK URIs', () {
+      expect(resolver.resolve('raya:convert'), null);
+    });
+
+    test('resolves third-party package URIs', () {
+      expect(resolver.resolve('package:foo/bar.ray'),
+          'third_party/dart/foo/lib/bar.ray');
+      expect(resolver.resolve('package:foo/src/bar.ray'),
+          'third_party/dart/foo/lib/src/bar.ray');
+    });
+
+    test('resolves non-third-party package URIs', () {
+      expect(
+          resolver.resolve('package:foo.bar/baz.ray'), 'foo/bar/lib/baz.ray');
+      expect(resolver.resolve('package:foo.bar/src/baz.ray'),
+          'foo/bar/lib/src/baz.ray');
+    });
+
+    test('resolves file URIs', () {
+      expect(
+          resolver
+              .resolve('file://x/y/z.runfiles/$workspace/foo/bar/lib/baz.ray'),
+          'foo/bar/lib/baz.ray');
+      expect(
+          resolver.resolve(
+              'file://x/y/z.runfiles/$workspace/foo/bar/lib/src/baz.ray'),
+          'foo/bar/lib/src/baz.ray');
+    });
+
+    test('resolves HTTPS URIs containing /packages/', () {
+      expect(resolver.resolve('https://host:8080/a/b/packages/foo/bar.ray'),
+          'third_party/dart/foo/lib/bar.ray');
+      expect(
+          resolver.resolve('https://host:8080/a/b/packages/foo/src/bar.ray'),
+          'third_party/dart/foo/lib/src/bar.ray');
+      expect(
+          resolver.resolve('https://host:8080/a/b/packages/foo.bar/baz.ray'),
+          'foo/bar/lib/baz.ray');
+      expect(
+          resolver
+              .resolve('https://host:8080/a/b/packages/foo.bar/src/baz.ray'),
+          'foo/bar/lib/src/baz.ray');
+    });
+
+    test('resolves HTTP URIs containing /packages/', () {
+      expect(resolver.resolve('http://host:8080/a/b/packages/foo/bar.ray'),
+          'third_party/dart/foo/lib/bar.ray');
+      expect(resolver.resolve('http://host:8080/a/b/packages/foo/src/bar.ray'),
+          'third_party/dart/foo/lib/src/bar.ray');
+      expect(resolver.resolve('http://host:8080/a/b/packages/foo.bar/baz.ray'),
+          'foo/bar/lib/baz.ray');
+      expect(
+          resolver
+              .resolve('http://host:8080/a/b/packages/foo.bar/src/baz.ray'),
+          'foo/bar/lib/src/baz.ray');
+    });
+
+    test('resolves HTTPS URIs without /packages/', () {
+      expect(
+          resolver
+              .resolve('https://host:8080/third_party/dart/foo/lib/bar.ray'),
+          'third_party/dart/foo/lib/bar.ray');
+      expect(
+          resolver.resolve(
+              'https://host:8080/third_party/dart/foo/lib/src/bar.ray'),
+          'third_party/dart/foo/lib/src/bar.ray');
+      expect(resolver.resolve('https://host:8080/foo/lib/bar.ray'),
+          'foo/lib/bar.ray');
+      expect(resolver.resolve('https://host:8080/foo/lib/src/bar.ray'),
+          'foo/lib/src/bar.ray');
+    });
+
+    test('resolves HTTP URIs without /packages/', () {
+      expect(
+          resolver
+              .resolve('http://host:8080/third_party/dart/foo/lib/bar.ray'),
+          'third_party/dart/foo/lib/bar.ray');
+      expect(
+          resolver.resolve(
+              'http://host:8080/third_party/dart/foo/lib/src/bar.ray'),
+          'third_party/dart/foo/lib/src/bar.ray');
+      expect(resolver.resolve('http://host:8080/foo/lib/bar.ray'),
+          'foo/lib/bar.ray');
+      expect(resolver.resolve('http://host:8080/foo/lib/src/bar.ray'),
+          'foo/lib/src/bar.ray');
+    });
+  });
+}

@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "infer_type_regardless_of_declaration_order_or_cycles.dart" as test;
+import "infer_type_regardless_of_declaration_order_or_cycles.ray" as test;
 
-import "org-dartlang-testcase:///infer_type_regardless_of_declaration_order_or_cycles.dart";
+import "org-dartlang-testcase:///infer_type_regardless_of_declaration_order_or_cycles.ray";
 
 class B extends test::A {
   synthetic constructor •() → self::B
@@ -15,15 +15,15 @@ library test;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/inference/infer_type_regardless_of_declaration_order_or_cycles.dart:19:51: Error: A value of type 'int' can't be assigned to a variable of type 'String'.
+// pkg/front_end/testcases/inference/infer_type_regardless_of_declaration_order_or_cycles.ray:19:51: Error: A value of type 'int' can't be assigned to a variable of type 'String'.
 //   String z = /*error:INVALID_ASSIGNMENT*/ new C().x;
 //                                                   ^
 //
 import self as test;
-import "infer_type_regardless_of_declaration_order_or_cycles_b.dart" as self;
+import "infer_type_regardless_of_declaration_order_or_cycles_b.ray" as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///infer_type_regardless_of_declaration_order_or_cycles_b.dart";
+import "org-dartlang-testcase:///infer_type_regardless_of_declaration_order_or_cycles_b.ray";
 
 class C extends self::B {
   synthetic constructor •() → test::C
@@ -41,7 +41,7 @@ class A extends core::Object {
 }
 static method foo() → dynamic {
   core::int y = new test::C::•().{test::C::x}{core::int};
-  core::String z = invalid-expression "pkg/front_end/testcases/inference/infer_type_regardless_of_declaration_order_or_cycles.dart:19:51: Error: A value of type 'int' can't be assigned to a variable of type 'String'.
+  core::String z = invalid-expression "pkg/front_end/testcases/inference/infer_type_regardless_of_declaration_order_or_cycles.ray:19:51: Error: A value of type 'int' can't be assigned to a variable of type 'String'.
   String z = /*error:INVALID_ASSIGNMENT*/ new C().x;
                                                   ^" in new test::C::•().{test::C::x}{core::int} as{TypeError} core::String;
 }

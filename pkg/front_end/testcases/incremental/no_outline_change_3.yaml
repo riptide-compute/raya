@@ -6,10 +6,10 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'libA.dart';
+      main.ray: |
+        import 'libA.ray';
 
         class Foo {
           const Foo();
@@ -21,20 +21,20 @@ worlds:
           await whatever();
           print(const Foo());
         }
-      libA.dart: |
+      libA.ray: |
         whatever() async {
           await null;
           return "hello";
         }
     expectedLibraryCount: 2
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'libA.dart';
+      main.ray: |
+        import 'libA.ray';
 
         class Foo {
           const Foo();

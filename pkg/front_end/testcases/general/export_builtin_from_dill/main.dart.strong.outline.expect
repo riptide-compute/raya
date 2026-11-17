@@ -1,17 +1,17 @@
 //
 // Problems outside component:
 //
-// pkg/front_end/testcases/general/export_builtin_from_dill/main_lib1.dart: Error: 'Never' is exported from both 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib2.dart' and 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib3.dart'.
+// pkg/front_end/testcases/general/export_builtin_from_dill/main_lib1.ray: Error: 'Never' is exported from both 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib2.ray' and 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib3.ray'.
 //
-// pkg/front_end/testcases/general/export_builtin_from_dill/main_lib1.dart: Error: 'dynamic' is exported from both 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib2.dart' and 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib3.dart'.
+// pkg/front_end/testcases/general/export_builtin_from_dill/main_lib1.ray: Error: 'dynamic' is exported from both 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib2.ray' and 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib3.ray'.
 //
 library;
 import self as self;
 
-import "org-dartlang-testcase:///main_lib1.dart" as exported;
-import "org-dartlang-testcase:///main_lib2.dart" as lib2;
-import "org-dartlang-testcase:///main_lib3.dart" as lib3;
-import "org-dartlang-testcase:///main_lib4.dart" as lib4;
+import "org-dartlang-testcase:///main_lib1.ray" as exported;
+import "org-dartlang-testcase:///main_lib2.ray" as lib2;
+import "org-dartlang-testcase:///main_lib3.ray" as lib3;
+import "org-dartlang-testcase:///main_lib4.ray" as lib4;
 
 static method test() → dynamic
   ;
@@ -20,26 +20,26 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/export_builtin_from_dill/main_lib1.dart:6:1: Error: 'Never' is exported from both 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib2.dart' and 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib3.dart'.
-// export 'main_lib3.dart';
+// pkg/front_end/testcases/general/export_builtin_from_dill/main_lib1.ray:6:1: Error: 'Never' is exported from both 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib2.ray' and 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib3.ray'.
+// export 'main_lib3.ray';
 // ^
 //
-// pkg/front_end/testcases/general/export_builtin_from_dill/main_lib1.dart:6:1: Error: 'dynamic' is exported from both 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib2.dart' and 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib3.dart'.
-// export 'main_lib3.dart';
+// pkg/front_end/testcases/general/export_builtin_from_dill/main_lib1.ray:6:1: Error: 'dynamic' is exported from both 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib2.ray' and 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib3.ray'.
+// export 'main_lib3.ray';
 // ^
 //
 import self as self2;
 
-export "org-dartlang-testcase:///main_lib2.dart";
-export "org-dartlang-testcase:///main_lib3.dart";
+export "org-dartlang-testcase:///main_lib2.ray";
+export "org-dartlang-testcase:///main_lib3.ray";
 
-static const field dynamic _exports# = "{\"Never\":\"'Never' is exported from both 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib2.dart' and 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib3.dart'.\",\"dynamic\":\"'dynamic' is exported from both 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib2.dart' and 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib3.dart'.\"}";
+static const field dynamic _exports# = "{\"Never\":\"'Never' is exported from both 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib2.ray' and 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib3.ray'.\",\"dynamic\":\"'dynamic' is exported from both 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib2.ray' and 'pkg/front_end/testcases/general/export_builtin_from_dill/main_lib3.ray'.\"}";
 
 library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/export_builtin_from_dill/main_lib2.dart:7:7: Error: Can't use 'dynamic' as a name here.
+// pkg/front_end/testcases/general/export_builtin_from_dill/main_lib2.ray:7:7: Error: Can't use 'dynamic' as a name here.
 // class dynamic {}
 //       ^^^^^^^
 //
@@ -59,7 +59,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/export_builtin_from_dill/main_lib3.dart:7:7: Error: Can't use 'dynamic' as a name here.
+// pkg/front_end/testcases/general/export_builtin_from_dill/main_lib3.ray:7:7: Error: Can't use 'dynamic' as a name here.
 // class dynamic {}
 //       ^^^^^^^
 //
@@ -77,8 +77,8 @@ class dynamic extends core::Object {
 
 library;
 import self as self5;
-import "main_lib2.dart" as self3;
+import "main_lib2.ray" as self3;
 additionalExports = (self3::Never,
   self3::dynamic)
 
-export "org-dartlang-testcase:///main_lib2.dart";
+export "org-dartlang-testcase:///main_lib2.ray";

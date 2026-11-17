@@ -1,4 +1,4 @@
-import 'issue39938_lib.dart';
+import 'issue39938_lib.ray';
 
 expect(expected, actual) {}
 

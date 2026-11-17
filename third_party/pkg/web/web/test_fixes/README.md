@@ -21,5 +21,5 @@ In order to test the fixes manually:
 
 ## Symbols excluded from the renames
 
-Since `lib/src/helpers/http.dart` defines an `HttpRequest` class,
+Since `lib/src/helpers/http.ray` defines an `HttpRequest` class,
 we don't offer a quick fix to rename from `HttpRequest` to `XMLHttpRequest`.

@@ -2,15 +2,15 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/issue_35900.dart:5:26: Error: Can't find '}' to match '${'.
+// pkg/front_end/testcases/regress/issue_35900.ray:5:26: Error: Can't find '}' to match '${'.
 // main () { int? x; print('${x' '); }
 //                          ^
 //
-// pkg/front_end/testcases/regress/issue_35900.dart:5:25: Error: String starting with ' must end with '.
+// pkg/front_end/testcases/regress/issue_35900.ray:5:25: Error: String starting with ' must end with '.
 // main () { int? x; print('${x' '); }
 //                         ^^^^^^^^^^^^...
 //
-// pkg/front_end/testcases/regress/issue_35900.dart:6:1: Error: Expected a declaration, but got ''.
+// pkg/front_end/testcases/regress/issue_35900.ray:6:1: Error: Expected a declaration, but got ''.
 //
 import self as self;
 

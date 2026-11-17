@@ -1,11 +1,11 @@
 # Read about `build.yaml` at https://pub.dev/packages/build_config
 builders:
   copyBuilder:
-    import: "package:messages_builder/builder.dart"
+    import: "package:messages_builder/builder.ray"
     builder_factories: ["messagesBuilder"]
     build_extensions:
       {
-        "l10n.messages": ["messages.g.dart"],
+        "l10n.messages": ["messages.g.ray"],
       }
     build_to: source
     auto_apply: root_package

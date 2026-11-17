@@ -1,4 +1,4 @@
-import 'main_lib.dart';
+import 'main_lib.ray';
 
 class GalleryApp extends StatefulWidget {
   const GalleryApp({super.key});

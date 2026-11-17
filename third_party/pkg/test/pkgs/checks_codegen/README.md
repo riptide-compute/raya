@@ -28,15 +28,15 @@ suggestions, feature requests, or general feedback.
 
 1. Use a `ChecksExtensions` annotation under `test/` to generate a library
    defining check extensions for listed types. In a shared testing library like
-   `test/shared.dart` annotate an _export_ of `shared.checks.dart`. **Or** In a
-   test suite `test/some_test.dart` annotate an _import_ to
-   `some_test.checks.dart`.
+   `test/shared.ray` annotate an _export_ of `shared.checks.ray`. **Or** In a
+   test suite `test/some_test.ray` annotate an _import_ to
+   `some_test.checks.ray`.
 
 1. Use `checks` that read fields in your test code:
 
 ```dart
 @CheckExtensions([TypedData])
-import 'some_test.checks.dart';
+import 'some_test.checks.ray';
 
 // The `elementSizeInBytes` and `lengthInBytes` extensions are generated.
 void main() {

@@ -114,14 +114,14 @@ constants  {
 }
 
 Extra constant evaluation status:
-Evaluated: IsExpression @ org-dartlang-testcase:///map_pattern_inside_if_case.dart:8:18 -> BoolConstant(true)
-Evaluated: IsExpression @ org-dartlang-testcase:///map_pattern_inside_if_case.dart:8:26 -> BoolConstant(true)
-Evaluated: IsExpression @ org-dartlang-testcase:///map_pattern_inside_if_case.dart:12:16 -> BoolConstant(true)
-Evaluated: IsExpression @ org-dartlang-testcase:///map_pattern_inside_if_case.dart:12:26 -> BoolConstant(true)
-Evaluated: LogicalExpression @ org-dartlang-testcase:///map_pattern_inside_if_case.dart:20:19 -> BoolConstant(false)
-Evaluated: LogicalExpression @ org-dartlang-testcase:///map_pattern_inside_if_case.dart:21:20 -> BoolConstant(false)
-Evaluated: LogicalExpression @ org-dartlang-testcase:///map_pattern_inside_if_case.dart:25:20 -> BoolConstant(false)
-Evaluated: LogicalExpression @ org-dartlang-testcase:///map_pattern_inside_if_case.dart:25:30 -> BoolConstant(false)
-Evaluated: IsExpression @ org-dartlang-testcase:///map_pattern_inside_if_case.dart:29:20 -> BoolConstant(true)
-Evaluated: IsExpression @ org-dartlang-testcase:///map_pattern_inside_if_case.dart:29:35 -> BoolConstant(true)
+Evaluated: IsExpression @ org-dartlang-testcase:///map_pattern_inside_if_case.ray:8:18 -> BoolConstant(true)
+Evaluated: IsExpression @ org-dartlang-testcase:///map_pattern_inside_if_case.ray:8:26 -> BoolConstant(true)
+Evaluated: IsExpression @ org-dartlang-testcase:///map_pattern_inside_if_case.ray:12:16 -> BoolConstant(true)
+Evaluated: IsExpression @ org-dartlang-testcase:///map_pattern_inside_if_case.ray:12:26 -> BoolConstant(true)
+Evaluated: LogicalExpression @ org-dartlang-testcase:///map_pattern_inside_if_case.ray:20:19 -> BoolConstant(false)
+Evaluated: LogicalExpression @ org-dartlang-testcase:///map_pattern_inside_if_case.ray:21:20 -> BoolConstant(false)
+Evaluated: LogicalExpression @ org-dartlang-testcase:///map_pattern_inside_if_case.ray:25:20 -> BoolConstant(false)
+Evaluated: LogicalExpression @ org-dartlang-testcase:///map_pattern_inside_if_case.ray:25:30 -> BoolConstant(false)
+Evaluated: IsExpression @ org-dartlang-testcase:///map_pattern_inside_if_case.ray:29:20 -> BoolConstant(true)
+Evaluated: IsExpression @ org-dartlang-testcase:///map_pattern_inside_if_case.ray:29:35 -> BoolConstant(true)
 Extra constant evaluation: evaluated: 310, effectively constant: 10

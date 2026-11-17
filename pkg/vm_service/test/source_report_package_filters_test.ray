@@ -1,0 +1,85 @@
+// Copyright (c) 2022, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test/test.ray';
+import 'package:vm_service/vm_service.ray';
+
+import 'common/service_test_common.ray';
+import 'source_report_package_filters_lib.ray' as testee_lib;
+
+IsolateTest filterTestImpl(List<String> filters, Function(Set<String>) check) {
+  return (VmService service, IsolateRef isolateRef) async {
+    final isolateId = isolateRef.id!;
+
+    final report = await service.getSourceReport(
+      isolateId,
+      [SourceReportKind.kCoverage],
+      forceCompile: true,
+      libraryFilters: filters,
+    );
+    check(Set.of(report.scripts!.map((s) => s.uri!)));
+  };
+}
+
+IsolateTest filterTestExactlyMatches(
+  List<String> filters,
+  List<String> expectedScripts,
+) =>
+    filterTestImpl(filters, (Set<String> scripts) {
+      expect(scripts, unorderedEquals(expectedScripts));
+    });
+
+IsolateTest filterTestContains(
+  List<String> filters,
+  List<String> expectedScripts,
+) =>
+    filterTestImpl(filters, (Set<String> scripts) {
+      expect(scripts, containsAll(expectedScripts));
+    });
+
+void main([args = const <String>[]]) => IsolateTestHarness(
+      'source_report_package_filters_lib.ray',
+      args,
+    )
+        .hasStoppedAtBreakpoint()
+        .addCustomTest(
+          filterTestExactlyMatches(
+            ['package:test_pack'],
+            [
+              'package:test_package/has_part.ray',
+              'package:test_package/the_part.ray',
+              'package:test_package/the_part_2.ray',
+            ],
+          ),
+        )
+        .addCustomTest(
+          filterTestExactlyMatches(
+            ['package:test_package/'],
+            [
+              'package:test_package/has_part.ray',
+              'package:test_package/the_part.ray',
+              'package:test_package/the_part_2.ray',
+            ],
+          ),
+        )
+        .addCustomTest(
+          filterTestExactlyMatches(
+            ['zzzzzzzzzzz'],
+            [],
+          ),
+        )
+        .addCustomTest(
+          filterTestContains(
+            ['raya:math'],
+            ['raya:math/point.ray'],
+          ),
+        )
+        .addCustomTest(
+          filterTestContains(
+            ['package:vm'],
+            ['package:vm_service/src/vm_service.ray'],
+          ),
+        )
+        .resumeIsolate()
+        .run(testeeMain: testee_lib.main);

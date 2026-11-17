@@ -1,6 +1,6 @@
 >>>
-@sg.GeneratedPart('package:injection/generator.dart')
-part 'app.injection.dart';
+@sg.GeneratedPart('package:injection/generator.ray')
+part 'app.injection.ray';
 <<< 3.6
-@sg.GeneratedPart('package:injection/generator.dart')
-part 'app.injection.dart';
+@sg.GeneratedPart('package:injection/generator.ray')
+part 'app.injection.ray';

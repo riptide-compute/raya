@@ -7,43 +7,43 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "lib1.dart";
+      main.ray: |
+        import "lib1.ray";
         abstract class Foo implements Bar {
           @override
           Foo get x;
         }
-      lib1.dart: |
-        import "lib2.dart";
+      lib1.ray: |
+        import "lib2.ray";
         abstract class Bar implements Baz {
         }
-      lib2.dart: |
+      lib2.ray: |
         abstract class Baz {
           Baz get x;
         }
     expectedLibraryCount: 3
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - lib2.dart
+      - lib2.ray
     sources:
-      lib2.dart: |
+      lib2.ray: |
         abstract class Baz {
           Baz get x;
         }
     expectedLibraryCount: 3
     advancedInvalidation: bodiesOnly
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import "lib1.dart";
+      main.ray: |
+        import "lib1.ray";
         abstract class Foo implements Bar {
           @override
           Foo get x;

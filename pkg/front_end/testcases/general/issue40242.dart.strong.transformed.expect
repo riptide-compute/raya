@@ -2,19 +2,19 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue40242.dart:9:5: Error: Can't assign to 'this'.
+// pkg/front_end/testcases/general/issue40242.ray:9:5: Error: Can't assign to 'this'.
 //     this = new C();
 //     ^^^^
 //
-// pkg/front_end/testcases/general/issue40242.dart:15:3: Error: Can't assign to the final variable 'c1'.
+// pkg/front_end/testcases/general/issue40242.ray:15:3: Error: Can't assign to the final variable 'c1'.
 //   c1 = new C();
 //   ^^
 //
-// pkg/front_end/testcases/general/issue40242.dart:16:3: Error: Can't assign to a type literal.
+// pkg/front_end/testcases/general/issue40242.ray:16:3: Error: Can't assign to a type literal.
 //   C = Object;
 //   ^
 //
-// pkg/front_end/testcases/general/issue40242.dart:20:3: Error: Can't assign to the const variable 'c3'.
+// pkg/front_end/testcases/general/issue40242.ray:20:3: Error: Can't assign to the const variable 'c3'.
 //   c3 = null;
 //   ^^
 //
@@ -31,7 +31,7 @@ extension E on self::C {
   method tearoff errors = self::E|get#errors;
 }
 static extension-member method E|errors(lowered final self::C #this) → dynamic {
-  invalid-expression "pkg/front_end/testcases/general/issue40242.dart:9:5: Error: Can't assign to 'this'.
+  invalid-expression "pkg/front_end/testcases/general/issue40242.ray:9:5: Error: Can't assign to 'this'.
     this = new C();
     ^^^^";
 }
@@ -39,10 +39,10 @@ static extension-member method E|get#errors(lowered final self::C #this) → () 
   return () → dynamic => self::E|errors(#this);
 static method errors() → dynamic {
   final self::C c1 = new self::C::•();
-  invalid-expression "pkg/front_end/testcases/general/issue40242.dart:15:3: Error: Can't assign to the final variable 'c1'.
+  invalid-expression "pkg/front_end/testcases/general/issue40242.ray:15:3: Error: Can't assign to the final variable 'c1'.
   c1 = new C();
   ^^";
-  invalid-expression "pkg/front_end/testcases/general/issue40242.dart:16:3: Error: Can't assign to a type literal.
+  invalid-expression "pkg/front_end/testcases/general/issue40242.ray:16:3: Error: Can't assign to a type literal.
   C = Object;
   ^";
   self::C c2;
@@ -51,7 +51,7 @@ static method errors() → dynamic {
     c2 = #0#0;
   }
   const core::Type c3 = #C1;
-  invalid-expression "pkg/front_end/testcases/general/issue40242.dart:20:3: Error: Can't assign to the const variable 'c3'.
+  invalid-expression "pkg/front_end/testcases/general/issue40242.ray:20:3: Error: Can't assign to the const variable 'c3'.
   c3 = null;
   ^^";
 }

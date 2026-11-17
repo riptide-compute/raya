@@ -26,5 +26,5 @@ constants  {
 }
 
 Extra constant evaluation status:
-Evaluated: IsExpression @ org-dartlang-testcase:///map_pattern_inside_cast.dart:7:14 -> BoolConstant(true)
+Evaluated: IsExpression @ org-dartlang-testcase:///map_pattern_inside_cast.ray:7:14 -> BoolConstant(true)
 Extra constant evaluation: evaluated: 69, effectively constant: 1

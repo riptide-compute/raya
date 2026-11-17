@@ -15,6 +15,6 @@ GENERATED_DIR=$DIR/lib/generated
 
 protoc --dart_out=disable_constructor_args:$GENERATED_DIR -I$DIR/protos $DIR/protos/*.proto
 
-rm $GENERATED_DIR/*.pbenum.dart $GENERATED_DIR/*.pbjson.dart
+rm $GENERATED_DIR/*.pbenum.ray $GENERATED_DIR/*.pbjson.ray
 
 dart format $DIR/lib/generated

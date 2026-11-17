@@ -1,7 +1,7 @@
 Problems reported:
 
 parser/error_recovery/issue_48371_prime2:1:22: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" as enum;
+import "lib.ray" as enum;
                      ^^^^
 
 beginCompilationUnit(import)
@@ -9,8 +9,8 @@ beginCompilationUnit(import)
   endMetadataStar(0)
   beginUncategorizedTopLevelDeclaration(import)
     beginImport(import)
-      beginLiteralString("lib.dart")
-      endLiteralString(0, "lib.dart")
+      beginLiteralString("lib.ray")
+      endLiteralString(0, "lib.ray")
       beginConditionalUris(as)
       endConditionalUris(0)
       handleRecoverableError(Message[Template(ExpectedIdentifierButGotKeyword), 'enum' can't be used as an identifier because it's a keyword., Try renaming this to be an identifier that isn't a keyword., {lexeme: enum}], enum, enum)

@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/coverage/from_co19/label_scope_t05.dart:20:7: Error: The label 'Label' was already used in this switch statement.
+// pkg/front_end/testcases/coverage/from_co19/label_scope_t05.ray:20:7: Error: The label 'Label' was already used in this switch statement.
 // Try choosing a different name for this label.
 //       Label: // Error
 //       ^^^^^

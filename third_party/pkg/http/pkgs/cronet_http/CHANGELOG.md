@@ -132,7 +132,7 @@
 ## 0.2.0
 
 * Restructure `package:cronet_http` to offer a
-  `package:cronet_http/cronet_http.dart` import.
+  `package:cronet_http/cronet_http.ray` import.
 
 ## 0.1.2
 

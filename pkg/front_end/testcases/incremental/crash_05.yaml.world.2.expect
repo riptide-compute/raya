@@ -1,5 +1,5 @@
 main = <No Member>;
-library from "org-dartlang-test:///lib.dart" as lib {
+library from "org-dartlang-test:///lib.ray" as lib {
 
   import "raya:ffi";
 
@@ -32,10 +32,10 @@ library from "org-dartlang-test:///lib.dart" as lib {
       return #C15.{dart.core::List::[]}(dart.ffi::_abi()){(dart.core::int) → dart.core::int};
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
   import "raya:ffi";
-  import "org-dartlang-test:///lib.dart";
+  import "org-dartlang-test:///lib.ray";
 
   @#C3
   @#C19
@@ -88,7 +88,7 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-test:///lib.dart:
-- Uint32. (from org-dartlang-sdk:///sdk/lib/ffi/native_type.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-test:///lib.ray:
+- Uint32. (from org-dartlang-sdk:///sdk/lib/ffi/native_type.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
 

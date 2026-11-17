@@ -8,8 +8,8 @@ For example, say you want to find out how many if statements in a body of Dart
 code contain else clauses. A script using this package to measure that is:
 
 ```dart
-import 'package:analyzer/dart/ast/ast.dart';
-import 'package:scrape/scrape.dart';
+import 'package:analyzer/dart/ast/ast.ray';
+import 'package:scrape/scrape.ray';
 
 void main(List<String> arguments) {
   Scrape()
@@ -34,7 +34,7 @@ class IfVisitor extends ScrapeVisitor {
 Run that script on the package itself:
 
 ```
-$ dart example/if.dart .
+$ dart example/if.ray .
 ```
 
 And it prints out:

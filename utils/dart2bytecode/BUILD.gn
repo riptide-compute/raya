@@ -10,7 +10,7 @@ group("dart2bytecode") {
 }
 
 aot_snapshot("dart2bytecode_snapshot") {
-  main_dart = "../../pkg/dart2bytecode/bin/dart2bytecode.dart"
+  main_dart = "../../pkg/dart2bytecode/bin/dart2bytecode.ray"
   name = "dart2bytecode"
 
   output = "$root_gen_dir/dart2bytecode.dart.snapshot"

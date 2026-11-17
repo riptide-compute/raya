@@ -10,14 +10,14 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
+      main.ray: |
+        import 'lib.ray';
         main() {
           foo();
         }
-      lib.dart: |
+      lib.ray: |
         class Foo {
           const Foo(int i) : assert(i > 0);
         }
@@ -27,38 +27,38 @@ worlds:
     expectedLibraryCount: 2
     errors: false
 
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     worldType: updated
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
-        import 'lib2.dart';
-        import 'lib3.dart';
+      main.ray: |
+        import 'lib.ray';
+        import 'lib2.ray';
+        import 'lib3.ray';
         main() {
           foo();
           print(fooField2);
         }
-      lib2.dart: |
-        import 'lib.dart';
+      lib2.ray: |
+        import 'lib.ray';
         const fooField = const Foo(0);
-      lib3.dart: |
-        import 'lib2.dart';
+      lib3.ray: |
+        import 'lib2.ray';
         const fooField2 = fooField;
     expectInitializeFromDill: false
     expectedLibraryCount: 4
     advancedInvalidation: outlineChange
 
-  - entry: main.dart
+  - entry: main.ray
     errors: false
     worldType: updated
     invalidate:
-      - lib2.dart
+      - lib2.ray
     sources:
-      lib2.dart: |
-        import 'lib.dart';
+      lib2.ray: |
+        import 'lib.ray';
         const fooField = const Foo(1);
     expectInitializeFromDill: false
     expectedLibraryCount: 4

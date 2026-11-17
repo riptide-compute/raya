@@ -2,19 +2,19 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/records/issue54616.dart:7:11: Error: The 'call' property on the record type isn't directly callable but could be invoked by `.call(...)`
+// pkg/front_end/testcases/records/issue54616.ray:7:11: Error: The 'call' property on the record type isn't directly callable but could be invoked by `.call(...)`
 //   var v = c(1); // Error.
 //           ^
 //
-// pkg/front_end/testcases/records/issue54616.dart:10:12: Error: The 'call' property on the record type isn't directly callable but could be invoked by `.call(...)`
+// pkg/front_end/testcases/records/issue54616.ray:10:12: Error: The 'call' property on the record type isn't directly callable but could be invoked by `.call(...)`
 //   var v2 = c2(1); // Error.
 //            ^
 //
-// pkg/front_end/testcases/records/issue54616.dart:13:13: Error: The 'call' property on the record type isn't directly callable but could be invoked by `.call(...)`
+// pkg/front_end/testcases/records/issue54616.ray:13:13: Error: The 'call' property on the record type isn't directly callable but could be invoked by `.call(...)`
 //   var v3a = c3(1); // Error.
 //             ^
 //
-// pkg/front_end/testcases/records/issue54616.dart:14:13: Error: The 'call' property on the record type isn't directly callable but could be invoked by `.call(...)`
+// pkg/front_end/testcases/records/issue54616.ray:14:13: Error: The 'call' property on the record type isn't directly callable but could be invoked by `.call(...)`
 //   var v3b = c3("a"); // Error.
 //             ^
 //

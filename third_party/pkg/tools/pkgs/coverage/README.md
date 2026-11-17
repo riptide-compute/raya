@@ -70,7 +70,7 @@ explicitly specify the test directories: `dart run coverage:test_with_coverage`
 #### Collecting coverage from the VM
 
 ```
-dart --pause-isolates-on-exit --disable-service-auth-codes --enable-vm-service=NNNN script.dart
+dart --pause-isolates-on-exit --disable-service-auth-codes --enable-vm-service=NNNN script.ray
 dart pub global run coverage:collect_coverage --uri=http://... -o coverage.json --resume-isolates
 ```
 
@@ -119,7 +119,7 @@ To gather function level coverage information, pass `--function-coverage` to
 collect_coverage:
 
 ```
-dart --pause-isolates-on-exit --disable-service-auth-codes --enable-vm-service=NNNN script.dart
+dart --pause-isolates-on-exit --disable-service-auth-codes --enable-vm-service=NNNN script.ray
 dart pub global run coverage:collect_coverage --uri=http://... -o coverage.json --resume-isolates --function-coverage
 ```
 
@@ -127,7 +127,7 @@ To gather branch level coverage information, pass `--branch-coverage` to _both_
 collect_coverage and the Dart command you're gathering coverage from:
 
 ```
-dart --pause-isolates-on-exit --disable-service-auth-codes --enable-vm-service=NNNN --branch-coverage script.dart
+dart --pause-isolates-on-exit --disable-service-auth-codes --enable-vm-service=NNNN --branch-coverage script.ray
 dart pub global run coverage:collect_coverage --uri=http://... -o coverage.json --resume-isolates --branch-coverage
 ```
 
@@ -136,7 +136,7 @@ branch, and line coverage can all be gathered at the same time, by combining
 those flags:
 
 ```
-dart --pause-isolates-on-exit --disable-service-auth-codes --enable-vm-service=NNNN --branch-coverage script.dart
+dart --pause-isolates-on-exit --disable-service-auth-codes --enable-vm-service=NNNN --branch-coverage script.ray
 dart pub global run coverage:collect_coverage --uri=http://... -o coverage.json --resume-isolates --function-coverage --branch-coverage
 ```
 

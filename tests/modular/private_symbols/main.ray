@@ -1,0 +1,11 @@
+import 'package:expect/expect.ray';
+
+import 'a.ray';
+import 'b.ray';
+
+void main() {
+  var s1 = foo_a();
+  var s2 = foo_b();
+  Expect.identical(s1, s2);
+  Expect.equals(s1, s2);
+}

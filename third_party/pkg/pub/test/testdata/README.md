@@ -9,7 +9,7 @@ test code, only data used in tests.
 The `test` wrapper `testWithGolden('<name>', (ctx) async {` will register a
 test case, and create a file:
   `test/testdata/goldens/path/to/myfile_test/<name>.txt`
-, where `path/to/myfile_test.dart` is the name of the file containing the test
+, where `path/to/myfile_test.ray` is the name of the file containing the test
 case, and `<name>` is the name of the test case.
 
 Any calls to `ctx.run` will run `pub` and compare the output to a section in the

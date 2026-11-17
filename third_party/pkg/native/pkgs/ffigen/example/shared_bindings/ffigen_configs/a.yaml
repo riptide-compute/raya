@@ -6,7 +6,7 @@
 
 name: NativeLibraryA
 description: Bindings to `headers/a.h`.
-output: '../lib/generated/a_gen.dart'
+output: '../lib/generated/a_gen.ray'
 headers:
   entry-points:
     - '../headers/a.h'

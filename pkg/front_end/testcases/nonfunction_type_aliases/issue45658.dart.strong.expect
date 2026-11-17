@@ -2,23 +2,23 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nonfunction_type_aliases/issue45658.dart:13:3: Error: Inferred type argument 'C<Object?>' doesn't conform to the bound 'C<X>' of the type variable 'X' on 'A'.
-//  - 'C' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45658.dart'.
+// pkg/front_end/testcases/nonfunction_type_aliases/issue45658.ray:13:3: Error: Inferred type argument 'C<Object?>' doesn't conform to the bound 'C<X>' of the type variable 'X' on 'A'.
+//  - 'C' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45658.ray'.
 //  - 'Object' is from 'raya:core'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 //   A();
 //   ^
-// pkg/front_end/testcases/nonfunction_type_aliases/issue45658.dart:10:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nonfunction_type_aliases/issue45658.ray:10:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef A<X extends C<X>> = C<X>;
 //           ^
 //
-// pkg/front_end/testcases/nonfunction_type_aliases/issue45658.dart:14:5: Error: Inferred type argument 'C<Object?>' doesn't conform to the bound 'C<X>' of the type variable 'X' on 'A'.
-//  - 'C' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45658.dart'.
+// pkg/front_end/testcases/nonfunction_type_aliases/issue45658.ray:14:5: Error: Inferred type argument 'C<Object?>' doesn't conform to the bound 'C<X>' of the type variable 'X' on 'A'.
+//  - 'C' is from 'pkg/front_end/testcases/nonfunction_type_aliases/issue45658.ray'.
 //  - 'Object' is from 'raya:core'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 //   A.foo();
 //     ^
-// pkg/front_end/testcases/nonfunction_type_aliases/issue45658.dart:10:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nonfunction_type_aliases/issue45658.ray:10:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef A<X extends C<X>> = C<X>;
 //           ^
 //

@@ -1,4 +1,4 @@
-import './forwarder_propagation_lib.dart';
+import './forwarder_propagation_lib.ray';
 
 abstract class A {
   int get bar;

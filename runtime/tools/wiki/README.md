@@ -25,7 +25,7 @@ use ``[`ref`][]`` and ``[text][`ref`]``. The following values for `ref` are
 recognized and resolved as links to GitHub at the current commit.
 
 * `file-path` is resolved as a link to the given file;
-* `package:name/path.dart` is resolved as a link to file `path.dart` within
+* `package:name/path.ray` is resolved as a link to file `path.ray` within
 package `name` - actual path is resolved via `.dart_tool/package_config.json`
 file in the SDK root;
 * `c++ symbol` is resolved as a link to the line in the file which defines

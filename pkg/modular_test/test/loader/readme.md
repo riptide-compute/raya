@@ -2,7 +2,7 @@ The `loader_test` folder contains a folder per test.
 
 Each test is focusing on part of the features of how tests folders are
 recognized and turned into a modular test specification by our libraries.  Note
-that all `.dart` source files in these tests are empty because we ignore their
+that all `.ray` source files in these tests are empty because we ignore their
 contents.
 
 Each folder contains a file named `expectation.txt` which shows a plain text

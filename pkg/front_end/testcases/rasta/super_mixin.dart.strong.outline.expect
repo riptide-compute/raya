@@ -1,9 +1,9 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "mixin_library.dart" as mix;
+import "mixin_library.ray" as mix;
 
-import "org-dartlang-testcase:///mixin_library.dart" show Mixin;
+import "org-dartlang-testcase:///mixin_library.ray" show Mixin;
 
 class Super<S extends core::Object? = dynamic> extends core::Object {
   synthetic constructor •() → self::Super<self::Super::S%>

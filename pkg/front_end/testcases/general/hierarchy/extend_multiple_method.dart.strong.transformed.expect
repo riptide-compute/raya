@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.dart:37:7: Error: The non-abstract class 'ConcreteSub' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.ray:37:7: Error: The non-abstract class 'ConcreteSub' is missing implementations for these members:
 //  - Interface1.extendedAbstractImplementedMethod
 //  - Interface1.extendedAbstractImplementedMultipleMethod
 //  - Interface2.extendedAbstractImplementedMultipleMethod
@@ -16,26 +16,26 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ConcreteSub extends AbstractClass {}
 //       ^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.dart:22:8: Context: 'Interface1.extendedAbstractImplementedMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.ray:22:8: Context: 'Interface1.extendedAbstractImplementedMethod' is defined here.
 //   void extendedAbstractImplementedMethod() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.dart:26:8: Context: 'Interface1.extendedAbstractImplementedMultipleMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.ray:26:8: Context: 'Interface1.extendedAbstractImplementedMultipleMethod' is defined here.
 //   void extendedAbstractImplementedMultipleMethod() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.dart:32:8: Context: 'Interface2.extendedAbstractImplementedMultipleMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.ray:32:8: Context: 'Interface2.extendedAbstractImplementedMultipleMethod' is defined here.
 //   void extendedAbstractImplementedMultipleMethod() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.dart:12:8: Context: 'Super.extendedAbstractImplementedMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.ray:12:8: Context: 'Super.extendedAbstractImplementedMethod' is defined here.
 //   void extendedAbstractImplementedMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.dart:16:8: Context: 'Super.extendedAbstractImplementedMultipleMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.ray:16:8: Context: 'Super.extendedAbstractImplementedMultipleMethod' is defined here.
 //   void extendedAbstractImplementedMultipleMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.dart:8:8: Context: 'Super.extendedAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.ray:8:8: Context: 'Super.extendedAbstractMethod' is defined here.
 //   void extendedAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.dart:39:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.ray:39:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
 //  - Interface1.extendedAbstractImplementedMethod
 //  - Interface1.extendedAbstractImplementedMultipleMethod
 //  - Interface2.extendedAbstractImplementedMultipleMethod
@@ -49,22 +49,22 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ConcreteClass extends Super implements Interface1, Interface2 {}
 //       ^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.dart:22:8: Context: 'Interface1.extendedAbstractImplementedMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.ray:22:8: Context: 'Interface1.extendedAbstractImplementedMethod' is defined here.
 //   void extendedAbstractImplementedMethod() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.dart:26:8: Context: 'Interface1.extendedAbstractImplementedMultipleMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.ray:26:8: Context: 'Interface1.extendedAbstractImplementedMultipleMethod' is defined here.
 //   void extendedAbstractImplementedMultipleMethod() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.dart:32:8: Context: 'Interface2.extendedAbstractImplementedMultipleMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.ray:32:8: Context: 'Interface2.extendedAbstractImplementedMultipleMethod' is defined here.
 //   void extendedAbstractImplementedMultipleMethod() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.dart:12:8: Context: 'Super.extendedAbstractImplementedMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.ray:12:8: Context: 'Super.extendedAbstractImplementedMethod' is defined here.
 //   void extendedAbstractImplementedMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.dart:16:8: Context: 'Super.extendedAbstractImplementedMultipleMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.ray:16:8: Context: 'Super.extendedAbstractImplementedMultipleMethod' is defined here.
 //   void extendedAbstractImplementedMultipleMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.dart:8:8: Context: 'Super.extendedAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_method.ray:8:8: Context: 'Super.extendedAbstractMethod' is defined here.
 //   void extendedAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^
 //

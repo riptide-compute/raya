@@ -2,7 +2,7 @@
 
 name: NativeLibrary
 description: Bindings to `headers/example.h`.
-output: 'generated_bindings.dart'
+output: 'generated_bindings.ray'
 headers:
   entry-points:
     - 'headers/example.h'

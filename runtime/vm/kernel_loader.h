@@ -415,9 +415,9 @@ class KernelLoader : public ValueObject {
   //      |> procedure ":Eval"
   //
   // See
-  //   * pkg/front_end/lib/src/fasta/incremental_compiler.dart,
+  //   * pkg/front_end/lib/src/fasta/incremental_compiler.ray,
   //       compileExpression
-  //   * pkg/front_end/lib/src/fasta/kernel/utils.dart,
+  //   * pkg/front_end/lib/src/fasta/kernel/utils.ray,
   //       createExpressionEvaluationComponent
   //
   Library& expression_evaluation_library_;

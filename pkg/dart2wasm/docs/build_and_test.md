@@ -51,13 +51,13 @@ will allow you to run the compiler via `dart compile wasm`.
 
 For local development one can use two helper scripts to compile & run wasm apps:
 ```
-% pkg/dart2wasm/tool/compile_benchmark -O0 -g app.dart app.wasm
+% pkg/dart2wasm/tool/compile_benchmark -O0 -g app.ray app.wasm
 % pkg/dart2wasm/tool/run_benchmark --d8 app.wasm
 ```
 
 This will
 
-* compile `app.dart` with dart2wasm
+* compile `app.ray` with dart2wasm
 * will not run binaryen/wasm-opt for wasm2wasm optimizations (due to `-O0`)
 * will keep name section for debugging / profiling (due to `-g`)
 * run the app in D8
@@ -79,14 +79,14 @@ from source:
 One can pass through any option to the dart2wasm compiler by adding
 `--extra-compiler-option=--<option>=<value>`.
 
-See available options via `dart pkg/dart2wasm/bin/dart2wasm.dart --help`.
+See available options via `dart pkg/dart2wasm/bin/dart2wasm.ray --help`.
 
 # Testing Dart2Wasm
 
 One can run dart2wasm tests as usual with
 ```
 # Takes approval database into account
-% dart tools/test.dart -n dart2wasm-linux-(optimized-){d8,jsc,jsshell}
+% dart tools/test.ray -n dart2wasm-linux-(optimized-){d8,jsc,jsshell}
 
 # Takes only status files into account
 % tools/test.py -n dart2wasm-linux-(optimized-){d8,jsc,jsshell}

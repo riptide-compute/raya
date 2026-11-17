@@ -3,6 +3,6 @@
 # BSD-style license that can be found in the LICENSE file.
 
 mirrors_sdk_sources = [
-  "mirrors.dart",
+  "mirrors.ray",
   # The above file needs to be first if additional parts are added to the lib.
 ]

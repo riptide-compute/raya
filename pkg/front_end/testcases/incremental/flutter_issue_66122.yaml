@@ -9,12 +9,12 @@ type: newworld
 target: dartdevc
 trackCreationLocations: true
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     skipClassHierarchyTest: true
     sources:
-      main.dart: |
-        import 'package:flutter/framework.dart';
-        import 'after_layout.dart';
+      main.ray: |
+        import 'package:flutter/framework.ray';
+        import 'after_layout.ray';
         class _HotReloadIssueState extends State<HotReloadIssue>
             with AfterLayoutMixin<HotReloadIssue> {
           Widget build(BuildContext context) => throw '';
@@ -22,11 +22,11 @@ worlds:
         }
         class HotReloadIssue extends StatefulWidget {}
 
-      after_layout.dart: |
-        import 'package:flutter/framework.dart';
+      after_layout.ray: |
+        import 'package:flutter/framework.ray';
         mixin AfterLayoutMixin<T extends StatefulWidget> on State<T> {}
 
-      flutter/lib/framework.dart: |
+      flutter/lib/framework.ray: |
         mixin Diagnosticable {
           String toString() {
             return "foo";
@@ -55,11 +55,11 @@ worlds:
           ]
         }
     expectedLibraryCount: 3
-  - entry: main.dart
+  - entry: main.ray
     skipClassHierarchyTest: true
     worldType: updated
     invalidate:
-      - main.dart
+      - main.ray
     expectInitializeFromDill: false
     expectedLibraryCount: 3
     advancedInvalidation: bodiesOnly

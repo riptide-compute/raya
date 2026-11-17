@@ -3,8 +3,8 @@
 # BSD-style license that can be found in the LICENSE file.
 
 isolate_sdk_sources = [
-  "isolate.dart",
+  "isolate.ray",
 
   # The above file needs to be first as it lists the parts below.
-  "capability.dart",
+  "capability.ray",
 ]

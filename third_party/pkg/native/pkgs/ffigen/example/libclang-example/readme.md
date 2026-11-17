@@ -8,4 +8,4 @@ At the root of this example (`example/libclang-example`), run -
 ```
 dart run ffigen --config config.yaml
 ```
-This will generate bindings in a file: [generated_bindings.dart](./generated_bindings.dart).
+This will generate bindings in a file: [generated_bindings.ray](./generated_bindings.ray).

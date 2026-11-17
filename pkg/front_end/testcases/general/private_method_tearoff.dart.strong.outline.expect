@@ -1,9 +1,9 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "private_method_tearoff_lib.dart" as pri;
+import "private_method_tearoff_lib.ray" as pri;
 
-import "org-dartlang-testcase:///private_method_tearoff_lib.dart";
+import "org-dartlang-testcase:///private_method_tearoff_lib.ray";
 
 class Foo extends core::Object implements pri::Bar {
   synthetic constructor •() → self::Foo
@@ -33,8 +33,8 @@ static method baz(pri::Bar bar) → void
 
 
 Extra constant evaluation status:
-Evaluated: SymbolLiteral @ org-dartlang-testcase:///private_method_tearoff.dart:11:7 -> SymbolConstant(#_f)
-Evaluated: ListLiteral @ org-dartlang-testcase:///private_method_tearoff.dart:11:7 -> ListConstant(const <Type>[])
-Evaluated: ListLiteral @ org-dartlang-testcase:///private_method_tearoff.dart:11:7 -> ListConstant(const <dynamic>[])
-Evaluated: MapLiteral @ org-dartlang-testcase:///private_method_tearoff.dart:11:7 -> MapConstant(const <Symbol, dynamic>{})
+Evaluated: SymbolLiteral @ org-dartlang-testcase:///private_method_tearoff.ray:11:7 -> SymbolConstant(#_f)
+Evaluated: ListLiteral @ org-dartlang-testcase:///private_method_tearoff.ray:11:7 -> ListConstant(const <Type>[])
+Evaluated: ListLiteral @ org-dartlang-testcase:///private_method_tearoff.ray:11:7 -> ListConstant(const <dynamic>[])
+Evaluated: MapLiteral @ org-dartlang-testcase:///private_method_tearoff.ray:11:7 -> MapConstant(const <Symbol, dynamic>{})
 Extra constant evaluation: evaluated: 9, effectively constant: 4

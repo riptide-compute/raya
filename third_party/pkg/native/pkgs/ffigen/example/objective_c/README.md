@@ -4,7 +4,7 @@ This example shows how to use FFIgen to generate bindings for an Objective C
 library. It uses the AVFAudio framework to play audio files.
 
 ```
-dart play_audio.dart test.mp3
+dart play_audio.ray test.mp3
 ```
 
 ## Config notes
@@ -32,7 +32,7 @@ add them to your include set, or set `Interfaces.includeTransitive` to `true`.
 At the root of this example (`example/objective_c`), run:
 
 ```
-dart run generate_code.dart
+dart run generate_code.ray
 ```
 
-This will generate [avf_audio_bindings.dart](./avf_audio_bindings.dart).
+This will generate [avf_audio_bindings.ray](./avf_audio_bindings.ray).

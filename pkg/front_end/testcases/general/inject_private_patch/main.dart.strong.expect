@@ -9,7 +9,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/inject_private_patch/origin_lib.dart:36:7: Error: The non-abstract class 'ClassImplements' is missing implementations for these members:
+// pkg/front_end/testcases/general/inject_private_patch/origin_lib.ray:36:7: Error: The non-abstract class 'ClassImplements' is missing implementations for these members:
 //  - Class._privateInjectedInstanceMember1
 //  - Class._privateInjectedInstanceMember2
 // Try to either
@@ -19,24 +19,24 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ClassImplements implements Class {
 //       ^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/inject_private_patch/patch_lib1.dart:10:8: Context: 'Class._privateInjectedInstanceMember1' is defined here.
+// pkg/front_end/testcases/general/inject_private_patch/patch_lib1.ray:10:8: Context: 'Class._privateInjectedInstanceMember1' is defined here.
 //   void _privateInjectedInstanceMember1(Class c) {
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/inject_private_patch/patch_lib2.dart:10:8: Context: 'Class._privateInjectedInstanceMember2' is defined here.
+// pkg/front_end/testcases/general/inject_private_patch/patch_lib2.ray:10:8: Context: 'Class._privateInjectedInstanceMember2' is defined here.
 //   void _privateInjectedInstanceMember2(Class c) {
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/inject_private_patch/origin_lib.dart:32:8: Error: The method 'ClassExtends._privateInstanceMember' has fewer positional arguments than those of overridden method 'Class._privateInstanceMember'.
+// pkg/front_end/testcases/general/inject_private_patch/origin_lib.ray:32:8: Error: The method 'ClassExtends._privateInstanceMember' has fewer positional arguments than those of overridden method 'Class._privateInstanceMember'.
 //   void _privateInstanceMember() {}
 //        ^
-// pkg/front_end/testcases/general/inject_private_patch/origin_lib.dart:6:8: Context: This is the overridden method ('_privateInstanceMember').
+// pkg/front_end/testcases/general/inject_private_patch/origin_lib.ray:6:8: Context: This is the overridden method ('_privateInstanceMember').
 //   void _privateInstanceMember(Class c) {
 //        ^
 //
-// pkg/front_end/testcases/general/inject_private_patch/origin_lib.dart:37:8: Error: The method 'ClassImplements._privateInstanceMember' has fewer positional arguments than those of overridden method 'Class._privateInstanceMember'.
+// pkg/front_end/testcases/general/inject_private_patch/origin_lib.ray:37:8: Error: The method 'ClassImplements._privateInstanceMember' has fewer positional arguments than those of overridden method 'Class._privateInstanceMember'.
 //   void _privateInstanceMember() {}
 //        ^
-// pkg/front_end/testcases/general/inject_private_patch/origin_lib.dart:6:8: Context: This is the overridden method ('_privateInstanceMember').
+// pkg/front_end/testcases/general/inject_private_patch/origin_lib.ray:6:8: Context: This is the overridden method ('_privateInstanceMember').
 //   void _privateInstanceMember(Class c) {
 //        ^
 //
@@ -47,8 +47,8 @@ import "raya:core" as core;
 import "raya:_internal";
 import "raya:_internal";
 
-@/* from org-dartlang-testcase:///patch_lib1.dart */ #C1
-@/* from org-dartlang-testcase:///patch_lib2.dart */ #C1
+@/* from org-dartlang-testcase:///patch_lib1.ray */ #C1
+@/* from org-dartlang-testcase:///patch_lib2.ray */ #C1
 class Class extends core::Object {
   synthetic constructor •() → self2::Class
     : super core::Object::•()
@@ -69,7 +69,7 @@ class Class extends core::Object {
     self2::Class::_privateInjectedStaticMember1();
     self2::Class::_privateInjectedStaticMember2();
   }
-  method /* from org-dartlang-testcase:///patch_lib1.dart */ _privateInjectedInstanceMember1(self2::Class c) → void {
+  method /* from org-dartlang-testcase:///patch_lib1.ray */ _privateInjectedInstanceMember1(self2::Class c) → void {
     this.{self2::Class::_privateInstanceMember}(c){(self2::Class) → void};
     this.{self2::Class::_privateInjectedInstanceMember1}(c){(self2::Class) → void};
     this.{self2::Class::_privateInjectedInstanceMember2}(c){(self2::Class) → void};
@@ -77,7 +77,7 @@ class Class extends core::Object {
     c.{self2::Class::_privateInjectedInstanceMember1}(c){(self2::Class) → void};
     c.{self2::Class::_privateInjectedInstanceMember2}(c){(self2::Class) → void};
   }
-  static method /* from org-dartlang-testcase:///patch_lib1.dart */ _privateInjectedStaticMember1() → void {
+  static method /* from org-dartlang-testcase:///patch_lib1.ray */ _privateInjectedStaticMember1() → void {
     self2::Class::_privateStaticMember();
     self2::Class::_privateInjectedStaticMember1();
     self2::Class::_privateInjectedStaticMember2();
@@ -85,7 +85,7 @@ class Class extends core::Object {
     self2::Class::_privateInjectedStaticMember1();
     self2::Class::_privateInjectedStaticMember2();
   }
-  method /* from org-dartlang-testcase:///patch_lib2.dart */ _privateInjectedInstanceMember2(self2::Class c) → void {
+  method /* from org-dartlang-testcase:///patch_lib2.ray */ _privateInjectedInstanceMember2(self2::Class c) → void {
     this.{self2::Class::_privateInstanceMember}(c){(self2::Class) → void};
     this.{self2::Class::_privateInjectedInstanceMember1}(c){(self2::Class) → void};
     this.{self2::Class::_privateInjectedInstanceMember2}(c){(self2::Class) → void};
@@ -93,7 +93,7 @@ class Class extends core::Object {
     c.{self2::Class::_privateInjectedInstanceMember1}(c){(self2::Class) → void};
     c.{self2::Class::_privateInjectedInstanceMember2}(c){(self2::Class) → void};
   }
-  static method /* from org-dartlang-testcase:///patch_lib2.dart */ _privateInjectedStaticMember2() → void {
+  static method /* from org-dartlang-testcase:///patch_lib2.ray */ _privateInjectedStaticMember2() → void {
     self2::Class::_privateStaticMember();
     self2::Class::_privateInjectedStaticMember1();
     self2::Class::_privateInjectedStaticMember2();
@@ -119,12 +119,12 @@ static method _privateTopLevelMember() → void {
   self2::_privateInjectedTopLevelMember1();
   self2::_privateInjectedTopLevelMember2();
 }
-static method /* from org-dartlang-testcase:///patch_lib1.dart */ _privateInjectedTopLevelMember1() → void {
+static method /* from org-dartlang-testcase:///patch_lib1.ray */ _privateInjectedTopLevelMember1() → void {
   self2::_privateTopLevelMember();
   self2::_privateInjectedTopLevelMember1();
   self2::_privateInjectedTopLevelMember2();
 }
-static method /* from org-dartlang-testcase:///patch_lib2.dart */ _privateInjectedTopLevelMember2() → void {
+static method /* from org-dartlang-testcase:///patch_lib2.ray */ _privateInjectedTopLevelMember2() → void {
   self2::_privateTopLevelMember();
   self2::_privateInjectedTopLevelMember1();
   self2::_privateInjectedTopLevelMember2();

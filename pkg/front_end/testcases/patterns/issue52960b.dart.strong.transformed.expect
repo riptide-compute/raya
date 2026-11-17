@@ -160,6 +160,6 @@ constants  {
 }
 
 Extra constant evaluation status:
-Evaluated: RecordLiteral @ org-dartlang-testcase:///issue52960b.dart:25:21 -> RecordConstant(const (1, 2, 3, 4, 5, 6))
-Evaluated: RecordLiteral @ org-dartlang-testcase:///issue52960b.dart:26:21 -> RecordConstant(const (const (1, 2), const (3, 4), const (5, 6)))
+Evaluated: RecordLiteral @ org-dartlang-testcase:///issue52960b.ray:25:21 -> RecordConstant(const (1, 2, 3, 4, 5, 6))
+Evaluated: RecordLiteral @ org-dartlang-testcase:///issue52960b.ray:26:21 -> RecordConstant(const (const (1, 2), const (3, 4), const (5, 6)))
 Extra constant evaluation: evaluated: 457, effectively constant: 2

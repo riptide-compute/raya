@@ -138,7 +138,7 @@
 * Set `content-type` header if the mime type of the requested file can be determined from the file extension.
 * Respond with `304-Not modified` against `IF-MODIFIED-SINCE` request header.
 * Better error when provided a non-existent `fileSystemPath`.
-* Added `example/example_server.dart`.
+* Added `example/example_server.ray`.
 
 ## 0.1.1+1
 

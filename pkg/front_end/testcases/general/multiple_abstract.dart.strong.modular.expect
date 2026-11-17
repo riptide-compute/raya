@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/multiple_abstract.dart:13:7: Error: The non-abstract class 'Class' is missing implementations for these members:
+// pkg/front_end/testcases/general/multiple_abstract.ray:13:7: Error: The non-abstract class 'Class' is missing implementations for these members:
 //  - Interface1.method
 //  - Interface2.method
 // Try to either
@@ -12,10 +12,10 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class Class implements Interface1, Interface2 {}
 //       ^^^^^
-// pkg/front_end/testcases/general/multiple_abstract.dart:6:8: Context: 'Interface1.method' is defined here.
+// pkg/front_end/testcases/general/multiple_abstract.ray:6:8: Context: 'Interface1.method' is defined here.
 //   void method();
 //        ^^^^^^
-// pkg/front_end/testcases/general/multiple_abstract.dart:10:8: Context: 'Interface2.method' is defined here.
+// pkg/front_end/testcases/general/multiple_abstract.ray:10:8: Context: 'Interface2.method' is defined here.
 //   void method();
 //        ^^^^^^
 //

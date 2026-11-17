@@ -1,8 +1,8 @@
 main = com::main;
-library from "org-dartlang-test:///compileme.dart" as com {
+library from "org-dartlang-test:///compileme.ray" as com {
 
-  import "package:module/lib1.dart";
-  import "package:module/lib2.dart";
+  import "package:module/lib1.ray";
+  import "package:module/lib2.ray";
 
   class Foo extends dart.core::Object {
     synthetic constructor •() → com::Foo
@@ -19,9 +19,9 @@ library from "org-dartlang-test:///compileme.dart" as com {
     dart.core::print(class2);
   }
 }
-library from "package:module/lib1.dart" as lib1 {
+library from "package:module/lib1.ray" as lib1 {
 
-  import "package:module/lib3.dart";
+  import "package:module/lib3.ray";
 
   class Class1 extends dart.core::Object {
     synthetic constructor •() → lib1::Class1
@@ -31,9 +31,9 @@ library from "package:module/lib1.dart" as lib1 {
       return throw "";
   }
 }
-library from "package:module/lib2.dart" as lib2 {
+library from "package:module/lib2.ray" as lib2 {
 
-  import "package:module/lib4.dart";
+  import "package:module/lib4.ray";
 
   class Class2 extends dart.core::Object {
     synthetic constructor •() → lib2::Class2
@@ -45,7 +45,7 @@ library from "package:module/lib2.dart" as lib2 {
     }
   }
 }
-library from "package:module/lib3.dart" as lib3 {
+library from "package:module/lib3.ray" as lib3 {
 
   class Class3a extends dart.core::Object {
     synthetic constructor •() → lib3::Class3a
@@ -62,7 +62,7 @@ library from "package:module/lib3.dart" as lib3 {
       return throw "";
   }
 }
-library from "package:module/lib4.dart" as lib4 {
+library from "package:module/lib4.ray" as lib4 {
 
   class Class4 extends dart.core::Object {
     synthetic constructor •() → lib4::Class4

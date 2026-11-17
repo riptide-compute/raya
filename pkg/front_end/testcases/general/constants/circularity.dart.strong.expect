@@ -2,43 +2,43 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/constants/circularity.dart:37:35: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/constants/circularity.ray:37:35: Error: Constant evaluation error:
 //   const Class4({Class4? c = const Class4()});
 //                                   ^
-// pkg/front_end/testcases/general/constants/circularity.dart:37:35: Context: Constant expression depends on itself.
+// pkg/front_end/testcases/general/constants/circularity.ray:37:35: Context: Constant expression depends on itself.
 //   const Class4({Class4? c = const Class4()});
 //                                   ^
-// pkg/front_end/testcases/general/constants/circularity.dart:37:25: Context: While analyzing:
+// pkg/front_end/testcases/general/constants/circularity.ray:37:25: Context: While analyzing:
 //   const Class4({Class4? c = const Class4()});
 //                         ^
 //
-// pkg/front_end/testcases/general/constants/circularity.dart:5:15: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/constants/circularity.ray:5:15: Error: Constant evaluation error:
 // const int a = b;
 //               ^
-// pkg/front_end/testcases/general/constants/circularity.dart:5:15: Context: Constant expression depends on itself.
+// pkg/front_end/testcases/general/constants/circularity.ray:5:15: Context: Constant expression depends on itself.
 // const int a = b;
 //               ^
-// pkg/front_end/testcases/general/constants/circularity.dart:5:11: Context: While analyzing:
+// pkg/front_end/testcases/general/constants/circularity.ray:5:11: Context: While analyzing:
 // const int a = b;
 //           ^
 //
-// pkg/front_end/testcases/general/constants/circularity.dart:7:15: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/constants/circularity.ray:7:15: Error: Constant evaluation error:
 // const int c = d;
 //               ^
-// pkg/front_end/testcases/general/constants/circularity.dart:8:17: Context: Constant expression depends on itself.
+// pkg/front_end/testcases/general/constants/circularity.ray:8:17: Context: Constant expression depends on itself.
 // const int d = e + 1;
 //                 ^
-// pkg/front_end/testcases/general/constants/circularity.dart:7:11: Context: While analyzing:
+// pkg/front_end/testcases/general/constants/circularity.ray:7:11: Context: While analyzing:
 // const int c = d;
 //           ^
 //
-// pkg/front_end/testcases/general/constants/circularity.dart:8:17: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/constants/circularity.ray:8:17: Error: Constant evaluation error:
 // const int d = e + 1;
 //                 ^
-// pkg/front_end/testcases/general/constants/circularity.dart:8:17: Context: Constant expression depends on itself.
+// pkg/front_end/testcases/general/constants/circularity.ray:8:17: Context: Constant expression depends on itself.
 // const int d = e + 1;
 //                 ^
-// pkg/front_end/testcases/general/constants/circularity.dart:8:11: Context: While analyzing:
+// pkg/front_end/testcases/general/constants/circularity.ray:8:11: Context: While analyzing:
 // const int d = e + 1;
 //           ^
 //
@@ -95,9 +95,9 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///circularity.dart:
-- Class1. (from org-dartlang-testcase:///circularity.dart:12:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- Class2. (from org-dartlang-testcase:///circularity.dart:21:9)
-- Class3. (from org-dartlang-testcase:///circularity.dart:29:9)
-- Class4. (from org-dartlang-testcase:///circularity.dart:37:9)
+org-dartlang-testcase:///circularity.ray:
+- Class1. (from org-dartlang-testcase:///circularity.ray:12:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- Class2. (from org-dartlang-testcase:///circularity.ray:21:9)
+- Class3. (from org-dartlang-testcase:///circularity.ray:29:9)
+- Class4. (from org-dartlang-testcase:///circularity.ray:37:9)

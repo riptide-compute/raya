@@ -20,7 +20,7 @@ data class Point(final int x, final int y, {final String? label});
   `TypeError` at run time, not a compile error. Phase 2: typed parameters.
 
 How (phase 1): the shared parser (`pkg/_fe_analyzer_shared/lib/src/parser/
-raya_data_class.dart`, hooked in `parser_impl.dart`) rewrites the token stream
+raya_data_class.ray`, hooked in `parser_impl.ray`) rewrites the token stream
 before the declaration is parsed, so the CFE, the VM/AOT compilers and the
 analyzer all see an ordinary class with ordinary members; resolution,
 diagnostics and IDE completion of `copyWith` work with no analyzer changes.
@@ -37,8 +37,8 @@ its own output check fails ("formatter produced unexpected output") and it
 leaves the file unchanged. Phase 2: teach dart_style the modifier.
 
 Guarding tests:
-- `tests/language/raya_data_classes/data_class_test.dart` (run by
+- `tests/language/raya_data_classes/data_class_test.ray` (run by
   `tool/raya_check_data_classes.sh <sdk>`: JIT, AOT, `dart analyze`, and
   rejected without the flag);
-- `pkg/_fe_analyzer_shared/test/parser/raya_data_class_test.dart`;
-- `pkg/analyzer/test/src/raya/raya_data_class_test.dart`.
+- `pkg/_fe_analyzer_shared/test/parser/raya_data_class_test.ray`;
+- `pkg/analyzer/test/src/raya/raya_data_class_test.ray`.

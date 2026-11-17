@@ -16,7 +16,7 @@
           "name": "someExternalFunction"
         }
       ],
-      "uri": "package:record_use_js_test/js_interop.dart"
+      "uri": "package:record_use_js_test/js_interop.ray"
     }
   ],
   "loading_units": [

@@ -397,7 +397,7 @@ This command takes a single `Location` argument and should navigate to that loca
 			"arguments": [
 				// Location
 				{
-					"uri": "file:///C:/Projects/my_app/lib/main.dart",
+					"uri": "file:///C:/Projects/my_app/lib/main.ray",
 					"range": {
 						"end": { "character": 7, "line": 2 },
 						"start": { "character": 6, "line": 2 }

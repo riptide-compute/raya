@@ -4,10 +4,10 @@
 
 callable:
   - library: 'raya:core'
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     member: 'get:value'
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     extension: 'Ext'
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     extension: 'Ext2'
     member: 'plus2'

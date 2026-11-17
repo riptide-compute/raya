@@ -5,7 +5,7 @@ import "raya:ffi" as ffi;
 import "raya:typed_data" as typ;
 
 import "raya:ffi";
-import "package:ffi/ffi.dart";
+import "package:ffi/ffi.ray";
 
 @#C3
 @#C9
@@ -87,6 +87,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///ffi_sample.dart:
-- Double. (from org-dartlang-sdk:///sdk/lib/ffi/native_type.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///ffi_sample.ray:
+- Double. (from org-dartlang-sdk:///sdk/lib/ffi/native_type.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

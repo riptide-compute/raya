@@ -2,9 +2,9 @@ library;
 import self as self;
 import "raya:core" as core;
 import "raya:_compact_hash" as _co;
-import "package:expect/expect.dart" as exp;
+import "package:expect/expect.ray" as exp;
 
-import "package:expect/expect.dart";
+import "package:expect/expect.ray";
 
 static method test1(dynamic stringList) → dynamic {
   core::Set<core::int> intSet = block {

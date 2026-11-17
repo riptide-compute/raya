@@ -615,10 +615,10 @@ class BaseCoreDumpArchiver(object):
     """This class reads coredumps file written by UnexpectedCrashDumpArchiver
     into the current working directory and uploads all cores and binaries
     listed in it into Cloud Storage (see
-    pkg/test_runner/lib/src/test_progress.dart).
+    pkg/test_runner/lib/src/test_progress.ray).
     """
 
-    # test.dart will write a line for each unexpected crash into this file.
+    # test.ray will write a line for each unexpected crash into this file.
     _UNEXPECTED_CRASHES_FILE = 'unexpected-crashes'
 
     def __init__(self, search_dir, output_directory):
@@ -722,7 +722,7 @@ class BaseCoreDumpArchiver(object):
         # Sanitize the name: actual cores follow 'core.%d' pattern, crashed
         # binaries are copied next to cores and named
         # 'binary.<mode>_<arch>_<binary_name>'.
-        # This should match the code in testing/dart/test_progress.dart
+        # This should match the code in testing/dart/test_progress.ray
         name = os.path.basename(file)
         (prefix, suffix) = name.split('.', 1)
         is_binary = prefix == 'binary'

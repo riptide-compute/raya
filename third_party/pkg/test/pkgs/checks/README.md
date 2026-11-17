@@ -27,7 +27,7 @@ see the [migration guide][].
 
 1. Add a `dev_dependency` on `checks` (`dart pub add dev:checks`).
 
-1. Add an import for `package:checks/checks.dart`.
+1. Add an import for `package:checks/checks.ray`.
 
 1. Use `checks` in your test code:
 
@@ -173,7 +173,7 @@ await check(someQueue).emits((e) => e.equals(2));
 ## Writing custom expectations
 
 Expectations are written as extensions on `Subject` with specific generics. The
-library `package:checks/context.dart` gives access to a `context` getter on
+library `package:checks/context.ray` gives access to a `context` getter on
 `Subject` which offers capabilities for defining expectations on the subject's
 value.
 

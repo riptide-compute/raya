@@ -7,30 +7,30 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     sources:
-      main.dart: |
+      main.ray: |
         // @dart=2.12
 
-        import "lib.dart";
+        import "lib.ray";
 
         main() {
           Bar<int> x = new Bar<int>();
           print(x);
         }
-      lib.dart: |
+      lib.ray: |
         // @dart=2.12
         class Foo<X> {}
         typedef Bar<X> = Foo<X>;
 
     expectedLibraryCount: 2
 
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     worldType: updated
     compareToPrevious: true
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     expectedLibraryCount: 2

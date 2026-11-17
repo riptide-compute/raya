@@ -47,7 +47,7 @@
           "name": "recorded"
         }
       ],
-      "uri": "package:record_use_test/set_const.dart"
+      "uri": "package:record_use_test/set_const.ray"
     }
   ],
   "loading_units": [

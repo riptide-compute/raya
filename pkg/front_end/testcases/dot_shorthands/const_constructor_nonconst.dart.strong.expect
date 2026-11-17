@@ -2,19 +2,19 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/dot_shorthands/const_constructor_nonconst.dart:14:9: Error: 'c' is already declared in this scope.
+// pkg/front_end/testcases/dot_shorthands/const_constructor_nonconst.ray:14:9: Error: 'c' is already declared in this scope.
 //   Color c = const .red(1);
 //         ^
-// pkg/front_end/testcases/dot_shorthands/const_constructor_nonconst.dart:11:9: Context: Previous declaration of 'c'.
+// pkg/front_end/testcases/dot_shorthands/const_constructor_nonconst.ray:11:9: Context: Previous declaration of 'c'.
 //   Color c = const .red(1);
 //         ^
 //
-// pkg/front_end/testcases/dot_shorthands/const_constructor_nonconst.dart:11:20: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
+// pkg/front_end/testcases/dot_shorthands/const_constructor_nonconst.ray:11:20: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
 // Try using a constructor or factory that is 'const'.
 //   Color c = const .red(1);
 //                    ^^^
 //
-// pkg/front_end/testcases/dot_shorthands/const_constructor_nonconst.dart:14:20: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
+// pkg/front_end/testcases/dot_shorthands/const_constructor_nonconst.ray:14:20: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
 // Try using a constructor or factory that is 'const'.
 //   Color c = const .red(1);
 //                    ^^^
@@ -29,13 +29,13 @@ class Color extends core::Object {
     ;
 }
 static method test() → void {
-  self::Color c = invalid-expression "pkg/front_end/testcases/dot_shorthands/const_constructor_nonconst.dart:11:20: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
+  self::Color c = invalid-expression "pkg/front_end/testcases/dot_shorthands/const_constructor_nonconst.ray:11:20: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
 Try using a constructor or factory that is 'const'.
   Color c = const .red(1);
                    ^^^" as{TypeError,ForDynamic} self::Color;
-  self::Color c = invalid-expression "pkg/front_end/testcases/dot_shorthands/const_constructor_nonconst.dart:14:9: Error: 'c' is already declared in this scope.
+  self::Color c = invalid-expression "pkg/front_end/testcases/dot_shorthands/const_constructor_nonconst.ray:14:9: Error: 'c' is already declared in this scope.
   Color c = const .red(1);
-        ^" in invalid-expression "pkg/front_end/testcases/dot_shorthands/const_constructor_nonconst.dart:14:20: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
+        ^" in invalid-expression "pkg/front_end/testcases/dot_shorthands/const_constructor_nonconst.ray:14:20: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
 Try using a constructor or factory that is 'const'.
   Color c = const .red(1);
                    ^^^";

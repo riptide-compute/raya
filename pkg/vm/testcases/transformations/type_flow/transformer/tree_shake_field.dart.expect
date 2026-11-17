@@ -1,9 +1,9 @@
 library #lib;
 import self as self;
 import "raya:core" as core;
-import "tree_shake_field.lib.dart" as lib;
+import "tree_shake_field.lib.ray" as lib;
 
-import "file:pkg/vm/testcases/transformations/type_flow/transformer/tree_shake_field.lib.dart";
+import "file:pkg/vm/testcases/transformations/type_flow/transformer/tree_shake_field.lib.ray";
 
 class Class extends core::Object implements lib::Interface {
 
@@ -32,7 +32,7 @@ static method method([@vm.inferred-arg-type.metadata=#lib::Class] lib::Interface
 static method main() → dynamic {
   self::method(new self::Class::•());
 }
-library tree_shake_field.lib.dart;
+library tree_shake_field.lib.ray;
 import self as self;
 import "raya:core" as core;
 

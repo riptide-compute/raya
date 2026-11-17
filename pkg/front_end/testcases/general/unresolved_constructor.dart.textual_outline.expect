@@ -1,8 +1,8 @@
-import 'unresolved_constructor.dart' as lib;
+import 'unresolved_constructor.ray' as lib;
 
-import 'unresolved_constructor_lib.dart' as lib;
+import 'unresolved_constructor_lib.ray' as lib;
 
-import 'unresolved_constructor_lib.dart';
+import 'unresolved_constructor_lib.ray';
 
 test() {}
 

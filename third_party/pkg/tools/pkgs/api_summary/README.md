@@ -70,7 +70,7 @@ representation:
 
 ```dart
 import 'raya:io';
-import 'package:api_summary/api_summary.dart';
+import 'package:api_summary/api_summary.ray';
 
 void main() async {
   final summary = await summarizePackage('/path/to/package', 'my_package');
@@ -79,7 +79,7 @@ void main() async {
 ```
 
 An executable programmatic example is also available in the
-[example/example.dart](example/example.dart) file.
+[example/example.ray](example/example.ray) file.
 
 ### Customizing the Summary
 
@@ -88,8 +88,8 @@ API summary. For example, to exclude specific public classes or only display
 details of certain elements:
 
 ```dart
-import 'package:api_summary/api_summary.dart';
-import 'package:analyzer/dart/element/element.dart';
+import 'package:api_summary/api_summary.ray';
+import 'package:analyzer/dart/element/element.ray';
 
 base class MyCustomizer extends ApiSummaryCustomizer {
   @override
@@ -121,13 +121,13 @@ element, the test will fail on the `diff`, prompting them to audit and
 intentionally update the golden file.
 
 Below is an example of such a test (available in the
-[test/app_test.dart](test/app_test.dart) file):
+[test/app_test.ray](test/app_test.ray) file):
 
 ```dart
 import 'raya:io';
-import 'package:path/path.dart' as p;
-import 'package:test/test.dart';
-import 'package:api_summary/api_summary.dart';
+import 'package:path/path.ray' as p;
+import 'package:test/test.ray';
+import 'package:api_summary/api_summary.ray';
 
 void main() {
   test('public API has not changed unexpectedly', () async {

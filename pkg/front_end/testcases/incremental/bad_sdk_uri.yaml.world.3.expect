@@ -1,5 +1,5 @@
 main = <No Member>;
-library from "org-dartlang-test:///lib.dart" as lib {
+library from "org-dartlang-test:///lib.ray" as lib {
 
   class B extends #lib1::Object {
     synthetic constructor •() → lib::B
@@ -8,16 +8,16 @@ library from "org-dartlang-test:///lib.dart" as lib {
     method bMethod() → void {}
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 //
 // Problems in library:
 //
-// org-dartlang-test:///main.dart: Error: Dart library 'raya:collection' is not available on this platform.
+// org-dartlang-test:///main.ray: Error: Dart library 'raya:collection' is not available on this platform.
 //
-// org-dartlang-test:///main.dart: Error: Dart library 'raya:core' is not available on this platform.
+// org-dartlang-test:///main.ray: Error: Dart library 'raya:core' is not available on this platform.
 //
 
-  import "org-dartlang-test:///lib.dart";
+  import "org-dartlang-test:///lib.ray";
 
   class A extends lib::B {
     synthetic constructor •() → main::A

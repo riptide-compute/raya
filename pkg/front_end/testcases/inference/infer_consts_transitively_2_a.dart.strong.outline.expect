@@ -1,11 +1,11 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "infer_consts_transitively_2.dart" as test;
-import "infer_consts_transitively_2_b.dart" as inf;
+import "infer_consts_transitively_2.ray" as test;
+import "infer_consts_transitively_2_b.ray" as inf;
 
-import "org-dartlang-testcase:///infer_consts_transitively_2.dart";
-import "org-dartlang-testcase:///infer_consts_transitively_2_b.dart";
+import "org-dartlang-testcase:///infer_consts_transitively_2.ray";
+import "org-dartlang-testcase:///infer_consts_transitively_2_b.ray";
 
 static const field core::int a1 = test::m2;
 static const field core::int a2 = inf::b1;
@@ -15,9 +15,9 @@ static method main() → dynamic
 library test;
 import self as test;
 import "raya:core" as core;
-import "infer_consts_transitively_2_a.dart" as self;
+import "infer_consts_transitively_2_a.ray" as self;
 
-import "org-dartlang-testcase:///infer_consts_transitively_2_a.dart";
+import "org-dartlang-testcase:///infer_consts_transitively_2_a.ray";
 
 static const field core::int m1 = self::a1;
 static const field core::int m2 = self::a2;
@@ -36,8 +36,8 @@ static method main() → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: StaticGet @ org-dartlang-testcase:///infer_consts_transitively_2_a.dart:8:12 -> IntConstant(2)
-Evaluated: StaticGet @ org-dartlang-testcase:///infer_consts_transitively_2_a.dart:9:12 -> IntConstant(2)
-Evaluated: StaticGet @ org-dartlang-testcase:///infer_consts_transitively_2.dart:9:12 -> IntConstant(2)
-Evaluated: StaticGet @ org-dartlang-testcase:///infer_consts_transitively_2.dart:10:12 -> IntConstant(2)
+Evaluated: StaticGet @ org-dartlang-testcase:///infer_consts_transitively_2_a.ray:8:12 -> IntConstant(2)
+Evaluated: StaticGet @ org-dartlang-testcase:///infer_consts_transitively_2_a.ray:9:12 -> IntConstant(2)
+Evaluated: StaticGet @ org-dartlang-testcase:///infer_consts_transitively_2.ray:9:12 -> IntConstant(2)
+Evaluated: StaticGet @ org-dartlang-testcase:///infer_consts_transitively_2.ray:10:12 -> IntConstant(2)
 Extra constant evaluation: evaluated: 4, effectively constant: 4

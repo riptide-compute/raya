@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "public_method_tearoff_lib.dart" as pub;
+import "public_method_tearoff_lib.ray" as pub;
 
-import "org-dartlang-testcase:///public_method_tearoff_lib.dart";
+import "org-dartlang-testcase:///public_method_tearoff_lib.ray";
 
 class Foo extends pub::Bar {
   synthetic constructor •() → self::Foo

@@ -2,23 +2,23 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extension_types/with_dependencies/issue53209_2/main.dart:9:7: Error: The constructor function type 'E Function()' isn't a subtype of 'A Function()'.
-//  - 'A' is from 'pkg/front_end/testcases/extension_types/with_dependencies/issue53209_2/main.dart'.
+// pkg/front_end/testcases/extension_types/with_dependencies/issue53209_2/main.ray:9:7: Error: The constructor function type 'E Function()' isn't a subtype of 'A Function()'.
+//  - 'A' is from 'pkg/front_end/testcases/extension_types/with_dependencies/issue53209_2/main.ray'.
 //       E.redirectingFactoryWithMismatchingParameters;
 //       ^
 //
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 class A extends core::Object {
   constructor •(core::String foo) → self::A
     : super core::Object::•()
     ;
   static factory redirectingFactoryToSubtype() → self::A
-    return invalid-expression "pkg/front_end/testcases/extension_types/with_dependencies/issue53209_2/main.dart:9:7: Error: The constructor function type 'E Function()' isn't a subtype of 'A Function()'.
- - 'A' is from 'pkg/front_end/testcases/extension_types/with_dependencies/issue53209_2/main.dart'.
+    return invalid-expression "pkg/front_end/testcases/extension_types/with_dependencies/issue53209_2/main.ray:9:7: Error: The constructor function type 'E Function()' isn't a subtype of 'A Function()'.
+ - 'A' is from 'pkg/front_end/testcases/extension_types/with_dependencies/issue53209_2/main.ray'.
       E.redirectingFactoryWithMismatchingParameters;
       ^";
 }
@@ -27,20 +27,20 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extension_types/with_dependencies/issue53209_2/main_lib.dart:7:41: Error: The implemented interface 'A' must be a supertype of the representation type 'String' of extension type 'E'.
-//  - 'A' is from 'pkg/front_end/testcases/extension_types/with_dependencies/issue53209_2/main.dart'.
+// pkg/front_end/testcases/extension_types/with_dependencies/issue53209_2/main_lib.ray:7:41: Error: The implemented interface 'A' must be a supertype of the representation type 'String' of extension type 'E'.
+//  - 'A' is from 'pkg/front_end/testcases/extension_types/with_dependencies/issue53209_2/main.ray'.
 // Try changing the interface type to a supertype of 'String' or the representation type to a subtype of 'A'.
 // extension type E(String foo) implements A {
 //                                         ^
 //
-// pkg/front_end/testcases/extension_types/with_dependencies/issue53209_2/main_lib.dart:8:61: Error: The constructor function type 'E Function(String)' isn't a subtype of 'E Function()'.
+// pkg/front_end/testcases/extension_types/with_dependencies/issue53209_2/main_lib.ray:8:61: Error: The constructor function type 'E Function(String)' isn't a subtype of 'E Function()'.
 //   factory E.redirectingFactoryWithMismatchingParameters() = E;
 //                                                             ^
 //
 import self as self2;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///main.dart";
+import "org-dartlang-testcase:///main.ray";
 
 extension type E(core::String foo) implements #lib1::A {
   abstract extension-type-member representation-field get foo() → core::String;
@@ -56,10 +56,10 @@ static extension-type-member method E|constructor#(initializing-formal core::Str
 static extension-type-member synthetic method E|constructor#_#new#tearOff(core::String foo) → self2::E /* erasure=core::String */
   return self2::E|constructor#(foo);
 static extension-type-member method E|constructor#redirectingFactoryWithMismatchingParameters() → self2::E /* erasure=core::String */
-  return invalid-expression "pkg/front_end/testcases/extension_types/with_dependencies/issue53209_2/main_lib.dart:8:61: Error: The constructor function type 'E Function(String)' isn't a subtype of 'E Function()'.
+  return invalid-expression "pkg/front_end/testcases/extension_types/with_dependencies/issue53209_2/main_lib.ray:8:61: Error: The constructor function type 'E Function(String)' isn't a subtype of 'E Function()'.
   factory E.redirectingFactoryWithMismatchingParameters() = E;
                                                             ^";
 static extension-type-member synthetic method E|constructor#_#redirectingFactoryWithMismatchingParameters#tearOff() → self2::E /* erasure=core::String */
-  return invalid-expression "pkg/front_end/testcases/extension_types/with_dependencies/issue53209_2/main_lib.dart:8:61: Error: The constructor function type 'E Function(String)' isn't a subtype of 'E Function()'.
+  return invalid-expression "pkg/front_end/testcases/extension_types/with_dependencies/issue53209_2/main_lib.ray:8:61: Error: The constructor function type 'E Function(String)' isn't a subtype of 'E Function()'.
   factory E.redirectingFactoryWithMismatchingParameters() = E;
                                                             ^";

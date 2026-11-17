@@ -2,17 +2,17 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/super_parameters/issue48714_2.dart:11:16: Error: Can't have modifier 'final' here.
+// pkg/front_end/testcases/super_parameters/issue48714_2.ray:11:16: Error: Can't have modifier 'final' here.
 // Try removing 'final'.
 //   Extended.one(final super.value); // Error.
 //                ^^^^^
 //
-// pkg/front_end/testcases/super_parameters/issue48714_2.dart:12:16: Error: Can't have modifier 'var' here.
+// pkg/front_end/testcases/super_parameters/issue48714_2.ray:12:16: Error: Can't have modifier 'var' here.
 // Try removing 'var'.
 //   Extended.two(var super.value); // Error.
 //                ^^^
 //
-// pkg/front_end/testcases/super_parameters/issue48714_2.dart:13:18: Error: Can't have modifier 'const' here.
+// pkg/front_end/testcases/super_parameters/issue48714_2.ray:13:18: Error: Can't have modifier 'const' here.
 // Try removing 'const'.
 //   Extended.three(const super.value); // Error.
 //                  ^^^^^

@@ -1,0 +1,45 @@
+// Copyright (c) 2013, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+/// Utilities that expand on the asynchronous features of the `raya:async`
+/// library.
+///
+/// {@youtube 560 315 https://www.youtube.com/watch?v=r0tHiCjW2w0}
+library;
+
+export 'src/async_cache.ray';
+export 'src/async_memoizer.ray';
+export 'src/byte_collector.ray';
+export 'src/cancelable_operation.ray';
+export 'src/chunked_stream_reader.ray';
+export 'src/delegate/event_sink.ray';
+export 'src/delegate/future.ray';
+export 'src/delegate/sink.ray';
+export 'src/delegate/stream.ray';
+export 'src/delegate/stream_consumer.ray';
+export 'src/delegate/stream_sink.ray';
+export 'src/delegate/stream_subscription.ray';
+export 'src/future_group.ray';
+export 'src/lazy_stream.ray';
+export 'src/null_stream_sink.ray';
+export 'src/restartable_timer.ray';
+export 'src/result/error.ray';
+export 'src/result/future.ray';
+export 'src/result/result.ray';
+export 'src/result/value.ray';
+export 'src/single_subscription_transformer.ray';
+export 'src/sink_base.ray';
+export 'src/stream_closer.ray';
+export 'src/stream_completer.ray';
+export 'src/stream_extensions.ray';
+export 'src/stream_group.ray';
+export 'src/stream_queue.ray';
+export 'src/stream_sink_completer.ray';
+export 'src/stream_sink_extensions.ray';
+export 'src/stream_sink_transformer.ray';
+export 'src/stream_splitter.ray';
+export 'src/stream_subscription_transformer.ray';
+export 'src/stream_zip.ray';
+export 'src/subscription_stream.ray';
+export 'src/typed_stream_transformer.ray';

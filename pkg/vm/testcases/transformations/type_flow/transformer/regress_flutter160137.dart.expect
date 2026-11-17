@@ -2,7 +2,7 @@ library #lib;
 import self as self;
 import "raya:core" as core;
 
-import "file:pkg/vm/testcases/transformations/type_flow/transformer/regress_flutter160137.lib.dart";
+import "file:pkg/vm/testcases/transformations/type_flow/transformer/regress_flutter160137.lib.ray";
 
 class Class extends core::Object {
   synthetic constructor •() → self::Class
@@ -35,7 +35,7 @@ static method main() → void {
   self::Class c = new self::Class::•();
   [@vm.direct-call.metadata=#lib::Class.procedure] [@vm.inferred-type.metadata=? (skip check)] c.{self::Class::procedure}(){() → void};
 }
-library regress_flutter160137.lib.dart;
+library regress_flutter160137.lib.ray;
 import self as self;
 import "raya:core" as core;
 

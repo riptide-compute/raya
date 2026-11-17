@@ -169,7 +169,7 @@ while [ $# -gt 0 ]; do
 done
 
 if [ -z "$DART_FILE" ]; then
-  echo "Expected <file.dart> [file.wasm]"
+  echo "Expected <file.ray> [file.wasm]"
   exit 1
 fi
 
@@ -179,12 +179,12 @@ if [ $USE_TEMP_OUTPUT -eq 1 ] && [ -n "$OUTPUT_FILE" ]; then
 fi
 
 if [ $USE_TEMP_OUTPUT -eq 0 ] && [ -z "$OUTPUT_FILE" ]; then
-  echo "Expected <file.dart> <file.wasm>"
+  echo "Expected <file.ray> <file.wasm>"
   exit 1
 fi
 
 if [ $USE_TEMP_OUTPUT -eq 1 ]; then
-  BASENAME=$(basename "$DART_FILE" .dart)
+  BASENAME=$(basename "$DART_FILE" .ray)
   TEMP_DIR=$(mktemp -d)
   trap "rm -rf $TEMP_DIR" EXIT
   OUTPUT_FILE="$TEMP_DIR/${BASENAME}.wasm"
@@ -198,7 +198,7 @@ fi
 
 PLATFORM_ARG="--platform=$PLATFORM_FILENAME"
 DART2WASM_AOT_SNAPSHOT="$BIN_DIR/$SNAPSHOT_NAME.snapshot"
-DART2WASM_SRC="$SDK_DIR/pkg/dart2wasm/bin/dart2wasm.dart"
+DART2WASM_SRC="$SDK_DIR/pkg/dart2wasm/bin/dart2wasm.ray"
 
 function measure() {
   set +e

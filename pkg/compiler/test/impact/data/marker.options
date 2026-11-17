@@ -1,1 +1,1 @@
-spec=pkg/compiler/test/impact/impact_test.dart
+spec=pkg/compiler/test/impact/impact_test.ray

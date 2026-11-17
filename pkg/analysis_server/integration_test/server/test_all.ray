@@ -1,0 +1,28 @@
+// Copyright (c) 2014, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import 'blaze_changes_test.ray' as blaze_changes_test;
+import 'command_line_options_test.ray' as command_line_options_test;
+import 'get_version_test.ray' as get_version_test;
+import 'message_scheduler_test.ray' as message_scheduler_test;
+import 'set_subscriptions_invalid_service_test.ray'
+    as set_subscriptions_invalid_service_test;
+import 'set_subscriptions_test.ray' as set_subscriptions_test;
+import 'shutdown_test.ray' as shutdown_test;
+import 'status_test.ray' as status_test;
+
+void main() {
+  defineReflectiveSuite(() {
+    blaze_changes_test.main();
+    command_line_options_test.main();
+    get_version_test.main();
+    message_scheduler_test.main();
+    set_subscriptions_invalid_service_test.main();
+    set_subscriptions_test.main();
+    shutdown_test.main();
+    status_test.main();
+  }, name: 'server');
+}

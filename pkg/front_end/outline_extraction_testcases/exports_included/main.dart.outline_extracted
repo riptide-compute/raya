@@ -1,15 +1,15 @@
-org-dartlang-testcase:///main.dart:
-export "test6.dart";
+org-dartlang-testcase:///main.ray:
+export "test6.ray";
 
 
 
 
-org-dartlang-testcase:///test6.dart:
-export "test7.dart";
+org-dartlang-testcase:///test6.ray:
+export "test7.ray";
 void test6() {}
 
 
 
 
-org-dartlang-testcase:///test7.dart:
+org-dartlang-testcase:///test7.ray:
 void test7() {}

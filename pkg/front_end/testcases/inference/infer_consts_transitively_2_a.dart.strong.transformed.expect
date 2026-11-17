@@ -2,8 +2,8 @@ library;
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///infer_consts_transitively_2.dart";
-import "org-dartlang-testcase:///infer_consts_transitively_2_b.dart";
+import "org-dartlang-testcase:///infer_consts_transitively_2.ray";
+import "org-dartlang-testcase:///infer_consts_transitively_2_b.ray";
 
 static const field core::int a1 = #C1;
 static const field core::int a2 = #C1;
@@ -13,7 +13,7 @@ library test;
 import self as self2;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///infer_consts_transitively_2_a.dart";
+import "org-dartlang-testcase:///infer_consts_transitively_2_a.ray";
 
 static const field core::int m1 = #C1;
 static const field core::int m2 = #C1;

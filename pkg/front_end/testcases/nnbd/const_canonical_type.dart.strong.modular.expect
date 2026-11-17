@@ -68,7 +68,7 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///const_canonical_type.dart:
-- A. (from org-dartlang-testcase:///const_canonical_type.dart:22:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- Check. (from org-dartlang-testcase:///const_canonical_type.dart:10:9)
+org-dartlang-testcase:///const_canonical_type.ray:
+- A. (from org-dartlang-testcase:///const_canonical_type.ray:22:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- Check. (from org-dartlang-testcase:///const_canonical_type.ray:10:9)

@@ -1,0 +1,9 @@
+import 'others.ray';
+
+import 'package:expect/expect.ray';
+
+const Map<Key, String> m = {someKey: "PASSED"};
+
+main() {
+  Expect.equals("PASSED", m[someKey]);
+}

@@ -8,27 +8,27 @@
 type: newworld
 incrementalSerialization: true
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "package:package1/lib1.dart";
-        import "package:package1/lib2.dart";
-        import "package:package1/lib3.dart";
+      main.ray: |
+        import "package:package1/lib1.ray";
+        import "package:package1/lib2.ray";
+        import "package:package1/lib3.ray";
         main() {
           lib1();
           lib2();
           lib3();
         }
-      package1/lib1.dart: |
+      package1/lib1.ray: |
         lib1() {
           return 42;
         }
-      package1/lib2.dart: |
+      package1/lib2.ray: |
         lib2() {
           return 42;
         }
-      package1/lib3.dart: |
-        import "package:package1/lib1.dart";
+      package1/lib3.ray: |
+        import "package:package1/lib1.ray";
         lib3() {
           return lib1();
         }
@@ -44,14 +44,14 @@ worlds:
         }
     expectedLibraryCount: 4
     incrementalSerializationDoesWork: true
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - package:package1/lib3.dart
+      - package:package1/lib3.ray
     sources:
-      package1/lib3.dart: |
-        import "package:package1/lib1.dart";
+      package1/lib3.ray: |
+        import "package:package1/lib1.ray";
         lib3() {
           return lib3_1();
         }

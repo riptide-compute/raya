@@ -1,16 +1,16 @@
 main = <No Member>;
-library from "package:foo/lib.dart" as lib {
+library from "package:foo/lib.ray" as lib {
 
-  import "org-dartlang-test:///foo/main.dart";
-
-}
-library from "package:foo/main.dart" as main {
-
-  import "package:foo/lib.dart";
+  import "org-dartlang-test:///foo/main.ray";
 
 }
-library from "org-dartlang-test:///foo/main.dart" as main2 {
+library from "package:foo/main.ray" as main {
 
-  import "package:foo/lib.dart";
+  import "package:foo/lib.ray";
+
+}
+library from "org-dartlang-test:///foo/main.ray" as main2 {
+
+  import "package:foo/lib.ray";
 
 }

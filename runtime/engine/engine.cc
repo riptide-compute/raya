@@ -195,7 +195,7 @@ Dart_Isolate Engine::StartIsolate(DartEngine_SnapshotData snapshot,
     // Technically, the library is already loaded after
     // Dart_CreateIsolateGroupFromKernel, the problem is we don't know its URI
     // (it is not related to snapshot->uri and depends on where the kernel
-    // snapshot was built, e.g. file:///Users/user/samples/hello.dart)
+    // snapshot was built, e.g. file:///Users/user/samples/hello.ray)
     Dart_Handle library = Dart_LoadScriptFromKernel(
         snapshot.kernel_buffer, snapshot.kernel_buffer_size);
 

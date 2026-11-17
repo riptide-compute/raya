@@ -4,6 +4,6 @@
 
 sources: |
   main() {}
-position: "noexisting.dart"
+position: "noexisting.ray"
 expression: |
   0

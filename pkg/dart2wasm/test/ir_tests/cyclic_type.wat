@@ -18,7 +18,7 @@
   (func $"CyclicClass.fooAsync tear-off" (param $var0 (ref $CyclicClass)) (result (ref $#Closure-0-0))
     unreachable
   )
-  (func $"CyclicClass.fooAsyncStar closure at file:///.../cyclic_type.dart:73:15" (param $var0 (ref struct)) (result (ref null $#Top))
+  (func $"CyclicClass.fooAsyncStar closure at file:///.../cyclic_type.ray:73:15" (param $var0 (ref struct)) (result (ref null $#Top))
     unreachable
   )
   (func $"CyclicClass.fooAsyncStar tear-off" (param $var0 (ref $CyclicClass)) (result (ref $#Closure-0-0))
@@ -31,7 +31,7 @@
   (func $"CyclicClass.fooSync tear-off" (param $var0 (ref $CyclicClass)) (result (ref $#Closure-0-0))
     unreachable
   )
-  (func $"CyclicClass.initGlobalBox closure at file:///.../cyclic_type.dart:47:16" (param $var0 (ref struct)) (result (ref $CyclicClass))
+  (func $"CyclicClass.initGlobalBox closure at file:///.../cyclic_type.ray:47:16" (param $var0 (ref struct)) (result (ref $CyclicClass))
     i32.const 39
     i32.const 0
     global.get $global0
@@ -44,14 +44,14 @@
     call $"cyclic implicit getter"
     return
   )
-  (func $"CyclicClass.initGlobalBox closure at file:///.../cyclic_type.dart:48:41" (param $var0 (ref struct)) (result (ref null $#Top))
+  (func $"CyclicClass.initGlobalBox closure at file:///.../cyclic_type.ray:48:41" (param $var0 (ref struct)) (result (ref null $#Top))
     global.get $"\"CyclicClass.initGlobalBox(): i<...>\""
     call $print
     ref.null none
     drop
     ref.null none
   )
-  (func $"CyclicClass.initGlobalBox closure at file:///.../cyclic_type.dart:55:37" (param $var0 (ref struct)) (result (ref null $#Top))
+  (func $"CyclicClass.initGlobalBox closure at file:///.../cyclic_type.ray:55:37" (param $var0 (ref struct)) (result (ref null $#Top))
     unreachable
   )
   (func $constructorInitializeClosure= implicit setter (param $var0 (ref null $#Closure-0-0)) <...>)
@@ -71,7 +71,7 @@
     global.get $_FunctionType
     struct.new $#Closure-0-0
     struct.get $#Closure-0-0 $context
-    call $"CyclicClass.initGlobalBox closure at file:///.../cyclic_type.dart:47:16"
+    call $"CyclicClass.initGlobalBox closure at file:///.../cyclic_type.ray:47:16"
     local.set $var0
     local.get $var0
   )

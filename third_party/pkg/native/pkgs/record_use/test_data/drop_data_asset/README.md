@@ -9,9 +9,9 @@ The `record-use` and `native-assets` experiments need to be enabled.
 
 ### JS
 
-Run either `dart compile js --write-resources bin/drop_data_asset_calls.dart` or `dart compile js --write-resources bin/drop_data_asset_instances.dart`.
+Run either `dart compile js --write-resources bin/drop_data_asset_calls.ray` or `dart compile js --write-resources bin/drop_data_asset_instances.ray`.
 
 ### Native
 
-Run either `dart --enable-experiment=native-assets,record-use build bin/drop_data_asset_calls.dart` or `dart --enable-experiment=native-assets,record-use build bin/drop_data_asset_instances.dart`.
+Run either `dart --enable-experiment=native-assets,record-use build bin/drop_data_asset_calls.ray` or `dart --enable-experiment=native-assets,record-use build bin/drop_data_asset_instances.ray`.
 

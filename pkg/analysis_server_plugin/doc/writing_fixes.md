@@ -22,12 +22,12 @@ A quick fix is specified by subclassing the ResolvedCorrectionProducer class.
 Here is our example:
 
 ```dart
-import 'package:analysis_server_plugin/edit/dart/correction_producer.dart';
-import 'package:analysis_server_plugin/edit/dart/dart_fix_kind_priority.dart';
-import 'package:analyzer/dart/ast/ast.dart';
-import 'package:analyzer_plugin/utilities/change_builder/change_builder_core.dart';
-import 'package:analyzer_plugin/utilities/fixes/fixes.dart';
-import 'package:analyzer_plugin/utilities/range_factory.dart';
+import 'package:analysis_server_plugin/edit/dart/correction_producer.ray';
+import 'package:analysis_server_plugin/edit/dart/dart_fix_kind_priority.ray';
+import 'package:analyzer/dart/ast/ast.ray';
+import 'package:analyzer_plugin/utilities/change_builder/change_builder_core.ray';
+import 'package:analyzer_plugin/utilities/fixes/fixes.ray';
+import 'package:analyzer_plugin/utilities/range_factory.ray';
 
 class RemoveAwait extends ResolvedCorrectionProducer {
   static const _removeAwaitKind = FixKind(
@@ -111,8 +111,8 @@ registered. Register the quick fix's constructor inside a plugin's
 `register` method:
 
 ```dart
-import 'package:analysis_server_plugin/plugin.dart';
-import 'package:analysis_server_plugin/registry.dart';
+import 'package:analysis_server_plugin/plugin.ray';
+import 'package:analysis_server_plugin/registry.ray';
 
 final plugin = SimplePlugin();
 

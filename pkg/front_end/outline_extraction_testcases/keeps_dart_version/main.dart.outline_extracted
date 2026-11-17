@@ -1,10 +1,10 @@
-org-dartlang-testcase:///main.dart:
-import "bar.dart";
+org-dartlang-testcase:///main.ray:
+import "bar.ray";
 void foo(Bar bar) {}
 
 
 
 
-org-dartlang-testcase:///bar.dart:
+org-dartlang-testcase:///bar.ray:
 // @dart = 2.12
 class Bar {}

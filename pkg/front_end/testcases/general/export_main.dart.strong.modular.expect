@@ -1,9 +1,9 @@
 library;
 import self as self;
-import "hello.dart" as hel;
+import "hello.ray" as hel;
 additionalExports = (hel::main)
 
-export "org-dartlang-testcase:///hello.dart" show main;
+export "org-dartlang-testcase:///hello.ray" show main;
 
 
 library;

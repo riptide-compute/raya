@@ -1,0 +1,25 @@
+import "package:f"
+    "oobar"
+    "/"
+    "foo"
+    ".ray";
+
+export "package:f"
+    "oobar"
+    "/"
+    "foo"
+    ".ray";
+
+part "package:f"
+    "oobar"
+    "/"
+    "part"
+    ".ray";
+
+Foo giveFoo() {
+  return new Foo();
+}
+
+Bar giveBar() {
+  return new Bar();
+}

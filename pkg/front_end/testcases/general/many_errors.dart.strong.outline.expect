@@ -2,30 +2,30 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/many_errors.dart:8:3: Error: A const constructor can't have a body.
+// pkg/front_end/testcases/general/many_errors.ray:8:3: Error: A const constructor can't have a body.
 // Try removing either the 'const' keyword or the body.
 //   const A.named1() sync* {}
 //   ^^^^^
 //
-// pkg/front_end/testcases/general/many_errors.dart:15:1: Error: An external or native method can't have a body.
+// pkg/front_end/testcases/general/many_errors.ray:15:1: Error: An external or native method can't have a body.
 // external foo(String x) {
 // ^^^^^^^^
 //
-// pkg/front_end/testcases/general/many_errors.dart:10:26: Error: New expression is not a constant expression.
+// pkg/front_end/testcases/general/many_errors.ray:10:26: Error: New expression is not a constant expression.
 //   const A.named2() : x = new Object();
 //                          ^^^
 //
-// pkg/front_end/testcases/general/many_errors.dart:10:22: Error: 'x' is a final instance variable that was initialized at the declaration.
+// pkg/front_end/testcases/general/many_errors.ray:10:22: Error: 'x' is a final instance variable that was initialized at the declaration.
 //   const A.named2() : x = new Object();
 //                      ^
-// pkg/front_end/testcases/general/many_errors.dart:6:9: Context: 'x' was initialized here.
+// pkg/front_end/testcases/general/many_errors.ray:6:9: Context: 'x' was initialized here.
 //   final x = null;
 //         ^
 //
-// pkg/front_end/testcases/general/many_errors.dart:12:22: Error: 'x' is a final instance variable that was initialized at the declaration.
+// pkg/front_end/testcases/general/many_errors.ray:12:22: Error: 'x' is a final instance variable that was initialized at the declaration.
 //   const A.named3() : x = const Object();
 //                      ^
-// pkg/front_end/testcases/general/many_errors.dart:6:9: Context: 'x' was initialized here.
+// pkg/front_end/testcases/general/many_errors.ray:6:9: Context: 'x' was initialized here.
 //   final x = null;
 //         ^
 //
@@ -38,12 +38,12 @@ class A extends core::Object /*hasConstConstructor*/  {
     : super core::Object::•()
     ;
   const constructor named2() → self::A
-    : invalid-initializer "pkg/front_end/testcases/general/many_errors.dart:10:22: Error: 'x' is a final instance variable that was initialized at the declaration.
+    : invalid-initializer "pkg/front_end/testcases/general/many_errors.ray:10:22: Error: 'x' is a final instance variable that was initialized at the declaration.
   const A.named2() : x = new Object();
                      ^"
     ;
   const constructor named3() → self::A
-    : invalid-initializer "pkg/front_end/testcases/general/many_errors.dart:12:22: Error: 'x' is a final instance variable that was initialized at the declaration.
+    : invalid-initializer "pkg/front_end/testcases/general/many_errors.ray:12:22: Error: 'x' is a final instance variable that was initialized at the declaration.
   const A.named3() : x = const Object();
                      ^"
     ;

@@ -7,11 +7,11 @@
 #
 # For each error code we generate an Exception, so that the client library can
 # catch errors and throw them as custom Exception instances. The generated
-# execeptions are written to exceptions.dart next to this file.
-# See: tool/generate_execeptions.dart for further details.
+# execeptions are written to exceptions.ray next to this file.
+# See: tool/generate_execeptions.ray for further details.
 #
 # After updating entries here, do run:
-#   pkg/dartpad/tool/generate_exceptions.dart
+#   pkg/dartpad/tool/generate_exceptions.ray
 groups:
 # Session errors (2xxx)
 - name: Session

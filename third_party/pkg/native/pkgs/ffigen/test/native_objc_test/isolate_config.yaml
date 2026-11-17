@@ -2,7 +2,7 @@ name: IsolateTestObjCLibrary
 description: 'Tests sending objects between isolates'
 language: objc
 output:
-  bindings: 'isolate_test_bindings.dart'
+  bindings: 'isolate_test_bindings.ray'
   objc-bindings: 'isolate_test_bindings.m'
 exclude-all-by-default: true
 objc-interfaces:

@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/const_redirect_to_nonconst.dart:12:21: Error: A constant constructor can't call a non-constant super constructor.
+// pkg/front_end/testcases/general/const_redirect_to_nonconst.ray:12:21: Error: A constant constructor can't call a non-constant super constructor.
 //   const B() : super.bad();
 //                     ^^^
 //

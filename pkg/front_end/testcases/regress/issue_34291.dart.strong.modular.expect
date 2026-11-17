@@ -2,14 +2,14 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/issue_34291.dart:9:5: Error: Expected 0 type arguments.
+// pkg/front_end/testcases/regress/issue_34291.ray:9:5: Error: Expected 0 type arguments.
 // lib.A<B> foo() {}
 //     ^
 //
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///issue_34291_lib.dart" as lib;
+import "org-dartlang-testcase:///issue_34291_lib.ray" as lib;
 
 class B extends core::Object {
   synthetic constructor •() → self::B

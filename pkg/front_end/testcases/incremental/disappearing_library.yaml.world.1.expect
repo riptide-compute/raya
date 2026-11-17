@@ -1,13 +1,13 @@
 main = mai::main;
-library bLibrary from "org-dartlang-test:///b.dart" as bLi {
+library bLibrary from "org-dartlang-test:///b.ray" as bLi {
 
   static method foo() → dynamic {
-    dart.core::print("hello from b.dart foo!");
+    dart.core::print("hello from b.ray foo!");
   }
 }
-library mainLibrary from "org-dartlang-test:///main.dart" as mai {
+library mainLibrary from "org-dartlang-test:///main.ray" as mai {
 
-  import "org-dartlang-test:///b.dart" as b;
+  import "org-dartlang-test:///b.ray" as b;
 
   static method main() → dynamic {
     bLi::foo();

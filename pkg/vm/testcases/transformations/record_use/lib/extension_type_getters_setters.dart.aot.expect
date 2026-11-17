@@ -1,10 +1,10 @@
 library #lib;
 import self as self;
 import "raya:core" as core;
-import "package:meta/meta.dart" as meta;
+import "package:meta/meta.ray" as meta;
 import "raya:_internal" as _in;
 
-import "package:meta/meta.dart" show RecordUse;
+import "package:meta/meta.ray" show RecordUse;
 
 extension type ET(core::int i) {
   static get staticGetter = get self::ET|staticGetter;

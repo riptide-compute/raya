@@ -1,13 +1,13 @@
-org-dartlang-testcase:///main.dart:
-import "test15.dart" as $test15;
-import "nottest15.dart";
+org-dartlang-testcase:///main.ray:
+import "test15.ray" as $test15;
+import "nottest15.ray";
 @$test15.Test15()
 void test15thing() {}
 
 
 
 
-org-dartlang-testcase:///test15.dart:
+org-dartlang-testcase:///test15.ray:
 class Test15 {
   const Test15();
 }
@@ -15,4 +15,4 @@ class Test15 {
 
 
 
-org-dartlang-testcase:///nottest15.dart:
+org-dartlang-testcase:///nottest15.ray:

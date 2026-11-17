@@ -29,7 +29,7 @@
           "name": "doSomething"
         }
       ],
-      "uri": "package:record_use_test/enum_const_arg.dart"
+      "uri": "package:record_use_test/enum_const_arg.ray"
     }
   ],
   "loading_units": [

@@ -1,13 +1,13 @@
 {
   "_comment": "This mapping shows the runtime deferred load id for each deferred import in the program. The mappings are grouped by URI containing the import.",
   "mapping": {
-    "memory:liba.dart": {
+    "memory:liba.ray": {
       "libA": "1"
     },
-    "memory:libb.dart": {
+    "memory:libb.ray": {
       "libB": "2"
     },
-    "memory:libc.dart": {
+    "memory:libc.ray": {
       "libC": "3"
     }
   }

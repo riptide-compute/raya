@@ -80,8 +80,8 @@ for PKG in ${PKGS}; do
         xvfb-run -s "-screen 0 1024x768x24" dart test --test-randomize-ordering-seed=random --platform firefox || EXIT_CODE=$?
         ;;
       command_2)
-        echo 'dart run --define=no_default_http_client=true test/no_default_http_client_test.dart'
-        dart run --define=no_default_http_client=true test/no_default_http_client_test.dart || EXIT_CODE=$?
+        echo 'dart run --define=no_default_http_client=true test/no_default_http_client_test.ray'
+        dart run --define=no_default_http_client=true test/no_default_http_client_test.ray || EXIT_CODE=$?
         ;;
       format)
         echo 'dart format --output=none --set-exit-if-changed .'

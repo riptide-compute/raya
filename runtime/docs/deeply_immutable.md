@@ -78,7 +78,7 @@ This puts the following compile-time restrictions on these classes:
 4. The super type must be deeply immutable (except for Object).
 5. Context captured by closures must be deeply-immutable.
 
-Compile-time restructions are enforced by [DeeplyImmutableValidator](../../pkg/vm/lib/transformations/ffi/deeply_immutable.dart).
+Compile-time restructions are enforced by [DeeplyImmutableValidator](../../pkg/vm/lib/transformations/ffi/deeply_immutable.ray).
 
 Run-time checks are inserted to ensure that function-type instance fields are initialized with closure that only capture deeply-immutable values.
 

@@ -1,12 +1,12 @@
 main = <No Member>;
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "package:mypackage/a.dart";
+  import "package:mypackage/a.ray";
 
 }
-library from "package:mypackage/a.dart" as a {
+library from "package:mypackage/a.ray" as a {
 
-  import "package:mypackage/b.dart";
+  import "package:mypackage/b.ray";
 
   class Foo<T extends dart.core::Object? = dynamic> extends dart.core::Object {
     synthetic constructor •() → a::Foo<a::Foo::T%>
@@ -19,9 +19,9 @@ library from "package:mypackage/a.dart" as a {
       ;
   }
 }
-library from "package:mypackage/b.dart" as b {
+library from "package:mypackage/b.ray" as b {
 
-  import "package:mypackage/a.dart";
+  import "package:mypackage/a.ray";
 
   class Baz extends a::Bar<dart.core::int> {
     synthetic constructor •() → b::Baz

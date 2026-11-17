@@ -5,7 +5,7 @@ validation is largely done by the `tools/package_deps` package; it can be tested
 locally via:
 
 ```
-dart tools/package_deps/bin/package_deps.dart
+dart tools/package_deps/bin/package_deps.ray
 ```
 
 ## Packages which are published

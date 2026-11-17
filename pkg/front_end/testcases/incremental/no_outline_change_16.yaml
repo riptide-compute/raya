@@ -7,10 +7,10 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "lib1.dart";
+      main.ray: |
+        import "lib1.ray";
         class Foo1 extends Bar {
           noSuchMethod(Invocation msg) {
             print("noSouchMethod!");
@@ -21,7 +21,7 @@ worlds:
             print("noSouchMethod!");
           }
         }
-      lib1.dart: |
+      lib1.ray: |
         abstract class Bar {
           void method();
           bool get getter;
@@ -29,14 +29,14 @@ worlds:
           bool field = true;
         }
     expectedLibraryCount: 2
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import "lib1.dart";
+      main.ray: |
+        import "lib1.ray";
         class Foo1 extends Bar {
           noSuchMethod(Invocation msg) {
             print("noSouchMethod!!");

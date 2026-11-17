@@ -23,7 +23,7 @@
           "name": "generate"
         }
       ],
-      "uri": "package:record_use_test/complex.dart"
+      "uri": "package:record_use_test/complex.ray"
     }
   ],
   "loading_units": [

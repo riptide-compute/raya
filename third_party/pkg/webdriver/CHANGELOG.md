@@ -15,7 +15,7 @@
 
 ## 3.0.3
 
-* Include a content-type header when sending requests from `async_html.dart`.
+* Include a content-type header when sending requests from `async_html.ray`.
   The content-type is necessary for compatibility with GeckoDriver 0.27.0 and
   newer versions.  The content-type header was already being sent in IO clients
   for a long time, so only the HTML client had to be updated.
@@ -23,7 +23,7 @@
 ## 3.0.2
 
 * Require Dart 2.18.
-* "Officially" deprecate `core.dart` and `io.dart` libraries.
+* "Officially" deprecate `core.ray` and `io.ray` libraries.
 * Remove the dependency on `package:archive`.
 
 ## 3.0.1
@@ -114,9 +114,9 @@ No functional change, just bumping the version number.
 
 ## v0.10.0-pre.15
 
-* Add Future-based listeners to `web_driver.dart`.
+* Add Future-based listeners to `web_driver.ray`.
 * Use google.com/ncr to avoid redirect when running outside US
-* Add chords support to `keyboard.dart`.
+* Add chords support to `keyboard.ray`.
 * Add enum for mouse buttons (breaking API change!)
 
 ## v0.10.0-pre.14
@@ -148,8 +148,8 @@ No functional change, just bumping the version number.
 
 ## v0.10.0-pre.8
 
-* Add `support/forwarder.dart`.
-* Move `async_helpers.dart` to `support/async.dart`.
+* Add `support/forwarder.ray`.
+* Move `async_helpers.ray` to `support/async.ray`.
 
 ## v0.10.0-pre.7
 

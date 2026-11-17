@@ -1,23 +1,23 @@
 main = <No Member>;
-library from "org-dartlang-test:///lib.dart" as lib {
+library from "org-dartlang-test:///lib.ray" as lib {
 
   static const field dart.core::int constFromLib = #C1;
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "package:moduleB/lib.dart";
-  import "org-dartlang-test:///lib.dart";
+  import "package:moduleB/lib.ray";
+  import "org-dartlang-test:///lib.ray";
 
   static const field dart.core::List<dart.core::Object> constA = #C7;
   static const field dart.core::int constLib = #C1;
 }
-library from "package:moduleB/lib.dart" as lib2 {
+library from "package:moduleB/lib.ray" as lib2 {
 
-  import "package:moduleC/lib.dart";
+  import "package:moduleC/lib.ray";
 
   static const field dart.core::List<dart.core::Object> constB = const <dart.core::Object>["value_b", lib3::constC];
 }
-library from "package:moduleC/lib.dart" as lib3 {
+library from "package:moduleC/lib.ray" as lib3 {
 
   static const field dart.core::List<dart.core::String> constC = const <dart.core::String>["value_c"];
 }

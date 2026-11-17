@@ -25,7 +25,7 @@
           "name": "MyClass"
         }
       ],
-      "uri": "package:record_use_test/test.dart"
+      "uri": "package:record_use_test/test.ray"
     },
     {
       "path": [
@@ -38,7 +38,7 @@
           "name": ""
         }
       ],
-      "uri": "package:record_use_test/test.dart"
+      "uri": "package:record_use_test/test.ray"
     }
   ],
   "loading_units": [

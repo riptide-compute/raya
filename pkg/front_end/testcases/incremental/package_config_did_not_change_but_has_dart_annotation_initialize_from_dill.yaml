@@ -7,7 +7,7 @@
 
 type: newworld
 worlds:
-  - entry: package:foo/main.dart
+  - entry: package:foo/main.ray
     sources:
       .dart_tool/package_config.json: |
         {
@@ -21,21 +21,21 @@ worlds:
             }
           ]
         }
-      foo/lib/a.dart: |
+      foo/lib/a.ray: |
         class A {
           new() {
             print("A");
           }
         }
-      foo/lib/main.dart: |
+      foo/lib/main.ray: |
         // @dart=3.12
-        import "a.dart";
+        import "a.ray";
         void main() {
           A();
         }
     expectedLibraryCount: 2
 
-  - entry: package:foo/main.dart
+  - entry: package:foo/main.ray
     expectInitializeFromDill: true
     sources:
       .dart_tool/package_config.json: |
@@ -50,20 +50,20 @@ worlds:
             }
           ]
         }
-      foo/lib/a.dart: |
+      foo/lib/a.ray: |
         class A {
           new() {
             print("A");
           }
         }
-      foo/lib/main.dart: |
+      foo/lib/main.ray: |
         // @dart=3.12
-        import "a.dart";
+        import "a.ray";
         void main() {
           print("hello");
           A();
         }
     invalidate:
-      - package:foo/main.dart
+      - package:foo/main.ray
     expectedLibraryCount: 2
     advancedInvalidation: bodiesOnly

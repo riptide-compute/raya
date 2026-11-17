@@ -6,7 +6,7 @@ dart run jnigen:setup
 
 #### Running tests
 ```sh
-dart run tool/generate_runtime_tests.dart ## Regenerates runtime test files
+dart run tool/generate_runtime_tests.ray ## Regenerates runtime test files
 dart test
 ```
 

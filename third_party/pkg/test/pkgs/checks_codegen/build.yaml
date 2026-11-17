@@ -1,9 +1,9 @@
 builders:
 
   copyBuilder:
-    import: "package:checks_codegen/src/builder.dart"
+    import: "package:checks_codegen/src/builder.ray"
     builder_factories: ["checksBuilder"]
-    build_extensions: {".dart": [".checks.dart"]}
+    build_extensions: {".ray": [".checks.ray"]}
     build_to: source
     auto_apply: root_package
     defaults:

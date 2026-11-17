@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/issue_31186.dart:6:16: Error: Expected an identifier, but got 'true'.
+// pkg/front_end/testcases/regress/issue_31186.ray:6:16: Error: Expected an identifier, but got 'true'.
 // Try inserting an identifier before 'true'.
 //   return null?.true;
 //                ^^^^
@@ -10,7 +10,7 @@ library;
 import self as self;
 
 static method bad() → dynamic {
-  return invalid-expression "pkg/front_end/testcases/regress/issue_31186.dart:6:16: Error: Expected an identifier, but got 'true'.
+  return invalid-expression "pkg/front_end/testcases/regress/issue_31186.ray:6:16: Error: Expected an identifier, but got 'true'.
 Try inserting an identifier before 'true'.
   return null?.true;
                ^^^^";

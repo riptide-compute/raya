@@ -89,7 +89,7 @@ vmspecific_enable_ffi_test: SkipByDesign # Needs access to Dart executable.
 vmspecific_function_callbacks_exit_test/*: Skip # Test harness doesn't support multitest with Fuchsia
 vmspecific_highmem_32bit_test/*: Skip # Test harness doesn't support multitest with Fuchsia
 vmspecific_leaf_call_test/*: Skip # Test harness doesn't support multitest with Fuchsia
-vmspecific_pointer_load_il_test: SkipByDesign # Not bloating the Fuchsia test package with package:vm/testing/il_matchers.dart
+vmspecific_pointer_load_il_test: SkipByDesign # Not bloating the Fuchsia test package with package:vm/testing/il_matchers.ray
 
 [ $system == windows ]
 regress_47594_test: Skip # DynamicLibrary.process() is not available on Windows.

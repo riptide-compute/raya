@@ -11,7 +11,7 @@
             "name": "test: all",
             "request": "launch",
             "type": "dart",
-            "program": "test/all.dart",
+            "program": "test/all.ray",
         }
     ]
 }

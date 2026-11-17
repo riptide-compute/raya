@@ -46,6 +46,6 @@ static method main() → dynamic {
 
 
 Extra constant evaluation status:
-Evaluated: AsExpression @ org-dartlang-testcase:///if_null_assignment_local_test.dart:28:16 -> NullConstant(null)
-Evaluated: AsExpression @ org-dartlang-testcase:///if_null_assignment_local_test.dart:34:12 -> NullConstant(null)
+Evaluated: AsExpression @ org-dartlang-testcase:///if_null_assignment_local_test.ray:28:16 -> NullConstant(null)
+Evaluated: AsExpression @ org-dartlang-testcase:///if_null_assignment_local_test.ray:34:12 -> NullConstant(null)
 Extra constant evaluation: evaluated: 29, effectively constant: 2

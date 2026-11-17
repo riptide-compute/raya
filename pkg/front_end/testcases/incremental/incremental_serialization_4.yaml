@@ -10,16 +10,16 @@
 type: newworld
 incrementalSerialization: true
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "package:package1/p1.dart";
-        import "package:package2/p2.dart";
+      main.ray: |
+        import "package:package1/p1.ray";
+        import "package:package2/p2.ray";
         main() {
           p1();
           p2();
         }
-      package1/p1.dart: |
+      package1/p1.ray: |
         p1() {
           print("Package 1");
           p1_v1_Only();
@@ -27,7 +27,7 @@ worlds:
         p1_v1_Only() {
           print("Package 1 v1 only!");
         }
-      package1v2/p1.dart: |
+      package1v2/p1.ray: |
         p1() {
           print("Package 1 v2");
           p1_v2_Only();
@@ -35,8 +35,8 @@ worlds:
         p1_v2_Only() {
           print("Package 1 v2 only!");
         }
-      package2/p2.dart: |
-        import "package:package1/p1.dart";
+      package2/p2.ray: |
+        import "package:package1/p1.ray";
         p2() {
           p1();
           print("Package 2");
@@ -57,17 +57,17 @@ worlds:
         }
     expectedLibraryCount: 3
     incrementalSerializationDoesWork: true
-  - entry: main.dart
+  - entry: main.ray
     expectInitializeFromDill: false # package_config changed.
     sources:
-      main.dart: |
-        import "package:package1/p1.dart";
-        import "package:package2/p2.dart";
+      main.ray: |
+        import "package:package1/p1.ray";
+        import "package:package2/p2.ray";
         main() {
           p1();
           p2();
         }
-      package1/p1.dart: |
+      package1/p1.ray: |
         p1() {
           print("Package 1");
           p1_v1_Only();
@@ -75,7 +75,7 @@ worlds:
         p1_v1_Only() {
           print("Package 1 v1 only!");
         }
-      package1v2/p1.dart: |
+      package1v2/p1.ray: |
         p1() {
           print("Package 1 v2");
           p1_v2_Only();
@@ -83,8 +83,8 @@ worlds:
         p1_v2_Only() {
           print("Package 1 v2 only!");
         }
-      package2/p2.dart: |
-        import "package:package1/p1.dart";
+      package2/p2.ray: |
+        import "package:package1/p1.ray";
         p2() {
           p1();
           print("Package 2");

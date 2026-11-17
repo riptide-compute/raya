@@ -1,5 +1,5 @@
-import 'infer_statics_transitively.dart';
-import 'infer_statics_transitively_b.dart';
+import 'infer_statics_transitively.ray';
+import 'infer_statics_transitively_b.ray';
 
 class A {
   static final a2 = b1;

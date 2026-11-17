@@ -126,7 +126,7 @@ the following changes:
   - `pauseSocketProfiling`
   - `getHttpEnableTimelineLogging`
   - `setHttpEnableTimelineLogging`
-- Remove deprecated `vmServiceConnect` from `package:vm_service/vm_service_io.dart`.
+- Remove deprecated `vmServiceConnect` from `package:vm_service/vm_service_io.ray`.
 - Remove deprecated constants from `RPCError`.
 - Add `wrapFuture` method that can be overridden to add additional logic to
 each VM service RPC call (like logging, tracking values, etc.).
@@ -267,7 +267,7 @@ instance and connect it to a web socket URI.
 
 ## 8.2.1
 - Changed type of `UriList.uris` from `dynamic` to `List<String?>?`.
-- Remove `example/vm_service_asserts.dart'`
+- Remove `example/vm_service_asserts.ray'`
 
 ## 8.2.0
 - Update to version `3.56` of the spec.

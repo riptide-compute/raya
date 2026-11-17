@@ -2,12 +2,12 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/invalid_super_initializer.dart:8:8: Error: Can't use 'super' as an expression.
+// pkg/front_end/testcases/general/invalid_super_initializer.ray:8:8: Error: Can't use 'super' as an expression.
 // To delegate a constructor to a super constructor, put the super call as an initializer.
 //   B(): super()?.foo() {}
 //        ^
 //
-// pkg/front_end/testcases/general/invalid_super_initializer.dart:8:17: Error: Expected an initializer.
+// pkg/front_end/testcases/general/invalid_super_initializer.ray:8:17: Error: Expected an initializer.
 //   B(): super()?.foo() {}
 //                 ^
 //
@@ -21,7 +21,7 @@ abstract class A extends core::Object {
 }
 class B extends self::A {
   constructor •() → self::B
-    : invalid-initializer "pkg/front_end/testcases/general/invalid_super_initializer.dart:8:17: Error: Expected an initializer.
+    : invalid-initializer "pkg/front_end/testcases/general/invalid_super_initializer.ray:8:17: Error: Expected an initializer.
   B(): super()?.foo() {}
                 ^" {}
 }

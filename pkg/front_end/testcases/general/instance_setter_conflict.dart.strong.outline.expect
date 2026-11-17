@@ -2,10 +2,10 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/instance_setter_conflict.dart:11:14: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/general/instance_setter_conflict.ray:11:14: Error: Can't declare a member that conflicts with an inherited one.
 //   static get v {
 //              ^
-// pkg/front_end/testcases/general/instance_setter_conflict.dart:6:7: Context: This is the inherited member.
+// pkg/front_end/testcases/general/instance_setter_conflict.ray:6:7: Context: This is the inherited member.
 //   int v = 0;
 //       ^
 //

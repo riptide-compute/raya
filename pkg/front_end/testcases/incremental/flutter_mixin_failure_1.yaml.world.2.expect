@@ -1,5 +1,5 @@
 main = main::main;
-library from "org-dartlang-test:///lib.dart" as lib {
+library from "org-dartlang-test:///lib.ray" as lib {
 
   class FooEntry extends dart.core::Object {
     synthetic constructor •() → lib::FooEntry
@@ -43,9 +43,9 @@ library from "org-dartlang-test:///lib.dart" as lib {
     abstract synthetic member-signature method hello(covariant-by-declaration lib::FooEntry entry) → void; -> lib::Baz::hello
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///lib.dart";
+  import "org-dartlang-test:///lib.ray";
 
   class Test extends main::Test2 {
     synthetic constructor •() → main::Test

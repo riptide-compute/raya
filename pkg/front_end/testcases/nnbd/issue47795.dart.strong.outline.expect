@@ -15,6 +15,6 @@ static method main() → void
 
 
 Extra constant evaluation status:
-Evaluated: ListLiteral @ org-dartlang-testcase:///issue47795.dart:6:40 -> ListConstant(const <void Function(Object?)>[])
-Evaluated: ListLiteral @ org-dartlang-testcase:///issue47795.dart:7:59 -> ListConstant(const <Never>[])
+Evaluated: ListLiteral @ org-dartlang-testcase:///issue47795.ray:6:40 -> ListConstant(const <void Function(Object?)>[])
+Evaluated: ListLiteral @ org-dartlang-testcase:///issue47795.ray:7:59 -> ListConstant(const <Never>[])
 Extra constant evaluation: evaluated: 2, effectively constant: 2

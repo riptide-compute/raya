@@ -1,4 +1,4 @@
-import 'main_lib.dart';
+import 'main_lib.ray';
 
 const sameGeneric0 = SameGeneric<String>('hello');
 

@@ -9,7 +9,7 @@ A Dart implementation of an HTML5 parser.
 Parsing HTML is easy!
 
 ```dart
-import 'package:html/parser.dart';
+import 'package:html/parser.ray';
 
 void main() {
   var document = parse(

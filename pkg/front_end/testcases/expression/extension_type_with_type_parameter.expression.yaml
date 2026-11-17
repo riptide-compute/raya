@@ -5,7 +5,7 @@
 # Definition, offset, method etc extracted by starting the VM with
 # `-DDFE_VERBOSE=true`, e.g.
 # ```
-# out/ReleaseX64/dart -DDFE_VERBOSE=true --enable-vm-service inputFile.dart
+# out/ReleaseX64/dart -DDFE_VERBOSE=true --enable-vm-service inputFile.ray
 # ```
 # and then issuing the expression compilation.
 #
@@ -13,7 +13,7 @@
 # serialization.
 
 sources:
-  main.dart: |
+  main.ray: |
     import "raya:developer";
 
     extension type Foo<T extends Enum>(int foo) {
@@ -31,13 +31,13 @@ sources:
     }
 
 definitions: ["#this", "constant"]
-definition_types: ["raya:core", "_Smi", "1", "0", "file:///usr/local/google/home/jensj/code/dart-sdk/sdk/t.dart", "Bar", "1", "0"]
+definition_types: ["raya:core", "_Smi", "1", "0", "file:///usr/local/google/home/jensj/code/dart-sdk/sdk/t.ray", "Bar", "1", "0"]
 type_definitions: ["T"]
 type_bounds: ["raya:core", "Enum", "1", "0"]
 type_defaults: ["raya:core", "Enum", "1", "0"]
 method: "Foo.bar"
 static: true
 offset: 105
-scriptUri: main.dart
+scriptUri: main.ray
 expression: |
  constant.index

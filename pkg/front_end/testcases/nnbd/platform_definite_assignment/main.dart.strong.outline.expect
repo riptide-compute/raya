@@ -13,7 +13,7 @@ import "raya:core" as core;
 
 import "raya:_internal";
 
-@/* from org-dartlang-testcase:///patch_lib.dart */ _in::patch
+@/* from org-dartlang-testcase:///patch_lib.ray */ _in::patch
 class Class<T extends core::num> extends core::Object /*hasConstConstructor*/  {
   final field core::int a;
   final field self2::Class::T b;
@@ -23,28 +23,28 @@ class Class<T extends core::num> extends core::Object /*hasConstConstructor*/  {
   constructor constructor(core::int a, self2::Class::T b) → self2::Class<self2::Class::T>
     ;
   @_in::patch
-  constructor /* from org-dartlang-testcase:///patch_lib.dart */ patchedConstructor(core::int i, self2::Class::T j) → self2::Class<self2::Class::T>
+  constructor /* from org-dartlang-testcase:///patch_lib.ray */ patchedConstructor(core::int i, self2::Class::T j) → self2::Class<self2::Class::T>
     ;
   method method(core::int a) → core::int
     ;
   @_in::patch
-  method /* from org-dartlang-testcase:///patch_lib.dart */ patchedMethod(core::int i) → core::int
+  method /* from org-dartlang-testcase:///patch_lib.ray */ patchedMethod(core::int i) → core::int
     ;
-  method /* from org-dartlang-testcase:///patch_lib.dart */ _injectedMethod(core::int i) → core::int
+  method /* from org-dartlang-testcase:///patch_lib.ray */ _injectedMethod(core::int i) → core::int
     ;
 }
 static method method(core::int a) → core::int
   ;
 @_in::patch
-static method /* from org-dartlang-testcase:///patch_lib.dart */ patchedMethod(core::int i) → core::int
+static method /* from org-dartlang-testcase:///patch_lib.ray */ patchedMethod(core::int i) → core::int
   ;
-static method /* from org-dartlang-testcase:///patch_lib.dart */ _injectedMethod(core::int i) → core::int
+static method /* from org-dartlang-testcase:///patch_lib.ray */ _injectedMethod(core::int i) → core::int
   ;
 
 
 Extra constant evaluation status:
-Evaluated: FileUriExpression @ org-dartlang-testcase:///patch_lib.dart:8:1 -> InstanceConstant(const _Patch{})
-Evaluated: StaticGet @ org-dartlang-testcase:///patch_lib.dart:10:4 -> InstanceConstant(const _Patch{})
-Evaluated: StaticGet @ org-dartlang-testcase:///patch_lib.dart:16:4 -> InstanceConstant(const _Patch{})
-Evaluated: StaticGet @ org-dartlang-testcase:///patch_lib.dart:30:2 -> InstanceConstant(const _Patch{})
+Evaluated: FileUriExpression @ org-dartlang-testcase:///patch_lib.ray:8:1 -> InstanceConstant(const _Patch{})
+Evaluated: StaticGet @ org-dartlang-testcase:///patch_lib.ray:10:4 -> InstanceConstant(const _Patch{})
+Evaluated: StaticGet @ org-dartlang-testcase:///patch_lib.ray:16:4 -> InstanceConstant(const _Patch{})
+Evaluated: StaticGet @ org-dartlang-testcase:///patch_lib.ray:30:2 -> InstanceConstant(const _Patch{})
 Extra constant evaluation: evaluated: 6, effectively constant: 4

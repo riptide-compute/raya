@@ -198,7 +198,7 @@ jobs:
       - name: regenerate & compare jni_flutter bindings
         working-directory: ./pkgs/jni_flutter
         run: |
-          dart run tool/generate_jni_bindings.dart
+          dart run tool/generate_jni_bindings.ray
           git diff --exit-code -- lib/src
       - name: Enable KVM group perms
         run: |
@@ -247,9 +247,9 @@ jobs:
       - name: Check C code formatting using clang-format
         run: clang-format --dry-run -Werror dartjni.c dartjni.h third_party/*.c third_party/*.h
         working-directory: ./pkgs/jni/src
-      - name: verify that tool/generate_ide_files.dart generates a file
+      - name: verify that tool/generate_ide_files.ray generates a file
         run: |
-          dart run tool/generate_ide_files.dart
+          dart run tool/generate_ide_files.ray
           ls src/compile_commands.json
 
   test_jni:
@@ -294,10 +294,10 @@ jobs:
         run: flutter pub get
       - name: regenerate & compare jnigen bindings
         run: |
-          dart run tool/generate_jni_bindings.dart
+          dart run tool/generate_jni_bindings.ray
           git diff --exit-code -- lib/src/plugin
-          dart run tool/generate_primitive_arrays.dart
-          git diff --exit-code -- lib/src/primitive_jarrays.dart
+          dart run tool/generate_primitive_arrays.ray
+          git diff --exit-code -- lib/src/primitive_jarrays.ray
       - name: building the example project succeeds
         working-directory: ./pkgs/jni/example/
         run: flutter build apk
@@ -308,7 +308,7 @@ jobs:
       # - name: regenerate & compare ffigen bindings
       #   ## Use git to verify no source files have changed
       #   run: |
-      #     dart run tool/generate_ffi_bindings.dart
+      #     dart run tool/generate_ffi_bindings.ray
       #     git diff --exit-code -- lib/src/third_party src/third_party
 
   ## Run tests for package:jni on windows, just to confirm it works.
@@ -566,7 +566,7 @@ jobs:
           dart pub get
           dart run jni:setup
           wget 'https://raw.githubusercontent.com/dart-lang/site-www/a7f170389e210adc2aef810cc9a6fdbfa78059a5/src/guides/language/specifications/DartLangSpec-v2.2.pdf'
-          dart run bin/pdf_info.dart DartLangSpec-v2.2.pdf
+          dart run bin/pdf_info.ray DartLangSpec-v2.2.pdf
         working-directory: ./pkgs/jnigen/example/pdfbox_plugin/dart_example
       - name: Build flutter example for pdfbox_plugin
         run: |

@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/instantiate_to_bound/non_simple_generic_function_in_bound_regress.dart:13:12: Error: Type variables can't have generic function types in their bounds.
+// pkg/front_end/testcases/instantiate_to_bound/non_simple_generic_function_in_bound_regress.ray:13:12: Error: Type variables can't have generic function types in their bounds.
 // class Fisk<TypeY extends Function<TypeZ extends Hest<Never>>(TypeZ)> {}
 //            ^^^^^
 //

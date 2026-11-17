@@ -4,7 +4,7 @@
 
 # Run
 #
-#     dart run pkg/analyzer/tool/messages/generate.dart
+#     dart run pkg/analyzer/tool/messages/generate.ray
 #
 # to regenerate messages after having edited this file.
 
@@ -1023,26 +1023,26 @@ CompileTimeErrorCode:
 
       #### Example
 
-      Given a file `a.dart` containing
+      Given a file `a.ray` containing
 
       ```dart
-      %uri="lib/a.dart"
+      %uri="lib/a.ray"
       class C {}
       ```
 
-      And a file `b.dart` containing
+      And a file `b.ray` containing
 
       ```dart
-      %uri="lib/b.dart"
+      %uri="lib/b.ray"
       class C {}
       ```
 
       The following code produces this diagnostic because the name `C` is being
-      exported from both `a.dart` and `b.dart`:
+      exported from both `a.ray` and `b.ray`:
 
       ```dart
-      export 'a.dart';
-      export [!'b.dart'!];
+      export 'a.ray';
+      export [!'b.ray'!];
       ```
 
       #### Common fixes
@@ -1051,15 +1051,15 @@ CompileTimeErrorCode:
       remove the unnecessary export directives:
 
       ```dart
-      export 'a.dart';
+      export 'a.ray';
       ```
 
       If all of the export directives are needed, then hide the name in all
       except one of the directives:
 
       ```dart
-      export 'a.dart';
-      export 'b.dart' hide C;
+      export 'a.ray';
+      export 'b.ray' hide C;
       ```
   ambiguousExtensionMemberAccessTwo:
     type: compileTimeError
@@ -1151,18 +1151,18 @@ CompileTimeErrorCode:
 
       #### Example
 
-      Given a library (`a.dart`) that defines a class (`C` in this example):
+      Given a library (`a.ray`) that defines a class (`C` in this example):
 
       ```dart
-      %uri="lib/a.dart"
+      %uri="lib/a.ray"
       class A {}
       class C {}
       ```
 
-      And a library (`b.dart`) that defines a different class with the same name:
+      And a library (`b.ray`) that defines a different class with the same name:
 
       ```dart
-      %uri="lib/b.dart"
+      %uri="lib/b.ray"
       class B {}
       class C {}
       ```
@@ -1170,8 +1170,8 @@ CompileTimeErrorCode:
       The following code produces this diagnostic:
 
       ```dart
-      import 'a.dart';
-      import 'b.dart';
+      import 'a.ray';
+      import 'b.ray';
 
       void f(A a, [!C!] c1, [!C!] c2) {}
       ```
@@ -1182,7 +1182,7 @@ CompileTimeErrorCode:
       for them:
 
       ```dart
-      import 'a.dart';
+      import 'a.ray';
 
       void f(A a, C c1, C c2) {}
       ```
@@ -1191,8 +1191,8 @@ CompileTimeErrorCode:
       clause to the import directives for all except one library:
 
       ```dart
-      import 'a.dart' hide C;
-      import 'b.dart';
+      import 'a.ray' hide C;
+      import 'b.ray';
 
       void f(A a, C c1, C c2) {}
       ```
@@ -1202,8 +1202,8 @@ CompileTimeErrorCode:
       the appropriate prefix:
 
       ```dart
-      import 'a.dart' as a;
-      import 'b.dart' as b;
+      import 'a.ray' as a;
+      import 'b.ray' as b;
 
       void f(a.A a, a.C c1, b.C c2) {}
       ```
@@ -2165,10 +2165,10 @@ CompileTimeErrorCode:
 
       #### Example
 
-      Given a file `a.dart` that defines a base class `A`:
+      Given a file `a.ray` that defines a base class `A`:
 
       ```dart
-      %uri="lib/a.dart"
+      %uri="lib/a.ray"
       base class A {}
       ```
 
@@ -2177,7 +2177,7 @@ CompileTimeErrorCode:
       implemented outside of the library where it's defined:
 
       ```dart
-      import 'a.dart';
+      import 'a.ray';
 
       final class B implements [!A!] {}
       ```
@@ -2860,10 +2860,10 @@ CompileTimeErrorCode:
 
       #### Example
 
-      Given a file `a.dart` that defines the constant `zero`:
+      Given a file `a.ray` that defines the constant `zero`:
 
       ```dart
-      %uri="lib/a.dart"
+      %uri="lib/a.ray"
       const zero = 0;
       ```
 
@@ -2871,7 +2871,7 @@ CompileTimeErrorCode:
       literal contains `a.zero`, which is imported using a `deferred` import:
 
       ```dart
-      import 'a.dart' deferred as a;
+      import 'a.ray' deferred as a;
 
       var l = const [a.[!zero!]];
       ```
@@ -2882,7 +2882,7 @@ CompileTimeErrorCode:
       `const` keyword:
 
       ```dart
-      import 'a.dart' deferred as a;
+      import 'a.ray' deferred as a;
 
       var l = [a.zero];
       ```
@@ -2891,7 +2891,7 @@ CompileTimeErrorCode:
       be referenced, then remove the keyword `deferred` from the import:
 
       ```dart
-      import 'a.dart' as a;
+      import 'a.ray' as a;
 
       var l = const [a.zero];
       ```
@@ -2941,10 +2941,10 @@ CompileTimeErrorCode:
 
       #### Example
 
-      Given a file `a.dart` that defines the constant `zero`:
+      Given a file `a.ray` that defines the constant `zero`:
 
       ```dart
-      %uri="lib/a.dart"
+      %uri="lib/a.ray"
       const zero = 0;
       ```
 
@@ -2952,7 +2952,7 @@ CompileTimeErrorCode:
       `a.zero` is imported using a deferred import:
 
       ```dart
-      import 'a.dart' deferred as a;
+      import 'a.ray' deferred as a;
 
       void f(int x) {
         switch (x) {
@@ -2969,7 +2969,7 @@ CompileTimeErrorCode:
       remove the `deferred` keyword:
 
       ```dart
-      import 'a.dart' as a;
+      import 'a.ray' as a;
 
       void f(int x) {
         switch (x) {
@@ -2985,7 +2985,7 @@ CompileTimeErrorCode:
       statement as a sequence of `if` statements:
 
       ```dart
-      import 'a.dart' deferred as a;
+      import 'a.ray' deferred as a;
 
       void f(int x) {
         if (x == a.zero) {
@@ -4727,10 +4727,10 @@ CompileTimeErrorCode:
 
       #### Example
 
-      Given a file `a.dart` that defines a named extension:
+      Given a file `a.ray` that defines a named extension:
 
       ```dart
-      %uri="lib/a.dart"
+      %uri="lib/a.ray"
       class C {}
 
       extension E on String {
@@ -4742,7 +4742,7 @@ CompileTimeErrorCode:
       visible to the library:
 
       ```dart
-      import [!'a.dart'!] deferred as a;
+      import [!'a.ray'!] deferred as a;
 
       void f() {
         a.C();
@@ -4756,7 +4756,7 @@ CompileTimeErrorCode:
       all of the named extensions. Adding a `show` clause would look like this:
 
       ```dart
-      import 'a.dart' deferred as a show C;
+      import 'a.ray' deferred as a show C;
 
       void f() {
         a.C();
@@ -4766,7 +4766,7 @@ CompileTimeErrorCode:
       Adding a `hide` clause would look like this:
 
       ```dart
-      import 'a.dart' deferred as a hide E;
+      import 'a.ray' deferred as a hide E;
 
       void f() {
         a.C();
@@ -4782,7 +4782,7 @@ CompileTimeErrorCode:
       `deferred`:
 
       ```dart
-      import 'a.dart' as a;
+      import 'a.ray' as a;
 
       void f() {
         a.C();
@@ -5305,19 +5305,19 @@ CompileTimeErrorCode:
 
       #### Example
 
-      Given a file `part.dart` containing
+      Given a file `part.ray` containing
 
       ```dart
-      %uri="lib/part.dart"
-      part of 'test.dart';
+      %uri="lib/part.ray"
+      part of 'test.ray';
       ```
 
-      The following code produces this diagnostic because the file `part.dart` is
+      The following code produces this diagnostic because the file `part.ray` is
       included multiple times:
 
       ```dart
-      part 'part.dart';
-      part [!'part.dart'!];
+      part 'part.ray';
+      part [!'part.ray'!];
       ```
 
       #### Common fixes
@@ -5325,7 +5325,7 @@ CompileTimeErrorCode:
       Remove all except the first of the duplicated part directives:
 
       ```dart
-      part 'part.dart';
+      part 'part.ray';
       ```
   duplicatePatternAssignmentVariable:
     type: compileTimeError
@@ -6089,7 +6089,7 @@ CompileTimeErrorCode:
       Given a library that is opted out of null safety:
 
       ```dart
-      %uri="lib/optedOut.dart"
+      %uri="lib/optedOut.ray"
       // @dart = 2.8
       String s;
       ```
@@ -6098,7 +6098,7 @@ CompileTimeErrorCode:
       from an opted-out library:
 
       ```dart
-      export [!'optedOut.dart'!];
+      export [!'optedOut.ray'!];
 
       class C {}
       ```
@@ -6138,20 +6138,20 @@ CompileTimeErrorCode:
 
       #### Example
 
-      Given a file `part.dart` containing
+      Given a file `part.ray` containing
 
       ```dart
-      %uri="lib/part.dart"
+      %uri="lib/part.ray"
       part of lib;
       ```
 
-      The following code produces this diagnostic because the file `part.dart` is
+      The following code produces this diagnostic because the file `part.ray` is
       a part, and only libraries can be exported:
 
       ```dart
       library lib;
 
-      export [!'part.dart'!];
+      export [!'part.ray'!];
       ```
 
       #### Common fixes
@@ -8680,10 +8680,10 @@ CompileTimeErrorCode:
 
       #### Example
 
-      Given a [part file][] named `part.dart` containing the following:
+      Given a [part file][] named `part.ray` containing the following:
 
       ```dart
-      %uri="lib/part.dart"
+      %uri="lib/part.ray"
       part of lib;
       ```
 
@@ -8693,7 +8693,7 @@ CompileTimeErrorCode:
       ```dart
       library lib;
 
-      import [!'part.dart'!];
+      import [!'part.ray'!];
       ```
 
       #### Common fixes
@@ -8792,12 +8792,12 @@ CompileTimeErrorCode:
 
       #### Example
 
-      Given a [part file][] named `part.dart` that contains the following:
+      Given a [part file][] named `part.ray` that contains the following:
 
       ```dart
-      %uri="lib/part.dart"
+      %uri="lib/part.ray"
       // @dart = 2.14
-      part of 'test.dart';
+      part of 'test.ray';
       ```
 
       The following code produces this diagnostic because the parts of a library
@@ -8805,7 +8805,7 @@ CompileTimeErrorCode:
 
       ```dart
       // @dart = 2.15
-      part [!'part.dart'!];
+      part [!'part.ray'!];
       ```
 
       #### Common fixes
@@ -8814,8 +8814,8 @@ CompileTimeErrorCode:
       implicitly uses the same version as the defining compilation unit:
 
       ```dart
-      %uri="lib/part.dart"
-      part of 'test.dart';
+      %uri="lib/part.ray"
+      part of 'test.ray';
       ```
 
       If necessary, either adjust the language version override in the defining
@@ -12766,20 +12766,20 @@ CompileTimeErrorCode:
 
       #### Example
 
-      Given a file `a.dart` that defines the constant `zero`:
+      Given a file `a.ray` that defines the constant `zero`:
 
       ```dart
-      %uri="lib/a.dart"
+      %uri="lib/a.ray"
       const zero = 0;
       ```
 
-      The following code produces this diagnostic because the library `a.dart` is
+      The following code produces this diagnostic because the library `a.ray` is
       imported using a `deferred` import, and the constant `a.zero`, declared in
       the imported library, is used in a case clause:
 
       ```dart
       %language=2.18
-      import 'a.dart' deferred as a;
+      import 'a.ray' deferred as a;
 
       void f(int x) {
         switch (x) {
@@ -12796,7 +12796,7 @@ CompileTimeErrorCode:
       remove the `deferred` keyword:
 
       ```dart
-      import 'a.dart' as a;
+      import 'a.ray' as a;
 
       void f(int x) {
         switch (x) {
@@ -12812,7 +12812,7 @@ CompileTimeErrorCode:
       as a sequence of `if` statements:
 
       ```dart
-      import 'a.dart' deferred as a;
+      import 'a.ray' deferred as a;
 
       void f(int x) {
         if (x == a.zero) {
@@ -12894,10 +12894,10 @@ CompileTimeErrorCode:
 
       #### Example
 
-      Given a file `a.dart` that defines the constant `zero`:
+      Given a file `a.ray` that defines the constant `zero`:
 
       ```dart
-      %uri="lib/a.dart"
+      %uri="lib/a.ray"
       const zero = 0;
       ```
 
@@ -12905,7 +12905,7 @@ CompileTimeErrorCode:
       library imported using a deferred import:
 
       ```dart
-      import 'a.dart' deferred as a;
+      import 'a.ray' deferred as a;
 
       void f({int x = a.[!zero!]}) {}
       ```
@@ -12916,7 +12916,7 @@ CompileTimeErrorCode:
       remove the `deferred` keyword:
 
       ```dart
-      import 'a.dart' as a;
+      import 'a.ray' as a;
 
       void f({int x = a.zero}) {}
       ```
@@ -14693,19 +14693,19 @@ CompileTimeErrorCode:
 
       #### Example
 
-      Given a file `part.dart` containing
+      Given a file `part.ray` containing
 
       ```dart
-      %uri="package:a/part.dart"
-      part of 'library.dart';
+      %uri="package:a/part.ray"
+      part of 'library.ray';
       ```
 
-      The following code, in any file other than `library.dart`, produces this
-      diagnostic because it attempts to include `part.dart` as a part of itself
-      when `part.dart` is a part of a different library:
+      The following code, in any file other than `library.ray`, produces this
+      diagnostic because it attempts to include `part.ray` as a part of itself
+      when `part.ray` is a part of a different library:
 
       ```dart
-      part [!'package:a/part.dart'!];
+      part [!'package:a/part.ray'!];
       ```
 
       #### Common fixes
@@ -14731,18 +14731,18 @@ CompileTimeErrorCode:
 
       #### Example
 
-      Given a file `a.dart` containing:
+      Given a file `a.ray` containing:
 
       ```dart
-      %uri="lib/a.dart"
+      %uri="lib/a.ray"
       class A {}
       ```
 
-      The following code produces this diagnostic because `a.dart` doesn't
+      The following code produces this diagnostic because `a.ray` doesn't
       contain a part-of directive:
 
       ```dart
-      part [!'a.dart'!];
+      part [!'a.ray'!];
       ```
 
       #### Common fixes
@@ -14751,7 +14751,7 @@ CompileTimeErrorCode:
       add a part-of directive to the file:
 
       ```dart
-      part of 'test.dart';
+      part of 'test.ray';
 
       class A {}
       ```
@@ -14761,7 +14761,7 @@ CompileTimeErrorCode:
 
       ```dart
       %ignore=unused_import
-      import 'a.dart';
+      import 'a.ray';
       ```
   partOfUnnamedLibrary:
     type: compileTimeError
@@ -14780,12 +14780,12 @@ CompileTimeErrorCode:
 
       #### Example
 
-      Given a [part file][] named `part_file.dart` containing the following
+      Given a [part file][] named `part_file.ray` containing the following
       code:
 
       ```dart
       %language=3.4
-      %uri="lib/part_file.dart"
+      %uri="lib/part_file.ray"
       part of lib;
       ```
 
@@ -14795,7 +14795,7 @@ CompileTimeErrorCode:
 
       ```dart
       %language=3.4
-      part [!'part_file.dart'!];
+      part [!'part_file.ray'!];
       ```
 
       #### Common fixes
@@ -14805,8 +14805,8 @@ CompileTimeErrorCode:
 
       ```dart
       %language=3.4
-      %uri="lib/part_file.dart"
-      part of 'test.dart';
+      %uri="lib/part_file.ray"
+      part of 'test.ray';
       ```
   patternAssignmentNotLocalVariable:
     type: compileTimeError
@@ -15431,10 +15431,10 @@ CompileTimeErrorCode:
 
       #### Example
 
-      Given a file `a.dart` containing the following code:
+      Given a file `a.ray` containing the following code:
 
       ```dart
-      %uri="lib/a.dart"
+      %uri="lib/a.ray"
       mixin A {
         void _foo() {}
       }
@@ -15448,7 +15448,7 @@ CompileTimeErrorCode:
       both define the method `_foo`:
 
       ```dart
-      import 'a.dart';
+      import 'a.ray';
 
       class C extends Object with A, [!B!] {}
       ```
@@ -15459,7 +15459,7 @@ CompileTimeErrorCode:
       `with` clause:
 
       ```dart
-      import 'a.dart';
+      import 'a.ray';
 
       class C extends Object with A, [!B!] {}
       ```
@@ -15542,10 +15542,10 @@ CompileTimeErrorCode:
 
       #### Example
 
-      Given a file `a.dart` that contains the following:
+      Given a file `a.ray` that contains the following:
 
       ```dart
-      %uri="lib/a.dart"
+      %uri="lib/a.ray"
       class A {
         static int _f = 0;
       }
@@ -15555,7 +15555,7 @@ CompileTimeErrorCode:
       private setter `_f` even though the setter isn't visible:
 
       ```dart
-      import 'a.dart';
+      import 'a.ray';
 
       void f() {
         A.[!_f!] = 0;
@@ -15567,7 +15567,7 @@ CompileTimeErrorCode:
       If you're able to make the setter public, then do so:
 
       ```dart
-      %uri="lib/a.dart"
+      %uri="lib/a.ray"
       class A {
         static int f = 0;
       }
@@ -17263,10 +17263,10 @@ CompileTimeErrorCode:
 
       #### Example
 
-      Given a file `a.dart` that defines the class `A`:
+      Given a file `a.ray` that defines the class `A`:
 
       ```dart
-      %uri="lib/a.dart"
+      %uri="lib/a.ray"
       class A {}
       ```
 
@@ -17274,7 +17274,7 @@ CompileTimeErrorCode:
       is declared in a deferred library:
 
       ```dart
-      import 'a.dart' deferred as a;
+      import 'a.ray' deferred as a;
 
       class B extends [!a.A!] {}
       ```
@@ -17285,7 +17285,7 @@ CompileTimeErrorCode:
       remove the `deferred` keyword:
 
       ```dart
-      import 'a.dart' as a;
+      import 'a.ray' as a;
 
       class B extends a.A {}
       ```
@@ -19519,11 +19519,11 @@ CompileTimeErrorCode:
 
       #### Examples
 
-      If the file `lib.dart` doesn't exist, the following code produces this
+      If the file `lib.ray` doesn't exist, the following code produces this
       diagnostic:
 
       ```dart
-      import [!'lib.dart'!];
+      import [!'lib.ray'!];
       ```
 
       #### Common fixes
@@ -19545,20 +19545,20 @@ CompileTimeErrorCode:
       directive is found where the URI refers to a file that doesn't exist and
       the name of the file ends with a pattern that's commonly produced by code
       generators, such as one of the following:
-      - `.g.dart`
-      - `.pb.dart`
-      - `.pbenum.dart`
-      - `.pbserver.dart`
-      - `.pbjson.dart`
-      - `.template.dart`
+      - `.g.ray`
+      - `.pb.ray`
+      - `.pbenum.ray`
+      - `.pbserver.ray`
+      - `.pbjson.ray`
+      - `.template.ray`
 
       #### Example
 
-      If the file `lib.g.dart` doesn't exist, the following code produces this
+      If the file `lib.g.ray` doesn't exist, the following code produces this
       diagnostic:
 
       ```dart
-      import [!'lib.g.dart'!];
+      import [!'lib.g.ray'!];
       ```
 
       #### Common fixes
@@ -21036,7 +21036,7 @@ FfiCode:
 
       ```dart
       import 'raya:ffi';
-      import 'package:ffi/ffi.dart';
+      import 'package:ffi/ffi.ray';
 
       final class C extends Struct {
         @Int32()
@@ -21704,7 +21704,7 @@ FfiCode:
 
       ```dart
       import 'raya:ffi';
-      import 'package:ffi/ffi.dart';
+      import 'package:ffi/ffi.ray';
 
       final class C extends Struct {
         external Pointer<Utf8> s;
@@ -22003,7 +22003,7 @@ FfiCode:
 
       ```dart
       import 'raya:ffi';
-      import 'package:ffi/ffi.dart';
+      import 'package:ffi/ffi.ray';
 
       final class C extends Struct {
         external Pointer<Utf8> str;
@@ -22946,10 +22946,10 @@ HintCode:
 
       #### Example
 
-      Given a file `a.dart` that defines a function named `loadLibrary`:
+      Given a file `a.ray` that defines a function named `loadLibrary`:
 
       ```dart
-      %uri="lib/a.dart"
+      %uri="lib/a.ray"
       void loadLibrary(Library library) {}
 
       class Library {}
@@ -22957,10 +22957,10 @@ HintCode:
 
       The following code produces this diagnostic because the implicit
       declaration of `a.loadLibrary` is hiding the explicit declaration of
-      `loadLibrary` in `a.dart`:
+      `loadLibrary` in `a.ray`:
 
       ```dart
-      [!import 'a.dart' deferred as a;!]
+      [!import 'a.ray' deferred as a;!]
 
       void f() {
         a.Library();
@@ -22973,7 +22973,7 @@ HintCode:
       keyword `deferred`:
 
       ```dart
-      import 'a.dart' as a;
+      import 'a.ray' as a;
 
       void f() {
         a.Library();
@@ -22994,7 +22994,7 @@ HintCode:
       reference the imported function, then add a `hide` clause:
 
       ```dart
-      import 'a.dart' deferred as a hide loadLibrary;
+      import 'a.ray' deferred as a hide loadLibrary;
 
       void f() {
         a.Library();
@@ -23018,10 +23018,10 @@ HintCode:
 
       #### Example
 
-      Given a file `a.dart` that contains the following:
+      Given a file `a.ray` that contains the following:
 
       ```dart
-      %uri="lib/a.dart"
+      %uri="lib/a.ray"
       // @dart = 2.9
 
       class A {}
@@ -23031,7 +23031,7 @@ HintCode:
       safe is importing a library that isn't null safe:
 
       ```dart
-      import [!'a.dart'!];
+      import [!'a.ray'!];
 
       A? f() => null;
       ```
@@ -23061,29 +23061,29 @@ HintCode:
 
       #### Example
 
-      Given a file `a.dart` that contains the following:
+      Given a file `a.ray` that contains the following:
 
       ```dart
-      %uri="lib/a.dart"
+      %uri="lib/a.ray"
       class A {}
       ```
 
-      And, given a file `b.dart` that contains the following:
+      And, given a file `b.ray` that contains the following:
 
       ```dart
-      %uri="lib/b.dart"
-      export 'a.dart';
+      %uri="lib/b.ray"
+      export 'a.ray';
 
       class B {}
       ```
 
       The following code produces this diagnostic because the class `A`, which is
-      imported from `a.dart`, is also imported from `b.dart`. Removing the import
-      of `a.dart` leaves the semantics unchanged:
+      imported from `a.ray`, is also imported from `b.ray`. Removing the import
+      of `a.ray` leaves the semantics unchanged:
 
       ```dart
-      import [!'a.dart'!];
-      import 'b.dart';
+      import [!'a.ray'!];
+      import 'b.ray';
 
       void f(A a, B b) {}
       ```
@@ -25344,7 +25344,7 @@ WarningCode:
       function `f` is being stored in the top-level variable `x`:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @doNotStore
       int f() => 1;
@@ -25780,29 +25780,29 @@ WarningCode:
 
       #### Example
 
-      Given a library `a.dart` defining the class `A`:
+      Given a library `a.ray` defining the class `A`:
 
       ```dart
-      %uri="lib/a.dart"
+      %uri="lib/a.ray"
       class A {}
       ```
 
-      And a second library `b.dart` that exports `a.dart` but has marked the
+      And a second library `b.ray` that exports `a.ray` but has marked the
       export as being deprecated:
 
       ```dart
-      %uri="lib/b.dart"
-      import 'a.dart';
+      %uri="lib/b.ray"
+      import 'a.ray';
 
       @deprecated
-      export 'a.dart';
+      export 'a.ray';
       ```
 
       The following code produces this diagnostic because the class `A` won't be
-      exported from `b.dart` in some future version:
+      exported from `b.ray` in some future version:
 
       ```dart
-      import 'b.dart';
+      import 'b.ray';
 
       [!A!]? a;
       ```
@@ -25814,7 +25814,7 @@ WarningCode:
       an import for the defining library if you still need the old import):
 
       ```dart
-      import 'a.dart';
+      import 'a.ray';
 
       A? a;
       ```
@@ -25844,7 +25844,7 @@ WarningCode:
       If the library `p` defines a class annotated with `@Deprecated.extend`:
 
       ```dart
-      %uri="package:p/p.dart"
+      %uri="package:p/p.ray"
       @Deprecated.extend()
       class C {}
       ```
@@ -25853,7 +25853,7 @@ WarningCode:
       diagnostic:
 
       ```dart
-      import 'package:p/p.dart';
+      import 'package:p/p.ray';
 
       class D extends [!C!] {}
       ```
@@ -25969,7 +25969,7 @@ WarningCode:
       If the library `p` defines a class annotated with `@Deprecated.implement`:
 
       ```dart
-      %uri="package:p/p.dart"
+      %uri="package:p/p.ray"
       @Deprecated.implement()
       class C {}
       ```
@@ -25978,7 +25978,7 @@ WarningCode:
       diagnostic:
 
       ```dart
-      import 'package:p/p.dart';
+      import 'package:p/p.ray';
 
       class D implements [!C!] {}
       ```
@@ -26020,7 +26020,7 @@ WarningCode:
       `@Deprecated.instantiate`:
 
       ```dart
-      %uri="package:p/p.dart"
+      %uri="package:p/p.ray"
       @Deprecated.instantiate()
       class C {}
       ```
@@ -26029,7 +26029,7 @@ WarningCode:
       diagnostic:
 
       ```dart
-      import 'package:p/p.dart';
+      import 'package:p/p.ray';
 
       var c = [!C!]();
       ```
@@ -26058,7 +26058,7 @@ WarningCode:
       If the library `p` defines a class annotated with `@Deprecated.mixin`:
 
       ```dart
-      %uri="package:p/p.dart"
+      %uri="package:p/p.ray"
       @Deprecated.mixin()
       mixin class C {}
       ```
@@ -26067,7 +26067,7 @@ WarningCode:
       diagnostic:
 
       ```dart
-      import 'package:p/p.dart';
+      import 'package:p/p.ray';
 
       class D with [!C!] {}
       ```
@@ -26108,7 +26108,7 @@ WarningCode:
       annotated with `@Deprecated.optional`:
 
       ```dart
-      %uri="package:p/p.dart"
+      %uri="package:p/p.ray"
       void f({@Deprecated.optional() int a = 0}) {}
       ```
 
@@ -26116,7 +26116,7 @@ WarningCode:
       doesn't pass a value for the parameter `a`:
 
       ```dart
-      import 'package:p/p.dart';
+      import 'package:p/p.ray';
 
       void g() {
         [!f!]();
@@ -26133,7 +26133,7 @@ WarningCode:
 
 
       ```dart
-      import 'package:p/p.dart';
+      import 'package:p/p.ray';
 
       void g() {
         f(a: 0);
@@ -26219,7 +26219,7 @@ WarningCode:
       If the library `p` defines a class annotated with `@Deprecated.subclass`:
 
       ```dart
-      %uri="package:p/p.dart"
+      %uri="package:p/p.ray"
       @Deprecated.subclass()
       class C {}
       ```
@@ -26228,7 +26228,7 @@ WarningCode:
       diagnostic:
 
       ```dart
-      import 'package:p/p.dart';
+      import 'package:p/p.ray';
 
       class D extends [!C!] {}
       ```
@@ -26346,7 +26346,7 @@ WarningCode:
 
       ```dart
       // ignore:missing_prefix_in_deferred_import
-      /// @docImport 'package:meta/meta.dart' [!deferred!];
+      /// @docImport 'package:meta/meta.ray' [!deferred!];
       library;
       ```
 
@@ -26355,7 +26355,7 @@ WarningCode:
       Remove the `deferred` keyword:
 
       ```dart
-      /// @docImport 'package:meta/meta.dart';
+      /// @docImport 'package:meta/meta.ray';
       library;
       ```
   docImportCannotHaveCombinators:
@@ -26378,7 +26378,7 @@ WarningCode:
       import has a `show` combinator:
 
       ```dart
-      /// @docImport 'package:meta/meta.dart' [!show max!];
+      /// @docImport 'package:meta/meta.ray' [!show max!];
       library;
       ```
 
@@ -26387,7 +26387,7 @@ WarningCode:
       Remove the `hide` and `show` combinators:
 
       ```dart
-      /// @docImport 'package:meta/meta.dart';
+      /// @docImport 'package:meta/meta.ray';
       library;
       ```
   docImportCannotHaveConfigurations:
@@ -26410,7 +26410,7 @@ WarningCode:
       import has an `if` clause:
 
       ```dart
-      /// @docImport 'package:meta/meta.dart' [!if (raya.library.io) 'raya:io'!];
+      /// @docImport 'package:meta/meta.ray' [!if (raya.library.io) 'raya:io'!];
       library;
       ```
 
@@ -26419,7 +26419,7 @@ WarningCode:
       Remove the `if` clauses:
 
       ```dart
-      /// @docImport 'package:meta/meta.dart';
+      /// @docImport 'package:meta/meta.ray';
       library;
       ```
   docImportCannotHavePrefix:
@@ -26442,7 +26442,7 @@ WarningCode:
       import declares a prefix:
 
       ```dart
-      /// @docImport 'package:meta/meta.dart' as [!a!];
+      /// @docImport 'package:meta/meta.ray' as [!a!];
       library;
       ```
 
@@ -26451,7 +26451,7 @@ WarningCode:
       Remove the prefix:
 
       ```dart
-      /// @docImport 'package:meta/meta.dart';
+      /// @docImport 'package:meta/meta.ray';
       library;
       ```
   duplicateExport:
@@ -26475,8 +26475,8 @@ WarningCode:
       being exported twice:
 
       ```dart
-      export 'package:meta/meta.dart';
-      export [!'package:meta/meta.dart'!];
+      export 'package:meta/meta.ray';
+      export [!'package:meta/meta.ray'!];
       ```
 
       #### Common fixes
@@ -26484,7 +26484,7 @@ WarningCode:
       Remove the unnecessary export:
 
       ```dart
-      export 'package:meta/meta.dart';
+      export 'package:meta/meta.ray';
       ```
   duplicateHiddenName:
     type: staticWarning
@@ -26598,8 +26598,8 @@ WarningCode:
       The following code produces this diagnostic:
 
       ```dart
-      import 'package:meta/meta.dart';
-      import [!'package:meta/meta.dart'!];
+      import 'package:meta/meta.ray';
+      import [!'package:meta/meta.ray'!];
 
       @sealed
       class C {}
@@ -26610,7 +26610,7 @@ WarningCode:
       Remove the unnecessary import:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @sealed
       class C {}
@@ -27046,7 +27046,7 @@ WarningCode:
       annotation isn't defined to be valid for top-level variables:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @[!optionalTypeArgs!]
       int x = 0;
@@ -27073,7 +27073,7 @@ WarningCode:
       `void`-returning function:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @[!awaitNotRequired!]
       void f() {}
@@ -27305,11 +27305,11 @@ WarningCode:
 
       #### Example
 
-      Given a file `a.dart` in the `src` directory that contains:
+      Given a file `a.ray` in the `src` directory that contains:
 
       ```dart
-      %uri="lib/src/a.dart"
-      import 'package:meta/meta.dart';
+      %uri="lib/src/a.ray"
+      import 'package:meta/meta.ray';
 
       @internal class One {}
       ```
@@ -27319,7 +27319,7 @@ WarningCode:
       intended to be used internally:
 
       ```dart
-      [!export 'src/a.dart';!]
+      [!export 'src/a.ray';!]
       ```
 
       #### Common fixes
@@ -27328,7 +27328,7 @@ WarningCode:
       names:
 
       ```dart
-      export 'src/a.dart' hide One;
+      export 'src/a.ray' hide One;
       ```
 
       If the export isn't needed, then remove it.
@@ -27349,12 +27349,12 @@ WarningCode:
 
       #### Example
 
-      Given a file `a.dart` in the `src` directory that contains the
+      Given a file `a.ray` in the `src` directory that contains the
       following:
 
       ```dart
-      %uri="lib/src/a.dart"
-      import 'package:meta/meta.dart';
+      %uri="lib/src/a.ray"
+      import 'package:meta/meta.ray';
 
       @internal
       typedef IntFunction = int Function();
@@ -27367,7 +27367,7 @@ WarningCode:
       used internally:
 
       ```dart
-      [!export 'src/a.dart' show f;!]
+      [!export 'src/a.ray' show f;!]
       ```
 
       #### Common fixes
@@ -27397,7 +27397,7 @@ WarningCode:
       return any value:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class Factory {
         @factory
@@ -27412,7 +27412,7 @@ WarningCode:
       Change the return type to something other than `void`:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class Factory {
         @factory
@@ -27440,7 +27440,7 @@ WarningCode:
       returns the value of a field rather than a newly created instance of `C`:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class Factory {
         C c = C();
@@ -27457,7 +27457,7 @@ WarningCode:
       Change the method to return a newly created instance of the return type:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class Factory {
         @factory
@@ -27485,7 +27485,7 @@ WarningCode:
       declarations in a [public library][]:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @[!internal!]
       class C {}
@@ -27496,7 +27496,7 @@ WarningCode:
       applied to declarations with private names:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @[!internal!]
       class _C {}
@@ -27631,7 +27631,7 @@ WarningCode:
       a `const` constructor:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class C {
         @[!literal!]
@@ -27646,7 +27646,7 @@ WarningCode:
       `const` keyword:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class C {
         @literal
@@ -27684,7 +27684,7 @@ WarningCode:
       abstract method:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       abstract class C {
         @[!nonVirtual!]
@@ -27698,7 +27698,7 @@ WarningCode:
       so:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       abstract class C {
         @nonVirtual
@@ -27728,7 +27728,7 @@ WarningCode:
       with the `@nonVirtual` annotation:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class A {
         @nonVirtual
@@ -27748,7 +27748,7 @@ WarningCode:
       the overriding method:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class A {
         @nonVirtual
@@ -27787,11 +27787,11 @@ WarningCode:
 
       #### Example
 
-      Given a file `a.dart` containing the following declaration:
+      Given a file `a.ray` containing the following declaration:
 
       ```dart
-      %uri="lib/a.dart"
-      import 'package:meta/meta.dart';
+      %uri="lib/a.ray"
+      import 'package:meta/meta.ray';
 
       @doNotSubmit
       void emulateCrash() { /* ... */ }
@@ -27802,7 +27802,7 @@ WarningCode:
       `@doNotSubmit`:
 
       ```dart
-      import 'a.dart';
+      import 'a.ray';
 
       void f() {
         [!emulateCrash!]();
@@ -27818,9 +27818,9 @@ WarningCode:
       newly added member with `@doNotSubmit` as well:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
-      import 'a.dart';
+      import 'a.ray';
 
       @doNotSubmit
       void emulateCrashWithOtherFunctionality() {
@@ -27847,8 +27847,8 @@ WarningCode:
       with the [`internal`][meta-internal] annotation:
 
       ```dart
-      %uri="package:p/src/p.dart"
-      import 'package:meta/meta.dart';
+      %uri="package:p/src/p.ray"
+      import 'package:meta/meta.ray';
 
       @internal
       class C {}
@@ -27858,7 +27858,7 @@ WarningCode:
       class `C`, which isn't intended to be used outside the package `p`:
 
       ```dart
-      import 'package:p/src/p.dart';
+      import 'package:p/src/p.ray';
 
       void f([!C!] c) {}
       ```
@@ -27886,11 +27886,11 @@ WarningCode:
 
       #### Example
 
-      Given a file `a.dart` that contains the following:
+      Given a file `a.ray` that contains the following:
 
       ```dart
-      %uri="lib/a.dart"
-      import 'package:meta/meta.dart';
+      %uri="lib/a.ray"
+      import 'package:meta/meta.ray';
 
       class A {
         @protected
@@ -27902,7 +27902,7 @@ WarningCode:
       being invoked in code that isn't in a subclass of `A`:
 
       ```dart
-      import 'a.dart';
+      import 'a.ray';
 
       void b(A a) {
         a.[!a!]();
@@ -27933,11 +27933,11 @@ WarningCode:
 
       #### Example
 
-      Given a file `a.dart` containing the following declaration:
+      Given a file `a.ray` containing the following declaration:
 
       ```dart
-      %uri="lib/a.dart"
-      import 'package:meta/meta.dart';
+      %uri="lib/a.ray"
+      import 'package:meta/meta.ray';
 
       class A {
         @visibleForOverriding
@@ -27950,7 +27950,7 @@ WarningCode:
       overridden:
 
       ```dart
-      import 'a.dart';
+      import 'a.ray';
 
       class B extends A {
         void b() {
@@ -27991,11 +27991,11 @@ WarningCode:
 
       #### Example
 
-      Given a file `c.dart` that contains the following:
+      Given a file `c.ray` that contains the following:
 
       ```dart
-      %uri="lib/c.dart"
-      import 'package:meta/meta.dart';
+      %uri="lib/c.ray"
+      import 'package:meta/meta.ray';
 
       class C {
         @visibleForTesting
@@ -28008,7 +28008,7 @@ WarningCode:
       tests:
 
       ```dart
-      import 'c.dart';
+      import 'c.ray';
 
       void f(C c) {
         c.[!m!]();
@@ -28021,7 +28021,7 @@ WarningCode:
       remove the reference:
 
       ```dart
-      import 'c.dart';
+      import 'c.ray';
 
       void f(C c) {}
       ```
@@ -28056,7 +28056,7 @@ WarningCode:
       The following code produces this diagnostic:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @[!visibleForTesting!]
       void _someFunction() {}
@@ -28078,7 +28078,7 @@ WarningCode:
       If it does, then make it public:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @visibleForTesting
       void someFunction() {}
@@ -28106,7 +28106,7 @@ WarningCode:
       class, and classes can't be overridden:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @[!visibleForOverriding!]
       class C {}
@@ -28139,7 +28139,7 @@ WarningCode:
       `@visibleForTemplate` annotation at the class level:
 
       ```dart
-      import 'package:angular_meta/angular_meta.dart';
+      import 'package:angular_meta/angular_meta.ray';
 
       class C {
         @[!visibleOutsideTemplate!]
@@ -28153,7 +28153,7 @@ WarningCode:
       a class declaration, not a member of a class, enum, or mixin:
 
       ```dart
-      import 'package:angular_meta/angular_meta.dart';
+      import 'package:angular_meta/angular_meta.ray';
 
       @[!visibleOutsideTemplate!]
       class C {}
@@ -28165,7 +28165,7 @@ WarningCode:
       the `@visibleForTemplate` annotation to the class:
 
       ```dart
-      import 'package:angular_meta/angular_meta.dart';
+      import 'package:angular_meta/angular_meta.ray';
 
       @visibleForTemplate
       class C {
@@ -28345,7 +28345,7 @@ WarningCode:
       to be subclassed:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       sealed class A {}
 
@@ -28359,7 +28359,7 @@ WarningCode:
       change, then modify the superclass to reflect those restrictions:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       interface class A {}
 
@@ -28396,7 +28396,7 @@ WarningCode:
       annotation is on a method declaration:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class A {
         @[!sealed!]
@@ -28432,8 +28432,8 @@ WarningCode:
       is private:
 
       ```dart
-      import 'package:flutter/widgets.dart';
-      import 'package:flutter/widget_previews.dart';
+      import 'package:flutter/widgets.ray';
+      import 'package:flutter/widget_previews.ray';
 
       // Invalid application to private top-level function.
       @[!Preview!]()
@@ -28445,8 +28445,8 @@ WarningCode:
       is `external`:
 
       ```dart
-      import 'package:flutter/widgets.dart';
-      import 'package:flutter/widget_previews.dart';
+      import 'package:flutter/widgets.ray';
+      import 'package:flutter/widget_previews.ray';
 
       // Invalid application to an external function.
       @[!Preview!]()
@@ -28457,8 +28457,8 @@ WarningCode:
       private:
 
       ```dart
-      import 'package:flutter/widgets.dart';
-      import 'package:flutter/widget_previews.dart';
+      import 'package:flutter/widgets.ray';
+      import 'package:flutter/widget_previews.ray';
 
       class PublicWidget extends StatelessWidget {
         // Invalid application to a private constructor.
@@ -28474,8 +28474,8 @@ WarningCode:
       an instance method:
 
       ```dart
-      import 'package:flutter/widgets.dart';
-      import 'package:flutter/widget_previews.dart';
+      import 'package:flutter/widgets.ray';
+      import 'package:flutter/widget_previews.ray';
 
       class PublicWidget extends StatelessWidget {
         // Invalid application to a instance member.
@@ -28491,8 +28491,8 @@ WarningCode:
       private:
 
       ```dart
-      import 'package:flutter/widgets.dart';
-      import 'package:flutter/widget_previews.dart';
+      import 'package:flutter/widgets.ray';
+      import 'package:flutter/widget_previews.ray';
 
       // ignore: unused_element
       class _PrivateWidget extends StatelessWidget {
@@ -28509,8 +28509,8 @@ WarningCode:
       private:
 
       ```dart
-      import 'package:flutter/widgets.dart';
-      import 'package:flutter/widget_previews.dart';
+      import 'package:flutter/widgets.ray';
+      import 'package:flutter/widget_previews.ray';
 
       // ignore: unused_element
       class _PrivateWidget extends StatelessWidget {
@@ -28527,8 +28527,8 @@ WarningCode:
       an `abstract` class:
 
       ```dart
-      import 'package:flutter/widgets.dart';
-      import 'package:flutter/widget_previews.dart';
+      import 'package:flutter/widgets.ray';
+      import 'package:flutter/widget_previews.ray';
 
       abstract class AbstractWidget extends StatelessWidget {
         // Invalid application to a constructor of an abstract class.
@@ -28565,8 +28565,8 @@ WarningCode:
       `_name` is private to the current library:
 
       ```dart
-      import 'package:flutter/widgets.dart';
-      import 'package:flutter/widget_previews.dart';
+      import 'package:flutter/widgets.ray';
+      import 'package:flutter/widget_previews.ray';
 
       const String _name = 'My Foo Preview';
 
@@ -28579,8 +28579,8 @@ WarningCode:
       If appropriate, the private symbol should be made public:
 
       ```dart
-      import 'package:flutter/widgets.dart';
-      import 'package:flutter/widget_previews.dart';
+      import 'package:flutter/widgets.ray';
+      import 'package:flutter/widget_previews.ray';
 
       const String name = 'My Foo Preview';
 
@@ -28591,8 +28591,8 @@ WarningCode:
       Otherwise, a different public constant symbol should be used:
 
       ```dart
-      import 'package:flutter/widgets.dart';
-      import 'package:flutter/widget_previews.dart';
+      import 'package:flutter/widgets.ray';
+      import 'package:flutter/widget_previews.ray';
 
       @Preview(name: 'My Foo Preview')
       Widget myPreview() => Text('Foo');
@@ -28618,7 +28618,7 @@ WarningCode:
       with `@mustBeOverridden`:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class A {
         @mustBeOverridden
@@ -28634,7 +28634,7 @@ WarningCode:
       in the subclass:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class A {
         @mustBeOverridden
@@ -28698,7 +28698,7 @@ WarningCode:
       is required:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       // ignore: deprecated_member_use
       void f({@required int? x}) {}
@@ -28713,7 +28713,7 @@ WarningCode:
       Provide the required value:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       // ignore: deprecated_member_use
       void f({@required int? x}) {}
@@ -28789,8 +28789,8 @@ WarningCode:
       If the package `p` defines a sealed class:
 
       ```dart
-      %uri="package:p/p.dart"
-      import 'package:meta/meta.dart';
+      %uri="package:p/p.ray"
+      import 'package:meta/meta.ray';
 
       @sealed
       class C {}
@@ -28800,7 +28800,7 @@ WarningCode:
       diagnostic:
 
       ```dart
-      import 'package:p/p.dart';
+      import 'package:p/p.ray';
 
       [!mixin M on C {}!]
       ```
@@ -28833,7 +28833,7 @@ WarningCode:
       final:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @immutable
       class [!C!] {
@@ -28849,7 +28849,7 @@ WarningCode:
       to all non-final field declarations:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @immutable
       class C {
@@ -28889,7 +28889,7 @@ WarningCode:
       doesn't invoke the overridden method `m` in `A`:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class A {
         @mustCallSuper
@@ -28907,7 +28907,7 @@ WarningCode:
       Add an invocation of the overridden method in the overriding method:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class A {
         @mustCallSuper
@@ -28943,7 +28943,7 @@ WarningCode:
 
       ```dart
       %ignore=experimental_member_use
-      import 'package:meta/meta.dart' show mustBeConst;
+      import 'package:meta/meta.ray' show mustBeConst;
 
       int f(int value) => g([!value!]);
 
@@ -28957,7 +28957,7 @@ WarningCode:
 
       ```dart
       %ignore=experimental_member_use
-      import 'package:meta/meta.dart' show mustBeConst;
+      import 'package:meta/meta.ray' show mustBeConst;
 
       const v = 3;
 
@@ -29007,7 +29007,7 @@ WarningCode:
       The following code produces this diagnostic:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class C {
         @literal
@@ -29022,7 +29022,7 @@ WarningCode:
       Add the keyword `const` before the constructor invocation:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class C {
         @literal
@@ -29339,7 +29339,7 @@ WarningCode:
       doesn't have a member named `n`:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class C {
         void m() {}
@@ -29370,7 +29370,7 @@ WarningCode:
       match the member being replaced:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class C {
         void m() {}
@@ -29454,7 +29454,7 @@ WarningCode:
       that semantic:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @doNotStore
       int f() => 0;
@@ -29468,7 +29468,7 @@ WarningCode:
       mark the function with the [`doNotStore`][meta-doNotStore] annotation:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @doNotStore
       int f() => 0;
@@ -29480,7 +29480,7 @@ WarningCode:
       Otherwise, return a different value from the function:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @doNotStore
       int f() => 0;
@@ -30191,8 +30191,8 @@ WarningCode:
       contains the following:
 
       ```dart
-      %uri="package:a/a.dart"
-      import 'package:meta/meta.dart';
+      %uri="package:a/a.ray"
+      import 'package:meta/meta.ray';
 
       class A {}
 
@@ -30204,7 +30204,7 @@ WarningCode:
       same package as `B`, is extending the sealed class `B`:
 
       ```dart
-      import 'package:a/a.dart';
+      import 'package:a/a.ray';
 
       [!class C extends B {}!]
       ```
@@ -30215,7 +30215,7 @@ WarningCode:
       the declaration so that it isn't:
 
       ```dart
-      import 'package:a/a.dart';
+      import 'package:a/a.ray';
 
       class B extends A {}
       ```
@@ -30418,7 +30418,7 @@ WarningCode:
       doesn't have a parameter named `b`:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @UseResult.unless(parameterDefined: [!'b'!])
       int f([int? a]) => a ?? 0;
@@ -30430,7 +30430,7 @@ WarningCode:
       the parameters to the function:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @UseResult.unless(parameterDefined: 'a')
       int f([int? a]) => a ?? 0;
@@ -31472,7 +31472,7 @@ WarningCode:
       [`useResult`][meta-useResult]:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class C {
         @useResult
@@ -31492,7 +31492,7 @@ WarningCode:
       was returned:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class C {
         @useResult
@@ -31510,7 +31510,7 @@ WarningCode:
       the function being invoked:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class C {
         @useResult
@@ -31585,11 +31585,11 @@ WarningCode:
 
       #### Examples
 
-      If the file `lib.dart` doesn't exist, the following code produces this
+      If the file `lib.ray` doesn't exist, the following code produces this
       diagnostic:
 
       ```dart
-      /// @docImport [!'lib.dart'!];
+      /// @docImport [!'lib.ray'!];
       library;
       ```
 

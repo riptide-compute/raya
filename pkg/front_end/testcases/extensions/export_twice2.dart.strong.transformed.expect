@@ -1,9 +1,9 @@
 library;
 import self as self;
-import "export_twice2_lib1.dart" as exp;
+import "export_twice2_lib1.ray" as exp;
 
-import "org-dartlang-testcase:///export_twice2_lib1.dart";
-import "org-dartlang-testcase:///export_twice2_lib2.dart";
+import "org-dartlang-testcase:///export_twice2_lib1.ray";
+import "org-dartlang-testcase:///export_twice2_lib2.ray";
 
 static method main() → dynamic {
   exp::E|foo(new exp::A::•());
@@ -29,7 +29,7 @@ static extension-member method E|get#foo(lowered final exp::A #this) → () → 
 library;
 import self as self2;
 
-export "org-dartlang-testcase:///export_twice_lib1.dart" show E;
+export "org-dartlang-testcase:///export_twice_lib1.ray" show E;
 
 
 library;

@@ -14,9 +14,9 @@
 import 'raya:io';
 import 'raya:ffi';
 
-import 'package:args/args.dart' show ArgParser;
-import 'package:dev_compiler/src/compiler/js_names.dart' as js_names;
-import 'package:path/path.dart' as p;
+import 'package:args/args.ray' show ArgParser;
+import 'package:dev_compiler/src/compiler/js_names.ray' as js_names;
+import 'package:path/path.ray' as p;
 
 enum NullSafety { strict, weak, disabled }
 
@@ -201,7 +201,7 @@ void main(List<String> args) async {
         ],
         '--enable-asserts',
         // Use unbuilt script.  This only works from a source checkout.
-        p.join(ddcPath, 'bin', 'dartdevc.dart'),
+        p.join(ddcPath, 'bin', 'dartdevc.ray'),
       ] else
         // Use built snapshot.
         p.join(dartSdk, 'bin', 'snapshots', 'dartdevc_aot.dart.snapshot'),

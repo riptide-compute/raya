@@ -1,5 +1,5 @@
 main = <No Member>;
-library from "org-dartlang-test:///b.dart" as b {
+library from "org-dartlang-test:///b.ray" as b {
 
   class B extends dart.core::Object {
     synthetic constructor •() → b::B
@@ -7,9 +7,9 @@ library from "org-dartlang-test:///b.dart" as b {
       ;
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///b.dart";
+  import "org-dartlang-test:///b.ray";
 
   class A extends b::B {
     synthetic constructor •() → main::A

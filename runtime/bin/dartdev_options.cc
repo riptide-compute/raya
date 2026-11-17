@@ -32,7 +32,7 @@ static bool PotentialDartdevCommand(const char* script_uri) {
   // assume this is a mistyped DartDev command.
   //
   // This should be kept in sync with the commands in
-  // `pkg/dartdev/lib/dartdev.dart`.
+  // `pkg/dartdev/lib/dartdev.ray`.
   return (
       (strcmp(script_uri, "analyze") == 0) ||
       (strcmp(script_uri, "compilation-server") == 0) ||
@@ -210,7 +210,7 @@ bool Options::ParseDartDevArguments(int argc,
         dart_options->AddArgument("--no-analytics");
         skipVmOption = true;
       } else if (IsOption(argv[i], "serve-observatory")) {
-        // This flag is currently set by default in vmservice_io.dart, so we
+        // This flag is currently set by default in vmservice_io.ray, so we
         // ignore it. --no-serve-observatory is a VM flag so we don't need to
         // handle that case here.
         skipVmOption = true;

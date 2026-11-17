@@ -1,7 +1,7 @@
 {
   "constants": [
     {
-      "message": "The definition of 'A' from 'package:record_use_test/unsupported_enum_instance_not_annotated.dart' must be annotated with '@RecordUse()'.",
+      "message": "The definition of 'A' from 'package:record_use_test/unsupported_enum_instance_not_annotated.ray' must be annotated with '@RecordUse()'.",
       "type": "unsupported"
     }
   ],
@@ -16,7 +16,7 @@
           "name": "recorded"
         }
       ],
-      "uri": "package:record_use_test/unsupported_enum_instance_not_annotated.dart"
+      "uri": "package:record_use_test/unsupported_enum_instance_not_annotated.ray"
     }
   ],
   "loading_units": [

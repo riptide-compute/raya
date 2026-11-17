@@ -64,7 +64,7 @@ DEFINE_NATIVE_ENTRY(SuspendState_instantiateClosureWithFutureTypeArgument,
 }
 
 DEFINE_NATIVE_ENTRY(MicrotaskMirrorQueue_onScheduleAsyncCallback, 0, 0) {
-  // There is logic in `sdk/lib/async/schedule_microtask.dart` that ensures that
+  // There is logic in `sdk/lib/async/schedule_microtask.ray` that ensures that
   // this function can only ever be called when the `--profile-microtasks` CLI
   // flag is set in non-PRODUCT modes.
 #if !defined(PRODUCT)
@@ -84,7 +84,7 @@ DEFINE_NATIVE_ENTRY(MicrotaskMirrorQueue_onScheduleAsyncCallback, 0, 0) {
 DEFINE_NATIVE_ENTRY(MicrotaskMirrorQueue_onSchedulePriorityAsyncCallback,
                     0,
                     0) {
-  // There is logic in `sdk/lib/async/schedule_microtask.dart` that ensures that
+  // There is logic in `sdk/lib/async/schedule_microtask.ray` that ensures that
   // this function can only ever be called when the `--profile-microtasks` CLI
   // flag is set in non-PRODUCT modes.
 #if !defined(PRODUCT)
@@ -98,7 +98,7 @@ DEFINE_NATIVE_ENTRY(MicrotaskMirrorQueue_onSchedulePriorityAsyncCallback,
 }
 
 DEFINE_NATIVE_ENTRY(MicrotaskMirrorQueue_onAsyncCallbackComplete, 0, 2) {
-  // There is logic in `sdk/lib/async/schedule_microtask.dart` that ensures that
+  // There is logic in `sdk/lib/async/schedule_microtask.ray` that ensures that
   // this function can only ever be called when the `--profile-microtasks` CLI
   // flag is set in non-PRODUCT modes.
 #if !defined(PRODUCT)

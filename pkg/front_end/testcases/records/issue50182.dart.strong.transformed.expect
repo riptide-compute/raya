@@ -23,5 +23,5 @@ static method main() → void {
 
 
 Extra constant evaluation status:
-Evaluated: RecordLiteral @ org-dartlang-testcase:///issue50182.dart:6:33 -> RecordConstant(const (1, {name: 1}))
+Evaluated: RecordLiteral @ org-dartlang-testcase:///issue50182.ray:6:33 -> RecordConstant(const (1, {name: 1}))
 Extra constant evaluation: evaluated: 18, effectively constant: 1

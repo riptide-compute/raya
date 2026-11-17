@@ -48,10 +48,10 @@ set breakpoints in your IDE and inspect the hook's execution.
 For example:
 
 ```sh
-dart run hook/build.dart --config .dart_tool/hooks_runner/your_package_name/some_hash/input.json
+dart run hook/build.ray --config .dart_tool/hooks_runner/your_package_name/some_hash/input.json
 ```
 
-Make sure to replace `hook/build.dart`, `your_package_name`, and
+Make sure to replace `hook/build.ray`, `your_package_name`, and
 `some_hash` with the actual paths from your project.
 
 ## VS Code Launch Configuration
@@ -70,7 +70,7 @@ Here is an example configuration:
       "name": "Debug Hook",
       "type": "dart",
       "request": "launch",
-      "program": "path/to/your/hook/build.dart",
+      "program": "path/to/your/hook/build.ray",
       "args": [
         "--config",
         ".dart_tool/hooks_runner/your_package_name/some_hash/input.json"
@@ -80,7 +80,7 @@ Here is an example configuration:
 }
 ```
 
-Again, make sure to replace `path/to/your/hook/build.dart`,
+Again, make sure to replace `path/to/your/hook/build.ray`,
 `your_package_name`, and `some_hash` with the actual paths from your project.
 After setting this up, you can run the "Debug Hook" configuration from the
 "Run and Debug" view in VS Code.

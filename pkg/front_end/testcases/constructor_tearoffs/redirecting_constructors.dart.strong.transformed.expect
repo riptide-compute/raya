@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/constructor_tearoffs/redirecting_constructors.dart:20:5: Error: Expected ';' after this.
+// pkg/front_end/testcases/constructor_tearoffs/redirecting_constructors.ray:20:5: Error: Expected ';' after this.
 //   A x3 f3();
 //     ^^
 //

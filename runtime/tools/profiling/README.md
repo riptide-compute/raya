@@ -11,13 +11,13 @@ A developer can subscribe to uprobe events in a few different ways including
 [perf_event_open](https://man7.org/linux/man-pages/man2/perf_event_open.2.html)
 syscall. uprobes have been enabled by default on all newish Linux kernels
 (4.14+), however they are only truly usable on Android/ARM64 starting from
-5.10+. `bin/set_uprobe.dart` is a helper script for placing uprobes inside
+5.10+. `bin/set_uprobe.ray` is a helper script for placing uprobes inside
 binaries and using this for profiling.
 
 The core workflow looks like this:
 
 ```console
-$ sudo $(which dart) runtime/tools/profiling/bin/set_uprobe.dart probeName symbol binary
+$ sudo $(which dart) runtime/tools/profiling/bin/set_uprobe.ray probeName symbol binary
 ```
 
 This will create an uprobe with name `probeName` which triggers whenever
@@ -40,13 +40,13 @@ an actual allocation profile.
 Start by compiling your application with `--generate-probe-points`:
 
 ```console
-$ pkg/vm/tool/precompiler2 --generate-probe-points test.dart test.aot
+$ pkg/vm/tool/precompiler2 --generate-probe-points test.ray test.aot
 ```
 
 Then install uprobe on `AllocationProbePoint`:
 
 ```console
-$ sudo $(which dart) runtime/tools/profiling/bin/set_uprobe.dart alloc AllocationProbePoint test.aot
+$ sudo $(which dart) runtime/tools/profiling/bin/set_uprobe.ray alloc AllocationProbePoint test.aot
 ```
 
 Record the profile:
@@ -59,6 +59,6 @@ $ sudo chmod 0755 perf.data
 Produce a coalesced allocation profile from the recording:
 
 ```
-$ dart runtime/tools/profiling/bin/convert_allocation_profile.dart perf.data
+$ dart runtime/tools/profiling/bin/convert_allocation_profile.ray perf.data
 $ pprof -flame pprof.profile
 ```

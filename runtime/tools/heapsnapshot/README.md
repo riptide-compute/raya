@@ -7,7 +7,7 @@ There's several ways one can obtain a heapsnapshot
 One can use existing tools (e.g. observatory / DevTools) to load & save a
 heapsnapshot.
 
-For convenience there's also a `bin/download.dart` script in
+For convenience there's also a `bin/download.ray` script in
 `package:heapsnapshot` that can be given an URL to a live VM and it will fetch a
 heapsnapshot.
 
@@ -33,7 +33,7 @@ foo() {
 
 ### Loading a snapshot
 
-After launching `bin/explore.dart` one has to load a heapsnapshot before doing
+After launching `bin/explore.ray` one has to load a heapsnapshot before doing
 anything else. This can be done with the `load` command. It will auto-complete
 directories and any file with the `.heapsnapshot` extension.
 
@@ -116,5 +116,5 @@ foo = follow hasField :specificField
 stats closure foo
 
 # Stop the closure search if going into specific files
-stats closure foo ^file1.dart ^file2.dart ^file3.dart
+stats closure foo ^file1.ray ^file2.ray ^file3.ray
 ```

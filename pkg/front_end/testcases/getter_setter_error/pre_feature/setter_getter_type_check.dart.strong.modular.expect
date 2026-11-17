@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/getter_setter_error/pre_feature/setter_getter_type_check.dart:8:3: Error: The type 'E<int>' of the getter 'E.element2' is not a subtype of the type 'E<String>' of the setter 'E.element2'.
-//  - 'E' is from 'pkg/front_end/testcases/getter_setter_error/pre_feature/setter_getter_type_check.dart'.
+// pkg/front_end/testcases/getter_setter_error/pre_feature/setter_getter_type_check.ray:8:3: Error: The type 'E<int>' of the getter 'E.element2' is not a subtype of the type 'E<String>' of the setter 'E.element2'.
+//  - 'E' is from 'pkg/front_end/testcases/getter_setter_error/pre_feature/setter_getter_type_check.ray'.
 //   element2<int>();
 //   ^^^^^^^^
-// pkg/front_end/testcases/getter_setter_error/pre_feature/setter_getter_type_check.dart:10:19: Context: This is the declaration of the setter 'E.element2'.
+// pkg/front_end/testcases/getter_setter_error/pre_feature/setter_getter_type_check.ray:10:19: Context: This is the declaration of the setter 'E.element2'.
 //   static void set element2(E<String> val) {} // Error.
 //                   ^^^^^^^^
 //
@@ -33,7 +33,7 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///setter_getter_type_check.dart:
-- E. (from org-dartlang-testcase:///setter_getter_type_check.dart:7:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///setter_getter_type_check.ray:
+- E. (from org-dartlang-testcase:///setter_getter_type_check.ray:7:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

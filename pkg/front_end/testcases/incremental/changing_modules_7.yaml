@@ -9,14 +9,14 @@
 type: newworld
 modules:
   module:
-    module/lib1.dart: |
-      import 'lib3.dart';
+    module/lib1.ray: |
+      import 'lib3.ray';
 
       class Class1 {
         Class3a get c3a => throw '';
       }
-    module/lib2.dart: |
-      import 'lib4.dart';
+    module/lib2.ray: |
+      import 'lib4.ray';
 
       class Class2 {
         void cl4() {
@@ -24,7 +24,7 @@ modules:
           print(class4);
         }
       }
-    module/lib3.dart: |
+    module/lib3.ray: |
       class Class3a {
         Class3b get c3b => throw '';
       }
@@ -32,7 +32,7 @@ modules:
       class Class3b {
         String str() => throw '';
       }
-    module/lib4.dart: |
+    module/lib4.ray: |
       class Class4 {}
     module/.dart_tool/package_config.json: |
       {
@@ -45,12 +45,12 @@ modules:
         ]
       }
 worlds:
-  - entry: compileme.dart
+  - entry: compileme.ray
     fromComponent: true
     sources:
-      compileme.dart: |
-        import 'package:module/lib1.dart';
-        import 'package:module/lib2.dart';
+      compileme.ray: |
+        import 'package:module/lib1.ray';
+        import 'package:module/lib2.ray';
 
         main() {
           Class2 class2 = new Class2();
@@ -78,33 +78,33 @@ worlds:
       - module
     expectedLibraryCount: 5
     neededDillLibraries:
-      - package:module/lib1.dart
-      - package:module/lib2.dart
-      - package:module/lib3.dart
+      - package:module/lib1.ray
+      - package:module/lib2.ray
+      - package:module/lib3.ray
     expectedContent:
-      org-dartlang-test:///compileme.dart:
+      org-dartlang-test:///compileme.ray:
         - Class Foo
         - Procedure main
-      package:module/lib1.dart:
+      package:module/lib1.ray:
         - Class Class1
-      package:module/lib2.dart:
+      package:module/lib2.ray:
         - Class Class2
-      package:module/lib3.dart:
+      package:module/lib3.ray:
         - Class Class3a
         - Class Class3b
-      package:module/lib4.dart:
+      package:module/lib4.ray:
         - Class Class4
     advancedInvalidation: modulesToLoad
 
-  - entry: compileme.dart
+  - entry: compileme.ray
     fromComponent: true
     expectInitializeFromDill: false
     outlineOnly: true
     skipOutlineBodyCheck: true
     sources:
-      compileme.dart: |
-        import 'package:module/lib1.dart';
-        import 'package:module/lib2.dart';
+      compileme.ray: |
+        import 'package:module/lib1.ray';
+        import 'package:module/lib2.ray';
 
         main() {
           Class2 class2 = new Class2();
@@ -133,19 +133,19 @@ worlds:
     expectedLibraryCount: 5
     neededDillLibraries:
       # This is the outline version. It doesn't use lib3.dart.
-      - package:module/lib1.dart
-      - package:module/lib2.dart
+      - package:module/lib1.ray
+      - package:module/lib2.ray
     expectedContent:
-      org-dartlang-test:///compileme.dart:
+      org-dartlang-test:///compileme.ray:
         - Class Foo
         - Procedure main
-      package:module/lib1.dart:
+      package:module/lib1.ray:
         - Class Class1
-      package:module/lib2.dart:
+      package:module/lib2.ray:
         - Class Class2
-      package:module/lib3.dart:
+      package:module/lib3.ray:
         - Class Class3a
         - Class Class3b
-      package:module/lib4.dart:
+      package:module/lib4.ray:
         - Class Class4
     advancedInvalidation: modulesToLoad

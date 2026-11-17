@@ -45,7 +45,7 @@ def analyze():
     return call([
         os.path.join(dart_out_dir, 'dart-sdk', 'bin', 'dart'),
         'analyze',
-        os.path.join('tests', 'lib', 'html', 'element_test.dart'),
+        os.path.join('tests', 'lib', 'html', 'element_test.ray'),
     ])
 
 
@@ -86,7 +86,7 @@ def gen():
 
 def size_check():
     ''' Displays the dart2js size of swarm. '''
-    dart_file = os.path.join('samples', 'swarm', 'swarm.dart')
+    dart_file = os.path.join('samples', 'swarm', 'swarm.ray')
     out_file = compile_dart2js(dart_file, False)
 
     return call([
@@ -149,7 +149,7 @@ def start_test_server(port, build_directory):
         '\033[94mhttp://localhost:%d/root_build/generated_tests/\033[0m' % port)
     return call([
         utils.CheckedInSdkExecutable(),
-        os.path.join('tools', 'testing', 'dart', 'http_server.dart'),
+        os.path.join('tools', 'testing', 'dart', 'http_server.ray'),
         '--port=%d' % port,
         '--crossOriginPort=%d' % (port + 1), '--network=0.0.0.0',
         '--build-directory=%s' % build_directory
@@ -171,7 +171,7 @@ def call(args):
 commands = {
     'analyze': [analyze, 'Run the dart analyzer'],
     'build': [build, 'Build dart in release mode'],
-    'dart2js': [dart2js, 'Run dart2js on the .dart file specified'],
+    'dart2js': [dart2js, 'Run dart2js on the .ray file specified'],
     'gen': [gen, 'Re-generate DOM generated files (run go.sh)'],
     'size_check': [size_check, 'Check the size of dart2js compiled Swarm'],
     'test_chrome': [

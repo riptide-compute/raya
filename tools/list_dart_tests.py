@@ -12,7 +12,7 @@ def main(argv):
 
     for root, directories, files in os.walk(directory):
         for filename in files:
-            if filename.endswith('_test.dart'):
+            if filename.endswith('_test.ray'):
                 fullname = os.path.relpath(os.path.join(root, filename))
                 fullname = fullname.replace(os.sep, '/')
                 print(fullname)

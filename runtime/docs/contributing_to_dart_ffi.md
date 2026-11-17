@@ -62,7 +62,7 @@ The public API and some of the implementation is ordinary Dart code.
 ## Implementation files
 
 - `sdk/lib/ffi/(.*).dart` contains the public API, it hides implementation details.
-- `sdk/lib/_internal/vm/lib/ffi(.*)_patch.dart` contains the implementation details hidden from the public API.
+- `sdk/lib/_internal/vm/lib/ffi(.*)_patch.ray` contains the implementation details hidden from the public API.
 
 However, many of the functions are either marked `external` or their implementation throws.
 The real implementation of these functions is in the VM.
@@ -77,19 +77,19 @@ Familiarize yourself with the architecture of the analyzer by reading the docume
 
 ## Implementation files
 
-- `pkg/analyzer/lib/src/generated/ffi_verifier.dart`. The whole implementation of the FFI in the analyzer is in this file.
+- `pkg/analyzer/lib/src/generated/ffi_verifier.ray`. The whole implementation of the FFI in the analyzer is in this file.
 
 
 ## Test files
 
 Unit tests
 
-- `pkg/analyzer/test/src/diagnostics/ffi_(.*)_test.dart`. Run with `$ dart pkg/analyzer/test/src/diagnostics/ffi_native_test.dart`. These unit tests don’t require rebuilding the SDK.
-- These unit tests are run against a mock SDK: `pkg/analyzer/lib/src/test_utilities/mock_sdk.dart`.
+- `pkg/analyzer/test/src/diagnostics/ffi_(.*)_test.ray`. Run with `$ dart pkg/analyzer/test/src/diagnostics/ffi_native_test.ray`. These unit tests don’t require rebuilding the SDK.
+- These unit tests are run against a mock SDK: `pkg/analyzer/lib/src/test_utilities/mock_sdk.ray`.
 
 Integration tests
 
-- `tests/ffi/static_checks/(.*)_test.dart`. Prefer creating new tests with the “new style” `// [analyzer] ...`. The tests can be run with `$ tools/build.py -mrelease runtime create_platform_sdk && tools/test.py -cfasta -cdart2analyzer -mrelease tests/ffi/static_checks/vmspecific_static_checks_array_test.dart`. These tests require rebuilding the SDK. These tests also can contain `// [cfe] ...` error expectations. Which makes them good for checking that the behavior is similar in the CFE and analyzer implementation. And because these test files are standalone Dart, you can easily pass them as an argument to the analyzer when running from source in the debugger.
+- `tests/ffi/static_checks/(.*)_test.ray`. Prefer creating new tests with the “new style” `// [analyzer] ...`. The tests can be run with `$ tools/build.py -mrelease runtime create_platform_sdk && tools/test.py -cfasta -cdart2analyzer -mrelease tests/ffi/static_checks/vmspecific_static_checks_array_test.ray`. These tests require rebuilding the SDK. These tests also can contain `// [cfe] ...` error expectations. Which makes them good for checking that the behavior is similar in the CFE and analyzer implementation. And because these test files are standalone Dart, you can easily pass them as an argument to the analyzer when running from source in the debugger.
 
 
 ## Running in the debugger
@@ -98,12 +98,12 @@ If you’re using vscode, you can use the following configuration to run the ana
 
 ```
       {
-        "name": "dart analyzer.dart",
+        "name": "dart analyzer.ray",
         "type": "dart",
         "request": "launch",
-        "program": "pkg/analyzer_cli/bin/analyzer.dart",
+        "program": "pkg/analyzer_cli/bin/analyzer.ray",
         "args": [
-          "tests/ffi/static_checks/vmspecific_static_checks_array_test.dart",
+          "tests/ffi/static_checks/vmspecific_static_checks_array_test.ray",
         ],
         "toolArgs": [],
         "enableAsserts": true,
@@ -120,7 +120,7 @@ To run the unit tests in the debugger:
         "name": "dart pkg/analyzer/test/...",
         "type": "dart",
         "request": "launch",
-        "program": "pkg/analyzer/test/src/diagnostics/subtype_of_struct_class_test.dart",
+        "program": "pkg/analyzer/test/src/diagnostics/subtype_of_struct_class_test.ray",
         "args": [],
         "enableAsserts": true,
         "cwd": "${workspaceFolder}",
@@ -131,14 +131,14 @@ Replace the test as needed.
 
 ## Gotcha’s
 
-- Methods must be alphabetically sorted. Run `$ dart pkg/analysis_server/test/verify_sorted_test.dart`.
+- Methods must be alphabetically sorted. Run `$ dart pkg/analysis_server/test/verify_sorted_test.ray`.
 
 
 ## Learning from already merged PRs
 
 You can learn a lot from looking at previous PRs:
 
-- [Git history of the ffi_verifier.dart](https://github.com/dart-lang/sdk/commits/main/pkg/analyzer/lib/src/generated/ffi_verifier.dart).
+- [Git history of the ffi_verifier.ray](https://github.com/dart-lang/sdk/commits/main/pkg/analyzer/lib/src/generated/ffi_verifier.ray).
 
 
 # Contributing to the Dart FFI CFE implementation
@@ -150,7 +150,7 @@ You can learn a lot from looking at previous PRs:
 
 ## Test files
 
-- `pkg/vm/testcases/transformations/ffi/(.*).dart` are the input files and the `.expect` files are a human readable version of kernel files. The tests can be run and their expect files updated with `$ tools/build.py -ax64 -mrelease create_platform_sdk runtime && dart -DupdateExpectations=true pkg/vm/test/transformations/ffi_test.dart`.
+- `pkg/vm/testcases/transformations/ffi/(.*).dart` are the input files and the `.expect` files are a human readable version of kernel files. The tests can be run and their expect files updated with `$ tools/build.py -ax64 -mrelease create_platform_sdk runtime && dart -DupdateExpectations=true pkg/vm/test/transformations/ffi_test.ray`.
 
 
 ## Running in the debugger
@@ -159,10 +159,10 @@ Running the transformation tests from source in the debugger can be done with th
 
 ```
       {
-        "name": "dart pkg/vm/test/transformations/ffi_test.dart",
+        "name": "dart pkg/vm/test/transformations/ffi_test.ray",
         "type": "dart",
         "request": "launch",
-        "program": "pkg/vm/test/transformations/ffi_test.dart",
+        "program": "pkg/vm/test/transformations/ffi_test.ray",
         "args": [
           "compound_copies",
         ],
@@ -178,13 +178,13 @@ Running the CFE on a Dart file can be done with the following configuration.
 
 ```
       {
-        "name": "dart gen_kernel.dart",
+        "name": "dart gen_kernel.ray",
         "type": "dart",
         "request": "launch",
-        "program": "pkg/vm/bin/gen_kernel.dart",
+        "program": "pkg/vm/bin/gen_kernel.ray",
         "args": [
           "--platform=${workspaceFolder}/xcodebuild/ReleaseARM64/vm_platform.dill",
-          "third_party/pkg/native/pkgs/ffi/test/allocation_test.dart",
+          "third_party/pkg/native/pkgs/ffi/test/allocation_test.ray",
         ],
         "toolArgs": [],
         "enableAsserts": true,
@@ -218,7 +218,7 @@ Unit tests
 
 Integration tests
 
-- `tests/ffi/(.*)_test.dart` Integration tests. Run for AOT on host machine with `$ tools/build.py -mdebug create_platform_sdk runtime ffi_test_functions runtime_precompiled && tools/test.py -mdebug -cdartkp ffi`. Run for JIT on host machine with `$ tools/build.py -mdebug create_platform_sdk runtime ffi_test_functions && tools/test.py -mdebug ffi`.
+- `tests/ffi/(.*)_test.ray` Integration tests. Run for AOT on host machine with `$ tools/build.py -mdebug create_platform_sdk runtime ffi_test_functions runtime_precompiled && tools/test.py -mdebug -cdartkp ffi`. Run for JIT on host machine with `$ tools/build.py -mdebug create_platform_sdk runtime ffi_test_functions && tools/test.py -mdebug ffi`.
 
 Test generators
 
@@ -245,7 +245,7 @@ For Linux, use out/DebugX64 as the out directory and gdb as MIMode.
           // "--print-flow-graph",
           // "--print-flow-graph-filter=Ffi",
           // "--disassemble",
-          "tests/ffi/address_of_typeddata_generated_test.dart",
+          "tests/ffi/address_of_typeddata_generated_test.ray",
         ],
         "stopAtEntry": false,
         "cwd": "${workspaceFolder}",
@@ -317,7 +317,7 @@ More specifically you can also apply the label [’contributions-welcome’](htt
 The first line of the commit message is usually `[vm/ffi] ...`.
 
 If your PR modifies the running of Dart files (so not only error messages in analyzer and/or CFE), we should ensure it’s tested on all platforms.
-To add all the CI bots that cover running the FFI in different configurations, you can add a footer to the commit message with the result of `$ tools/find_builders.dart ffi/function_structs_by_value_generated_args_test`.
+To add all the CI bots that cover running the FFI in different configurations, you can add a footer to the commit message with the result of `$ tools/find_builders.ray ffi/function_structs_by_value_generated_args_test`.
 (This only works for already existing tests, so if you’re adding a new test, you can get the list of bots from a pre-existing test, for example the one above.)
 
 Prefer using Gerrit directly for uploading a PR rather than using pull requests via GitHub. For more info see [the Contributing guide](https://github.com/dart-lang/sdk/blob/main/CONTRIBUTING.md#uploading-the-patch-for-review).

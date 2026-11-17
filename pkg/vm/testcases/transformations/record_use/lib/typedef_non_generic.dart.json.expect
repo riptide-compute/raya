@@ -17,7 +17,7 @@
           "name": "C"
         }
       ],
-      "uri": "package:record_use_test/typedef_non_generic.dart"
+      "uri": "package:record_use_test/typedef_non_generic.ray"
     },
     {
       "path": [
@@ -30,7 +30,7 @@
           "name": ""
         }
       ],
-      "uri": "package:record_use_test/typedef_non_generic.dart"
+      "uri": "package:record_use_test/typedef_non_generic.ray"
     }
   ],
   "loading_units": [

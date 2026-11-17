@@ -1,44 +1,44 @@
-import 'path.dart' as very_long_prefix;
-import 'import/path.dart'
+import 'path.ray' as very_long_prefix;
+import 'import/path.ray'
     as very_long_prefix;
-import 'long/import/path.dart'
+import 'long/import/path.ray'
     as very_long_prefix;
-import 'really/long/import/path.dart'
+import 'really/long/import/path.ray'
     as very_long_prefix;
-import 'some/really/long/import/path.dart'
+import 'some/really/long/import/path.ray'
     as very_long_prefix;
-import 'path.dart' as prefix;
-import 'import/path.dart' as prefix;
-import 'long/import/path.dart'
+import 'path.ray' as prefix;
+import 'import/path.ray' as prefix;
+import 'long/import/path.ray'
     as prefix;
-import 'really/long/import/path.dart'
+import 'really/long/import/path.ray'
     as prefix;
-import 'some/really/long/import/path.dart'
+import 'some/really/long/import/path.ray'
     as prefix;
 
-import 'import/path.dart'
+import 'import/path.ray'
     show Identifier1;
-import 'import/path.dart'
+import 'import/path.ray'
     show Identifier1, Identifier2;
-import 'import/path.dart'
+import 'import/path.ray'
     show
         Identifier1,
         Identifier2,
         Identifier3;
-import 'import/path.dart'
+import 'import/path.ray'
     show
         Identifier1,
         Identifier2,
         Identifier3,
         Identifier4;
-import 'import/path.dart'
+import 'import/path.ray'
     show
         Identifier1,
         Identifier2,
         Identifier3,
         Identifier4,
         Identifier5;
-import 'import/path.dart'
+import 'import/path.ray'
     show
         Identifier1,
         Identifier2,
@@ -46,7 +46,7 @@ import 'import/path.dart'
         Identifier4,
         Identifier5,
         Identifier6;
-import 'import/path.dart'
+import 'import/path.ray'
     show
         Identifier1,
         Identifier2,
@@ -55,7 +55,7 @@ import 'import/path.dart'
         Identifier5,
         Identifier6,
         Identifier7;
-import 'import/path.dart'
+import 'import/path.ray'
     show
         Identifier1,
         Identifier2,
@@ -65,7 +65,7 @@ import 'import/path.dart'
         Identifier6,
         Identifier7,
         Identifier8;
-import 'import/path.dart'
+import 'import/path.ray'
     show
         Identifier1,
         Identifier2,
@@ -76,7 +76,7 @@ import 'import/path.dart'
         Identifier7,
         Identifier8,
         Identifier9;
-import 'import/path.dart'
+import 'import/path.ray'
     show
         Identifier1,
         Identifier2,

@@ -2,37 +2,37 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/records/type_record_unsupported.dart:59:16: Error: 'Record' is restricted and can't be extended or implemented.
+// pkg/front_end/testcases/records/type_record_unsupported.ray:59:16: Error: 'Record' is restricted and can't be extended or implemented.
 // abstract class A1 extends Record {} // Error.
 //                ^
 //
-// pkg/front_end/testcases/records/type_record_unsupported.dart:61:16: Error: 'Record' is restricted and can't be extended or implemented.
+// pkg/front_end/testcases/records/type_record_unsupported.ray:61:16: Error: 'Record' is restricted and can't be extended or implemented.
 // abstract class A2 implements Record {} // Error.
 //                ^
 //
-// pkg/front_end/testcases/records/type_record_unsupported.dart:63:16: Error: 'Record' is restricted and can't be extended or implemented.
+// pkg/front_end/testcases/records/type_record_unsupported.ray:63:16: Error: 'Record' is restricted and can't be extended or implemented.
 // abstract class A3 with Record {} // Error.
 //                ^
 //
-// pkg/front_end/testcases/records/type_record_unsupported.dart:71:16: Error: 'Record' is restricted and can't be extended or implemented.
+// pkg/front_end/testcases/records/type_record_unsupported.ray:71:16: Error: 'Record' is restricted and can't be extended or implemented.
 // abstract class A7 extends FromSupportedR {} // Error.
 //                ^
-// pkg/front_end/testcases/records/type_record_unsupported_lib.dart:7:9: Context: The issue arises via this type alias.
+// pkg/front_end/testcases/records/type_record_unsupported_lib.ray:7:9: Context: The issue arises via this type alias.
 // typedef FromSupportedR = Record;
 //         ^
 //
-// pkg/front_end/testcases/records/type_record_unsupported.dart:75:16: Error: 'Record' is restricted and can't be extended or implemented.
+// pkg/front_end/testcases/records/type_record_unsupported.ray:75:16: Error: 'Record' is restricted and can't be extended or implemented.
 // abstract class A9 extends FromSupportedRR {} // Error.
 //                ^
-// pkg/front_end/testcases/records/type_record_unsupported_lib.dart:11:9: Context: The issue arises via this type alias.
+// pkg/front_end/testcases/records/type_record_unsupported_lib.ray:11:9: Context: The issue arises via this type alias.
 // typedef FromSupportedRR = FromSupportedR;
 //         ^
 //
 import self as self;
 import "raya:core" as core;
-import "type_record_unsupported_lib.dart" as typ;
+import "type_record_unsupported_lib.ray" as typ;
 
-import "org-dartlang-testcase:///type_record_unsupported_lib.dart";
+import "org-dartlang-testcase:///type_record_unsupported_lib.ray";
 
 typedef R = core::Record;
 typedef AR = typ::A<core::Record>;

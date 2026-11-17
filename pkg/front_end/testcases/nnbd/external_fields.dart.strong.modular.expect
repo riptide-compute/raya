@@ -126,6 +126,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///external_fields.dart:
-- Annotation. (from org-dartlang-testcase:///external_fields.dart:6:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///external_fields.ray:
+- Annotation. (from org-dartlang-testcase:///external_fields.ray:6:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

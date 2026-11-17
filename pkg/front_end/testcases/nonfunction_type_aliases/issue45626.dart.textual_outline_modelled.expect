@@ -1,4 +1,4 @@
-import 'issue45626.dart' as self;
+import 'issue45626.ray' as self;
 
 class C {}
 

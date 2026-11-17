@@ -2,26 +2,26 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/private_named_parameters/wildcard_named_parameters.dart:5:14: Error: A named parameter that doesn't refer to an instance variable can't start with an underscore ('_').
+// pkg/front_end/testcases/private_named_parameters/wildcard_named_parameters.ray:5:14: Error: A named parameter that doesn't refer to an instance variable can't start with an underscore ('_').
 // void f1({int _ = 0}) {}
 //              ^
 //
-// pkg/front_end/testcases/private_named_parameters/wildcard_named_parameters.dart:6:14: Error: A named parameter that doesn't refer to an instance variable can't start with an underscore ('_').
+// pkg/front_end/testcases/private_named_parameters/wildcard_named_parameters.ray:6:14: Error: A named parameter that doesn't refer to an instance variable can't start with an underscore ('_').
 // void f2({int _ = 0, String _ = ''}) {}
 //              ^
 //
-// pkg/front_end/testcases/private_named_parameters/wildcard_named_parameters.dart:6:28: Error: A named parameter that doesn't refer to an instance variable can't start with an underscore ('_').
+// pkg/front_end/testcases/private_named_parameters/wildcard_named_parameters.ray:6:28: Error: A named parameter that doesn't refer to an instance variable can't start with an underscore ('_').
 // void f2({int _ = 0, String _ = ''}) {}
 //                            ^
 //
-// pkg/front_end/testcases/private_named_parameters/wildcard_named_parameters.dart:6:28: Error: Duplicated parameter name '_'.
+// pkg/front_end/testcases/private_named_parameters/wildcard_named_parameters.ray:6:28: Error: Duplicated parameter name '_'.
 // void f2({int _ = 0, String _ = ''}) {}
 //                            ^
-// pkg/front_end/testcases/private_named_parameters/wildcard_named_parameters.dart:6:14: Context: Other parameter named '_'.
+// pkg/front_end/testcases/private_named_parameters/wildcard_named_parameters.ray:6:14: Context: Other parameter named '_'.
 // void f2({int _ = 0, String _ = ''}) {}
 //              ^
 //
-// pkg/front_end/testcases/private_named_parameters/wildcard_named_parameters.dart:10:11: Error: A private named parameter must have a corresponding public name.
+// pkg/front_end/testcases/private_named_parameters/wildcard_named_parameters.ray:10:11: Error: A private named parameter must have a corresponding public name.
 //   C({this._ = 0});
 //           ^
 //

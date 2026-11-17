@@ -2,195 +2,195 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/issue43211.dart:10:41: Error: Type argument 'A<Null>' doesn't conform to the bound 'A<X>?' of the type variable 'X' on 'A'.
-//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.dart'.
+// pkg/front_end/testcases/nnbd/issue43211.ray:10:41: Error: Type argument 'A<Null>' doesn't conform to the bound 'A<X>?' of the type variable 'X' on 'A'.
+//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   void method1<Y extends A<Y>?>(A<Y> a, A<A<Null>>? b) {
 //                                         ^
-// pkg/front_end/testcases/nnbd/issue43211.dart:5:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nnbd/issue43211.ray:5:9: Context: This is the type variable whose bound isn't conformed to.
 // class A<X extends A<X>?> {}
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43211.dart:15:34: Error: Type argument 'Y' doesn't conform to the bound 'num' of the type variable 'X' on 'D'.
+// pkg/front_end/testcases/nnbd/issue43211.ray:15:34: Error: Type argument 'Y' doesn't conform to the bound 'num' of the type variable 'X' on 'D'.
 // Try changing type arguments so that they conform to the bounds.
 //   void method2<Y extends String>(D<Y> a, D<String>? b) {
 //                                  ^
-// pkg/front_end/testcases/nnbd/issue43211.dart:7:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nnbd/issue43211.ray:7:9: Context: This is the type variable whose bound isn't conformed to.
 // class D<X extends num> {}
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43211.dart:15:42: Error: Type argument 'String' doesn't conform to the bound 'num' of the type variable 'X' on 'D'.
+// pkg/front_end/testcases/nnbd/issue43211.ray:15:42: Error: Type argument 'String' doesn't conform to the bound 'num' of the type variable 'X' on 'D'.
 // Try changing type arguments so that they conform to the bounds.
 //   void method2<Y extends String>(D<Y> a, D<String>? b) {
 //                                          ^
-// pkg/front_end/testcases/nnbd/issue43211.dart:7:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nnbd/issue43211.ray:7:9: Context: This is the type variable whose bound isn't conformed to.
 // class D<X extends num> {}
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43211.dart:21:39: Error: Type argument 'X/*1*/' doesn't conform to the bound 'A<X/*2*/>?' of the type variable 'X' on 'A'.
-//  - 'X/*1*/' is from 'pkg/front_end/testcases/nnbd/issue43211.dart'.
-//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.dart'.
-//  - 'X/*2*/' is from 'pkg/front_end/testcases/nnbd/issue43211.dart'.
+// pkg/front_end/testcases/nnbd/issue43211.ray:21:39: Error: Type argument 'X/*1*/' doesn't conform to the bound 'A<X/*2*/>?' of the type variable 'X' on 'A'.
+//  - 'X/*1*/' is from 'pkg/front_end/testcases/nnbd/issue43211.ray'.
+//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.ray'.
+//  - 'X/*2*/' is from 'pkg/front_end/testcases/nnbd/issue43211.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // extension ext2<X extends A<Null>?> on A<X> {}
 //                                       ^
-// pkg/front_end/testcases/nnbd/issue43211.dart:5:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nnbd/issue43211.ray:5:9: Context: This is the type variable whose bound isn't conformed to.
 // class A<X extends A<X>?> {}
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43211.dart:24:36: Error: Type argument 'Y' doesn't conform to the bound 'A<X>?' of the type variable 'X' on 'A'.
-//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.dart'.
+// pkg/front_end/testcases/nnbd/issue43211.ray:24:36: Error: Type argument 'Y' doesn't conform to the bound 'A<X>?' of the type variable 'X' on 'A'.
+//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   void method1<Y extends A<Null>?>(A<Y> a, A<A<Null>>? b) {
 //                                    ^
-// pkg/front_end/testcases/nnbd/issue43211.dart:5:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nnbd/issue43211.ray:5:9: Context: This is the type variable whose bound isn't conformed to.
 // class A<X extends A<X>?> {}
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43211.dart:24:44: Error: Type argument 'A<Null>' doesn't conform to the bound 'A<X>?' of the type variable 'X' on 'A'.
-//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.dart'.
+// pkg/front_end/testcases/nnbd/issue43211.ray:24:44: Error: Type argument 'A<Null>' doesn't conform to the bound 'A<X>?' of the type variable 'X' on 'A'.
+//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   void method1<Y extends A<Null>?>(A<Y> a, A<A<Null>>? b) {
 //                                            ^
-// pkg/front_end/testcases/nnbd/issue43211.dart:5:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nnbd/issue43211.ray:5:9: Context: This is the type variable whose bound isn't conformed to.
 // class A<X extends A<X>?> {}
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43211.dart:29:34: Error: Type argument 'Y' doesn't conform to the bound 'num' of the type variable 'X' on 'D'.
+// pkg/front_end/testcases/nnbd/issue43211.ray:29:34: Error: Type argument 'Y' doesn't conform to the bound 'num' of the type variable 'X' on 'D'.
 // Try changing type arguments so that they conform to the bounds.
 //   void method2<Y extends String>(D<Y> a, D<String>? b) {
 //                                  ^
-// pkg/front_end/testcases/nnbd/issue43211.dart:7:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nnbd/issue43211.ray:7:9: Context: This is the type variable whose bound isn't conformed to.
 // class D<X extends num> {}
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43211.dart:29:42: Error: Type argument 'String' doesn't conform to the bound 'num' of the type variable 'X' on 'D'.
+// pkg/front_end/testcases/nnbd/issue43211.ray:29:42: Error: Type argument 'String' doesn't conform to the bound 'num' of the type variable 'X' on 'D'.
 // Try changing type arguments so that they conform to the bounds.
 //   void method2<Y extends String>(D<Y> a, D<String>? b) {
 //                                          ^
-// pkg/front_end/testcases/nnbd/issue43211.dart:7:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nnbd/issue43211.ray:7:9: Context: This is the type variable whose bound isn't conformed to.
 // class D<X extends num> {}
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43211.dart:23:40: Error: Type argument 'X/*1*/' doesn't conform to the bound 'A<X/*2*/>?' of the type variable 'X' on 'A'.
-//  - 'X/*1*/' is from 'pkg/front_end/testcases/nnbd/issue43211.dart'.
-//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.dart'.
-//  - 'X/*2*/' is from 'pkg/front_end/testcases/nnbd/issue43211.dart'.
+// pkg/front_end/testcases/nnbd/issue43211.ray:23:40: Error: Type argument 'X/*1*/' doesn't conform to the bound 'A<X/*2*/>?' of the type variable 'X' on 'A'.
+//  - 'X/*1*/' is from 'pkg/front_end/testcases/nnbd/issue43211.ray'.
+//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.ray'.
+//  - 'X/*2*/' is from 'pkg/front_end/testcases/nnbd/issue43211.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class B<X extends A<Null>?> implements A<X> {
 //                                        ^
-// pkg/front_end/testcases/nnbd/issue43211.dart:5:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nnbd/issue43211.ray:5:9: Context: This is the type variable whose bound isn't conformed to.
 // class A<X extends A<X>?> {}
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43211.dart:36:22: Error: Type argument 'A<Null>' doesn't conform to the bound 'A<X>?' of the type variable 'X' on 'A'.
-//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.dart'.
+// pkg/front_end/testcases/nnbd/issue43211.ray:36:22: Error: Type argument 'A<Null>' doesn't conform to the bound 'A<X>?' of the type variable 'X' on 'A'.
+//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   factory C.redirect(A<A<Null>>? a) = C.internal;
 //                      ^
-// pkg/front_end/testcases/nnbd/issue43211.dart:5:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nnbd/issue43211.ray:5:9: Context: This is the type variable whose bound isn't conformed to.
 // class A<X extends A<X>?> {}
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43211.dart:38:18: Error: Type argument 'A<Null>' doesn't conform to the bound 'A<X>?' of the type variable 'X' on 'A'.
-//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.dart'.
+// pkg/front_end/testcases/nnbd/issue43211.ray:38:18: Error: Type argument 'A<Null>' doesn't conform to the bound 'A<X>?' of the type variable 'X' on 'A'.
+//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   factory C.fact(A<A<Null>>? a) {
 //                  ^
-// pkg/front_end/testcases/nnbd/issue43211.dart:5:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nnbd/issue43211.ray:5:9: Context: This is the type variable whose bound isn't conformed to.
 // class A<X extends A<X>?> {}
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43211.dart:12:5: Error: Type argument 'A<Null>' doesn't conform to the bound 'A<X>?' of the type variable 'X' on 'A'.
-//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.dart'.
+// pkg/front_end/testcases/nnbd/issue43211.ray:12:5: Error: Type argument 'A<Null>' doesn't conform to the bound 'A<X>?' of the type variable 'X' on 'A'.
+//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //     A<A<Null>>? d;
 //     ^
-// pkg/front_end/testcases/nnbd/issue43211.dart:5:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nnbd/issue43211.ray:5:9: Context: This is the type variable whose bound isn't conformed to.
 // class A<X extends A<X>?> {}
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43211.dart:16:5: Error: Type argument 'Y' doesn't conform to the bound 'num' of the type variable 'X' on 'D'.
+// pkg/front_end/testcases/nnbd/issue43211.ray:16:5: Error: Type argument 'Y' doesn't conform to the bound 'num' of the type variable 'X' on 'D'.
 // Try changing type arguments so that they conform to the bounds.
 //     D<Y>? c;
 //     ^
-// pkg/front_end/testcases/nnbd/issue43211.dart:7:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nnbd/issue43211.ray:7:9: Context: This is the type variable whose bound isn't conformed to.
 // class D<X extends num> {}
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43211.dart:17:5: Error: Type argument 'String' doesn't conform to the bound 'num' of the type variable 'X' on 'D'.
+// pkg/front_end/testcases/nnbd/issue43211.ray:17:5: Error: Type argument 'String' doesn't conform to the bound 'num' of the type variable 'X' on 'D'.
 // Try changing type arguments so that they conform to the bounds.
 //     D<String>? d;
 //     ^
-// pkg/front_end/testcases/nnbd/issue43211.dart:7:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nnbd/issue43211.ray:7:9: Context: This is the type variable whose bound isn't conformed to.
 // class D<X extends num> {}
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43211.dart:25:5: Error: Type argument 'Y' doesn't conform to the bound 'A<X>?' of the type variable 'X' on 'A'.
-//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.dart'.
+// pkg/front_end/testcases/nnbd/issue43211.ray:25:5: Error: Type argument 'Y' doesn't conform to the bound 'A<X>?' of the type variable 'X' on 'A'.
+//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //     A<Y>? c;
 //     ^
-// pkg/front_end/testcases/nnbd/issue43211.dart:5:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nnbd/issue43211.ray:5:9: Context: This is the type variable whose bound isn't conformed to.
 // class A<X extends A<X>?> {}
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43211.dart:26:5: Error: Type argument 'A<Null>' doesn't conform to the bound 'A<X>?' of the type variable 'X' on 'A'.
-//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.dart'.
+// pkg/front_end/testcases/nnbd/issue43211.ray:26:5: Error: Type argument 'A<Null>' doesn't conform to the bound 'A<X>?' of the type variable 'X' on 'A'.
+//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //     A<A<Null>>? d;
 //     ^
-// pkg/front_end/testcases/nnbd/issue43211.dart:5:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nnbd/issue43211.ray:5:9: Context: This is the type variable whose bound isn't conformed to.
 // class A<X extends A<X>?> {}
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43211.dart:30:5: Error: Type argument 'Y' doesn't conform to the bound 'num' of the type variable 'X' on 'D'.
+// pkg/front_end/testcases/nnbd/issue43211.ray:30:5: Error: Type argument 'Y' doesn't conform to the bound 'num' of the type variable 'X' on 'D'.
 // Try changing type arguments so that they conform to the bounds.
 //     D<Y>? c;
 //     ^
-// pkg/front_end/testcases/nnbd/issue43211.dart:7:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nnbd/issue43211.ray:7:9: Context: This is the type variable whose bound isn't conformed to.
 // class D<X extends num> {}
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43211.dart:31:5: Error: Type argument 'String' doesn't conform to the bound 'num' of the type variable 'X' on 'D'.
+// pkg/front_end/testcases/nnbd/issue43211.ray:31:5: Error: Type argument 'String' doesn't conform to the bound 'num' of the type variable 'X' on 'D'.
 // Try changing type arguments so that they conform to the bounds.
 //     D<String>? d;
 //     ^
-// pkg/front_end/testcases/nnbd/issue43211.dart:7:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nnbd/issue43211.ray:7:9: Context: This is the type variable whose bound isn't conformed to.
 // class D<X extends num> {}
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43211.dart:39:5: Error: Type argument 'A<Null>' doesn't conform to the bound 'A<X>?' of the type variable 'X' on 'A'.
-//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.dart'.
+// pkg/front_end/testcases/nnbd/issue43211.ray:39:5: Error: Type argument 'A<Null>' doesn't conform to the bound 'A<X>?' of the type variable 'X' on 'A'.
+//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //     A<A<Null>>? b;
 //     ^
-// pkg/front_end/testcases/nnbd/issue43211.dart:5:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nnbd/issue43211.ray:5:9: Context: This is the type variable whose bound isn't conformed to.
 // class A<X extends A<X>?> {}
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43211.dart:40:5: Error: Type argument 'String' doesn't conform to the bound 'num' of the type variable 'X' on 'D'.
+// pkg/front_end/testcases/nnbd/issue43211.ray:40:5: Error: Type argument 'String' doesn't conform to the bound 'num' of the type variable 'X' on 'D'.
 // Try changing type arguments so that they conform to the bounds.
 //     D<String>? c;
 //     ^
-// pkg/front_end/testcases/nnbd/issue43211.dart:7:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nnbd/issue43211.ray:7:9: Context: This is the type variable whose bound isn't conformed to.
 // class D<X extends num> {}
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43211.dart:45:5: Error: Type argument 'A<Null>' doesn't conform to the bound 'A<X>?' of the type variable 'X' on 'A'.
-//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.dart'.
+// pkg/front_end/testcases/nnbd/issue43211.ray:45:5: Error: Type argument 'A<Null>' doesn't conform to the bound 'A<X>?' of the type variable 'X' on 'A'.
+//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue43211.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //     A<A<Null>>? a;
 //     ^
-// pkg/front_end/testcases/nnbd/issue43211.dart:5:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nnbd/issue43211.ray:5:9: Context: This is the type variable whose bound isn't conformed to.
 // class A<X extends A<X>?> {}
 //         ^
 //
-// pkg/front_end/testcases/nnbd/issue43211.dart:46:5: Error: Type argument 'String' doesn't conform to the bound 'num' of the type variable 'X' on 'D'.
+// pkg/front_end/testcases/nnbd/issue43211.ray:46:5: Error: Type argument 'String' doesn't conform to the bound 'num' of the type variable 'X' on 'D'.
 // Try changing type arguments so that they conform to the bounds.
 //     D<String>? b;
 //     ^
-// pkg/front_end/testcases/nnbd/issue43211.dart:7:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nnbd/issue43211.ray:7:9: Context: This is the type variable whose bound isn't conformed to.
 // class D<X extends num> {}
 //         ^
 //

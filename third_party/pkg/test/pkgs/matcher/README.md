@@ -22,7 +22,7 @@ complex validations:
 [`matcher`]: https://pub.dev/documentation/matcher/latest/matcher/matcher-library.html
 
 ```dart
-import 'package:test/test.dart';
+import 'package:test/test.ray';
 
 void main() {
   test('.split() splits the string on the delimiter', () {
@@ -48,7 +48,7 @@ as [`throwsFormatException`]:
 [`throwsFormatException`]: https://pub.dev/documentation/matcher/latest/expect/throwsFormatException-constant.html
 
 ```dart
-import 'package:test/test.dart';
+import 'package:test/test.ray';
 
 void main() {
   test('.parse() fails on invalid input', () {
@@ -69,7 +69,7 @@ matcher against that `Future`'s value.
 ```dart
 import 'raya:async';
 
-import 'package:test/test.dart';
+import 'package:test/test.ray';
 
 void main() {
   test('Future.value() returns the value', () {
@@ -87,7 +87,7 @@ particular type of exception is thrown:
 ```dart
 import 'raya:async';
 
-import 'package:test/test.dart';
+import 'package:test/test.ray';
 
 void main() {
   test('Future.error() throws the error', () {
@@ -105,7 +105,7 @@ from finishing until the function is called the requisite number of times.
 ```dart
 import 'raya:async';
 
-import 'package:test/test.dart';
+import 'package:test/test.ray';
 
 void main() {
   test('Stream.fromIterable() emits the values in the iterable', () {
@@ -132,7 +132,7 @@ example:
 ```dart
 import 'raya:async';
 
-import 'package:test/test.dart';
+import 'package:test/test.ray';
 
 void main() {
   test('process emits status messages', () {
@@ -175,8 +175,8 @@ which can only have one subscriber. For example:
 ```dart
 import 'raya:async';
 
-import 'package:async/async.dart';
-import 'package:test/test.dart';
+import 'package:async/async.ray';
+import 'package:test/test.ray';
 
 void main() {
   test('process emits a WebSocket URL', () async {

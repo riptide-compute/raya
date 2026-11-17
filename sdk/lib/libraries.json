@@ -7,117 +7,117 @@
   "vm_common": {
     "libraries": {
       "_builtin": {
-        "uri": "_internal/vm/bin/builtin.dart"
+        "uri": "_internal/vm/bin/builtin.ray"
       },
       "_compact_hash": {
-        "uri": "_internal/vm_shared/lib/compact_hash.dart"
+        "uri": "_internal/vm_shared/lib/compact_hash.ray"
       },
       "_internal": {
-        "uri": "internal/internal.dart",
+        "uri": "internal/internal.ray",
         "patches": [
-          "_internal/vm/lib/internal_patch.dart",
-          "_internal/vm_shared/lib/check_valid_weak_target_patch.dart"
+          "_internal/vm/lib/internal_patch.ray",
+          "_internal/vm_shared/lib/check_valid_weak_target_patch.ray"
         ]
       },
       "async": {
-        "uri": "async/async.dart",
+        "uri": "async/async.ray",
         "patches": [
-          "_internal/vm/lib/async_patch.dart"
+          "_internal/vm/lib/async_patch.ray"
         ]
       },
       "collection": {
-        "uri": "collection/collection.dart",
+        "uri": "collection/collection.ray",
         "patches": [
-          "_internal/vm_shared/lib/collection_patch.dart",
-          "_internal/vm/lib/hash_factories.dart"
+          "_internal/vm_shared/lib/collection_patch.ray",
+          "_internal/vm/lib/hash_factories.ray"
         ]
       },
       "concurrent": {
-        "uri": "concurrent/concurrent.dart",
+        "uri": "concurrent/concurrent.ray",
         "patches": [
-          "_internal/vm/lib/concurrent_patch.dart"
+          "_internal/vm/lib/concurrent_patch.ray"
         ]
       },
       "convert": {
-        "uri": "convert/convert.dart",
-        "patches": "_internal/vm/lib/convert_patch.dart"
+        "uri": "convert/convert.ray",
+        "patches": "_internal/vm/lib/convert_patch.ray"
       },
       "core": {
-        "uri": "core/core.dart",
+        "uri": "core/core.ray",
         "patches": [
-          "_internal/vm/lib/array_patch.dart",
-          "_internal/vm/lib/core_patch.dart",
-          "_internal/vm_shared/lib/bigint_patch.dart",
-          "_internal/vm/lib/bigint_patch_patch.dart",
-          "_internal/vm_shared/lib/bool_patch.dart",
-          "_internal/vm_shared/lib/date_patch.dart",
-          "_internal/vm_shared/lib/integers_patch.dart",
-          "_internal/vm_shared/lib/map_patch.dart",
-          "_internal/vm_shared/lib/null_patch.dart",
-          "_internal/vm_shared/lib/string_buffer_patch.dart",
-          "_internal/vm_shared/lib/uri_encode_patch.dart"
+          "_internal/vm/lib/array_patch.ray",
+          "_internal/vm/lib/core_patch.ray",
+          "_internal/vm_shared/lib/bigint_patch.ray",
+          "_internal/vm/lib/bigint_patch_patch.ray",
+          "_internal/vm_shared/lib/bool_patch.ray",
+          "_internal/vm_shared/lib/date_patch.ray",
+          "_internal/vm_shared/lib/integers_patch.ray",
+          "_internal/vm_shared/lib/map_patch.ray",
+          "_internal/vm_shared/lib/null_patch.ray",
+          "_internal/vm_shared/lib/string_buffer_patch.ray",
+          "_internal/vm_shared/lib/uri_encode_patch.ray"
         ]
       },
       "developer": {
-        "uri": "developer/developer.dart",
+        "uri": "developer/developer.ray",
         "patches": [
-          "_internal/vm/lib/developer.dart"
+          "_internal/vm/lib/developer.ray"
         ]
       },
       "ffi": {
-        "uri": "ffi/ffi.dart",
+        "uri": "ffi/ffi.ray",
         "patches": [
-          "_internal/vm/lib/ffi_patch.dart",
-          "_internal/vm/lib/ffi_allocation_patch.dart",
-          "_internal/vm/lib/ffi_dynamic_library_patch.dart",
-          "_internal/vm/lib/ffi_native_finalizer_patch.dart",
-          "_internal/vm/lib/ffi_native_type_patch.dart",
-          "_internal/vm/lib/ffi_struct_patch.dart"
+          "_internal/vm/lib/ffi_patch.ray",
+          "_internal/vm/lib/ffi_allocation_patch.ray",
+          "_internal/vm/lib/ffi_dynamic_library_patch.ray",
+          "_internal/vm/lib/ffi_native_finalizer_patch.ray",
+          "_internal/vm/lib/ffi_native_type_patch.ray",
+          "_internal/vm/lib/ffi_struct_patch.ray"
         ]
       },
       "_http": {
-        "uri": "_http/http.dart",
+        "uri": "_http/http.ray",
         "patches": [
-          "_internal/vm/lib/http_patch.dart"
+          "_internal/vm/lib/http_patch.ray"
         ]
       },
       "io": {
-        "uri": "io/io.dart",
+        "uri": "io/io.ray",
         "patches": [
-          "_internal/vm/bin/common_patch.dart"
+          "_internal/vm/bin/common_patch.ray"
         ]
       },
       "isolate": {
-        "uri": "isolate/isolate.dart",
+        "uri": "isolate/isolate.ray",
         "patches": [
-          "_internal/vm/lib/isolate_patch.dart"
+          "_internal/vm/lib/isolate_patch.ray"
         ]
       },
       "math": {
-        "uri": "math/math.dart",
-        "patches": "_internal/vm/lib/math_patch.dart"
+        "uri": "math/math.ray",
+        "patches": "_internal/vm/lib/math_patch.ray"
       },
       "mirrors": {
-        "uri": "mirrors/mirrors.dart",
+        "uri": "mirrors/mirrors.ray",
         "patches": [
-          "_internal/vm/lib/mirrors_patch.dart"
+          "_internal/vm/lib/mirrors_patch.ray"
         ]
       },
       "nativewrappers": {
-        "uri": "html/dartium/nativewrappers.dart"
+        "uri": "html/dartium/nativewrappers.ray"
       },
       "typed_data": {
-        "uri": "typed_data/typed_data.dart",
-        "patches": "_internal/vm/lib/typed_data_patch.dart"
+        "uri": "typed_data/typed_data.ray",
+        "patches": "_internal/vm/lib/typed_data_patch.ray"
       },
       "_vm": {
-        "uri": "_vm/_vm.dart"
+        "uri": "_vm/_vm.ray"
       },
       "_vmservice": {
-        "uri": "vmservice/vmservice.dart"
+        "uri": "vmservice/vmservice.ray"
       },
       "vmservice_io": {
-        "uri": "_internal/vm/bin/vmservice_io.dart"
+        "uri": "_internal/vm/bin/vmservice_io.ray"
       }
     }
   },
@@ -129,7 +129,7 @@
     ],
     "libraries": {
       "cli": {
-        "uri": "cli/cli.dart"
+        "uri": "cli/cli.ray"
       }
     }
   },
@@ -141,61 +141,61 @@
     ],
     "libraries": {
       "core": {
-        "uri": "core/core.dart",
+        "uri": "core/core.ray",
         "patches": [
-          "_internal/vm_shared/lib/bigint_patch.dart",
-          "_internal/vm_shared/lib/bool_patch.dart",
-          "_internal/vm_shared/lib/date_patch.dart",
-          "_internal/vm_shared/lib/map_patch.dart",
-          "_internal/vm_shared/lib/null_patch.dart",
-          "_internal/wasm/common/array_patch.dart",
-          "_internal/wasm/common/bigint_patch_patch.dart",
-          "_internal/wasm/common/core_patch.dart",
-          "_internal/wasm/common/int_common_patch.dart",
-          "_internal/wasm/common/int_patch.dart",
-          "_internal/wasm/common/sync_star_patch.dart",
-          "_internal/wasm/js/string_patch.dart",
-          "_internal/wasm/js_common/date_patch_patch.dart",
-          "_internal/wasm/js_common/double_patch.dart",
-          "_internal/wasm/js_common/regexp_patch.dart",
-          "_internal/wasm/js_common/stack_trace_patch.dart",
-          "_internal/wasm/js_common/stopwatch_patch.dart",
-          "_internal/wasm/js_common/string_buffer_patch.dart",
-          "_internal/wasm/js_common/uri_patch.dart",
-          "_internal/wasm/js_common/weak_patch.dart"
+          "_internal/vm_shared/lib/bigint_patch.ray",
+          "_internal/vm_shared/lib/bool_patch.ray",
+          "_internal/vm_shared/lib/date_patch.ray",
+          "_internal/vm_shared/lib/map_patch.ray",
+          "_internal/vm_shared/lib/null_patch.ray",
+          "_internal/wasm/common/array_patch.ray",
+          "_internal/wasm/common/bigint_patch_patch.ray",
+          "_internal/wasm/common/core_patch.ray",
+          "_internal/wasm/common/int_common_patch.ray",
+          "_internal/wasm/common/int_patch.ray",
+          "_internal/wasm/common/sync_star_patch.ray",
+          "_internal/wasm/js/string_patch.ray",
+          "_internal/wasm/js_common/date_patch_patch.ray",
+          "_internal/wasm/js_common/double_patch.ray",
+          "_internal/wasm/js_common/regexp_patch.ray",
+          "_internal/wasm/js_common/stack_trace_patch.ray",
+          "_internal/wasm/js_common/stopwatch_patch.ray",
+          "_internal/wasm/js_common/string_buffer_patch.ray",
+          "_internal/wasm/js_common/uri_patch.ray",
+          "_internal/wasm/js_common/weak_patch.ray"
         ]
       },
       "convert": {
-        "uri": "convert/convert.dart",
+        "uri": "convert/convert.ray",
         "patches": [
-          "_internal/wasm/common/convert_patch.dart",
-          "_internal/wasm/js_common/convert_js_patch.dart"
+          "_internal/wasm/common/convert_patch.ray",
+          "_internal/wasm/js_common/convert_js_patch.ray"
         ]
       },
       "typed_data": {
-        "uri": "typed_data/typed_data.dart",
+        "uri": "typed_data/typed_data.ray",
         "patches": [
-          "_internal/wasm/common/simd_patch.dart",
-          "_internal/wasm/common/typed_data_patch.dart"
+          "_internal/wasm/common/simd_patch.ray",
+          "_internal/wasm/common/typed_data_patch.ray"
         ]
       },
       "_boxed_int": {
-        "uri": "_internal/wasm/common/boxed_int.dart",
-        "patches": "_internal/wasm/js/boxed_int_patch.dart"
+        "uri": "_internal/wasm/common/boxed_int.ray",
+        "patches": "_internal/wasm/js/boxed_int_patch.ray"
       },
       "_string": {
-        "uri": "_internal/wasm/js_common/js_string.dart"
+        "uri": "_internal/wasm/js_common/js_string.ray"
       },
       "_typed_data": {
-        "uri": "_internal/wasm/common/typed_data.dart",
+        "uri": "_internal/wasm/common/typed_data.ray",
         "patches": [
-          "_internal/wasm/js_common/typed_data_copy_from_js.dart"
+          "_internal/wasm/js_common/typed_data_copy_from_js.ray"
         ]
       },
       "_js_helper": {
-        "uri": "_internal/wasm/js_common/js_helper.dart",
+        "uri": "_internal/wasm/js_common/js_helper.ray",
         "patches": [
-          "_internal/wasm/js/js_helper_patch.dart"
+          "_internal/wasm/js/js_helper_patch.ray"
         ]
       }
     }
@@ -208,54 +208,54 @@
     ],
     "libraries": {
       "convert": {
-        "uri": "convert/convert.dart",
+        "uri": "convert/convert.ray",
         "patches": [
-          "_internal/wasm/js_compatibility/convert_patch.dart"
+          "_internal/wasm/js_compatibility/convert_patch.ray"
         ]
       },
       "core": {
-        "uri": "core/core.dart",
+        "uri": "core/core.ray",
         "patches": [
-          "_internal/vm_shared/lib/bigint_patch.dart",
-          "_internal/vm_shared/lib/bool_patch.dart",
-          "_internal/vm_shared/lib/date_patch.dart",
-          "_internal/vm_shared/lib/map_patch.dart",
-          "_internal/vm_shared/lib/null_patch.dart",
-          "_internal/wasm/common/array_patch.dart",
-          "_internal/wasm/common/bigint_patch_patch.dart",
-          "_internal/wasm/common/core_patch.dart",
-          "_internal/wasm/common/int_common_patch.dart",
-          "_internal/wasm/common/int_patch.dart",
-          "_internal/wasm/common/sync_star_patch.dart",
-          "_internal/wasm/js_common/date_patch_patch.dart",
-          "_internal/wasm/js_common/double_patch.dart",
-          "_internal/wasm/js_common/regexp_patch.dart",
-          "_internal/wasm/js_common/stack_trace_patch.dart",
-          "_internal/wasm/js_common/stopwatch_patch.dart",
-          "_internal/wasm/js_common/uri_patch.dart",
-          "_internal/wasm/js_common/weak_patch.dart",
-          "_internal/wasm/js_compatibility/string_buffer_patch.dart",
-          "_internal/wasm/js_compatibility/string_patch.dart"
+          "_internal/vm_shared/lib/bigint_patch.ray",
+          "_internal/vm_shared/lib/bool_patch.ray",
+          "_internal/vm_shared/lib/date_patch.ray",
+          "_internal/vm_shared/lib/map_patch.ray",
+          "_internal/vm_shared/lib/null_patch.ray",
+          "_internal/wasm/common/array_patch.ray",
+          "_internal/wasm/common/bigint_patch_patch.ray",
+          "_internal/wasm/common/core_patch.ray",
+          "_internal/wasm/common/int_common_patch.ray",
+          "_internal/wasm/common/int_patch.ray",
+          "_internal/wasm/common/sync_star_patch.ray",
+          "_internal/wasm/js_common/date_patch_patch.ray",
+          "_internal/wasm/js_common/double_patch.ray",
+          "_internal/wasm/js_common/regexp_patch.ray",
+          "_internal/wasm/js_common/stack_trace_patch.ray",
+          "_internal/wasm/js_common/stopwatch_patch.ray",
+          "_internal/wasm/js_common/uri_patch.ray",
+          "_internal/wasm/js_common/weak_patch.ray",
+          "_internal/wasm/js_compatibility/string_buffer_patch.ray",
+          "_internal/wasm/js_compatibility/string_patch.ray"
         ]
       },
       "typed_data": {
-        "uri": "typed_data/typed_data.dart",
+        "uri": "typed_data/typed_data.ray",
         "patches": [
-          "_internal/wasm/common/simd_patch.dart",
-          "_internal/wasm/js_compatibility/typed_data_patch.dart"
+          "_internal/wasm/common/simd_patch.ray",
+          "_internal/wasm/js_compatibility/typed_data_patch.ray"
         ]
       },
       "_boxed_int": {
-        "uri": "_internal/wasm/common/boxed_int.dart",
-        "patches": "_internal/wasm/js_compatibility/boxed_int_patch.dart"
+        "uri": "_internal/wasm/common/boxed_int.ray",
+        "patches": "_internal/wasm/js_compatibility/boxed_int_patch.ray"
       },
       "_string": {
-        "uri": "_internal/wasm/js_common/js_string.dart"
+        "uri": "_internal/wasm/js_common/js_string.ray"
       },
       "_js_helper": {
-        "uri": "_internal/wasm/js_common/js_helper.dart",
+        "uri": "_internal/wasm/js_common/js_helper.ray",
         "patches": [
-          "_internal/wasm/js_compatibility/js_helper_patch.dart"
+          "_internal/wasm/js_compatibility/js_helper_patch.ray"
         ]
       }
     }
@@ -268,99 +268,99 @@
     ],
     "libraries": {
       "_embedder": {
-        "uri": "_internal/wasm/standalone/embedder.dart"
+        "uri": "_internal/wasm/standalone/embedder.ray"
       },
       "async": {
-        "uri": "async/async.dart",
+        "uri": "async/async.ray",
         "patches": [
-          "_internal/wasm/common/async_patch.dart",
-          "_internal/wasm/standalone/timer_patch.dart"
+          "_internal/wasm/common/async_patch.ray",
+          "_internal/wasm/standalone/timer_patch.ray"
         ]
       },
       "core": {
-        "uri": "core/core.dart",
+        "uri": "core/core.ray",
         "patches": [
-          "_internal/vm_shared/lib/bigint_patch.dart",
-          "_internal/vm_shared/lib/bool_patch.dart",
-          "_internal/vm_shared/lib/date_patch.dart",
-          "_internal/vm_shared/lib/map_patch.dart",
-          "_internal/vm_shared/lib/null_patch.dart",
-          "_internal/vm_shared/lib/uri_encode_patch.dart",
-          "_internal/wasm/common/array_patch.dart",
-          "_internal/wasm/common/bigint_patch_patch.dart",
-          "_internal/wasm/common/core_patch.dart",
-          "_internal/wasm/common/int_common_patch.dart",
-          "_internal/wasm/common/int_patch.dart",
-          "_internal/wasm/common/sync_star_patch.dart",
-          "_internal/wasm/standalone/date_patch_patch.dart",
-          "_internal/wasm/standalone/double_patch.dart",
-          "_internal/wasm/standalone/regexp_patch.dart",
-          "_internal/wasm/standalone/stack_trace_patch.dart",
-          "_internal/wasm/standalone/stopwatch_patch.dart",
-          "_internal/wasm/standalone/string_buffer_patch.dart",
-          "_internal/wasm/standalone/string_patch.dart",
-          "_internal/wasm/standalone/uri_patch.dart",
-          "_internal/wasm/standalone/weak_patch.dart"
+          "_internal/vm_shared/lib/bigint_patch.ray",
+          "_internal/vm_shared/lib/bool_patch.ray",
+          "_internal/vm_shared/lib/date_patch.ray",
+          "_internal/vm_shared/lib/map_patch.ray",
+          "_internal/vm_shared/lib/null_patch.ray",
+          "_internal/vm_shared/lib/uri_encode_patch.ray",
+          "_internal/wasm/common/array_patch.ray",
+          "_internal/wasm/common/bigint_patch_patch.ray",
+          "_internal/wasm/common/core_patch.ray",
+          "_internal/wasm/common/int_common_patch.ray",
+          "_internal/wasm/common/int_patch.ray",
+          "_internal/wasm/common/sync_star_patch.ray",
+          "_internal/wasm/standalone/date_patch_patch.ray",
+          "_internal/wasm/standalone/double_patch.ray",
+          "_internal/wasm/standalone/regexp_patch.ray",
+          "_internal/wasm/standalone/stack_trace_patch.ray",
+          "_internal/wasm/standalone/stopwatch_patch.ray",
+          "_internal/wasm/standalone/string_buffer_patch.ray",
+          "_internal/wasm/standalone/string_patch.ray",
+          "_internal/wasm/standalone/uri_patch.ray",
+          "_internal/wasm/standalone/weak_patch.ray"
         ]
       },
       "convert": {
-        "uri": "convert/convert.dart",
+        "uri": "convert/convert.ray",
         "patches": [
-          "_internal/wasm/common/convert_patch.dart",
-          "_internal/wasm/standalone/convert_standalone_patch.dart"
+          "_internal/wasm/common/convert_patch.ray",
+          "_internal/wasm/standalone/convert_standalone_patch.ray"
         ]
       },
       "developer": {
-        "uri": "developer/developer.dart",
+        "uri": "developer/developer.ray",
         "patches": [
-          "_internal/wasm/standalone/developer_patch.dart"
+          "_internal/wasm/standalone/developer_patch.ray"
         ]
       },
       "typed_data": {
-        "uri": "typed_data/typed_data.dart",
+        "uri": "typed_data/typed_data.ray",
         "patches": [
-          "_internal/wasm/common/simd_patch.dart",
-          "_internal/wasm/common/typed_data_patch.dart"
+          "_internal/wasm/common/simd_patch.ray",
+          "_internal/wasm/common/typed_data_patch.ray"
         ]
       },
       "_boxed_int": {
-        "uri": "_internal/wasm/common/boxed_int.dart",
-        "patches": "_internal/wasm/standalone/boxed_int_patch.dart"
+        "uri": "_internal/wasm/common/boxed_int.ray",
+        "patches": "_internal/wasm/standalone/boxed_int_patch.ray"
       },
       "_boxed_double": {
-        "uri": "_internal/wasm/common/boxed_double.dart",
+        "uri": "_internal/wasm/common/boxed_double.ray",
         "patches": [
-          "_internal/wasm/standalone/boxed_double_patch.dart"
+          "_internal/wasm/standalone/boxed_double_patch.ray"
         ]
       },
       "_string": {
-        "uri": "_internal/wasm/standalone/embedder_string.dart"
+        "uri": "_internal/wasm/standalone/embedder_string.ray"
       },
       "_typed_data": {
-        "uri": "_internal/wasm/common/typed_data.dart",
+        "uri": "_internal/wasm/common/typed_data.ray",
         "patches": [
-          "_internal/wasm/standalone/typed_data_copy_from_js.dart"
+          "_internal/wasm/standalone/typed_data_copy_from_js.ray"
         ]
       },
       "_internal": {
-        "uri": "internal/internal.dart",
+        "uri": "internal/internal.ray",
         "patches": [
-          "_internal/vm_shared/lib/check_valid_weak_target_patch.dart",
-          "_internal/wasm/common/internal_patch.dart",
-          "_internal/wasm/standalone/deferred_patch.dart",
-          "_internal/wasm/standalone/internal_json_encode_patch.dart",
-          "_internal/wasm/standalone/invoke_main_patch.dart",
-          "_internal/wasm/standalone/print_patch.dart"
+          "_internal/vm_shared/lib/check_valid_weak_target_patch.ray",
+          "_internal/wasm/common/internal_patch.ray",
+          "_internal/wasm/standalone/deferred_patch.ray",
+          "_internal/wasm/standalone/internal_json_encode_patch.ray",
+          "_internal/wasm/standalone/invoke_main_patch.ray",
+          "_internal/wasm/standalone/print_patch.ray"
         ]
       },
       "_wasm": {
-        "uri": "_wasm/wasm_types.dart"
+        "uri": "_wasm/wasm_types.ray"
       },
       "math": {
-        "uri": "math/math.dart",
+        "uri": "math/math.ray",
         "patches": [
-          "_internal/wasm/common/math_patch.dart",
-          "_internal/wasm/standalone/math_externs_patch.dart"
+          "_internal/wasm/common/math_patch.ray",
+          "_internal/wasm/standalone/math_externs_patch.ray"
         ]
       }
     }
@@ -373,63 +373,63 @@
     ],
     "libraries": {
       "_boxed_double": {
-        "uri": "_internal/wasm/common/boxed_double.dart",
+        "uri": "_internal/wasm/common/boxed_double.ray",
         "patches": [
-          "_internal/wasm/js_common/boxed_double_patch.dart"
+          "_internal/wasm/js_common/boxed_double_patch.ray"
         ]
       },
       "_internal": {
-        "uri": "internal/internal.dart",
+        "uri": "internal/internal.ray",
         "patches": [
-          "_internal/vm_shared/lib/check_valid_weak_target_patch.dart",
-          "_internal/wasm/common/internal_patch.dart",
-          "_internal/wasm/js_common/deferred_patch.dart",
-          "_internal/wasm/js_common/internal_json_encode_patch.dart",
-          "_internal/wasm/js_common/invoke_main_patch.dart",
-          "_internal/wasm/js_common/print_patch.dart"
+          "_internal/vm_shared/lib/check_valid_weak_target_patch.ray",
+          "_internal/wasm/common/internal_patch.ray",
+          "_internal/wasm/js_common/deferred_patch.ray",
+          "_internal/wasm/js_common/internal_json_encode_patch.ray",
+          "_internal/wasm/js_common/invoke_main_patch.ray",
+          "_internal/wasm/js_common/print_patch.ray"
         ]
       },
       "_wasm": {
-        "uri": "_wasm/wasm_types.dart"
+        "uri": "_wasm/wasm_types.ray"
       },
       "async": {
-        "uri": "async/async.dart",
+        "uri": "async/async.ray",
         "patches": [
-          "_internal/wasm/common/async_patch.dart",
-          "_internal/wasm/js_common/timer_patch.dart"
+          "_internal/wasm/common/async_patch.ray",
+          "_internal/wasm/js_common/timer_patch.ray"
         ]
       },
       "developer": {
-        "uri": "developer/developer.dart",
+        "uri": "developer/developer.ray",
         "patches": [
-          "_internal/js_runtime/lib/developer_patch.dart"
+          "_internal/js_runtime/lib/developer_patch.ray"
         ]
       },
       "math": {
-        "uri": "math/math.dart",
+        "uri": "math/math.ray",
         "patches": [
-          "_internal/wasm/common/math_patch.dart",
-          "_internal/wasm/js_common/math_externs_patch.dart"
+          "_internal/wasm/common/math_patch.ray",
+          "_internal/wasm/js_common/math_externs_patch.ray"
         ]
       },
       "_js_string_convert": {
-        "uri": "_internal/wasm/js_common/js_string_convert.dart"
+        "uri": "_internal/wasm/js_common/js_string_convert.ray"
       },
       "_js_types": {
-        "uri": "_internal/wasm/js_common/js_types.dart"
+        "uri": "_internal/wasm/js_common/js_types.ray"
       },
       "js_interop": {
-        "uri": "js_interop/js_interop.dart",
-        "patches": "_internal/wasm/js_common/js_interop_patch.dart"
+        "uri": "js_interop/js_interop.ray",
+        "patches": "_internal/wasm/js_common/js_interop_patch.ray"
       },
       "js_interop_unsafe": {
-        "uri": "js_interop_unsafe/js_interop_unsafe.dart",
-        "patches": "_internal/wasm/js_common/js_interop_unsafe_patch.dart"
+        "uri": "js_interop_unsafe/js_interop_unsafe.ray",
+        "patches": "_internal/wasm/js_common/js_interop_unsafe_patch.ray"
       },
       "_js_interop_wasm": {
-        "uri": "_js_interop_wasm/js_interop_wasm.dart",
+        "uri": "_js_interop_wasm/js_interop_wasm.ray",
         "patches": [
-          "_internal/wasm/js_common/js_interop_wasm_patch.dart"
+          "_internal/wasm/js_common/js_interop_wasm_patch.ray"
         ]
       }
     }
@@ -437,71 +437,71 @@
   "wasm_common": {
     "libraries": {
       "core": {
-        "uri": "core/core.dart",
+        "uri": "core/core.ray",
         "patches": [
-          "_internal/wasm/common/int_common_patch.dart"
+          "_internal/wasm/common/int_common_patch.ray"
         ]
       },
       "_boxed_bool": {
-        "uri": "_internal/wasm/common/boxed_bool.dart"
+        "uri": "_internal/wasm/common/boxed_bool.ray"
       },
       "_boxed_int": {
-        "uri": "_internal/wasm/common/boxed_int.dart"
+        "uri": "_internal/wasm/common/boxed_int.ray"
       },
       "_compact_hash": {
-        "uri": "_internal/wasm/common/compact_hash.dart"
+        "uri": "_internal/wasm/common/compact_hash.ray"
       },
       "_error_utils": {
-        "uri": "_internal/wasm/common/error_utils.dart"
+        "uri": "_internal/wasm/common/error_utils.ray"
       },
       "_http": {
-        "uri": "_http/http.dart",
+        "uri": "_http/http.ray",
         "patches": [
-          "_internal/js_shared/lib/http_patch.dart"
+          "_internal/js_shared/lib/http_patch.ray"
         ]
       },
       "_list": {
-        "uri": "_internal/wasm/common/list.dart"
+        "uri": "_internal/wasm/common/list.ray"
       },
       "_object_helper": {
-        "uri": "_internal/wasm/common/object_helper.dart"
+        "uri": "_internal/wasm/common/object_helper.ray"
       },
       "_simd": {
-        "uri": "_internal/wasm/common/simd.dart"
+        "uri": "_internal/wasm/common/simd.ray"
       },
       "_string_helper": {
-        "uri": "_internal/wasm/common/string_helper.dart"
+        "uri": "_internal/wasm/common/string_helper.ray"
       },
       "collection": {
-        "uri": "collection/collection.dart",
+        "uri": "collection/collection.ray",
         "patches": [
-          "_internal/vm_shared/lib/collection_patch.dart",
-          "_internal/wasm/common/hash_factories.dart"
+          "_internal/vm_shared/lib/collection_patch.ray",
+          "_internal/wasm/common/hash_factories.ray"
         ]
       },
       "ffi": {
-        "uri": "ffi/ffi.dart",
+        "uri": "ffi/ffi.ray",
         "patches": [
-          "_internal/vm/lib/ffi_allocation_patch.dart",
-          "_internal/vm/lib/ffi_dynamic_library_patch.dart",
-          "_internal/vm/lib/ffi_native_type_patch.dart",
-          "_internal/vm/lib/ffi_patch.dart",
-          "_internal/vm/lib/ffi_struct_patch.dart",
-          "_internal/wasm/common/ffi_patch.dart"
+          "_internal/vm/lib/ffi_allocation_patch.ray",
+          "_internal/vm/lib/ffi_dynamic_library_patch.ray",
+          "_internal/vm/lib/ffi_native_type_patch.ray",
+          "_internal/vm/lib/ffi_patch.ray",
+          "_internal/vm/lib/ffi_struct_patch.ray",
+          "_internal/wasm/common/ffi_patch.ray"
         ]
       },
       "nativewrappers": {
-        "uri": "html/dartium/nativewrappers.dart"
+        "uri": "html/dartium/nativewrappers.ray"
       },
       "io": {
-        "uri": "io/io.dart",
-        "patches": "_internal/wasm/common/io_patch.dart",
+        "uri": "io/io.ray",
+        "patches": "_internal/wasm/common/io_patch.ray",
         "support_conditional_import": false
       },
       "isolate": {
-        "uri": "isolate/isolate.dart",
+        "uri": "isolate/isolate.ray",
         "patches": [
-          "_internal/wasm/common/isolate_patch.dart"
+          "_internal/wasm/common/isolate_patch.ray"
         ]
       }
     }
@@ -514,29 +514,29 @@
     ],
     "libraries": {
       "html": {
-        "uri": "html/dart2js/html_dart2js.dart"
+        "uri": "html/dart2js/html_dart2js.ray"
       },
       "html_common": {
-        "uri": "html/html_common/html_common_dart2js.dart"
+        "uri": "html/html_common/html_common_dart2js.ray"
       },
       "indexed_db": {
-        "uri": "indexed_db/dart2js/indexed_db_dart2js.dart"
+        "uri": "indexed_db/dart2js/indexed_db_dart2js.ray"
       },
       "_js": {
-        "uri": "js/_js.dart",
-        "patches": "js/_js_client.dart"
+        "uri": "js/_js.ray",
+        "patches": "js/_js_client.ray"
       },
       "svg": {
-        "uri": "svg/dart2js/svg_dart2js.dart"
+        "uri": "svg/dart2js/svg_dart2js.ray"
       },
       "web_audio": {
-        "uri": "web_audio/dart2js/web_audio_dart2js.dart"
+        "uri": "web_audio/dart2js/web_audio_dart2js.ray"
       },
       "web_gl": {
-        "uri": "web_gl/dart2js/web_gl_dart2js.dart"
+        "uri": "web_gl/dart2js/web_gl_dart2js.ray"
       },
       "_metadata": {
-        "uri": "html/html_common/metadata.dart"
+        "uri": "html/html_common/metadata.ray"
       }
     }
   },
@@ -548,291 +548,291 @@
     ],
     "libraries": {
       "_js": {
-        "uri": "js/_js.dart",
-        "patches": "js/_js_server.dart"
+        "uri": "js/_js.ray",
+        "patches": "js/_js_server.ray"
       }
     }
   },
   "_dart2js_common": {
     "libraries": {
       "_array_flags": {
-        "uri": "_internal/js_runtime/lib/synced/array_flags.dart"
+        "uri": "_internal/js_runtime/lib/synced/array_flags.ray"
       },
       "async": {
-        "uri": "async/async.dart",
-        "patches": "_internal/js_runtime/lib/async_patch.dart"
+        "uri": "async/async.ray",
+        "patches": "_internal/js_runtime/lib/async_patch.ray"
       },
       "collection": {
-        "uri": "collection/collection.dart",
-        "patches": "_internal/js_runtime/lib/collection_patch.dart"
+        "uri": "collection/collection.ray",
+        "patches": "_internal/js_runtime/lib/collection_patch.ray"
       },
       "convert": {
-        "uri": "convert/convert.dart",
+        "uri": "convert/convert.ray",
         "patches": [
-          "_internal/js_shared/lib/convert_utf_patch.dart",
-          "_internal/js_runtime/lib/convert_patch.dart"
+          "_internal/js_shared/lib/convert_utf_patch.ray",
+          "_internal/js_runtime/lib/convert_patch.ray"
         ]
       },
       "core": {
-        "uri": "core/core.dart",
+        "uri": "core/core.ray",
         "patches": [
-          "_internal/js_shared/lib/date_time_patch.dart",
-          "_internal/js_runtime/lib/core_patch.dart"
+          "_internal/js_shared/lib/date_time_patch.ray",
+          "_internal/js_runtime/lib/core_patch.ray"
         ]
       },
       "developer": {
-        "uri": "developer/developer.dart",
-        "patches": "_internal/js_runtime/lib/developer_patch.dart"
+        "uri": "developer/developer.ray",
+        "patches": "_internal/js_runtime/lib/developer_patch.ray"
       },
       "_http": {
-        "uri": "_http/http.dart",
+        "uri": "_http/http.ray",
         "patches": [
-          "_internal/js_shared/lib/http_patch.dart"
+          "_internal/js_shared/lib/http_patch.ray"
         ]
       },
       "io": {
-        "uri": "io/io.dart",
-        "patches": "_internal/js_runtime/lib/io_patch.dart",
+        "uri": "io/io.ray",
+        "patches": "_internal/js_runtime/lib/io_patch.ray",
         "support_conditional_import": false
       },
       "isolate": {
-        "uri": "isolate/isolate.dart",
-        "patches": "_internal/js_runtime/lib/isolate_patch.dart",
+        "uri": "isolate/isolate.ray",
+        "patches": "_internal/js_runtime/lib/isolate_patch.ray",
         "support_conditional_import": false
       },
       "js": {
-        "uri": "js/js.dart",
-        "patches": "_internal/js_runtime/lib/js_patch.dart"
+        "uri": "js/js.ray",
+        "patches": "_internal/js_runtime/lib/js_patch.ray"
       },
       "js_interop": {
-        "uri": "js_interop/js_interop.dart",
-        "patches": "_internal/js_shared/lib/js_interop_patch.dart"
+        "uri": "js_interop/js_interop.ray",
+        "patches": "_internal/js_shared/lib/js_interop_patch.ray"
       },
       "js_interop_unsafe": {
-        "uri": "js_interop_unsafe/js_interop_unsafe.dart",
-        "patches": "_internal/js_shared/lib/js_interop_unsafe_patch.dart"
+        "uri": "js_interop_unsafe/js_interop_unsafe.ray",
+        "patches": "_internal/js_shared/lib/js_interop_unsafe_patch.ray"
       },
       "_js_annotations": {
-        "uri": "js/_js_annotations.dart"
+        "uri": "js/_js_annotations.ray"
       },
       "_js_types": {
-        "uri": "_internal/js_shared/lib/js_types.dart"
+        "uri": "_internal/js_shared/lib/js_types.ray"
       },
       "js_util": {
-        "uri": "js_util/js_util.dart",
+        "uri": "js_util/js_util.ray",
         "patches": [
-          "_internal/js_shared/lib/js_util_patch.dart",
-          "_internal/js_runtime/lib/js_allow_interop_patch.dart"
+          "_internal/js_shared/lib/js_util_patch.ray",
+          "_internal/js_runtime/lib/js_allow_interop_patch.ray"
         ]
       },
       "math": {
-        "uri": "math/math.dart",
-        "patches": "_internal/js_runtime/lib/math_patch.dart"
+        "uri": "math/math.ray",
+        "patches": "_internal/js_runtime/lib/math_patch.ray"
       },
       "typed_data": {
-        "uri": "typed_data/typed_data.dart",
-        "patches": "_internal/js_runtime/lib/typed_data_patch.dart"
+        "uri": "typed_data/typed_data.ray",
+        "patches": "_internal/js_runtime/lib/typed_data_patch.ray"
       },
       "_native_typed_data": {
-        "uri": "_internal/js_runtime/lib/native_typed_data.dart"
+        "uri": "_internal/js_runtime/lib/native_typed_data.ray"
       },
       "_internal": {
-        "uri": "internal/internal.dart",
-        "patches": "_internal/js_runtime/lib/internal_patch.dart"
+        "uri": "internal/internal.ray",
+        "patches": "_internal/js_runtime/lib/internal_patch.ray"
       },
       "_dart2js_only": {
-        "uri": "_internal/js_runtime/lib/dart2js_only.dart"
+        "uri": "_internal/js_runtime/lib/dart2js_only.ray"
       },
       "_dart2js_runtime_metrics": {
-        "uri": "_internal/js_runtime/lib/dart2js_runtime_metrics.dart"
+        "uri": "_internal/js_runtime/lib/dart2js_runtime_metrics.ray"
       },
       "_js_helper": {
-        "uri": "_internal/js_runtime/lib/js_helper.dart"
+        "uri": "_internal/js_runtime/lib/js_helper.ray"
       },
       "_late_helper": {
-        "uri": "_internal/js_runtime/lib/late_helper.dart"
+        "uri": "_internal/js_runtime/lib/late_helper.ray"
       },
       "_rti": {
-        "uri": "_internal/js_shared/lib/rti.dart"
+        "uri": "_internal/js_shared/lib/rti.ray"
       },
       "_interceptors": {
-        "uri": "_internal/js_runtime/lib/interceptors.dart"
+        "uri": "_internal/js_runtime/lib/interceptors.ray"
       },
       "_foreign_helper": {
-        "uri": "_internal/js_runtime/lib/foreign_helper.dart"
+        "uri": "_internal/js_runtime/lib/foreign_helper.ray"
       },
       "_js_names": {
-        "uri": "_internal/js_runtime/lib/js_names.dart"
+        "uri": "_internal/js_runtime/lib/js_names.ray"
       },
       "_js_primitives": {
-        "uri": "_internal/js_runtime/lib/js_primitives.dart"
+        "uri": "_internal/js_runtime/lib/js_primitives.ray"
       },
       "_js_embedded_names": {
-        "uri": "_internal/js_runtime/lib/synced/embedded_names.dart"
+        "uri": "_internal/js_runtime/lib/synced/embedded_names.ray"
       },
       "_js_shared_embedded_names": {
-        "uri": "_internal/js_shared/lib/synced/embedded_names.dart"
+        "uri": "_internal/js_shared/lib/synced/embedded_names.ray"
       },
       "_async_status_codes": {
-        "uri": "_internal/js_shared/lib/synced/async_status_codes.dart"
+        "uri": "_internal/js_shared/lib/synced/async_status_codes.ray"
       },
       "_invocation_mirror_constants": {
-        "uri": "_internal/js_runtime/lib/synced/invocation_mirror_constants.dart"
+        "uri": "_internal/js_runtime/lib/synced/invocation_mirror_constants.ray"
       },
       "_recipe_syntax": {
-        "uri": "_internal/js_shared/lib/synced/recipe_syntax.dart"
+        "uri": "_internal/js_shared/lib/synced/recipe_syntax.ray"
       }
     }
   },
   "dartdevc": {
     "libraries": {
       "_runtime": {
-        "uri": "_internal/js_dev_runtime/private/ddc_runtime/runtime.dart"
+        "uri": "_internal/js_dev_runtime/private/ddc_runtime/runtime.ray"
       },
       "_async_status_codes": {
-        "uri": "_internal/js_shared/lib/synced/async_status_codes.dart"
+        "uri": "_internal/js_shared/lib/synced/async_status_codes.ray"
       },
       "_debugger": {
-        "uri": "_internal/js_dev_runtime/private/debugger.dart"
+        "uri": "_internal/js_dev_runtime/private/debugger.ray"
       },
       "_foreign_helper": {
-        "uri": "_internal/js_dev_runtime/private/foreign_helper.dart"
+        "uri": "_internal/js_dev_runtime/private/foreign_helper.ray"
       },
       "_http": {
-        "uri": "_http/http.dart",
+        "uri": "_http/http.ray",
         "patches": [
-          "_internal/js_shared/lib/http_patch.dart"
+          "_internal/js_shared/lib/http_patch.ray"
         ]
       },
       "_interceptors": {
-        "uri": "_internal/js_dev_runtime/private/interceptors.dart"
+        "uri": "_internal/js_dev_runtime/private/interceptors.ray"
       },
       "_internal": {
-        "uri": "internal/internal.dart",
-        "patches": "_internal/js_dev_runtime/patch/internal_patch.dart"
+        "uri": "internal/internal.ray",
+        "patches": "_internal/js_dev_runtime/patch/internal_patch.ray"
       },
       "_isolate_helper": {
-        "uri": "_internal/js_dev_runtime/private/isolate_helper.dart"
+        "uri": "_internal/js_dev_runtime/private/isolate_helper.ray"
       },
       "_js_annotations": {
-        "uri": "js/_js_annotations.dart"
+        "uri": "js/_js_annotations.ray"
       },
       "_js_shared_embedded_names": {
-        "uri": "_internal/js_shared/lib/synced/embedded_names.dart"
+        "uri": "_internal/js_shared/lib/synced/embedded_names.ray"
       },
       "_js_helper": {
-        "uri": "_internal/js_dev_runtime/private/js_helper.dart"
+        "uri": "_internal/js_dev_runtime/private/js_helper.ray"
       },
       "_js_names": {
-        "uri": "_internal/js_dev_runtime/private/js_names.dart"
+        "uri": "_internal/js_dev_runtime/private/js_names.ray"
       },
       "_js_primitives": {
-        "uri": "_internal/js_dev_runtime/private/js_primitives.dart"
+        "uri": "_internal/js_dev_runtime/private/js_primitives.ray"
       },
       "_js_types": {
-        "uri": "_internal/js_shared/lib/js_types.dart"
+        "uri": "_internal/js_shared/lib/js_types.ray"
       },
       "_metadata": {
-        "uri": "html/html_common/metadata.dart"
+        "uri": "html/html_common/metadata.ray"
       },
       "_native_typed_data": {
-        "uri": "_internal/js_dev_runtime/private/native_typed_data.dart"
+        "uri": "_internal/js_dev_runtime/private/native_typed_data.ray"
       },
       "_ddc_only": {
-        "uri": "_internal/js_dev_runtime/private/ddc_only.dart"
+        "uri": "_internal/js_dev_runtime/private/ddc_only.ray"
       },
       "_rti": {
-        "uri": "_internal/js_shared/lib/rti.dart"
+        "uri": "_internal/js_shared/lib/rti.ray"
       },
       "_recipe_syntax": {
-        "uri": "_internal/js_shared/lib/synced/recipe_syntax.dart"
+        "uri": "_internal/js_shared/lib/synced/recipe_syntax.ray"
       },
       "async": {
-        "uri": "async/async.dart",
-        "patches": "_internal/js_dev_runtime/patch/async_patch.dart"
+        "uri": "async/async.ray",
+        "patches": "_internal/js_dev_runtime/patch/async_patch.ray"
       },
       "collection": {
-        "uri": "collection/collection.dart",
-        "patches": "_internal/js_dev_runtime/patch/collection_patch.dart"
+        "uri": "collection/collection.ray",
+        "patches": "_internal/js_dev_runtime/patch/collection_patch.ray"
       },
       "convert": {
-        "uri": "convert/convert.dart",
+        "uri": "convert/convert.ray",
         "patches": [
-          "_internal/js_shared/lib/convert_utf_patch.dart",
-          "_internal/js_dev_runtime/patch/convert_patch.dart"
+          "_internal/js_shared/lib/convert_utf_patch.ray",
+          "_internal/js_dev_runtime/patch/convert_patch.ray"
         ]
       },
       "core": {
-        "uri": "core/core.dart",
+        "uri": "core/core.ray",
         "patches": [
-          "_internal/js_shared/lib/date_time_patch.dart",
-          "_internal/js_dev_runtime/patch/core_patch.dart"
+          "_internal/js_shared/lib/date_time_patch.ray",
+          "_internal/js_dev_runtime/patch/core_patch.ray"
         ]
       },
       "developer": {
-        "uri": "developer/developer.dart",
-        "patches": "_internal/js_dev_runtime/patch/developer_patch.dart"
+        "uri": "developer/developer.ray",
+        "patches": "_internal/js_dev_runtime/patch/developer_patch.ray"
       },
       "ffi": {
-        "uri": "ffi/ffi.dart",
-        "patches": "_internal/js_dev_runtime/patch/ffi_patch.dart",
+        "uri": "ffi/ffi.ray",
+        "patches": "_internal/js_dev_runtime/patch/ffi_patch.ray",
         "support_direct_import": "with_flag",
         "support_conditional_import": false
       },
       "io": {
-        "uri": "io/io.dart",
-        "patches": "_internal/js_dev_runtime/patch/io_patch.dart",
+        "uri": "io/io.ray",
+        "patches": "_internal/js_dev_runtime/patch/io_patch.ray",
         "support_conditional_import": false
       },
       "isolate": {
-        "uri": "isolate/isolate.dart",
-        "patches": "_internal/js_dev_runtime/patch/isolate_patch.dart",
+        "uri": "isolate/isolate.ray",
+        "patches": "_internal/js_dev_runtime/patch/isolate_patch.ray",
         "support_conditional_import": false
       },
       "math": {
-        "uri": "math/math.dart",
-        "patches": "_internal/js_dev_runtime/patch/math_patch.dart"
+        "uri": "math/math.ray",
+        "patches": "_internal/js_dev_runtime/patch/math_patch.ray"
       },
       "typed_data": {
-        "uri": "typed_data/typed_data.dart",
-        "patches": "_internal/js_dev_runtime/patch/typed_data_patch.dart"
+        "uri": "typed_data/typed_data.ray",
+        "patches": "_internal/js_dev_runtime/patch/typed_data_patch.ray"
       },
       "html": {
-        "uri": "html/dart2js/html_dart2js.dart"
+        "uri": "html/dart2js/html_dart2js.ray"
       },
       "html_common": {
-        "uri": "html/html_common/html_common_dart2js.dart"
+        "uri": "html/html_common/html_common_dart2js.ray"
       },
       "indexed_db": {
-        "uri": "indexed_db/dart2js/indexed_db_dart2js.dart"
+        "uri": "indexed_db/dart2js/indexed_db_dart2js.ray"
       },
       "js": {
-        "uri": "js/js.dart",
-        "patches": "_internal/js_dev_runtime/patch/js_patch.dart"
+        "uri": "js/js.ray",
+        "patches": "_internal/js_dev_runtime/patch/js_patch.ray"
       },
       "js_interop": {
-        "uri": "js_interop/js_interop.dart",
-        "patches": "_internal/js_shared/lib/js_interop_patch.dart"
+        "uri": "js_interop/js_interop.ray",
+        "patches": "_internal/js_shared/lib/js_interop_patch.ray"
       },
       "js_interop_unsafe": {
-        "uri": "js_interop_unsafe/js_interop_unsafe.dart",
-        "patches": "_internal/js_shared/lib/js_interop_unsafe_patch.dart"
+        "uri": "js_interop_unsafe/js_interop_unsafe.ray",
+        "patches": "_internal/js_shared/lib/js_interop_unsafe_patch.ray"
       },
       "js_util": {
-        "uri": "js_util/js_util.dart",
+        "uri": "js_util/js_util.ray",
         "patches": [
-          "_internal/js_shared/lib/js_util_patch.dart",
-          "_internal/js_dev_runtime/patch/js_allow_interop_patch.dart"
+          "_internal/js_shared/lib/js_util_patch.ray",
+          "_internal/js_dev_runtime/patch/js_allow_interop_patch.ray"
         ]
       },
       "svg": {
-        "uri": "svg/dart2js/svg_dart2js.dart"
+        "uri": "svg/dart2js/svg_dart2js.ray"
       },
       "web_audio": {
-        "uri": "web_audio/dart2js/web_audio_dart2js.dart"
+        "uri": "web_audio/dart2js/web_audio_dart2js.ray"
       },
       "web_gl": {
-        "uri": "web_gl/dart2js/web_gl_dart2js.dart"
+        "uri": "web_gl/dart2js/web_gl_dart2js.ray"
       }
     }
   }

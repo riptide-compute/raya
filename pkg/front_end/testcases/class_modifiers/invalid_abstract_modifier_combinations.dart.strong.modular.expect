@@ -2,12 +2,12 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/class_modifiers/invalid_abstract_modifier_combinations.dart:5:10: Error: An 'abstract' class can't be declared as both 'final' and 'base'.
+// pkg/front_end/testcases/class_modifiers/invalid_abstract_modifier_combinations.ray:5:10: Error: An 'abstract' class can't be declared as both 'final' and 'base'.
 // Try removing either the 'final' or 'base' keyword.
 // abstract final base class FinalBase {}
 //          ^^^^^^^^^^
 //
-// pkg/front_end/testcases/class_modifiers/invalid_abstract_modifier_combinations.dart:6:10: Error: An 'abstract' class can't be declared as both 'final' and 'interface'.
+// pkg/front_end/testcases/class_modifiers/invalid_abstract_modifier_combinations.ray:6:10: Error: An 'abstract' class can't be declared as both 'final' and 'interface'.
 // Try removing either the 'final' or 'interface' keyword.
 // abstract final interface class FinalInterface {}
 //          ^^^^^^^^^^^^^^^

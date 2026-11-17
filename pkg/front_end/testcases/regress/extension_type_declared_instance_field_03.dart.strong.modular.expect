@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/extension_type_declared_instance_field_03.dart:6:7: Error: Extension types can't declare instance fields
+// pkg/front_end/testcases/regress/extension_type_declared_instance_field_03.ray:6:7: Error: Extension types can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   int y;
 //       ^
@@ -29,11 +29,11 @@ static abstract extension-type-member method Foo|get#y(lowered core::int #this) 
 static abstract extension-type-member method Foo|set#y(lowered core::int #this, synthesized core::int #externalFieldValue) → void;
 static extension-type-member method Foo|constructor#(initializing-formal core::int _x, initializing-formal core::int y) → self::Foo% /* erasure=core::int, declared=! */ {
   lowered final self::Foo% /* erasure=core::int, declared=! */ #this = _x;
-  invalid-expression "pkg/front_end/testcases/regress/extension_type_declared_instance_field_03.dart:6:7: Error: Extension types can't declare instance fields
+  invalid-expression "pkg/front_end/testcases/regress/extension_type_declared_instance_field_03.ray:6:7: Error: Extension types can't declare instance fields
 Try removing the field declaration or making it a static field
   int y;
       ^";
-  invalid-expression "pkg/front_end/testcases/regress/extension_type_declared_instance_field_03.dart:6:7: Error: Extension types can't declare instance fields
+  invalid-expression "pkg/front_end/testcases/regress/extension_type_declared_instance_field_03.ray:6:7: Error: Extension types can't declare instance fields
 Try removing the field declaration or making it a static field
   int y;
       ^";

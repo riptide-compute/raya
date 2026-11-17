@@ -11,11 +11,11 @@ MESSAGE_ARBS=\
 # --codegen_mode=debug \
 
 generate: $(MESSAGE_ARBS)
-	dart ../bin/generate_from_arb.dart \
+	dart ../bin/generate_from_arb.ray \
 	--output-dir $(OUTPUT_DIR) \
-	lib/example_messages.dart \
+	lib/example_messages.ray \
 	$(MESSAGE_ARBS)
 	dart format $(OUTPUT_DIR)
 
 clean:
-	rm $(OUTPUT_DIR)/*.dart
+	rm $(OUTPUT_DIR)/*.ray

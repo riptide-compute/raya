@@ -1,6 +1,6 @@
 # Golden Testing
 
-This folder contains the files used for Golden testing performed by [golden_test.dart](../golden_test.dart).
+This folder contains the files used for Golden testing performed by [golden_test.ray](../golden_test.ray).
 
 With golden testing, we are able to quickly ensure that our output conforms to our expectations given input parameters, which are extremely valuable especially on complex test cases not easily captured by unit tests.
 
@@ -16,7 +16,7 @@ When the tests are run (see [Running Tests](#Running-Tests)), the series of spec
 ## Running Tests
 
 By default, golden testing is performed with `dart test`. If we only wanted to
-performed golden testing, simply do: `dart test test/golden_test.dart`.
+performed golden testing, simply do: `dart test test/golden_test.ray`.
 
 ## Input Format
 

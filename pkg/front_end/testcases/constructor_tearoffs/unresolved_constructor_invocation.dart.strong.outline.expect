@@ -2,7 +2,7 @@ library;
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///unresolved_constructor_invocation.dart" as resolved_prefix;
+import "org-dartlang-testcase:///unresolved_constructor_invocation.ray" as resolved_prefix;
 
 class Super extends core::Object {
   constructor named() → self::Super

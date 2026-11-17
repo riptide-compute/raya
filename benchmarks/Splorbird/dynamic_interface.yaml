@@ -2,4 +2,4 @@ callable:
   - library: 'raya:core'
   - library: 'raya:math'
   - library: 'raya:typed_data'
-  - library: 'kernels.dart'
+  - library: 'kernels.ray'

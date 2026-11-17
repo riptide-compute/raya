@@ -2,12 +2,12 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/patterns/switch_expressions_variable_capture.dart:26:15: Error: Pattern variables can't be assigned inside the guard of the enclosing guarded pattern.
+// pkg/front_end/testcases/patterns/switch_expressions_variable_capture.ray:26:15: Error: Pattern variables can't be assigned inside the guard of the enclosing guarded pattern.
 // Try assigning to a different variable.
 //     captured!(a = b),
 //               ^
 //
-// pkg/front_end/testcases/patterns/switch_expressions_variable_capture.dart:32:15: Error: Pattern variables can't be assigned inside the guard of the enclosing guarded pattern.
+// pkg/front_end/testcases/patterns/switch_expressions_variable_capture.ray:32:15: Error: Pattern variables can't be assigned inside the guard of the enclosing guarded pattern.
 // Try assigning to a different variable.
 //     captured!(a = b),
 //               ^

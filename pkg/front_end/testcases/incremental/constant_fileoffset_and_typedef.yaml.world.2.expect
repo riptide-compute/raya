@@ -1,19 +1,19 @@
 main = <No Member>;
-library from "org-dartlang-test:///lib1.dart" as lib1 {
+library from "org-dartlang-test:///lib1.ray" as lib1 {
 
   typedef td1 = <T extends dart.core::Object? = dynamic>(T%) → T%;
   static const field dart.core::Type genericFunctionTypeLiteral1 = #C1;
 }
-library from "org-dartlang-test:///lib2.dart" as lib2 {
+library from "org-dartlang-test:///lib2.ray" as lib2 {
 
   typedef td2 = <T extends dart.core::Object? = dynamic>(T%) → T%;
   typedef td3 = <T1 extends dart.core::Object? = dynamic, T2 extends dart.core::Object? = dynamic>(T2%) → T1%;
   static const field dart.core::Type genericFunctionTypeLiteral2 = #C1;
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///lib1.dart";
-  import "org-dartlang-test:///lib2.dart";
+  import "org-dartlang-test:///lib1.ray";
+  import "org-dartlang-test:///lib2.ray";
 
 }
 constants  {

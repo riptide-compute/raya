@@ -1,8 +1,8 @@
-org-dartlang-testcase:///main.dart:
-import "foo.dart";
+org-dartlang-testcase:///main.ray:
+import "foo.ray";
 void main() {}
 
 
 
 
-org-dartlang-testcase:///foo.dart:
+org-dartlang-testcase:///foo.ray:

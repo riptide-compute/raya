@@ -6,18 +6,18 @@
 # part file was referenced via a package URI
 
 type: basic
-entry: "package:example/main.dart"
+entry: "package:example/main.ray"
 invalidate:
-  - pkg/example/b.dart
+  - pkg/example/b.ray
 sources:
-  pkg/example/main.dart: |
-    part "package:example/b.dart";
+  pkg/example/main.ray: |
+    part "package:example/b.ray";
     main() {
       print("hello");
       b();
     }
-  pkg/example/b.dart: |
-    part of "package:example/main.dart";
+  pkg/example/b.ray: |
+    part of "package:example/main.ray";
     b() {
       print("b1");
     }

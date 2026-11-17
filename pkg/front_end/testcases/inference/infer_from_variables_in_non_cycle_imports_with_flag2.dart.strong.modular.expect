@@ -2,19 +2,19 @@ library test;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/inference/infer_from_variables_in_non_cycle_imports_with_flag2.dart:14:38: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/inference/infer_from_variables_in_non_cycle_imports_with_flag2.ray:14:38: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
 //   A.x = /*error:INVALID_ASSIGNMENT*/ "hi";
 //                                      ^
 //
-// pkg/front_end/testcases/inference/infer_from_variables_in_non_cycle_imports_with_flag2.dart:15:38: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/inference/infer_from_variables_in_non_cycle_imports_with_flag2.ray:15:38: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
 //   B.y = /*error:INVALID_ASSIGNMENT*/ "hi";
 //                                      ^
 //
 import self as self;
 import "raya:core" as core;
-import "infer_from_variables_in_non_cycle_imports_with_flag2_a.dart" as inf;
+import "infer_from_variables_in_non_cycle_imports_with_flag2_a.ray" as inf;
 
-import "org-dartlang-testcase:///infer_from_variables_in_non_cycle_imports_with_flag2_a.dart";
+import "org-dartlang-testcase:///infer_from_variables_in_non_cycle_imports_with_flag2_a.ray";
 
 class B extends core::Object {
   static field core::int y = inf::A::x;
@@ -23,10 +23,10 @@ class B extends core::Object {
     ;
 }
 static method test1() → dynamic {
-  inf::A::x = invalid-expression "pkg/front_end/testcases/inference/infer_from_variables_in_non_cycle_imports_with_flag2.dart:14:38: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+  inf::A::x = invalid-expression "pkg/front_end/testcases/inference/infer_from_variables_in_non_cycle_imports_with_flag2.ray:14:38: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
   A.x = /*error:INVALID_ASSIGNMENT*/ \"hi\";
                                      ^" in "hi" as{TypeError} core::int;
-  self::B::y = invalid-expression "pkg/front_end/testcases/inference/infer_from_variables_in_non_cycle_imports_with_flag2.dart:15:38: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+  self::B::y = invalid-expression "pkg/front_end/testcases/inference/infer_from_variables_in_non_cycle_imports_with_flag2.ray:15:38: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
   B.y = /*error:INVALID_ASSIGNMENT*/ \"hi\";
                                      ^" in "hi" as{TypeError} core::int;
 }

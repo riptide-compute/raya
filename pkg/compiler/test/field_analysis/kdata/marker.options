@@ -1,1 +1,1 @@
-spec=pkg/compiler/test/field_analysis/kfield_analysis_test.dart
+spec=pkg/compiler/test/field_analysis/kfield_analysis_test.ray

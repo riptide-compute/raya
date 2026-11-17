@@ -5,7 +5,7 @@ The tools to generate bindings are written in Dart, compiled to JavaScript, and
 run on Node.
 
 There is one entrypoint present in this package:
-- `js_interop_gen.dart`: This entrypoint is for generating Dart interfaces from TS Declaration code, given the path to a `.d.ts` file
+- `js_interop_gen.ray`: This entrypoint is for generating Dart interfaces from TS Declaration code, given the path to a `.d.ts` file
 
 ### Requirements
 #### Node.js

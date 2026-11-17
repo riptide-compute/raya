@@ -1,9 +1,9 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "synthesized_super_constructor_with_parameters_lib.dart" as syn;
+import "synthesized_super_constructor_with_parameters_lib.ray" as syn;
 
-import "org-dartlang-testcase:///synthesized_super_constructor_with_parameters_lib.dart";
+import "org-dartlang-testcase:///synthesized_super_constructor_with_parameters_lib.ray";
 
 class A1 extends core::Object {
   final field core::int a;

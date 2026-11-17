@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/declares.dart:5:7: Error: The non-abstract class 'Super' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/declares.ray:5:7: Error: The non-abstract class 'Super' is missing implementations for these members:
 //  - Super.extendedAbstractDeclaredAbstractMethod
 //  - Super.extendedAbstractDeclaredConcreteMethod
 //  - Super.extendedAbstractImplementedDeclaredAbstractMethod
@@ -14,20 +14,20 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class Super {
 //       ^^^^^
-// pkg/front_end/testcases/general/hierarchy/declares.dart:12:8: Context: 'Super.extendedAbstractDeclaredAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/declares.ray:12:8: Context: 'Super.extendedAbstractDeclaredAbstractMethod' is defined here.
 //   void extendedAbstractDeclaredAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/declares.dart:8:8: Context: 'Super.extendedAbstractDeclaredConcreteMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/declares.ray:8:8: Context: 'Super.extendedAbstractDeclaredConcreteMethod' is defined here.
 //   void extendedAbstractDeclaredConcreteMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/declares.dart:20:8: Context: 'Super.extendedAbstractImplementedDeclaredAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/declares.ray:20:8: Context: 'Super.extendedAbstractImplementedDeclaredAbstractMethod' is defined here.
 //   void extendedAbstractImplementedDeclaredAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/declares.dart:16:8: Context: 'Super.extendedAbstractImplementedDeclaredConcreteMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/declares.ray:16:8: Context: 'Super.extendedAbstractImplementedDeclaredConcreteMethod' is defined here.
 //   void extendedAbstractImplementedDeclaredConcreteMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/declares.dart:37:7: Error: The non-abstract class 'Class' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/declares.ray:37:7: Error: The non-abstract class 'Class' is missing implementations for these members:
 //  - Class.extendedAbstractDeclaredAbstractMethod
 //  - Class.extendedAbstractImplementedDeclaredAbstractMethod
 //  - Class.implementedDeclaredAbstractMethod
@@ -38,13 +38,13 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class Class extends Super implements Interface {
 //       ^^^^^
-// pkg/front_end/testcases/general/hierarchy/declares.dart:44:8: Context: 'Class.extendedAbstractDeclaredAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/declares.ray:44:8: Context: 'Class.extendedAbstractDeclaredAbstractMethod' is defined here.
 //   void extendedAbstractDeclaredAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/declares.dart:56:8: Context: 'Class.extendedAbstractImplementedDeclaredAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/declares.ray:56:8: Context: 'Class.extendedAbstractImplementedDeclaredAbstractMethod' is defined here.
 //   void extendedAbstractImplementedDeclaredAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/declares.dart:48:8: Context: 'Class.implementedDeclaredAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/declares.ray:48:8: Context: 'Class.implementedDeclaredAbstractMethod' is defined here.
 //   void implementedDeclaredAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //

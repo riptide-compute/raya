@@ -11,7 +11,7 @@ This package is for illustration purposes only.
 A typical layout of a package with data assets:
 
 * `data/` contains source files.
-* `hook/build.dart` loops over all these files and transforms them. It reports
+* `hook/build.ray` loops over all these files and transforms them. It reports
   the transformed files as data assets. The file transformations are cached
   within the hook to prevent retransforming the files if the sources didn't
   change.

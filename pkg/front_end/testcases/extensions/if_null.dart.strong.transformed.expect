@@ -47,6 +47,6 @@ static method test(self::Class? c) → dynamic {
 
 
 Extra constant evaluation status:
-Evaluated: VariableGet @ org-dartlang-testcase:///if_null.dart:32:18 -> IntConstant(42)
-Evaluated: VariableGet @ org-dartlang-testcase:///if_null.dart:32:18 -> IntConstant(42)
+Evaluated: VariableGet @ org-dartlang-testcase:///if_null.ray:32:18 -> IntConstant(42)
+Evaluated: VariableGet @ org-dartlang-testcase:///if_null.ray:32:18 -> IntConstant(42)
 Extra constant evaluation: evaluated: 142, effectively constant: 2

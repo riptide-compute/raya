@@ -2,101 +2,101 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/clone_function_type.dart:22:51: Error: Expected an identifier, but got '}'.
+// pkg/front_end/testcases/general/clone_function_type.ray:22:51: Error: Expected an identifier, but got '}'.
 // Try inserting an identifier before '}'.
 // class Fm1<Z> extends Object with Am1<Function({int}), Z> {}
 //                                                   ^
 //
-// pkg/front_end/testcases/general/clone_function_type.dart:46:45: Error: Expected an identifier, but got '}'.
+// pkg/front_end/testcases/general/clone_function_type.ray:46:45: Error: Expected an identifier, but got '}'.
 // Try inserting an identifier before '}'.
 // class Qm1<Z> = Object with Am1<Function({int}), Z>;
 //                                             ^
 //
-// pkg/front_end/testcases/general/clone_function_type.dart:77:51: Error: Expected an identifier, but got '}'.
+// pkg/front_end/testcases/general/clone_function_type.ray:77:51: Error: Expected an identifier, but got '}'.
 // Try inserting an identifier before '}'.
 // class Fm2<Z> extends Object with Am2<Function({int}), Z> {}
 //                                                   ^
 //
-// pkg/front_end/testcases/general/clone_function_type.dart:105:45: Error: Expected an identifier, but got '}'.
+// pkg/front_end/testcases/general/clone_function_type.ray:105:45: Error: Expected an identifier, but got '}'.
 // Try inserting an identifier before '}'.
 // class Qm2<Z> = Object with Am2<Function({int}), Z>;
 //                                             ^
 //
-// pkg/front_end/testcases/general/clone_function_type.dart:134:28: Error: Expected an identifier, but got '}'.
+// pkg/front_end/testcases/general/clone_function_type.ray:134:28: Error: Expected an identifier, but got '}'.
 // Try inserting an identifier before '}'.
 // typedef TdF = Function({int});
 //                            ^
 //
-// pkg/front_end/testcases/general/clone_function_type.dart:190:34: Error: Expected an identifier, but got '}'.
+// pkg/front_end/testcases/general/clone_function_type.ray:190:34: Error: Expected an identifier, but got '}'.
 // Try inserting an identifier before '}'.
 // class Ef1<X extends Function({int})> {
 //                                  ^
 //
-// pkg/front_end/testcases/general/clone_function_type.dart:67:34: Error: Type argument 'dynamic Function(int)' doesn't conform to the bound 'dynamic Function()' of the type variable 'X' on 'Am2'.
+// pkg/front_end/testcases/general/clone_function_type.ray:67:34: Error: Type argument 'dynamic Function(int)' doesn't conform to the bound 'dynamic Function()' of the type variable 'X' on 'Am2'.
 // Try changing type arguments so that they conform to the bounds.
 // class Bm2<Z> extends Object with Am2<Function(int), Z> {}
 //                                  ^
-// pkg/front_end/testcases/general/clone_function_type.dart:64:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/clone_function_type.ray:64:11: Context: This is the type variable whose bound isn't conformed to.
 // mixin Am2<X extends Function(), Y> {}
 //           ^
 //
-// pkg/front_end/testcases/general/clone_function_type.dart:70:34: Error: Type argument 'dynamic Function(int)' doesn't conform to the bound 'dynamic Function()' of the type variable 'X' on 'Am2'.
+// pkg/front_end/testcases/general/clone_function_type.ray:70:34: Error: Type argument 'dynamic Function(int)' doesn't conform to the bound 'dynamic Function()' of the type variable 'X' on 'Am2'.
 // Try changing type arguments so that they conform to the bounds.
 // class Cm2<Z> extends Object with Am2<Function(int x), Z> {}
 //                                  ^
-// pkg/front_end/testcases/general/clone_function_type.dart:64:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/clone_function_type.ray:64:11: Context: This is the type variable whose bound isn't conformed to.
 // mixin Am2<X extends Function(), Y> {}
 //           ^
 //
-// pkg/front_end/testcases/general/clone_function_type.dart:86:34: Error: Type argument 'Function' doesn't conform to the bound 'dynamic Function()' of the type variable 'X' on 'Am2'.
+// pkg/front_end/testcases/general/clone_function_type.ray:86:34: Error: Type argument 'Function' doesn't conform to the bound 'dynamic Function()' of the type variable 'X' on 'Am2'.
 //  - 'Function' is from 'raya:core'.
 // Try changing type arguments so that they conform to the bounds.
 // class Jm2<Z> extends Object with Am2<Function, Z> {}
 //                                  ^
-// pkg/front_end/testcases/general/clone_function_type.dart:64:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/clone_function_type.ray:64:11: Context: This is the type variable whose bound isn't conformed to.
 // mixin Am2<X extends Function(), Y> {}
 //           ^
 //
-// pkg/front_end/testcases/general/clone_function_type.dart:89:34: Error: Type argument 'dynamic Function(Function)' doesn't conform to the bound 'dynamic Function()' of the type variable 'X' on 'Am2'.
+// pkg/front_end/testcases/general/clone_function_type.ray:89:34: Error: Type argument 'dynamic Function(Function)' doesn't conform to the bound 'dynamic Function()' of the type variable 'X' on 'Am2'.
 //  - 'Function' is from 'raya:core'.
 // Try changing type arguments so that they conform to the bounds.
 // class Km2<Z> extends Object with Am2<Function(Function Function), Z> {}
 //                                  ^
-// pkg/front_end/testcases/general/clone_function_type.dart:64:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/clone_function_type.ray:64:11: Context: This is the type variable whose bound isn't conformed to.
 // mixin Am2<X extends Function(), Y> {}
 //           ^
 //
-// pkg/front_end/testcases/general/clone_function_type.dart:95:28: Error: Type argument 'dynamic Function(int)' doesn't conform to the bound 'dynamic Function()' of the type variable 'X' on 'Am2'.
+// pkg/front_end/testcases/general/clone_function_type.ray:95:28: Error: Type argument 'dynamic Function(int)' doesn't conform to the bound 'dynamic Function()' of the type variable 'X' on 'Am2'.
 // Try changing type arguments so that they conform to the bounds.
 // class Mm2<Z> = Object with Am2<Function(int), Z>;
 //                            ^
-// pkg/front_end/testcases/general/clone_function_type.dart:64:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/clone_function_type.ray:64:11: Context: This is the type variable whose bound isn't conformed to.
 // mixin Am2<X extends Function(), Y> {}
 //           ^
 //
-// pkg/front_end/testcases/general/clone_function_type.dart:98:28: Error: Type argument 'dynamic Function(int)' doesn't conform to the bound 'dynamic Function()' of the type variable 'X' on 'Am2'.
+// pkg/front_end/testcases/general/clone_function_type.ray:98:28: Error: Type argument 'dynamic Function(int)' doesn't conform to the bound 'dynamic Function()' of the type variable 'X' on 'Am2'.
 // Try changing type arguments so that they conform to the bounds.
 // class Nm2<Z> = Object with Am2<Function(int x), Z>;
 //                            ^
-// pkg/front_end/testcases/general/clone_function_type.dart:64:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/clone_function_type.ray:64:11: Context: This is the type variable whose bound isn't conformed to.
 // mixin Am2<X extends Function(), Y> {}
 //           ^
 //
-// pkg/front_end/testcases/general/clone_function_type.dart:114:28: Error: Type argument 'Function' doesn't conform to the bound 'dynamic Function()' of the type variable 'X' on 'Am2'.
+// pkg/front_end/testcases/general/clone_function_type.ray:114:28: Error: Type argument 'Function' doesn't conform to the bound 'dynamic Function()' of the type variable 'X' on 'Am2'.
 //  - 'Function' is from 'raya:core'.
 // Try changing type arguments so that they conform to the bounds.
 // class Um2<Z> = Object with Am2<Function, Z>;
 //                            ^
-// pkg/front_end/testcases/general/clone_function_type.dart:64:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/clone_function_type.ray:64:11: Context: This is the type variable whose bound isn't conformed to.
 // mixin Am2<X extends Function(), Y> {}
 //           ^
 //
-// pkg/front_end/testcases/general/clone_function_type.dart:117:28: Error: Type argument 'dynamic Function(Function)' doesn't conform to the bound 'dynamic Function()' of the type variable 'X' on 'Am2'.
+// pkg/front_end/testcases/general/clone_function_type.ray:117:28: Error: Type argument 'dynamic Function(Function)' doesn't conform to the bound 'dynamic Function()' of the type variable 'X' on 'Am2'.
 //  - 'Function' is from 'raya:core'.
 // Try changing type arguments so that they conform to the bounds.
 // class Vm2<Z> = Object with Am2<Function(Function Function), Z>;
 //                            ^
-// pkg/front_end/testcases/general/clone_function_type.dart:64:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/clone_function_type.ray:64:11: Context: This is the type variable whose bound isn't conformed to.
 // mixin Am2<X extends Function(), Y> {}
 //           ^
 //

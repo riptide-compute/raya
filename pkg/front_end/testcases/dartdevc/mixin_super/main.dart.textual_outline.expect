@@ -1,4 +1,4 @@
-import 'main_lib.dart';
+import 'main_lib.ray';
 
 mixin Mixin1 on Super1, Super2 {
   late int field1 = () {

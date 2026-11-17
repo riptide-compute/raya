@@ -1,6 +1,6 @@
 version: 1.0.0
 files:
-  'jni.dart':
+  'jni.ray':
     'java.lang.Object':
       name: JObject
       super_count: 0

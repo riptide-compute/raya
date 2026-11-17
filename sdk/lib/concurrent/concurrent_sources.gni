@@ -3,4 +3,4 @@
 # BSD-style license that can be found in the LICENSE file.
 
 # This file contains all sources for the raya:collection library.
-concurrent_sdk_sources = [ "concurrent.dart" ]
+concurrent_sdk_sources = [ "concurrent.ray" ]

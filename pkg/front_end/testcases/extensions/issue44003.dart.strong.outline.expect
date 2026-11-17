@@ -2,10 +2,10 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extensions/issue44003.dart:14:8: Error: 'foo' is already declared in this scope.
+// pkg/front_end/testcases/extensions/issue44003.ray:14:8: Error: 'foo' is already declared in this scope.
 //   void foo(String baz, int a) {
 //        ^^^
-// pkg/front_end/testcases/extensions/issue44003.dart:10:8: Context: Previous declaration of 'foo'.
+// pkg/front_end/testcases/extensions/issue44003.ray:10:8: Context: Previous declaration of 'foo'.
 //   void foo(String bar) {
 //        ^^^
 //

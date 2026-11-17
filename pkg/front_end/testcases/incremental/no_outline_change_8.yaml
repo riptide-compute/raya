@@ -7,9 +7,9 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
+      main.ray: |
         class Foo {
           String get x { return "x #1"; }
           void set x(String x) {}
@@ -21,13 +21,13 @@ worlds:
           foo.x = "hello";
         }
     expectedLibraryCount: 1
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
+      main.ray: |
         class Foo {
           String get x { return "x #2"; }
           void set x(String x) {}

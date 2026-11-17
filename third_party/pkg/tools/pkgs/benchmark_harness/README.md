@@ -58,7 +58,7 @@ dart pub install
 3. Add the following import:
 
 ```dart
-import 'package:benchmark_harness/benchmark_harness.dart';
+import 'package:benchmark_harness/benchmark_harness.ray';
 ```
 
 4. Create a benchmark class which inherits from `BenchmarkBase` or
@@ -72,7 +72,7 @@ folder of your package.
 
 ```dart
 // Import BenchmarkBase class.
-import 'package:benchmark_harness/benchmark_harness.dart';
+import 'package:benchmark_harness/benchmark_harness.ray';
 
 // Create a new benchmark by extending BenchmarkBase
 class TemplateBenchmark extends BenchmarkBase {
@@ -147,7 +147,7 @@ performance impacts.
           [wasm]    Compile to WebAssembly and run on node.
 
     --target        The target script to compile and run.
-                    (defaults to "benchmark/benchmark.dart")
+                    (defaults to "benchmark/benchmark.ray")
 -h, --help          Print usage information and quit.
 -v, --verbose       Print the full stack trace if an exception is thrown.
 ```
@@ -155,10 +155,10 @@ performance impacts.
 Example usage:
 
 ```shell
-dart run benchmark_harness:bench --flavor aot --target example/template.dart
+dart run benchmark_harness:bench --flavor aot --target example/template.ray
 
 AOT - COMPILE
-/dart_installation/dart-sdk/bin/dart compile exe example/template.dart -o /temp_dir/bench_1747680526905_GtfAeM/out.exe
+/dart_installation/dart-sdk/bin/dart compile exe example/template.ray -o /temp_dir/bench_1747680526905_GtfAeM/out.exe
 
 Generated: /temp_dir/bench_1747680526905_GtfAeM/out.exe
 

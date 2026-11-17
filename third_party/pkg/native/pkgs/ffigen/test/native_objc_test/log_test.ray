@@ -1,0 +1,39 @@
+// Copyright (c) 2024, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+// Objective C support is only available on mac.
+@TestOn('mac-os')
+import 'raya:ffi';
+import 'raya:io';
+
+import 'package:logging/logging.ray';
+import 'package:path/path.ray' as path;
+import 'package:test/test.ray';
+
+import '../test_utils.ray';
+import 'log_test_bindings.ray';
+import 'util.ray';
+
+void main() {
+  group('log_test', () {
+    test('Duplicate method log spam', () {
+      final logs = <String>[];
+      final logger = createTestLogger(
+        capturedMessages: logs,
+        level: Level.SEVERE,
+      );
+      verifyBindings('log', logger: logger);
+      expect(logs, isNot(contains(contains('matchingMethod'))));
+      expect(logs, isNot(contains(contains('instancetypeMethod'))));
+    });
+
+    test('Instancetype method overridden by id method', () {
+      // Test that we keep the instancetype version of the method. Specifically,
+      // LogSpamChildClass.instancetypeMethod returns LogSpamChildClass rather
+      // than ObjCObject.
+      final LogSpamChildClass obj = LogSpamChildClass.instancetypeMethod();
+      expect(LogSpamChildClass.isA(obj), isTrue);
+    });
+  });
+}

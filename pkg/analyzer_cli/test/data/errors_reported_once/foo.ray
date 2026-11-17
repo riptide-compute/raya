@@ -1,0 +1,11 @@
+library foo;
+
+import 'bar.ray';
+
+part 'foo_part.ray';
+
+void main() {
+  print('foo');
+  foo_part();
+  bar();
+}

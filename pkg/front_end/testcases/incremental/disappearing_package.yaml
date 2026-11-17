@@ -9,15 +9,15 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "package:example/b.dart";
+      main.ray: |
+        import "package:example/b.ray";
         main() {
           print("hello");
           b();
         }
-      pkg/example/b.dart: |
+      pkg/example/b.ray: |
         b() {
           print("b");
         }
@@ -32,14 +32,14 @@ worlds:
           ]
         }
     expectedLibraryCount: 2
-  - entry: main.dart
+  - entry: main.ray
     # TODO(jensj): For now we don't initialize from dill when a package was
     # changed.
     #invalidate:
-    #  - main.dart
+    #  - main.ray
     expectInitializeFromDill: false
     sources:
-      main.dart: |
+      main.ray: |
         main() {
           print("hello");
         }

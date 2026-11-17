@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extension_types/issue54625_2.dart:9:1: Error: Type argument 'Null' doesn't conform to the bound 'Supertype' of the type variable 'Subtype' on 'A'.
+// pkg/front_end/testcases/extension_types/issue54625_2.ray:9:1: Error: Type argument 'Null' doesn't conform to the bound 'Supertype' of the type variable 'Subtype' on 'A'.
 // Try changing type arguments so that they conform to the bounds.
 // A<X, Null> Function<X extends E>() // Error.
 // ^
-// pkg/front_end/testcases/extension_types/issue54625_2.dart:7:20: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/extension_types/issue54625_2.ray:7:20: Context: This is the type variable whose bound isn't conformed to.
 // class A<Supertype, Subtype extends Supertype> {}
 //                    ^
 //

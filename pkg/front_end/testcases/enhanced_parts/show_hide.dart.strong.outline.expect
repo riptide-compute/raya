@@ -1,26 +1,26 @@
 library;
 import self as self;
 
-import "org-dartlang-testcase:///show_hide_lib1.dart" show x1;
-import "org-dartlang-testcase:///show_hide_lib1.dart" as lib show x1;
-import "org-dartlang-testcase:///show_hide_lib2.dart" hide y2;
-import "org-dartlang-testcase:///show_hide_lib2.dart" as lib hide y2;
-import "org-dartlang-testcase:///show_hide_lib3.dart" show x3;
-import "org-dartlang-testcase:///show_hide_lib3.dart" as lib show x3;
-import "org-dartlang-testcase:///show_hide_lib4.dart" hide y4;
-import "org-dartlang-testcase:///show_hide_lib4.dart" as lib hide y4;
-import "org-dartlang-testcase:///show_hide_lib5.dart" show x5;
-import "org-dartlang-testcase:///show_hide_lib5.dart" as lib show x5;
-import "org-dartlang-testcase:///show_hide_lib6.dart" hide y6;
-import "org-dartlang-testcase:///show_hide_lib6.dart" as lib hide y6;
+import "org-dartlang-testcase:///show_hide_lib1.ray" show x1;
+import "org-dartlang-testcase:///show_hide_lib1.ray" as lib show x1;
+import "org-dartlang-testcase:///show_hide_lib2.ray" hide y2;
+import "org-dartlang-testcase:///show_hide_lib2.ray" as lib hide y2;
+import "org-dartlang-testcase:///show_hide_lib3.ray" show x3;
+import "org-dartlang-testcase:///show_hide_lib3.ray" as lib show x3;
+import "org-dartlang-testcase:///show_hide_lib4.ray" hide y4;
+import "org-dartlang-testcase:///show_hide_lib4.ray" as lib hide y4;
+import "org-dartlang-testcase:///show_hide_lib5.ray" show x5;
+import "org-dartlang-testcase:///show_hide_lib5.ray" as lib show x5;
+import "org-dartlang-testcase:///show_hide_lib6.ray" hide y6;
+import "org-dartlang-testcase:///show_hide_lib6.ray" as lib hide y6;
 
-part show_hide_part1.dart;
-part show_hide_part2.dart;
+part show_hide_part1.ray;
+part show_hide_part2.ray;
 static method method1() → dynamic
   ;
-static method /* from org-dartlang-testcase:///show_hide_part1.dart */ method2() → dynamic
+static method /* from org-dartlang-testcase:///show_hide_part1.ray */ method2() → dynamic
   ;
-static method /* from org-dartlang-testcase:///show_hide_part2.dart */ method3() → dynamic
+static method /* from org-dartlang-testcase:///show_hide_part2.ray */ method3() → dynamic
   ;
 
 library;

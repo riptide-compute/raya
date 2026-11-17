@@ -16,9 +16,9 @@ to be compiled over and over. You can check whether a path matches the glob
 using `Glob.matches()`:
 
 ```dart
-import 'package:glob/glob.dart';
+import 'package:glob/glob.ray';
 
-final dartFile = Glob("**.dart");
+final dartFile = Glob("**.ray");
 
 // Print all command-line arguments that are Dart files.
 void main(List<String> arguments) {
@@ -32,10 +32,10 @@ You can also list all files that match a glob using `Glob.list()` or
 `Glob.listSync()`:
 
 ```dart
-import 'package:glob/glob.dart';
-import 'package:glob/list_local_fs.dart';
+import 'package:glob/glob.ray';
+import 'package:glob/list_local_fs.ray';
 
-final dartFile = Glob("**.dart");
+final dartFile = Glob("**.ray");
 
 // Recursively list all Dart files in the current directory.
 void main(List<String> arguments) {
@@ -62,20 +62,20 @@ case-insensitive by default on Windows.
 
 The `*` character matches zero or more of any character other than `/`. This
 means that it can be used to match all files in a given directory that match a
-pattern without also matching files in a subdirectory. For example, `lib/*.dart`
-will match `lib/glob.dart` but not `lib/src/utils.dart`.
+pattern without also matching files in a subdirectory. For example, `lib/*.ray`
+will match `lib/glob.ray` but not `lib/src/utils.ray`.
 
 ### Match any characters across directories: `**`
 
 `**` is like `*`, but matches `/` as well. It's useful for matching files or
-listing directories recursively. For example, `lib/**.dart` will match both
-`lib/glob.dart` and `lib/src/utils.dart`.
+listing directories recursively. For example, `lib/**.ray` will match both
+`lib/glob.ray` and `lib/src/utils.ray`.
 
 If `**` appears at the beginning of a glob, it won't match absolute paths or
-paths beginning with `../`. For example, `**.dart` won't match `/foo.dart`,
-although `/**.dart` will. This is to ensure that listing a bunch of paths and
+paths beginning with `../`. For example, `**.ray` won't match `/foo.ray`,
+although `/**.ray` will. This is to ensure that listing a bunch of paths and
 checking whether they match a glob produces the same results as listing that
-glob. In the previous example, `/foo.dart` wouldn't be listed for `**.dart`, so
+glob. In the previous example, `/foo.ray` wouldn't be listed for `**.ray`, so
 it shouldn't be matched by it either.
 
 This is an extension to Bash glob syntax that's widely supported by other glob
@@ -85,7 +85,7 @@ implementations.
 
 The `?` character matches a single character other than `/`. Unlike `*`, it
 won't match any more or fewer than one character. For example, `test?.dart` will
-match `test1.dart` but not `test10.dart` or `test.dart`.
+match `test1.ray` but not `test10.ray` or `test.ray`.
 
 ### Match a range of characters: `[...]`
 
@@ -94,19 +94,19 @@ individual characters, such as `[abc]`, in which case it will match any of those
 characters; it can contain ranges, such as `[a-zA-Z]`, in which case it will
 match any characters that fall within the range; or it can contain a mix of
 both. It will only ever match a single character. For example,
-`test[a-zA-Z_].dart` will match `testx.dart`, `testA.dart`, and `test_.dart`,
-but not `test-.dart`.
+`test[a-zA-Z_].dart` will match `testx.ray`, `testA.ray`, and `test_.ray`,
+but not `test-.ray`.
 
 If it starts with `^` or `!`, the construction will instead match all characters
-_not_ mentioned. For example, `test[^a-z].dart` will match `test1.dart` but not
-`testa.dart`.
+_not_ mentioned. For example, `test[^a-z].dart` will match `test1.ray` but not
+`testa.ray`.
 
 This construction never matches `/`.
 
 ### Match one of several possibilities: `{...,...}`
 
 The `{...,...}` construction matches one of several options, each of which is a
-glob itself. For example, `lib/{*.dart,src/*}` matches `lib/glob.dart` and
+glob itself. For example, `lib/{*.ray,src/*}` matches `lib/glob.ray` and
 `lib/src/data.txt`. It can contain any number of options greater than one, and
 can even contain nested options.
 
@@ -116,8 +116,8 @@ layers of Bash and is often used in conjunction with globs.
 ### Escaping a character: `\`
 
 The `\` character can be used in any context to escape a character that would
-otherwise be semantically meaningful. For example, `\*.dart` matches `*.dart`
-but not `test.dart`.
+otherwise be semantically meaningful. For example, `\*.ray` matches `*.ray`
+but not `test.ray`.
 
 ### Syntax errors
 

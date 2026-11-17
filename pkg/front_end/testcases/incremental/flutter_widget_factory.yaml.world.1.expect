@@ -1,8 +1,8 @@
 main = <No Member>;
-library from "package:flutter/src/widgets/framework.dart" as fra {
+library from "package:flutter/src/widgets/framework.ray" as fra {
 additionalExports = (wid::widgetFactory)
 
-  export "package:flutter/src/widgets/widget_inspector.dart" show widgetFactory;
+  export "package:flutter/src/widgets/widget_inspector.ray" show widgetFactory;
 
   abstract class Bar extends dart.core::Object /*hasConstConstructor*/  {
     const constructor •() → fra::Bar
@@ -16,7 +16,7 @@ additionalExports = (wid::widgetFactory)
       ;
   }
 }
-library from "package:flutter/src/widgets/widget_inspector.dart" as wid {
+library from "package:flutter/src/widgets/widget_inspector.ray" as wid {
 
   abstract class _HasCreationLocation extends dart.core::Object {
     synthetic constructor •() → wid::_HasCreationLocation
@@ -45,9 +45,9 @@ library from "package:flutter/src/widgets/widget_inspector.dart" as wid {
   }
   static const field wid::_WidgetFactory widgetFactory = #C2;
 }
-library from "org-dartlang-test:///foo.dart" as foo {
+library from "org-dartlang-test:///foo.ray" as foo {
 
-  import "package:flutter/src/widgets/framework.dart";
+  import "package:flutter/src/widgets/framework.ray";
 
   class Foo extends fra::Widget /*hasConstConstructor*/  {
     const constructor _({wid::_Location? $creationLocationd_0dea112b090073317d4 = #C1}) → foo::Foo
@@ -117,9 +117,9 @@ library from "org-dartlang-test:///foo.dart" as foo {
   static extension-member method FooExtension|staticFoo() → foo::Foo
     return new foo::Foo::_($creationLocationd_0dea112b090073317d4: #C34);
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///foo.dart";
+  import "org-dartlang-test:///foo.ray";
 
   static field foo::Foo newFoo = foo::Foo::•($creationLocationd_0dea112b090073317d4: #C38);
   static field () → foo::Foo newFooFunction = #C39;
@@ -139,7 +139,7 @@ library from "org-dartlang-test:///main.dart" as main {
 constants  {
   #C1 = null
   #C2 = wid::_WidgetFactory {}
-  #C3 = "org-dartlang-test:///foo.dart"
+  #C3 = "org-dartlang-test:///foo.ray"
   #C4 = 8.0
   #C5 = 26.0
   #C6 = "Foo"
@@ -171,7 +171,7 @@ constants  {
   #C32 = 39.0
   #C33 = 33.0
   #C34 = wid::_Location {file:#C3, line:#C32, column:#C33, name:#C6, parameterLocations:#C1}
-  #C35 = "org-dartlang-test:///main.dart"
+  #C35 = "org-dartlang-test:///main.ray"
   #C36 = 2.0
   #C37 = 18.0
   #C38 = wid::_Location {file:#C35, line:#C36, column:#C37, name:#C6, parameterLocations:#C1}
@@ -198,18 +198,18 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-test:///main.dart:
-- _Location. (from org-dartlang-test:///flutter/lib/src/widgets/widget_inspector.dart:7:9)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
+org-dartlang-test:///main.ray:
+- _Location. (from org-dartlang-test:///flutter/lib/src/widgets/widget_inspector.ray:7:9)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)
 
-org-dartlang-test:///foo.dart:
-- _Location. (from org-dartlang-test:///flutter/lib/src/widgets/widget_inspector.dart:7:9)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
-- Foo._ (from org-dartlang-test:///foo.dart:10:9)
-- Widget. (from org-dartlang-test:///flutter/lib/src/widgets/framework.dart:7:9)
-- Bar. (from org-dartlang-test:///flutter/lib/src/widgets/framework.dart:4:9)
+org-dartlang-test:///foo.ray:
+- _Location. (from org-dartlang-test:///flutter/lib/src/widgets/widget_inspector.ray:7:9)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)
+- Foo._ (from org-dartlang-test:///foo.ray:10:9)
+- Widget. (from org-dartlang-test:///flutter/lib/src/widgets/framework.ray:7:9)
+- Bar. (from org-dartlang-test:///flutter/lib/src/widgets/framework.ray:4:9)
 
-org-dartlang-test:///flutter/lib/src/widgets/widget_inspector.dart:
-- _WidgetFactory. (from org-dartlang-test:///flutter/lib/src/widgets/widget_inspector.dart:27:9)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
+org-dartlang-test:///flutter/lib/src/widgets/widget_inspector.ray:
+- _WidgetFactory. (from org-dartlang-test:///flutter/lib/src/widgets/widget_inspector.ray:27:9)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)
 

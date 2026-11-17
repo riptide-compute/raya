@@ -4,28 +4,28 @@
 
 type: newworld
 worlds:
-  - entry: first.dart
+  - entry: first.ray
     sources:
-      first.dart: |
-        import 'second.dart';
+      first.ray: |
+        import 'second.ray';
 
         main() {
           method1();
           method2();
         }
         method1() {}
-      second.dart: |
+      second.ray: |
         method2() {}
     expectedLibraryCount: 2
 
-  - entry: first.dart
+  - entry: first.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-        [second.dart, first.dart]
+        [second.ray, first.ray]
     sources:
-      first.dart: |
-        import 'second.dart';
+      first.ray: |
+        import 'second.ray';
 
         main() {
           method1();
@@ -34,7 +34,7 @@ worlds:
         method1() {
           print('method1');
         }
-      second.dart: |
+      second.ray: |
         method2() {
           print('method2');
         }

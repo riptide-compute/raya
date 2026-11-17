@@ -4,40 +4,40 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'lib1.dart' as prefix;
+      main.ray: |
+        import 'lib1.ray' as prefix;
         main() {}
-      lib1.dart: |
-        export 'lib2.dart';
-        export 'lib3.dart';
-      lib2.dart: |
+      lib1.ray: |
+        export 'lib2.ray';
+        export 'lib3.ray';
+      lib2.ray: |
         class Duplicate {}
-      lib3.dart: |
+      lib3.ray: |
         // empty
     expectedLibraryCount: 4
 
-  - entry: main.dart
+  - entry: main.ray
     expectInitializeFromDill: false
     worldType: updated
     invalidate:
-      - lib3.dart
+      - lib3.ray
     sources:
-      lib3.dart: |
+      lib3.ray: |
         class Duplicate {}
     expectedLibraryCount: 4
     errors: true
     advancedInvalidation: outlineChange
 
-  - entry: main.dart
+  - entry: main.ray
     expectInitializeFromDill: false
     worldType: updated
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'lib1.dart' as prefix;
+      main.ray: |
+        import 'lib1.ray' as prefix;
         main() {
           prefix.Duplicate d;
         }

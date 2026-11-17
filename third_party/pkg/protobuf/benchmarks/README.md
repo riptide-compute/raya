@@ -2,12 +2,12 @@
 
 - Compile protos with `./tool/compile_protos.sh`
 
-- **JIT:** Run benchmark programs in `bin/`, e.g. `dart bin/from_binary.dart`
+- **JIT:** Run benchmark programs in `bin/`, e.g. `dart bin/from_binary.ray`
 
 - **AOT and JS:**
 
   - Compile benchmark programs to native, JS, and JIT snapshots with
-    `./tool/compile_benchmarks.dart`
+    `./tool/compile_benchmarks.ray`
 
   - Run benchmark programs in `out/`:
     - AOT: `./out/from_binary.exe`
@@ -22,7 +22,7 @@
   - Make sure `$DART_SDK` environment variable set to the path of [Dart SDK's
     "sdk" directory][1].
 
-  - Compile benchmarks with `./tool/compile_benchmarks.dart --target=<target>`
+  - Compile benchmarks with `./tool/compile_benchmarks.ray --target=<target>`
     where `<target>` is one of:
 
     - `wasm`: Default optimized build

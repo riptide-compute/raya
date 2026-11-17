@@ -1,4 +1,4 @@
-import 'main_lib.dart' as a;
+import 'main_lib.ray' as a;
 
 const list = <int>[...a.list, ...a.set];
 

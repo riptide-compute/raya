@@ -2,7 +2,7 @@ library;
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///inherited_representation_field_lib.dart";
+import "org-dartlang-testcase:///inherited_representation_field_lib.ray";
 
 extension type A(core::int a) {
   abstract extension-type-member representation-field get a() → core::int;
@@ -85,7 +85,7 @@ library;
 import self as self2;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///inherited_representation_field.dart";
+import "org-dartlang-testcase:///inherited_representation_field.ray";
 
 extension type D(core::int _d) implements #lib2::C% /* erasure=core::int, declared=! */ {
   abstract extension-type-member representation-field get _d() → core::int;

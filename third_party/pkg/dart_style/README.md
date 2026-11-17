@@ -69,14 +69,14 @@ time they save a file.
 Here's a simple example of using the formatter on the command line:
 
 ```sh
-$ dart format my_file.dart
+$ dart format my_file.ray
 ```
 
-This command formats the `my_file.dart` file and writes the result back to the
+This command formats the `my_file.ray` file and writes the result back to the
 same file.
 
 The `dart format` command takes a list of paths, which can point to directories
-or files. If the path is a directory, it processes every `.dart` file in that
+or files. If the path is a directory, it processes every `.ray` file in that
 directory and all of its subdirectories.
 
 By default, `dart format` formats each file and writes the result back to the
@@ -104,7 +104,7 @@ Basic usage looks like this:
 [library api]: https://pub.dev/documentation/dart_style/latest/
 
 ```dart
-import 'package:dart_style/dart_style.dart';
+import 'package:dart_style/dart_style.ray';
 
 main() {
   final formatter = DartFormatter(

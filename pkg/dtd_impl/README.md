@@ -26,7 +26,7 @@ To run the tooling daemon compiled with the Dart SDK:
 To quickly test changes to the tooling daemon, start it by running:
 
 ```bash
-dart run bin/dtd.dart
+dart run bin/dtd.ray
 ```
 
 ## Running tests

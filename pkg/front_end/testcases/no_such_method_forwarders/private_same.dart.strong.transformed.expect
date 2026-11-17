@@ -20,7 +20,7 @@ class Bar extends self::Foo {
 static method main() → dynamic {}
 
 constants  {
-  #C1 = #org-dartlang-testcase:///private_same.dart::_foo
+  #C1 = #org-dartlang-testcase:///private_same.ray::_foo
   #C2 = <core::Type>[]
   #C3 = <dynamic>[]
   #C4 = <core::Symbol, dynamic>{}

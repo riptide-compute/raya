@@ -17,5 +17,5 @@ static method main() → void {
 
 
 Extra constant evaluation status:
-Evaluated: RecordLiteral @ org-dartlang-testcase:///variable_might_be_assigned_by_variable_pattern.dart:8:12 -> RecordConstant(const (""))
+Evaluated: RecordLiteral @ org-dartlang-testcase:///variable_might_be_assigned_by_variable_pattern.ray:8:12 -> RecordConstant(const (""))
 Extra constant evaluation: evaluated: 9, effectively constant: 1

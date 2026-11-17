@@ -8,7 +8,7 @@ type: newworld
 trackCreationLocations: true
 target: dartdevc # basically needed for widget creation to be run
 worlds:
-  - entry: app/main.dart
+  - entry: app/main.ray
     sources:
       .dart_tool/package_config.json: |
         {
@@ -21,8 +21,8 @@ worlds:
             }
           ]
         }
-      app/main.dart: |
-        import "package:flutter/src/widgets/framework.dart";
-      flutter/src/widgets/framework.dart: |
+      app/main.ray: |
+        import "package:flutter/src/widgets/framework.ray";
+      flutter/src/widgets/framework.ray: |
         abstract class Widget {}
     expectedLibraryCount: 2

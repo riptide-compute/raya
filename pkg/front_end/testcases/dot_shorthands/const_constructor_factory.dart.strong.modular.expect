@@ -21,6 +21,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///const_constructor_factory.dart:
-- Color.red (from org-dartlang-testcase:///const_constructor_factory.dart:7:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///const_constructor_factory.ray:
+- Color.red (from org-dartlang-testcase:///const_constructor_factory.ray:7:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

@@ -2,100 +2,100 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/deferred.dart:7:17: Error: Classes can't extend deferred classes.
+// pkg/front_end/testcases/general/deferred.ray:7:17: Error: Classes can't extend deferred classes.
 // Try specifying a different superclass, or removing the extends clause.
 // class B extends d.A {}
 //                 ^^^
 //
-// pkg/front_end/testcases/general/deferred.dart:9:20: Error: Classes and mixins can't implement deferred classes.
+// pkg/front_end/testcases/general/deferred.ray:9:20: Error: Classes and mixins can't implement deferred classes.
 // Try specifying a different interface, removing the class from the list, or changing the import to not be deferred.
 // class C implements d.A {}
 //                    ^^^
 //
-// pkg/front_end/testcases/general/deferred.dart:11:12: Error: Deferred classes can't be used as superclass constraints.
+// pkg/front_end/testcases/general/deferred.ray:11:12: Error: Deferred classes can't be used as superclass constraints.
 // Try changing the import to not be deferred.
 // mixin D on d.A {}
 //            ^^^
 //
-// pkg/front_end/testcases/general/deferred.dart:13:20: Error: Classes and mixins can't implement deferred classes.
+// pkg/front_end/testcases/general/deferred.ray:13:20: Error: Classes and mixins can't implement deferred classes.
 // Try specifying a different interface, removing the class from the list, or changing the import to not be deferred.
 // mixin E implements d.A {}
 //                    ^^^
 //
-// pkg/front_end/testcases/general/deferred.dart:17:23: Error: Classes can't mix in deferred mixins.
+// pkg/front_end/testcases/general/deferred.ray:17:23: Error: Classes can't mix in deferred mixins.
 // Try changing the import to not be deferred.
 // class G = Object with d.M;
 //                       ^^^
 //
-// pkg/front_end/testcases/general/deferred.dart:19:39: Error: Extension types can't implement deferred types.
+// pkg/front_end/testcases/general/deferred.ray:19:39: Error: Extension types can't implement deferred types.
 // Try specifying a different type, removing the type from the list, or changing the import to not be deferred.
 // extension type ET1(d.A id) implements d.A {}
 //                                       ^^^
 //
-// pkg/front_end/testcases/general/deferred.dart:21:52: Error: Extension types can't implement deferred types.
+// pkg/front_end/testcases/general/deferred.ray:21:52: Error: Extension types can't implement deferred types.
 // Try specifying a different type, removing the type from the list, or changing the import to not be deferred.
 // extension type ET2<T extends d.A>(T id) implements d.A {}
 //                                                    ^^^
 //
-// pkg/front_end/testcases/general/deferred.dart:23:39: Error: Extension types can't implement deferred types.
+// pkg/front_end/testcases/general/deferred.ray:23:39: Error: Extension types can't implement deferred types.
 // Try specifying a different type, removing the type from the list, or changing the import to not be deferred.
 // extension type ET3(int id) implements d.ET1 {}
 //                                       ^^^^^
 //
-// pkg/front_end/testcases/general/deferred.dart:27:39: Error: Extension types can't implement deferred types.
+// pkg/front_end/testcases/general/deferred.ray:27:39: Error: Extension types can't implement deferred types.
 // Try specifying a different type, removing the type from the list, or changing the import to not be deferred.
 // extension type ET5(d.A id) implements d.ET2 {}
 //                                       ^^^^^
 //
-// pkg/front_end/testcases/general/deferred.dart:29:39: Error: Extension types can't implement deferred types.
+// pkg/front_end/testcases/general/deferred.ray:29:39: Error: Extension types can't implement deferred types.
 // Try specifying a different type, removing the type from the list, or changing the import to not be deferred.
 // extension type ET6(d.B id) implements d.B {}
 //                                       ^^^
 //
-// pkg/front_end/testcases/general/deferred.dart:15:14: Error: Classes can't mix in deferred mixins.
+// pkg/front_end/testcases/general/deferred.ray:15:14: Error: Classes can't mix in deferred mixins.
 // Try changing the import to not be deferred.
 // class F with d.M {}
 //              ^^^
 //
-// pkg/front_end/testcases/general/deferred.dart:19:20: Error: The type 'A' is deferred loaded via prefix 'd' and can't be used as a type annotation.
-//  - 'A' is from 'pkg/front_end/testcases/general/deferred_lib2.dart'.
+// pkg/front_end/testcases/general/deferred.ray:19:20: Error: The type 'A' is deferred loaded via prefix 'd' and can't be used as a type annotation.
+//  - 'A' is from 'pkg/front_end/testcases/general/deferred_lib2.ray'.
 // Try removing 'deferred' from the import of 'd' or use a supertype of 'A' that isn't deferred.
 // extension type ET1(d.A id) implements d.A {}
 //                    ^^^
 //
-// pkg/front_end/testcases/general/deferred.dart:25:20: Error: The type 'A' is deferred loaded via prefix 'd' and can't be used as a type annotation.
-//  - 'A' is from 'pkg/front_end/testcases/general/deferred_lib2.dart'.
+// pkg/front_end/testcases/general/deferred.ray:25:20: Error: The type 'A' is deferred loaded via prefix 'd' and can't be used as a type annotation.
+//  - 'A' is from 'pkg/front_end/testcases/general/deferred_lib2.ray'.
 // Try removing 'deferred' from the import of 'd' or use a supertype of 'A' that isn't deferred.
 // extension type ET4(d.A id) {}
 //                    ^^^
 //
-// pkg/front_end/testcases/general/deferred.dart:27:20: Error: The type 'A' is deferred loaded via prefix 'd' and can't be used as a type annotation.
-//  - 'A' is from 'pkg/front_end/testcases/general/deferred_lib2.dart'.
+// pkg/front_end/testcases/general/deferred.ray:27:20: Error: The type 'A' is deferred loaded via prefix 'd' and can't be used as a type annotation.
+//  - 'A' is from 'pkg/front_end/testcases/general/deferred_lib2.ray'.
 // Try removing 'deferred' from the import of 'd' or use a supertype of 'A' that isn't deferred.
 // extension type ET5(d.A id) implements d.ET2 {}
 //                    ^^^
 //
-// pkg/front_end/testcases/general/deferred.dart:29:20: Error: The type 'int' is deferred loaded via prefix 'd' and can't be used as a type annotation.
+// pkg/front_end/testcases/general/deferred.ray:29:20: Error: The type 'int' is deferred loaded via prefix 'd' and can't be used as a type annotation.
 // Try removing 'deferred' from the import of 'd' or use a supertype of 'int' that isn't deferred.
 // extension type ET6(d.B id) implements d.B {}
 //                    ^^^
 //
-// pkg/front_end/testcases/general/deferred.dart:31:1: Error: The type 'A' is deferred loaded via prefix 'd' and can't be used as a type annotation.
-//  - 'A' is from 'pkg/front_end/testcases/general/deferred_lib2.dart'.
+// pkg/front_end/testcases/general/deferred.ray:31:1: Error: The type 'A' is deferred loaded via prefix 'd' and can't be used as a type annotation.
+//  - 'A' is from 'pkg/front_end/testcases/general/deferred_lib2.ray'.
 // Try removing 'deferred' from the import of 'd' or use a supertype of 'A' that isn't deferred.
 // d.A a = new d.A();
 // ^^^
 //
-// pkg/front_end/testcases/general/deferred.dart:33:1: Error: The type 'int' is deferred loaded via prefix 'd' and can't be used as a type annotation.
+// pkg/front_end/testcases/general/deferred.ray:33:1: Error: The type 'int' is deferred loaded via prefix 'd' and can't be used as a type annotation.
 // Try removing 'deferred' from the import of 'd' or use a supertype of 'int' that isn't deferred.
 // d.B b = 0;
 // ^^^
 //
 import self as self;
-import "deferred_lib2.dart" as def;
+import "deferred_lib2.ray" as def;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///deferred_lib2.dart" deferred as d;
+import "org-dartlang-testcase:///deferred_lib2.ray" deferred as d;
 
 class B extends def::A {
   synthetic constructor •() → self::B

@@ -1,10 +1,10 @@
 main = <No Member>;
-library from "org-dartlang-test:///app/main.dart" as main {
+library from "org-dartlang-test:///app/main.ray" as main {
 
-  import "package:flutter/src/widgets/framework.dart";
+  import "package:flutter/src/widgets/framework.ray";
 
 }
-library from "package:flutter/src/widgets/framework.dart" as fra {
+library from "package:flutter/src/widgets/framework.ray" as fra {
 
   abstract class Widget extends dart.core::Object {
     synthetic constructor •() → fra::Widget

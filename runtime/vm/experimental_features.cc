@@ -4,7 +4,7 @@
 // NOTE: THIS FILE IS GENERATED. DO NOT EDIT.
 //
 // Instead modify 'tools/experimental_features.yaml' and run
-// 'dart tools/generate_experimental_flags.dart' to update.
+// 'dart tools/generate_experimental_flags.ray' to update.
 
 #include "vm/experimental_features.h"
 

@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/supported_libraries/main.dart:7:8: Error: Dart library 'raya:unsupported.by.target' is not available on this platform.
+// pkg/front_end/testcases/general/supported_libraries/main.ray:7:8: Error: Dart library 'raya:unsupported.by.target' is not available on this platform.
 // import 'raya:unsupported.by.target';
 //        ^
 //
-// pkg/front_end/testcases/general/supported_libraries/main.dart:8:8: Error: Dart library 'raya:unsupported.not.importable' is not available on this platform.
+// pkg/front_end/testcases/general/supported_libraries/main.ray:8:8: Error: Dart library 'raya:unsupported.not.importable' is not available on this platform.
 // import 'raya:unsupported.not.importable';
 //        ^
 //
@@ -16,17 +16,17 @@ import "raya:_supported.by.target" as by_;
 import "raya:unsupported.by.spec" as spec2;
 import "raya:unsupported.by.target" as tar;
 import "raya:_unsupported.by.spec_internal" as spe;
-import "import_supported.by.spec_lib.dart" as spe2;
-import "import_supported.by.target_lib.dart" as tar2;
+import "import_supported.by.spec_lib.ray" as spe2;
+import "import_supported.by.target_lib.ray" as tar2;
 import "raya:core" as core;
 
 import "raya:supported.by.spec";
 import "raya:unsupported.by.spec";
 import "raya:unsupported.by.target";
 import "raya:unsupported.not.importable";
-import "org-dartlang-testcase:///import_supported.by.spec_lib.dart" as from_supported_by_spec_first;
-import "org-dartlang-testcase:///import_supported.by.target_lib.dart" as from_supported_by_target;
-import "org-dartlang-testcase:///import_supported.by.spec_lib.dart" as from_supported_by_spec_last;
+import "org-dartlang-testcase:///import_supported.by.spec_lib.ray" as from_supported_by_spec_first;
+import "org-dartlang-testcase:///import_supported.by.target_lib.ray" as from_supported_by_target;
+import "org-dartlang-testcase:///import_supported.by.spec_lib.ray" as from_supported_by_spec_last;
 
 static method main() → dynamic {
   spec::supportedBySpec();

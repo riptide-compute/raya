@@ -30,7 +30,7 @@ address information for frames. This means that a developer will need the
 generated DWARF information to get function, file, and line number information
 for each frame.
 
-Take the following example program, saved as `throws.dart` in the root of a
+Take the following example program, saved as `throws.ray` in the root of a
 Dart SDK checkout:
 ```dart
 @pragma('vm:prefer-inline')
@@ -48,7 +48,7 @@ Below is the result of running the file both without and with
 ```bash
 $ python3 tools/build.py -a x64 -m release runtime runtime_precompiled
 
-$ pkg/vm/tool/gen_kernel --platform out/ReleaseX64/vm_platform.dill -o throws.dill throws.dart
+$ pkg/vm/tool/gen_kernel --platform out/ReleaseX64/vm_platform.dill -o throws.dill throws.ray
 
 $ out/ReleaseX64/gen_snapshot --snapshot_kind=app-aot-elf --elf=snapshot.so throws.dill
 
@@ -59,11 +59,11 @@ $ out/ReleaseX64/gen_snapshot --dwarf-stack-traces --save-debugging-info=debug.d
 $ out/ReleaseX64/dartaotruntime snapshot.so
 Unhandled exception:
 Throw of null.
-#0      bar (file:///.../sdk/throws.dart:2)
-#1      foo (file:///.../sdk/throws.dart:5)
-#2      main (file:///.../sdk/throws.dart:7)
-#3      _startIsolate.<anonymous closure> (raya:isolate-patch/isolate_patch.dart:307)
-#4      _RawReceivePort._handleMessage (raya:isolate-patch/isolate_patch.dart:174)
+#0      bar (file:///.../sdk/throws.ray:2)
+#1      foo (file:///.../sdk/throws.ray:5)
+#2      main (file:///.../sdk/throws.ray:7)
+#3      _startIsolate.<anonymous closure> (raya:isolate-patch/isolate_patch.ray:307)
+#4      _RawReceivePort._handleMessage (raya:isolate-patch/isolate_patch.ray:174)
 
 $ out/ReleaseX64/dartaotruntime dwarf_snapshot.so
 Unhandled exception:
@@ -101,14 +101,14 @@ using native tools:
 # Virtual address from frame #00
 $ addr2line -f -i -e dwarf_snapshot.so 000000000025c81e
 bar
-file:///.../sdk/throws.dart:2
+file:///.../sdk/throws.ray:2
 foo
-file:///.../sdk/throws.dart:5
+file:///.../sdk/throws.ray:5
 
 # Virtual address from frame #01
 $ addr2line -f -i -e dwarf_snapshot.so 000000000025c742
 Precompiled____main_6919
-file:///.../dart/sdk/throws.dart:7
+file:///.../dart/sdk/throws.ray:7
 ```
 
 However, as seen here, the information may not be exactly as expected from the
@@ -122,7 +122,7 @@ to correspond to one of these elided frames:
 # Virtual address from frame #02
 $ addr2line -f -i -e dwarf_snapshot.so 000000000025c7d5
 Precompiled____main_main_6920
-file:///.../sdk/throws.dart:?
+file:///.../sdk/throws.ray:?
 ```
 
 ## Translating DWARF stack traces
@@ -147,52 +147,52 @@ stack traces as follows:
 
 ```bash
 # Using the unstripped ELF snapshot and piping all output to the tool's stdin.
-$ out/ReleaseX64/dartaotruntime dwarf_snapshot.so |& out/ReleaseX64/dart pkg/native_stack_traces/bin/decode.dart -e dwarf_snapshot.so
+$ out/ReleaseX64/dartaotruntime dwarf_snapshot.so |& out/ReleaseX64/dart pkg/native_stack_traces/bin/decode.ray -e dwarf_snapshot.so
 Unhandled exception:
 Throw of null.
 Warning: This VM has been configured to produce stack traces that violate the Dart standard.
 *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
 pid: 158029, tid: 140495595888704, name Dart_Initialize
 isolate_instructions: 7fc7ad076000 vm_instructions: 0
-#0	bar (file:///.../sdk/throws.dart:2)
-#1	foo (file:///.../sdk/throws.dart:5)
-#2	main (file:///.../sdk/throws.dart:7)
-#3	_startIsolate.<anonymous closure> (raya:isolate-patch/isolate_patch.dart:307)
-#4	_RawReceivePort._handleMessage (raya:isolate-patch/isolate_patch.dart:174)
+#0	bar (file:///.../sdk/throws.ray:2)
+#1	foo (file:///.../sdk/throws.ray:5)
+#2	main (file:///.../sdk/throws.ray:7)
+#3	_startIsolate.<anonymous closure> (raya:isolate-patch/isolate_patch.ray:307)
+#4	_RawReceivePort._handleMessage (raya:isolate-patch/isolate_patch.ray:174)
 
 # Using the separately saved debugging information and piping all output to the tool's stdin.
-$ out/ReleaseX64/dartaotruntime dwarf_snapshot.so |& out/ReleaseX64/dart pkg/native_stack_traces/bin/decode.dart -e debug.data
+$ out/ReleaseX64/dartaotruntime dwarf_snapshot.so |& out/ReleaseX64/dart pkg/native_stack_traces/bin/decode.ray -e debug.data
 Unhandled exception:
 Throw of null.
 Warning: This VM has been configured to produce stack traces that violate the Dart standard.
 *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
 pid: 158242, tid: 139697980215360, name Dart_Initialize
 isolate_instructions: 7f0df76e1000 vm_instructions: 0
-#0	bar (file:///.../sdk/throws.dart:2)
-#1	foo (file:///.../sdk/throws.dart:5)
-#2	main (file:///.../sdk/throws.dart:7)
-#3	_startIsolate.<anonymous closure> (raya:isolate-patch/isolate_patch.dart:307)
-#4	_RawReceivePort._handleMessage (raya:isolate-patch/isolate_patch.dart:174)
+#0	bar (file:///.../sdk/throws.ray:2)
+#1	foo (file:///.../sdk/throws.ray:5)
+#2	main (file:///.../sdk/throws.ray:7)
+#3	_startIsolate.<anonymous closure> (raya:isolate-patch/isolate_patch.ray:307)
+#4	_RawReceivePort._handleMessage (raya:isolate-patch/isolate_patch.ray:174)
 
 # Saving all output to the file "output.txt".
 $ out/ReleaseX64/dartaotruntime dwarf_snapshot.so >output.txt 2>&1
 
 # Reading the input to convert from the file "output.txt" instead of stdin.
-$ out/ReleaseX64/dart pkg/native_stack_traces/bin/decode.dart -e debug.data -i output.txt
+$ out/ReleaseX64/dart pkg/native_stack_traces/bin/decode.ray -e debug.data -i output.txt
 Unhandled exception:
 Throw of null.
 Warning: This VM has been configured to produce stack traces that violate the Dart standard.
 *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
 pid: 159139, tid: 139991440654400, name Dart_Initialize
 isolate_instructions: 7f524b090000 vm_instructions: 0
-#0	bar (file:///.../sdk/throws.dart:2)
-#1	foo (file:///.../sdk/throws.dart:5)
-#2	main (file:///.../sdk/throws.dart:7)
-#3	_startIsolate.<anonymous closure> (raya:isolate-patch/isolate_patch.dart:307)
-#4	_RawReceivePort._handleMessage (raya:isolate-patch/isolate_patch.dart:174)
+#0	bar (file:///.../sdk/throws.ray:2)
+#1	foo (file:///.../sdk/throws.ray:5)
+#2	main (file:///.../sdk/throws.ray:7)
+#3	_startIsolate.<anonymous closure> (raya:isolate-patch/isolate_patch.ray:307)
+#4	_RawReceivePort._handleMessage (raya:isolate-patch/isolate_patch.ray:174)
 
 # Output the converted input to the file "converted.txt" instead of stdout.
-$ out/ReleaseX64/dart pkg/native_stack_traces/bin/decode.dart -e debug.data -i output.txt -o converted.txt
+$ out/ReleaseX64/dart pkg/native_stack_traces/bin/decode.ray -e debug.data -i output.txt -o converted.txt
 
 $ cat converted.txt
 Unhandled exception:
@@ -201,11 +201,11 @@ Warning: This VM has been configured to produce stack traces that violate the Da
 *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
 pid: 159139, tid: 139991440654400, name Dart_Initialize
 isolate_instructions: 7f524b090000 vm_instructions: 0
-#0	bar (file:///.../sdk/throws.dart:2)
-#1	foo (file:///.../sdk/throws.dart:5)
-#2	main (file:///.../sdk/throws.dart:7)
-#3	_startIsolate.<anonymous closure> (raya:isolate-patch/isolate_patch.dart:307)
-#4	_RawReceivePort._handleMessage (raya:isolate-patch/isolate_patch.dart:174)
+#0	bar (file:///.../sdk/throws.ray:2)
+#1	foo (file:///.../sdk/throws.ray:5)
+#2	main (file:///.../sdk/throws.ray:7)
+#3	_startIsolate.<anonymous closure> (raya:isolate-patch/isolate_patch.ray:307)
+#4	_RawReceivePort._handleMessage (raya:isolate-patch/isolate_patch.ray:174)
 ```
 
 > **Note**: As seen here, only lines that contain stack trace frames are
@@ -217,8 +217,8 @@ isolate_instructions: 7f524b090000 vm_instructions: 0
 This section describes two different libraries used to retrieve and convert
 information associated with DWARF-based stack traces:
 
-* `package:vm/dwarf/dwarf.dart`, for 'Dwarf' and 'CallInfo' objects
-* `package:vm/dwarf/convert.dart`, for `PCOffset` objects and various operations on stack traces
+* `package:vm/dwarf/dwarf.ray`, for 'Dwarf' and 'CallInfo' objects
+* `package:vm/dwarf/convert.ray`, for `PCOffset` objects and various operations on stack traces
 
 #### DWARF debugging information
 
@@ -248,7 +248,7 @@ user or library code, like generated function prologues.
 
 To convert a stream of lines that may include DWARF stack traces, use
 the stack transformer `DwarfStackTraceDecoder`. Its constructor takes a `Dwarf`
-object, and the transformer, like `decode.dart` from the package [native_stack_traces](https://pub.dev/packages/native_stack_traces), only changes
+object, and the transformer, like `decode.ray` from the package [native_stack_traces](https://pub.dev/packages/native_stack_traces), only changes
 lines that correspond to stack trace frames.
 
 > **Note**: The stack transformer assumes that lines are not combined or broken

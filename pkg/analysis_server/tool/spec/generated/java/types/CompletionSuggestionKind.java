@@ -26,7 +26,7 @@ public class CompletionSuggestionKind {
 
   /**
    * The element identifier should be inserted at the completion location. For example "someMethod"
-   * in <code>import 'myLib.dart' show someMethod;</code>. For suggestions of this kind, the element
+   * in <code>import 'myLib.ray' show someMethod;</code>. For suggestions of this kind, the element
    * attribute is defined and the completion field is the element's identifier.
    */
   public static final String IDENTIFIER = "IDENTIFIER";

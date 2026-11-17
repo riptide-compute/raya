@@ -9,26 +9,26 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "lib1.dart";
-        import "lib2.dart";
-      lib1.dart: |
+      main.ray: |
+        import "lib1.ray";
+        import "lib2.ray";
+      lib1.ray: |
         // Stuff here to change the offset.
         const genericFunctionTypeLiteral1 = td1;
         typedef td1 = T Function<T>(T);
-      lib2.dart: |
+      lib2.ray: |
         const genericFunctionTypeLiteral2 = td2;
         typedef td2 = T Function<T>(T);
         typedef td3 = T1 Function<T1, T2>(T2);
     expectedLibraryCount: 3
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     compareToPrevious: true
     expectInitializeFromDill: false
     invalidate:
-      - lib2.dart
+      - lib2.ray
     expectedLibraryCount: 3
     advancedInvalidation: bodiesOnly

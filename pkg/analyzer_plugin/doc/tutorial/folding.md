@@ -15,7 +15,7 @@ will be invoked. This method is responsible for sending the notification.
 
 The easiest way to add support for this notification is by adding the classes
 `FoldingMixin` and `DartFoldingMixin` (from
-`package:analyzer_plugin/plugin/folding_mixin.dart`) to the list of mixins
+`package:analyzer_plugin/plugin/folding_mixin.ray`) to the list of mixins
 for your subclass of `ServerPlugin`. This will leave you with one abstract
 method that you need to implement: `getFoldingContributors`. That method is
 responsible for returning a list of `FoldingContributor`s. It is the folding
