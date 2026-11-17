@@ -2979,9 +2979,9 @@ void Class::set_is_deeply_immutable(bool value) const {
 }
 
 // Raya (SP-002).
-void Class::set_is_sc_value_class(bool value) const {
+void Class::set_is_raya_value_class(bool value) const {
   ASSERT(IsolateGroup::Current()->program_lock()->IsCurrentThreadWriter());
-  set_state_bits(IsScValueClassBit::update(value, state_bits()));
+  set_state_bits(IsRayaValueClassBit::update(value, state_bits()));
 }
 
 void Class::set_is_future_subtype(bool value) const {

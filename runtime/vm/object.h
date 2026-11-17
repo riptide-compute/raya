@@ -2104,10 +2104,10 @@ class Class : public Object {
   // This class was loaded from bytecode at runtime.
   using IsDeclaredInBytecodeBit =
       BitField<uint32_t, bool, HasDynamicallyExtendableSubtypesBit::kNextBit>;
-  // Raya (SP-002): the class is marked `@pragma('sc:value')` (B1, #1095).
-  using IsScValueClassBit =
+  // Raya (SP-002): the class is marked `@pragma('raya:value')` (B1, #1095).
+  using IsRayaValueClassBit =
       BitField<uint32_t, bool, IsDeclaredInBytecodeBit::kNextBit>;
-  static_assert(IsScValueClassBit::kNextBit <= 32, "state_bits_ is 32 bits");
+  static_assert(IsRayaValueClassBit::kNextBit <= 32, "state_bits_ is 32 bits");
 
   void set_name(const String& value) const;
   void set_user_name(const String& value) const;
@@ -2169,10 +2169,10 @@ class Class : public Object {
     return IsDeeplyImmutableBit::decode(clazz->untag()->state_bits_);
   }
 
-  // Raya (SP-002): `@pragma('sc:value')`, read by the kernel loader.
-  void set_is_sc_value_class(bool value) const;
-  bool is_sc_value_class() const {
-    return IsScValueClassBit::decode(state_bits());
+  // Raya (SP-002): `@pragma('raya:value')`, read by the kernel loader.
+  void set_is_raya_value_class(bool value) const;
+  bool is_raya_value_class() const {
+    return IsRayaValueClassBit::decode(state_bits());
   }
 
   void set_is_future_subtype(bool value) const;

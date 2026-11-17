@@ -1,11 +1,11 @@
 # SDK test selectors run by tool/raya_sync.sh, one per line: <patch-id> <tools/test.py selector>
 # Each patch adds the suites for the areas it touches.
-SP-002 vm/dart/sc_value
-SP-003 vm/dart/sc_shared_data
-SP-004 language/sc_data_classes
-SP-005 vm/dart/sc_(struct|value_inline)
-SP-006 vm/dart/sc_checks
-SP-007 vm/dart/sc_value_(escape|loops)
-SP-008 vm/dart/sc_simd
-SP-009 vm/dart/sc_splorbird
-SP-015 vm/dart/sc_parallel_aot
+SP-002 vm/dart/raya_value
+SP-003 vm/dart/raya_shared_data
+SP-004 language/raya_data_classes
+SP-005 vm/dart/raya_(struct|value_inline)
+SP-006 vm/dart/raya_checks
+SP-007 vm/dart/raya_value_(escape|loops)
+SP-008 vm/dart/raya_simd
+SP-009 vm/dart/raya_splorbird
+SP-015 vm/dart/raya_parallel_aot

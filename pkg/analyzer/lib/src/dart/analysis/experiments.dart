@@ -180,7 +180,7 @@ class ExperimentStatus with _CurrentState implements FeatureSet {
 
   // Raya (SP-004): the same status with [feature] also enabled, for a
   // package that enables it in its own analysis_options.yaml.
-  ExperimentStatus scWithEnabled(ExperimentalFeature feature) {
+  ExperimentStatus rayaWithEnabled(ExperimentalFeature feature) {
     if (_flags[feature.index]) return this;
     var enabled = List<bool>.of(_explicitEnabledFlags)..[feature.index] = true;
     var disabled = List<bool>.of(_explicitDisabledFlags)

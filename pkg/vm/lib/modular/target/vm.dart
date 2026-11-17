@@ -14,11 +14,11 @@ import 'package:kernel/transformations/track_widget_constructor_locations.dart';
 import '../transformations/call_site_annotator.dart' as callSiteAnnotator;
 import '../transformations/deeply_immutable.dart' as deeply_immutable;
 // Raya (SP-002).
-import '../transformations/sc_value.dart' as sc_value;
+import '../transformations/raya_value.dart' as raya_value;
 import '../transformations/data_class.dart' as data_class;
 import '../transformations/data_json.dart' as data_json;
 // Raya (SP-007).
-import '../transformations/sc_loops.dart' as sc_loops;
+import '../transformations/raya_loops.dart' as raya_loops;
 import '../transformations/lowering.dart'
     as lowering
     show transformLibraries, transformProcedure;
@@ -258,15 +258,15 @@ class VmTarget extends Target {
     );
     logger?.call("Validated deeply immutable");
 
-    // Raya (SP-002): check @pragma('sc:value') classes, generate their
+    // Raya (SP-002): check @pragma('raya:value') classes, generate their
     // field-wise ==/hashCode, compile identical() on them as ==.
-    sc_value.transformLibraries(
+    raya_value.transformLibraries(
       libraries,
       coreTypes,
       hierarchy,
       diagnosticReporter,
     );
-    logger?.call("Transformed sc:value classes");
+    logger?.call("Transformed raya:value classes");
 
     // Raya: data class ==/hashCode compare collections by content.
     data_class.transformLibraries(libraries, coreTypes);
@@ -280,7 +280,7 @@ class VmTarget extends Target {
     // loops (no iterator, no boxed element). The upstream for-in lowering keeps
     // them when closure context lowering is on.
     if (!flags.isClosureContextLoweringEnabled) {
-      sc_loops.transformLibraries(libraries, coreTypes, hierarchy);
+      raya_loops.transformLibraries(libraries, coreTypes, hierarchy);
       logger?.call("Transformed sc loops");
     }
 

@@ -68,7 +68,7 @@ import 'transformations/obfuscation_prohibitions_annotator.dart'
     as obfuscationProhibitions;
 import 'transformations/record_use/record_use.dart' as record_use;
 // Raya (SP-005): inline struct layout for StructList<value class>.
-import 'transformations/sc_struct.dart' as sc_struct;
+import 'transformations/raya_struct.dart' as raya_struct;
 import 'transformations/to_string_transformer.dart' as to_string_transformer;
 import 'transformations/type_flow/signature_shaking.dart'
     show SignatureShaker;
@@ -819,7 +819,7 @@ Future runGlobalTransformations(
 
   // Raya (SP-005): StructList<C> of a value class C stores C's fields inline.
   // Before TFA, so the generated classes are analysed like user code.
-  sc_struct.transformComponent(component, coreTypes);
+  raya_struct.transformComponent(component, coreTypes);
 
   // Perform unreachable code elimination, which should be performed before
   // type flow analysis so TFA won't take unreachable code into account.

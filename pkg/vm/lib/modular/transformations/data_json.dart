@@ -2,7 +2,7 @@
 // Raya is SplitClub's fork of the Dart SDK; see RAYA_PATCHES.md.
 //
 // The data-class desugaring (pkg/_fe_analyzer_shared/lib/src/parser/
-// sc_data_class.dart) declares `Map<String, Object?> toJson()` and
+// raya_data_class.dart) declares `Map<String, Object?> toJson()` and
 // `factory C.fromJson(Map<String, Object?> json)` on every non-generic data
 // class, marked `@pragma('raya:json')`, with bodies that throw. This
 // transformation writes the real bodies from the primary constructor's

@@ -4,10 +4,10 @@
 // value is allocated once, where it escapes. Needs its own `==` (identity is
 // unspecified for value classes).
 //
-//   dart compile exe benchmarks/ScValue/dart/ScValueEscape.dart
-//   ./ScValueEscape.exe; add --no-sc-value-rematerialize to gen_snapshot to compare
+//   dart compile exe benchmarks/RayaValue/dart/RayaValueEscape.dart
+//   ./RayaValueEscape.exe; add --no-raya-value-rematerialize to gen_snapshot to compare
 
-@pragma('sc:value')
+@pragma('raya:value')
 final class E3 {
   const E3(this.x, this.y, this.z);
   final double x, y, z;
@@ -32,5 +32,5 @@ E3 integrate(int n) {
 void main() {
   final sw = Stopwatch()..start();
   final r = integrate(50000000);
-  print('ScValueEscape(RunTime): ${sw.elapsedMilliseconds} ms ${r.x}');
+  print('RayaValueEscape(RunTime): ${sw.elapsedMilliseconds} ms ${r.x}');
 }

@@ -66,27 +66,27 @@ class FeatureSetProvider {
     if (package != null) {
       var experiments = _allowedExperiments.forPackage(package.name);
       if (experiments != null) {
-        return _scPackageFeatures(package, featureSetForExperiments(experiments));
+        return _rayaPackageFeatures(package, featureSetForExperiments(experiments));
       }
-      return _scPackageFeatures(package, contextFeatures);
+      return _rayaPackageFeatures(package, contextFeatures);
     }
 
     return nonPackageFeatureSet;
   }
 
   // Raya (SP-004): a package whose own analysis_options.yaml enables
-  // sc-data-classes has its files parsed with it wherever they are analyzed,
+  // raya-data-classes has its files parsed with it wherever they are analyzed,
   // e.g. as a dependency of an app (the app's options don't reach them). The
   // front end compiles the whole program with the flag, so both agree.
-  final Map<String, bool> _scDataClassPackages = {};
+  final Map<String, bool> _rayaDataClassPackages = {};
 
-  FeatureSet _scPackageFeatures(Package package, FeatureSet features) {
+  FeatureSet _rayaPackageFeatures(Package package, FeatureSet features) {
     if (features is! ExperimentStatus ||
-        features.isEnabled(ExperimentalFeatures.sc_data_classes)) {
+        features.isEnabled(ExperimentalFeatures.raya_data_classes)) {
       return features;
     }
     var root = package.rootFolder;
-    var enabled = _scDataClassPackages[root.path] ??= () {
+    var enabled = _rayaDataClassPackages[root.path] ??= () {
       try {
         var text = root
             .getChildAssumingFile('analysis_options.yaml')
@@ -96,13 +96,13 @@ class FeatureSetProvider {
           multiLine: true,
         ).firstMatch(text);
         return block != null &&
-            RegExp(r'-\s*sc-data-classes\b').hasMatch(block.group(1)!);
+            RegExp(r'-\s*raya-data-classes\b').hasMatch(block.group(1)!);
       } catch (_) {
         return false;
       }
     }();
     return enabled
-        ? features.scWithEnabled(ExperimentalFeatures.sc_data_classes)
+        ? features.rayaWithEnabled(ExperimentalFeatures.raya_data_classes)
         : features;
   }
 
