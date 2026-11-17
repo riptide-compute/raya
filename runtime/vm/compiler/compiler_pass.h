@@ -47,9 +47,9 @@ namespace dart {
   V(ReorderBlocks)                                                             \
   V(SelectRepresentations)                                                     \
   V(SelectRepresentations_Final)                                               \
-  V(ScValuePhiSplitting)                                                       \
-  V(ScChecks)                                                                  \
-  V(ScSimd)                                                                    \
+  V(RayaValuePhiSplitting)                                                       \
+  V(RayaChecks)                                                                  \
+  V(RayaSimd)                                                                    \
   V(SetOuterInliningId)                                                        \
   V(TryCatchOptimization)                                                      \
   V(TryOptimizePatterns)                                                       \

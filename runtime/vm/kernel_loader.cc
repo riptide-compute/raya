@@ -1324,9 +1324,9 @@ void KernelLoader::LoadClass(const Library& library,
     ASSERT(out_class->id() >= kNumPredefinedCids ||
            IsDeeplyImmutableCid(out_class->id()));
   }
-  // Raya (SP-002): the class bit ScValuePhiSplitting and the inliner read.
-  if (ScValuePragma::decode(pragma_bits)) {
-    out_class->set_is_sc_value_class(true);
+  // Raya (SP-002): the class bit RayaValuePhiSplitting and the inliner read.
+  if (RayaValuePragma::decode(pragma_bits)) {
+    out_class->set_is_raya_value_class(true);
   }
   if (HasPragma::decode(pragma_bits)) {
     out_class->set_has_pragma(true);
@@ -1746,8 +1746,8 @@ void KernelLoader::ReadVMAnnotations(const Library& library,
           *pragma_bits = DeeplyImmutablePragma::update(true, *pragma_bits);
         }
         // Raya (SP-002).
-        if (constant_reader.IsStringConstant(name_index, "sc:value")) {
-          *pragma_bits = ScValuePragma::update(true, *pragma_bits);
+        if (constant_reader.IsStringConstant(name_index, "raya:value")) {
+          *pragma_bits = RayaValuePragma::update(true, *pragma_bits);
         }
         if (constant_reader.IsStringConstant(name_index, "vm:ffi:native")) {
           *pragma_bits = FfiNativePragma::update(true, *pragma_bits);

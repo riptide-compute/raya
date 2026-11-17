@@ -6,7 +6,7 @@
 // non-product gen_snapshot and runs each kernel in its own process under
 // --verbose-gc, so the scavenge count is per kernel.
 //
-// Usage: ScMemory <kernel>   prints "<kernel>\t<ns per op>\t<checksum>"
+// Usage: RayaMemory <kernel>   prints "<kernel>\t<ns per op>\t<checksum>"
 import 'dart:math' as math;
 import 'dart:typed_data';
 
@@ -28,7 +28,7 @@ void _bench(String name, int ops, double Function() body) {
   print('$name\t${(best / ops).toStringAsFixed(3)}\t${sum.toStringAsPrecision(6)}');
 }
 
-@pragma('sc:value')
+@pragma('raya:value')
 final class V3 {
   final double x, y, z;
   const V3(this.x, this.y, this.z);
@@ -42,7 +42,7 @@ final class V3 {
 }
 
 // A value class of value classes.
-@pragma('sc:value')
+@pragma('raya:value')
 final class Ray {
   final V3 o, d;
   const Ray(this.o, this.d);
@@ -54,7 +54,7 @@ final class Ray {
 }
 
 // A value class without its own == / hashCode (B3: generated field-wise).
-@pragma('sc:value')
+@pragma('raya:value')
 final class P2 {
   final double x, y;
   const P2(this.x, this.y);

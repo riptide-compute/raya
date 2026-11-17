@@ -250,6 +250,14 @@ enum ExperimentalFlag {
     experimentReleasedVersion: const Version(3, 12),
   ),
 
+  rayaDataClasses(
+    name: 'raya-data-classes',
+    isEnabledByDefault: false,
+    isExpired: false,
+    experimentEnabledVersion: defaultLanguageVersion,
+    experimentReleasedVersion: defaultLanguageVersion,
+  ),
+
   recordUse(
     name: 'record-use',
     isEnabledByDefault: true,
@@ -264,14 +272,6 @@ enum ExperimentalFlag {
     isExpired: true,
     experimentEnabledVersion: const Version(3, 0),
     experimentReleasedVersion: const Version(3, 0),
-  ),
-
-  scDataClasses(
-    name: 'sc-data-classes',
-    isEnabledByDefault: false,
-    isExpired: false,
-    experimentEnabledVersion: defaultLanguageVersion,
-    experimentReleasedVersion: defaultLanguageVersion,
   ),
 
   sealedClass(

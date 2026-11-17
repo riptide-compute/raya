@@ -13,7 +13,7 @@ import '../experiments/flags.dart';
 import '../messages/codes.dart' as codes;
 
 import '../scanner/scanner.dart' show ErrorToken, Token;
-import 'sc_data_class.dart' show desugarScDataClass; // Raya (SP-004)
+import 'raya_data_class.dart' show desugarRayaDataClass; // Raya (SP-004)
 
 import '../scanner/token.dart'
     show
@@ -332,7 +332,7 @@ class Parser {
   final bool isPrimaryConstructorsFeatureEnabled;
 
   // Raya (SP-004): `data class`.
-  final bool _isScDataClassesFeatureEnabled;
+  final bool _isRayaDataClassesFeatureEnabled;
 
   /// `true` if the 'anonymous-methods' feature is enabled.
   final bool _isAnonymousMethodsFeatureEnabled;
@@ -365,8 +365,8 @@ class Parser {
            .isExperimentEnabled(ExperimentalFlag.enhancedParts),
        isPrimaryConstructorsFeatureEnabled = experimentalFeatures
            .isExperimentEnabled(ExperimentalFlag.primaryConstructors),
-       _isScDataClassesFeatureEnabled = experimentalFeatures
-           .isExperimentEnabled(ExperimentalFlag.scDataClasses),
+       _isRayaDataClassesFeatureEnabled = experimentalFeatures
+           .isExperimentEnabled(ExperimentalFlag.rayaDataClasses),
        _isAnonymousMethodsFeatureEnabled = experimentalFeatures
            .isExperimentEnabled(ExperimentalFlag.anonymousMethods),
        isAugmentationsFeatureEnabled = experimentalFeatures.isExperimentEnabled(
@@ -565,11 +565,11 @@ class Parser {
     token = parseMetadataStar(token);
     Token next = token.next!;
     // Raya (SP-004): `data class` is desugared before it is parsed.
-    if (_isScDataClassesFeatureEnabled &&
+    if (_isRayaDataClassesFeatureEnabled &&
         next.isIdentifier &&
         next.lexeme == 'data' &&
         next.next!.isA(Keyword.CLASS) &&
-        desugarScDataClass(
+        desugarRayaDataClass(
           next,
           onNotFinal: (Token parameter) => reportRecoverableError(
             parameter,
