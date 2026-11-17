@@ -75,6 +75,110 @@ String _refs(String s) => s.replaceAll(fileRef, '.ray').replaceAll(inString, '.r
 String _refsOutsideStrings(String s) =>
     s.replaceAllMapped(RegExp(r'(?<=\*)\.dart\b'), (_) => '.ray');
 
+bool _isIdentChar(int c) =>
+    (c >= 0x30 && c <= 0x39) || (c >= 0x41 && c <= 0x5a) || (c >= 0x61 && c <= 0x7a) || c == 0x5f || c == 0x24;
+
+/// A letter, digit or `_` (a `$` before a name starts an interpolation).
+bool _isWordChar(int c) => c != 0x24 && _isIdentChar(c);
+
+/// In code (not strings or comments, but including `${...}` and `$name` interpolations), renames every
+/// identifier named exactly `dart` to `ray`: declarations, member accesses (`TimelineStream.dart`), locals,
+/// library names (`library dart.core;`).
+String convertIdentifiers(String text) {
+  final out = StringBuffer();
+  var i = 0;
+  final n = text.length;
+
+  // Copies an identifier-or-other code character at [i], renaming `dart`.
+  int code(int i) {
+    if (text.startsWith('dart', i) &&
+        (i == 0 || !_isWordChar(text.codeUnitAt(i - 1))) &&
+        (i + 4 >= n || !_isWordChar(text.codeUnitAt(i + 4)))) {
+      out.write('ray');
+      return i + 4;
+    }
+    out.write(text[i]);
+    return i + 1;
+  }
+
+  // Strings and code call each other.
+  late final int Function(int, bool) scanString;
+
+  // Scans code until [stopAtBrace] closes (for `${...}`) or the end; returns the index after.
+  int scanCode(int i, {bool stopAtBrace = false}) {
+    var depth = 0;
+    while (i < n) {
+      final c = text[i];
+      if (text.startsWith('//', i)) {
+        final end = text.indexOf('\n', i);
+        final stop = end < 0 ? n : end;
+        out.write(text.substring(i, stop));
+        i = stop;
+      } else if (text.startsWith('/*', i)) {
+        final end = text.indexOf('*/', i + 2);
+        final stop = end < 0 ? n : end + 2;
+        out.write(text.substring(i, stop));
+        i = stop;
+      } else if (c == '"' || c == q) {
+        final raw = i > 0 && text[i - 1] == 'r' && (i < 2 || !_isIdentChar(text.codeUnitAt(i - 2)));
+        i = scanString(i, raw);
+      } else if (stopAtBrace && c == '{') {
+        depth++;
+        out.write(c);
+        i++;
+      } else if (stopAtBrace && c == '}') {
+        if (depth == 0) return i;
+        depth--;
+        out.write(c);
+        i++;
+      } else {
+        i = code(i);
+      }
+    }
+    return i;
+  }
+
+  // Scans a string literal starting at the quote at [i]; returns the index after it.
+  scanString = (int i, bool raw) {
+    final quote = text.startsWith(text[i] * 3, i) ? text[i] * 3 : text[i];
+    out.write(quote);
+    i += quote.length;
+    while (i < n) {
+      if (!raw && text[i] == r'\' && i + 1 < n) {
+        out.write(text.substring(i, i + 2));
+        i += 2;
+      } else if (text.startsWith(quote, i)) {
+        out.write(quote);
+        return i + quote.length;
+      } else if (quote.length == 1 && text[i] == '\n') {
+        return i; // unterminated single-line string: stop at the line end
+      } else if (!raw && text.startsWith(r'${', i)) {
+        out.write(r'${');
+        i = scanCode(i + 2, stopAtBrace: true);
+        if (i < n) {
+          out.write('}');
+          i++;
+        }
+      } else if (!raw && text[i] == r'$' && i + 1 < n && _isIdentChar(text.codeUnitAt(i + 1))) {
+        out.write(r'$');
+        i++;
+        while (i < n && _isIdentChar(text.codeUnitAt(i)) && text[i] != r'$') {
+          i = code(i);
+        }
+      } else {
+        out.write(text[i]);
+        i++;
+      }
+    }
+    return i;
+  };
+
+  while (i < n) {
+    i = scanCode(i);
+  }
+  return out.toString();
+}
+
 String convertNames(String text) => text
     .replaceAll(schemeName, 'raya')
     .replaceAllMapped(envName, (m) => '${m[1] ?? ''}raya')
@@ -86,7 +190,13 @@ String convertFileRefs(String path, String text) {
 }
 
 /// Converts the files [relativePaths] under [root] in place. Returns (rewritten, renamed).
-(int, int) convertFiles(String root, Iterable<String> relativePaths, {bool names = true, bool files = true}) {
+(int, int) convertFiles(
+  String root,
+  Iterable<String> relativePaths, {
+  bool names = true,
+  bool files = true,
+  bool identifiers = true,
+}) {
   var renamed = 0;
   var rewritten = 0;
   for (final rel in relativePaths) {
@@ -100,6 +210,7 @@ String convertFileRefs(String path, String text) {
       final text = latin1.decode(bytes);
       var updated = text;
       if (names) updated = convertNames(updated);
+      if (identifiers && isCode(rel)) updated = convertIdentifiers(updated);
       if (files) updated = convertFileRefs(rel, updated);
       if (updated != text) {
         file.writeAsBytesSync(latin1.encode(updated));
