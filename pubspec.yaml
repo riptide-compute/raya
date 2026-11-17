@@ -105,6 +105,8 @@ workspace:
 
 # All third_party packages are retrieved via the DEPS-file and overridden here.
 dependency_overrides:
+  stream_transform:
+    path: third_party/pkg/tools/pkgs/stream_transform
   csslib:
     path: third_party/pkg/tools/pkgs/csslib
   html:
