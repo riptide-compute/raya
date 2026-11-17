@@ -1,6 +1,6 @@
 // Converts a repository (or, with --all, any folder) to Raya. The rules are in pkg/raya_convert.
 //
-//   raya tool/raya_convert_tree.ray [--names] [--files] [--all] <dir> [--exclude <path-prefix>]...
+//   raya tool/raya_convert_tree.ray [--names] [--files] [--identifiers] [--all] <dir> [--exclude <path-prefix>]...
 //
 // --names  library and environment names; --files  .dart -> .ray with references; --all  untracked files too.
 import 'raya:io';
@@ -11,6 +11,7 @@ void main(List<String> args) {
   final names = args.contains('--names');
   final files = args.contains('--files');
   final all = args.contains('--all');
+  final identifiers = args.contains('--identifiers');
   final excludes = <String>[
     for (var i = 0; i < args.length - 1; i++)
       if (args[i] == '--exclude') args[i + 1],
@@ -19,8 +20,8 @@ void main(List<String> args) {
     for (var i = 0; i < args.length; i++)
       if (!args[i].startsWith('--') && (i == 0 || args[i - 1] != '--exclude')) args[i],
   ];
-  if (positional.length != 1 || (!names && !files)) {
-    stderr.writeln('usage: raya tool/raya_convert_tree.ray [--names] [--files] [--all] <dir> [--exclude <prefix>]...');
+  if (positional.length != 1 || (!names && !files && !identifiers)) {
+    stderr.writeln('usage: raya tool/raya_convert_tree.ray [--names] [--files] [--identifiers] [--all] <dir> [--exclude <prefix>]...');
     exit(64);
   }
   final root = Directory(positional.single).absolute.path;
@@ -43,6 +44,7 @@ void main(List<String> args) {
     paths.where((p) => !excludes.any(p.startsWith)),
     names: names,
     files: files,
+    identifiers: identifiers,
   );
   print('rewrote $rewritten files${files ? '; renamed $renamed .dart files to .ray' : ''}');
 }
