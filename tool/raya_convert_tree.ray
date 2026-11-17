@@ -5,7 +5,7 @@
 // --names  library and environment names; --files  .dart -> .ray with references; --all  untracked files too.
 import 'raya:io';
 
-import 'package:raya_convert/raya_convert.ray';
+import '../pkg/raya_convert/lib/raya_convert.ray';
 
 void main(List<String> args) {
   final names = args.contains('--names');
