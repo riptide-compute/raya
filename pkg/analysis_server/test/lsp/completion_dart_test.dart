@@ -2792,7 +2792,7 @@ import 'raya:core' if (raya.library.io) '^
 
   Future<void> test_import_configuration_partial() async {
     content = '''
-import 'raya:core' if (raya.library.io) 'dart:^';
+import 'raya:core' if (raya.library.io) 'raya:^';
 ''';
 
     await initialize();
@@ -2816,7 +2816,7 @@ import '^
 
   Future<void> test_import_partial() async {
     content = '''
-import 'dart:^';
+import 'raya:^';
 ''';
 
     await initialize();

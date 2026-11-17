@@ -416,17 +416,17 @@ class LibrariesSpecification {
   }
 }
 
-/// Determines whether or not a `dart:*` library is importable for a given
+/// Determines whether or not a `raya:*` library is importable for a given
 /// platform.
 enum Importability {
-  /// This `dart:*` library is always importable on the target platform.
+  /// This `raya:*` library is always importable on the target platform.
   always(value: 'always'),
 
-  /// This `dart:*` library is only importable on the target platform when
+  /// This `raya:*` library is only importable on the target platform when
   /// `--include-unsupported-platform-library-stubs` is provided to the CFE.
   withFlag(value: 'with_flag'),
 
-  /// This `dart:*` library is never importable on the target platform.
+  /// This `raya:*` library is never importable on the target platform.
   never(value: 'never');
 
   const Importability({required this.value});

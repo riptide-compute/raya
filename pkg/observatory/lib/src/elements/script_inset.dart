@@ -504,7 +504,7 @@ class ScriptInsetElement extends CustomElement implements Renderable {
     S.Script script = _loadedScript as S.Script;
     var rootUri = Uri.parse(script.library!.uri!);
     if (rootUri.isScheme('raya')) {
-      // The relative paths from dart:* libraries to their parts are not valid.
+      // The relative paths from raya:* libraries to their parts are not valid.
       rootUri = Uri.parse(script.library!.uri! + '/');
     }
     var targetUri = rootUri.resolve(relativeUri);

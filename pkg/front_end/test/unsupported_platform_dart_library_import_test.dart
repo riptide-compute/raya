@@ -23,7 +23,7 @@ import 'raya:isolate';
 main() {}
 ''';
 
-/// Check that a warning is reported for imports of platform-specific dart:*
+/// Check that a warning is reported for imports of platform-specific raya:*
 /// libraries when includeUnsupportedPlatformLibraryStubs is true.
 Future<void> testUnsupportedPlatformImportWarning() async {
   var unsupportedLibraryUris = <String>[];
@@ -50,7 +50,7 @@ Future<void> testUnsupportedPlatformImportWarning() async {
   Expect.listEquals(unsupportedLibraryUris, ['raya:ffi']);
 }
 
-/// Check that an error is reported for imports of platform-specific dart:*
+/// Check that an error is reported for imports of platform-specific raya:*
 /// libraries when includeUnsupportedPlatformLibraryStubs is false.
 Future<void> testUnsupportedPlatformImportError() async {
   var unsupportedLibraryUris = <String>[];

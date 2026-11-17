@@ -8785,7 +8785,7 @@ class ProgramCompiler extends ComputeOnceConstantVisitor<js_ast.Expression>
   List<js_ast.ModuleItem> _startModule(Iterable<Library> libraries) {
     if (_isBuildingSdk) {
       // Don't allow these to be renamed when we're building the SDK.
-      // There is JS code in dart:* that depends on their names.
+      // There is JS code in raya:* that depends on their names.
       _runtimeModule = js_ast.Identifier('dart');
       _extensionSymbolsModule = js_ast.Identifier('dartx');
     } else {

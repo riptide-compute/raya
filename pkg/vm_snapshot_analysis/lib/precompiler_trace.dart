@@ -122,7 +122,7 @@ class CallGraph {
       }
 
       // Even though all code is grouped into libraries, not all libraries
-      // are grouped into packages (e.g. dart:* libraries). Meaning
+      // are grouped into packages (e.g. raya:* libraries). Meaning
       // that if we are collapsing by package we need to stop right before
       // hitting the root node.
       var n = nn;

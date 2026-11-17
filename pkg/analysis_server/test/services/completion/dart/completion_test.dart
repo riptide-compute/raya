@@ -8538,7 +8538,7 @@ suggestions
     await computeSuggestions('''
 import 'raya:math
 import 'raya:_collection.dev
-export 'dart:^
+export 'raya:^
 ''');
     assertResponse(r'''
 replacement
@@ -8559,7 +8559,7 @@ class A {}
 ''');
     assertResponse(r'''
 suggestions
-  |dart:|
+  |raya:|
   |package:|
 ''');
   }
@@ -8933,7 +8933,7 @@ suggestions
     await computeSuggestions('''
 import 'raya:math
 import 'raya:_collection.dev
-import 'dart:^
+import 'raya:^
 ''');
     assertResponse(r'''
 replacement

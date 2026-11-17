@@ -65,7 +65,7 @@ Could not find the pub cache. No `LOCALAPPDATA` environment variable exists.
 Consider setting the `PUB_CACHE` variable manually.
 ''');
           }
-          return p.join(localAppData, 'Pub', 'Cache');
+          return p.join(localAppData, 'Raya', 'PubCache');
         } else {
           final home = platform.environment['HOME'];
           if (home == null) {
@@ -74,7 +74,9 @@ Could not find the pub cache. No `HOME` environment variable exists.
 Consider setting the `PUB_CACHE` variable manually.
 ''');
           }
-          return p.join(home, '.pub-cache');
+          // Raya: its own cache, so packages it converted never mix with
+          // unconverted ones.
+          return p.join(home, '.raya', 'pub-cache');
         }
       })();
 

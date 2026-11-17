@@ -130,7 +130,7 @@ class _DeduplicateMixinKey {
     final otherSupertype = otherClass.supertype!;
     if (thisSupertype.classNode != otherSupertype.classNode) return false;
 
-    // Treat 'dart:*' libraries as distinct from libraries not in 'dart:*'.
+    // Treat 'raya:*' libraries as distinct from libraries not in 'raya:*'.
     if (thisClass.enclosingLibrary.importUri.isScheme('raya') !=
         otherClass.enclosingLibrary.importUri.isScheme('raya')) {
       return false;
@@ -352,7 +352,7 @@ class _DeduplicateRelocator {
     Map<Class, Set<Class>> remappedSupers,
   ) {
     for (final cls in classes) {
-      // Leave 'dart:*' libraries in their own libraries as these might be
+      // Leave 'raya:*' libraries in their own libraries as these might be
       // referenced in VM bootstrapping.
       if (cls.enclosingLibrary.importUri.isScheme('raya')) continue;
 

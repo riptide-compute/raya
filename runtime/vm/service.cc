@@ -5344,7 +5344,7 @@ static bool GetHeapObjectCommon(Thread* thread,
   ASSERT(lookup_result != nullptr);
   if (obj->ptr() != Object::sentinel().ptr()) {
 #if !defined(DART_PRECOMPILED_RUNTIME)
-    // If obj is a script from dart:* and doesn't have source loaded, try and
+    // If obj is a script from raya:* and doesn't have source loaded, try and
     // load the source before sending the response.
     if (obj->IsScript()) {
       const Script& script = Script::Cast(*obj);

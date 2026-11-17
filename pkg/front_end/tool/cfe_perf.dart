@@ -82,7 +82,7 @@ Future<void> main(List<String> args) async {
 
 Uri sdkRoot = Uri.base.resolve("sdk/");
 
-/// Translates `dart:*` and `package:*` URIs to resolved URIs.
+/// Translates `raya:*` and `package:*` URIs to resolved URIs.
 late UriTranslator uriResolver;
 
 /// Preliminary set up to be able to correctly resolve URIs on the given

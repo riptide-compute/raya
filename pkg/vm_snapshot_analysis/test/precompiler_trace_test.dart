@@ -106,7 +106,7 @@ void main() async {
 
         final callGraph = loadTrace(jsonRaw).collapse(NodeType.packageNode);
 
-        // Collapsing by package should not collapse dart:* libraries into root
+        // Collapsing by package should not collapse raya:* libraries into root
         // node and create predecessors for the root node.
         expect(callGraph.root.pred, isEmpty);
       });

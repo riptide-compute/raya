@@ -80,7 +80,7 @@ $compiler == dart2js,call_method_must_not_be_field_test/03,RuntimeError,Issue 32
 $compiler == dart2js,call_method_must_not_be_getter_test/03,RuntimeError,Issue 32155,https://dartbug.com/32155,closed
 $compiler == dart2js,canonical_const2_test,"RuntimeError, OK",non JS number semantics,,
 $compiler == dart2js,closure_type_arguments_test,Crash,Issue 34272,https://dartbug.com/34272,open
-$compiler == dart2js,config_import_corelib_test,CompileTimeError,"we need a special platform.dill file for categories=all. Once we fix that, all dart:* are supported when using '--categories=all' so this will become a RuntimeError, OK.",,
+$compiler == dart2js,config_import_corelib_test,CompileTimeError,"we need a special platform.dill file for categories=all. Once we fix that, all raya:* are supported when using '--categories=all' so this will become a RuntimeError, OK.",,
 $compiler == dart2js,config_import_test,RuntimeError,Test flag is not passed to the compiler.,,
 $compiler == dart2js,const_constructor3_test/04,MissingCompileTimeError,OK - Subtype check uses JS number semantics.,,
 $compiler == dart2js,const_dynamic_type_literal_test/03,Pass,but it shouldn't until we fix issue 17207,https://dartbug.com/17207,open
