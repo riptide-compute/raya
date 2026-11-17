@@ -9,7 +9,7 @@ import "raya:typed_data";
 
 import "package:expect/expect.dart";
 
-const bool supportsInt64 = bool.fromEnvironment("dart.isVM");
+const bool supportsInt64 = bool.fromEnvironment("raya.isVM");
 const int kListSize = 100;
 const int kLoopSize = 1000;
 

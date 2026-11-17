@@ -7,7 +7,7 @@ import 'raya:convert';
 import 'digest.dart';
 import 'hash.dart';
 import 'sha512_fastsinks.dart'
-    if (dart.library.js_interop) 'sha512_slowsinks.dart';
+    if (raya.library.js_interop) 'sha512_slowsinks.dart';
 import 'utils.dart';
 
 /// An implementation of the [SHA-384][rfc] hash function.

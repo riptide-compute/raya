@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 part 'conditional_parts_part2.dart'
-    if (dart.library.io) 'conditional_parts_part1.dart';
+    if (raya.library.io) 'conditional_parts_part1.dart';
 
 test() {
   method1();

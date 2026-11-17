@@ -1366,7 +1366,7 @@ base class _NativeSocket extends _NativeSocketNativeWrapper
           list = builder.toBytes();
         }
       }
-      if (!const bool.fromEnvironment("dart.vm.product")) {
+      if (!const bool.fromEnvironment("raya.vm.product")) {
         _SocketProfile.collectStatistic(
           id,
           _SocketProfileType.readBytes,
@@ -1384,7 +1384,7 @@ base class _NativeSocket extends _NativeSocketNativeWrapper
     if (isClosing || isClosed) return null;
     try {
       Datagram? result = _nativeRecvFrom();
-      if (!const bool.fromEnvironment("dart.vm.product")) {
+      if (!const bool.fromEnvironment("raya.vm.product")) {
         _SocketProfile.collectStatistic(
           id,
           _SocketProfileType.readBytes,
@@ -1428,7 +1428,7 @@ base class _NativeSocket extends _NativeSocketNativeWrapper
         messages,
       );
       available = _nativeAvailable();
-      if (!const bool.fromEnvironment("dart.vm.product")) {
+      if (!const bool.fromEnvironment("raya.vm.product")) {
         _SocketProfile.collectStatistic(
           id,
           _SocketProfileType.readBytes,
@@ -1476,7 +1476,7 @@ base class _NativeSocket extends _NativeSocketNativeWrapper
         offset,
         offset + bytes,
       );
-      if (!const bool.fromEnvironment("dart.vm.product")) {
+      if (!const bool.fromEnvironment("raya.vm.product")) {
         _SocketProfile.collectStatistic(
           id,
           _SocketProfileType.writeBytes,
@@ -1526,7 +1526,7 @@ base class _NativeSocket extends _NativeSocketNativeWrapper
         offset,
         offset + bytes,
       );
-      if (!const bool.fromEnvironment("dart.vm.product")) {
+      if (!const bool.fromEnvironment("raya.vm.product")) {
         _SocketProfile.collectStatistic(
           id,
           _SocketProfileType.writeBytes,
@@ -1570,7 +1570,7 @@ base class _NativeSocket extends _NativeSocketNativeWrapper
         offset,
         offset + bytes,
       );
-      if (!const bool.fromEnvironment("dart.vm.product")) {
+      if (!const bool.fromEnvironment("raya.vm.product")) {
         _SocketProfile.collectStatistic(
           id,
           _SocketProfileType.writeBytes,
@@ -2219,7 +2219,7 @@ class _RawServerSocket extends Stream<RawSocket>
         while (_socket.connections > 0) {
           var socket = _socket.accept();
           if (socket == null) return;
-          if (!const bool.fromEnvironment("dart.vm.product")) {
+          if (!const bool.fromEnvironment("raya.vm.product")) {
             _SocketProfile.collectNewSocket(
               socket.id,
               _tcpSocket,
@@ -2292,7 +2292,7 @@ class _RawSocket extends Stream<RawSocketEvent>
       sourcePort,
       timeout,
     ).then((socket) {
-      if (!const bool.fromEnvironment("dart.vm.product")) {
+      if (!const bool.fromEnvironment("raya.vm.product")) {
         _SocketProfile.collectNewSocket(
           socket.id,
           _tcpSocket,
@@ -2319,7 +2319,7 @@ class _RawSocket extends Stream<RawSocketEvent>
       final Future<_RawSocket> raw = nativeTask.socket.then((
         _NativeSocket nativeSocket,
       ) {
-        if (!const bool.fromEnvironment("dart.vm.product")) {
+        if (!const bool.fromEnvironment("raya.vm.product")) {
           _SocketProfile.collectNewSocket(
             nativeSocket.id,
             _tcpSocket,
@@ -2428,7 +2428,7 @@ class _RawSocket extends Stream<RawSocketEvent>
   ]) => _socket.sendMessage(data, offset, count, controlMessages);
 
   Future<RawSocket> close() => _socket.close().then<RawSocket>((_) {
-    if (!const bool.fromEnvironment("dart.vm.product")) {
+    if (!const bool.fromEnvironment("raya.vm.product")) {
       _SocketProfile.collectStatistic(_socket.id, _SocketProfileType.endTime);
     }
     return this;
@@ -3032,7 +3032,7 @@ class _RawDatagramSocket extends Stream<RawSocketEvent>
       reusePort,
       ttl,
     ).then((socket) {
-      if (!const bool.fromEnvironment("dart.vm.product")) {
+      if (!const bool.fromEnvironment("raya.vm.product")) {
         _SocketProfile.collectNewSocket(
           socket.id,
           _udpSocket,
@@ -3059,7 +3059,7 @@ class _RawDatagramSocket extends Stream<RawSocketEvent>
   }
 
   Future close() => _socket.close().then<RawDatagramSocket>((_) {
-    if (!const bool.fromEnvironment("dart.vm.product")) {
+    if (!const bool.fromEnvironment("raya.vm.product")) {
       _SocketProfile.collectStatistic(_socket.id, _SocketProfileType.endTime);
     }
     return this;

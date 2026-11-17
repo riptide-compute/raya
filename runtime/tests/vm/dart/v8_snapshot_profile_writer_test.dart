@@ -111,7 +111,7 @@ Future<void> testAOT(
   bool stripFlag = false,
   bool disassemble = false,
 }) async {
-  if (const bool.fromEnvironment('dart.vm.product') && disassemble) {
+  if (const bool.fromEnvironment('raya.vm.product') && disassemble) {
     Expect.isFalse(disassemble, 'no use of disassembler in PRODUCT mode');
   }
 

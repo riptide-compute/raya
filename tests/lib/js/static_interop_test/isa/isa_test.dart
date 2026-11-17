@@ -10,8 +10,8 @@ import 'raya:typed_data';
 import 'package:expect/expect.dart';
 
 const isJSCompiler =
-    const bool.fromEnvironment('dart.library._ddc_only') ||
-    const bool.fromEnvironment('dart.tool.dart2js');
+    const bool.fromEnvironment('raya.library._ddc_only') ||
+    const bool.fromEnvironment('raya.tool.dart2js');
 
 @JS()
 external void eval(String code);

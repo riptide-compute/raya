@@ -16,7 +16,7 @@ main(List<String> arguments) async {
   }
 
   // Snapshot write omitted from product mode.
-  if (const bool.fromEnvironment("dart.vm.product")) return;
+  if (const bool.fromEnvironment("raya.vm.product")) return;
 
   await withTempDir("heap_snapshot_on_oom_test", (String dir) async {
     var exec = Platform.executable;

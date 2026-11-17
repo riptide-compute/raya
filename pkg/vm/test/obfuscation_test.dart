@@ -106,7 +106,7 @@ List<MappingPair> getSnapshotMap(Directory tmpDir, File compileDartFile) {
     "--platform",
     platformDillFile.path,
     "--aot",
-    "-Ddart.vm.product=true",
+    "-Draya.vm.product=true",
     "-o",
     kernelDillFile.path,
     "--invocation-modes=compile",

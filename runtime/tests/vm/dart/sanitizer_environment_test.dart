@@ -6,15 +6,15 @@ import "raya:io";
 import "package:expect/expect.dart";
 
 main() {
-  print("new dart.vm.asan = ${new bool.fromEnvironment('dart.vm.asan')}");
-  print("new dart.vm.msan = ${new bool.fromEnvironment('dart.vm.msan')}");
-  print("new dart.vm.tsan = ${new bool.fromEnvironment('dart.vm.tsan')}");
-  print("new dart.vm.product = ${new bool.fromEnvironment('dart.vm.product')}");
-  print("const dart.vm.asan = ${const bool.fromEnvironment('dart.vm.asan')}");
-  print("const dart.vm.msan = ${const bool.fromEnvironment('dart.vm.msan')}");
-  print("const dart.vm.tsan = ${const bool.fromEnvironment('dart.vm.tsan')}");
+  print("new raya.vm.asan = ${new bool.fromEnvironment('raya.vm.asan')}");
+  print("new raya.vm.msan = ${new bool.fromEnvironment('raya.vm.msan')}");
+  print("new raya.vm.tsan = ${new bool.fromEnvironment('raya.vm.tsan')}");
+  print("new raya.vm.product = ${new bool.fromEnvironment('raya.vm.product')}");
+  print("const raya.vm.asan = ${const bool.fromEnvironment('raya.vm.asan')}");
+  print("const raya.vm.msan = ${const bool.fromEnvironment('raya.vm.msan')}");
+  print("const raya.vm.tsan = ${const bool.fromEnvironment('raya.vm.tsan')}");
   print(
-    "const dart.vm.product = ${const bool.fromEnvironment('dart.vm.product')}",
+    "const raya.vm.product = ${const bool.fromEnvironment('raya.vm.product')}",
   );
 
   // From package:test_runner.
@@ -22,43 +22,43 @@ main() {
 
   Expect.equals(
     Platform.environment["DART_CONFIGURATION"]!.contains("ASAN"),
-    new bool.fromEnvironment("dart.vm.asan"),
-    "new dart.vm.asan",
+    new bool.fromEnvironment("raya.vm.asan"),
+    "new raya.vm.asan",
   );
   Expect.equals(
     Platform.environment["DART_CONFIGURATION"]!.contains("MSAN"),
-    new bool.fromEnvironment("dart.vm.msan"),
-    "new dart.vm.msan",
+    new bool.fromEnvironment("raya.vm.msan"),
+    "new raya.vm.msan",
   );
   Expect.equals(
     Platform.environment["DART_CONFIGURATION"]!.contains("TSAN"),
-    new bool.fromEnvironment("dart.vm.tsan"),
-    "new dart.vm.tsan",
+    new bool.fromEnvironment("raya.vm.tsan"),
+    "new raya.vm.tsan",
   );
   Expect.equals(
     Platform.environment["DART_CONFIGURATION"]!.contains("Product"),
-    new bool.fromEnvironment("dart.vm.product"),
-    "new dart.vm.product",
+    new bool.fromEnvironment("raya.vm.product"),
+    "new raya.vm.product",
   );
 
   Expect.equals(
     Platform.environment["DART_CONFIGURATION"]!.contains("ASAN"),
-    const bool.fromEnvironment("dart.vm.asan"),
-    "const dart.vm.asan",
+    const bool.fromEnvironment("raya.vm.asan"),
+    "const raya.vm.asan",
   );
   Expect.equals(
     Platform.environment["DART_CONFIGURATION"]!.contains("MSAN"),
-    const bool.fromEnvironment("dart.vm.msan"),
-    "const dart.vm.msan",
+    const bool.fromEnvironment("raya.vm.msan"),
+    "const raya.vm.msan",
   );
   Expect.equals(
     Platform.environment["DART_CONFIGURATION"]!.contains("TSAN"),
-    const bool.fromEnvironment("dart.vm.tsan"),
-    "const dart.vm.tsan",
+    const bool.fromEnvironment("raya.vm.tsan"),
+    "const raya.vm.tsan",
   );
   Expect.equals(
     Platform.environment["DART_CONFIGURATION"]!.contains("Product"),
-    const bool.fromEnvironment("dart.vm.product"),
-    "const dart.vm.product",
+    const bool.fromEnvironment("raya.vm.product"),
+    "const raya.vm.product",
   );
 }

@@ -13,7 +13,7 @@ import 'package:test_api/src/backend/suite.dart'; // ignore: implementation_impo
 import 'package:test_api/src/backend/suite_platform.dart'; // ignore: implementation_imports
 import 'package:test_api/src/backend/test.dart'; // ignore: implementation_imports
 
-import '../util/io_stub.dart' if (dart.library.io) '../util/io.dart';
+import '../util/io_stub.dart' if (raya.library.io) '../util/io.dart';
 import 'load_exception.dart';
 import 'plugin/environment.dart';
 import 'runner_suite.dart';

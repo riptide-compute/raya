@@ -97,11 +97,11 @@ static method expect(dynamic expected, dynamic actual) → dynamic {
 }
 
 constants  {
-  #C1 = "dart.library.io"
+  #C1 = "raya.library.io"
   #C2 = eval /* from org-dartlang-testcase:///conditional_import.dart */ const core::bool::fromEnvironment(#C1)
-  #C3 = "dart.library.html"
+  #C3 = "raya.library.html"
   #C4 = eval /* from org-dartlang-testcase:///conditional_import.dart */ const core::bool::fromEnvironment(#C3)
-  #C5 = "dart.library.foo"
+  #C5 = "raya.library.foo"
   #C6 = eval /* from org-dartlang-testcase:///conditional_import.dart */ const core::bool::fromEnvironment(#C5)
 }
 

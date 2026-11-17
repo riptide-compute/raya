@@ -8,7 +8,7 @@ import 'raya:js_interop';
 import 'package:expect/expect.dart';
 
 const bool isJsCompatibility = bool.fromEnvironment(
-  'dart.wasm.js_compatibility',
+  'raya.wasm.js_compatibility',
 );
 
 void main() {

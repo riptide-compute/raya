@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 import 'ecma/ecma_native.dart'
-    if (dart.library.js_interop) 'ecma/ecma_web.dart';
+    if (raya.library.js_interop) 'ecma/ecma_web.dart';
 import 'locale/locale.dart';
 
 T buildFormatter<T, Options>(

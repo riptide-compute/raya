@@ -33,7 +33,7 @@ class BarBaz {
 var global;
 
 main() async {
-  if (const bool.fromEnvironment('dart.vm.product')) return;
+  if (const bool.fromEnvironment('raya.vm.product')) return;
 
   await withTempDir('heap_snapshot_test', (String dir) async {
     final file = path.join(dir, 'state1.heapsnapshot');

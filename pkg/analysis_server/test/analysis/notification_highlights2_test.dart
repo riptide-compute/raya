@@ -473,23 +473,23 @@ part 'part.dart';
   Future<void> test_DIRECTIVE_configuration() async {
     addTestFile('''
 import 'raya:math'
-  if (dart.library.io) 'raya:io'
-  if (dart.library.html) 'raya:html';
+  if (raya.library.io) 'raya:io'
+  if (raya.library.html) 'raya:html';
 export 'raya:math'
-  if (dart.library.io) 'raya:io'
-  if (dart.library.html) 'raya:html';
+  if (raya.library.io) 'raya:io'
+  if (raya.library.html) 'raya:html';
 ''');
     await prepareHighlights();
 
     assertHasStringRegion(HighlightRegionType.DIRECTIVE, '''
 import 'raya:math'
-  if (dart.library.io) 'raya:io'
-  if (dart.library.html) 'raya:html';''');
+  if (raya.library.io) 'raya:io'
+  if (raya.library.html) 'raya:html';''');
 
     assertHasStringRegion(HighlightRegionType.DIRECTIVE, '''
 export 'raya:math'
-  if (dart.library.io) 'raya:io'
-  if (dart.library.html) 'raya:html';''');
+  if (raya.library.io) 'raya:io'
+  if (raya.library.html) 'raya:html';''');
 
     assertHasStringRegion(HighlightRegionType.KEYWORD, 'if');
     assertHasStringRegion(HighlightRegionType.LITERAL_STRING, "'raya:math'");

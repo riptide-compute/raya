@@ -10,9 +10,9 @@
 import "package:expect/expect.dart";
 
 import 'enable_mirrors_lib_false.dart'
-    if (dart.library.mirrors) 'enable_mirrors_lib_true.dart';
+    if (raya.library.mirrors) 'enable_mirrors_lib_true.dart';
 
 main() {
-  Expect.isFalse(const bool.fromEnvironment('dart.library.mirrors'));
+  Expect.isFalse(const bool.fromEnvironment('raya.library.mirrors'));
   Expect.isFalse(dartLibraryMirrorsConditionalImport);
 }

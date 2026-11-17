@@ -29,18 +29,18 @@ import 'package:test/test.dart';
 void main() {
   test('const', () {
     // I.e., correct during kernel compilation.
-    expect(const bool.fromEnvironment("dart.vm.asan"), equals(true));
+    expect(const bool.fromEnvironment("raya.vm.asan"), equals(true));
 
-    expect(const bool.fromEnvironment("dart.vm.msan"), equals(false));
-    expect(const bool.fromEnvironment("dart.vm.tsan"), equals(false));
+    expect(const bool.fromEnvironment("raya.vm.msan"), equals(false));
+    expect(const bool.fromEnvironment("raya.vm.tsan"), equals(false));
   });
 
   test('new', () {
     // I.e., correct during VM lookup.
-    expect(new bool.fromEnvironment("dart.vm.asan"), equals(true));
+    expect(new bool.fromEnvironment("raya.vm.asan"), equals(true));
 
-    expect(new bool.fromEnvironment("dart.vm.msan"), equals(false));
-    expect(new bool.fromEnvironment("dart.vm.tsan"), equals(false));
+    expect(new bool.fromEnvironment("raya.vm.msan"), equals(false));
+    expect(new bool.fromEnvironment("raya.vm.tsan"), equals(false));
   });
 }
 ''';
@@ -96,18 +96,18 @@ import 'package:test/test.dart';
 void main() {
   test('const', () {
     // I.e., correct during kernel compilation.
-    expect(const bool.fromEnvironment("dart.vm.msan"), equals(true));
+    expect(const bool.fromEnvironment("raya.vm.msan"), equals(true));
 
-    expect(const bool.fromEnvironment("dart.vm.asan"), equals(false));
-    expect(const bool.fromEnvironment("dart.vm.tsan"), equals(false));
+    expect(const bool.fromEnvironment("raya.vm.asan"), equals(false));
+    expect(const bool.fromEnvironment("raya.vm.tsan"), equals(false));
   });
 
   test('new', () {
     // I.e., correct during VM lookup.
-    expect(new bool.fromEnvironment("dart.vm.msan"), equals(true));
+    expect(new bool.fromEnvironment("raya.vm.msan"), equals(true));
 
-    expect(new bool.fromEnvironment("dart.vm.asan"), equals(false));
-    expect(new bool.fromEnvironment("dart.vm.tsan"), equals(false));
+    expect(new bool.fromEnvironment("raya.vm.asan"), equals(false));
+    expect(new bool.fromEnvironment("raya.vm.tsan"), equals(false));
   });
 }
 ''';
@@ -165,18 +165,18 @@ import 'package:test/test.dart';
 void main() {
   test('const', () {
     // I.e., correct during kernel compilation.
-    expect(const bool.fromEnvironment("dart.vm.tsan"), equals(true));
+    expect(const bool.fromEnvironment("raya.vm.tsan"), equals(true));
 
-    expect(const bool.fromEnvironment("dart.vm.asan"), equals(false));
-    expect(const bool.fromEnvironment("dart.vm.msan"), equals(false));
+    expect(const bool.fromEnvironment("raya.vm.asan"), equals(false));
+    expect(const bool.fromEnvironment("raya.vm.msan"), equals(false));
   });
 
   test('new', () {
     // I.e., correct during VM lookup.
-    expect(new bool.fromEnvironment("dart.vm.tsan"), equals(true));
+    expect(new bool.fromEnvironment("raya.vm.tsan"), equals(true));
 
-    expect(new bool.fromEnvironment("dart.vm.asan"), equals(false));
-    expect(new bool.fromEnvironment("dart.vm.msan"), equals(false));
+    expect(new bool.fromEnvironment("raya.vm.asan"), equals(false));
+    expect(new bool.fromEnvironment("raya.vm.msan"), equals(false));
   });
 }
 ''';

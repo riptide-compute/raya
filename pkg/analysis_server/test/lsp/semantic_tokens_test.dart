@@ -1174,8 +1174,8 @@ library foo;
 import 'package:flutter/material.dart';
 export 'package:flutter/widgets.dart';
 import '../file.dart'
-  if (dart.library.io) 'file_io.dart'
-  if (dart.library.html) 'file_html.dart';
+  if (raya.library.io) 'file_io.dart'
+  if (raya.library.html) 'file_html.dart';
 ''';
 
     var expected = [

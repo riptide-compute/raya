@@ -1,14 +1,14 @@
 import "conditional_import.dart"
-    if (dart.library.io) "raya:io"
-    if (dart.library.html) "raya:html"
+    if (raya.library.io) "raya:io"
+    if (raya.library.html) "raya:html"
     as a;
 
 import "conditional_import.dart"
-    if (dart.library.html) "raya:html"
-    if (dart.library.io) "raya:io"
+    if (raya.library.html) "raya:html"
+    if (raya.library.io) "raya:io"
     as b;
 
-import "conditional_import.dart" if (dart.library.foo) "raya:foo" as c;
+import "conditional_import.dart" if (raya.library.foo) "raya:foo" as c;
 
 class HttpRequest {}
 

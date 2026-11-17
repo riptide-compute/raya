@@ -230,7 +230,7 @@ suggestions
 
   Future<void> test_import_configuration() async {
     await computeSuggestions('''
-import "" if (dart.library.io) "^"
+import "" if (raya.library.io) "^"
 ''');
     assertResponse(r'''
 suggestions
@@ -271,7 +271,7 @@ suggestions
 
   Future<void> test_import_configuration_without_closing_quote_eof() async {
     await computeSuggestions('''
-import "" if (dart.library.io) "^
+import "" if (raya.library.io) "^
 ''');
     assertResponse(r'''
 suggestions
@@ -312,7 +312,7 @@ suggestions
 
   Future<void> test_import_configuration_without_closing_quote_eof2() async {
     await computeSuggestions('''
-import "" if (dart.library.io) "^d
+import "" if (raya.library.io) "^d
 ''');
     assertResponse(r'''
 replacement
@@ -355,7 +355,7 @@ suggestions
 
   Future<void> test_import_configuration_without_closing_quote_eof3() async {
     await computeSuggestions('''
-import "" if (dart.library.io) "d^
+import "" if (raya.library.io) "d^
 ''');
     // TODO(brianwilkerson): We should be suggesting `dart:` and `package:`. The
     //  test used to include those before being converted, but no longer does.
@@ -368,7 +368,7 @@ suggestions
 
   Future<void> test_import_configuration_without_closing_quote_eof4() async {
     await computeSuggestions('''
-import "" if (dart.library.io) "d^"
+import "" if (raya.library.io) "d^"
 ''');
     assertResponse(r'''
 replacement

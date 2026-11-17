@@ -1830,7 +1830,7 @@ class A {
     var lib2File = newFile('$testPackageLibPath/lib2.dart', '').path;
     newFile(
       testFilePath,
-      'import "lib.dart" if (dart.library.html) "lib2.dart";',
+      'import "lib.dart" if (raya.library.html) "lib2.dart";',
     );
     await prepareNavigation();
     assertHasRegionString('"lib2.dart"');

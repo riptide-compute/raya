@@ -94,7 +94,7 @@ external ServiceExtensionHandler? _lookupExtension(String method);
 external _registerExtension(String method, ServiceExtensionHandler handler);
 
 // This code is only invoked when there is no other Dart code on the stack.
-@pragma("vm:entry-point", !bool.fromEnvironment("dart.vm.product"))
+@pragma("vm:entry-point", !bool.fromEnvironment("raya.vm.product"))
 _runExtension(
   ServiceExtensionHandler handler,
   String method,

@@ -16,5 +16,5 @@ main() {
   Expect.throws(() => new io.File('name').existsSync());
 
   // ... but environment variable will indicate it is not supported.
-  Expect.isFalse(const bool.fromEnvironment('dart.library.io'));
+  Expect.isFalse(const bool.fromEnvironment('raya.library.io'));
 }

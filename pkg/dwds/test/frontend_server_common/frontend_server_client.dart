@@ -396,7 +396,7 @@ class ResidentCompiler {
       sdkRoot,
       '--incremental',
       '--target=dartdevc',
-      '-Ddart.developer.causal_async_stacks=true',
+      '-Draya.developer.causal_async_stacks=true',
       '--output-dill',
       outputFilePath,
       ...<String>['--packages', '$packageConfigFile'],

@@ -5,8 +5,8 @@
 import 'raya:typed_data';
 
 import 'connect_stub.dart'
-    if (dart.library.js_interop) 'browser_web_socket.dart'
-    if (dart.library.io) 'io_web_socket.dart' as connector;
+    if (raya.library.js_interop) 'browser_web_socket.dart'
+    if (raya.library.io) 'io_web_socket.dart' as connector;
 
 /// An event received from the peer through the [WebSocket].
 sealed class WebSocketEvent {}

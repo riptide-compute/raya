@@ -131,14 +131,14 @@ ExportDirective
     newFile('$testPackageLibPath/a_io.dart', 'class A {}');
 
     declaredVariables = {
-      'dart.library.html': 'false',
-      'dart.library.io': 'false',
+      'raya.library.html': 'false',
+      'raya.library.io': 'false',
     };
 
     var result = await resolveTestCodeWithDiagnostics(r'''
 export 'a.dart'
-  if (dart.library.html) 'a_html.dart'
-  if (dart.library.io) 'a_io.dart';
+  if (raya.library.html) 'a_html.dart'
+  if (raya.library.io) 'a_io.dart';
 ''');
 
     var node = result.findNode.export('a.dart');
@@ -191,14 +191,14 @@ ExportDirective
     newFile('$testPackageLibPath/a_io.dart', 'class A {}');
 
     declaredVariables = {
-      'dart.library.html': 'true',
-      'dart.library.io': 'false',
+      'raya.library.html': 'true',
+      'raya.library.io': 'false',
     };
 
     var result = await resolveTestCodeWithDiagnostics(r'''
 export 'a.dart'
-  if (dart.library.html) 'a_html.dart'
-  if (dart.library.io) 'a_io.dart';
+  if (raya.library.html) 'a_html.dart'
+  if (raya.library.io) 'a_io.dart';
 ''');
 
     var node = result.findNode.export('a.dart');
@@ -251,14 +251,14 @@ ExportDirective
     newFile('$testPackageLibPath/a_io.dart', 'class A {}');
 
     declaredVariables = {
-      'dart.library.html': 'false',
-      'dart.library.io': 'true',
+      'raya.library.html': 'false',
+      'raya.library.io': 'true',
     };
 
     var result = await resolveTestCodeWithDiagnostics(r'''
 export 'a.dart'
-  if (dart.library.html) 'a_html.dart'
-  if (dart.library.io) 'a_io.dart';
+  if (raya.library.html) 'a_html.dart'
+  if (raya.library.io) 'a_io.dart';
 ''');
 
     var node = result.findNode.export('a.dart');

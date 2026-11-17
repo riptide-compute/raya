@@ -66,7 +66,7 @@ library
   }
 
   test_export_configurations_useDefault() async {
-    declaredVariables = {'dart.library.io': 'false'};
+    declaredVariables = {'raya.library.io': 'false'};
     newFile('$testPackageLibPath/foo.dart', r'''
 class A {}
 ''');
@@ -78,8 +78,8 @@ class A {}
 ''');
     var library = await buildLibrary(r'''
 export 'foo.dart'
-    if (dart.library.io) 'foo_io.dart'
-    if (dart.library.html) 'foo_html.dart';
+    if (raya.library.io) 'foo_io.dart'
+    if (raya.library.html) 'foo_html.dart';
 ''');
     configuration.withExportScope = true;
     checkElementText(library, r'''
@@ -99,8 +99,8 @@ library
 
   test_export_configurations_useFirst() async {
     declaredVariables = {
-      'dart.library.io': 'true',
-      'dart.library.html': 'true',
+      'raya.library.io': 'true',
+      'raya.library.html': 'true',
     };
     newFile('$testPackageLibPath/foo.dart', r'''
 class A {}
@@ -113,8 +113,8 @@ class A {}
 ''');
     var library = await buildLibrary(r'''
 export 'foo.dart'
-    if (dart.library.io) 'foo_io.dart'
-    if (dart.library.html) 'foo_html.dart';
+    if (raya.library.io) 'foo_io.dart'
+    if (raya.library.html) 'foo_html.dart';
 ''');
     configuration.withExportScope = true;
     checkElementText(library, r'''
@@ -134,8 +134,8 @@ library
 
   test_export_configurations_useSecond() async {
     declaredVariables = {
-      'dart.library.io': 'false',
-      'dart.library.html': 'true',
+      'raya.library.io': 'false',
+      'raya.library.html': 'true',
     };
     newFile('$testPackageLibPath/foo.dart', r'''
 class A {}
@@ -148,8 +148,8 @@ class A {}
 ''');
     var library = await buildLibrary(r'''
 export 'foo.dart'
-    if (dart.library.io) 'foo_io.dart'
-    if (dart.library.html) 'foo_html.dart';
+    if (raya.library.io) 'foo_io.dart'
+    if (raya.library.html) 'foo_html.dart';
 ''');
     configuration.withExportScope = true;
     checkElementText(library, r'''
@@ -563,7 +563,7 @@ library
   }
 
   test_exportImport_configurations_useDefault() async {
-    declaredVariables = {'dart.library.io': 'false'};
+    declaredVariables = {'raya.library.io': 'false'};
     newFile('$testPackageLibPath/foo.dart', r'''
 class A {}
 ''');
@@ -575,8 +575,8 @@ class A {}
 ''');
     newFile('$testPackageLibPath/bar.dart', r'''
 export 'foo.dart'
-  if (dart.library.io) 'foo_io.dart'
-  if (dart.library.html) 'foo_html.dart';
+  if (raya.library.io) 'foo_io.dart'
+  if (raya.library.html) 'foo_html.dart';
 ''');
     var library = await buildLibrary(r'''
 import 'bar.dart';
@@ -618,8 +618,8 @@ library
 
   test_exportImport_configurations_useFirst() async {
     declaredVariables = {
-      'dart.library.io': 'true',
-      'dart.library.html': 'false',
+      'raya.library.io': 'true',
+      'raya.library.html': 'false',
     };
     newFile('$testPackageLibPath/foo.dart', r'''
 class A {}
@@ -632,8 +632,8 @@ class A {}
 ''');
     newFile('$testPackageLibPath/bar.dart', r'''
 export 'foo.dart'
-  if (dart.library.io) 'foo_io.dart'
-  if (dart.library.html) 'foo_html.dart';
+  if (raya.library.io) 'foo_io.dart'
+  if (raya.library.html) 'foo_html.dart';
 ''');
     var library = await buildLibrary(r'''
 import 'bar.dart';
@@ -675,8 +675,8 @@ library
 
   test_exportImport_configurations_useSecond() async {
     declaredVariables = {
-      'dart.library.io': 'false',
-      'dart.library.html': 'true',
+      'raya.library.io': 'false',
+      'raya.library.html': 'true',
     };
     newFile('$testPackageLibPath/foo.dart', r'''
 class A {}
@@ -689,8 +689,8 @@ class A {}
 ''');
     newFile('$testPackageLibPath/bar.dart', r'''
 export 'foo.dart'
-  if (dart.library.io) 'foo_io.dart'
-  if (dart.library.html) 'foo_html.dart';
+  if (raya.library.io) 'foo_io.dart'
+  if (raya.library.html) 'foo_html.dart';
 ''');
     var library = await buildLibrary(r'''
 import 'bar.dart';

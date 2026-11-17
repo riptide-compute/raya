@@ -807,7 +807,7 @@ enum Architecture {
 
   static final Architecture host = _computeHost();
   static Architecture _computeHost() {
-    if (!const bool.hasEnvironment('dart.library.ffi')) {
+    if (!const bool.hasEnvironment('raya.library.ffi')) {
       // We're inside a test which very likely uses the `isXConfiguration`
       // getters from  `package:expect/config.dart` which makes us
       // try to guess the [Configuration]`s architecture if it wasn't passed as

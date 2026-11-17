@@ -284,7 +284,7 @@ class VmTarget extends Target {
       logger?.call("Transformed sc loops");
     }
 
-    bool productMode = environmentDefines!["dart.vm.product"] == "true";
+    bool productMode = environmentDefines!["raya.vm.product"] == "true";
     lowering.transformLibraries(
       libraries,
       coreTypes,
@@ -333,7 +333,7 @@ class VmTarget extends Target {
       }
     }
 
-    bool productMode = environmentDefines!["dart.vm.product"] == "true";
+    bool productMode = environmentDefines!["raya.vm.product"] == "true";
     lowering.transformProcedure(
       procedure,
       coreTypes,
@@ -633,7 +633,7 @@ class VmTarget extends Target {
   Map<String, String> updateEnvironmentDefines(Map<String, String> map) {
     // TODO(alexmarkov): Call this from the front-end in order to have
     //  the same defines when compiling platform.
-    map['dart.isVM'] = 'true';
+    map['raya.isVM'] = 'true';
     return map;
   }
 

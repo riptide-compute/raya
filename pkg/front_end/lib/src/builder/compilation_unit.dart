@@ -44,7 +44,7 @@ sealed class CompilationUnit {
 
   bool get isSynthetic;
 
-  /// If false, the library is not supported through the 'dart.library.*' value
+  /// If false, the library is not supported through the 'raya.library.*' value
   /// used in conditional imports and `bool.fromEnvironment` constants.
   bool get conditionalImportSupported;
 

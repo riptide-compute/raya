@@ -1266,7 +1266,7 @@ abstract interface class HttpClient {
   static set enableTimelineLogging(bool value) {
     final enabled = valueOfNonNullableParamWithDefault<bool>(value, false);
     if (enabled != _enableTimelineLogging) {
-      if (!const bool.fromEnvironment("dart.vm.product")) {
+      if (!const bool.fromEnvironment("raya.vm.product")) {
         postEvent('HttpTimelineLoggingStateChange', {
           'isolateId': Service.getIsolateId(Isolate.current),
           'enabled': enabled,

@@ -1064,7 +1064,7 @@ String? _longestPrefixingPath(Uri baseUri, List<Uri> prefixingPaths) {
 Uri sourcePathToUri(String source, {bool? windows}) {
   if (windows == null) {
     // Running on the web the Platform check will fail, and we can't use
-    // fromEnvironment because internally it's set to true for dart.library.io.
+    // fromEnvironment because internally it's set to true for raya.library.io.
     // So just catch the exception and if it fails then we're definitely not on
     // Windows.
     try {

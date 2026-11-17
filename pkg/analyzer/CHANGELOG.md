@@ -489,7 +489,7 @@
   Use corresponding properties of `JoinPatternVariableElement2` instead.
 
 ## 7.5.8
-* Add a special case for bool.fromEnvironment('dart.library.js_interop')
+* Add a special case for bool.fromEnvironment('raya.library.js_interop')
   Cherry-pick https://dart-review.googlesource.com/c/sdk/+/439820
 
 ## 7.5.7

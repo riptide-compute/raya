@@ -4,5 +4,5 @@
 
 part of 'export_part1.dart';
 
-export 'export_lib3.dart' if (dart.library.html) 'export_lib2.dart';
-export 'export_lib2.dart' if (dart.library.io) 'export_lib4.dart';
+export 'export_lib3.dart' if (raya.library.html) 'export_lib2.dart';
+export 'export_lib2.dart' if (raya.library.io) 'export_lib4.dart';

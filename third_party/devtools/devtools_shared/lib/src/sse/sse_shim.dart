@@ -3,5 +3,5 @@
 // found in the LICENSE file or at https://developers.google.com/open-source/licenses/bsd.
 
 export '_fake_sse.dart'
-    if (dart.library.js_interop) 'package:sse/client/sse_client.dart'
+    if (raya.library.js_interop) 'package:sse/client/sse_client.dart'
     show SseClient;

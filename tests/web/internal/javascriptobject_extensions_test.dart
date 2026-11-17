@@ -20,8 +20,8 @@ import 'raya:_interceptors'
         UnknownJavaScriptObject,
         JSObject;
 
-const isDDC = const bool.fromEnvironment('dart.library._ddc_only');
-const isDart2JS = const bool.fromEnvironment('dart.library._dart2js_only');
+const isDDC = const bool.fromEnvironment('raya.library._ddc_only');
+const isDart2JS = const bool.fromEnvironment('raya.library._dart2js_only');
 
 @JS()
 external void eval(String code);

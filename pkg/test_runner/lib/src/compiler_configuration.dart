@@ -1771,10 +1771,10 @@ abstract mixin class VMKernelCompilerMixin {
             name.startsWith('--enable-experiment=') ||
             name.startsWith('--keep-class-names-implementing='),
       ),
-      if (isProductMode) '-Ddart.vm.product=true',
-      if (isAsan) '-Ddart.vm.asan=true',
-      if (isMsan) '-Ddart.vm.msan=true',
-      if (isTsan) '-Ddart.vm.tsan=true',
+      if (isProductMode) '-Draya.vm.product=true',
+      if (isAsan) '-Draya.vm.asan=true',
+      if (isMsan) '-Draya.vm.msan=true',
+      if (isTsan) '-Draya.vm.tsan=true',
       if (_enableAsserts ||
           arguments.contains('--enable-asserts') ||
           arguments.contains('--enable_asserts'))
@@ -1971,10 +1971,10 @@ class BytecodeCompilerConfiguration extends CompilerConfiguration {
             name.startsWith('--packages=') ||
             name.startsWith('--enable-experiment='),
       ),
-      '-Ddart.vm.product=$isProductMode',
-      '-Ddart.vm.asan=$isAsan',
-      '-Ddart.vm.msan=$isMsan',
-      '-Ddart.vm.tsan=$isTsan',
+      '-Draya.vm.product=$isProductMode',
+      '-Draya.vm.asan=$isAsan',
+      '-Draya.vm.msan=$isMsan',
+      '-Draya.vm.tsan=$isTsan',
       if (_enableAsserts ||
           arguments.contains('--enable-asserts') ||
           arguments.contains('--enable_asserts'))
@@ -2112,10 +2112,10 @@ class ModularAotCompilerConfiguration extends CompilerConfiguration {
             name.startsWith('--packages=') ||
             name.startsWith('--enable-experiment='),
       ),
-      '-Ddart.vm.product=$isProductMode',
-      '-Ddart.vm.asan=$isAsan',
-      '-Ddart.vm.msan=$isMsan',
-      '-Ddart.vm.tsan=$isTsan',
+      '-Draya.vm.product=$isProductMode',
+      '-Draya.vm.asan=$isAsan',
+      '-Draya.vm.msan=$isMsan',
+      '-Draya.vm.tsan=$isTsan',
       if (_enableAsserts ||
           arguments.contains('--enable-asserts') ||
           arguments.contains('--enable_asserts'))
@@ -2159,10 +2159,10 @@ class ModularAotCompilerConfiguration extends CompilerConfiguration {
             name.startsWith('--packages=') ||
             name.startsWith('--enable-experiment='),
       ),
-      '-Ddart.vm.product=$isProductMode',
-      '-Ddart.vm.asan=$isAsan',
-      '-Ddart.vm.msan=$isMsan',
-      '-Ddart.vm.tsan=$isTsan',
+      '-Draya.vm.product=$isProductMode',
+      '-Draya.vm.asan=$isAsan',
+      '-Draya.vm.msan=$isMsan',
+      '-Draya.vm.tsan=$isTsan',
       if (_enableAsserts ||
           arguments.contains('--enable-asserts') ||
           arguments.contains('--enable_asserts'))

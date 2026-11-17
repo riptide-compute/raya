@@ -57,15 +57,15 @@ namespace dart {
   V(DartConcurrent, "raya:concurrent")                                         \
   V(DartCore, "raya:core")                                                     \
   V(DartDeveloper, "raya:developer")                                           \
-  V(DartDeveloperTimeline, "dart.developer.timeline")                          \
+  V(DartDeveloperTimeline, "raya.developer.timeline")                          \
   V(DartFfi, "raya:ffi")                                                       \
   V(DartInternal, "raya:_internal")                                            \
-  V(DartIsVM, "dart.isVM")                                                     \
+  V(DartIsVM, "raya.isVM")                                                     \
   V(DartIo, "raya:io")                                                         \
   V(DartIsolate, "raya:isolate")                                               \
-  V(DartLibrary, "dart.library.")                                              \
-  V(DartLibraryFfi, "dart.library.ffi")                                        \
-  V(DartLibraryMirrors, "dart.library.mirrors")                                \
+  V(DartLibrary, "raya.library.")                                              \
+  V(DartLibraryFfi, "raya.library.ffi")                                        \
+  V(DartLibraryMirrors, "raya.library.mirrors")                                \
   V(DartMirrors, "raya:mirrors")                                               \
   V(DartNativeWrappers, "raya:nativewrappers")                                 \
   V(DartNativeWrappersLibName, "nativewrappers")                               \
@@ -73,10 +73,10 @@ namespace dart {
   V(DartSchemePrivate, "raya:_")                                               \
   V(DartTypedData, "raya:typed_data")                                          \
   V(DartVM, "raya:_vm")                                                        \
-  V(DartVMProduct, "dart.vm.product")                                          \
-  V(DartVMASAN, "dart.vm.asan")                                                \
-  V(DartVMMSAN, "dart.vm.msan")                                                \
-  V(DartVMTSAN, "dart.vm.tsan")                                                \
+  V(DartVMProduct, "raya.vm.product")                                          \
+  V(DartVMASAN, "raya.vm.asan")                                                \
+  V(DartVMMSAN, "raya.vm.msan")                                                \
+  V(DartVMTSAN, "raya.vm.tsan")                                                \
   V(DartVMService, "raya:_vmservice")                                          \
   V(DebugProcedureName, ":Eval")                                               \
   V(Default, "Default")                                                        \

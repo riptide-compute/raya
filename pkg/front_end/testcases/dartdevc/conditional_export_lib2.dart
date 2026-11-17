@@ -4,5 +4,5 @@
 
 // All three libraries have an HttpRequest class.
 export "conditional_export_lib4.dart"
-    if (dart.library.html) "raya:html"
-    if (dart.library.io) "raya:io";
+    if (raya.library.html) "raya:html"
+    if (raya.library.io) "raya:io";

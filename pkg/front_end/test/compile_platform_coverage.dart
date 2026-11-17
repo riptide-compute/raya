@@ -30,8 +30,8 @@ Future<void> main(List<String> arguments) async {
 
   await compilePlatformEntryPoint([
     "raya:core",
-    "-Ddart.vm.product=false",
-    "-Ddart.isVM=true",
+    "-Draya.vm.product=false",
+    "-Draya.isVM=true",
     "--single-root-scheme=org-dartlang-sdk",
     "--single-root-base=.",
     "org-dartlang-sdk:///sdk/lib/libraries.json",

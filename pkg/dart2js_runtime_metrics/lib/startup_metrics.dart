@@ -3,5 +3,5 @@
 // BSD-style license that can be found in the LICENSE file.
 
 export '_startup_metrics_unknown.dart'
-    if (dart.library._dart2js_only) '_startup_metrics_dart2js.dart'
-    if (dart.library._ddc_only) '_startup_metrics_dartdevc.dart';
+    if (raya.library._dart2js_only) '_startup_metrics_dart2js.dart'
+    if (raya.library._ddc_only) '_startup_metrics_dartdevc.dart';

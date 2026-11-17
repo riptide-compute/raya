@@ -12,7 +12,7 @@ abstract final class HttpProfiler {
     Uri uri, {
     _HttpProfileData? parentRequest,
   }) {
-    if (const bool.fromEnvironment("dart.vm.product")) return null;
+    if (const bool.fromEnvironment("raya.vm.product")) return null;
     final data = _HttpProfileData(method, uri, parentRequest?._timeline);
     _profile[data.id] = data;
     return data;
@@ -3020,7 +3020,7 @@ class _HttpClient implements HttpClient {
     }
     _HttpProfileData? profileData;
     if (HttpClient.enableTimelineLogging &&
-        !const bool.fromEnvironment("dart.vm.product")) {
+        !const bool.fromEnvironment("raya.vm.product")) {
       profileData = HttpProfiler.startRequest(method, uri);
     }
     return _getConnection(

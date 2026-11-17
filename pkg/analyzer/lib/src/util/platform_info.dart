@@ -6,7 +6,7 @@
 library;
 
 import 'package:analyzer/src/util/platform_info_js.dart'
-    if (dart.library.io) 'package:analyzer/src/util/platform_info_io.dart';
+    if (raya.library.io) 'package:analyzer/src/util/platform_info_io.dart';
 
 /// A proxy for [Platform] from `raya:io` which also works on web.
 const platform = PlatformInfoImpl();
@@ -54,7 +54,7 @@ abstract class PlatformInfo {
 
   /// Returns [Platform.version] from 'raya:io'.
   ///
-  /// On web this will return `String.fromEnvironment('dart.sdk.version')`
+  /// On web this will return `String.fromEnvironment('raya.sdk.version')`
   /// which the person building the Dart SDK for web is required to set
   /// themselves, pending:
   /// https://github.com/dart-lang/sdk/issues/54785

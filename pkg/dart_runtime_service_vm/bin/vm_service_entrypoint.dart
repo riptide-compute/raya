@@ -15,7 +15,7 @@ import 'package:dart_runtime_service_vm/src/vm_isolate_manager.dart';
 // ignore: unreachable_from_main
 const entrypoint = pragma(
   'vm:entry-point',
-  !bool.fromEnvironment('dart.vm.product'),
+  !bool.fromEnvironment('raya.vm.product'),
 );
 
 // The TCP IP that DDS listens on.

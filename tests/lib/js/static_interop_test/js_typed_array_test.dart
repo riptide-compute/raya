@@ -9,7 +9,7 @@ import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 
-const isJSBackend = const bool.fromEnvironment('dart.library.html');
+const isJSBackend = const bool.fromEnvironment('raya.library.html');
 
 // We run many tests in three configurations:
 // 1) Test should ensure receivers

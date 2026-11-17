@@ -12,7 +12,7 @@ import 'package:dart2js_tools/src/dart2js_mapping.dart';
 import 'package:expect/expect.dart';
 import 'package:source_maps/parser.dart';
 
-final isMinified = const bool.fromEnvironment('dart.tool.dart2wasm.minify');
+final isMinified = const bool.fromEnvironment('raya.tool.dart2wasm.minify');
 final compilationDir = const String.fromEnvironment('TEST_COMPILATION_DIR');
 
 void main() {

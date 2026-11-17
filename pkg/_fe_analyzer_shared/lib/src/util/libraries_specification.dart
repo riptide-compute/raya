@@ -70,7 +70,7 @@
 ///     The purpose of this value is to configure conditional imports and
 ///     environment constants. By default every platform library that is
 ///     available in the "libraries" section implicitly defines an environment
-///     variable `dart.library.name` as `"true"`, to indicate that the library
+///     variable `raya.library.name` as `"true"`, to indicate that the library
 ///     is supported.  Some backends allow imports to an unsupported platform
 ///     library (turning a static error into a runtime error when the library
 ///     is eventually accessed). These backends can use
@@ -472,7 +472,7 @@ class LibraryInfo {
   /// Patch files used for this library in the target platform, if any.
   final List<Uri> patches;
 
-  /// Whether the library is supported and thus `dart.library.name` is "true"
+  /// Whether the library is supported and thus `raya.library.name` is "true"
   /// for conditional imports and fromEnvironment constants.
   final bool supportConditionalImport;
 

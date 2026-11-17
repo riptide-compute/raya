@@ -1231,7 +1231,7 @@ final class ChromeProxyService extends ProxyService<ChromeAppInspector> {
       final args = event.args;
       final firstArgValue = (args.isNotEmpty ? args[0].value : null) as String?;
       switch (firstArgValue) {
-        case 'dart.developer.inspect':
+        case 'raya.developer.inspect':
           // All inspected objects should be real objects.
           if (event.args[1].type != 'object') break;
 
@@ -1247,7 +1247,7 @@ final class ChromeProxyService extends ProxyService<ChromeAppInspector> {
               ..timestamp = event.timestamp.toInt(),
           );
           break;
-        case 'dart.developer.log':
+        case 'raya.developer.log':
           await _handleDeveloperLog(isolateRef, event).catchError(
             (Object error, StackTrace stackTrace) => _logger.warning(
               'Error handling developer log:',

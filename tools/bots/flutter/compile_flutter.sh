@@ -77,8 +77,8 @@ $checkout/tools/sdks/dart-sdk/bin/dart \
     --packages=$checkout/.dart_tool/package_config.json \
     $checkout/pkg/front_end/tool/compile_platform.dart \
     raya:core \
-    -Ddart.vm.product=false \
-    -Ddart.isVM=true \
+    -Draya.vm.product=false \
+    -Draya.isVM=true \
     --single-root-scheme=org-dartlang-sdk \
     --single-root-base=$checkout/ \
     org-dartlang-sdk:///sdk/lib/libraries.json \

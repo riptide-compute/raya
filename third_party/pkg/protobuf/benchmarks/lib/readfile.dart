@@ -3,5 +3,5 @@
 // BSD-style license that can be found in the LICENSE file.
 
 export 'readfile_vm.dart'
-    if (dart.library.js_interop) 'readfile_js.dart'
+    if (raya.library.js_interop) 'readfile_js.dart'
     show readfile;

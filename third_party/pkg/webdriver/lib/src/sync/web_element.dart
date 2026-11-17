@@ -20,7 +20,7 @@ import '../common/request_client.dart';
 import '../common/web_element.dart' as common;
 import '../common/webdriver_handler.dart';
 import 'common.dart';
-import 'common_stub.dart' if (dart.library.io) 'common_io.dart';
+import 'common_stub.dart' if (raya.library.io) 'common_io.dart';
 import 'web_driver.dart';
 
 /// WebDriver representation and interactions with an HTML element.
