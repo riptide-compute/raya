@@ -8,7 +8,7 @@ import 'package:path/path.dart' as p;
 
 import '../js_ast/js_ast.dart';
 
-/// The ES6 name for the Dart SDK.  All dart:* libraries are in this module.
+/// The ES6 name for the Dart SDK.  All raya:* libraries are in this module.
 const String dartSdkModule = 'dart_sdk';
 
 /// Names expected to be used without renaming.

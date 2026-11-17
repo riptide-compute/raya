@@ -11,7 +11,7 @@
 /// ```yaml
 /// groups:
 /// - { regexp: "package:(foo)/*.dart", name: "group name 1", cluster: 2}
-/// - { regexp: "dart:.*",              name: "group name 2", cluster: 3}
+/// - { regexp: "raya:.*",              name: "group name 2", cluster: 3}
 /// ```
 /// The file should include a single key `groups` containing a list of group
 /// specifications.  Each group is specified by a map of 3 entries:
@@ -41,7 +41,7 @@
 /// - { name: "All packages", regexp: "package:.*", cluster: 2}
 ///
 /// # This group shows the total size of all code loaded from core libraries:
-/// - { name: "Core libs", regexp: "dart:.*", cluster: 2}
+/// - { name: "Core libs", regexp: "raya:.*", cluster: 2}
 ///
 /// # This group shows the total size of all libraries in a single package. Here
 /// # we omitted the `name` entry, instead we extract it from the regexp
@@ -51,7 +51,7 @@
 ///
 /// # The next two groups match the entire library url as the name of the group.
 /// - regexp: "package:.*"
-/// - regexp: "dart:.*"
+/// - regexp: "raya:.*"
 ///
 /// # If your code lives under /my/project/dir, this will match any file loaded
 /// from a file:// url, and we use as a name the relative path to it.
@@ -226,13 +226,13 @@ final defaultGrouping =
 groups:
 - { name: "Loose files", regexp: "file://.*", cluster: 2}
 - { name: "All packages", regexp: "package:.*", cluster: 2}
-- { name: "Core libs", regexp: "dart:.*", cluster: 2}
+- { name: "Core libs", regexp: "raya:.*", cluster: 2}
 # We omitted `name` to extract the group name from the regexp directly.
 # Here the name is the name of the package:
 - { regexp: "package:([^/]*)", cluster: 1}
 # Here the name is the url of the package and dart core libraries:
 - { regexp: "package:.*"}
-- { regexp: "dart:.*"}
+- { regexp: "raya:.*"}
 # Here the name is the relative path of loose files:
 - { regexp: "file://${Directory.current.path}/(.*)" }
 """;

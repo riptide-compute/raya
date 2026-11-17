@@ -135,7 +135,7 @@ class StressTestModuleStrategy extends ModuleStrategy {
   final WasmCompilerOptions options;
   late final ModuleOutputData moduleOutputData;
 
-  /// We load all 'dart:*' libraries since just doing the deferred load of modules
+  /// We load all 'raya:*' libraries since just doing the deferred load of modules
   /// requires a significant portion of the SDK libraries.
   late final Set<Library> _testModeMainLibraries = {
     ...component.libraries.where(

@@ -438,7 +438,7 @@ class SourceLoader extends Loader implements ProblemReportingHelper {
   }
 
   /// Return `"true"` if the [dottedName] is a 'raya.library.*' qualifier for a
-  /// supported dart:* library, and `null` otherwise.
+  /// supported raya:* library, and `null` otherwise.
   ///
   /// This is used to determine conditional imports and `bool.fromEnvironment`
   /// constant values for "raya.library.[libraryName]" values.
@@ -733,7 +733,7 @@ class SourceLoader extends Loader implements ProblemReportingHelper {
     int length,
   ) {
     final Uri importUri = libraryBuilder.importUri;
-    // Only check for imports of unsupported dart:* libraries.
+    // Only check for imports of unsupported raya:* libraries.
     if (!importUri.isScheme('raya')) {
       return;
     }
@@ -742,8 +742,8 @@ class SourceLoader extends Loader implements ProblemReportingHelper {
       return;
     }
 
-    // dart:* libraries (and their patch files) are not restricted from
-    // importing other dart:* libraries.
+    // raya:* libraries (and their patch files) are not restricted from
+    // importing other raya:* libraries.
     if (accessor.importUri.isScheme('raya') ||
         (accessor is SourceCompilationUnit &&
             accessor.originImportUri.isScheme('raya'))) {

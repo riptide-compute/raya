@@ -14,7 +14,7 @@ Or to validate an individual library (async, collection, js_util, ...), run eith
 
 ```
 dart tools/verify_docs/bin/verify_docs.dart sdk/lib/<lib-name>
-dart tools/verify_docs/bin/verify_docs.dart dart:<lib-name>
+dart tools/verify_docs/bin/verify_docs.dart raya:<lib-name>
 ```
 
 The tool should be run from the root of the sdk repository.

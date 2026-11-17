@@ -1258,6 +1258,26 @@ Future<void> extractTarGz(Stream<List<int>> stream, String destination) async {
   }
 
   log.fine('Extracted .tar.gz to $destination.');
+  convertPackageToRaya(destination);
+}
+
+/// Raya: rewrites a downloaded package to Raya's names before anything reads
+/// it, so packages from a registry work on Raya, which only knows `raya:`
+/// libraries: `dart:x` imports become `raya:x`, and the `dart.library.*`,
+/// `dart.vm.*`, `dart.tool.*`, `dart.developer.*` and `dart.isVM`
+/// environment names become `raya.*`.
+void convertPackageToRaya(String directory) {
+  final names = RegExp(
+    r'(?<![A-Za-z0-9_.\-/])dart(:(?=[a-z_$])|\.(?:library|vm|tool|developer)\.|\.isVM\b)',
+  );
+  for (final entity in Directory(directory).listSync(recursive: true)) {
+    if (entity is! File) continue;
+    final path = entity.path;
+    if (!path.endsWith('.dart') && !path.endsWith('.ray')) continue;
+    final source = entity.readAsStringSync();
+    final converted = source.replaceAllMapped(names, (m) => 'raya${m[1]}');
+    if (converted != source) entity.writeAsStringSync(converted);
+  }
 }
 
 /// Create a .tar.gz archive from a list of entries.

@@ -40,7 +40,7 @@ class CompilerOptions {
   /// Uri to a platform libraries specification file.
   ///
   /// A libraries specification file is a JSON file that describes how to map
-  /// `dart:*` libraries to URIs in the underlying [fileSystem].  See
+  /// `raya:*` libraries to URIs in the underlying [fileSystem].  See
   /// `package:_fe_analyzer_shared/src/util/libraries_specification.dart` for
   /// details on the format.
   ///

@@ -79,7 +79,7 @@ ArgParser argParser = new ArgParser(allowTrailingOptions: true)
   ..addFlag(
     'include-unsupported-platform-library-stubs',
     help:
-        'Whether platform specific dart:* libraries should be importable '
+        'Whether platform specific raya:* libraries should be importable '
         'from unsupported runtimes.',
     hide: true,
   )

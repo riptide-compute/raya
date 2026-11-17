@@ -83,7 +83,7 @@ class DeeplyImmutableValidator {
     for (final field in library.fields) {
       if (_isVmSharedField(field)) {
         if (!field.isFinal || field.isLate) {
-          // Relax this constraint for all of the 'dart:*'
+          // Relax this constraint for all of the 'raya:*'
           if (!field.enclosingLibrary.importUri.isScheme('raya')) {
             diagnosticReporter.report(
               diag.ffiVmSharedFieldsModifiers,

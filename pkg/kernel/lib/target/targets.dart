@@ -191,10 +191,10 @@ class ConstantsBackend {
   final bool keepLocals;
 }
 
-/// Interface used for determining whether a `dart:*` is considered supported
+/// Interface used for determining whether a `raya:*` is considered supported
 /// for the current target.
 abstract class DartLibrarySupport {
-  /// Returns `true` if the 'dart:[libraryName]' library is supported.
+  /// Returns `true` if the 'raya:[libraryName]' library is supported.
   ///
   /// [isSupportedBySpec] is `true` if the dart library was supported by the
   /// libraries specification.
@@ -219,7 +219,7 @@ abstract class DartLibrarySupport {
     return dottedName.substring(dartLibraryPrefix.length);
   }
 
-  /// Whether the "dart:[libraryName]" is supported.
+  /// Whether the "raya:[libraryName]" is supported.
   ///
   /// This is used to determine conditional imports and `bool.fromEnvironment`
   /// constant values for "raya.library.[libraryName]" values.
@@ -268,7 +268,7 @@ class DefaultDartLibrarySupport implements DartLibrarySupport {
   }) => isSupportedBySpec;
 }
 
-/// [DartLibrarySupport] that supports overriding `dart:*` library support
+/// [DartLibrarySupport] that supports overriding `raya:*` library support
 /// otherwise defined by the libraries specification.
 class CustomizedDartLibrarySupport implements DartLibrarySupport {
   final Set<String> supported;
@@ -406,7 +406,7 @@ abstract class Target {
   /// Whether a library is allowed to import the platform private library
   /// [imported] from library [importer].
   ///
-  /// By default only `dart:*` libraries are allowed. May be overridden for
+  /// By default only `raya:*` libraries are allowed. May be overridden for
   /// testing purposes.
   bool allowPlatformPrivateLibraryAccess(Uri importer, Uri imported) =>
       importer.isScheme("raya") ||

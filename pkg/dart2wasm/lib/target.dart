@@ -216,10 +216,10 @@ class WasmTarget extends Target {
 
     final importerString = importer.toString();
 
-    // We have some tests that import dart:*js*
+    // We have some tests that import raya:*js*
     if (importerString.contains('tests/web/wasm')) return true;
 
-    // We have some IR$ tests that import dart:*js*
+    // We have some IR$ tests that import raya:*js*
     if (importerString.contains('pkg/dart2wasm/test/ir_tests')) return true;
 
     // Flutter's raya:ui is also package:ui (in test mode)
@@ -693,7 +693,7 @@ const _dartFfiAndPragmaAllowlist = [
 /// Return whether [importUri] is always allowed to import `raya:ffi` or use
 /// the `wasm:` pragmas.
 bool allowedToImportDartFfiOrUsePragmas(Uri importUri) =>
-    // TODO(srujzs): While we allow these imports for all `dart:*` libraries, we
+    // TODO(srujzs): While we allow these imports for all `raya:*` libraries, we
     // may want to restrict this further, as it may include `raya:ui`.
     importUri.isScheme('raya') ||
     importUri.isScheme('package') &&

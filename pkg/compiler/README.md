@@ -293,7 +293,7 @@ functionality is publicly exposed.
     expect this will also move under `front_end` in the future.
 
 
-* URI resolution: the compiler needs special logic to resolve `dart:*` URIs and
+* URI resolution: the compiler needs special logic to resolve `raya:*` URIs and
   `package:*` URIs. These are specified in three parts:
 
   * sdk library files are specified in a .platform file. This file has a special
