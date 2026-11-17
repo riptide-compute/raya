@@ -365,8 +365,8 @@ String _generate(
     out.write('static const Object $absent = const Object(); ');
   }
   if (!declared.contains('==')) {
-    out.write('@override bool operator ==(Object other) => '
-        'identical(this, other) || (other is $self && '
+    out.write("@override @pragma('raya:data') bool operator ==(Object other) "
+        '=> identical(this, other) || (other is $self && '
         'other.runtimeType == runtimeType');
     for (_ScField f in fields) {
       out.write(' && other.${f.name} == this.${f.name}');
@@ -384,7 +384,7 @@ String _generate(
     } else {
       hash = 'Object.hashAll([${parts.join(', ')}])';
     }
-    out.write('@override int get hashCode => $hash; ');
+    out.write("@override @pragma('raya:data') int get hashCode => $hash; ");
   }
   if (!declared.contains('toString')) {
     String body = fields
@@ -402,7 +402,11 @@ String _generate(
       List<String> positional = <String>[];
       List<String> named = <String>[];
       for (_ScField f in fields) {
-        String cast = f.type == null ? '' : ' as ${f.type}';
+        // Parameters are `Object?`: no cast to `Object?` or `dynamic`.
+        String cast =
+            f.type == null || f.type == 'Object ?' || f.type == 'dynamic'
+            ? ''
+            : ' as ${f.type}';
         String value =
             'identical(${f.name}, $absent) ? this.${f.name} : ${f.name}$cast';
         if (f.named) {

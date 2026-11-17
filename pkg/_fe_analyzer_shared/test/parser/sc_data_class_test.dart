@@ -60,7 +60,7 @@ void main() {
     var (changed, out) = run('void f(); data class const P(final int x, {final String? y});');
     expect(changed, isTrue);
     expect(out, contains('class const P ( final int x'));
-    expect(out, isNot(contains('data')));
+    expect(out, isNot(contains('data class')));
     expect(out, contains('bool operator == ( Object other )'));
     expect(out, contains('P copyWith ( { Object ? x = _scDataAbsent , Object ? y = _scDataAbsent } )'));
   });

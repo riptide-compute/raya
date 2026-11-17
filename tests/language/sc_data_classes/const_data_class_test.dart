@@ -54,9 +54,11 @@ void main() {
   Expect.equals(const Unit().hashCode, Unit().hashCode);
   Expect.equals(const Circle(1.5), Circle(1.5));
   Expect.type<Shape>(const Circle(1.5) as Object);
-  // Box compares its list by ==, so only the canonical const list is equal.
+  // Box compares its list by content, const or not.
   Expect.equals(const Box(1, [1, 2]), Box(1, const [1, 2]));
-  Expect.notEquals(const Box(1, [1, 2]), Box(1, [1, 2]));
+  Expect.equals(const Box(1, [1, 2]), Box(1, [1, 2]));
+  Expect.equals(const Box(1, [1, 2]).hashCode, Box(1, [1, 2]).hashCode);
+  Expect.notEquals(const Box(1, [1, 2]), Box(1, [2, 1]));
 
   // Const instances as map keys and set elements (non-const collections).
   final seen = <Point>{p1, runtime, const Point(1, 2)};

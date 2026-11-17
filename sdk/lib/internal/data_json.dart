@@ -61,6 +61,7 @@ String jsonEncodeDateTime(DateTime value) => value.toIso8601String();
 T jsonEnum<T extends Enum>(
   Object? value,
   List<T> values,
+  T? unknown,
   String owner,
   String key,
 ) {
@@ -68,6 +69,8 @@ T jsonEnum<T extends Enum>(
     for (T v in values) {
       if (v.name == value) return v;
     }
+    // An enum with an `unknown` value takes any name it doesn't know.
+    if (unknown != null) return unknown;
   }
   throw FormatException(
     "$owner.fromJson: '$key' should be one of "

@@ -15,6 +15,7 @@ import '../transformations/call_site_annotator.dart' as callSiteAnnotator;
 import '../transformations/deeply_immutable.dart' as deeply_immutable;
 // Raya (SP-002).
 import '../transformations/sc_value.dart' as sc_value;
+import '../transformations/data_class.dart' as data_class;
 import '../transformations/data_json.dart' as data_json;
 // Raya (SP-007).
 import '../transformations/sc_loops.dart' as sc_loops;
@@ -266,6 +267,10 @@ class VmTarget extends Target {
       diagnosticReporter,
     );
     logger?.call("Transformed sc:value classes");
+
+    // Raya: data class ==/hashCode compare collections by content.
+    data_class.transformLibraries(libraries, coreTypes);
+    logger?.call("Transformed data class equality");
 
     // Raya (SP-016): write the toJson/fromJson bodies of data classes.
     data_json.transformLibraries(libraries, coreTypes);
