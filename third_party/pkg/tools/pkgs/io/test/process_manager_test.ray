@@ -49,11 +49,11 @@ void main() {
       );
     });
 
-    final dart = Platform.executable;
+    final ray = Platform.executable;
 
     test('should output Hello from another process [via stdout]', () async {
       final spawn = await processManager.spawn(
-        dart,
+        ray,
         [p.join('test', '_files', 'stdout_hello.ray')],
       );
       await spawn.exitCode;
@@ -62,7 +62,7 @@ void main() {
 
     test('should output Hello from another process [via stderr]', () async {
       final spawn = await processManager.spawn(
-        dart,
+        ray,
         [p.join('test', '_files', 'stderr_hello.ray')],
       );
       await spawn.exitCode;
@@ -71,7 +71,7 @@ void main() {
 
     test('should forward stdin to another process', () async {
       final spawn = await processManager.spawn(
-        dart,
+        ray,
         [p.join('test', '_files', 'stdin_echo.ray')],
       );
       spawn.stdin.writeln('Ping');
@@ -82,7 +82,7 @@ void main() {
     group('should return a Process where', () {
       test('.stdout is readable', () async {
         final spawn = await processManager.spawn(
-          dart,
+          ray,
           [p.join('test', '_files', 'stdout_hello.ray')],
         );
         expect(await spawn.stdout.transform(utf8.decoder).first, 'Hello');
@@ -90,7 +90,7 @@ void main() {
 
       test('.stderr is readable', () async {
         final spawn = await processManager.spawn(
-          dart,
+          ray,
           [p.join('test', '_files', 'stderr_hello.ray')],
         );
         expect(await spawn.stderr.transform(utf8.decoder).first, 'Hello');

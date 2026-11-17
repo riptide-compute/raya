@@ -29,7 +29,7 @@ class DevelopmentServiceCommand extends DartdevCommand {
 
   @override
   Future<int> run() async {
-    final sdkDir = dirname(sdk.dart);
+    final sdkDir = dirname(sdk.ray);
     final fullSdk = sdkDir.endsWith('bin');
     var snapshot = fullSdk
         ? sdk.ddsAotSnapshot

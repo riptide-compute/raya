@@ -320,7 +320,7 @@ void f(String a) {
     );
 
     await executeCommand(action.command!);
-    expectCommandLogged('dart.fix.remove.nonNullAssertion.multi');
+    expectCommandLogged('ray.fix.remove.nonNullAssertion.multi');
   }
 
   Future<void> test_fixAll_notWhenNoBatchFix() async {
@@ -526,7 +526,7 @@ Future foo;
     )!;
 
     await executeCommand(fixAction.command!);
-    expectCommandLogged('dart.fix.remove.unusedImport');
+    expectCommandLogged('ray.fix.remove.unusedImport');
   }
 
   /// Repro for https://github.com/Dart-Code/Dart-Code/issues/4462.

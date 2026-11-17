@@ -20,7 +20,7 @@ String dart2jsHtml(String title, String scriptPath) {
 <head>
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta charset="utf-8">
-  <meta name="dart.unittest" content="full-stack-traces">
+  <meta name="ray.unittest" content="full-stack-traces">
   <title> Test $title </title>
   <style>
      .unittest-table { font-family:monospace; border:1px; }
@@ -310,7 +310,7 @@ requirejs(["$testName", "dart_sdk"], function($testId, sdk) {
 <head>
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta charset="utf-8">
-  <meta name="dart.unittest" content="full-stack-traces">
+  <meta name="ray.unittest" content="full-stack-traces">
   <title>Test $testName</title>
   <style>
      .unittest-table { font-family:monospace; border:1px; }
@@ -670,7 +670,7 @@ String dart2WasmStandaloneHtml(String title, String wasmPath) {
 <html>
 <head>
   <meta charset="utf-8">
-  <meta name="dart.unittest" content="full-stack-traces">
+  <meta name="ray.unittest" content="full-stack-traces">
   <title> Test $title </title>
   <link rel="preload" href="$wasmPath" as="fetch" crossorigin>
   <style>
@@ -722,7 +722,7 @@ String dart2wasmHtml(
 <head>
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta charset="utf-8">
-  <meta name="dart.unittest" content="full-stack-traces">
+  <meta name="ray.unittest" content="full-stack-traces">
   <title> Test $title </title>
   <link rel="preload" href="$wasmPath" as="fetch" crossorigin>
   <style>

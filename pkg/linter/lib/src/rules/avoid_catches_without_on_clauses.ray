@@ -80,7 +80,7 @@ class _ValidUseVisitor extends RecursiveAstVisitor<void> {
   @override
   void visitInstanceCreationExpression(InstanceCreationExpression node) {
     if (node.constructorName.name?.name == 'error' &&
-        node.staticType.isSameAs('Future', 'dart.async')) {
+        node.staticType.isSameAs('Future', 'ray.async')) {
       _checkUseInArgument(node.argumentList);
     }
     super.visitInstanceCreationExpression(node);
@@ -100,7 +100,7 @@ class _ValidUseVisitor extends RecursiveAstVisitor<void> {
     } else if (node.methodName.name == 'completeError') {
       var type = node.realTarget?.staticType;
       if (type != null) {
-        if (type.extendsClass('Completer', 'dart.async')) {
+        if (type.extendsClass('Completer', 'ray.async')) {
           _checkUseInArgument(node.argumentList);
         }
       }

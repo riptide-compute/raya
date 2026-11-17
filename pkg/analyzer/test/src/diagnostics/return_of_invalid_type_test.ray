@@ -321,7 +321,7 @@ int f() {
     // test case comes from issue 18468.
     //
     // A test cannot be added to TypeParameterTypeImplTest since the types
-    // returned out of the TestTypeProvider don't have a mock 'dart.core'
+    // returned out of the TestTypeProvider don't have a mock 'ray.core'
     // enclosing library element.
     // See TypeParameterTypeImpl.isMoreSpecificThan().
     await resolveTestCodeWithDiagnostics(r'''

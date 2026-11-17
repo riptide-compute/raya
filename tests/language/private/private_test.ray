@@ -4,7 +4,7 @@
 
 // Dart test for testing access to private fields.
 
-library PrivateTest.dart;
+library PrivateTest.ray;
 
 import "package:expect/expect.ray";
 

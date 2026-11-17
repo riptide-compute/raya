@@ -1225,7 +1225,7 @@ class B {}
     var action = await expectCodeActionWithTitle(simpleClassRefactorTitle);
     await executeCommandForEdits(action.command!);
 
-    expectCommandLogged('dart.refactor.move_top_level_to_file');
+    expectCommandLogged('ray.refactor.move_top_level_to_file');
   }
 
   Future<void> test_multiple() async {

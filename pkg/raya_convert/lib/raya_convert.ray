@@ -179,6 +179,10 @@ String convertIdentifiers(String text) {
   return out.toString();
 }
 
+/// Library names in strings: "dart.core", 'dart._internal', "dart." (prefix checks). Not domains (dart.dev).
+final RegExp libraryNameString = RegExp(r'(?<=["' + q + r'])dart\.(?=[a-z_]|["' + q + r'])'
+    r'(?!(?:dev|cc|h|c|mm|exe|bat|dill|js|json|snapshot|sym|so|dll|dylib|md|yaml|py|sh|txt|ray|zip)\b)');
+
 String convertNames(String text) => text
     .replaceAll(schemeName, 'raya')
     .replaceAllMapped(envName, (m) => '${m[1] ?? ''}raya')
@@ -211,6 +215,7 @@ String convertFileRefs(String path, String text) {
       var updated = text;
       if (names) updated = convertNames(updated);
       if (identifiers && isCode(rel)) updated = convertIdentifiers(updated);
+      if (identifiers && isCode(rel)) updated = updated.replaceAll(libraryNameString, 'ray.');
       if (files) updated = convertFileRefs(rel, updated);
       if (updated != text) {
         file.writeAsBytesSync(latin1.encode(updated));

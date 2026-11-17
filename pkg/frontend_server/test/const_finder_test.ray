@@ -54,7 +54,7 @@ void expectInstances(dynamic value, dynamic expected, Compiler compiler) {
 
 // This test is assuming the `dart` used to invoke the tests is compatible
 // with the version of package:kernel in //third-party/dart/pkg/kernel
-final String dart = Platform.resolvedExecutable;
+final String ray = Platform.resolvedExecutable;
 final String bat = Platform.isWindows ? '.bat' : '';
 
 void _checkRecursion(String dillPath, Compiler compiler) {
@@ -495,7 +495,7 @@ class _Test {
 
   void _compileAOTDill() {
     checkProcessResult(
-      Process.runSync(dart, <String>[
+      Process.runSync(ray, <String>[
         frontendServer,
         '--sdk-root=$sdkRoot',
         '--platform=vm_platform.dill',
@@ -512,7 +512,7 @@ class _Test {
   }
 
   void _compileWebDill() {
-    final ProcessResult result = Process.runSync(dart, <String>[
+    final ProcessResult result = Process.runSync(ray, <String>[
       'compile',
       'js',
       '--libraries-spec=$librariesSpec',

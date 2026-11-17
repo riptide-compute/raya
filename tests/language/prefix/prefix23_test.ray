@@ -5,7 +5,7 @@
 // Unresolved symbols should be reported as an static type warnings.
 // This should not prevent execution.
 
-library Prefix23Test.dart;
+library Prefix23Test.ray;
 
 import "../library12.ray" as lib12;
 

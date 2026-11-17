@@ -4,7 +4,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of dart.dom.html;
+part of ray.dom.html;
 
 /**
  * A Dart DOM validator generated from Caja whitelists.

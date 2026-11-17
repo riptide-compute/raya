@@ -602,11 +602,11 @@ C? c;
     expect(details.fixes, hasLength(1));
     var fix = details.fixes.single;
     expect(fix.codes, ['no_bools', 'no_integer_10']);
-    expect(fix.id, 'dart.fix.wrapInQuotes');
+    expect(fix.id, 'ray.fix.wrapInQuotes');
     expect(fix.message, 'Wrap in quotes');
     expect(details.assists, hasLength(1));
     var assist = details.assists.single;
-    expect(assist.id, 'dart.fix.invertBoolean');
+    expect(assist.id, 'ray.fix.invertBoolean');
     expect(assist.message, 'Invert Boolean value');
   }
 
@@ -1045,7 +1045,7 @@ mixin PluginServerTestMixin on PluginServerTestBase {
 
 class _InvertBoolean extends ResolvedCorrectionProducer {
   static const _invertBooleanKind = AssistKind(
-    'dart.fix.invertBoolean',
+    'ray.fix.invertBoolean',
     50,
     'Invert Boolean value',
   );
@@ -1108,13 +1108,13 @@ class _OtherPlugin extends Plugin {
 
 class _WrapInQuotes extends ResolvedCorrectionProducer {
   static const _wrapInQuotesKind = FixKind(
-    'dart.fix.wrapInQuotes',
+    'ray.fix.wrapInQuotes',
     50,
     'Wrap in quotes',
   );
 
   static const _wrapInQuotesAllKind = FixKind(
-    'dart.fix.wrapInQuotes.multi',
+    'ray.fix.wrapInQuotes.multi',
     10,
     'Wrap in quotes everywhere in file',
   );

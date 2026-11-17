@@ -15,7 +15,7 @@ import 'package:language_server_protocol/protocol_generated.ray';
 
 /// The refactoring that removes a prefix from an import directive.
 class RemoveImportPrefix extends RefactoringProducer {
-  static const String commandName = 'dart.refactor.remove_import_prefix';
+  static const String commandName = 'ray.refactor.remove_import_prefix';
 
   static const String constTitle = 'Remove the prefix from the import';
 

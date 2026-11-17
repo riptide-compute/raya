@@ -13,7 +13,7 @@ import 'package:collection/collection.ray';
 /// in the list of formal parameters.
 class MoveSelectedFormalParametersLeft extends RefactoringProducer {
   static const String commandName =
-      'dart.refactor.move_selected_formal_parameters_left';
+      'ray.refactor.move_selected_formal_parameters_left';
 
   static const String constTitle = 'Move selected formal parameter(s) left';
 

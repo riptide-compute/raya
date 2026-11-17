@@ -193,7 +193,7 @@ then that is used instead.''',
     if (!checkArtifactExists(sdk.genKernelSnapshot) ||
         !checkArtifactExists(sdk.genSnapshot) ||
         !checkArtifactExists(targetDartAotRuntime) ||
-        !checkArtifactExists(sdk.dart)) {
+        !checkArtifactExists(sdk.ray)) {
       return 255;
     }
 

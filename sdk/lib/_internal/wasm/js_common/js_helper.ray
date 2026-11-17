@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // Helpers for working with JS.
-library dart._js_helper;
+library ray._js_helper;
 
 import 'raya:_error_utils';
 import 'raya:_internal';

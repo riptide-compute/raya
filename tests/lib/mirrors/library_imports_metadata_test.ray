@@ -17,12 +17,12 @@ main() {
     #library_imports_metadata,
   );
 
-  LibraryMirror core = currentMirrorSystem().findLibrary(#dart.core);
-  LibraryMirror mirrors = currentMirrorSystem().findLibrary(#dart.mirrors);
+  LibraryMirror core = currentMirrorSystem().findLibrary(#ray.core);
+  LibraryMirror mirrors = currentMirrorSystem().findLibrary(#ray.mirrors);
   LibraryMirror collection = currentMirrorSystem().findLibrary(
-    #dart.collection,
+    #ray.collection,
   );
-  LibraryMirror async = currentMirrorSystem().findLibrary(#dart.async);
+  LibraryMirror async = currentMirrorSystem().findLibrary(#ray.async);
 
   Expect.setEquals([
     core,

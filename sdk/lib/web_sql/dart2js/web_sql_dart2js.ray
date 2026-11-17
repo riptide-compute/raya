@@ -14,7 +14,7 @@
 /// {@category Web (Legacy)}
 /// {@nodoc}
 @deprecated
-library dart.dom.web_sql;
+library ray.dom.web_sql;
 
 import 'raya:async';
 import 'raya:collection' hide LinkedList, LinkedListEntry;

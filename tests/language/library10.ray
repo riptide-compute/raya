@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 //
 
-library library10.dart;
+library library10.ray;
 
 import "library11.ray" as lib11;
 

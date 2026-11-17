@@ -18,8 +18,8 @@ const _desc =
     r'Only throw instances of classes extending either Exception or Error.';
 
 final Set<InterfaceTypeDefinition> _interfaceDefinitions = {
-  InterfaceTypeDefinition('Exception', 'dart.core'),
-  InterfaceTypeDefinition('Error', 'dart.core'),
+  InterfaceTypeDefinition('Exception', 'ray.core'),
+  InterfaceTypeDefinition('Error', 'ray.core'),
 };
 
 bool _isThrowable(DartType? type) {

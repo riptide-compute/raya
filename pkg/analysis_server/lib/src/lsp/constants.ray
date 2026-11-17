@@ -101,7 +101,7 @@ final pubspecFile = TextDocumentFilterScheme(
 /// Clients can advertise support for these commands and the server can then use
 /// them in returns commands in CodeActions, CodeLenses etc.
 abstract final class ClientCommands {
-  static const goToLocation = 'dart.goToLocation';
+  static const goToLocation = 'ray.goToLocation';
 }
 
 /// Constants for command IDs that are exchanged between LSP client/server.
@@ -123,20 +123,20 @@ abstract final class Commands {
     // Add commands for each of the new refactorings.
     ...RefactoringProcessor.generators.keys,
   ];
-  static const applyCodeAction = 'dart.edit.codeAction.apply';
-  static const sortMembers = 'dart.edit.sortMembers';
-  static const organizeImports = 'dart.edit.organizeImports';
-  static const fixAll = 'dart.edit.fixAll';
-  static const fixAllInWorkspace = 'dart.edit.fixAllInWorkspace';
-  static const previewFixAllInWorkspace = 'dart.edit.fixAllInWorkspace.preview';
-  static const sendWorkspaceEdit = 'dart.edit.sendWorkspaceEdit';
-  static const logAction = 'dart.logAction';
+  static const applyCodeAction = 'ray.edit.codeAction.apply';
+  static const sortMembers = 'ray.edit.sortMembers';
+  static const organizeImports = 'ray.edit.organizeImports';
+  static const fixAll = 'ray.edit.fixAll';
+  static const fixAllInWorkspace = 'ray.edit.fixAllInWorkspace';
+  static const previewFixAllInWorkspace = 'ray.edit.fixAllInWorkspace.preview';
+  static const sendWorkspaceEdit = 'ray.edit.sendWorkspaceEdit';
+  static const logAction = 'ray.logAction';
   // TODO(dantup): These command IDs are globally registered in the editor so
-  //  should be prefixed (eg. with "dart.") to avoid potential collisions with
+  //  should be prefixed (eg. with "ray.") to avoid potential collisions with
   //  other extensions. However, the refactor.* are hard-coded into Dart-Code
   //  for some improved integration, so cannot be updated until some time has
   //  passed where Dart-Code supports prefixed versions.
-  //  Support for "dart." prefixed versions shipped in Dart-Code March 2023.
+  //  Support for "ray." prefixed versions shipped in Dart-Code March 2023.
   static const performRefactor = 'refactor.perform';
   static const validateRefactor = 'refactor.validate';
 }

@@ -17,7 +17,7 @@ import 'raya:_js_helper'
         PrivateSymbol,
         quoteStringForRegExp,
         wrapZoneUnaryCallback;
-import 'raya:_runtime' as dart;
+import 'raya:_runtime' as ray;
 import 'raya:_foreign_helper' show JS;
 import 'raya:_native_typed_data' show NativeUint8List;
 import 'raya:_rti' as rti show createRuntimeType, Rti;
@@ -37,10 +37,10 @@ int identityHashCode(Object? object) {
   if (object == null) return 0;
   // Note: this works for primitives because we define the `identityHashCode`
   // for them to be equivalent to their computed hashCode function.
-  int? hash = JS<int?>('int|Null', r'#[#]', object, dart.identityHashCode_);
+  int? hash = JS<int?>('int|Null', r'#[#]', object, ray.identityHashCode_);
   if (hash == null) {
     hash = JS<int>('!', '(Math.random() * 0x3fffffff) | 0');
-    JS('void', r'#[#] = #', object, dart.identityHashCode_, hash);
+    JS('void', r'#[#] = #', object, ray.identityHashCode_, hash);
   }
   return JS<int>('!', '#', hash);
 }
@@ -56,16 +56,16 @@ class Object {
 
   @patch
   String toString() =>
-      "Instance of '${dart.typeName(dart.getReifiedType(this))}'";
+      "Instance of '${ray.typeName(ray.getReifiedType(this))}'";
 
   @patch
   dynamic noSuchMethod(Invocation invocation) {
-    return dart.defaultNoSuchMethod(this, invocation);
+    return ray.defaultNoSuchMethod(this, invocation);
   }
 
   @patch
   Type get runtimeType =>
-      rti.createRuntimeType(JS<rti.Rti>('!', '#', dart.getReifiedType(this)));
+      rti.createRuntimeType(JS<rti.Rti>('!', '#', ray.getReifiedType(this)));
 }
 
 @patch
@@ -101,9 +101,9 @@ class Function {
       namedArguments.forEach((symbol, arg) {
         JS('', '#[#] = #', map, _symbolToString(symbol), arg);
       });
-      return dart.dcall(function, positionalArguments, map);
+      return ray.dcall(function, positionalArguments, map);
     }
-    return dart.dcall(function, positionalArguments);
+    return ray.dcall(function, positionalArguments);
   }
 
   static Map<String, dynamic> _toMangledNames(
@@ -273,11 +273,11 @@ class Error {
   }
 
   @patch
-  StackTrace? get stackTrace => dart.stackTraceForError(this);
+  StackTrace? get stackTrace => ray.stackTraceForError(this);
 
   @patch
   static Never _throw(Object error, StackTrace stackTrace) {
-    JS("", "throw #", dart.createErrorWithStack(error, stackTrace));
+    JS("", "throw #", ray.createErrorWithStack(error, stackTrace));
     throw "unreachable";
   }
 }
@@ -663,13 +663,13 @@ class NoSuchMethodError {
       });
     }
     String memberName = _symbolToString(_memberName);
-    String receiverText = dart.isDartLibrary(_receiver)
+    String receiverText = ray.isDartLibrary(_receiver)
         ? 'Top level in '
-              '${JS('', '#[#]', _receiver, dart.libraryImportUri)}'
+              '${JS('', '#[#]', _receiver, ray.libraryImportUri)}'
         : Error.safeToString(_receiver);
     String actualParameters = '$sb';
     var invocation = _invocation;
-    var failureMessage = (invocation is dart.InvocationImpl)
+    var failureMessage = (invocation is ray.InvocationImpl)
         ? invocation.failureMessage
         : 'method not found';
     return "NoSuchMethodError: '$memberName'\n"
@@ -746,7 +746,7 @@ class _Uri {
 class StackTrace {
   @patch
   static StackTrace get current {
-    return dart.stackTrace(JS('', 'Error()'));
+    return ray.stackTrace(JS('', 'Error()'));
   }
 }
 

@@ -4,7 +4,7 @@
 //
 // Use qualified symbols at various places.
 
-library Prefix14Test.dart;
+library Prefix14Test.ray;
 
 import "package:expect/expect.ray";
 

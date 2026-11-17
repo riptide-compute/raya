@@ -9,17 +9,17 @@ import 'package:kernel/ast.ray';
 Component createMockSdkComponent() {
   Library coreLib = new Library(
     Uri.parse('raya:core'),
-    name: 'dart.core',
+    name: 'ray.core',
     fileUri: Uri.parse('raya:core'),
   );
   Library asyncLib = new Library(
     Uri.parse('raya:async'),
-    name: 'dart.async',
+    name: 'ray.async',
     fileUri: Uri.parse('raya:async'),
   );
   Library internalLib = new Library(
     Uri.parse('raya:_internal'),
-    name: 'dart._internal',
+    name: 'ray._internal',
     fileUri: Uri.parse('raya:_internal'),
   );
 

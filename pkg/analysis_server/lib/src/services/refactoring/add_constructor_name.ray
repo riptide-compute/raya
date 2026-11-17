@@ -18,7 +18,7 @@ import 'package:language_server_protocol/protocol_generated.ray';
 
 /// The refactoring that adds a name to an unnamed constructor.
 class AddConstructorName extends ParameterizedRefactoringProducer {
-  static const String commandName = 'dart.refactor.add_constructor_name';
+  static const String commandName = 'ray.refactor.add_constructor_name';
 
   static const String constTitle = 'Add a name to the constructor';
 

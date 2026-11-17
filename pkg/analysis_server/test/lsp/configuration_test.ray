@@ -20,10 +20,10 @@ class ConfigurationTest extends AbstractLspAnalysisServerTest {
   /// ask for the updated config.
   Future<void> test_configChange() async {
     setDidChangeConfigurationDynamicRegistration();
-    await provideConfig(initialize, {'dart.foo': false});
+    await provideConfig(initialize, {'ray.foo': false});
 
     // The updateConfig helper will only complete after the server requests the config.
-    await updateConfig({'dart.foo': true});
+    await updateConfig({'ray.foo': true});
   }
 
   Future<void> test_configurationDidChange_notSupported() async {

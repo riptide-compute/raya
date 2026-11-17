@@ -148,8 +148,8 @@ class _Visitor extends SimpleAstVisitor<void> {
     var parentType = invocation.target?.staticType;
     if (parentType == null) return false;
     if (!parentType.implementsAnyInterface([
-      InterfaceTypeDefinition('Iterable', 'dart.core'),
-      InterfaceTypeDefinition('String', 'dart.core'),
+      InterfaceTypeDefinition('Iterable', 'ray.core'),
+      InterfaceTypeDefinition('String', 'ray.core'),
     ])) {
       return false;
     }

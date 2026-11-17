@@ -29,7 +29,7 @@ class B<T> extends A<T> {}
 class C<T extends num> {}
 
 test(MirrorSystem mirrors) {
-  LibraryMirror coreLibrary = mirrors.findLibrary(#dart.core);
+  LibraryMirror coreLibrary = mirrors.findLibrary(#ray.core);
   LibraryMirror thisLibrary = mirrors.findLibrary(#test.relation_subtype);
 
   // Classes.

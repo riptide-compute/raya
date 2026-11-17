@@ -33,7 +33,7 @@ Future<void> main(List<String> args) async {
     final String dillPath = path.join(tmp, 'test.dill');
 
     {
-      final result = await Process.run(dart, [
+      final result = await Process.run(ray, [
         '--snapshot-kind=kernel',
         '--snapshot=$dillPath',
         '--verbosity=warning',
@@ -45,7 +45,7 @@ Future<void> main(List<String> args) async {
     }
 
     {
-      final result = await Process.run(dart, [dillPath, '--child']);
+      final result = await Process.run(ray, [dillPath, '--child']);
       Expect.equals('', result.stderr);
       Expect.equals(0, result.exitCode);
       Expect.equals('Hello, SDK Hash!', result.stdout.trim());
@@ -73,7 +73,7 @@ Future<void> main(List<String> args) async {
     }
 
     {
-      final result = await Process.run(dart, [dillPath, '--child']);
+      final result = await Process.run(ray, [dillPath, '--child']);
       Expect.equals('', result.stderr);
       Expect.equals(0, result.exitCode);
       Expect.equals('Hello, SDK Hash!', result.stdout.trim());

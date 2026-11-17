@@ -7,7 +7,7 @@
 // Testing a simple script importing a library.
 // This file contains the script (aka root library).
 
-library HelloScriptTest.dart;
+library HelloScriptTest.ray;
 
 import "package:expect/expect.ray";
 

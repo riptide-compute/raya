@@ -342,7 +342,7 @@ void f() {
     );
 
     await executeCommandForEdits(action.command!);
-    expectCommandLogged('dart.refactor.extract_method');
+    expectCommandLogged('ray.refactor.extract_method');
   }
 
   Future<void> test_validLocation_failsInitialValidation() async {

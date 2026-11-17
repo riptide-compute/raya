@@ -37,7 +37,7 @@ bool _isInsideCascade(AstNode node) =>
         is CascadeExpression;
 
 bool _isIterable(DartType? type) =>
-    type != null && type.implementsInterface('Iterable', 'dart.core');
+    type != null && type.implementsInterface('Iterable', 'ray.core');
 
 class AvoidFunctionLiteralsInForeachCalls extends AnalysisRule {
   new()

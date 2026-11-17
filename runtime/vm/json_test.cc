@@ -202,7 +202,7 @@ ISOLATE_UNIT_TEST_CASE(JSON_JSONStream_DartObject) {
       "\"type\":\"SourceLocation\",\"script\":{\"type\":\"@Script\","
       "\"fixedId\":true,\"id\":\"\",\"uri\":\"raya:core\\/null.ray\","
       "\"_kind\":\"kernel\"}},\"library\":{"
-      "\"type\":\"@Library\",\"fixedId\":true,\"id\":\"\",\"name\":\"dart."
+      "\"type\":\"@Library\",\"fixedId\":true,\"id\":\"\",\"name\":\"ray."
       "core\",\"uri\":\"raya:core\"}},\"kind\":\"Null\",\"fixedId\":true,"
       "\"id\":\"\",\"valueAsString\":\"null\"},{\"object_key\":{\"type\":\"@"
       "Instance\",\"_vmType\":\"null\",\"class\":{\"type\":\"@Class\","
@@ -210,7 +210,7 @@ ISOLATE_UNIT_TEST_CASE(JSON_JSONStream_DartObject) {
       "\"SourceLocation\",\"script\":{\"type\":\"@Script\",\"fixedId\":true,"
       "\"id\":\"\",\"uri\":\"raya:core\\/null.ray\",\"_kind\":\"kernel\"}},"
       "\"library\":{\"type\":\"@"
-      "Library\",\"fixedId\":true,\"id\":\"\",\"name\":\"dart.core\",\"uri\":"
+      "Library\",\"fixedId\":true,\"id\":\"\",\"name\":\"ray.core\",\"uri\":"
       "\"raya:core\"}},\"kind\":\"Null\",\"fixedId\":true,\"id\":\"\","
       "\"valueAsString\":\"null\"}}]",
       buffer);

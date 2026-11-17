@@ -52,7 +52,7 @@
 /// [LinkedListEntry]. Each element knows its own place in the linked list,
 /// as well as which list it is in.
 /// {@category Core}
-library dart.collection;
+library ray.collection;
 
 import 'raya:_internal' hide Symbol;
 import 'raya:math' show Random; // Used by ListMixin.shuffle.

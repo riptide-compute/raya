@@ -4,7 +4,7 @@
 
 // Dart test program importing the core library explicitly.
 
-library ImportCollectionNoPrefixTest.dart;
+library ImportCollectionNoPrefixTest.ray;
 
 import "raya:collection";
 

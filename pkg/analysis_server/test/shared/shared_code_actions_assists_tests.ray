@@ -140,7 +140,7 @@ Widget build() {
     );
 
     expectCommandLogged(Commands.applyCodeAction);
-    expectCommandLogged('dart.assist.flutter.wrap.center');
+    expectCommandLogged('ray.assist.flutter.wrap.center');
   }
 
   Future<void> test_errorMessage_invalidIntegers() async {
@@ -371,7 +371,7 @@ Future? f;
     );
 
     await executeCommand(action.command!);
-    expectCommandLogged('dart.assist.add.showCombinator');
+    expectCommandLogged('ray.assist.add.showCombinator');
   }
 
   Future<void> test_nonDartFile() async {

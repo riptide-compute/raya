@@ -119,14 +119,14 @@ Future<void> main(List<String> args) async {
 }
 
 Future generateAotKernel(
-  String dart,
+  String ray,
   String genKernel,
   String platformDill,
   String sourceFile,
   String kernelFile, {
   List<String> extraGenKernelOptions = const [],
 }) async {
-  return Process.run(dart, [
+  return Process.run(ray, [
     genKernel,
     '--platform',
     platformDill,

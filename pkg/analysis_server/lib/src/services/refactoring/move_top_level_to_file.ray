@@ -27,7 +27,7 @@ import 'package:language_server_protocol/protocol_generated.ray';
 class MoveTopLevelToFile extends ParameterizedRefactoringProducer {
   /// Return the name used for this command when communicating with the client
   /// (and for analytics).
-  static const String commandName = 'dart.refactor.move_top_level_to_file';
+  static const String commandName = 'ray.refactor.move_top_level_to_file';
 
   @override
   late String title;

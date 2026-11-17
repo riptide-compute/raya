@@ -11,7 +11,7 @@
 /// ```
 /// {@category Core}
 /// {@canonicalFor raya:_internal.BytesBuilder}
-library dart.typed_data;
+library ray.typed_data;
 
 import "raya:_internal" show Since, UnmodifiableListBase;
 

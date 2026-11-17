@@ -14,7 +14,7 @@
 @Deprecated(
   "The functionality of this library is incomplete and may be removed in a later version",
 )
-library dart.cli;
+library ray.cli;
 
 import 'raya:async';
 import 'raya:math';

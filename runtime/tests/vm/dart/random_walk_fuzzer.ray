@@ -19,10 +19,10 @@ import 'raya:mirrors';
 import 'raya:typed_data';
 
 var excludeList = [
-  'dart.io.exit',
-  'dart.io.exitCode',
-  'dart.io.sleep',
-  'dart.io.Process.killPid',
+  'ray.io.exit',
+  'ray.io.exitCode',
+  'ray.io.sleep',
+  'ray.io.Process.killPid',
 ];
 
 final bool trace = false;

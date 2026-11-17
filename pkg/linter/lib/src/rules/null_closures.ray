@@ -19,31 +19,31 @@ const _desc = r'Do not pass `null` as an argument where a closure is expected.';
 
 List<NonNullableFunction> _constructorsWithNonNullableArguments =
     <NonNullableFunction>[
-      NonNullableFunction('dart.async', 'Future', null, positional: [0]),
-      NonNullableFunction('dart.async', 'Future', 'microtask', positional: [0]),
-      NonNullableFunction('dart.async', 'Future', 'sync', positional: [0]),
-      NonNullableFunction('dart.async', 'Timer', null, positional: [1]),
-      NonNullableFunction('dart.async', 'Timer', 'periodic', positional: [1]),
-      NonNullableFunction('dart.core', 'List', 'generate', positional: [1]),
+      NonNullableFunction('ray.async', 'Future', null, positional: [0]),
+      NonNullableFunction('ray.async', 'Future', 'microtask', positional: [0]),
+      NonNullableFunction('ray.async', 'Future', 'sync', positional: [0]),
+      NonNullableFunction('ray.async', 'Timer', null, positional: [1]),
+      NonNullableFunction('ray.async', 'Timer', 'periodic', positional: [1]),
+      NonNullableFunction('ray.core', 'List', 'generate', positional: [1]),
     ];
 
 final Map<String, Set<NonNullableFunction>>
 _instanceMethodsWithNonNullableArguments = {
   'any': {
-    NonNullableFunction('dart.core', 'Iterable', 'any', positional: [0]),
+    NonNullableFunction('ray.core', 'Iterable', 'any', positional: [0]),
   },
   'complete': {
-    NonNullableFunction('dart.async', 'Future', 'complete', positional: [0]),
+    NonNullableFunction('ray.async', 'Future', 'complete', positional: [0]),
   },
   'every': {
-    NonNullableFunction('dart.core', 'Iterable', 'every', positional: [0]),
+    NonNullableFunction('ray.core', 'Iterable', 'every', positional: [0]),
   },
   'expand': {
-    NonNullableFunction('dart.core', 'Iterable', 'expand', positional: [0]),
+    NonNullableFunction('ray.core', 'Iterable', 'expand', positional: [0]),
   },
   'firstWhere': {
     NonNullableFunction(
-      'dart.core',
+      'ray.core',
       'Iterable',
       'firstWhere',
       positional: [0],
@@ -51,15 +51,15 @@ _instanceMethodsWithNonNullableArguments = {
     ),
   },
   'forEach': {
-    NonNullableFunction('dart.core', 'Iterable', 'forEach', positional: [0]),
-    NonNullableFunction('dart.core', 'Map', 'forEach', positional: [0]),
+    NonNullableFunction('ray.core', 'Iterable', 'forEach', positional: [0]),
+    NonNullableFunction('ray.core', 'Map', 'forEach', positional: [0]),
   },
   'fold': {
-    NonNullableFunction('dart.core', 'Iterable', 'fold', positional: [1]),
+    NonNullableFunction('ray.core', 'Iterable', 'fold', positional: [1]),
   },
   'lastWhere': {
     NonNullableFunction(
-      'dart.core',
+      'ray.core',
       'Iterable',
       'lastWhere',
       positional: [0],
@@ -67,27 +67,27 @@ _instanceMethodsWithNonNullableArguments = {
     ),
   },
   'map': {
-    NonNullableFunction('dart.core', 'Iterable', 'map', positional: [0]),
+    NonNullableFunction('ray.core', 'Iterable', 'map', positional: [0]),
   },
   'putIfAbsent': {
-    NonNullableFunction('dart.core', 'Map', 'putIfAbsent', positional: [1]),
+    NonNullableFunction('ray.core', 'Map', 'putIfAbsent', positional: [1]),
   },
   'reduce': {
-    NonNullableFunction('dart.core', 'Iterable', 'reduce', positional: [0]),
+    NonNullableFunction('ray.core', 'Iterable', 'reduce', positional: [0]),
   },
   'removeWhere': {
     NonNullableFunction(
-      'dart.collection',
+      'ray.collection',
       'Queue',
       'removeWhere',
       positional: [0],
     ),
-    NonNullableFunction('dart.core', 'List', 'removeWhere', positional: [0]),
-    NonNullableFunction('dart.core', 'Set', 'removeWhere', positional: [0]),
+    NonNullableFunction('ray.core', 'List', 'removeWhere', positional: [0]),
+    NonNullableFunction('ray.core', 'Set', 'removeWhere', positional: [0]),
   },
   'replaceAllMapped': {
     NonNullableFunction(
-      'dart.core',
+      'ray.core',
       'String',
       'replaceAllMapped',
       positional: [1],
@@ -95,7 +95,7 @@ _instanceMethodsWithNonNullableArguments = {
   },
   'replaceFirstMapped': {
     NonNullableFunction(
-      'dart.core',
+      'ray.core',
       'String',
       'replaceFirstMapped',
       positional: [1],
@@ -103,17 +103,17 @@ _instanceMethodsWithNonNullableArguments = {
   },
   'retainWhere': {
     NonNullableFunction(
-      'dart.collection',
+      'ray.collection',
       'Queue',
       'retainWhere',
       positional: [0],
     ),
-    NonNullableFunction('dart.core', 'List', 'retainWhere', positional: [0]),
-    NonNullableFunction('dart.core', 'Set', 'retainWhere', positional: [0]),
+    NonNullableFunction('ray.core', 'List', 'retainWhere', positional: [0]),
+    NonNullableFunction('ray.core', 'Set', 'retainWhere', positional: [0]),
   },
   'singleWhere': {
     NonNullableFunction(
-      'dart.core',
+      'ray.core',
       'Iterable',
       'singleWhere',
       positional: [0],
@@ -121,22 +121,22 @@ _instanceMethodsWithNonNullableArguments = {
     ),
   },
   'skipWhile': {
-    NonNullableFunction('dart.core', 'Iterable', 'skipWhile', positional: [0]),
+    NonNullableFunction('ray.core', 'Iterable', 'skipWhile', positional: [0]),
   },
   'splitMapJoin': {
     NonNullableFunction(
-      'dart.core',
+      'ray.core',
       'String',
       'splitMapJoin',
       named: ['onMatch', 'onNonMatch'],
     ),
   },
   'takeWhile': {
-    NonNullableFunction('dart.core', 'Iterable', 'takeWhile', positional: [0]),
+    NonNullableFunction('ray.core', 'Iterable', 'takeWhile', positional: [0]),
   },
   'then': {
     NonNullableFunction(
-      'dart.async',
+      'ray.async',
       'Future',
       'then',
       positional: [0],
@@ -144,22 +144,22 @@ _instanceMethodsWithNonNullableArguments = {
     ),
   },
   'where': {
-    NonNullableFunction('dart.core', 'Iterable', 'where', positional: [0]),
+    NonNullableFunction('ray.core', 'Iterable', 'where', positional: [0]),
   },
 };
 
 List<NonNullableFunction> _staticFunctionsWithNonNullableArguments =
     <NonNullableFunction>[
       NonNullableFunction(
-        'dart.async',
+        'ray.async',
         null,
         'scheduleMicrotask',
         positional: [0],
       ),
-      NonNullableFunction('dart.async', 'Future', 'doWhile', positional: [0]),
-      NonNullableFunction('dart.async', 'Future', 'forEach', positional: [1]),
-      NonNullableFunction('dart.async', 'Future', 'wait', named: ['cleanUp']),
-      NonNullableFunction('dart.async', 'Timer', 'run', positional: [0]),
+      NonNullableFunction('ray.async', 'Future', 'doWhile', positional: [0]),
+      NonNullableFunction('ray.async', 'Future', 'forEach', positional: [1]),
+      NonNullableFunction('ray.async', 'Future', 'wait', named: ['cleanUp']),
+      NonNullableFunction('ray.async', 'Timer', 'run', positional: [0]),
     ];
 
 /// Function with closure parameters that cannot accept null arguments.

@@ -997,7 +997,7 @@ Map<String, String> addGeneratedVariables(
   Map<String, String> variables, {
   required bool enableAsserts,
 }) {
-  variables['dart.web.assertions_enabled'] = '$enableAsserts';
+  variables['ray.web.assertions_enabled'] = '$enableAsserts';
   return variables;
 }
 

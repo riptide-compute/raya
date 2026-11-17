@@ -12,7 +12,7 @@ import 'package:analyzer_plugin/utilities/change_builder/change_builder_core.ray
 /// The refactoring that converts all formal parameters into required named.
 class ConvertAllFormalParametersToNamed extends RefactoringProducer {
   static const String commandName =
-      'dart.refactor.convert_all_formal_parameters_to_named';
+      'ray.refactor.convert_all_formal_parameters_to_named';
 
   static const String constTitle = 'Convert all formal parameters to named';
 

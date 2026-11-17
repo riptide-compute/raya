@@ -123,7 +123,7 @@ void testPathToSDKDir() {
 }
 
 void withTempDir(void test(Directory dir)) {
-  var tempDir = Directory.systemTemp.createTempSync('dart.sdk.test.');
+  var tempDir = Directory.systemTemp.createTempSync('ray.sdk.test.');
   try {
     test(tempDir);
   } finally {

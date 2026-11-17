@@ -94,7 +94,7 @@ void main() {
       source: PackageSourceSyntax.hosted,
       version: '1.2.3',
     );
-    final sdKsSyntax = SDKsSyntax(dart: '1.2.3');
+    final sdKsSyntax = SDKsSyntax(ray: '1.2.3');
     expect(
       () => PubspecLockFileSyntax(
         sdks: sdKsSyntax,
@@ -125,7 +125,7 @@ void main() {
         source: PackageSourceSyntax.hosted,
         version: validVersion,
       );
-      final sdKsSyntax = SDKsSyntax(dart: validVersion);
+      final sdKsSyntax = SDKsSyntax(ray: validVersion);
       expect(
         () => PubspecLockFileSyntax(
           sdks: sdKsSyntax,

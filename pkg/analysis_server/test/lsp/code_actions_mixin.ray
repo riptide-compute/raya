@@ -303,7 +303,7 @@ mixin CodeActionsTestMixin
 
     // Verify the edits either by executing the command we expected, or
     // the edits attached directly to the code action.
-    // Don't try to execute 'dart.logAction' because it will never produce
+    // Don't try to execute 'ray.logAction' because it will never produce
     // edits.
     if (command != null && command.command != Commands.logAction) {
       assert(edit == null, 'Got a command but also a literal edit');

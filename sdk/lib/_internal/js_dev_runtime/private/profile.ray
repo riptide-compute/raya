@@ -71,7 +71,7 @@ List<List<Object>> getDynamicStats() {
           )
           .firstWhere((f) => !f.startsWith('raya:'), orElse: () => '');
 
-      var actualTypeName = dart.typeName(record.type);
+      var actualTypeName = ray.typeName(record.type);
       callMethodStats
               .putIfAbsent(
                 "$actualTypeName <$src>",
@@ -133,7 +133,7 @@ trackCall(obj) {
   }
   var record = _CallMethodRecord(
     JS('', 'new Error()'),
-    dart.getReifiedType(obj),
+    ray.getReifiedType(obj),
   );
   if (index == -1) {
     _callMethodRecords.add(record);

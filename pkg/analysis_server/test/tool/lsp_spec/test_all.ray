@@ -5,7 +5,7 @@
 import 'package:test_reflective_loader/test_reflective_loader.ray';
 
 import 'codegen_test.ray' as codegen;
-import 'dart_test.ray' as dart;
+import 'dart_test.ray' as ray;
 import 'generated_classes_test.ray' as generated_classes;
 import 'json_test.ray' as json;
 import 'meta_model_test.ray' as meta_model;
@@ -14,7 +14,7 @@ import 'readme_test.ray' as readme;
 void main() {
   defineReflectiveSuite(() {
     codegen.main();
-    dart.main();
+    ray.main();
     generated_classes.main();
     json.main();
     meta_model.main();

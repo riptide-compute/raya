@@ -59,7 +59,7 @@ void main() {
     group('When default build settings defined', () {
       late final strategy = FakeStrategy(
         FakeAssetReader(),
-        buildSettings: const TestBuildSettings.dart(),
+        buildSettings: const TestBuildSettings.ray(),
       );
 
       test('uses the default app entrypoint', () {

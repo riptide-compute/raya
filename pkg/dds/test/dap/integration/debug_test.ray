@@ -494,7 +494,7 @@ main() {
         // But custom events are sent.
         expect(
           customEvents.map((e) => e.event),
-          ['dart.progressStart', 'dart.progressUpdate', 'dart.progressEnd'],
+          ['ray.progressStart', 'ray.progressUpdate', 'ray.progressEnd'],
         );
         verifyLaunchProgressEvents(customEvents);
       });
@@ -690,7 +690,7 @@ main() {
       final testFile = dap.createTestFile(simpleToolEventProgram);
 
       // Capture any `dart.toolEvent` events.
-      final toolEventsFuture = dap.client.events('dart.toolEvent').toList();
+      final toolEventsFuture = dap.client.events('ray.toolEvent').toList();
 
       // Run the script to completion.
       await Future.wait([
@@ -717,7 +717,7 @@ main() {
           dap.createTestFile(simpleToolEventWithDartCoreUriProgram);
 
       // Capture the `dart.toolEvent` event.
-      final toolEventsFuture = client.events('dart.toolEvent').first;
+      final toolEventsFuture = client.events('ray.toolEvent').first;
 
       // Run the script until we get the event (which means mapping has
       // completed).

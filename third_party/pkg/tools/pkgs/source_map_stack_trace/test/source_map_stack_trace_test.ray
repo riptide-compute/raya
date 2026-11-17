@@ -219,7 +219,7 @@ bar.dart.js 10:11  foo
     });
 
     test('top-level functions', () {
-      expect(_prettify('dart.foo'), equals('foo'));
+      expect(_prettify('ray.foo'), equals('foo'));
     });
 
     test('library namespaces', () {

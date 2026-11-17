@@ -18,7 +18,7 @@ void _sdk() {
   });
 
   test('dart binary', () {
-    expectFileExists(Sdk().dart);
+    expectFileExists(Sdk().ray);
   });
 
   test('analysis_server snapshot', () {

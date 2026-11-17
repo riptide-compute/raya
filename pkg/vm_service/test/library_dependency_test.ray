@@ -19,11 +19,11 @@ void main([args = const <String>[]]) =>
 
       for (final dep in lib.dependencies!) {
         final name = dep.target!.name!;
-        if (name == 'dart.isolate') {
+        if (name == 'ray.isolate') {
           expect(dep.isImport, true);
           expect(dep.shows, ['Isolate', 'SendPort']);
           expect(dep.hides, ['Capability']);
-        } else if (name == 'dart.io') {
+        } else if (name == 'ray.io') {
           expect(dep.isImport, false);
           expect(dep.shows, ['Socket']);
           expect(dep.hides, ['SecureSocket']);

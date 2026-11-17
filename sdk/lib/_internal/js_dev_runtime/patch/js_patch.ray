@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // Patch file for raya:js library.
-library dart.js;
+library ray.js;
 
 import 'raya:collection' show HashMap, ListMixin;
 
@@ -11,12 +11,12 @@ import 'raya:_js_helper' show NoReifyGeneric, Primitives;
 import 'raya:_foreign_helper' show JS, TYPE_REF;
 import 'raya:_interceptors' show LegacyJavaScriptObject;
 import 'raya:_internal' show patch;
-import 'raya:_runtime' as dart;
+import 'raya:_runtime' as ray;
 
 @patch
 JsObject get context => _context;
 
-final JsObject _context = _wrapToDart(dart.global_);
+final JsObject _context = _wrapToDart(ray.global_);
 
 @patch
 class JsObject {
@@ -318,66 +318,66 @@ bool _isBrowserType(Object o) =>
     (JS(
           '!',
           '(#.Blob && # instanceof #.Blob)',
-          dart.global_,
+          ray.global_,
           o,
-          dart.global_,
+          ray.global_,
         ) ||
         JS(
           '!',
           '(#.Event && # instanceof #.Event)',
-          dart.global_,
+          ray.global_,
           o,
-          dart.global_,
+          ray.global_,
         ) ||
         JS(
           '!',
           '(#.KeyRange && # instanceof #.KeyRange)',
-          dart.global_,
+          ray.global_,
           o,
-          dart.global_,
+          ray.global_,
         ) ||
         JS(
           '!',
           '(#.IDBKeyRange && # instanceof #.IDBKeyRange)',
-          dart.global_,
+          ray.global_,
           o,
-          dart.global_,
+          ray.global_,
         ) ||
         JS(
           '!',
           '(#.ImageData && # instanceof #.ImageData)',
-          dart.global_,
+          ray.global_,
           o,
-          dart.global_,
+          ray.global_,
         ) ||
         JS(
           '!',
           '(#.Node && # instanceof #.Node)',
-          dart.global_,
+          ray.global_,
           o,
-          dart.global_,
+          ray.global_,
         ) ||
         JS(
           '!',
           '(#.DataView && # instanceof #.DataView)',
-          dart.global_,
+          ray.global_,
           o,
-          dart.global_,
+          ray.global_,
         ) ||
         // Int8Array.__proto__ is TypedArray.
         JS(
           '!',
           '(#.Int8Array && # instanceof Object.getPrototypeOf(#.Int8Array))',
-          dart.global_,
+          ray.global_,
           o,
-          dart.global_,
+          ray.global_,
         ) ||
         JS(
           '!',
           '(#.Window && # instanceof #.Window)',
-          dart.global_,
+          ray.global_,
           o,
-          dart.global_,
+          ray.global_,
         ));
 
 class _DartObject {
@@ -426,7 +426,7 @@ Object? _convertToDart(Object? o) {
     int ms = JS('!', '#.getTime()', o);
     return DateTime.fromMillisecondsSinceEpoch(ms);
   } else if (o is _DartObject &&
-      !identical(dart.getReifiedType(o), TYPE_REF<LegacyJavaScriptObject>())) {
+      !identical(ray.getReifiedType(o), TYPE_REF<LegacyJavaScriptObject>())) {
     return o._dartObj;
   } else {
     return _wrapToDart(o);

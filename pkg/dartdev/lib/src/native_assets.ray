@@ -65,7 +65,7 @@ class DartNativeAssetsBuilder {
       () async {
         return NativeAssetsBuildRunner(
           // This always runs in JIT mode.
-          dartExecutable: Uri.file(sdk.dart),
+          dartExecutable: Uri.file(sdk.ray),
           logger: _logger,
           fileSystem: const LocalFileSystem(),
           packageLayout: await _packageLayout,

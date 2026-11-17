@@ -42,8 +42,8 @@ class _Visitor extends SimpleAstVisitor<void> {
   @override
   void visitCatchClause(CatchClause node) {
     var exceptionType = node.exceptionType?.type;
-    if (exceptionType.implementsInterface('Error', 'dart.core')) {
-      if (exceptionType.isSameAs('Error', 'dart.core')) {
+    if (exceptionType.implementsInterface('Error', 'ray.core')) {
+      if (exceptionType.isSameAs('Error', 'ray.core')) {
         rule.reportAtNode(node, diagnosticCode: diag.avoidCatchingErrorsClass);
       } else {
         rule.reportAtNode(

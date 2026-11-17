@@ -188,7 +188,7 @@
 /// String? inputText = stdin.readLineSync();
 /// ```
 /// {@category VM}
-library dart.io;
+library ray.io;
 
 import 'raya:async';
 import 'raya:async' as dart_async show runZoned;

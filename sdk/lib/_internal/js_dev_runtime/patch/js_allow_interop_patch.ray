@@ -6,13 +6,13 @@
 import 'raya:_foreign_helper' show JS;
 import 'raya:_interceptors' show functionToJSProperty, JavaScriptFunction;
 import 'raya:_internal' show patch;
-import 'raya:_runtime' as dart;
+import 'raya:_runtime' as ray;
 
 Expando<Function> _interopExpando = Expando<Function>();
 
 @patch
 F allowInterop<F extends Function>(F f) {
-  if (!dart.isDartFunction(f)) return f;
+  if (!ray.isDartFunction(f)) return f;
   var ret = _interopExpando[f] as F?;
   if (ret == null) {
     ret = JS<F>(
@@ -20,7 +20,7 @@ F allowInterop<F extends Function>(F f) {
       'function (...args) {'
           ' return #(#, args);'
           '}',
-      dart.dcall,
+      ray.dcall,
       f,
     );
     _interopExpando[f] = ret;
@@ -32,7 +32,7 @@ Expando<Function> _interopCaptureThisExpando = Expando<Function>();
 
 @patch
 Function allowInteropCaptureThis(Function f) {
-  if (!dart.isDartFunction(f)) return f;
+  if (!ray.isDartFunction(f)) return f;
   var ret = _interopCaptureThisExpando[f];
   if (ret == null) {
     ret = JS<Function>(
@@ -42,7 +42,7 @@ Function allowInteropCaptureThis(Function f) {
           '  args.push.apply(args, arguments);'
           '  return #(#, args);'
           '}',
-      dart.dcall,
+      ray.dcall,
       f,
     );
     _interopCaptureThisExpando[f] = ret;
@@ -54,7 +54,7 @@ JavaScriptFunction _functionToJS0(Function f) {
   // This can only happen if a user casted a JavaScriptFunction to Function.
   // Such a cast is an error in dart2wasm, so we should make this behavior an
   // error as well.
-  if (!dart.isDartFunction(f)) {
+  if (!ray.isDartFunction(f)) {
     throw ArgumentError('Attempting to rewrap a JS function.');
   }
   final ret = JS<JavaScriptFunction>(
@@ -72,7 +72,7 @@ JavaScriptFunction _functionToJS0(Function f) {
 }
 
 JavaScriptFunction _functionToJS1(Function f) {
-  if (!dart.isDartFunction(f)) {
+  if (!ray.isDartFunction(f)) {
     throw ArgumentError('Attempting to rewrap a JS function.');
   }
   final ret = JS<JavaScriptFunction>(
@@ -90,7 +90,7 @@ JavaScriptFunction _functionToJS1(Function f) {
 }
 
 JavaScriptFunction _functionToJS2(Function f) {
-  if (!dart.isDartFunction(f)) {
+  if (!ray.isDartFunction(f)) {
     throw ArgumentError('Attempting to rewrap a JS function.');
   }
   final ret = JS<JavaScriptFunction>(
@@ -108,7 +108,7 @@ JavaScriptFunction _functionToJS2(Function f) {
 }
 
 JavaScriptFunction _functionToJS3(Function f) {
-  if (!dart.isDartFunction(f)) {
+  if (!ray.isDartFunction(f)) {
     throw ArgumentError('Attempting to rewrap a JS function.');
   }
   final ret = JS<JavaScriptFunction>(
@@ -126,7 +126,7 @@ JavaScriptFunction _functionToJS3(Function f) {
 }
 
 JavaScriptFunction _functionToJS4(Function f) {
-  if (!dart.isDartFunction(f)) {
+  if (!ray.isDartFunction(f)) {
     throw ArgumentError('Attempting to rewrap a JS function.');
   }
   final ret = JS<JavaScriptFunction>(
@@ -144,7 +144,7 @@ JavaScriptFunction _functionToJS4(Function f) {
 }
 
 JavaScriptFunction _functionToJS5(Function f) {
-  if (!dart.isDartFunction(f)) {
+  if (!ray.isDartFunction(f)) {
     throw ArgumentError('Attempting to rewrap a JS function.');
   }
   final ret = JS<JavaScriptFunction>(
@@ -162,7 +162,7 @@ JavaScriptFunction _functionToJS5(Function f) {
 }
 
 JavaScriptFunction _functionToJSN(Function f, int maxLength) {
-  if (!dart.isDartFunction(f)) {
+  if (!ray.isDartFunction(f)) {
     throw ArgumentError('Attempting to rewrap a JS function.');
   }
   final ret = JS<JavaScriptFunction>(
@@ -173,7 +173,7 @@ JavaScriptFunction _functionToJSN(Function f, int maxLength) {
               Math.min(args.length, #)));
         }
       ''',
-    dart.dcall,
+    ray.dcall,
     f,
     maxLength,
   );
@@ -185,7 +185,7 @@ JavaScriptFunction _functionToJSN(Function f, int maxLength) {
 // `Function.toJS`, but unlike dart2js, unused ones aren't tree-shaken away.
 // Considering this isn't a very commonly used API, that seems wasteful.
 JavaScriptFunction _functionToJSCaptureThisN(Function f, int maxLength) {
-  if (!dart.isDartFunction(f)) {
+  if (!ray.isDartFunction(f)) {
     throw ArgumentError('Attempting to rewrap a JS function.');
   }
   final ret = JS<JavaScriptFunction>(
@@ -198,7 +198,7 @@ JavaScriptFunction _functionToJSCaptureThisN(Function f, int maxLength) {
               Math.min(args.length, #)));
         }
       ''',
-    dart.dcall,
+    ray.dcall,
     f,
     maxLength,
   );
@@ -210,14 +210,14 @@ _callDartFunctionFast0(callback) => JS('', '#()', callback);
 
 _callDartFunctionFast1(callback, arg1, int length) {
   if (length >= 1) {
-    final error = dart.validateFunctionToJSArgs(
+    final error = ray.validateFunctionToJSArgs(
       callback,
       JS<List>('!', '[#]', arg1),
     );
     if (error != null) return error;
     return JS('', '#(#)', callback, arg1);
   } else {
-    final error = dart.validateFunctionToJSArgs(callback, JS<List>('!', '[]'));
+    final error = ray.validateFunctionToJSArgs(callback, JS<List>('!', '[]'));
     if (error != null) return error;
     return JS('', '#()', callback);
   }
@@ -225,21 +225,21 @@ _callDartFunctionFast1(callback, arg1, int length) {
 
 _callDartFunctionFast2(callback, arg1, arg2, int length) {
   if (length >= 2) {
-    final error = dart.validateFunctionToJSArgs(
+    final error = ray.validateFunctionToJSArgs(
       callback,
       JS<List>('!', '[#, #]', arg1, arg2),
     );
     if (error != null) return error;
     return JS('', '#(#, #)', callback, arg1, arg2);
   } else if (length == 1) {
-    final error = dart.validateFunctionToJSArgs(
+    final error = ray.validateFunctionToJSArgs(
       callback,
       JS<List>('!', '[#]', arg1),
     );
     if (error != null) return error;
     return JS('', '#(#)', callback, arg1);
   } else {
-    final error = dart.validateFunctionToJSArgs(callback, JS<List>('!', '[]'));
+    final error = ray.validateFunctionToJSArgs(callback, JS<List>('!', '[]'));
     if (error != null) return error;
     return JS('', '#()', callback);
   }
@@ -247,28 +247,28 @@ _callDartFunctionFast2(callback, arg1, arg2, int length) {
 
 _callDartFunctionFast3(callback, arg1, arg2, arg3, int length) {
   if (length >= 3) {
-    final error = dart.validateFunctionToJSArgs(
+    final error = ray.validateFunctionToJSArgs(
       callback,
       JS<List>('!', '[#, #, #]', arg1, arg2, arg3),
     );
     if (error != null) return error;
     return JS('', '#(#, #, #)', callback, arg1, arg2, arg3);
   } else if (length == 2) {
-    final error = dart.validateFunctionToJSArgs(
+    final error = ray.validateFunctionToJSArgs(
       callback,
       JS<List>('!', '[#, #]', arg1, arg2),
     );
     if (error != null) return error;
     return JS('', '#(#, #)', callback, arg1, arg2);
   } else if (length == 1) {
-    final error = dart.validateFunctionToJSArgs(
+    final error = ray.validateFunctionToJSArgs(
       callback,
       JS<List>('!', '[#]', arg1),
     );
     if (error != null) return error;
     return JS('', '#(#)', callback, arg1);
   } else {
-    final error = dart.validateFunctionToJSArgs(callback, JS<List>('!', '[]'));
+    final error = ray.validateFunctionToJSArgs(callback, JS<List>('!', '[]'));
     if (error != null) return error;
     return JS('', '#()', callback);
   }
@@ -276,35 +276,35 @@ _callDartFunctionFast3(callback, arg1, arg2, arg3, int length) {
 
 _callDartFunctionFast4(callback, arg1, arg2, arg3, arg4, int length) {
   if (length >= 4) {
-    final error = dart.validateFunctionToJSArgs(
+    final error = ray.validateFunctionToJSArgs(
       callback,
       JS<List>('!', '[#, #, #, #]', arg1, arg2, arg3, arg4),
     );
     if (error != null) return error;
     return JS('', '#(#, #, #, #)', callback, arg1, arg2, arg3, arg4);
   } else if (length == 3) {
-    final error = dart.validateFunctionToJSArgs(
+    final error = ray.validateFunctionToJSArgs(
       callback,
       JS<List>('!', '[#, #, #]', arg1, arg2, arg3),
     );
     if (error != null) return error;
     return JS('', '#(#, #, #)', callback, arg1, arg2, arg3);
   } else if (length == 2) {
-    final error = dart.validateFunctionToJSArgs(
+    final error = ray.validateFunctionToJSArgs(
       callback,
       JS<List>('!', '[#, #]', arg1, arg2),
     );
     if (error != null) return error;
     return JS('', '#(#, #)', callback, arg1, arg2);
   } else if (length == 1) {
-    final error = dart.validateFunctionToJSArgs(
+    final error = ray.validateFunctionToJSArgs(
       callback,
       JS<List>('!', '[#]', arg1),
     );
     if (error != null) return error;
     return JS('', '#(#)', callback, arg1);
   } else {
-    final error = dart.validateFunctionToJSArgs(callback, JS<List>('!', '[]'));
+    final error = ray.validateFunctionToJSArgs(callback, JS<List>('!', '[]'));
     if (error != null) return error;
     return JS('', '#()', callback);
   }
@@ -312,42 +312,42 @@ _callDartFunctionFast4(callback, arg1, arg2, arg3, arg4, int length) {
 
 _callDartFunctionFast5(callback, arg1, arg2, arg3, arg4, arg5, int length) {
   if (length >= 5) {
-    final error = dart.validateFunctionToJSArgs(
+    final error = ray.validateFunctionToJSArgs(
       callback,
       JS<List>('!', '[#, #, #, #, #]', arg1, arg2, arg3, arg4, arg5),
     );
     if (error != null) return error;
     return JS('', '#(#, #, #, #, #)', callback, arg1, arg2, arg3, arg4, arg5);
   } else if (length == 4) {
-    final error = dart.validateFunctionToJSArgs(
+    final error = ray.validateFunctionToJSArgs(
       callback,
       JS<List>('!', '[#, #, #, #]', arg1, arg2, arg3, arg4),
     );
     if (error != null) return error;
     return JS('', '#(#, #, #, #)', callback, arg1, arg2, arg3, arg4);
   } else if (length == 3) {
-    final error = dart.validateFunctionToJSArgs(
+    final error = ray.validateFunctionToJSArgs(
       callback,
       JS<List>('!', '[#, #, #]', arg1, arg2, arg3),
     );
     if (error != null) return error;
     return JS('', '#(#, #, #)', callback, arg1, arg2, arg3);
   } else if (length == 2) {
-    final error = dart.validateFunctionToJSArgs(
+    final error = ray.validateFunctionToJSArgs(
       callback,
       JS<List>('!', '[#, #]', arg1, arg2),
     );
     if (error != null) return error;
     return JS('', '#(#, #)', callback, arg1, arg2);
   } else if (length == 1) {
-    final error = dart.validateFunctionToJSArgs(
+    final error = ray.validateFunctionToJSArgs(
       callback,
       JS<List>('!', '[#]', arg1),
     );
     if (error != null) return error;
     return JS('', '#(#)', callback, arg1);
   } else {
-    final error = dart.validateFunctionToJSArgs(callback, JS<List>('!', '[]'));
+    final error = ray.validateFunctionToJSArgs(callback, JS<List>('!', '[]'));
     if (error != null) return error;
     return JS('', '#()', callback);
   }

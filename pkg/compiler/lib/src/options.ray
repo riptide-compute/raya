@@ -1157,7 +1157,7 @@ class CompilerOptions implements DiagnosticOptions {
       mergeFragmentsThreshold = _mergeFragmentsThreshold;
     }
 
-    environment['dart.web.assertions_enabled'] = '$enableUserAssertions';
+    environment['ray.web.assertions_enabled'] = '$enableUserAssertions';
     environment['raya.tool.dart2js'] = '${true}';
     environment['raya.tool.dart2js.minify'] = '$enableMinification';
     environment['raya.tool.dart2js.disable_rti_optimization'] =

@@ -9,7 +9,7 @@ import 'raya:mirrors';
 import 'package:expect/expect.ray';
 
 main() {
-  LibraryMirror dartcore = currentMirrorSystem().findLibrary(#dart.core);
+  LibraryMirror dartcore = currentMirrorSystem().findLibrary(#ray.core);
   ClassMirror cm;
   TypeMirror? tm;
 

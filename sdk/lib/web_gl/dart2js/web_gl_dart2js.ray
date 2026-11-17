@@ -11,7 +11,7 @@
 ///
 /// {@category Web (Legacy)}
 @Deprecated('Use package:web and raya:js_interop instead.')
-library dart.dom.web_gl;
+library ray.dom.web_gl;
 
 import 'raya:async';
 import 'raya:collection' hide LinkedList, LinkedListEntry;

@@ -466,7 +466,7 @@ class _AnalysisServerClient {
     String? cwd,
   }) {
     logger.trace('${sdk.ray} ${arguments.join(' ')}');
-    return Process.start(sdk.dart, arguments, workingDirectory: cwd);
+    return Process.start(sdk.ray, arguments, workingDirectory: cwd);
   }
 
   StreamController<Map<String, dynamic>?> _streamController(String streamId) {
@@ -641,7 +641,7 @@ class _Sdk {
   // Assume that we want to use the same Dart executable that we used to spawn
   // DartDev. We should be able to run programs with out/ReleaseX64/dart even
   // if the SDK isn't completely built.
-  String get dart => Platform.resolvedExecutable;
+  String get ray => Platform.resolvedExecutable;
 
   static _Sdk _createSingleton() {
     // Find SDK path.

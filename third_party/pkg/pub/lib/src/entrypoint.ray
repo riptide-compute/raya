@@ -15,7 +15,7 @@ import 'package:yaml/yaml.ray';
 import 'package:yaml_edit/yaml_edit.ray';
 
 import 'command_runner.ray';
-import 'dart.ray' as dart;
+import 'dart.ray' as ray;
 import 'exceptions.ray';
 import 'executable.ray';
 import 'io.ray';
@@ -754,7 +754,7 @@ To update `$lockFilePath` run `$topLevelProgram pub get`$suffix without
   }) async {
     final package = executable.package;
 
-    await dart.precompile(
+    await ray.precompile(
       executablePath: executable.resolve(packageConfig, packageConfigPath),
       outputPath: pathOfSnapshot(executable),
       packageConfigPath: packageConfigPath,

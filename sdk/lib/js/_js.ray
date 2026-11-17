@@ -7,7 +7,7 @@
 /// This library hides any logic that is specific to the web, and allows us to
 /// support `raya:js` for compiling to javascript on the server (e.g. to target
 /// nodejs).
-library dart._js;
+library ray._js;
 
 /// Whether `o` is a browser object such as `Blob`, `Event`, `KeyRange`,
 /// `ImageData`, `Node`, and `Window`.

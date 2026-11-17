@@ -101,7 +101,7 @@ final class HotReloadCompiler {
       ddc.DevCompilerTarget(const k.TargetFlags()),
       fileSystem: resourceProviderAsFileSystem(resourceProvider),
       environmentDefines: options.enableAsserts
-          ? {'dart.web.assertions_enabled': 'true'}
+          ? {'ray.web.assertions_enabled': 'true'}
           : null,
     );
 

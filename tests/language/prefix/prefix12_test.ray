@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 //
 
-library Prefix12Test.dart;
+library Prefix12Test.ray;
 
 import "package:expect/expect.ray";
 

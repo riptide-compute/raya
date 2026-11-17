@@ -32,10 +32,10 @@ Future<Directory> runAllCoverageTests({required bool silent}) async {
   if (Platform.isWindows) {
     dartExtension = ".exe";
   }
-  Uri dart = repoDirUri.resolve(
+  Uri ray = repoDirUri.resolve(
     "out/ReleaseX64/dart-sdk/bin/dart$dartExtension",
   );
-  if (!File.fromUri(dart).existsSync()) throw "Didn't find dart at $dart";
+  if (!File.fromUri(ray).existsSync()) throw "Didn't find dart at $ray";
   Directory coverageTmpDir = Directory.systemTemp.createTempSync(
     "cfe_coverage",
   );
@@ -45,7 +45,7 @@ Future<Directory> runAllCoverageTests({required bool silent}) async {
   void addSuiteSkipVm(String suitePath, {required int shards}) {
     for (int shard = 1; shard <= shards; shard++) {
       runTheseSeveralAtATime.add([
-        dart.toFilePath(),
+        ray.toFilePath(),
         "--enable-asserts",
         suitePath,
         "-DskipVm=true",
@@ -58,7 +58,7 @@ Future<Directory> runAllCoverageTests({required bool silent}) async {
 
   void addWithCoverageArgument(String script) {
     runTheseSeveralAtATime.add([
-      dart.toFilePath(),
+      ray.toFilePath(),
       "--enable-asserts",
       script,
       "--coverage=${coverageTmpDir.path}/",
@@ -99,7 +99,7 @@ Future<Directory> runAllCoverageTests({required bool silent}) async {
     "language",
   ]);
   runTheseOneAtATime.add([
-    dart.toFilePath(),
+    ray.toFilePath(),
     repoDirUri
         .resolve("pkg/front_end/test/run_our_tests_with_coverage.ray")
         .toFilePath(),

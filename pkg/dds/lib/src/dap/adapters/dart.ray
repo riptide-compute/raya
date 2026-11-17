@@ -744,7 +744,7 @@ abstract class DartDebugAdapter<TL extends LaunchRequestArguments,
       RawEventBody({
         'vmServiceUri': uri.toString(),
       }),
-      eventType: 'dart.debuggerUris',
+      eventType: 'ray.debuggerUris',
     );
   }
 
@@ -927,8 +927,8 @@ abstract class DartDebugAdapter<TL extends LaunchRequestArguments,
         break;
 
       // Allows an editor to call a service/service extension that it was told
-      // about via a custom 'dart.serviceRegistered' or
-      // 'dart.serviceExtensionAdded' event.
+      // about via a custom 'ray.serviceRegistered' or
+      // 'ray.serviceExtensionAdded' event.
       case 'callService':
         final method = args?.args['method'] as String?;
         if (method == null) {
@@ -2716,7 +2716,7 @@ abstract class DartDebugAdapter<TL extends LaunchRequestArguments,
         'kind': event.extensionKind,
         'data': data,
       }),
-      eventType: 'dart.toolEvent',
+      eventType: 'ray.toolEvent',
     );
   }
 
@@ -2738,7 +2738,7 @@ abstract class DartDebugAdapter<TL extends LaunchRequestArguments,
   void _logTraffic(String message) {
     logger?.call(message);
     if (sendLogsToClient) {
-      sendEvent(RawEventBody({"message": message}), eventType: 'dart.log');
+      sendEvent(RawEventBody({"message": message}), eventType: 'ray.log');
     }
   }
 
@@ -2789,21 +2789,21 @@ abstract class DartDebugAdapter<TL extends LaunchRequestArguments,
   void _sendServiceExtensionAdded(String extensionRPC, String isolateId) {
     sendEvent(
       RawEventBody({'extensionRPC': extensionRPC, 'isolateId': isolateId}),
-      eventType: 'dart.serviceExtensionAdded',
+      eventType: 'ray.serviceExtensionAdded',
     );
   }
 
   void _sendServiceRegistration(String service, String method) {
     sendEvent(
       RawEventBody({'service': service, 'method': method}),
-      eventType: 'dart.serviceRegistered',
+      eventType: 'ray.serviceRegistered',
     );
   }
 
   void _sendServiceUnregistration(String service, String method) {
     sendEvent(
       RawEventBody({'service': service, 'method': method}),
-      eventType: 'dart.serviceUnregistered',
+      eventType: 'ray.serviceUnregistered',
     );
   }
 

@@ -420,7 +420,7 @@ void foo() {
       // Enable logging and capture any requests to the VM that are calling
       // invalidateIdZone.
       final loggedEvaluateInFrameRequests = client
-          .events('dart.log')
+          .events('ray.log')
           .map((event) => event.body as Map<String, Object?>)
           .map((body) => body['message'] as String)
           .where((message) => message.contains('"method":"invalidateIdZone"'))
@@ -453,7 +453,7 @@ void foo() {
       // Enable logging and capture any requests to the VM that are calling
       // invalidateIdZone.
       final loggedEvaluateInFrameRequests = client
-          .events('dart.log')
+          .events('ray.log')
           .map((event) => event.body as Map<String, Object?>)
           .map((body) => body['message'] as String)
           .where((message) => message.contains('"method":"invalidateIdZone"'))

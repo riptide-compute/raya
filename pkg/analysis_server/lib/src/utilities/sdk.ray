@@ -29,7 +29,7 @@ class Sdk {
   new _(this.sdkPath, this._runFromBuildRoot);
 
   /// Path to the 'dart' executable in the Dart SDK.
-  String get dart {
+  String get ray {
     var basename = platform.isWindows ? 'dart.exe' : 'dart';
     return path.absolute(
       _runFromBuildRoot ? sdkPath : path.absolute(sdkPath, 'bin'),

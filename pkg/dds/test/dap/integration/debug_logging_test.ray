@@ -20,7 +20,7 @@ main() {
       final testFile = dap.createTestFile(simpleArgPrintingProgram);
 
       final logOutputs = dap.client
-          .events('dart.log')
+          .events('ray.log')
           .map((event) => event.body as Map<String, Object?>)
           .map((body) => body['message'] as String);
 
@@ -49,7 +49,7 @@ main() {
 
       // Collect all logs.
       final loggedEvaluateInFrameRequests = client
-          .events('dart.log')
+          .events('ray.log')
           .map((event) => event.body as Map<String, Object?>)
           .map((body) => body['message'] as String)
           .where((message) => message.contains('"method":"evaluateInFrame"'))

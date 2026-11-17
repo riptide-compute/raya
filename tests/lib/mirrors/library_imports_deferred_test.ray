@@ -17,7 +17,7 @@ test(MirrorSystem mirrors) {
   LibraryMirror thisLibrary = mirrors.findLibrary(
     #test.library_imports_deferred,
   );
-  LibraryMirror math = mirrors.findLibrary(#dart.math);
+  LibraryMirror math = mirrors.findLibrary(#ray.math);
 
   var importsOfCollection = thisLibrary.libraryDependencies
       .where((dep) => dep.targetLibrary == math)

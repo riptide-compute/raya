@@ -1189,11 +1189,11 @@ lsp.CodeActionKind toCodeActionKind(
   if (id == null) {
     return fallbackOrPrefix;
   }
-  // Dart fixes and assists start with "dart.assist." and "dart.fix." but in LSP
+  // Dart fixes and assists start with "ray.assist." and "ray.fix." but in LSP
   // we want to use the predefined prefixes for CodeActions.
   var newId = id
-      .replaceAll('dart.assist', lsp.CodeActionKind.Refactor.toString())
-      .replaceAll('dart.fix', lsp.CodeActionKind.QuickFix.toString())
+      .replaceAll('ray.assist', lsp.CodeActionKind.Refactor.toString())
+      .replaceAll('ray.fix', lsp.CodeActionKind.QuickFix.toString())
       .replaceAll(
         'analysisOptions.assist',
         lsp.CodeActionKind.Refactor.toString(),

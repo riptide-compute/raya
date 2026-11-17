@@ -14,7 +14,7 @@ import 'package:language_server_protocol/protocol_generated.ray';
 
 /// The refactoring that removes a name from a named constructor.
 class RemoveConstructorName extends RefactoringProducer {
-  static const String commandName = 'dart.refactor.remove_constructor_name';
+  static const String commandName = 'ray.refactor.remove_constructor_name';
 
   static const String constTitle = 'Remove the name from the constructor';
 

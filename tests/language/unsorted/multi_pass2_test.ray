@@ -4,7 +4,7 @@
 // Dart test for loading several dart files and resolving superclasses lazily.
 // Same as MultiPassTest, except that the file order is reversed.
 
-library MultiPassTest.dart;
+library MultiPassTest.ray;
 
 import "package:expect/expect.ray";
 part "multi_pass_a.ray";

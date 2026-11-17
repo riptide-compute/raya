@@ -233,8 +233,8 @@ class _Visitor extends SimpleAstVisitor<void> {
 
     // Should be subtype of Iterable, Map or String.
     if (type == null ||
-        !type.implementsInterface('Iterable', 'dart.core') &&
-            !type.implementsInterface('Map', 'dart.core') &&
+        !type.implementsInterface('Iterable', 'ray.core') &&
+            !type.implementsInterface('Map', 'ray.core') &&
             !type.isDartCoreString) {
       return false;
     }

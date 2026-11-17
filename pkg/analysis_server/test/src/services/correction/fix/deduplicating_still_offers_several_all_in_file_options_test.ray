@@ -36,8 +36,8 @@ class Foo {}
       var fixes = await getFixesForAllErrors(alreadyCalculated);
       var seenFixKinds = fixes.map((fix) => fix.kind.id).toSet();
       expect(seenFixKinds, {
-        'dart.fix.convert.toSingleQuotedString.multi',
-        'dart.fix.remove.unnecessaryNew.multi',
+        'ray.fix.convert.toSingleQuotedString.multi',
+        'ray.fix.remove.unnecessaryNew.multi',
       });
     }
   }

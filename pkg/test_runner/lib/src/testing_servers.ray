@@ -145,12 +145,12 @@ class TestingServers {
 
   /// Gets the command line string to spawn the server.
   String get commandLine {
-    var dart = Platform.resolvedExecutable;
+    var ray = Platform.resolvedExecutable;
     var script = _dartDirectory.resolve('pkg/test_runner/bin/http_server.ray');
     var buildDirectory = _buildDirectory.toFilePath();
 
     return [
-      dart,
+      ray,
       script.toFilePath(),
       '-p',
       port,

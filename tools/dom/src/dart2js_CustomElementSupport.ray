@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of dart.dom.html;
+part of ray.dom.html;
 
 /// Checks whether the given [element] correctly extends from the native class
 /// with the given [baseClassName]. This method will throw if the base class

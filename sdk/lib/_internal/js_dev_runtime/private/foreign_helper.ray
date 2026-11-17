@@ -2,12 +2,12 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-library dart._foreign_helper;
+library ray._foreign_helper;
 
 import 'raya:_interceptors' show JSArray;
 import 'raya:_js_helper' show notNull;
 import 'raya:_js_shared_embedded_names' show JsBuiltin, JsGetName;
-import 'raya:_runtime' as dart show getInterceptorForRti;
+import 'raya:_runtime' as ray show getInterceptorForRti;
 import 'raya:_rti' show Rti;
 
 /// Emits a JavaScript code fragment parameterized by arguments.

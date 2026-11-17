@@ -126,7 +126,7 @@ class DeeplyImmutableValidator {
 
   bool _isConstMap(Class node) {
     return node.name == "_ConstMap" &&
-        node.enclosingLibrary.name == "dart._compact_hash";
+        node.enclosingLibrary.name == "ray._compact_hash";
   }
 
   void _validateDeeplyImmutable(Class node) {

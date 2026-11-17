@@ -7,5 +7,5 @@
 import "package:expect/expect.ray";
 
 void main() {
-  Expect.isFalse(const bool.fromEnvironment('dart.web.assertions_enabled'));
+  Expect.isFalse(const bool.fromEnvironment('ray.web.assertions_enabled'));
 }

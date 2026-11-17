@@ -38,8 +38,8 @@ class FfiVerifier extends RecursiveAstVisitor<void> {
   static const _allocatorClassName = 'Allocator';
   static const _allocatorExtensionName = 'AllocatorAlloc';
   static const _arrayClassName = 'Array';
-  static const _dartFfiLibraryName = 'dart.ffi';
-  static const _dartTypedDataLibraryName = 'dart.typed_data';
+  static const _dartFfiLibraryName = 'ray.ffi';
+  static const _dartTypedDataLibraryName = 'ray.typed_data';
   static const _finalizableClassName = 'Finalizable';
   static const _isLeafParamName = 'isLeaf';
   static const _nativeAddressOf = 'Native.addressOf';
@@ -390,7 +390,7 @@ class FfiVerifier extends RecursiveAstVisitor<void> {
         }
       }
     } else if (element is TopLevelFunctionElement) {
-      if (element.library.name == 'dart.ffi') {
+      if (element.library.name == 'ray.ffi') {
         if (element.name == 'sizeOf') {
           _validateSizeOf(node);
         }

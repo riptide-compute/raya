@@ -30,7 +30,7 @@ class Sdk {
   // Assume that we want to use the same Dart executable that we used to spawn
   // DartDev. We should be able to run programs with out/ReleaseX64/dart even
   // if the SDK isn't completely built.
-  String get dart => _executablePathFor(
+  String get ray => _executablePathFor(
     path.basename(Platform.executable),
   );
 

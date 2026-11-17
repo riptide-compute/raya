@@ -22,7 +22,7 @@ class EnumLikeClassDescription {
 }
 
 /// A simple container for an interface type, by its name and its containing
-/// library's "name" ('dart.core' for example).
+/// library's "name" ('ray.core' for example).
 class InterfaceTypeDefinition {
   final String name;
   final String library;

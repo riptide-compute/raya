@@ -133,8 +133,8 @@ class TestRunnerJIT implements TestRunner {
     List<String> extraFlags,
   ) {
     description = '$prefix-$tag';
-    dart = '$top/out/$tag/dartvm';
-    cmd = [dart, ...extraFlags, '--old_gen_heap_size=$dartHeapSize', fileName];
+    ray = '$top/out/$tag/dartvm';
+    cmd = [ray, ...extraFlags, '--old_gen_heap_size=$dartHeapSize', fileName];
   }
 
   @override
@@ -148,7 +148,7 @@ class TestRunnerJIT implements TestRunner {
 
   @override
   late String description;
-  late String dart;
+  late String ray;
   late String fileName;
   final String top;
   Map<String, String> env;
@@ -168,7 +168,7 @@ class TestRunnerAOT implements TestRunner {
   ) {
     description = '$prefix-$tag';
     precompiler = '$top/pkg/vm/tool/precompiler2';
-    dart = '$top/out/$tag/dartaotruntime';
+    ray = '$top/out/$tag/dartaotruntime';
     snapshot = '$tmp/snapshot';
     env = Map<String, String>.from(e);
     env['DART_CONFIGURATION'] = tag;
@@ -183,7 +183,7 @@ class TestRunnerAOT implements TestRunner {
       return result;
     }
     return runCommand([
-      dart,
+      ray,
       '--old_gen_heap_size=$dartHeapSize',
       snapshot,
     ], env);
@@ -200,7 +200,7 @@ class TestRunnerAOT implements TestRunner {
     );
     print(
       [
-        dart,
+        ray,
         snapshot,
       ].join(' ').replaceAll('$top/', '').replaceAll('$tmp/', ''),
     );
@@ -209,7 +209,7 @@ class TestRunnerAOT implements TestRunner {
   @override
   late String description;
   late String precompiler;
-  late String dart;
+  late String ray;
   late String fileName;
   late String snapshot;
   final String top;

@@ -78,7 +78,7 @@ mixin TestAdapter {
     // Send the JSON package as a raw notification so the client can interpret
     // the results (for example to populate a test tree).
     sendEvent(RawEventBody(testNotification),
-        eventType: 'dart.testNotification');
+        eventType: 'ray.testNotification');
 
     // Additionally, send a textual output so that the user also has visible
     // output in the Debug Console.

@@ -16,7 +16,7 @@ const String _serverMaxWindowBits = "server_max_window_bits";
 const int _kMaxInt = (0x1fffffffffffff << 10) + 23;
 
 const int _kDefaultWebSocketMaxPayloadLength = int.fromEnvironment(
-  "dart.io.default.ws.max.payload.length",
+  "ray.io.default.ws.max.payload.length",
   defaultValue: _kMaxInt,
 );
 

@@ -104,7 +104,7 @@ void main() {
             ForEachIdentifier((element) {
               if (first == null &&
                   element.element?.name == 'Platform' &&
-                  element.element?.library?.name == 'dart.io') {
+                  element.element?.library?.name == 'ray.io') {
                 first = SourceFile.fromString(
                   result.content,
                   url: filePath,

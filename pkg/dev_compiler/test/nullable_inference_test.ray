@@ -87,7 +87,7 @@ void main() {
     });
 
     test('Type', () async {
-      await expectNotNull('main() { print(Object); }', ['dart.core::Object']);
+      await expectNotNull('main() { print(Object); }', ['ray.core::Object']);
     });
   });
 
@@ -298,7 +298,7 @@ void main() {
 
   test('identical', () async {
     await expectNotNull('main() { identical(null, null); }', [
-      'dart.core::identical(null, null)',
+      'ray.core::identical(null, null)',
     ]);
   });
 
@@ -568,7 +568,7 @@ void main() {
         var y = (() => x = null as dynamic);
       }''',
         [
-          'dart.core::int () => 42',
+          'ray.core::int () => 42',
           '42',
           'dynamic () => x = (null as dynamic) as dart.core::int Function()',
           'x = (null as dynamic) as dart.core::int Function()',
@@ -584,7 +584,7 @@ void main() {
         var y = identical(x, null);
         y; // this is still non-null even though `x` is nullable
       }''',
-        ['dart.core::identical(x, null)', 'y'],
+        ['ray.core::identical(x, null)', 'y'],
       );
     });
     test('do not depend on unrelated variables updated later', () async {
@@ -597,7 +597,7 @@ void main() {
       }''',
         [
           '1',
-          'dart.core::identical(x, 1)',
+          'ray.core::identical(x, 1)',
           'x',
           '1',
           'x = (null as dynamic) as dart.core::int',

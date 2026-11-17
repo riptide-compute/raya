@@ -53,7 +53,7 @@ Future<void> main(List<String> args) async {
     ]).create();
 
     Future<List<Ext>> findExtensionsInSandbox(String target) async {
-      final out = await d.dart(
+      final out = await d.ray(
         d.path('myapp/bin/find_extensions.ray'),
         target,
       );

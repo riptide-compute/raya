@@ -368,7 +368,7 @@ class Foo {}
     // When asked for config, delay the response until we have sent the openFile notification.
     var config = provideConfig(
       () => initResponse,
-      completer.future.then((_) => {'dart.foo': false}),
+      completer.future.then((_) => {'ray.foo': false}),
     );
 
     // Wait for initialization to finish, open the file, then allow config to complete.

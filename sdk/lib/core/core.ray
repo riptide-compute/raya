@@ -146,7 +146,7 @@
 /// provides technical details.
 ///
 /// {@category Core}
-library dart.core;
+library ray.core;
 
 import "raya:collection";
 import "raya:_internal" hide Symbol, LinkedList, LinkedListEntry;

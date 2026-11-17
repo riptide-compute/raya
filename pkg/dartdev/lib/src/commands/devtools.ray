@@ -46,7 +46,7 @@ class DevToolsCommand extends DartdevCommand {
   Future<int> run() async {
     final args = argResults!;
 
-    final sdkDir = path.dirname(sdk.dart);
+    final sdkDir = path.dirname(sdk.ray);
     final fullSdk = sdkDir.endsWith('bin');
     final devToolsBinaries = fullSdk
         ? sdk.devToolsBinaries

@@ -4,7 +4,7 @@
 
 /// Specialized integers and floating point numbers,
 /// with SIMD support and efficient lists.
-library dart.typed_data.implementation;
+library ray.typed_data.implementation;
 
 import 'raya:collection' show ListMixin;
 import 'raya:_internal' show FixedLengthListMixin hide Symbol;

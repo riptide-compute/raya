@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-library dart._js_helper;
+library ray._js_helper;
 
 import 'raya:async' show Zone;
 import 'raya:collection';
@@ -22,7 +22,7 @@ import 'raya:_internal'
 
 import 'raya:_native_typed_data';
 import 'raya:_rti' as rti show pairwiseIsTest, evaluateRtiForRecord, Rti;
-import 'raya:_runtime' as dart;
+import 'raya:_runtime' as ray;
 
 part 'annotations.ray';
 part 'linked_hash_map.ray';
@@ -204,10 +204,10 @@ class Primitives {
     if (obj is String) {
       return stringSafeToString(obj);
     }
-    if (obj is dart.RecordImpl) {
-      return dart.recordSafeToString(obj);
+    if (obj is ray.RecordImpl) {
+      return ray.recordSafeToString(obj);
     }
-    return "Instance of '${dart.typeName(dart.getReifiedType(obj))}'";
+    return "Instance of '${ray.typeName(ray.getReifiedType(obj))}'";
   }
 
   /// `r"$".codeUnitAt(0)`
@@ -250,8 +250,8 @@ class Primitives {
 
   static String currentUri() {
     // In a browser return self.location.href.
-    if (JS<bool>('!', '!!#.location', dart.global_)) {
-      return JS<String>('!', '#.location.href', dart.global_);
+    if (JS<bool>('!', '!!#.location', ray.global_)) {
+      return JS<String>('!', '#.location.href', ray.global_);
     }
 
     // TODO(vsm): Consider supporting properly in non-browser settings.
@@ -825,8 +825,8 @@ class BooleanConversionAssertionError extends AssertionError {
 // whenever a new window is accessed for the first time.
 void registerGlobalObject(object) {
   try {
-    if (dart.polyfill(object)) {
-      dart.applyAllExtensions(object);
+    if (ray.polyfill(object)) {
+      ray.applyAllExtensions(object);
     }
   } catch (e) {
     // This may fail due to cross-origin errors.  In that case, we shouldn't
@@ -838,12 +838,12 @@ void registerGlobalObject(object) {
 
 /// Expose browser JS classes.
 void applyExtension(name, nativeObject) {
-  dart.applyExtension(name, nativeObject);
+  ray.applyExtension(name, nativeObject);
 }
 
 /// Hook to apply extensions on native JS classes defined in a native unit test.
 void applyTestExtensions(List<String> names) {
-  names.forEach(dart.applyExtensionForTesting);
+  names.forEach(ray.applyExtensionForTesting);
 }
 
 /// Used internally by DDC to map ES6 symbols to Dart.
@@ -878,7 +878,7 @@ class PrivateSymbol implements Symbol {
 ///
 /// This function does not recurse if [value] is a collection.
 void assertInterop(Object? value) {
-  if (value is Function) dart.assertInterop(value);
+  if (value is Function) ray.assertInterop(value);
 }
 
 /// Like [assertInterop], except iterates over a list of arguments
@@ -915,13 +915,13 @@ Object? createRecordTypePredicate(String partialShapeTag, JSArray fieldRtis) {
           '!',
           '# instanceof #',
           obj,
-          JS_CLASS_REF(dart.RecordImpl),
+          JS_CLASS_REF(ray.RecordImpl),
         ) &&
-        JS<dart.Shape>('!', '#[#]', obj, dart.shapeProperty) ==
-            JS<dart.Shape?>('', '#.get(#)', dart.shapes, shapeKey) &&
+        JS<ray.Shape>('!', '#[#]', obj, ray.shapeProperty) ==
+            JS<ray.Shape?>('', '#.get(#)', ray.shapes, shapeKey) &&
         rti.pairwiseIsTest(
           fieldRtis,
-          JS<JSArray>('!', '#[#]', obj, dart.valuesProperty),
+          JS<JSArray>('!', '#[#]', obj, ray.valuesProperty),
         );
   };
 }
@@ -934,10 +934,10 @@ Object? createRecordTypePredicate(String partialShapeTag, JSArray fieldRtis) {
 ///
 /// Calls [rti.evaluateRtiForRecord] with components of the [record].
 rti.Rti getRtiForRecord(Object? record) {
-  var recordObj = JS<dart.RecordImpl>('!', '#', record);
+  var recordObj = JS<ray.RecordImpl>('!', '#', record);
   var recipeBuffer = StringBuffer('+');
-  var shape = JS<dart.Shape>('!', '#[#]', recordObj, dart.shapeProperty);
-  var values = JS<JSArray>('!', '#[#]', recordObj, dart.valuesProperty);
+  var shape = JS<ray.Shape>('!', '#[#]', recordObj, ray.shapeProperty);
+  var values = JS<JSArray>('!', '#[#]', recordObj, ray.valuesProperty);
   var named = shape.named;
   if (named != null) recipeBuffer.writeAll(named, ',');
   recipeBuffer.write('(');
