@@ -246,12 +246,12 @@ class _Generator {
   }
 
   String get _outputPath {
-    final sourceWithoutDartOrDill = _sourcePath.replaceFirst(
-      RegExp(r'\.(dart|dill)$'),
+    final sourceWithoutExtension = _sourcePath.replaceFirst(
+      RegExp(r'\.(ray|dill)$'),
       '',
     );
     return _normalize(
-      _outputFile ?? _kind.appendFileExtension(sourceWithoutDartOrDill),
+      _outputFile ?? _kind.appendFileExtension(sourceWithoutExtension),
     )!;
   }
 

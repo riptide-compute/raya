@@ -315,10 +315,8 @@ class CompileKernelSnapshotCommand extends CompileSubcommandCommand {
     // Determine output file name.
     String? outputFile = args.option(outputFileOption.flag);
     if (outputFile == null) {
-      final inputWithoutDart = sourcePath.endsWith('.dart')
-          ? sourcePath.substring(0, sourcePath.length - 5)
-          : sourcePath;
-      outputFile = '$inputWithoutDart.dill';
+      final inputWithoutExtension = withoutRayaSourceExtension(sourcePath);
+      outputFile = '$inputWithoutExtension.dill';
     }
 
     log.stdout('Compiling $sourcePath to kernel file $outputFile.');
@@ -445,10 +443,8 @@ class CompileJitSnapshotCommand extends CompileSubcommandCommand {
     // Determine output file name.
     String? outputFile = args.option(outputFileOption.flag);
     if (outputFile == null) {
-      final inputWithoutDart = sourcePath.endsWith('.dart')
-          ? sourcePath.substring(0, sourcePath.length - 5)
-          : sourcePath;
-      outputFile = '$inputWithoutDart.jit';
+      final inputWithoutExtension = withoutRayaSourceExtension(sourcePath);
+      outputFile = '$inputWithoutExtension.jit';
     }
 
     if (!checkFileWriteable(outputFile)) {
@@ -974,10 +970,8 @@ class CompileWasmCommand extends CompileSubcommandCommand {
     // Determine output file name.
     String? outputFile = args.option(outputFileOption.flag);
     if (outputFile == null) {
-      final inputWithoutDart = sourcePath.endsWith('.dart')
-          ? sourcePath.substring(0, sourcePath.length - 5)
-          : sourcePath;
-      outputFile = '$inputWithoutDart.wasm';
+      final inputWithoutExtension = withoutRayaSourceExtension(sourcePath);
+      outputFile = '$inputWithoutExtension.wasm';
     }
 
     final outputFileBasename = path.withoutExtension(outputFile);

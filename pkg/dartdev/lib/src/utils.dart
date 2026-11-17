@@ -157,8 +157,15 @@ extension FileSystemEntityExtension on FileSystemEntity {
 
   String get basenameWithoutExtension => p.basenameWithoutExtension(path);
 
-  bool get isDartFile => this is File && p.extension(path) == '.dart';
+  bool get isDartFile => this is File && isRayaSource(path);
 }
+
+/// Raya source files end in `.ray`.
+bool isRayaSource(String path) => p.extension(path) == '.ray';
+
+/// [path] without its `.ray` extension.
+String withoutRayaSourceExtension(String path) =>
+    isRayaSource(path) ? p.withoutExtension(path) : path;
 
 /// Wraps [text] to the given [width], if provided.
 String wrapText(String text, {int? width}) {

@@ -792,6 +792,11 @@ class FragmentFactoryImpl implements FragmentFactory {
         query: Uri.encodeQueryComponent(uri),
       );
     }
+    // Raya: `raya:core` and the other `raya:` libraries are the platform
+    // libraries.
+    if (parsedUri.isScheme("raya")) {
+      parsedUri = parsedUri.replace(scheme: "dart");
+    }
     if (isPart && baseUri.isScheme("dart")) {
       // Coverage-ignore-block(suite): Not run.
       // Resolve using special rules for dart: URIs

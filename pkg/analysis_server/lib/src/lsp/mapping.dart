@@ -679,7 +679,7 @@ List<lsp.DiagnosticTag>? getDiagnosticTags(
 
 bool isDartDocument(lsp.TextDocumentIdentifier doc) => isDartUri(doc.uri);
 
-bool isDartUri(Uri uri) => uri.path.endsWith('.dart');
+bool isDartUri(Uri uri) => uri.path.endsWith('.ray');
 
 /// Creates a [lsp.LegacySnippetTextEdit] for a set of edits using Linked Edit
 /// Groups.
