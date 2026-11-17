@@ -21,3 +21,12 @@ Brought into Raya on 2026-11-17 (Raya is off upstream for good). Each was a sepa
 - web: https://dart.googlesource.com/web.git @ eb8c3fc61a1e35f48f865836c7c7342897d91bcc
 - webdriver: https://dart.googlesource.com/external/github.com/google/webdriver.dart.git @ 3a711ebb36871eac997c5d5d2429f7414873dc63
 - webkit_inspection_protocol: https://dart.googlesource.com/external/github.com/google/webkit_inspection_protocol.dart.git @ 762115a971d1968bc940454ad1e88d506d8c5640
+
+Removed on 2026-11-17 because nothing in Raya uses them: corpus, fake_async, file_testing, http2,
+http_client_conformance_tests, http_profile, leak_tracker, leak_tracker_testing, native_test_helpers,
+native_toolchain_c, oauth2, os_detect, process, the test integration packages (regression, spawn_hybrid, wasm),
+shelf_test_handler, stream_transform, swift2objc, test_case_selector.
+
+What is left: 64 packages compiled into the Raya SDK (pub, dart_style, args, path, yaml, http, async,
+collection, ...) and the test framework Raya's own tests run on (test, test_api, test_core, matcher, checks,
+test_reflective_loader and their dependencies). All of them are Raya code now and are converted with it.
