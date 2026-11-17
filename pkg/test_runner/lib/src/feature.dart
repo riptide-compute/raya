@@ -41,13 +41,29 @@ class Feature {
   /// names in function type named parameters.
   static const readableTypeStrings = Feature._("readable-type-strings");
 
+  /// Runs Dart on the JIT VM: `dart:mirrors`, loading code at run time and
+  /// the JIT's tiering (optimization counters, deoptimization).
+  ///
+  /// Raya (SP-017): a test whose subject only exists in the JIT says so with
+  /// `Requirements=jit` instead of a status-file skip for AOT.
+  static const jit = Feature._("jit");
+
+  /// An AddressSanitizer build (`--sanitizer=asan`). Raya (SP-017).
+  static const asan = Feature._("asan");
+
+  /// A ThreadSanitizer build (`--sanitizer=tsan`). Raya (SP-017).
+  static const tsan = Feature._("tsan");
+
   static const all = [
+    asan,
     checkedExplicitCasts,
     checkedImplicitDowncasts,
     checkedParameters,
+    jit,
     jsNumbers,
     nativeNumbers,
     readableTypeStrings,
+    tsan,
   ];
 
   final String name;

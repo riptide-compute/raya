@@ -146,11 +146,13 @@ class ObjectPointerVisitor;
   RW(Class, ffi_native_type_class)                                             \
   ARW_AR(WeakArray, symbol_table)                                              \
   ARW_AR(WeakArray, regexp_table)                                              \
-  RW(Array, canonical_types)                                                   \
-  RW(Array, canonical_function_types)                                          \
-  RW(Array, canonical_record_types)                                            \
-  RW(Array, canonical_type_parameters)                                         \
-  RW(Array, canonical_type_arguments)                                          \
+  /* Raya (SP-015): relaxed atomics, read by parallel AOT workers that do */  \
+  /* not hold the table's lock (IsOrderFreeTable in precompiler.cc). */        \
+  ARW_RELAXED(Array, canonical_types)                                          \
+  ARW_RELAXED(Array, canonical_function_types)                                 \
+  ARW_RELAXED(Array, canonical_record_types)                                   \
+  ARW_RELAXED(Array, canonical_type_parameters)                                \
+  ARW_RELAXED(Array, canonical_type_arguments)                                 \
   RW(Library, async_library)                                                   \
   RW(Library, core_library)                                                    \
   RW(Library, _compact_hash_library)                                           \
@@ -215,7 +217,7 @@ class ObjectPointerVisitor;
   RW(GrowableObjectArray, ffi_callback_code)                                   \
   ARW_AR(Class, typed_data_class)                                              \
   RW(Array, ffi_callback_functions)                                            \
-  /* Splart (SP-011, Splorbird): [Function, Smi mask, ...] for app      */     \
+  /* Raya (SP-011, Splorbird): [Function, Smi mask, ...] for app      */     \
   /* functions with an unboxed calling convention (see                  */     \
   /* SplorbirdUnboxedMask in object.cc).                                */     \
   RW(Array, splorbird_unboxed_conventions)                                     \
@@ -225,7 +227,7 @@ class ObjectPointerVisitor;
   RW(GrowableObjectArray, tag_table)                                           \
   RW(Array, obfuscation_map)                                                   \
   RW(Array, loading_unit_uris)                                                 \
-  /* Splart (SP-011): redirected functions with an unboxed convention.  */     \
+  /* Raya (SP-011): redirected functions with an unboxed convention.  */     \
   RW(Array, splorbird_unboxed_redirects)                                       \
   // Please remember the last entry must be referred in the 'to' function below.
 

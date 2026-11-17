@@ -44,22 +44,46 @@ class SecurityConfiguration {
 
   SecurityConfiguration({required this.secure});
 
-  Future<HttpServer> createServer({int backlog = 0}) => secure
-      ? HttpServer.bindSecure(HOST_NAME, 0, serverContext, backlog: backlog)
-      : HttpServer.bind(HOST_NAME, 0, backlog: backlog);
+  // Raya (SP-016): "localhost" is ::1 and 127.0.0.1. The server binds the
+  // first one only, and the same port number on the other family can belong
+  // to another process; a client connecting by name could reach it (a 403
+  // from an unrelated server on 127.0.0.1 while this one was on ::1). The
+  // client connects to the address the server bound, still named localhost
+  // in the URL and for certificate checks.
+  final Map<int, InternetAddress> _serverAddresses = {};
+
+  Future<HttpServer> createServer({int backlog = 0}) =>
+      (secure
+              ? HttpServer.bindSecure(
+                  HOST_NAME,
+                  0,
+                  serverContext,
+                  backlog: backlog,
+                )
+              : HttpServer.bind(HOST_NAME, 0, backlog: backlog))
+          .then((server) {
+            _serverAddresses[server.port] = server.address;
+            return server;
+          });
 
   Future<WebSocket> createClient(
     int port, {
     String? user,
     Map<String, Object>? headers,
     String? customUserAgent,
-  }) => WebSocket.connect(
-    '${secure ? "wss" : "ws"}://${user is Null ? "" : "$user@"}$HOST_NAME:$port/',
-    headers: headers,
-    customClient: secure
-        ? (HttpClient(context: clientContext)..userAgent = customUserAgent)
-        : null,
-  );
+  }) {
+    final address = _serverAddresses[port]!;
+    final client = HttpClient(context: secure ? clientContext : null)
+      ..connectionFactory = (uri, proxyHost, proxyPort) => secure
+          ? SecureSocket.startConnect(address, port, context: clientContext)
+          : Socket.startConnect(address, port);
+    if (secure) client.userAgent = customUserAgent;
+    return WebSocket.connect(
+      '${secure ? "wss" : "ws"}://${user is Null ? "" : "$user@"}$HOST_NAME:$port/',
+      headers: headers,
+      customClient: client,
+    );
+  }
 
   checkCloseStatus(webSocket, closeStatus, closeReason) {
     Expect.equals(

@@ -23,7 +23,7 @@ class BytecodeLoader {
   BytecodeLoader(Thread* thread, const TypedDataBase& binary);
   ~BytecodeLoader();
 
-  // Splart (SP-011, Splorbird): patch mode. Libraries the patch names that
+  // Raya (SP-011, Splorbird): patch mode. Libraries the patch names that
   // the release already has are merged: existing classes keep their layout
   // and get the patch's functions, which replace release functions of the
   // same name (SplorbirdPairs) or are added (new helpers); private names
@@ -128,7 +128,7 @@ class Reader : public ValueObject {
     Init();
   }
 
-  // Splart (SP-011): bounds are checked in every build; a bad Splorbird patch
+  // Raya (SP-011): bounds are checked in every build; a bad Splorbird patch
   // fails to load instead of reading out of bounds.
   DART_NORETURN static void OutOfBounds(intptr_t offset, intptr_t size);
   DART_FORCE_INLINE void Check(intptr_t offset, intptr_t n) const {
@@ -299,7 +299,7 @@ class BytecodeReaderHelper : public ValueObject {
   void ReadFieldDeclarations(const Class& cls, bool discard_fields);
   void ReadFunctionDeclarations(const Class& cls);
   void ReadClassDeclaration(const Class& cls);
-  // Splart (SP-011): patch mode, see BytecodeLoader::SetSplorbirdPatchMode.
+  // Raya (SP-011): patch mode, see BytecodeLoader::SetSplorbirdPatchMode.
   void ReadLibraryDeclarationForPatch(const Library& library);
   void ReadPatchClass(const Class& cls, intptr_t class_offset);
   void SplorbirdMergeFunctions(const Class& cls);
@@ -475,7 +475,7 @@ class BytecodeReaderHelper : public ValueObject {
 
   Reader reader_;
   Thread* const thread_;
-  // Splart (SP-011): reading the functions of a release class from a patch.
+  // Raya (SP-011): reading the functions of a release class from a patch.
   bool splorbird_patch_class_ = false;
   Zone* const zone_;
   BytecodeComponentData* bytecode_component_;

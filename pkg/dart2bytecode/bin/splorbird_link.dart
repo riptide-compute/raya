@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Splart (SP-010, Splorbird): links an iOS code-push patch. See
+// Raya (SP-010, Splorbird): links an iOS code-push patch. See
 // lib/splorbird_link.dart.
 //
 //   splorbird_link --platform vm_platform.dill --release release.dill
@@ -10,7 +10,7 @@
 //       [--report report.json] next.dill
 //
 // release.dill / next.dill: the release's and the new program's kernel
-// (gen_kernel --no-aot, same Splart, same flags). Exit 0: patch written; 1: the
+// (gen_kernel --no-aot, same Raya, same flags). Exit 0: patch written; 1: the
 // change needs a store release (the report says why); 2: bad usage.
 
 import 'dart:io';

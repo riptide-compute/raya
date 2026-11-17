@@ -1,4 +1,4 @@
-// Splart (SP-002, B3) benchmark: a loop-carried value that escapes after the
+// Raya (SP-002, B3) benchmark: a loop-carried value that escapes after the
 // loop (it is returned). Before re-materialization the escaping phi was left
 // alone and every step allocated; now the loop runs on field phis and the
 // value is allocated once, where it escapes. Needs its own `==` (identity is

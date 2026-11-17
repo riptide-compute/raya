@@ -3,6 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 import "dart:async";
+import "dart:convert";
 import "dart:io";
 import "dart:typed_data";
 
@@ -12,14 +13,19 @@ testAsync() async {
   final tmp = await Directory.systemTemp.createTemp("non_utf8_file_test_async");
 
   try {
-    final rawPath = new Uint8List.fromList([182]);
+    final rawPath = new Uint8List.fromList([
+      ...utf8.encode(tmp.path),
+      47, // "/"
+      182, // invalid UTF-8
+    ]); // Raya (SP-017): inside tmp (it was the working directory)
     final asyncFile = new File.fromRawPath(rawPath);
     if (Platform.isMacOS || Platform.isIOS) {
       try {
         await asyncFile.create();
       } on FileSystemException catch (e) {
-        // Macos doesn"t support non-UTF-8 paths.
-        await tmp.delete(recursive: true);
+        // Raya (SP-017): APFS and HFS+ refuse names that aren't UTF-8
+        // (EILSEQ); `finally` removes tmp (this deleted it twice).
+        Expect.equals(92, e.osError?.errorCode, "$e");
         return;
       }
     } else {
@@ -53,15 +59,20 @@ testAsync() async {
 testSync() {
   final tmp = Directory.systemTemp.createTempSync("non_utf8_file_test_sync");
   try {
-    final rawPath = new Uint8List.fromList([182]);
+    final rawPath = new Uint8List.fromList([
+      ...utf8.encode(tmp.path),
+      47, // "/"
+      182, // invalid UTF-8
+    ]); // Raya (SP-017): inside tmp (it was the working directory)
     final syncFile = new File.fromRawPath(rawPath);
 
     if (Platform.isMacOS || Platform.isIOS) {
       try {
         syncFile.createSync();
       } on FileSystemException catch (e) {
-        // Macos doesn"t support non-UTF-8 paths.
-        tmp.deleteSync(recursive: true);
+        // Raya (SP-017): APFS and HFS+ refuse names that aren't UTF-8
+        // (EILSEQ); `finally` removes tmp (this deleted it twice).
+        Expect.equals(92, e.osError?.errorCode, "$e");
         return;
       }
     } else {

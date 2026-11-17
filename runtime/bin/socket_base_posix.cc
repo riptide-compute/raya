@@ -322,6 +322,8 @@ bool SocketBase::ReverseLookup(const RawAddr& addr,
 bool SocketBase::ParseAddress(int type, const char* address, RawAddr* addr) {
   int result;
   if (type == SocketAddress::TYPE_IPV4) {
+    // Raya (#2154): Apple's inet_pton reads "0177.0.0.1" as 177.0.0.1.
+    if (HasLeadingZeroIPv4Octet(address)) return false;
     result = NO_RETRY_EXPECTED(inet_pton(AF_INET, address, &addr->in.sin_addr));
   } else {
     ASSERT(type == SocketAddress::TYPE_IPV6);
@@ -445,7 +447,7 @@ bool SocketBase::GetMulticastLoop(intptr_t fd,
                                                      : IPV6_MULTICAST_LOOP;
   if (NO_RETRY_EXPECTED(getsockopt(fd, level, optname,
                                    reinterpret_cast<char*>(&on), &len)) == 0) {
-    *enabled = (on == 1);
+    *enabled = (on != 0);  // Raya (SP-016): any nonzero value means on.
     return true;
   }
   return false;
@@ -480,7 +482,10 @@ bool SocketBase::GetBroadcast(intptr_t fd, bool* enabled) {
   int err = NO_RETRY_EXPECTED(getsockopt(fd, SOL_SOCKET, SO_BROADCAST,
                                          reinterpret_cast<char*>(&on), &len));
   if (err == 0) {
-    *enabled = (on == 1);
+    // Raya (SP-016): any nonzero value means on. XNU returns the option's
+    // flag bit (SO_BROADCAST reads back 0x20), so `on == 1` read false on
+    // macOS and iOS.
+    *enabled = (on != 0);
   }
   return (err == 0);
 }

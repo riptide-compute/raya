@@ -9,6 +9,7 @@ import "dart:io";
 
 import "package:expect/expect.dart";
 import 'package:path/path.dart';
+import '../child_dart.dart';
 
 test(
   int blockCount,
@@ -22,7 +23,7 @@ test(
     Platform.script.resolve("process_sync_script.dart").toFilePath(),
   );
   var args = <String>[]
-    ..addAll(Platform.executableArguments)
+    ..addAll(dartExecutableArguments)
     ..add('--verbosity=warning')
     ..addAll([
       scriptFile.path,
@@ -31,7 +32,7 @@ test(
       stderrBlockSize.toString(),
       exitCode.toString(),
     ]);
-  ProcessResult syncResult = Process.runSync(Platform.executable, args);
+  ProcessResult syncResult = Process.runSync(dartExecutable, args);
   Expect.equals(blockCount * stdoutBlockSize, syncResult.stdout.length);
   Expect.equals(blockCount * stderrBlockSize, syncResult.stderr.length);
   if (Platform.isWindows) {
@@ -43,7 +44,7 @@ test(
       Expect.equals(nonWindowsExitCode, syncResult.exitCode);
     }
   }
-  Process.run(Platform.executable, args).then((asyncResult) {
+  Process.run(dartExecutable, args).then((asyncResult) {
     Expect.equals(syncResult.stdout, asyncResult.stdout);
     Expect.equals(syncResult.stderr, asyncResult.stderr);
     Expect.equals(syncResult.exitCode, asyncResult.exitCode);

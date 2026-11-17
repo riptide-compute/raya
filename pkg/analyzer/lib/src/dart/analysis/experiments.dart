@@ -178,7 +178,7 @@ class ExperimentStatus with _CurrentState implements FeatureSet {
   bool isEnabled(covariant ExperimentalFeature feature) =>
       _flags[feature.index];
 
-  // Splart (SP-004): the same status with [feature] also enabled, for a
+  // Raya (SP-004): the same status with [feature] also enabled, for a
   // package that enables it in its own analysis_options.yaml.
   ExperimentStatus scWithEnabled(ExperimentalFeature feature) {
     if (_flags[feature.index]) return this;

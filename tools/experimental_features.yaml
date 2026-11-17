@@ -130,7 +130,7 @@ current-version: '3.13.0'
 
 features:
   sc-data-classes:
-    help: "Splart (SP-004): `data class` synthesizes ==, hashCode, toString and copyWith."
+    help: "Raya (SP-004): `data class` synthesizes ==, hashCode, toString and copyWith."
 
   variance:
     help: "Sound variance"

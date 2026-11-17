@@ -3702,7 +3702,7 @@ DEFINE_RUNTIME_ENTRY(InterpretedInstanceCallMissHandler, 3) {
   // arg to the call, the type, is needed.
 
 #if defined(DART_PRECOMPILED_RUNTIME)
-  // Splart (SP-012, Splorbird): never call AOT code with an unboxed calling
+  // Raya (SP-012, Splorbird): never call AOT code with an unboxed calling
   // convention with boxed arguments: use the boxed forwarder the release kept.
   if (!target_function.IsNull()) {
     target_function = Splorbird::BoxedTarget(zone, target_function);
@@ -5060,7 +5060,7 @@ extern "C" uword /*ObjectPtr*/ InterpretCall(uword /*FunctionPtr*/ function_in,
                                              Thread* thread) {
   FunctionPtr function = static_cast<FunctionPtr>(function_in);
   ArrayPtr argdesc = static_cast<ArrayPtr>(argdesc_in);
-  // Splart (SP-012, Splorbird): a redirected release function with an unboxed
+  // Raya (SP-012, Splorbird): a redirected release function with an unboxed
   // calling convention (raw int64/double arguments on the stack, raw result).
   if (function->untag()->code() ==
       StubCode::SplorbirdInterpretCallUnboxed().ptr()) [[unlikely]] {

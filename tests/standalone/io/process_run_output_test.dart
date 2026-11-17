@@ -11,6 +11,7 @@ import "dart:convert";
 import "dart:io";
 
 import "process_test_util.dart";
+import "../child_dart.dart";
 
 checkOutput(String encoding, output) {
   if (encoding == 'ascii') {
@@ -38,18 +39,18 @@ test(scriptFile, String encoding, stream) {
   }
 
   var args = <String>[]
-    ..addAll(Platform.executableArguments)
+    ..addAll(dartExecutableArguments)
     ..add('--verbosity=warning')
     ..addAll([scriptFile, encoding, stream]);
 
   if (stream == 'stdout') {
-    Process.run(Platform.executable, args, stdoutEncoding: enc).then((result) {
+    Process.run(dartExecutable, args, stdoutEncoding: enc).then((result) {
       Expect.equals(result.exitCode, 0);
       Expect.equals(result.stderr, '');
       checkOutput(encoding, result.stdout);
     });
   } else {
-    Process.run(Platform.executable, args, stderrEncoding: enc).then((result) {
+    Process.run(dartExecutable, args, stderrEncoding: enc).then((result) {
       Expect.equals(result.exitCode, 0);
       Expect.equals(result.stdout, '');
       checkOutput(encoding, result.stderr);

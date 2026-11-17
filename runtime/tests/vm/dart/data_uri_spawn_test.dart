@@ -5,6 +5,7 @@
 import "dart:isolate";
 
 import "package:expect/async_helper.dart";
+import "package:expect/config.dart";
 import "package:expect/expect.dart";
 
 Uri toDartDataUri(String source) {
@@ -21,6 +22,21 @@ main(List args, SendPort replyPort) {
 replyPort.send(42);
 }
 """;
+
+  if (isVmAotConfiguration) {
+    // Raya (SP-017): the AOT runtime has no compiler, so it can only spawn AOT
+    // snapshots; spawning Dart source fails with an IsolateSpawnException.
+    asyncStart();
+    Isolate.spawnUri(toDartDataUri(source), [], null).then(
+      (_) => Expect.fail('spawned Dart source in AOT'),
+      onError: (e) {
+        Expect.type<IsolateSpawnException>(e);
+        Expect.contains('valid AOT snapshot', '$e');
+        asyncEnd();
+      },
+    );
+    return;
+  }
 
   late RawReceivePort receivePort;
   asyncStart();

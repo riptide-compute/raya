@@ -16,6 +16,8 @@ import "package:path/path.dart";
 import "dart:async";
 import "dart:io";
 
+import "../child_dart.dart";
+
 const HOST_NAME = "localhost";
 String localFile(path) => Platform.script.resolve(path).toFilePath();
 
@@ -46,10 +48,10 @@ void main() {
   var clientScript = localFile('secure_unauthorized_client.dart');
 
   Future clientProcess(int port) {
-    List<String> args = new List<String>.from(Platform.executableArguments);
+    List<String> args = new List<String>.from(dartExecutableArguments);
     args.add(clientScript);
     args.add(port.toString());
-    return Process.run(Platform.executable, args).then((ProcessResult result) {
+    return Process.run(dartExecutable, args).then((ProcessResult result) {
       if (result.exitCode != 0 || !result.stdout.contains('SUCCESS')) {
         print("Client failed");
         print("  stdout:");

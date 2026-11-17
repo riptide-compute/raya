@@ -18,5 +18,9 @@ Future<void> main(List<String> args) async {
     return;
   }
 
-  await checkDeterministicSnapshot("kernel", "");
+  await checkDeterministicSnapshot(
+    "kernel",
+    "",
+    source: "runtime/tests/vm/dart/kernel_determinism_test.dart",
+  );
 }

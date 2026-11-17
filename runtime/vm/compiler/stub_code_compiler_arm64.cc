@@ -3192,7 +3192,7 @@ void StubCodeCompiler::GenerateInterpretCallStub() {
   // Reset exit frame information in Isolate's mutator thread structure.
   __ StoreToOffset(ZR, THR, target::Thread::top_exit_frame_info_offset());
 
-  // Splart (SP-011, Splorbird): a redirected release function with an unboxed
+  // Raya (SP-011, Splorbird): a redirected release function with an unboxed
   // double return gets the raw bits back from InterpretCall (runtime_entry.cc);
   // its AOT callers read V0. Harmless for every other return.
   __ fmovdr(V0, R0);

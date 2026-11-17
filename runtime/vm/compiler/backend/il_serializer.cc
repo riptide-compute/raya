@@ -36,9 +36,7 @@ FlowGraphSerializer::FlowGraphSerializer(NonStreamingWriteStream* stream)
   AddBaseObject(Object::uninitialized_data());
 }
 
-FlowGraphSerializer::~FlowGraphSerializer() {
-  heap_->ResetObjectIdTable();
-}
+FlowGraphSerializer::~FlowGraphSerializer() {}
 
 FlowGraphDeserializer::FlowGraphDeserializer(
     const ParsedFunction& parsed_function,
@@ -731,7 +729,7 @@ void FlowGraphSerializer::WriteFlowGraph(
   }
 }
 
-// Splart (SP-006): region cloning for loop versioning (sc_checks.cc).
+// Raya (SP-006): region cloning for loop versioning (sc_checks.cc).
 void FlowGraphSerializer::WriteBlocks(
     const GrowableArray<BlockEntryInstr*>& blocks) {
   for (auto block : blocks) {
@@ -1459,7 +1457,7 @@ MoveOperands::MoveOperands(FlowGraphDeserializer* d)
 
 void FlowGraphSerializer::AddBaseObject(const Object& x) {
   const intptr_t object_index = object_counter_++;
-  heap()->SetObjectId(x.ptr(), object_index + 1);
+  SetObjectId(x.ptr(), object_index + 1);
 }
 
 template <>
@@ -1469,7 +1467,7 @@ void FlowGraphSerializer::WriteTrait<const Object&>::Write(
   const intptr_t cid = x.GetClassId();
   ASSERT(cid != kIllegalCid);
   // Do not write objects repeatedly.
-  const intptr_t object_id = s->heap()->GetObjectId(x.ptr());
+  const intptr_t object_id = s->GetObjectId(x.ptr());
   if (object_id > 0) {
     const intptr_t object_index = object_id - 1;
     s->Write<intptr_t>(kIllegalCid);
@@ -1477,7 +1475,7 @@ void FlowGraphSerializer::WriteTrait<const Object&>::Write(
     return;
   }
   const intptr_t object_index = s->object_counter_++;
-  s->heap()->SetObjectId(x.ptr(), object_index + 1);
+  s->SetObjectId(x.ptr(), object_index + 1);
   s->Write<intptr_t>(cid);
   s->WriteObjectImpl(x, cid, object_index);
 }
@@ -1510,7 +1508,7 @@ void FlowGraphDeserializer::SetObjectAt(intptr_t object_index,
 }
 
 bool FlowGraphSerializer::IsWritten(const Object& obj) {
-  const intptr_t object_id = heap()->GetObjectId(obj.ptr());
+  const intptr_t object_id = GetObjectId(obj.ptr());
   return (object_id != 0);
 }
 
@@ -1532,7 +1530,7 @@ bool FlowGraphSerializer::WriteObjectWithEnclosingTypes(const Object& obj) {
     Write<bool>(true);
     // Reset assigned object id so it could be written
     // while writing enclosing types.
-    heap()->SetObjectId(obj.ptr(), -1);
+    SetObjectId(obj.ptr(), -1);
     WriteEnclosingTypes(obj, num_free_fun_type_params_);
     Write<bool>(false);
     // Can write any type parameters after all enclosing types are written.

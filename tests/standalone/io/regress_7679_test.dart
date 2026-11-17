@@ -6,6 +6,8 @@ import "package:expect/expect.dart";
 
 import 'dart:io';
 
+import '../child_dart.dart';
+
 main() {
   Directory temp = Directory.systemTemp.createTempSync('dart_regress_7679');
   File script = new File('${temp.path}/script.dart');
@@ -35,13 +37,13 @@ main() {
   });
 }
 """);
-  String executable = new File(Platform.executable).resolveSymbolicLinksSync();
+  String executable = new File(dartExecutable).resolveSymbolicLinksSync();
   // Note: we prevent this child process from using Crashpad handler because
   // this introduces an issue with deleting the temporary directory.
   Process.run(
     executable,
     []
-      ..addAll(Platform.executableArguments)
+      ..addAll(dartExecutableArguments)
       ..add("--packages=" + Platform.packageConfig!)
       ..add('script.dart'),
     workingDirectory: temp.path,

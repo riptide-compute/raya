@@ -1,4 +1,4 @@
-// Splart (SP-004): unit tests for the `data class` token desugaring (#1065).
+// Raya (SP-004): unit tests for the `data class` token desugaring (#1065).
 
 import 'package:_fe_analyzer_shared/src/parser/sc_data_class.dart';
 import 'package:_fe_analyzer_shared/src/scanner/scanner.dart';

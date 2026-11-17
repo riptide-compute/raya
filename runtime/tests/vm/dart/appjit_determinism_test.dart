@@ -26,5 +26,9 @@ Future<void> main(List<String> args) async {
     return;
   }
 
-  await checkDeterministicSnapshot("app-jit", "14930352");
+  await checkDeterministicSnapshot(
+    "app-jit",
+    "14930352",
+    source: "runtime/tests/vm/dart/appjit_determinism_test.dart",
+  );
 }

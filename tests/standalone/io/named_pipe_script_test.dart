@@ -11,6 +11,7 @@ import "dart:io";
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
+import "../child_dart.dart";
 
 main() async {
   asyncStart();
@@ -35,9 +36,9 @@ main() async {
 
   StringBuffer output = new StringBuffer();
   Process process = await Process.start(
-    Platform.executable,
+    dartExecutable,
     []
-      ..addAll(Platform.executableArguments)
+      ..addAll(dartExecutableArguments)
       ..add('--sound-null-safety')
       ..add('--verbosity=warning')
       ..add(stdinPipePath),

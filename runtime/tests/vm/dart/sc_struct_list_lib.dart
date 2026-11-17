@@ -1,16 +1,16 @@
 // `StructList`, a fixed-length list of `@pragma('sc:value')` instances
-// (Splart SP-005, docs/engine/splart.md). Splart's SDK tests carry a copy of
+// (Raya SP-005, docs/engine/raya.md). Raya's SDK tests carry a copy of
 // this file (`runtime/tests/vm/dart/sc_struct_list_lib.dart`); keep the two
-// identical: Splart's transformation (pkg/vm/lib/transformations/sc_struct.dart)
+// identical: Raya's transformation (pkg/vm/lib/transformations/sc_struct.dart)
 // relies on the shape below, found by its pragmas, not on the library's location.
 //
 // On stock Dart, in JIT, and for element types that aren't value classes, a
-// StructList is a List of objects. When Splart compiles AOT and `T` is a value
+// StructList is a List of objects. When Raya compiles AOT and `T` is a value
 // class known at the call site, `StructList<T>.filled` and `.fromBytes` build
 // a generated subclass of `_BytesStructList` that stores the fields inline, in
 // C layout (natural alignment, declaration order), with no per-element
 // objects; `operator []` and `[]=` read and write the fields directly.
-// _BytesStructList and its members are used only by the code Splart generates.
+// _BytesStructList and its members are used only by the code Raya generates.
 // ignore_for_file: unused_element
 
 import 'dart:typed_data';
@@ -23,11 +23,11 @@ abstract class StructList<T extends Object> {
   factory StructList.filled(int length, T fill) => _ObjectStructList<T>.filled(length, fill);
 
   /// A list over [bytes] in C layout (for memory shared with native code, such
-  /// as `Pointer<Uint8>.asTypedList`). Needs Splart AOT and a value class `T`.
+  /// as `Pointer<Uint8>.asTypedList`). Needs Raya AOT and a value class `T`.
   factory StructList.fromBytes(Uint8List bytes) =>
-      throw UnsupportedError('StructList.fromBytes needs Splart AOT and a value class');
+      throw UnsupportedError('StructList.fromBytes needs Raya AOT and a value class');
 
-  /// The size of one element in bytes (C layout). Needs Splart AOT and a value
+  /// The size of one element in bytes (C layout). Needs Raya AOT and a value
   /// class `T`; elsewhere -1.
   static int sizeOf<T extends Object>() => -1;
 

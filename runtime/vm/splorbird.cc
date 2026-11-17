@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Splart (SP-011/SP-012/SP-013, Splorbird): applying an iOS code-push patch.
+// Raya (SP-011/SP-012/SP-013, Splorbird): applying an iOS code-push patch.
 //
 //   1. Load the bytecode in patch mode (bytecode_reader.cc): libraries the
 //      release has are merged (so `_private` names resolve with the release's

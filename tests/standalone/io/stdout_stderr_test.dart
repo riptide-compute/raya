@@ -9,14 +9,15 @@ import "package:expect/expect.dart";
 import "dart:async";
 import "dart:convert";
 import "dart:io";
+import "../child_dart.dart";
 
 /// Execute "stdout_stderr_test_script.dart" with `command` as an argument and
 /// return the commands stdout as a list of bytes.
 List<int> runTest(String lineTerminatorMode, String encoding, String command) {
   final result = Process.runSync(
-    Platform.executable,
+    dartExecutable,
     []
-      ..addAll(Platform.executableArguments)
+      ..addAll(dartExecutableArguments)
       ..add('--verbosity=warning')
       ..add(
         Platform.script.resolve('stdout_stderr_test_script.dart').toFilePath(),

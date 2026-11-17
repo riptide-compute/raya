@@ -37,8 +37,9 @@ testAsync() async {
       try {
         asyncLink = await asyncLink.create(path);
       } on FileSystemException catch (e) {
-        // Macos doesn"t support non-UTF-8 paths.
-        await tmp.delete(recursive: true);
+        // Raya (SP-017): APFS and HFS+ refuse names that aren't UTF-8
+        // (EILSEQ); `finally` removes tmp (this deleted it twice).
+        Expect.equals(92, e.osError?.errorCode, "$e");
         return;
       }
     } else {
@@ -98,8 +99,9 @@ testSync() {
       try {
         syncLink.createSync(path);
       } on FileSystemException catch (e) {
-        // Macos doesn"t support non-UTF-8 paths.
-        tmp.deleteSync(recursive: true);
+        // Raya (SP-017): APFS and HFS+ refuse names that aren't UTF-8
+        // (EILSEQ); `finally` removes tmp (this deleted it twice).
+        Expect.equals(92, e.osError?.errorCode, "$e");
         return;
       }
     } else {

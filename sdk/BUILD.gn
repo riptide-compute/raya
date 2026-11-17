@@ -364,13 +364,13 @@ if (dart_target_arch != "ia32" && dart_target_arch != "x86") {
   }
 }
 
-# Splart: `splart` is an alias for `dart` (see SPLART_PATCHES.md, SP-001).
-copy("copy_splart_alias") {
+# Raya: `raya` is an alias for `dart` (see RAYA_PATCHES.md, SP-001).
+copy("copy_raya_alias") {
   visibility = [ ":*" ]
   if (is_win) {
-    sources = [ "bin/splart.bat" ]
+    sources = [ "bin/raya.bat" ]
   } else {
-    sources = [ "bin/splart" ]
+    sources = [ "bin/raya" ]
   }
   outputs = [ "$root_out_dir/$dart_sdk_output/bin/{{source_file_part}}" ]
 }
@@ -802,7 +802,7 @@ group("create_most_sdk") {
     ":copy_readme",
     ":copy_sdk_packages_yaml",
     ":copy_sdk_snapshots",
-    ":copy_splart_alias",
+    ":copy_raya_alias",
     ":copy_vm_platform",
     ":copy_vm_platform_strong",
     ":write_dartdoc_options",

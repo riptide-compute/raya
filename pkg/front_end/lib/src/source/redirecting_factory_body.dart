@@ -7,11 +7,35 @@ import 'package:kernel/ast.dart';
 ReturnStatement createRedirectingFactoryBody(
   Member target,
   List<DartType> typeArguments,
-  FunctionNode function,
-) {
-  return new ReturnStatement(
-    _makeForwardingCall(target, typeArguments, function),
-  );
+  FunctionNode function, {
+  LibraryDependency? deferredDependency,
+}) {
+  Expression call = _makeForwardingCall(target, typeArguments, function);
+  // Raya (#2154): `factory C() = lib.D;` through a deferred `lib` throws
+  // until `lib` is loaded, like `lib.D()` would.
+  if (deferredDependency != null) {
+    call = new Let(
+      new SyntheticVariable(
+        type: const DynamicType(),
+        isFinal: true,
+        initializer: new CheckLibraryIsLoaded(deferredDependency)
+          ..fileOffset = function.fileOffset,
+      ),
+      call,
+    )..fileOffset = function.fileOffset;
+  }
+  return new ReturnStatement(call);
+}
+
+/// Raya (#2154): whether [factory] is a redirecting factory whose target is
+/// reached through a deferred import. Calls to it go through its body (which
+/// checks that the library is loaded) instead of straight to the target.
+bool redirectsThroughDeferredImport(Member factory) {
+  if (factory is! Procedure || !factory.isRedirectingFactory) return false;
+  Statement? body = factory.function.body;
+  if (body is! ReturnStatement) return false;
+  Expression? value = body.expression;
+  return value is Let && value.variable.initializer is CheckLibraryIsLoaded;
 }
 
 ReturnStatement createRedirectingFactoryErrorBody(String errorMessage) {

@@ -742,7 +742,7 @@ DART_NOINLINE bool Interpreter::InvokeCompiled(Thread* thread,
       StubCode::InvokeDartCodeFromBytecode().EntryPoint());
   ObjectPtr result;
   Exit(thread, *FP, call_top + 1, *pc);
-  // Splart (SP-014): no setjmp per call into AOT code. An exception thrown
+  // Raya (SP-014): no setjmp per call into AOT code. An exception thrown
   // there and caught by a frame of this interpreter activation longjmps to the
   // activation's entry buffer (Interpreter::Run), which resumes at the handler
   // that JumpToFrame set, exactly as returning false from here did.
@@ -884,7 +884,7 @@ DART_FORCE_INLINE bool Interpreter::Invoke(Thread* thread,
   }
 }
 
-// Splart (SP-009, Splorbird): `[]` and `[]=` on internal typed data (the
+// Raya (SP-009, Splorbird): `[]` and `[]=` on internal typed data (the
 // final _TypedList subclasses, never views or external data) run inside the
 // interpreter instead of a call into AOT code. Anything unusual (out of range,
 // non-Smi index, a value that would need a Mint, clamped lists, SIMD lists)
@@ -1025,7 +1025,7 @@ DART_FORCE_INLINE bool Interpreter::InstanceCall(Thread* thread,
   intptr_t receiver_cid = call_base[receiver_idx]->GetClassId();
 
   FunctionPtr target;
-  // Splart (SP-014): insert into the lookup cache after a miss only (it used
+  // Raya (SP-014): insert into the lookup cache after a miss only (it used
   // to be rewritten on every hit).
   bool missed = false;
   if (!lookup_cache_.Lookup(receiver_cid, target_name, argdesc_, &target))
@@ -2153,7 +2153,7 @@ BytecodePtr Interpreter::GetSuspendedLocation(const SuspendState& suspend_state,
   return Function::GetBytecode(function);
 }
 
-// Splart (SP-014): one setjmp per interpreter activation instead of one per
+// Raya (SP-014): one setjmp per interpreter activation instead of one per
 // call into AOT code (see InvokeCompiled). Kept out of RunLoop: setjmp
 // (returns_twice) would pessimize the dispatch loop's register allocation.
 ObjectPtr Interpreter::Run(Thread* thread,
@@ -2567,7 +2567,7 @@ SwitchDispatchNoSingleStep:
       StringPtr target_name =
           static_cast<FunctionPtr>(LOAD_CONSTANT(kidx))->untag()->name();
       argdesc_ = static_cast<ArrayPtr>(LOAD_CONSTANT(kidx + 1));
-      // Splart (SP-009): typed data element access stays in the interpreter.
+      // Raya (SP-009): typed data element access stays in the interpreter.
       {
         double d;
         switch (SplorbirdTypedDataIndexed(target_name, argc, call_base, &d)) {
@@ -2657,7 +2657,7 @@ SwitchDispatchNoSingleStep:
       StringPtr target_name =
           static_cast<FunctionPtr>(LOAD_CONSTANT(kidx))->untag()->name();
       argdesc_ = static_cast<ArrayPtr>(LOAD_CONSTANT(kidx + 1));
-      // Splart (SP-009): typed data element access stays in the interpreter.
+      // Raya (SP-009): typed data element access stays in the interpreter.
       {
         double d;
         switch (SplorbirdTypedDataIndexed(target_name, argc, call_base, &d)) {

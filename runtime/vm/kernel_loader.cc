@@ -1324,7 +1324,7 @@ void KernelLoader::LoadClass(const Library& library,
     ASSERT(out_class->id() >= kNumPredefinedCids ||
            IsDeeplyImmutableCid(out_class->id()));
   }
-  // Splart (SP-002): the class bit ScValuePhiSplitting and the inliner read.
+  // Raya (SP-002): the class bit ScValuePhiSplitting and the inliner read.
   if (ScValuePragma::decode(pragma_bits)) {
     out_class->set_is_sc_value_class(true);
   }
@@ -1745,7 +1745,7 @@ void KernelLoader::ReadVMAnnotations(const Library& library,
                                              "vm:deeply-immutable")) {
           *pragma_bits = DeeplyImmutablePragma::update(true, *pragma_bits);
         }
-        // Splart (SP-002).
+        // Raya (SP-002).
         if (constant_reader.IsStringConstant(name_index, "sc:value")) {
           *pragma_bits = ScValuePragma::update(true, *pragma_bits);
         }
@@ -2366,6 +2366,13 @@ FunctionPtr KernelLoader::GetClosureFunction(Thread* thread,
 
   KernelLoader kernel_loader(kernel_info, library_kernel_data,
                              library_kernel_offset);
+#if defined(DART_PRECOMPILER)
+  // Raya (SP-015): the order closure functions are created in fixes their
+  // indices: a parallel AOT worker waits for its turn here (holding no lock).
+  if (thread->aot_speculation() != nullptr) {
+    AotSpeculationBeforeOrderedWrite(thread);
+  }
+#endif  // defined(DART_PRECOMPILER)
   SafepointWriteRwLocker ml(thread, thread->isolate_group()->program_lock());
   function = ClosureFunctionsCache::LookupClosureFunctionLocked(
       member_function, local_function_id);

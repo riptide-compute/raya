@@ -279,6 +279,17 @@ void FUNCTION_NAME(SocketBase_IsBindError)(Dart_NativeArguments args) {
   Dart_SetBooleanReturnValue(args, is_bind_error ? true : false);
 }
 
+bool SocketBase::HasLeadingZeroIPv4Octet(const char* address) {
+  ASSERT(address != nullptr);
+  for (const char* p = address; *p != '\0'; p++) {
+    const bool octet_start = p == address || p[-1] == '.';
+    if (octet_start && p[0] == '0' && p[1] >= '0' && p[1] <= '9') {
+      return true;
+    }
+  }
+  return false;
+}
+
 bool SocketBase::IsValidAddress(const char* address) {
   ASSERT(address != nullptr);
   RawAddr raw;

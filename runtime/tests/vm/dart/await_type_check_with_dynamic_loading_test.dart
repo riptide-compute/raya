@@ -2,6 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
+// Requirements=jit
+// Raya (SP-017): dart:mirrors and loading a library at run time exist only
+// in the JIT; see Feature.jit in pkg/test_runner.
+
 // Verifies that optimized code is correctly deoptimized
 // when a new implementation of Future is dynamically loaded and
 // existing classes now have a new subtype which is a Future.

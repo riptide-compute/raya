@@ -77,6 +77,8 @@ main() {
     "Dart_CreateAppAOTSnapshotAsElf",
     "Dart_CreateAppAOTSnapshotAsElfs",
     "Dart_CreateAppAOTSnapshotAsBinary",
+    // Raya (#2154): deferred loading units as Mach-O dylibs.
+    "Dart_CreateAppAOTSnapshotAsMachODylibs",
     "Dart_CreateAppJITSnapshotAsBlobs",
     "Dart_CreateIsolateGroup",
     "Dart_CreateIsolateGroupFromKernel",
@@ -334,7 +336,7 @@ main() {
     "Dart_ShouldPauseOnStart",
     "Dart_ShutdownIsolate",
     "Dart_SortClasses",
-    // Splart (SP-013, Splorbird): include/dart_splorbird.h.
+    // Raya (SP-013, Splorbird): include/dart_splorbird.h.
     "Dart_SplorbirdApplyPatch",
     "Dart_StartProfiling",
     "Dart_StopProfiling",

@@ -2,15 +2,25 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Packages=same_package_twice.packages
+// Raya (SP-017): a package config naming the same package twice is a
+// compile-time error; the VM refuses to run the program. The test used a
+// legacy `.packages` file, which the front end no longer reads (so the error it
+// got was about the missing package, not the duplicate, and only a static error
+// expectation the VM configurations don't check made it pass); it now gives
+// the VM a package_config.json with a duplicate name and checks the error.
+//
+// OtherResources=same_package_twice.package_config.json
 
-// The formatter puts a blank line above the static error marker.
-// dart format off
+import 'dart:io';
 
-library same_package_twice_test;
+import 'package:expect/expect.dart';
 
-import 'package:foo/foo.dart' as foo;
-//     ^^^^^^^^^^^^^^^^^^^^^^
-// [analyzer] COMPILE_TIME_ERROR.URI_DOES_NOT_EXIST
+import 'packages_error.dart';
 
-main() {}
+main() {
+  final config = Platform.script
+      .resolve('same_package_twice.package_config.json')
+      .toFilePath();
+  final stderr = expectPackagesError(config);
+  Expect.contains("Duplicate package name 'foo'", stderr);
+}

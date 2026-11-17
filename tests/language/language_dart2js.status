@@ -12,9 +12,6 @@ number/int64_literal_runtime*_test: Skip # This is testing Dart 2.0 int64 semant
 regress/regress41983_test: Slow, Pass # Stress test that requires longer time to compile
 vm/*: SkipByDesign # Tests for the VM.
 
-[ $compiler != dart2js ]
-closure/minify_closure_variable_collision_test: SkipByDesign # Regression test for dart2js
-
 [ $builder_tag == dart2js_production && $compiler == dart2js ]
 call/implicit_tearoff_exceptions_test: SkipByDesign # No argument type checks in production mode, issue 45528
 control_flow_collections/for_non_bool_condition_test: Crash # Issue 36442

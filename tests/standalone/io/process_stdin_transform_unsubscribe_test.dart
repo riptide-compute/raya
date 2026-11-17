@@ -16,6 +16,7 @@ import 'dart:io';
 import 'dart:math';
 
 import "process_test_util.dart";
+import "../child_dart.dart";
 
 void test(Future<Process> future, int expectedExitCode) {
   future.then((process) {
@@ -41,9 +42,9 @@ main() {
   Expect.isTrue(scriptFile.existsSync());
   test(
     Process.start(
-      Platform.executable,
+      dartExecutable,
       []
-        ..addAll(Platform.executableArguments)
+        ..addAll(dartExecutableArguments)
         ..add(scriptFile.path),
     ),
     0,

@@ -3,6 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 import 'package:front_end/src/codes/diagnostic.dart' as diag;
+import 'package:kernel/ast.dart' show LibraryDependency;
 
 import '../base/lookup_result.dart';
 import '../base/messages.dart' show noLength;
@@ -24,6 +25,10 @@ class ConstructorReferenceBuilder(
 ) {
   MemberLookupResult? target;
 
+  /// Raya (#2154): the deferred import the reference goes through
+  /// (`factory C() = lib.D;` with `lib` deferred), or null.
+  LibraryDependency? deferredDependency;
+
   String get fullNameForErrors {
     return "${typeName.fullName}"
         "${suffix == null ? '' : '.$suffix'}";
@@ -42,6 +47,7 @@ class ConstructorReferenceBuilder(
       }
       if (declaration is PrefixBuilder) {
         PrefixBuilder prefix = declaration;
+        if (prefix.deferred) deferredDependency = prefix.dependency;
         declaration = prefix.lookup(middle)?.getable;
       } else if (declaration is DeclarationBuilder) {
         MemberLookupResult? result = declaration.findConstructorOrFactory(

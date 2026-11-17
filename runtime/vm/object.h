@@ -951,7 +951,7 @@ class Object {
     reinterpret_cast<UntaggedObject*>(address)->tags_ = tags;
   }
 
-  // Splart (SP-014): the header InitializeHeader writes for a new-space
+  // Raya (SP-014): the header InitializeHeader writes for a new-space
   // object, to be computed once per class and written with
   // InitializeHeaderWithTags.
   static uword NewSpaceHeaderTags(intptr_t class_id, intptr_t instance_size) {
@@ -2104,7 +2104,7 @@ class Class : public Object {
   // This class was loaded from bytecode at runtime.
   using IsDeclaredInBytecodeBit =
       BitField<uint32_t, bool, HasDynamicallyExtendableSubtypesBit::kNextBit>;
-  // Splart (SP-002): the class is marked `@pragma('sc:value')` (B1, #1095).
+  // Raya (SP-002): the class is marked `@pragma('sc:value')` (B1, #1095).
   using IsScValueClassBit =
       BitField<uint32_t, bool, IsDeclaredInBytecodeBit::kNextBit>;
   static_assert(IsScValueClassBit::kNextBit <= 32, "state_bits_ is 32 bits");
@@ -2169,7 +2169,7 @@ class Class : public Object {
     return IsDeeplyImmutableBit::decode(clazz->untag()->state_bits_);
   }
 
-  // Splart (SP-002): `@pragma('sc:value')`, read by the kernel loader.
+  // Raya (SP-002): `@pragma('sc:value')`, read by the kernel loader.
   void set_is_sc_value_class(bool value) const;
   bool is_sc_value_class() const {
     return IsScValueClassBit::decode(state_bits());
@@ -3237,12 +3237,12 @@ class Function : public Object {
 #if defined(DART_DYNAMIC_MODULES)
   void AttachBytecode(const Bytecode& bytecode) const;
   void ClearBytecode() const;
-  // Splart (SP-009, Splorbird): runs [replacement]'s bytecode whenever this
+  // Raya (SP-009, Splorbird): runs [replacement]'s bytecode whenever this
   // (AOT-compiled) function is called through its entry point. The bytecode
   // keeps [replacement] as its owner (source positions, stack traces).
   void SplorbirdRedirectTo(const Function& replacement,
                            bool unboxed_convention = false) const;
-  // Splart (SP-011): the entry points this function had before a redirect
+  // Raya (SP-011): the entry points this function had before a redirect
   // (what the dispatch table holds for it).
   uword SplorbirdEntryPoint() const { return untag()->entry_point_; }
   uword SplorbirdUncheckedEntryPoint() const {

@@ -48,6 +48,13 @@ void testCancelResubscribeServerSocket(int socketCount, int backlog) {
             Expect.fail("No write event expected");
             break;
         }
+      }, onError: (e) {
+        // Raya (SP-016): a client whose connection was reset closes its
+        // socket (cancelOnError) with our reply unread, so the accepted side
+        // can be reset too. The clients handle that error; the accepted side
+        // had no handler, so under load the test died on it.
+        Expect.type<SocketException>(e);
+        client.close();
       });
 
       if (++acceptCount == socketCount / 2) {

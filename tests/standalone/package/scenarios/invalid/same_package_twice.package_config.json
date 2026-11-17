@@ -1,0 +1,7 @@
+{
+  "configVersion": 2,
+  "packages": [
+    {"name": "foo", "rootUri": "nonexistentdir/", "packageUri": ""},
+    {"name": "foo", "rootUri": "foo/", "packageUri": ""}
+  ]
+}
