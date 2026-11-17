@@ -11,7 +11,7 @@ import 'heap_snapshot_test.dart';
 import 'use_flag_test_helper.dart';
 
 main() async {
-  if (const bool.fromEnvironment('dart.vm.product')) return;
+  if (const bool.fromEnvironment('raya.vm.product')) return;
 
   await withTempDir('heap_snapshot_test', (String dir) async {
     final file = path.join(dir, 'state1.heapsnapshot');

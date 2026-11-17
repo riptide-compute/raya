@@ -4,12 +4,12 @@
 
 part of "async_patch.dart";
 
-@pragma("vm:entry-point", !const bool.fromEnvironment("dart.vm.product"))
+@pragma("vm:entry-point", !const bool.fromEnvironment("raya.vm.product"))
 abstract final class _MicrotaskMirrorQueue {
   // This will be set to true by the native runtime's
   // `DartUtils::PrepareAsyncLibrary` when the CLI flag `--profile-microtasks`
   // is set.
-  @pragma("vm:entry-point", !const bool.fromEnvironment("dart.vm.product"))
+  @pragma("vm:entry-point", !const bool.fromEnvironment("raya.vm.product"))
   static bool _shouldProfileMicrotasks = false;
 
   @pragma("vm:external-name", "MicrotaskMirrorQueue_onScheduleAsyncCallback")
@@ -27,7 +27,7 @@ abstract final class _MicrotaskMirrorQueue {
 
 @patch
 void _beforeScheduleMicrotaskCallback() {
-  if (!const bool.fromEnvironment("dart.vm.product") &&
+  if (!const bool.fromEnvironment("raya.vm.product") &&
       _MicrotaskMirrorQueue._shouldProfileMicrotasks) {
     _MicrotaskMirrorQueue._onScheduleAsyncCallback();
   }
@@ -35,7 +35,7 @@ void _beforeScheduleMicrotaskCallback() {
 
 @patch
 void _beforeSchedulePriorityCallback() {
-  if (!const bool.fromEnvironment("dart.vm.product") &&
+  if (!const bool.fromEnvironment("raya.vm.product") &&
       _MicrotaskMirrorQueue._shouldProfileMicrotasks) {
     _MicrotaskMirrorQueue._onSchedulePriorityAsyncCallback();
   }
@@ -43,7 +43,7 @@ void _beforeSchedulePriorityCallback() {
 
 @patch
 void Function() _microtaskEntryCallback(_AsyncCallbackEntry entry) {
-  if (const bool.fromEnvironment("dart.vm.product") ||
+  if (const bool.fromEnvironment("raya.vm.product") ||
       !_MicrotaskMirrorQueue._shouldProfileMicrotasks) {
     return entry.callback;
   } else {

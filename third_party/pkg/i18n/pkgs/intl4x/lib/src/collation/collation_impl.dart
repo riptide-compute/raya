@@ -6,8 +6,8 @@ import '../locale/locale.dart';
 import '../utils.dart';
 import 'collation.dart';
 import 'collation_options.dart';
-import 'collation_stub.dart' if (dart.library.js_interop) 'collation_ecma.dart';
-import 'collation_stub_4x.dart' if (dart.library.ffi) 'collation_4x.dart';
+import 'collation_stub.dart' if (raya.library.js_interop) 'collation_ecma.dart';
+import 'collation_stub_4x.dart' if (raya.library.ffi) 'collation_4x.dart';
 
 /// Separated into a class to not clutter the public API with implementation
 /// details.

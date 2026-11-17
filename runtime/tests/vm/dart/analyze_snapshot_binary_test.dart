@@ -81,7 +81,7 @@ Future<void> testAOT(
   bool stripUtil = false, // Note: forced true if useAsm.
   bool stripFlag = false,
 }) async {
-  const isProduct = const bool.fromEnvironment('dart.vm.product');
+  const isProduct = const bool.fromEnvironment('raya.vm.product');
 
   final analyzeSnapshot = path.join(
     buildDir,

@@ -277,7 +277,7 @@ class NodePlatform extends PlatformPlugin
     // dart2wasm will emit a .wasm file and a .mjs file responsible for loading
     // that file.
     var wasmPath = p.join(dir, '${p.basename(testPath)}.node_test.dart.wasm');
-    var loader = '${p.basename(testPath)}.node_test.dart.wasm.mjs';
+    var loader = '${p.basename(testPath)}.node_test.raya.wasm.mjs';
 
     // We need to create an additional entrypoint file loading the wasm module.
     var jsPath = p.join(dir, '${p.basename(testPath)}.node_test.dart.js');

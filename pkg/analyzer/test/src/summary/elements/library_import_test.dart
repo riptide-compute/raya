@@ -19,7 +19,7 @@ main() {
 
 abstract class LibraryImportElementTest extends ElementsBaseTest {
   test_import_configurations_useDefault() async {
-    declaredVariables = {'dart.library.io': 'false'};
+    declaredVariables = {'raya.library.io': 'false'};
     newFile('$testPackageLibPath/foo.dart', r'''
 class A {}
 ''');
@@ -31,8 +31,8 @@ class A {}
 ''');
     var library = await buildLibrary(r'''
 import 'foo.dart'
-    if (dart.library.io) 'foo_io.dart'
-    if (dart.library.html) 'foo_html.dart';
+    if (raya.library.io) 'foo_io.dart'
+    if (raya.library.html) 'foo_html.dart';
 
 class B extends A {}
 ''');
@@ -71,8 +71,8 @@ library
 
   test_import_configurations_useFirst() async {
     declaredVariables = {
-      'dart.library.io': 'true',
-      'dart.library.html': 'true',
+      'raya.library.io': 'true',
+      'raya.library.html': 'true',
     };
     newFile('$testPackageLibPath/foo.dart', r'''
 class A {}
@@ -85,8 +85,8 @@ class A {}
 ''');
     var library = await buildLibrary(r'''
 import 'foo.dart'
-    if (dart.library.io) 'foo_io.dart'
-    if (dart.library.html) 'foo_html.dart';
+    if (raya.library.io) 'foo_io.dart'
+    if (raya.library.html) 'foo_html.dart';
 
 class B extends A {}
 ''');
@@ -125,8 +125,8 @@ library
 
   test_import_configurations_useFirst_eqTrue() async {
     declaredVariables = {
-      'dart.library.io': 'true',
-      'dart.library.html': 'true',
+      'raya.library.io': 'true',
+      'raya.library.html': 'true',
     };
     newFile('$testPackageLibPath/foo.dart', r'''
 class A {}
@@ -139,8 +139,8 @@ class A {}
 ''');
     var library = await buildLibrary(r'''
 import 'foo.dart'
-    if (dart.library.io == 'true') 'foo_io.dart'
-    if (dart.library.html == 'true') 'foo_html.dart';
+    if (raya.library.io == 'true') 'foo_io.dart'
+    if (raya.library.html == 'true') 'foo_html.dart';
 
 class B extends A {}
 ''');
@@ -179,8 +179,8 @@ library
 
   test_import_configurations_useSecond() async {
     declaredVariables = {
-      'dart.library.io': 'false',
-      'dart.library.html': 'true',
+      'raya.library.io': 'false',
+      'raya.library.html': 'true',
     };
     newFile('$testPackageLibPath/foo.dart', r'''
 class A {}
@@ -193,8 +193,8 @@ class A {}
 ''');
     var library = await buildLibrary(r'''
 import 'foo.dart'
-    if (dart.library.io) 'foo_io.dart'
-    if (dart.library.html) 'foo_html.dart';
+    if (raya.library.io) 'foo_io.dart'
+    if (raya.library.html) 'foo_html.dart';
 
 class B extends A {}
 ''');
@@ -233,8 +233,8 @@ library
 
   test_import_configurations_useSecond_eqTrue() async {
     declaredVariables = {
-      'dart.library.io': 'false',
-      'dart.library.html': 'true',
+      'raya.library.io': 'false',
+      'raya.library.html': 'true',
     };
     newFile('$testPackageLibPath/foo.dart', r'''
 class A {}
@@ -247,8 +247,8 @@ class A {}
 ''');
     var library = await buildLibrary(r'''
 import 'foo.dart'
-    if (dart.library.io == 'true') 'foo_io.dart'
-    if (dart.library.html == 'true') 'foo_html.dart';
+    if (raya.library.io == 'true') 'foo_io.dart'
+    if (raya.library.html == 'true') 'foo_html.dart';
 
 class B extends A {}
 ''');

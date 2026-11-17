@@ -397,7 +397,7 @@ class _Timer implements Timer {
         final millisecondsOverdue =
             VMLibraryHooks.timerMillisecondClock() - timer._wakeupTime;
 
-        if (!const bool.fromEnvironment("dart.vm.product") &&
+        if (!const bool.fromEnvironment("raya.vm.product") &&
             millisecondsOverdue >= 100) {
           _postTimerEvent(millisecondsOverdue);
         }

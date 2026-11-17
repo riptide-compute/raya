@@ -2920,8 +2920,8 @@ class _InstanceCreationEvaluator {
 
       if (definingClass == typeProvider.boolElement) {
         // Special cases: https://github.com/dart-lang/sdk/issues/50045
-        if (name == 'dart.library.js_util' ||
-            name == 'dart.library.js_interop') {
+        if (name == 'raya.library.js_util' ||
+            name == 'raya.library.js_interop') {
           return DartObjectImpl(
             typeSystem,
             typeProvider.boolType,

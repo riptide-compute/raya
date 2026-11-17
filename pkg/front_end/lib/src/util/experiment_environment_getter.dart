@@ -10,7 +10,7 @@ const String enableIncrementalCompilerBenchmarking =
 const Set<String> _known = {enableIncrementalCompilerBenchmarking};
 
 Set<String> getExperimentEnvironment() {
-  if (const bool.fromEnvironment('dart.library.js_interop')) {
+  if (const bool.fromEnvironment('raya.library.js_interop')) {
     return const <String>{};
   }
   Set<String> enabled = {};

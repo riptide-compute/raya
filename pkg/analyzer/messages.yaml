@@ -26410,7 +26410,7 @@ WarningCode:
       import has an `if` clause:
 
       ```dart
-      /// @docImport 'package:meta/meta.dart' [!if (dart.library.io) 'raya:io'!];
+      /// @docImport 'package:meta/meta.dart' [!if (raya.library.io) 'raya:io'!];
       library;
       ```
 

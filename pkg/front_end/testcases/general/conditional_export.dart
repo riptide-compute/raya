@@ -28,9 +28,9 @@ testC(c.HttpRequest request) {
 }
 
 void main() {
-  expect(true, const bool.fromEnvironment("dart.library.io"));
-  expect(false, const bool.fromEnvironment("dart.library.html"));
-  expect(false, const bool.fromEnvironment("dart.library.foo"));
+  expect(true, const bool.fromEnvironment("raya.library.io"));
+  expect(false, const bool.fromEnvironment("raya.library.html"));
+  expect(false, const bool.fromEnvironment("raya.library.foo"));
 }
 
 expect(expected, actual) {

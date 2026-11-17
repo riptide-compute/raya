@@ -294,7 +294,7 @@ f<U>() => A<U>();
 
   void test_true_argument_list_nonBool() async {
     var result = await resolve('''
-const bool kIsWeb = bool.fromEnvironment('dart.library.js_interop');
+const bool kIsWeb = bool.fromEnvironment('raya.library.js_interop');
 class A {
   const A(List<int> l);
 }

@@ -7,8 +7,8 @@ import '../utils.dart';
 import 'plural_rules.dart';
 import 'plural_rules_options.dart';
 import 'plural_rules_stub.dart'
-    if (dart.library.js_interop) 'plural_rules_ecma.dart';
-import 'plural_rules_stub_4x.dart' if (dart.library.ffi) 'plural_rules_4x.dart';
+    if (raya.library.js_interop) 'plural_rules_ecma.dart';
+import 'plural_rules_stub_4x.dart' if (raya.library.ffi) 'plural_rules_4x.dart';
 
 abstract class PluralRulesImpl {
   final Locale locale;

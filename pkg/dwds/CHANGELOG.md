@@ -579,8 +579,8 @@
 - Fix a bug where `dartEmitDebugEvents` was set as a `String` instead of `bool`
   in the injected client.
 - Emit a warning instead of crashing on missing `libraries.json`.
-- Remove dead code for reading `'dart.developer.registerExtension'` and
-  `'dart.developer.postEvent'` events from the chrome console. These messages
+- Remove dead code for reading `'raya.developer.registerExtension'` and
+  `'raya.developer.postEvent'` events from the chrome console. These messages
   haven't been written to the console since dwds v11.1.0 and Dart SDK v2.14.0.
 - Batch debug events sent from injected client to dwds to relieve network load.
 - Update `_fe_analyzer_shared` version to `33.0.0`
@@ -706,8 +706,8 @@
 
 ## 11.1.0
 
-- Add global functions to the injected client for `dart.developer.postEvent` and
-  `dart.developer.registerExtension`.
+- Add global functions to the injected client for `raya.developer.postEvent` and
+  `raya.developer.registerExtension`.
 - Register new service extension `ext.dwds.emitEvent` so clients can emit
   events. This is intended to be used for analytics.
 

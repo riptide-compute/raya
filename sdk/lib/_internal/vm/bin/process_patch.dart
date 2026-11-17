@@ -235,7 +235,7 @@ base class _ProcessImpl extends _ProcessImplNativeWrapper implements _Process {
     bool runInShell,
     this._mode,
   ) : super() {
-    if (!const bool.fromEnvironment("dart.vm.product") &&
+    if (!const bool.fromEnvironment("raya.vm.product") &&
         !connectedResourceHandler) {
       registerExtension(
         'ext.dart.io.getSpawnedProcesses',

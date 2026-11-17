@@ -5,7 +5,7 @@
 import '../datetime_format/datetime_format_options.dart' show ClockStyle;
 import '../find_locale.dart';
 import '../options.dart' show Calendar, NumberingSystem;
-import 'locale_4x.dart' if (dart.library.js_interop) 'locale_ecma.dart';
+import 'locale_4x.dart' if (raya.library.js_interop) 'locale_ecma.dart';
 
 /// Representing a Unicode locale identifier.
 ///

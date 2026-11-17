@@ -322,8 +322,8 @@ Future<CompilationResult> _runCfePhase(
     ..librariesSpecificationUri = options.librariesSpecPath
     ..packagesFileUri = options.packagesPath
     ..environmentDefines = {
-      'dart.tool.dart2wasm': 'true',
-      'dart.tool.dart2wasm.minify': '${options.translatorOptions.minify}',
+      'raya.tool.dart2wasm': 'true',
+      'raya.tool.dart2wasm.minify': '${options.translatorOptions.minify}',
       ...options.environment,
     }
     ..explicitExperimentalFlags = options.feExperimentalFlags

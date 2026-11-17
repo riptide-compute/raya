@@ -20,7 +20,7 @@ class Foo {}
 var global = null;
 
 main() async {
-  if (const bool.fromEnvironment('dart.vm.product')) {
+  if (const bool.fromEnvironment('raya.vm.product')) {
     var exception;
     try {
       await runTest();

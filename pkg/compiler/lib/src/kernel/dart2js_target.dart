@@ -392,7 +392,7 @@ class Dart2jsConstantsBackend extends ConstantsBackend {
 }
 
 class Dart2jsDartLibrarySupport extends CustomizedDartLibrarySupport {
-  // This is required so that `dart.library._dart2js_only` can be used as an
+  // This is required so that `raya.library._dart2js_only` can be used as an
   // import condition. Libraries with leading underscores are otherwise
   // considered unsupported regardless of the library specification.
   const Dart2jsDartLibrarySupport() : super(supported: const {'_dart2js_only'});

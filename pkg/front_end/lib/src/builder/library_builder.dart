@@ -66,7 +66,7 @@ abstract class LibraryBuilder implements Builder, ProblemReporting {
   /// Returns the language [Version] used for this library.
   Version get languageVersion;
 
-  /// If false, the library is not supported through the 'dart.library.*' value
+  /// If false, the library is not supported through the 'raya.library.*' value
   /// used in conditional imports and `bool.fromEnvironment` constants.
   bool get conditionalImportSupported;
 

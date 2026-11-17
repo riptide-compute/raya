@@ -5372,7 +5372,7 @@ StringPtr Api::GetEnvironmentValue(Thread* thread, const String& name) {
   String& result = String::Handle(CallEnvironmentCallback(thread, name));
   if (result.IsNull()) {
     // Every 'dart:X' library introduces an environment variable
-    // 'dart.library.X' that is set to 'true'.
+    // 'raya.library.X' that is set to 'true'.
     // We just need to make sure to hide private libraries (starting with
     // "_", and the mirrors library, if it is not supported.
 

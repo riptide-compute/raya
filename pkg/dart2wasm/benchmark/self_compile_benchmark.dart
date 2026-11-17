@@ -9,7 +9,7 @@ import 'package:dart2wasm/compile.dart';
 import 'package:dart2wasm/compiler_options.dart';
 import 'package:dart2wasm/io_util.dart';
 
-import 'filesystem_io.dart' if (dart.library.js_interop) 'filesystem_js.dart';
+import 'filesystem_io.dart' if (raya.library.js_interop) 'filesystem_js.dart';
 
 class _BenchmarkIOManager extends CompilerPhaseInputOutputManager {
   final WasmCompilerFileSystem benchmarkFileSystem;

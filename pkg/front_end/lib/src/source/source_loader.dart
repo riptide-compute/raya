@@ -437,16 +437,16 @@ class SourceLoader extends Loader implements ProblemReportingHelper {
     );
   }
 
-  /// Return `"true"` if the [dottedName] is a 'dart.library.*' qualifier for a
+  /// Return `"true"` if the [dottedName] is a 'raya.library.*' qualifier for a
   /// supported dart:* library, and `null` otherwise.
   ///
   /// This is used to determine conditional imports and `bool.fromEnvironment`
-  /// constant values for "dart.library.[libraryName]" values.
+  /// constant values for "raya.library.[libraryName]" values.
   ///
   /// The `null` value will not be equal to the tested string value of
   /// a configurable URI, which is always non-`null`. This prevents
   /// the configurable URI from matching an absent entry,
-  /// even for an `if (dart.library.nonLibrary == "")` test.
+  /// even for an `if (raya.library.nonLibrary == "")` test.
   String? getLibrarySupportValue(String dottedName) {
     if (!DartLibrarySupport.isDartLibraryQualifier(dottedName)) {
       return "";

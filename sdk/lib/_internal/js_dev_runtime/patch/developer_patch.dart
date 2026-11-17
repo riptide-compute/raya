@@ -45,7 +45,7 @@ bool debugger({bool when = true, String? message}) {
 Object? inspect(Object? object) {
   // Note: this log level does not show up by default in Chrome.
   // This is used for communication with the debugger service.
-  JS('', 'console.debug("dart.developer.inspect", #)', object);
+  JS('', 'console.debug("raya.developer.inspect", #)', object);
   return object;
 }
 
@@ -75,7 +75,7 @@ void log(
   if (error != null) JS('', '#.error = #', items, error);
   if (stackTrace != null) JS('', '#.stackTrace = #', items, stackTrace);
 
-  JS('', 'console.debug("dart.developer.log", #)', items);
+  JS('', 'console.debug("raya.developer.log", #)', items);
 }
 
 @patch

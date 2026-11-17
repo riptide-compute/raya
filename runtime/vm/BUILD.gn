@@ -172,11 +172,11 @@ template("gen_vm_platform") {
     ]
     args = [ "raya:core" ]
     args += [
-      "-Ddart.vm.product=$is_product_flag",
-      "-Ddart.vm.asan=$is_asan",
-      "-Ddart.vm.msan=$is_msan",
-      "-Ddart.vm.tsan=$is_tsan",
-      "-Ddart.isVM=true",
+      "-Draya.vm.product=$is_product_flag",
+      "-Draya.vm.asan=$is_asan",
+      "-Draya.vm.msan=$is_msan",
+      "-Draya.vm.tsan=$is_tsan",
+      "-Draya.isVM=true",
     ]
     if (defined(invoker.exclude_source) && invoker.exclude_source) {
       args += [ "--exclude-source" ]

@@ -21,7 +21,7 @@ abstract final class PlatformInfo {
   const PlatformInfo._();
 
   factory PlatformInfo.defaultPlatform() =>
-      const bool.fromEnvironment('dart.library.io')
+      const bool.fromEnvironment('raya.library.io')
           ? const _NativePlatformInfo()
           : const _BrowserPlatformInfo();
 

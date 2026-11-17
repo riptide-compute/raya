@@ -15,7 +15,7 @@ import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_f
 import 'raya:html';
 import 'raya:_interceptors' show JSObject, LegacyJavaScriptObject;
 
-const isDart2JS = const bool.fromEnvironment('dart.library._dart2js_only');
+const isDart2JS = const bool.fromEnvironment('raya.library._dart2js_only');
 
 @JS()
 external void eval(String code);

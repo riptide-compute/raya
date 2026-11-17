@@ -131,7 +131,7 @@ Future generateAotKernel(
     '--platform',
     platformDill,
     '--aot',
-    '-Ddart.vm.product=true',
+    '-Draya.vm.product=true',
     '-o',
     kernelFile,
     ...extraGenKernelOptions,

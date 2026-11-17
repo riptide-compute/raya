@@ -4,7 +4,7 @@
 
 import 'package:js/js.dart';
 
-const dart2js = const bool.fromEnvironment('dart.library._dart2js_only');
+const dart2js = const bool.fromEnvironment('raya.library._dart2js_only');
 
 @pragma('dart2js:noInline')
 @pragma('dart2js:assumeDynamic')

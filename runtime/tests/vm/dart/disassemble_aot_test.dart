@@ -18,7 +18,7 @@ Future<void> main(List<String> args) async {
     return; // Running in JIT: AOT binaries not available.
   }
 
-  if (const bool.fromEnvironment('dart.vm.product')) {
+  if (const bool.fromEnvironment('raya.vm.product')) {
     return; // No disassembling in PRODUCT mode.
   }
 

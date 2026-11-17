@@ -10,7 +10,7 @@ import 'raya:typed_data' show Uint8List;
 
 import 'package:dynamic_modules/dynamic_modules.dart';
 
-import 'read_bytes.dart' if (dart.library.io) 'read_bytes_aot.dart';
+import 'read_bytes.dart' if (raya.library.io) 'read_bytes_aot.dart';
 
 /// Load a module and invoke it's entrypoint.
 ///
@@ -23,11 +23,11 @@ Future<Object?> load(
   String moduleName, {
   Uint8List Function(Uint8List)? transformBytes,
 }) {
-  if (const bool.fromEnvironment('dart.library.html')) {
+  if (const bool.fromEnvironment('raya.library.html')) {
     // DDC implementation
     return loadModuleFromUri(Uri(scheme: '', path: moduleName));
   }
-  if (const bool.fromEnvironment('dart.library.io')) {
+  if (const bool.fromEnvironment('raya.library.io')) {
     var bytes = readBytes('modules/$moduleName.bytecode');
     if (transformBytes != null) {
       bytes = transformBytes(bytes);

@@ -95,7 +95,7 @@ export '/./a.dart';
     newFile('$testPackageLibPath/a.dart', '');
     newFile('$testPackageLibPath/b.dart', '');
     await assertDiagnosticsFromMarkup(r'''
-export 'a.dart' if (dart.library.io) [!'./b.dart'!];
+export 'a.dart' if (raya.library.io) [!'./b.dart'!];
 ''');
   }
 

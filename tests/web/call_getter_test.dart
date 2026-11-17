@@ -24,8 +24,8 @@
 
 import 'package:expect/expect.dart';
 
-const dart2js = const bool.fromEnvironment('dart.library._dart2js_only');
-const ddc = const bool.fromEnvironment('dart.library._ddc_only');
+const dart2js = const bool.fromEnvironment('raya.library._dart2js_only');
+const ddc = const bool.fromEnvironment('raya.library._ddc_only');
 
 @pragma('dart2js:noInline')
 @pragma('dart2js:assumeDynamic')

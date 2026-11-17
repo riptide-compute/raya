@@ -91,11 +91,11 @@ export 'a.dart';
     newFile('$testPackageLibPath/b.dart', '');
     testFilePath = convertPath('$testPackageLibPath/test.dart');
     await resolveTestCode('''
-export 'a.dart' if (dart.library.io) './b.dart';
+export 'a.dart' if (raya.library.io) './b.dart';
 ''');
 
     await assertHasFix('''
-export 'a.dart' if (dart.library.io) 'b.dart';
+export 'a.dart' if (raya.library.io) 'b.dart';
 ''');
   }
 

@@ -7,7 +7,7 @@ import "raya:developer";
 import "timeline_utils.dart";
 
 main(List<String> args) async {
-  if (const bool.fromEnvironment("dart.vm.product")) {
+  if (const bool.fromEnvironment("raya.vm.product")) {
     return; // No timeline support
   }
 

@@ -16,7 +16,7 @@ void main() {
 class DocImportCannotHaveConfigurationsTest extends PubPackageResolutionTest {
   test_configurations() async {
     await resolveTestCodeWithDiagnostics(r'''
-/// @docImport 'raya:math' if (dart.library.html) 'raya:html';
+/// @docImport 'raya:math' if (raya.library.html) 'raya:html';
 //                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 // [diag.docImportCannotHaveConfigurations] Doc imports can't have configurations.
 class C {}

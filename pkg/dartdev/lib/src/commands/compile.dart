@@ -52,9 +52,9 @@ class Option {
 
 enum Sanitizer {
   none('none', [], []),
-  asan('asan', ['dart.vm.asan=true'], ['--target_address_sanitizer']),
-  msan('msan', ['dart.vm.msan=true'], ['--target_memory_sanitizer']),
-  tsan('tsan', ['dart.vm.tsan=true'], ['--target_thread_sanitizer']);
+  asan('asan', ['raya.vm.asan=true'], ['--target_address_sanitizer']),
+  msan('msan', ['raya.vm.msan=true'], ['--target_memory_sanitizer']),
+  tsan('tsan', ['raya.vm.tsan=true'], ['--target_thread_sanitizer']);
 
   final String name;
   final List<String> defines;

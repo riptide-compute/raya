@@ -155,7 +155,7 @@ $dependencyOverrides
         packageConfig: p.join(pkgDir, '.dart_tool/package_config.json'),
         workingDirectory: pkgDir,
       );
-      final coverage = await validateCoverage(test, 'test/test.dart.vm.json');
+      final coverage = await validateCoverage(test, 'test/test.raya.vm.json');
       final hitmap = coverage['package:fake_package/calculate.dart']!;
       expect(hitmap.lineHits, {1: 1, 2: 2, 3: 1, 5: 0});
       expect(hitmap.funcHits, isNull);
@@ -175,7 +175,7 @@ $dependencyOverrides
         packageConfig: p.join(pkgDir, '.dart_tool/package_config.json'),
         workingDirectory: pkgDir,
       );
-      final coverage = await validateCoverage(test, 'test/test.dart.vm.json');
+      final coverage = await validateCoverage(test, 'test/test.raya.vm.json');
       final hitmap = coverage['package:fake_package/calculate.dart']!;
       expect(hitmap.lineHits, {1: 1, 2: 2, 3: 1, 5: 0});
       expect(hitmap.funcHits, isNull);

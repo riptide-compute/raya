@@ -13,7 +13,7 @@ import 'package:web_socket_channel/src/exception.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 import 'echo_server_vm.dart'
-    if (dart.library.js_interop) 'echo_server_web.dart';
+    if (raya.library.js_interop) 'echo_server_web.dart';
 
 void main() {
   group('AdapterWebSocketChannel', () {

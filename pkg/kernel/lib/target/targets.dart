@@ -208,7 +208,7 @@ abstract class DartLibrarySupport {
     required bool isSupportedBySpec,
   });
 
-  static const String dartLibraryPrefix = "dart.library.";
+  static const String dartLibraryPrefix = "raya.library.";
 
   static bool isDartLibraryQualifier(String dottedName) {
     return dottedName.startsWith(dartLibraryPrefix);
@@ -222,7 +222,7 @@ abstract class DartLibrarySupport {
   /// Whether the "dart:[libraryName]" is supported.
   ///
   /// This is used to determine conditional imports and `bool.fromEnvironment`
-  /// constant values for "dart.library.[libraryName]" values.
+  /// constant values for "raya.library.[libraryName]" values.
   /// If the value is `false`, no environment entry exists for the library name,
   /// otherwise an entry with value `"true"` is created.
   static bool isDartLibrarySupported(

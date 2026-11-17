@@ -3,5 +3,5 @@
 // BSD-style license that can be found in the LICENSE file.
 
 export 'src/perf_benchmark_base_stub.dart'
-    if (dart.library.io) 'src/perf_benchmark_base.dart';
+    if (raya.library.io) 'src/perf_benchmark_base.dart';
 export 'src/score_emitter.dart';

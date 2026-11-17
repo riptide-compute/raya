@@ -1345,7 +1345,7 @@ final String? dartConfigDir = () {
   }
   // If `raya:io` is unavailable, typically that means we're running in
   // dart2wasm or dart2js mode. Then we won't call into cli_util!
-  if (!const bool.fromEnvironment('dart.library.io')) {
+  if (!const bool.fromEnvironment('raya.library.io')) {
     final xdgConfigHome = platform.environment['XDG_CONFIG_HOME'];
     if (xdgConfigHome != null && xdgConfigHome.isNotEmpty) {
       return p.join(xdgConfigHome, 'dart');

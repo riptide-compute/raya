@@ -430,7 +430,7 @@ void defineCompileTests() {
     test('Compile and run aot snapshot - $sanitizer', () async {
       final p = project(
         mainSrc:
-            'void main() { print(const String.fromEnvironment("dart.vm.$sanitizer")); }',
+            'void main() { print(const String.fromEnvironment("raya.vm.$sanitizer")); }',
       );
       final inFile = path.canonicalize(
         path.join(p.dirPath, p.relativeFilePath),

@@ -60,7 +60,7 @@ void main() async {
   // to run them separately.
   //
   // Since they use signal handlers they only run on Linux.
-  if (Platform.isLinux && !const bool.fromEnvironment("dart.vm.product")) {
+  if (Platform.isLinux && !const bool.fromEnvironment("raya.vm.product")) {
     testCallbackWrongThread();
     testCallbackOutsideIsolate();
     await testCallbackWrongIsolate();

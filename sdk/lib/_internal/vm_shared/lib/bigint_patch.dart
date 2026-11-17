@@ -153,7 +153,7 @@ final class _BigIntImpl implements BigInt {
   /// so it should be used only inside methods which are replaced by
   /// intrinsification.
   static final bool _isIntrinsified = bool.fromEnvironment(
-    'dart.vm.not.a.compile.time.constant',
+    'raya.vm.not.a.compile.time.constant',
   );
 
   // Result cache for last _divRem call.

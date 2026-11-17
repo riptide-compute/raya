@@ -360,7 +360,7 @@ void runExpressionCompilationTests(ExpressionCompilerWorkerTestDriver driver) {
     });
 
     test(
-      'compile expressions include "dart.library..." environment defines.',
+      'compile expressions include "raya.library..." environment defines.',
       () {
         driver.requestController.add({
           'command': 'UpdateDeps',
@@ -369,7 +369,7 @@ void runExpressionCompilationTests(ExpressionCompilerWorkerTestDriver driver) {
 
         driver.requestController.add({
           'command': 'CompileExpression',
-          'expression': 'const bool.fromEnvironment("dart.library.html")',
+          'expression': 'const bool.fromEnvironment("raya.library.html")',
           'line': 5,
           'column': 1,
           'jsModules': {},

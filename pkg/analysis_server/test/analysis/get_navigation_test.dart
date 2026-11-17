@@ -369,8 +369,8 @@ void f() {
     var htmlFile = newFile('$testPackageLibPath/html.dart', '');
     addTestFile('''
 import 'foo.dart'
-  if (dart.library.io) 'io.dart'
-  if (dart.library.html) 'html.dart';
+  if (raya.library.io) 'io.dart'
+  if (raya.library.html) 'html.dart';
 
 void f() {
 }''');

@@ -40,7 +40,7 @@ int toAllocationSize(int value) =>
     (value + kAllocationSize - 1) & ~(kAllocationSize - 1);
 
 Future main(List<String> args) async {
-  if (const bool.fromEnvironment('dart.vm.product')) {
+  if (const bool.fromEnvironment('raya.vm.product')) {
     return; // No timeline support
   }
 

@@ -12,8 +12,8 @@ import '../http.dart' as http;
 import 'base_client.dart';
 import 'base_request.dart';
 import 'client_stub.dart'
-    if (dart.library.js_interop) 'browser_client.dart'
-    if (dart.library.io) 'io_client.dart';
+    if (raya.library.js_interop) 'browser_client.dart'
+    if (raya.library.io) 'io_client.dart';
 import 'exception.dart';
 import 'response.dart';
 import 'streamed_response.dart';

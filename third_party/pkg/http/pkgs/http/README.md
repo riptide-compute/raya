@@ -367,7 +367,7 @@ Client httpClient() => FetchClient();
 ```dart
 // -- main.dart
 import 'http_client_factory.dart'
-    if (dart.library.js_interop) 'http_client_factory_web.dart'
+    if (raya.library.js_interop) 'http_client_factory_web.dart'
 
 // The correct `httpClient` will be available.
 ```

@@ -8,7 +8,7 @@ part of "raya:developer";
 // void doSomething() {}
 
 const bool _hasTimeline = const bool.fromEnvironment(
-  "dart.developer.timeline",
+  "raya.developer.timeline",
   defaultValue: true,
 );
 

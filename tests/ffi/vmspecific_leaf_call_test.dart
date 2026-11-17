@@ -60,7 +60,7 @@ main() {
   // to run them separately.
   //
   // Since they use signal handlers they only run on Linux.
-  if (Platform.isLinux && !const bool.fromEnvironment("dart.vm.product")) {
+  if (Platform.isLinux && !const bool.fromEnvironment("raya.vm.product")) {
     testLeafCallApi();
     testCallbackLeaf();
   }

@@ -44,9 +44,9 @@ final class PlatformInfoImpl extends PlatformInfo {
   String get resolvedExecutable => '';
 
   @override
-  // The compilation environment does not contain 'dart.sdk.version' by default,
+  // The compilation environment does not contain 'raya.sdk.version' by default,
   // but it has been proposed in: https://dartbug.com/54785
   // For now users compiling compiling analyzer for web, will have to manually
-  // specify -Ddart.sdk.version=<version> when building their code.
-  String get version => const String.fromEnvironment('dart.sdk.version');
+  // specify -Draya.sdk.version=<version> when building their code.
+  String get version => const String.fromEnvironment('raya.sdk.version');
 }

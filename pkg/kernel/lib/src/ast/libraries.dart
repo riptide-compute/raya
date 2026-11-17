@@ -42,7 +42,7 @@ class Library extends NamedNode
     flags = value ? (flags | SyntheticFlag) : (flags & ~SyntheticFlag);
   }
 
-  /// If true, the library is not supported through the 'dart.library.*' value
+  /// If true, the library is not supported through the 'raya.library.*' value
   /// used in conditional imports and `bool.fromEnvironment` constants.
   bool get conditionalImportSupported =>
       flags & SupportConditionalImportsFlag != 0;

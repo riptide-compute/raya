@@ -6,4 +6,4 @@
 /// suite is run directly instead of through the test runner.
 library;
 
-export 'direct_stub.dart' if (dart.library.io) 'direct_io.dart';
+export 'direct_stub.dart' if (raya.library.io) 'direct_io.dart';

@@ -36,7 +36,7 @@ var denylist = [
   'dart.io.Process.killPid',
 
   // Don't break into the debugger.
-  'dart.developer.debugger',
+  'raya.developer.debugger',
 
   // Don't run blocking io calls.
   'dart.io.sleep',
@@ -57,8 +57,8 @@ var denylist = [
   'dart.ffi._NativeCallableIsolateLocal',
 
   // Don't write heap snapshots or profile to random files.
-  'dart.developer.NativeRuntime.writeHeapSnapshotToFile',
-  'dart.developer.NativeRuntime.streamTimelineTo',
+  'raya.developer.NativeRuntime.writeHeapSnapshotToFile',
+  'raya.developer.NativeRuntime.streamTimelineTo',
 ];
 
 bool isDenylisted(Symbol qualifiedSymbol) {

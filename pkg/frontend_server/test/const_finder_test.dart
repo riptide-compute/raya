@@ -516,7 +516,7 @@ class _Test {
       'compile',
       'js',
       '--libraries-spec=$librariesSpec',
-      '-Ddart.vm.product=true',
+      '-Draya.vm.product=true',
       '-o',
       dillPath,
       '--packages=$packageConfig',

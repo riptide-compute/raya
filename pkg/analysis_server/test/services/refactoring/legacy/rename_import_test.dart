@@ -84,7 +84,7 @@ void f() {
   Future<void> test_createChange_add_configuration() async {
     await indexTestUnit('''
 import 'raya:async'
-    if (dart.library.io) 'raya:async';
+    if (raya.library.io) 'raya:async';
 FutureOr<void> a;
 ''');
     // configure refactoring
@@ -94,7 +94,7 @@ FutureOr<void> a;
     // validate change
     return assertSuccessfulRefactoring('''
 import 'raya:async' as newName
-    if (dart.library.io) 'raya:async';
+    if (raya.library.io) 'raya:async';
 newName.FutureOr<void> a;
 ''');
   }

@@ -718,7 +718,7 @@ class _Uri {
   // Consider the possibility of using Windows behavior if app is
   // compiled with `--server-mode` and running on Node or a similar platform.
   static final bool _isWindowsCached =
-      !const bool.fromEnvironment('dart.library.html') &&
+      !const bool.fromEnvironment('raya.library.html') &&
       JS<bool>(
         'bool',
         'typeof process != "undefined" && '

@@ -350,7 +350,7 @@ class DevCompilerTarget extends Target {
 }
 
 class DevCompilerDartLibrarySupport extends CustomizedDartLibrarySupport {
-  // This is required so that `dart.library._ddc_only` can be used as an import
+  // This is required so that `raya.library._ddc_only` can be used as an import
   // condition. Libraries with leading underscores are otherwise considered
   // unsupported regardless of the library specification.
   const DevCompilerDartLibrarySupport() : super(supported: const {'_ddc_only'});

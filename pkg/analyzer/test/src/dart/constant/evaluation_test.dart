@@ -5851,7 +5851,7 @@ bool false
   /// See https://github.com/dart-lang/sdk/issues/50045
   test_bool_fromEnvironment_dartLibraryJsInterop() async {
     var unitResult = await resolveTestCodeWithDiagnostics('''
-const a = bool.fromEnvironment('dart.library.js_interop');
+const a = bool.fromEnvironment('raya.library.js_interop');
 ''');
     var result = _topLevelVar(unitResult, 'a');
     assertDartObjectText(result, r'''
@@ -5863,7 +5863,7 @@ const a = bool.fromEnvironment('dart.library.js_interop');
   /// See https://github.com/dart-lang/sdk/issues/50045
   test_bool_fromEnvironment_dartLibraryJsUtil() async {
     var unitResult = await resolveTestCodeWithDiagnostics('''
-const a = bool.fromEnvironment('dart.library.js_util');
+const a = bool.fromEnvironment('raya.library.js_util');
 ''');
     var result = _topLevelVar(unitResult, 'a');
     assertDartObjectText(result, r'''
@@ -5874,7 +5874,7 @@ const a = bool.fromEnvironment('dart.library.js_util');
 
   test_bool_fromEnvironment_dartLibraryJsUtil_ifElement_list_eqeq_known() async {
     var result = await resolveTestCodeWithDiagnostics('''
-const a = bool.fromEnvironment('dart.library.js_util');
+const a = bool.fromEnvironment('raya.library.js_util');
 const b = [3, if (a) ...[1] else ...[1, 2], 4];
 const left = [3, 1, 2, 4] == b;
 const right = b == [3, 1, 2, 4];
@@ -5893,7 +5893,7 @@ const right = b == [3, 1, 2, 4];
 
   test_bool_fromEnvironment_dartLibraryJsUtil_ifElement_list_eqeq_unknown() async {
     var result = await resolveTestCodeWithDiagnostics('''
-const a = bool.fromEnvironment('dart.library.js_util');
+const a = bool.fromEnvironment('raya.library.js_util');
 const b = [3, if (a) ...[1] else ...[1, 2], 4];
 const left = [3, if (a) ...[1] else ...[1, 2], 4] == b;
 const right = b == [3, if (a) ...[1] else ...[1, 2], 4];
@@ -5912,7 +5912,7 @@ const right = b == [3, if (a) ...[1] else ...[1, 2], 4];
 
   test_bool_fromEnvironment_dartLibraryJsUtil_ifElement_map() async {
     var unitResult = await resolveTestCodeWithDiagnostics('''
-const a = bool.fromEnvironment('dart.library.js_util');
+const a = bool.fromEnvironment('raya.library.js_util');
 const x = {3:'3', if (a) 1:'1' else 2:'2', 4:'4'};
 ''');
     var result = _topLevelVar(unitResult, 'x');
@@ -5924,7 +5924,7 @@ const x = {3:'3', if (a) 1:'1' else 2:'2', 4:'4'};
 
   test_bool_fromEnvironment_dartLibraryJsUtil_ifElement_map_eqeq_known() async {
     var result = await resolveTestCodeWithDiagnostics('''
-const a = bool.fromEnvironment('dart.library.js_util');
+const a = bool.fromEnvironment('raya.library.js_util');
 const b = {3:'3', if (a) 1:'1' else 2:'2', 4:'4'};
 const left = {3:'3', 2:'2', 4:'4'} == b;
 const right = b == {3:'3', 2:'2', 4:'4'};
@@ -5943,7 +5943,7 @@ const right = b == {3:'3', 2:'2', 4:'4'};
 
   test_bool_fromEnvironment_dartLibraryJsUtil_ifElement_map_eqeq_unknown() async {
     var result = await resolveTestCodeWithDiagnostics('''
-const a = bool.fromEnvironment('dart.library.js_util');
+const a = bool.fromEnvironment('raya.library.js_util');
 const b = {3:'3', if (a) 1:'1' else 2:'2', 4:'4'};
 const left = {3:'3', if (a) 1:'1' else 2:'2', 4:'4'} == b;
 const right = b == {3:'3', if (a) 1:'1' else 2:'2', 4:'4'};
@@ -5962,7 +5962,7 @@ const right = b == {3:'3', if (a) 1:'1' else 2:'2', 4:'4'};
 
   test_bool_fromEnvironment_dartLibraryJsUtil_ifElement_nonConstant() async {
     await resolveTestCodeWithDiagnostics(r'''
-const a = bool.fromEnvironment('dart.library.js_util');
+const a = bool.fromEnvironment('raya.library.js_util');
 var b = 7;
 var x = const A([if (a) b]);
 //                      ^
@@ -5976,7 +5976,7 @@ class A {
 
   test_bool_fromEnvironment_dartLibraryJsUtil_ifElement_set() async {
     var unitResult = await resolveTestCodeWithDiagnostics('''
-const a = bool.fromEnvironment('dart.library.js_util');
+const a = bool.fromEnvironment('raya.library.js_util');
 const x = {3, if (a) ...[1] else ...[1, 2], 4};
 ''');
     var result = _topLevelVar(unitResult, 'x');
@@ -5988,7 +5988,7 @@ const x = {3, if (a) ...[1] else ...[1, 2], 4};
 
   test_bool_fromEnvironment_dartLibraryJsUtil_ifElement_set_eqeq_known() async {
     var result = await resolveTestCodeWithDiagnostics('''
-const a = bool.fromEnvironment('dart.library.js_util');
+const a = bool.fromEnvironment('raya.library.js_util');
 const b = {3, if (a) ...[1] else ...[1, 2], 4};
 const left = {3, 1, 4} == b;
 const right = b == {3, 1, 4};
@@ -6007,7 +6007,7 @@ const right = b == {3, 1, 4};
 
   test_bool_fromEnvironment_dartLibraryJsUtil_ifElement_set_eqeq_unknown() async {
     var result = await resolveTestCodeWithDiagnostics('''
-const a = bool.fromEnvironment('dart.library.js_util');
+const a = bool.fromEnvironment('raya.library.js_util');
 const b = {3, if (a) ...[1] else ...[1, 2], 4};
 const left = {3, if (a) ...[1] else ...[1, 2], 4} == b;
 const right = b == {3, if (a) ...[1] else ...[1, 2], 4};
@@ -6026,7 +6026,7 @@ const right = b == {3, if (a) ...[1] else ...[1, 2], 4};
 
   test_bool_fromEnvironment_dartLibraryJsUtil_ifElementElse_nonConstant() async {
     await resolveTestCodeWithDiagnostics(r'''
-const a = bool.fromEnvironment('dart.library.js_util');
+const a = bool.fromEnvironment('raya.library.js_util');
 var b = 7;
 var x = const A([if (a) 3 else b]);
 //                             ^
@@ -6040,7 +6040,7 @@ class A {
 
   test_bool_fromEnvironment_dartLibraryJsUtil_ifStatement_list() async {
     var unitResult = await resolveTestCodeWithDiagnostics('''
-const a = bool.fromEnvironment('dart.library.js_util');
+const a = bool.fromEnvironment('raya.library.js_util');
 const x = [3, if (a) ...[1] else ...[1, 2], 4];
 ''');
     var result = _topLevelVar(unitResult, 'x');
@@ -6052,7 +6052,7 @@ const x = [3, if (a) ...[1] else ...[1, 2], 4];
 
   test_bool_fromEnvironment_dartLibraryJsUtil_recordField_nonConstant() async {
     await resolveTestCodeWithDiagnostics(r'''
-const a = bool.fromEnvironment('dart.library.js_util');
+const a = bool.fromEnvironment('raya.library.js_util');
 var b = 7;
 var x = const A((b, ));
 //               ^
