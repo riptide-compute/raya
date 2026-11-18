@@ -185,6 +185,7 @@ String convertFileRefs(String path, String text) {
   bool names = true,
   bool files = true,
   bool identifiers = true,
+  bool commands = false,
 }) {
   var renamed = 0;
   var rewritten = 0;
@@ -202,6 +203,7 @@ String convertFileRefs(String path, String text) {
       if (identifiers && isCode(rel)) updated = convertIdentifiers(updated);
       if (identifiers && isCode(rel)) updated = updated.replaceAll(libraryNameString, 'ray.');
       if (files) updated = convertFileRefs(rel, updated);
+      if (commands) updated = convertCommands(updated);
       if (updated != text) {
         file.writeAsBytesSync(latin1.encode(updated));
         rewritten++;
@@ -223,3 +225,13 @@ void convertDirectory(String directory) {
       if (e is File) e.path.substring(root.length + 1),
   ]);
 }
+
+/// The old command in front of one of its subcommands: `dart run ...`, `dart test`, `dart pub get` -> `raya ...`.
+final RegExp dartCommand = RegExp(
+  r'(?<![A-Za-z0-9_./\-])dart(?= (?:run|test|pub|compile|analyze|format|fix|create|info|devtools|build|install|'
+  r'uninstall|mcp-server|language-server|tooling-daemon|development-service|--version|--help|-h|--disable-analytics|'
+  r'--enable-analytics)\b)',
+);
+
+/// `dart run` and the other subcommands become `raya ...` (in any text: docs, scripts, messages, code).
+String convertCommands(String text) => text.replaceAll(dartCommand, 'raya');
