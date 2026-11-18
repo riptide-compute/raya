@@ -70,6 +70,11 @@ class VmTarget extends Target {
   @override
   bool get supportsFileUriExpression => true;
 
+  // Raya (SP-004): keep the `data class` members' unique offsets past the end
+  // of the file (#1419); the AOT inliner sizes functions by their token range.
+  @override
+  bool get rayaClampSyntheticOffsets => false;
+
   @override
   int get enabledLateLowerings => LateLowering.none;
 

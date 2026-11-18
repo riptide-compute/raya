@@ -1,0 +1,140 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-004): `data class` offsets (#1419).
+// Raya is SplitClub's fork of the Dart SDK; see RAYA_PATCHES.md. Use of this
+// source code is governed by a BSD-style license that can be found in the
+// LICENSE file.
+//
+// The `data class` desugaring gives synthesized members offsets past the end
+// of the file. Once the component is built, the front end clamps them to the
+// end of the file for targets other than the VM, so `Source.getLocation`
+// (dart2js and dart2wasm source maps and spans) accepts every offset.
+
+import 'package:expect/async_helper.ray' show asyncTest;
+import 'package:expect/expect.ray' show Expect;
+import 'package:front_end/src/api_prototype/compiler_options.ray'
+    show CompilerOptions, CfeDiagnosticMessage;
+import 'package:front_end/src/api_prototype/experimental_flags.ray'
+    show ExperimentalFlag;
+import 'package:front_end/src/testing/compiler_common.ray' show compileScript;
+import 'package:kernel/ast.ray';
+
+const String source = r'''
+data class Point(final int x, final int y, {final String? label});
+
+data class const AwsCredentials(
+  final String accessKeyId,
+  final String secretAccessKey,
+  final String? sessionToken,
+);
+
+data class Box<T>(final T value, final List<T> items);
+
+void main() {
+  const c = AwsCredentials('a', 'b', null);
+  print(c == c.copyWith(sessionToken: null));
+  print(c);
+  Point p = Point(1, 2);
+  print(p.copyWith(label: 'p').hashCode);
+  print(Box<int>(1, [2]).toString());
+}
+''';
+
+/// Checks every offset of every node against the end of its file.
+class OffsetChecker extends RecursiveVisitor {
+  final Map<Uri, Source> uriToSource;
+  Uri? fileUri;
+  int nodes = 0;
+  int atEnd = 0;
+  final List<String> outOfRange = [];
+
+  new(this.uriToSource);
+
+  @override
+  void defaultTreeNode(TreeNode node) {
+    Uri? outer = fileUri;
+    if (node is FileUriNode) fileUri = node.fileUri;
+    _check(node);
+    node.visitChildren(this);
+    fileUri = outer;
+  }
+
+  void _check(TreeNode node) {
+    nodes++;
+    Source source = uriToSource[fileUri]!;
+    int limit = source.lineStarts!.last;
+    List<int> offsets = [
+      ...node.fileOffsetsIfMultiple ?? [node.fileOffset],
+    ];
+    if (node is PatternSwitchCase) {
+      offsets.addAll(node.caseOffsets);
+      offsets.addAll(node.jointVariableFirstUseOffsets ?? const []);
+    }
+    for (int offset in offsets) {
+      if (offset == TreeNode.noOffset) continue;
+      if (offset < 0 || offset > limit) {
+        outOfRange.add(
+          '${node.runtimeType} ${_describe(node)}: $offset not in 0..$limit',
+        );
+        continue;
+      }
+      if (offset == limit) atEnd++;
+      // Throws a RangeError for an offset past the end of the file.
+      source.getLocation(fileUri!, offset);
+    }
+    if (node.fileOffset != TreeNode.noOffset &&
+        node.fileOffset >= 0 &&
+        node.fileOffset <= limit) {
+      // What dart2js and dart2wasm ask for.
+      Expect.isNotNull(node.location, '${node.runtimeType} has no location');
+    }
+  }
+
+  String _describe(TreeNode node) {
+    TreeNode? n = node;
+    while (n != null && n is! Member && n is! Class) {
+      n = n.parent;
+    }
+    return n is Member
+        ? 'in ${n.name.text}'
+        : n is Class
+        ? 'in class ${n.name}'
+        : '';
+  }
+}
+
+void main() {
+  asyncTest(() async {
+    CompilerOptions options = new CompilerOptions()
+      ..explicitExperimentalFlags = {ExperimentalFlag.rayaDataClasses: true}
+      ..onDiagnostic = (CfeDiagnosticMessage message) {
+        Expect.fail(
+          "Unexpected message: ${message.plainTextFormatted.join('\n')}",
+        );
+      };
+    Component? component = (await compileScript(
+      source,
+      options: options,
+      fileName: 'data_classes.ray',
+    ))?.component;
+    Expect.isNotNull(component);
+    Library library = component!.mainMethod!.enclosingLibrary;
+    // The data classes got their synthesized members.
+    for (String name in ['Point', 'AwsCredentials', 'Box']) {
+      Class cls = library.classes.singleWhere((c) => c.name == name);
+      for (String member in ['==', 'hashCode', 'toString', 'copyWith']) {
+        Expect.isTrue(
+          cls.procedures.any((p) => p.name.text == member),
+          '$name.$member',
+        );
+      }
+    }
+    OffsetChecker checker = new OffsetChecker(component.uriToSource);
+    library.accept(checker);
+    Expect.listEquals(<String>[], checker.outOfRange);
+    // The synthesized members point at the end of the file.
+    Expect.isTrue(checker.atEnd > 0, 'no offset at the end of the file');
+    print(
+      'OK: ${checker.nodes} nodes, ${checker.atEnd} offsets at the end of '
+      'the file, none past it',
+    );
+  });
+}

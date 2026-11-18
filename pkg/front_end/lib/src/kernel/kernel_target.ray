@@ -72,6 +72,8 @@ import 'dynamic_module_validator.ray' as dynamic_module_validator;
 import 'external_ast_helper.ray' as extern;
 import 'kernel_constants.ray' show KernelConstantErrorReporter;
 import 'kernel_helper.ray';
+import 'raya_data_class_offsets.ray'
+    show clampRayaDataClassOffsets; // Raya (SP-004)
 import 'utils.ray';
 
 class KernelTarget {
@@ -771,6 +773,13 @@ class KernelTarget {
         _verify(
           allowVerificationErrorForTesting: allowVerificationErrorForTesting,
         );
+      }
+
+      // Raya (SP-004): `data class` members have offsets past the end of the
+      // file; clamp them to the end of the file for targets that ask for
+      // locations (dart2js, dart2wasm, DDC) (#1419).
+      if (backendTarget.rayaClampSyntheticOffsets) {
+        _clampRayaDataClassOffsets();
       }
 
       benchmarker
@@ -1840,6 +1849,17 @@ class KernelTarget {
         );
       }
     }
+  }
+
+  // Raya (SP-004): see [clampRayaDataClassOffsets].
+  void _clampRayaDataClassOffsets() {
+    List<Library> libraries = [
+      for (SourceLibraryBuilder library in loader.sourceLibraryBuilders)
+        if (library.libraryFeatures.rayaDataClasses.isEnabled) library.library,
+    ];
+    if (libraries.isEmpty) return;
+    clampRayaDataClassOffsets(libraries, uriToSource);
+    ticker.logMs("Clamped data class offsets");
   }
 
   /// Run all transformations that are needed when building a bundle of
