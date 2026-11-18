@@ -180,7 +180,7 @@ void main(List<String> arguments) async {
 
   if (rest.isNotEmpty) {
     stderr.writeln('one or more unrecognized arguments: $rest');
-    stderr.writeln('usage: dart run jni:setup <options>');
+    stderr.writeln('usage: raya run jni:setup <options>');
     stderr.writeln(parser.usage);
     exitCode = 1;
     return;

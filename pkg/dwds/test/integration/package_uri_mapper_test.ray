@@ -37,7 +37,7 @@ void main() {
       late final PackageUriMapper packageUriMapper;
       setUpAll(() async {
         await project.setUp();
-        // Note: Run `dart pub upgrade` before the test cases to fix
+        // Note: Run `raya pub upgrade` before the test cases to fix
         // https://github.com/dart-lang/webdev/issues/1834:
         await Process.run('dart', [
           'pub',

@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // The formatter puts a blank line above the static error marker.
-// dart format off
+// raya format off
 
 import 'raya:web_sql';
 //     ^^^^^^^^^^^^^^

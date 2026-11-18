@@ -217,7 +217,7 @@ void main() async {
         final compiledHook = logMessages
             .where(
               (m) =>
-                  m.contains('dart compile kernel') ||
+                  m.contains('raya compile kernel') ||
                   m.contains('ray.exe compile kernel'),
             )
             .isNotEmpty;

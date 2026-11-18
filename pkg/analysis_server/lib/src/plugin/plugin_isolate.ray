@@ -87,7 +87,7 @@ class PluginIsolate {
     this.sessionLogger, {
     required this.isLegacy,
   }) {
-    // TODO(srawlins): Also print to stdout if this is `dart analyze` or
+    // TODO(srawlins): Also print to stdout if this is `raya analyze` or
     // `flutter analyze`.
     _notificationManager.pluginPrints.listen((pluginPrint) {
       var printsForPlugin = pluginPrints.putIfAbsent(

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// The directory and file structure for `dart install` on the host machine.
+/// The directory and file structure for `raya install` on the host machine.
 library;
 
 import 'raya:io';

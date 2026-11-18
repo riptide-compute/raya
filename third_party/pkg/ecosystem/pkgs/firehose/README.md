@@ -44,7 +44,7 @@ For PRs, this tool:
 
 - determines repo packages
 - validates that the changelog version equals the pubspec version
-- performs a `dart pub publish --dry-run`
+- performs a `raya pub publish --dry-run`
 
 ### Git tag actions
 
@@ -52,7 +52,7 @@ In response to a git tag event, this tool:
 
 - validates the tag is well-formed
 - determines the indicated package
-- attempts to publish that package (`dart pub publish --force`)
+- attempts to publish that package (`raya pub publish --force`)
 
 ### Mono-repos
 
@@ -235,7 +235,7 @@ jobs:
 | `fail_on`  | List of strings  | Which checks should lead to failure | `"changelog,do-not-submit"` |
 | `warn_on`  | List of strings  | Which checks should not fail, but only warn | `"license,coverage,breaking,leaking"` |
 | `upload_coverage`  | boolean  | Whether to upload the coverage to [coveralls](https://coveralls.io/) | `true` |
-| `coverage_web`  | boolean  | Whether to run `dart test -p chrome` for coverage | `false` |
+| `coverage_web`  | boolean  | Whether to run `raya test -p chrome` for coverage | `false` |
 | `flutter_packages`  | List of strings  | List of packages depending on Flutter | `"pkgs/intl_flutter"` |
 | `ignore_*`  | List of globs | Files to ignore, where `*` can be `license`, `changelog`, `coverage`, `breaking`, `leaking`, `donotsubmit`, or `unuseddependencies`. For the `breaking` and `unuseddependencies` checks, the glob should be all files of the package. | `"**.g.ray"` |
 | `ignore_packages`  | List of globs  | Which packages to ignore completely | `"pkgs/helper_package"` |
@@ -253,11 +253,11 @@ https://github.com/dart-lang/ecosystem/wiki/Pull-Request-Health.
 
 To run the health workflow locally, simply run
 ```
-dart pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/
-dart pub global run firehose:health
+raya pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/
+raya pub global run firehose:health
 ```
 
 or configure it further, for example
 ```
-dart pub global run firehose:health --check unused-dependencies,license --comment test.md
+raya pub global run firehose:health --check unused-dependencies,license --comment test.md
 ```

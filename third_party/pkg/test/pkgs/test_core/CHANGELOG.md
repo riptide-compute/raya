@@ -66,7 +66,7 @@
 ## 0.6.13
 
 * Require Dart 3.7
-* Add `--coverage-path` and `--branch-coverage` options to `dart test`.
+* Add `--coverage-path` and `--branch-coverage` options to `raya test`.
 * Allow `analyzer` major version 9.
 
 ## 0.6.12
@@ -85,7 +85,7 @@
 
 ## 0.6.9
 
-* Add support for native assets for `dart test` in pub workspaces.
+* Add support for native assets for `raya test` in pub workspaces.
 * `test()` and `group()` functions now take an optional `TestLocation` that will
   be used as the location of the test in JSON reporters instead of being parsed
   from the call stack.
@@ -103,7 +103,7 @@
 * Allow `analyzer: '>=6.0.0 <8.0.0'`
 * Fix dart2wasm tests on windows.
 * Increase SDK constraint to ^3.5.0.
-* Allow passing additional arguments to `dart compile wasm`.
+* Allow passing additional arguments to `raya compile wasm`.
 
 ## 0.6.5
 
@@ -117,7 +117,7 @@
 ## 0.6.3
 
 * Update min SDK constraint to 3.2.0.
-* Fix testing with `dart2wasm` - use `dart compile wasm` instead of depending on
+* Fix testing with `dart2wasm` - use `raya compile wasm` instead of depending on
   SDK internals
 
 ## 0.6.2

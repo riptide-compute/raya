@@ -38,7 +38,7 @@ void main() async {
       ? /* Dartdev doesn't exit the process, it sends a message to the VM.*/ 0
       : 64;
 
-  test('dart run --help', timeout: longTimeout, () async {
+  test('raya run --help', timeout: longTimeout, () async {
     final result = await _runDartdev(
       fromDartdevSource,
       'run',
@@ -55,9 +55,9 @@ Run a Dart program from a file or a local or remote package.
 Usage:
 
 Running a local script or package executable:
-  dart run [vm-options] <dart-file>|<local-package>[:<executable>] args
+  raya run [vm-options] <dart-file>|<local-package>[:<executable>] args
 Running a remote package executable:
-  dart run <remote-package>[:<executable?]@[<descriptor>]> [args]
+  raya run <remote-package>[:<executable?]@[<descriptor>]> [args]
 
 <dart-file>
   A path to a Dart script (e.g., `bin/main.ray`).
@@ -68,7 +68,7 @@ Running a remote package executable:
 <executable>
   The name of an executable in the package to execute.
 
-  For example, `dart run test:test` runs the `test` executable from the `test` package.
+  For example, `raya run test:test` runs the `test` executable from the `test` package.
   If the executable is not specified, the package name is used.
 
 <descriptor>
@@ -76,13 +76,13 @@ Running a remote package executable:
   remote package, the same you could use in a pubspec.
 
   For example, to run the latest stable `pubviz` package from pub.dev:
-    dart run pubviz@
+    raya run pubviz@
   To specify a version constraint:
-    dart run pubviz@^4.0.0
+    raya run pubviz@^4.0.0
   To specify a custom package host:
-    dart run 'pubviz@{hosted: https://my_repository.com, version: ^1.0.0}'
+    raya run 'pubviz@{hosted: https://my_repository.com, version: ^1.0.0}'
   To run from a git package:
-    dart run 'pubviz@{git: https://github.com/kevmoo/pubviz}'
+    raya run 'pubviz@{git: https://github.com/kevmoo/pubviz}'
 
 See https://dart.dev/to/package-descriptors for more details.'''),
     );
@@ -94,7 +94,7 @@ See https://dart.dev/to/package-descriptors for more details.'''),
     'vm_snapshot_analysis:snapshot_analysis@', // Resolves to latest stable version.
     'vm_snapshot_analysis:snapshot_analysis@{hosted: https://pub.dev}',
   ]) {
-    test('dart run  $argument', timeout: longTimeout, () async {
+    test('raya run  $argument', timeout: longTimeout, () async {
       await inTempDir((tempUri) async {
         final dartDataHome = tempUri.resolve('dart_home/');
         await Directory.fromUri(dartDataHome).create();
@@ -129,7 +129,7 @@ See https://dart.dev/to/package-descriptors for more details.'''),
     });
   }
 
-  test('dart run remote from git', timeout: longTimeout, () async {
+  test('raya run remote from git', timeout: longTimeout, () async {
     await inTempDir((tempUri) async {
       final (gitUri, gitRef) = await _setupSimpleGitRepo(tempUri);
       for (final (argument, expectedResult) in [
@@ -185,7 +185,7 @@ See https://dart.dev/to/package-descriptors for more details.'''),
     (['my_package@{,bad,descriptor,}'], '{,bad,descriptor,}', usageExitCode),
   ];
   for (final (errorArguments, error, exitCode) in errorArgumentss) {
-    test('dart run ${errorArguments.join(' ')}', timeout: longTimeout, () async {
+    test('raya run ${errorArguments.join(' ')}', timeout: longTimeout, () async {
       await inTempDir((tempUri) async {
         final dartDataHome = tempUri.resolve('dart_home/');
         await Directory.fromUri(dartDataHome).create();
@@ -211,7 +211,7 @@ See https://dart.dev/to/package-descriptors for more details.'''),
   }
 
   test(
-    'dart run error from git with build hook failure',
+    'raya run error from git with build hook failure',
     timeout: longTimeout,
     () async {
       await inTempDir((tempUri) async {
@@ -273,7 +273,7 @@ void main(List<String> args) async {
     },
   );
 
-  test('dart run caches git package', timeout: longTimeout, () async {
+  test('raya run caches git package', timeout: longTimeout, () async {
     await inTempDir((tempUri) async {
       final (gitUri, gitRef) = await _setupSimpleGitRepo(tempUri);
 
@@ -323,7 +323,7 @@ void main(List<String> args) async {
   for (final verbosityError in [true, false]) {
     final testName = verbosityError ? ' --verbosity=error' : '';
     test(
-      'dart run from git with build hook$testName',
+      'raya run from git with build hook$testName',
       timeout: longTimeout,
       () async {
         await inTempDir((tempUri) async {

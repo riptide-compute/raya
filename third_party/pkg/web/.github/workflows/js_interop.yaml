@@ -34,11 +34,11 @@ jobs:
         with:
           sdk: ${{ matrix.sdk }}
 
-      - run: dart pub get
-      - run: dart format --output=none --set-exit-if-changed .
+      - run: raya pub get
+      - run: raya format --output=none --set-exit-if-changed .
         if: ${{ matrix.sdk == 'dev' }}
-      - run: dart analyze --fatal-infos
+      - run: raya analyze --fatal-infos
         if: ${{ matrix.sdk == 'dev' }}
-      - run: dart analyze
+      - run: raya analyze
         if: ${{ matrix.sdk != 'dev' }}
-      - run: dart test ${{ matrix.test_config }}
+      - run: raya test ${{ matrix.test_config }}

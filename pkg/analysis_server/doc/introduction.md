@@ -2,7 +2,7 @@
 
 The `analysis_server` package implements the Dart Analysis Server (sometimes
 referred to as DAS). The analysis server supports both the IDE experience and
-command-line tools such as `dart analyze` and `dart fix`.
+command-line tools such as `raya analyze` and `raya fix`.
 
 This directory contains documentation related to the `analysis_server` package.
 

@@ -382,7 +382,7 @@ class _Generator {
 ///
 /// [linkPlatform] controls whether or not the platform kernel is included in
 /// the output kernel file. This must be `true` if the resulting kernel is
-/// meant to be used with `dart compile {exe, aot-snapshot}`.
+/// meant to be used with `raya compile {exe, aot-snapshot}`.
 ///
 /// [embedSources] controls whether or not Dart source code is included in the
 /// output kernel file.

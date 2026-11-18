@@ -85,11 +85,11 @@ void main() {
 
 ## Running Tests
 
-A single test file can be run just using `dart test path/to/test.ray`.
+A single test file can be run just using `raya test path/to/test.ray`.
 
 ![Single file being run via pub run](https://raw.githubusercontent.com/dart-lang/test/master/image/test1.gif)
 
-Many tests can be run at a time using `dart test path/to/dir`.
+Many tests can be run at a time using `raya test path/to/dir`.
 
 ![Directory being run via "pub run".](https://raw.githubusercontent.com/dart-lang/test/master/image/test2.gif)
 
@@ -102,10 +102,10 @@ file. If you don't pass any paths, it will run all the test files in your
 `test/` directory, making it easy to test your entire application at once.
 
 By default, tests are run in the Dart VM, but you can run them in the browser as
-well by passing `dart test -p chrome path/to/test.ray`.
+well by passing `raya test -p chrome path/to/test.ray`.
 `test` will take care of starting the browser and loading the tests, and all
 the results will be reported on the command line just like for VM tests. In
-fact, you can even run tests on both platforms with a single command: `dart test
+fact, you can even run tests on both platforms with a single command: `raya test
 -p chrome,vm path/to/test.ray`.
 
 ### Restricting Tests to Certain Platforms

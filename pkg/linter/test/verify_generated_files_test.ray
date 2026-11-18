@@ -17,7 +17,7 @@ void main() {
         reason:
             "The generated lint codes at 'lib/src/lint_names.ray' need to "
             'be regenerated. '
-            "Run 'dart run pkg/linter/tool/generate_lints.ray' to update.",
+            "Run 'raya run pkg/linter/tool/generate_lints.ray' to update.",
       );
     });
   });

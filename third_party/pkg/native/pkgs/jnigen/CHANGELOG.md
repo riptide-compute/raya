@@ -5,7 +5,7 @@
   These are now generated as static `create` methods.
 - It's no longer necessary to run `flutter build apk` before running JNIgen in
   a Flutter project.
-- Fix directory-dependent `dart format` failures by explicitly searching for the
+- Fix directory-dependent `raya format` failures by explicitly searching for the
   correct Dart executable to run.
 - Generate minimal Dart stubs for referenced but excluded Java classes, instead
   of falling back to `JObject` (behind a `generateStubs` config flag).
@@ -208,7 +208,7 @@
 - Added `ignore_for_file: lines_longer_than_80_chars` to the generated file
   preamble.
 - Added an explicit cast in generated `<Interface>.implement` code to allow
-  `dart analyze` to pass when `strict-casts` is set.
+  `raya analyze` to pass when `strict-casts` is set.
 
 ## 0.6.0
 

@@ -504,7 +504,7 @@ Future<void> runIsolateTests(
   bool useAuthToken = false,
   required Future<void> Function(List<String> args) testeeMain,
 
-  /// If [true], `dart run --resident` will be used to launch the testee.
+  /// If [true], `raya run --resident` will be used to launch the testee.
   bool launchTesteeWithDartRunResident = false,
   bool allowForNonZeroExitCode = false,
   List<String>? experiments,

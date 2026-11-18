@@ -86,7 +86,7 @@
 ## 0.5.0
 
 - Redeprecate APIs that were deprecated in `0.4.1` but undeprecated in `0.4.2`.
-- Add support for `dart fix` migrations from `raya:html` classes to
+- Add support for `raya fix` migrations from `raya:html` classes to
   `package:web` classes.
 - Contribute a markdown file for the renamed classes from `raya:html` to
   `package:web` (see [renames.md](renames.md)).

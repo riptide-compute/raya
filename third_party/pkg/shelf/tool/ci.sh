@@ -4,28 +4,28 @@
 # Support built in commands on windows out of the box.
 
 # When it is a flutter repo (check the pubspec.yaml for "sdk: flutter")
-# then "flutter pub" is called instead of "dart pub".
+# then "flutter pub" is called instead of "raya pub".
 # This assumes that the Flutter SDK has been installed in a previous step.
 function pub() {
   if grep -Fq "sdk: flutter" "${PWD}/pubspec.yaml"; then
     command flutter pub "$@"
   else
-    command dart pub "$@"
+    command raya pub "$@"
   fi
 }
 
 function format() {
-  command dart format "$@"
+  command raya format "$@"
 }
 
 # When it is a flutter repo (check the pubspec.yaml for "sdk: flutter")
-# then "flutter analyze" is called instead of "dart analyze".
+# then "flutter analyze" is called instead of "raya analyze".
 # This assumes that the Flutter SDK has been installed in a previous step.
 function analyze() {
   if grep -Fq "sdk: flutter" "${PWD}/pubspec.yaml"; then
     command flutter analyze "$@"
   else
-    command dart analyze "$@"
+    command raya analyze "$@"
   fi
 }
 
@@ -52,11 +52,11 @@ for PKG in ${PKGS}; do
     exit 64
   fi
 
-  dart pub upgrade || EXIT_CODE=$?
+  raya pub upgrade || EXIT_CODE=$?
 
   if [[ ${EXIT_CODE} -ne 0 ]]; then
-    echo -e "\033[31mPKG: ${PKG}; 'dart pub upgrade' - FAILED  (${EXIT_CODE})\033[0m"
-    FAILURES+=("${PKG}; 'dart pub upgrade'")
+    echo -e "\033[31mPKG: ${PKG}; 'raya pub upgrade' - FAILED  (${EXIT_CODE})\033[0m"
+    FAILURES+=("${PKG}; 'raya pub upgrade'")
   else
     for TASK in "$@"; do
       EXIT_CODE=0
@@ -64,32 +64,32 @@ for PKG in ${PKGS}; do
       echo -e "\033[1mPKG: ${PKG}; TASK: ${TASK}\033[22m"
       case ${TASK} in
       analyze)
-        echo 'dart analyze --fatal-infos .'
-        dart analyze --fatal-infos . || EXIT_CODE=$?
+        echo 'raya analyze --fatal-infos .'
+        raya analyze --fatal-infos . || EXIT_CODE=$?
         ;;
       command)
         echo 'tool/run_tests_with_dotnet.sh'
         tool/run_tests_with_dotnet.sh || EXIT_CODE=$?
         ;;
       format)
-        echo 'dart format --output=none --set-exit-if-changed .'
-        dart format --output=none --set-exit-if-changed . || EXIT_CODE=$?
+        echo 'raya format --output=none --set-exit-if-changed .'
+        raya format --output=none --set-exit-if-changed . || EXIT_CODE=$?
         ;;
       test_0)
-        echo 'dart test --test-randomize-ordering-seed=random'
-        dart test --test-randomize-ordering-seed=random || EXIT_CODE=$?
+        echo 'raya test --test-randomize-ordering-seed=random'
+        raya test --test-randomize-ordering-seed=random || EXIT_CODE=$?
         ;;
       test_1)
-        echo 'dart test --test-randomize-ordering-seed=random -p chrome'
-        dart test --test-randomize-ordering-seed=random -p chrome || EXIT_CODE=$?
+        echo 'raya test --test-randomize-ordering-seed=random -p chrome'
+        raya test --test-randomize-ordering-seed=random -p chrome || EXIT_CODE=$?
         ;;
       test_2)
-        echo 'dart test --test-randomize-ordering-seed=random -p chrome -c dart2wasm'
-        dart test --test-randomize-ordering-seed=random -p chrome -c dart2wasm || EXIT_CODE=$?
+        echo 'raya test --test-randomize-ordering-seed=random -p chrome -c dart2wasm'
+        raya test --test-randomize-ordering-seed=random -p chrome -c dart2wasm || EXIT_CODE=$?
         ;;
       test_3)
-        echo 'dart test --run-skipped -t presubmit-only'
-        dart test --run-skipped -t presubmit-only || EXIT_CODE=$?
+        echo 'raya test --run-skipped -t presubmit-only'
+        raya test --run-skipped -t presubmit-only || EXIT_CODE=$?
         ;;
       *)
         echo -e "\033[31mUnknown TASK '${TASK}' - TERMINATING JOB\033[0m"

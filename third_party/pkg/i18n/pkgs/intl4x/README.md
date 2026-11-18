@@ -33,7 +33,7 @@ This library uses different backends on different platforms:
 Add `intl4x` to your `pubspec.yaml`:
 
 ```shell
-dart pub add intl4x
+raya pub add intl4x
 ```
 
 

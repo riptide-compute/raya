@@ -20,10 +20,10 @@ Invalid argument(s): Failed to load dynamic library (126)
 ## Building and Running this Sample
 
 Building and running this sample is done through pub.
-Running `dart run example/main` should produce the following output.
+Running `raya run example/main` should produce the following output.
 
 ```sh
-$ dart run example/main
+$ raya run example/main
 1 Chocolade chip cookie Chocolade cookie foo
 2 Ginger cookie null 42
 3 Cinnamon roll null null

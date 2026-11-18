@@ -11,7 +11,7 @@
 - Add `PriorityQueue.of` constructor and optimize adding many elements.
 - Add `descending` argument to `sortedBy`.
 - Address diagnostics from `strict_top_level_inference`.
-- Run `dart format` with the new style.
+- Run `raya format` with the new style.
 - Replace `quickSort` implementation with a more performant and robust
   Pattern-defeating Quicksort (pdqsort) algorithm.
 

@@ -6,7 +6,7 @@
 // quadratic time.
 
 // The file is huge enough as it is. Allow the nested lists to be unsplit.
-// dart format off
+// raya format off
 
 // 10,000 elements.
 const list1 = [
@@ -20016,7 +20016,7 @@ const list1 = [
   [[9999]],
 ];
 
-// dart format on
+// raya format on
 
 @pragma("vm:never-inline")
 @pragma("vm:entry-point")

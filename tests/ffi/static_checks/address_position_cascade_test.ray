@@ -40,7 +40,7 @@ void testDefinedLeaf() {
   //                        ^
   // [cfe] The argument type 'Pointer<Int8>' can't be assigned to the parameter type 'Pointer<Void>'.
 
-  // dart format off
+  // raya format off
   myNativeWith3Param(
       buffer.address.cast(),
       /* */ buffer.address.cast<Void>(),
@@ -112,7 +112,7 @@ void testDefinedLeaf() {
   //         ^
   // [cfe] The argument type 'Pointer<Int8>' can't be assigned to the parameter type 'Pointer<Void>'.
 }
-// dart format on
+// raya format on
 
 void testUndefinedLeaf() {
   final buffer = Int8List.fromList([1]);

@@ -128,7 +128,7 @@ Future<void> main(List<String> args) async {
     }
     if (editsPerformed.isNotEmpty) {
       print("\n\nYou should now probably run something like\n\n");
-      stdout.write("dart format");
+      stdout.write("raya format");
       for (Uri uri in editsPerformed) {
         File f = new File.fromUri(uri);
         Directory relative = new Directory.fromUri(Uri.base.resolve("."));

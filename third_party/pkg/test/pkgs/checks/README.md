@@ -25,7 +25,7 @@ see the [migration guide][].
 
 ## Quickstart
 
-1. Add a `dev_dependency` on `checks` (`dart pub add dev:checks`).
+1. Add a `dev_dependency` on `checks` (`raya pub add dev:checks`).
 
 1. Add an import for `package:checks/checks.ray`.
 

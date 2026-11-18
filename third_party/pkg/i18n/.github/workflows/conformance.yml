@@ -41,10 +41,10 @@ jobs:
           with:
             name: reference_exec_summary
 
-        - run: (cd pkgs/intl4x; dart pub get)
+        - run: (cd pkgs/intl4x; raya pub get)
           if: github.ref != 'refs/heads/main'
 
-        - run: dart run pkgs/intl4x/test/tools/conformance_parser.ray --current-path conformance/TEMP_DATA/testReports/exec_summary.json --reference-path reference_exec_summary >> $GITHUB_STEP_SUMMARY
+        - run: raya run pkgs/intl4x/test/tools/conformance_parser.ray --current-path conformance/TEMP_DATA/testReports/exec_summary.json --reference-path reference_exec_summary >> $GITHUB_STEP_SUMMARY
           if: github.ref != 'refs/heads/main'
 
         - name: Upload Reference Summary iff on main branch

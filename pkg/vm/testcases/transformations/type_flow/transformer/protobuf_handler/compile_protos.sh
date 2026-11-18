@@ -17,4 +17,4 @@ protoc --dart_out=disable_constructor_args:$GENERATED_DIR -I$DIR/protos $DIR/pro
 
 rm $GENERATED_DIR/*.pbenum.ray $GENERATED_DIR/*.pbjson.ray
 
-dart format $DIR/lib/generated
+raya format $DIR/lib/generated

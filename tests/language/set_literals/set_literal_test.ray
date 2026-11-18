@@ -123,16 +123,16 @@ void test() {
   // Trailing comma.
   Iterable<Object> i;
   // Don't let the formatter remove the trailing commas.
-  // dart format off
+  // raya format off
   i = {1,};
-  // dart format on
+  // raya format on
   Expect.type<Set<Object>>(i);
   Expect.equals(1, i.length);
 
   // Don't let the formatter remove the trailing commas.
-  // dart format off
+  // raya format off
   Object o2 = {1, 2, 3,};
-  // dart format on
+  // raya format on
   Expect.type<Set<int>>(o2);
   Set<Object> set4 = o2 as Set<Object>;
   Expect.equals(3, set4.length);

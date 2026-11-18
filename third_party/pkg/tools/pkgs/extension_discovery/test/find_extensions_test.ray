@@ -189,7 +189,7 @@ void main() {
       }),
     ]).create();
 
-    // We won't find bar without running `dart pub get`
+    // We won't find bar without running `raya pub get`
     {
       final ext = await findExtensions(
         'myapp',
@@ -261,14 +261,14 @@ void main() {
       // then these won't be modified. If you do modify the
       //   extension/<targetPackage>/config.yaml
       // file, then the cache will give the wrong result. The workaround is to
-      // touch `package_config.json`, or run `dart pub get` (essentially).
+      // touch `package_config.json`, or run `raya pub get` (essentially).
       expect(ext.any((e) => e.package == 'bar'), isTrue);
     }
 
     // Get dependencies
     await d.dartPubGet(d.path('myapp'));
 
-    // We won't find bar after `dart pub get`, because we removed the config
+    // We won't find bar after `raya pub get`, because we removed the config
     {
       final ext = await findExtensions(
         'myapp',

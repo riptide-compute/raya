@@ -3,9 +3,9 @@ description: >-
   This is an automated CI test that checks that library uris are as expected
   inside the link hook.
 
-  It is run on CI by executing `dart build cli` in this package.
+  It is run on CI by executing `raya build cli` in this package.
 
-  For dart2js, `dart compile js --write-resources` and inspect the contents of
+  For dart2js, `raya compile js --write-resources` and inspect the contents of
   the file.
 
 version: 0.1.0

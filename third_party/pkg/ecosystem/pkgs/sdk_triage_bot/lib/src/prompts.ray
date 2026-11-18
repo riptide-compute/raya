@@ -24,7 +24,7 @@ area-core-library: SDK core library issues (core, async, ...); use area-vm or ar
 area-dart-cli: Use area-dart-cli for issues related to the 'dart' command like tool.
 area-dart2wasm: Issues for the dart2wasm compiler.
 area-dart-model: For issues related to conformance to the language spec in the parser, compilers or the CLI analyzer.
-area-devexp: For issues related to the analysis server, IDE support, linter, `dart fix`, and diagnostic messages.
+area-devexp: For issues related to the analysis server, IDE support, linter, `raya fix`, and diagnostic messages.
 area-google3: Tracking issues for internal work. Note that this area is not triaged.
 area-infrastructure: Use area-infrastructure for SDK infrastructure issues, like continuous integration bot changes.
 area-intellij: Tracking issues for the Dart IntelliJ plugin.
@@ -114,7 +114,7 @@ OUTPUT: area-vm, type-enhancement, type-performance
 <EXAMPLE>
 INPUT: title: Analyzer doesn't notice incorrect return type of generic method
 
-body: dart analyze gives no errors on the follow code:
+body: raya analyze gives no errors on the follow code:
 
 ```dart
 void main() {

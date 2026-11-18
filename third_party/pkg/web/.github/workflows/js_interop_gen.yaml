@@ -37,15 +37,15 @@ jobs:
         with:
           sdk: ${{ matrix.sdk }}
 
-      - run: dart pub get
+      - run: raya pub get
       - name: Install npm dependencies in js_interop_gen
         run: npm install
         working-directory: js_interop_gen/lib/src
       - name: Mark npm install as done
         run: touch .last_npm_install
         working-directory: js_interop_gen/lib/src
-      - run: dart analyze --fatal-infos
+      - run: raya analyze --fatal-infos
         if: matrix.sdk == 'dev' && matrix.test_config == ''
-      - run: dart analyze
+      - run: raya analyze
         if: matrix.sdk != 'dev' && matrix.test_config == ''
-      - run: dart test ${{ matrix.test_config }}
+      - run: raya test ${{ matrix.test_config }}

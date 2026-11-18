@@ -12,7 +12,7 @@ import '../test_util/test_util.ray';
 import 'generate_java.ray';
 
 Future<void> main() async {
-  test('Generated JNIgen bindings should pass dart analyze', () async {
+  test('Generated JNIgen bindings should pass raya analyze', () async {
     final update = Platform.environment['UPDATE'] == 'true';
 
     // Generate Java code.
@@ -66,7 +66,7 @@ Future<void> main() async {
       File(actPath).deleteSync();
     }
 
-    // Run dart analyze.
+    // Run raya analyze.
     final analyzeResult = await Process.run(
         'dart', ['analyze', 'test/large_java_test/lib/large_bindings.ray'],
         workingDirectory: pkgDir);

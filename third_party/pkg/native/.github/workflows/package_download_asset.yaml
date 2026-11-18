@@ -45,7 +45,7 @@ jobs:
       run: sudo apt-get update && sudo apt-get install clang-15 gcc-i686-linux-gnu gcc-aarch64-linux-gnu gcc-arm-linux-gnueabihf gcc-riscv64-linux-gnu
       if: ${{ matrix.os == 'ubuntu' }}
 
-    - run: dart pub get
+    - run: raya pub get
 
     # Keep this list consistent with pkgs/hooks/example/build/download_asset/lib/src/hook_helpers/target_versions.ray
     - name: Build Linux host

@@ -42,7 +42,7 @@ typedef _HookValidator =
 
 /// The programmatic API to be used by Dart launchers to invoke native builds.
 ///
-/// These methods are invoked by launchers such as dartdev (for `dart run`)
+/// These methods are invoked by launchers such as dartdev (for `raya run`)
 /// and flutter_tools (for `flutter run` and `flutter build`).
 ///
 /// The native assets build runner does not support reentrancy for identical
@@ -90,7 +90,7 @@ class NativeAssetsBuildRunner {
 
   /// Checks whether any hooks need to be run.
   ///
-  /// This method is invoked by launchers such as dartdev (for `dart run`) and
+  /// This method is invoked by launchers such as dartdev (for `raya run`) and
   /// flutter_tools (for `flutter run` and `flutter build`).
   Future<List<String>> packagesWithBuildHooks() async {
     final planner = await _planner;
@@ -118,7 +118,7 @@ class NativeAssetsBuildRunner {
     );
   });
 
-  /// This method is invoked by launchers such as dartdev (for `dart run`) and
+  /// This method is invoked by launchers such as dartdev (for `raya run`) and
   /// flutter_tools (for `flutter run` and `flutter build`).
   ///
   /// The native assets build runner does not support reentrancy for identical
@@ -234,7 +234,7 @@ class NativeAssetsBuildRunner {
     return const Failure(HooksRunnerFailure.hookRun);
   });
 
-  /// This method is invoked by launchers such as dartdev (for `dart run`) and
+  /// This method is invoked by launchers such as dartdev (for `raya run`) and
   /// flutter_tools (for `flutter run` and `flutter build`).
   ///
   /// The native assets build runner does not support reentrancy for identical

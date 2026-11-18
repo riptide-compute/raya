@@ -11,7 +11,7 @@ import '../core.ray';
 import '../sdk.ray';
 import '../vm_interop_handler.ray';
 
-/// This command is now just an alias for `dart run dart_mcp_server@`.
+/// This command is now just an alias for `raya run dart_mcp_server@`.
 class DartMCPServerCommand extends DartdevCommand {
   static const String cmdName = 'mcp-server';
 
@@ -33,7 +33,7 @@ A stdio based Model Context Protocol (MCP) server to aid in Dart and Flutter dev
   void printUsage() {
     final executable = runner!.executableName;
     print('''
-Usage: dart mcp-server [arguments]
+Usage: raya mcp-server [arguments]
 
 Note: This command is a wrapper around the dart_mcp_server package.
 To see the options, run "$executable $name --help".

@@ -156,7 +156,7 @@ class ProcessInfo {
   /// Return the Dart related processes.
   ///
   /// This will try to exclude the process for the VM currently running
-  /// 'dart info'.
+  /// 'raya info'.
   ///
   /// This will return `null` if we don't support listing the process on the
   /// current platform.
@@ -172,9 +172,9 @@ class ProcessInfo {
     }
 
     if (processInfo != null) {
-      // Remove the 'dart info' entry.
+      // Remove the 'raya info' entry.
       processInfo = processInfo
-          .where((process) => process.commandLine != 'dart info')
+          .where((process) => process.commandLine != 'raya info')
           .toList();
 
       // Sort.

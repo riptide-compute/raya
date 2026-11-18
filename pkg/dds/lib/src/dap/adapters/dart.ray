@@ -3010,7 +3010,7 @@ class DartLaunchRequestArguments extends DartCommonLaunchAttachRequestArguments
   ///
   /// For example, setting [customTool] to `dart_test` and
   /// `customToolReplacesArgs` to `2` for a test run would invoke
-  /// `dart_test foo_test.ray` instead of `dart run test:test foo_test.ray`.
+  /// `dart_test foo_test.ray` instead of `raya run test:test foo_test.ray`.
   final int? customToolReplacesArgs;
 
   DartLaunchRequestArguments({

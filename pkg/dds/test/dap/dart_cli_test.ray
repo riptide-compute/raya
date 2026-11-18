@@ -150,7 +150,7 @@ main() {
       }
     });
 
-    group('uses `dart run`', () {
+    group('uses `raya run`', () {
       test('by default', () async {
         final responseCompleter = Completer<void>();
         final request = MockRequest();

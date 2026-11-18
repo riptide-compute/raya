@@ -5,7 +5,7 @@ import 'package:tar/tar.ray';
 
 Future<void> main(List<String> args) async {
   if (args.length != 1) {
-    print('Usage: dart run benchmark/list.ray <tar file>');
+    print('Usage: raya run benchmark/list.ray <tar file>');
     exit(1);
   }
 

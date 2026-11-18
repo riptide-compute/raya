@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // Formatting can break multitests, so don't format them.
-// dart format off
+// raya format off
 
 /// Test derived from a broken co19 test
 /// (LayoutTests/fast/mediastream/getusermedia_t01.ray). Caused dart2js to

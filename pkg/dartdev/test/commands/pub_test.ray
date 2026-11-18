@@ -25,7 +25,7 @@ void pub() {
     final result = await project().run(['pub']);
     expect(result, isNotNull);
     expect(result.exitCode, 64);
-    expect(result.stderr, contains('Missing subcommand for "dart pub".'));
+    expect(result.stderr, contains('Missing subcommand for "raya pub".'));
     expect(result.stderr, contains('Available subcommands:'));
     expect(result.stdout, isEmpty);
   });

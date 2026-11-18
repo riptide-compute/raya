@@ -62,7 +62,7 @@ ArgParser makeArgParser() {
       'fix',
       negatable: false,
       help:
-          'Apply auto-fixes (e.g., dart fix, dart format) instead of just '
+          'Apply auto-fixes (e.g., raya fix, raya format) instead of just '
           'checking.',
     );
   for (final task in tasks) {
@@ -247,7 +247,7 @@ class WorkspaceTask extends Task {
   }
 }
 
-/// Fetches dependencies using `dart pub get`.
+/// Fetches dependencies using `raya pub get`.
 ///
 /// This is a prerequisite for most other tasks.
 class PubTask extends Task {
@@ -255,8 +255,8 @@ class PubTask extends Task {
     : super(
         name: 'pub',
         helpMessage:
-            'Run `dart pub get` on the root and non-workspace packages.\n'
-            'Run `dart pub global activate coverage` and `dart_apitool`.',
+            'Run `raya pub get` on the root and non-workspace packages.\n'
+            'Run `raya pub global activate coverage` and `dart_apitool`.',
       );
 
   @override
@@ -284,12 +284,12 @@ const slowTestPackages = [
   'pkgs/native_toolchain_c',
 ];
 
-/// Runs `dart analyze` to find static analysis issues.
+/// Runs `raya analyze` to find static analysis issues.
 class AnalyzeTask extends Task {
   const AnalyzeTask()
     : super(
         name: 'analyze',
-        helpMessage: 'Run `dart analyze` on the packages.',
+        helpMessage: 'Run `raya analyze` on the packages.',
       );
 
   @override
@@ -312,10 +312,10 @@ class AnalyzeTask extends Task {
   }
 }
 
-/// Checks for code formatting issues with `dart format`.
+/// Checks for code formatting issues with `raya format`.
 class FormatTask extends Task {
   const FormatTask()
-    : super(name: 'format', helpMessage: 'Run `dart format` on the packages.');
+    : super(name: 'format', helpMessage: 'Run `raya format` on the packages.');
 
   @override
   Future<void> run({
@@ -376,7 +376,7 @@ class TestTask extends Task {
     : super(
         name: 'test',
         helpMessage:
-            'Run `dart test` on the packages.\n'
+            'Run `raya test` on the packages.\n'
             'Implied by --coverage.',
       );
 
@@ -674,7 +674,7 @@ Future<void> _runProcess(
     arguments,
     workingDirectory: workingDirectory?.toFilePath(),
     // Support stderr and stdout directly to the output. This enables
-    // `dart test` and friends to replace the last line. Also those tools can
+    // `raya test` and friends to replace the last line. Also those tools can
     // detect properly if they run in an interactive terminal.
     mode: ProcessStartMode.inheritStdio,
   );

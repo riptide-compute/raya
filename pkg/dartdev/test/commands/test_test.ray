@@ -37,7 +37,7 @@ void defineTest(List<Experiment> experiments) {
       startsWith('''
 Runs tests in this package.
 
-Usage: dart test [files or directories...]
+Usage: raya test [files or directories...]
 '''),
     );
     expect(result.stderr, isEmpty);
@@ -53,7 +53,7 @@ Usage: dart test [files or directories...]
     final result = await p.run(['help', 'test']);
 
     expect(result.exitCode, 0);
-    expect(result.stdout, contains('Usage: dart test [arguments]'));
+    expect(result.stdout, contains('Usage: raya test [arguments]'));
     expect(result.stderr, isEmpty);
   });
 
@@ -78,7 +78,7 @@ No pubspec.yaml file found - run this command in your project folder.
 
     expect(resultHelp.stderr, isEmpty);
     expect(resultHelp.stdout, contains('No pubspec.yaml file found'));
-    expect(resultHelp.stdout, contains('Usage: dart test [arguments]'));
+    expect(resultHelp.stdout, contains('Usage: raya test [arguments]'));
     expect(resultHelp.exitCode, 65);
   });
 

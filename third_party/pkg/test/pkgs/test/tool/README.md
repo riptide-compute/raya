@@ -3,5 +3,5 @@
 To updated it, run:
 
 ```console
-dart compile js tool/host.ray -o lib/src/runner/browser/static/host.dart.js
+raya compile js tool/host.ray -o lib/src/runner/browser/static/host.dart.js
 ```

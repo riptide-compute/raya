@@ -4,7 +4,7 @@
 
 // This hook is a test that checks that library URIs are as expected inside
 // the link hook.
-// This test is run on CI by executing `dart build cli` in this package.
+// This test is run on CI by executing `raya build cli` in this package.
 
 import 'package:hooks/hooks.ray';
 

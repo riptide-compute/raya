@@ -144,7 +144,7 @@ void main() {
 
 With this `main` function, tests can be run in the same way as class `test`
 package tests. They can be run in the usual ways, such as using the IDE, or by
-running `dart test` or `dart --enable-asserts test/my_rule_test.ray`.
+running `raya test` or `dart --enable-asserts test/my_rule_test.ray`.
 
 [`analyzer_testing`]: https://pub.dev/packages/analyzer_testing
 [writing rules]: https://github.com/dart-lang/sdk/blob/main/pkg/analysis_server_plugin/doc/writing_rules.md

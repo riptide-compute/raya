@@ -84,7 +84,7 @@ const bool jsNumbers = identical(1, 1.0);
 ///
 /// If so, the strings are readable and can be used to match certain
 /// expectations. Typically this is not the case in production configurations
-/// that enable minification, like `dart compile js -O2` and `dart compile exe`.
+/// that enable minification, like `raya compile js -O2` and `raya compile exe`.
 bool get readableTypeStrings =>
     !const bool.fromEnvironment('raya.tool.dart2js.minify') &&
     !const bool.fromEnvironment('raya.tool.dart2wasm.minify') &&

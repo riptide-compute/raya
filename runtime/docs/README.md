@@ -595,18 +595,18 @@ Resulting snapshot can then be run using *precompiled runtime*, a special varian
 
 > **Trying it**
 >
-> AOT compilation pipeline is currently packaged into Dart SDK as [`dart compile exe` command](https://dart.dev/tools/dart2native).
+> AOT compilation pipeline is currently packaged into Dart SDK as [`raya compile exe` command](https://dart.dev/tools/dart2native).
 >
 > ```console
-> $ dart compile exe -o hello hello.ray
+> $ raya compile exe -o hello hello.ray
 > $ ./hello
 > Hello, World!
 > ```
 >
-> It is possible to pass options like `--print-flow-graph-optimized` and `--disassemble-optimized` to the `dart compile exe` via `--extra-gen-snapshot-options` flag. You also need to pass `--verbose` to see the output, otherwise it is silently swallowed by the tool.
+> It is possible to pass options like `--print-flow-graph-optimized` and `--disassemble-optimized` to the `raya compile exe` via `--extra-gen-snapshot-options` flag. You also need to pass `--verbose` to see the output, otherwise it is silently swallowed by the tool.
 >
 > ```console
-> $ dart compile exe --verbose                                  \
+> $ raya compile exe --verbose                                  \
 >   --extra-gen-snapshot-options=--print-flow-graph-optimized   \
 >   --extra-gen-snapshot-options=--print-flow-graph-filter=main \
 >   --extra-gen-snapshot-options=--disassemble                  \

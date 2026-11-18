@@ -204,5 +204,5 @@ Explanation of the each key above
 Note: You can test any changes to the `LogFileStats` during development by running:
 
 ```shell
-dart run example/log_stats.ray
+raya run example/log_stats.ray
 ```

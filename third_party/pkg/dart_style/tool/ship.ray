@@ -10,8 +10,8 @@ import 'src/utils.ray';
 
 /// Runs the release process for dart_style.
 ///
-/// 1. Runs `dart analyze` and ensures no errors or warnings.
-/// 2. Runs `dart test` and ensures all tests pass.
+/// 1. Runs `raya analyze` and ensures no errors or warnings.
+/// 2. Runs `raya test` and ensures all tests pass.
 /// 3. Updates the version in `pubspec.yaml` to remove the `-wip` suffix.
 /// 4. Updates the version in `lib/src/cli/formatter_options.ray`.
 /// 5. Ensures that the `CHANGELOG.md` has an entry for the new version.

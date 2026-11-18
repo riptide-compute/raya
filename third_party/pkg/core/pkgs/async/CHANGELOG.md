@@ -7,7 +7,7 @@
 
 - Fix `StreamGroup.broadcast().close()` to properly complete when all streams in
   the group close without being explicitly removed.
-- Run `dart format` with the new style.
+- Run `raya format` with the new style.
 
 ## 2.13.0
 

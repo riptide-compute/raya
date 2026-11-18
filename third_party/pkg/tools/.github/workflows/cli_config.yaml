@@ -33,21 +33,21 @@ jobs:
         with:
           sdk: ${{matrix.sdk}}
 
-      - run: dart pub get
+      - run: raya pub get
 
-      - run: dart analyze --fatal-infos
+      - run: raya analyze --fatal-infos
 
-      - run: dart format --output=none --set-exit-if-changed .
+      - run: raya format --output=none --set-exit-if-changed .
         if: ${{matrix.run-tests}}
 
-      - run: dart test
+      - run: raya test
         if: ${{matrix.run-tests}}
 
       - name: Install coverage
-        run: dart pub global activate coverage
+        run: raya pub global activate coverage
         if: ${{ matrix.sdk == 'stable' }}
       - name: Collect coverage
-        run: dart pub global run coverage:test_with_coverage
+        run: raya pub global run coverage:test_with_coverage
         if: ${{ matrix.sdk == 'stable' }}
       - name: Upload coverage
         uses: coverallsapp/github-action@5cbfd81b66ca5d10c19b062c04de0199c215fb6e
@@ -71,7 +71,7 @@ jobs:
         with:
           sdk: ${{matrix.sdk}}
 
-      - run: dart pub get
+      - run: raya pub get
 
-      - run: dart test
+      - run: raya test
         if: ${{matrix.run-tests}}

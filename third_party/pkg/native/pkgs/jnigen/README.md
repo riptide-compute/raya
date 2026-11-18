@@ -89,7 +89,7 @@ instructions.
    }
    ```
 
-5. Run the script with `dart run tool/jnigen.ray` to generate the bindings.
+5. Run the script with `raya run tool/jnigen.ray` to generate the bindings.
    This will create the output `lib/android_utils.g.ray` file, which can be
    imported by Dart code to access the Java APIs. This command must be re-run
    whenever the JNIgen configuration (in `tool/jnigen.ray`) or the Java
@@ -146,7 +146,7 @@ generated from JNIgen contain native code too.
 
 On Flutter targets, native libraries are built automatically and bundled. On
 standalone platforms, no such infrastructure exists yet. As a stopgap solution,
-running `dart run jni:setup` in a target directory builds all JNI native
+running `raya run jni:setup` in a target directory builds all JNI native
 dependencies of the package into `build/jni_libs`. 
 
 To start a JVM, call `Jni.spawn`. It's assumed that all dependencies are built
@@ -154,7 +154,7 @@ into the same target directory, so that once JNI is initialized, generated
 bindings can load their respective C libraries automatically.
 
 If a custom build path has been set for the dynamic libraries built by
-`dart run jni:setup --build-path path/to/dylib`, the same path must be passed to
+`raya run jni:setup --build-path path/to/dylib`, the same path must be passed to
 `Jni.spawn`. Also, anytime a new Dart isolate is spawned, the directory must be
 set again using `Jni.setDylibDir`.
 
@@ -203,7 +203,7 @@ recommended. To generate bindings with a YAML configuration stored in
 `jnigen.yaml` use the following command:
 
 ```
-dart run jnigen --config jnigen.yaml
+raya run jnigen --config jnigen.yaml
 ```
 
 Any configuration can be overridden through the command line using the `-D` or

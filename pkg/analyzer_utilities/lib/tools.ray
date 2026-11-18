@@ -264,7 +264,7 @@ class CodeGeneratorSettings {
   });
 }
 
-/// A utility class for invoking 'dart format'.
+/// A utility class for invoking 'raya format'.
 class DartFormat {
   static final String _dartPath = join(
     packageRoot,

@@ -4,7 +4,7 @@
 // provided below.
 
 // Generation logic resides in `tool/wrapper_generators`.
-// To regenerate, run `dart run tool/generate_ffi_bindings.ray`.
+// To regenerate, run `raya run tool/generate_ffi_bindings.ray`.
 
 /*
  * Copyright (C) 2006 The Android Open Source Project

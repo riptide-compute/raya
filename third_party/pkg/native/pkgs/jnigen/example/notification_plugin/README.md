@@ -6,7 +6,7 @@ This plugin project contains [custom code](android/src/main/java/com/example/not
 
 The command to regenerate JNI bindings is:
 ```
-dart run jnigen --config jnigen.yaml # run from notification_plugin project root 
+raya run jnigen --config jnigen.yaml # run from notification_plugin project root 
 ```
 
 The `example/` app must have its dependencies resolved (eg `flutter pub get`) before running JNIgen.

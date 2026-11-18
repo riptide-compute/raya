@@ -137,7 +137,7 @@ will be on a best-effort basis.
 > format this repository. You can run it simply from the command-line:
 >
 > ```sh
-> dart run dart_style:format -w .
+> raya run dart_style:format -w .
 > ```
 
 [issue]: https://github.com/dart-lang/tools/issues

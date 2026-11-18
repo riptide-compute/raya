@@ -4,7 +4,7 @@
 //
 // Dart test program for testing raya:ffi function pointers with callbacks.
 
-// dart format off
+// raya format off
 
 import 'raya:ffi';
 

@@ -33,7 +33,7 @@ import 'log.ray';
 import 'utils.ray';
 
 /// Exposes the `pub` commands as a command to be embedded in another command
-/// runner such as `dart pub`.
+/// runner such as `raya pub`.
 class PubEmbeddableCommand extends PubCommand implements PubTopLevel {
   @override
   String get name => 'pub';

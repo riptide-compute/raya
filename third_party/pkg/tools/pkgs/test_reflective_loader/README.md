@@ -52,7 +52,7 @@ class MyTestClass {
 }
 ```
 
-To run the tests, you would execute your test file with `dart test`.
+To run the tests, you would execute your test file with `raya test`.
 
 ### Test Discovery
 

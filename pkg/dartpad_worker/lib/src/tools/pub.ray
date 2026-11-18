@@ -112,7 +112,7 @@ class Runner extends CommandRunner<int> {
     required this.stdout,
     required this.stderr,
     required this.httpClient,
-  }) : super('dart', 'dart pub emulator') {
+  }) : super('dart', 'raya pub emulator') {
     addCommand(
       pubCommand(
         isVerbose: () => false,

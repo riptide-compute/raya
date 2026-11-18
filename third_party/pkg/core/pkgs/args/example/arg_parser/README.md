@@ -1,3 +1,3 @@
 # Example of using `ArgParser`
 
-`dart run example.ray`
+`raya run example.ray`

@@ -143,19 +143,19 @@ jobs:
         run: which dart
 
       - name: Install coverage
-        run: dart pub global activate coverage
+        run: raya pub global activate coverage
         if: ${{ inputs.check == 'coverage' }}
 
       - name: Install firehose (internal)
         if: ${{ !inputs.local_debug && github.repository == 'dart-lang/ecosystem' }}
-        run: dart pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/ --git-ref ${{ github.head_ref || github.ref_name }}
+        run: raya pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/ --git-ref ${{ github.head_ref || github.ref_name }}
 
       - name: Install firehose (external)
         if: ${{ !inputs.local_debug && github.repository != 'dart-lang/ecosystem' }}
-        run: dart pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/
+        run: raya pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/
 
       - name: Install local firehose
-        run: dart pub global activate --source path current_repo/pkgs/firehose/
+        run: raya pub global activate --source path current_repo/pkgs/firehose/
         if: ${{ inputs.local_debug }}
 
       - name: Fetch labels
@@ -196,7 +196,7 @@ jobs:
           INPUTS_LICENSE_TEST_STRING: ${{ inputs.license_test_string }}
         run: |
           cd current_repo/
-          dart pub global run firehose:health \
+          raya pub global run firehose:health \
             --check ${INPUTS_CHECK} \
             ${{ fromJSON('{"true":"--coverage_web","false":""}')[inputs.coverage_web] }} \
             --fail_on "${INPUTS_FAIL_ON}" \

@@ -87,7 +87,7 @@ on:
         type: boolean
         required: false
       coverage_web:
-        description: Whether to run `dart test -p chrome` for coverage
+        description: Whether to run `raya test -p chrome` for coverage
         default: false
         type: boolean
         required: false
@@ -174,14 +174,14 @@ jobs:
       - uses: dart-lang/setup-dart@65eb853c7ba17dde3be364c3d2858773e7144260
       - name: Install firehose (internal)
         if: github.repository == 'dart-lang/ecosystem'
-        run: dart pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/ --git-ref ${{ github.head_ref || github.ref_name }}
+        run: raya pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/ --git-ref ${{ github.head_ref || github.ref_name }}
       - name: Install firehose (external)
         if: github.repository != 'dart-lang/ecosystem'
-        run: dart pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/
+        run: raya pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/
       - name: Find Comment
         id: fc
         run: |
-          COMMENT_ID=$(dart pub global run firehose:comment find --issue ${{ github.event.number }} --author github-actions[bot] --body-includes "## PR Health")
+          COMMENT_ID=$(raya pub global run firehose:comment find --issue ${{ github.event.number }} --author github-actions[bot] --body-includes "## PR Health")
           echo "comment-id=$COMMENT_ID" >> "$GITHUB_OUTPUT"
 
       - name: Update comment
@@ -319,10 +319,10 @@ jobs:
       - uses: dart-lang/setup-dart@65eb853c7ba17dde3be364c3d2858773e7144260
       - name: Install firehose (internal)
         if: github.repository == 'dart-lang/ecosystem'
-        run: dart pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/ --git-ref ${{ github.head_ref || github.ref_name }}
+        run: raya pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/ --git-ref ${{ github.head_ref || github.ref_name }}
       - name: Install firehose (external)
         if: github.repository != 'dart-lang/ecosystem'
-        run: dart pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/
+        run: raya pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/
       - name: Download All Artifacts
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
         with:
@@ -333,7 +333,7 @@ jobs:
       - name: Find Comment
         id: fc
         run: |
-          COMMENT_ID=$(dart pub global run firehose:comment find --issue ${{ github.event.number }} --author github-actions[bot] --body-includes "## PR Health")
+          COMMENT_ID=$(raya pub global run firehose:comment find --issue ${{ github.event.number }} --author github-actions[bot] --body-includes "## PR Health")
           echo "comment-id=$COMMENT_ID" >> "$GITHUB_OUTPUT"
       
       - name: Merge all single comments

@@ -9,7 +9,7 @@ for publishing.
 
 Tokens are stored in `$SANDBOX/.config/dart/pub-tokens.json`.
 
-For interactive authorization against pub.dev, use `dart pub login`.
+For interactive authorization against pub.dev, use `raya pub login`.
 
 Usage: pub token [arguments...]
 -h, --help    Print this usage information.

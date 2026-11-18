@@ -1,4 +1,4 @@
-# Run with `dart run ffigen --config ffigen.yaml`.
+# Run with `raya run ffigen --config ffigen.yaml`.
 name: JniExtensions
 description: |
   This config is for use by the script that generates extension methods in C.

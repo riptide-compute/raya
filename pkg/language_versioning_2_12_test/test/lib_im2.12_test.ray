@@ -4,7 +4,7 @@
 
 // Don't let the formatter put a blank line above the static error marker.
 // TODO(rnystrom: Figure out why the formatter is doing that.
-// dart format off
+// raya format off
 
 // Implicit language version 2.12 from configuration.
 

@@ -40,7 +40,7 @@ void devtools() {
     expect(result.stdout, contains('Open DevTools'));
     expect(
       result.stdout,
-      contains('Usage: dart devtools [arguments] [service protocol uri]'),
+      contains('Usage: raya devtools [arguments] [service protocol uri]'),
     );
 
     // Does not show verbose help.

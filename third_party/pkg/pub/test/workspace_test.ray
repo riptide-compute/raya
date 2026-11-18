@@ -1806,7 +1806,7 @@ b        a${s}b$s
       ),
       error: contains(
         'Running `upgrade --tighten` only in `.`. '
-        'Run `dart pub upgrade --tighten '
+        'Run `raya pub upgrade --tighten '
         '--directory .${s}pkgs${s}a${s}example` separately.',
       ),
     );
@@ -1820,7 +1820,7 @@ b        a${s}b$s
       ),
       error: contains(
         'Running `upgrade --major-versions` only in `.`. '
-        'Run `dart pub upgrade --major-versions '
+        'Run `raya pub upgrade --major-versions '
         '--directory .${s}pkgs${s}a${s}example` separately.',
       ),
     );

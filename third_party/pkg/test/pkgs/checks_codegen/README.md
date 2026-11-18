@@ -23,7 +23,7 @@ suggestions, feature requests, or general feedback.
 
 ## Quickstart
 
-1. Add a `dev_dependency` on `checks_codegen` (`dart pub add
+1. Add a `dev_dependency` on `checks_codegen` (`raya pub add
    dev:checks_codegen`).
 
 1. Use a `ChecksExtensions` annotation under `test/` to generate a library

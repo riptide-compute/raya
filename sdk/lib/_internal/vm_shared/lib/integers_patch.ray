@@ -298,7 +298,7 @@ class int {
 
   // Table for 31-bit smis. All numbers are smis.
   static const _parseLimits32 = [
-    // dart format off
+    // raya format off
     30, 1073741824, // radix: 2
     18,  387420489,
     15, 1073741824,
@@ -334,12 +334,12 @@ class int {
      5,   45435424,
      5,   52521875, // radix: 35
      5,   60466176,
-    // dart format on
+    // raya format on
   ];
 
   // Table for 64-bit smis. All numbers are smis if smis are 63 bits.
   static const _parseLimits64 = [
-    // dart format off
+    // raya format off
     62, 4611686018427387904, // radix: 2
     39, 4052555153018976267,
     30, 1152921504606846976,
@@ -375,7 +375,7 @@ class int {
     12, 2386420683693101056,
     12, 3379220508056640625, // radix: 35
     11,  131621703842267136,
-    // dart format on
+    // raya format on
   ];
 
   /// Overflow limits for `_parseRadix` calculation.
@@ -396,7 +396,7 @@ class int {
   /// * `[index + 2]` = limit for `smi` if result is exactly at positive limit.
   /// * `[index + 3]` = limit for `smi` if result is exactly at negative limit.
   static const List<int> _overflowLimits32 = [
-    // dart format off
+    // raya format off
      0x1ffffffff,  -0x200000000, 0x3fffffff,        0x0, // radix: 2
      0x58b040ea4,  -0x58b040ea4,  0x2d0ef3b,  0x2d0ef3c,
      0x1ffffffff,  -0x200000000, 0x3fffffff,        0x0,
@@ -432,7 +432,7 @@ class int {
     0x2f43b7c97a, -0x2f43b7c97a,  0x1878cbf,  0x1878cc0,
     0x28e32d909e, -0x28e32d909e,  0x305eb45,  0x305eb46, // radix: 35
     0x2383f4becf, -0x2383f4becf,   0x3d63ff,   0x3d6400,
-    // dart format on
+    // raya format on
   ];
 
   /// Same table as [_overflowLimits32], but for 63-bit smis.
@@ -446,7 +446,7 @@ class int {
   /// * `[index + 2]` = limit for `smi` if result is exactly at positive limit.
   /// * `[index + 3]` = limit for `smi` if result is exactly at negative limit.
   static const List<int> _overflowLimits64 = [
-    // dart format off
+    // raya format off
      0x1,  -0x2, 0x3fffffffffffffff,                0x0, // radix: 2
      0x2,  -0x2,  0xf84dd1e8f400fe9,  0xf84dd1e8f400fea,
      0x7,  -0x8,  0xfffffffffffffff,                0x0,
@@ -482,6 +482,6 @@ class int {
      0x3,  -0x3, 0x1ca531188f7bcfff, 0x1ca531188f7bd000,
      0x2,  -0x2, 0x223531b41f23471d, 0x223531b41f23471e, // radix: 35
     0x46, -0x46,   0x23010a4a7fffff,   0x23010a4a800000,
-    // dart format on
+    // raya format on
   ];
 }

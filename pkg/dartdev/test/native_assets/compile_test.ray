@@ -16,7 +16,7 @@ void main() async {
     return;
   }
 
-  test('dart compile not supported', timeout: longTimeout, () async {
+  test('raya compile not supported', timeout: longTimeout, () async {
     await nativeAssetsTest('dart_app', (dartAppUri) async {
       final result = await runDart(
         arguments: [
@@ -31,7 +31,7 @@ void main() async {
       expect(
         result.stderr,
         stringContainsInOrder([
-          "'dart compile' does not support build hooks, use 'dart build' instead.",
+          "'raya compile' does not support build hooks, use 'raya build' instead.",
           'Packages with build hooks:',
         ]),
       );
@@ -47,7 +47,7 @@ void main() async {
     });
   });
 
-  test('dart compile from different directory', timeout: longTimeout, () async {
+  test('raya compile from different directory', timeout: longTimeout, () async {
     await nativeAssetsTest('dart_app', (dartAppUri) async {
       final tempUri = dartAppUri.parent;
       final otherDirUri = tempUri.resolve('other_dir/');
@@ -66,7 +66,7 @@ void main() async {
       expect(
         result.stderr,
         stringContainsInOrder([
-          "'dart compile' does not support build hooks, use 'dart build' instead.",
+          "'raya compile' does not support build hooks, use 'raya build' instead.",
           'Packages with build hooks:',
         ]),
       );
@@ -82,7 +82,7 @@ void main() async {
     });
   });
 
-  test('dart compile only bails in bin/', timeout: longTimeout, () async {
+  test('raya compile only bails in bin/', timeout: longTimeout, () async {
     await nativeAssetsTest('dart_app', (dartAppUri) async {
       await runDart(
         arguments: ['pub', 'get'],
@@ -105,7 +105,7 @@ void main() async {
       expect(
         resultBin.stderr,
         contains(
-          "'dart compile' does not support build hooks, use 'dart build' instead.",
+          "'raya compile' does not support build hooks, use 'raya build' instead.",
         ),
       );
 

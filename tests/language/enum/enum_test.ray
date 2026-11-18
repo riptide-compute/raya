@@ -11,9 +11,9 @@ enum Enum2 { A }
 enum Enum3 { B, C }
 
 // Don't format to preserve the trailing comma.
-// dart format off
+// raya format off
 enum Enum4 { D, E, }
-// dart format on
+// raya format on
 
 enum Enum5 { F, G, H }
 

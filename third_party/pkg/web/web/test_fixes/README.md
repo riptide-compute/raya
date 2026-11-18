@@ -5,18 +5,18 @@ https://github.com/flutter/flutter/wiki/Data-driven-Fixes#testing.
 
 ## Organization
 
-The contents of this directory are used to test the `dart fix` refactorings
+The contents of this directory are used to test the `raya fix` refactorings
 offered by this package. See `lib/dart_fix.yaml` for the fix definitions.
 
 Note that files in this directory are excluded from analysis.
 
-## Running the dart fix tests
+## Running the raya fix tests
 
 In order to test the fixes manually:
 
 ```bash
 > cd test_fixes
-> dart fix --compare-to-golden
+> raya fix --compare-to-golden
 ```
 
 ## Symbols excluded from the renames

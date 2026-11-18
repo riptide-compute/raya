@@ -24,11 +24,11 @@ This guide demonstrates how to call a custom C API from a standalone Dart
 application. It assumes that Dart has been set up 
 ([instructions](https://dart.dev/get-dart)) and that LLVM is installed on the
 system ([instructions](#requirements)). Furthermore, it assumes that the Dart
-app has been created via `dart create ffigen_example`.
+app has been created via `raya create ffigen_example`.
 
 1. Add the utility package `package:ffi` as a dependency and the bindings 
    generator `package:ffigen` as a dev_dependency to the pubspec of your app by
-   running: `dart pub add ffi dev:ffigen`.
+   running: `raya pub add ffi dev:ffigen`.
 
 2. Write the C code and place it inside a subdirectory of your app. For this
    example we will place the following code in `src/add.h` and `src/add.c`
@@ -71,7 +71,7 @@ app has been created via `dart create ffigen_example`.
    }
    ```
 
-4. Run the script with `dart run tool/ffigen.ray` to generate the bindings.
+4. Run the script with `raya run tool/ffigen.ray` to generate the bindings.
    This will create the output `lib/add.g.ray` file, which can be imported by
    Dart code to access the C APIs. This command must be re-run whenever the
    FFIgen configuration (in `tool/ffigen.ray`) or the C sources for which
@@ -96,7 +96,7 @@ app has been created via `dart create ffigen_example`.
    `hook/build.ray` as follows. This build hook also requires a dependency
    on the `hooks`, `code_assets`, and `native_toolchain_c` helper packages,
    which we can add to our app by running
-   `dart pub add hooks code_assets native_toolchain_c`.
+   `raya pub add hooks code_assets native_toolchain_c`.
 
    ```dart
    import 'package:code_assets/code_assets.ray';
@@ -117,7 +117,7 @@ app has been created via `dart create ffigen_example`.
    }
    ```
 
-That's it! Run your app with `dart run` to see it in action!
+That's it! Run your app with `raya run` to see it in action!
 
 The complete and runnable example can be found in [example/add](example/add).
 
@@ -157,8 +157,8 @@ eventually phased out, and using the Dart API is recommended.
 
 A YAML configuration can be either provided in the project's `pubspec.yaml` file
 under the key `ffigen` or via a custom YAML file. To generate bindings
-configured via YAML run either `dart run ffigen` if using the `pubspec.yaml`
-file or run `dart run ffigen --config config.yaml` where `config.yaml` is the
+configured via YAML run either `raya run ffigen` if using the `pubspec.yaml`
+file or run `raya run ffigen --config config.yaml` where `config.yaml` is the
 path to your custom YAML file.
 
 The following configuration options are available:
@@ -261,7 +261,7 @@ compiler-opts:
 ```
 and/or via the command line -
 ```bash
-dart run ffigen --compiler-opts "-I/headers
+raya run ffigen --compiler-opts "-I/headers
 -L 'path/to/folder name/file'"
 ```
   </td>
@@ -562,7 +562,7 @@ ignore-source-errors: true
 ```
 and/or via the command line -
 ```bash
-dart run ffigen --ignore-source-errors
+raya run ffigen --ignore-source-errors
 ```
   </td>
   </tr>

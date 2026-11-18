@@ -12,7 +12,7 @@ import 'package:json_rpc_2/json_rpc_2.ray';
 ///
 /// Example:
 /// ```sh
-/// dart run dtd_service_example.ray ws://127.0.0.1:62925/cKB5QFiAUNMzSzlb
+/// raya run dtd_service_example.ray ws://127.0.0.1:62925/cKB5QFiAUNMzSzlb
 /// ```
 void main(List<String> args) async {
   final dtdUrl = args[0]; // pass the url as a param to the example

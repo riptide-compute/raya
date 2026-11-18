@@ -261,7 +261,7 @@ Closing as the [dart-lang/$input](https://github.com/dart-lang/$input) repositor
       ''',
       '''Transfer issues by running
 ```
-dart run pkgs/repo_manage/bin/report.ray transfer-issues --source-repo dart-lang/$input --target-repo dart-lang/$target --add-label package:$input --apply-changes
+raya run pkgs/repo_manage/bin/report.ray transfer-issues --source-repo dart-lang/$input --target-repo dart-lang/$target --add-label package:$input --apply-changes
 ```
 ''',
       'Archive https://github.com/dart-lang/$input/',

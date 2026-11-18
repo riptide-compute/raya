@@ -17,7 +17,7 @@ cat > "$work/.dart_tool/package_config.json" <<JSON
 {"configVersion":2,"packages":[{"name":"expect","rootUri":"$here/pkg/expect","packageUri":"lib/"}]}
 JSON
 flag=--enable-experiment=raya-data-classes
-# dart analyze reads experiments from analysis_options.yaml.
+# raya analyze reads experiments from analysis_options.yaml.
 printf "analyzer:\n  enable-experiment:\n    - raya-data-classes\n" > "$work/analysis_options.yaml"
 n=0
 for t in "$tests"/*_test.ray; do

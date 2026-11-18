@@ -35,12 +35,12 @@ jobs:
         with:
           sdk: ${{ matrix.sdk }}
 
-      - run: dart pub get
-      - run: dart analyze --fatal-infos
+      - run: raya pub get
+      - run: raya analyze --fatal-infos
         if: matrix.sdk == 'dev'
-      - run: dart analyze
+      - run: raya analyze
         if: matrix.sdk != 'dev'
-      - run: dart test
+      - run: raya test
 
   # test bin/update_idl_bindings.ray
   test_generate:
@@ -51,11 +51,11 @@ jobs:
       - uses: dart-lang/setup-dart@65eb853c7ba17dde3be364c3d2858773e7144260
 
       - run: npm install
-      - run: dart pub get
-      - run: dart pub -C ../web get
-      - run: dart pub -C ../js_interop_gen get
+      - run: raya pub get
+      - run: raya pub -C ../web get
+      - run: raya pub -C ../js_interop_gen get
       - run: dart bin/update_idl_bindings.ray
-      - run: dart analyze --fatal-infos ../web
+      - run: raya analyze --fatal-infos ../web
 
   # test bin/update_idl_bindings.ray --generate-all
   test_generate_all:
@@ -66,8 +66,8 @@ jobs:
       - uses: dart-lang/setup-dart@65eb853c7ba17dde3be364c3d2858773e7144260
 
       - run: npm install
-      - run: dart pub get
-      - run: dart pub -C ../web get
-      - run: dart pub -C ../js_interop_gen get
+      - run: raya pub get
+      - run: raya pub -C ../web get
+      - run: raya pub -C ../js_interop_gen get
       - run: dart bin/update_idl_bindings.ray --generate-all
-      - run: dart analyze --fatal-infos ../web
+      - run: raya analyze --fatal-infos ../web

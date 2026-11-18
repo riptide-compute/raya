@@ -268,7 +268,7 @@ class VMPlatform extends PlatformPlugin {
     }
   }
 
-  /// Compiles [path] to a native CLI bundle using `dart build cli`.
+  /// Compiles [path] to a native CLI bundle using `raya build cli`.
   Future<String> _compileToCli(
     SuitePlatform platform,
     String path,
@@ -331,9 +331,9 @@ stderr: ${processResult.stderr}''');
   }
 
   /// Compiles [path] to a native shared library using
-  /// `dart compile aot-snapshot`.
+  /// `raya compile aot-snapshot`.
   ///
-  /// Preferable to `dart compile exe` because embedded snapshots are invisible
+  /// Preferable to `raya compile exe` because embedded snapshots are invisible
   /// to native profilers and symbolizers. This should eventually be replaced
   /// with something that supports build hooks.
   Future<String> _compileToNative(

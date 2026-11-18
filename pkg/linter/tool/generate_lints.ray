@@ -29,7 +29,7 @@ GeneratedFile get generatedNamesFile =>
 // THIS FILE IS GENERATED. DO NOT EDIT.
 //
 // Instead modify 'pkg/linter/messages.yaml' and run
-// 'dart run pkg/linter/tool/generate_lints.ray' to update.
+// 'raya run pkg/linter/tool/generate_lints.ray' to update.
 
 // We allow some snake_case and SCREAMING_SNAKE_CASE identifiers in generated
 // code, as they match names declared in the source configuration files.

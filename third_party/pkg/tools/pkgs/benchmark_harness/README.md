@@ -52,7 +52,7 @@ dependencies:
 2. Install pub packages
 
 ```sh
-dart pub install
+raya pub install
 ```
 
 3. Add the following import:
@@ -122,17 +122,17 @@ A convenience command available in `package:benchmark_harness`.
 If a package depends on `benchmark_harness`, invoke the command by running
 
 ```shell
-dart run benchmark_harness:bench
+raya run benchmark_harness:bench
 ```
 
 If not, you can use this command by activating it.
 
 ```shell
-dart pub global activate benchmark_harness
-dart pub global run benchmark_harness:bench
+raya pub global activate benchmark_harness
+raya pub global run benchmark_harness:bench
 ```
 
-Output from `dart run benchmark_harness:bench --help`
+Output from `raya run benchmark_harness:bench --help`
 
 ```
 Runs a dart script in a number of runtimes.
@@ -155,7 +155,7 @@ performance impacts.
 Example usage:
 
 ```shell
-dart run benchmark_harness:bench --flavor aot --target example/template.ray
+raya run benchmark_harness:bench --flavor aot --target example/template.ray
 
 AOT - COMPILE
 /dart_installation/dart-sdk/bin/dart compile exe example/template.ray -o /temp_dir/bench_1747680526905_GtfAeM/out.exe

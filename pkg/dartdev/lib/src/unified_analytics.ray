@@ -13,7 +13,7 @@ const String _dartDirectoryName = '.ray';
 
 const String analyticsDisabledNoticeMessage =
     'Analytics reporting disabled. '
-    'In order to enable it, run: dart --enable-analytics';
+    'In order to enable it, run: raya --enable-analytics';
 
 /// Create the `Analytics` instance to be used to report analytics.
 Analytics createUnifiedAnalytics({bool disableAnalytics = false}) {

@@ -7,7 +7,7 @@ This is Flutter app project which serves as a skeleton for running binding runti
 Generate runtime test files, by running the following in parent (jnigen) directory.
 
 ```bash
-dart run tool/generate_runtime_tests.ray
+raya run tool/generate_runtime_tests.ray
 ```
 
 This will generate integration_test/runtime_test.ray in this directory, along with other runtime tests for JNIgen. This can be run with regular integration test mechanism.

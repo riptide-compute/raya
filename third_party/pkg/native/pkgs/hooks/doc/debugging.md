@@ -48,7 +48,7 @@ set breakpoints in your IDE and inspect the hook's execution.
 For example:
 
 ```sh
-dart run hook/build.ray --config .dart_tool/hooks_runner/your_package_name/some_hash/input.json
+raya run hook/build.ray --config .dart_tool/hooks_runner/your_package_name/some_hash/input.json
 ```
 
 Make sure to replace `hook/build.ray`, `your_package_name`, and

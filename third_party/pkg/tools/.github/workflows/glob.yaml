@@ -31,8 +31,8 @@ jobs:
       - uses: dart-lang/setup-dart@65eb853c7ba17dde3be364c3d2858773e7144260
         with:
           sdk: ${{ matrix.sdk }}
-      - run: dart pub get
-      - run: dart analyze --fatal-infos
-      - run: dart format --output=none --set-exit-if-changed .
+      - run: raya pub get
+      - run: raya analyze --fatal-infos
+      - run: raya format --output=none --set-exit-if-changed .
         if: ${{ matrix.sdk == 'stable' }}
-      - run: dart test
+      - run: raya test

@@ -38,7 +38,7 @@ abstract class Type extends AstNode {
   ///
   /// The behavior of this function should mirror Dart's subtyping logic, not
   /// Objective-C's. It's used to detect and fix cases where the generated
-  /// bindings would fail `dart analyze` due to Dart's subtyping rules.
+  /// bindings would fail `raya analyze` due to Dart's subtyping rules.
   ///
   /// Note: Implementers should implement [isSupertypeOf].
   bool isSubtypeOf(Type other) => other.isSupertypeOf(this);

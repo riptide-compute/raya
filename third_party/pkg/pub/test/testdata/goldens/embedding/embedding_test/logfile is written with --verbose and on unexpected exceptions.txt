@@ -71,7 +71,7 @@ MSG : Logs written to $SANDBOX/cache/log/pub_log.txt.
 [E]    | This folder is used by Pub to store cached packages used in Dart / Flutter
 [E]    | projects.
 [E]    | 
-[E]    | The contents of this folder should only be modified using the `dart pub` and
+[E]    | The contents of this folder should only be modified using the `raya pub` and
 [E]    | `flutter pub` commands.
 [E]    | 
 [E]    | Modifying this folder manually can lead to inconsistent behavior.
@@ -158,7 +158,7 @@ Created: $TIME
 FLUTTER_ROOT: <not set>
 PUB_HOSTED_URL: http://localhost:$PORT
 PUB_CACHE: "$SANDBOX/cache"
-Command: dart pub --verbose get
+Command: raya pub --verbose get
 Platform: $OS
 
 ---- $SANDBOX/myapp/pubspec.yaml ----
@@ -248,7 +248,7 @@ FINE: Contents:
    | This folder is used by Pub to store cached packages used in Dart / Flutter
    | projects.
    | 
-   | The contents of this folder should only be modified using the `dart pub` and
+   | The contents of this folder should only be modified using the `raya pub` and
    | `flutter pub` commands.
    | 
    | Modifying this folder manually can lead to inconsistent behavior.
@@ -360,7 +360,7 @@ Created: $TIME
 FLUTTER_ROOT: <not set>
 PUB_HOSTED_URL: http://localhost:$PORT
 PUB_CACHE: "$SANDBOX/cache"
-Command: dart pub fail
+Command: raya pub fail
 Platform: $OS
 
 <No pubspec.yaml>

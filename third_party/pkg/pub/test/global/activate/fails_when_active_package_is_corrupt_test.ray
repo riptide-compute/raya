@@ -48,7 +48,7 @@ sdks: {}
 Could not find `foo` in `$lockFilePath`.
 Your Pub cache might be corrupted.
 
-Consider `dart pub global deactivate foo`''',
+Consider `raya pub global deactivate foo`''',
         exitCode: 1,
       );
 

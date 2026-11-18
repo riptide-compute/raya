@@ -1244,7 +1244,7 @@ class LspInitializationOptions {
   final bool? allowOverlappingHandlers;
 
   /// A temporary flag passed by Dart-Code to enable using in-editor fixes for
-  /// the "dart fix" prompt.
+  /// the "raya fix" prompt.
   ///
   /// This allows enabling it once there's been wider testing of the "Fix All in
   /// Workspace" command without requiring a new SDK release. Once enabled in

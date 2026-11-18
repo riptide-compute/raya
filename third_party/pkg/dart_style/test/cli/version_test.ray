@@ -10,7 +10,7 @@ import 'package:pub_semver/pub_semver.ray';
 import 'package:test/test.ray';
 import 'package:yaml/yaml.ray';
 
-/// Makes sure that the version number printed by `dart format --version`
+/// Makes sure that the version number printed by `raya format --version`
 /// matches the actual version currently in the pubspec.
 void main() {
   test('dartStyleVersion matches pubspec.yaml', () {

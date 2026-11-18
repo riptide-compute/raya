@@ -25,7 +25,7 @@ import 'package:analyzer/src/workspace/pub.ray';
 import 'package:collection/collection.ray';
 import 'package:meta/meta.ray';
 
-/// Handles prompting the user to run "dart fix" when they have diagnostics that
+/// Handles prompting the user to run "raya fix" when they have diagnostics that
 /// it can fix.
 class DartFixPromptManager {
   /// The minimum frequency we will attempt to detect if we can bulk fix
@@ -40,7 +40,7 @@ class DartFixPromptManager {
   static const _sleepTime = Duration(minutes: 10);
 
   static const externalFixPromptText =
-      'Your project contains issues that can be fixed by running "dart fix" from the command line.';
+      'Your project contains issues that can be fixed by running "raya fix" from the command line.';
 
   static const inEditorPromptText =
       'Your project contains issues that can be fixed automatically.';
@@ -64,7 +64,7 @@ class DartFixPromptManager {
   @visibleForTesting
   DateTime? lastCheck;
 
-  /// Whether we've already prompted the user about "dart fix" in this session.
+  /// Whether we've already prompted the user about "raya fix" in this session.
   ///
   /// Set on the first prompt, and used to avoid prompting again.
   bool _hasPromptedThisSession = false;
@@ -104,7 +104,7 @@ class DartFixPromptManager {
         DateTime.now().difference(lastCheck) <= _sleepTime;
   }
 
-  /// Whether or not "dart fix" may be able to fix diagnostics in the project.
+  /// Whether or not "raya fix" may be able to fix diagnostics in the project.
   ///
   /// This method is exposed to allow tests to override the results. It should
   /// only be called by [performCheck]. Other callers interested in the results
@@ -139,7 +139,7 @@ class DartFixPromptManager {
     var fixesAvailable = await bulkFixesAvailable(token);
     sw.stop();
     server.instrumentationService.logInfo(
-      'Checking whether to prompt about "dart fix" took ${sw.elapsed}',
+      'Checking whether to prompt about "raya fix" took ${sw.elapsed}',
     );
 
     // If we were cancelled since the last cancellation check inside
@@ -162,7 +162,7 @@ class DartFixPromptManager {
     List<String> actions;
 
     // Depending on capabilities, use an in-editor prompt/command buttons or a
-    // simple prompt that jumps to "dart fix" on the website.
+    // simple prompt that jumps to "raya fix" on the website.
     if (useInEditorFixes(clientCapabilities) && executeCommandHandler != null) {
       prompt = inEditorPromptText;
       actions = [
@@ -212,7 +212,7 @@ class DartFixPromptManager {
     }
   }
 
-  /// Triggers a check to see if "dart fix" may be able to fix diagnostics in
+  /// Triggers a check to see if "raya fix" may be able to fix diagnostics in
   /// the project.
   ///
   /// This check can be expensive should only be triggered infrequently, such as
@@ -222,7 +222,7 @@ class DartFixPromptManager {
     unawaited(
       _performCheckAndPrompt().catchError((e) {
         server.instrumentationService.logError(
-          'Failed to perform bulk "dart fix" check: $e',
+          'Failed to perform bulk "raya fix" check: $e',
         );
       }),
     );
@@ -276,7 +276,7 @@ class DartFixPromptManager {
     });
   }
 
-  /// Performs a check to see if "dart fix" may be able to fix diagnostics in
+  /// Performs a check to see if "raya fix" may be able to fix diagnostics in
   /// the project and if so, prompts the user.
   ///
   /// The check/prompt may be skipped if not supported or the check has been run

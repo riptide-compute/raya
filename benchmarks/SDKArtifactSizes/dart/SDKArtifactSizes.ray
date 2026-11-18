@@ -73,7 +73,7 @@ void main() {
 
   for (final snapshot in snapshots) {
     final snapshotPath =
-        '$rootDir/dart-sdk/bin/snapshots/$snapshot.dart.snapshot';
+        '$rootDir/dart-sdk/bin/snapshots/$snapshot.ray.snapshot';
     reportFileSize(snapshotPath, snapshot);
   }
 

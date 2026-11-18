@@ -17,7 +17,7 @@ JNIgen.
 - Create a JNIgen configuration script like `tool/jnigen.ray` in this
   example.
 - Run `flutter pub get`.
-- Generate bindings by running that script with `dart run`.
+- Generate bindings by running that script with `raya run`.
 - To prevent tree shaking of your custom classes (which are always accessed
   reflectively in JNI) use either the `@Keep` annotation 
   (`androidx.annotation.Keep`) for code written in the application itself, or

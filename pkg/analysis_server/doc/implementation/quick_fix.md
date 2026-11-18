@@ -524,7 +524,7 @@ arguments would also need to be swapped (such as `m(a, m(b, c)`).
 
 A bulk fix is one in which all of the fixes for all of the diagnostics that have
 been reported in one or more files, such as an entire package, are applied in a
-single operation. This kind of fix is currently available through the `dart fix`
+single operation. This kind of fix is currently available through the `raya fix`
 command-line tool.
 
 A bulk fix is computed in a manner similar to the way a fix-in-file fix is
@@ -535,10 +535,10 @@ only the one bulk fix that was computed is returned.
 ### Design considerations
 
 The considerations for why you might not want to enable the fix for bulk
-application using `dart fix` include all of those given above for fix-in-file
+application using `raya fix` include all of those given above for fix-in-file
 fixes, but there are a couple of other considerations to keep in mind.
 
-First, `dart fix` is a command-line tool, so unlike changes made in an editor
+First, `raya fix` is a command-line tool, so unlike changes made in an editor
 there is no support for rolling back the changes it makes (other than whatever
 support the user has from their source control system).
 
@@ -549,7 +549,7 @@ of conflicts automatically, but can't handle everything.
 
 ### Enabling the fix
 
-If you decide that you do want your fix to be supported by `dart fix`, the only
+If you decide that you do want your fix to be supported by `raya fix`, the only
 change that's required is to implement the following getter:
 
 ```dart

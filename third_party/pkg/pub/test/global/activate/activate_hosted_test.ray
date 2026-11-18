@@ -18,7 +18,7 @@ void main() {
       args: ['global', 'activate', '.'],
       error: allOf(
         contains('Not a valid package name: "."'),
-        contains('Did you mean `dart pub global activate --source path .'),
+        contains('Did you mean `raya pub global activate --source path .'),
       ),
       exitCode: USAGE,
     );

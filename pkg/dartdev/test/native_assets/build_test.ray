@@ -33,7 +33,7 @@ void main([List<String> args = const []]) async {
 
   for (final verbose in [true, false]) {
     final testModifier = verbose ? ' verbose' : '';
-    test('dart build$testModifier', timeout: longTimeout, () async {
+    test('raya build$testModifier', timeout: longTimeout, () async {
       await nativeAssetsTest('dart_app', (dartAppUri) async {
         final depFileUri = dartAppUri.resolve('my.d');
         final result = await runDart(
@@ -91,7 +91,7 @@ void main([List<String> args = const []]) async {
     });
   }
 
-  test('dart build native assets build failure', timeout: longTimeout,
+  test('raya build native assets build failure', timeout: longTimeout,
       () async {
     await nativeAssetsTest('dart_app', (dartAppUri) async {
       final buildDotDart = dartAppUri.resolve('../native_add/hook/build.ray');
@@ -119,7 +119,7 @@ void main(List<String> args) {
     });
   });
 
-  test('dart build and link dylib conflict', timeout: longTimeout, () async {
+  test('raya build and link dylib conflict', timeout: longTimeout, () async {
     await nativeAssetsTest('native_add_duplicate', (dartAppUri) async {
       final result = await runDart(
         arguments: [
@@ -274,7 +274,7 @@ void main(List<String> args) {
     });
   }
 
-  test('dart build link hook cache isolation', timeout: longTimeout, () async {
+  test('raya build link hook cache isolation', timeout: longTimeout, () async {
     await recordUseTest('drop_dylib_recording', (dartAppUri) async {
       // First run: compile with target drop_dylib_recording_calls.dart.
       // This is the first compile, so it should run both build and link hooks.
@@ -340,7 +340,7 @@ void main(List<String> args) {
   });
 
   test(
-    'dart build with native dynamic linking',
+    'raya build with native dynamic linking',
     timeout: longTimeout,
     () async {
       await nativeAssetsTest('native_dynamic_linking', (packageUri) async {
@@ -382,7 +382,7 @@ void main(List<String> args) {
 
   for (final usePubWorkspace in [true, false]) {
     test(
-      'dart build with user defines',
+      'raya build with user defines',
       timeout: longTimeout,
       () async {
         await nativeAssetsTest('user_defines', usePubWorkspace: usePubWorkspace,
@@ -414,7 +414,7 @@ void main(List<String> args) {
   }
 
   for (var sanitizer in ['asan', 'msan', 'tsan']) {
-    test('dart build cli --target-sanitizer $sanitizer', timeout: longTimeout,
+    test('raya build cli --target-sanitizer $sanitizer', timeout: longTimeout,
         () async {
       await nativeAssetsTest('dart_app', (dartAppUri) async {
         final result = await runDart(
@@ -446,7 +446,7 @@ void main(List<String> args) {
     }, skip: !Platform.isLinux);
   }
 
-  test('dart build cli with positional target is rejected',
+  test('raya build cli with positional target is rejected',
       timeout: longTimeout, () async {
     await nativeAssetsTest('dart_app', (dartAppUri) async {
       final result = await runDart(
@@ -464,7 +464,7 @@ void main(List<String> args) {
     });
   });
 
-  test('dart build cli with custom entrypoint and custom package config',
+  test('raya build cli with custom entrypoint and custom package config',
       timeout: longTimeout, () async {
     await nativeAssetsTest('dart_app', (dartAppUri) async {
       await runPubGet(workingDirectory: dartAppUri, logger: logger);
@@ -531,7 +531,7 @@ void main(List<String> args) {
     });
   });
 
-  test('dart build cli unmapped entrypoint aborts', timeout: longTimeout,
+  test('raya build cli unmapped entrypoint aborts', timeout: longTimeout,
       () async {
     await nativeAssetsTest('dart_app', (dartAppUri) async {
       await runPubGet(workingDirectory: dartAppUri, logger: logger);
@@ -568,7 +568,7 @@ void main() {
     });
   });
 
-  test('dart build cli unmapped entrypoint succeeds with --root-package',
+  test('raya build cli unmapped entrypoint succeeds with --root-package',
       timeout: longTimeout, () async {
     await nativeAssetsTest('dart_app', (dartAppUri) async {
       await runPubGet(workingDirectory: dartAppUri, logger: logger);
@@ -617,7 +617,7 @@ void main() {
   });
 
   test(
-    'dart build cli cross compilation to linux (no build)',
+    'raya build cli cross compilation to linux (no build)',
     timeout: longTimeout,
     () async {
       await _runDownloadHookAppTest((dartAppUri) async {

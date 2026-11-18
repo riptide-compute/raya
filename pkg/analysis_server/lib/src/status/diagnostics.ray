@@ -121,7 +121,7 @@ class AnalyticsPage extends DiagnosticPageWithNav {
     //
     if (!manager.analytics.telemetryEnabled) {
       p('Analytics reporting disabled. In order to enable it, run:');
-      p('&nbsp;&nbsp;<code>dart --enable-analytics</code>');
+      p('&nbsp;&nbsp;<code>raya --enable-analytics</code>');
       p(
         'If analytics had been enabled, the information below would have been '
         'reported.',
@@ -133,7 +133,7 @@ class AnalyticsPage extends DiagnosticPageWithNav {
         'help improve the Dart platform and tools over time.',
       );
       p('To disable reporting of analytics, run:');
-      p('&nbsp;&nbsp;<code>dart --disable-analytics</code>', raw: true);
+      p('&nbsp;&nbsp;<code>raya --disable-analytics</code>', raw: true);
       p(
         'The information below will be reported the next time analytics are '
         'sent.',

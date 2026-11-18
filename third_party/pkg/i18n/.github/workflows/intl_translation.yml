@@ -33,13 +33,13 @@ jobs:
         with:
           sdk: ${{matrix.sdk}}
 
-      - run: dart pub get
+      - run: raya pub get
 
-      - run: dart analyze --fatal-infos
+      - run: raya analyze --fatal-infos
 
       # Note that the files in example/lib/generated aren't formatted.
-      - run: dart format --output=none --set-exit-if-changed bin lib
+      - run: raya format --output=none --set-exit-if-changed bin lib
         if: ${{matrix.run-tests}}
 
-      - run: dart test
+      - run: raya test
         if: ${{matrix.run-tests}}

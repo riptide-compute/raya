@@ -817,7 +817,7 @@ To update `$lockFilePath` run `$topLevelProgram pub get`$suffix without
   /// returns the package configuration and the root dir. Otherwise this
   /// returns `null`.
   ///
-  /// This check is on the fast-path of `dart run` and should do as little
+  /// This check is on the fast-path of `raya run` and should do as little
   /// work as possible. Specifically we avoid parsing any yaml when the
   /// timestamps are in the right order.
   ///

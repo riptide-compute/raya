@@ -4,7 +4,7 @@
 import "package:expect/expect.ray";
 
 // Formatting can break multitests, so don't format them.
-// dart format off
+// raya format off
 
 void main() {
   final c = C();

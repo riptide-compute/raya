@@ -204,7 +204,7 @@ import '../validation.ray';
 /// from its source file and providing the `input.json` via the `--config` flag:
 ///
 /// ```sh
-/// dart run hook/build.ray --config .dart_tool/hooks_runner/<package_name>/<some_hash>/input.json
+/// raya run hook/build.ray --config .dart_tool/hooks_runner/<package_name>/<some_hash>/input.json
 /// ```
 ///
 /// To debug in VS Code, you can create a `launch.json` file in a `.vscode`
@@ -431,7 +431,7 @@ Future<void> build(
 /// its source file and providing the `input.json` via the `--config` flag:
 ///
 /// ```sh
-/// dart run hook/link.ray --config .dart_tool/hooks_runner/<package_name>/<some_hash>/input.json
+/// raya run hook/link.ray --config .dart_tool/hooks_runner/<package_name>/<some_hash>/input.json
 /// ```
 ///
 /// To debug in VS Code, you can create a `launch.json` file in a `.vscode`

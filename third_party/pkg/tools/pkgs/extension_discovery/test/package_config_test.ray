@@ -21,7 +21,7 @@ void main() {
 
     final packageConfigFile = d.file('myapp/.dart_tool/package_config.json').io;
 
-    // Loading before `dart pub get` throws PackageConfigException
+    // Loading before `raya pub get` throws PackageConfigException
     expect(
       loadPackageConfig(packageConfigFile),
       throwsA(isA<PackageConfigException>()),
@@ -111,7 +111,7 @@ void main() {
       packageConfigFile.writeAsStringSync(jsonEncode(pkgcfg));
     }
 
-    // Loading before `dart pub get` throws PackageConfigException
+    // Loading before `raya pub get` throws PackageConfigException
     expect(
       loadPackageConfig(packageConfigFile),
       throwsA(isA<PackageConfigException>()),
@@ -153,7 +153,7 @@ void main() {
       packageConfigFile.writeAsStringSync(jsonEncode(pkgcfg));
     }
 
-    // Loading before `dart pub get` throws PackageConfigException
+    // Loading before `raya pub get` throws PackageConfigException
     expect(
       loadPackageConfig(packageConfigFile),
       throwsA(isA<PackageConfigException>()),

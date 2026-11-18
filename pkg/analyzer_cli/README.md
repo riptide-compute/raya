@@ -2,7 +2,7 @@
 
 _dartanalyzer_ used to be the tool for statically analyzing dart code
 at the command line.  However, this tool [has been replaced][] with
-`dart analyze` for this purpose in current SDKs and will no longer
+`raya analyze` for this purpose in current SDKs and will no longer
 be published on pub.
 
 **Do not** depend on the command line interface or other semantics in

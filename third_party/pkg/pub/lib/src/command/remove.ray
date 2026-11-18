@@ -21,7 +21,7 @@ class RemoveCommand extends PubCommand {
   String get description => '''
 Removes dependencies from `pubspec.yaml`.
 
-Invoking `dart pub remove foo bar` will remove `foo` and `bar` from either
+Invoking `raya pub remove foo bar` will remove `foo` and `bar` from either
 `dependencies` or `dev_dependencies` in `pubspec.yaml`.
 
 To remove a dependency override of a package prefix the package name with

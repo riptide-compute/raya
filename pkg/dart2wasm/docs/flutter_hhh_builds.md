@@ -4,7 +4,7 @@
 
 Clone https://github.com/flutter/flutter. This repo contains the `flutter`
 command line tool used to build Flutter apps. For building web apps it's using
-the `dart compile wasm` command from the Dart SDK. We ensure it uses the Dart
+the `raya compile wasm` command from the Dart SDK. We ensure it uses the Dart
 SDK we built by patching the usages of the `dart` binary:
 
 ```
@@ -171,5 +171,5 @@ avoids the need to keep the two in sync.
         build web --wasm
 ```
 
-=> This will now use the `flutter` tools with our custom `dart compile wasm` with a
+=> This will now use the `flutter` tools with our custom `raya compile wasm` with a
 custom `dart2wasm_platform.dill` file.

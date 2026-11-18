@@ -9,7 +9,7 @@ The `record-use` and `native-assets` experiments need to be enabled.
 
 ### JS
 
-Run either `dart compile js --write-resources bin/drop_data_asset_calls.ray` or `dart compile js --write-resources bin/drop_data_asset_instances.ray`.
+Run either `raya compile js --write-resources bin/drop_data_asset_calls.ray` or `raya compile js --write-resources bin/drop_data_asset_instances.ray`.
 
 ### Native
 

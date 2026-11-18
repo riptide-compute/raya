@@ -15,15 +15,15 @@ Older Node versions are not supported and may result in runtime failures.
 ## TS Declarations
 To generate Dart interfaces for a given `.d.ts` file, run the following at the root of this package:
 ```shell
-dart run js_interop_gen <input.d.ts>
-dart run js_interop_gen -o <output> <input>
+raya run js_interop_gen <input.d.ts>
+raya run js_interop_gen -o <output> <input>
 ```
 
 If multiple files are passed, the output option is regarded as an output directory instead.
 
 For more information on the command-line options you can pass alongside, you can check the help information
 ```shell
-dart run js_interop_gen --help
+raya run js_interop_gen --help
 ```
 
 ### Configuration
@@ -40,8 +40,8 @@ ts-config-file: tsconfig.json
 
 The following are equivalent
 ```shell
-dart run js_interop_gen -o b.d.ts --ts-config tsconfig.json a.d.ts
-dart run js_interop_gen --config config.yaml
+raya run js_interop_gen -o b.d.ts --ts-config tsconfig.json a.d.ts
+raya run js_interop_gen --config config.yaml
 ```
 
 Note that not all configuration options are direct mappings between the CLI and the configuration file.

@@ -36,12 +36,12 @@ jobs:
           sdk: ${{ matrix.sdk }}
       - id: install
         name: Install dependencies
-        run: dart pub get
+        run: raya pub get
       - name: Check formatting
-        run: dart format --output=none --set-exit-if-changed .
+        run: raya format --output=none --set-exit-if-changed .
         if: always() && steps.install.outcome == 'success'
       - name: Analyze code
-        run: dart analyze --fatal-infos
+        run: raya analyze --fatal-infos
         if: always() && steps.install.outcome == 'success'
 
   test:
@@ -56,8 +56,8 @@ jobs:
       - uses: dart-lang/setup-dart@65eb853c7ba17dde3be364c3d2858773e7144260
         with:
           sdk: ${{ matrix.sdk }}
-      - run: dart pub get
-      - run: dart test --platform vm,chrome
+      - run: raya pub get
+      - run: raya test --platform vm,chrome
       - name: Run Chrome tests - wasm
-        run: dart test --platform chrome --compiler dart2wasm
+        run: raya test --platform chrome --compiler dart2wasm
         if: always() && steps.install.outcome == 'success'

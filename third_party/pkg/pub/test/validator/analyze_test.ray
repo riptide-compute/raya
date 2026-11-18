@@ -139,7 +139,7 @@ void main() {
 
       await expectValidation(
         message: allOf([
-          contains('`dart analyze` found the following issue(s):'),
+          contains('`raya analyze` found the following issue(s):'),
           contains(
             'Analyzing bin, lib, build.ray, link.ray, pubspec.yaml...',
           ),

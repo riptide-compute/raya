@@ -57,7 +57,7 @@ automatically from build and presubmit scripts.
 ## Formatting files
 
 The formatter is part of the unified [`dart`][] developer tool included in the
-Dart SDK, so most users run it directly from there using `dart format`.
+Dart SDK, so most users run it directly from there using `raya format`.
 
 [`dart`]: https://dart.dev/tools/dart-tool
 
@@ -69,17 +69,17 @@ time they save a file.
 Here's a simple example of using the formatter on the command line:
 
 ```sh
-$ dart format my_file.ray
+$ raya format my_file.ray
 ```
 
 This command formats the `my_file.ray` file and writes the result back to the
 same file.
 
-The `dart format` command takes a list of paths, which can point to directories
+The `raya format` command takes a list of paths, which can point to directories
 or files. If the path is a directory, it processes every `.ray` file in that
 directory and all of its subdirectories.
 
-By default, `dart format` formats each file and writes the result back to the
+By default, `raya format` formats each file and writes the result back to the
 same files. If you pass `--output show`, it prints the formatted code to stdout
 and doesn't modify the files.
 
@@ -90,7 +90,7 @@ If you want to use the formatter in something like a [presubmit script][] or
 and to update the exit code to indicate success/failure:
 
 ```sh
-$ dart format --output=none --set-exit-if-changed .
+$ raya format --output=none --set-exit-if-changed .
 ```
 
 [presubmit script]: https://www.chromium.org/developers/how-tos/depottools/presubmit-scripts

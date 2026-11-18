@@ -25,14 +25,14 @@ You need the **.NET 10 SDK** installed to run these tests.
 
 To run the full suite:
 ```bash
-dart test
+raya test
 ```
 
 ### Updating Goldens
 
 If you intentionally change behavior and need to update the baseline:
 1.  Set `const _updateGoldens = true;` in `test/compliance_test.ray`.
-2.  Run `dart test`. It will update the JSON and Markdown files and fail the test at the end to remind you to turn it off.
+2.  Run `raya test`. It will update the JSON and Markdown files and fail the test at the end to remind you to turn it off.
 3.  Set `_updateGoldens = false` and commit the new goldens.
 
 ## Project Structure

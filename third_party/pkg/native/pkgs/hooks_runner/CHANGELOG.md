@@ -264,7 +264,7 @@
 
 ## 0.3.2
 
-- Reintroduce `AssetRelativePath`, it's used in `dart build`.
+- Reintroduce `AssetRelativePath`, it's used in `raya build`.
 
 ## 0.3.1
 

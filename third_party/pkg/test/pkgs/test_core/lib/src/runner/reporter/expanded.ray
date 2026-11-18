@@ -285,7 +285,7 @@ class ExpandedReporter implements Reporter {
         ..writeln(
           'Consider enabling the flag chain-stack-traces to '
           'receive more detailed exceptions.\n'
-          "For example, 'dart test --chain-stack-traces'.",
+          "For example, 'raya test --chain-stack-traces'.",
         );
     }
   }

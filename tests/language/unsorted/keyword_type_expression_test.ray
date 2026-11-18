@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // Formatting can break multitests, so don't format them.
-// dart format off
+// raya format off
 
 // Test that a keyword can't be used as type.  Serves as regression test for
 // crashes in dart2js.

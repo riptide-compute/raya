@@ -45,9 +45,9 @@ jobs:
         # Set this to `true` if you are using this workflow to regenerate the jni
         # bindings.
         if: false
-        run: dart pub upgrade --major-versions jnigen jni
+        run: raya pub upgrade --major-versions jnigen jni
       - name: Regenerate
-        run: dart run jnigen --config jnigen.yaml
+        run: raya run jnigen --config jnigen.yaml
       - name: Generated Diff
         id: diff
         run: git diff --exit-code lib/src/jni/jni_bindings.ray
@@ -83,7 +83,7 @@ jobs:
         run: flutter pub get
       - name: Check formatting
         if: always() && steps.install.outcome == 'success'
-        run: dart format --output=none --set-exit-if-changed .
+        run: raya format --output=none --set-exit-if-changed .
       - name: Analyze code
         if: always() && steps.install.outcome == 'success'
         run: flutter analyze --fatal-infos

@@ -409,7 +409,7 @@ void main() {
           test.ray: failure 1
 
         Consider enabling the flag chain-stack-traces to receive more detailed exceptions.
-        For example, 'dart test --chain-stack-traces'.''',
+        For example, 'raya test --chain-stack-traces'.''',
       chainStackTraces: false,
     );
   });

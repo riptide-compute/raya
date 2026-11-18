@@ -32,13 +32,13 @@ place in the program with a 100% accuracy.
 
 ### Passing flags to the AOT compiler
 
-In both Flutter and `dart compile exe` / `dart compile aot-snapshot` you can use
+In both Flutter and `raya compile exe` / `raya compile aot-snapshot` you can use
 `--extra-gen-snapshot-options` to pass flags to the AOT compiler:
 
 ```console
 $ flutter build aot --release --extra-gen-snapshot-options=--write-v8-snapshot-profile-to=profile.json
 
-$ dart compile exe --extra-gen-snapshot-options=--write-v8-snapshot-profile-to=profile.json -o binary input.ray
+$ raya compile exe --extra-gen-snapshot-options=--write-v8-snapshot-profile-to=profile.json -o binary input.ray
 ```
 
 Similarly with `--print-instructions-sizes-to`.

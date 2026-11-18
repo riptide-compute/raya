@@ -50,6 +50,6 @@ a new package.
 
 # Testing packages
 
-Currently `dart test` can't be used to run the tests, use `test.py` as usual.
+Currently `raya test` can't be used to run the tests, use `test.py` as usual.
 E.g. the command `./tools/test.py -n...<path>` runs all tests with prefix
 `<path>`.

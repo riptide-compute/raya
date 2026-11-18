@@ -15,7 +15,7 @@ import 'dwarf_stack_trace_test.ray' as base;
 @pragma("vm:prefer-inline")
 bar() {
   // Keep the 'throw' and its argument on separate lines.
-  throw // force linebreak with dart format
+  throw // force linebreak with raya format
   "Hello, Dwarf!";
 }
 

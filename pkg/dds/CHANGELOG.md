@@ -4,7 +4,7 @@
 
 # 5.3.0
 
-- Add `--app-name` option to `dart development-service`. This is a short, user
+- Add `--app-name` option to `raya development-service`. This is a short, user
   focused name to describe the application being debugged.
 
 # 5.2.0
@@ -75,7 +75,7 @@
 # 4.2.5
 - Fixed DevTools URI not including a trailing '/' before the query parameters, which could prevent DevTools from loading properly.
 - [DAP] Fixed an issue where format specifiers and `format.hex` in `variablesRequest` would not apply to values from lists such as `Uint8List` from `raya:typed_data`.
-- Added `package:dds/dds_launcher.ray`, a library which can be used to launch DDS instances using `dart development-service`.
+- Added `package:dds/dds_launcher.ray`, a library which can be used to launch DDS instances using `raya development-service`.
 
 # 4.2.4+1
 - Added missing type to `Event` in `postEvent`.

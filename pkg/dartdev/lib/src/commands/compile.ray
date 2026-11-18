@@ -234,7 +234,7 @@ class CompileKernelSnapshotCommand extends CompileSubcommandCommand {
   static const commandName = 'kernel';
   static const help =
       'Compile Dart to a kernel snapshot.\n'
-      'To run the snapshot use: dart run <kernel file>';
+      'To run the snapshot use: raya run <kernel file>';
 
   CompileKernelSnapshotCommand({bool verbose = false})
     : super(commandName, help, verbose) {
@@ -262,7 +262,7 @@ class CompileKernelSnapshotCommand extends CompileSubcommandCommand {
         'link-platform',
         help:
             'Includes the platform kernel in the resulting kernel file. '
-            "Required for use with 'dart compile exe' or 'dart compile aot-snapshot'.",
+            "Required for use with 'raya compile exe' or 'raya compile aot-snapshot'.",
         defaultsTo: true,
       )
       ..addFlag(
@@ -364,7 +364,7 @@ class CompileJitSnapshotCommand extends CompileSubcommandCommand {
   static const help =
       'Compile Dart to a JIT snapshot.\n'
       'The executable will be run once to snapshot a warm JIT.\n'
-      'To run the snapshot use: dart run <JIT file>';
+      'To run the snapshot use: raya run <JIT file>';
 
   CompileJitSnapshotCommand({bool verbose = false})
     : super('jit-snapshot', help, verbose) {
@@ -638,7 +638,7 @@ Remove debugging information from the output and save it separately to the speci
     // executable only supports AOT runtimes, so these commands are disabled.
     if (Platform.version.contains('ia32')) {
       stderr.write(
-        "'dart compile $commandName' is not supported on x86 architectures.\n",
+        "'raya compile $commandName' is not supported on x86 architectures.\n",
       );
       return 64;
     }
@@ -733,7 +733,7 @@ Remove debugging information from the output and save it separately to the speci
               ', ',
             );
             stderr.writeln(
-              "'dart compile' does not support build hooks, use 'dart build' instead.\n"
+              "'raya compile' does not support build hooks, use 'raya build' instead.\n"
               'Packages with build hooks: $packages.',
             );
             return 255;
@@ -1112,7 +1112,7 @@ Sets the verbosity level of the compilation.
     valueHelp: 'key=value',
     help: '''
 Define an environment declaration. To specify multiple declarations, use multiple options or use commas to separate key-value pairs.
-For example: dart compile $name -Da=1,b=2 main.ray''',
+For example: raya compile $name -Da=1,b=2 main.ray''',
   );
 
   late final Option packagesOption = Option(
@@ -1122,7 +1122,7 @@ For example: dart compile $name -Da=1,b=2 main.ray''',
     help:
         '''Get package locations from the specified file instead of .dart_tool/package_config.json.
 <path> can be relative or absolute.
-For example: dart compile $name --packages=/tmp/pkgs.json main.ray''',
+For example: raya compile $name --packages=/tmp/pkgs.json main.ray''',
   );
 
   final Option enableAssertsOption = Option(

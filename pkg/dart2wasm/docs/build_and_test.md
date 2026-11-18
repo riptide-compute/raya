@@ -45,7 +45,7 @@ Building the Dart SDK with
 % tools/build.py -mrelease -ax64 create_sdk
 ```
 
-will allow you to run the compiler via `dart compile wasm`.
+will allow you to run the compiler via `raya compile wasm`.
 
 # Local development
 
@@ -65,7 +65,7 @@ This will
 (The reason those scripts have "benchmark" in their name is historic - due to
 them also being used by golem)
 
-(The compilation can also be done using `dart compile wasm` which accepts
+(The compilation can also be done using `raya compile wasm` which accepts
 similar flags to `compile_benchmark`)
 
 ## Run dart2wasm from source
@@ -95,5 +95,5 @@ One can run dart2wasm tests as usual with
 The test framwork will use the same two scripts to compile & run (
 `pkg/dart2wasm/tool/{compile,run}_benchmark`) as
 
-(The test framework can be asked to use `dart compile wasm` from the SDK
+(The test framework can be asked to use `raya compile wasm` from the SDK
 instead using `--use-sdk` (or update in `tools/bots/test_matrix.json`))

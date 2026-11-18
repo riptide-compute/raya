@@ -4,28 +4,28 @@
 # Support built in commands on windows out of the box.
 
 # When it is a flutter repo (check the pubspec.yaml for "sdk: flutter")
-# then "flutter pub" is called instead of "dart pub".
+# then "flutter pub" is called instead of "raya pub".
 # This assumes that the Flutter SDK has been installed in a previous step.
 function pub() {
   if grep -Fq "sdk: flutter" "${PWD}/pubspec.yaml"; then
     command flutter pub "$@"
   else
-    command dart pub "$@"
+    command raya pub "$@"
   fi
 }
 
 function format() {
-  command dart format "$@"
+  command raya format "$@"
 }
 
 # When it is a flutter repo (check the pubspec.yaml for "sdk: flutter")
-# then "flutter analyze" is called instead of "dart analyze".
+# then "flutter analyze" is called instead of "raya analyze".
 # This assumes that the Flutter SDK has been installed in a previous step.
 function analyze() {
   if grep -Fq "sdk: flutter" "${PWD}/pubspec.yaml"; then
     command flutter analyze "$@"
   else
-    command dart analyze "$@"
+    command raya analyze "$@"
   fi
 }
 
@@ -52,11 +52,11 @@ for PKG in ${PKGS}; do
     exit 64
   fi
 
-  dart pub upgrade || EXIT_CODE=$?
+  raya pub upgrade || EXIT_CODE=$?
 
   if [[ ${EXIT_CODE} -ne 0 ]]; then
-    echo -e "\033[31mPKG: ${PKG}; 'dart pub upgrade' - FAILED  (${EXIT_CODE})\033[0m"
-    FAILURES+=("${PKG}; 'dart pub upgrade'")
+    echo -e "\033[31mPKG: ${PKG}; 'raya pub upgrade' - FAILED  (${EXIT_CODE})\033[0m"
+    FAILURES+=("${PKG}; 'raya pub upgrade'")
   else
     for TASK in "$@"; do
       EXIT_CODE=0
@@ -64,80 +64,80 @@ for PKG in ${PKGS}; do
       echo -e "\033[1mPKG: ${PKG}; TASK: ${TASK}\033[22m"
       case ${TASK} in
       analyze_0)
-        echo 'dart analyze --fatal-infos'
-        dart analyze --fatal-infos || EXIT_CODE=$?
+        echo 'raya analyze --fatal-infos'
+        raya analyze --fatal-infos || EXIT_CODE=$?
         ;;
       analyze_1)
-        echo 'dart analyze'
-        dart analyze || EXIT_CODE=$?
+        echo 'raya analyze'
+        raya analyze || EXIT_CODE=$?
         ;;
       command_00)
-        echo 'xvfb-run -s "-screen 0 1024x768x24" dart test --timeout=60s'
-        xvfb-run -s "-screen 0 1024x768x24" dart test --timeout=60s || EXIT_CODE=$?
+        echo 'xvfb-run -s "-screen 0 1024x768x24" raya test --timeout=60s'
+        xvfb-run -s "-screen 0 1024x768x24" raya test --timeout=60s || EXIT_CODE=$?
         ;;
       command_01)
-        echo 'dart test --timeout=60s'
-        dart test --timeout=60s || EXIT_CODE=$?
+        echo 'raya test --timeout=60s'
+        raya test --timeout=60s || EXIT_CODE=$?
         ;;
       command_02)
-        echo 'dart test'
-        dart test || EXIT_CODE=$?
+        echo 'raya test'
+        raya test || EXIT_CODE=$?
         ;;
       command_03)
-        echo 'dart run build_runner build'
-        dart run build_runner build || EXIT_CODE=$?
+        echo 'raya run build_runner build'
+        raya run build_runner build || EXIT_CODE=$?
         ;;
       command_04)
-        echo 'xvfb-run -s "-screen 0 1024x768x24" dart test --preset travis --total-shards 5 --shard-index 0'
-        xvfb-run -s "-screen 0 1024x768x24" dart test --preset travis --total-shards 5 --shard-index 0 || EXIT_CODE=$?
+        echo 'xvfb-run -s "-screen 0 1024x768x24" raya test --preset travis --total-shards 5 --shard-index 0'
+        xvfb-run -s "-screen 0 1024x768x24" raya test --preset travis --total-shards 5 --shard-index 0 || EXIT_CODE=$?
         ;;
       command_05)
-        echo 'xvfb-run -s "-screen 0 1024x768x24" dart test --preset travis --total-shards 5 --shard-index 1'
-        xvfb-run -s "-screen 0 1024x768x24" dart test --preset travis --total-shards 5 --shard-index 1 || EXIT_CODE=$?
+        echo 'xvfb-run -s "-screen 0 1024x768x24" raya test --preset travis --total-shards 5 --shard-index 1'
+        xvfb-run -s "-screen 0 1024x768x24" raya test --preset travis --total-shards 5 --shard-index 1 || EXIT_CODE=$?
         ;;
       command_06)
-        echo 'xvfb-run -s "-screen 0 1024x768x24" dart test --preset travis --total-shards 5 --shard-index 2'
-        xvfb-run -s "-screen 0 1024x768x24" dart test --preset travis --total-shards 5 --shard-index 2 || EXIT_CODE=$?
+        echo 'xvfb-run -s "-screen 0 1024x768x24" raya test --preset travis --total-shards 5 --shard-index 2'
+        xvfb-run -s "-screen 0 1024x768x24" raya test --preset travis --total-shards 5 --shard-index 2 || EXIT_CODE=$?
         ;;
       command_07)
-        echo 'xvfb-run -s "-screen 0 1024x768x24" dart test --preset travis --total-shards 5 --shard-index 3'
-        xvfb-run -s "-screen 0 1024x768x24" dart test --preset travis --total-shards 5 --shard-index 3 || EXIT_CODE=$?
+        echo 'xvfb-run -s "-screen 0 1024x768x24" raya test --preset travis --total-shards 5 --shard-index 3'
+        xvfb-run -s "-screen 0 1024x768x24" raya test --preset travis --total-shards 5 --shard-index 3 || EXIT_CODE=$?
         ;;
       command_08)
-        echo 'xvfb-run -s "-screen 0 1024x768x24" dart test --preset travis --total-shards 5 --shard-index 4'
-        xvfb-run -s "-screen 0 1024x768x24" dart test --preset travis --total-shards 5 --shard-index 4 || EXIT_CODE=$?
+        echo 'xvfb-run -s "-screen 0 1024x768x24" raya test --preset travis --total-shards 5 --shard-index 4'
+        xvfb-run -s "-screen 0 1024x768x24" raya test --preset travis --total-shards 5 --shard-index 4 || EXIT_CODE=$?
         ;;
       command_09)
-        echo 'dart test --preset travis --total-shards 5 --shard-index 0'
-        dart test --preset travis --total-shards 5 --shard-index 0 || EXIT_CODE=$?
+        echo 'raya test --preset travis --total-shards 5 --shard-index 0'
+        raya test --preset travis --total-shards 5 --shard-index 0 || EXIT_CODE=$?
         ;;
       command_10)
-        echo 'dart test --preset travis --total-shards 5 --shard-index 1'
-        dart test --preset travis --total-shards 5 --shard-index 1 || EXIT_CODE=$?
+        echo 'raya test --preset travis --total-shards 5 --shard-index 1'
+        raya test --preset travis --total-shards 5 --shard-index 1 || EXIT_CODE=$?
         ;;
       command_11)
-        echo 'dart test --preset travis --total-shards 5 --shard-index 2'
-        dart test --preset travis --total-shards 5 --shard-index 2 || EXIT_CODE=$?
+        echo 'raya test --preset travis --total-shards 5 --shard-index 2'
+        raya test --preset travis --total-shards 5 --shard-index 2 || EXIT_CODE=$?
         ;;
       command_12)
-        echo 'dart test --preset travis --total-shards 5 --shard-index 3'
-        dart test --preset travis --total-shards 5 --shard-index 3 || EXIT_CODE=$?
+        echo 'raya test --preset travis --total-shards 5 --shard-index 3'
+        raya test --preset travis --total-shards 5 --shard-index 3 || EXIT_CODE=$?
         ;;
       command_13)
-        echo 'dart test --preset travis --total-shards 5 --shard-index 4'
-        dart test --preset travis --total-shards 5 --shard-index 4 || EXIT_CODE=$?
+        echo 'raya test --preset travis --total-shards 5 --shard-index 4'
+        raya test --preset travis --total-shards 5 --shard-index 4 || EXIT_CODE=$?
         ;;
       command_14)
-        echo 'dart test --preset travis -x browser -c kernel,exe'
-        dart test --preset travis -x browser -c kernel,exe || EXIT_CODE=$?
+        echo 'raya test --preset travis -x browser -c kernel,exe'
+        raya test --preset travis -x browser -c kernel,exe || EXIT_CODE=$?
         ;;
       format)
-        echo 'dart format --output=none --set-exit-if-changed .'
-        dart format --output=none --set-exit-if-changed . || EXIT_CODE=$?
+        echo 'raya format --output=none --set-exit-if-changed .'
+        raya format --output=none --set-exit-if-changed . || EXIT_CODE=$?
         ;;
       test_1)
-        echo 'dart test -p chrome,vm,node'
-        dart test -p chrome,vm,node || EXIT_CODE=$?
+        echo 'raya test -p chrome,vm,node'
+        raya test -p chrome,vm,node || EXIT_CODE=$?
         ;;
       *)
         echo -e "\033[31mUnknown TASK '${TASK}' - TERMINATING JOB\033[0m"

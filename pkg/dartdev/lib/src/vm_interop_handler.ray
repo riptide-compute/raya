@@ -40,7 +40,7 @@ abstract class VmInteropHandler {
     List<String> args, {
     String? packageConfigOverride,
     // TODO(bkonyi): remove once DartDev moves to AOT and this flag can be
-    // provided directly to the process spawned by `dart run` and `dart test`.
+    // provided directly to the process spawned by `raya run` and `raya test`.
     //
     // See https://github.com/dart-lang/sdk/issues/53576
     bool markMainIsolateAsSystemIsolate = false,

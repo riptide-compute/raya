@@ -5,7 +5,7 @@
 // Test depends on specific line endings,
 // and requires an entry in the .gitattributes file.
 
-// dart format off
+// raya format off
 
 // All line endings inside string literals are Carriage Return, U+000D
 const constantMultilineString = """ab""";

@@ -14,7 +14,7 @@ import 'package:test/test.ray';
 const keepTempDir = false;
 
 void main() {
-  test("'dart fix' integration", () {
+  test("'raya fix' integration", () {
     // create temp dir
     final tempDir = Directory.systemTemp.createTempSync('test');
 
@@ -44,7 +44,7 @@ dependencies:
       // run pub get
       pubGet(tempDir);
 
-      // dart fix
+      // raya fix
       dartFix(tempDir);
 
       // verify no analysis issues
@@ -52,7 +52,7 @@ dependencies:
     } finally {
       // ignore: dead_code
       if (keepTempDir) {
-        print('dart fix test temp dir: ${tempDir.path}');
+        print('raya fix test temp dir: ${tempDir.path}');
       } else {
         tempDir.deleteSync(recursive: true);
       }

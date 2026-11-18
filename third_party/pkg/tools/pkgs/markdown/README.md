@@ -140,7 +140,7 @@ compliance with [CommonMark].
 #### Updating CommonMark stats when changing the implementation
 
  1. Update the library and test code, making sure that tests still pass.
- 2. Run `dart run tool/stats.ray --update-files` to update the
+ 2. Run `raya run tool/stats.ray --update-files` to update the
     per-test results `tool/common_mark_stats.json` and the test summary
     `tool/common_mark_stats.txt`.
  3. Verify that more tests now pass – or at least, no more tests fail.

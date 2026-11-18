@@ -16,10 +16,10 @@ final _packageDir = File.fromUri(Platform.script).parent.parent.path;
 /// Note: Must be run from the /tool directory.
 ///
 /// To prepare DWDS for release:
-///  `dart run release.ray -p dwds`
+///  `raya run release.ray -p dwds`
 ///
 /// To reset DWDS after a release:
-///  `dart run release.ray --reset -p dwds -v [[wip version]]`
+///  `raya run release.ray --reset -p dwds -v [[wip version]]`
 
 void main(List<String> arguments) async {
   final parser = ArgParser()
@@ -103,7 +103,7 @@ Future<int> runRelease({String? newVersion, bool? skipStableCheck}) async {
   _logInfo('Removing dependency overrides for dwds.');
   _updateOverrides(includeOverrides: false);
 
-  // Run dart pub upgrade.
+  // Run raya pub upgrade.
   _logInfo('Upgrading pub packages for dwds');
   final pubUpgradeProcess = await Process.run('dart', [
     'pub',

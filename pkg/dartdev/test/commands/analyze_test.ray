@@ -19,7 +19,7 @@ void main() {
 const String _analyzeDescriptionText = 'Analyze Dart code in a directory.';
 
 const String _analyzeUsageText =
-    'Usage: dart analyze [arguments] [<directory>]';
+    'Usage: raya analyze [arguments] [<directory>]';
 
 const String _analyzeVerboseUsageText =
     'Usage: dart [vm-options] analyze [arguments] [<directory>]';

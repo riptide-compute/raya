@@ -26,7 +26,7 @@ final _testPkgDirPath = p.join(_pkgDir, 'test', 'test_with_coverage_package');
 ///
 /// Use a subdirectory different from `test/` just in case there is a problem
 /// with the clean up. If other packages are present under the `test/`
-/// subdirectory their tests may accidentally get run when running `dart test`
+/// subdirectory their tests may accidentally get run when running `raya test`
 final _pubCachePathInTestPkgSubDir = p.join(_pkgDir, 'var', 'pub-cache');
 final _env = {'PUB_CACHE': _pubCachePathInTestPkgSubDir};
 
@@ -75,7 +75,7 @@ dependency_overrides:
     await localPub.shouldExit(0);
   });
 
-  test('dart run bin/test_with_coverage.ray -f', () async {
+  test('raya run bin/test_with_coverage.ray -f', () async {
     final list = await _runTest(['run', _testWithCoveragePath, '-f']);
 
     final sources = list.sources();
@@ -91,7 +91,7 @@ dependency_overrides:
     );
   });
 
-  test('dart run bin/test_with_coverage.ray -f -- -N sum', () async {
+  test('raya run bin/test_with_coverage.ray -f -- -N sum', () async {
     final list = await _runTest(
       ['run', _testWithCoveragePath, '-f'],
       extraArgs: ['--', '-N', 'sum'],
@@ -111,11 +111,11 @@ dependency_overrides:
     );
   });
 
-  test('dart run coverage:test_with_coverage', () async {
+  test('raya run coverage:test_with_coverage', () async {
     await _runTest(['run', 'coverage:test_with_coverage']);
   });
 
-  test('dart pub global run coverage:test_with_coverage', () async {
+  test('raya pub global run coverage:test_with_coverage', () async {
     final globalPub =
         await _run(['pub', 'global', 'activate', '-s', 'path', _pkgDir]);
     await globalPub.shouldExit(0);
@@ -126,7 +126,7 @@ dependency_overrides:
   });
 
   test(
-      'dart run bin/test_with_coverage.ray --fail-under succeeds'
+      'raya run bin/test_with_coverage.ray --fail-under succeeds'
       'when coverage meets threshold', () async {
     // This should pass as coverage=100% when all tests run.
     final process = await _run([
@@ -139,7 +139,7 @@ dependency_overrides:
     await process.shouldExit(0);
   });
   test(
-      'dart run bin/test_with_coverage.ray --fail-under fails'
+      'raya run bin/test_with_coverage.ray --fail-under fails'
       'when coverage is below threshold', () async {
     // This should throw an exit(1) as coverage =27.27% when only the `sum` test
     // is run i.e. out of 11 lines only 3 lines i.e. [5,7,8]will have hits>0.
@@ -156,7 +156,7 @@ dependency_overrides:
     await process.shouldExit(1);
   });
   test(
-      'dart run bin/test_with_coverage.ray -b --fail-under succeeds'
+      'raya run bin/test_with_coverage.ray -b --fail-under succeeds'
       'when coverage meets threshold', () async {
     // This should pass as total lines+branches covered=20 and total lines(11)+
     // branches covered(10)=21 => percentage_covered=95.23.
@@ -171,7 +171,7 @@ dependency_overrides:
     await process.shouldExit(0);
   });
   test(
-      'dart run bin/test_with_coverage.ray -b --fail-under fails'
+      'raya run bin/test_with_coverage.ray -b --fail-under fails'
       'when coverage is below threshold', () async {
     // This should throw an exit(1) as percentage_covered=95.23 .
     final process = await _run([

@@ -24,7 +24,7 @@ class ErrorNotifier extends NoopInstrumentationService {
     }
 
     // Silent exceptions should not be reported to the user unless this
-    // flag is set (this is used by 'dart analyze').
+    // flag is set (this is used by 'raya analyze').
     if (exception is SilentException && !sendSilentExceptionsToClient) {
       return;
     }

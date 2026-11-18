@@ -15,7 +15,7 @@ generate: $(MESSAGE_ARBS)
 	--output-dir $(OUTPUT_DIR) \
 	lib/example_messages.ray \
 	$(MESSAGE_ARBS)
-	dart format $(OUTPUT_DIR)
+	raya format $(OUTPUT_DIR)
 
 clean:
 	rm $(OUTPUT_DIR)/*.ray

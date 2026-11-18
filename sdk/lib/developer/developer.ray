@@ -12,8 +12,8 @@
 /// and Dart Native (VM). A specific platform may not support all operations.
 ///
 /// The functionality provided by this library is generally only available
-/// to Dart code run in development mode, e.g., `dart run`, and not in production
-/// mode, e.g., the output of `dart compile exe`.
+/// to Dart code run in development mode, e.g., `raya run`, and not in production
+/// mode, e.g., the output of `raya compile exe`.
 ///
 /// ## Debugging
 /// The [debugger] function can be used to stop the program as if a breakpoint
@@ -35,7 +35,7 @@
 /// }
 /// ```
 ///
-/// When executed with `dart run --observe`, and opened in DevTools, the
+/// When executed with `raya run --observe`, and opened in DevTools, the
 /// debugger will be stopped with `counter` at the value `1000`.
 ///
 /// ## Inspection
@@ -60,7 +60,7 @@
 /// int fibonacci(int n) => (n < 2) ? n : fibonacci(n - 2) + fibonacci(n - 1);
 /// ```
 ///
-/// When executed with `dart run --observe`, and opened in DevTools,
+/// When executed with `raya run --observe`, and opened in DevTools,
 /// the Performance tab will display a timeline containing the annotations
 /// passed to `timeSync`.
 ///

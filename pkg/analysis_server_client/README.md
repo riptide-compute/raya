@@ -11,7 +11,7 @@ People who need similar functionality could:
 - fork the package and maintain that fork (we don't expect that the analysis
   server protocol will evolve significantly)
 - see if their use case could instead be satisfied by talking to the analysis
-  server over the LSP protocol (`dart language-server --protocol=lsp`)
+  server over the LSP protocol (`raya language-server --protocol=lsp`)
 
 We welcome feedback about this at
 [#50262](https://github.com/dart-lang/sdk/issues/50262); that would also be a

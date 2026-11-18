@@ -448,7 +448,7 @@ class Dart2jsCompilerConfiguration extends CompilerConfiguration {
     if (_useSdk) {
       var dartSdk = '${_configuration.buildDirectory}/dart-sdk';
       // When using the shipped sdk, we invoke dart2js via the dart CLI using
-      // `dart compile js`.  The additional `compile js` arguments are added
+      // `raya compile js`.  The additional `compile js` arguments are added
       // within [Dart2jsCompilationCommand]. This is because the arguments are
       // added differently depending on whether the command is executed in batch
       // mode or not.

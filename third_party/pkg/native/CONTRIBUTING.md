@@ -53,10 +53,10 @@ and ensure your PR is ready for review, it is important to run the CI script
 locally before pushing.
 
 This script will run:
-- Static analysis (`dart analyze`)
-- Code formatting check (`dart format`)
+- Static analysis (`raya analyze`)
+- Code formatting check (`raya format`)
 - Code generation scripts
-- Tests (`dart test`)
+- Tests (`raya test`)
 - API surface checks (`dart_apitool`)
 
 ## Changelog and Versioning

@@ -168,7 +168,7 @@ StreamChannel _spawn(String uri, Object? message, {bool stayAlive = false}) {
   if (channel == null) {
     throw UnsupportedError(
       "Can't connect to the test runner.\n"
-      'spawnHybridUri() is currently only supported within "dart test".',
+      'spawnHybridUri() is currently only supported within "raya test".',
     );
   }
 

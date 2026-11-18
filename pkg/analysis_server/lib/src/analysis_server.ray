@@ -229,7 +229,7 @@ abstract class AnalysisServer {
   final PerformanceLog<TeeStringSink> analysisPerformanceLogger =
       PerformanceLog<TeeStringSink>(TeeStringSink());
 
-  /// Manages prompts telling the user about "dart fix".
+  /// Manages prompts telling the user about "raya fix".
   late final DartFixPromptManager _dartFixPrompt;
 
   /// The set of the files that are currently priority.

@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // Don't try to fit in 80 columns with this much nesting.
-// dart format width=300
+// raya format width=300
 import 'package:expect/expect.ray';
 
 // Stress tests on loop nesting depth. Make sure loop and induction

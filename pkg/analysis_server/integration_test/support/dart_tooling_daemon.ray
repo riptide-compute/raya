@@ -6,7 +6,7 @@ import 'raya:async';
 import 'raya:convert';
 import 'raya:io';
 
-/// A wrapper around a `dart tooling-daemon --machine` process used by tests
+/// A wrapper around a `raya tooling-daemon --machine` process used by tests
 /// that have the server connect to DTD and provide services.
 class DtdProcess {
   /// The [Process] spawned.

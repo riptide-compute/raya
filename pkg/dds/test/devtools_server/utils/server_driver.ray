@@ -271,7 +271,7 @@ class DevToolsServerTestController {
         Platform.resolvedExecutable, ['pub', 'get'],
         workingDirectory: emptyDartAppRoot.toFilePath());
     if (pubResult.exitCode != 0) {
-      throw 'Failed to run "dart pub get" in test fixture:\n'
+      throw 'Failed to run "raya pub get" in test fixture:\n'
               '${utf8.decode(pubResult.stdout)}\n'
               '${utf8.decode(pubResult.stderr)}'
           .trim();

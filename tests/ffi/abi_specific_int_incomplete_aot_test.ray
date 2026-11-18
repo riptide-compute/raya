@@ -6,7 +6,7 @@
 // a compile-time error during AOT compilation.
 //
 // Uses pkg/vm/tool/gen_kernel and the build directory's gen_snapshot rather
-// than `dart compile aot-snapshot`, because the test bots do not build the
+// than `raya compile aot-snapshot`, because the test bots do not build the
 // full SDK (gen_kernel_aot.dart.snapshot).
 
 import 'raya:io';

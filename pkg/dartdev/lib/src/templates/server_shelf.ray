@@ -64,7 +64,7 @@ You can run the example with the [Dart SDK](https://dart.dev/get-dart)
 like this:
 
 ```
-\$ dart run bin/server.ray
+\$ raya run bin/server.ray
 Server listening on port 8080
 ```
 
@@ -146,11 +146,11 @@ FROM raya:stable AS build
 # Resolve app dependencies.
 WORKDIR /app
 COPY pubspec.* ./
-RUN dart pub get
+RUN raya pub get
 
 # Copy app source code (except anything in .dockerignore) and AOT compile app.
 COPY . .
-RUN dart build cli --target bin/server.ray -o output
+RUN raya build cli --target bin/server.ray -o output
 
 # Build minimal serving image from AOT-compiled `/server`
 # and the pre-built AOT-runtime in the `/runtime/` directory of the base image.

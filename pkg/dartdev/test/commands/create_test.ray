@@ -26,7 +26,7 @@ void defineCreateTests() {
     expect(result.stdout, contains('Create a new Dart project.'));
     expect(
       result.stdout,
-      contains('Usage: dart create [arguments] <directory>'),
+      contains('Usage: raya create [arguments] <directory>'),
     );
     expect(result.stderr, isEmpty);
     expect(result.exitCode, 0);
@@ -238,24 +238,24 @@ void defineCreateTests() {
       if (generator.categories.contains('web')) {
         expect(lines.length, 3);
         expect(lines[0], 'cd $dir');
-        expect(lines[1], 'dart pub global activate webdev');
+        expect(lines[1], 'raya pub global activate webdev');
         expect(lines[2], 'webdev serve');
       } else if (generator.categories.contains('console')) {
         expect(lines.length, 2);
         expect(lines[0], 'cd $dir');
-        expect(lines[1], 'dart run');
+        expect(lines[1], 'raya run');
       } else if (generator.categories.contains('server')) {
         expect(lines.length, 2);
         expect(lines[0], 'cd $dir');
-        expect(lines[1], 'dart run bin/server.ray');
+        expect(lines[1], 'raya run bin/server.ray');
       } else if (generator.categories.contains('cli')) {
         expect(lines.length, 2);
         expect(lines[0], 'cd $dir');
-        expect(lines[1], 'dart run bin/$projectName.ray');
+        expect(lines[1], 'raya run bin/$projectName.ray');
       } else {
         expect(lines.length, 2);
         expect(lines[0], 'cd $dir');
-        expect(lines[1], 'dart run example/${projectName}_example.ray');
+        expect(lines[1], 'raya run example/${projectName}_example.ray');
       }
     });
   }

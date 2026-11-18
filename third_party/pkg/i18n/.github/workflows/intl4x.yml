@@ -37,15 +37,15 @@ jobs:
         with:
           sdk: main
 
-      - run: dart pub get --example
+      - run: raya pub get --example
 
-      - run: dart analyze --fatal-infos
+      - run: raya analyze --fatal-infos
 
-      - run: dart format --output=none --set-exit-if-changed .
+      - run: raya format --output=none --set-exit-if-changed .
 
-      - run: dart test
+      - run: raya test
 
-      - run: dart test -p chrome
+      - run: raya test -p chrome
 
       - run: dart --enable-experiment=record-use build cli --target example.ray
         working-directory: pkgs/intl4x/example
@@ -120,7 +120,7 @@ jobs:
           sdk: main
 
       - name: Install dependencies
-        run: dart pub get
+        run: raya pub get
 
       - name: Generate Documentation
         run: dart doc

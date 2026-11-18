@@ -48,7 +48,7 @@ List<String> overrideCompilerOpts(List<String> opts) => opts;
 
 /// Returns the root path of the package, for use during tests.
 ///
-/// Note that `dart test` sets the current directory to the package root.
+/// Note that `raya test` sets the current directory to the package root.
 final packagePathForTests = _findPackageRoot('ffigen').toFilePath();
 
 /// Returns a path to a config yaml in a unit test.

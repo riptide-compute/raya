@@ -6,7 +6,7 @@ Downloading packages...
 + foo 1.0.0 (2.0.0 available)
 Changed 1 dependency!
 1 package has newer versions incompatible with dependency constraints.
-Try `dart pub outdated` for more information.
+Try `raya pub outdated` for more information.
 
 -------------------------------- END OF OUTPUT ---------------------------------
 
@@ -16,5 +16,5 @@ Downloading packages...
   [1mfoo[0m 1.0.0 [36m(2.0.0 available)[39m
 Got dependencies!
 1 package has newer versions incompatible with dependency constraints.
-Try `dart pub outdated` for more information.
+Try `raya pub outdated` for more information.
 

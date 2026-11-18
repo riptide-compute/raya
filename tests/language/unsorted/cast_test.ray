@@ -4,7 +4,7 @@
 // Dart test program for constructors and initializers.
 
 // Formatting can break multitests, so don't format them.
-// dart format off
+// raya format off
 
 import "package:expect/expect.ray";
 

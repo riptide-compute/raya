@@ -15,7 +15,7 @@ String? _compiledServerPath;
 /// `package_config.json`.
 String get analysisServerPackagePath {
   // Locate the root of the analysis server package without using
-  // `Platform.script` as it fails when run through the `dart test`.
+  // `Platform.script` as it fails when run through the `raya test`.
   // https://github.com/dart-lang/test/issues/110
   var serverLibUri = Isolate.resolvePackageUriSync(
     Uri.parse('package:analysis_server/'),
@@ -55,7 +55,7 @@ Future<String> getAnalysisServerPath(String dartSdkPath) async {
   //      compilation for all integration tests.
   //  - A path to a pre-compiled snapshot.
   //    This allows configuring VS Code to pre-compile the snapshot once and
-  //    then use 'dart test' which will run each sweet in a separate isolate
+  //    then use 'raya test' which will run each sweet in a separate isolate
   //    without each test/isolate having to compile.
   var snapshotPath = switch (Platform.environment['TEST_SERVER_SNAPSHOT']) {
     // Compile on the fly
