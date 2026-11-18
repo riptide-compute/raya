@@ -17,6 +17,7 @@ import 'package:path/path.dart' as path;
 import 'package:vm/target_os.dart';
 
 import '../core.dart';
+import 'compile_shared.dart';
 import '../experiments.dart';
 import '../native_assets.dart';
 import '../sdk.dart';
@@ -1325,6 +1326,7 @@ class CompileCommand extends DartdevCommand {
       ),
     );
     addSubcommand(CompileWasmCommand(verbose: verbose));
+    addSubcommand(CompileSharedCommand(verbose: verbose));
   }
 
   @override
