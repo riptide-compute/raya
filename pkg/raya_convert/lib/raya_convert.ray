@@ -30,52 +30,120 @@ final RegExp inString = RegExp(r'(?<=^|[\s(\[])\.dart(?=$|[\s),:;\]}>|`\\.])', m
 /// A bare extension literal: '.dart', ".dart" or `.dart`.
 final RegExp extLiteral = RegExp(r'(["' + q + r'`])\.dart(["' + q + r'`])');
 
-/// In code, `.dart` right after an identifier outside strings and comments is a member access.
-final RegExp memberAccess = RegExp(r'\b[A-Za-z_][A-Za-z0-9_]*\.dart\b');
-
 bool isCode(String path) => path.endsWith('.dart') || path.endsWith('.ray');
 
-/// Rewrites `.dart` file references in [line] except member accesses outside strings and comments.
-String renameRefsInCode(String line) {
+/// The parts of Raya source a conversion treats differently.
+enum Part { code, string, comment }
+
+/// Splits Raya source into code, string-literal text and comments, and rebuilds it from what [convert] returns
+/// for each run. Code inside `${...}` and `$name` interpolations counts as code; quotes, `${`, `}` and `$` are
+/// kept as they are. Handles nesting (`'a ${f('b')} c'`), raw strings, triple quotes and block comments.
+String transformSource(String text, String Function(Part part, String run) convert) {
   final out = StringBuffer();
-  String? quote;
-  var i = 0;
-  while (i < line.length) {
-    final c = line[i];
-    if (quote == null && line.startsWith('//', i)) {
-      out.write(_refs(line.substring(i)));
-      return out.toString();
-    }
-    if (quote == null && (c == '"' || c == q)) {
-      final triple = line.startsWith(c * 3, i);
-      quote = triple ? c * 3 : c;
-      out.write(quote);
-      i += quote.length;
-      continue;
-    }
-    if (quote != null && line.startsWith(quote, i) && (i == 0 || line[i - 1] != r'\')) {
-      out.write(quote);
-      i += quote.length;
-      quote = null;
-      continue;
-    }
-    // Copy a run with no quote state change.
-    var j = i + 1;
-    while (j < line.length && line[j] != '"' && line[j] != q && !(quote == null && line.startsWith('//', j))) {
-      j++;
-    }
-    final run = line.substring(i, j);
-    out.write(quote == null ? _refsOutsideStrings(run) : _refs(run));
-    i = j;
+  final n = text.length;
+  var runStart = 0;
+  var runPart = Part.code;
+
+  void flushTo(int end, Part next) {
+    if (end > runStart) out.write(convert(runPart, text.substring(runStart, end)));
+    runStart = end;
+    runPart = next;
   }
+
+  void verbatim(int start, int end, Part next) {
+    flushTo(start, next);
+    out.write(text.substring(start, end));
+    runStart = end;
+  }
+
+  late final int Function(int, bool) scanString;
+
+  // Scans code from [i] until a `}` closing an interpolation (when [inInterpolation]) or the end.
+  int scanCode(int i, {bool inInterpolation = false}) {
+    var depth = 0;
+    flushTo(i, Part.code);
+    while (i < n) {
+      final c = text[i];
+      if (text.startsWith('//', i)) {
+        final end = text.indexOf('\n', i);
+        final stop = end < 0 ? n : end;
+        flushTo(i, Part.comment);
+        flushTo(stop, Part.code);
+        i = stop;
+      } else if (text.startsWith('/*', i)) {
+        final end = text.indexOf('*/', i + 2);
+        final stop = end < 0 ? n : end + 2;
+        flushTo(i, Part.comment);
+        flushTo(stop, Part.code);
+        i = stop;
+      } else if (c == '"' || c == q) {
+        final raw = i > 0 && text[i - 1] == 'r' && (i < 2 || !_isIdentChar(text.codeUnitAt(i - 2)));
+        i = scanString(i, raw);
+        flushTo(i, Part.code);
+      } else if (inInterpolation && c == '{') {
+        depth++;
+        i++;
+      } else if (inInterpolation && c == '}') {
+        if (depth == 0) return i;
+        depth--;
+        i++;
+      } else {
+        i++;
+      }
+    }
+    return i;
+  }
+
+  // Scans a string literal whose opening quote is at [i]; returns the index after its closing quote.
+  scanString = (int i, bool raw) {
+    final quote = text.startsWith(text[i] * 3, i) ? text[i] * 3 : text[i];
+    verbatim(i, i + quote.length, Part.string);
+    i += quote.length;
+    while (i < n) {
+      if (!raw && text[i] == r'\' && i + 1 < n) {
+        i += 2;
+      } else if (text.startsWith(quote, i)) {
+        verbatim(i, i + quote.length, Part.code);
+        return i + quote.length;
+      } else if (quote.length == 1 && text[i] == '\n') {
+        flushTo(i, Part.code); // unterminated single-line string: stop at the line end
+        return i;
+      } else if (!raw && text.startsWith(r'${', i)) {
+        verbatim(i, i + 2, Part.code);
+        i = scanCode(i + 2, inInterpolation: true);
+        if (i < n) {
+          verbatim(i, i + 1, Part.string);
+          i++;
+        }
+      } else if (!raw && text[i] == r'$' && i + 1 < n && _isWordChar(text.codeUnitAt(i + 1))) {
+        verbatim(i, i + 1, Part.code);
+        i++;
+        while (i < n && _isWordChar(text.codeUnitAt(i))) {
+          i++;
+        }
+        flushTo(i, Part.string);
+      } else {
+        i++;
+      }
+    }
+    flushTo(i, Part.code);
+    return i;
+  };
+
+  while (runStart < n) {
+    final i = scanCode(runStart);
+    flushTo(i, Part.code);
+    if (i >= n) break;
+  }
+  flushTo(n, Part.code);
   return out.toString();
 }
 
-String _refs(String s) => s.replaceAll(fileRef, '.ray').replaceAll(inString, '.ray').replaceAllMapped(extLiteral, (m) => '${m[1]}.ray${m[2]}');
+String _refs(String s) =>
+    s.replaceAll(fileRef, '.ray').replaceAll(inString, '.ray').replaceAllMapped(extLiteral, (m) => '${m[1]}.ray${m[2]}');
 
 /// Outside strings only glob-like references (`*.dart`) are file names; `x.dart` there is a member access.
-String _refsOutsideStrings(String s) =>
-    s.replaceAllMapped(RegExp(r'(?<=\*)\.dart\b'), (_) => '.ray');
+String _refsOutsideStrings(String s) => s.replaceAllMapped(RegExp(r'(?<=\*)\.dart\b'), (_) => '.ray');
 
 bool _isIdentChar(int c) =>
     (c >= 0x30 && c <= 0x39) || (c >= 0x41 && c <= 0x5a) || (c >= 0x61 && c <= 0x7a) || c == 0x5f || c == 0x24;
@@ -83,103 +151,18 @@ bool _isIdentChar(int c) =>
 /// A letter, digit or `_` (a `$` before a name starts an interpolation).
 bool _isWordChar(int c) => c != 0x24 && _isIdentChar(c);
 
+/// The identifier `dart` as a whole word.
+final RegExp dartIdentifier = RegExp(r'(?<![A-Za-z0-9_])dart(?![A-Za-z0-9_])');
+
 /// In code (not strings or comments, but including `${...}` and `$name` interpolations), renames every
 /// identifier named exactly `dart` to `ray`: declarations, member accesses (`TimelineStream.dart`), locals,
 /// library names (`library dart.core;`).
-String convertIdentifiers(String text) {
-  final out = StringBuffer();
-  var i = 0;
-  final n = text.length;
+String convertIdentifiers(String text) =>
+    transformSource(text, (part, run) => part == Part.code ? run.replaceAll(dartIdentifier, 'ray') : run);
 
-  // Copies an identifier-or-other code character at [i], renaming `dart`.
-  int code(int i) {
-    if (text.startsWith('dart', i) &&
-        (i == 0 || !_isWordChar(text.codeUnitAt(i - 1))) &&
-        (i + 4 >= n || !_isWordChar(text.codeUnitAt(i + 4)))) {
-      out.write('ray');
-      return i + 4;
-    }
-    out.write(text[i]);
-    return i + 1;
-  }
-
-  // Strings and code call each other.
-  late final int Function(int, bool) scanString;
-
-  // Scans code until [stopAtBrace] closes (for `${...}`) or the end; returns the index after.
-  int scanCode(int i, {bool stopAtBrace = false}) {
-    var depth = 0;
-    while (i < n) {
-      final c = text[i];
-      if (text.startsWith('//', i)) {
-        final end = text.indexOf('\n', i);
-        final stop = end < 0 ? n : end;
-        out.write(text.substring(i, stop));
-        i = stop;
-      } else if (text.startsWith('/*', i)) {
-        final end = text.indexOf('*/', i + 2);
-        final stop = end < 0 ? n : end + 2;
-        out.write(text.substring(i, stop));
-        i = stop;
-      } else if (c == '"' || c == q) {
-        final raw = i > 0 && text[i - 1] == 'r' && (i < 2 || !_isIdentChar(text.codeUnitAt(i - 2)));
-        i = scanString(i, raw);
-      } else if (stopAtBrace && c == '{') {
-        depth++;
-        out.write(c);
-        i++;
-      } else if (stopAtBrace && c == '}') {
-        if (depth == 0) return i;
-        depth--;
-        out.write(c);
-        i++;
-      } else {
-        i = code(i);
-      }
-    }
-    return i;
-  }
-
-  // Scans a string literal starting at the quote at [i]; returns the index after it.
-  scanString = (int i, bool raw) {
-    final quote = text.startsWith(text[i] * 3, i) ? text[i] * 3 : text[i];
-    out.write(quote);
-    i += quote.length;
-    while (i < n) {
-      if (!raw && text[i] == r'\' && i + 1 < n) {
-        out.write(text.substring(i, i + 2));
-        i += 2;
-      } else if (text.startsWith(quote, i)) {
-        out.write(quote);
-        return i + quote.length;
-      } else if (quote.length == 1 && text[i] == '\n') {
-        return i; // unterminated single-line string: stop at the line end
-      } else if (!raw && text.startsWith(r'${', i)) {
-        out.write(r'${');
-        i = scanCode(i + 2, stopAtBrace: true);
-        if (i < n) {
-          out.write('}');
-          i++;
-        }
-      } else if (!raw && text[i] == r'$' && i + 1 < n && _isIdentChar(text.codeUnitAt(i + 1))) {
-        out.write(r'$');
-        i++;
-        while (i < n && _isIdentChar(text.codeUnitAt(i)) && text[i] != r'$') {
-          i = code(i);
-        }
-      } else {
-        out.write(text[i]);
-        i++;
-      }
-    }
-    return i;
-  };
-
-  while (i < n) {
-    i = scanCode(i);
-  }
-  return out.toString();
-}
+/// `.dart` file references in Raya source: in strings and comments; in code only globs (`*.dart`).
+String convertFileRefsInSource(String text) =>
+    transformSource(text, (part, run) => part == Part.code ? _refsOutsideStrings(run) : _refs(run));
 
 /// Library names in strings: "dart.core", 'dart._internal', "dart." (prefix checks). Not domains (dart.dev).
 final RegExp libraryNameString = RegExp(r'(?<=["' + q + r'])dart\.(?=[a-z_]|["' + q + r'])'
@@ -192,7 +175,7 @@ String convertNames(String text) => text
 
 String convertFileRefs(String path, String text) {
   if (!isCode(path)) return _refs(text);
-  return text.split('\n').map(renameRefsInCode).join('\n');
+  return convertFileRefsInSource(text);
 }
 
 /// Converts the files [relativePaths] under [root] in place. Returns (rewritten, renamed).
