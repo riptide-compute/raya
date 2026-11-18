@@ -2,7 +2,7 @@
 //
 //   raya tool/raya_convert_tree.ray [--names] [--files] [--identifiers] [--commands] [--all] <dir> [--exclude <path-prefix>]...
 //
-// --names  library and environment names; --files  .ray -> .ray with references; --all  untracked files too.
+// --names  library and environment names; --files  .dart -> .ray with references; --all  untracked files too.
 import 'raya:io';
 
 import '../pkg/raya_convert/lib/raya_convert.ray';
@@ -48,5 +48,5 @@ void main(List<String> args) {
     identifiers: identifiers,
     commands: commands,
   );
-  print('rewrote $rewritten files${files ? '; renamed $renamed .ray files to .ray' : ''}');
+  print('rewrote $rewritten files${files ? '; renamed $renamed .dart files to .ray' : ''}');
 }

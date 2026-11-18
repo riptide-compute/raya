@@ -1,6 +1,6 @@
-// Converts source to Raya: library and environment names (`raya:x` -> `raya:x`, `raya.library.*` ->
-// `raya.library.*`, ...) and file names (`.ray` -> `.ray`, with every reference following; member accesses
-// like `TimelineStream.ray` in code are left alone; `.dart_tool` is left alone).
+// Converts source to Raya: library and environment names (`dart:x` -> `raya:x`, `dart.library.*` ->
+// `raya.library.*`, ...) and file names (`.dart` -> `.ray`, with every reference following; member accesses
+// like `TimelineStream.dart` in code are left alone; `.dart_tool` is left alone).
 //
 // Used by tool/raya_convert_tree.ray (repositories) and by the package manager (every downloaded package).
 import 'raya:convert' show latin1;
@@ -14,23 +14,23 @@ final RegExp schemeName = RegExp(r'(?<![A-Za-z0-9_.\-/])dart(?=:[a-z_$|)\\(\[*?.
 /// Environment names.
 final RegExp envName = RegExp(r'(?<![A-Za-z0-9_.\-/])(-D)?dart(?=\.(?:library|vm|tool|developer)\.|\.isVM\b)');
 
-/// Scheme checks: isScheme('raya'), scheme == 'raya', scheme: 'raya', case 'dart': on a scheme.
+/// Scheme checks: isScheme('dart'), scheme == 'dart', scheme: 'dart', case 'dart': on a scheme.
 final RegExp schemeCheck = RegExp(
   r'''(isScheme\(\s*|scheme\s*[!=]=\s*|scheme:\s*|equalsNCS\([^,]+,\s*|'''
-  // A constant holding the scheme: `DART_SCHEME = "raya"`, `dartScheme = 'raya'`.
+  // A constant holding the scheme: `DART_SCHEME = "dart"`, `dartScheme = 'dart'`.
   r'''\b[A-Za-z_]*(?:SCHEME|Scheme)\s*=\s*)(["'])dart\2''',
 );
 
-/// `.ray` that ends a file name or path inside a string, comment or non-code file.
+/// `.dart` that ends a file name or path inside a string, comment or non-code file.
 final RegExp fileRef = RegExp(r'(?<=[A-Za-z0-9_\-/.*$}\\])\.dart(?=["' + q + r'\s),:;\]}>|`\\$]|$)', multiLine: true);
 
-/// `.ray` at the start of a string or after a space or bracket: `'.ray'`, "Only .ray and .dill files".
+/// `.dart` at the start of a string or after a space or bracket: `'.dart'`, "Only .dart and .dill files".
 final RegExp inString = RegExp(r'(?<=^|[\s(\[])\.dart(?=$|[\s),:;\]}>|`\\.])', multiLine: true);
 
-/// A bare extension literal: '.ray', ".ray" or `.ray`.
+/// A bare extension literal: '.dart', ".dart" or `.dart`.
 final RegExp extLiteral = RegExp(r'(["' + q + r'`])\.dart(["' + q + r'`])');
 
-bool isCode(String path) => path.endsWith('.ray') || path.endsWith('.ray');
+bool isCode(String path) => path.endsWith('.dart') || path.endsWith('.ray');
 
 /// The parts of Raya source a conversion treats differently.
 enum Part { code, string, comment }
@@ -142,8 +142,8 @@ String transformSource(String text, String Function(Part part, String run) conve
 String _refs(String s) =>
     s.replaceAll(fileRef, '.ray').replaceAll(inString, '.ray').replaceAllMapped(extLiteral, (m) => '${m[1]}.ray${m[2]}');
 
-/// Outside strings only glob-like references (`*.ray`) are file names; `x.ray` there is a member access.
-String _refsOutsideStrings(String s) => s.replaceAllMapped(RegExp(r'(?<=\*)\.ray\b'), (_) => '.ray');
+/// Outside strings only glob-like references (`*.dart`) are file names; `x.dart` there is a member access.
+String _refsOutsideStrings(String s) => s.replaceAllMapped(RegExp(r'(?<=\*)\.dart\b'), (_) => '.ray');
 
 bool _isIdentChar(int c) =>
     (c >= 0x30 && c <= 0x39) || (c >= 0x41 && c <= 0x5a) || (c >= 0x61 && c <= 0x7a) || c == 0x5f || c == 0x24;
@@ -155,16 +155,16 @@ bool _isWordChar(int c) => c != 0x24 && _isIdentChar(c);
 final RegExp dartIdentifier = RegExp(r'(?<![A-Za-z0-9_])dart(?![A-Za-z0-9_])');
 
 /// In code (not strings or comments, but including `${...}` and `$name` interpolations), renames every
-/// identifier named exactly `dart` to `ray`: declarations, member accesses (`TimelineStream.ray`), locals,
+/// identifier named exactly `dart` to `ray`: declarations, member accesses (`TimelineStream.dart`), locals,
 /// library names (`library dart.core;`).
 String convertIdentifiers(String text) =>
     transformSource(text, (part, run) => part == Part.code ? run.replaceAll(dartIdentifier, 'ray') : run);
 
-/// `.ray` file references in Raya source: in strings and comments; in code only globs (`*.ray`).
+/// `.dart` file references in Raya source: in strings and comments; in code only globs (`*.dart`).
 String convertFileRefsInSource(String text) =>
     transformSource(text, (part, run) => part == Part.code ? _refsOutsideStrings(run) : _refs(run));
 
-/// Library names in strings: "ray.core", 'ray._internal', "ray." (prefix checks). Not domains (dart.dev).
+/// Library names in strings: "dart.core", 'dart._internal', "dart." (prefix checks). Not domains (dart.dev).
 final RegExp libraryNameString = RegExp(r'(?<=["' + q + r'])dart\.(?=[a-z_]|["' + q + r'])'
     r'(?!(?:dev|cc|h|c|mm|exe|bat|dill|js|json|snapshot|sym|so|dll|dylib|md|yaml|py|sh|txt|ray|zip)\b)');
 
@@ -209,7 +209,7 @@ String convertFileRefs(String path, String text) {
         rewritten++;
       }
     }
-    if (files && rel.endsWith('.ray')) {
+    if (files && rel.endsWith('.dart')) {
       file.renameSync('${path.substring(0, path.length - 5)}.ray');
       renamed++;
     }
@@ -226,12 +226,12 @@ void convertDirectory(String directory) {
   ], commands: true);
 }
 
-/// The old command in front of one of its subcommands: `raya run ...`, `raya test`, `raya pub get` -> `raya ...`.
+/// The old command in front of one of its subcommands: `dart run ...`, `dart test`, `dart pub get` -> `raya ...`.
 final RegExp dartCommand = RegExp(
   r'(?<![A-Za-z0-9_./\-])dart(?= (?:run|test|pub|compile|analyze|format|fix|create|info|devtools|build|install|'
   r'uninstall|mcp-server|language-server|tooling-daemon|development-service|--version|--help|-h|--disable-analytics|'
   r'--enable-analytics)\b)',
 );
 
-/// `raya run` and the other subcommands become `raya ...` (in any text: docs, scripts, messages, code).
+/// `dart run` and the other subcommands become `raya ...` (in any text: docs, scripts, messages, code).
 String convertCommands(String text) => text.replaceAll(dartCommand, 'raya');
