@@ -17,7 +17,7 @@ part of dart.developer;
 /// ## Example
 ///
 /// ```dart
-/// import 'dart:developer';
+/// import 'raya:developer';
 ///
 /// // Marks this and any subclass to have their constructor call-sites tracked.
 /// @pragma('track-creation-locations')

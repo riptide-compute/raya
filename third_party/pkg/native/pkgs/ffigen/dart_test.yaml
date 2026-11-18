@@ -1,0 +1,2 @@
+# This package uses raya:ffi.
+test_on: vm

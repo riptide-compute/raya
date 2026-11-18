@@ -1,10 +1,10 @@
 library;
 import self as self;
-import "dart:async" as asy;
-import "dart:typed_data" as typ;
-import "dart:core" as core;
+import "raya:async" as asy;
+import "raya:typed_data" as typ;
+import "raya:core" as core;
 
-import "dart:typed_data";
+import "raya:typed_data";
 
 static method getBinaryTestProto() → asy::Future<typ::Uint8List>
   return self::readFileWeb("test.binary.pb");

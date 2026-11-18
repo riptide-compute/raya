@@ -60,7 +60,7 @@ static void AddToEpollInstance(intptr_t epoll_fd_, DescriptorInfo* di) {
   int status =
       NO_RETRY_EXPECTED(epoll_ctl(epoll_fd_, EPOLL_CTL_ADD, di->fd(), &event));
   if (status == -1) {
-    // TODO(dart:io): Verify that the dart end is handling this correctly.
+    // TODO(raya:io): Verify that the dart end is handling this correctly.
 
     // Epoll does not accept the file descriptor. It could be due to
     // already closed file descriptor, or unsupported devices, such
@@ -403,7 +403,7 @@ void EventHandlerImplementation::Poll(uword args) {
 }
 
 void EventHandlerImplementation::Start(EventHandler* handler) {
-  Thread::Start("dart:io EventHandler", &EventHandlerImplementation::Poll,
+  Thread::Start("raya:io EventHandler", &EventHandlerImplementation::Poll,
                 reinterpret_cast<uword>(handler));
 }
 

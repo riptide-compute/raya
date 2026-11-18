@@ -7,7 +7,7 @@ library;
 //                 ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method method<T extends core::Object? = dynamic>(self::method::T% a, self::method::T% b) → dynamic {
   if(a is core::String) {

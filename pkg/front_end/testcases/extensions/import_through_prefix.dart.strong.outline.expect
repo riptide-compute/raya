@@ -9,7 +9,7 @@ static method method() → dynamic
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension Ext on core::int {
   get first = self2::Ext|get#first;
@@ -19,7 +19,7 @@ static extension-member method Ext|get#first(lowered final core::int #this) → 
 
 library;
 import self as self3;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension Ext on core::int {
   get second = self3::Ext|get#second;

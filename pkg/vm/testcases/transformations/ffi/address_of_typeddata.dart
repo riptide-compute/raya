@@ -4,8 +4,8 @@
 
 // @dart=3.5
 
-import 'dart:ffi';
-import 'dart:typed_data';
+import 'raya:ffi';
+import 'raya:typed_data';
 
 void main() {
   // Invocation with no `.address`, should use the original native.

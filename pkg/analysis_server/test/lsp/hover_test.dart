@@ -557,11 +557,11 @@ Type: `String`''';
 
   Future<void> test_import_alias_dart() async {
     var content = '''
-import 'dart:core' as [!l^ib!];
+import 'raya:core' as [!l^ib!];
 ''';
     var expected = '''
 ```dart
-import 'dart:core' as lib;
+import 'raya:core' as lib;
 ```
 Declared in *package:test/main.dart*.''';
     await assertStringContents(content, equals(expected));
@@ -587,12 +587,12 @@ Declared in *package:test/main.dart*.''';
 library my.lib;
 ''');
     var content = '''
-import 'dart:math' as lib;
+import 'raya:math' as lib;
 import 'lib.dart' as [!l^ib!];
 ''';
     var expected = '''
 ```dart
-import 'dart:math' as lib;
+import 'raya:math' as lib;
 import 'lib.dart' as lib;
 ```
 Declared in *package:test/main.dart*.''';
@@ -1007,7 +1007,7 @@ var a = i [!+^!] i;
 ```dart
 num +(num other)
 ```
-Declared in `num` in *dart:core*.''';
+Declared in `num` in *raya:core*.''';
     await assertStringContents(content, equals(expected));
   }
 
@@ -1021,7 +1021,7 @@ void f(int i) {
 ```dart
 num +(num other)
 ```
-Declared in `num` in *dart:core*.''';
+Declared in `num` in *raya:core*.''';
     await assertStringContents(content, equals(expected));
   }
 
@@ -1068,7 +1068,7 @@ int f(int i) {
 ```dart
 num +(num other)
 ```
-Declared in `num` in *dart:core*.''';
+Declared in `num` in *raya:core*.''';
     await assertStringContents(content, equals(expected));
   }
 
@@ -1082,7 +1082,7 @@ int f(int i) {
 ```dart
 num +(num other)
 ```
-Declared in `num` in *dart:core*.''';
+Declared in `num` in *raya:core*.''';
     await assertStringContents(content, equals(expected));
   }
 

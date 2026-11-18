@@ -19,7 +19,7 @@ library;
 //             ^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method main() → dynamic {
   core::print(" ${invalid-expression "pkg/front_end/testcases/rasta/bad_interpolation.dart:6:12: Error: Undefined name 'x'.

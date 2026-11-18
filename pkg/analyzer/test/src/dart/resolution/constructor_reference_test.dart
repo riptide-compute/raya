@@ -614,11 +614,11 @@ ConstructorReference
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           NamedType
             name: String
-            element: dart:core::@class::String
+            element: raya:core::@class::String
             type: String
         rightBracket: >
       element: <testLibrary>::@typeAlias::TA
@@ -658,7 +658,7 @@ ConstructorReference
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: <testLibrary>::@typeAlias::TA
@@ -700,11 +700,11 @@ ConstructorReference
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           NamedType
             name: String
-            element: dart:core::@class::String
+            element: raya:core::@class::String
             type: String
         rightBracket: >
       element: <testLibrary>::@typeAlias::TA
@@ -774,7 +774,7 @@ ConstructorReference
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: <testLibrary>::@typeAlias::TA
@@ -831,7 +831,7 @@ ConstructorReference
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: <testLibrary>::@typeAlias::TA
@@ -875,7 +875,7 @@ ConstructorReference
         arguments
           NamedType
             name: String
-            element: dart:core::@class::String
+            element: raya:core::@class::String
             type: String
         rightBracket: >
       element: <testLibrary>::@typeAlias::TA
@@ -914,7 +914,7 @@ ConstructorReference
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: <testLibrary>::@class::A
@@ -955,7 +955,7 @@ ConstructorReference
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: <testLibrary>::@class::A
@@ -1040,7 +1040,7 @@ ConstructorReference
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: <testLibrary>::@class::A
@@ -1083,7 +1083,7 @@ ConstructorReference
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: <testLibrary>::@class::A
@@ -1126,7 +1126,7 @@ ConstructorReference
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: <testLibrary>::@class::A
@@ -1165,7 +1165,7 @@ ConstructorReference
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: <testLibrary>::@class::A
@@ -1202,7 +1202,7 @@ ConstructorReference
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: <testLibrary>::@class::A
@@ -1243,7 +1243,7 @@ ConstructorReference
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: <testLibrary>::@class::A
@@ -1284,7 +1284,7 @@ ConstructorReference
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: <testLibrary>::@class::A
@@ -1327,7 +1327,7 @@ ConstructorReference
         arguments
           NamedType
             name: String
-            element: dart:core::@class::String
+            element: raya:core::@class::String
             type: String
         rightBracket: >
       element: <testLibrary>::@class::A
@@ -1375,7 +1375,7 @@ ConstructorReference
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: package:test/a.dart::@typeAlias::TA
@@ -1422,7 +1422,7 @@ ConstructorReference
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: package:test/a.dart::@class::A
@@ -1472,7 +1472,7 @@ ConstructorReference
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: package:test/a.dart::@class::A
@@ -1519,7 +1519,7 @@ ConstructorReference
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: package:test/a.dart::@class::A
@@ -1567,7 +1567,7 @@ ConstructorReference
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       element: <testLibrary>::@class::A

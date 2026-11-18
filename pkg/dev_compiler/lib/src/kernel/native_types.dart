@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:kernel/core_types.dart';
 import 'package:kernel/kernel.dart';
@@ -53,24 +53,24 @@ class NativeTypeSet {
     _addExtensionType(coreTypes.functionClass, false);
 
     var sdk = coreTypes.index;
-    _addExtensionTypes(sdk.getLibrary('dart:_interceptors'));
-    _addExtensionTypes(sdk.getLibrary('dart:_native_typed_data'));
+    _addExtensionTypes(sdk.getLibrary('raya:_interceptors'));
+    _addExtensionTypes(sdk.getLibrary('raya:_native_typed_data'));
 
-    // These are used natively by dart:html but also not annotated.
-    _addExtensionTypesForLibrary('dart:core', ['Comparable', 'Map']);
-    _addExtensionTypesForLibrary('dart:collection', ['ListBase', 'MapBase']);
-    _addExtensionTypesForLibrary('dart:math', ['Rectangle']);
+    // These are used natively by raya:html but also not annotated.
+    _addExtensionTypesForLibrary('raya:core', ['Comparable', 'Map']);
+    _addExtensionTypesForLibrary('raya:collection', ['ListBase', 'MapBase']);
+    _addExtensionTypesForLibrary('raya:math', ['Rectangle']);
 
     // TODO(39612) Validate that after this point no types from the SDK are
-    // added as native extensions (excluding types from dart:html and "friends"
+    // added as native extensions (excluding types from raya:html and "friends"
     // listed below).
 
-    // Second, html types - these are only searched if we use dart:html, etc.:
-    _addPendingExtensionTypes(sdk.getLibrary('dart:html'));
-    _addPendingExtensionTypes(sdk.getLibrary('dart:indexed_db'));
-    _addPendingExtensionTypes(sdk.getLibrary('dart:svg'));
-    _addPendingExtensionTypes(sdk.getLibrary('dart:web_audio'));
-    _addPendingExtensionTypes(sdk.getLibrary('dart:web_gl'));
+    // Second, html types - these are only searched if we use raya:html, etc.:
+    _addPendingExtensionTypes(sdk.getLibrary('raya:html'));
+    _addPendingExtensionTypes(sdk.getLibrary('raya:indexed_db'));
+    _addPendingExtensionTypes(sdk.getLibrary('raya:svg'));
+    _addPendingExtensionTypes(sdk.getLibrary('raya:web_audio'));
+    _addPendingExtensionTypes(sdk.getLibrary('raya:web_gl'));
 
     // For testing purposes only, we add extension types outside the Dart SDK.
     // These are only allowed for native tests (see allowedNativeTest).
@@ -138,7 +138,7 @@ class NativeTypeSet {
 
   /// Gets the JS peer for this Dart type if any, otherwise null.
   ///
-  /// For example for dart:_interceptors `JSArray` this will return "Array",
+  /// For example for raya:_interceptors `JSArray` this will return "Array",
   /// referring to the JavaScript built-in `Array` type.
   List<String> getNativePeers(Class c) {
     if (c == coreTypes.objectClass) return ['Object'];
@@ -170,5 +170,5 @@ bool _isNativeAnnotation(Expression annotation) {
   var c = getAnnotationClass(annotation);
   return c != null &&
       (c.name == 'Native' || c.name == 'JsPeerInterface') &&
-      c.enclosingLibrary.importUri.isScheme('dart');
+      c.enclosingLibrary.importUri.isScheme('raya');
 }

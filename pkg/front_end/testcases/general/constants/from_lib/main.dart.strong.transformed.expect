@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///main_lib.dart" as a;
 
@@ -11,7 +11,7 @@ static method main() → dynamic {}
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static const field core::Map<core::int, core::String> map = #C3;
 static const field core::Set<core::int> set = #C8;

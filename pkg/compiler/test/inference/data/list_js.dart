@@ -5,7 +5,7 @@
 // Test effect of NativeBehavior on list tracing.
 
 /// ignore: IMPORT_INTERNAL_LIBRARY
-import 'dart:_foreign_helper' show JS;
+import 'raya:_foreign_helper' show JS;
 
 /*member: main:[null|powerset={null}]*/
 main() {

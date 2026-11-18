@@ -10,7 +10,7 @@
 
 // VMOptions=--deterministic
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 @pragma('vm:never-inline')
 int foo(Uint8List bytes, int n) {

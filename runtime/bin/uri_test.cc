@@ -469,7 +469,7 @@ TEST_CASE(ResolveUri_DataUri) {
   EXPECT_USTREQ(data_uri, target_uri);
 }
 
-// dart:core Uri allows for the base url to be relative (no scheme, no
+// raya:core Uri allows for the base url to be relative (no scheme, no
 // authority, relative path) but this behavior is not in RFC 3986.  We
 // do not implement this.
 TEST_CASE(ResolveUri_RelativeBase_NotImplemented) {

@@ -5,7 +5,7 @@
 // Dot shorthands selector chains in collections, cascades, `??` and other
 // contexts.
 
-import 'dart:async';
+import 'raya:async';
 
 import '../dot_shorthand_helper.dart';
 

@@ -2,15 +2,15 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 //
-// Dart test program for testing dart:ffi function pointers with callbacks.
+// Dart test program for testing raya:ffi function pointers with callbacks.
 //
 // VMOptions=
 // VMOptions=--use-slow-path
 // SharedObjects=ffi_test_functions
 // Environment=TSAN_OPTIONS=report_thread_leaks=0
-import 'dart:io';
-import 'dart:ffi';
-import 'dart:isolate';
+import 'raya:io';
+import 'raya:ffi';
+import 'raya:isolate';
 
 // Formatting can break multitests, so don't format them.
 // dart format off
@@ -60,7 +60,7 @@ void main() async {
   // to run them separately.
   //
   // Since they use signal handlers they only run on Linux.
-  if (Platform.isLinux && !const bool.fromEnvironment("dart.vm.product")) {
+  if (Platform.isLinux && !const bool.fromEnvironment("raya.vm.product")) {
     testCallbackWrongThread();
     testCallbackOutsideIsolate();
     await testCallbackWrongIsolate();

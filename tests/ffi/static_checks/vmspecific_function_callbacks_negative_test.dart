@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 //
-// Dart test program for testing dart:ffi function pointers with callbacks.
+// Dart test program for testing raya:ffi function pointers with callbacks.
 
 // dart format off
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 final testLibrary = DynamicLibrary.process();
 
@@ -17,13 +17,13 @@ double testExceptionalReturn() {
   // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
   // [analyzer] COMPILE_TIME_ERROR.UNDEFINED_IDENTIFIER
   // [cfe] Undefined name 'returnVoid'.
-  // [cfe] fromFunction expects a static function as parameter. dart:ffi only supports calling static Dart functions from native code. Closures and tear-offs are not supported because they can capture context.
+  // [cfe] fromFunction expects a static function as parameter. raya:ffi only supports calling static Dart functions from native code. Closures and tear-offs are not supported because they can capture context.
   Pointer.fromFunction<Void Function()>(returnVoid, 0);
   //                                    ^^^^^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
   // [analyzer] COMPILE_TIME_ERROR.UNDEFINED_IDENTIFIER
   // [cfe] Undefined name 'returnVoid'.
-  // [cfe] fromFunction expects a static function as parameter. dart:ffi only supports calling static Dart functions from native code. Closures and tear-offs are not supported because they can capture context.
+  // [cfe] fromFunction expects a static function as parameter. raya:ffi only supports calling static Dart functions from native code. Closures and tear-offs are not supported because they can capture context.
   Pointer.fromFunction<Double Function()>(testExceptionalReturn, "abc");
   //                                                             ^^^^^
   // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE

@@ -6,7 +6,7 @@
 
 // VMOptions=--optimization_level=3
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 Uint8List var7 = Uint8List(37);
 Int32List? var16 = Int32List(2);

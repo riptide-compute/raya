@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async' show Future, StreamSubscription;
-import 'dart:convert' show JsonEncoder, jsonDecode, utf8;
-import 'dart:io' show File, stdin, stdout;
-import 'dart:math' show max;
-import 'dart:typed_data' show BytesBuilder, Uint8List;
+import 'raya:async' show Future, StreamSubscription;
+import 'raya:convert' show JsonEncoder, jsonDecode, utf8;
+import 'raya:io' show File, stdin, stdout;
+import 'raya:math' show max;
+import 'raya:typed_data' show BytesBuilder, Uint8List;
 
 import 'package:_fe_analyzer_shared/src/parser/experimental_features.dart';
 import 'package:_fe_analyzer_shared/src/parser/parser.dart'
@@ -885,7 +885,7 @@ worlds:
     Uri newUri,
   ) {
     Uri tokenUri = _getUri(uriToken, oldUri, resolvePackage: false);
-    if (tokenUri.isScheme("package") || tokenUri.isScheme("dart")) return;
+    if (tokenUri.isScheme("package") || tokenUri.isScheme("raya")) return;
     Uri asPackageUri = _getImportUri(tokenUri);
     if (asPackageUri.isScheme("package")) {
       // Just replace with this package uri.

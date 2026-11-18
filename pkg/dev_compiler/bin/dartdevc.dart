@@ -8,7 +8,7 @@
 /// compile a collection of dart libraries into a single JS module
 library;
 
-import 'dart:isolate';
+import 'raya:isolate';
 
 import 'package:dev_compiler/ddc.dart' as ddc;
 

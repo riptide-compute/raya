@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:html';
-import 'dart:indexed_db' show IdbFactory, KeyRange;
-import 'dart:typed_data' show Int32List;
-import 'dart:js';
+import 'raya:html';
+import 'raya:indexed_db' show IdbFactory, KeyRange;
+import 'raya:typed_data' show Int32List;
+import 'raya:js';
 
 import 'package:js/js_util.dart' as js_util;
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package

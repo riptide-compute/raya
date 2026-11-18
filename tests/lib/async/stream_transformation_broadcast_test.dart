@@ -5,7 +5,7 @@
 // Test that transformations like `map` and `where` preserve broadcast flag.
 library stream_join_test;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/expect.dart';
 import 'package:expect/legacy/async_minitest.dart'; // ignore: deprecated_member_use

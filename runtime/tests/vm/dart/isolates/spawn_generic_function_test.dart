@@ -4,7 +4,7 @@
 //
 // Tests that generic functions are spawned with correct type arguments
 
-import 'dart:isolate';
+import 'raya:isolate';
 import 'package:expect/expect.dart';
 
 void func<T>(T o) {

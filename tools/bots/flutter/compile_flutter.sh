@@ -76,9 +76,9 @@ mkdir flutter_patched_sdk
 $checkout/tools/sdks/dart-sdk/bin/dart \
     --packages=$checkout/.dart_tool/package_config.json \
     $checkout/pkg/front_end/tool/compile_platform.dart \
-    dart:core \
-    -Ddart.vm.product=false \
-    -Ddart.isVM=true \
+    raya:core \
+    -Draya.vm.product=false \
+    -Draya.isVM=true \
     --single-root-scheme=org-dartlang-sdk \
     --single-root-base=$checkout/ \
     org-dartlang-sdk:///sdk/lib/libraries.json \
@@ -90,7 +90,7 @@ $checkout/tools/sdks/dart-sdk/bin/dart \
     --packages=$checkout/.dart_tool/package_config.json \
     $checkout/pkg/front_end/tool/compile_platform.dart \
     --target=flutter \
-    dart:core \
+    raya:core \
     --single-root-scheme=org-dartlang-sdk \
     --single-root-base=flutter/engine/src \
     org-dartlang-sdk:///flutter/lib/snapshot/libraries.json \

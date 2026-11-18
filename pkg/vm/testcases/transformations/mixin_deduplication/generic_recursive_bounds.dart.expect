@@ -1,9 +1,9 @@
 library #lib;
 import self as self;
-import "dart:core" as core;
-import "dart:mixin_deduplication" as mix;
+import "raya:core" as core;
+import "raya:mixin_deduplication" as mix;
 
-import "dart:mixin_deduplication";
+import "raya:mixin_deduplication";
 
 class B1<T extends core::Object? = dynamic> extends core::Object {
   synthetic constructor •() → self::B1<self::B1::T%>
@@ -37,10 +37,10 @@ static method main() → dynamic {}
 
 library /*!conditionalImportSupported*/;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "file:pkg/vm/testcases/transformations/mixin_deduplication/generic_recursive_bounds.dart" as #lib;
 
-import "dart:core";
+import "raya:core";
 import "file:pkg/vm/testcases/transformations/mixin_deduplication/generic_recursive_bounds.dart";
 
 abstract class _MixinApplication0&B1&M1<A extends self::_MixinApplication0&B1&M1::B = dynamic, B extends core::List<self::_MixinApplication0&B1&M1::A> = core::List<dynamic>> extends #lib::B1<self::_MixinApplication0&B1&M1::A> implements #lib::M1 /*isAnonymousMixin,isEliminatedMixin*/  { // from file:pkg/vm/testcases/transformations/mixin_deduplication/generic_recursive_bounds.dart

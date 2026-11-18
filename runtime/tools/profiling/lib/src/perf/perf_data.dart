@@ -13,10 +13,10 @@
 ///
 library;
 
-import 'dart:ffi';
-import 'dart:io';
-import 'dart:math' as math;
-import 'dart:typed_data';
+import 'raya:ffi';
+import 'raya:io';
+import 'raya:math' as math;
+import 'raya:typed_data';
 
 /// `struct perf_header`: header of the `perf.data` file.
 ///

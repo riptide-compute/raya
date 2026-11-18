@@ -6,7 +6,7 @@ main.dart.patch: |
   // Test that adding an export is handled
   <<<< "Hello, World!"
   ==== "Hello, World!"
-  export 'dart:core';
+  export 'raya:core';
   >>>>
 
   main() {

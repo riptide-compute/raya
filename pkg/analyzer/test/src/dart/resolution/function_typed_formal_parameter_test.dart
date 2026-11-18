@@ -89,7 +89,7 @@ RegularFormalParameter
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         declaredFragment: <testLibraryFragment> a@18

@@ -48,7 +48,7 @@ var f = () async => 0;
 
   test_asyncClosureReturnType_futureOr() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 FutureOr<int> futureOrInt = null;
 //                          ^^^^
 // [diag.invalidAssignment] A value of type 'Null' can't be assigned to a variable of type 'FutureOr<int>'.
@@ -68,7 +68,7 @@ var g = () async => futureOrInt;
 
   test_blockBodiedLambdas_async_allReturnsAreFutures() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' show Random;
+import 'raya:math' show Random;
 main() {
   var f = () async {
     if (new Random().nextBool()) {
@@ -94,7 +94,7 @@ main() {
 
   test_blockBodiedLambdas_async_allReturnsAreValues() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' show Random;
+import 'raya:math' show Random;
 main() {
   var f = () async {
     if (new Random().nextBool()) {
@@ -120,7 +120,7 @@ main() {
 
   test_blockBodiedLambdas_async_mixOfValuesAndFutures() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' show Random;
+import 'raya:math' show Random;
 main() {
   var f = () async {
     if (new Random().nextBool()) {
@@ -315,7 +315,7 @@ main() {
 
   test_blockBodiedLambdas_LUB() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' show Random;
+import 'raya:math' show Random;
 test2() {
   List<num> o;
   var y = o.map((x) {
@@ -2096,7 +2096,7 @@ void foo(Future<int> f) {
 
   test_futureThen_conditional_declaredFuture_downwardsFuture_upwardsFuture() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 class MyFuture<T> implements Future<T> {
   MyFuture() {}
@@ -2130,7 +2130,7 @@ void foo(Future<bool> f) {
 
   test_futureThen_conditional_declaredFuture_downwardsFuture_upwardsMyFuture() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 class MyFuture<T> implements Future<T> {
   MyFuture() {}
@@ -2164,7 +2164,7 @@ void foo(Future<bool> f) {
 
   test_futureThen_conditional_declaredMyFuture_downwardsFuture_upwardsFuture() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 class MyFuture<T> implements Future<T> {
   MyFuture() {}
@@ -2198,7 +2198,7 @@ void foo(MyFuture<bool> f) {
 
   test_futureThen_conditional_declaredMyFuture_downwardsFuture_upwardsMyFuture() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 class MyFuture<T> implements Future<T> {
   MyFuture() {}
@@ -2232,7 +2232,7 @@ void foo(MyFuture<bool> f) {
 
   test_futureThen_conditional_declaredMyFuture_downwardsMyFuture_upwardsFuture() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 class MyFuture<T> implements Future<T> {
   MyFuture() {}
@@ -2266,7 +2266,7 @@ void foo(MyFuture<bool> f) {
 
   test_futureThen_conditional_declaredMyFuture_downwardsMyFuture_upwardsMyFuture() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 class MyFuture<T> implements Future<T> {
   MyFuture() {}
@@ -2300,7 +2300,7 @@ void foo(MyFuture<bool> f) {
 
   test_futureThen_declaredFuture_downwardsFuture_upwardsFuture() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 class MyFuture<T> implements Future<T> {
   MyFuture() {}
@@ -2343,7 +2343,7 @@ void foo(Future f) {
 
   test_futureThen_declaredFuture_downwardsFuture_upwardsMyFuture() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 class MyFuture<T> implements Future<T> {
   MyFuture() {}
@@ -2386,7 +2386,7 @@ void foo(Future f) {
 
   test_futureThen_declaredMyFuture_downwardsFuture_upwardsFuture() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 class MyFuture<T> implements Future<T> {
   MyFuture() {}
@@ -2429,7 +2429,7 @@ void foo(MyFuture f) {
 
   test_futureThen_declaredMyFuture_downwardsFuture_upwardsMyFuture() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 class MyFuture<T> implements Future<T> {
   MyFuture() {}
@@ -2472,7 +2472,7 @@ void foo(MyFuture f) {
 
   test_futureThen_declaredMyFuture_downwardsMyFuture_upwardsFuture() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 class MyFuture<T> implements Future<T> {
   MyFuture() {}
@@ -2515,7 +2515,7 @@ void foo(MyFuture f) {
 
   test_futureThen_declaredMyFuture_downwardsMyFuture_upwardsMyFuture() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 class MyFuture<T> implements Future<T> {
   MyFuture() {}
@@ -2593,7 +2593,7 @@ void foo2(Future<int> f) {
   test_futureThen_upwards_declaredFuture_downwardsFuture_upwardsFuture() async {
     // Regression test for https://github.com/dart-lang/sdk/issues/27088.
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 class MyFuture<T> implements Future<T> {
   MyFuture() {}
@@ -2627,7 +2627,7 @@ Future foo() => new Future<int>.value(1);
   test_futureThen_upwards_declaredMyFuture_downwardsFuture_upwardsFuture() async {
     // Regression test for https://github.com/dart-lang/sdk/issues/27088.
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 class MyFuture<T> implements Future<T> {
   MyFuture() {}
@@ -2660,7 +2660,7 @@ MyFuture foo() => new MyFuture<int>.value(1);
   test_futureThen_upwards_declaredMyFuture_downwardsMyFuture_upwardsMyFuture() async {
     // Regression test for https://github.com/dart-lang/sdk/issues/27088.
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 class MyFuture<T> implements Future<T> {
   MyFuture() {}
@@ -2714,7 +2714,7 @@ main() {
 
   test_futureUnion_asyncConditional_downwardsFuture_upwardsFuture() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class MyFuture<T> implements Future<T> {
   MyFuture() {}
   MyFuture.value([T? x]) {}
@@ -2739,7 +2739,7 @@ Future<int> g3(bool x) async {
 
   test_futureUnion_asyncConditional_downwardsFuture_upwardsMyFuture() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class MyFuture<T> implements Future<T> {
   MyFuture() {}
   MyFuture.value([T? x]) {}
@@ -2764,7 +2764,7 @@ Future<int> g3(bool x) async {
 
   test_futureUnion_downwards_declaredFuture_downwardsFuture_upwardsFuture() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class MyFuture<T> implements Future<T> {
   MyFuture() {}
   MyFuture.value([T? x]) {}
@@ -2794,7 +2794,7 @@ Future<List<int>> g3() async {
 
   test_futureUnion_downwards_declaredFuture_downwardsFuture_upwardsMyFuture() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class MyFuture<T> implements Future<T> {
   MyFuture() {}
   MyFuture.value([T? x]) {}
@@ -2824,7 +2824,7 @@ Future<List<int>> g3() async {
 
   test_futureUnion_downwards_declaredMyFuture_downwardsFuture_upwardsFuture() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class MyFuture<T> implements Future<T> {
   MyFuture() {}
   MyFuture.value([T? x]) {}
@@ -2854,7 +2854,7 @@ Future<List<int>> g3() async {
 
   test_futureUnion_downwards_declaredMyFuture_downwardsFuture_upwardsMyFuture() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class MyFuture<T> implements Future<T> {
   MyFuture() {}
   MyFuture.value([T? x]) {}
@@ -2973,7 +2973,7 @@ main() {
 
   test_genericMethods_dartMathMinMax() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:math';
+import 'raya:math';
 
 void printInt(int x) => print(x);
 void printDouble(double x) => print(x);
@@ -3222,7 +3222,7 @@ main() {
 
   test_genericMethods_nestedGenericInstantiation() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as math;
+import 'raya:math' as math;
 class Trace {
   List<Frame> frames = [];
 }

@@ -8,7 +8,7 @@
 // abstractions and inline [TestIterable.elementAt] if inliner devirtualizes
 // it during inlining.
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:vm/testing/il_matchers.dart';
 

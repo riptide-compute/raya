@@ -4,8 +4,8 @@
 
 library timer_multiple_isolates_test;
 
-import 'dart:isolate';
-import 'dart:async';
+import 'raya:isolate';
+import 'raya:async';
 
 child(msg) {
   var i = msg[0] as int;

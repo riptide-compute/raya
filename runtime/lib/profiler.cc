@@ -13,7 +13,7 @@
 
 namespace dart {
 
-// Native implementations of the profiler parts of the dart:developer library.
+// Native implementations of the profiler parts of the raya:developer library.
 
 DEFINE_NATIVE_ENTRY(UserTag_new, 0, 1) {
   GET_NON_NULL_NATIVE_ARGUMENT(String, tag_label, arguments->NativeArgAt(0));

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';
@@ -19,7 +19,7 @@ main() {
   // Most browsers can trigger timers too early. Test data shows instances where
   // timers fire even 15ms early. We add a safety margin to prevent flakiness
   // when running this test on affected platforms.
-  int safetyMargin = const bool.fromEnvironment('dart.library.js') ? 40 : 0;
+  int safetyMargin = const bool.fromEnvironment('raya.library.js') ? 40 : 0;
 
   asyncStart();
   var sw = new Stopwatch()..start();

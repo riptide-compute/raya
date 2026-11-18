@@ -7,7 +7,7 @@
 # If something is in scope though, we use that.
 
 sources: |
-  import "dart:developer";
+  import "raya:developer";
 
   class Foo extends Bar {
     int _bar;
@@ -27,7 +27,7 @@ sources: |
   }
 
 definitions: ["bar"]
-definition_types: ["dart:core", "_Smi", "1", "0"]
+definition_types: ["raya:core", "_Smi", "1", "0"]
 type_definitions: []
 type_bounds: []
 type_defaults: []

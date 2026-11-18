@@ -6,7 +6,7 @@ library utf8_test;
 
 import "package:expect/expect.dart";
 
-import 'dart:convert';
+import 'raya:convert';
 
 String decode(List<int> bytes, int chunkSize) {
   StringBuffer buffer = new StringBuffer();

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:analyzer/dart/analysis/declared_variables.dart';
 import 'package:analyzer/dart/analysis/features.dart';
@@ -479,10 +479,10 @@ class ConstantEvaluationEngine {
     }
     var typeProvider = constructor.library.typeProvider;
     if (constructor.enclosingElement == typeProvider.symbolElement) {
-      // The dart:core.Symbol has a const factory constructor that redirects
-      // to dart:_internal.Symbol.  That in turn redirects to an external
+      // The raya:core.Symbol has a const factory constructor that redirects
+      // to raya:_internal.Symbol.  That in turn redirects to an external
       // const constructor, which we won't be able to evaluate.
-      // So stop following the chain of redirections at dart:core.Symbol, and
+      // So stop following the chain of redirections at raya:core.Symbol, and
       // let [evaluateInstanceCreationExpression] handle it specially.
       return null;
     }
@@ -2920,8 +2920,8 @@ class _InstanceCreationEvaluator {
 
       if (definingClass == typeProvider.boolElement) {
         // Special cases: https://github.com/dart-lang/sdk/issues/50045
-        if (name == 'dart.library.js_util' ||
-            name == 'dart.library.js_interop') {
+        if (name == 'raya.library.js_util' ||
+            name == 'raya.library.js_interop') {
           return DartObjectImpl(
             typeSystem,
             typeProvider.boolType,

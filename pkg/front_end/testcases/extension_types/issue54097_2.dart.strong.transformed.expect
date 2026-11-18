@@ -158,7 +158,7 @@ library;
 //    ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef F1<X extends core::Object? = dynamic> = X%;
 typedef F2<X extends core::Object? = dynamic> = self::E1<X%>% /* erasure=X%, declared=! */;

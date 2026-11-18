@@ -679,7 +679,7 @@ List<lsp.DiagnosticTag>? getDiagnosticTags(
 
 bool isDartDocument(lsp.TextDocumentIdentifier doc) => isDartUri(doc.uri);
 
-bool isDartUri(Uri uri) => uri.path.endsWith('.dart');
+bool isDartUri(Uri uri) => uri.path.endsWith('.ray');
 
 /// Creates a [lsp.LegacySnippetTextEdit] for a set of edits using Linked Edit
 /// Groups.
@@ -1138,7 +1138,7 @@ lsp.CompletionItemKind? suggestionKindToCompletionItemKind(
         return const [lsp.CompletionItemKind.Variable];
       case server.CompletionSuggestionKind.IMPORT:
         // For package/relative URIs, we can send File/Folder kinds for better icons.
-        if (!label.startsWith('dart:')) {
+        if (!label.startsWith('raya:')) {
           return label.endsWith('.dart')
               ? const [
                   lsp.CompletionItemKind.File,

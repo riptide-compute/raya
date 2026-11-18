@@ -1,7 +1,7 @@
 library;
 import self as self;
-import "dart:_interceptors" as _in;
-import "dart:core" as core;
+import "raya:_interceptors" as _in;
+import "raya:core" as core;
 
 static method main() → dynamic {
   block {

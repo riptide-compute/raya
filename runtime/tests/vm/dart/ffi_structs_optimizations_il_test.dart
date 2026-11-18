@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Verifies that dart:ffi Struct is erased whenever possible and all
+// Verifies that raya:ffi Struct is erased whenever possible and all
 // of accessors are inlined.
 
-import 'dart:ffi';
-import 'dart:typed_data';
+import 'raya:ffi';
+import 'raya:typed_data';
 import 'package:ffi/ffi.dart';
 
 import 'package:vm/testing/il_matchers.dart';

@@ -55,7 +55,7 @@ bool allowedNativeTest(Uri uri) {
 
 bool maybeEnableNative(Uri uri) {
   bool allowedDartLibrary() {
-    if (!uri.isScheme('dart')) return false;
+    if (!uri.isScheme('raya')) return false;
     return _allowedDartSchemePaths.contains(uri.path);
   }
 
@@ -108,21 +108,21 @@ class Dart2jsTarget extends Target {
 
   @override
   List<String> get extraIndexedLibraries => const [
-    'dart:_foreign_helper',
-    'dart:_interceptors',
-    'dart:_js_helper',
-    'dart:_js_types',
-    'dart:_late_helper',
-    'dart:js',
-    'dart:js_interop',
-    'dart:js_interop_unsafe',
-    'dart:js_util',
-    'dart:typed_data',
+    'raya:_foreign_helper',
+    'raya:_interceptors',
+    'raya:_js_helper',
+    'raya:_js_types',
+    'raya:_late_helper',
+    'raya:js',
+    'raya:js_interop',
+    'raya:js_interop_unsafe',
+    'raya:js_util',
+    'raya:typed_data',
   ];
 
   @override
   bool mayDefineRestrictedType(Uri uri) =>
-      uri.isScheme('dart') &&
+      uri.isScheme('raya') &&
       (uri.path == 'core' ||
           uri.path == 'typed_data' ||
           uri.path == '_interceptors' ||
@@ -220,7 +220,7 @@ class Dart2jsTarget extends Target {
     }
     return ir.StaticInvocation(
       coreTypes.index.getTopLevelProcedure(
-        'dart:core',
+        'raya:core',
         '_createInvocationMirror',
       ),
       ir.Arguments(<ir.Expression>[
@@ -258,94 +258,94 @@ class Dart2jsTarget extends Target {
 }
 
 const implicitlyUsedLibraries = <String>[
-  'dart:_foreign_helper',
-  'dart:_interceptors',
-  'dart:_js_helper',
-  'dart:_late_helper',
-  // Needed since dart:js_util methods like createDartExport use this.
-  'dart:js_interop_unsafe',
-  'dart:js_util',
+  'raya:_foreign_helper',
+  'raya:_interceptors',
+  'raya:_js_helper',
+  'raya:_late_helper',
+  // Needed since raya:js_util methods like createDartExport use this.
+  'raya:js_interop_unsafe',
+  'raya:js_util',
 ];
 
 // TODO(sigmund): this "extraRequiredLibraries" needs to be removed...
 // compile-platform should just specify which libraries to compile instead.
 const requiredLibraries = <String, List<String>>{
   'dart2js': [
-    'dart:_array_flags',
-    'dart:_async_status_codes',
-    'dart:_dart2js_only',
-    'dart:_dart2js_runtime_metrics',
-    'dart:_foreign_helper',
-    'dart:_http',
-    'dart:_interceptors',
-    'dart:_internal',
-    'dart:_invocation_mirror_constants',
-    'dart:_js',
-    'dart:_js_annotations',
-    'dart:_js_embedded_names',
-    'dart:_js_helper',
-    'dart:_js_names',
-    'dart:_js_primitives',
-    'dart:_js_shared_embedded_names',
-    'dart:_js_types',
-    'dart:_late_helper',
-    'dart:_metadata',
-    'dart:_native_typed_data',
-    'dart:_recipe_syntax',
-    'dart:_rti',
-    'dart:async',
-    'dart:collection',
-    'dart:convert',
-    'dart:developer',
-    'dart:html',
-    'dart:html_common',
-    'dart:indexed_db',
-    'dart:io',
-    'dart:isolate',
-    'dart:js',
-    'dart:js_interop',
-    'dart:js_interop_unsafe',
-    'dart:js_util',
-    'dart:math',
-    'dart:svg',
-    'dart:typed_data',
-    'dart:web_audio',
-    'dart:web_gl',
+    'raya:_array_flags',
+    'raya:_async_status_codes',
+    'raya:_dart2js_only',
+    'raya:_dart2js_runtime_metrics',
+    'raya:_foreign_helper',
+    'raya:_http',
+    'raya:_interceptors',
+    'raya:_internal',
+    'raya:_invocation_mirror_constants',
+    'raya:_js',
+    'raya:_js_annotations',
+    'raya:_js_embedded_names',
+    'raya:_js_helper',
+    'raya:_js_names',
+    'raya:_js_primitives',
+    'raya:_js_shared_embedded_names',
+    'raya:_js_types',
+    'raya:_late_helper',
+    'raya:_metadata',
+    'raya:_native_typed_data',
+    'raya:_recipe_syntax',
+    'raya:_rti',
+    'raya:async',
+    'raya:collection',
+    'raya:convert',
+    'raya:developer',
+    'raya:html',
+    'raya:html_common',
+    'raya:indexed_db',
+    'raya:io',
+    'raya:isolate',
+    'raya:js',
+    'raya:js_interop',
+    'raya:js_interop_unsafe',
+    'raya:js_util',
+    'raya:math',
+    'raya:svg',
+    'raya:typed_data',
+    'raya:web_audio',
+    'raya:web_gl',
   ],
   'dart2js_server': [
-    'dart:_array_flags',
-    'dart:_async_status_codes',
-    'dart:_dart2js_only',
-    'dart:_dart2js_runtime_metrics',
-    'dart:_foreign_helper',
-    'dart:_http',
-    'dart:_interceptors',
-    'dart:_internal',
-    'dart:_invocation_mirror_constants',
-    'dart:_js',
-    'dart:_js_annotations',
-    'dart:_js_embedded_names',
-    'dart:_js_helper',
-    'dart:_js_names',
-    'dart:_js_primitives',
-    'dart:_js_shared_embedded_names',
-    'dart:_js_types',
-    'dart:_late_helper',
-    'dart:_native_typed_data',
-    'dart:_recipe_syntax',
-    'dart:_rti',
-    'dart:async',
-    'dart:collection',
-    'dart:convert',
-    'dart:developer',
-    'dart:io',
-    'dart:isolate',
-    'dart:js',
-    'dart:js_interop',
-    'dart:js_interop_unsafe',
-    'dart:js_util',
-    'dart:math',
-    'dart:typed_data',
+    'raya:_array_flags',
+    'raya:_async_status_codes',
+    'raya:_dart2js_only',
+    'raya:_dart2js_runtime_metrics',
+    'raya:_foreign_helper',
+    'raya:_http',
+    'raya:_interceptors',
+    'raya:_internal',
+    'raya:_invocation_mirror_constants',
+    'raya:_js',
+    'raya:_js_annotations',
+    'raya:_js_embedded_names',
+    'raya:_js_helper',
+    'raya:_js_names',
+    'raya:_js_primitives',
+    'raya:_js_shared_embedded_names',
+    'raya:_js_types',
+    'raya:_late_helper',
+    'raya:_native_typed_data',
+    'raya:_recipe_syntax',
+    'raya:_rti',
+    'raya:async',
+    'raya:collection',
+    'raya:convert',
+    'raya:developer',
+    'raya:io',
+    'raya:isolate',
+    'raya:js',
+    'raya:js_interop',
+    'raya:js_interop_unsafe',
+    'raya:js_util',
+    'raya:math',
+    'raya:typed_data',
   ],
 };
 
@@ -392,7 +392,7 @@ class Dart2jsConstantsBackend extends ConstantsBackend {
 }
 
 class Dart2jsDartLibrarySupport extends CustomizedDartLibrarySupport {
-  // This is required so that `dart.library._dart2js_only` can be used as an
+  // This is required so that `raya.library._dart2js_only` can be used as an
   // import condition. Libraries with leading underscores are otherwise
   // considered unsupported regardless of the library specification.
   const Dart2jsDartLibrarySupport() : super(supported: const {'_dart2js_only'});

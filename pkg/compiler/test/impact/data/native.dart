@@ -3,10 +3,10 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // ignore: IMPORT_INTERNAL_LIBRARY
-import 'dart:_foreign_helper' as foreign show JS;
+import 'raya:_foreign_helper' as foreign show JS;
 // ignore: IMPORT_INTERNAL_LIBRARY
-import 'dart:_js_helper';
-import 'dart:html_common';
+import 'raya:_js_helper';
+import 'raya:html_common';
 
 /*member: main:static=[testJSCall(0),
   testNativeField(1),

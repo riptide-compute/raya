@@ -395,7 +395,7 @@ Future<TestResult<T>> processCompiledResult<
 
   bool excludeLibrary(Library library) {
     return forUserLibrariesOnly &&
-        (library.importUri.isScheme('dart') ||
+        (library.importUri.isScheme('raya') ||
             library.importUri.isScheme('package'));
   }
 
@@ -433,9 +433,9 @@ Future<TestResult<T>> processCompiledResult<
   }
 
   List<Uri> globalLibraries = <Uri>[
-    Uri.parse('dart:core'),
-    Uri.parse('dart:collection'),
-    Uri.parse('dart:async'),
+    Uri.parse('raya:core'),
+    Uri.parse('raya:collection'),
+    Uri.parse('raya:async'),
   ];
 
   Class getGlobalClass(String className) {

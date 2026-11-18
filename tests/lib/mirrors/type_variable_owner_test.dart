@@ -5,7 +5,7 @@
 // Owner of a type variable should be the declaration of the generic class or
 // typedef, not an instantiation.
 
-import "dart:mirrors";
+import "raya:mirrors";
 
 import "package:expect/expect.dart";
 

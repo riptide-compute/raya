@@ -106,7 +106,7 @@ const uint8_t* VmServiceIONativeSymbol(Dart_NativeFunction nf) {
 const char* VmService::error_msg_ = nullptr;
 char VmService::server_uri_[kServerUriStringBufferSize];
 
-static constexpr const char* kVMServiceIOLibraryUri = "dart:vmservice_io";
+static constexpr const char* kVMServiceIOLibraryUri = "raya:vmservice_io";
 
 void VmService::SetNativeResolver() {
   if (enable_experimental_vm_service) {
@@ -267,7 +267,7 @@ bool VmService::Setup(const char* server_ip,
       Dart_SetField(library, DartUtils::NewString("_isFuchsia"), is_fuchsia);
   SHUTDOWN_ON_ERROR(result);
 
-  // Get _getWatchSignalInternal from dart:io.
+  // Get _getWatchSignalInternal from raya:io.
   Dart_Handle dart_io_str = Dart_NewStringFromCString(DartUtils::kIOLibURL);
   SHUTDOWN_ON_ERROR(dart_io_str);
   Dart_Handle io_lib = Dart_LookupLibrary(dart_io_str);

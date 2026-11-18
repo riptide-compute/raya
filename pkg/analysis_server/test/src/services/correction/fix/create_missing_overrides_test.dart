@@ -357,7 +357,7 @@ class B extends A {
 
   Future<void> test_importPrefix() async {
     await resolveTestCode('''
-import 'dart:async' as aaa;
+import 'raya:async' as aaa;
 abstract class A {
   Map<aaa.Future, List<aaa.Future>> g(aaa.Future p);
 }
@@ -366,7 +366,7 @@ class B extends A {
 }
 ''');
     await assertHasFix('''
-import 'dart:async' as aaa;
+import 'raya:async' as aaa;
 abstract class A {
   Map<aaa.Future, List<aaa.Future>> g(aaa.Future p);
 }

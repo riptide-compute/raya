@@ -4,8 +4,8 @@
 
 // Packages=none
 
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:io';
+import 'raya:isolate';
 
 import "package:foo/foo.dart";
 import "package:bar/bar.dart";

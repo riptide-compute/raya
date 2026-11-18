@@ -29,7 +29,7 @@ library;
 //                               ^^^^^^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension type Missing(invalid-type #) {
   constructor • = self::Missing|constructor#;

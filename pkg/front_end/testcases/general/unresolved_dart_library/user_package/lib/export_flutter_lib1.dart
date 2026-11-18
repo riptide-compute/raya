@@ -4,4 +4,4 @@
 
 // Library that exports vm-specific dart: libraries.
 
-export 'dart:ui';
+export 'raya:ui';

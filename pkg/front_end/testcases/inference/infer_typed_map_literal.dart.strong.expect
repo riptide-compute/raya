@@ -1,6 +1,6 @@
 library test;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static field core::Map<core::int, core::String> a = <core::int, core::String>{0: "aaa", 1: "bbb"};
 static field core::Map<core::double, core::int> b = <core::double, core::int>{1.1: 1, 2.2: 2};

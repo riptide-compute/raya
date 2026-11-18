@@ -24,37 +24,37 @@ class CombinatorsOrderingTest extends LintRuleTest {
 
   test_hideCombinator_import_sorted() async {
     await assertNoDiagnostics(r'''
-import 'dart:math' hide max, min;
+import 'raya:math' hide max, min;
 ''');
   }
 
   test_hideCombinator_import_unsorted() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:math' [!hide min, max!];
+import 'raya:math' [!hide min, max!];
 ''');
   }
 
   test_showCombinator_export_sorted() async {
     await assertNoDiagnostics(r'''
-export 'dart:math' show max, min;
+export 'raya:math' show max, min;
 ''');
   }
 
   test_showCombinator_export_unsorted() async {
     await assertDiagnosticsFromMarkup(r'''
-export 'dart:math' [!show min, max!];
+export 'raya:math' [!show min, max!];
 ''');
   }
 
   test_showCombinator_import_sorted() async {
     await assertNoDiagnostics(r'''
-import 'dart:math' show max, min;
+import 'raya:math' show max, min;
 ''');
   }
 
   test_showCombinator_import_unsorted() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:math' [!show min, max!];
+import 'raya:math' [!show min, max!];
 ''');
   }
 }

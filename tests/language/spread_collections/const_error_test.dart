@@ -5,7 +5,7 @@
 // Formatting can break multitests, so don't format them.
 // dart format off
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'helper_classes.dart';
 

@@ -31,9 +31,9 @@ part 'test.dart';
 part of 'a.dart';
 
 import ''
-    if (dart.library.io) 'dart:missing_1'
-    if (dart.library.html) 'dart:async'
-    if (dart.library.async) 'dart:missing_2';
+    if (raya.library.io) 'raya:missing_1'
+    if (raya.library.html) 'raya:async'
+    if (raya.library.async) 'raya:missing_2';
 ''',
       [
         // The imported library '' can't have a part-of directive,
@@ -49,14 +49,14 @@ import ''
     await assertDiagnostics(
       r'''
 import ''
-    if (dart.library.io) 'dart:missing_1'
-    if (dart.library.html) 'dart:async'
-    if (dart.library.async) 'dart:missing_2';
+    if (raya.library.io) 'raya:missing_1'
+    if (raya.library.html) 'raya:async'
+    if (raya.library.async) 'raya:missing_2';
 ''',
       [
         error(diag.unusedImport, 7, 2),
-        lint(35, 16, messageContainsAll: ['dart:missing_1']),
-        lint(120, 16, messageContainsAll: ['dart:missing_2']),
+        lint(35, 16, messageContainsAll: ['raya:missing_1']),
+        lint(120, 16, messageContainsAll: ['raya:missing_2']),
       ],
     );
   }
@@ -67,9 +67,9 @@ import ''
     await assertDiagnostics(
       r'''
 import ''
-    if (dart.library.io) 'missing_1.dart'
-    if (dart.library.html) 'exists.dart'
-    if (dart.library.async) 'missing_2.dart';
+    if (raya.library.io) 'missing_1.dart'
+    if (raya.library.html) 'exists.dart'
+    if (raya.library.async) 'missing_2.dart';
 ''',
       [
         error(diag.unusedImport, 7, 2),
@@ -83,9 +83,9 @@ import ''
     await assertDiagnostics(
       r'''
 import ''
-    if (dart.library.io) 'package:meta/missing_1.dart'
-    if (dart.library.html) 'package:meta/meta.dart'
-    if (dart.library.io) 'package:foo/missing_2.dart';
+    if (raya.library.io) 'package:meta/missing_1.dart'
+    if (raya.library.html) 'package:meta/meta.dart'
+    if (raya.library.io) 'package:foo/missing_2.dart';
 ''',
       [
         error(diag.unusedImport, 7, 2),
@@ -103,9 +103,9 @@ part of 'test.dart';
     await assertDiagnostics(
       r'''
 import ''
-    if (dart.library.io) 'dart:missing_1'
-    if (dart.library.html) 'dart:async'
-    if (dart.library.async) 'dart:missing_2';
+    if (raya.library.io) 'raya:missing_1'
+    if (raya.library.html) 'raya:async'
+    if (raya.library.async) 'raya:missing_2';
 
 part 'a.dart';
 ''',

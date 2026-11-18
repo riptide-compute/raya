@@ -273,12 +273,12 @@ additionalExports = (ffi::Abi,
   ffi::nullptr,
   ffi::sizeOf)
 
-  export "dart:ffi";
+  export "raya:ffi";
 
 }
 library from "org-dartlang-test:///main.dart" as main {
 
-  import "dart:ffi";
+  import "raya:ffi";
   import "org-dartlang-test:///lib.dart";
 
   @#C3

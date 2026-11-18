@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'c_types.dart';
 import 'utils.dart';
@@ -66,8 +66,8 @@ ${headerCommon(copyrightYear: copyrightYear, generatorPath: generatorPath)}
 // VMOptions=--use-slow-path
 // VMOptions=--use-slow-path --stacktrace-every=100
 
-import 'dart:ffi';
-import 'dart:typed_data';
+import 'raya:ffi';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 import 'package:ffi/ffi.dart';

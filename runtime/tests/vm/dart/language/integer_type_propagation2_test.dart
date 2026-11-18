@@ -5,7 +5,7 @@
 // VMOptions=--no-background-compilation --optimization-counter-threshold=1000
 
 import "package:expect/expect.dart";
-import "dart:typed_data";
+import "raya:typed_data";
 
 var list = new Uint32List(1);
 

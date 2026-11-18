@@ -5,7 +5,7 @@
 // Tests that `await` expressions cause promoted variables to be demoted when
 // necessary to preserve soundness.
 
-import 'dart:async';
+import 'raya:async';
 import 'package:expect/expect.dart';
 import 'package:expect/static_type_helper.dart';
 

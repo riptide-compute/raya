@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io' as io;
+import 'raya:async';
+import 'raya:io' as io;
 
 import 'package:analysis_server_client/protocol.dart' hide AnalysisError;
 import 'package:cli_util/cli_logging.dart' show Progress;
@@ -275,7 +275,7 @@ To use the tool, run either ['dart fix --dry-run'] for a preview of the proposed
         result.failCount += childResult.failCount;
       } else if (child is io.File) {
         var name = child.name;
-        if (name.endsWith('.dart')) {
+        if (isRayaSource(name)) {
           dartFiles.add(child);
         } else if (name.endsWith('.expect')) {
           expectFileMap[child.path] = child;

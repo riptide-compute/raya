@@ -11,7 +11,7 @@ import "package:expect/expect.dart";
 import "import1_lib.dart" show hide, show hide ugly;
 import "export1_lib.dart";
 
-import "dart:math" as M show e;
+import "raya:math" as M show e;
 
 part "combinators_part.dart";
 
@@ -22,7 +22,7 @@ main() {
   Expect.equals("show", lookBehindCurtain());
   // Top-level variable E from export1_lib.dart.
   Expect.equals("E", e);
-  // Top-level variable E imported from dart:math.
+  // Top-level variable E imported from raya:math.
   Expect.equals(2.718281828459045, M.e);
   // Constant LN2 from math library, re-exported by export1_lib.dart.
   Expect.equals(0.6931471805599453, ln2);

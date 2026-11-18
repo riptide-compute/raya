@@ -19,7 +19,7 @@ class NonNativeFunctionTypeArgumentToPointerTest
     extends PubPackageResolutionTest {
   test_asFunction_1() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 typedef R = Int8 Function(Int8);
 class C {
   void f(Pointer<Double> p) {
@@ -33,7 +33,7 @@ class C {
 
   test_asFunction_2() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 typedef TPrime = int Function(int);
 typedef F = String Function(String);
 class C {
@@ -48,7 +48,7 @@ class C {
 
   test_asFunction_F() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 typedef R = int Function(int);
 class C<T extends Function> {
   void f(Pointer<NativeFunction<T>> p) {
@@ -62,7 +62,7 @@ class C<T extends Function> {
 
   test_asFunction_Pointer_Opaque() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 main() {
   DynamicLibrary.open('dontcare')
       .lookup<NativeFunction<Void Function(Pointer<Opaque>)>>('dontcare')

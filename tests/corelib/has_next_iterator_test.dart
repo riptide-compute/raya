@@ -6,7 +6,7 @@ library hasNextIterator.test;
 
 import "package:expect/expect.dart";
 
-import 'dart:collection';
+import 'raya:collection';
 
 main() {
   var it = new HasNextIterator([].iterator);

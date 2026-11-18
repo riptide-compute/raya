@@ -97,12 +97,12 @@ abstract final class _StringBase implements String {
   }
 
   @pragma("vm:recognized", "asm-intrinsic")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:external-name", "String_getHashCode")
   external int get hashCode;
 
   @pragma("vm:recognized", "asm-intrinsic")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:external-name", "String_getHashCode")
   external int get _identityHashCode;
 
@@ -290,11 +290,11 @@ abstract final class _StringBase implements String {
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
   @pragma("vm:idempotent")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   external int codeUnitAt(int index);
 
   @pragma("vm:recognized", "graph-intrinsic")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:prefer-inline")
   @pragma("vm:external-name", "String_getLength")
   external int get length;
@@ -1016,7 +1016,7 @@ final class _OneByteString extends _StringBase {
   }
 
   @pragma("vm:recognized", "asm-intrinsic")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:external-name", "String_getHashCode")
   external int get hashCode;
 

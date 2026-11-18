@@ -4,7 +4,7 @@
 
 // Test library uri for a library read as a package.
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

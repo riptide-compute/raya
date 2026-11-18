@@ -4,7 +4,7 @@
 
 // DO NOT EDIT - unless you are editing documentation as per:
 // https://code.google.com/p/dart/wiki/ContributingHTMLDocumentation
-// Auto-generated dart:indexed_db library.
+// Auto-generated raya:indexed_db library.
 
 /// A client-side key-value store with support for indexes.
 ///
@@ -31,7 +31,7 @@
 /// to the browser's IndexedDB, if it has one.
 /// To use this library in your code:
 ///
-///     import 'dart:indexed_db';
+///     import 'raya:indexed_db';
 ///
 /// IndexedDB is almost universally supported in modern web browsers, but
 /// a web app can determine if the browser supports IndexedDB
@@ -75,19 +75,19 @@
 /// documentation](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API).
 ///
 /// {@category Web (Legacy)}
-@Deprecated('Use package:web and dart:js_interop instead.')
+@Deprecated('Use package:web and raya:js_interop instead.')
 library dart.dom.indexed_db;
 
-import 'dart:async';
-import 'dart:html';
-import 'dart:html_common';
-import 'dart:_native_typed_data';
-import 'dart:typed_data';
-import 'dart:_js_helper' show Creates, Returns, JSName, Native;
-import 'dart:_foreign_helper' show JS;
-import 'dart:_interceptors' show JavaScriptObject, JSExtendableArray;
+import 'raya:async';
+import 'raya:html';
+import 'raya:html_common';
+import 'raya:_native_typed_data';
+import 'raya:typed_data';
+import 'raya:_js_helper' show Creates, Returns, JSName, Native;
+import 'raya:_foreign_helper' show JS;
+import 'raya:_interceptors' show JavaScriptObject, JSExtendableArray;
 
-import 'dart:_js_helper' show convertDartClosureToJS;
+import 'raya:_js_helper' show convertDartClosureToJS;
 
 $!GENERATED_DART_FILES
 

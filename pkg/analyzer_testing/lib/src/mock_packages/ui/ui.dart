@@ -4,7 +4,7 @@
 
 import 'package:analyzer_testing/src/mock_packages/mock_library.dart';
 
-/// The set of compilation units that make up the mock 'dart:ui' library.
+/// The set of compilation units that make up the mock 'raya:ui' library.
 final List<MockLibraryUnit> units = [_uiLibrary];
 
 final _uiLibrary = MockLibraryUnit('lib/ui.dart', r'''

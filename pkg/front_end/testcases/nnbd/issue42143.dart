@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 void h1<T extends FutureOr<T?>?>(T? t) {}
 void h2<S extends FutureOr<S?>>(S? s) {}

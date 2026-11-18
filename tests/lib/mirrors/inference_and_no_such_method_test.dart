@@ -6,7 +6,7 @@
 // whose type may change at runtime due to an invocation through
 // [InstanceMirror.delegate].
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

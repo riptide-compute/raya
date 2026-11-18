@@ -1,7 +1,7 @@
 library;
 import self as self;
-import "dart:_late_helper" as _la;
-import "dart:core" as core;
+import "raya:_late_helper" as _la;
+import "raya:core" as core;
 
 static method main() → void {
   self::testNullableUninitializedNonFinalLocal();

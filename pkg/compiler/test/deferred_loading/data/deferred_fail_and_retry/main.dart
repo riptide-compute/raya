@@ -13,7 +13,7 @@
 import 'lib.dart' deferred as lib;
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
-import "dart:js" as js;
+import "raya:js" as js;
 
 /*member: main:member_unit=main{}*/
 main() {

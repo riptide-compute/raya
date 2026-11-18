@@ -5,11 +5,11 @@
 // This file should be standalone (ignoring packages) because it is copied
 // with // OtherResources and used for compiling snapshots.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:ffi';
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:ffi';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'package:expect/expect.dart';
 

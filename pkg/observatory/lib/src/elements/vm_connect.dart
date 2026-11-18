@@ -4,7 +4,7 @@
 
 library vm_connect_element;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:web/web.dart';
 

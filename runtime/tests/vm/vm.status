@@ -33,7 +33,7 @@ dart/isolates/fast_object_copy_test: Pass, Slow # Slow due to doing a lot of tra
 dart/minimal_kernel_test: Pass, Slow # Spawns several subprocesses
 dart/print_object_layout_test: Pass, Slow # Spawns several subprocesses
 dart/regress32619_test: Pass, Slow
-dart/sc_parallel_aot_test: Pass, Slow # Raya (SP-015): runs gen_snapshot 10 times, three with a 1 MB new space.
+dart/raya_parallel_aot_test: Pass, Slow # Raya (SP-015): runs gen_snapshot 10 times, three with a 1 MB new space.
 dart/slow_path_shared_stub_test: Pass, Slow # Uses --shared-slow-path-triggers-gc flag.
 dart/spawn_uri_aot_test: Pass, Slow # Runs various subprocesses for testing AOT.
 dart/split_aot_kernel_generation_test: Pass, Slow # Spawns several subprocesses
@@ -82,7 +82,7 @@ cc/ChainInduction: SkipByDesign # Building flow graph is not supported from byte
 cc/CheckStackOverflowElimination_NoInterruptsPragma: SkipByDesign # Building flow graph is not supported from bytecode.
 cc/CompileFunction*: SkipByDesign # JIT compilation is not supported from bytecode.
 cc/ConstantFold_bitLength: SkipByDesign # Building flow graph is not supported from bytecode.
-cc/CreateMirrorSystem: SkipByDesign # dart:mirrors is not supported.
+cc/CreateMirrorSystem: SkipByDesign # raya:mirrors is not supported.
 cc/DelayAllocations_*: SkipByDesign # Building flow graph is not supported from bytecode.
 cc/DeoptimizeFramesWhenSettingBreakpoint: SkipByDesign # JIT compilation is not supported from bytecode.
 cc/DerivedInduction: SkipByDesign # Building flow graph is not supported from bytecode.
@@ -93,7 +93,7 @@ cc/IRTest_*: SkipByDesign # Building flow graph is not supported from bytecode.
 cc/Inliner_*: SkipByDesign # Building flow graph is not supported from bytecode.
 cc/IsolateReload_EnumWithSet: SkipByDesign # Bytecode doesn't support KernelProgramInfo.
 cc/IsolateReload_RegressB179030011: SkipByDesign # Bytecode doesn't support concatenated kernel programs.
-cc/IsolateReload_TypeIdentityParameter: SkipByDesign # dart:mirrors is not supported.
+cc/IsolateReload_TypeIdentityParameter: SkipByDesign # raya:mirrors is not supported.
 cc/LICM_Deopt_*: SkipByDesign # JIT compilation is not supported from bytecode.
 cc/LoadOptimizer_Redundant*: SkipByDesign # Building flow graph is not supported from bytecode.
 cc/NonStrictCondition*: SkipByDesign # Building flow graph is not supported from bytecode.
@@ -115,8 +115,8 @@ cc/TryCatchOptimizer_DeadParameterElimination_*: SkipByDesign # Building flow gr
 cc/TwoWayInduction: SkipByDesign # Building flow graph is not supported from bytecode.
 cc/TypePropagator_*: SkipByDesign # Building flow graph is not supported from bytecode.
 cc/WrapAroundAndDerived: SkipByDesign # Building flow graph is not supported from bytecode.
-dart/await_type_check_with_dynamic_loading_test: SkipByDesign # dart:mirrors is not supported.
-dart/redirection_type_shuffling_test: SkipByDesign # dart:mirrors is not supported.
+dart/await_type_check_with_dynamic_loading_test: SkipByDesign # raya:mirrors is not supported.
+dart/redirection_type_shuffling_test: SkipByDesign # raya:mirrors is not supported.
 dart/regress_52703_test: Pass, Slow
 
 [ $compiler == dartk ]
@@ -138,9 +138,9 @@ dart/regress47472_test: Pass, Slow # Slow due to throwing 1 million exceptions.
 dart/spawn_shutdown_test: Pass, Slow # VM Shutdown test, It can take some time for all the isolates to shutdown in a Debug build.
 
 [ $mode == product ]
-cc/CoreSnapshotSize: SkipByDesign # Imports dart:mirrors
-cc/CreateMirrorSystem: SkipByDesign # Imports dart:mirrors
-cc/StandaloneSnapshotSize: SkipByDesign # Imports dart:mirrors
+cc/CoreSnapshotSize: SkipByDesign # Imports raya:mirrors
+cc/CreateMirrorSystem: SkipByDesign # Imports raya:mirrors
+cc/StandaloneSnapshotSize: SkipByDesign # Imports raya:mirrors
 dart/gen_snapshot_include_resolved_urls_test: SkipByDesign # Script URLs not included in product gen_snapshot
 dart/stream_timeline_to_test: SkipByDesign # VM service isn't supported in PRODUCT mode.
 dart/symbolized_crash_test: Skip # Stack dump code excluded from product mode
@@ -210,11 +210,11 @@ cc/TypeArguments_Cache_ManyInstantiations: Skip # Generates 100k classes, extrem
 # up with the real Dart stack trace and hence we don't get correct
 # symbol names.
 [ $simulator ]
-cc/DartAPI_NativeFieldAccess: SkipByDesign # https://dartbug.com/37299 Test uses dart:ffi which is not supported on simulators.
-cc/DartAPI_NativeFieldAccess_Throws: SkipByDesign # https://dartbug.com/37299 Test uses dart:ffi which is not supported on simulators.
-cc/Dart_SetFfiNativeResolver: SkipByDesign # https://dartbug.com/37299 Test uses dart:ffi which is not supported on simulators.
-cc/Dart_SetFfiNativeResolver_DoesNotResolve: SkipByDesign # https://dartbug.com/37299 Test uses dart:ffi which is not supported on simulators.
-cc/Dart_SetFfiNativeResolver_MissingResolver: SkipByDesign # https://dartbug.com/37299 Test uses dart:ffi which is not supported on simulators.
+cc/DartAPI_NativeFieldAccess: SkipByDesign # https://dartbug.com/37299 Test uses raya:ffi which is not supported on simulators.
+cc/DartAPI_NativeFieldAccess_Throws: SkipByDesign # https://dartbug.com/37299 Test uses raya:ffi which is not supported on simulators.
+cc/Dart_SetFfiNativeResolver: SkipByDesign # https://dartbug.com/37299 Test uses raya:ffi which is not supported on simulators.
+cc/Dart_SetFfiNativeResolver_DoesNotResolve: SkipByDesign # https://dartbug.com/37299 Test uses raya:ffi which is not supported on simulators.
+cc/Dart_SetFfiNativeResolver_MissingResolver: SkipByDesign # https://dartbug.com/37299 Test uses raya:ffi which is not supported on simulators.
 cc/LargeMap: SkipByDesign
 cc/Profiler_AllocationSampleTest: SkipByDesign
 cc/Profiler_ArrayAllocation: SkipByDesign
@@ -241,15 +241,15 @@ cc/Profiler_ToggleRecordAllocation: SkipByDesign
 cc/Profiler_TrivialRecordAllocation: SkipByDesign
 cc/Profiler_TypedArrayAllocation: SkipByDesign
 cc/Service_Profile: SkipByDesign
-dart/ffi_structs_optimizations_il_test: SkipByDesign # https://dartbug.com/37299 Test uses dart:ffi which is not supported on simulators.
+dart/ffi_structs_optimizations_il_test: SkipByDesign # https://dartbug.com/37299 Test uses raya:ffi which is not supported on simulators.
 dart/gc/splay_c_finalizer_test: SkipByDesign # No FFI on simulators
-dart/isolates/dart_api_create_lightweight_isolate_test: SkipByDesign # https://dartbug.com/37299 Test uses dart:ffi which is not supported on simulators.
+dart/isolates/dart_api_create_lightweight_isolate_test: SkipByDesign # https://dartbug.com/37299 Test uses raya:ffi which is not supported on simulators.
 dart/isolates/many_isolates_blocked_at_monitor_test: SkipByDesign # https://dartbug.com/37299 FFI not supported on simulator
 dart/isolates/regress_54528_test: SkipByDesign # Invokes gen_kernel/gen_snapshot
-dart/isolates/shared_test: SkipByDesign # https://dartbug.com/37299 Test uses dart:ffi which is not supported on simulators.
-dart/isolates/thread_pool_test: SkipByDesign # https://dartbug.com/37299 Test uses dart:ffi which is not supported on simulators.
+dart/isolates/shared_test: SkipByDesign # https://dartbug.com/37299 Test uses raya:ffi which is not supported on simulators.
+dart/isolates/thread_pool_test: SkipByDesign # https://dartbug.com/37299 Test uses raya:ffi which is not supported on simulators.
 dart/reachability_test: SkipByDesign # Test takes too long on the simulator
-dart/regress_41971_test: SkipByDesign # https://dartbug.com/37299 dart:ffi is not supported on simulator
+dart/regress_41971_test: SkipByDesign # https://dartbug.com/37299 raya:ffi is not supported on simulator
 dart/regress_b_216834909_test: SkipByDesign # No FFI on simulators
 dart/scoped_thread_local_test: SkipByDesign # No FFI on simulators
 dart/sdk_hash_test: SkipSlow # gen_kernel is slow to run on simarm

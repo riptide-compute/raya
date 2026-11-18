@@ -397,482 +397,482 @@ class FfiTransformer extends Transformer {
       listClass = coreTypes.listClass,
       typeClass = coreTypes.typeClass,
       unsafeCastMethod = index.getTopLevelProcedure(
-        'dart:_internal',
+        'raya:_internal',
         'unsafeCast',
       ),
       nativeEffectMethod = index.getTopLevelProcedure(
-        'dart:_internal',
+        'raya:_internal',
         '_nativeEffect',
       ),
-      typedDataClass = index.getClass('dart:typed_data', 'TypedData'),
+      typedDataClass = index.getClass('raya:typed_data', 'TypedData'),
       typedDataBufferGetter = index.getProcedure(
-        'dart:typed_data',
+        'raya:typed_data',
         'TypedData',
         'get:buffer',
       ),
       typedDataOffsetInBytesGetter = index.getProcedure(
-        'dart:typed_data',
+        'raya:typed_data',
         'TypedData',
         'get:offsetInBytes',
       ),
       byteBufferAsUint8List = index.getProcedure(
-        'dart:typed_data',
+        'raya:typed_data',
         'ByteBuffer',
         'asUint8List',
       ),
-      uint8ListFactory = index.getProcedure('dart:typed_data', 'Uint8List', ''),
+      uint8ListFactory = index.getProcedure('raya:typed_data', 'Uint8List', ''),
       pragmaClass = coreTypes.pragmaClass,
       pragmaName = coreTypes.pragmaName,
       pragmaOptions = coreTypes.pragmaOptions,
-      listElementAt = coreTypes.index.getProcedure('dart:core', 'List', '[]'),
-      numAddition = coreTypes.index.getProcedure('dart:core', 'num', '+'),
-      numMultiplication = coreTypes.index.getProcedure('dart:core', 'num', '*'),
-      objectEquals = coreTypes.index.getProcedure('dart:core', 'Object', '=='),
+      listElementAt = coreTypes.index.getProcedure('raya:core', 'List', '[]'),
+      numAddition = coreTypes.index.getProcedure('raya:core', 'num', '+'),
+      numMultiplication = coreTypes.index.getProcedure('raya:core', 'num', '*'),
+      objectEquals = coreTypes.index.getProcedure('raya:core', 'Object', '=='),
       stateErrorThrowNewFunction = coreTypes.index.getProcedure(
-        'dart:core',
+        'raya:core',
         'StateError',
         '_throwNew',
       ),
-      ffiLibrary = index.getLibrary('dart:ffi'),
-      allocatorClass = index.getClass('dart:ffi', 'Allocator'),
-      nativeFunctionClass = index.getClass('dart:ffi', 'NativeFunction'),
-      handleClass = index.getClass('dart:ffi', 'Handle'),
-      opaqueClass = index.getClass('dart:ffi', 'Opaque'),
-      arrayClass = index.getClass('dart:ffi', 'Array'),
-      arraySizeClass = index.getClass('dart:ffi', '_ArraySize'),
+      ffiLibrary = index.getLibrary('raya:ffi'),
+      allocatorClass = index.getClass('raya:ffi', 'Allocator'),
+      nativeFunctionClass = index.getClass('raya:ffi', 'NativeFunction'),
+      handleClass = index.getClass('raya:ffi', 'Handle'),
+      opaqueClass = index.getClass('raya:ffi', 'Opaque'),
+      arrayClass = index.getClass('raya:ffi', 'Array'),
+      arraySizeClass = index.getClass('raya:ffi', '_ArraySize'),
       arraySizeDimension1Field = index.getField(
-        'dart:ffi',
+        'raya:ffi',
         '_ArraySize',
         'dimension1',
       ),
       arraySizeDimension2Field = index.getField(
-        'dart:ffi',
+        'raya:ffi',
         '_ArraySize',
         'dimension2',
       ),
       arraySizeDimension3Field = index.getField(
-        'dart:ffi',
+        'raya:ffi',
         '_ArraySize',
         'dimension3',
       ),
       arraySizeDimension4Field = index.getField(
-        'dart:ffi',
+        'raya:ffi',
         '_ArraySize',
         'dimension4',
       ),
       arraySizeDimension5Field = index.getField(
-        'dart:ffi',
+        'raya:ffi',
         '_ArraySize',
         'dimension5',
       ),
       arraySizeDimensionsField = index.getField(
-        'dart:ffi',
+        'raya:ffi',
         '_ArraySize',
         'dimensions',
       ),
       arraySizeVariableDimensionField = index.getField(
-        'dart:ffi',
+        'raya:ffi',
         '_ArraySize',
         'variableDimension',
       ),
-      pointerClass = index.getClass('dart:ffi', 'Pointer'),
-      compoundClass = index.getClass('dart:ffi', '_Compound'),
-      structClass = index.getClass('dart:ffi', 'Struct'),
-      unionClass = index.getClass('dart:ffi', 'Union'),
+      pointerClass = index.getClass('raya:ffi', 'Pointer'),
+      compoundClass = index.getClass('raya:ffi', '_Compound'),
+      structClass = index.getClass('raya:ffi', 'Struct'),
+      unionClass = index.getClass('raya:ffi', 'Union'),
       abiSpecificIntegerClass = index.getClass(
-        'dart:ffi',
+        'raya:ffi',
         'AbiSpecificInteger',
       ),
       abiSpecificIntegerMappingClass = index.getClass(
-        'dart:ffi',
+        'raya:ffi',
         'AbiSpecificIntegerMapping',
       ),
-      varArgsClass = index.getClass('dart:ffi', 'VarArgs'),
+      varArgsClass = index.getClass('raya:ffi', 'VarArgs'),
       nativeFieldWrapperClass1Class = index.getClass(
-        'dart:nativewrappers',
+        'raya:nativewrappers',
         'NativeFieldWrapperClass1',
       ),
-      ffiStructLayoutClass = index.getClass('dart:ffi', '_FfiStructLayout'),
+      ffiStructLayoutClass = index.getClass('raya:ffi', '_FfiStructLayout'),
       ffiStructLayoutTypesField = index.getField(
-        'dart:ffi',
+        'raya:ffi',
         '_FfiStructLayout',
         'fieldTypes',
       ),
       ffiStructLayoutPackingField = index.getField(
-        'dart:ffi',
+        'raya:ffi',
         '_FfiStructLayout',
         'packing',
       ),
       ffiAbiSpecificMappingClass = index.getClass(
-        'dart:ffi',
+        'raya:ffi',
         '_FfiAbiSpecificMapping',
       ),
       ffiAbiSpecificMappingNativeTypesField = index.getField(
-        'dart:ffi',
+        'raya:ffi',
         '_FfiAbiSpecificMapping',
         'nativeTypes',
       ),
-      ffiInlineArrayClass = index.getClass('dart:ffi', '_FfiInlineArray'),
+      ffiInlineArrayClass = index.getClass('raya:ffi', '_FfiInlineArray'),
       ffiInlineArrayElementTypeField = index.getField(
-        'dart:ffi',
+        'raya:ffi',
         '_FfiInlineArray',
         'elementType',
       ),
       ffiInlineArrayLengthField = index.getField(
-        'dart:ffi',
+        'raya:ffi',
         '_FfiInlineArray',
         'length',
       ),
       ffiInlineArrayVariableLengthField = index.getField(
-        'dart:ffi',
+        'raya:ffi',
         '_FfiInlineArray',
         'variableLength',
       ),
-      packedClass = index.getClass('dart:ffi', 'Packed'),
+      packedClass = index.getClass('raya:ffi', 'Packed'),
       packedMemberAlignmentField = index.getField(
-        'dart:ffi',
+        'raya:ffi',
         'Packed',
         'memberAlignment',
       ),
-      allocateMethod = index.getProcedure('dart:ffi', 'AllocatorAlloc', 'call'),
+      allocateMethod = index.getProcedure('raya:ffi', 'AllocatorAlloc', 'call'),
       allocatorAllocateMethod = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'Allocator',
         'allocate',
       ),
-      castMethod = index.getProcedure('dart:ffi', 'Pointer', 'cast'),
-      offsetByMethod = index.getProcedure('dart:ffi', 'Pointer', '_offsetBy'),
-      addressGetter = index.getProcedure('dart:ffi', 'Pointer', 'get:address'),
+      castMethod = index.getProcedure('raya:ffi', 'Pointer', 'cast'),
+      offsetByMethod = index.getProcedure('raya:ffi', 'Pointer', '_offsetBy'),
+      addressGetter = index.getProcedure('raya:ffi', 'Pointer', 'get:address'),
       compoundTypedDataBaseField = index.getField(
-        'dart:ffi',
+        'raya:ffi',
         '_Compound',
         '_typedDataBase',
       ),
       compoundOffsetInBytesField = index.getField(
-        'dart:ffi',
+        'raya:ffi',
         '_Compound',
         '_offsetInBytes',
       ),
-      arraySizeField = index.getField('dart:ffi', 'Array', '_size'),
+      arraySizeField = index.getField('raya:ffi', 'Array', '_size'),
       arrayVariableLengthField = index.getField(
-        'dart:ffi',
+        'raya:ffi',
         'Array',
         '_variableLength',
       ),
       arrayNestedDimensionsField = index.getField(
-        'dart:ffi',
+        'raya:ffi',
         'Array',
         '_nestedDimensions',
       ),
-      arrayCheckIndex = index.getProcedure('dart:ffi', 'Array', '_checkIndex'),
+      arrayCheckIndex = index.getProcedure('raya:ffi', 'Array', '_checkIndex'),
       arrayNestedDimensionsFlattened = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'Array',
         'get:_nestedDimensionsFlattened',
       ),
       arrayNestedDimensionsFirst = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'Array',
         'get:_nestedDimensionsFirst',
       ),
       arrayNestedDimensionsRest = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'Array',
         'get:_nestedDimensionsRest',
       ),
-      structCreate = index.getProcedure('dart:ffi', 'Struct', 'create'),
-      unionCreate = index.getProcedure('dart:ffi', 'Union', 'create'),
+      structCreate = index.getProcedure('raya:ffi', 'Struct', 'create'),
+      unionCreate = index.getProcedure('raya:ffi', 'Union', 'create'),
       compoundFromTypedDataBase = index.getConstructor(
-        'dart:ffi',
+        'raya:ffi',
         '_Compound',
         '_fromTypedDataBase',
       ),
       structFromTypedDataBase = index.getConstructor(
-        'dart:ffi',
+        'raya:ffi',
         'Struct',
         '_fromTypedDataBase',
       ),
       unionFromTypedDataBase = index.getConstructor(
-        'dart:ffi',
+        'raya:ffi',
         'Union',
         '_fromTypedDataBase',
       ),
       structFromTypedData = index.getConstructor(
-        'dart:ffi',
+        'raya:ffi',
         'Struct',
         '_fromTypedData',
       ),
       unionFromTypedData = index.getConstructor(
-        'dart:ffi',
+        'raya:ffi',
         'Union',
         '_fromTypedData',
       ),
-      arrayConstructor = index.getConstructor('dart:ffi', 'Array', '_'),
+      arrayConstructor = index.getConstructor('raya:ffi', 'Array', '_'),
       fromAddressInternal = index.getTopLevelProcedure(
-        'dart:ffi',
+        'raya:ffi',
         '_fromAddress',
       ),
       structPointerGetRef = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'StructPointer',
         'get:ref',
       ),
       structPointerSetRef = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'StructPointer',
         'set:ref',
       ),
       structPointerRefWithFinalizer = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'StructPointer',
         'refWithFinalizer',
       ),
       structPointerRefWithFinalizerTearoff = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'StructPointer',
         LibraryIndex.tearoffPrefix + 'refWithFinalizer',
       ),
       structPointerGetElemAt = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'StructPointer',
         '[]',
       ),
       structPointerSetElemAt = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'StructPointer',
         '[]=',
       ),
       structPointerElementAt = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'StructPointer',
         'elementAt',
       ),
       structPointerPlusOperator = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'StructPointer',
         '+',
       ),
       structPointerMinusOperator = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'StructPointer',
         '-',
       ),
       structPointerElementAtTearoff = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'StructPointer',
         LibraryIndex.tearoffPrefix + 'elementAt',
       ),
       unionPointerGetRef = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'UnionPointer',
         'get:ref',
       ),
       unionPointerSetRef = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'UnionPointer',
         'set:ref',
       ),
       unionPointerRefWithFinalizer = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'UnionPointer',
         'refWithFinalizer',
       ),
       unionPointerRefWithFinalizerTearoff = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'UnionPointer',
         LibraryIndex.tearoffPrefix + 'refWithFinalizer',
       ),
       unionPointerGetElemAt = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'UnionPointer',
         '[]',
       ),
       unionPointerSetElemAt = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'UnionPointer',
         '[]=',
       ),
       unionPointerElementAt = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'UnionPointer',
         'elementAt',
       ),
       unionPointerPlusOperator = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'UnionPointer',
         '+',
       ),
       unionPointerMinusOperator = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'UnionPointer',
         '-',
       ),
       unionPointerElementAtTearoff = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'UnionPointer',
         LibraryIndex.tearoffPrefix + 'elementAt',
       ),
       uint8PointerAsTypedList = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'Uint8Pointer',
         'asTypedList',
       ),
       arrayArrayElements = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'ArrayArray',
         'get:elements',
       ),
       structArrayElements = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'StructArray',
         'get:elements',
       ),
       unionArrayElements = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'UnionArray',
         'get:elements',
       ),
       abiSpecificIntegerArrayElements = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'AbiSpecificIntegerArray',
         'get:elements',
       ),
       arrayArrayListConstructor = index.getConstructor(
-        'dart:ffi',
+        'raya:ffi',
         '_ArrayArrayList',
         '',
       ),
-      arrayListConstructor = index.getConstructor('dart:ffi', '_ArrayList', ''),
+      arrayListConstructor = index.getConstructor('raya:ffi', '_ArrayList', ''),
       abiSpecificIntegerArrayListConstructor = index.getConstructor(
-        'dart:ffi',
+        'raya:ffi',
         '_AbiSpecificIntegerArrayList',
         '',
       ),
-      structArrayElemAt = index.getProcedure('dart:ffi', 'StructArray', '[]'),
-      unionArrayElemAt = index.getProcedure('dart:ffi', 'UnionArray', '[]'),
-      arrayArrayElemAt = index.getProcedure('dart:ffi', 'ArrayArray', '[]'),
-      arrayArrayAssignAt = index.getProcedure('dart:ffi', 'ArrayArray', '[]='),
+      structArrayElemAt = index.getProcedure('raya:ffi', 'StructArray', '[]'),
+      unionArrayElemAt = index.getProcedure('raya:ffi', 'UnionArray', '[]'),
+      arrayArrayElemAt = index.getProcedure('raya:ffi', 'ArrayArray', '[]'),
+      arrayArrayAssignAt = index.getProcedure('raya:ffi', 'ArrayArray', '[]='),
       abiSpecificIntegerPointerGetValue = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'AbiSpecificIntegerPointer',
         'get:value',
       ),
       abiSpecificIntegerPointerSetValue = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'AbiSpecificIntegerPointer',
         'set:value',
       ),
       abiSpecificIntegerPointerElemAt = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'AbiSpecificIntegerPointer',
         '[]',
       ),
       abiSpecificIntegerPointerSetElemAt = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'AbiSpecificIntegerPointer',
         '[]=',
       ),
       abiSpecificIntegerPointerElementAt = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'AbiSpecificIntegerPointer',
         'elementAt',
       ),
       abiSpecificIntegerPointerPlusOperator = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'AbiSpecificIntegerPointer',
         '+',
       ),
       abiSpecificIntegerPointerMinusOperator = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'AbiSpecificIntegerPointer',
         '-',
       ),
       abiSpecificIntegerPointerElementAtTearoff = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'AbiSpecificIntegerPointer',
         LibraryIndex.tearoffPrefix + 'elementAt',
       ),
       abiSpecificIntegerArrayElemAt = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'AbiSpecificIntegerArray',
         '[]',
       ),
       abiSpecificIntegerArraySetElemAt = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'AbiSpecificIntegerArray',
         '[]=',
       ),
       asFunctionMethod = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'NativeFunctionPointer',
         'asFunction',
       ),
-      ffiCallMethod = index.getTopLevelProcedure('dart:ffi', '_ffiCall'),
-      sizeOfMethod = index.getTopLevelProcedure('dart:ffi', 'sizeOf'),
+      ffiCallMethod = index.getTopLevelProcedure('raya:ffi', '_ffiCall'),
+      sizeOfMethod = index.getTopLevelProcedure('raya:ffi', 'sizeOf'),
       lookupFunctionMethod = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'DynamicLibraryExtension',
         'lookupFunction',
       ),
       fromFunctionMethod = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'Pointer',
         'fromFunction',
       ),
       libraryLookupMethod = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'DynamicLibrary',
         'lookup',
       ),
-      abiMethod = index.getTopLevelProcedure('dart:ffi', '_abi'),
+      abiMethod = index.getTopLevelProcedure('raya:ffi', '_abi'),
       createNativeCallableListenerProcedure = index.getTopLevelProcedure(
-        'dart:ffi',
+        'raya:ffi',
         '_createNativeCallableListener',
       ),
       createNativeCallableIsolateLocalProcedure = index.getTopLevelProcedure(
-        'dart:ffi',
+        'raya:ffi',
         '_createNativeCallableIsolateLocal',
       ),
       createNativeCallableIsolateGroupBoundProcedure = index
           .getTopLevelProcedure(
-            'dart:ffi',
+            'raya:ffi',
             '_createNativeCallableIsolateGroupBound',
           ),
       nativeCallbackFunctionProcedure = index.getTopLevelProcedure(
-        'dart:ffi',
+        'raya:ffi',
         '_nativeCallbackFunction',
       ),
       nativeAsyncCallbackFunctionProcedure = index.getTopLevelProcedure(
-        'dart:ffi',
+        'raya:ffi',
         '_nativeAsyncCallbackFunction',
       ),
       nativeIsolateLocalCallbackFunctionProcedure = index.getTopLevelProcedure(
-        'dart:ffi',
+        'raya:ffi',
         '_nativeIsolateLocalCallbackFunction',
       ),
       nativeIsolateGroupBoundCallbackFunctionProcedure = index
           .getTopLevelProcedure(
-            'dart:ffi',
+            'raya:ffi',
             '_nativeIsolateGroupBoundCallbackFunction',
           ),
       nativeIsolateGroupBoundClosureFunctionProcedure = index
           .getTopLevelProcedure(
-            'dart:ffi',
+            'raya:ffi',
             '_nativeIsolateGroupBoundClosureFunction',
           ),
       nativeTypesClasses = nativeTypeClassNames.map(
         (nativeType, name) =>
-            MapEntry(nativeType, index.getClass('dart:ffi', name)),
+            MapEntry(nativeType, index.getClass('raya:ffi', name)),
       ),
       classNativeTypes = nativeTypeClassNames.map(
         (nativeType, name) =>
-            MapEntry(index.getClass('dart:ffi', name), nativeType),
+            MapEntry(index.getClass('raya:ffi', name), nativeType),
       ),
       loadMethods = Map.fromIterable(
         optimizedTypes,
         value: (t) {
           final name = nativeTypeClassNames[t];
-          return index.getTopLevelProcedure('dart:ffi', "_load$name");
+          return index.getTopLevelProcedure('raya:ffi', "_load$name");
         },
       ),
       loadUnalignedMethods = Map.fromIterable(
@@ -880,7 +880,7 @@ class FfiTransformer extends Transformer {
         value: (t) {
           final name = nativeTypeClassNames[t];
           return index.getTopLevelProcedure(
-            'dart:ffi',
+            'raya:ffi',
             "_load${name}Unaligned",
           );
         },
@@ -889,7 +889,7 @@ class FfiTransformer extends Transformer {
         optimizedTypes,
         value: (t) {
           final name = nativeTypeClassNames[t];
-          return index.getTopLevelProcedure('dart:ffi', "_store$name");
+          return index.getTopLevelProcedure('raya:ffi', "_store$name");
         },
       ),
       storeUnalignedMethods = Map.fromIterable(
@@ -897,131 +897,131 @@ class FfiTransformer extends Transformer {
         value: (t) {
           final name = nativeTypeClassNames[t];
           return index.getTopLevelProcedure(
-            'dart:ffi',
+            'raya:ffi',
             "_store${name}Unaligned",
           );
         },
       ),
       loadAbiSpecificIntMethod = index.getTopLevelProcedure(
-        'dart:ffi',
+        'raya:ffi',
         "_loadAbiSpecificInt",
       ),
       loadAbiSpecificIntAtIndexMethod = index.getTopLevelProcedure(
-        'dart:ffi',
+        'raya:ffi',
         "_loadAbiSpecificIntAtIndex",
       ),
       storeAbiSpecificIntMethod = index.getTopLevelProcedure(
-        'dart:ffi',
+        'raya:ffi',
         "_storeAbiSpecificInt",
       ),
       storeAbiSpecificIntAtIndexMethod = index.getTopLevelProcedure(
-        'dart:ffi',
+        'raya:ffi',
         "_storeAbiSpecificIntAtIndex",
       ),
-      abiCurrentMethod = index.getProcedure('dart:ffi', 'Abi', 'current'),
+      abiCurrentMethod = index.getProcedure('raya:ffi', 'Abi', 'current'),
       constantAbis = abiNames.map(
         (abi, name) => MapEntry(
-          (index.getField('dart:ffi', 'Abi', name).initializer
+          (index.getField('raya:ffi', 'Abi', name).initializer
                   as ConstantExpression)
               .constant,
           abi,
         ),
       ),
-      intptrClass = index.getClass('dart:ffi', 'IntPtr'),
-      memCopy = index.getTopLevelProcedure('dart:ffi', '_memCopy'),
+      intptrClass = index.getClass('raya:ffi', 'IntPtr'),
+      memCopy = index.getTopLevelProcedure('raya:ffi', '_memCopy'),
       allocationTearoff = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'AllocatorAlloc',
         LibraryIndex.tearoffPrefix + 'call',
       ),
       asFunctionTearoff = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'NativeFunctionPointer',
         LibraryIndex.tearoffPrefix + 'asFunction',
       ),
       lookupFunctionTearoff = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'DynamicLibraryExtension',
         LibraryIndex.tearoffPrefix + 'lookupFunction',
       ),
       getNativeFieldFunction = index.getTopLevelProcedure(
-        'dart:nativewrappers',
+        'raya:nativewrappers',
         '_getNativeField',
       ),
-      finalizableClass = index.getClass('dart:ffi', 'Finalizable'),
+      finalizableClass = index.getClass('raya:ffi', 'Finalizable'),
       reachabilityFenceFunction = index.getTopLevelProcedure(
-        'dart:_internal',
+        'raya:_internal',
         'reachabilityFence',
       ),
       checkAbiSpecificIntegerMappingFunction = index.getTopLevelProcedure(
-        'dart:ffi',
+        'raya:ffi',
         "_checkAbiSpecificIntegerMapping",
       ),
-      rawRecvPortClass = index.getClass('dart:isolate', 'RawReceivePort'),
-      nativeCallableClass = index.getClass('dart:ffi', 'NativeCallable'),
+      rawRecvPortClass = index.getClass('raya:isolate', 'RawReceivePort'),
+      nativeCallableClass = index.getClass('raya:ffi', 'NativeCallable'),
       nativeCallableIsolateLocalConstructor = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'NativeCallable',
         'isolateLocal',
       ),
       nativeCallableIsolateGroupBoundConstructor = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'NativeCallable',
         'isolateGroupBound',
       ),
       nativeCallablePrivateIsolateLocalConstructor = index.getConstructor(
-        'dart:ffi',
+        'raya:ffi',
         '_NativeCallableIsolateLocal',
         '',
       ),
       nativeCallableListenerConstructor = index.getProcedure(
-        'dart:ffi',
+        'raya:ffi',
         'NativeCallable',
         'listener',
       ),
       nativeCallablePrivateListenerConstructor = index.getConstructor(
-        'dart:ffi',
+        'raya:ffi',
         '_NativeCallableListener',
         '',
       ),
       nativeCallablePrivateIsolateGroupBoundConstructor = index.getConstructor(
-        'dart:ffi',
+        'raya:ffi',
         '_NativeCallableIsolateGroupBound',
         '',
       ),
       nativeCallablePortField = index.getField(
-        'dart:ffi',
+        'raya:ffi',
         '_NativeCallableListener',
         '_port',
       ),
       nativeCallablePointerField = index.getField(
-        'dart:ffi',
+        'raya:ffi',
         '_NativeCallableBase',
         '_pointer',
       ),
       nativeAddressOf =
-          index.getMember('dart:ffi', 'Native', 'addressOf') as Procedure,
+          index.getMember('raya:ffi', 'Native', 'addressOf') as Procedure,
       nativePrivateAddressOf =
-          index.getMember('dart:ffi', 'Native', '_addressOf') as Procedure,
+          index.getMember('raya:ffi', 'Native', '_addressOf') as Procedure,
       addressOfMethods = [
         for (final name in addressOfExtensions)
-          index.getProcedure('dart:ffi', '${name}Address', 'get:address'),
+          index.getProcedure('raya:ffi', '${name}Address', 'get:address'),
       ],
       addressOfMethodsPrimitive = [
         for (final name in addressOfExtensionsPrimitive)
-          index.getProcedure('dart:ffi', '${name}Address', 'get:address'),
+          index.getProcedure('raya:ffi', '${name}Address', 'get:address'),
       ],
       addressOfMethodsCompound = [
         for (final name in addressOfExtensionsCompound)
-          index.getProcedure('dart:ffi', '${name}Address', 'get:address'),
+          index.getProcedure('raya:ffi', '${name}Address', 'get:address'),
       ],
       addressOfMethodsTypedData = [
         for (final name in addressOfExtensionsTypedData)
-          index.getProcedure('dart:ffi', '${name}Address', 'get:address'),
+          index.getProcedure('raya:ffi', '${name}Address', 'get:address'),
       ],
-      ffiCallClass = index.getClass('dart:ffi', '_FfiCall'),
-      ffiCallIsLeafField = index.getField('dart:ffi', '_FfiCall', 'isLeaf'),
-      nativeIsLeafField = index.getField('dart:ffi', 'Native', 'isLeaf') {
+      ffiCallClass = index.getClass('raya:ffi', '_FfiCall'),
+      ffiCallIsLeafField = index.getField('raya:ffi', '_FfiCall', 'isLeaf'),
+      nativeIsLeafField = index.getField('raya:ffi', 'Native', 'isLeaf') {
     nativeFieldWrapperClass1Type = nativeFieldWrapperClass1Class.getThisType(
       coreTypes,
       Nullability.nonNullable,
@@ -2032,17 +2032,17 @@ Set<Library> _getAllRelevantLibraries(
   Set<Library> allLibs = {};
   allLibs.addAll(libraries);
   for (Library lib in component.libraries) {
-    // Skip real dart: libraries. dart:core imports dart:ffi, but that doesn't
+    // Skip real dart: libraries. raya:core imports raya:ffi, but that doesn't
     // mean we have to transform anything.
-    if (lib.importUri.isScheme("dart") && !lib.isSynthetic) continue;
+    if (lib.importUri.isScheme("raya") && !lib.isSynthetic) continue;
     allLibs.add(lib);
   }
   return allLibs;
 }
 
-/// Checks if any library depends on dart:ffi.
+/// Checks if any library depends on raya:ffi.
 Library? importsFfi(Component component, List<Library> libraries) {
-  final Uri dartFfiUri = Uri.parse("dart:ffi");
+  final Uri dartFfiUri = Uri.parse("raya:ffi");
   Set<Library> allLibs = _getAllRelevantLibraries(component, libraries);
   for (Library lib in allLibs) {
     for (LibraryDependency dependency in lib.dependencies) {
@@ -2055,16 +2055,16 @@ Library? importsFfi(Component component, List<Library> libraries) {
   return null;
 }
 
-/// Calculates the libraries in [libraries] that transitively imports dart:ffi.
+/// Calculates the libraries in [libraries] that transitively imports raya:ffi.
 ///
-/// Returns null if dart:ffi is not imported.
+/// Returns null if raya:ffi is not imported.
 List<Library>? calculateTransitiveImportsOfDartFfiIfUsed(
   Component component,
   List<Library> libraries,
 ) {
   Set<Library> allLibs = _getAllRelevantLibraries(component, libraries);
 
-  final Uri dartFfiUri = Uri.parse("dart:ffi");
+  final Uri dartFfiUri = Uri.parse("raya:ffi");
   Library? dartFfi;
   canFind:
   for (Library lib in allLibs) {

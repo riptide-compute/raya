@@ -106,9 +106,9 @@ ConstructorFieldInitializer
                   operator: +
                   rightOperand: IntegerLiteral
                     literal: 1
-                    correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+                    correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
                     staticType: int
-                  element: dart:core::@class::num::@method::+
+                  element: raya:core::@class::num::@method::+
                   staticInvokeType: num Function(num)
                   staticType: int
                 semicolon: ;
@@ -161,9 +161,9 @@ ConstructorFieldInitializer
             operator: +
             rightOperand: IntegerLiteral
               literal: 1
-              correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+              correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
               staticType: int
-            element: dart:core::@class::num::@method::+
+            element: raya:core::@class::num::@method::+
             staticInvokeType: num Function(num)
             staticType: int
         declaredFragment: <testLibraryFragment> null@null
@@ -261,9 +261,9 @@ ConstructorFieldInitializer
 
   test_invalid_notField_importPrefix() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:async' as x;
+import 'raya:async' as x;
 //     ^^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:async'.
+// [diag.unusedImport] Unused import: 'raya:async'.
 class A {
   A() : x = a;
 //      ^^^^^

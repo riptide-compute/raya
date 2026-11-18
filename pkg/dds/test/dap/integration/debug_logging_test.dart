@@ -87,9 +87,9 @@ main() {
       );
     });
 
-    test('prints messages from dart:developer log()', () async {
+    test('prints messages from raya:developer log()', () async {
       final testFile = dap.createTestFile(r'''
-import 'dart:developer';
+import 'raya:developer';
 
 void main(List<String> args) async {
   log('this is a test\nacross two lines');
@@ -110,12 +110,12 @@ void main(List<String> args) async {
       ]);
     });
 
-    test('prints long messages from dart:developer log()', () async {
+    test('prints long messages from raya:developer log()', () async {
       // Make a long message that's more than 255 chars (where the VM truncates
       // log strings by default).
       final longMessage = 'this is a test' * 20;
       final testFile = dap.createTestFile('''
-import 'dart:developer';
+import 'raya:developer';
 
 void main(List<String> args) async {
   log('$longMessage');
@@ -151,7 +151,7 @@ void main(List<String> args) async {
       //     value of the future's type
       final longMessage = 'this is a test' * 20;
       final testFile = dap.createTestFile('''
-import 'dart:developer';
+import 'raya:developer';
 
 void main(List<String> args) async {
   log('$longMessage');

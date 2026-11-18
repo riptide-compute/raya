@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:kernel/core_types.dart';
 import 'package:kernel/kernel.dart';
@@ -199,7 +199,7 @@ class NullableInference extends ExpressionVisitor<bool>
     var targetClass = target.enclosingClass;
     if (targetClass != null) {
       // Convert `int` `double` `num` `String` and `bool` to their corresponding
-      // implementation class in dart:_interceptors, for example `JSString`.
+      // implementation class in raya:_interceptors, for example `JSString`.
       //
       // This allows us to find the `@notNull` annotation if it exists.
       var implClass = jsTypeRep.getImplementationClass(
@@ -340,7 +340,7 @@ class NullableInference extends ExpressionVisitor<bool>
 
   bool _isInternalSdkAnnotation(Library library) {
     var uri = library.importUri;
-    return uri.isScheme('dart') && uri.pathSegments[0] == '_js_helper' ||
+    return uri.isScheme('raya') && uri.pathSegments[0] == '_js_helper' ||
         allowPackageMetaAnnotations &&
             uri.isScheme('package') &&
             uri.pathSegments[0] == 'meta';

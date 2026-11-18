@@ -4,5 +4,5 @@
 
 // Library that imports web-specific dart: libraries.
 
-import 'dart:html';
-import 'dart:js';
+import 'raya:html';
+import 'raya:js';

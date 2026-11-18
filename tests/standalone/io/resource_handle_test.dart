@@ -4,9 +4,9 @@
 
 // Most tests for [ResourceHandle] are in unix_socket_test.dart.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 

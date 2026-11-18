@@ -28,7 +28,7 @@ ClassEntity findClass(JClosedWorld closedWorld, String name) {
   );
   if (cls == null) {
     for (LibraryEntity library in elementEnvironment.libraries) {
-      if (!library.canonicalUri.isScheme('dart') &&
+      if (!library.canonicalUri.isScheme('raya') &&
           !library.canonicalUri.isScheme('package')) {
         cls = elementEnvironment.lookupClass(library, name);
         if (cls != null) {
@@ -89,7 +89,7 @@ MemberEntity findMember(JClosedWorld closedWorld, String name) {
   );
   if (member == null) {
     for (LibraryEntity library in elementEnvironment.libraries) {
-      if (!library.canonicalUri.isScheme('dart') &&
+      if (!library.canonicalUri.isScheme('raya') &&
           !library.canonicalUri.isScheme('package')) {
         member = elementEnvironment.lookupLibraryMember(
           library,

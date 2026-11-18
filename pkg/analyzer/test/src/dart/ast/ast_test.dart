@@ -1498,7 +1498,7 @@ class B {}
     var node = await coveringNode('''
 library myLib;
 ^
-import 'dart:core';
+import 'raya:core';
 ''');
     node as CompilationUnit;
   }

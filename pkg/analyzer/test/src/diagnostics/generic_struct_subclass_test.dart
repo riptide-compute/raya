@@ -16,7 +16,7 @@ main() {
 class GenericStructSubclassTest extends PubPackageResolutionTest {
   test_genericStruct() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 final class S<T> extends Struct {
 //          ^
 // [diag.genericStructSubclass] The class 'S' can't extend 'Struct' or 'Union' because 'S' is generic.
@@ -27,7 +27,7 @@ final class S<T> extends Struct {
 
   test_genericUnion() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 final class S<T> extends Union {
 //          ^
 // [diag.genericStructSubclass] The class 'S' can't extend 'Struct' or 'Union' because 'S' is generic.
@@ -38,7 +38,7 @@ final class S<T> extends Union {
 
   test_validStruct() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 final class S extends Struct {
   external Pointer notEmpty;
 }

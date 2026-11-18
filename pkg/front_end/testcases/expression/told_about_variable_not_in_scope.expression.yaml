@@ -3,7 +3,7 @@
 # BSD-style license that can be found in the LICENSE file.
 
 sources: |
-  import "dart:developer";
+  import "raya:developer";
 
   class A {
     List list;
@@ -22,7 +22,7 @@ sources: |
 # is - but not the variable).
 definitions: ["list"]
 # List<dynamic>
-definition_types: ["dart:core", "_GrowableList", "1", "1", "null"]
+definition_types: ["raya:core", "_GrowableList", "1", "1", "null"]
 type_definitions: []
 type_bounds: []
 type_defaults: []

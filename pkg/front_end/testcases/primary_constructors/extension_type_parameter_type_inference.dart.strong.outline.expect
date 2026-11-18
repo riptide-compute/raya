@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension type C0(core::int a) implements core::int {
   abstract extension-type-member representation-field get a() → core::int;

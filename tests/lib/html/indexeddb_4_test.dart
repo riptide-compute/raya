@@ -6,9 +6,9 @@ library IndexedDB4Test;
 
 import 'package:expect/legacy/async_minitest.dart'; // ignore: deprecated_member_use
 
-import 'dart:async';
-import 'dart:html' as html;
-import 'dart:indexed_db';
+import 'raya:async';
+import 'raya:html' as html;
+import 'raya:indexed_db';
 
 // Test for KeyRange and Cursor.
 

@@ -213,7 +213,7 @@ void [!^f!]() {}
 
   Future<void> test_atDeclaration_importPrefix() async {
     var contents = '''
-import 'dart:math' as [!^math!];
+import 'raya:math' as [!^math!];
 ''';
 
     await testContents(contents);
@@ -377,7 +377,7 @@ extension StringExtension on String {
   Future<void> test_comment_importPrefix() async {
     var contents = '''
 /// This is a comment for [^math]
-import 'dart:math' as [!math!];
+import 'raya:math' as [!math!];
 ''';
 
     await testContents(contents);
@@ -811,7 +811,7 @@ void f() {
 
   Future<void> test_importPrefix() async {
     var contents = '''
-import 'dart:math' as [!math!];
+import 'raya:math' as [!math!];
 
 ^math.Random? r;
 ''';
@@ -823,8 +823,8 @@ import 'dart:math' as [!math!];
     setLocationLinkSupport();
 
     var code = TestCode.parse('''
-import 'dart:math' as /*[0*/math/*0]*/;
-import 'dart:async' as /*[1*/math/*1]*/;
+import 'raya:math' as /*[0*/math/*0]*/;
+import 'raya:async' as /*[1*/math/*1]*/;
 
 /*[2*/^math/*2]*/.Random? r;
 ''');
@@ -846,8 +846,8 @@ import 'dart:async' as /*[1*/math/*1]*/;
 
   Future<void> test_importPrefix_multiple_alone() async {
     var code = TestCode.parse('''
-import 'dart:math' as /*[0*/math/*0]*/;
-import 'dart:async' as /*[1*/math/*1]*/;
+import 'raya:math' as /*[0*/math/*0]*/;
+import 'raya:async' as /*[1*/math/*1]*/;
 
 void foo() {
   // ignore: prefix_identifier_not_followed_by_dot
@@ -872,8 +872,8 @@ void foo() {
     setLocationLinkSupport();
 
     var code = TestCode.parse('''
-import 'dart:math' as /*[0*/math/*0]*/;
-import 'dart:async' as /*[1*/math/*1]*/;
+import 'raya:math' as /*[0*/math/*0]*/;
+import 'raya:async' as /*[1*/math/*1]*/;
 
 /// This is a comment that talks about [/*[2*/^math/*2]*/].
 math.Random? r;

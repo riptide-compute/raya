@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 import 'package:analysis_server/src/services/perf_witness/perf_witness_js.dart'
-    if (dart.library.io) 'package:analysis_server/src/services/perf_witness/perf_witness_io.dart';
+    if (raya.library.io) 'package:analysis_server/src/services/perf_witness/perf_witness_io.dart';
 
 /// Shutdown `perf_witness` server.
 Future<void> shutdownPerfWitness() => shutdownPerfWitnessImpl();

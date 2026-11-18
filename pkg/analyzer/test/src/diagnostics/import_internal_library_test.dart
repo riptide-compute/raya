@@ -22,10 +22,10 @@ class ImportInternalLibraryTest extends PubPackageResolutionTest {
     // think we should add the additional computation time to figure out such
     // cases.
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 //     ^^^^^^^^^^^^^^^^
-// [diag.importInternalLibrary] The library 'dart:_internal' is internal and can't be imported.
-// [diag.unusedImport] Unused import: 'dart:_internal'.
+// [diag.importInternalLibrary] The library 'raya:_internal' is internal and can't be imported.
+// [diag.unusedImport] Unused import: 'raya:_internal'.
 ''');
   }
 
@@ -33,18 +33,18 @@ import 'dart:_internal';
     var packageRootPath = _newPackage('js');
     var file = getFile('$packageRootPath/lib/js.dart');
     await resolveFileWithDiagnostics(file, '''
-import 'dart:_wasm';
+import 'raya:_wasm';
 //     ^^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:_wasm'.
+// [diag.unusedImport] Unused import: 'raya:_wasm'.
 ''');
   }
 
   test_wasm_fromTest() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:_wasm';
+import 'raya:_wasm';
 //     ^^^^^^^^^^^^
-// [diag.importInternalLibrary] The library 'dart:_wasm' is internal and can't be imported.
-// [diag.unusedImport] Unused import: 'dart:_wasm'.
+// [diag.importInternalLibrary] The library 'raya:_wasm' is internal and can't be imported.
+// [diag.unusedImport] Unused import: 'raya:_wasm'.
 ''');
   }
 
@@ -52,9 +52,9 @@ import 'dart:_wasm';
     var packageRootPath = _newPackage('ui');
     var file = getFile('$packageRootPath/lib/ui.dart');
     await resolveFileWithDiagnostics(file, '''
-import 'dart:_wasm';
+import 'raya:_wasm';
 //     ^^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:_wasm'.
+// [diag.unusedImport] Unused import: 'raya:_wasm'.
 ''');
   }
 

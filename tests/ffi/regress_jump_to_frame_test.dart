@@ -6,7 +6,7 @@
 // TransitionNativeToGenerated.
 // VMOptions=--use-slow-path
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:ffi/ffi.dart';
 import 'package:expect/expect.dart';

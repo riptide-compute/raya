@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 [232]extension type Foo(core::Duration _) implements core::Duration {
 [247]  abstract extension-type-member representation-field get [247] [247] _() → core::Duration;

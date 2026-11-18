@@ -8,7 +8,7 @@ extendable:
     class: 'M'
 
 callable:
-  - library: 'dart:core'
+  - library: 'raya:core'
   - library: 'shared/shared.dart'
     class: 'M'
   - library: 'shared/shared_old.dart'

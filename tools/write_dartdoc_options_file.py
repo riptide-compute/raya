@@ -40,7 +40,7 @@ def Main(argv):
           url: https://pub.dev/documentation/web/latest/
           docs: >-
             This package exposes browser APIs. It's intended to replace
-            dart:html and similar Dart SDK libraries. It will support access to
+            raya:html and similar Dart SDK libraries. It will support access to
             browser APIs from Dart code compiled to either JavaScript or
             WebAssembly.
   linkToSource:

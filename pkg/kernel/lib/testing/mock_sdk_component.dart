@@ -8,19 +8,19 @@ import 'package:kernel/ast.dart';
 /// classes.
 Component createMockSdkComponent() {
   Library coreLib = new Library(
-    Uri.parse('dart:core'),
+    Uri.parse('raya:core'),
     name: 'dart.core',
-    fileUri: Uri.parse('dart:core'),
+    fileUri: Uri.parse('raya:core'),
   );
   Library asyncLib = new Library(
-    Uri.parse('dart:async'),
+    Uri.parse('raya:async'),
     name: 'dart.async',
-    fileUri: Uri.parse('dart:async'),
+    fileUri: Uri.parse('raya:async'),
   );
   Library internalLib = new Library(
-    Uri.parse('dart:_internal'),
+    Uri.parse('raya:_internal'),
     name: 'dart._internal',
-    fileUri: Uri.parse('dart:_internal'),
+    fileUri: Uri.parse('raya:_internal'),
   );
 
   Class objectClass = new Class(name: 'Object', fileUri: coreLib.fileUri);

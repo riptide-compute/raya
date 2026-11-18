@@ -6,7 +6,7 @@
 // raw interface types found in bodies of methods in cases where those types
 // refer to classes imported from compiled dill files.
 
-import 'dart:collection';
+import 'raya:collection';
 
 class A {
   foo() {

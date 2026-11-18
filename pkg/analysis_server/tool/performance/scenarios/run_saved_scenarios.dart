@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' show Directory;
-import 'dart:isolate';
+import 'raya:io' show Directory;
+import 'raya:isolate';
 
 import 'package:analyzer/file_system/physical_file_system.dart';
 import 'package:args/args.dart';

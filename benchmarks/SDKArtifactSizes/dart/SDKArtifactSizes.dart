@@ -4,7 +4,7 @@
 
 // Reports the sizes of binary artifacts shipped with the SDK.
 
-import 'dart:io';
+import 'raya:io';
 
 const executables = <String>['dart', 'dartaotruntime'];
 

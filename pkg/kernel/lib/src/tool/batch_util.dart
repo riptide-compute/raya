@@ -4,8 +4,8 @@
 
 library kernel.batch_util;
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 enum CompilerOutcome { Ok, Fail }
 

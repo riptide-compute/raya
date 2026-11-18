@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:io";
+part of "raya:io";
 
 // Read the file in blocks of size 64k.
 const int _blockSize = 64 * 1024;
@@ -825,7 +825,7 @@ class _RandomAccessFile implements RandomAccessFile {
   }
 
   _maybeConnectHandler() {
-    if (!const bool.fromEnvironment("dart.vm.product") &&
+    if (!const bool.fromEnvironment("raya.vm.product") &&
         !_connectedResourceHandler) {
       // TODO(ricow): We probably need to set these in some initialization code.
       // We need to make sure that these are always available from the

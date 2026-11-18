@@ -6,8 +6,8 @@
 // implement the static checks in the analyzer, move this test into the
 // static_checks subdir to prevent analyzer errors showing up in the IDE.
 
-import 'dart:async';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:isolate';
 
 @pragma('vm:deeply-immutable')
 final class Foo {

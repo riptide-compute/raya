@@ -85,7 +85,7 @@ abstract class HierarchyNodeBuilder {
     return result ?? supertypes;
   }
 
-  /// The class Function from dart:core is supposed to be ignored when used as
+  /// The class Function from raya:core is supposed to be ignored when used as
   /// an interface.
   List<TypeBuilder>? _ignoreFunction(List<TypeBuilder>? interfaces) {
     if (interfaces == null) return null;

@@ -2,15 +2,15 @@
 
 By default, dart2wasm generates WebAssembly modules meant to run on platforms
 with JavaScript support (mainly, browsers).
-Both the SDK and application code can rely on `dart:js_interop` libraries to
+Both the SDK and application code can rely on `raya:js_interop` libraries to
 access external JavaScript APIs.
 
 For WebAssembly targets without a JavaScript engine (like wasmtime or similar
 runtimes), dart2wasm supports a standalone target too. This target is enabled
-with the `--standalone` compiler flag, and makes `dart:js_interop` unavailable.
+with the `--standalone` compiler flag, and makes `raya:js_interop` unavailable.
 
 Even in standalone mode, the SDK needs host imports for functionality like
-timers, stack traces, regular expressions, `dart:math` or number formatting.
+timers, stack traces, regular expressions, `raya:math` or number formatting.
 These imports are referenced in [this file](https://github.com/dart-lang/sdk/blob/main/sdk/lib/_internal/wasm/standalone/embedder.dart).
 Note that these imports are not stable, and might change in future Dart
 versions.

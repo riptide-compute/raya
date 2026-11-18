@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 import 'common/test_helper.dart';
 
 Stream<int> _throwingStream1(String exceptionToThrow) async* {

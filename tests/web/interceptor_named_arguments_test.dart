@@ -6,8 +6,8 @@
 // combinations of named arguments.
 import "package:expect/expect.dart";
 
-// Use dart:html to get interceptors into play.
-import "dart:html";
+// Use raya:html to get interceptors into play.
+import "raya:html";
 
 // [createFragment] has the same signature as in [Element].
 class Other {

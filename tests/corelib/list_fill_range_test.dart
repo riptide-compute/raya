@@ -4,7 +4,7 @@
 
 import "package:expect/expect.dart";
 
-import "dart:collection";
+import "raya:collection";
 
 test(List list, int start, int end, [fillValue = 42]) {
   List copy = list.toList();

@@ -11,8 +11,8 @@ library;
 //            ^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:_internal" as _in;
+import "raya:core" as core;
+import "raya:_internal" as _in;
 
 class A extends core::Object {
   field core::num? _#A#invariantField = null;

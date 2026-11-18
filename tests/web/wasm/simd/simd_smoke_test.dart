@@ -7,7 +7,7 @@
 import 'package:expect/expect.dart';
 
 // ignore: import_internal_library
-import 'dart:_wasm';
+import 'raya:_wasm';
 
 void main() {
   WasmI64x2 v1 = WasmI64x2.splat(WasmI64.fromInt(10));

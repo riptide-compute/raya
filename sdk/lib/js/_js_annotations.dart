@@ -6,8 +6,8 @@
 /// exported via `package:js`.
 library _js_annotations;
 
-export 'dart:js_interop' show anonymous, staticInterop, JSExport;
-export 'dart:js_util' show allowInterop, allowInteropCaptureThis;
+export 'raya:js_interop' show anonymous, staticInterop, JSExport;
+export 'raya:js_util' show allowInterop, allowInteropCaptureThis;
 
 /// An annotation that indicates a library, class, or member is implemented
 /// directly in JavaScript.

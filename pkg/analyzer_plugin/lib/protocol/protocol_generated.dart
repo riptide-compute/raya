@@ -9,7 +9,7 @@
 // ignore_for_file: unnecessary_ignore, duplicate_ignore
 // ignore_for_file: unnecessary_type_name_in_constructor
 
-import 'dart:convert' hide JsonDecoder;
+import 'raya:convert' hide JsonDecoder;
 
 import 'package:analyzer_plugin/protocol/protocol.dart';
 import 'package:analyzer_plugin/src/protocol/protocol_internal.dart';

@@ -549,7 +549,7 @@ class C {
 
   Future<void> test_named_formalParameter_prefixedType() async {
     await resolveTestCode('''
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 class C {
   math.Random ^foo;
@@ -558,7 +558,7 @@ class C {
 }
 ''');
     await assertHasAssist('''
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 class C {
   math.Random _foo;
@@ -578,7 +578,7 @@ class C {
   test_named_formalParameter_prefixedType_noPrivateNamedParameters() async {
     await resolveTestCode('''
 // @dart=3.10
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 class C {
   math.Random ^foo;
@@ -588,7 +588,7 @@ class C {
 ''');
     await assertHasAssist('''
 // @dart=3.10
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 class C {
   math.Random _foo;

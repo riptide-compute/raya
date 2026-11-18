@@ -4,7 +4,7 @@
 
 library subtype_test;
 
-import 'dart:async';
+import 'raya:async';
 import 'package:compiler/src/elements/entities.dart' show ClassEntity;
 import 'package:compiler/src/elements/types.dart';
 import 'package:expect/async_helper.dart';

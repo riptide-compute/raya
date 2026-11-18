@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:_internal" show patch, unsafeCast;
-import "dart:_string" show StringUncheckedOperations;
-import "dart:_string_helper" show skipLeadingWhitespace, skipTrailingWhitespace;
-import "dart:_wasm";
-import "dart:_error_utils";
+import "raya:_internal" show patch, unsafeCast;
+import "raya:_string" show StringUncheckedOperations;
+import "raya:_string_helper" show skipLeadingWhitespace, skipTrailingWhitespace;
+import "raya:_wasm";
+import "raya:_error_utils";
 
 @patch
 class int {

@@ -5,7 +5,7 @@
 // Tests that asking closed stdin for its type doesn't crash.
 // The crash was reported on https://github.com/dart-lang/sdk/issues/61571.
 
-import 'dart:io';
+import 'raya:io';
 
 void main() async {
   stdin.listen((_) {}).cancel();

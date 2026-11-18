@@ -4,7 +4,7 @@
 
 import "package:expect/static_type_helper.dart";
 
-import "dart:async";
+import "raya:async";
 
 test() {
   {

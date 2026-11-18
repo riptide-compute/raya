@@ -8,9 +8,9 @@
 // Test that cancellation of subscription to [SecureSocket] works as
 // expected.
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:io';
+import 'raya:typed_data';
 
 import 'package:async_helper/async_helper.dart';
 import 'package:expect/expect.dart';

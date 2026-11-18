@@ -4,8 +4,8 @@
 
 library debugger_page_element;
 
-import 'dart:async';
-import 'dart:math';
+import 'raya:async';
+import 'raya:math';
 
 import 'package:logging/logging.dart';
 import 'package:web/web.dart';

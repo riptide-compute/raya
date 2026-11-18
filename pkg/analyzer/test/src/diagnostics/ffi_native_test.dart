@@ -20,7 +20,7 @@ main() {
 class AddressOfTest extends PubPackageResolutionTest {
   test_invalid_Lambda() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 void main() => print(Native.addressOf(() => 3));
 //                                    ^^^^^^^
@@ -30,7 +30,7 @@ void main() => print(Native.addressOf(() => 3));
 
   test_invalid_MismatchedInferredType() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external Pointer<IntPtr> global;
@@ -43,7 +43,7 @@ void main() => print(Native.addressOf<Pointer<Double>>(global));
 
   test_invalid_MismatchingType() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<Void Function()>()
 external void foo();
@@ -58,7 +58,7 @@ void main() {
 
   test_invalid_MissingType() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<Void Function()>()
 external void foo();
@@ -66,14 +66,14 @@ external void foo();
 void main() {
   print(Native.addressOf(foo));
 //      ^^^^^^^^^^^^^^^^^^^^^
-// [diag.mustBeANativeFunctionType] The type 'NativeType' given to 'Native.addressOf' must be a valid 'dart:ffi' native function type.
+// [diag.mustBeANativeFunctionType] The type 'NativeType' given to 'Native.addressOf' must be a valid 'raya:ffi' native function type.
 }
 ''');
   }
 
   test_invalid_MissingType2() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external void foo();
@@ -81,14 +81,14 @@ external void foo();
 void main() {
   print(Native.addressOf(foo));
 //      ^^^^^^^^^^^^^^^^^^^^^
-// [diag.mustBeANativeFunctionType] The type 'NativeType' given to 'Native.addressOf' must be a valid 'dart:ffi' native function type.
+// [diag.mustBeANativeFunctionType] The type 'NativeType' given to 'Native.addressOf' must be a valid 'raya:ffi' native function type.
 }
 ''');
   }
 
   test_invalid_MissingType3() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external Pointer<IntPtr> global;
@@ -101,7 +101,7 @@ void main() => print(Native.addressOf(global));
 
   test_invalid_NotAConstant() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<Void Function()>()
 external void foo();
@@ -118,7 +118,7 @@ void entry(bool condition) {
 
   test_invalid_NotAPreciseType() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<Void Function()>()
 external void foo();
@@ -131,7 +131,7 @@ void main() => print(Native.addressOf<NativeFunction>(foo));
 
   test_invalid_NotAPreciseType2() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external void foo();
@@ -144,7 +144,7 @@ void main() => print(Native.addressOf<NativeFunction>(foo));
 
   test_invalid_String() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 void main() => print(Native.addressOf('malloc'));
 //                                    ^^^^^^^^
@@ -154,7 +154,7 @@ void main() => print(Native.addressOf('malloc'));
 
   test_valid() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<Void Function()>()
 external void foo();
@@ -183,7 +183,7 @@ class DefaultAssetTest extends PubPackageResolutionTest {
 // [diag.ffiNativeInvalidDuplicateDefaultAsset][column 2][length 12] There may be at most one @DefaultAsset annotation on a library.
 library;
 
-import 'dart:ffi';
+import 'raya:ffi';
 ''');
   }
 
@@ -194,7 +194,7 @@ import 'dart:ffi';
 // [diag.ffiNativeInvalidDuplicateDefaultAsset][column 2][length 8] There may be at most one @DefaultAsset annotation on a library.
 library;
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 const defaults = DefaultAsset('foo');
 ''');
@@ -205,7 +205,7 @@ const defaults = DefaultAsset('foo');
 @DefaultAsset('bar')
 library;
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<Void Function()>()
 external void foo();
@@ -217,7 +217,7 @@ external void foo();
 @defaults
 library;
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 const defaults = DefaultAsset('foo');
 
@@ -231,7 +231,7 @@ external void foo();
 class FfiNativeTest extends PubPackageResolutionTest {
   test_annotation_FfiNative_getters() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 base class NativeFieldWrapperClass1 {}
 
@@ -247,7 +247,7 @@ base class Paragraph extends NativeFieldWrapperClass1 {
 
   test_annotation_FfiNative_noArguments() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native
 // [diag.noAnnotationConstructorArguments][column 1][length 7] Annotation creation must have arguments.
@@ -257,7 +257,7 @@ external int foo();
 
   test_annotation_FfiNative_noTypeArguments() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external int foo();
@@ -268,7 +268,7 @@ external int foo();
 
   test_FfiNativeCanUseHandles() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<Handle Function(Handle)>(symbol: 'DoesntMatter')
 external Object doesntMatter(Object);
 ''');
@@ -276,7 +276,7 @@ external Object doesntMatter(Object);
 
   test_FfiNativeCanUseLeaf() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<Int8 Function(Int64)>(symbol: 'DoesntMatter', isLeaf:true)
 external int doesntMatter(int x);
 ''');
@@ -284,7 +284,7 @@ external int doesntMatter(int x);
 
   test_FfiNativeInstanceMethodsMustHaveReceiver() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 class K {
   @Native<Void Function(Double)>(symbol: 'DoesntMatter')
   external void doesntMatter(double x);
@@ -296,7 +296,7 @@ class K {
 
   test_FfiNativeLeafMustNotReturnHandle() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<Handle Function()>(symbol: 'DoesntMatter', isLeaf:true)
 external Object doesntMatter();
 //              ^^^^^^^^^^^^
@@ -306,7 +306,7 @@ external Object doesntMatter();
 
   test_FfiNativeLeafMustNotTakeHandles() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<Void Function(Handle)>(symbol: 'DoesntMatter', isLeaf:true)
 external void doesntMatter(Object o);
 //            ^^^^^^^^^^^^
@@ -316,27 +316,27 @@ external void doesntMatter(Object o);
 
   test_FfiNativeNonFfiParameter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<IntPtr Function(int)>(symbol: 'doesntmatter')
 external int nonFfiParameter(int v);
 //           ^^^^^^^^^^^^^^^
-// [diag.mustBeANativeFunctionType] The type 'IntPtr Function(int)' given to 'Native' must be a valid 'dart:ffi' native function type.
+// [diag.mustBeANativeFunctionType] The type 'IntPtr Function(int)' given to 'Native' must be a valid 'raya:ffi' native function type.
 ''');
   }
 
   test_FfiNativeNonFfiReturnType() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<double Function(IntPtr)>(symbol: 'doesntmatter')
 external double nonFfiReturnType(int v);
 //              ^^^^^^^^^^^^^^^^
-// [diag.mustBeANativeFunctionType] The type 'double Function(IntPtr)' given to 'Native' must be a valid 'dart:ffi' native function type.
+// [diag.mustBeANativeFunctionType] The type 'double Function(IntPtr)' given to 'Native' must be a valid 'raya:ffi' native function type.
 ''');
   }
 
   test_FfiNativeOnExtension_valid() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 extension on int {
   @Native<Bool Function(Int64, Int64)>(symbol: 'x')
@@ -351,7 +351,7 @@ void g() {
 
   test_FfiNativeOnExtension_wrongNumberOfParameters() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 extension on int {
   @Native<Bool Function(Int64)>(symbol: 'x')
@@ -368,7 +368,7 @@ void g() {
 
   test_FfiNativeOnExtension_wrongReceiverType() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 extension on double {
   @Native<Bool Function(Int64, Int64)>(symbol: 'Dart_PostInteger')
@@ -385,7 +385,7 @@ void f() {
 
   test_FfiNativeOnExtensionType_wrongReceiverType() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 extension type NativeSendPort(int id) {
   @Native<Bool Function(Int64, Int64)>(symbol: 'Dart_PostInteger')
@@ -398,7 +398,7 @@ extension type NativeSendPort(int id) {
 
   test_FfiNativeOnExtensionType_wrongRepresentationType() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 extension type InvalidNativeSendPort._(double id) {
   @Native<Bool Function(Int64, Int64)>(symbol: 'Dart_PostInteger')
@@ -411,7 +411,7 @@ extension type InvalidNativeSendPort._(double id) {
 
   test_FfiNativePointerParameter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<Void Function(Pointer)>(symbol: 'free')
 external void posixFree(Pointer pointer);
 ''');
@@ -419,7 +419,7 @@ external void posixFree(Pointer pointer);
 
   test_FfiNativeTooFewParameters() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<Void Function(Double)>(symbol: 'DoesntMatter')
 external void doesntMatter(double x, double y);
 //            ^^^^^^^^^^^^
@@ -429,7 +429,7 @@ external void doesntMatter(double x, double y);
 
   test_FfiNativeTooManyParameters() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<Void Function(Double, Double)>(symbol: 'DoesntMatter')
 external void doesntMatter(double x);
 //            ^^^^^^^^^^^^
@@ -439,7 +439,7 @@ external void doesntMatter(double x);
 
   test_FfiNativeVoidReturn() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<Handle Function(Uint32, Uint32, Handle)>(symbol: 'doesntmatter')
 external void voidReturn(int width, int height, Object outImage);
 //            ^^^^^^^^^^
@@ -449,7 +449,7 @@ external void voidReturn(int width, int height, Object outImage);
 
   test_FfiNativeWrongFfiParameter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<IntPtr Function(Double)>(symbol: 'doesntmatter')
 external int wrongFfiParameter(int v);
 //           ^^^^^^^^^^^^^^^^^
@@ -459,7 +459,7 @@ external int wrongFfiParameter(int v);
 
   test_FfiNativeWrongFfiReturnType() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<IntPtr Function(IntPtr)>(symbol: 'doesntmatter')
 external double wrongFfiReturnType(int v);
 //              ^^^^^^^^^^^^^^^^^^
@@ -472,7 +472,7 @@ external double wrongFfiReturnType(int v);
 class NativeFieldTest extends PubPackageResolutionTest {
   test_AbiSpecific() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<Int>()
 external int foo;
@@ -481,7 +481,7 @@ external int foo;
 
   test_Accessors() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<IntPtr>()
 external int get foo;
@@ -493,7 +493,7 @@ external set foo(int value);
 
   test_Array_InvalidDimension() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 @Array(0)
@@ -505,7 +505,7 @@ external Array<IntPtr> field;
 
   test_Array_InvalidDimensionCount() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 @Array(10, 20)
@@ -516,7 +516,7 @@ external Array<IntPtr> field;
 
   test_Array_MissingAnnotation() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external Array<IntPtr> field;
@@ -527,7 +527,7 @@ external Array<IntPtr> field;
 
   test_Array_Valid() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 @Array(12)
@@ -541,7 +541,7 @@ external Array<Array<IntPtr>> field1;
 
   test_Infer() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class MyStruct extends Struct {
   external Pointer<MyStruct> next;
@@ -557,7 +557,7 @@ external Pointer<MyStruct> last;
 
   test_InvalidFunctionType() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<IntPtr Function(IntPtr)>()
 external int field;
 //           ^^^^^
@@ -567,7 +567,7 @@ external int field;
 
   test_InvalidInstanceMember() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 class Foo {
   @Native<IntPtr>()
@@ -580,7 +580,7 @@ class Foo {
 
   test_InvalidNotExternal() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<IntPtr>()
 int field;
@@ -592,7 +592,7 @@ int field;
 
   test_MismatchingFunctionType() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<NativeFunction<Double Function()>>()
 external int Function() field;
@@ -603,7 +603,7 @@ external int Function() field;
 
   test_MismatchingType() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<Double>()
 external int field;
@@ -614,7 +614,7 @@ external int field;
 
   test_MissingType() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external int invalid;
@@ -628,7 +628,7 @@ external Pointer<IntPtr> valid;
 
   test_Unsupported_Function() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<NativeFunction<Void Function()>>()
 external void Function() field;
@@ -639,7 +639,7 @@ external void Function() field;
 
   test_Unsupported_Handle() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<Handle>()
 external Object field;
@@ -653,18 +653,18 @@ external Object field;
 class NativeTest extends PubPackageResolutionTest {
   test_annotation_InvalidFieldType() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native<IntPtr>()
 external int foo();
 //           ^^^
-// [diag.mustBeANativeFunctionType] The type 'IntPtr' given to 'Native' must be a valid 'dart:ffi' native function type.
+// [diag.mustBeANativeFunctionType] The type 'IntPtr' given to 'Native' must be a valid 'raya:ffi' native function type.
 ''');
   }
 
   test_annotation_MissingType() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external int foo();
@@ -675,7 +675,7 @@ external int foo();
 
   test_annotation_MissingTypeConst() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 const a = Native();
 
@@ -688,7 +688,7 @@ external int foo();
 
   test_annotation_Native_getters() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 base class NativeFieldWrapperClass1 {}
 
@@ -704,7 +704,7 @@ base class Paragraph extends NativeFieldWrapperClass1 {
 
   test_annotation_Native_noArguments() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native
 // [diag.noAnnotationConstructorArguments][column 1][length 7] Annotation creation must have arguments.
@@ -714,7 +714,7 @@ external int foo();
 
   test_InferPointerReturnNoParameters() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external Pointer foo();
@@ -723,7 +723,7 @@ external Pointer foo();
 
   test_InferPointerReturnPointerParameter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external Pointer foo(Pointer x);
@@ -732,7 +732,7 @@ external Pointer foo(Pointer x);
 
   test_InferPointerReturnStructParameter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external Pointer foo(MyStruct x);
@@ -746,7 +746,7 @@ final class MyStruct extends Struct {
 
   test_InferPointerReturnUnionParameter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external Pointer foo(MyUnion x);
@@ -762,7 +762,7 @@ final class MyUnion extends Union {
 
   test_InferStructReturnNoParameters() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external MyStruct foo();
@@ -776,7 +776,7 @@ final class MyStruct extends Struct {
 
   test_InferStructReturnPointerParameter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external MyStruct foo(Pointer x);
@@ -790,7 +790,7 @@ final class MyStruct extends Struct {
 
   test_InferStructReturnStructParameter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external MyStruct foo(MyStruct x);
@@ -804,7 +804,7 @@ final class MyStruct extends Struct {
 
   test_InferStructReturnUnionParameter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external MyStruct foo(MyUnion x);
@@ -825,7 +825,7 @@ final class MyUnion extends Union {
 
   test_InferUnionReturnNoParameters() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external MyUnion foo();
@@ -841,7 +841,7 @@ final class MyUnion extends Union {
 
   test_InferUnionReturnPointerParameter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external MyUnion foo(Pointer x);
@@ -857,7 +857,7 @@ final class MyUnion extends Union {
 
   test_InferUnionReturnStructParameter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external MyUnion foo(MyStruct x);
@@ -878,7 +878,7 @@ final class MyUnion extends Union {
 
   test_InferUnionReturnUnionParameter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external MyUnion foo(MyUnion x);
@@ -894,7 +894,7 @@ final class MyUnion extends Union {
 
   test_InferVoidReturnNoParameters() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external void foo();
@@ -903,7 +903,7 @@ external void foo();
 
   test_InferVoidReturnPointerParameter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external void foo(Pointer x);
@@ -912,7 +912,7 @@ external void foo(Pointer x);
 
   test_InferVoidReturnStructParameter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external void foo(MyStruct x);
@@ -926,7 +926,7 @@ final class MyStruct extends Struct {
 
   test_InferVoidReturnUnionParameter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external void foo(MyUnion x);
@@ -942,7 +942,7 @@ final class MyUnion extends Union {
 
   test_NativeCanUseHandles() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<Handle Function(Handle)>()
 external Object doesntMatter(Object);
 ''');
@@ -950,7 +950,7 @@ external Object doesntMatter(Object);
 
   test_NativeCanUseLeaf() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<Int8 Function(Int64)>(isLeaf:true)
 external int doesntMatter(int x);
 ''');
@@ -958,7 +958,7 @@ external int doesntMatter(int x);
 
   test_NativeDuplicateAnnotation() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<Int32 Function(Int32)>()
 @Native<Int32 Function(Int32)>(isLeaf: true)
 // [diag.ffiNativeInvalidMultipleAnnotations][column 2][length 6] Native functions and fields must have exactly one `@Native` annotation.
@@ -968,7 +968,7 @@ external int foo(int v);
 
   test_NativeDuplicateAnnotationConst() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 const duplicate = Native<Int32 Function(Int32)>(isLeaf: true);
 
@@ -981,7 +981,7 @@ external int foo(int v);
 
   test_NativeFromConst() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 const annotation = Native<Int32 Function(Int32)>();
 
@@ -992,7 +992,7 @@ external int wrongFfiReturnType(int v);
 
   test_NativeInstanceMethodsMustHaveReceiver() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 class K {
   @Native<Void Function(Double)>()
   external void doesntMatter(double x);
@@ -1004,7 +1004,7 @@ class K {
 
   test_NativeLeafMustNotReturnHandle() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<Handle Function()>(isLeaf:true)
 external Object doesntMatter();
 //              ^^^^^^^^^^^^
@@ -1014,7 +1014,7 @@ external Object doesntMatter();
 
   test_NativeLeafMustNotReturnHandleConst() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 const annotation = Native<Handle Function()>(isLeaf:true);
 
 @annotation
@@ -1026,7 +1026,7 @@ external Object doesntMatter();
 
   test_NativeLeafMustNotTakeHandles() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<Void Function(Handle)>(symbol: 'DoesntMatter', isLeaf:true)
 external void doesntMatter(Object o);
 //            ^^^^^^^^^^^^
@@ -1036,7 +1036,7 @@ external void doesntMatter(Object o);
 
   test_NativeLeafMustNotTakeHandlesConst() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 const annotation = Native<Void Function(Handle)>(symbol: 'DoesntMatter', isLeaf:true);
 
 @annotation
@@ -1048,27 +1048,27 @@ external void doesntMatter(Object o);
 
   test_NativeNonFfiParameter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<IntPtr Function(int)>()
 external int nonFfiParameter(int v);
 //           ^^^^^^^^^^^^^^^
-// [diag.mustBeANativeFunctionType] The type 'IntPtr Function(int)' given to 'Native' must be a valid 'dart:ffi' native function type.
+// [diag.mustBeANativeFunctionType] The type 'IntPtr Function(int)' given to 'Native' must be a valid 'raya:ffi' native function type.
 ''');
   }
 
   test_NativeNonFfiReturnType() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<double Function(IntPtr)>()
 external double nonFfiReturnType(int v);
 //              ^^^^^^^^^^^^^^^^
-// [diag.mustBeANativeFunctionType] The type 'double Function(IntPtr)' given to 'Native' must be a valid 'dart:ffi' native function type.
+// [diag.mustBeANativeFunctionType] The type 'double Function(IntPtr)' given to 'Native' must be a valid 'raya:ffi' native function type.
 ''');
   }
 
   test_NativePointerParameter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<Void Function(Pointer)>()
 external void free(Pointer pointer);
 ''');
@@ -1076,7 +1076,7 @@ external void free(Pointer pointer);
 
   test_NativeTooFewParameters() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<Void Function(Double)>()
 external void doesntMatter(double x, double y);
 //            ^^^^^^^^^^^^
@@ -1086,7 +1086,7 @@ external void doesntMatter(double x, double y);
 
   test_NativeTooManyParameters() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<Void Function(Double, Double)>()
 external void doesntMatter(double x);
 //            ^^^^^^^^^^^^
@@ -1096,7 +1096,7 @@ external void doesntMatter(double x);
 
   test_NativeVarArgs() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<Int8 Function(Int64, VarArgs<(Int32, Double)>)>()
 external int doesntMatter(int x, int y, double z);
 ''');
@@ -1104,7 +1104,7 @@ external int doesntMatter(int x, int y, double z);
 
   test_NativeVarArgsTooFew() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<Int8 Function(Int64, VarArgs<(Int32, Double)>)>()
 external int doesntMatter(int x, int y);
 //           ^^^^^^^^^^^^
@@ -1114,7 +1114,7 @@ external int doesntMatter(int x, int y);
 
   test_NativeVarArgsTooMany() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<Int8 Function(Int64, VarArgs<(Int32, Double)>)>()
 external int doesntMatter(int x, int y, double z, int superfluous);
 //           ^^^^^^^^^^^^
@@ -1124,7 +1124,7 @@ external int doesntMatter(int x, int y, double z, int superfluous);
 
   test_NativeVoidReturn() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<Handle Function(Uint32, Uint32, Handle)>()
 external void voidReturn(int width, int height, Object outImage);
 //            ^^^^^^^^^^
@@ -1134,7 +1134,7 @@ external void voidReturn(int width, int height, Object outImage);
 
   test_NativeWrongFfiParameter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<IntPtr Function(Double)>()
 external int wrongFfiParameter(int v);
 //           ^^^^^^^^^^^^^^^^^
@@ -1144,7 +1144,7 @@ external int wrongFfiParameter(int v);
 
   test_NativeWrongFfiReturnType() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @Native<IntPtr Function(IntPtr)>()
 external double wrongFfiReturnType(int v);
 //              ^^^^^^^^^^^^^^^^^^

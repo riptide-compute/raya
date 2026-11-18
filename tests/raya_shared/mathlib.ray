@@ -1,0 +1,32 @@
+// R1 test library: called from Python and C through raya compile shared.
+import 'raya:ffi';
+
+var _calls = 0;
+
+@pragma('raya:export')
+int add(int a, int b) => a + b;
+
+@pragma('raya:export')
+int fib(int n) => n < 2 ? n : fib(n - 1) + fib(n - 2);
+
+/// Sums a*b over n doubles: how tensors will cross (raw buffers, no copies).
+@pragma('raya:export')
+double dot(Pointer<Double> a, Pointer<Double> b, int n) {
+  var s = 0.0;
+  for (var i = 0; i < n; i++) {
+    s += a[i] * b[i];
+  }
+  return s;
+}
+
+/// Scales a buffer in place: Raya writing into the caller's memory.
+@pragma('raya:export')
+void scale(Pointer<Double> a, int n, double k) {
+  for (var i = 0; i < n; i++) {
+    a[i] *= k;
+  }
+}
+
+/// Global state survives between calls.
+@pragma('raya:export')
+int calls() => ++_calls;

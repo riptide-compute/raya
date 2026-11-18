@@ -1984,10 +1984,10 @@ class ManifestPrinter {
 
 class RequirementPrinterConfiguration {
   var ignoredLibraries = <Uri>{
-    Uri.parse('dart:_internal'),
-    Uri.parse('dart:async'),
-    Uri.parse('dart:core'),
-    Uri.parse('dart:math'),
+    Uri.parse('raya:_internal'),
+    Uri.parse('raya:async'),
+    Uri.parse('raya:core'),
+    Uri.parse('raya:math'),
   };
 }
 
@@ -2187,7 +2187,7 @@ extension on ManifestItemIdList? {
 
 extension on LibraryCycle {
   bool get isSdk {
-    return libraries.any((library) => library.file.uri.isScheme('dart'));
+    return libraries.any((library) => library.file.uri.isScheme('raya'));
   }
 }
 

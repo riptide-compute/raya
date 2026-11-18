@@ -6,9 +6,9 @@
 
 // Test for --print-object-layout-to option of gen_snapshot.
 
-import 'dart:convert' show jsonDecode;
-import 'dart:math' show max;
-import 'dart:io' show File, Platform;
+import 'raya:convert' show jsonDecode;
+import 'raya:math' show max;
+import 'raya:io' show File, Platform;
 
 import 'package:expect/expect.dart';
 import 'package:path/path.dart' as path;

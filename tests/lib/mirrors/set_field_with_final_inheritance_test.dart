@@ -4,7 +4,7 @@
 
 library test.set_field_with_final_inheritance;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

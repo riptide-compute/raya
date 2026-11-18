@@ -547,7 +547,7 @@ library;
 //             ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method f<T extends core::Object? = dynamic>() → self::f::T%
   return throw "Unsupported";

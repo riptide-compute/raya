@@ -18,9 +18,9 @@ main() {
 class PrefixCollidesWithTopLevelMemberTest extends PubPackageResolutionTest {
   test_library_functionTypeAlias() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as foo;
+import 'raya:math' as foo;
 //     ^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:math'.
+// [diag.unusedImport] Unused import: 'raya:math'.
 //                    ^^^
 // [diag.prefixCollidesWithTopLevelMember][context 1] The name 'foo' is already used as an import prefix and can't be used to name a top-level element.
 typedef foo = void Function();
@@ -31,18 +31,18 @@ typedef foo = void Function();
 
   test_library_no_collision() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as foo;
+import 'raya:math' as foo;
 //     ^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:math'.
+// [diag.unusedImport] Unused import: 'raya:math'.
 void bar() {}
 ''');
   }
 
   test_library_topLevelFunction() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as foo;
+import 'raya:math' as foo;
 //     ^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:math'.
+// [diag.unusedImport] Unused import: 'raya:math'.
 //                    ^^^
 // [diag.prefixCollidesWithTopLevelMember][context 1] The name 'foo' is already used as an import prefix and can't be used to name a top-level element.
 void foo() {}
@@ -53,9 +53,9 @@ void foo() {}
 
   test_library_topLevelGetter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as foo;
+import 'raya:math' as foo;
 //     ^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:math'.
+// [diag.unusedImport] Unused import: 'raya:math'.
 //                    ^^^
 // [diag.prefixCollidesWithTopLevelMember][context 1] The name 'foo' is already used as an import prefix and can't be used to name a top-level element.
 int get foo => 0;
@@ -66,9 +66,9 @@ int get foo => 0;
 
   test_library_topLevelSetter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as foo;
+import 'raya:math' as foo;
 //     ^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:math'.
+// [diag.unusedImport] Unused import: 'raya:math'.
 //                    ^^^
 // [diag.prefixCollidesWithTopLevelMember][context 1] The name 'foo' is already used as an import prefix and can't be used to name a top-level element.
 set foo(int _) {}
@@ -79,9 +79,9 @@ set foo(int _) {}
 
   test_library_topLevelVariable() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as foo;
+import 'raya:math' as foo;
 //     ^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:math'.
+// [diag.unusedImport] Unused import: 'raya:math'.
 //                    ^^^
 // [diag.prefixCollidesWithTopLevelMember][context 1] The name 'foo' is already used as an import prefix and can't be used to name a top-level element.
 var foo = 0;
@@ -92,9 +92,9 @@ var foo = 0;
 
   test_library_type() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as foo;
+import 'raya:math' as foo;
 //     ^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:math'.
+// [diag.unusedImport] Unused import: 'raya:math'.
 //                    ^^^
 // [diag.prefixCollidesWithTopLevelMember][context 1] The name 'foo' is already used as an import prefix and can't be used to name a top-level element.
 class foo {}
@@ -115,9 +115,9 @@ void foo() {}
 ''',
       testFile: r'''
 part of 'a.dart';
-import 'dart:math' as foo;
+import 'raya:math' as foo;
 //     ^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:math'.
+// [diag.unusedImport] Unused import: 'raya:math'.
 //                    ^^^
 // [diag.prefixCollidesWithTopLevelMember][context 1] The name 'foo' is already used as an import prefix and can't be used to name a top-level element.
 ''',
@@ -131,9 +131,9 @@ part 'test.dart';
 
     await resolveTestCodeWithDiagnostics(r'''
 part of 'a.dart';
-import 'dart:math' as foo;
+import 'raya:math' as foo;
 //     ^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:math'.
+// [diag.unusedImport] Unused import: 'raya:math'.
 //                    ^^^
 // [diag.prefixCollidesWithTopLevelMember][context 1] The name 'foo' is already used as an import prefix and can't be used to name a top-level element.
 void foo() {}
@@ -159,9 +159,9 @@ void foo() {}
 ''',
       testFile: r'''
 part of 'a.dart';
-import 'dart:math' as foo;
+import 'raya:math' as foo;
 //     ^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:math'.
+// [diag.unusedImport] Unused import: 'raya:math'.
 //                    ^^^
 // [diag.prefixCollidesWithTopLevelMember][context 1] The name 'foo' is already used as an import prefix and can't be used to name a top-level element.
 ''',

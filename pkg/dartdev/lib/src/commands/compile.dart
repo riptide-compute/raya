@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:code_assets/code_assets.dart' show Architecture, OS;
@@ -17,6 +17,7 @@ import 'package:path/path.dart' as path;
 import 'package:vm/target_os.dart';
 
 import '../core.dart';
+import 'compile_shared.dart';
 import '../experiments.dart';
 import '../native_assets.dart';
 import '../sdk.dart';
@@ -52,9 +53,9 @@ class Option {
 
 enum Sanitizer {
   none('none', [], []),
-  asan('asan', ['dart.vm.asan=true'], ['--target_address_sanitizer']),
-  msan('msan', ['dart.vm.msan=true'], ['--target_memory_sanitizer']),
-  tsan('tsan', ['dart.vm.tsan=true'], ['--target_thread_sanitizer']);
+  asan('asan', ['raya.vm.asan=true'], ['--target_address_sanitizer']),
+  msan('msan', ['raya.vm.msan=true'], ['--target_memory_sanitizer']),
+  tsan('tsan', ['raya.vm.tsan=true'], ['--target_thread_sanitizer']);
 
   final String name;
   final List<String> defines;
@@ -315,10 +316,8 @@ class CompileKernelSnapshotCommand extends CompileSubcommandCommand {
     // Determine output file name.
     String? outputFile = args.option(outputFileOption.flag);
     if (outputFile == null) {
-      final inputWithoutDart = sourcePath.endsWith('.dart')
-          ? sourcePath.substring(0, sourcePath.length - 5)
-          : sourcePath;
-      outputFile = '$inputWithoutDart.dill';
+      final inputWithoutExtension = withoutRayaSourceExtension(sourcePath);
+      outputFile = '$inputWithoutExtension.dill';
     }
 
     log.stdout('Compiling $sourcePath to kernel file $outputFile.');
@@ -445,10 +444,8 @@ class CompileJitSnapshotCommand extends CompileSubcommandCommand {
     // Determine output file name.
     String? outputFile = args.option(outputFileOption.flag);
     if (outputFile == null) {
-      final inputWithoutDart = sourcePath.endsWith('.dart')
-          ? sourcePath.substring(0, sourcePath.length - 5)
-          : sourcePath;
-      outputFile = '$inputWithoutDart.jit';
+      final inputWithoutExtension = withoutRayaSourceExtension(sourcePath);
+      outputFile = '$inputWithoutExtension.jit';
     }
 
     if (!checkFileWriteable(outputFile)) {
@@ -974,10 +971,8 @@ class CompileWasmCommand extends CompileSubcommandCommand {
     // Determine output file name.
     String? outputFile = args.option(outputFileOption.flag);
     if (outputFile == null) {
-      final inputWithoutDart = sourcePath.endsWith('.dart')
-          ? sourcePath.substring(0, sourcePath.length - 5)
-          : sourcePath;
-      outputFile = '$inputWithoutDart.wasm';
+      final inputWithoutExtension = withoutRayaSourceExtension(sourcePath);
+      outputFile = '$inputWithoutExtension.wasm';
     }
 
     final outputFileBasename = path.withoutExtension(outputFile);
@@ -1331,6 +1326,7 @@ class CompileCommand extends DartdevCommand {
       ),
     );
     addSubcommand(CompileWasmCommand(verbose: verbose));
+    addSubcommand(CompileSharedCommand(verbose: verbose));
   }
 
   @override

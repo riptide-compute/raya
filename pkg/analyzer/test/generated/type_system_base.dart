@@ -39,8 +39,8 @@ abstract class AbstractTypeSystemTest with ResourceProviderMixin {
       externalLibraries:
           externalLibraries ??
           {
-            'dart:core': analysisContext.coreLibrary,
-            'dart:async': analysisContext.asyncLibrary,
+            'raya:core': analysisContext.coreLibrary,
+            'raya:async': analysisContext.asyncLibrary,
           },
     );
 
@@ -53,7 +53,7 @@ abstract class AbstractTypeSystemTest with ResourceProviderMixin {
   }
 
   LibraryElementImpl buildTestLibrary({
-    List<String> imports = const ['dart:core'],
+    List<String> imports = const ['raya:core'],
     List<ClassSpec> classes = const [],
     List<EnumSpec> enums = const [],
     List<ExtensionTypeSpec> extensionTypes = const [],

@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:core' as prefix;
-import 'dart:core' as prefix;
-import 'dart:core' as prefix0;
+import 'raya:core' as prefix;
+import 'raya:core' as prefix;
+import 'raya:core' as prefix0;
 
 main() {
   prefix.String s1 = '';

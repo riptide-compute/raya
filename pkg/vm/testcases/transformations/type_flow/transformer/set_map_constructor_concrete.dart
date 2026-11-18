@@ -1,5 +1,5 @@
-import 'dart:collection';
-import 'dart:core';
+import 'raya:collection';
+import 'raya:core';
 
 main() {
   // Set

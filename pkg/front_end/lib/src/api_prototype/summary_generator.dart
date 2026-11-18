@@ -5,7 +5,7 @@
 /// Defines the front-end API for converting source code to summaries.
 library front_end.summary_generator;
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import '../base/processed_options.dart';
 import '../kernel_generator_impl.dart';

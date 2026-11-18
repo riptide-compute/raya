@@ -4,7 +4,7 @@
 //
 // Verify that HttpClient open, openUrl method argument is validated.
 
-import "dart:io";
+import "raya:io";
 
 import "package:expect/expect.dart";
 

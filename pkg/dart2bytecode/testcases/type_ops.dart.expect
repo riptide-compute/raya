@@ -6,7 +6,7 @@ Library 'DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart'
 
 Class '', script = 'DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart'
 
-Field 'globalVar', type = dart:core::List < dart:core::Iterable < dynamic > >?, reflectable, static
+Field 'globalVar', type = raya:core::List < raya:core::Iterable < dynamic > >?, reflectable, static
     value = null
 
 Function 'foo1', static, reflectable, debuggable
@@ -44,16 +44,16 @@ L2:
 }
 ConstantPool {
   [0] = Type DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::B
-  [1] = InterfaceCall 'dart:core::Object::_simpleInstanceOf', ArgDesc num-args 2, num-type-args 0, names []
+  [1] = InterfaceCall 'raya:core::Object::_simpleInstanceOf', ArgDesc num-args 2, num-type-args 0, names []
   [2] = Reserved
   [3] = ObjectRef '11'
-  [4] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [4] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [5] = Reserved
-  [6] = Type DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::C < dart:core::int, dart:core::Object, dynamic >
-  [7] = InterfaceCall 'dart:core::Object::_instanceOf', ArgDesc num-args 4, num-type-args 0, names []
+  [6] = Type DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::C < raya:core::int, raya:core::Object, dynamic >
+  [7] = InterfaceCall 'raya:core::Object::_instanceOf', ArgDesc num-args 4, num-type-args 0, names []
   [8] = Reserved
   [9] = ObjectRef '12'
-  [10] = Type DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::A < dart:core::int >
+  [10] = Type DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::A < raya:core::int >
   [11] = ObjectRef ' in type cast'
   [12] = SubtypeTestCache
 }
@@ -77,7 +77,7 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = Type dart:core::List < dart:core::Iterable < dynamic > >?
+  [0] = Type raya:core::List < raya:core::Iterable < dynamic > >?
   [1] = ObjectRef ''
   [2] = SubtypeTestCache
   [3] = StaticField DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::globalVar (field)
@@ -98,8 +98,8 @@ ConstantPool {
 }
 
 Class 'A', script = 'DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart'
-    type-params <'T' extends dart:core::Object? (default dynamic)> (args: 1)
-    extends dart:core::Object
+    type-params <'T' extends raya:core::Object? (default dynamic)> (args: 1)
+    extends raya:core::Object
 
 
 Function '', constructor, reflectable
@@ -116,12 +116,12 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
 Class 'B', script = 'DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart'
-    extends DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::A < dart:core::String >
+    extends DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::A < raya:core::String >
 
 
 Function '', constructor, reflectable
@@ -143,7 +143,7 @@ ConstantPool {
 }
 
 Class 'C', script = 'DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart'
-    type-params <'T1' extends dart:core::Object? (default dynamic), 'T2' extends dart:core::Object? (default dynamic), 'T3' extends dart:core::Object? (default dynamic)> (args: 4)
+    type-params <'T1' extends raya:core::Object? (default dynamic), 'T2' extends raya:core::Object? (default dynamic), 'T3' extends raya:core::Object? (default dynamic)> (args: 4)
     extends DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::B
 
 
@@ -166,10 +166,10 @@ ConstantPool {
 }
 
 Class 'D', script = 'DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart'
-    type-params <'P' extends dart:core::Object? (default dynamic), 'Q' extends dart:core::Object? (default dynamic)> (args: 5)
-    extends DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::C < dart:core::int, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/1, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/0 >
+    type-params <'P' extends raya:core::Object? (default dynamic), 'Q' extends raya:core::Object? (default dynamic)> (args: 5)
+    extends DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::C < raya:core::int, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/1, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/0 >
 
-Field 'foo', type = dart:core::Map < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/1 >, getter = 'get:foo', setter = 'set:foo', reflectable
+Field 'foo', type = raya:core::Map < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/1 >, getter = 'get:foo', setter = 'set:foo', reflectable
     value = null
 
 Function '', constructor, reflectable, debuggable
@@ -195,7 +195,7 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = Type dart:core::Map < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/1 >
+  [0] = Type raya:core::Map < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/1 >
   [1] = TypeArgumentsField DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D
   [2] = ObjectRef ''
   [3] = SubtypeTestCache
@@ -251,14 +251,14 @@ L2:
 ConstantPool {
   [0] = TypeArgumentsField DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D
   [1] = Type DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::A < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/0 >
-  [2] = InterfaceCall 'dart:core::Object::_instanceOf', ArgDesc num-args 4, num-type-args 0, names []
+  [2] = InterfaceCall 'raya:core::Object::_instanceOf', ArgDesc num-args 4, num-type-args 0, names []
   [3] = Reserved
   [4] = ObjectRef '21'
-  [5] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [5] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [6] = Reserved
-  [7] = Type DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::C < dynamic, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/1, dart:core::List < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/0 > >
+  [7] = Type DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::C < dynamic, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/1, raya:core::List < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/0 > >
   [8] = ObjectRef '22'
-  [9] = Type dart:core::Map < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/1 >
+  [9] = Type raya:core::Map < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/1 >
   [10] = ObjectRef ''
   [11] = SubtypeTestCache
   [12] = InterfaceCall 'DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::set:foo', ArgDesc num-args 2, num-type-args 0, names []
@@ -267,7 +267,7 @@ ConstantPool {
 
 
 Function 'foo3', reflectable, debuggable
-    type-params <'T1' extends dart:core::Object? (default dynamic), 'T2' extends dart:core::Object? (default dynamic)>
+    type-params <'T1' extends raya:core::Object? (default dynamic), 'T2' extends raya:core::Object? (default dynamic)>
     parameters [dynamic 'z'] (required: 1)
     return-type dynamic
 
@@ -308,25 +308,25 @@ L2:
 }
 ConstantPool {
   [0] = Type DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::A < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::foo3::TypeParam/0 >
-  [1] = InterfaceCall 'dart:core::Object::_instanceOf', ArgDesc num-args 4, num-type-args 0, names []
+  [1] = InterfaceCall 'raya:core::Object::_instanceOf', ArgDesc num-args 4, num-type-args 0, names []
   [2] = Reserved
   [3] = ObjectRef '31'
-  [4] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [4] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [5] = Reserved
   [6] = TypeArgumentsField DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D
-  [7] = Type DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::C < dart:core::Map < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::foo3::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/0 >, dart:core::List < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::foo3::TypeParam/1 >, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/1 >
+  [7] = Type DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::C < raya:core::Map < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::foo3::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/0 >, raya:core::List < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::foo3::TypeParam/1 >, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/1 >
   [8] = ObjectRef '32'
-  [9] = Type dart:core::Map < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::foo3::TypeParam/1, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/1 >
+  [9] = Type raya:core::Map < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::foo3::TypeParam/1, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/1 >
   [10] = ObjectRef ' in type cast'
   [11] = SubtypeTestCache
-  [12] = InterfaceCall 'dart:core::Map::get:values', ArgDesc num-args 1, num-type-args 0, names []
+  [12] = InterfaceCall 'raya:core::Map::get:values', ArgDesc num-args 1, num-type-args 0, names []
   [13] = Reserved
 }
 
 
 Function 'foo4', reflectable, debuggable
     parameters [dynamic 'w'] (required: 1)
-    return-type dart:core::Map < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/1 >
+    return-type raya:core::Map < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/1 >
 
 Bytecode {
   Entry                1
@@ -360,22 +360,22 @@ Bytecode {
 }
 ConstantPool {
   [0] = TypeArgumentsField DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D
-  [1] = ObjectRef < dart:core::Map < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/1 > >
-  [2] = Type dart:core::Map < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/1 >
+  [1] = ObjectRef < raya:core::Map < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/1 > >
+  [2] = Type raya:core::Map < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::D::TypeParam/1 >
   [3] = ObjectRef ''
   [4] = SubtypeTestCache
-  [5] = DirectCall 'dart:core::_GrowableList::_literal1 (constructor)', ArgDesc num-args 1, num-type-args 1, names []
+  [5] = DirectCall 'raya:core::_GrowableList::_literal1 (constructor)', ArgDesc num-args 1, num-type-args 1, names []
   [6] = Reserved
-  [7] = InterfaceCall 'dart:core::List::[]', ArgDesc num-args 2, num-type-args 0, names []
+  [7] = InterfaceCall 'raya:core::List::[]', ArgDesc num-args 2, num-type-args 0, names []
   [8] = Reserved
-  [9] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [9] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [10] = Reserved
   [11] = SubtypeTestCache
 }
 
 Class 'E', script = 'DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart'
-    type-params <'P' extends dart:core::String (default dart:core::String)> (args: 1)
-    extends dart:core::Object
+    type-params <'P' extends raya:core::String (default raya:core::String)> (args: 1)
+    extends raya:core::Object
 
 
 Function '_', constructor, reflectable, debuggable
@@ -392,13 +392,13 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
 
 Function '', factory, static, reflectable, debuggable
-    type-params <'P' extends dart:core::String (default dart:core::String)>
+    type-params <'P' extends raya:core::String (default raya:core::String)>
     parameters [] (required: 0)
     return-type DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E:: (constructor)::TypeParam/0 >
 
@@ -420,7 +420,7 @@ L1:
 }
 Default function type arguments: CP#0
 ConstantPool {
-  [0] = ObjectRef < dart:core::String >
+  [0] = ObjectRef < raya:core::String >
   [1] = Class DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E
   [2] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E::_ (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [3] = Reserved
@@ -428,8 +428,8 @@ ConstantPool {
 
 
 Function 'foo6', reflectable, debuggable
-    type-params <'T' extends DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E::TypeParam/0 (default DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E::TypeParam/0), 'U' extends dart:core::List < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E::foo6::TypeParam/0 > (default dart:core::List < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E::TypeParam/0 >)>
-    parameters [dart:core::Map < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E::foo6::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E::foo6::TypeParam/1 > 'map'] (required: 1)
+    type-params <'T' extends DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E::TypeParam/0 (default DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E::TypeParam/0), 'U' extends raya:core::List < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E::foo6::TypeParam/0 > (default raya:core::List < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E::TypeParam/0 >)>
+    parameters [raya:core::Map < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E::foo6::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E::foo6::TypeParam/1 > 'map'] (required: 1)
     return-type void
 
 Bytecode {
@@ -458,15 +458,15 @@ L2:
 Default function type arguments: CP#1
 ConstantPool {
   [0] = TypeArgumentsField DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E
-  [1] = ObjectRef < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E::TypeParam/0, dart:core::List < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E::TypeParam/0 > >
+  [1] = ObjectRef < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E::TypeParam/0, raya:core::List < DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E::TypeParam/0 > >
   [2] = Type DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E::foo6::TypeParam/0
   [3] = Type DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::E::TypeParam/0
   [4] = ObjectRef 'T'
 }
 
 Class 'F', script = 'DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart', abstract
-    type-params <'T' extends dart:core::Object? (default dynamic)> (args: 1)
-    extends dart:core::Object
+    type-params <'T' extends raya:core::Object? (default dynamic)> (args: 1)
+    extends raya:core::Object
 
 
 Function '', constructor, reflectable
@@ -483,20 +483,20 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
 
 Function 'foo7', abstract, reflectable, debuggable
-    parameters [dart:core::num 'b', DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::F::TypeParam/0 'c'] (required: 2)
+    parameters [raya:core::num 'b', DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::F::TypeParam/0 'c'] (required: 2)
     return-type void
 
 Function 'foo8', abstract, reflectable, debuggable
-    parameters [dart:core::num 'b', DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::F::TypeParam/0 'c'] (required: 2)
+    parameters [raya:core::num 'b', DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::F::TypeParam/0 'c'] (required: 2)
     return-type void
 Class 'G', script = 'DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart'
-    extends dart:core::Object
+    extends raya:core::Object
 
 
 Function '', constructor, reflectable
@@ -513,13 +513,13 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
 
 Function 'foo7', reflectable, debuggable
-    parameters [dart:core::int 'b', dart:core::String 'c'] (required: 2)
+    parameters [raya:core::int 'b', raya:core::String 'c'] (required: 2)
     return-type void
 
 Bytecode {
@@ -533,7 +533,7 @@ ConstantPool {
 
 Class 'H', script = 'DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart'
     extends DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::G
-    implements [DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::F < dart:core::String >]
+    implements [DART_SDK/pkg/dart2bytecode/testcases/type_ops.dart::F < raya:core::String >]
 
 
 Function '', constructor, reflectable
@@ -556,7 +556,7 @@ ConstantPool {
 
 
 Function 'foo8', reflectable, debuggable
-    parameters [dart:core::int 'b', dart:core::String 'c'] (required: 2)
+    parameters [raya:core::int 'b', raya:core::String 'c'] (required: 2)
     return-type void
 
 Bytecode {
@@ -583,17 +583,17 @@ L1:
 }
 Parameter flags: [1, 2]
 ConstantPool {
-  [0] = Type dart:core::String
+  [0] = Type raya:core::String
   [1] = ObjectRef 'c'
   [2] = SubtypeTestCache
-  [3] = Type dart:core::int
+  [3] = Type raya:core::int
   [4] = ObjectRef 'b'
   [5] = SubtypeTestCache
 }
 
 
 Function 'foo7', reflectable, debuggable
-    parameters [dart:core::num 'b', dart:core::String 'c'] (required: 2)
+    parameters [raya:core::num 'b', raya:core::String 'c'] (required: 2)
     return-type void
 
 Bytecode {
@@ -629,10 +629,10 @@ L1:
 Parameter flags: [1, 2]
 Forwarding stub target: CP#10
 ConstantPool {
-  [0] = Type dart:core::String
+  [0] = Type raya:core::String
   [1] = ObjectRef 'c'
   [2] = SubtypeTestCache
-  [3] = Type dart:core::int
+  [3] = Type raya:core::int
   [4] = ObjectRef 'b'
   [5] = SubtypeTestCache
   [6] = ObjectRef ' in type cast'

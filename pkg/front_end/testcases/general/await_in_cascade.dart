@@ -4,7 +4,7 @@
 
 // This test was adapted from language_2/await_in_cascade_  test
 
-import 'dart:async';
+import 'raya:async';
 
 class C {
   Future<List<int>> m() async => []..add(await _m());

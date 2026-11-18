@@ -25,7 +25,7 @@ class PreferConstLiteralsToCreateImmutablesTest extends LintRuleTest {
     await assertNoDiagnostics(r'''
 import 'package:meta/meta.dart';
 
-const x = bool.fromEnvironment('dart.library.js_util');
+const x = bool.fromEnvironment('raya.library.js_util');
 
 @immutable
 class A {

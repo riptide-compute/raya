@@ -4,7 +4,7 @@
 
 // This is a regression test for http://dartbug.com/40600.
 
-import 'dart:async';
+import 'raya:async';
 
 class B<Y> {
   bar(FutureOr<Y> y) {}

@@ -91,7 +91,7 @@ library;
 //                                ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Callable extends core::Object {
   synthetic constructor •() → self::Callable

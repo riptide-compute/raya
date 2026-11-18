@@ -345,7 +345,7 @@ class _DeclarationBuilderRegistry implements BuilderRegistry {
     SourceLibraryBuilder enclosingLibraryBuilder,
     Builder newBuilder,
   ) {
-    if (enclosingLibraryBuilder.importUri.isScheme("dart") &&
+    if (enclosingLibraryBuilder.importUri.isScheme("raya") &&
         enclosingLibraryBuilder.importUri.path.startsWith("_")) {
       return true;
     }
@@ -460,7 +460,7 @@ class _LibraryBuilderRegistry implements BuilderRegistry {
     SourceLibraryBuilder enclosingLibraryBuilder,
     Builder newBuilder,
   ) {
-    return enclosingLibraryBuilder.importUri.isScheme("dart") &&
+    return enclosingLibraryBuilder.importUri.isScheme("raya") &&
         enclosingLibraryBuilder.importUri.path.startsWith("_");
   }
 }

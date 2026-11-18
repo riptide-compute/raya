@@ -19,7 +19,7 @@ main() {
 class NonConstantTypeArgumentTest extends PubPackageResolutionTest {
   test_asFunction_R() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 typedef T = int Function(int);
 class C<R extends int Function(int)> {
   void f(Pointer<NativeFunction<T>> p) {
@@ -36,7 +36,7 @@ class C<R extends int Function(int)> {
 class NonConstantTypeArgumentWarningTest extends PubPackageResolutionTest {
   test_ref_class() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class MyStruct extends Struct {
   @Uint8()
@@ -52,7 +52,7 @@ void main() {
 
   test_ref_class_cascade() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class MyStruct extends Struct {
   @Uint8()
@@ -69,7 +69,7 @@ void main() {
 
   test_ref_typeParameter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 T genericRef<T extends Struct>(Pointer<T> p) =>
     p.ref;
@@ -80,7 +80,7 @@ T genericRef<T extends Struct>(Pointer<T> p) =>
 
   test_refWithFinalizer_class() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class MyStruct extends Struct {
   @Uint8()
@@ -96,7 +96,7 @@ void main() {
 
   test_refWithFinalizer_class_cascade() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class MyStruct extends Struct {
   @Uint8()
@@ -113,7 +113,7 @@ void main() {
 
   test_refWithFinalizer_typeParameter() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 T genericRefWithFinalizer<T extends Struct>(Pointer<T> p) =>
     p.refWithFinalizer(nullptr);

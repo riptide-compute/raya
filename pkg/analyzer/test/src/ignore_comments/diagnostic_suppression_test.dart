@@ -294,7 +294,7 @@ f() => g();
     var file = getFile('$workspaceRootPath/flutter/lib/flutter.dart');
 
     await resolveFileWithDiagnostics(file, '''
-import 'dart:collection' as c;
+import 'raya:collection' as c;
 // ignore: undefined_prefixed_name
 f() => c.g;
 ''');

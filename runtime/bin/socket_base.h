@@ -219,7 +219,7 @@ class SocketBase : public AllStatic {
     kAsync,
   };
 
-  // TODO(dart:io): Convert these to instance methods where possible.
+  // TODO(raya:io): Convert these to instance methods where possible.
   static bool Initialize();
   static intptr_t Available(intptr_t fd);
   static intptr_t Read(intptr_t fd,

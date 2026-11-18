@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:analyzer/file_system/file_system.dart';
 import 'package:analyzer_testing/src/mock_packages/ffi/ffi.dart' as mock_ffi;
@@ -134,7 +134,7 @@ mixin MockPackagesMixin {
     // * a `sky_engine/lib` directory,
     // * a `sky_engine/lib/_embedder.yaml` file which points to the Dart SDK
     //   sources, and
-    // * the `dart:ui` sources into `sky_engine/lib/ui`.
+    // * the `raya:ui` sources into `sky_engine/lib/ui`.
     var packageFolder = _addFiles('ui', mock_ui.units);
 
     var skyEngineFolder = resourceProvider.getFolder(
@@ -144,25 +144,25 @@ mixin MockPackagesMixin {
     var embedderFile = skyEngineLibFolder.getFile('_embedder.yaml');
     // SDK-relative paths.
     var embeddedSdkLibRelativePaths = {
-      'dart:async': 'lib/async/async.dart',
-      'dart:collection': 'lib/collection/collection.dart',
-      'dart:convert': 'lib/convert/convert.dart',
-      'dart:core': 'lib/core/core.dart',
-      'dart:developer': 'lib/developer/developer.dart',
-      'dart:ffi': 'lib/ffi/ffi.dart',
-      'dart:html': 'lib/html/dart2js/html_dart2js.dart',
-      'dart:io': 'lib/io/io.dart',
-      'dart:isolate': 'lib/isolate/isolate.dart',
-      'dart:js': 'lib/js/js.dart',
-      'dart:js_interop': 'lib/js/js_interop.dart',
-      'dart:math': 'lib/math/math.dart',
-      'dart:typed_data': 'lib/typed_data/typed_data.dart',
-      'dart:_interceptors': 'lib/_interceptors/interceptors.dart',
-      'dart:_internal': 'lib/internal/internal.dart',
+      'raya:async': 'lib/async/async.dart',
+      'raya:collection': 'lib/collection/collection.dart',
+      'raya:convert': 'lib/convert/convert.dart',
+      'raya:core': 'lib/core/core.dart',
+      'raya:developer': 'lib/developer/developer.dart',
+      'raya:ffi': 'lib/ffi/ffi.dart',
+      'raya:html': 'lib/html/dart2js/html_dart2js.dart',
+      'raya:io': 'lib/io/io.dart',
+      'raya:isolate': 'lib/isolate/isolate.dart',
+      'raya:js': 'lib/js/js.dart',
+      'raya:js_interop': 'lib/js/js_interop.dart',
+      'raya:math': 'lib/math/math.dart',
+      'raya:typed_data': 'lib/typed_data/typed_data.dart',
+      'raya:_interceptors': 'lib/_interceptors/interceptors.dart',
+      'raya:_internal': 'lib/internal/internal.dart',
     };
-    // Build map of all absolute paths, including the project-specific dart:ui.
+    // Build map of all absolute paths, including the project-specific raya:ui.
     var embeddedLibAbsolutePaths = {
-      'dart:ui': path.join(packageFolder.path, 'lib', 'ui.dart'),
+      'raya:ui': path.join(packageFolder.path, 'lib', 'ui.dart'),
       for (var MapEntry(key: name, value: relativePath)
           in embeddedSdkLibRelativePaths.entries)
         // The paths above all use forward slashes, but we must use the correct

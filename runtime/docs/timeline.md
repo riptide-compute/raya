@@ -28,12 +28,12 @@ Streams, also called categories, are sets of events whose recordering can be ena
 | `API` | Calls to the `Dart_*` embedding API functions. |
 | `Compiler` | Time spent compiling Dart / RegExp to machine code. |
 | `CompilerVerbose` | Events for detailed compiler phases. |
-| `Dart` | Events created by `dart:developer`'s `Timeline` etc. |
+| `Dart` | Events created by `raya:developer`'s `Timeline` etc. |
 | `Debugger` | |
 | `Embedder` | Events created by `Dart_RecordTimelineEvent`. |
 | `GC` | Events related to garbage collection or heap iteration. |
 | `Isolate` | Isolate or isolate group lifecycle events such as startup or shutdown. |
-| `Microtask` | Events representing `dart:async` microtasks. This stream only contains events when the VM is started with the `--profile-microtasks` flag. |
+| `Microtask` | Events representing `raya:async` microtasks. This stream only contains events when the VM is started with the `--profile-microtasks` flag. |
 | `VM` | VM lifecycle events such a startup or shutdown. |
 
 The set of enabled streams can be selected with the `timeline_streams` flag. E.g., `--timeline_stream=VM,Isolate,GC,Dart` or `--timeline_streams=All`.

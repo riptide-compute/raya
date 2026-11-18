@@ -22,13 +22,13 @@ void transformLibraries(
   ReferenceFromIndex? referenceFromIndex,
 ) {
   final index = LibraryIndex(component, [
-    'dart:core',
-    'dart:ffi',
-    'dart:_internal',
-    'dart:typed_data',
-    'dart:nativewrappers',
-    'dart:_wasm',
-    'dart:isolate',
+    'raya:core',
+    'raya:ffi',
+    'raya:_internal',
+    'raya:typed_data',
+    'raya:nativewrappers',
+    'raya:_wasm',
+    'raya:isolate',
   ]);
   final transformer = WasmFfiNativeAddressTransformer(
     index,

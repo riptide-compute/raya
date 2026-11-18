@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/src/context/context.dart';
@@ -27,8 +27,8 @@ void addToLogRing(String entry) {
 }
 
 class LinkedElementFactory {
-  static final _dartCoreUri = uriCache.parse('dart:core');
-  static final _dartAsyncUri = uriCache.parse('dart:async');
+  static final _dartCoreUri = uriCache.parse('raya:core');
+  static final _dartAsyncUri = uriCache.parse('raya:async');
 
   final AnalysisContextImpl analysisContext;
   AnalysisSessionImpl analysisSession;
@@ -197,22 +197,22 @@ class LinkedElementFactory {
     analysisSession.classHierarchy.removeOfLibraries(uriSet);
     analysisSession.inheritanceManager.removeOfLibraries(uriSet);
 
-    // If we discard `dart:core` and `dart:async`, we should also discard
+    // If we discard `raya:core` and `raya:async`, we should also discard
     // the type provider.
     if (uriSet.contains(_dartCoreUri)) {
-      // Most of the time, if the `uriSet` contains `dart:core`, then it will
-      // also contain `dart:async`, since `dart:core` and `dart:async` are part
-      // of the same library cycle. However, if an event triggers `dart:core` to
+      // Most of the time, if the `uriSet` contains `raya:core`, then it will
+      // also contain `raya:async`, since `raya:core` and `raya:async` are part
+      // of the same library cycle. However, if an event triggers `raya:core` to
       // be discarded at a time when no library cycle information has been built
-      // yet, then just `dart:core` will be in `uriSet`. This can happen, for
-      // example, if two events trigger invalidation of `dart:core` in rapid
+      // yet, then just `raya:core` will be in `uriSet`. This can happen, for
+      // example, if two events trigger invalidation of `raya:core` in rapid
       // succession. Fortunately, if this happens, it is benign; since no
       // library cycle information has been built yet, there is nothing that
       // that needs to be discarded.
 
       if (_libraryReaders.isNotEmpty) {
         throw StateError(
-          'Expected to link dart:core and dart:async first: '
+          'Expected to link raya:core and raya:async first: '
           '${_libraryReaders.keys.toList()}',
         );
       }
@@ -232,7 +232,7 @@ class LinkedElementFactory {
 
   void setLibraryTypeSystem(LibraryElementImpl libraryElement) {
     // During linking we create libraries when typeProvider is not ready.
-    // And if we link dart:core and dart:async, we cannot create it.
+    // And if we link raya:core and raya:async, we cannot create it.
     // We will set typeProvider later, during [createTypeProviders].
     if (!analysisContext.hasTypeProvider) {
       return;

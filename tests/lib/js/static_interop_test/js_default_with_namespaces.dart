@@ -5,7 +5,7 @@
 @JS('library1')
 library js_default_with_namespaces;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 @JS()
 @staticInterop

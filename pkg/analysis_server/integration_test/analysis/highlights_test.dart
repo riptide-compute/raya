@@ -59,7 +59,7 @@ class AnalysisHighlightsTest extends AbstractAnalysisServerIntegrationTest {
   Future<void> test_highlights() async {
     var pathname = sourcePath('test.dart');
     var text = r'''
-import 'dart:async' as async;
+import 'raya:async' as async;
 
 /**
  * Doc comment
@@ -130,7 +130,7 @@ int topLevelVariable = 0;
     ]);
     check(HighlightRegionType.COMMENT_END_OF_LINE, ['// End of line comment']);
     check(HighlightRegionType.CONSTRUCTOR, ['constructor']);
-    check(HighlightRegionType.DIRECTIVE, ["import 'dart:async' as async;"]);
+    check(HighlightRegionType.DIRECTIVE, ["import 'raya:async' as async;"]);
     check(HighlightRegionType.DYNAMIC_PARAMETER_DECLARATION, ['dynamicType']);
     check(HighlightRegionType.INSTANCE_FIELD_DECLARATION, ['field']);
     check(HighlightRegionType.INSTANCE_SETTER_REFERENCE, ['field']);
@@ -163,7 +163,7 @@ int topLevelVariable = 0;
       '{2: local}',
       '{3: 4}',
     ]);
-    check(HighlightRegionType.LITERAL_STRING, ["'dart:async'", "'string'"]);
+    check(HighlightRegionType.LITERAL_STRING, ["'raya:async'", "'string'"]);
     check(HighlightRegionType.DYNAMIC_LOCAL_VARIABLE_DECLARATION, ['local']);
     check(HighlightRegionType.DYNAMIC_LOCAL_VARIABLE_REFERENCE, ['local']);
     check(HighlightRegionType.INSTANCE_METHOD_REFERENCE, ['toList']);

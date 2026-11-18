@@ -3,8 +3,8 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // @dart=2.19
-import "dart:async";
-import "dart:collection";
+import "raya:async";
+import "raya:collection";
 
 // Pre-feature declarations which ignore platform library restrictions.
 // Used to test that feature-enabled libraries behave correctly when

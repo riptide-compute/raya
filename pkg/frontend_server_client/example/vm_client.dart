@@ -2,9 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:frontend_server_client/frontend_server_client.dart';
 import 'package:path/path.dart' as p;

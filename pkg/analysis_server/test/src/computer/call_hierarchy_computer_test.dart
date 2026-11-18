@@ -3034,7 +3034,7 @@ class A {
     // Prefixed type names that are not tear-offs should never be included.
     var code = parseCode('''
 // ignore_for_file: unused_local_variable
-import 'dart:io' as io;
+import 'raya:io' as io;
 
 void ^f(io.File f) {
   io.Directory? d;

@@ -4,8 +4,8 @@
 
 library priority_queue;
 
-import 'dart:collection';
-import 'dart:math';
+import 'raya:collection';
+import 'raya:math';
 
 /**
  * A priority used for the priority queue. Subclasses only need to implement

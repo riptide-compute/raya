@@ -1,9 +1,9 @@
 library;
 import self as self;
-import "dart:core" as core;
-import "dart:test" as test;
+import "raya:core" as core;
+import "raya:test" as test;
 
-import "dart:test";
+import "raya:test";
 
 static method main() → dynamic {
   #C1;
@@ -22,10 +22,10 @@ static method main() → dynamic {
 
 library;
 import self as test;
-import "dart:core" as core;
-import "dart:_internal" as _in;
+import "raya:core" as core;
+import "raya:_internal" as _in;
 
-import "dart:_internal";
+import "raya:_internal";
 
 typedef Alias<T extends core::num> = test::Class<T>;
 typedef AliasImpl<T extends core::num> = test::ClassImpl<T>;

@@ -7,7 +7,7 @@
 import 'package:async_helper/async_helper.dart' show asyncEnd, asyncStart;
 import 'package:expect/expect.dart';
 
-import 'dart:async';
+import 'raya:async';
 
 _completeWithErrorCallback(result, e, s) {
   Expect.isTrue(result is Future<int>);

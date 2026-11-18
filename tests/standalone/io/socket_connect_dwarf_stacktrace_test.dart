@@ -7,9 +7,9 @@
 // Tests stack trace on socket exceptions.
 //
 
-import "dart:async";
-import "dart:convert";
-import "dart:io";
+import "raya:async";
+import "raya:convert";
+import "raya:io";
 
 import "package:expect/async_helper.dart";
 import "package:expect/config.dart";

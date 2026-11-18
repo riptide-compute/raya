@@ -4,7 +4,7 @@
 
 // Regression test for issue 33627.
 
-import 'dart:html';
+import 'raya:html';
 
 import 'package:expect/expect.dart';
 

@@ -10,12 +10,12 @@ sources: |
   }
 definitions: ["x"]
 # List<String>
-definition_types: ["dart:core", "List", "1", "1", "dart:core", "String", "1", "0"]
+definition_types: ["raya:core", "List", "1", "1", "raya:core", "String", "1", "0"]
 type_definitions: ["E"]
 # String
-type_bounds: ["dart:core", "String", "1", "0"]
+type_bounds: ["raya:core", "String", "1", "0"]
 # String
-type_defaults: ["dart:core", "String", "1", "0"]
+type_defaults: ["raya:core", "String", "1", "0"]
 method: "withBound"
 # Can't add List<String> to List<E> :(
 expression: |

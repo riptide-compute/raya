@@ -111,27 +111,27 @@ import "^"
 suggestions
   dart:
     kind: import
-  dart:async
+  raya:async
     kind: import
-  dart:collection
+  raya:collection
     kind: import
-  dart:convert
+  raya:convert
     kind: import
-  dart:ffi
+  raya:ffi
     kind: import
-  dart:html
+  raya:html
     kind: import
-  dart:io
+  raya:io
     kind: import
-  dart:isolate
+  raya:isolate
     kind: import
-  dart:js
+  raya:js
     kind: import
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:math
+  raya:math
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:
     kind: import
@@ -139,7 +139,7 @@ suggestions
     kind: import
   package:test/test.dart
     kind: import
-  dart:core
+  raya:core
     kind: import
 ''');
   }
@@ -152,27 +152,27 @@ import "^" import
 suggestions
   dart:
     kind: import
-  dart:async
+  raya:async
     kind: import
-  dart:collection
+  raya:collection
     kind: import
-  dart:convert
+  raya:convert
     kind: import
-  dart:ffi
+  raya:ffi
     kind: import
-  dart:html
+  raya:html
     kind: import
-  dart:io
+  raya:io
     kind: import
-  dart:isolate
+  raya:isolate
     kind: import
-  dart:js
+  raya:js
     kind: import
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:math
+  raya:math
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:
     kind: import
@@ -180,7 +180,7 @@ suggestions
     kind: import
   package:test/test.dart
     kind: import
-  dart:core
+  raya:core
     kind: import
 ''');
   }
@@ -195,27 +195,27 @@ replacement
 suggestions
   dart:
     kind: import
-  dart:async
+  raya:async
     kind: import
-  dart:collection
+  raya:collection
     kind: import
-  dart:convert
+  raya:convert
     kind: import
-  dart:ffi
+  raya:ffi
     kind: import
-  dart:html
+  raya:html
     kind: import
-  dart:io
+  raya:io
     kind: import
-  dart:isolate
+  raya:isolate
     kind: import
-  dart:js
+  raya:js
     kind: import
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:math
+  raya:math
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:
     kind: import
@@ -223,40 +223,40 @@ suggestions
     kind: import
   package:test/test.dart
     kind: import
-  dart:core
+  raya:core
     kind: import
 ''');
   }
 
   Future<void> test_import_configuration() async {
     await computeSuggestions('''
-import "" if (dart.library.io) "^"
+import "" if (raya.library.io) "^"
 ''');
     assertResponse(r'''
 suggestions
   dart:
     kind: import
-  dart:async
+  raya:async
     kind: import
-  dart:collection
+  raya:collection
     kind: import
-  dart:convert
+  raya:convert
     kind: import
-  dart:ffi
+  raya:ffi
     kind: import
-  dart:html
+  raya:html
     kind: import
-  dart:io
+  raya:io
     kind: import
-  dart:isolate
+  raya:isolate
     kind: import
-  dart:js
+  raya:js
     kind: import
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:math
+  raya:math
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:
     kind: import
@@ -264,40 +264,40 @@ suggestions
     kind: import
   package:test/test.dart
     kind: import
-  dart:core
+  raya:core
     kind: import
 ''');
   }
 
   Future<void> test_import_configuration_without_closing_quote_eof() async {
     await computeSuggestions('''
-import "" if (dart.library.io) "^
+import "" if (raya.library.io) "^
 ''');
     assertResponse(r'''
 suggestions
   dart:
     kind: import
-  dart:async
+  raya:async
     kind: import
-  dart:collection
+  raya:collection
     kind: import
-  dart:convert
+  raya:convert
     kind: import
-  dart:ffi
+  raya:ffi
     kind: import
-  dart:html
+  raya:html
     kind: import
-  dart:io
+  raya:io
     kind: import
-  dart:isolate
+  raya:isolate
     kind: import
-  dart:js
+  raya:js
     kind: import
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:math
+  raya:math
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:
     kind: import
@@ -305,14 +305,14 @@ suggestions
     kind: import
   package:test/test.dart
     kind: import
-  dart:core
+  raya:core
     kind: import
 ''');
   }
 
   Future<void> test_import_configuration_without_closing_quote_eof2() async {
     await computeSuggestions('''
-import "" if (dart.library.io) "^d
+import "" if (raya.library.io) "^d
 ''');
     assertResponse(r'''
 replacement
@@ -320,27 +320,27 @@ replacement
 suggestions
   dart:
     kind: import
-  dart:async
+  raya:async
     kind: import
-  dart:collection
+  raya:collection
     kind: import
-  dart:convert
+  raya:convert
     kind: import
-  dart:ffi
+  raya:ffi
     kind: import
-  dart:html
+  raya:html
     kind: import
-  dart:io
+  raya:io
     kind: import
-  dart:isolate
+  raya:isolate
     kind: import
-  dart:js
+  raya:js
     kind: import
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:math
+  raya:math
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:
     kind: import
@@ -348,14 +348,14 @@ suggestions
     kind: import
   package:test/test.dart
     kind: import
-  dart:core
+  raya:core
     kind: import
 ''');
   }
 
   Future<void> test_import_configuration_without_closing_quote_eof3() async {
     await computeSuggestions('''
-import "" if (dart.library.io) "d^
+import "" if (raya.library.io) "d^
 ''');
     // TODO(brianwilkerson): We should be suggesting `dart:` and `package:`. The
     //  test used to include those before being converted, but no longer does.
@@ -368,7 +368,7 @@ suggestions
 
   Future<void> test_import_configuration_without_closing_quote_eof4() async {
     await computeSuggestions('''
-import "" if (dart.library.io) "d^"
+import "" if (raya.library.io) "d^"
 ''');
     assertResponse(r'''
 replacement
@@ -376,31 +376,31 @@ replacement
 suggestions
   dart:
     kind: import
-  dart:async
+  raya:async
     kind: import
-  dart:collection
+  raya:collection
     kind: import
-  dart:convert
+  raya:convert
     kind: import
-  dart:ffi
+  raya:ffi
     kind: import
-  dart:html
+  raya:html
     kind: import
-  dart:io
+  raya:io
     kind: import
-  dart:isolate
+  raya:isolate
     kind: import
-  dart:js
+  raya:js
     kind: import
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:math
+  raya:math
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:test/test.dart
     kind: import
-  dart:core
+  raya:core
     kind: import
 ''');
   }
@@ -415,38 +415,38 @@ replacement
 suggestions
   dart:
     kind: import
-  dart:async
+  raya:async
     kind: import
-  dart:collection
+  raya:collection
     kind: import
-  dart:convert
+  raya:convert
     kind: import
-  dart:ffi
+  raya:ffi
     kind: import
-  dart:html
+  raya:html
     kind: import
-  dart:io
+  raya:io
     kind: import
-  dart:isolate
+  raya:isolate
     kind: import
-  dart:js
+  raya:js
     kind: import
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:math
+  raya:math
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:test/test.dart
     kind: import
-  dart:core
+  raya:core
     kind: import
 ''');
   }
 
   Future<void> test_import_dart2() async {
     await computeSuggestions('''
-import "dart:async"; import "d^"
+import "raya:async"; import "d^"
 ''');
     assertResponse(r'''
 replacement
@@ -454,31 +454,31 @@ replacement
 suggestions
   dart:
     kind: import
-  dart:async
+  raya:async
     kind: import
-  dart:collection
+  raya:collection
     kind: import
-  dart:convert
+  raya:convert
     kind: import
-  dart:ffi
+  raya:ffi
     kind: import
-  dart:html
+  raya:html
     kind: import
-  dart:io
+  raya:io
     kind: import
-  dart:isolate
+  raya:isolate
     kind: import
-  dart:js
+  raya:js
     kind: import
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:math
+  raya:math
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:test/test.dart
     kind: import
-  dart:core
+  raya:core
     kind: import
 ''');
   }
@@ -496,27 +496,27 @@ import "^" import
 suggestions
   dart:
     kind: import
-  dart:async
+  raya:async
     kind: import
-  dart:collection
+  raya:collection
     kind: import
-  dart:convert
+  raya:convert
     kind: import
-  dart:ffi
+  raya:ffi
     kind: import
-  dart:html
+  raya:html
     kind: import
-  dart:io
+  raya:io
     kind: import
-  dart:isolate
+  raya:isolate
     kind: import
-  dart:js
+  raya:js
     kind: import
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:math
+  raya:math
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:
     kind: import
@@ -524,7 +524,7 @@ suggestions
     kind: import
   package:test/test.dart
     kind: import
-  dart:core
+  raya:core
     kind: import
 ''');
   }
@@ -678,9 +678,9 @@ import "p^" import
 replacement
   left: 1
 suggestions
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:
     kind: import
@@ -808,9 +808,9 @@ import "p^" class
 replacement
   left: 1
 suggestions
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:
     kind: import
@@ -847,9 +847,9 @@ import r"p^" import
 replacement
   left: 1
 suggestions
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:
     kind: import
@@ -878,27 +878,27 @@ import r"^" import
 suggestions
   dart:
     kind: import
-  dart:async
+  raya:async
     kind: import
-  dart:collection
+  raya:collection
     kind: import
-  dart:convert
+  raya:convert
     kind: import
-  dart:ffi
+  raya:ffi
     kind: import
-  dart:html
+  raya:html
     kind: import
-  dart:io
+  raya:io
     kind: import
-  dart:isolate
+  raya:isolate
     kind: import
-  dart:js
+  raya:js
     kind: import
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:math
+  raya:math
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:
     kind: import
@@ -906,7 +906,7 @@ suggestions
     kind: import
   package:test/test.dart
     kind: import
-  dart:core
+  raya:core
     kind: import
 ''');
   }
@@ -937,27 +937,27 @@ import "^
 suggestions
   dart:
     kind: import
-  dart:async
+  raya:async
     kind: import
-  dart:collection
+  raya:collection
     kind: import
-  dart:convert
+  raya:convert
     kind: import
-  dart:ffi
+  raya:ffi
     kind: import
-  dart:html
+  raya:html
     kind: import
-  dart:io
+  raya:io
     kind: import
-  dart:isolate
+  raya:isolate
     kind: import
-  dart:js
+  raya:js
     kind: import
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:math
+  raya:math
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:
     kind: import
@@ -965,7 +965,7 @@ suggestions
     kind: import
   package:test/test.dart
     kind: import
-  dart:core
+  raya:core
     kind: import
 ''');
   }
@@ -980,27 +980,27 @@ replacement
 suggestions
   dart:
     kind: import
-  dart:async
+  raya:async
     kind: import
-  dart:collection
+  raya:collection
     kind: import
-  dart:convert
+  raya:convert
     kind: import
-  dart:ffi
+  raya:ffi
     kind: import
-  dart:html
+  raya:html
     kind: import
-  dart:io
+  raya:io
     kind: import
-  dart:isolate
+  raya:isolate
     kind: import
-  dart:js
+  raya:js
     kind: import
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:math
+  raya:math
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:
     kind: import
@@ -1008,7 +1008,7 @@ suggestions
     kind: import
   package:test/test.dart
     kind: import
-  dart:core
+  raya:core
     kind: import
 ''');
   }
@@ -1018,7 +1018,7 @@ suggestions
 import "d^
 ''');
     // TODO(brianwilkerson): Before being converted, this test used to produce
-    //  'dart:' and 'package:'.
+    //  'raya:' and 'package:'.
     assertResponse(r'''
 replacement
   left: 1
@@ -1036,31 +1036,31 @@ replacement
 suggestions
   dart:
     kind: import
-  dart:async
+  raya:async
     kind: import
-  dart:collection
+  raya:collection
     kind: import
-  dart:convert
+  raya:convert
     kind: import
-  dart:ffi
+  raya:ffi
     kind: import
-  dart:html
+  raya:html
     kind: import
-  dart:io
+  raya:io
     kind: import
-  dart:isolate
+  raya:isolate
     kind: import
-  dart:js
+  raya:js
     kind: import
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:math
+  raya:math
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:test/test.dart
     kind: import
-  dart:core
+  raya:core
     kind: import
 ''');
   }

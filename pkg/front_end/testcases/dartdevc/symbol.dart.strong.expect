@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:_internal" as _in;
+import "raya:_internal" as _in;
 
 static method main() → dynamic
   return #C1;

@@ -5,7 +5,7 @@
 /// A library to generate Java source code. See [JavaGenerator].
 library src_gen_java;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:path/path.dart';
 

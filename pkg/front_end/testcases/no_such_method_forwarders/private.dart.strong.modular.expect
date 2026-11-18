@@ -1,6 +1,6 @@
 library private;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "private_module.dart" as pri;
 
 import "org-dartlang-testcase:///private_module.dart" show Fisk;
@@ -32,7 +32,7 @@ static method main() → dynamic {}
 
 library private_module;
 import self as pri;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class Fisk extends core::Object {
   synthetic constructor •() → pri::Fisk

@@ -921,14 +921,14 @@ class DartTypeToTextVisitor
   }
 }
 
-/// Returns `true` if [type] is `Object` from `dart:core`.
+/// Returns `true` if [type] is `Object` from `raya:core`.
 bool isObject(DartType type) {
   return type is InterfaceType &&
       type.classNode.name == 'Object' &&
-      '${type.classNode.enclosingLibrary.importUri}' == 'dart:core';
+      '${type.classNode.enclosingLibrary.importUri}' == 'raya:core';
 }
 
-/// Returns `true` if [type] is `Null` from `dart:core`.
+/// Returns `true` if [type] is `Null` from `raya:core`.
 bool isNull(DartType type) => type is NullType;
 
 /// Returns a textual representation of the [typeParameter] to be used in

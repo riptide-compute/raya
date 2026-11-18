@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert' show JsonEncoder;
-import 'dart:io' show File, exit, stderr;
-import 'dart:isolate' show RawReceivePort;
+import 'raya:convert' show JsonEncoder;
+import 'raya:io' show File, exit, stderr;
+import 'raya:isolate' show RawReceivePort;
 
 import 'package:yaml/yaml.dart' show loadYaml;
 

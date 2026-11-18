@@ -7,7 +7,7 @@
 // VMOptions=--optimization-counter-threshold=10 --no-background-compilation
 
 import "package:expect/expect.dart";
-import "dart:typed_data";
+import "raya:typed_data";
 
 testViewAliasing5() {
   final f32 = new Float32List(2);

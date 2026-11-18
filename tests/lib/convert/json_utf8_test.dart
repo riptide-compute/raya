@@ -7,7 +7,7 @@ library test;
 
 import "package:expect/expect.dart";
 
-import "dart:convert";
+import "raya:convert";
 
 void main() {
   for (var parse in [parseFuse, parseSequence, parseChunked]) {

@@ -4,7 +4,7 @@
 
 library test.invoke_call_on_closure;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

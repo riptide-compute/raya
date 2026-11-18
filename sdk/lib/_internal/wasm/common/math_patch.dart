@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:_error_utils";
-import "dart:_internal" show mix64, patch, unsafeCast;
-import "dart:_wasm";
+import "raya:_error_utils";
+import "raya:_internal" show mix64, patch, unsafeCast;
+import "raya:_wasm";
 
 /// There are no parts of this patch library.
 

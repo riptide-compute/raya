@@ -68,14 +68,14 @@ void f(B b) {
 
   Future<void> test_method_prefixLibrary() async {
     await resolveTestCode('''
-import 'dart:async' as pref;
+import 'raya:async' as pref;
 
 void f(pref.Future f) {
   f.wait([]);
 }
 ''');
     await assertHasFix('''
-import 'dart:async' as pref;
+import 'raya:async' as pref;
 
 void f(pref.Future f) {
   pref.Future.wait([]);

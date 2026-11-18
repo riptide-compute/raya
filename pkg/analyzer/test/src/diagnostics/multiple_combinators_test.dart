@@ -19,13 +19,13 @@ main() {
 class MultipleCombinatorsExportTest extends PubPackageResolutionTest {
   Future<void> test_hide() async {
     await resolveTestCodeWithDiagnostics(r'''
-export 'dart:async' hide Future, Stream;
+export 'raya:async' hide Future, Stream;
 ''');
   }
 
   Future<void> test_hide_hide() async {
     await resolveTestCodeWithDiagnostics(r'''
-export 'dart:async' hide Future, Stream hide Stream;
+export 'raya:async' hide Future, Stream hide Stream;
 //                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 // [diag.multipleCombinators] Using multiple 'hide' or 'show' combinators is never necessary and often produces surprising results.
 ''');
@@ -33,7 +33,7 @@ export 'dart:async' hide Future, Stream hide Stream;
 
   Future<void> test_hide_show() async {
     await resolveTestCodeWithDiagnostics(r'''
-export 'dart:async' hide Future, Stream show Stream;
+export 'raya:async' hide Future, Stream show Stream;
 //                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 // [diag.multipleCombinators] Using multiple 'hide' or 'show' combinators is never necessary and often produces surprising results.
 ''');
@@ -41,19 +41,19 @@ export 'dart:async' hide Future, Stream show Stream;
 
   Future<void> test_no_combinators() async {
     await resolveTestCodeWithDiagnostics(r'''
-export 'dart:async';
+export 'raya:async';
 ''');
   }
 
   Future<void> test_show() async {
     await resolveTestCodeWithDiagnostics(r'''
-export 'dart:async' show Future, Stream;
+export 'raya:async' show Future, Stream;
 ''');
   }
 
   Future<void> test_show_hide() async {
     await resolveTestCodeWithDiagnostics(r'''
-export 'dart:async' show Future, Stream hide Stream;
+export 'raya:async' show Future, Stream hide Stream;
 //                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 // [diag.multipleCombinators] Using multiple 'hide' or 'show' combinators is never necessary and often produces surprising results.
 ''');
@@ -61,7 +61,7 @@ export 'dart:async' show Future, Stream hide Stream;
 
   Future<void> test_show_show() async {
     await resolveTestCodeWithDiagnostics(r'''
-export 'dart:async' show Future, Stream show Stream;
+export 'raya:async' show Future, Stream show Stream;
 //                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 // [diag.multipleCombinators] Using multiple 'hide' or 'show' combinators is never necessary and often produces surprising results.
 ''');
@@ -73,14 +73,14 @@ class MultipleCombinatorsImportTest extends PubPackageResolutionTest {
   Future<void> test_hide() async {
     await resolveTestCodeWithDiagnostics(r'''
 //ignore: unused_import
-import 'dart:async' hide Future, Stream;
+import 'raya:async' hide Future, Stream;
 ''');
   }
 
   Future<void> test_hide_hide() async {
     await resolveTestCodeWithDiagnostics(r'''
 //ignore: unused_import
-import 'dart:async' hide Future, Stream hide Stream;
+import 'raya:async' hide Future, Stream hide Stream;
 //                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 // [diag.multipleCombinators] Using multiple 'hide' or 'show' combinators is never necessary and often produces surprising results.
 ''');
@@ -89,7 +89,7 @@ import 'dart:async' hide Future, Stream hide Stream;
   Future<void> test_hide_show() async {
     await resolveTestCodeWithDiagnostics(r'''
 //ignore: unused_import
-import 'dart:async' hide Future, Stream show Stream;
+import 'raya:async' hide Future, Stream show Stream;
 //                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 // [diag.multipleCombinators] Using multiple 'hide' or 'show' combinators is never necessary and often produces surprising results.
 ''');
@@ -98,14 +98,14 @@ import 'dart:async' hide Future, Stream show Stream;
   Future<void> test_no_combinators() async {
     await resolveTestCodeWithDiagnostics(r'''
 //ignore: unused_import
-import 'dart:async';
+import 'raya:async';
 ''');
   }
 
   Future<void> test_prefixed() async {
     await resolveTestCodeWithDiagnostics(r'''
 //ignore: unused_import
-import 'dart:async' as async hide Future, Stream show Stream;
+import 'raya:async' as async hide Future, Stream show Stream;
 //                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 // [diag.multipleCombinators] Using multiple 'hide' or 'show' combinators is never necessary and often produces surprising results.
 ''');
@@ -114,14 +114,14 @@ import 'dart:async' as async hide Future, Stream show Stream;
   Future<void> test_show() async {
     await resolveTestCodeWithDiagnostics(r'''
 //ignore: unused_import
-import 'dart:async' show Future, Stream;
+import 'raya:async' show Future, Stream;
 ''');
   }
 
   Future<void> test_show_hide() async {
     await resolveTestCodeWithDiagnostics(r'''
 //ignore: unused_import
-import 'dart:async' show Future, Stream hide Stream;
+import 'raya:async' show Future, Stream hide Stream;
 //                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 // [diag.multipleCombinators] Using multiple 'hide' or 'show' combinators is never necessary and often produces surprising results.
 ''');
@@ -130,7 +130,7 @@ import 'dart:async' show Future, Stream hide Stream;
   Future<void> test_show_show() async {
     await resolveTestCodeWithDiagnostics(r'''
 //ignore: unused_import
-import 'dart:async' show Future, Stream show Stream;
+import 'raya:async' show Future, Stream show Stream;
 //                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 // [diag.multipleCombinators] Using multiple 'hide' or 'show' combinators is never necessary and often produces surprising results.
 ''');

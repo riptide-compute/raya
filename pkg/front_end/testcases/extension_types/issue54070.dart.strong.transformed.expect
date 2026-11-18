@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef ACI = self::C<core::int>;
 typedef ACR<T extends core::Object? = dynamic> = self::C<T%>;

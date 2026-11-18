@@ -26,7 +26,7 @@ static Dart_NativeFunction NativeLookup(Dart_Handle name,
 
 static const char* kCustomIsolateScriptChars =
     R"(
-    import 'dart:isolate';
+    import 'raya:isolate';
 
     final RawReceivePort mainPort = new RawReceivePort();
     @pragma('vm:entry-point', 'get')

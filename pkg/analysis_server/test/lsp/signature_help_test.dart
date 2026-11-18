@@ -457,7 +457,7 @@ foo(String s, int i) {
 
   Future<void> test_error_methodInvocation_importPrefix() async {
     var content = '''
-import 'dart:async' as prefix;
+import 'raya:async' as prefix;
 
 void f() {
   prefix(^);

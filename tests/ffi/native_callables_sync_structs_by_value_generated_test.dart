@@ -11,8 +11,8 @@
 // VMOptions=--use-slow-path
 // VMOptions=--use-slow-path --stacktrace-every=100
 
-import 'dart:async';
-import 'dart:ffi';
+import 'raya:async';
+import 'raya:ffi';
 
 import 'package:expect/expect.dart';
 // ignore: unused_import
@@ -5996,7 +5996,7 @@ final ReturnStruct9BytesHomogeneousUint8Result = Completer<double>();
 
 /// The minimum alignment of this struct is only 1 byte based on its fields.
 /// Test that the memory backing these structs is the right size and that
-/// dart:ffi trampolines do not write outside this size.
+/// raya:ffi trampolines do not write outside this size.
 void returnStruct9BytesHomogeneousUint8(
   int a0,
   int a1,
@@ -6225,7 +6225,7 @@ final ReturnStruct19BytesHomogeneousUint8Result = Completer<double>();
 
 /// The minimum alignment of this struct is only 1 byte based on its fields.
 /// Test that the memory backing these structs is the right size and that
-/// dart:ffi trampolines do not write outside this size.
+/// raya:ffi trampolines do not write outside this size.
 void returnStruct19BytesHomogeneousUint8(
   int a0,
   int a1,

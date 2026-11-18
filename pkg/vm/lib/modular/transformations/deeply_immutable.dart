@@ -18,8 +18,8 @@ void validateLibraries(
   DiagnosticReporter diagnosticReporter,
 ) {
   final LibraryIndex index = LibraryIndex(component, const [
-    'dart:ffi',
-    'dart:nativewrappers',
+    'raya:ffi',
+    'raya:nativewrappers',
   ]);
   final validator = DeeplyImmutableValidator(
     index,
@@ -69,11 +69,11 @@ class DeeplyImmutableValidator {
   ) : pragmaClass = coreTypes.pragmaClass,
       pragmaName = coreTypes.pragmaName,
       nativeFieldWrapperClass1Class = index.tryGetClass(
-        'dart:nativewrappers',
+        'raya:nativewrappers',
         'NativeFieldWrapperClass1',
       ),
-      structClass = index.tryGetClass('dart:ffi', 'Struct'),
-      unionClass = index.tryGetClass('dart:ffi', 'Union'),
+      structClass = index.tryGetClass('raya:ffi', 'Struct'),
+      unionClass = index.tryGetClass('raya:ffi', 'Union'),
       mapClass = coreTypes.mapClass;
 
   void visitLibrary(Library library) {
@@ -83,8 +83,8 @@ class DeeplyImmutableValidator {
     for (final field in library.fields) {
       if (_isVmSharedField(field)) {
         if (!field.isFinal || field.isLate) {
-          // Relax this constraint for all of the 'dart:*'
-          if (!field.enclosingLibrary.importUri.isScheme('dart')) {
+          // Relax this constraint for all of the 'raya:*'
+          if (!field.enclosingLibrary.importUri.isScheme('raya')) {
             diagnosticReporter.report(
               diag.ffiVmSharedFieldsModifiers,
               field.fileOffset,
@@ -208,7 +208,7 @@ class DeeplyImmutableValidator {
         // Allow BigIntImpl since it's only violating "final Uint32List _digits"
         // is actually never modified.
         if (node.name != '_BigIntImpl' &&
-            node.enclosingLibrary.name != 'dart:core') {
+            node.enclosingLibrary.name != 'raya:core') {
           diagnosticReporter.report(
             diag.ffiDeeplyImmutableFieldsMustBeDeeplyImmutable,
             field.fileOffset,

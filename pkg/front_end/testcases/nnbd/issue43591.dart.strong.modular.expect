@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension E<T extends core::Object? = dynamic> on T% {
   get f = self::E|get#f;

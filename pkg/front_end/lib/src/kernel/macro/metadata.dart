@@ -32,7 +32,7 @@ final Uri dummyUri = Uri.parse('dummy:uri');
 
 // Coverage-ignore(suite): Not run.
 bool _isDartLibrary(Uri importUri, Uri fileUri) {
-  return importUri.isScheme("dart") || fileUri.isScheme("org-dartlang-sdk");
+  return importUri.isScheme("raya") || fileUri.isScheme("org-dartlang-sdk");
 }
 
 // Coverage-ignore(suite): Not run.

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:_fe_analyzer_shared/src/experiments/flags.dart'
     as shared
@@ -180,7 +180,7 @@ class ExperimentStatus with _CurrentState implements FeatureSet {
 
   // Raya (SP-004): the same status with [feature] also enabled, for a
   // package that enables it in its own analysis_options.yaml.
-  ExperimentStatus scWithEnabled(ExperimentalFeature feature) {
+  ExperimentStatus rayaWithEnabled(ExperimentalFeature feature) {
     if (_flags[feature.index]) return this;
     var enabled = List<bool>.of(_explicitEnabledFlags)..[feature.index] = true;
     var disabled = List<bool>.of(_explicitDisabledFlags)

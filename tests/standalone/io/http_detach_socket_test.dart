@@ -10,8 +10,8 @@
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 
-import "dart:io";
-import "dart:isolate";
+import "raya:io";
+import "raya:isolate";
 
 void testServerDetachSocket() {
   HttpServer.bind("127.0.0.1", 0).then((server) {

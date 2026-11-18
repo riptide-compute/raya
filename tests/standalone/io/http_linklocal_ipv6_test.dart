@@ -6,7 +6,7 @@
 // (`fe80::...%<interface>`) and fetches from it. Upstream needed a hand-made
 // tap0 interface; this uses the link-local address the host already has,
 // preferring the loopback's (macOS always gives lo0 `fe80::1%lo0`).
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 

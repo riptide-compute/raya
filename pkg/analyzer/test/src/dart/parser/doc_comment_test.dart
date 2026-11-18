@@ -572,7 +572,7 @@ Comment
 
   test_docImport() {
     var parseResult = parseTestCodeWithDiagnostics(r'''
-/// @docImport 'dart:html';
+/// @docImport 'raya:html';
 class A {}
 ''');
 
@@ -580,14 +580,14 @@ class A {}
     assertParsedNodeText(node, r'''
 Comment
   tokens
-    /// @docImport 'dart:html';
+    /// @docImport 'raya:html';
   docImports
     DocImport
       offset: 3
       import: ImportDirective
         importKeyword: import
         uri: SimpleStringLiteral
-          literal: 'dart:html'
+          literal: 'raya:html'
         semicolon: ;
 ''');
   }
@@ -595,39 +595,39 @@ Comment
   test_docImport_multiple() {
     var parseResult = parseTestCodeWithDiagnostics(r'''
 /// One.
-/// @docImport 'dart:html';
-/// @docImport 'dart:io';
+/// @docImport 'raya:html';
+/// @docImport 'raya:io';
 class A {}
 ''');
 
-    var node = parseResult.findNode.comment('dart:html');
+    var node = parseResult.findNode.comment('raya:html');
     assertParsedNodeText(node, r'''
 Comment
   tokens
     /// One.
-    /// @docImport 'dart:html';
-    /// @docImport 'dart:io';
+    /// @docImport 'raya:html';
+    /// @docImport 'raya:io';
   docImports
     DocImport
       offset: 12
       import: ImportDirective
         importKeyword: import
         uri: SimpleStringLiteral
-          literal: 'dart:html'
+          literal: 'raya:html'
         semicolon: ;
     DocImport
       offset: 40
       import: ImportDirective
         importKeyword: import
         uri: SimpleStringLiteral
-          literal: 'dart:io'
+          literal: 'raya:io'
         semicolon: ;
 ''');
   }
 
   test_docImport_nonTerminated() {
     var parseResult = parseTestCodeWithDiagnostics(r'''
-/// @docImport 'dart:html'
+/// @docImport 'raya:html'
 //             ^^^^^^^^^^^
 // [diag.expectedToken] Expected to find ';'.
 class A {}
@@ -637,14 +637,14 @@ class A {}
     assertParsedNodeText(node, r'''
 Comment
   tokens
-    /// @docImport 'dart:html'
+    /// @docImport 'raya:html'
   docImports
     DocImport
       offset: 3
       import: ImportDirective
         importKeyword: import
         uri: SimpleStringLiteral
-          literal: 'dart:html'
+          literal: 'raya:html'
         semicolon: ; <synthetic>
 ''');
   }
@@ -679,7 +679,7 @@ Comment
 
   test_docImport_prefixed() {
     var parseResult = parseTestCodeWithDiagnostics(r'''
-/// @docImport 'dart:html' as html;
+/// @docImport 'raya:html' as html;
 class A {}
 ''');
 
@@ -687,14 +687,14 @@ class A {}
     assertParsedNodeText(node, r'''
 Comment
   tokens
-    /// @docImport 'dart:html' as html;
+    /// @docImport 'raya:html' as html;
   docImports
     DocImport
       offset: 3
       import: ImportDirective
         importKeyword: import
         uri: SimpleStringLiteral
-          literal: 'dart:html'
+          literal: 'raya:html'
         asKeyword: as
         prefix: SimpleIdentifier
           token: html
@@ -704,7 +704,7 @@ Comment
 
   test_docImport_show() {
     var parseResult = parseTestCodeWithDiagnostics(r'''
-/// @docImport 'dart:html' show Element, HtmlElement;
+/// @docImport 'raya:html' show Element, HtmlElement;
 class A {}
 ''');
 
@@ -712,14 +712,14 @@ class A {}
     assertParsedNodeText(node, r'''
 Comment
   tokens
-    /// @docImport 'dart:html' show Element, HtmlElement;
+    /// @docImport 'raya:html' show Element, HtmlElement;
   docImports
     DocImport
       offset: 3
       import: ImportDirective
         importKeyword: import
         uri: SimpleStringLiteral
-          literal: 'dart:html'
+          literal: 'raya:html'
         combinators
           ShowCombinator
             keyword: show
@@ -734,7 +734,7 @@ Comment
 
   test_docImport_unterminatedString() {
     var parseResult = parseTestCodeWithDiagnostics(r'''
-/// @docImport 'dart:html;
+/// @docImport 'raya:html;
 //             ^^^^^^^^^^^
 // [diag.expectedToken] Expected to find ';'.
 //               ^
@@ -746,14 +746,14 @@ class A {}
     assertParsedNodeText(node, r'''
 Comment
   tokens
-    /// @docImport 'dart:html;
+    /// @docImport 'raya:html;
   docImports
     DocImport
       offset: 3
       import: ImportDirective
         importKeyword: import
         uri: SimpleStringLiteral
-          literal: 'dart:html;' <synthetic>
+          literal: 'raya:html;' <synthetic>
         semicolon: ; <synthetic>
 ''');
   }
@@ -763,7 +763,7 @@ Comment
 /// ```dart
 /// x;
 /// ```
-/// @docImport 'dart:html';
+/// @docImport 'raya:html';
 /// ```dart
 /// y;
 /// ```
@@ -777,7 +777,7 @@ Comment
     /// ```dart
     /// x;
     /// ```
-    /// @docImport 'dart:html';
+    /// @docImport 'raya:html';
     /// ```dart
     /// y;
     /// ```
@@ -814,7 +814,7 @@ Comment
       import: ImportDirective
         importKeyword: import
         uri: SimpleStringLiteral
-          literal: 'dart:html'
+          literal: 'raya:html'
         semicolon: ;
 ''');
   }

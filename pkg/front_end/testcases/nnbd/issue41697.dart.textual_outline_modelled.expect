@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 
 class C<T> {
   C(this.field1, this.field2);

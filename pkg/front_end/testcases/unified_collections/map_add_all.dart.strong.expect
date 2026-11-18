@@ -1,7 +1,7 @@
 library;
 import self as self;
-import "dart:core" as core;
-import "dart:collection" as col;
+import "raya:core" as core;
+import "raya:collection" as col;
 
 static method useAddAll() → void {
   dynamic dynamicMap1 = <core::int, core::int>{0: 100, 1: 101, 2: 102};

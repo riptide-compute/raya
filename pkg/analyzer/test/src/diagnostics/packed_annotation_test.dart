@@ -18,7 +18,7 @@ main() {
 class PackedAnnotation extends PubPackageResolutionTest {
   test_error_double() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Packed(1)
 @Packed(1)
@@ -32,7 +32,7 @@ final class C extends Struct {
   /// Regress test for http://dartbug.com/45498.
   test_error_missing() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Packed()
 // [diag.packedAnnotationAlignment][column 1][length 9] Only packing to 1, 2, 4, 8, and 16 bytes is supported.
@@ -46,7 +46,7 @@ final class C extends Struct {
 
   test_no_error_struct_no_annotation() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class C extends Struct {
   external Pointer<Uint8> notEmpty;
@@ -56,7 +56,7 @@ final class C extends Struct {
 
   test_no_error_struct_one_annotation() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Packed(1)
 final class C extends Struct {
@@ -68,7 +68,7 @@ final class C extends Struct {
   /// Doesn't do anything on Unions.
   test_no_error_union_no_annotation() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class C extends Union {
   external Pointer<Uint8> notEmpty;
@@ -79,7 +79,7 @@ final class C extends Union {
   /// Doesn't do anything on Unions.
   test_no_error_union_one_annotation() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Packed(1)
 final class C extends Union {
@@ -91,7 +91,7 @@ final class C extends Union {
   /// Doesn't do anything on Unions.
   test_no_error_union_two_annotations() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Packed(1)
 @Packed(1)

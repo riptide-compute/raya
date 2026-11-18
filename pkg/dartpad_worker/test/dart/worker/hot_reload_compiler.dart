@@ -32,7 +32,7 @@ void main() {
     ''');
 
     await ws.writeFileFromText('bin/main.dart', '''
-      import 'dart:async';
+      import 'raya:async';
       import 'package:myapp/sayhello.dart';
 
       void main() {

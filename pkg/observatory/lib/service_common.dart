@@ -4,9 +4,9 @@
 
 library service_common;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:typed_data';
 
 import 'package:logging/logging.dart';
 
@@ -61,7 +61,7 @@ class _WebSocketRequest {
     : completer = new Completer<Map>();
 }
 
-/// Minimal common interface for 'WebSocket' in [dart:io] and [package:web/web.dart].
+/// Minimal common interface for 'WebSocket' in [raya:io] and [package:web/web.dart].
 abstract class CommonWebSocket {
   Future<void> connect(
     WebSocketVMTarget target,

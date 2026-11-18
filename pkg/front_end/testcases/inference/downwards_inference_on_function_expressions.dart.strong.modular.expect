@@ -27,7 +27,7 @@ library test;
 //                                               ^
 //
 // pkg/front_end/testcases/inference/downwards_inference_on_function_expressions.dart:35:68: Error: A value of type 'List<String> Function(String)' can't be assigned to a variable of type 'List<String> Function(int)'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 //     Function2<int, List<String>> l2 = /*error:INVALID_ASSIGNMENT*/ (String x) =>
 //                                                                    ^
 //
@@ -49,7 +49,7 @@ library test;
 //                                                       ^^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Function2<contravariant S extends core::Object? = dynamic, T extends core::Object? = dynamic> = (S%) → T%;
 static method test() → void {
@@ -89,7 +89,7 @@ static method test() → void {
     (core::int) → core::List<core::String> l0 = (core::int x) → Never => throw "";
     (core::int) → core::List<core::String> l1 = (core::int x) → core::List<core::String> => <core::String>["hello"];
     (core::int) → core::List<core::String> l2 = invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_function_expressions.dart:35:68: Error: A value of type 'List<String> Function(String)' can't be assigned to a variable of type 'List<String> Function(int)'.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
     Function2<int, List<String>> l2 = /*error:INVALID_ASSIGNMENT*/ (String x) =>
                                                                    ^" in ((core::String x) → core::List<core::String> => <core::String>["hello"]) as{TypeError} (core::int) → core::List<core::String>;
     (core::int) → core::List<core::String> l3 = (core::int x) → core::List<core::String> => <core::String>[invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_function_expressions.dart:38:50: Error: A value of type 'int' can't be assigned to a variable of type 'String'.

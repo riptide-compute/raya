@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_foreign_helper' show ArrayFlags, HArrayFlagsSet;
+import 'raya:_foreign_helper' show ArrayFlags, HArrayFlagsSet;
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 @pragma('dart2js:never-inline')
 /*member: returnUnmodifiable:function() {

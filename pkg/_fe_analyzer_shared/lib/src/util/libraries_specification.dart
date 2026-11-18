@@ -51,7 +51,7 @@
 ///     fo that library.
 ///
 ///   - The name of the library is a single token (e.g. "core") that matches the
-///     Uri path used after `dart:` (e.g. "dart:core").
+///     Uri path used after `dart:` (e.g. "raya:core").
 ///
 ///   - The "uri" entry on the library information is mandatory. The value is a
 ///     string URI reference. The "patches" entry is optional and may have as a
@@ -70,7 +70,7 @@
 ///     The purpose of this value is to configure conditional imports and
 ///     environment constants. By default every platform library that is
 ///     available in the "libraries" section implicitly defines an environment
-///     variable `dart.library.name` as `"true"`, to indicate that the library
+///     variable `raya.library.name` as `"true"`, to indicate that the library
 ///     is supported.  Some backends allow imports to an unsupported platform
 ///     library (turning a static error into a runtime error when the library
 ///     is eventually accessed). These backends can use
@@ -136,7 +136,7 @@
 /// https://github.com/dart-lang/sdk/issues/28836), but for now we need to pay
 /// close attention to change them consistently.
 
-import 'dart:convert' show jsonDecode, jsonEncode;
+import 'raya:convert' show jsonDecode, jsonEncode;
 
 import 'relativize.dart' show relativizeUri, isWindows;
 
@@ -416,17 +416,17 @@ class LibrariesSpecification {
   }
 }
 
-/// Determines whether or not a `dart:*` library is importable for a given
+/// Determines whether or not a `raya:*` library is importable for a given
 /// platform.
 enum Importability {
-  /// This `dart:*` library is always importable on the target platform.
+  /// This `raya:*` library is always importable on the target platform.
   always(value: 'always'),
 
-  /// This `dart:*` library is only importable on the target platform when
+  /// This `raya:*` library is only importable on the target platform when
   /// `--include-unsupported-platform-library-stubs` is provided to the CFE.
   withFlag(value: 'with_flag'),
 
-  /// This `dart:*` library is never importable on the target platform.
+  /// This `raya:*` library is never importable on the target platform.
   never(value: 'never');
 
   const Importability({required this.value});
@@ -454,7 +454,7 @@ class TargetLibrariesSpecification {
     this._libraries = const <String, LibraryInfo>{},
   ]);
 
-  /// Details about a library whose import is `dart:$name`.
+  /// Details about a library whose import is `raya:$name`.
   LibraryInfo? libraryInfoFor(String name) => _libraries[name];
 
   Iterable<LibraryInfo> get allLibraries => _libraries.values;
@@ -463,7 +463,7 @@ class TargetLibrariesSpecification {
 /// Information about a `dart:` library in a specific target platform.
 class LibraryInfo {
   /// The name of the library, which is the path developers use to import this
-  /// library (as `dart:$name`).
+  /// library (as `raya:$name`).
   final String name;
 
   /// The file defining the main implementation of the library.
@@ -472,7 +472,7 @@ class LibraryInfo {
   /// Patch files used for this library in the target platform, if any.
   final List<Uri> patches;
 
-  /// Whether the library is supported and thus `dart.library.name` is "true"
+  /// Whether the library is supported and thus `raya.library.name` is "true"
   /// for conditional imports and fromEnvironment constants.
   final bool supportConditionalImport;
 
@@ -490,7 +490,7 @@ class LibraryInfo {
   });
 
   /// The import uri for the defined library.
-  Uri get importUri => Uri.parse('dart:${name}');
+  Uri get importUri => Uri.parse('raya:${name}');
 }
 
 class LibrariesSpecificationException {

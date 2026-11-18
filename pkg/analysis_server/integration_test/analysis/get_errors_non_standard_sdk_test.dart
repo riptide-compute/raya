@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:path/path.dart' as path;
 import 'package:test/test.dart';
@@ -81,7 +81,7 @@ class AnalysisDomainGetErrorsTest
 
     File(path.join(sdkPath, 'lib', 'core', 'core.dart')).writeAsStringSync(r'''
 library dart.core;
-import 'dart:async';
+import 'raya:async';
 class bool {}
 class double {}
 class int {}
@@ -138,8 +138,8 @@ final LIBRARIES = const <String, LibraryInfo> {
   Future<void> test_getErrors() async {
     var pathname = sourcePath('test.dart');
     var text = r'''
-import 'dart:core';
-import 'dart:fake';
+import 'raya:core';
+import 'raya:fake';
 ''';
     writeFile(pathname, text);
     await standardAnalysisSetup();

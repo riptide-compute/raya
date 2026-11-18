@@ -19,8 +19,8 @@ void main() {
 @reflectiveTest
 class RenameImportTest extends RenameRefactoringTest {
   Future<void> test_checkNewName() async {
-    await indexTestUnit("import 'dart:async' as test;");
-    _createRefactoring("import 'dart:");
+    await indexTestUnit("import 'raya:async' as test;");
+    _createRefactoring("import 'raya:");
     expect(refactoring.oldName, 'test');
     // same
     refactoring.newName = 'test';
@@ -39,11 +39,11 @@ class RenameImportTest extends RenameRefactoringTest {
 
   Future<void> test_checkNewName_sameName_empty() async {
     await indexTestUnit('''
-import 'dart:math';
+import 'raya:math';
 void f(Random r) {}
 ''');
 
-    _createRefactoring("import 'dart:math");
+    _createRefactoring("import 'raya:math");
 
     refactoring.newName = '';
     assertRefactoringStatus(
@@ -55,9 +55,9 @@ void f(Random r) {}
 
   Future<void> test_createChange_add() async {
     await indexTestUnit('''
-import 'dart:async';
+import 'raya:async';
 // ignore: multiple_combinators
-import 'dart:math' show Random, min hide max;
+import 'raya:math' show Random, min hide max;
 void f() {
   Future f;
   Random r;
@@ -65,14 +65,14 @@ void f() {
 }
 ''');
     // configure refactoring
-    _createRefactoring("import 'dart:math");
+    _createRefactoring("import 'raya:math");
     expect(refactoring.refactoringName, 'Rename Import Prefix');
     refactoring.newName = 'newName';
     // validate change
     return assertSuccessfulRefactoring('''
-import 'dart:async';
+import 'raya:async';
 // ignore: multiple_combinators
-import 'dart:math' as newName show Random, min hide max;
+import 'raya:math' as newName show Random, min hide max;
 void f() {
   Future f;
   newName.Random r;
@@ -83,18 +83,18 @@ void f() {
 
   Future<void> test_createChange_add_configuration() async {
     await indexTestUnit('''
-import 'dart:async'
-    if (dart.library.io) 'dart:async';
+import 'raya:async'
+    if (raya.library.io) 'raya:async';
 FutureOr<void> a;
 ''');
     // configure refactoring
-    _createRefactoring("import 'dart:async'");
+    _createRefactoring("import 'raya:async'");
     expect(refactoring.refactoringName, 'Rename Import Prefix');
     refactoring.newName = 'newName';
     // validate change
     return assertSuccessfulRefactoring('''
-import 'dart:async' as newName
-    if (dart.library.io) 'dart:async';
+import 'raya:async' as newName
+    if (raya.library.io) 'raya:async';
 newName.FutureOr<void> a;
 ''');
   }
@@ -102,34 +102,34 @@ newName.FutureOr<void> a;
   Future<void> test_createChange_add_deferred() async {
     await indexTestUnit(
       '''
-import 'dart:async' deferred;
+import 'raya:async' deferred;
 x() => Completer<void>();
 ''',
       ignore: [diag.missingPrefixInDeferredImport],
     );
     // configure refactoring
-    _createRefactoring("import 'dart:async'");
+    _createRefactoring("import 'raya:async'");
     expect(refactoring.refactoringName, 'Rename Import Prefix');
     refactoring.newName = 'newName';
     // validate change
     return assertSuccessfulRefactoring('''
-import 'dart:async' deferred as newName;
+import 'raya:async' deferred as newName;
 x() => newName.Completer<void>();
 ''');
   }
 
   Future<void> test_createChange_add_hide() async {
     await indexTestUnit('''
-import 'dart:async' hide Completer;
+import 'raya:async' hide Completer;
 FutureOr<void> a;
 ''');
     // configure refactoring
-    _createRefactoring("import 'dart:async'");
+    _createRefactoring("import 'raya:async'");
     expect(refactoring.refactoringName, 'Rename Import Prefix');
     refactoring.newName = 'newName';
     // validate change
     return assertSuccessfulRefactoring('''
-import 'dart:async' as newName hide Completer;
+import 'raya:async' as newName hide Completer;
 newName.FutureOr<void> a;
 ''');
   }
@@ -137,19 +137,19 @@ newName.FutureOr<void> a;
   Future<void>
   test_createChange_add_interpolationExpression_hasCurlyBrackets() async {
     await indexTestUnit(r'''
-import 'dart:async';
+import 'raya:async';
 void f() {
   Future f;
   print('Future type: ${Future}');
 }
 ''');
     // configure refactoring
-    _createRefactoring("import 'dart:async");
+    _createRefactoring("import 'raya:async");
     expect(refactoring.refactoringName, 'Rename Import Prefix');
     refactoring.newName = 'newName';
     // validate change
     return assertSuccessfulRefactoring(r'''
-import 'dart:async' as newName;
+import 'raya:async' as newName;
 void f() {
   newName.Future f;
   print('Future type: ${newName.Future}');
@@ -160,19 +160,19 @@ void f() {
   Future<void>
   test_createChange_add_interpolationExpression_noCurlyBrackets() async {
     await indexTestUnit(r'''
-import 'dart:async';
+import 'raya:async';
 void f() {
   Future f;
   print('Future type: $Future');
 }
 ''');
     // configure refactoring
-    _createRefactoring("import 'dart:async");
+    _createRefactoring("import 'raya:async");
     expect(refactoring.refactoringName, 'Rename Import Prefix');
     refactoring.newName = 'newName';
     // validate change
     return assertSuccessfulRefactoring(r'''
-import 'dart:async' as newName;
+import 'raya:async' as newName;
 void f() {
   newName.Future f;
   print('Future type: ${newName.Future}');
@@ -182,37 +182,37 @@ void f() {
 
   Future<void> test_createChange_add_show() async {
     await indexTestUnit('''
-import 'dart:async' show FutureOr;
+import 'raya:async' show FutureOr;
 FutureOr<void> a;
 ''');
     // configure refactoring
-    _createRefactoring("import 'dart:async'");
+    _createRefactoring("import 'raya:async'");
     expect(refactoring.refactoringName, 'Rename Import Prefix');
     refactoring.newName = 'newName';
     // validate change
     return assertSuccessfulRefactoring('''
-import 'dart:async' as newName show FutureOr;
+import 'raya:async' as newName show FutureOr;
 newName.FutureOr<void> a;
 ''');
   }
 
   Future<void> test_createChange_change_className() async {
     await indexTestUnit('''
-import 'dart:math' as test;
-import 'dart:async' as test;
+import 'raya:math' as test;
+import 'raya:async' as test;
 void f() {
   test.Future f;
 }
 ''');
     // configure refactoring
-    _createRefactoring("import 'dart:async");
+    _createRefactoring("import 'raya:async");
     expect(refactoring.refactoringName, 'Rename Import Prefix');
     expect(refactoring.oldName, 'test');
     refactoring.newName = 'newName';
     // validate change
     return assertSuccessfulRefactoring('''
-import 'dart:math' as test;
-import 'dart:async' as newName;
+import 'raya:math' as test;
+import 'raya:async' as newName;
 void f() {
   newName.Future f;
 }
@@ -221,38 +221,38 @@ void f() {
 
   Future<void> test_createChange_change_deferred() async {
     await indexTestUnit('''
-import 'dart:async' deferred as oldName;
+import 'raya:async' deferred as oldName;
 x() => oldName.Completer<void>();
 ''');
     // configure refactoring
-    _createRefactoring("import 'dart:async'");
+    _createRefactoring("import 'raya:async'");
     expect(refactoring.refactoringName, 'Rename Import Prefix');
     refactoring.newName = 'newName';
     // validate change
     return assertSuccessfulRefactoring('''
-import 'dart:async' deferred as newName;
+import 'raya:async' deferred as newName;
 x() => newName.Completer<void>();
 ''');
   }
 
   Future<void> test_createChange_change_function() async {
     await indexTestUnit('''
-import 'dart:math' as test;
-import 'dart:async' as test;
+import 'raya:math' as test;
+import 'raya:async' as test;
 void f() {
   test.max(1, 2);
   test.Future f;
 }
 ''');
     // configure refactoring
-    _createRefactoring("import 'dart:math");
+    _createRefactoring("import 'raya:math");
     expect(refactoring.refactoringName, 'Rename Import Prefix');
     expect(refactoring.oldName, 'test');
     refactoring.newName = 'newName';
     // validate change
     return assertSuccessfulRefactoring('''
-import 'dart:math' as newName;
-import 'dart:async' as test;
+import 'raya:math' as newName;
+import 'raya:async' as test;
 void f() {
   newName.max(1, 2);
   test.Future f;
@@ -262,24 +262,24 @@ void f() {
 
   Future<void> test_createChange_change_hide() async {
     await indexTestUnit('''
-import 'dart:async' as oldName hide Completer;
+import 'raya:async' as oldName hide Completer;
 oldName.FutureOr<void> a;
 ''');
     // configure refactoring
-    _createRefactoring("import 'dart:async'");
+    _createRefactoring("import 'raya:async'");
     expect(refactoring.refactoringName, 'Rename Import Prefix');
     refactoring.newName = 'newName';
     // validate change
     return assertSuccessfulRefactoring('''
-import 'dart:async' as newName hide Completer;
+import 'raya:async' as newName hide Completer;
 newName.FutureOr<void> a;
 ''');
   }
 
   Future<void> test_createChange_change_onPrefixElement() async {
     await indexTestUnit('''
-import 'dart:async' as test;
-import 'dart:math' as test;
+import 'raya:async' as test;
+import 'raya:math' as test;
 void f() {
   test.Future f;
   test.pi;
@@ -293,8 +293,8 @@ void f() {
     refactoring.newName = 'newName';
     // validate change
     return assertSuccessfulRefactoring('''
-import 'dart:async' as test;
-import 'dart:math' as newName;
+import 'raya:async' as test;
+import 'raya:math' as newName;
 void f() {
   test.Future f;
   newName.pi;
@@ -305,37 +305,37 @@ void f() {
 
   Future<void> test_createChange_change_show() async {
     await indexTestUnit('''
-import 'dart:async' as oldName show FutureOr;
+import 'raya:async' as oldName show FutureOr;
 oldName.FutureOr<void> a;
 ''');
     // configure refactoring
-    _createRefactoring("import 'dart:async'");
+    _createRefactoring("import 'raya:async'");
     expect(refactoring.refactoringName, 'Rename Import Prefix');
     refactoring.newName = 'newName';
     // validate change
     return assertSuccessfulRefactoring('''
-import 'dart:async' as newName show FutureOr;
+import 'raya:async' as newName show FutureOr;
 newName.FutureOr<void> a;
 ''');
   }
 
   Future<void> test_createChange_remove() async {
     await indexTestUnit('''
-import 'dart:math' as test;
-import 'dart:async' as test;
+import 'raya:math' as test;
+import 'raya:async' as test;
 void f() {
   test.Future f;
 }
 ''');
     // configure refactoring
-    _createRefactoring("import 'dart:async");
+    _createRefactoring("import 'raya:async");
     expect(refactoring.refactoringName, 'Rename Import Prefix');
     expect(refactoring.oldName, 'test');
     refactoring.newName = '';
     // validate change
     return assertSuccessfulRefactoring('''
-import 'dart:math' as test;
-import 'dart:async';
+import 'raya:math' as test;
+import 'raya:async';
 void f() {
   Future f;
 }
@@ -344,11 +344,11 @@ void f() {
 
   Future<void> test_createChange_remove_deferred_disallowed() async {
     await indexTestUnit('''
-import 'dart:async' deferred as oldName;
+import 'raya:async' deferred as oldName;
 x() => oldName.Completer<void>();
 ''');
     // configure refactoring
-    _createRefactoring("import 'dart:async'");
+    _createRefactoring("import 'raya:async'");
     expect(refactoring.refactoringName, 'Rename Import Prefix');
     refactoring.newName = '';
     // validate change
@@ -361,46 +361,46 @@ x() => oldName.Completer<void>();
 
   Future<void> test_createChange_remove_hide() async {
     await indexTestUnit('''
-import 'dart:async' as oldName hide Completer;
+import 'raya:async' as oldName hide Completer;
 oldName.FutureOr<void> a;
 ''');
     // configure refactoring
-    _createRefactoring("import 'dart:async'");
+    _createRefactoring("import 'raya:async'");
     expect(refactoring.refactoringName, 'Rename Import Prefix');
     refactoring.newName = '';
     // validate change
     return assertSuccessfulRefactoring('''
-import 'dart:async' hide Completer;
+import 'raya:async' hide Completer;
 FutureOr<void> a;
 ''');
   }
 
   Future<void> test_createChange_remove_show() async {
     await indexTestUnit('''
-import 'dart:async' as oldName show FutureOr;
+import 'raya:async' as oldName show FutureOr;
 oldName.FutureOr<void> a;
 ''');
     // configure refactoring
-    _createRefactoring("import 'dart:async'");
+    _createRefactoring("import 'raya:async'");
     expect(refactoring.refactoringName, 'Rename Import Prefix');
     refactoring.newName = '';
     // validate change
     return assertSuccessfulRefactoring('''
-import 'dart:async' show FutureOr;
+import 'raya:async' show FutureOr;
 FutureOr<void> a;
 ''');
   }
 
   Future<void> test_oldName_empty() async {
     await indexTestUnit('''
-import 'dart:math';
-import 'dart:async';
+import 'raya:math';
+import 'raya:async';
 void f() {
   Future f;
 }
 ''');
     // configure refactoring
-    _createRefactoring("import 'dart:async");
+    _createRefactoring("import 'raya:async");
     expect(refactoring.refactoringName, 'Rename Import Prefix');
     expect(refactoring.oldName, '');
   }

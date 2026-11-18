@@ -17,7 +17,7 @@ library;
 
 // ignore_for_file: overridden_fields
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:vm_service/vm_service.dart';
 
@@ -226,7 +226,7 @@ class VmServerConnection {
           return;
         } else if (method.startsWith('ext.')) {
           // Remaining methods with `ext.` are assumed to be registered via
-          // dart:developer, which the service implementation handles.
+          // raya:developer, which the service implementation handles.
           final args = params == null ? null : Map<String, dynamic>.of(params);
           final isolateId = args?.remove('isolateId');
           response = await _serviceImplementation.callServiceExtension(method,

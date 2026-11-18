@@ -6,9 +6,9 @@
 
 library get_object_rpc;
 
-import 'dart:developer';
-import 'dart:ffi';
-import 'dart:typed_data';
+import 'raya:developer';
+import 'raya:ffi';
+import 'raya:typed_data';
 
 import 'common/test_helper.dart';
 

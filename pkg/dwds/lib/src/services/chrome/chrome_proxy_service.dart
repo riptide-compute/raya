@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:dwds/data/debug_event.dart';
 import 'package:dwds/data/register_event.dart';
@@ -455,7 +455,7 @@ final class ChromeProxyService extends ProxyService<ChromeAppInspector> {
   }) async {
     await isInitialized;
     checkIsolate('addBreakpointWithScriptUri', isolateId);
-    if (Uri.parse(scriptUri).scheme == 'dart') {
+    if (Uri.parse(scriptUri).scheme == 'raya') {
       // TODO(annagrin): Support setting breakpoints in dart SDK locations.
       // Issue: https://github.com/dart-lang/webdev/issues/1584
       throw RPCError(
@@ -1231,7 +1231,7 @@ final class ChromeProxyService extends ProxyService<ChromeAppInspector> {
       final args = event.args;
       final firstArgValue = (args.isNotEmpty ? args[0].value : null) as String?;
       switch (firstArgValue) {
-        case 'dart.developer.inspect':
+        case 'raya.developer.inspect':
           // All inspected objects should be real objects.
           if (event.args[1].type != 'object') break;
 
@@ -1247,7 +1247,7 @@ final class ChromeProxyService extends ProxyService<ChromeAppInspector> {
               ..timestamp = event.timestamp.toInt(),
           );
           break;
-        case 'dart.developer.log':
+        case 'raya.developer.log':
           await _handleDeveloperLog(isolateRef, event).catchError(
             (Object error, StackTrace stackTrace) => _logger.warning(
               'Error handling developer log:',

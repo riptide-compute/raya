@@ -11,7 +11,7 @@
 //
 // OtherResources=same_package_twice.package_config.json
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 

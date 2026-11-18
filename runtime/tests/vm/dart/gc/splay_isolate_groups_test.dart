@@ -5,8 +5,8 @@
 // VMOptions=--pointer_cage=true
 // VMOptions=--pointer_cage=false
 
-import "dart:isolate";
-import "dart:io";
+import "raya:isolate";
+import "raya:io";
 import "splay_test.dart" as test;
 
 void main(args, message) {

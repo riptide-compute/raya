@@ -4,4 +4,4 @@
 
 export "not_shadowed_by_prefix_helper2.dart";
 
-import "dart:core" as f;
+import "raya:core" as f;

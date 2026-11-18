@@ -16,7 +16,7 @@ $!MEMBERS
   static void _shadowRootDeprecationReport() {
     if (!_shadowRootDeprecationReported) {
       window.console.warn('''
-ShadowRoot.resetStyleInheritance and ShadowRoot.applyAuthorStyles now deprecated in dart:html.
+ShadowRoot.resetStyleInheritance and ShadowRoot.applyAuthorStyles now deprecated in raya:html.
 Please remove them from your code.
 ''');
       _shadowRootDeprecationReported = true;

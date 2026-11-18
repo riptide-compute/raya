@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 import 'package:analysis_server/lsp_protocol/protocol.dart'
     hide Declaration, Element;
@@ -184,7 +184,7 @@ class CompletionHandler
           .maxCompletionItems;
       CompletionPerformance? completionPerformance;
       Future<ErrorOr<_CompletionResults>>? serverResultsFuture;
-      if (fileExtension == '.dart') {
+      if (fileExtension == '.ray') {
         unit.ifResult((unit) {
           var performance = message.performance;
           serverResultsFuture = performance.runAsync('request[completion]', (

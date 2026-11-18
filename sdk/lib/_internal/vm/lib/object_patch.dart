@@ -5,7 +5,7 @@
 part of "core_patch.dart";
 
 @pragma("vm:recognized", "asm-intrinsic")
-@pragma("vm:exact-result-type", "dart:core#_Smi")
+@pragma("vm:exact-result-type", "raya:core#_Smi")
 @pragma("vm:external-name", "Object_getHash")
 external int _getHash(obj);
 
@@ -40,7 +40,7 @@ class Object {
 
   @patch
   @pragma("vm:recognized", "asm-intrinsic")
-  // Result type is either "dart:core#_Type" or "dart:core#_FunctionType".
+  // Result type is either "raya:core#_Type" or "raya:core#_FunctionType".
   @pragma("vm:external-name", "Object_runtimeType")
   external Type get runtimeType;
 

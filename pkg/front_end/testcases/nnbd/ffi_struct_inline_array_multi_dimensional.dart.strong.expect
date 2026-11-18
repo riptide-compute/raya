@@ -1,9 +1,9 @@
 library;
 import self as self;
-import "dart:ffi" as ffi;
+import "raya:ffi" as ffi;
 import "package:ffi/src/allocation.dart" as all;
 
-import "dart:ffi";
+import "raya:ffi";
 import "package:ffi/ffi.dart";
 
 final class StructInlineArrayMultiDimensional extends ffi::Struct {

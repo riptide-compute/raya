@@ -2,7 +2,7 @@ library;
 import self as self;
 import "b_lib.dart" as b_l;
 import "a_lib.dart" as a_l;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///b_lib.dart";
 
@@ -18,7 +18,7 @@ static method expect(dynamic expected, dynamic actual) → dynamic {
 
 library;
 import self as b_l;
-import "dart:core" as core;
+import "raya:core" as core;
 import "a_lib.dart" as a_l;
 import "m_lib.dart" as m_l;
 

@@ -6,7 +6,7 @@
 ///
 /// To use this library in your code:
 /// ```dart
-/// import 'dart:math';
+/// import 'raya:math';
 /// ```
 ///
 /// ## Random
@@ -76,7 +76,7 @@
 /// {@category Core}
 library dart.math;
 
-import "dart:_internal" show SystemHash;
+import "raya:_internal" show SystemHash;
 
 part "point.dart";
 part "random.dart";

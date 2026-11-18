@@ -13,7 +13,7 @@ worlds:
   - entry: main.dart
     sources:
       main.dart: |
-        import "dart:core";
+        import "raya:core";
         import "package:package1/lib1_a.dart";
         main() {
           lib1();
@@ -65,7 +65,7 @@ worlds:
     expectInitializeFromDill: true
     sources:
       main.dart: |
-        import "dart:core";
+        import "raya:core";
         import "package:package1/lib1_a.dart";
         main() {
           lib1();

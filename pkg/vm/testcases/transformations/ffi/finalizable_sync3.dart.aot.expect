@@ -1,7 +1,7 @@
 library #lib;
 import self as self;
 
-import "dart:ffi";
+import "raya:ffi";
 
 
 [@vm.inferred-return-type.metadata=dart.core::Null? (value: null)]

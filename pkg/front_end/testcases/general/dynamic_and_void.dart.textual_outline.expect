@@ -1,4 +1,4 @@
-import 'dart:core' show int;
+import 'raya:core' show int;
 
 dynamic testDynamic() => 0;
 

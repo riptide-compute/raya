@@ -6,7 +6,7 @@
 
 // dart format off
 
-import "dart:ffi";
+import "raya:ffi";
 
 final class C extends Struct {
   dynamic x;

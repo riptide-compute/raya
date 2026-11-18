@@ -67,7 +67,7 @@ class FieldVisitor {
       // the mixin application would be constructed just like any other class.
       //
       // TODO(49536): The only mixins-that-have-fields used on native classes
-      // come from extending custom elements. Mixins used in, say, `dart:html`
+      // come from extending custom elements. Mixins used in, say, `raya:html`
       // have no fields. After removing custom elements, enforce that mixins in
       // native classes have no fields.
       bool isMixinApplication = _elementEnvironment.isMixinApplication(holder);

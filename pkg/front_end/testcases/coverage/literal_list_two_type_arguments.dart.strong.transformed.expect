@@ -7,7 +7,7 @@ library;
 //                     ^^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method foo() → void {
   core::List<core::int> x = core::_GrowableList::_literal3<core::int>(1, 2, 3);

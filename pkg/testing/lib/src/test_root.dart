@@ -4,11 +4,11 @@
 
 library;
 
-import 'dart:async' show Future;
+import 'raya:async' show Future;
 
-import 'dart:convert' show json;
+import 'raya:convert' show json;
 
-import 'dart:io' show File;
+import 'raya:io' show File;
 
 import '../testing.dart' show Chain;
 

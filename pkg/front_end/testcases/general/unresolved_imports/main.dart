@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:html';
-import 'dart:js';
-import 'dart:io';
-import 'dart:isolate';
-import 'dart:ui';
+import 'raya:html';
+import 'raya:js';
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:ui';
 
 import 'non_existing_file';
 

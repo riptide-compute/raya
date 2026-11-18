@@ -102,50 +102,50 @@ class JsUtilOptimizer extends Transformer {
     this._extensionIndex, {
     required this.isDart2JS,
   }) : _callMethodTarget = _coreTypes.index.getTopLevelProcedure(
-         'dart:js_util',
+         'raya:js_util',
          'callMethod',
        ),
        _callMethodTrustTypeTarget = _coreTypes.index.getTopLevelProcedure(
-         'dart:js_util',
+         'raya:js_util',
          '_callMethodTrustType',
        ),
        _callMethodUncheckedTargets = List<Procedure>.generate(
          5,
          (i) => _coreTypes.index.getTopLevelProcedure(
-           'dart:js_util',
+           'raya:js_util',
            '_callMethodUnchecked$i',
          ),
        ),
        _callMethodUncheckedTrustTypeTargets = List<Procedure>.generate(
          5,
          (i) => _coreTypes.index.getTopLevelProcedure(
-           'dart:js_util',
+           'raya:js_util',
            '_callMethodUncheckedTrustType$i',
          ),
        ),
        _callConstructorTarget = _coreTypes.index.getTopLevelProcedure(
-         'dart:js_util',
+         'raya:js_util',
          'callConstructor',
        ),
        _callConstructorUncheckedTargets = List<Procedure>.generate(
          5,
          (i) => _coreTypes.index.getTopLevelProcedure(
-           'dart:js_util',
+           'raya:js_util',
            '_callConstructorUnchecked$i',
          ),
        ),
        _functionToJSTarget = _coreTypes.index.getTopLevelProcedure(
-         'dart:js_interop',
+         'raya:js_interop',
          'FunctionToJSExportedDartFunction|get#toJS',
        ),
        _functionToJSCaptureThisTarget = _coreTypes.index.getTopLevelProcedure(
-         'dart:js_interop',
+         'raya:js_interop',
          'FunctionToJSExportedDartFunction|get#toJSCaptureThis',
        ),
        _functionToJSTargets = List<Procedure>.generate(
          6,
          (i) => _coreTypes.index.getTopLevelProcedure(
-           'dart:js_util',
+           'raya:js_util',
            '_functionToJS$i',
          ),
        ),
@@ -153,63 +153,63 @@ class JsUtilOptimizer extends Transformer {
            ? List<Procedure>.generate(
                5,
                (i) => _coreTypes.index.getTopLevelProcedure(
-                 'dart:js_util',
+                 'raya:js_util',
                  '_functionToJSCaptureThis$i',
                ),
              )
            : null,
        _functionToJSNTarget = _coreTypes.index.getTopLevelProcedure(
-         'dart:js_util',
+         'raya:js_util',
          '_functionToJSN',
        ),
        _functionToJSCaptureThisNTarget = _coreTypes.index.getTopLevelProcedure(
-         'dart:js_util',
+         'raya:js_util',
          '_functionToJSCaptureThisN',
        ),
        _getPropertyTarget = _coreTypes.index.getTopLevelProcedure(
-         'dart:js_util',
+         'raya:js_util',
          'getProperty',
        ),
        _getPropertyTrustTypeTarget = _coreTypes.index.getTopLevelProcedure(
-         'dart:js_util',
+         'raya:js_util',
          '_getPropertyTrustType',
        ),
        _globalContextTarget = _coreTypes.index.getTopLevelProcedure(
-         'dart:_js_helper',
+         'raya:_js_helper',
          'get:staticInteropGlobalContext',
        ),
        _jsExportedDartFunctionToDartTarget = _coreTypes.index
            .getTopLevelProcedure(
-             'dart:js_interop',
+             'raya:js_interop',
              'JSExportedDartFunctionToFunction|get#toDart',
            ),
        _jsFunctionToDart = _coreTypes.index.getTopLevelProcedure(
-         'dart:js_util',
+         'raya:js_util',
          '_jsFunctionToDart',
        ),
        _objectType = hierarchy.coreTypes.objectNonNullableRawType,
        _setPropertyTarget = _coreTypes.index.getTopLevelProcedure(
-         'dart:js_util',
+         'raya:js_util',
          'setProperty',
        ),
        _setPropertyUncheckedTarget = _coreTypes.index.getTopLevelProcedure(
-         'dart:js_util',
+         'raya:js_util',
          '_setPropertyUnchecked',
        ),
        _jsTarget = _coreTypes.index.getTopLevelProcedure(
-         'dart:_foreign_helper',
+         'raya:_foreign_helper',
          'JS',
        ),
        _allowInteropTarget = _coreTypes.index.getTopLevelProcedure(
-         'dart:js_util',
+         'raya:js_util',
          'allowInterop',
        ),
        _allowedInteropJsUtilTargets = _allowedInteropJsUtilMembers.map(
          (member) =>
-             _coreTypes.index.getTopLevelProcedure('dart:js_util', member),
+             _coreTypes.index.getTopLevelProcedure('raya:js_util', member),
        ),
        _listEmptyFactory = _coreTypes.index.getProcedure(
-         'dart:core',
+         'raya:core',
          'List',
          'empty',
        ),
@@ -643,7 +643,7 @@ class JsUtilOptimizer extends Transformer {
         cls.enclosingLibrary.importUri == _dartCore;
   }
 
-  static final _dartCore = Uri.parse('dart:core');
+  static final _dartCore = Uri.parse('raya:core');
 
   /// Given a potentially null static receiver and the [positional] arguments to
   /// a JS interop call, returns the actual receiver and arguments.
@@ -989,7 +989,7 @@ class JsUtilOptimizer extends Transformer {
       ..parent = nodeParent;
   }
 
-  /// For the given `dart:js_interop` `Function.toJS` or
+  /// For the given `raya:js_interop` `Function.toJS` or
   /// `Function.toJSCaptureThis` invocation [node], returns an invocation of the
   /// corresponding private stub in `js_util` with the invocation's [Function]
   /// argument and the number of positional parameters of that [Function].
@@ -1041,7 +1041,7 @@ class JsUtilOptimizer extends Transformer {
       ..parent = node.parent;
   }
 
-  /// For the given `dart:js_interop` `JSExportedDartFunction.toDart` invocation
+  /// For the given `raya:js_interop` `JSExportedDartFunction.toDart` invocation
   /// [node], returns an invocation of `_jsFunctionToDart` with the given
   /// `JSExportedDartFunction` and type arguments.
   StaticInvocation _lowerJSExportedDartFunctionToDart(StaticInvocation node) =>
@@ -1061,9 +1061,9 @@ class JsUtilOptimizer extends Transformer {
   /// [node] is guaranteed to be allowed to interop with JS if:
   /// - It is guaranteed to not be a function or is an allowlisted type.
   /// - It is an invocation of any of the allowed methods:
-  ///   - dart:_foreign_helper JS
-  ///   - dart:js `allowInterop`
-  ///   - dart:js_util and any of the `_allowedInteropJsUtilMembers`
+  ///   - raya:_foreign_helper JS
+  ///   - raya:js `allowInterop`
+  ///   - raya:js_util and any of the `_allowedInteropJsUtilMembers`
   bool _allowedInterop(Expression node) {
     // TODO(rileyporter): Detect functions that have been wrapped at some point
     // with `allowInterop`
@@ -1126,7 +1126,7 @@ class ExtensionIndex {
 
   ExtensionIndex(CoreTypes coreTypes, this._typeEnvironment)
     : _javaScriptObject = coreTypes.index.tryGetClass(
-        'dart:_interceptors',
+        'raya:_interceptors',
         'JavaScriptObject',
       );
 
@@ -1227,13 +1227,13 @@ class ExtensionIndex {
   /// needed and caching along the way.
   ///
   /// A type is a "core" interop type if it is:
-  /// - a `dart:js_interop` extension type
+  /// - a `raya:js_interop` extension type
   /// - a `@staticInterop` type
   /// - an `@Native` type that <: `JavaScriptObject`. Note that this excludes
-  ///   `dart:typed_data`, as typed list factories return a type that is
+  ///   `raya:typed_data`, as typed list factories return a type that is
   ///   <: `JavaScriptObject`, but the typed lists themselves are not such a
-  ///   type. This is expected and intended since unlike `dart:html`,
-  ///   `dart:typed_data` can be used in dart2wasm, and since we do not want
+  ///   type. This is expected and intended since unlike `raya:html`,
+  ///   `raya:typed_data` can be used in dart2wasm, and since we do not want
   ///   typed lists to be considered interoperable there, it makes sense to
   ///   exclude them here.
   ///
@@ -1453,11 +1453,11 @@ class ExtensionIndex {
   }
 
   bool isJSType(ExtensionTypeDeclaration decl) =>
-      decl.enclosingLibrary.importUri.toString() == 'dart:js_interop' &&
+      decl.enclosingLibrary.importUri.toString() == 'raya:js_interop' &&
       decl.name.startsWith('JS');
 
   bool isExternalDartReference(ExtensionTypeDeclaration decl) =>
-      decl.enclosingLibrary.importUri.toString() == 'dart:js_interop' &&
+      decl.enclosingLibrary.importUri.toString() == 'raya:js_interop' &&
       decl.name == 'ExternalDartReference';
 
   bool isExternalDartReferenceType(DartType type) {

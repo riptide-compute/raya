@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:_internal"
+import "raya:_internal"
     show
         EfficientLengthIterable,
         HideEfficientLengthIterable,
@@ -10,13 +10,13 @@ import "dart:_internal"
         ClassID,
         TypeTest,
         unsafeCast;
-import "dart:_list" show GrowableList;
-import "dart:_object_helper";
-import "dart:_wasm";
+import "raya:_list" show GrowableList;
+import "raya:_object_helper";
+import "raya:_wasm";
 
-import "dart:collection";
+import "raya:collection";
 
-import "dart:math" show max;
+import "raya:math" show max;
 
 mixin _UnmodifiableMapMixin<K, V> implements LinkedHashMap<K, V> {
   /// This operation is not supported by an unmodifiable map.

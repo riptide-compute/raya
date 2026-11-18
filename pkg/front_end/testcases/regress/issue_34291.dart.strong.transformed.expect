@@ -7,7 +7,7 @@ library;
 //     ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///issue_34291_lib.dart" as lib;
 
@@ -21,7 +21,7 @@ static method main() → dynamic {}
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class A extends core::Object {
   synthetic constructor •() → self2::A

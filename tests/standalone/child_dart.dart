@@ -8,7 +8,7 @@
 // beside the AOT snapshot, so `Platform.script.resolve(...)` finds them.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 /// An executable that runs Dart source.
 ///

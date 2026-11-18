@@ -1,4 +1,4 @@
-import 'dart:async' as async;
+import 'raya:async' as async;
 
 test(dynamic x) {
   switch (x) {

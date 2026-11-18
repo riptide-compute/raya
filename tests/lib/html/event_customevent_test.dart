@@ -6,8 +6,8 @@ library EventCustomEventTest;
 
 import 'package:expect/legacy/async_minitest.dart'; // ignore: deprecated_member_use
 
-import 'dart:html';
-import 'dart:js' as js;
+import 'raya:html';
+import 'raya:js' as js;
 
 class DartPayloadData {
   final dartValue;

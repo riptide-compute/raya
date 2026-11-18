@@ -89,14 +89,14 @@ class Timer {}
 class SendPort {}
 
 class VMLibraryHooks {
-  // Example: "dart:isolate _Timer._factory"
+  // Example: "raya:isolate _Timer._factory"
   static Timer Function(int, void Function(Timer), bool)? timerFactory;
 
-  // Example: "dart:io _EventHandler._sendData"
+  // Example: "raya:io _EventHandler._sendData"
   static late void Function(Object?, SendPort, int) eventHandlerSendData;
 
   // A nullary closure that answers the current clock value in milliseconds.
-  // Example: "dart:io _EventHandler._timerMillisecondClock"
+  // Example: "raya:io _EventHandler._timerMillisecondClock"
   static late int Function() timerMillisecondClock;
 
   // Implementation of package root/map provision.

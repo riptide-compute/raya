@@ -240,9 +240,9 @@ class _FreeVariableVisitor
 bool containsFreeVariables(ir.DartType type) =>
     type.accept(const _FreeVariableVisitor());
 
-/// Returns true if [importUri] corresponds to dart:html and related libraries.
+/// Returns true if [importUri] corresponds to raya:html and related libraries.
 bool _isWebLibrary(Uri importUri) =>
-    importUri.isScheme('dart') &&
+    importUri.isScheme('raya') &&
         (importUri.path == 'html' ||
             importUri.path == 'svg' ||
             importUri.path == 'indexed_db' ||

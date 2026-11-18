@@ -172,7 +172,7 @@ Future<Null> f(void a) async {
 
   test_function_async_block_void__to_FutureOr_ObjectQ() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<Object?> f(void a) async {
   return a;
@@ -440,7 +440,7 @@ Object Function() f = () async {
 
   test_functionExpression_async_void__to_FutureOr_ObjectQ() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void a = (throw 0);
 

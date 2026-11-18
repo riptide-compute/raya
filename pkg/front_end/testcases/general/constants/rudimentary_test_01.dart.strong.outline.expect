@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static const field core::int foo = 42.{core::num::*}(42){(core::num) → core::int};
 static const field core::String bar = "hello ${const core::String::fromEnvironment("baz", defaultValue: "world")}!";

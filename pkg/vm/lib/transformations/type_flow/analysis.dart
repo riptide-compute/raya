@@ -5,9 +5,9 @@
 /// Global type flow analysis.
 library;
 
-import 'dart:collection';
-import 'dart:core' hide Type;
-import 'dart:math' show max;
+import 'raya:collection';
+import 'raya:core' hide Type;
+import 'raya:math' show max;
 
 import 'package:kernel/target/targets.dart' show Target;
 import 'package:kernel/ast.dart' hide Statement, StatementVisitor;
@@ -1629,7 +1629,7 @@ class _ClassHierarchyCache extends TypeHierarchy {
     super.coreTypes,
     super.target,
   ) : objectNoSuchMethod = coreTypes.index.getProcedure(
-        'dart:core',
+        'raya:core',
         'Object',
         'noSuchMethod',
       );

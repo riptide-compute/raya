@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:dart2native/dart2native.dart';
 import 'package:path/path.dart' as path;
@@ -131,7 +131,7 @@ Future generateAotKernel(
     '--platform',
     platformDill,
     '--aot',
-    '-Ddart.vm.product=true',
+    '-Draya.vm.product=true',
     '-o',
     kernelFile,
     ...extraGenKernelOptions,

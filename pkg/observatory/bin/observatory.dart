@@ -5,9 +5,9 @@
 // IMPORTANT: to pick up changes made in this file, activate.dart must be
 // re-run to delete the old snapshot.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:args/command_runner.dart';

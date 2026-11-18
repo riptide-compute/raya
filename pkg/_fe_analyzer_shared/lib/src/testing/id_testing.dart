@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 import 'annotated_code_helper.dart';
 import 'id.dart';
 import 'id_generation.dart';
@@ -409,7 +409,7 @@ abstract class CompiledData<T> {
 
   /// Collected instrumentation data that doesn't refer to any of the user
   /// files.  (E.g. information the test has collected about files in
-  /// `dart:core`).
+  /// `raya:core`).
   final Map<Id, ActualData<T>> globalData;
 
   CompiledData(this.mainUri, this.actualMaps, this.globalData);

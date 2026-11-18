@@ -11,7 +11,7 @@ library;
 //                            ^^^^^^^^^^^^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Annotation extends core::Object /*hasConstConstructor*/  {
   final field core::String message;

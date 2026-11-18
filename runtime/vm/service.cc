@@ -5025,7 +5025,7 @@ static intptr_t GetProcessMemoryUsageHelper(JSONStream* js) {
         timeline.AddProperty("name", "Timeline");
         timeline.AddProperty(
             "description",
-            "Timeline events from dart:developer and Dart_RecordTimelineEvent");
+            "Timeline events from raya:developer and Dart_RecordTimelineEvent");
         intptr_t size = Timeline::recorder()->Size();
         vm_size += size;
         timeline.AddProperty64("size", size);
@@ -5344,7 +5344,7 @@ static bool GetHeapObjectCommon(Thread* thread,
   ASSERT(lookup_result != nullptr);
   if (obj->ptr() != Object::sentinel().ptr()) {
 #if !defined(DART_PRECOMPILED_RUNTIME)
-    // If obj is a script from dart:* and doesn't have source loaded, try and
+    // If obj is a script from raya:* and doesn't have source loaded, try and
     // load the source before sending the response.
     if (obj->IsScript()) {
       const Script& script = Script::Cast(*obj);

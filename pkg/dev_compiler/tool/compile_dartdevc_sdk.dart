@@ -8,7 +8,7 @@
 /// corresponding JavaScript module.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:dev_compiler/src/command/command.dart';
 

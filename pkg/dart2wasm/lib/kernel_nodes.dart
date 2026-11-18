@@ -14,82 +14,82 @@ mixin KernelNodes {
 
   CoreTypes get coreTypes;
 
-  // dart:_internal classes
-  late final Class symbolClass = index.getClass("dart:_internal", "Symbol");
+  // raya:_internal classes
+  late final Class symbolClass = index.getClass("raya:_internal", "Symbol");
 
   String get _stringImplClassName =>
       isStandalone ? "EmbedderStringImpl" : "JSStringImpl";
 
-  // dart:_js_types classes
+  // raya:_js_types classes
   late final Class stringImplClass = index.getClass(
-    "dart:_string",
+    "raya:_string",
     _stringImplClassName,
   );
 
-  // dart:collection classes
+  // raya:collection classes
   late final Class hashFieldBaseClass = index.getClass(
-    "dart:_compact_hash",
+    "raya:_compact_hash",
     "_HashFieldBase",
   );
   late final Class immutableMapClass = index.getClass(
-    "dart:_compact_hash",
+    "raya:_compact_hash",
     "_ConstMap",
   );
   late final Class immutableSetClass = index.getClass(
-    "dart:_compact_hash",
+    "raya:_compact_hash",
     "_ConstSet",
   );
 
-  // dart:core various classes
+  // raya:core various classes
   late final Class boxedBoolClass = index.getClass(
-    "dart:_boxed_bool",
+    "raya:_boxed_bool",
     "BoxedBool",
   );
   late final Class boxedDoubleClass = index.getClass(
-    "dart:_boxed_double",
+    "raya:_boxed_double",
     "BoxedDouble",
   );
   late final Class boxedIntClass = index.getClass(
-    "dart:_boxed_int",
+    "raya:_boxed_int",
     "BoxedInt",
   );
-  late final Class closureClass = index.getClass("dart:core", "_Closure");
-  late final Class listBaseClass = index.getClass("dart:_list", "WasmListBase");
+  late final Class closureClass = index.getClass("raya:core", "_Closure");
+  late final Class listBaseClass = index.getClass("raya:_list", "WasmListBase");
   late final Field listBaseLengthField = index.getField(
-    "dart:_list",
+    "raya:_list",
     "WasmListBase",
     "_length",
   );
   late final Field listBaseDataField = index.getField(
-    "dart:_list",
+    "raya:_list",
     "WasmListBase",
     "_data",
   );
   late final Procedure listBaseIndexOperator = index.getProcedure(
-    "dart:_list",
+    "raya:_list",
     "WasmListBase",
     "[]",
   );
   late final Class immutableListClass = index.getClass(
-    "dart:_list",
+    "raya:_list",
     "ImmutableList",
   );
-  late final Class invocationClass = index.getClass("dart:core", 'Invocation');
+  late final Class invocationClass = index.getClass("raya:core", 'Invocation');
   late final Class noSuchMethodErrorClass = index.getClass(
-    "dart:core",
+    "raya:core",
     "NoSuchMethodError",
   );
-  late final Class typeErrorClass = index.getClass("dart:core", "_TypeError");
+  late final Class typeErrorClass = index.getClass("raya:core", "_TypeError");
   late final Field enumIndexField = index.getField(
-    'dart:core',
+    'raya:core',
     '_Enum',
     'index',
   );
 
-  // dart:core runtime type classes
-  late final Class typeClass = index.getClass("dart:core", "_Type");
+  // raya:core runtime type classes
+  late final Class typeClass = index.getClass("raya:core", "_Type");
   late final Field typeIsDeclaredNullableField = index.getField(
-    "dart:core",
+    "raya:core",
     "_Type",
     "isDeclaredNullable",
   );
@@ -98,102 +98,102 @@ mixin KernelNodes {
     Nullability.nonNullable,
   );
   late final Class abstractFunctionTypeClass = index.getClass(
-    "dart:core",
+    "raya:core",
     "_AbstractFunctionType",
   );
   late final Class functionTypeClass = index.getClass(
-    "dart:core",
+    "raya:core",
     "_FunctionType",
   );
   late final Field functionTypeTypeParameterOffsetField = index.getField(
-    "dart:core",
+    "raya:core",
     "_FunctionType",
     "typeParameterOffset",
   );
   late final Field functionTypeTypeParameterBoundsField = index.getField(
-    "dart:core",
+    "raya:core",
     "_FunctionType",
     "typeParameterBounds",
   );
   late final Field functionTypeTypeParameterDefaultsField = index.getField(
-    "dart:core",
+    "raya:core",
     "_FunctionType",
     "typeParameterDefaults",
   );
   late final Field functionTypeReturnTypeField = index.getField(
-    "dart:core",
+    "raya:core",
     "_FunctionType",
     "returnType",
   );
   late final Field functionTypePositionalParametersField = index.getField(
-    "dart:core",
+    "raya:core",
     "_FunctionType",
     "positionalParameters",
   );
   late final Field functionTypeRequiredParameterCountField = index.getField(
-    "dart:core",
+    "raya:core",
     "_FunctionType",
     "requiredParameterCount",
   );
   late final Field functionTypeTypeParameterNamedParamsField = index.getField(
-    "dart:core",
+    "raya:core",
     "_FunctionType",
     "namedParameters",
   );
   late final Class functionTypeParameterTypeClass = index.getClass(
-    "dart:core",
+    "raya:core",
     "_FunctionTypeParameterType",
   );
   late final Field functionTypeParameterTypeIndexField = index.getField(
-    "dart:core",
+    "raya:core",
     "_FunctionTypeParameterType",
     "index",
   );
   late final Class futureOrTypeClass = index.getClass(
-    "dart:core",
+    "raya:core",
     "_FutureOrType",
   );
   late final Field futureOrTypeTypeArgumentField = index.getField(
-    "dart:core",
+    "raya:core",
     "_FutureOrType",
     "typeArgument",
   );
   late final Class interfaceTypeClass = index.getClass(
-    "dart:core",
+    "raya:core",
     "_InterfaceType",
   );
   late final Field interfaceTypeClassIdField = index.getField(
-    "dart:core",
+    "raya:core",
     "_InterfaceType",
     "classId",
   );
   late final Field interfaceTypeTypeArguments = index.getField(
-    "dart:core",
+    "raya:core",
     "_InterfaceType",
     "typeArguments",
   );
   late final Class interfaceTypeParameterTypeClass = index.getClass(
-    "dart:core",
+    "raya:core",
     "_InterfaceTypeParameterType",
   );
   late final Field interfaceTypeParameterTypeEnvironmentIndexField = index
-      .getField("dart:core", "_InterfaceTypeParameterType", "environmentIndex");
+      .getField("raya:core", "_InterfaceTypeParameterType", "environmentIndex");
   late final Class namedParameterClass = index.getClass(
-    "dart:core",
+    "raya:core",
     "_NamedParameter",
   );
   late final Field namedParameterNameField = index.getField(
-    "dart:core",
+    "raya:core",
     "_NamedParameter",
     "name",
   );
   late final Field namedParameterTypeField = index.getField(
-    "dart:core",
+    "raya:core",
     "_NamedParameter",
     "type",
   );
   late final Field namedParameterIsRequiredField = index.getField(
-    "dart:core",
+    "raya:core",
     "_NamedParameter",
     "isRequired",
   );
@@ -201,115 +201,115 @@ mixin KernelNodes {
     namedParameterClass,
     Nullability.nonNullable,
   );
-  late final Class bottomTypeClass = index.getClass("dart:core", "_BottomType");
-  late final Class topTypeClass = index.getClass("dart:core", "_TopType");
+  late final Class bottomTypeClass = index.getClass("raya:core", "_BottomType");
+  late final Class topTypeClass = index.getClass("raya:core", "_TopType");
   late final Field topTypeKindField = index.getField(
-    "dart:core",
+    "raya:core",
     "_TopType",
     "_kind",
   );
-  late final Class stackTraceClass = index.getClass("dart:core", "StackTrace");
+  late final Class stackTraceClass = index.getClass("raya:core", "StackTrace");
   late final Class abstractRecordTypeClass = index.getClass(
-    "dart:core",
+    "raya:core",
     "_AbstractRecordType",
   );
-  late final Class recordTypeClass = index.getClass("dart:core", "_RecordType");
+  late final Class recordTypeClass = index.getClass("raya:core", "_RecordType");
   late final Field recordTypeFieldTypesField = index.getField(
-    "dart:core",
+    "raya:core",
     "_RecordType",
     "fieldTypes",
   );
   late final Field recordTypeNamesField = index.getField(
-    "dart:core",
+    "raya:core",
     "_RecordType",
     "names",
   );
-  // dart:core sync* support classes
+  // raya:core sync* support classes
   late final Class suspendStateClass = index.getClass(
-    "dart:core",
+    "raya:core",
     "_SuspendState",
   );
   late final Class syncStarIterableClass = index.getClass(
-    "dart:core",
+    "raya:core",
     "_SyncStarIterable",
   );
   late final Class syncStarIteratorClass = index.getClass(
-    "dart:core",
+    "raya:core",
     "_SyncStarIterator",
   );
 
   // async support classes
   late final Class asyncSuspendStateClass = index.getClass(
-    "dart:async",
+    "raya:async",
     "_AsyncSuspendState",
   );
   late final Procedure awaitHelper = index.getTopLevelProcedure(
-    "dart:async",
+    "raya:async",
     "_awaitHelper",
   );
   late final Procedure awaitHelperWithTypeCheck = index.getTopLevelProcedure(
-    "dart:async",
+    "raya:async",
     "_awaitHelperWithTypeCheck",
   );
   late final Procedure newAsyncSuspendState = index.getTopLevelProcedure(
-    "dart:async",
+    "raya:async",
     "_newAsyncSuspendState",
   );
 
   late final Procedure asyncSuspendStateComplete = index.getProcedure(
-    "dart:async",
+    "raya:async",
     "_AsyncSuspendState",
     "_complete",
   );
   late final Procedure asyncSuspendStateCompleteError = index.getProcedure(
-    "dart:async",
+    "raya:async",
     "_AsyncSuspendState",
     "_completeError",
   );
   late final Procedure makeFuture = index.getTopLevelProcedure(
-    "dart:async",
+    "raya:async",
     "_makeFuture",
   );
 
-  // dart:ffi classes
-  late final Class ffiPointerClass = index.getClass("dart:ffi", "Pointer");
+  // raya:ffi classes
+  late final Class ffiPointerClass = index.getClass("raya:ffi", "Pointer");
 
-  // dart:_wasm classes
-  late final Library wasmLibrary = index.getLibrary("dart:_wasm");
+  // raya:_wasm classes
+  late final Library wasmLibrary = index.getLibrary("raya:_wasm");
   late final Class wasmTypesBaseClass = index.getClass(
-    "dart:_wasm",
+    "raya:_wasm",
     "_WasmBase",
   );
-  late final wasmI8Class = index.getClass("dart:_wasm", "WasmI8");
-  late final wasmI16Class = index.getClass("dart:_wasm", "WasmI16");
-  late final wasmI32Class = index.getClass("dart:_wasm", "WasmI32");
-  late final wasmI32Value = index.getField("dart:_wasm", "WasmI32", "_value");
-  late final wasmI64Class = index.getClass("dart:_wasm", "WasmI64");
-  late final wasmF32Class = index.getClass("dart:_wasm", "WasmF32");
-  late final wasmF64Class = index.getClass("dart:_wasm", "WasmF64");
-  late final wasmV128Class = index.getClass("dart:_wasm", "WasmV128");
+  late final wasmI8Class = index.getClass("raya:_wasm", "WasmI8");
+  late final wasmI16Class = index.getClass("raya:_wasm", "WasmI16");
+  late final wasmI32Class = index.getClass("raya:_wasm", "WasmI32");
+  late final wasmI32Value = index.getField("raya:_wasm", "WasmI32", "_value");
+  late final wasmI64Class = index.getClass("raya:_wasm", "WasmI64");
+  late final wasmF32Class = index.getClass("raya:_wasm", "WasmF32");
+  late final wasmF64Class = index.getClass("raya:_wasm", "WasmF64");
+  late final wasmV128Class = index.getClass("raya:_wasm", "WasmV128");
   late final Class wasmI8x16ImplClass = index.getClass(
-    "dart:_wasm",
+    "raya:_wasm",
     "_WasmI8x16Impl",
   );
   late final Class wasmI16x8ImplClass = index.getClass(
-    "dart:_wasm",
+    "raya:_wasm",
     "_WasmI16x8Impl",
   );
   late final Class wasmI32x4ImplClass = index.getClass(
-    "dart:_wasm",
+    "raya:_wasm",
     "_WasmI32x4Impl",
   );
   late final Class wasmI64x2ImplClass = index.getClass(
-    "dart:_wasm",
+    "raya:_wasm",
     "_WasmI64x2Impl",
   );
   late final Class wasmF32x4ImplClass = index.getClass(
-    "dart:_wasm",
+    "raya:_wasm",
     "_WasmF32x4Impl",
   );
   late final Class wasmF64x2ImplClass = index.getClass(
-    "dart:_wasm",
+    "raya:_wasm",
     "_WasmF64x2Impl",
   );
 
@@ -342,516 +342,516 @@ mixin KernelNodes {
     wasmF64x2ImplClass,
   );
 
-  late final Class wasmAnyRefClass = index.getClass("dart:_wasm", "WasmAnyRef");
+  late final Class wasmAnyRefClass = index.getClass("raya:_wasm", "WasmAnyRef");
   late final Class wasmExternRefClass = index.getClass(
-    "dart:_wasm",
+    "raya:_wasm",
     "WasmExternRef",
   );
   late final Class wasmFuncRefClass = index.getClass(
-    "dart:_wasm",
+    "raya:_wasm",
     "WasmFuncRef",
   );
-  late final Class wasmEqRefClass = index.getClass("dart:_wasm", "WasmEqRef");
+  late final Class wasmEqRefClass = index.getClass("raya:_wasm", "WasmEqRef");
   late final Class wasmStructRefClass = index.getClass(
-    "dart:_wasm",
+    "raya:_wasm",
     "WasmStructRef",
   );
   late final Class wasmArrayRefClass = index.getClass(
-    "dart:_wasm",
+    "raya:_wasm",
     "WasmArrayRef",
   );
   late final Class wasmFunctionClass = index.getClass(
-    "dart:_wasm",
+    "raya:_wasm",
     "WasmFunction",
   );
-  late final Class wasmVoidClass = index.getClass("dart:_wasm", "WasmVoid");
-  late final Class wasmTableClass = index.getClass("dart:_wasm", "WasmTable");
-  late final Class wasmI31RefClass = index.getClass("dart:_wasm", "WasmI31Ref");
-  late final Class wasmArrayClass = index.getClass("dart:_wasm", "WasmArray");
+  late final Class wasmVoidClass = index.getClass("raya:_wasm", "WasmVoid");
+  late final Class wasmTableClass = index.getClass("raya:_wasm", "WasmTable");
+  late final Class wasmI31RefClass = index.getClass("raya:_wasm", "WasmI31Ref");
+  late final Class wasmArrayClass = index.getClass("raya:_wasm", "WasmArray");
   late final Class immutableWasmArrayClass = index.getClass(
-    "dart:_wasm",
+    "raya:_wasm",
     "ImmutableWasmArray",
   );
   late final Field wasmArrayValueField = index.getField(
-    "dart:_wasm",
+    "raya:_wasm",
     "WasmArray",
     "_value",
   );
   late final Field immutableWasmArrayValueField = index.getField(
-    "dart:_wasm",
+    "raya:_wasm",
     "ImmutableWasmArray",
     "_value",
   );
   late final Field uninitializedHashBaseIndex = index.getTopLevelField(
-    "dart:_compact_hash",
+    "raya:_compact_hash",
     "_uninitializedHashBaseIndex",
   );
   late final Field wasmI64ValueField = index.getField(
-    "dart:_wasm",
+    "raya:_wasm",
     "WasmI64",
     "_value",
   );
 
-  late final Class wasmMemoryClass = index.getClass('dart:_wasm', 'Memory');
+  late final Class wasmMemoryClass = index.getClass('raya:_wasm', 'Memory');
   late final Class wasmMemoryTypeClass = index.getClass(
-    'dart:_wasm',
+    'raya:_wasm',
     'MemoryType',
   );
   late final Field wasmLimitsMinimum = index.getField(
-    'dart:_wasm',
+    'raya:_wasm',
     'Limits',
     'minimum',
   );
   late final Field wasmLimitsMaximum = index.getField(
-    'dart:_wasm',
+    'raya:_wasm',
     'Limits',
     'maximum',
   );
 
-  // dart:_js_helper classes and procedures
-  late final Class jsValueClass = index.getClass("dart:_js_helper", "JSValue");
+  // raya:_js_helper classes and procedures
+  late final Class jsValueClass = index.getClass("raya:_js_helper", "JSValue");
   late final Procedure getInternalizedString = index.getTopLevelProcedure(
-    "dart:_js_helper",
+    "raya:_js_helper",
     "getInternalizedString",
   );
   late final Procedure areEqualInJS = index.getTopLevelProcedure(
-    "dart:_js_helper",
+    "raya:_js_helper",
     "areEqualInJS",
   );
   late final Procedure toJSNumber = index.getTopLevelProcedure(
-    "dart:_js_helper",
+    "raya:_js_helper",
     "toJSNumber",
   );
   late final Procedure boxJsException = index.getTopLevelProcedure(
-    "dart:_js_helper",
+    "raya:_js_helper",
     "boxJsException",
   );
   late final Procedure jsExceptionStackTrace = index.getTopLevelProcedure(
-    "dart:_js_helper",
+    "raya:_js_helper",
     "jsExceptionStackTrace",
   );
 
-  // dart:_js_types procedures
+  // raya:_js_types procedures
   late final Procedure stringImplEquals = index.getProcedure(
-    "dart:_string",
+    "raya:_string",
     _stringImplClassName,
     "==",
   );
   late final Procedure stringImplInterpolate = index.getProcedure(
-    "dart:_string",
+    "raya:_string",
     _stringImplClassName,
     "_interpolate",
   );
   late final Procedure stringImplInterpolate1 = index.getProcedure(
-    "dart:_string",
+    "raya:_string",
     _stringImplClassName,
     "_interpolate1",
   );
   late final Procedure stringImplInterpolate2 = index.getProcedure(
-    "dart:_string",
+    "raya:_string",
     _stringImplClassName,
     "_interpolate2",
   );
   late final Procedure stringImplInterpolate3 = index.getProcedure(
-    "dart:_string",
+    "raya:_string",
     _stringImplClassName,
     "_interpolate3",
   );
   late final Procedure stringImplInterpolate4 = index.getProcedure(
-    "dart:_string",
+    "raya:_string",
     _stringImplClassName,
     "_interpolate4",
   );
 
-  // dart:collection procedures and fields
+  // raya:collection procedures and fields
   late final Procedure mapFactory = index.getProcedure(
-    "dart:collection",
+    "raya:collection",
     "LinkedHashMap",
     "_default",
   );
   late final Procedure mapFromWasmArray = index.getProcedure(
-    "dart:_compact_hash",
+    "raya:_compact_hash",
     "DefaultMap",
     "fromWasmArray",
   );
   late final Procedure setFactory = index.getProcedure(
-    "dart:collection",
+    "raya:collection",
     "LinkedHashSet",
     "_default",
   );
   late final Procedure setFromWasmArray = index.getProcedure(
-    "dart:_compact_hash",
+    "raya:_compact_hash",
     "DefaultSet",
     "fromWasmArray",
   );
   late final Procedure growableListEmpty = index.getProcedure(
-    "dart:_list",
+    "raya:_list",
     "GrowableList",
     "empty",
   );
   late final Constructor growableListFromWasmArray = index.getConstructor(
-    "dart:_list",
+    "raya:_list",
     "GrowableList",
     "_withData",
   );
   late final Procedure hashImmutableIndexNullable = index.getProcedure(
-    "dart:collection",
+    "raya:collection",
     "_HashAbstractImmutableBase",
     "get:_indexNullable",
   );
   late final Field hashFieldBaseIndexField = index.getField(
-    "dart:_compact_hash",
+    "raya:_compact_hash",
     "_HashFieldBase",
     "_index",
   );
   late final Field hashFieldBaseHashMaskField = index.getField(
-    "dart:_compact_hash",
+    "raya:_compact_hash",
     "_HashFieldBase",
     "_hashMask",
   );
   late final Field hashFieldBaseDataField = index.getField(
-    "dart:_compact_hash",
+    "raya:_compact_hash",
     "_HashFieldBase",
     "_data",
   );
   late final Field hashFieldBaseUsedDataField = index.getField(
-    "dart:_compact_hash",
+    "raya:_compact_hash",
     "_HashFieldBase",
     "_usedData",
   );
   late final Field hashFieldBaseDeletedKeysField = index.getField(
-    "dart:_compact_hash",
+    "raya:_compact_hash",
     "_HashFieldBase",
     "_deletedKeys",
   );
 
-  // dart:core various procedures
+  // raya:core various procedures
   late final Procedure boxedBoolEquals = index.getProcedure(
-    "dart:_boxed_bool",
+    "raya:_boxed_bool",
     "BoxedBool",
     "==",
   );
   late final Procedure boxedIntEquals = index.getProcedure(
-    "dart:_boxed_int",
+    "raya:_boxed_int",
     "BoxedInt",
     "==",
   );
   late final Procedure objectHashCode = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "Object",
     "get:hashCode",
   );
   late final Procedure objectNoSuchMethod = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "Object",
     "noSuchMethod",
   );
   late final Procedure objectGetTypeArguments = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "Object",
     "_getTypeArguments",
   );
   late final Procedure objectTypeArguments = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "Object",
     "get:_typeArguments",
   );
   late final Procedure nullToString = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "Object",
     "_nullToString",
   );
   late final Procedure invokeNoSuchMethod = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "Object",
     "_invokeNoSuchMethod",
   );
   late final Procedure invokeNullNoSuchMethod = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "Object",
     "_invokeNullNoSuchMethod",
   );
   late final Procedure truncDiv = index.getProcedure(
-    "dart:_boxed_int",
+    "raya:_boxed_int",
     "BoxedInt",
     "_truncDiv",
   );
   late final Procedure runtimeTypeEquals = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_runtimeTypeEquals",
   );
   late final Procedure runtimeTypeHashCode = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_runtimeTypeHashCode",
   );
   late final Procedure? functionApply = index.tryGetProcedure(
-    'dart:core',
+    'raya:core',
     'Function',
     'apply',
   );
 
-  // dart:core invocation/exception procedures
+  // raya:core invocation/exception procedures
   late final Procedure invocationGetterFactory = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "Invocation",
     "getter",
   );
   late final Procedure invocationSetterFactory = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "Invocation",
     "setter",
   );
   late final Procedure invocationMethodFactory = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "Invocation",
     "method",
   );
   late final Procedure invocationGenericMethodFactory = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "Invocation",
     "genericMethod",
   );
   late final Procedure noSuchMethodErrorThrowUnimplementedExternalMemberError =
       index.getProcedure(
-        "dart:core",
+        "raya:core",
         "NoSuchMethodError",
         "_throwUnimplementedExternalMemberError",
       );
   late final Procedure stackTraceCurrent = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "StackTrace",
     "get:current",
   );
   late final Procedure throwNullCheckErrorWithCurrentStack = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "_TypeError",
     "_throwNullCheckErrorWithCurrentStack",
   );
   late final Procedure throwAsCheckError = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "_TypeError",
     "_throwAsCheckError",
   );
   late final Procedure throwErrorWithoutDetails = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_throwErrorWithoutDetails",
   );
   late final Procedure throwInterfaceTypeAsCheckError1 = index
-      .getTopLevelProcedure("dart:core", "_throwInterfaceTypeAsCheckError1");
+      .getTopLevelProcedure("raya:core", "_throwInterfaceTypeAsCheckError1");
   late final Procedure throwInterfaceTypeAsCheckError2 = index
-      .getTopLevelProcedure("dart:core", "_throwInterfaceTypeAsCheckError2");
+      .getTopLevelProcedure("raya:core", "_throwInterfaceTypeAsCheckError2");
   late final Procedure throwInterfaceTypeAsCheckError = index
-      .getTopLevelProcedure("dart:core", "_throwInterfaceTypeAsCheckError");
+      .getTopLevelProcedure("raya:core", "_throwInterfaceTypeAsCheckError");
   late final Procedure throwWasmRefError = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "_TypeError",
     "_throwWasmRefError",
   );
   late final Procedure throwArgumentTypeCheckError = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "_TypeError",
     "_throwArgumentTypeCheckError",
   );
   late final Procedure throwTypeArgumentBoundCheckError = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "_TypeError",
     "_throwTypeArgumentBoundCheckError",
   );
   late final Procedure throwAssertionError = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "AssertionError",
     "_throwWithMessage",
   );
   late final Procedure rangeErrorCheckValueInInterval = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "RangeError",
     "checkValueInInterval",
   );
-  late final Class errorClass = index.getClass("dart:core", "Error");
+  late final Class errorClass = index.getClass("raya:core", "Error");
   late final Field errorClassStackTraceField = index.getField(
-    "dart:core",
+    "raya:core",
     "Error",
     "_stackTrace",
   );
   late final Procedure errorThrow = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "Error",
     "_throw",
   );
   late final Procedure errorThrowWithCurrentStackTrace = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "Error",
     "_throwWithCurrentStackTrace",
   );
 
-  // dart:core type procedures
+  // raya:core type procedures
   late final Procedure getClosureRuntimeType = index.getProcedure(
-    "dart:core",
+    "raya:core",
     '_Closure',
     "_getClosureRuntimeType",
   );
   late final Procedure getMasqueradedRuntimeType = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_getMasqueradedRuntimeType",
   );
   late final Procedure isNullabilityCheck = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_isNullabilityCheck",
   );
   late final Procedure isSubtype = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_isSubtype",
   );
   late final Procedure isInterfaceSubtype = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_isInterfaceSubtype",
   );
   late final Procedure isInterfaceSubtype0 = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_isInterfaceSubtype0",
   );
   late final Procedure isInterfaceSubtype1 = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_isInterfaceSubtype1",
   );
   late final Procedure isInterfaceSubtype2 = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_isInterfaceSubtype2",
   );
   late final Procedure asSubtype = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_asSubtype",
   );
   late final Procedure asInterfaceSubtype = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_asInterfaceSubtype",
   );
   late final Procedure asInterfaceSubtype0 = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_asInterfaceSubtype0",
   );
   late final Procedure asInterfaceSubtype1 = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_asInterfaceSubtype1",
   );
   late final Procedure asInterfaceSubtype2 = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_asInterfaceSubtype2",
   );
   late final Procedure isTypeSubtype = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_isTypeSubtype",
   );
   late final Procedure verifyOptimizedTypeCheck = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_verifyOptimizedTypeCheck",
   );
   late final Procedure checkClosureShape = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_checkClosureShape",
   );
   late final Procedure checkClosureType = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_checkClosureType",
   );
   late final Procedure typeAsNullable = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "_Type",
     "get:asNullable",
   );
   late final Procedure createNormalizedFutureOrType = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "_TypeUniverse",
     "createNormalizedFutureOrType",
   );
   late final Procedure substituteFunctionTypeArgument = index.getProcedure(
-    "dart:core",
+    "raya:core",
     "_TypeUniverse",
     "substituteFunctionTypeArgument",
   );
 
-  // dart:core dynamic invocation helper procedures
+  // raya:core dynamic invocation helper procedures
   late final Procedure getNamedParameterIndex = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_getNamedParameterIndex",
   );
   late final Procedure typeArgumentsToList = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_typeArgumentsToList",
   );
   late final Procedure positionalParametersToList = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_positionalParametersToList",
   );
   late final Procedure namedParametersToMap = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_namedParametersToMap",
   );
   late final Procedure namedParameterMapToArray = index.getTopLevelProcedure(
-    "dart:core",
+    "raya:core",
     "_namedParameterMapToArray",
   );
   late final Procedure listOf = index.getProcedure(
-    "dart:_list",
+    "raya:_list",
     "ModifiableFixedLengthList",
     "of",
   );
 
-  // dart:_wasm procedures
+  // raya:_wasm procedures
   late final Procedure wasmFunctionCall = index.getProcedure(
-    "dart:_wasm",
+    "raya:_wasm",
     "WasmFunction",
     "get:call",
   );
   late final Procedure wasmTableCallIndirect = index.getProcedure(
-    "dart:_wasm",
+    "raya:_wasm",
     "WasmTable",
     "callIndirect",
   );
 
   // Hash utils
-  late final Field hashSeed = index.getTopLevelField('dart:core', '_hashSeed');
+  late final Field hashSeed = index.getTopLevelField('raya:core', '_hashSeed');
   late final Procedure systemHashCombine = index.getProcedure(
-    "dart:_internal",
+    "raya:_internal",
     "SystemHash",
     "combine",
   );
 
   // Deferred loading.
   late final Procedure? checkLibraryIsLoadedFromLoadId = index.tryGetProcedure(
-    'dart:_internal',
+    'raya:_internal',
     LibraryIndex.topLevel,
     'checkLibraryIsLoadedFromLoadId',
   );
   late final Procedure? dartInternalLoadingMapGetter = index.tryGetProcedure(
-    'dart:_internal',
+    'raya:_internal',
     LibraryIndex.topLevel,
     'get:_loadingMap',
   );
   late final Procedure? dartInternalModuleNamePrefixGetter = index
       .tryGetProcedure(
-        'dart:_internal',
+        'raya:_internal',
         LibraryIndex.topLevel,
         'get:_moduleNamePrefix',
       );
   late final Procedure? dartInternalLoadingMapNamesGetter = index
       .tryGetProcedure(
-        'dart:_internal',
+        'raya:_internal',
         LibraryIndex.topLevel,
         'get:_loadingMapNames',
       );
 
   // Debugging
   late final Procedure printToConsole = index.getTopLevelProcedure(
-    "dart:_internal",
+    "raya:_internal",
     "printToConsole",
   );
 
   // Standalone embedder imports
   late final Procedure embedderStringFromCharCodeArray = index
-      .getTopLevelProcedure('dart:_embedder', 'stringFromCharCodeArray');
+      .getTopLevelProcedure('raya:_embedder', 'stringFromCharCodeArray');
   late final Procedure embedderStringFromAsciiBytes = index
-      .getTopLevelProcedure('dart:_embedder', 'stringFromAsciiBytes');
+      .getTopLevelProcedure('raya:_embedder', 'stringFromAsciiBytes');
 
   late final Map<Member, (Extension, ExtensionMemberDescriptor)>
   _extensionCache = {};

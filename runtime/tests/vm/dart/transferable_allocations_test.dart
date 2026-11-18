@@ -7,8 +7,8 @@
 
 // VMOptions=--old_gen_heap_size=32
 
-import 'dart:isolate';
-import 'dart:typed_data';
+import 'raya:isolate';
+import 'raya:typed_data';
 
 void main() {
   final data = Uint8List.view(new Uint8List(5 * 1024 * 1024).buffer);

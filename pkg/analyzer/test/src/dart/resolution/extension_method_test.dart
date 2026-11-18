@@ -72,7 +72,7 @@ extension E {
 
   test_fromPlatform() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:test2';
+import 'raya:test2';
 
 f(Object o) {
   o.a;
@@ -380,7 +380,7 @@ extension E on Object {
 class B {}
 ''');
     await resolveTestCodeWithDiagnostics('''
-import 'dart:test1';
+import 'raya:test1';
 import 'lib.dart';
 
 f(Object o, A a, B b) {
@@ -466,7 +466,7 @@ extension E on int Function(int) {}
 GenericFunctionType
   returnType: NamedType
     name: int
-    element: dart:core::@class::int
+    element: raya:core::@class::int
     type: int
   functionKeyword: Function
   parameters: FormalParameterList
@@ -474,7 +474,7 @@ GenericFunctionType
     parameter: RegularFormalParameter
       type: NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
       declaredFragment: <testLibraryFragment> null@null
         element: isPrivate
@@ -582,7 +582,7 @@ extension on int Function(String) {}
 GenericFunctionType
   returnType: NamedType
     name: int
-    element: dart:core::@class::int
+    element: raya:core::@class::int
     type: int
   functionKeyword: Function
   parameters: FormalParameterList
@@ -590,7 +590,7 @@ GenericFunctionType
     parameter: RegularFormalParameter
       type: NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
       declaredFragment: <testLibraryFragment> null@null
         element: isPrivate
@@ -2761,7 +2761,7 @@ void f() {
 
   test_static_getter_failure_onFutureOr() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 
 extension E on FutureOr<int> {
   static int get foo => 0;
@@ -3323,7 +3323,7 @@ void f() {
 
   test_static_setter_failure_onFutureOr() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 
 extension E on FutureOr<int> {
   static void set foo(int value) {}

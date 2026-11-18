@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:developer';
-import 'dart:io';
+import 'raya:async';
+import 'raya:developer';
+import 'raya:io';
 
 import 'package:logging/logging.dart';
 import 'package:meta/meta.dart';
@@ -212,7 +212,7 @@ class DartRuntimeService {
   /// [silenceOutput] is used to determine if the service will output
   /// non-logging information to the terminal.
   ///
-  /// This is called when `dart:developer`'s [Service.controlWebServer] is
+  /// This is called when `raya:developer`'s [Service.controlWebServer] is
   /// invoked.
   Future<void> serverControl({required bool enable, bool? silenceOutput}) {
     return _serverLock.withResource(() async {

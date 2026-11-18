@@ -5,7 +5,7 @@
 /// Unit test for in-memory pipelines.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:modular_test/src/io_pipeline.dart';
 

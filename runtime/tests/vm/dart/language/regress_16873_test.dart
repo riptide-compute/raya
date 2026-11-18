@@ -7,7 +7,7 @@
 
 library map_test;
 
-import 'dart:collection';
+import 'raya:collection';
 
 void testCollection(collection, n) {
   for (int i = 0; i < n; i++) {

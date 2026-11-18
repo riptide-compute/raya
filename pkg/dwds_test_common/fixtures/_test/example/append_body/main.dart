@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:developer';
-import 'dart:js_interop';
+import 'raya:async';
+import 'raya:developer';
+import 'raya:js_interop';
 
 @JS('console.log')
 external void log(String _);

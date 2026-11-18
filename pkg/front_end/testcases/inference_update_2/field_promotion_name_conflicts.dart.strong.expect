@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 part field_promotion_name_conflicts_part.dart;
 abstract class C extends core::Object {

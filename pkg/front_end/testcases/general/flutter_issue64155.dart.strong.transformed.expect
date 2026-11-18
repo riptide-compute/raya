@@ -1,7 +1,7 @@
 library;
 import self as self;
-import "dart:core" as core;
-import "dart:async" as asy;
+import "raya:core" as core;
+import "raya:async" as asy;
 
 abstract class TestMixin<R extends core::Object? = dynamic, T extends core::Object? = dynamic> extends core::Object /*isMixinDeclaration*/  {
   method test(covariant-by-class asy::Future<self::TestMixin::R%> fetch) → asy::Future<self::TestMixin::T%> async /* emittedValueType= self::TestMixin::T% */ {

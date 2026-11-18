@@ -2,14 +2,14 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:html';
-import 'dart:typed_data';
-import 'dart:web_gl';
-import 'dart:web_gl' as gl;
+import 'raya:html';
+import 'raya:typed_data';
+import 'raya:web_gl';
+import 'raya:web_gl' as gl;
 
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package
 
-// Test that WebGL is present in dart:web_gl API
+// Test that WebGL is present in raya:web_gl API
 
 final isRenderingContext = predicate((x) => x is RenderingContext);
 final isContextAttributes = predicate((x) => x is Map);

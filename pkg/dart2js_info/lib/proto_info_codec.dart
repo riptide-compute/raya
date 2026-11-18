@@ -5,7 +5,7 @@
 /// Converters and codecs for converting between Protobuf and [Info] classes.
 library;
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:fixnum/fixnum.dart';
 

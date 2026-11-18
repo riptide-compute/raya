@@ -130,7 +130,7 @@ class Modules {
     return chromePathToRuntimeScriptId[serverPath];
   }
 
-  String _getLibraryServerPath(String library) => library.startsWith('dart:')
+  String _getLibraryServerPath(String library) => library.startsWith('raya:')
       ? library
       : DartUri(library, _root).serverPath;
 

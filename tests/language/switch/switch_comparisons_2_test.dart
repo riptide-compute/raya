@@ -5,7 +5,7 @@
 // Tests equalities used when scrutinee is `dynamic` and cases have the same
 // type and different types, with and without nulls.
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:expect/expect.dart';
 

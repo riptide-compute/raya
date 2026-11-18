@@ -18,7 +18,7 @@ main() {
 class ImportPrefixResolutionTest extends PubPackageResolutionTest {
   test_asExpression_expressionStatement() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async' as p;
+import 'raya:async' as p;
 
 main() {
   p; // use
@@ -38,7 +38,7 @@ SimpleIdentifier
 
   test_asExpression_forIn_iterable() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async' as p;
+import 'raya:async' as p;
 
 main() {
   for (var x in p) {}
@@ -75,7 +75,7 @@ ForStatement
 
   test_asExpression_instanceCreation_argument() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async' as p;
+import 'raya:async' as p;
 
 class C<T> {
   C(a);
@@ -119,7 +119,7 @@ InstanceCreationExpression
 
   test_asPrefix_methodInvocation() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as p;
+import 'raya:math' as p;
 
 main() {
   p.max(0, 0);

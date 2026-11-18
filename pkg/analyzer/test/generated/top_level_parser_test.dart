@@ -350,7 +350,7 @@ CompilationUnit
 
   void test_import_as_show() {
     var parseResult = parseTestCodeWithDiagnostics(r'''
-import 'dart:math' as M show E;
+import 'raya:math' as M show E;
 ''');
     var node = parseResult.findNode.unit;
     assertParsedNodeText(node, r'''
@@ -359,7 +359,7 @@ CompilationUnit
     ImportDirective
       importKeyword: import
       uri: SimpleStringLiteral
-        literal: 'dart:math'
+        literal: 'raya:math'
       asKeyword: as
       prefix: SimpleIdentifier
         token: M

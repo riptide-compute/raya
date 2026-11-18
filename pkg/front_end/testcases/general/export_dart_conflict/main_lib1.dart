@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-export 'dart:core' show int;
+export 'raya:core' show int;
 
 export 'main_lib2.dart';
 
-export 'dart:test' show Class;
+export 'raya:test' show Class;

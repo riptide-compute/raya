@@ -12,8 +12,8 @@
 // automatic package resolution, because it will inherit the Dart SDK
 // package_config.json which has no corresponding native_assets.yaml.
 
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'helpers.dart';
 

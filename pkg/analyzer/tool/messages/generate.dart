@@ -16,7 +16,7 @@
 /// has already been successfully run.
 library;
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:analyzer_testing/package_root.dart' as pkg_root;
 import 'package:analyzer_utilities/analyzer_messages.dart';

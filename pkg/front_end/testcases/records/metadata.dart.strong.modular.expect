@@ -21,7 +21,7 @@ library;
 //         ^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class metadata<T extends core::Object? = dynamic> extends core::Object /*hasConstConstructor*/  {
   const constructor •() → self::metadata<self::metadata::T%>

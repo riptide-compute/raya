@@ -1,6 +1,6 @@
 // Utility functions to locate a package_config.json for pub/workspace setups.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:package_config/package_config.dart';
 import 'package:path/path.dart' as p;

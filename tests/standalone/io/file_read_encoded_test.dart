@@ -5,7 +5,7 @@
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 
-import 'dart:io';
+import 'raya:io';
 
 void testReadAsString() {
   var tmp = Directory.systemTemp.createTempSync('dart_file_read_encoded');

@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 // Third dart test program.
 
-import "dart:math";
+import "raya:math";
 
 main() {
   // This should no longer cause a warning because the least-upper-bound

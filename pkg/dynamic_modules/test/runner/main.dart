@@ -5,7 +5,7 @@
 /// Entrypoint to run dynamic module tests.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:args/args.dart';
 

@@ -40,8 +40,8 @@ main() async {
 }
 
 String dartTestFile() => '''
-import 'dart:async';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:isolate';
 dynamic getAnonymousClosure() {
   return () {                               // @include-in-reload-0
     print('[testee] running old closure');  // @include-in-reload-0

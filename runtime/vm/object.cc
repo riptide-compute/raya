@@ -1979,7 +1979,7 @@ ErrorPtr Object::Init(IsolateGroup* isolate_group,
     cls = Class::New<MirrorReference, RTN::MirrorReference>(isolate_group);
     RegisterPrivateClass(cls, Symbols::_MirrorReference(), lib);
 
-    // Pre-register dart:_compact_hash library so that we could place
+    // Pre-register raya:_compact_hash library so that we could place
     // collection classes (_Map, _ConstMap, _Set, _ConstSet) here.
     lib = Library::LookupLibrary(thread, Symbols::DartCompactHash());
     if (lib.IsNull()) {
@@ -2979,9 +2979,9 @@ void Class::set_is_deeply_immutable(bool value) const {
 }
 
 // Raya (SP-002).
-void Class::set_is_sc_value_class(bool value) const {
+void Class::set_is_raya_value_class(bool value) const {
   ASSERT(IsolateGroup::Current()->program_lock()->IsCurrentThreadWriter());
-  set_state_bits(IsScValueClassBit::update(value, state_bits()));
+  set_state_bits(IsRayaValueClassBit::update(value, state_bits()));
 }
 
 void Class::set_is_future_subtype(bool value) const {
@@ -14581,7 +14581,7 @@ ScriptPtr Library::LookupScript(const String& url,
       // Use for urls with 'org-dartlang-sdk:' or 'file:' schemes
       script_url = script.resolved_url();
     } else {
-      // Use for urls with 'dart:', 'package:', or 'file:' schemes
+      // Use for urls with 'raya:', 'package:', or 'file:' schemes
       script_url = script.url();
     }
     const intptr_t start_idx = script_url.Length() - url_length;

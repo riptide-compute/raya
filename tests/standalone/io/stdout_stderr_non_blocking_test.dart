@@ -4,9 +4,9 @@
 
 import "package:expect/expect.dart";
 
-import "dart:async";
-import "dart:convert";
-import "dart:io";
+import "raya:async";
+import "raya:convert";
+import "raya:io";
 
 callIOSink(IOSink sink) {
   // Call all methods on IOSink.

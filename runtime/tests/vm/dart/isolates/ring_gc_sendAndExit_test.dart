@@ -4,7 +4,7 @@
 
 // VMOptions=--disable_heap_verification --no_check_function_fingerprints
 
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 import 'package:expect/expect.dart';
 

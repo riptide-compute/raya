@@ -3,8 +3,8 @@
 // BSD-style license that can be found in the LICENSE file.
 // VMOptions=--timeline_streams=Dart
 
-import 'dart:async';
-import 'dart:convert';
+import 'raya:async';
+import 'raya:convert';
 
 import 'package:test/test.dart';
 import 'package:vm_service/vm_service.dart';

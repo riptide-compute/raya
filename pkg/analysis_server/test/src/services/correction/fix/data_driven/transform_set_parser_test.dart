@@ -260,7 +260,7 @@ transforms:
         variables:
           t:
             kind: 'import'
-            uris: ['dart:core']
+            uris: ['raya:core']
             name: 'String'
 ''');
     var transforms = _transforms('A');
@@ -275,7 +275,7 @@ transforms:
     var components = change.argumentValue.components;
     expect(components, hasLength(1));
     var value = (components[0] as TemplateVariable).generator as ImportedName;
-    expect(value.uris, [Uri.parse('dart:core')]);
+    expect(value.uris, [Uri.parse('raya:core')]);
     expect(value.name, 'String');
   }
 

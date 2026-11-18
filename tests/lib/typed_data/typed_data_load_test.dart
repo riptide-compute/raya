@@ -5,7 +5,7 @@
 // Test that the compiler's load elimination phase does not re-use the
 // value that was stored in a typed array.
 
-import "dart:typed_data";
+import "raya:typed_data";
 
 main() {
   var list = new Int8List(1);

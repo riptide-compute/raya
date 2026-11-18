@@ -11,9 +11,9 @@
 // Library name is used by test.
 library test.invoke_natives;
 
-import 'dart:mirrors';
-import 'dart:async';
-import 'dart:io';
+import 'raya:mirrors';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:expect/async_helper.dart';
 
@@ -36,13 +36,13 @@ var denylist = [
   'dart.io.Process.killPid',
 
   // Don't break into the debugger.
-  'dart.developer.debugger',
+  'raya.developer.debugger',
 
   // Don't run blocking io calls.
   'dart.io.sleep',
   RegExp(r"Sync$"),
 
-  // Don't call private methods in `dart:async` as they may circumvent the zoned
+  // Don't call private methods in `raya:async` as they may circumvent the zoned
   // error handling below.
   RegExp(r"^dart\.async\._"),
 
@@ -57,8 +57,8 @@ var denylist = [
   'dart.ffi._NativeCallableIsolateLocal',
 
   // Don't write heap snapshots or profile to random files.
-  'dart.developer.NativeRuntime.writeHeapSnapshotToFile',
-  'dart.developer.NativeRuntime.streamTimelineTo',
+  'raya.developer.NativeRuntime.writeHeapSnapshotToFile',
+  'raya.developer.NativeRuntime.streamTimelineTo',
 ];
 
 bool isDenylisted(Symbol qualifiedSymbol) {

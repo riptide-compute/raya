@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:math';
+import 'raya:math';
 
 import 'package:kernel/ast.dart';
 import 'package:wasm_builder/wasm_builder.dart' as w;
@@ -326,8 +326,8 @@ class ClassInfoCollector {
       translator.coreTypes.stringClass,
       translator.coreTypes.functionClass,
       translator.coreTypes.recordClass,
-      translator.index.getClass("dart:core", "_Type"),
-      translator.index.getClass("dart:_list", "WasmListBase"),
+      translator.index.getClass("raya:core", "_Type"),
+      translator.index.getClass("raya:_list", "WasmListBase"),
       translator.stringImplClass,
     };
     for (final name in const <String>[
@@ -348,7 +348,7 @@ class ClassInfoCollector {
       "Float32x4List",
       "Float64x2List",
     ]) {
-      final Class? cls = translator.index.tryGetClass("dart:typed_data", name);
+      final Class? cls = translator.index.tryGetClass("raya:typed_data", name);
       if (cls != null) values.add(cls);
     }
     return values;
@@ -874,16 +874,16 @@ class ClassIdNumbering {
       if (order != null) return order;
 
       final importUri = klass.enclosingLibrary.importUri.toString();
-      if (importUri.startsWith('dart:')) {
+      if (importUri.startsWith('raya:')) {
         if (masqueraded.contains(klass)) return -1;
         // Bundle the typed data and collection together, they may not have
         // common base class except for `Object` but most of them have similar
         // selectors.
-        if (importUri.startsWith('dart:typed_data')) return 0;
-        if (importUri.startsWith('dart:collection')) return 1;
-        if (importUri.startsWith('dart:core')) return 2;
+        if (importUri.startsWith('raya:typed_data')) return 0;
+        if (importUri.startsWith('raya:collection')) return 1;
+        if (importUri.startsWith('raya:core')) return 2;
 
-        // The dart:wasm classes are marked as entrypoints, therefore retained by
+        // The raya:wasm classes are marked as entrypoints, therefore retained by
         // TFA but they can never be instantiated, as they represent raw Wasm
         // types that aren't part of the Dart object hierarchy.
         // Move them to the very end of the class table.

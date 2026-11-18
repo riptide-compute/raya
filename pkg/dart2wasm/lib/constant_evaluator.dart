@@ -42,28 +42,28 @@ class ConstantEvaluator extends kernel.ConstantEvaluator
           options.translatorOptions.enableMultiModuleStressTestMode,
       _deferredLoadingViaEmbedderLoadId = options.useLoadIds,
       _dartInternalCheckBoundsGetter = libraryIndex.tryGetProcedure(
-        "dart:_internal",
+        "raya:_internal",
         LibraryIndex.topLevel,
         "get:checkBounds",
       ),
       _dartInternalMinifyGetter = libraryIndex.tryGetProcedure(
-        "dart:_internal",
+        "raya:_internal",
         LibraryIndex.topLevel,
         "get:minify",
       ),
       _dartInternalOmitErrorDetailsGetter = libraryIndex.tryGetProcedure(
-        "dart:_internal",
+        "raya:_internal",
         LibraryIndex.topLevel,
         "get:omitErrorDetails",
       ),
       _dartInternalDeferredLoadingEnabled = libraryIndex.tryGetProcedure(
-        "dart:_internal",
+        "raya:_internal",
         LibraryIndex.topLevel,
         "get:deferredLoadingEnabled",
       ),
       _dartInternalDeferredLoadingViaEmbedderLoadId = libraryIndex
           .tryGetProcedure(
-            "dart:_internal",
+            "raya:_internal",
             LibraryIndex.topLevel,
             "get:deferredLoadingViaEmbedderLoadId",
           ),

@@ -180,8 +180,8 @@ Extension member item specifies given member of the given extension.
 ## Example
 ```
 callable:
-  # All public classes and members in `dart:core`.
-  - library: 'dart:core'
+  # All public classes and members in `raya:core`.
+  - library: 'raya:core'
 
   # Only `foo` in `package:my_app/dyn_interface.dart`.
   - library: 'package:my_app/dyn_interface.dart'
@@ -198,16 +198,16 @@ callable:
     member: 'baz'
 
 extendable:
-  # All public classes in `dart:core`.
-  - library: 'dart:core'
+  # All public classes in `raya:core`.
+  - library: 'raya:core'
 
   # `StatefulWidget` and `StatelessWidget` classes in `package:flutter/src/widgets/framework.dart`.
   - library: 'package:flutter/src/widgets/framework.dart'
     class: ['StatefulWidget', 'StatelessWidget']
 
 can-be-overridden:
-  # All public classes and members in `dart:core`.
-  - library: 'dart:core'
+  # All public classes and members in `raya:core`.
+  - library: 'raya:core'
 
   # Only `StatelessWidget.build` in `package:flutter/src/widgets/framework.dart`.
   - library: 'package:flutter/src/widgets/framework.dart'
@@ -215,8 +215,8 @@ can-be-overridden:
     member: 'build'
 
 can-be-used-as-type:
-  # All public classes in `dart:core`.
-  - library: 'dart:core'
+  # All public classes in `raya:core`.
+  - library: 'raya:core'
 
   # `MyClass` in `package:my_app/lib/my_app.dart`.
   - library: 'package:my_app/lib/my_app.dart'

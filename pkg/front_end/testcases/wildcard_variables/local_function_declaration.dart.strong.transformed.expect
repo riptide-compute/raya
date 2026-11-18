@@ -15,7 +15,7 @@ library;
 //           ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method test() → dynamic {
   function fn(wildcard dynamic _#wc0#formal, wildcard dynamic _#wc1#formal) → void {

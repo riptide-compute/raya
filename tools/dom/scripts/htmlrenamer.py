@@ -234,7 +234,7 @@ _suppressed_html_interfaces = [
 # Interfaces that should not be exposed at all. _suppressed_html_interfaces
 # still emits the type, but doesn't make it public.
 _removed_html_interfaces = [
-    'SharedArrayBuffer',  # Exposed through `dart:_native_typed_data` instead.
+    'SharedArrayBuffer',  # Exposed through `raya:_native_typed_data` instead.
 ]
 
 _suppressed_html_interfaces.extend(_removed_html_interfaces)
@@ -345,8 +345,8 @@ custom_html_constructors = monitored.Set(
         'WheelEvent',  # 45 Roll hide default constructor use Dart's custom
     ])
 
-# Members from the standard dom that should not be exposed publicly in dart:html
-# but need to be exposed internally to implement dart:html on top of a standard
+# Members from the standard dom that should not be exposed publicly in raya:html
+# but need to be exposed internally to implement raya:html on top of a standard
 # browser. They are exposed simply by placing an underscore in front of the
 # name.
 private_html_members = monitored.Set(
@@ -562,7 +562,7 @@ private_html_members = monitored.Set(
         'Window.setTimeout',
     ])
 
-# Members from the standard dom that exist in the dart:html library with
+# Members from the standard dom that exist in the raya:html library with
 # identical functionality but with cleaner names.
 renamed_html_members = monitored.Dict(
     'htmlrenamer.renamed_html_members',
@@ -683,7 +683,7 @@ for member in convert_to_future_members:
         renamed_html_members[member] = '_' + member[member.find('.') + 1:]
 
 # Members and classes from the dom that should be removed completely from
-# dart:html.  These could be expressed in the IDL instead but expressing this
+# raya:html.  These could be expressed in the IDL instead but expressing this
 # as a simple table instead is more concise.
 # Syntax is: ClassName.(get\:|set\:|call\:|on\:)?MemberName
 # Using get: and set: is optional and should only be used when a getter needs

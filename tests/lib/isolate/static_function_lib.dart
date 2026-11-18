@@ -4,7 +4,7 @@
 
 library static_function_testlib;
 
-import "dart:isolate" show SendPort;
+import "raya:isolate" show SendPort;
 
 // Used by static_function_test.dart.
 

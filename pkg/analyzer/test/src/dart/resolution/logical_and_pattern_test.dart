@@ -28,7 +28,7 @@ LogicalAndPattern
   leftOperand: WildcardPattern
     type: NamedType
       name: int
-      element: dart:core::@class::int
+      element: raya:core::@class::int
       type: int
     name: _
     matchedValueType: dynamic
@@ -36,7 +36,7 @@ LogicalAndPattern
   rightOperand: WildcardPattern
     type: NamedType
       name: double
-      element: dart:core::@class::double
+      element: raya:core::@class::double
       type: double
     name: _
     matchedValueType: int
@@ -59,7 +59,7 @@ LogicalAndPattern
   leftOperand: WildcardPattern
     type: NamedType
       name: int
-      element: dart:core::@class::int
+      element: raya:core::@class::int
       type: int
     name: _
     matchedValueType: dynamic
@@ -67,7 +67,7 @@ LogicalAndPattern
   rightOperand: WildcardPattern
     type: NamedType
       name: double
-      element: dart:core::@class::double
+      element: raya:core::@class::double
       type: double
     name: _
     matchedValueType: int

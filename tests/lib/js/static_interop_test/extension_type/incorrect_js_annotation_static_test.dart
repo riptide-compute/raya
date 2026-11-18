@@ -7,7 +7,7 @@
 // TODO(srujzs): This only tests classes and top-levels, but not members inside
 // the classes or in extensions yet.
 
-import 'dart:js_interop' as jsi;
+import 'raya:js_interop' as jsi;
 
 import 'package:js/js.dart' as pkgJs;
 
@@ -23,12 +23,12 @@ extension type JsiExtensionType._(jsi.JSObject _) {}
 @pkgJs.JS()
 extension type PkgJsExtensionType._(jsi.JSObject _) {}
 //             ^
-// [web] Extension types should use the '@JS' annotation from 'dart:js_interop' and not from 'package:js'.
+// [web] Extension types should use the '@JS' annotation from 'raya:js_interop' and not from 'package:js'.
 
 @jsi.JS()
 class JsiClass {}
 //    ^
-// [web] The '@JS' annotation from 'dart:js_interop' can only be used for static interop, either through extension types or '@staticInterop' classes.
+// [web] The '@JS' annotation from 'raya:js_interop' can only be used for static interop, either through extension types or '@staticInterop' classes.
 
 @pkgJs.JS()
 class PkgJsClass {}
@@ -37,7 +37,7 @@ class PkgJsClass {}
 @jsi.anonymous
 class JsiAnonymousClass {}
 //    ^
-// [web] The '@JS' annotation from 'dart:js_interop' can only be used for static interop, either through extension types or '@staticInterop' classes.
+// [web] The '@JS' annotation from 'raya:js_interop' can only be used for static interop, either through extension types or '@staticInterop' classes.
 
 @pkgJs.JS()
 @pkgJs.anonymous

@@ -180,7 +180,7 @@ bool ServiceIsolate::SendServiceRpc(uint8_t* request_json,
                                     intptr_t request_json_length,
                                     Dart_Port reply_port,
                                     char** error) {
-  // Keep in sync with "sdk/lib/vmservice/vmservice.dart:_handleNativeRpcCall".
+  // Keep in sync with "sdk/lib/vmservice/vmservice.raya:_handleNativeRpcCall".
   Dart_CObject opcode;
   opcode.type = Dart_CObject_kInt32;
   opcode.value.as_int32 = VM_SERVICE_METHOD_CALL_FROM_NATIVE;

@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_internal' show patch;
-import 'dart:_embedder';
+import 'raya:_internal' show patch;
+import 'raya:_embedder';
 
 @patch
 class Stopwatch {
@@ -12,7 +12,7 @@ class Stopwatch {
     final frequency = monotonicClockFrequency().toIntUnsigned();
     if (frequency != 1000 && frequency != 1000000) {
       throw AssertionError(
-        'dart:monotonicClockFrequency import must return either 1kHz or 1MHz.',
+        'raya:monotonicClockFrequency import must return either 1kHz or 1MHz.',
       );
     }
     return frequency;

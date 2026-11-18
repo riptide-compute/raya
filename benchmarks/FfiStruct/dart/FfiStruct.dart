@@ -7,7 +7,7 @@
 // Only tests a single field because the FfiMemory benchmark already tests loads
 // and stores of different field sizes.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 import 'package:ffi/ffi.dart';

@@ -7,7 +7,7 @@
 // See my explanation in https://codereview.chromium.org/14018036/.
 //   -- ahe
 
-import "dart:_js_helper";
+import "raya:_js_helper";
 
 @Native("A")
 class A {

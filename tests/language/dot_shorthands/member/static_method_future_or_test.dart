@@ -5,7 +5,7 @@
 // `FutureOr<S>` denotes the same namespace as `S` for dot shorthands on
 // static members.
 
-import 'dart:async';
+import 'raya:async';
 
 import '../dot_shorthand_helper.dart';
 

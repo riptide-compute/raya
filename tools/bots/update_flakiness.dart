@@ -5,8 +5,8 @@
 
 // Update the flakiness data with a set of fresh results.
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:args/args.dart';
 

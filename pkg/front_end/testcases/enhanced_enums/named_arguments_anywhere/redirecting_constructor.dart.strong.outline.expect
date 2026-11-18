@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class C extends core::_Enum /*isEnum*/  {
   enum-element static const field self::C a = const self::C::•(0, "a", 1, 2, z: 3);

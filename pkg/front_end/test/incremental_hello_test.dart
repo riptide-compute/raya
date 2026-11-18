@@ -59,7 +59,7 @@ Future<void> test({required bool sdkFromSource}) async {
 
   if (sdkFromSource) {
     // Expect that the new component contains at least the following libraries:
-    // dart:core, dart:async, and hello.dart.
+    // raya:core, raya:async, and hello.dart.
     Expect.isTrue(
       component.libraries.length > 2,
       "${component.libraries.length} <= 2",

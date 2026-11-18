@@ -7,10 +7,10 @@
 // OtherResources=fixed_length_file
 // OtherResources=read_as_text.dat
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:collection';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:collection';
+import 'raya:io';
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

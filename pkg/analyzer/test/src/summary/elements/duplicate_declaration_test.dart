@@ -731,7 +731,7 @@ library
         isConst isOriginImplicitDefault new
           reference: <testLibrary>::@enum::E::@constructor::new
           firstFragment: #F8
-          superConstructor: dart:core::@class::Enum::@constructor::new
+          superConstructor: raya:core::@class::Enum::@constructor::new
       getters
         isOriginVariable isStatic a
           reference: <testLibrary>::@enum::E::@getter::a
@@ -789,7 +789,7 @@ library
         isConst isOriginImplicitDefault new
           reference: <testLibrary>::@enum::E#1::@constructor::new
           firstFragment: #F18
-          superConstructor: dart:core::@class::Enum::@constructor::new
+          superConstructor: raya:core::@class::Enum::@constructor::new
       getters
         isOriginVariable isStatic c
           reference: <testLibrary>::@enum::E#1::@getter::c
@@ -877,12 +877,12 @@ library
       reference: <testLibrary>::@extension::E
       firstFragment: #F1
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
     extension E
       reference: <testLibrary>::@extension::E#1
       firstFragment: #F2
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         hasImplicitType isOriginDeclaration isStatic x
           reference: <testLibrary>::@extension::E#1::@field::x
@@ -910,7 +910,7 @@ library
       reference: <testLibrary>::@extension::E#2
       firstFragment: #F7
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
       fields
         hasImplicitType hasInitializer isOriginDeclaration isStatic isTypeInferredFromInitializer y
           reference: <testLibrary>::@extension::E#2::@field::y

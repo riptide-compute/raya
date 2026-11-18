@@ -4,7 +4,7 @@
 
 library test.metadata_test;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 const string = 'a metadata string';
 

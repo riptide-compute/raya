@@ -217,7 +217,7 @@ library;
 //         ^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "issue41842_lib.dart" as iss;
 
 import "org-dartlang-testcase:///issue41842_lib.dart" as lib;
@@ -300,7 +300,7 @@ library;
 //                                        ^
 //
 import self as iss;
-import "dart:core" as core;
+import "raya:core" as core;
 import "issue41842.dart" as self;
 
 import "org-dartlang-testcase:///issue41842.dart";

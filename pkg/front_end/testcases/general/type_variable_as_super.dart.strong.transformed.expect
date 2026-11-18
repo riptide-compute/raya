@@ -27,7 +27,7 @@ library;
 //       ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class A<T extends core::Object? = dynamic> extends core::Object {
   synthetic constructor •() → self::A<self::A::T%>

@@ -6,11 +6,11 @@
 // await. Async functions should register their callback once in the beginning
 // and then reuse it for all awaits in their body.
 // This has two advantages: it is faster, when there are several awaits (on
-// the Future class from dart:async), and it avoids zone-nesting when tracing
+// the Future class from raya:async), and it avoids zone-nesting when tracing
 // stacktraces.
 // See http://dartbug.com/23394 for more information.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';

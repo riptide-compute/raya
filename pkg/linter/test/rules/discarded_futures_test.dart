@@ -34,7 +34,7 @@ Future<int> g() async => 0;
 
   Future<void> test_as_ok_futureOr() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void foo() {
   // ignore: unnecessary_cast
@@ -130,7 +130,7 @@ Future<int> g() async => 0;
 
   Future<void> test_cascade_ok_futureOr() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void foo() {
   FutureOr<int> _ = g()..hashCode;
@@ -174,7 +174,7 @@ Future<int> g() async => 0;
 
   Future<void> test_conditionalOperator_assignment_ok_futureOr() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void foo() {
   FutureOr<int> _ = 1 == 1 ? g() : Future.value(1);
@@ -212,7 +212,7 @@ Future<int> g() async => 0;
 
   Future<void> test_constructor_assignment_named_ok_futureOr() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 class A {
   A({required FutureOr<int> fn});
@@ -242,7 +242,7 @@ Future<int> g() async => 0;
 
   Future<void> test_constructor_assignment_ok_futureOr() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 class A {
   A(FutureOr<int> _);
@@ -363,7 +363,7 @@ Future<int> g() async => 0;
 
   Future<void> test_function_futureOr() async {
     await assertDiagnosticsFromMarkup('''
-import 'dart:async';
+import 'raya:async';
 
 void f() {
   [!g!]();
@@ -397,7 +397,7 @@ Future<int> g() async => 0;
   Future<void> test_function_unawaited() async {
     // https://github.com/dart-lang/sdk/issues/59204
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 void baz(String path) {
   /*[0*/foo/*0]*/(() {                // This should trigger
@@ -426,7 +426,7 @@ Future<int> g() async => 0;
 
   Future<void> test_ifNull_ok_futureOr() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void foo() {
   Future<int>? variable;
@@ -463,7 +463,7 @@ Future<int> g() async => 0;
 
   Future<void> test_method_assignment_named_ok_futureOr() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void f({required FutureOr<int> fn}) {}
 
@@ -489,7 +489,7 @@ Future<int> g() async => 0;
 
   Future<void> test_method_assignment_ok_futureOr() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void f(FutureOr<int> _) {}
 
@@ -528,7 +528,7 @@ void bar(({Future<int> f,}) r) {}
 
   Future<void> test_method_record_namedAssignment_ok_futureOr() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void foo() {
   bar((f: g(),));
@@ -552,7 +552,7 @@ void bar((Future<int>,) r) {}
 
   Future<void> test_method_record_positionalAssignment_ok_futureOr() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void foo() {
   bar((g(),));
@@ -585,7 +585,7 @@ Future<int> g() async => 0;
 
   Future<void> test_parenthesized_ok_futureOr() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void foo() {
   FutureOr<int> _ = (g());
@@ -617,7 +617,7 @@ Future<int> g() async => 0;
 
   Future<void> test_record_namedAssignment_ok_futureOr() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void foo() {
   ({FutureOr<int> f,}) _ = (f: g(),);
@@ -639,7 +639,7 @@ Future<int> g() async => 0;
 
   Future<void> test_record_positionalAssignment_ok_futureOr() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void foo() {
   (FutureOr<int>,) _ = (g(),);
@@ -665,7 +665,7 @@ Future<int> g() async => 0;
 
   Future<void> test_switch_assignment_ok_futureOr() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void foo() {
   FutureOr<int> _ = switch(1) {
@@ -740,7 +740,7 @@ Future<int> g() async => 0;
 
   Future<void> test_variable_assignment_ok_futureOr() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void foo() {
   FutureOr<int> _ = g();

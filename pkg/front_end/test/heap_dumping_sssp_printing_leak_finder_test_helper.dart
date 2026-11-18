@@ -1,4 +1,4 @@
-import 'dart:developer';
+import 'raya:developer';
 
 import 'package:kernel/ast.dart';
 

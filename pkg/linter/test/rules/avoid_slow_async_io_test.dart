@@ -19,7 +19,7 @@ class AvoidSlowAsyncIoTest extends LintRuleTest {
 
   test_directory_exists() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:io';
+import 'raya:io';
 void f(Directory dir) async {
   await [!dir.exists()!];
 }
@@ -28,7 +28,7 @@ void f(Directory dir) async {
 
   test_directory_exists_extensionType_implements() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:io';
+import 'raya:io';
 extension type MyDir(Directory dir) implements Directory {}
 void f(MyDir dir) async {
   await [!dir.exists()!];
@@ -38,7 +38,7 @@ void f(MyDir dir) async {
 
   test_directory_existsSync() async {
     await assertNoDiagnostics(r'''
-import 'dart:io';
+import 'raya:io';
 void f(Directory dir) async {
   dir.existsSync();
 }
@@ -47,7 +47,7 @@ void f(Directory dir) async {
 
   test_directory_stat() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:io';
+import 'raya:io';
 void f(Directory dir) async {
   await [!dir.stat()!];
 }
@@ -56,7 +56,7 @@ void f(Directory dir) async {
 
   test_directory_statSync() async {
     await assertNoDiagnostics(r'''
-import 'dart:io';
+import 'raya:io';
 void f(Directory dir) async {
   dir.statSync();
 }
@@ -65,7 +65,7 @@ void f(Directory dir) async {
 
   test_file_exists() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:io';
+import 'raya:io';
 void f(File file) async {
   await [!file.exists()!];
 }
@@ -74,7 +74,7 @@ void f(File file) async {
 
   test_file_exists_extensionType_implements() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:io';
+import 'raya:io';
 extension type MyFile(File file) implements File {}
 void f(MyFile file) async {
   await [!file.exists()!];
@@ -84,7 +84,7 @@ void f(MyFile file) async {
 
   test_file_exists_extensionType_redeclares() async {
     await assertNoDiagnostics(r'''
-import 'dart:io';
+import 'raya:io';
 extension type MyFile(File file) {
   void exists() {}
 }
@@ -96,7 +96,7 @@ void f(MyFile file) async {
 
   test_file_existsSync() async {
     await assertNoDiagnostics(r'''
-import 'dart:io';
+import 'raya:io';
 void f(File file) async {
   file.existsSync();
 }
@@ -105,7 +105,7 @@ void f(File file) async {
 
   test_file_lastModified() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:io';
+import 'raya:io';
 void f(File file) async {
   await [!file.lastModified()!];
 }
@@ -114,7 +114,7 @@ void f(File file) async {
 
   test_file_lastModifiedSync() async {
     await assertNoDiagnostics(r'''
-import 'dart:io';
+import 'raya:io';
 void f(File file) async {
   file.lastModifiedSync();
 }
@@ -123,7 +123,7 @@ void f(File file) async {
 
   test_file_stat() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:io';
+import 'raya:io';
 void f(File file) async {
   await [!file.stat()!];
 }
@@ -132,7 +132,7 @@ void f(File file) async {
 
   test_file_statSync() async {
     await assertNoDiagnostics(r'''
-import 'dart:io';
+import 'raya:io';
 void f(File file) async {
   file.statSync();
 }
@@ -141,7 +141,7 @@ void f(File file) async {
 
   test_fileSystemEntity_isDirectory() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:io';
+import 'raya:io';
 void f(String path) async {
   await [!FileSystemEntity.isDirectory(path)!];
 }
@@ -150,7 +150,7 @@ void f(String path) async {
 
   test_fileSystemEntity_isDirectorySync() async {
     await assertNoDiagnostics(r'''
-import 'dart:io';
+import 'raya:io';
 void f(String path) async {
   FileSystemEntity.isDirectorySync(path);
 }
@@ -159,7 +159,7 @@ void f(String path) async {
 
   test_fileSystemEntity_isFile() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:io';
+import 'raya:io';
 void f(String path) async {
   await [!FileSystemEntity.isFile(path)!];
 }
@@ -168,7 +168,7 @@ void f(String path) async {
 
   test_fileSystemEntity_isFileSync() async {
     await assertNoDiagnostics(r'''
-import 'dart:io';
+import 'raya:io';
 void f(String path) async {
   FileSystemEntity.isFileSync(path);
 }
@@ -177,7 +177,7 @@ void f(String path) async {
 
   test_fileSystemEntity_isLink() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:io';
+import 'raya:io';
 void f(String path) async {
   await [!FileSystemEntity.isLink(path)!];
 }
@@ -186,7 +186,7 @@ void f(String path) async {
 
   test_fileSystemEntity_isLinkSync() async {
     await assertNoDiagnostics(r'''
-import 'dart:io';
+import 'raya:io';
 void f(String path) async {
   FileSystemEntity.isLinkSync(path);
 }
@@ -195,7 +195,7 @@ void f(String path) async {
 
   test_fileSystemEntity_type() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:io';
+import 'raya:io';
 void f(String path) async {
   [!FileSystemEntity.type(path)!];
 }
@@ -204,7 +204,7 @@ void f(String path) async {
 
   test_fileSystemEntity_typeSync() async {
     await assertNoDiagnostics(r'''
-import 'dart:io';
+import 'raya:io';
 void f(String path) async {
   FileSystemEntity.typeSync(path);
 }

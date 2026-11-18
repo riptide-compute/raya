@@ -4,9 +4,9 @@
 
 library sourcemap.diff_view;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:_fe_analyzer_shared/src/util/filenames.dart';
 import 'package:compiler/src/common/elements.dart';

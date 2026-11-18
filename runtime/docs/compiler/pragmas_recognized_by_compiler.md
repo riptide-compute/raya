@@ -114,7 +114,7 @@ class B extends A {}
 A foo() native "foo_impl";
 
 // Reference to type via path
-@pragma("vm:exact-result-type", "dart:core#_Smi");
+@pragma("vm:exact-result-type", "raya:core#_Smi");
 int foo() native "foo_impl";
 
 class C {
@@ -123,7 +123,7 @@ class C {
   final B bValue;
 
   // Reference to type via path
-  @pragma('vm:exact-result-type', "dart:core#_Smi")
+  @pragma('vm:exact-result-type', "raya:core#_Smi")
   final int intValue;
 }
 

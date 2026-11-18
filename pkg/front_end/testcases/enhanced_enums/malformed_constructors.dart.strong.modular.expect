@@ -24,7 +24,7 @@ library;
 //                       ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class E1 extends core::_Enum /*isEnum*/  {
   enum-element static const field invalid-type element = invalid-expression "pkg/front_end/testcases/enhanced_enums/malformed_constructors.dart:8:3: Error: Cannot invoke a non-'const' constructor where a const expression is expected.

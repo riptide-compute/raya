@@ -9,7 +9,7 @@
 //
 // The only architecture on which this is known to fail is arm32 on Android.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:expect/expect.dart';
 import 'package:ffi/ffi.dart';

@@ -7,7 +7,7 @@
 import 'package:expect/expect.dart';
 
 main() {
-  Expect.isTrue(const bool.hasEnvironment('dart.library.core'));
+  Expect.isTrue(const bool.hasEnvironment('raya.library.core'));
   Expect.isTrue(const bool.hasEnvironment('a'));
   Expect.isTrue(const bool.hasEnvironment('b'));
   Expect.isTrue(const bool.hasEnvironment('c'));

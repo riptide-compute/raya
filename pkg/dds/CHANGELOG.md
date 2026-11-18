@@ -1,6 +1,6 @@
 # 5.4.0-wip
 
-- [DAP] Print truncated text from `dart:developer`'s `log()` if the full string has been collected.
+- [DAP] Print truncated text from `raya:developer`'s `log()` if the full string has been collected.
 
 # 5.3.0
 
@@ -74,7 +74,7 @@
 
 # 4.2.5
 - Fixed DevTools URI not including a trailing '/' before the query parameters, which could prevent DevTools from loading properly.
-- [DAP] Fixed an issue where format specifiers and `format.hex` in `variablesRequest` would not apply to values from lists such as `Uint8List` from `dart:typed_data`.
+- [DAP] Fixed an issue where format specifiers and `format.hex` in `variablesRequest` would not apply to values from lists such as `Uint8List` from `raya:typed_data`.
 - Added `package:dds/dds_launcher.dart`, a library which can be used to launch DDS instances using `dart development-service`.
 
 # 4.2.4+1
@@ -269,7 +269,7 @@ Hot-fix release of changes in 3.1.2 without the changes in 3.1.1
 - [DAP] Supplying incorrect types of arguments in `launch`/`attach` requests will now result in a clear error message in an error response instead of terminating the adapter.
 
 # 2.5.0
-- [DAP] `variables` requests now treat lists from `dart:typed_data` (such as `Uint8List`) like standard `List` instances and return their elements instead of class fields.
+- [DAP] `variables` requests now treat lists from `raya:typed_data` (such as `Uint8List`) like standard `List` instances and return their elements instead of class fields.
 - [DAP] `variables` requests now return information about the number of items in lists to allow the client to page through them.
 - [DAP] `terminated` events are now always sent when detaching whether or not the debuggee terminates after unpause.
 - [DAP] Debug adapters can now add/overwrite `orgDartlangSdkMappings` to control mappings of `org-dartlang-sdk:///` paths.

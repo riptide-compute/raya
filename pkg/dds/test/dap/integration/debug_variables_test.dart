@@ -580,7 +580,7 @@ void main(List<String> args) {
       test('renders a $testTypeName', () async {
         final client = dap.client;
         final testFile = dap.createTestFile('''
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 void main(List<String> args) {
   final myVariable = $constructor;
@@ -607,7 +607,7 @@ void main(List<String> args) {
       test('renders a $testTypeName subset', () async {
         final client = dap.client;
         final testFile = dap.createTestFile('''
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 void main(List<String> args) {
   final myVariable = $constructor;
@@ -1092,7 +1092,7 @@ void main() {
             () async {
           final client = dap.client;
           final testFile = dap.createTestFile('''
-import 'dart:developer';
+import 'raya:developer';
 
 void main() {
   inspect($inspectCode);

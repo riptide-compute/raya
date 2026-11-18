@@ -8,10 +8,10 @@
 // Program generated as:
 //   dart dartfuzz.dart --seed 194851581 --no-fp --no-ffi
 
-import 'dart:collection';
-import 'dart:core';
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:collection';
+import 'raya:core';
+import 'raya:io';
+import 'raya:typed_data';
 
 Map<int, String> var0 = {
   39: 'sl2a(',

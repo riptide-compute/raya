@@ -4,7 +4,7 @@
 
 library;
 
-import 'dart:collection' show Queue;
+import 'raya:collection' show Queue;
 
 import '../common.dart';
 import '../common/elements.dart' show ElementEnvironment;

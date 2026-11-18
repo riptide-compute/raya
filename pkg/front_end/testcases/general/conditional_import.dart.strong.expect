@@ -3,15 +3,15 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/general/conditional_import.dart:24:11: Error: The getter 'readyState' isn't defined for the type 'HttpRequest'.
-//  - 'HttpRequest' is from 'dart:_http'.
+//  - 'HttpRequest' is from 'raya:_http'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named 'readyState'.
-//   request.readyState; // error (from dart:html)
+//   request.readyState; // error (from raya:html)
 //           ^^^^^^^^^^
 //
 // pkg/front_end/testcases/general/conditional_import.dart:31:11: Error: The getter 'readyState' isn't defined for the type 'HttpRequest'.
-//  - 'HttpRequest' is from 'dart:_http'.
+//  - 'HttpRequest' is from 'raya:_http'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named 'readyState'.
-//   request.readyState; // error (from dart:html)
+//   request.readyState; // error (from raya:html)
 //           ^^^^^^^^^^
 //
 // pkg/front_end/testcases/general/conditional_import.dart:36:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
@@ -33,12 +33,12 @@ library;
 //           ^^^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:_http" as _ht;
-import "dart:io" as io;
+import "raya:core" as core;
+import "raya:_http" as _ht;
+import "raya:io" as io;
 
-import "dart:io" as a;
-import "dart:io" as b;
+import "raya:io" as a;
+import "raya:io" as b;
 import "org-dartlang-testcase:///conditional_import.dart" as c;
 
 class HttpRequest extends core::Object {
@@ -50,9 +50,9 @@ static method testA(_ht::HttpRequest request) → dynamic {
   request.{_ht::HttpRequest::certificate}{io::X509Certificate?};
   request.{_ht::HttpRequest::response}{_ht::HttpResponse};
   invalid-expression "pkg/front_end/testcases/general/conditional_import.dart:24:11: Error: The getter 'readyState' isn't defined for the type 'HttpRequest'.
- - 'HttpRequest' is from 'dart:_http'.
+ - 'HttpRequest' is from 'raya:_http'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'readyState'.
-  request.readyState; // error (from dart:html)
+  request.readyState; // error (from raya:html)
           ^^^^^^^^^^" in request{<unresolved>}.readyState;
   request.{core::Object::hashCode}{core::int};
 }
@@ -60,9 +60,9 @@ static method testB(_ht::HttpRequest request) → dynamic {
   request.{_ht::HttpRequest::certificate}{io::X509Certificate?};
   request.{_ht::HttpRequest::response}{_ht::HttpResponse};
   invalid-expression "pkg/front_end/testcases/general/conditional_import.dart:31:11: Error: The getter 'readyState' isn't defined for the type 'HttpRequest'.
- - 'HttpRequest' is from 'dart:_http'.
+ - 'HttpRequest' is from 'raya:_http'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'readyState'.
-  request.readyState; // error (from dart:html)
+  request.readyState; // error (from raya:html)
           ^^^^^^^^^^" in request{<unresolved>}.readyState;
   request.{core::Object::hashCode}{core::int};
 }

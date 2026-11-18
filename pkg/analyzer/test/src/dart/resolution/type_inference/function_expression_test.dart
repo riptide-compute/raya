@@ -18,7 +18,7 @@ main() {
 class FunctionExpressionTest extends PubPackageResolutionTest {
   test_contextFunctionType_returnType_async_blockBody_futureOrVoid() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<void> Function() v = () async {
   return 0;

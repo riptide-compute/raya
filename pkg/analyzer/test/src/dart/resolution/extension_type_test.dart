@@ -38,7 +38,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: it
         declaredFragment: <testLibraryFragment> it@58
@@ -114,7 +114,7 @@ ConstructorDeclaration
     parameter: RegularFormalParameter
       type: NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
       name: it
       declaredFragment: <testLibraryFragment> it@59
@@ -201,7 +201,7 @@ ConstructorDeclaration
     parameter: RegularFormalParameter
       type: NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
       name: it
       declaredFragment: <testLibraryFragment> it@61
@@ -563,7 +563,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: String
-          element: dart:core::@class::String
+          element: raya:core::@class::String
           type: String
         name: it
         declaredFragment: <testLibraryFragment> it@24
@@ -583,7 +583,7 @@ ExtensionTypeDeclaration
           keyword: const
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           variables
             VariableDeclaration
@@ -601,7 +601,7 @@ ExtensionTypeDeclaration
           keyword: const
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           variables
             VariableDeclaration
@@ -635,7 +635,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: it
         declaredFragment: <testLibraryFragment> it@21
@@ -651,7 +651,7 @@ ExtensionTypeDeclaration
     interfaces
       NamedType
         name: num
-        element: dart:core::@class::num
+        element: raya:core::@class::num
         type: num
   body: BlockClassBody
     leftBracket: {
@@ -752,7 +752,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         defaultClause: FormalParameterDefaultClause
@@ -794,7 +794,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         defaultClause: FormalParameterDefaultClause
@@ -906,7 +906,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: it
         functionTypedSuffix: FunctionTypedFormalParameterSuffix
@@ -948,7 +948,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: it
         functionTypedSuffix: FunctionTypedFormalParameterSuffix
@@ -990,7 +990,7 @@ ExtensionTypeDeclaration
         constFinalOrVarKeyword: const
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: it
         declaredFragment: <testLibraryFragment> it@27
@@ -1029,7 +1029,7 @@ ExtensionTypeDeclaration
         constFinalOrVarKeyword: const
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: it
         declaredFragment: <testLibraryFragment> it@43
@@ -1067,7 +1067,7 @@ ExtensionTypeDeclaration
         covariantKeyword: covariant
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: it
         declaredFragment: <testLibraryFragment> it@31
@@ -1106,7 +1106,7 @@ ExtensionTypeDeclaration
         covariantKeyword: covariant
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: it
         declaredFragment: <testLibraryFragment> it@47
@@ -1142,7 +1142,7 @@ ExtensionTypeDeclaration
         constFinalOrVarKeyword: final
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: it
         declaredFragment: <testLibraryFragment> it@27
@@ -1181,7 +1181,7 @@ ExtensionTypeDeclaration
         constFinalOrVarKeyword: final
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: it
         declaredFragment: <testLibraryFragment> it@43
@@ -1288,7 +1288,7 @@ ExtensionTypeDeclaration
         requiredKeyword: required
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: it
         declaredFragment: <testLibraryFragment> it@30
@@ -1325,7 +1325,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: it
         declaredFragment: <testLibraryFragment> it@28
@@ -1433,7 +1433,7 @@ ExtensionTypeDeclaration
         type: NamedType
           name: int
           question: ?
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int?
         name: it
         declaredFragment: <testLibraryFragment> it@23
@@ -1474,7 +1474,7 @@ ExtensionTypeDeclaration
         type: NamedType
           name: int
           question: ?
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int?
         name: it
         declaredFragment: <testLibraryFragment> it@39
@@ -1514,7 +1514,7 @@ ExtensionTypeDeclaration
         type: NamedType
           name: int
           question: ?
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int?
         name: a
         declaredFragment: <testLibraryFragment> a@23
@@ -1525,7 +1525,7 @@ ExtensionTypeDeclaration
         type: NamedType
           name: int
           question: ?
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int?
         name: b
         declaredFragment: <testLibraryFragment> b@31
@@ -1565,7 +1565,7 @@ ExtensionTypeDeclaration
         type: NamedType
           name: int
           question: ?
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int?
         name: a
         declaredFragment: <testLibraryFragment> a@39
@@ -1576,7 +1576,7 @@ ExtensionTypeDeclaration
         type: NamedType
           name: int
           question: ?
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int?
         name: b
         declaredFragment: <testLibraryFragment> b@47
@@ -1615,7 +1615,7 @@ ExtensionTypeDeclaration
         type: NamedType
           name: int
           question: ?
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int?
         name: a
         declaredFragment: <testLibraryFragment> a@23
@@ -1626,7 +1626,7 @@ ExtensionTypeDeclaration
         requiredKeyword: required
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: b
         declaredFragment: <testLibraryFragment> b@39
@@ -1663,7 +1663,7 @@ ExtensionTypeDeclaration
         type: NamedType
           name: int
           question: ?
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int?
         name: it
         declaredFragment: <testLibraryFragment> it@23
@@ -1704,7 +1704,7 @@ ExtensionTypeDeclaration
         type: NamedType
           name: int
           question: ?
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int?
         name: it
         declaredFragment: <testLibraryFragment> it@39
@@ -1744,7 +1744,7 @@ ExtensionTypeDeclaration
         type: NamedType
           name: int
           question: ?
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int?
         name: a
         declaredFragment: <testLibraryFragment> a@23
@@ -1755,7 +1755,7 @@ ExtensionTypeDeclaration
         type: NamedType
           name: int
           question: ?
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int?
         name: b
         declaredFragment: <testLibraryFragment> b@31
@@ -1795,7 +1795,7 @@ ExtensionTypeDeclaration
         type: NamedType
           name: int
           question: ?
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int?
         name: a
         declaredFragment: <testLibraryFragment> a@39
@@ -1806,7 +1806,7 @@ ExtensionTypeDeclaration
         type: NamedType
           name: int
           question: ?
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int?
         name: b
         declaredFragment: <testLibraryFragment> b@47
@@ -1843,7 +1843,7 @@ ExtensionTypeDeclaration
         requiredKeyword: required
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: it
         declaredFragment: <testLibraryFragment> it@31
@@ -1884,7 +1884,7 @@ ExtensionTypeDeclaration
         requiredKeyword: required
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: it
         declaredFragment: <testLibraryFragment> it@47
@@ -1924,7 +1924,7 @@ ExtensionTypeDeclaration
         requiredKeyword: required
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         declaredFragment: <testLibraryFragment> a@31
@@ -1935,7 +1935,7 @@ ExtensionTypeDeclaration
         type: NamedType
           name: int
           question: ?
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int?
         name: b
         declaredFragment: <testLibraryFragment> b@39
@@ -1974,7 +1974,7 @@ ExtensionTypeDeclaration
         requiredKeyword: required
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         declaredFragment: <testLibraryFragment> a@31
@@ -1985,7 +1985,7 @@ ExtensionTypeDeclaration
         requiredKeyword: required
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: b
         declaredFragment: <testLibraryFragment> b@47
@@ -2020,7 +2020,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: it
         declaredFragment: <testLibraryFragment> it@21
@@ -2056,7 +2056,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: it
         declaredFragment: <testLibraryFragment> it@37
@@ -2093,7 +2093,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         declaredFragment: <testLibraryFragment> a@21
@@ -2105,7 +2105,7 @@ ExtensionTypeDeclaration
         type: NamedType
           name: int
           question: ?
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int?
         name: b
         declaredFragment: <testLibraryFragment> b@30
@@ -2143,7 +2143,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         declaredFragment: <testLibraryFragment> a@37
@@ -2155,7 +2155,7 @@ ExtensionTypeDeclaration
         type: NamedType
           name: int
           question: ?
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int?
         name: b
         declaredFragment: <testLibraryFragment> b@46
@@ -2192,7 +2192,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         declaredFragment: <testLibraryFragment> a@21
@@ -2204,7 +2204,7 @@ ExtensionTypeDeclaration
         type: NamedType
           name: int
           question: ?
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int?
         name: b
         declaredFragment: <testLibraryFragment> b@30
@@ -2242,7 +2242,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         declaredFragment: <testLibraryFragment> a@37
@@ -2254,7 +2254,7 @@ ExtensionTypeDeclaration
         type: NamedType
           name: int
           question: ?
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int?
         name: b
         declaredFragment: <testLibraryFragment> b@46
@@ -2291,7 +2291,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         declaredFragment: <testLibraryFragment> a@21
@@ -2301,7 +2301,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: b
         declaredFragment: <testLibraryFragment> b@28
@@ -2338,7 +2338,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         declaredFragment: <testLibraryFragment> a@37
@@ -2348,7 +2348,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: b
         declaredFragment: <testLibraryFragment> b@44
@@ -2384,7 +2384,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: A
         declaredFragment: <testLibraryFragment> A@21
@@ -2422,7 +2422,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: A
         declaredFragment: <testLibraryFragment> A@37
@@ -2460,12 +2460,12 @@ ExtensionTypeDeclaration
             atSign: @
             name: SimpleIdentifier
               token: deprecated
-              element: dart:core::@getter::deprecated
+              element: raya:core::@getter::deprecated
               staticType: null
-            element: dart:core::@getter::deprecated
+            element: raya:core::@getter::deprecated
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: it
         declaredFragment: <testLibraryFragment> it@33
@@ -2623,9 +2623,9 @@ ExtensionTypeDeclaration
             atSign: @
             name: SimpleIdentifier
               token: deprecated
-              element: dart:core::@getter::deprecated
+              element: raya:core::@getter::deprecated
               staticType: null
-            element: dart:core::@getter::deprecated
+            element: raya:core::@getter::deprecated
         name: it
         declaredFragment: <testLibraryFragment> it@29
           element: hasImplicitType isFinal isPublic
@@ -2665,9 +2665,9 @@ ExtensionTypeDeclaration
             atSign: @
             name: SimpleIdentifier
               token: deprecated
-              element: dart:core::@getter::deprecated
+              element: raya:core::@getter::deprecated
               staticType: null
-            element: dart:core::@getter::deprecated
+            element: raya:core::@getter::deprecated
         name: it
         declaredFragment: <testLibraryFragment> it@45
           element: hasImplicitType isFinal isPublic
@@ -2725,7 +2725,7 @@ ExtensionTypeDeclaration
           keyword: const
           type: NamedType
             name: String
-            element: dart:core::@class::String
+            element: raya:core::@class::String
             type: String
           variables
             VariableDeclaration
@@ -2761,7 +2761,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: it
         declaredFragment: <testLibraryFragment> it@37
@@ -2781,7 +2781,7 @@ ExtensionTypeDeclaration
           keyword: const
           type: NamedType
             name: String
-            element: dart:core::@class::String
+            element: raya:core::@class::String
             type: String
           variables
             VariableDeclaration
@@ -2883,7 +2883,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: it
         declaredFragment: <testLibraryFragment> it@21
@@ -2921,7 +2921,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: it
         declaredFragment: <testLibraryFragment> it@37
@@ -2988,7 +2988,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: it
         declaredFragment: <testLibraryFragment> it@27
@@ -3048,7 +3048,7 @@ PrimaryConstructorDeclaration
           element: <testLibrary>::@extensionType::E::@getter::foo
       type: NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
       name: it
       defaultClause: FormalParameterDefaultClause
@@ -3095,7 +3095,7 @@ PrimaryConstructorDeclaration
         extendsKeyword: extends
         bound: NamedType
           name: num
-          element: dart:core::@class::num
+          element: raya:core::@class::num
           type: num
         declaredFragment: <testLibraryFragment> U@30
           defaultType: num
@@ -3146,7 +3146,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: bool
-          element: dart:core::@class::bool
+          element: raya:core::@class::bool
           type: bool
         name: it
         defaultClause: FormalParameterDefaultClause
@@ -3237,9 +3237,9 @@ PrimaryConstructorBody
       atSign: @
       name: SimpleIdentifier
         token: deprecated
-        element: dart:core::@getter::deprecated
+        element: raya:core::@getter::deprecated
         staticType: null
-      element: dart:core::@getter::deprecated
+      element: raya:core::@getter::deprecated
   thisKeyword: this
   body: EmptyFunctionBody
     semicolon: ;
@@ -3352,7 +3352,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: it
         declaredFragment: <testLibraryFragment> it@21
@@ -3413,7 +3413,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: num
-          element: dart:core::@class::num
+          element: raya:core::@class::num
           type: num
         name: it
         declaredFragment: <testLibraryFragment> it@21
@@ -3440,7 +3440,7 @@ ExtensionTypeDeclaration
           parameter: RegularFormalParameter
             type: NamedType
               name: int
-              element: dart:core::@class::int
+              element: raya:core::@class::int
               type: int
             name: a
             declaredFragment: <testLibraryFragment> a@47
@@ -3526,7 +3526,7 @@ ExtensionTypeDeclaration
                 element: #E1 U
                 type: U
             rightBracket: >
-          element: dart:core::@class::Map
+          element: raya:core::@class::Map
           type: Map<T, U>
         name: it
         declaredFragment: <testLibraryFragment> it@33
@@ -3572,7 +3572,7 @@ ExtensionTypeDeclaration
           extendsKeyword: extends
           bound: NamedType
             name: num
-            element: dart:core::@class::num
+            element: raya:core::@class::num
             type: num
           declaredFragment: <testLibraryFragment> _@24
             defaultType: num
@@ -3582,7 +3582,7 @@ ExtensionTypeDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: _
         declaredFragment: <testLibraryFragment> _@43

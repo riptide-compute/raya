@@ -6,7 +6,7 @@
 
 library first_regression_test;
 
-import 'dart:async';
+import 'raya:async';
 
 class DoubleTransformer<T> extends StreamTransformerBase<T, T> {
   Stream<T> bind(Stream<T> stream) {

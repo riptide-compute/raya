@@ -1,7 +1,7 @@
 library;
 import self as self;
-import "dart:core" as core;
-import "dart:_internal" as _in;
+import "raya:core" as core;
+import "raya:_internal" as _in;
 
 static method main() → dynamic {
   core::bool b = (() → core::bool => false)(){() → core::bool};

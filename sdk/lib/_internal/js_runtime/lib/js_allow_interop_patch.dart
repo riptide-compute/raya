@@ -2,16 +2,16 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Patch file for dart:js_util library.
+// Patch file for raya:js_util library.
 
-import 'dart:_foreign_helper' show JS, DART_CLOSURE_TO_JS;
-import 'dart:_interceptors'
+import 'raya:_foreign_helper' show JS, DART_CLOSURE_TO_JS;
+import 'raya:_interceptors'
     show
         DART_CLOSURE_PROPERTY_NAME,
         DART_CLOSURE_DART_JSINTEROP_PROPERTY_NAME,
         JavaScriptFunction;
-import 'dart:_internal' show patch;
-import 'dart:_js_helper'
+import 'raya:_internal' show patch;
+import 'raya:_js_helper'
     show
         isJSFunction,
         JS_FUNCTION_PROPERTY_NAME,

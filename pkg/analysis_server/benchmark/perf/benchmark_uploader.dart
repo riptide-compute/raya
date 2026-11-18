@@ -13,8 +13,8 @@
 // in our LUCI CI system, not in our performance lab, such as Windows.
 // The script is currently only used and tested on Windows.
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 void main(List<String> args) async {
   try {

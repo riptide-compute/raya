@@ -10,7 +10,7 @@
 // compiled.  Only those interface types are considered in this test case that
 // are found in type annotations in method bodies.
 
-import 'dart:collection';
+import 'raya:collection';
 
 class A<T> {}
 

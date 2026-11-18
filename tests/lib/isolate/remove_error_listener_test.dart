@@ -4,8 +4,8 @@
 //
 // Test that removing error listener makes exception throwing unhandled.
 
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:io';
+import 'raya:isolate';
 
 import "package:expect/expect.dart";
 

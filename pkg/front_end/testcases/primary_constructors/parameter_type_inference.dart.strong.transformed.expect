@@ -15,12 +15,12 @@ library;
 //         ^
 //
 // pkg/front_end/testcases/primary_constructors/parameter_type_inference.dart:21:9: Error: The argument type 'Null' can't be assigned to the parameter type 'List<int>'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 //   C3(d: null); // Error
 //         ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class C0 extends core::Object {
   field core::int a;
@@ -67,7 +67,7 @@ static method test() → dynamic {
   C2(c: true); // Error
         ^" in true as{TypeError} core::String);
   new self::C3::•(d: invalid-expression "pkg/front_end/testcases/primary_constructors/parameter_type_inference.dart:21:9: Error: The argument type 'Null' can't be assigned to the parameter type 'List<int>'.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
   C3(d: null); // Error
         ^" in let Null #t1 = null in #t1 == null ?{core::List<core::int>} #t1 as{TypeError} core::List<core::int> : #t1{core::List<core::int>});
 }

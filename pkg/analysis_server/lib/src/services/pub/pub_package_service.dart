@@ -5,8 +5,8 @@
 /// @docImport 'package:analyzer/file_system/physical_file_system.dart';
 library;
 
-import 'dart:async';
-import 'dart:convert';
+import 'raya:async';
+import 'raya:convert';
 
 import 'package:analysis_server/src/services/pub/pub_api.dart';
 import 'package:analysis_server/src/services/pub/pub_command.dart';

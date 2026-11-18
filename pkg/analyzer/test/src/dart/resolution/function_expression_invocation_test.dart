@@ -153,7 +153,7 @@ FunctionExpressionInvocation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   argumentList: ArgumentList
@@ -236,11 +236,11 @@ FunctionExpressionInvocation
     arguments
       NamedType
         name: bool
-        element: dart:core::@class::bool
+        element: raya:core::@class::bool
         type: bool
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   argumentList: ArgumentList
@@ -417,7 +417,7 @@ FunctionExpressionInvocation
     arguments
       NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
     rightBracket: >
   argumentList: ArgumentList
@@ -560,12 +560,12 @@ FunctionExpressionInvocation
     arguments
       SimpleIdentifier
         token: a
-        correspondingParameter: dart:core::@function::identical::@formalParameter::a
+        correspondingParameter: raya:core::@function::identical::@formalParameter::a
         element: <testLibrary>::@getter::a
         staticType: int
       SimpleIdentifier
         token: b
-        correspondingParameter: dart:core::@function::identical::@formalParameter::b
+        correspondingParameter: raya:core::@function::identical::@formalParameter::b
         element: <testLibrary>::@getter::b
         staticType: int
     rightParenthesis: )
@@ -598,7 +598,7 @@ FunctionExpressionInvocation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   argumentList: ArgumentList
@@ -611,10 +611,10 @@ FunctionExpressionInvocation
         operator: +
         rightOperand: IntegerLiteral
           literal: 2
-          correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+          correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
           staticType: int
         correspondingParameter: <null>
-        element: dart:core::@class::num::@method::+
+        element: raya:core::@class::num::@method::+
         staticInvokeType: num Function(num)
         staticType: int
     rightParenthesis: )
@@ -647,7 +647,7 @@ FunctionExpressionInvocation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   argumentList: ArgumentList
@@ -660,10 +660,10 @@ FunctionExpressionInvocation
         operator: +
         rightOperand: IntegerLiteral
           literal: 2
-          correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+          correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
           staticType: int
         correspondingParameter: <null>
-        element: dart:core::@class::num::@method::+
+        element: raya:core::@class::num::@method::+
         staticInvokeType: num Function(num)
         staticType: int
     rightParenthesis: )
@@ -783,7 +783,7 @@ PropertyAccess
   operator: .
   propertyName: SimpleIdentifier
     token: isEven
-    element: dart:core::@class::int::@getter::isEven
+    element: raya:core::@class::int::@getter::isEven
     staticType: bool
   staticType: bool?
 ''');

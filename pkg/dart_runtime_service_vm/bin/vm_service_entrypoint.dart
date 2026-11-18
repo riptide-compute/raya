@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:isolate';
-import 'dart:vmservice_io' show getResidentCompilerInfoFileConsideringArgsImpl;
+import 'raya:async';
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:vmservice_io' show getResidentCompilerInfoFileConsideringArgsImpl;
 
 import 'package:dart_runtime_service/dart_runtime_service.dart';
 import 'package:dart_runtime_service_vm/dart_runtime_service_vm.dart';
@@ -15,7 +15,7 @@ import 'package:dart_runtime_service_vm/src/vm_isolate_manager.dart';
 // ignore: unreachable_from_main
 const entrypoint = pragma(
   'vm:entry-point',
-  !bool.fromEnvironment('dart.vm.product'),
+  !bool.fromEnvironment('raya.vm.product'),
 );
 
 // The TCP IP that DDS listens on.

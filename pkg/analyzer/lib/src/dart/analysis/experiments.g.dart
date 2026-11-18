@@ -51,9 +51,9 @@ final _knownFeatures = <String, ExperimentalFeature>{
   EnableString.primary_constructors: ExperimentalFeatures.primary_constructors,
   EnableString.private_named_parameters:
       ExperimentalFeatures.private_named_parameters,
+  EnableString.raya_data_classes: ExperimentalFeatures.raya_data_classes,
   EnableString.record_use: ExperimentalFeatures.record_use,
   EnableString.records: ExperimentalFeatures.records,
-  EnableString.sc_data_classes: ExperimentalFeatures.sc_data_classes,
   EnableString.sealed_class: ExperimentalFeatures.sealed_class,
   EnableString.set_literals: ExperimentalFeatures.set_literals,
   EnableString.sound_flow_analysis: ExperimentalFeatures.sound_flow_analysis,
@@ -123,9 +123,10 @@ Feature fromSharedExperimentalFlags(
     ExperimentalFeatures.primary_constructors,
   shared.ExperimentalFlag.privateNamedParameters =>
     ExperimentalFeatures.private_named_parameters,
+  shared.ExperimentalFlag.rayaDataClasses =>
+    ExperimentalFeatures.raya_data_classes,
   shared.ExperimentalFlag.recordUse => ExperimentalFeatures.record_use,
   shared.ExperimentalFlag.records => ExperimentalFeatures.records,
-  shared.ExperimentalFlag.scDataClasses => ExperimentalFeatures.sc_data_classes,
   shared.ExperimentalFlag.sealedClass => ExperimentalFeatures.sealed_class,
   shared.ExperimentalFlag.setLiterals => ExperimentalFeatures.set_literals,
   shared.ExperimentalFlag.soundFlowAnalysis =>
@@ -242,14 +243,14 @@ class EnableString {
   /// String to enable the experiment "private-named-parameters"
   static const String private_named_parameters = 'private-named-parameters';
 
+  /// String to enable the experiment "raya-data-classes"
+  static const String raya_data_classes = 'raya-data-classes';
+
   /// String to enable the experiment "record-use"
   static const String record_use = 'record-use';
 
   /// String to enable the experiment "records"
   static const String records = 'records';
-
-  /// String to enable the experiment "sc-data-classes"
-  static const String sc_data_classes = 'sc-data-classes';
 
   /// String to enable the experiment "sealed-class"
   static const String sealed_class = 'sealed-class';
@@ -630,8 +631,20 @@ class ExperimentalFeatures {
     channels: ["stable", "beta", "dev", "main"],
   );
 
-  static final record_use = ExperimentalFeature(
+  static final raya_data_classes = ExperimentalFeature(
     index: 30,
+    enableString: EnableString.raya_data_classes,
+    isEnabledByDefault: IsEnabledByDefault.raya_data_classes,
+    isExpired: IsExpired.raya_data_classes,
+    documentation:
+        'Raya (SP-004): `data class` synthesizes ==, hashCode, toString and copyWith.',
+    experimentalReleaseVersion: null,
+    releaseVersion: null,
+    channels: ["stable", "beta", "dev", "main"],
+  );
+
+  static final record_use = ExperimentalFeature(
+    index: 31,
     enableString: EnableString.record_use,
     isEnabledByDefault: IsEnabledByDefault.record_use,
     isExpired: IsExpired.record_use,
@@ -642,25 +655,13 @@ class ExperimentalFeatures {
   );
 
   static final records = ExperimentalFeature(
-    index: 31,
+    index: 32,
     enableString: EnableString.records,
     isEnabledByDefault: IsEnabledByDefault.records,
     isExpired: IsExpired.records,
     documentation: 'Records',
     experimentalReleaseVersion: null,
     releaseVersion: Version.parse('3.0.0'),
-    channels: ["stable", "beta", "dev", "main"],
-  );
-
-  static final sc_data_classes = ExperimentalFeature(
-    index: 32,
-    enableString: EnableString.sc_data_classes,
-    isEnabledByDefault: IsEnabledByDefault.sc_data_classes,
-    isExpired: IsExpired.sc_data_classes,
-    documentation:
-        'Raya (SP-004): `data class` synthesizes ==, hashCode, toString and copyWith.',
-    experimentalReleaseVersion: null,
-    releaseVersion: null,
     channels: ["stable", "beta", "dev", "main"],
   );
 
@@ -904,14 +905,14 @@ class IsEnabledByDefault {
   /// Default state of the experiment "private-named-parameters"
   static const bool private_named_parameters = true;
 
+  /// Default state of the experiment "raya-data-classes"
+  static const bool raya_data_classes = false;
+
   /// Default state of the experiment "record-use"
   static const bool record_use = true;
 
   /// Default state of the experiment "records"
   static const bool records = true;
-
-  /// Default state of the experiment "sc-data-classes"
-  static const bool sc_data_classes = false;
 
   /// Default state of the experiment "sealed-class"
   static const bool sealed_class = true;
@@ -1047,14 +1048,14 @@ class IsExpired {
   /// Expiration status of the experiment "private-named-parameters"
   static const bool private_named_parameters = true;
 
+  /// Expiration status of the experiment "raya-data-classes"
+  static const bool raya_data_classes = false;
+
   /// Expiration status of the experiment "record-use"
   static const bool record_use = false;
 
   /// Expiration status of the experiment "records"
   static const bool records = true;
-
-  /// Expiration status of the experiment "sc-data-classes"
-  static const bool sc_data_classes = false;
 
   /// Expiration status of the experiment "sealed-class"
   static const bool sealed_class = true;
@@ -1203,14 +1204,15 @@ mixin _CurrentState {
   bool get private_named_parameters =>
       isEnabled(ExperimentalFeatures.private_named_parameters);
 
+  /// Current state for the flag "raya-data-classes"
+  bool get raya_data_classes =>
+      isEnabled(ExperimentalFeatures.raya_data_classes);
+
   /// Current state for the flag "record-use"
   bool get record_use => isEnabled(ExperimentalFeatures.record_use);
 
   /// Current state for the flag "records"
   bool get records => isEnabled(ExperimentalFeatures.records);
-
-  /// Current state for the flag "sc-data-classes"
-  bool get sc_data_classes => isEnabled(ExperimentalFeatures.sc_data_classes);
 
   /// Current state for the flag "sealed-class"
   bool get sealed_class => isEnabled(ExperimentalFeatures.sealed_class);

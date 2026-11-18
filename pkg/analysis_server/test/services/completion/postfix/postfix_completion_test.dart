@@ -332,7 +332,7 @@ f(List expr) {
 
   Future<void> test_if_invalid_importPrefix() async {
     await _assertNotApplicable('.if', '''
-import 'dart:async' as p;
+import 'raya:async' as p;
 f() {
   p^
 }

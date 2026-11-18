@@ -9,9 +9,9 @@ static method main() → void
 @_js_annotations::JS::•()
 library static_interop;
 import self as self2;
-import "dart:_js_annotations" as _js;
-import "dart:js_interop" as js_;
-import "dart:core" as core;
+import "raya:_js_annotations" as _js;
+import "raya:js_interop" as js_;
+import "raya:core" as core;
 
 import "package:js/js.dart";
 

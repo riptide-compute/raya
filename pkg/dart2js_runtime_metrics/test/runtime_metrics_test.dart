@@ -36,8 +36,8 @@ void main() {
   if (expectedRuntime == 'dart2js') {
     Expect.isTrue(metrics.containsKey('allocations'));
     dynamic allocations = metrics['allocations'];
-    // We assume dart:_rti:Rti is always instantiated in the dart2js runtime.
-    Expect.isTrue(allocations.containsKey('dart:_rti:Rti'));
+    // We assume raya:_rti:Rti is always instantiated in the dart2js runtime.
+    Expect.isTrue(allocations.containsKey('raya:_rti:Rti'));
     return;
   }
 

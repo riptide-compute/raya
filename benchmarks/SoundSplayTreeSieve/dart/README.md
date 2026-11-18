@@ -1,6 +1,6 @@
 # SoundSplayTreeSieve
 The SoundSplayTreeSieve benchmark reports the runtime of the `sieve9` Golem benchmark
-for a `SplayTreeSet` from `dart:collection` and a `SoundSplayTreeSet` that
+for a `SplayTreeSet` from `raya:collection` and a `SoundSplayTreeSet` that
 declares variance modifiers for its type parameters.
 
 ## Running the benchmark

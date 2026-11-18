@@ -6,7 +6,7 @@
 // iteration. (the `replacement` variable below)
 //
 // Before this test, getting this wrong in dart2wasm only caused one test
-// failure in a large `dart:convert` test. This test is smaller and checks the
+// failure in a large `raya:convert` test. This test is smaller and checks the
 // same thing.
 
 import 'package:expect/expect.dart';

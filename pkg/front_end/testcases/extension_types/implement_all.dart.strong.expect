@@ -84,9 +84,9 @@ library;
 //                                                    ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
-import "dart:async";
+import "raya:async";
 
 typedef RecordType = (core::int, core::String);
 typedef FunctionType = () → void;

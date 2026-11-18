@@ -11,10 +11,10 @@
 // OtherResources=certificates/server_key.pem
 // OtherResources=certificates/trusted_certs.pem
 
-import "dart:async";
-import "dart:convert";
-import "dart:io";
-import "dart:typed_data";
+import "raya:async";
+import "raya:convert";
+import "raya:io";
+import "raya:typed_data";
 
 import "package:crypto/crypto.dart";
 import "package:expect/async_helper.dart";

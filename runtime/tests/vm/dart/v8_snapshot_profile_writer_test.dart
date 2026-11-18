@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 import 'package:native_stack_traces/elf.dart';
@@ -111,7 +111,7 @@ Future<void> testAOT(
   bool stripFlag = false,
   bool disassemble = false,
 }) async {
-  if (const bool.fromEnvironment('dart.vm.product') && disassemble) {
+  if (const bool.fromEnvironment('raya.vm.product') && disassemble) {
     Expect.isFalse(disassemble, 'no use of disassembler in PRODUCT mode');
   }
 

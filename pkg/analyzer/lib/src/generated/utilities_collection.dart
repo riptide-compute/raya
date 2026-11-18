@@ -4,4 +4,4 @@
 
 // Export [EnumSet] depending on the compilation target.
 export 'utilities_collection_native.dart'
-    if (dart.library.js) 'utilities_collection_js.dart';
+    if (raya.library.js) 'utilities_collection_js.dart';

@@ -22,7 +22,7 @@ Bytecode {
 }
 ConstantPool {
   [0] = DeferredLibraryPrefix 'lib', DART_SDK/pkg/dart2bytecode/testcases/deferred_lib.dart -> DART_SDK/pkg/dart2bytecode/testcases/hello.dart
-  [1] = DirectCall 'dart:core::_checkLoaded', ArgDesc num-args 1, num-type-args 0, names []
+  [1] = DirectCall 'raya:core::_checkLoaded', ArgDesc num-args 1, num-type-args 0, names []
   [2] = Reserved
   [3] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/hello.dart::main', ArgDesc num-args 0, num-type-args 0, names []
   [4] = Reserved
@@ -42,7 +42,7 @@ Bytecode {
 }
 ConstantPool {
   [0] = DeferredLibraryPrefix 'lib', DART_SDK/pkg/dart2bytecode/testcases/deferred_lib.dart -> DART_SDK/pkg/dart2bytecode/testcases/hello.dart
-  [1] = DirectCall 'dart:core::_loadLibrary', ArgDesc num-args 1, num-type-args 0, names []
+  [1] = DirectCall 'raya:core::_loadLibrary', ArgDesc num-args 1, num-type-args 0, names []
   [2] = Reserved
 }
 

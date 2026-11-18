@@ -8,8 +8,8 @@
 // resulting type to be nullable by checking the reified list type.
 import 'package:expect/expect.dart';
 
-import 'dart:core';
-import 'dart:core' as core;
+import 'raya:core';
+import 'raya:core' as core;
 
 main() {
   var x1 = <int?>[null];

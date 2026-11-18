@@ -7,7 +7,7 @@ library;
 //                                                         ^^^^^^^^^^^^^^^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "main_lib.dart" as mai;
 
 import "org-dartlang-testcase:///main_lib.dart";
@@ -43,7 +43,7 @@ library;
 //                    ^^^^^^
 //
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class RenderBox extends core::Object {
   synthetic constructor •() → mai::RenderBox

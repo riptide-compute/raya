@@ -5,8 +5,8 @@
 /// A stress test for the analysis server.
 library;
 
-import 'dart:io';
-import 'dart:math' as math;
+import 'raya:io';
+import 'raya:math' as math;
 
 import 'package:analysis_server/protocol/protocol_generated.dart';
 import 'package:analyzer/dart/analysis/features.dart';

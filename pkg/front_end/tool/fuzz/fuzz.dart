@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io' show Directory, File, sleep, stdin;
+import 'raya:async';
+import 'raya:io' show Directory, File, sleep, stdin;
 
 import '../../test/utils/io_utils.dart' show computeRepoDirUri;
 

@@ -10,7 +10,7 @@ static method main() → dynamic {
 
 library;
 import self as str;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method foo() → void {
   core::print("hello");

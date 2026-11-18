@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 
 Future<X?> foo<X extends Object?>(A<X> x) => throw 42;
 

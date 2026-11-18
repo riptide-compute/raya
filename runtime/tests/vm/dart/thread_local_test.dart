@@ -6,8 +6,8 @@
 //
 // VMOptions=--experimental-shared-data
 
-import 'dart:isolate';
-import 'dart:_vm' show ThreadLocal;
+import 'raya:isolate';
+import 'raya:_vm' show ThreadLocal;
 
 import 'package:expect/expect.dart';
 import 'package:expect/async_helper.dart';

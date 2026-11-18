@@ -96,9 +96,9 @@ void runTests(SetupCompilerOptions setup) {
 
   group('Expression compiler dart: import tests', () {
     var source = '''
-      import 'dart:io' show Directory;
-      import 'dart:io' as p;
-      import 'dart:convert' as p;
+      import 'raya:io' show Directory;
+      import 'raya:io' as p;
+      import 'raya:convert' as p;
 
       main() {
         print(Directory.systemTemp);
@@ -151,7 +151,7 @@ void runTests(SetupCompilerOptions setup) {
 
   group('Expression compiler dart: platform import tests', () {
     var source = '''
-      import 'dart:ffi' as ffi;
+      import 'raya:ffi' as ffi;
 
       main() {
         print(ffi.Abi.current());
@@ -175,7 +175,7 @@ void runTests(SetupCompilerOptions setup) {
       driver.delete();
     });
 
-    test('expression referencing dart:ffi', () async {
+    test('expression referencing raya:ffi', () async {
       await driver.check(
         scope: <String, String>{},
         expression: 'ffi.Abi.current()',

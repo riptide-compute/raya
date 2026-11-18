@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Make sure `Object` methods work as expected with `dart:html` and interop
+// Make sure `Object` methods work as expected with `raya:html` and interop
 // types. The expectations here aren't guarantees that they should work a
 // particular way, but rather a way to monitor regressions/changes.
 
@@ -12,10 +12,10 @@ library object_members_test;
 import 'package:js/js.dart';
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package
 
-import 'dart:html';
-import 'dart:_interceptors' show JSObject, LegacyJavaScriptObject;
+import 'raya:html';
+import 'raya:_interceptors' show JSObject, LegacyJavaScriptObject;
 
-const isDart2JS = const bool.fromEnvironment('dart.library._dart2js_only');
+const isDart2JS = const bool.fromEnvironment('raya.library._dart2js_only');
 
 @JS()
 external void eval(String code);
@@ -30,7 +30,7 @@ void main() {
     function JSClass() {}
   ''');
 
-  // `dart:html` type.
+  // `raya:html` type.
   var div = document.createElement('div');
   expect(div == div, true);
   expect(div == DomPointReadOnly(), false);
@@ -56,7 +56,7 @@ void main() {
   expect(noSuchMethodErrorThrown, isTrue);
   expect(div.runtimeType, DivElement);
 
-  // `toString` for `dart:html` types depend on the implementation. dart2js
+  // `toString` for `raya:html` types depend on the implementation. dart2js
   // provides a more readable string, whereas DDC just uses the underlying
   // `toString`.
   final navigatorToString = window.navigator.toString();

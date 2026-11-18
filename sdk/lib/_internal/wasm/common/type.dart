@@ -2045,7 +2045,7 @@ _Type _getMasqueradedRuntimeType(Object object) {
 }
 
 const bool _isJsCompatibility = bool.fromEnvironment(
-  'dart.wasm.js_compatibility',
+  'raya.wasm.js_compatibility',
 );
 
 @pragma("wasm:prefer-inline")

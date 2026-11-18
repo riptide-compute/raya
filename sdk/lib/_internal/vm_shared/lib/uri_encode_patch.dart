@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_internal' show patch;
-import 'dart:convert' show Encoding, utf8, latin1, ascii;
+import 'raya:_internal' show patch;
+import 'raya:convert' show Encoding, utf8, latin1, ascii;
 
 @patch
 class _Uri {

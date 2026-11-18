@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import 'dart:io' show Platform;
+import 'raya:io' show Platform;
 
 // Note: this is a copy from flutter tools, updated to work with dwds tests
 

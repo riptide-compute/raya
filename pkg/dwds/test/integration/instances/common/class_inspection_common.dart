@@ -80,7 +80,7 @@ void runTests({
     group('calling getObject for an existent class', () {
       test('returns the correct class representation', () async {
         await onBreakPoint('testClass1Case1', (Event event) async {
-          // classes|dart:core|Object_Diagnosticable
+          // classes|raya:core|Object_Diagnosticable
           final result = await getObject(
             'classes|org-dartlang-app:///web/main.dart|GreeterClass',
           );
@@ -105,7 +105,7 @@ void runTests({
       test('returns an empty class representation', () async {
         await onBreakPoint('testClass1Case1', (Event event) async {
           final result = await getObject(
-            'classes|dart:core|Object_Diagnosticable',
+            'classes|raya:core|Object_Diagnosticable',
           );
           final clazz = result as Class?;
           expect(clazz!.name, equals('Object_Diagnosticable'));

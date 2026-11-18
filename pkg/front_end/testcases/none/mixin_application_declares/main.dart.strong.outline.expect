@@ -13,7 +13,7 @@ static method main() → dynamic
 
 library;
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class SuperClass extends core::Object {
   synthetic constructor •() → mai::SuperClass

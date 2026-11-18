@@ -6,7 +6,7 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:math';
+import 'raya:math';
 
 main() {
   var seed = new Random().nextInt(1 << 16);

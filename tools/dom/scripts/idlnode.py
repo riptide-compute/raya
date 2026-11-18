@@ -772,7 +772,7 @@ class IDLEnum(IDLNode):
         else:
             self.values = self._find_all(ast, 'StringLiteral')
 
-        # TODO(terry): Need to handle emitting of enums for dart:html
+        # TODO(terry): Need to handle emitting of enums for raya:html
 
 
 class IDLCallbackFunction(IDLNode):

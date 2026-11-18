@@ -5,8 +5,8 @@
 // TODO(srujzs): Break this test up into multiple tests, delete redundant tests,
 // and move them to a shared library.
 
-import 'dart:js_interop';
-import 'dart:js_interop' as interop;
+import 'raya:js_interop';
+import 'raya:js_interop' as interop;
 
 import 'package:expect/expect.dart';
 

@@ -1,6 +1,6 @@
 // @dart = 2.19
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 class WithFinal with Double {}
 

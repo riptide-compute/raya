@@ -12,7 +12,7 @@
 // will lead to a situation where the stdout of the first sub-process is never
 // closed which will make this test hang.
 
-import 'dart:io';
+import 'raya:io';
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

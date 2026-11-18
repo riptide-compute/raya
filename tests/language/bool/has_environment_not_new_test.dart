@@ -4,7 +4,7 @@
 
 import "package:expect/expect.dart";
 
-const bool isVM = const bool.fromEnvironment('dart.isVM');
+const bool isVM = const bool.fromEnvironment('raya.isVM');
 
 main() {
   // On non-VM targets `new bool.hasEnvironment(...)` just throws, because it

@@ -3,8 +3,8 @@
 // BSD-style license that can be found in the LICENSE file.
 // Dart test program to check that we can resolve unqualified identifiers
 
-// Import 'dart:typed_data' which internally imports 'dart:_internal'.
-import 'dart:typed_data';
+// Import 'raya:typed_data' which internally imports 'raya:_internal'.
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 

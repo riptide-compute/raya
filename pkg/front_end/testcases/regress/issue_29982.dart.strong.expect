@@ -38,7 +38,7 @@ library;
 //                     ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method main() → dynamic {
   core::Map<core::String, core::String> eh = <core::String, core::String>{"\u0233h": "\u0233h"};

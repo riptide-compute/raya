@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method bar<X extends core::Object? = dynamic>((self::bar::X%) → dynamic f) → self::bar::X%
   ;

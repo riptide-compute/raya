@@ -409,7 +409,7 @@ DART_EXPORT Dart_Handle Dart_ToString(Dart_Handle object);
  * Checks to see if two handles refer to identically equal objects.
  *
  * If both handles refer to instances, this is equivalent to using the top-level
- * function identical() from dart:core. Otherwise, returns whether the two
+ * function identical() from raya:core. Otherwise, returns whether the two
  * argument handles refer to the same object.
  *
  * \param obj1 An object to be compared.
@@ -999,7 +999,7 @@ DART_EXPORT bool Dart_IsVMFlagSet(const char* flag_name);
  *   child isolate is created by Isolate.spawn. The embedder should use a URI
  *   that allows it to load the same program into such a child isolate.
  * \param name A short name for the isolate to improve debugging messages.
- *   Typically of the format 'foo.dart:main()'.
+ *   Typically of the format 'foo.raya:main()'.
  * \param snapshot_data Buffer containing the snapshot data of the
  *   isolate or NULL if no snapshot is provided. If provided, the buffer must
  *   remain valid until the isolate shuts down.
@@ -1073,7 +1073,7 @@ Dart_CreateIsolateInGroup(Dart_Isolate group_member,
  * child isolate is created by Isolate.spawn. The embedder should use a URI that
  *   allows it to load the same program into such a child isolate.
  * \param name A short name for the isolate to improve debugging messages.
- *   Typically of the format 'foo.dart:main()'.
+ *   Typically of the format 'foo.raya:main()'.
  * \param kernel_buffer A buffer which contains a kernel/DIL program. Must
  *   remain valid until isolate shutdown.
  * \param kernel_buffer_size The size of `kernel_buffer`.
@@ -1194,7 +1194,7 @@ DART_EXPORT void Dart_EnterIsolate(Dart_Isolate isolate);
 /**
  * Kills the given isolate.
  *
- * This function has the same effect as dart:isolate's
+ * This function has the same effect as raya:isolate's
  * Isolate.kill(priority:immediate).
  * It can interrupt ordinary Dart code but not native code. If the isolate is
  * in the middle of a long running native function, the isolate will not be
@@ -3731,7 +3731,7 @@ DART_EXPORT Dart_Handle Dart_GetClass(Dart_Handle library,
 
 /**
  * Returns an import path to a Library, such as "file:///test.dart" or
- * "dart:core".
+ * "raya:core".
  */
 DART_EXPORT Dart_Handle Dart_LibraryUrl(Dart_Handle library);
 

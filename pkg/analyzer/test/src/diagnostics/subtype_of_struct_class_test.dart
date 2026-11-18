@@ -20,7 +20,7 @@ main() {
 class SubtypeOfStructClassInExtendsTest extends PubPackageResolutionTest {
   test_extends_struct() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 final class S extends Struct {
   external Pointer notEmpty;
 }
@@ -32,7 +32,7 @@ final class C extends S {}
 
   test_extends_union() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 final class S extends Union {
   external Pointer notEmpty;
 }
@@ -47,7 +47,7 @@ final class C extends S {}
 class SubtypeOfStructClassInImplementsTest extends PubPackageResolutionTest {
   test_implements_abi_specific_int() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 @AbiSpecificIntegerMapping({
   Abi.androidArm: Uint32(),
 })
@@ -65,7 +65,7 @@ final class AbiSpecificInteger4 implements AbiSpecificInteger1 {
 
   test_implements_struct() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 final class S extends Struct {}
 //          ^
 // [diag.emptyStruct] The class 'S' can't be empty because it's a subclass of 'Struct'.
@@ -78,7 +78,7 @@ final class C implements S {}
 
   test_implements_struct_prefixed() async {
     newFile('$testPackageLibPath/lib1.dart', '''
-import 'dart:ffi';
+import 'raya:ffi';
 final class S extends Struct {}
 ''');
     await resolveTestCodeWithDiagnostics(r'''
@@ -93,7 +93,7 @@ class C implements lib1.S {}
 
   test_implements_union() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 final class S extends Union {}
 //          ^
 // [diag.emptyStruct] The class 'S' can't be empty because it's a subclass of 'Union'.
@@ -109,7 +109,7 @@ final class C implements S {}
 class SubtypeOfStructClassInWithTest extends PubPackageResolutionTest {
   test_with_struct() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 final class S extends Struct {}
 //          ^
 // [diag.emptyStruct] The class 'S' can't be empty because it's a subclass of 'Struct'.
@@ -122,7 +122,7 @@ final class C with S {}
 
   test_with_struct_prefixed() async {
     newFile('$testPackageLibPath/lib1.dart', '''
-import 'dart:ffi';
+import 'raya:ffi';
 final class S extends Struct {}
 ''');
     await resolveTestCodeWithDiagnostics(r'''
@@ -137,7 +137,7 @@ class C with lib1.S {}
 
   test_with_union() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 final class S extends Union {}
 //          ^
 // [diag.emptyStruct] The class 'S' can't be empty because it's a subclass of 'Union'.

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:io";
+import "raya:io";
 
 import "package:expect/expect.dart";
 
@@ -11,7 +11,7 @@ void testNoPackages(String filePath, Uri uri, String expected) {
   mainIsolate.writeAsStringSync('''
     library spawn_tests;
 
-    import 'dart:isolate';
+    import 'raya:isolate';
 
     void main() async {
       const String debugName = 'spawnedIsolate';

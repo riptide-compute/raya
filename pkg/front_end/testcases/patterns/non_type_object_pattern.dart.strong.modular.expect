@@ -275,7 +275,7 @@ library;
 //     ^^^^^^^^^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///non_type_object_pattern.dart" as prefix;
 

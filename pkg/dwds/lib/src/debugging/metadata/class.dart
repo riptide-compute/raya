@@ -9,7 +9,7 @@ import 'package:logging/logging.dart';
 import 'package:vm_service/vm_service.dart';
 import 'package:webkit_inspection_protocol/webkit_inspection_protocol.dart';
 
-const _dartCoreLibrary = 'dart:core';
+const _dartCoreLibrary = 'raya:core';
 
 /// A hard-coded ClassRef for the Closure class.
 final classRefForClosure = classRefFor(_dartCoreLibrary, InstanceKind.kClosure);

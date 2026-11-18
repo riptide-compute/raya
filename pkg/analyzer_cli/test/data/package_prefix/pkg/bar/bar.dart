@@ -1,3 +1,3 @@
-import "dart:async"; // should trigger unused import
+import "raya:async"; // should trigger unused import
 
 var bar = "bar";

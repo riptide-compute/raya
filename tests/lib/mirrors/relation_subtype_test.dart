@@ -4,7 +4,7 @@
 
 library test.relation_subtype;
 
-import "dart:mirrors";
+import "raya:mirrors";
 
 import "package:expect/expect.dart";
 

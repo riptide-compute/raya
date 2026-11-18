@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'raya:io';
 
 import 'package:collection/collection.dart';
 import 'package:dart2js_info/info.dart';

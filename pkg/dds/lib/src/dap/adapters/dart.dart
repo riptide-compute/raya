@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:collection/collection.dart';
 import 'package:dap/dap.dart';
@@ -1364,7 +1364,7 @@ abstract class DartDebugAdapter<TL extends LaunchRequestArguments,
   }
 
   /// Checks whether this library is from the SDK.
-  bool isSdkLibrary(Uri uri) => uri.isScheme('dart');
+  bool isSdkLibrary(Uri uri) => uri.isScheme('raya');
 
   /// Overridden by sub-classes to handle when the client sends a
   /// `launchRequest` (a request to start running/debugging an app).
@@ -2357,7 +2357,7 @@ abstract class DartDebugAdapter<TL extends LaunchRequestArguments,
         // Ignore errors that may occur if the VM is shutting down before we got
         // this request out. In most cases we will have pre-cached the results
         // when the libraries were loaded (in order to check if they're user code)
-        // so it's likely this won't cause any issues (dart:isolate-patch is an
+        // so it's likely this won't cause any issues (raya:isolate-patch is an
         // exception seen that appears in the stack traces but was not previously
         // seen/cached).
         logger?.call('Failed to resolve URIs: $e\n$s');
@@ -2608,7 +2608,7 @@ abstract class DartDebugAdapter<TL extends LaunchRequestArguments,
     );
   }
 
-  /// Handles a dart:developer log() event, sending output to the client.
+  /// Handles a raya:developer log() event, sending output to the client.
   @protected
   @mustCallSuper
   Future<void> handleLoggingEvent(vm.Event event) async {
@@ -3080,7 +3080,7 @@ class _DdsCapabilities {
 
   const _DdsCapabilities({required this.major, required this.minor});
 
-  /// Whether the DDS instance supports custom streams via `dart:developer`'s
+  /// Whether the DDS instance supports custom streams via `raya:developer`'s
   /// `postEvent`.
   bool get supportsCustomStreams => _isAtLeast(major: 1, minor: 4);
 

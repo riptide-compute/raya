@@ -5,7 +5,7 @@
 @JS('library1')
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 extension type CustomJSAny(JSAny _) implements JSAny {}
 

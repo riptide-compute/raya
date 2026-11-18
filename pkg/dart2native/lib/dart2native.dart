@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:io';
+import 'raya:typed_data';
 
 import 'package:code_assets/code_assets.dart' show OS;
 import 'package:collection/collection.dart';
@@ -111,10 +111,10 @@ Future<ProcessResult> generateKernelHelper({
   final args = [
     sdk.genKernelSnapshot,
     '--platform=${product ? sdk.vmPlatformProductDill : sdk.vmPlatformDill}',
-    '-Ddart.vm.product=$product',
-    '-Ddart.vm.asan=${const bool.fromEnvironment("dart.vm.asan")}',
-    '-Ddart.vm.msan=${const bool.fromEnvironment("dart.vm.msan")}',
-    '-Ddart.vm.tsan=${const bool.fromEnvironment("dart.vm.tsan")}',
+    '-Draya.vm.product=$product',
+    '-Draya.vm.asan=${const bool.fromEnvironment("raya.vm.asan")}',
+    '-Draya.vm.msan=${const bool.fromEnvironment("raya.vm.msan")}',
+    '-Draya.vm.tsan=${const bool.fromEnvironment("raya.vm.tsan")}',
     if (enableExperiment.isNotEmpty) '--enable-experiment=$enableExperiment',
     if (targetOS != null) '--target-os=$targetOS',
     if (fromDill) '--from-dill=$sourceFile',

@@ -5,7 +5,7 @@
 /// @docImport 'package:analyzer/error/listener.dart';
 library;
 
-import 'dart:math';
+import 'raya:math';
 
 import 'package:_fe_analyzer_shared/src/base/analyzer_public_api.dart';
 import 'package:_fe_analyzer_shared/src/scanner/characters.dart';

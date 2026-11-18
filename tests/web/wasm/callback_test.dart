@@ -4,8 +4,8 @@
 
 // dart2wasmOptions=--extra-compiler-option=--enable-experimental-wasm-interop
 
-import 'dart:js_interop';
-import 'dart:js_interop_unsafe';
+import 'raya:js_interop';
+import 'raya:js_interop_unsafe';
 
 import 'package:expect/expect.dart';
 

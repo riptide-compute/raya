@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef ProgressToken = self::Either2<core::int, core::String>;
 class Either2<T1 extends core::Object? = dynamic, T2 extends core::Object? = dynamic> extends core::Object /*hasConstConstructor*/  {

@@ -4,11 +4,11 @@
 
 import 'package:expect/expect.dart';
 
-import 'dart:html';
+import 'raya:html';
 
 main() {
   // Regression test for: https://github.com/dart-lang/dev_compiler/issues/508.
-  // "dart:html" defines some private members on native DOM types and we need
+  // "raya:html" defines some private members on native DOM types and we need
   // to ensure those can be accessed correctly.
   //
   // The createFragment() method sets `_innerHtml` on the element, so we use it

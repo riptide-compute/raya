@@ -150,7 +150,7 @@ f(One o) {
 class File {}
 ''');
     await resolveTestCodeWithDiagnostics('''
-import 'dart:io' as io;
+import 'raya:io' as io;
 import 'lib1.dart' as io;
 g(io.Directory d, io.File f) {}
 ''');
@@ -414,7 +414,7 @@ method() => C();
 class File {}
 ''');
     await resolveTestCodeWithDiagnostics('''
-import 'dart:io';
+import 'raya:io';
 import 'lib1.dart';
 g(Directory d, File f) {}
 ''');
@@ -465,10 +465,10 @@ export 'lib1.dart';
 class B {}
 ''');
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
-import 'dart:async' show Completer;
+import 'raya:async';
+import 'raya:async' show Completer;
 //     ^^^^^^^^^^^^
-// [diag.unnecessaryImport] The import of 'dart:async' is unnecessary because all of the used elements are also provided by the import of 'dart:async'.
+// [diag.unnecessaryImport] The import of 'raya:async' is unnecessary because all of the used elements are also provided by the import of 'raya:async'.
 f(FutureOr<int> a, Completer<int> b) {}
 ''');
   }

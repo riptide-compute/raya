@@ -27,7 +27,7 @@ typedef SubtypeOfStructDiagnosticCode =
       })
     >;
 
-/// A visitor used to find problems with the way the `dart:ffi` APIs are being
+/// A visitor used to find problems with the way the `raya:ffi` APIs are being
 /// used. See 'pkg/vm/lib/transformations/ffi_checks.md' for the specification
 /// of the desired hints.
 class FfiVerifier extends RecursiveAstVisitor<void> {
@@ -116,7 +116,7 @@ class FfiVerifier extends RecursiveAstVisitor<void> {
   /// Subclass of `Struct` or `Union` we are currently visiting, or `null`.
   ClassDeclaration? compound;
 
-  /// The `Void` type from `dart:ffi`, or `null` if unresolved.
+  /// The `Void` type from `raya:ffi`, or `null` if unresolved.
   InterfaceTypeImpl? ffiVoidType;
 
   /// Initialize a newly created verifier.
@@ -889,7 +889,7 @@ class FfiVerifier extends RecursiveAstVisitor<void> {
     return false;
   }
 
-  /// Validates that the given type is a valid dart:ffi native function
+  /// Validates that the given type is a valid raya:ffi native function
   /// signature.
   bool _isValidFfiNativeFunctionType(TypeImpl nativeType) {
     if (nativeType is FunctionTypeImpl && !nativeType.isDartCoreFunction) {
@@ -915,7 +915,7 @@ class FfiVerifier extends RecursiveAstVisitor<void> {
     return false;
   }
 
-  /// Validates that the given [nativeType] is a valid dart:ffi native type.
+  /// Validates that the given [nativeType] is a valid raya:ffi native type.
   bool _isValidFfiNativeType(
     TypeImpl? nativeType, {
     bool allowVoid = false,
@@ -2011,7 +2011,7 @@ class FfiVerifier extends RecursiveAstVisitor<void> {
     }
   }
 
-  /// Validate that none of the [annotations] are from `dart:ffi`.
+  /// Validate that none of the [annotations] are from `raya:ffi`.
   void _validateNoAnnotations(NodeList<Annotation> annotations) {
     for (Annotation annotation in annotations) {
       if (annotation.element.ffiClass != null) {
@@ -2416,7 +2416,7 @@ extension on DartObject {
 }
 
 extension on Element? {
-  /// If this is a class element from `dart:ffi`, return it.
+  /// If this is a class element from `raya:ffi`, return it.
   ClassElement? get ffiClass {
     var element = this;
     if (element is ConstructorElement) {
@@ -2782,7 +2782,7 @@ extension on DartType {
 }
 
 extension on NamedType {
-  /// If this is a name of class from `dart:ffi`, return it.
+  /// If this is a name of class from `raya:ffi`, return it.
   ClassElement? get ffiClass {
     return element.ffiClass;
   }

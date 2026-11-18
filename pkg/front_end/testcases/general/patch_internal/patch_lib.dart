@@ -3,8 +3,8 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // ignore: import_internal_library
-import 'dart:_internal';
-import 'dart:_test_internal';
+import 'raya:_internal';
+import 'raya:_test_internal';
 
 @patch
 class Class {

@@ -5,8 +5,8 @@
 @Skip('Only used by CI')
 library;
 
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'package:test/src/executable.dart' as test;
 import 'package:test/test.dart';

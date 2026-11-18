@@ -4,7 +4,7 @@
 //
 // Regression test for http://dartbug.com/51321.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class Foo extends Struct {
   @IntPtr()

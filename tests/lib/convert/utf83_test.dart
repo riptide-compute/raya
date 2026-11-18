@@ -6,8 +6,8 @@ library utf8_test;
 
 import "package:expect/expect.dart";
 
-import 'dart:convert';
-import 'dart:typed_data' show Uint8List;
+import 'raya:convert';
+import 'raya:typed_data' show Uint8List;
 
 /// [bytes] transforms the input into some representation (eg. plain list,
 /// Uint8List).

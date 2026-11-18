@@ -2,18 +2,18 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:io";
+part of "raya:io";
 
-/// Embedder-specific, fine-grained `dart:io` configuration.
+/// Embedder-specific, fine-grained `raya:io` configuration.
 ///
 /// This class contains per-Isolate flags that an embedder can set to put
 /// fine-grained limitations on what process-visible operations Isolates are
-/// permitted to use (e.g. [exit]). By default, the whole `dart:io` API is
+/// permitted to use (e.g. [exit]). By default, the whole `raya:io` API is
 /// enabled. When a disallowed operation is attempted, an `UnsupportedError` is
 /// thrown.
 ///
 /// Embedders should not modify these flags directly and should instead
-/// configure `dart:io` by passing appropriate settings to
+/// configure `raya:io` by passing appropriate settings to
 /// `dart::bin::SetupDartIoLibrary`.
 @pragma('vm:entry-point')
 abstract class _EmbedderConfig {

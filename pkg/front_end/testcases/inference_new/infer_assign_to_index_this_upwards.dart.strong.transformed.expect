@@ -1,6 +1,6 @@
 library test;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class Test1a extends core::Object {
   synthetic constructor •() → self::Test1a

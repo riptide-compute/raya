@@ -44,7 +44,7 @@ class A extends Object with double {}
 
   test_class_FutureOr() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 class A extends Object with FutureOr {}
 //                          ^^^^^^^^
 // [diag.mixinOfDisallowedClass] Classes can't mixin 'FutureOr<dynamic>'.
@@ -53,7 +53,7 @@ class A extends Object with FutureOr {}
 
   test_class_FutureOr_typeArgument() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 class A extends Object with FutureOr<int> {}
 //                          ^^^^^^^^^^^^^
 // [diag.mixinOfDisallowedClass] Classes can't mixin 'FutureOr<int>'.
@@ -62,7 +62,7 @@ class A extends Object with FutureOr<int> {}
 
   test_class_FutureOr_typeVariable() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 class A<T> extends Object with FutureOr<T> {}
 //                             ^^^^^^^^^^^
 // [diag.mixinOfDisallowedClass] Classes can't mixin 'FutureOr<T>'.
@@ -137,7 +137,7 @@ class C = A with double;
 
   test_classTypeAlias_FutureOr() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class A {}
 class C = A with FutureOr;
 //               ^^^^^^^^

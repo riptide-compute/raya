@@ -7,7 +7,7 @@
 //   dart dartfuzz.dart --seed 3704227289 --no-fp --no-ffi --no-flat
 // @dart=2.14
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 Map<List<int>, Map<String, bool>>? var611 = <List<int>, Map<String, bool>>{
   Int32List(38): <String, bool>{

@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Foo extends core::Object {
   field core::List<dynamic> list = core::_GrowableList::_literal3<dynamic>(1, 2, 3);

@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///weekly_bot_91_failure_variation_1_lib.dart";
 
@@ -24,7 +24,7 @@ library;
 //     ^^^^
 //
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///weekly_bot_91_failure_variation_1.dart";
 

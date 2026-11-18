@@ -1,7 +1,7 @@
 library;
 import self as self;
 import "main_lib1.dart" as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 import "main_lib5.dart" as mai2;
 
 import "org-dartlang-testcase:///main_lib1.dart";
@@ -114,7 +114,7 @@ static method main() → void
 
 library;
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class C1 extends core::Object {
   field core::int field1;
@@ -499,7 +499,7 @@ export "org-dartlang-testcase:///main_lib3.dart";
 
 library;
 import self as mai3;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Lib3Class extends core::Object {
   synthetic constructor •() → mai3::Lib3Class
@@ -525,7 +525,7 @@ static extension-member method Lib3Ext|get#lib3IsPositive(lowered final core::in
 
 library;
 import self as self3;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Lib4Class extends core::Object {
   synthetic constructor •() → self3::Lib4Class
@@ -543,7 +543,7 @@ static extension-type-member synthetic method Lib4ExtType|constructor#_#new#tear
 
 library;
 import self as mai2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Lib5C1 extends core::Object {
   field core::int? dcField5;

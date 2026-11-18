@@ -155,7 +155,7 @@ $(CLASS_MODIFIERS)class $CLASSNAME$EXTENDS$IMPLEMENTS {
   /**
    * Gets an instance of the Indexed DB factory to being using Indexed DB.
    *
-   * Use [dart:indexed_db.IdbFactory.supported] to check if Indexed DB is
+   * Use [raya:indexed_db.IdbFactory.supported] to check if Indexed DB is
    * supported on the current platform.
    */
   @SupportedBrowser(SupportedBrowser.CHROME, '23.0')

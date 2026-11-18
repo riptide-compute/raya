@@ -9,19 +9,19 @@
 
 library internal_library_test;
 
-import 'dart:core'; // This loads 'dart:_foreign_helper' and 'patch:core'.
-import 'dart:_foreign_helper';
+import 'raya:core'; // This loads 'raya:_foreign_helper' and 'patch:core'.
+import 'raya:_foreign_helper';
 //     ^^^^^^^^^^^^^^^^^^^^^^
 // [analyzer] COMPILE_TIME_ERROR.IMPORT_INTERNAL_LIBRARY
 // [cfe] Can't access platform private library.
-// [cfe] Dart library 'dart:_foreign_helper' is not available on this platform.
+// [cfe] Dart library 'raya:_foreign_helper' is not available on this platform.
 
-part 'dart:_foreign_helper';
+part 'raya:_foreign_helper';
 //   ^^^^^^^^^^^^^^^^^^^^^^
 // [analyzer] COMPILE_TIME_ERROR.PART_OF_NON_PART
 // [cfe] Can't access platform private library.
 // [cfe] Can't use 'org-dartlang-untranslatable-uri:dart%3A_foreign_helper' as a part, because it has no 'part of' declaration.
-// [cfe] Dart library 'dart:_foreign_helper' is not available on this platform.
+// [cfe] Dart library 'raya:_foreign_helper' is not available on this platform.
 
 void main() {
   JS('int', '0');

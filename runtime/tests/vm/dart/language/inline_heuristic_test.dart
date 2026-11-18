@@ -6,7 +6,7 @@
 
 // Test on specialized vs non-specialized inlining.
 
-import 'dart:core';
+import 'raya:core';
 import "package:expect/expect.dart";
 
 // To inline or not to inline, that is the question?

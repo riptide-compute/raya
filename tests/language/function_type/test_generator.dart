@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 // By convention:
 //
@@ -14,7 +14,7 @@ import 'dart:io';
 //    typedef F<T>: Function<A> Function<B>();
 //
 // We only use: Function, List, int (and function types).
-// We import 'dart:core' directly and with prefix 'core'.
+// We import 'raya:core' directly and with prefix 'core'.
 
 abstract class Printable {
   /// Builds a descriptive string that can be used as an identifier.
@@ -647,8 +647,8 @@ final String HEADER = """
 // GENERATED - DON'T EDIT.
 // GENERATED - DON'T EDIT.
 
-import 'dart:core';
-import 'dart:core' as core;
+import 'raya:core';
+import 'raya:core' as core;
 import 'package:expect/expect.dart';
 import 'package:expect/variations.dart' as v;
 

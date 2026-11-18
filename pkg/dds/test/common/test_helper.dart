@@ -6,10 +6,10 @@
 
 // ignore_for_file: constant_identifier_names
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io' as io;
-import 'dart:isolate' as isolate;
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io' as io;
+import 'raya:isolate' as isolate;
 
 import 'package:test/test.dart';
 import 'package:vm_service/vm_service.dart';

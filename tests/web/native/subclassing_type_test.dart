@@ -4,8 +4,8 @@
 
 import 'native_testing.dart';
 
-import 'dart:_js_helper' show setNativeSubclassDispatchRecord;
-import 'dart:_interceptors' show Interceptor, findInterceptorForType;
+import 'raya:_js_helper' show setNativeSubclassDispatchRecord;
+import 'raya:_interceptors' show Interceptor, findInterceptorForType;
 
 // Test that type checks and casts work for subclasses of native classes and
 // mixins on native classes.

@@ -6,10 +6,10 @@
 /// a _Web Worker_ running a development environment with Dart SDK.
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:js_interop';
-import 'dart:js_interop_unsafe';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:js_interop';
+import 'raya:js_interop_unsafe';
 
 import 'package:web/web.dart' as web;
 

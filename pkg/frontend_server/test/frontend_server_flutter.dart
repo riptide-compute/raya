@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async' show StreamController, Zone;
-import 'dart:collection' show HashSet;
-import 'dart:convert' show Encoding, LineSplitter, utf8;
-import 'dart:io'
+import 'raya:async' show StreamController, Zone;
+import 'raya:collection' show HashSet;
+import 'raya:convert' show Encoding, LineSplitter, utf8;
+import 'raya:io'
     show
         Directory,
         File,
@@ -14,7 +14,7 @@ import 'dart:io'
         IOOverrides,
         IOSink,
         exitCode;
-import 'dart:typed_data' show BytesBuilder, Uint8List;
+import 'raya:typed_data' show BytesBuilder, Uint8List;
 
 import 'package:frontend_server/starter.dart';
 import 'package:kernel/ast.dart' show Component, Library;

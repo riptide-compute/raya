@@ -18,7 +18,7 @@ main() {
 class ArgumentMustBeAConstantTest extends PubPackageResolutionTest {
   test_AsFunctionIsLeafGlobal() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 typedef Int8UnOp = Int8 Function(Int8);
 typedef IntUnOp = int Function(int);
 bool isLeaf = false;
@@ -34,7 +34,7 @@ doThings() {
 
   test_AsFunctionIsLeafLocal() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 typedef Int8UnOp = Int8 Function(Int8);
 typedef IntUnOp = int Function(int);
 doThings() {
@@ -50,7 +50,7 @@ doThings() {
 
   test_AsFunctionIsLeafParam() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 typedef Int8UnOp = Int8 Function(Int8);
 typedef IntUnOp = int Function(int);
 doThings(bool isLeaf) {
@@ -65,7 +65,7 @@ doThings(bool isLeaf) {
 
   test_FromFunctionExceptionReturn() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 typedef NativeDoubleUnOp = Double Function(Double);
 double myTimesThree(double d) => d * 3;
 void testFromFunctionFunctionExceptionValueMustBeConst() {
@@ -79,7 +79,7 @@ void testFromFunctionFunctionExceptionValueMustBeConst() {
 
   test_LookupFunctionIsLeaf() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 typedef Int8UnOp = Int8 Function(Int8);
 typedef IntUnOp = int Function(int);
 doThings(bool isLeaf) {

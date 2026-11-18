@@ -5,7 +5,7 @@
 // Test that `<record> is T` and `<record> as T` succeed with union types, and
 // ensure the _isFutureOr specializer didn't regress anything.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/expect.dart';
 

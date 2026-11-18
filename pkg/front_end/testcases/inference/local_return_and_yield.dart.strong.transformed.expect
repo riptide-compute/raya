@@ -3,15 +3,15 @@ library test;
 // Problems in library:
 //
 // pkg/front_end/testcases/inference/local_return_and_yield.dart:18:12: Error: A value of type 'dynamic Function(dynamic)' can't be returned from an async function with return type 'Future<int Function(int)>'.
-//  - 'Future' is from 'dart:async'.
+//  - 'Future' is from 'raya:async'.
 //     return (x) => x;
 //            ^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:async" as asy;
+import "raya:core" as core;
+import "raya:async" as asy;
 
-import "dart:async";
+import "raya:async";
 
 typedef IntToInt = (core::int) → core::int;
 static method main() → dynamic {
@@ -20,7 +20,7 @@ static method main() → dynamic {
   }
   function b() → asy::Future<(core::int) → core::int> async /* emittedValueType= (core::int) → core::int */ {
     return invalid-expression "pkg/front_end/testcases/inference/local_return_and_yield.dart:18:12: Error: A value of type 'dynamic Function(dynamic)' can't be returned from an async function with return type 'Future<int Function(int)>'.
- - 'Future' is from 'dart:async'.
+ - 'Future' is from 'raya:async'.
     return (x) => x;
            ^" in ((dynamic x) → dynamic => x) as{TypeError} (core::int) → core::int;
   }

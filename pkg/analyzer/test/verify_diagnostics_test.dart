@@ -236,7 +236,7 @@ class DocumentationValidator {
     // The lint fires when the example is pasted into an empty file.
     'recursive_getters',
 
-    // Missing a mock of `Expando` in `dart:core`.
+    // Missing a mock of `Expando` in `raya:core`.
     'extension_declares_instance_field',
 
     // deprecated_extends_function (analyzer)

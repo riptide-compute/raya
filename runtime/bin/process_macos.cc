@@ -149,7 +149,7 @@ class ExitCodeHandler {
     }
 
     // Start thread that handles process exits when wait returns.
-    Thread::Start("dart:io Process.start", ExitCodeHandlerEntry, 0);
+    Thread::Start("raya:io Process.start", ExitCodeHandlerEntry, 0);
 
     running_ = true;
   }

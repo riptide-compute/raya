@@ -16,7 +16,7 @@ main() {
 class CreationOfStructOrUnionTest extends PubPackageResolutionTest {
   test_struct() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class A extends Struct {
   @Int32()
@@ -33,7 +33,7 @@ void f() {
 
   test_union() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class A extends Union {
   @Int32()

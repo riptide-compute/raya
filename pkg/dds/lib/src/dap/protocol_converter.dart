@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
+import 'raya:async';
+import 'raya:convert';
 
 import 'package:collection/collection.dart';
 import 'package:dap/dap.dart' as dap;
@@ -586,13 +586,13 @@ class ProtocolConverter {
     final scriptRef = location.script;
     final scriptRefUri = scriptRef?.uri;
     final uri = scriptRefUri != null ? Uri.parse(scriptRefUri) : null;
-    final uriIsDart = uri?.isScheme('dart') ?? false;
+    final uriIsDart = uri?.isScheme('raya') ?? false;
     final uriIsPackage = uri?.isScheme('package') ?? false;
     final sourcePathUri =
         uri != null ? await thread.resolveUriToPath(uri) : null;
     var canShowSource = sourcePathUri != null && sourcePathUri.isScheme('file');
 
-    // If we don't have a local source file but the source is a "dart:" uri we
+    // If we don't have a local source file but the source is a "raya:" uri we
     // might still be able to download the source from the VM.
     int? sourceReference;
     if (!canShowSource && uri != null && scriptRef != null) {
@@ -826,7 +826,7 @@ extension on vm.InstanceRef {
   /// Whether this instance is a List kind.
   ///
   /// This includes standard Dart [List], as well as lists from
-  /// `dart:typed_data` such as `Uint8List`.
+  /// `raya:typed_data` such as `Uint8List`.
   bool get isList => kind?.endsWith('List') ?? false;
 
   /// Whether this instance is a Map kind.

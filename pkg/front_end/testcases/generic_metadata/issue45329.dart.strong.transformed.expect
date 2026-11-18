@@ -8,7 +8,7 @@ library;
 //         ^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method test() → dynamic {
   function local<#T1 extends core::Object? = dynamic>() → Null {}

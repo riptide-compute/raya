@@ -13,7 +13,7 @@
 
 // VMOptions=--deterministic --intrinsify=false --use-slow-path
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 Uint8List var8 = Uint8List.fromList(Uint16List.fromList(new Int8List(31)));
 String var82 = 'Ub#H-k';

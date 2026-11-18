@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 // VMOptions=--disable-exit
 
-import "dart:io" as io;
+import "raya:io" as io;
 
 import "package:expect/expect.dart";
 

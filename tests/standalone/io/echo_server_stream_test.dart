@@ -14,9 +14,9 @@ library ServerTest;
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 
-import "dart:async";
-import "dart:io";
-import "dart:isolate";
+import "raya:async";
+import "raya:io";
+import "raya:isolate";
 part "testing_server.dart";
 
 class EchoServerGame {

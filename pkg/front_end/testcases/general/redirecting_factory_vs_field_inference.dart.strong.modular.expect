@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "redirecting_factory_vs_field_inference_lib.dart" as red;
 
 import "org-dartlang-testcase:///redirecting_factory_vs_field_inference_lib.dart";
@@ -29,7 +29,7 @@ class SubClass extends self::Class {
 
 library;
 import self as red;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class Util<E extends core::Object? = dynamic> extends core::Object {
   static factory •<E extends core::Object? = dynamic>() → red::Util<red::Util::•::E%> /* redirection-target: red::_UtilImpl::•<red::Util::•::E%>*/

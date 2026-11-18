@@ -18,7 +18,7 @@ library unaliased_bounds_checks_in_constructor_calls_with_parts_lib;
 //           ^
 //
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 part ./unaliased_bounds_checks_in_constructor_calls_with_parts_part_lib.dart;
 typedef /* from org-dartlang-testcase:///unaliased_bounds_checks_in_constructor_calls_with_parts_part_lib.dart */ A<X extends core::num, unrelated Y extends core::Object? = dynamic> = self2::C<X>;

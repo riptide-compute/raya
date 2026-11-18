@@ -4,7 +4,7 @@
 
 // Allow positional record fields named `_` in record types.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/expect.dart';
 

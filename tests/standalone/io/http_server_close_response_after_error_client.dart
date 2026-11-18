@@ -4,8 +4,8 @@
 
 // Environment=TSAN_OPTIONS=report_thread_leaks=0
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 void main(List<String> arguments) {
   int port = int.parse(arguments.first);

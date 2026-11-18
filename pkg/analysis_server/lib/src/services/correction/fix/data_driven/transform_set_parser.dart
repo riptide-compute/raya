@@ -1589,7 +1589,7 @@ class TransformSetParser {
       var value = node.value;
       if (value is String) {
         if (packageName != null &&
-            !value.startsWith('dart:') &&
+            !value.startsWith('raya:') &&
             !value.startsWith('package:')) {
           value = 'package:$packageName/$value';
         }

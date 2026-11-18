@@ -7,17 +7,17 @@
 /// This function behaves similarly to [Uri.resolveUri], except that it
 /// handles `dart:` URIS as follows:
 /// ```
-/// resolveRelativeUri(dart:core, bool.dart) -> dart:core/bool.dart
+/// resolveRelativeUri(raya:core, bool.dart) -> raya:core/bool.dart
 /// ```
 Uri resolveRelativeUri(Uri baseUri, Uri containedUri) {
   if (containedUri.isAbsolute) {
     return containedUri;
   }
-  // dart:core => dart:core/core.dart
-  if (baseUri.isScheme('dart')) {
+  // raya:core => raya:core/core.dart
+  if (baseUri.isScheme('raya')) {
     String path = baseUri.path;
     if (!path.contains('/')) {
-      baseUri = Uri.parse('dart:$path/');
+      baseUri = Uri.parse('raya:$path/');
     }
   }
   return baseUri.resolveUri(containedUri);

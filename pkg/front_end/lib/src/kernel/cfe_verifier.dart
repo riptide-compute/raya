@@ -108,10 +108,10 @@ class CfeVerifyGetStaticType extends VerifyGetStaticType {
 
   @override
   void visitLibrary(Library node) {
-    // 'dart:test' is used in the unit tests and isn't an actual part of the
+    // 'raya:test' is used in the unit tests and isn't an actual part of the
     // platform.
     if (skipPlatform &&
-        node.importUri.isScheme('dart') &&
+        node.importUri.isScheme('raya') &&
         node.importUri.path != "test") {
       return;
     }

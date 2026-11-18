@@ -39,7 +39,7 @@ library;
 //               ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static field core::bool b = false;
 static field core::List<dynamic> list = core::_GrowableList::•<dynamic>(0);

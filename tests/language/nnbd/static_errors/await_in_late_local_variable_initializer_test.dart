@@ -8,7 +8,7 @@
 // Test that it is a compile time error for a `late` variable initializer
 // to use the `await` expression.
 import 'package:expect/expect.dart';
-import 'dart:core';
+import 'raya:core';
 
 main() async {
   late final a = 0; //# 01: ok

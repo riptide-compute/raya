@@ -5,7 +5,7 @@
 /// @docImport 'package:analyzer/dart/analysis/analysis_options.dart';
 library;
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:_fe_analyzer_shared/src/scanner/string_canonicalizer.dart';
 import 'package:analyzer/dart/analysis/analysis_options.dart';
@@ -263,7 +263,7 @@ abstract class FileKind {
               isDocImport: false,
               isSyntheticDartCore: true,
               prefix: null,
-              uri: 'dart:core',
+              uri: 'raya:core',
             ),
           ),
         );
@@ -849,7 +849,7 @@ class FileState {
         return serializeAstUnlinked2(
           unit,
           exists: exists,
-          isDartCore: uriStr == 'dart:core',
+          isDartCore: uriStr == 'raya:core',
           performance: performance,
         );
       });
@@ -987,7 +987,7 @@ class FileState {
       } else if (directive is ImportDirectiveImpl) {
         var builder = _serializeImport(node: directive, isDocImport: false);
         imports.add(builder);
-        if (builder.uri == 'dart:core') {
+        if (builder.uri == 'raya:core') {
           hasDartCoreImport = true;
         }
       } else if (directive is LibraryDirective) {
@@ -1677,7 +1677,7 @@ class FileUriProperties {
   final String? packageName;
 
   factory FileUriProperties(Uri uri) {
-    if (uri.isScheme('dart')) {
+    if (uri.isScheme('raya')) {
       var dartName = uri.pathSegments.firstOrNull;
       return FileUriProperties._dart(
         isInternal: dartName != null && dartName.startsWith('_'),

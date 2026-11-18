@@ -506,7 +506,7 @@ class ArgumentTypeNotAssignableToErrorHandler_StreamSubscriptionOnErrorTest
     extends PubPackageResolutionTest {
   void test_firstParameterIsDynamic() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(
     StreamSubscription<void> subscription, void Function(dynamic a) callback) {
   subscription.onError(callback);
@@ -516,7 +516,7 @@ void f(
 
   void test_firstParameterIsNamed() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(
     StreamSubscription<void> subscription,
     Future<int> Function({Object a}) callback) {
@@ -529,7 +529,7 @@ void f(
 
   void test_functionExpression_firstParameterIsNamed() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(StreamSubscription<void> subscription) {
   subscription.onError(({Object a = 1}) {});
 //                     ^^^^^^^^^^^^^^^^^^^
@@ -540,7 +540,7 @@ void f(StreamSubscription<void> subscription) {
 
   void test_functionExpression_firstParameterIsNullableObject() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(StreamSubscription<void> subscription) {
   subscription.onError((Object? a) {});
 }
@@ -549,7 +549,7 @@ void f(StreamSubscription<void> subscription) {
 
   void test_functionExpression_noParameters() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(StreamSubscription<void> subscription) {
   subscription.onError(() {});
 //                     ^^^^^
@@ -560,7 +560,7 @@ void f(StreamSubscription<void> subscription) {
 
   void test_functionExpression_secondParameterIsNamed() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(StreamSubscription<void> subscription) {
   subscription.onError((Object a, {StackTrace? b}) {});
 //                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -571,7 +571,7 @@ void f(StreamSubscription<void> subscription) {
 
   void test_functionExpression_secondParameterIsNullableStackTrace() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(StreamSubscription<void> subscription) {
   subscription.onError((Object a, StackTrace? b) {});
 }
@@ -580,7 +580,7 @@ void f(StreamSubscription<void> subscription) {
 
   void test_functionExpression_wrongFirstParameterType() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(StreamSubscription<void> subscription) {
   subscription.onError((String a) {});
 //                     ^^^^^^^^^^^^^

@@ -4,9 +4,9 @@
 
 library dart._string_helper;
 
-import "dart:_error_utils";
-import "dart:_internal" show IterableElementError, unsafeCast;
-import 'dart:_string' show StringUncheckedOperations;
+import "raya:_error_utils";
+import "raya:_internal" show IterableElementError, unsafeCast;
+import 'raya:_string' show StringUncheckedOperations;
 
 class StringMatch implements Match {
   const StringMatch(this.start, this.input, this.pattern);

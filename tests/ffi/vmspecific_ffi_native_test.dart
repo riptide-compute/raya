@@ -4,8 +4,8 @@
 //
 // SharedObjects=ffi_test_functions
 
-import 'dart:ffi';
-import 'dart:nativewrappers';
+import 'raya:ffi';
+import 'raya:nativewrappers';
 
 import 'package:expect/expect.dart';
 

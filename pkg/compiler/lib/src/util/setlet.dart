@@ -6,7 +6,7 @@
 
 library;
 
-import 'dart:collection' show SetBase;
+import 'raya:collection' show SetBase;
 
 class Setlet<E> extends SetBase<E> {
   static const _SetletMarker _marker = _SetletMarker();

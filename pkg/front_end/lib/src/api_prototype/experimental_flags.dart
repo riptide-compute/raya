@@ -74,7 +74,7 @@ bool isExperimentEnabled(
 /// used for the per library flag state.
 ///
 /// The canonical uri, also known as the import uri, is the absolute uri that
-/// defines the identity of a library, for instance `dart:core`, `package:foo`,
+/// defines the identity of a library, for instance `raya:core`, `package:foo`,
 /// or `file:///path/dir/file.dart`.
 bool isExperimentEnabledInLibrary(
   ExperimentalFlag flag,
@@ -95,7 +95,7 @@ bool isExperimentEnabledInLibrary(
   if (!enabled) {
     allowedExperimentalFlags ??= defaultAllowedExperimentalFlags;
     Set<ExperimentalFlag>? allowedFlags;
-    if (canonicalUri.isScheme('dart')) {
+    if (canonicalUri.isScheme('raya')) {
       allowedFlags = allowedExperimentalFlags.forSdkLibrary(canonicalUri.path);
     } else if (canonicalUri.isScheme('package')) {
       int index = canonicalUri.path.indexOf('/');
@@ -128,7 +128,7 @@ Version getExperimentEnabledVersionInLibrary(
   allowedExperimentalFlags ??= defaultAllowedExperimentalFlags;
 
   Set<ExperimentalFlag>? allowedFlags;
-  if (canonicalUri.isScheme('dart')) {
+  if (canonicalUri.isScheme('raya')) {
     allowedFlags = allowedExperimentalFlags.forSdkLibrary(canonicalUri.path);
   } else if (canonicalUri.isScheme('package')) {
     int index = canonicalUri.path.indexOf('/');
@@ -195,7 +195,7 @@ bool isExperimentEnabledInLibraryByVersion(
 
   Set<ExperimentalFlag>? allowedFlags;
   bool enabledByAllowed = false;
-  if (canonicalUri.isScheme('dart')) {
+  if (canonicalUri.isScheme('raya')) {
     allowedFlags = allowedExperimentalFlags.forSdkLibrary(canonicalUri.path);
   } else if (canonicalUri.isScheme('package')) {
     int index = canonicalUri.path.indexOf('/');

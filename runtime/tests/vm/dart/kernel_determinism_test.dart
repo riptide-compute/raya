@@ -4,7 +4,7 @@
 
 // Verify creating an incremental kernel file twice generates the same bits.
 
-import 'dart:async';
+import 'raya:async';
 import 'snapshot_test_helper.dart';
 
 int fib(int n) {

@@ -62,7 +62,7 @@ interface RequestAnimationFrameCallback{
 
 // FIXME(leafp): This is a temporary hack to get things running while
 // we are still generating _blink from the dart side idl files.
-// Once we are up and running generating dart:_blink in dartium
+// Once we are up and running generating raya:_blink in dartium
 // this should go away.
 [DartSupplemental]
 interface URL {
@@ -563,9 +563,9 @@ interface MIDIOutput : MIDIPort {
     // TODO(terry): Need to support both send operations where the first param
     //              is Uint8Array or sequence<unsigned long>.  For now suppress
     //              the new operation. Vijay suggestion, and I think this makes
-    //              sense, change dart:html to have a send operation that takes
+    //              sense, change raya:html to have a send operation that takes
     //              a List<int> and have custom handler to call the correct
-    //              method.  The dart:blink library needs to do something else
+    //              method.  The raya:blink library needs to do something else
     //              postfix the name with send_sequence (?).
     [DartSuppress] void send(sequence<unsigned long> data, optional double timestamp);
 };

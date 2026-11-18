@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension type Ext(core::Object? _) {
   abstract extension-type-member representation-field get _() → core::Object?;

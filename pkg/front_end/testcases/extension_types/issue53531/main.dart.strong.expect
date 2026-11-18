@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "main_lib.dart" as mai;
 
 import "org-dartlang-testcase:///main_lib.dart";
@@ -34,7 +34,7 @@ static synthetic method _#F#new#tearOff<X extends core::Object? = dynamic>(core:
 
 library;
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef H<X extends core::Object? = dynamic> = mai::G<X%, X%>% /* erasure=core::String, declared=! */;
 extension type G<X extends core::Object? = dynamic, Y extends core::Object? = dynamic>(core::String s) {

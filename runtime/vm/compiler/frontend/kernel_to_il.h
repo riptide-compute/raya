@@ -661,7 +661,7 @@ class FlowGraphBuilder : public BaseFlowGraphBuilder {
   // Cached _PrependTypeArguments.
   Function& prepend_type_arguments_;
 
-  // Returns the function _PrependTypeArguments from dart:_internal. If the
+  // Returns the function _PrependTypeArguments from raya:_internal. If the
   // cached version is null, retrieves it and updates the cache.
   const Function& PrependTypeArgumentsFunction();
 

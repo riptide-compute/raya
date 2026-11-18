@@ -1163,7 +1163,7 @@ Annotation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   period: .
@@ -1223,7 +1223,7 @@ Annotation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   arguments: ArgumentList
@@ -1666,7 +1666,7 @@ Annotation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   arguments: ArgumentList
@@ -2205,7 +2205,7 @@ Annotation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   period: .
@@ -2278,7 +2278,7 @@ Annotation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   arguments: ArgumentList
@@ -2381,7 +2381,7 @@ Annotation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   period: .
@@ -2452,7 +2452,7 @@ Annotation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   arguments: ArgumentList
@@ -2621,7 +2621,7 @@ Annotation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   period: .
@@ -2683,7 +2683,7 @@ Annotation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   arguments: ArgumentList

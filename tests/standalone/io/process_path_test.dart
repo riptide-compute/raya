@@ -5,7 +5,7 @@
 // Test that the executable is looked up on the user's PATH when spawning a
 // process.
 
-import "dart:io";
+import "raya:io";
 
 import "package:expect/expect.dart";
 

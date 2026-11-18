@@ -33,7 +33,7 @@
 /// that the tests is done.
 library async_helper;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/expect.dart';
 

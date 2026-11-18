@@ -6,7 +6,7 @@
 // VMOptions=--optimization-counter-threshold=50 --no-background-compilation
 
 import "package:expect/expect.dart";
-import "dart:math" as math;
+import "raya:math" as math;
 
 var inf = double.infinity;
 var nan = double.nan;

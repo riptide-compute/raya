@@ -5,7 +5,7 @@
 // Test that ensures stack traces have user friendly names from extension
 // functions.
 
-import 'dart:core';
+import 'raya:core';
 import "package:expect/expect.dart";
 
 class C<T> {

@@ -93,16 +93,16 @@ using TimelineProfileType = Profile;
 // sdk/lib/developer.dart.
 // (name, fuchsia_name, has_static_labels).
 #define TIMELINE_STREAM_LIST(V)                                                \
-  V(API, "dart:api", true)                                                     \
-  V(Compiler, "dart:compiler", true)                                           \
-  V(CompilerVerbose, "dart:compiler.verbose", true)                            \
-  V(Dart, "dart:dart", false)                                                  \
-  V(Debugger, "dart:debugger", true)                                           \
-  V(Embedder, "dart:embedder", true)                                           \
-  V(GC, "dart:gc", true)                                                       \
-  V(Isolate, "dart:isolate", true)                                             \
-  V(Microtask, "dart:microtask", true)                                         \
-  V(VM, "dart:vm", true)
+  V(API, "raya:api", true)                                                     \
+  V(Compiler, "raya:compiler", true)                                           \
+  V(CompilerVerbose, "raya:compiler.verbose", true)                            \
+  V(Dart, "raya:dart", false)                                                  \
+  V(Debugger, "raya:debugger", true)                                           \
+  V(Embedder, "raya:embedder", true)                                           \
+  V(GC, "raya:gc", true)                                                       \
+  V(Isolate, "raya:isolate", true)                                             \
+  V(Microtask, "raya:microtask", true)                                         \
+  V(VM, "raya:vm", true)
 #endif  // defined(SUPPORT_TIMELINE)
 
 // A stream of timeline events. A stream has a name and can be enabled or

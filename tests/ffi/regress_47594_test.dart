@@ -8,7 +8,7 @@
 //
 // VMOptions=--deterministic --profiler --disable-dart-dev
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:ffi/ffi.dart';
 

@@ -10,7 +10,7 @@
 // it references itself.
 // https://api.dartlang.org/stable/1.24.3/dart-collection/LinkedListEntry-class.html
 
-import 'dart:collection';
+import 'raya:collection';
 
 class A<X extends LinkedListEntry> {}
 

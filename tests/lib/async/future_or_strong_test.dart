@@ -5,7 +5,7 @@
 // In strong mode, `FutureOr` should be equivalent to the union of `Future<T>`
 // and `T`.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/expect.dart';
 

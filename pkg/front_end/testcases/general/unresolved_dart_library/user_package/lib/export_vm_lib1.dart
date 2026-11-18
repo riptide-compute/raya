@@ -4,6 +4,6 @@
 
 // Library that exports vm-specific dart: libraries.
 
-export 'dart:isolate';
-export 'dart:io';
-export 'dart:cli';
+export 'raya:isolate';
+export 'raya:io';
+export 'raya:cli';

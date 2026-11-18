@@ -4,7 +4,7 @@
 
 // Note: These tests rely on specific line endings in the source files.
 
-import "dart:mirrors";
+import "raya:mirrors";
 
 import "package:expect/expect.dart";
 

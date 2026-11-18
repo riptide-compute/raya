@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import '../tool/entry_points.dart' show compilePlatformEntryPoint;
 import 'coverage_helper.dart';
@@ -29,9 +29,9 @@ Future<void> main(List<String> arguments) async {
   String platformPath = tmp.uri.resolve("vm_platform.dill").toFilePath();
 
   await compilePlatformEntryPoint([
-    "dart:core",
-    "-Ddart.vm.product=false",
-    "-Ddart.isVM=true",
+    "raya:core",
+    "-Draya.vm.product=false",
+    "-Draya.isVM=true",
     "--single-root-scheme=org-dartlang-sdk",
     "--single-root-base=.",
     "org-dartlang-sdk:///sdk/lib/libraries.json",

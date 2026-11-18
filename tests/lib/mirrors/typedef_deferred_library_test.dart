@@ -4,7 +4,7 @@
 
 library foo;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'typedef_library.dart' deferred as def;
 

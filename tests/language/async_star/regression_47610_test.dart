@@ -6,7 +6,7 @@
 // Tests returning value from a deep context depth along with
 // breaking from 'await for'.
 
-import "dart:async";
+import "raya:async";
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

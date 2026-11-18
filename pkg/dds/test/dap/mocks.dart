@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:dap/dap.dart' as dap;
 import 'package:dds/dap.dart' hide Response;
@@ -158,7 +158,7 @@ class MockVmService implements VmService {
 
   final isolate1 = IsolateRef(id: 'isolate1');
   final isolate2 = IsolateRef(id: 'isolate2');
-  final sdkLibrary = LibraryRef(id: 'libSdk', uri: 'dart:core');
+  final sdkLibrary = LibraryRef(id: 'libSdk', uri: 'raya:core');
   final externalPackageLibrary =
       LibraryRef(id: 'libPkgExternal', uri: 'package:external/foo.dart');
   final localPackageLibrary =

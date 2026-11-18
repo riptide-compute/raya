@@ -1,20 +1,20 @@
 library;
 import self as self;
-import "dart:test" as test;
-import "dart:extra" as ext;
-import "dart:sub" as sub;
-import "dart:sub2" as sub2;
-import "dart:super1" as sup;
-import "dart:super2" as sup2;
-import "dart:common" as com;
+import "raya:test" as test;
+import "raya:extra" as ext;
+import "raya:sub" as sub;
+import "raya:sub2" as sub2;
+import "raya:super1" as sup;
+import "raya:super2" as sup2;
+import "raya:common" as com;
 
-import "dart:test";
-import "dart:extra";
-import "dart:sub";
-import "dart:sub2";
-import "dart:super1";
-import "dart:super2";
-import "dart:common";
+import "raya:test";
+import "raya:extra";
+import "raya:sub";
+import "raya:sub2";
+import "raya:super1";
+import "raya:super2";
+import "raya:common";
 
 static method main() → dynamic {
   new test::Class::•();
@@ -28,10 +28,10 @@ static method main() → dynamic {
 
 library;
 import self as test;
-import "dart:_internal" as _in;
-import "dart:core" as core;
+import "raya:_internal" as _in;
+import "raya:core" as core;
 
-import "dart:_internal";
+import "raya:_internal";
 
 @/* from org-dartlang-testcase:///patch_lib.dart */ #C1
 class Class extends core::Object {
@@ -42,10 +42,10 @@ class Class extends core::Object {
 
 library;
 import self as ext;
-import "dart:_internal" as _in;
-import "dart:core" as core;
+import "raya:_internal" as _in;
+import "raya:core" as core;
 
-import "dart:_internal";
+import "raya:_internal";
 
 @/* from org-dartlang-testcase:///extra_patch_lib.dart */ #C1
 class Extra extends core::Object {
@@ -56,7 +56,7 @@ class Extra extends core::Object {
 
 library;
 import self as sub;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Sub extends core::Object {
   synthetic constructor •() → sub::Sub
@@ -66,7 +66,7 @@ class Sub extends core::Object {
 
 library;
 import self as sub2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Sub2 extends core::Object {
   synthetic constructor •() → sub2::Sub2
@@ -76,7 +76,7 @@ class Sub2 extends core::Object {
 
 library;
 import self as sup;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Super1 extends core::Object {
   synthetic constructor •() → sup::Super1
@@ -86,7 +86,7 @@ class Super1 extends core::Object {
 
 library;
 import self as sup2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Super2 extends core::Object {
   synthetic constructor •() → sup2::Super2
@@ -96,7 +96,7 @@ class Super2 extends core::Object {
 
 library;
 import self as com;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Common extends core::Object {
   synthetic constructor •() → com::Common

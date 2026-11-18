@@ -256,7 +256,7 @@ ClassDeclaration
           extendsKeyword: extends
           bound: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           declaredFragment: <testLibraryFragment> T@8
             defaultType: int
@@ -304,7 +304,7 @@ ClassDeclaration
         constFinalOrVarKeyword: final
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         defaultClause: FormalParameterDefaultClause
@@ -346,7 +346,7 @@ ClassDeclaration
         constFinalOrVarKeyword: final
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         declaredFragment: <testLibraryFragment> a@28
@@ -381,7 +381,7 @@ ClassDeclaration
         constFinalOrVarKeyword: final
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         functionTypedSuffix: FunctionTypedFormalParameterSuffix
@@ -390,7 +390,7 @@ ClassDeclaration
             parameter: RegularFormalParameter
               type: NamedType
                 name: String
-                element: dart:core::@class::String
+                element: raya:core::@class::String
                 type: String
               name: x
               declaredFragment: <testLibraryFragment> x@27
@@ -428,7 +428,7 @@ ClassDeclaration
         constFinalOrVarKeyword: final
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         declaredFragment: <testLibraryFragment> a@18
@@ -463,7 +463,7 @@ ClassDeclaration
         constFinalOrVarKeyword: var
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         declaredFragment: <testLibraryFragment> a@16
@@ -501,7 +501,7 @@ ClassDeclaration
         constFinalOrVarKeyword: final
         type: NamedType
           name: String
-          element: dart:core::@class::String
+          element: raya:core::@class::String
           type: String
         name: a
         declaredFragment: <testLibraryFragment> a@21
@@ -512,7 +512,7 @@ ClassDeclaration
         constFinalOrVarKeyword: final
         type: NamedType
           name: bool
-          element: dart:core::@class::bool
+          element: raya:core::@class::bool
           type: bool
         name: b
         declaredFragment: <testLibraryFragment> b@35
@@ -532,7 +532,7 @@ ClassDeclaration
           keyword: const
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           variables
             VariableDeclaration
@@ -550,7 +550,7 @@ ClassDeclaration
           keyword: const
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           variables
             VariableDeclaration
@@ -585,7 +585,7 @@ ClassDeclaration
       parameter: FieldFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         thisKeyword: this
         period: .
@@ -606,7 +606,7 @@ ClassDeclaration
           keyword: final
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           variables
             VariableDeclaration
@@ -644,7 +644,7 @@ PrimaryConstructorDeclaration
           element: <testLibrary>::@class::A::@getter::foo
       type: NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
       name: x
       declaredFragment: <testLibraryFragment> x@32
@@ -792,7 +792,7 @@ ClassDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         declaredFragment: <testLibraryFragment> a@18
@@ -825,7 +825,7 @@ ClassDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         declaredFragment: <testLibraryFragment> a@12
@@ -884,7 +884,7 @@ PrimaryConstructorDeclaration
           element: <testLibrary>::@class::A::@getter::foo
       type: NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
       name: x
       defaultClause: FormalParameterDefaultClause
@@ -969,7 +969,7 @@ ClassDeclaration
           extendsKeyword: extends
           bound: NamedType
             name: num
-            element: dart:core::@class::num
+            element: raya:core::@class::num
             type: num
           declaredFragment: <testLibraryFragment> U@21
             defaultType: num
@@ -1029,7 +1029,7 @@ ClassDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: bool
-          element: dart:core::@class::bool
+          element: raya:core::@class::bool
           type: bool
         name: x
         declaredFragment: <testLibraryFragment> x@13
@@ -1038,7 +1038,7 @@ ClassDeclaration
       parameter: RegularFormalParameter
         type: NamedType
           name: bool
-          element: dart:core::@class::bool
+          element: raya:core::@class::bool
           type: bool
         name: y
         declaredFragment: <testLibraryFragment> y@21
@@ -1126,9 +1126,9 @@ PrimaryConstructorBody
       atSign: @
       name: SimpleIdentifier
         token: deprecated
-        element: dart:core::@getter::deprecated
+        element: raya:core::@getter::deprecated
         staticType: null
-      element: dart:core::@getter::deprecated
+      element: raya:core::@getter::deprecated
   thisKeyword: this
   body: EmptyFunctionBody
     semicolon: ;
@@ -1153,9 +1153,9 @@ PrimaryConstructorBody
       atSign: @
       name: SimpleIdentifier
         token: deprecated
-        element: dart:core::@getter::deprecated
+        element: raya:core::@getter::deprecated
         staticType: null
-      element: dart:core::@getter::deprecated
+      element: raya:core::@getter::deprecated
   thisKeyword: this
   body: EmptyFunctionBody
     semicolon: ;

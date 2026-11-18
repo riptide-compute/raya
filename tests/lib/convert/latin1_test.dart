@@ -4,7 +4,7 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:convert';
+import 'raya:convert';
 
 var latin1Strings = ["pure ascii", "blåbærgrød", "\x00 edge cases \xff"];
 

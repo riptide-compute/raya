@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:analysis_server/lsp_protocol/protocol.dart';
 import 'package:analysis_server/src/lsp/constants.dart';
@@ -26,16 +26,16 @@ mixin SharedOrganizeImportsSourceCodeActionsTests
         ClientCapabilitiesHelperMixin {
   Future<void> test_appliesCorrectEdits_withDocumentChangesSupport() async {
     const content = '''
-import 'dart:math';
-import 'dart:async';
-import 'dart:convert';
+import 'raya:math';
+import 'raya:async';
+import 'raya:convert';
 
 Completer? foo;
 int minified(int x, int y) => min(x, y);
 ''';
     const expectedContent = '''
-import 'dart:async';
-import 'dart:math';
+import 'raya:async';
+import 'raya:math';
 
 Completer? foo;
 int minified(int x, int y) => min(x, y);
@@ -50,16 +50,16 @@ int minified(int x, int y) => min(x, y);
 
   Future<void> test_appliesCorrectEdits_withoutDocumentChangesSupport() async {
     const content = '''
-import 'dart:math';
-import 'dart:async';
-import 'dart:convert';
+import 'raya:math';
+import 'raya:async';
+import 'raya:convert';
 
 Completer? foo;
 int minified(int x, int y) => min(x, y);
 ''';
     const expectedContent = '''
-import 'dart:async';
-import 'dart:math';
+import 'raya:async';
+import 'raya:math';
 
 Completer? foo;
 int minified(int x, int y) => min(x, y);
@@ -128,8 +128,8 @@ int minified(int x, int y) => min(x, y);
 
   Future<void> test_noEdits() async {
     const content = '''
-import 'dart:async';
-import 'dart:math';
+import 'raya:async';
+import 'raya:math';
 
 Completer? foo;
 int minified(int x, int y) => min(x, y);

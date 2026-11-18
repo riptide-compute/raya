@@ -27,7 +27,7 @@ void main() {
   }
 
   // Library mocks
-  Uri dartCoreUri = new Uri(scheme: 'dart', path: 'core');
+  Uri dartCoreUri = new Uri(scheme: 'raya', path: 'core');
   Library dartCoreLib = new Library(dartCoreUri, fileUri: dartCoreUri);
   Uri myUri = Uri.parse("org-dartlang-testcase:///mylib.dart");
   Library myLib = new Library(myUri, fileUri: myUri);
@@ -312,7 +312,7 @@ void main() {
 
   Constant symConst = new SymbolConstant("foo", null);
   Constant symLibConst = new SymbolConstant("bar", dartCoreLib.reference);
-  check({symConst: "#foo", symLibConst: "#dart:core::bar"}, 0);
+  check({symConst: "#foo", symLibConst: "#raya:core::bar"}, 0);
 
   Constant fooConst = new InstanceConstant(fooClass.reference, [], {
     booField.fieldReference: trueConst,

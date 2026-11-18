@@ -689,7 +689,7 @@ ISOLATE_UNIT_TEST_CASE(IRTest_DoubleEqualsSmi) {
 ISOLATE_UNIT_TEST_CASE(IRTest_LoadThread) {
   // clang-format off
   auto kScript = R"(
-    import 'dart:ffi';
+    import 'raya:ffi';
 
     @pragma("vm:entry-point", "call")
     int myFunction() {
@@ -941,7 +941,7 @@ FlowGraph* SetupFfiFlowgraph(TestPipeline* pipeline,
 // all volatile registers in the native function being called.
 ISOLATE_UNIT_TEST_CASE(IRTest_FfiCallInstrLeafDoesntSpill) {
   const char* kScript = R"(
-    import 'dart:ffi';
+    import 'raya:ffi';
 
     // This is purely a placeholder and is never called.
     void placeholder() {}
@@ -1490,7 +1490,7 @@ void TestStaticFieldForwarding(Thread* thread,
 
 ISOLATE_UNIT_TEST_CASE(IL_Canonicalize_FinalFieldForwarding) {
   const char* script_chars = R"(
-    import 'dart:typed_data';
+    import 'raya:typed_data';
 
     class TestClass {
       final dynamic finalField;

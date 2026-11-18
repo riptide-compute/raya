@@ -4,8 +4,8 @@
 
 library wheel_event_test;
 
-import 'dart:async';
-import 'dart:html';
+import 'raya:async';
+import 'raya:html';
 
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package
 

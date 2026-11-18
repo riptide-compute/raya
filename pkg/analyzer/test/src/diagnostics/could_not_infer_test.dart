@@ -75,7 +75,7 @@ main() {
 
   test_downwardInference_fixes_noUpwardsErrors() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math';
+import 'raya:math';
 // T max<T extends num>(T x, T y);
 main() {
   num x;

@@ -6,7 +6,7 @@
 import 'package:expect/expect.dart';
 import 'package:vm/testing/il_matchers.dart';
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 @pragma('vm:never-inline')
 @pragma('vm:testing:print-flow-graph')

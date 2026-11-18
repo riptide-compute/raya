@@ -1,9 +1,9 @@
 library;
 import self as self;
-import "dart:core" as core;
-import "dart:collection" as col;
+import "raya:core" as core;
+import "raya:collection" as col;
 
-import "dart:collection";
+import "raya:collection";
 
 class MyMap<K extends core::Object? = dynamic, V extends core::Object? = dynamic> extends self::_MyMap&Object&MapMixin<self::MyMap::K%, self::MyMap::V%> {
   field core::int containsKeyCount = 0;

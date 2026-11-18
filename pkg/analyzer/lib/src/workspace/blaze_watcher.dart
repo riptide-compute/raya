@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io' as io;
-import 'dart:isolate';
-import 'dart:math';
+import 'raya:async';
+import 'raya:io' as io;
+import 'raya:isolate';
+import 'raya:math';
 
 import 'package:analyzer/file_system/file_system.dart';
 import 'package:analyzer/file_system/physical_file_system.dart';
@@ -157,7 +157,7 @@ class BlazeFileWatcherIsolate {
   /// Resource provider used for polling.
   ///
   /// NB: The default [PollTrigger] (i.e., [_BlazeInvocationWatcher]) uses
-  /// `dart:io` directly. So for testing both [_provider] and
+  /// `raya:io` directly. So for testing both [_provider] and
   /// [_pollTriggerFactory] should be provided.
   final ResourceProvider _provider;
 

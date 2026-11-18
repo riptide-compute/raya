@@ -246,7 +246,7 @@ abstract class TypeInferenceEngine {
   Procedure get setAddMethod => _addMethod ??= _findAddMethod();
 
   Procedure _findAddMethod() {
-    return coreTypes.index.getProcedure('dart:core', 'Set', 'add');
+    return coreTypes.index.getProcedure('raya:core', 'Set', 'add');
   }
 
   FunctionType? _addMethodFunctionType;
@@ -260,7 +260,7 @@ abstract class TypeInferenceEngine {
 
   Procedure? _listAdd;
   Procedure get listAdd =>
-      _listAdd ??= coreTypes.index.getProcedure('dart:core', 'List', 'add');
+      _listAdd ??= coreTypes.index.getProcedure('raya:core', 'List', 'add');
 
   FunctionType? _listAddFunctionType;
   FunctionType get listAddFunctionType =>
@@ -268,7 +268,7 @@ abstract class TypeInferenceEngine {
 
   Procedure? _listAddAll;
   Procedure get listAddAll => _listAddAll ??= coreTypes.index.getProcedure(
-    'dart:core',
+    'raya:core',
     'List',
     'addAll',
   );
@@ -279,14 +279,14 @@ abstract class TypeInferenceEngine {
 
   Procedure? _listOf;
   Procedure get listOf =>
-      _listOf ??= coreTypes.index.getProcedure('dart:core', 'List', 'of');
+      _listOf ??= coreTypes.index.getProcedure('raya:core', 'List', 'of');
 
   Procedure? _setFactory;
   Procedure get setFactory => _setFactory ??= _findSetFactory(coreTypes, '');
 
   Procedure? _setAdd;
   Procedure get setAdd =>
-      _setAdd ??= coreTypes.index.getProcedure('dart:core', 'Set', 'add');
+      _setAdd ??= coreTypes.index.getProcedure('raya:core', 'Set', 'add');
 
   FunctionType? _setAddFunctionType;
   FunctionType get setAddFunctionType =>
@@ -294,7 +294,7 @@ abstract class TypeInferenceEngine {
 
   Procedure? _setAddAll;
   Procedure get setAddAll =>
-      _setAddAll ??= coreTypes.index.getProcedure('dart:core', 'Set', 'addAll');
+      _setAddAll ??= coreTypes.index.getProcedure('raya:core', 'Set', 'addAll');
 
   FunctionType? _setAddAllFunctionType;
   FunctionType get setAddAllFunctionType =>
@@ -305,14 +305,14 @@ abstract class TypeInferenceEngine {
 
   Procedure? _mapEntries;
   Procedure get mapEntries => _mapEntries ??= coreTypes.index.getProcedure(
-    'dart:core',
+    'raya:core',
     'Map',
     'get:entries',
   );
 
   Procedure? _mapPut;
   Procedure get mapPut =>
-      _mapPut ??= coreTypes.index.getProcedure('dart:core', 'Map', '[]=');
+      _mapPut ??= coreTypes.index.getProcedure('raya:core', 'Map', '[]=');
 
   FunctionType? _mapPutFunctionType;
   FunctionType get mapPutFunctionType =>
@@ -320,22 +320,22 @@ abstract class TypeInferenceEngine {
 
   Class? _mapEntryClass;
   Class get mapEntryClass =>
-      _mapEntryClass ??= coreTypes.index.getClass('dart:core', 'MapEntry');
+      _mapEntryClass ??= coreTypes.index.getClass('raya:core', 'MapEntry');
 
   Field? _mapEntryKey;
   Field get mapEntryKey =>
-      _mapEntryKey ??= coreTypes.index.getField('dart:core', 'MapEntry', 'key');
+      _mapEntryKey ??= coreTypes.index.getField('raya:core', 'MapEntry', 'key');
 
   Field? _mapEntryValue;
   Field get mapEntryValue => _mapEntryValue ??= coreTypes.index.getField(
-    'dart:core',
+    'raya:core',
     'MapEntry',
     'value',
   );
 
   Procedure? _mapAddAll;
   Procedure get mapAddAll =>
-      _mapAddAll ??= coreTypes.index.getProcedure('dart:core', 'Map', 'addAll');
+      _mapAddAll ??= coreTypes.index.getProcedure('raya:core', 'Map', 'addAll');
 
   FunctionType? _mapAddAllFunctionType;
   FunctionType get mapAddAllFunctionType =>
@@ -345,14 +345,14 @@ abstract class TypeInferenceEngine {
   Procedure get mapOf => _mapOf ??= _findMapFactory(coreTypes, 'of');
 
   static Procedure _findSetFactory(CoreTypes coreTypes, String name) {
-    Procedure factory = coreTypes.index.getProcedure('dart:core', 'Set', name);
+    Procedure factory = coreTypes.index.getProcedure('raya:core', 'Set', name);
     RedirectingFactoryTarget redirectingFactoryTarget =
         factory.function.redirectingFactoryTarget!;
     return redirectingFactoryTarget.target as Procedure;
   }
 
   static Procedure _findMapFactory(CoreTypes coreTypes, String name) {
-    Procedure factory = coreTypes.index.getProcedure('dart:core', 'Map', name);
+    Procedure factory = coreTypes.index.getProcedure('raya:core', 'Map', name);
     RedirectingFactoryTarget redirectingFactoryTarget =
         factory.function.redirectingFactoryTarget!;
     return redirectingFactoryTarget.target as Procedure;

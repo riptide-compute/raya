@@ -5,7 +5,7 @@
 import "package:expect/expect.dart";
 import "package:expect/variations.dart" as v;
 
-import 'dart:collection';
+import 'raya:collection';
 
 class MyList extends ListBase {
   List list;

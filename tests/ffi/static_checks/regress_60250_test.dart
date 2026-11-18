@@ -4,7 +4,7 @@
 
 // dart format off
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 extension type NativeSendPort(int id) {
   @Native<Bool Function(Int64, Int64)>(symbol: 'Dart_PostInteger')

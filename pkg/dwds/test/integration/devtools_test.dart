@@ -6,7 +6,7 @@
 @TestOn('vm')
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:dwds/src/config/tool_configuration.dart';
 import 'package:dwds_test_common/test_sdk_configuration.dart';

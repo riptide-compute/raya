@@ -7,8 +7,8 @@
 // Library tag to be able to run in html test framework.
 library TypedDataIsolateTest;
 
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'package:expect/async_helper.dart';
 import "package:expect/expect.dart";

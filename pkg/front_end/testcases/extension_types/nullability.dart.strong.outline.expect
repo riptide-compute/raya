@@ -63,7 +63,7 @@ library;
 //      ^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class A extends core::Object {
   field self::E1<core::num?>% /* erasure=core::num?, declared=! */ e1numNullableA;

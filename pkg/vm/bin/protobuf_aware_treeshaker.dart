@@ -24,9 +24,9 @@
 /// `@pragma('vm:entry-point')`.
 library vm.protobuf_aware_treeshaker;
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:io';
+import 'raya:typed_data';
 
 import 'package:args/args.dart';
 import 'package:kernel/binary/ast_to_binary.dart';
@@ -227,5 +227,5 @@ bool isLibEmpty(Library lib) {
 }
 
 bool isCoreLibrary(Library library) {
-  return library.importUri.isScheme('dart');
+  return library.importUri.isScheme('raya');
 }

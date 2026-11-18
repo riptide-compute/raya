@@ -5037,10 +5037,10 @@ package:analyzer/workspace/workspace.dart:
     root (getter: Folder)
     contains (method: bool Function(Source))
     isInTestDirectory (method: bool Function(File))
-dart:async:
+raya:async:
   Future (referenced)
   Stream (referenced)
-dart:core:
+raya:core:
   Comparable (referenced)
   DateTime (referenced)
   Duration (referenced)
@@ -5061,7 +5061,7 @@ dart:core:
   bool (referenced)
   double (referenced)
   int (referenced)
-dart:typed_data:
+raya:typed_data:
   Uint8List (referenced)
 package:_fe_analyzer_shared/src/scanner/token.dart:
   KeywordStyle (enum):

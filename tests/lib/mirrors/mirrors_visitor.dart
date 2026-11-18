@@ -4,7 +4,7 @@
 
 library mirrors.visitor;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 abstract class MirrorsVisitor {
   visitMirror(Mirror mirror) {

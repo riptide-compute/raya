@@ -6,8 +6,8 @@
 // kernel is equivalent to the original computed from resolution.
 library dart2js.kernel.compiler_helper;
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:compiler/src/common.dart';
 import 'package:compiler/src/dart2js.dart' as dart2js;

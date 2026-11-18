@@ -12,8 +12,8 @@
 // before native memory is freed and reused for another similar object -
 // thus making Dart side confuse two unrelated entities.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';

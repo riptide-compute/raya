@@ -6,8 +6,8 @@
 // part of the Apple system headers. All comments, which detail the format of
 // Mach-O files, have been reproduced from the original header.
 
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:io';
+import 'raya:typed_data';
 
 import 'src/macho_utils.dart';
 

@@ -172,8 +172,8 @@ class _LibraryManager {
     return (uris.toList())
       ..sort((Uri a, Uri b) {
         if (!a.isScheme(b.scheme)) {
-          if (a.isScheme('dart')) return -1;
-          if (b.isScheme('dart')) return 1;
+          if (a.isScheme('raya')) return -1;
+          if (b.isScheme('raya')) return 1;
           return a.scheme.compareTo(b.scheme);
         }
         return a.toString().compareTo(b.toString());
@@ -714,13 +714,13 @@ class _Utils {
   }
 
   static final SIDE_EFFECT_FREE_LIBRARIES = new Set<String>()
-    ..add('dart:html')
-    ..add('dart:indexed_db')
-    ..add('dart:svg')
-    ..add('dart:typed_data')
-    ..add('dart:web_audio')
-    ..add('dart:web_gl')
-    ..add('dart:web_sql');
+    ..add('raya:html')
+    ..add('raya:indexed_db')
+    ..add('raya:svg')
+    ..add('raya:typed_data')
+    ..add('raya:web_audio')
+    ..add('raya:web_gl')
+    ..add('raya:web_sql');
 
   static LibraryMirror _getLibrary(MethodMirror methodMirror) {
     var owner = methodMirror.owner;
@@ -744,7 +744,7 @@ class _Utils {
     // This matches JavaScript behavior. We should consider displaying
     // getters for all dart platform libraries rather than just the DOM
     // libraries.
-    return libraryMirror.uri.isScheme('dart') &&
+    return libraryMirror.uri.isScheme('raya') &&
         SIDE_EFFECT_FREE_LIBRARIES.contains(libraryMirror.uri.toString());
   }
 

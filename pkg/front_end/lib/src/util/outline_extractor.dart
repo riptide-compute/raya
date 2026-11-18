@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:typed_data';
+import 'raya:convert';
+import 'raya:typed_data';
 
 import 'package:_fe_analyzer_shared/src/parser/experimental_features.dart';
 import 'package:_fe_analyzer_shared/src/parser/identifier_context.dart';
@@ -242,7 +242,7 @@ class _Processor {
       worklist.add(new _TopLevelAndAstNode(entrypointish, child));
 
       if (child is Part) {
-        if (!child.uri.isScheme("dart")) {
+        if (!child.uri.isScheme("raya")) {
           TopLevel partTopLevel =
               parsed[child.uri] ??
               await preprocessUri(child.uri, partOf: entrypointish.uri);
@@ -250,7 +250,7 @@ class _Processor {
         }
       } else if (child is Export) {
         for (Uri exportedUri in child.uris) {
-          if (exportedUri.isScheme("dart")) continue;
+          if (exportedUri.isScheme("raya")) continue;
           // E.g. conditional exports could point to non-existing files.
           if (!await _exists(exportedUri)) continue;
           TopLevel exportTopLevel =
@@ -282,7 +282,7 @@ class _Processor {
         if (child is Import) {
           child.marked = Coloring.Marked;
           for (Uri importedUri in child.uris) {
-            if (importedUri.isScheme("dart")) continue;
+            if (importedUri.isScheme("raya")) continue;
             // E.g. conditional imports could point to non-existing files.
             if (!await _exists(importedUri)) continue;
 
@@ -292,7 +292,7 @@ class _Processor {
           }
         } else if (child is PartOf) {
           child.marked = Coloring.Marked;
-          if (!child.partOfUri.isScheme("dart")) {
+          if (!child.partOfUri.isScheme("raya")) {
             TopLevel part = parsed[child.partOfUri]!;
             List<TopLevel> importsFromPart = await _preprocessImportsAsNeeded(
               imports,
@@ -455,7 +455,7 @@ class _Processor {
           if (child is Part) {
             child.marked = Coloring.Marked;
             // do stuff to part.
-            if (!child.uri.isScheme("dart")) {
+            if (!child.uri.isScheme("raya")) {
               other =
                   parsed[child.uri] ??
                   await preprocessUri(child.uri, partOf: topLevel.uri);
@@ -464,7 +464,7 @@ class _Processor {
             child.marked = Coloring.Marked;
             // do stuff to export.
             for (Uri exportedUri in child.uris) {
-              if (exportedUri.isScheme("dart")) continue;
+              if (exportedUri.isScheme("raya")) continue;
               // E.g. conditional exports could point to non-existing files.
               if (!await _exists(exportedUri)) continue;
               other = parsed[exportedUri] ?? await preprocessUri(exportedUri);
@@ -535,7 +535,7 @@ class _Processor {
           }
           if (child is Import) {
             for (Uri importedUri in child.uris) {
-              if (!importedUri.isScheme("dart")) {
+              if (!importedUri.isScheme("raya")) {
                 imported.add(importedUri);
               }
             }

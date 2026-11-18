@@ -1,7 +1,7 @@
 library;
 import self as self;
-import "dart:async" as asy;
-import "dart:core" as core;
+import "raya:async" as asy;
+import "raya:core" as core;
 
 static method foo1() → asy::Future<core::int> async 
   ;

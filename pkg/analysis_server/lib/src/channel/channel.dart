@@ -5,7 +5,7 @@
 /// @docImport 'package:analysis_server/src/analysis_server.dart';
 library;
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:analysis_server/protocol/protocol.dart';
 

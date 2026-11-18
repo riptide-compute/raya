@@ -2,7 +2,7 @@
 /// based on the information in tools/experimental_features.yaml.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:_fe_analyzer_shared/src/util/text_conversion.dart';
 import 'package:analyzer_testing/package_root.dart' as pkg_root;

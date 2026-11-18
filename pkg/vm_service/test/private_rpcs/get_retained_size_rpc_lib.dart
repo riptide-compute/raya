@@ -4,7 +4,7 @@
 
 // ignore_for_file: library_private_types_in_public_api
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 import '../common/test_helper.dart';
 
 const MB = 1 << 20;

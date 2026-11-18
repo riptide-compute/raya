@@ -226,133 +226,133 @@ class CommonRecognizedMethods implements RecognizedMethods {
   CommonRecognizedMethods() : index = GlobalContext.instance.coreTypes.index;
 
   late final instanceInvocations = <ast.Member, RecognizedCallMatcher>{
-    index.getProcedure('dart:core', 'num', '+'): const BinaryNumOp(
+    index.getProcedure('raya:core', 'num', '+'): const BinaryNumOp(
       BinaryIntOpcode.add,
       BinaryDoubleOpcode.add,
     ),
-    index.getProcedure('dart:core', 'num', '-'): const BinaryNumOp(
+    index.getProcedure('raya:core', 'num', '-'): const BinaryNumOp(
       BinaryIntOpcode.sub,
       BinaryDoubleOpcode.sub,
     ),
-    index.getProcedure('dart:core', 'num', '*'): const BinaryNumOp(
+    index.getProcedure('raya:core', 'num', '*'): const BinaryNumOp(
       BinaryIntOpcode.mul,
       BinaryDoubleOpcode.mul,
     ),
-    index.getProcedure('dart:core', 'num', '%'): const BinaryNumOp(
+    index.getProcedure('raya:core', 'num', '%'): const BinaryNumOp(
       BinaryIntOpcode.mod,
       BinaryDoubleOpcode.mod,
     ),
-    index.getProcedure('dart:core', 'num', '~/'): const BinaryNumOp(
+    index.getProcedure('raya:core', 'num', '~/'): const BinaryNumOp(
       BinaryIntOpcode.truncatingDiv,
       BinaryDoubleOpcode.truncatingDiv,
     ),
-    index.getProcedure('dart:core', 'num', 'remainder'): const BinaryNumOp(
+    index.getProcedure('raya:core', 'num', 'remainder'): const BinaryNumOp(
       BinaryIntOpcode.rem,
       BinaryDoubleOpcode.rem,
     ),
-    index.getProcedure('dart:core', 'num', '/'): const NumDiv(),
-    index.getProcedure('dart:core', 'num', 'toDouble'): const NumToDouble(),
-    index.getProcedure('dart:core', 'num', 'toInt'): const NumToInt(),
-    index.getProcedure('dart:core', 'num', '=='): const NumComparison(
+    index.getProcedure('raya:core', 'num', '/'): const NumDiv(),
+    index.getProcedure('raya:core', 'num', 'toDouble'): const NumToDouble(),
+    index.getProcedure('raya:core', 'num', 'toInt'): const NumToInt(),
+    index.getProcedure('raya:core', 'num', '=='): const NumComparison(
       ComparisonOpcode.intEqual,
       ComparisonOpcode.doubleEqual,
     ),
-    index.getProcedure('dart:core', 'num', '<'): const NumComparison(
+    index.getProcedure('raya:core', 'num', '<'): const NumComparison(
       ComparisonOpcode.intLess,
       ComparisonOpcode.doubleLess,
     ),
-    index.getProcedure('dart:core', 'num', '<='): const NumComparison(
+    index.getProcedure('raya:core', 'num', '<='): const NumComparison(
       ComparisonOpcode.intLessOrEqual,
       ComparisonOpcode.doubleLessOrEqual,
     ),
-    index.getProcedure('dart:core', 'num', '>'): const NumComparison(
+    index.getProcedure('raya:core', 'num', '>'): const NumComparison(
       ComparisonOpcode.intGreater,
       ComparisonOpcode.doubleGreater,
     ),
-    index.getProcedure('dart:core', 'num', '>='): const NumComparison(
+    index.getProcedure('raya:core', 'num', '>='): const NumComparison(
       ComparisonOpcode.intGreaterOrEqual,
       ComparisonOpcode.doubleGreaterOrEqual,
     ),
-    index.getProcedure('dart:core', 'int', '|'): const BinaryIntOp(
+    index.getProcedure('raya:core', 'int', '|'): const BinaryIntOp(
       BinaryIntOpcode.bitOr,
     ),
-    index.getProcedure('dart:core', 'int', '&'): const BinaryIntOp(
+    index.getProcedure('raya:core', 'int', '&'): const BinaryIntOp(
       BinaryIntOpcode.bitAnd,
     ),
-    index.getProcedure('dart:core', 'int', '^'): const BinaryIntOp(
+    index.getProcedure('raya:core', 'int', '^'): const BinaryIntOp(
       BinaryIntOpcode.bitXor,
     ),
-    index.getProcedure('dart:core', 'int', '<<'): const BinaryIntOp(
+    index.getProcedure('raya:core', 'int', '<<'): const BinaryIntOp(
       BinaryIntOpcode.shiftLeft,
     ),
-    index.getProcedure('dart:core', 'int', '>>'): const BinaryIntOp(
+    index.getProcedure('raya:core', 'int', '>>'): const BinaryIntOp(
       BinaryIntOpcode.shiftRight,
     ),
-    index.getProcedure('dart:core', 'int', '>>>'): const BinaryIntOp(
+    index.getProcedure('raya:core', 'int', '>>>'): const BinaryIntOp(
       BinaryIntOpcode.unsignedShiftRight,
     ),
-    index.getProcedure('dart:core', 'int', 'unary-'): const UnaryIntOp(
+    index.getProcedure('raya:core', 'int', 'unary-'): const UnaryIntOp(
       UnaryIntOpcode.neg,
     ),
-    index.getProcedure('dart:core', 'int', '~'): const UnaryIntOp(
+    index.getProcedure('raya:core', 'int', '~'): const UnaryIntOp(
       UnaryIntOpcode.bitNot,
     ),
-    index.getProcedure('dart:core', 'int', 'abs'): const UnaryIntOp(
+    index.getProcedure('raya:core', 'int', 'abs'): const UnaryIntOp(
       UnaryIntOpcode.abs,
     ),
-    index.getProcedure('dart:core', 'double', '+'): const BinaryDoubleOp(
+    index.getProcedure('raya:core', 'double', '+'): const BinaryDoubleOp(
       BinaryDoubleOpcode.add,
     ),
-    index.getProcedure('dart:core', 'double', '-'): const BinaryDoubleOp(
+    index.getProcedure('raya:core', 'double', '-'): const BinaryDoubleOp(
       BinaryDoubleOpcode.sub,
     ),
-    index.getProcedure('dart:core', 'double', '*'): const BinaryDoubleOp(
+    index.getProcedure('raya:core', 'double', '*'): const BinaryDoubleOp(
       BinaryDoubleOpcode.mul,
     ),
-    index.getProcedure('dart:core', 'double', '%'): const BinaryDoubleOp(
+    index.getProcedure('raya:core', 'double', '%'): const BinaryDoubleOp(
       BinaryDoubleOpcode.mod,
     ),
-    index.getProcedure('dart:core', 'double', '/'): const BinaryDoubleOp(
+    index.getProcedure('raya:core', 'double', '/'): const BinaryDoubleOp(
       BinaryDoubleOpcode.div,
     ),
-    index.getProcedure('dart:core', 'double', '~/'): const BinaryDoubleOp(
+    index.getProcedure('raya:core', 'double', '~/'): const BinaryDoubleOp(
       BinaryDoubleOpcode.truncatingDiv,
     ),
-    index.getProcedure('dart:core', 'double', 'remainder'):
+    index.getProcedure('raya:core', 'double', 'remainder'):
         const BinaryDoubleOp(BinaryDoubleOpcode.rem),
-    index.getProcedure('dart:core', 'double', 'unary-'): const UnaryDoubleOp(
+    index.getProcedure('raya:core', 'double', 'unary-'): const UnaryDoubleOp(
       UnaryDoubleOpcode.neg,
     ),
-    index.getProcedure('dart:core', 'double', 'abs'): const UnaryDoubleOp(
+    index.getProcedure('raya:core', 'double', 'abs'): const UnaryDoubleOp(
       UnaryDoubleOpcode.abs,
     ),
-    index.getProcedure('dart:core', 'double', 'round'): const UnaryDoubleOp(
+    index.getProcedure('raya:core', 'double', 'round'): const UnaryDoubleOp(
       UnaryDoubleOpcode.round,
     ),
-    index.getProcedure('dart:core', 'double', 'ceil'): const UnaryDoubleOp(
+    index.getProcedure('raya:core', 'double', 'ceil'): const UnaryDoubleOp(
       UnaryDoubleOpcode.ceil,
     ),
-    index.getProcedure('dart:core', 'double', 'floor'): const UnaryDoubleOp(
+    index.getProcedure('raya:core', 'double', 'floor'): const UnaryDoubleOp(
       UnaryDoubleOpcode.floor,
     ),
-    index.getProcedure('dart:core', 'double', 'truncate'): const UnaryDoubleOp(
+    index.getProcedure('raya:core', 'double', 'truncate'): const UnaryDoubleOp(
       UnaryDoubleOpcode.truncate,
     ),
-    index.getProcedure('dart:core', 'double', 'roundToDouble'):
+    index.getProcedure('raya:core', 'double', 'roundToDouble'):
         const UnaryDoubleOp(UnaryDoubleOpcode.roundToDouble),
-    index.getProcedure('dart:core', 'double', 'ceilToDouble'):
+    index.getProcedure('raya:core', 'double', 'ceilToDouble'):
         const UnaryDoubleOp(UnaryDoubleOpcode.ceilToDouble),
-    index.getProcedure('dart:core', 'double', 'floorToDouble'):
+    index.getProcedure('raya:core', 'double', 'floorToDouble'):
         const UnaryDoubleOp(UnaryDoubleOpcode.floorToDouble),
-    index.getProcedure('dart:core', 'double', 'truncateToDouble'):
+    index.getProcedure('raya:core', 'double', 'truncateToDouble'):
         const UnaryDoubleOp(UnaryDoubleOpcode.truncateToDouble),
   };
 
   late final instanceGetters = <ast.Member, RecognizedCallMatcher>{
-    index.getProcedure('dart:core', 'int', 'get:sign'): const UnaryIntOp(
+    index.getProcedure('raya:core', 'int', 'get:sign'): const UnaryIntOp(
       UnaryIntOpcode.sign,
     ),
-    index.getProcedure('dart:core', 'double', 'get:sign'): const UnaryDoubleOp(
+    index.getProcedure('raya:core', 'double', 'get:sign'): const UnaryDoubleOp(
       UnaryDoubleOpcode.sign,
     ),
   };

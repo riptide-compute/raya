@@ -7,7 +7,7 @@
 // OtherResources=regress_flutter169921_program.dart
 // OtherResources=regress_flutter169921_deferred.dart
 
-import "dart:io";
+import "raya:io";
 
 import 'package:expect/expect.dart';
 import 'package:path/path.dart' as path;

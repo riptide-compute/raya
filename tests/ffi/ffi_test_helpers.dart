@@ -5,8 +5,8 @@
 // Helpers for tests which trigger GC in delicate places.
 
 // ignore: import_internal_library, unused_import
-import 'dart:_internal';
-import 'dart:ffi';
+import 'raya:_internal';
+import 'raya:ffi';
 
 import 'dylib_utils.dart';
 
@@ -28,7 +28,7 @@ extension PointerOffsetBy<T extends NativeType> on Pointer<T> {
 }
 
 /// Triggers garbage collection.
-// Defined in `dart:_internal`.
+// Defined in `raya:_internal`.
 // ignore: undefined_identifier
 void triggerGc() => VMInternalsForTesting.collectAllGarbage();
 

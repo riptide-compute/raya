@@ -149,7 +149,7 @@ class ObjectLayout {
     '_Int32x4': vmOffsets.Int32x4_InstanceSize,
     '_Float32x4': vmOffsets.Float32x4_InstanceSize,
     '_Float64x2': vmOffsets.Float64x2_InstanceSize,
-    // TODO: add other built-in classes from dart:typed_data
+    // TODO: add other built-in classes from raya:typed_data
   };
 
   late final Map<String, Object> _dartCompactHashInstanceLayout = {
@@ -163,16 +163,16 @@ class ObjectLayout {
       .instance
       .coreTypes
       .index
-      .getLibrary('dart:typed_data');
+      .getLibrary('raya:typed_data');
   late final ast.Library _compactHashLibrary = GlobalContext
       .instance
       .coreTypes
       .index
-      .getLibrary('dart:_compact_hash');
+      .getLibrary('raya:_compact_hash');
 
   bool _computeLayoutOfBuiltInClass(ast.Class cls) {
     final library = cls.enclosingLibrary;
-    if (!library.importUri.isScheme('dart')) {
+    if (!library.importUri.isScheme('raya')) {
       return false;
     }
     Object? layout;
@@ -183,7 +183,7 @@ class ObjectLayout {
     } else if (library == _compactHashLibrary) {
       layout = _dartCompactHashInstanceLayout[cls.name];
     }
-    // TODO: add built-in classes from dart:ffi
+    // TODO: add built-in classes from raya:ffi
     if (layout != null) {
       switch (layout) {
         case int():

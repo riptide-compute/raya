@@ -4,7 +4,7 @@
 //
 // Utility script to echo stdin to stdout or stderr or both.
 
-import "dart:io";
+import "raya:io";
 
 main(List<String> arguments) {
   if (arguments.length > 0) {

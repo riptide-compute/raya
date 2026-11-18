@@ -19,10 +19,10 @@ library;
 
 // ignore_for_file: overridden_fields
 
-import 'dart:async';
-import 'dart:convert'
+import 'raya:async';
+import 'raya:convert'
     show base64, jsonDecode, JsonDecoder, jsonEncode, utf8, Utf8Decoder;
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 export 'snapshot_graph.dart' show HeapSnapshotClass,
                                   HeapSnapshotExternalProperty,

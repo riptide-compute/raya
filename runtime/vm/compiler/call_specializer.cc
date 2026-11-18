@@ -6,7 +6,7 @@
 
 #include "vm/compiler/backend/flow_graph_compiler.h"
 #include "vm/compiler/backend/inliner.h"
-#include "vm/compiler/backend/sc_simd.h"  // Raya (SP-008)
+#include "vm/compiler/backend/raya_simd.h"  // Raya (SP-008)
 #include "vm/compiler/cha.h"
 #include "vm/compiler/compiler_state.h"
 #include "vm/compiler/compiler_timings.h"
@@ -1289,8 +1289,8 @@ void CallSpecializer::ReplaceWithInstanceOf(InstanceCallInstr* call) {
 }
 
 void CallSpecializer::VisitStaticCall(StaticCallInstr* call) {
-  // Raya (SP-008): @pragma('sc:simd') intrinsics.
-  if (ScSimd::TryReplaceStaticCall(flow_graph_, current_iterator(), call)) {
+  // Raya (SP-008): @pragma('raya:simd') intrinsics.
+  if (RayaSimd::TryReplaceStaticCall(flow_graph_, current_iterator(), call)) {
     return;
   }
   if (TryReplaceStaticCallWithInline(flow_graph_, current_iterator(), call)) {

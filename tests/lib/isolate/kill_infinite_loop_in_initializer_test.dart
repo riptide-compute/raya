@@ -5,7 +5,7 @@
 // Regression test against out-of-band messages being blocked during lazy
 // static field initialization.
 
-import "dart:isolate";
+import "raya:isolate";
 
 import "package:expect/async_helper.dart";
 

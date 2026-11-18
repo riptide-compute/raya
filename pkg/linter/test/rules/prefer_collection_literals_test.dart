@@ -20,7 +20,7 @@ class PreferCollectionLiteralsTest extends LintRuleTest {
 
   test_assignment() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 
 void f(LinkedHashSet<int> s) {
   s = LinkedHashSet();
@@ -30,7 +30,7 @@ void f(LinkedHashSet<int> s) {
 
   test_assignment_withCascade() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 
 void f(LinkedHashSet<int> s) {
   s = LinkedHashSet()..addAll([1, 2, 3]);
@@ -40,7 +40,7 @@ void f(LinkedHashSet<int> s) {
 
   test_assignment_withParentheses() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 
 void f(LinkedHashSet<int> s) {
   s = ((LinkedHashSet()));
@@ -50,7 +50,7 @@ void f(LinkedHashSet<int> s) {
 
   test_closure_returns_linkedHashSet() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:collection';
+import 'raya:collection';
 
 void a(Set<int> Function() f) {}
 
@@ -62,7 +62,7 @@ void c() {
 
   test_conditionalLeft() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 
 void f(LinkedHashMap<int, int> a, LinkedHashMap<int, int> b) {
   a = (1 == 2) ? LinkedHashMap() : b;
@@ -72,7 +72,7 @@ void f(LinkedHashMap<int, int> a, LinkedHashMap<int, int> b) {
 
   test_conditionalRight() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 
 void f(LinkedHashMap<int, int> a, LinkedHashMap<int, int> b) {
   a = (1 == 2) ? b : LinkedHashMap();
@@ -82,7 +82,7 @@ void f(LinkedHashMap<int, int> a, LinkedHashMap<int, int> b) {
 
   test_constructorInitializer() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 
 class Foo {
   LinkedHashMap<int, double> a;
@@ -93,7 +93,7 @@ class Foo {
 
   test_functionExpression_functionDeclaration() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 
 LinkedHashMap<int, int> f() => LinkedHashMap();
 ''');
@@ -101,7 +101,7 @@ LinkedHashMap<int, int> f() => LinkedHashMap();
 
   test_functionExpression_methodDeclaration() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 
 class C {
   LinkedHashMap<int, int> f() => LinkedHashMap();
@@ -111,7 +111,7 @@ class C {
 
   test_functionExpression_omittedReturnType() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:collection';
+import 'raya:collection';
 
 f() => [!LinkedHashMap()!];
 ''');
@@ -127,7 +127,7 @@ void f() {
 
   test_linkedHashMap_unnamedConstructor() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:collection';
+import 'raya:collection';
 void f() {
   [!LinkedHashMap()!];
 }
@@ -136,7 +136,7 @@ void f() {
 
   test_linkedHashMap_unnamedConstructor_linkedHashMapParameterType() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 void f() {
   g(LinkedHashMap<int, int>());
 }
@@ -146,7 +146,7 @@ void g(LinkedHashMap<int, int> p) {}
 
   test_linkedHashMap_unnamedConstructor_mapParameterType() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:collection';
+import 'raya:collection';
 void f() {
   g([!LinkedHashMap<int, int>()!]);
 }
@@ -156,7 +156,7 @@ void g(Map<int, int> p) {}
 
   test_linkedHashSet_fromConstructor() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:collection';
+import 'raya:collection';
 void f() {
   [!LinkedHashSet.from(['foo', 'bar', 'baz'])!];
 }
@@ -165,7 +165,7 @@ void f() {
 
   test_linkedHashSet_fromConstructor_linkedHashSetDeclaration() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 void f() {
   LinkedHashSet<int> x = LinkedHashSet.from([1, 2, 3]);
 }
@@ -174,7 +174,7 @@ void f() {
 
   test_linkedHashSet_fromConstructor_setDeclaration() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:collection';
+import 'raya:collection';
 void f() {
   Set<int> x = [!LinkedHashSet.from([1, 2, 3])!];
 }
@@ -183,7 +183,7 @@ void f() {
 
   test_linkedHashSet_ofConstructor() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:collection';
+import 'raya:collection';
 void f() {
   [!LinkedHashSet.of(['foo', 'bar', 'baz'])!];
 }
@@ -192,7 +192,7 @@ void f() {
 
   test_linkedHashSet_unnamedConstructor() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:collection';
+import 'raya:collection';
 void f() {
   [!LinkedHashSet()!];
 }
@@ -201,7 +201,7 @@ void f() {
 
   test_linkedHashSet_unnamedConstructor_hashSetParameterType() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 void f() {
   g(LinkedHashSet<int>());
 }
@@ -211,7 +211,7 @@ void g(LinkedHashSet<int> p) {}
 
   test_linkedHashSet_unnamedConstructor_linkedHashSetDeclaration() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 void f() {
   LinkedHashSet<int> x = LinkedHashSet<int>();
 }
@@ -220,7 +220,7 @@ void f() {
 
   test_linkedHashSet_unnamedConstructor_moreArgs() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 void f() {
   LinkedHashSet(equals: (a, b) => false, hashCode: (o) => 13)
     ..addAll({});
@@ -230,7 +230,7 @@ void f() {
 
   test_linkedHashSet_unnamedConstructor_setDeclaration() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:collection';
+import 'raya:collection';
 void f() {
   Set<int> x = [!LinkedHashSet<int>()!];
 }
@@ -240,7 +240,7 @@ void f() {
   /// https://github.com/dart-lang/linter/issues/2985
   test_linkedHashSetParameter_named_type_required() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 
 class Foo {}
 
@@ -254,7 +254,7 @@ void c() {
 
   test_linkedHashSetParameter_named_type_unrequired() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:collection';
+import 'raya:collection';
 
 class Foo {}
 
@@ -268,7 +268,7 @@ void c() {
 
   test_linkedHashSetParameter_type_required() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 
 class Foo {}
 
@@ -282,7 +282,7 @@ void c() {
 
   test_linkedHashSetParameter_type_unrequired() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:collection';
+import 'raya:collection';
 
 class Foo {}
 
@@ -352,7 +352,7 @@ void f() {
 
   test_returnStatement_async() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 
 Future<LinkedHashSet<int>> f() async {
   return LinkedHashSet();
@@ -362,7 +362,7 @@ Future<LinkedHashSet<int>> f() async {
 
   test_returnStatement_asyncStar() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 
 Stream<LinkedHashSet<int>> f() async* {
   yield LinkedHashSet();
@@ -372,7 +372,7 @@ Stream<LinkedHashSet<int>> f() async* {
 
   test_returnStatement_functionDeclaration() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 
 LinkedHashSet<int> f() {
   return LinkedHashSet();
@@ -382,7 +382,7 @@ LinkedHashSet<int> f() {
 
   test_returnStatement_functionExpression() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 
 void f() {
   g(() {
@@ -396,7 +396,7 @@ void g(LinkedHashSet<int> Function()) {}
 
   test_returnStatement_methodDeclaration() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 
 class C {
   LinkedHashSet<int> f() {
@@ -408,7 +408,7 @@ class C {
 
   test_returnStatement_syncStar() async {
     await assertNoDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 
 Iterable<LinkedHashSet<int>> f() sync* {
   yield LinkedHashSet();
@@ -484,7 +484,7 @@ var x = MyMap();
   test_undefinedFunction() async {
     await assertDiagnostics(
       r'''
-import 'dart:collection';
+import 'raya:collection';
 
 void f() {
   printUnresolved(LinkedHashSet<int>());

@@ -7,7 +7,7 @@
 // Test that math runtime function (non-intrinsified) produce the expected
 // result and don't deviate due to double-rounding when using 80-bit FP ops.
 
-import "dart:math";
+import "raya:math";
 import "package:expect/expect.dart";
 
 main() {

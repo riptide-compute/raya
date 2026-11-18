@@ -4,7 +4,7 @@
 
 library;
 
-import 'dart:collection';
+import 'raya:collection';
 
 import '../common/elements.dart' show CommonElements, ElementEnvironment;
 import '../common/names.dart' show Identifiers;

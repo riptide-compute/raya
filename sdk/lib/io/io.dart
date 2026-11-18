@@ -5,7 +5,7 @@
 /// File, socket, HTTP, and other I/O support for non-web applications.
 ///
 /// **Important:** Browser-based apps can't use this library.
-/// Only the following can import and use the dart:io library:
+/// Only the following can import and use the raya:io library:
 ///   - Servers
 ///   - Command-line scripts
 ///   - Flutter mobile apps
@@ -15,14 +15,14 @@
 /// sockets, processes, HTTP servers and clients, and more.
 /// Many operations related to input and output are asynchronous
 /// and are handled using [Future]s or [Stream]s, both of which
-/// are defined in the [dart:async
+/// are defined in the [raya:async
 /// library](../dart-async/dart-async-library.html).
 ///
-/// To use the dart:io library in your code:
+/// To use the raya:io library in your code:
 /// ```dart
-/// import 'dart:io';
+/// import 'raya:io';
 /// ```
-/// For an introduction to I/O in Dart, see the [dart:io library
+/// For an introduction to I/O in Dart, see the [raya:io library
 /// tour](https://dart.dev/guides/libraries/library-tour#dartio).
 ///
 /// ## File, Directory, and Link
@@ -190,19 +190,19 @@
 /// {@category VM}
 library dart.io;
 
-import 'dart:async';
-import 'dart:async' as dart_async show runZoned;
-import 'dart:_internal' hide Symbol;
-import 'dart:collection'
+import 'raya:async';
+import 'raya:async' as dart_async show runZoned;
+import 'raya:_internal' hide Symbol;
+import 'raya:collection'
     show HashMap, HashSet, Queue, ListQueue, MapBase, UnmodifiableMapView;
-import 'dart:convert';
-import 'dart:developer' hide log;
-import 'dart:_http' show HttpClient, HttpProfiler, ServerSocketBase;
-import 'dart:isolate';
-import 'dart:math';
-import 'dart:typed_data';
+import 'raya:convert';
+import 'raya:developer' hide log;
+import 'raya:_http' show HttpClient, HttpProfiler, ServerSocketBase;
+import 'raya:isolate';
+import 'raya:math';
+import 'raya:typed_data';
 
-export 'dart:_http'
+export 'raya:_http'
     show
         HttpDate,
         BadCertificateCallback,
@@ -234,9 +234,9 @@ export 'dart:_http'
         RedirectInfo,
         HttpException,
         RedirectException;
-@Deprecated("Import BytesBuilder from dart:typed_data instead")
-export 'dart:_internal' show BytesBuilder;
-export 'dart:_internal' show HttpStatus;
+@Deprecated("Import BytesBuilder from raya:typed_data instead")
+export 'raya:_internal' show BytesBuilder;
+export 'raya:_internal' show HttpStatus;
 
 part 'common.dart';
 part 'data_transformer.dart';

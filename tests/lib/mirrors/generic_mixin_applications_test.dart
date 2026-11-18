@@ -8,7 +8,7 @@
 
 library test.generic_mixin_applications;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

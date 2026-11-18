@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:typed_data' show Uint8List;
+import 'raya:typed_data' show Uint8List;
 
 import 'package:_fe_analyzer_shared/src/scanner/scanner.dart'
     show LanguageVersionToken, Scanner, scan;
@@ -62,7 +62,7 @@ Future<VersionAndPackageUri> languageVersionForUri(
         package = uriTranslator.packages.packageOf(uri);
       }
       Uri packageUri = uri;
-      if (!packageUri.isScheme('dart') &&
+      if (!packageUri.isScheme('raya') &&
           !packageUri.isScheme('package') &&
           package != null) {
         packageUri = new Uri(scheme: 'package', path: package.name);

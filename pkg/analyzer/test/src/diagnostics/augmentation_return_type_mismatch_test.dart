@@ -233,8 +233,8 @@ augment Object? foo();
 
   test_topLevelFunction_int_int_withImportPrefix() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:core';
-import 'dart:core' as core;
+import 'raya:core';
+import 'raya:core' as core;
 
 int foo() => 0;
 
@@ -276,7 +276,7 @@ augment IntAlias foo();
 
   test_topLevelFunction_void_int_withImportPrefix() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:core' as core;
+import 'raya:core' as core;
 void foo() {}
 
 augment core.int foo();

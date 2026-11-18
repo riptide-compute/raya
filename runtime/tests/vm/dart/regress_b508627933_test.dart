@@ -4,7 +4,7 @@
 
 // Check that RawZLibFilter.process validates its arguments.
 
-import 'dart:io';
+import 'raya:io';
 import 'package:expect/expect.dart';
 
 void main() {

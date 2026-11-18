@@ -292,7 +292,7 @@ int f(num x) {
 
   Future<void> test_num_doubleAny_coreWithPrefix() async {
     await resolveTestCode('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 
 core.int f(core.num x) {
   return switch (x) {
@@ -301,7 +301,7 @@ core.int f(core.num x) {
 }
 ''');
     await assertHasFix('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 
 core.int f(core.num x) {
   return switch (x) {

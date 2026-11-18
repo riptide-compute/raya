@@ -1,4 +1,4 @@
-import "dart:async";
+import "raya:async";
 
 typedef S1<T> = dynamic;
 

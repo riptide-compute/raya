@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "dart:collection" as col;
+import "raya:collection" as col;
 
-import "dart:collection";
+import "raya:collection";
 
 static field col::LinkedListEntry<col::LinkedListEntry<dynamic>> y = throw "";
 static method main() → dynamic {}

@@ -6,8 +6,8 @@
 /// with a Dart VM Service instance.
 library;
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:devtools_shared/devtools_shared.dart' show DtdInfo;
 

@@ -54,11 +54,11 @@ class RemoveLeadingUnderscoreForLibraryPrefixesTest
 
   Future<void> test_importPrefix() async {
     await resolveTestCode('''
-import 'dart:core' as _core;
+import 'raya:core' as _core;
 _core.int i = 1;
 ''');
     await assertHasFix('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 core.int i = 1;
 ''');
   }

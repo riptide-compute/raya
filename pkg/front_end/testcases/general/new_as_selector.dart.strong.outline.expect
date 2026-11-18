@@ -34,7 +34,7 @@ library;
 //                ^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///new_as_selector.dart" as prefix1;
 import "org-dartlang-testcase:///new_as_selector.dart" deferred as prefix2 hide E;

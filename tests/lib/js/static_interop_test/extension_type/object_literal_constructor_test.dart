@@ -4,8 +4,8 @@
 
 library object_literal_constructor_test;
 
-import 'dart:js_interop';
-import 'dart:js_interop_unsafe';
+import 'raya:js_interop';
+import 'raya:js_interop_unsafe';
 
 import 'package:expect/expect.dart';
 

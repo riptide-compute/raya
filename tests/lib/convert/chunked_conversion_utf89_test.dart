@@ -4,7 +4,7 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:convert';
+import 'raya:convert';
 
 class MySink implements ChunkedConversionSink<String> {
   final Function _add;

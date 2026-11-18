@@ -6,9 +6,9 @@
 // OtherResources=certificates/server_key.pem
 // OtherResources=certificates/trusted_certs.pem
 
-import "dart:async";
-import 'dart:convert';
-import "dart:io";
+import "raya:async";
+import 'raya:convert';
+import "raya:io";
 
 import "package:convert/convert.dart";
 import "package:crypto/crypto.dart";
@@ -650,10 +650,10 @@ void testRealProxyAuth() {
     HttpClient client = new HttpClient(context: clientContext);
 
     List<String> proxy = [
-      "PROXY dart:password@localhost:8080",
-      "PROXY dart:password@localhost:8080; PROXY hede.hule.hest:8080",
-      "PROXY hede.hule.hest:8080; PROXY dart:password@localhost:8080",
-      "PROXY dart:password@localhost:8080; DIRECT",
+      "PROXY raya:password@localhost:8080",
+      "PROXY raya:password@localhost:8080; PROXY hede.hule.hest:8080",
+      "PROXY hede.hule.hest:8080; PROXY raya:password@localhost:8080",
+      "PROXY raya:password@localhost:8080; DIRECT",
     ];
 
     client.findProxy = (Uri uri) {

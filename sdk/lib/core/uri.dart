@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:core";
+part of "raya:core";
 
 // Frequently used character codes.
 const int _SPACE = 0x20;
@@ -100,7 +100,7 @@ const String _hexDigits = "0123456789ABCDEF";
 /// ```
 ///
 /// **See also:**
-/// * [URIs][uris] in the [introduction to `dart:core`][libtour]
+/// * [URIs][uris] in the [introduction to `raya:core`][libtour]
 /// * [RFC-3986](https://tools.ietf.org/html/rfc3986)
 /// * [RFC-2396](https://tools.ietf.org/html/rfc2396)
 /// * [RFC-2045](https://tools.ietf.org/html/rfc2045)

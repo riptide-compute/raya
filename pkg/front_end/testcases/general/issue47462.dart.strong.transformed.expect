@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef MyList<T extends core::num> = core::List<T>;
 static method main() → dynamic {

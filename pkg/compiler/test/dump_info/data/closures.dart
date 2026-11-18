@@ -142,37 +142,37 @@ class Class1<T> {
 }],
    holding=[
     {"id":"field/memory:sdk/tests/web/native/main.dart::Class1.field"},
-    {"id":"function/dart:_late_helper::throwLateFieldADI"},
-    {"id":"function/dart:_rti::Rti._bind"},
-    {"id":"function/dart:_rti::Rti._eval"},
-    {"id":"function/dart:_rti::_arrayInstanceType"},
-    {"id":"function/dart:_rti::_asBool"},
-    {"id":"function/dart:_rti::_asBoolQ"},
-    {"id":"function/dart:_rti::_asDouble"},
-    {"id":"function/dart:_rti::_asDoubleQ"},
-    {"id":"function/dart:_rti::_asInt"},
-    {"id":"function/dart:_rti::_asIntQ"},
-    {"id":"function/dart:_rti::_asNum"},
-    {"id":"function/dart:_rti::_asNumQ"},
-    {"id":"function/dart:_rti::_asObject"},
-    {"id":"function/dart:_rti::_asString"},
-    {"id":"function/dart:_rti::_asStringQ"},
-    {"id":"function/dart:_rti::_asTop"},
-    {"id":"function/dart:_rti::_generalAsCheckImplementation"},
-    {"id":"function/dart:_rti::_generalIsTestImplementation"},
-    {"id":"function/dart:_rti::_generalNullableAsCheckImplementation"},
-    {"id":"function/dart:_rti::_generalNullableIsTestImplementation"},
-    {"id":"function/dart:_rti::_installSpecializedAsCheck"},
-    {"id":"function/dart:_rti::_installSpecializedIsTest"},
-    {"id":"function/dart:_rti::_instanceType"},
-    {"id":"function/dart:_rti::_isBool"},
-    {"id":"function/dart:_rti::_isInt"},
-    {"id":"function/dart:_rti::_isNum"},
-    {"id":"function/dart:_rti::_isObject"},
-    {"id":"function/dart:_rti::_isString"},
-    {"id":"function/dart:_rti::_isTop"},
-    {"id":"function/dart:_rti::findType"},
-    {"id":"function/dart:_rti::instanceType"}]
+    {"id":"function/raya:_late_helper::throwLateFieldADI"},
+    {"id":"function/raya:_rti::Rti._bind"},
+    {"id":"function/raya:_rti::Rti._eval"},
+    {"id":"function/raya:_rti::_arrayInstanceType"},
+    {"id":"function/raya:_rti::_asBool"},
+    {"id":"function/raya:_rti::_asBoolQ"},
+    {"id":"function/raya:_rti::_asDouble"},
+    {"id":"function/raya:_rti::_asDoubleQ"},
+    {"id":"function/raya:_rti::_asInt"},
+    {"id":"function/raya:_rti::_asIntQ"},
+    {"id":"function/raya:_rti::_asNum"},
+    {"id":"function/raya:_rti::_asNumQ"},
+    {"id":"function/raya:_rti::_asObject"},
+    {"id":"function/raya:_rti::_asString"},
+    {"id":"function/raya:_rti::_asStringQ"},
+    {"id":"function/raya:_rti::_asTop"},
+    {"id":"function/raya:_rti::_generalAsCheckImplementation"},
+    {"id":"function/raya:_rti::_generalIsTestImplementation"},
+    {"id":"function/raya:_rti::_generalNullableAsCheckImplementation"},
+    {"id":"function/raya:_rti::_generalNullableIsTestImplementation"},
+    {"id":"function/raya:_rti::_installSpecializedAsCheck"},
+    {"id":"function/raya:_rti::_installSpecializedIsTest"},
+    {"id":"function/raya:_rti::_instanceType"},
+    {"id":"function/raya:_rti::_isBool"},
+    {"id":"function/raya:_rti::_isInt"},
+    {"id":"function/raya:_rti::_isNum"},
+    {"id":"function/raya:_rti::_isObject"},
+    {"id":"function/raya:_rti::_isString"},
+    {"id":"function/raya:_rti::_isTop"},
+    {"id":"function/raya:_rti::findType"},
+    {"id":"function/raya:_rti::instanceType"}]
   */
   var field = () => T;
   /*member: Class1.funcField:
@@ -190,7 +190,7 @@ class Class1<T> {
 }],
    holding=[
     {"id":"field/memory:sdk/tests/web/native/main.dart::Class1.funcField"},
-    {"id":"function/dart:_late_helper::throwLateFieldADI"}]
+    {"id":"function/raya:_late_helper::throwLateFieldADI"}]
   */
   var funcField;
 
@@ -254,8 +254,8 @@ class Class1<T> {
   "functionKind": 2
 }],
    holding=[
-    {"id":"function/dart:_rti::Rti._eval"},
-    {"id":"function/dart:_rti::_setArrayType"},
+    {"id":"function/raya:_rti::Rti._eval"},
+    {"id":"function/raya:_rti::_setArrayType"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.field.Class1_field_closure.call"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.field.Class1_field_closure.call"}]
   */
@@ -294,8 +294,8 @@ class Class1<T> {
   "functionKind": 3
 }],
    holding=[
-    {"id":"function/dart:_rti::Rti._eval"},
-    {"id":"function/dart:_rti::_setArrayType"},
+    {"id":"function/raya:_rti::Rti._eval"},
+    {"id":"function/raya:_rti::_setArrayType"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.field.Class1_field_closure.call"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.field.Class1_field_closure.call"}]
   */
@@ -384,7 +384,7 @@ class Class1<T> {
   "functionKind": 2
 }],
    holding=[
-    {"id":"function/dart:_rti::_setArrayType"},
+    {"id":"function/raya:_rti::_setArrayType"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.Class1.fact2.Class1_Class1$fact2_closure.call"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.Class1.fact2.Class1_Class1$fact2_closure.call"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.Class1.setFunc"}]
@@ -475,7 +475,7 @@ class Class1<T> {
   "functionKind": 2
 }],
    holding=[
-    {"id":"function/dart:_rti::_setArrayType"},
+    {"id":"function/raya:_rti::_setArrayType"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.method2.Class1_method2_closure.call"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.method2.Class1_method2_closure.call"}]
   */
@@ -567,7 +567,7 @@ class Class1<T> {
   "functionKind": 2
 }],
    holding=[
-    {"id":"function/dart:_rti::_setArrayType"},
+    {"id":"function/raya:_rti::_setArrayType"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.method4.Class1_method4_closure.call"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.method4.Class1_method4_closure.call"}]
   */
@@ -669,8 +669,8 @@ class Class1<T> {
   "functionKind": 2
 }],
    holding=[
-    {"id":"function/dart:_rti::_setArrayType"},
-    {"id":"function/dart:_rti::findType"},
+    {"id":"function/raya:_rti::_setArrayType"},
+    {"id":"function/raya:_rti::findType"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.method5.Class1_method5_local.call"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.method5.Class1_method5_local.call"}]
   */
@@ -848,8 +848,8 @@ class Class1<T> {
   "functionKind": 2
 }],
    holding=[
-    {"id":"function/dart:_rti::_setArrayType"},
-    {"id":"function/dart:_rti::findType"},
+    {"id":"function/raya:_rti::_setArrayType"},
+    {"id":"function/raya:_rti::findType"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.method6.Class1_method6_closure.call"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.method6.Class1_method6_closure.call"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.method6.Class1_method6_local.call"},
@@ -950,7 +950,7 @@ class Class1<T> {
   "functionKind": 2
 }],
    holding=[
-    {"id":"function/dart:_rti::_setArrayType"},
+    {"id":"function/raya:_rti::_setArrayType"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.staticMethod2.Class1_staticMethod2_closure.call"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.staticMethod2.Class1_staticMethod2_closure.call"}]
   */
@@ -1052,8 +1052,8 @@ class Class1<T> {
   "functionKind": 2
 }],
    holding=[
-    {"id":"function/dart:_rti::_setArrayType"},
-    {"id":"function/dart:_rti::findType"},
+    {"id":"function/raya:_rti::_setArrayType"},
+    {"id":"function/raya:_rti::findType"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.staticMethod3.Class1_staticMethod3_local.call"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.staticMethod3.Class1_staticMethod3_local.call"}]
   */
@@ -1231,8 +1231,8 @@ class Class1<T> {
   "functionKind": 2
 }],
    holding=[
-    {"id":"function/dart:_rti::_setArrayType"},
-    {"id":"function/dart:_rti::findType"},
+    {"id":"function/raya:_rti::_setArrayType"},
+    {"id":"function/raya:_rti::findType"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.staticMethod4.Class1_staticMethod4_closure.call"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.staticMethod4.Class1_staticMethod4_closure.call"},
     {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.staticMethod4.Class1_staticMethod4_local.call"},
@@ -1335,7 +1335,7 @@ topLevelMethod1<S>() => S;
   "functionKind": 2
 }],
  holding=[
-  {"id":"function/dart:_rti::_setArrayType"},
+  {"id":"function/raya:_rti::_setArrayType"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::topLevelMethod2.topLevelMethod2_closure.call"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::topLevelMethod2.topLevelMethod2_closure.call"}]
 */
@@ -1437,8 +1437,8 @@ topLevelMethod2<S>() {
   "functionKind": 2
 }],
  holding=[
-  {"id":"function/dart:_rti::_setArrayType"},
-  {"id":"function/dart:_rti::findType"},
+  {"id":"function/raya:_rti::_setArrayType"},
+  {"id":"function/raya:_rti::findType"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::topLevelMethod3.topLevelMethod3_local.call"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::topLevelMethod3.topLevelMethod3_local.call"}]
 */
@@ -1616,8 +1616,8 @@ topLevelMethod3() {
   "functionKind": 2
 }],
  holding=[
-  {"id":"function/dart:_rti::_setArrayType"},
-  {"id":"function/dart:_rti::findType"},
+  {"id":"function/raya:_rti::_setArrayType"},
+  {"id":"function/raya:_rti::findType"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::topLevelMethod4.topLevelMethod4_closure.call"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::topLevelMethod4.topLevelMethod4_closure.call"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::topLevelMethod4.topLevelMethod4_local.call"},
@@ -1728,7 +1728,7 @@ topLevelMethod4<S>() {
   "functionKind": 2
 }],
  holding=[
-  {"id":"function/dart:_rti::_setArrayType"},
+  {"id":"function/raya:_rti::_setArrayType"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::twoLocals.twoLocals_local1.call"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::twoLocals.twoLocals_local1.call"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::twoLocals.twoLocals_local2.call"},
@@ -1834,7 +1834,7 @@ dynamic twoLocals() {
   "functionKind": 2
 }],
  holding=[
-  {"id":"function/dart:_rti::_setArrayType"},
+  {"id":"function/raya:_rti::_setArrayType"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::nested.nested_nested1.call"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::nested.nested_nested1.call"}]
 */
@@ -1976,8 +1976,8 @@ dynamic nested() {
   "functionKind": 2
 }],
  holding=[
-  {"id":"function/dart:_rti::_setArrayType"},
-  {"id":"function/dart:core::print"},
+  {"id":"function/raya:_rti::_setArrayType"},
+  {"id":"function/raya:core::print"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::nested2.nested2_local1.call"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::nested2.nested2_local1.call"}]
 */
@@ -2118,8 +2118,8 @@ dynamic nested2() {
   "functionKind": 2
 }],
  holding=[
-  {"id":"function/dart:_rti::_setArrayType"},
-  {"id":"function/dart:core::print"},
+  {"id":"function/raya:_rti::_setArrayType"},
+  {"id":"function/raya:core::print"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::siblings.siblings_local1.call"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::siblings.siblings_local1.call"}]
 */
@@ -2159,10 +2159,10 @@ dynamic siblings() {
   "functionKind": 0
 }],
  holding=[
-  {"id":"field/dart:_rti::Rti._precomputed1"},
+  {"id":"field/raya:_rti::Rti._precomputed1"},
   {"id":"field/memory:sdk/tests/web/native/main.dart::Class1.funcField"},
-  {"id":"function/dart:_rti::createRuntimeType"},
-  {"id":"function/dart:_rti::findType"},
+  {"id":"function/raya:_rti::createRuntimeType"},
+  {"id":"function/raya:_rti::findType"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.Class1"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.Class1.fact","mask":"inlined"},
   {"id":"function/memory:sdk/tests/web/native/main.dart::Class1.Class1.fact"},

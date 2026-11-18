@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class B extends self::_B&Object&M1&M2 {
   constructor •(dynamic value) → self::B

@@ -1,7 +1,7 @@
-import 'dart:async';
-import 'dart:convert';
-import 'dart:typed_data' show BytesBuilder;
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:typed_data' show BytesBuilder;
+import 'raya:io';
 
 import 'benchmarker.dart';
 

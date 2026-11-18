@@ -6,9 +6,9 @@
 // merge these two packages.
 library colors;
 
-import 'dart:convert' show jsonEncode;
+import 'raya:convert' show jsonEncode;
 
-import 'dart:io' show Platform, Process, ProcessResult, stderr, stdout;
+import 'raya:io' show Platform, Process, ProcessResult, stderr, stdout;
 
 /// ANSI/xterm termcap for setting default colors. Output from Unix
 /// command-line program `tput op`.
@@ -119,7 +119,7 @@ void Function(String) printEnableColorsReason = (_) {};
 /// Note: do not call this method directly, as it is expensive to
 /// compute. Instead, use [enableColors].
 bool _computeEnableColors() {
-  if (const bool.fromEnvironment('dart.library.js_interop')) {
+  if (const bool.fromEnvironment('raya.library.js_interop')) {
     printEnableColorsReason("Not enabling colors when compiled for web.");
     return false;
   }

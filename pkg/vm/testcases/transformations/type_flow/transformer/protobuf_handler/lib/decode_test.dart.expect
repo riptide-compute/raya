@@ -4,7 +4,7 @@ import "generated/foo.pb.dart" as pb;
 import "package:test_core/src/scaffolding.dart" as sca;
 import "package:matcher/src/expect/expect.dart" as exp;
 import "package:protobuf/src/protobuf/pb_map.dart" as pb_;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "file:pkg/vm/testcases/transformations/type_flow/transformer/protobuf_handler/lib/generated/foo.pb.dart";
 import "package:matcher/src/expect/expect.dart";
@@ -18,16 +18,16 @@ import "package:matcher/src/equals_matcher.dart";
 import "package:matcher/src/operator_matchers.dart";
 import "package:matcher/src/type_matcher.dart";
 import "package:matcher/src/core_matchers.dart";
-import "dart:async";
+import "raya:async";
 import "package:async/src/async_memoizer.dart";
 import "package:async/src/delegate/sink.dart";
 import "package:async/src/future_group.dart";
 import "package:async/src/restartable_timer.dart";
 import "package:async/src/stream_group.dart";
-import "dart:typed_data";
-import "dart:convert";
+import "raya:typed_data";
+import "raya:convert";
 import "package:meta/meta.dart";
-import "dart:collection";
+import "raya:collection";
 import "package:collection/src/equality.dart";
 import "package:collection/src/functions.dart";
 import "package:collection/src/queue_list.dart";
@@ -35,7 +35,7 @@ import "package:collection/src/union_set.dart";
 import "package:collection/src/union_set_controller.dart";
 import "package:collection/src/unmodifiable_wrappers.dart";
 import "package:collection/src/wrappers.dart";
-import "dart:math";
+import "raya:math";
 import "package:stack_trace/src/chain.dart";
 import "package:stack_trace/src/frame.dart";
 import "package:stack_trace/src/trace.dart";
@@ -62,13 +62,13 @@ static method main() → dynamic {
 library foo.pb.dart;
 import self as self;
 import "package:protobuf/src/protobuf/internal.dart" as int;
-import "dart:core" as core;
+import "raya:core" as core;
 import "package:protobuf/src/protobuf/annotations.dart" as ann;
 import "package:protobuf/src/protobuf/pb_map.dart" as pb_;
 import "../mixins.lib.dart" as lib;
 additionalExports = (int::GeneratedMessageGenericExtensions)
 
-import "dart:core" as $core;
+import "raya:core" as $core;
 import "file:pkg/vm/testcases/transformations/type_flow/transformer/protobuf_handler/lib/mixins.lib.dart" as $mixin;
 import "package:protobuf/src/protobuf/internal.dart";
 
@@ -282,7 +282,7 @@ constants  {
 }
 library mixins.lib.dart;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class MyMixin extends core::Object /*isMixinDeclaration*/  {
 }

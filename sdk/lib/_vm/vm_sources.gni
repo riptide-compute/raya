@@ -2,5 +2,5 @@
 # for details. All rights reserved. Use of this source code is governed by a
 # BSD-style license that can be found in the LICENSE file.
 
-# This file contains all sources for the dart:_vm library.
+# This file contains all sources for the raya:_vm library.
 vm_sdk_sources = [ "_vm.dart" ]

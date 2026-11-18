@@ -9,8 +9,8 @@ library hidden_import;
 import 'hidden_lib.dart';
 import 'hidden_lib.dart' as prefix;
 
-import 'dart:async';
-import 'dart:async' as prefix;
+import 'raya:async';
+import 'raya:async' as prefix;
 
 main() {
   new Future();

@@ -268,7 +268,7 @@ abstract class CssRect implements Rectangle<num> {
     return val;
   }
 
-  // TODO(jacobr): these methods are duplicated from _RectangleBase in dart:math
+  // TODO(jacobr): these methods are duplicated from _RectangleBase in raya:math
   // Ideally we would provide a RectangleMixin class that provides this
   // implementation. In an ideal world we would exp
   /** The x-coordinate of the right edge. */

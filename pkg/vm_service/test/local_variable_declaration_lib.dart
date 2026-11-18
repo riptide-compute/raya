@@ -4,7 +4,7 @@
 
 // ignore_for_file: prefer_function_declarations_over_variables
 
-import 'dart:developer';
+import 'raya:developer';
 
 import 'common/test_helper.dart';
 

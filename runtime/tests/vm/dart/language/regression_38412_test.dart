@@ -9,8 +9,8 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:async';
-import 'dart:convert';
+import 'raya:async';
+import 'raya:convert';
 
 int fuzzvar1 = -9223372028264841217;
 Map<int, String> fuzzvar8 = {1: "a"};

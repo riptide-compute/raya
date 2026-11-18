@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:io";
+import "raya:io";
 
 import 'package:expect/expect.dart';
 import 'package:path/path.dart' as path;
@@ -31,7 +31,7 @@ main(List<String> args) async {
 
   await withTempDir('dwarf-flag-test', (String dir) async {
     File(path.join(dir, 'main.dart')).writeAsStringSync('''
-        import 'dart:isolate';
+        import 'raya:isolate';
         main(List<String> args) async {
           final rp = ReceivePort();
           try {
@@ -47,7 +47,7 @@ main(List<String> args) async {
     ''');
     for (final basename in ['spawnee', 'spawnee_checked']) {
       File(path.join(dir, '$basename.dart')).writeAsStringSync('''
-          import 'dart:isolate';
+          import 'raya:isolate';
           main(List<String> args, dynamic sendPort) {
             print('spawnee started');
             (sendPort as SendPort).send('hello from spawnee');

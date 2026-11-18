@@ -8,7 +8,7 @@
 // After a function is compiled in the VM, unnamed variables are renamed to
 // "var%i". But the lookup in the inner function still happens with "".
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 void main() async {
   final myInstance = MyClass();

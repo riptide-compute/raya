@@ -12,7 +12,7 @@
 # inputFile.dart
 # ```
 # and then issuing the expression compilation. It will then print stuff like
-# `DFE: request[6]: [dart:core, _OneByteString, 1, 0]` in the terminal.
+# `DFE: request[6]: [raya:core, _OneByteString, 1, 0]` in the terminal.
 
 sources: |
   void main() {
@@ -29,7 +29,7 @@ sources: |
 
 definitions: ["input"]
 # String
-definition_types: ["dart:core", "_OneByteString", "1", "0"]
+definition_types: ["raya:core", "_OneByteString", "1", "0"]
 type_definitions: []
 type_bounds: []
 type_defaults: []

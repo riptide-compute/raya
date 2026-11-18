@@ -6,7 +6,7 @@
 /// objects in cases where the name to call is not known at runtime.
 ///
 /// > [!Note]
-/// > You should usually use `dart:js_interop` instead of this library.
+/// > You should usually use `raya:js_interop` instead of this library.
 /// > To learn more, check out the
 /// > [JS interop documentation](https://dart.dev/interop/js-interop).
 ///
@@ -14,10 +14,10 @@
 /// with `@JS()` annotations.
 ///
 /// {@category Web (Legacy)}
-@Deprecated('Use dart:js_interop instead.')
+@Deprecated('Use raya:js_interop instead.')
 library dart.js_util;
 
-export 'dart:js_interop' show NullRejectionException;
+export 'raya:js_interop' show NullRejectionException;
 
 // Examples can assume:
 // class JS { const JS(); }
@@ -135,7 +135,7 @@ external num unsignedRightShift(Object? leftOperand, Object? rightOperand);
 ///
 /// ```dart
 /// // ignore: deprecated_member_use_from_same_package, deprecated_member_use
-/// import 'dart:js_util';
+/// import 'raya:js_util';
 ///
 /// // ignore: deprecated_member_use_from_same_package, deprecated_member_use
 /// import 'package:js/js.dart';

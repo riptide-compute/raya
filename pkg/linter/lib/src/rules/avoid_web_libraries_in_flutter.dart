@@ -111,9 +111,9 @@ class _Visitor extends SimpleAstVisitor<void> {
 
   bool isWebUri(String uri) {
     var uriLength = uri.length;
-    return (uriLength == 9 && uri == 'dart:html') ||
-        (uriLength == 7 && uri == 'dart:js') ||
-        (uriLength == 12 && uri == 'dart:js_util');
+    return (uriLength == 9 && uri == 'raya:html') ||
+        (uriLength == 7 && uri == 'raya:js') ||
+        (uriLength == 12 && uri == 'raya:js_util');
   }
 
   @override

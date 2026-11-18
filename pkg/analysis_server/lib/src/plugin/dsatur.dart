@@ -75,7 +75,7 @@
 /// isolate.
 library;
 
-import 'dart:math';
+import 'raya:math';
 
 import 'package:analyzer/src/analysis_options/analysis_options.dart';
 

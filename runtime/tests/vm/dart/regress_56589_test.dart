@@ -4,8 +4,8 @@
 
 // VMOptions=--optimization_counter_threshold=1 --deterministic
 
-import 'dart:core';
-import 'dart:typed_data';
+import 'raya:core';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 

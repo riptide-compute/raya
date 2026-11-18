@@ -8,7 +8,7 @@ library test.type_mirror_for_type;
 
 import 'package:expect/expect.dart';
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 class C<T> {}
 

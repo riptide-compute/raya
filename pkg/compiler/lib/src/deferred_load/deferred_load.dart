@@ -268,7 +268,7 @@
 // contains a bigger delta.)
 library;
 
-import 'dart:convert';
+import 'raya:convert';
 
 import '../../compiler_api.dart' as api show OutputType;
 import '../common.dart';

@@ -11,7 +11,7 @@ worlds:
   - entry: main.dart
     sources:
       main.dart: |
-        import "dart:ffi";
+        import "raya:ffi";
         import 'lib.dart';
         final class X extends Struct {
           external Y x1;
@@ -20,7 +20,7 @@ worlds:
           external int x3;
         }
       lib.dart: |
-        import 'dart:ffi';
+        import 'raya:ffi';
         final class Y extends Struct {
           @Uint8()
           external int y1;
@@ -37,7 +37,7 @@ worlds:
       - lib.dart
     sources:
       main.dart: |
-        import "dart:ffi";
+        import "raya:ffi";
         import 'lib.dart';
         final class X extends Struct {
           external Y x1;
@@ -46,7 +46,7 @@ worlds:
           external int x3;
         }
       lib.dart: |
-        import 'dart:ffi';
+        import 'raya:ffi';
         final class Y extends Struct {
           @Uint8()
           external int y1;

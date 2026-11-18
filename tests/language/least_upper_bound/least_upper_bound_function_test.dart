@@ -5,7 +5,7 @@
 // Test least upper bound for a Function type and a type that doesn't match
 // any of the cases for function types being subtypes of each other.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/static_type_helper.dart';
 

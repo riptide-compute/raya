@@ -136,12 +136,12 @@ extension type E(int self) {
     failTestOnErrorDiagnostic = false;
     await verifySummary(
       '''
-import 'dart:async' show Stream;
+import 'raya:async' show Stream;
 import 'package:test/test.dart' as test;
 import 'other.dart' deferred as o hide SomeClass;
 ''',
       '''
-import 'dart:async' show Stream;
+import 'raya:async' show Stream;
 import 'package:test/test.dart' as test;
 import 'package:test/other.dart' as o hide SomeClass;
 ''',

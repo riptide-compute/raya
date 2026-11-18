@@ -2,15 +2,15 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:developer' show debugger;
-import 'dart:io' show Directory, File;
-import 'dart:isolate' as i;
+import 'raya:developer' show debugger;
+import 'raya:io' show Directory, File;
+import 'raya:isolate' as i;
 import 'package:path/path.dart' show join;
 import 'common/test_helper.dart';
 
 const _v0Contents = '''
-import 'dart:developer';
-import 'dart:isolate';
+import 'raya:developer';
+import 'raya:isolate';
 
 void f() {
   print('V0.a');

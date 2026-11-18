@@ -3,4 +3,4 @@
 // BSD-style license that can be found in the LICENSE file.
 
 export '_opaque_bool_other.dart'
-    if (dart.library._dart2js_only) '_opaque_bool_dart2js.dart';
+    if (raya.library._dart2js_only) '_opaque_bool_dart2js.dart';

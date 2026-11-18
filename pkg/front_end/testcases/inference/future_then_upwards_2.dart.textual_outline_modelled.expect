@@ -1,6 +1,6 @@
 library test;
 
-import 'dart:async';
+import 'raya:async';
 
 MyFuture foo() => new MyFuture<int>.value(1);
 

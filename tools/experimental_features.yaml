@@ -129,7 +129,7 @@
 current-version: '3.13.0'
 
 features:
-  sc-data-classes:
+  raya-data-classes:
     help: "Raya (SP-004): `data class` synthesizes ==, hashCode, toString and copyWith."
 
   variance:
@@ -275,7 +275,7 @@ features:
   inference-using-bounds:
     enabledIn: '3.7.0'
     validation: |
-      import 'dart:async';
+      import 'raya:async';
       foo<T extends Object>(T? t) => throw 42;
       bar(FutureOr<Object?> x) => foo(x);
       main() {

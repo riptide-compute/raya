@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension type ET2(core::int x) {
   abstract extension-type-member representation-field get x() → core::int;

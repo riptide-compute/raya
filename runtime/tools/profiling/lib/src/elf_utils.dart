@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 /// Compute the difference between virtual address and the file offset of the
 /// TEXT section. It can be used to convert virtual addresses into

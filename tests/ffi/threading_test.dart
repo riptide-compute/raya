@@ -6,12 +6,12 @@
 //
 // VMOptions=--experimental-shared-data
 
-import 'dart:async';
-import 'dart:concurrent';
-import 'dart:ffi';
-import 'dart:io';
-import 'dart:isolate';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:concurrent';
+import 'raya:ffi';
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:typed_data';
 
 import 'package:dart_internal/isolate_group.dart' show IsolateGroup;
 import "package:expect/async_helper.dart";

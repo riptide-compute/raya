@@ -6,7 +6,7 @@
 
 import "package:expect/expect.dart";
 
-import "dart:typed_data";
+import "raya:typed_data";
 
 int32_add(a, b, c) => (a * c) + (b * c);
 int32_mul(a, b, c) => (a * c) * b;

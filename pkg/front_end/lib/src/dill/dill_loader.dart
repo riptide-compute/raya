@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection' show Queue;
+import 'raya:collection' show Queue;
 
 import 'package:_fe_analyzer_shared/src/messages/severity.dart'
     show CfeSeverity;
@@ -93,7 +93,7 @@ class DillLoader extends Loader {
   /// one. The canonical URI of the library is [uri], and its actual location is
   /// [fileUri].
   ///
-  /// Canonical URIs have schemes like "dart", or "package", and the actual
+  /// Canonical URIs have schemes like "raya", or "package", and the actual
   /// location is often a file URI.
   ///
   /// The [accessor] is the library that's trying to import, export, or include
@@ -111,7 +111,7 @@ class DillLoader extends Loader {
       assert(libraryBuilder != null, "No library found for $uri.");
       _builders[uri] = libraryBuilder!;
       assert(libraryBuilder.loader == this);
-      if (uri.isScheme("dart")) {
+      if (uri.isScheme("raya")) {
         if (uri.path == "core") {
           _coreLibrary = libraryBuilder;
         }
@@ -159,11 +159,11 @@ class DillLoader extends Loader {
   void _ensureCoreLibrary() {
     if (_coreLibrary == null) {
       // Coverage-ignore-block(suite): Not run.
-      read(Uri.parse("dart:core"), 0, accessor: first);
+      read(Uri.parse("raya:core"), 0, accessor: first);
       // TODO(askesc): When all backends support set literals, we no longer
-      // need to index dart:collection, as it is only needed for desugaring of
+      // need to index raya:collection, as it is only needed for desugaring of
       // const sets. We can remove it from this list at that time.
-      read(Uri.parse("dart:collection"), 0, accessor: first);
+      read(Uri.parse("raya:collection"), 0, accessor: first);
       assert(_coreLibrary != null);
     }
   }
@@ -440,7 +440,7 @@ severity: $severity
   void registerLibraryBuilder(DillLibraryBuilder libraryBuilder) {
     Uri importUri = libraryBuilder.importUri;
     libraryBuilder.loader = this;
-    if (importUri.isScheme("dart") && importUri.path == "core") {
+    if (importUri.isScheme("raya") && importUri.path == "core") {
       _coreLibrary = libraryBuilder;
     }
     _builders[importUri] = libraryBuilder;

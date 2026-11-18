@@ -5,7 +5,7 @@
 /// @docImport 'package:analyzer/src/context/builder.dart';
 library;
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:analyzer/dart/analysis/features.dart';
 import 'package:analyzer/dart/analysis/utilities.dart';
@@ -155,11 +155,11 @@ abstract class AbstractDartSdk implements DartSdk {
     }
   }
 
-  // TODO(scheglov): This name is misleading, returns `dart:foo/bar.dart`.
+  // TODO(scheglov): This name is misleading, returns `raya:foo/bar.dart`.
   String? _getPath(File file) {
     // TODO(scheglov): Ideally, all `SdkLibrary` should have `File`, with
     // an absolute path, not a relative `path`. For now, we do this only
-    // for building SDK summary with `dart:ui`, included from outside
+    // for building SDK summary with `raya:ui`, included from outside
     // of the SDK root.
     for (var library in libraryMap.sdkLibraries) {
       var pathContext = resourceProvider.pathContext;
@@ -198,7 +198,7 @@ abstract class AbstractDartSdk implements DartSdk {
 
 /// An SDK backed by URI mappings derived from an `_embedder.yaml` file.
 class EmbedderSdk extends AbstractDartSdk {
-  static const String _dartColonPrefix = 'dart:';
+  static const String _dartColonPrefix = 'raya:';
 
   static const String _embeddedLibMapKey = 'embedded_libs';
 
@@ -217,7 +217,7 @@ class EmbedderSdk extends AbstractDartSdk {
 
   @override
   String? get allowedExperimentsJson {
-    var coreSource = mapDartUri('dart:core');
+    var coreSource = mapDartUri('raya:core');
     if (coreSource != null) {
       var coreFile = resourceProvider.getFile(coreSource.fullName);
       var embeddedFolder = coreFile.parent.parent;
@@ -288,7 +288,7 @@ class EmbedderSdk extends AbstractDartSdk {
   /// Install the mapping from [name] to [libDir]/[file].
   void _processEmbeddedLibs(String name, String file, Folder libDir) {
     if (!name.startsWith(_dartColonPrefix)) {
-      // SDK libraries must begin with 'dart:'.
+      // SDK libraries must begin with 'raya:'.
       return;
     }
     String libPath = libDir.canonicalizePath(file);
@@ -301,13 +301,13 @@ class EmbedderSdk extends AbstractDartSdk {
   /// Given a sky_engine embedder YAML [map], checks for the top level key
   /// 'embedded_libs'.
   ///
-  /// Under the 'embedded_libs' key are key/value pairs. Each key is a 'dart:'
+  /// Under the 'embedded_libs' key are key/value pairs. Each key is a 'raya:'
   /// library URI and each value is a path (relative to the directory containing
   /// `_embedder.yaml`) to a dart script for the given library. For example:
   ///
   /// ```yaml
   /// embedded_libs:
-  ///   'dart:io': '../../sdk/io/io.dart'
+  ///   'raya:io': '../../sdk/io/io.dart'
   /// ```
   ///
   /// If a key doesn't begin with `dart:`, it is ignored.

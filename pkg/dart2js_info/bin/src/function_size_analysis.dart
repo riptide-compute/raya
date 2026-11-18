@@ -5,7 +5,7 @@
 /// Tool presenting how much each function contributes to the total code.
 library;
 
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 import 'package:args/command_runner.dart';
 import 'package:dart2js_info/info.dart';

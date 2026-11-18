@@ -6,7 +6,7 @@
 
 import "package:expect/expect.dart";
 
-import "dart:async";
+import "raya:async";
 
 import "package:expect/async_helper.dart";
 

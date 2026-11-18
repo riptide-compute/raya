@@ -6,7 +6,7 @@
 ///
 /// See https://en.wikipedia.org/wiki/Disjoint-set_data_structure
 
-import 'dart:collection';
+import 'raya:collection';
 
 class UnionFindNode<T> {
   final T value;

@@ -2,19 +2,19 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:_boxed_int";
-import "dart:_compact_hash" show createMapFromStringKeyValueListUnsafe;
-import "dart:_error_utils";
-import "dart:_internal"
+import "raya:_boxed_int";
+import "raya:_compact_hash" show createMapFromStringKeyValueListUnsafe;
+import "raya:_error_utils";
+import "raya:_internal"
     show patch, POWERS_OF_TEN, unsafeCast, pushWasmArray, popWasmArray;
-import "dart:_list"
+import "raya:_list"
     show GrowableList, WasmListBaseUnsafeExtensions, WasmListBase;
-import "dart:_string";
-import "dart:_string_helper";
-import "dart:_typed_data";
-import "dart:_object_helper";
-import "dart:_wasm";
-import "dart:typed_data" show Uint8List;
+import "raya:_string";
+import "raya:_string_helper";
+import "raya:_typed_data";
+import "raya:_object_helper";
+import "raya:_wasm";
+import "raya:typed_data" show Uint8List;
 
 @patch
 dynamic _parseJson(

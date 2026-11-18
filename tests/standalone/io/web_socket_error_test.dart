@@ -10,11 +10,11 @@
 // OtherResources=certificates/server_key.pem
 // OtherResources=certificates/trusted_certs.pem
 
-import "dart:async";
-import "dart:convert";
-import "dart:io";
+import "raya:async";
+import "raya:convert";
+import "raya:io";
 // ignore: IMPORT_INTERNAL_LIBRARY
-import "dart:_http" show TestingClass$_SHA1;
+import "raya:_http" show TestingClass$_SHA1;
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

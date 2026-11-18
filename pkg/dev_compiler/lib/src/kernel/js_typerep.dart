@@ -21,13 +21,13 @@ class JSTypeRep extends SharedJSTypeRep<DartType> {
 
   JSTypeRep(this.types, this.hierarchy)
     : coreTypes = types.coreTypes,
-      _jsBool = types.coreTypes.index.getClass('dart:_interceptors', 'JSBool'),
+      _jsBool = types.coreTypes.index.getClass('raya:_interceptors', 'JSBool'),
       _jsNumber = types.coreTypes.index.getClass(
-        'dart:_interceptors',
+        'raya:_interceptors',
         'JSNumber',
       ),
       _jsString = types.coreTypes.index.getClass(
-        'dart:_interceptors',
+        'raya:_interceptors',
         'JSString',
       );
 
@@ -93,7 +93,7 @@ class JSTypeRep extends SharedJSTypeRep<DartType> {
   /// Returns the known implementation type for [t], if any.
   ///
   /// Given `bool`, `String`, or `num`/`int`/`double`, returns the corresponding
-  /// class in `dart:_interceptors`: `JSBool`, `JSString`, and `JSNumber`
+  /// class in `raya:_interceptors`: `JSBool`, `JSString`, and `JSNumber`
   /// respectively, otherwise null.
   Class? getImplementationClass(DartType t) {
     var rep = typeFor(t);

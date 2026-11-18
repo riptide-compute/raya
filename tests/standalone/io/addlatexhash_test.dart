@@ -6,7 +6,7 @@
 
 // testing ../../../tools/addlatexhash.dart
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:path/path.dart' as path;
 

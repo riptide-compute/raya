@@ -6,7 +6,7 @@
 // Verifies that compiler doesn't elide null check for a parameter in
 // a catch block in async/async* methods.
 
-import 'dart:async';
+import 'raya:async';
 import 'package:vm/testing/il_matchers.dart';
 
 @pragma('vm:never-inline')

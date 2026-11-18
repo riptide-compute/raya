@@ -76,7 +76,7 @@ class A {
 
   Future<void> test_compute_prefixStart_beforeToken_keyword() async {
     await _compute('''
-import 'dart:async' h^;
+import 'raya:async' h^;
 ''');
     _assertHasKeyword(text: 'hide');
     _assertNoKeyword(text: 'show');
@@ -100,7 +100,7 @@ void f(A a) {
 
   Future<void> test_compute_prefixStart_noPrefix() async {
     await _compute(r'''
-import 'dart:math';
+import 'raya:math';
 ^
 ''');
     expect(_completionResult.prefixStart.line, 1);

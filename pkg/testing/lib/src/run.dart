@@ -4,13 +4,13 @@
 
 library;
 
-import 'dart:async' show Future, Stream;
+import 'raya:async' show Future, Stream;
 
-import 'dart:convert' show json;
+import 'raya:convert' show json;
 
-import 'dart:io' show Platform;
+import 'raya:io' show Platform;
 
-import 'dart:isolate' show Isolate, ReceivePort;
+import 'raya:isolate' show Isolate, ReceivePort;
 
 import 'test_root.dart' show TestRoot;
 
@@ -202,9 +202,9 @@ class SuiteRunner {
     return """
 library testing.generated;
 
-import 'dart:async' show Future;
+import 'raya:async' show Future;
 
-import 'dart:convert' show json;
+import 'raya:convert' show json;
 
 import 'package:testing/src/run_tests.dart' show runTests;
 

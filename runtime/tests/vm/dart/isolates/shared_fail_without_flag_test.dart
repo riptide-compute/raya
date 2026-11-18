@@ -4,8 +4,8 @@
 //
 // This checks that use of 'vm:shared' pragma crashes VM if no flag is passed.
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:expect/config.dart';
 import 'package:expect/expect.dart';
@@ -22,7 +22,7 @@ void main(List<String> args) async {
   try {
     final sharedUseTest = path.join(tempDir.path, 'shared_use_test.dart');
     File(sharedUseTest).writeAsStringSync(r'''
-import 'dart:typed_data';
+import 'raya:typed_data';
 @pragma('vm:shared') final foo = Uint8List(0);
 void main() {}
 ''');

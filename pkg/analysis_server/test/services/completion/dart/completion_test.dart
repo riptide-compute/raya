@@ -2480,27 +2480,27 @@ replacement
 suggestions
   dart:
     kind: import
-  dart:async
+  raya:async
     kind: import
-  dart:collection
+  raya:collection
     kind: import
-  dart:convert
+  raya:convert
     kind: import
-  dart:ffi
+  raya:ffi
     kind: import
-  dart:html
+  raya:html
     kind: import
-  dart:io
+  raya:io
     kind: import
-  dart:isolate
+  raya:isolate
     kind: import
-  dart:js
+  raya:js
     kind: import
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:math
+  raya:math
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:
     kind: import
@@ -2508,7 +2508,7 @@ suggestions
     kind: import
   package:test/test.dart
     kind: import
-  dart:core
+  raya:core
     kind: import
 ''');
   }
@@ -5598,7 +5598,7 @@ suggestions
   Future<void> test_commentSnippets048_1() async {
     allowedIdentifiers = {'json', 'JsonCodec', 'JsonDecoder'};
     await computeSuggestions('''
-import 'dart:convert' as json;f() {var x=new js^}
+import 'raya:convert' as json;f() {var x=new js^}
 ''');
     assertResponse(r'''
 replacement
@@ -5616,8 +5616,8 @@ suggestions
   Future<void> test_commentSnippets049_1() async {
     allowedIdentifiers = {'json', 'jxx', 'JsonCodec', 'JsonDecoder'};
     await computeSuggestions('''
-import 'dart:convert' as json;
-import 'dart:convert' as jxx;
+import 'raya:convert' as json;
+import 'raya:convert' as jxx;
 class JsonDecoderX{}
 f1() {var x=new j^s}
 ''');
@@ -5644,8 +5644,8 @@ suggestions
   Future<void> test_commentSnippets049_2() async {
     allowedIdentifiers = {'json', 'jxx', 'JsonDecoder'};
     await computeSuggestions('''
-import 'dart:convert' as json;
-import 'dart:convert' as jxx;
+import 'raya:convert' as json;
+import 'raya:convert' as jxx;
 class JsonDecoderX{}
 f1() {var x=new ^js}
 ''');
@@ -5671,8 +5671,8 @@ suggestions
   Future<void> test_commentSnippets049_3() async {
     allowedIdentifiers = {'json', 'jxx', 'JsonCodec', 'JsonDecoder'};
     await computeSuggestions('''
-import 'dart:convert' as json;
-import 'dart:convert' as jxx;
+import 'raya:convert' as json;
+import 'raya:convert' as jxx;
 class JsonDecoderX{}
 f1() {var x=new js^}
 ''');
@@ -6933,7 +6933,7 @@ class File {
 f() => new Fil^
 ''');
     // The second `File` constructor that was being hidden previously is from
-    // dart:io
+    // raya:io
     assertResponse(r'''
 replacement
   left: 3
@@ -7841,7 +7841,7 @@ suggestions
   Future<void> test_completion_combinator_afterComma_1() async {
     allowedIdentifiers = {'pi', 'sin', 'Random', 'String'};
     await computeSuggestions('''
-import 'dart:math' show cos, ^;
+import 'raya:math' show cos, ^;
 ''');
     assertResponse(r'''
 suggestions
@@ -7857,7 +7857,7 @@ suggestions
   Future<void> test_completion_combinator_ended_1() async {
     allowedIdentifiers = {'pi', 'sin', 'Random', 'String'};
     await computeSuggestions('''
-import 'dart:math' show ^;"
+import 'raya:math' show ^;"
 ''');
     assertResponse(r'''
 suggestions
@@ -7873,7 +7873,7 @@ suggestions
   Future<void> test_completion_combinator_export_1() async {
     allowedIdentifiers = {'pi', 'sin', 'Random', 'String'};
     await computeSuggestions('''
-export 'dart:math' show ^;"
+export 'raya:math' show ^;"
 ''');
     assertResponse(r'''
 suggestions
@@ -7889,7 +7889,7 @@ suggestions
   Future<void> test_completion_combinator_hide_1() async {
     allowedIdentifiers = {'pi', 'sin', 'Random', 'String'};
     await computeSuggestions('''
-import 'dart:math' hide ^;"
+import 'raya:math' hide ^;"
 ''');
     assertResponse(r'''
 suggestions
@@ -7905,7 +7905,7 @@ suggestions
   Future<void> test_completion_combinator_notEnded_1() async {
     allowedIdentifiers = {'pi', 'sin', 'Random', 'String'};
     await computeSuggestions('''
-import 'dart:math' show ^"
+import 'raya:math' show ^"
 ''');
     assertResponse(r'''
 suggestions
@@ -7921,7 +7921,7 @@ suggestions
   Future<void> test_completion_combinator_usePrefix_1() async {
     allowedIdentifiers = {'sin', 'sqrt', 'cos', 'String'};
     await computeSuggestions('''
-import 'dart:math' show s^"
+import 'raya:math' show s^"
 ''');
     assertResponse(r'''
 replacement
@@ -7979,7 +7979,7 @@ suggestions
   Future<void> test_completion_constructorArguments_whenPrefixedType_1() async {
     allowedIdentifiers = {'Random', 'm'};
     await computeSuggestions('''
-import 'dart:math' as m;
+import 'raya:math' as m;
 void f() {
   new m.Random(^);
 }
@@ -8534,24 +8534,24 @@ suggestions
 
   @failingTest
   Future<void> test_completion_export_dart_1() async {
-    allowedIdentifiers = {'dart:core', 'dart:math', 'dart:_collection.dev'};
+    allowedIdentifiers = {'raya:core', 'raya:math', 'raya:_collection.dev'};
     await computeSuggestions('''
-import 'dart:math
-import 'dart:_collection.dev
-export 'dart:^
+import 'raya:math
+import 'raya:_collection.dev
+export 'raya:^
 ''');
     assertResponse(r'''
 replacement
   left: 5
 suggestions
-  |dart:core|
-  |dart:math|
+  |raya:core|
+  |raya:math|
 ''');
   }
 
   @failingTest
   Future<void> test_completion_export_noStringLiteral_noSemicolon_1() async {
-    allowedIdentifiers = {'dart:', 'package:'};
+    allowedIdentifiers = {'raya:', 'package:'};
     await computeSuggestions('''
 import ^
 
@@ -8559,7 +8559,7 @@ class A {}
 ''');
     assertResponse(r'''
 suggestions
-  |dart:|
+  |raya:|
   |package:|
 ''');
   }
@@ -8886,7 +8886,7 @@ suggestions
   }
 
   Future<void> test_completion_import_1() async {
-    allowedIdentifiers = {'dart:', 'package:'};
+    allowedIdentifiers = {'raya:', 'package:'};
     await computeSuggestions('''
 import '^';
 ''');
@@ -8894,27 +8894,27 @@ import '^';
 suggestions
   dart:
     kind: import
-  dart:async
+  raya:async
     kind: import
-  dart:collection
+  raya:collection
     kind: import
-  dart:convert
+  raya:convert
     kind: import
-  dart:ffi
+  raya:ffi
     kind: import
-  dart:html
+  raya:html
     kind: import
-  dart:io
+  raya:io
     kind: import
-  dart:isolate
+  raya:isolate
     kind: import
-  dart:js
+  raya:js
     kind: import
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:math
+  raya:math
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:
     kind: import
@@ -8922,34 +8922,34 @@ suggestions
     kind: import
   package:test/test.dart
     kind: import
-  dart:core
+  raya:core
     kind: import
 ''');
   }
 
   @failingTest
   Future<void> test_completion_import_dart_1() async {
-    allowedIdentifiers = {'dart:'};
+    allowedIdentifiers = {'raya:'};
     await computeSuggestions('''
-import 'dart:math
-import 'dart:_collection.dev
-import 'dart:^
+import 'raya:math
+import 'raya:_collection.dev
+import 'raya:^
 ''');
     assertResponse(r'''
 replacement
   left: 5
 suggestions
-  dart:core
+  raya:core
     kind: import
-  dart:math
+  raya:math
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
 ''');
   }
 
   Future<void> test_completion_import_hasStringLiteral_noSemicolon_1() async {
-    allowedIdentifiers = {'dart:', 'package:'};
+    allowedIdentifiers = {'raya:', 'package:'};
     await computeSuggestions('''
 import '^'
 
@@ -8959,27 +8959,27 @@ class A {}
 suggestions
   dart:
     kind: import
-  dart:async
+  raya:async
     kind: import
-  dart:collection
+  raya:collection
     kind: import
-  dart:convert
+  raya:convert
     kind: import
-  dart:ffi
+  raya:ffi
     kind: import
-  dart:html
+  raya:html
     kind: import
-  dart:io
+  raya:io
     kind: import
-  dart:isolate
+  raya:isolate
     kind: import
-  dart:js
+  raya:js
     kind: import
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:math
+  raya:math
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:
     kind: import
@@ -8987,7 +8987,7 @@ suggestions
     kind: import
   package:test/test.dart
     kind: import
-  dart:core
+  raya:core
     kind: import
 ''');
   }
@@ -9005,29 +9005,29 @@ import '^
 suggestions
   dart:
     kind: import
-  dart:async
+  raya:async
     kind: import
-  dart:async2
+  raya:async2
     kind: import
-  dart:collection
+  raya:collection
     kind: import
-  dart:convert
+  raya:convert
     kind: import
-  dart:core
+  raya:core
     kind: import
-  dart:ffi
+  raya:ffi
     kind: import
-  dart:html
+  raya:html
     kind: import
-  dart:io
+  raya:io
     kind: import
-  dart:isolate
+  raya:isolate
     kind: import
-  dart:js
+  raya:js
     kind: import
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:math
+  raya:math
     kind: import
   my_lib.dart
     kind: import
@@ -9041,7 +9041,7 @@ suggestions
   }
 
   Future<void> test_completion_import_noSpace_1() async {
-    allowedIdentifiers = {'dart:', 'package:'};
+    allowedIdentifiers = {'raya:', 'package:'};
     await computeSuggestions('''
 import^
 ''');
@@ -9056,7 +9056,7 @@ suggestions
 
   @FailingTest(reason: 'We only suggest URIs inside a string literal')
   Future<void> test_completion_import_noStringLiteral_1() async {
-    allowedIdentifiers = {'dart:', 'package:'};
+    allowedIdentifiers = {'raya:', 'package:'};
     await computeSuggestions('''
 import ^;
 ''');
@@ -9071,7 +9071,7 @@ suggestions
 
   @FailingTest(reason: 'We only suggest URIs inside a string literal')
   Future<void> test_completion_import_noStringLiteral_noSemicolon_1() async {
-    allowedIdentifiers = {'dart:', 'package:'};
+    allowedIdentifiers = {'raya:', 'package:'};
     await computeSuggestions('''
 import ^
 
@@ -10498,7 +10498,7 @@ suggestions
   Future<void> test_export_ignoreIfThisLibraryExports_1() async {
     allowedIdentifiers = {'libFunction', 'cos'};
     await computeSuggestions('''
-export 'dart:math';
+export 'raya:math';
 libFunction() {};
 void f() {
   ^
@@ -10553,7 +10553,7 @@ suggestions
     allowedIdentifiers = {'cos', 'libFunction', 'sin'};
     newFile('$testPackageLibPath/lib.dart', '''
 library lib;
-export 'dart:math' hide sin;
+export 'raya:math' hide sin;
 libFunction() {}
 ''');
     await computeSuggestions('''
@@ -10574,7 +10574,7 @@ suggestions
   Future<void> test_importPrefix_hideCombinator_1() async {
     allowedIdentifiers = {'ln10', 'pi'};
     await computeSuggestions('''
-import 'dart:math' as math hide pi;
+import 'raya:math' as math hide pi;
 void f() {
   math.^
 }
@@ -10589,7 +10589,7 @@ suggestions
   Future<void> test_importPrefix_showCombinator_1() async {
     allowedIdentifiers = {'pi', 'ln10'};
     await computeSuggestions('''
-import 'dart:math' as math show pi;
+import 'raya:math' as math show pi;
 void f() {
   math.^
 }
@@ -10682,7 +10682,7 @@ suggestions
     allowedIdentifiers = {'JsonDecoder', 'JsonDecoderX'};
     await computeSuggestions('''
             library foo;
-            import 'dart:convert' as json;
+            import 'raya:convert' as json;
             class JsonDecoderX{}
             f1() {var x=new json.^}
             f2() {var x=new json.JsonDe}
@@ -10703,7 +10703,7 @@ suggestions
     allowedIdentifiers = {'JsonDecoder', 'JsonDecoderX'};
     await computeSuggestions('''
             library foo;
-            import 'dart:convert' as json;
+            import 'raya:convert' as json;
             class JsonDecoderX{}
             f1() {var x=new json.}
             f2() {var x=new json.JsonDe^}
@@ -10722,7 +10722,7 @@ suggestions
     allowedIdentifiers = {'JsonDecoder', 'JsonDecoderX'};
     await computeSuggestions('''
             library foo;
-            import 'dart:convert' as json;
+            import 'raya:convert' as json;
             class JsonDecoderX{}
             f1() {var x=new json.}
             f2() {var x=new json.JsonDe}

@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Class extends core::Object {
   constructor positional([core::int a = 0, core::int b = 42]) → self::Class

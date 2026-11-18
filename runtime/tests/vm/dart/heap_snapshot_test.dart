@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_internal';
-import 'dart:developer';
-import 'dart:io';
+import 'raya:_internal';
+import 'raya:developer';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 import 'package:path/path.dart' as path;
@@ -20,7 +20,7 @@ class Foo {}
 var global = null;
 
 main() async {
-  if (const bool.fromEnvironment('dart.vm.product')) {
+  if (const bool.fromEnvironment('raya.vm.product')) {
     var exception;
     try {
       await runTest();

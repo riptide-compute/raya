@@ -255,7 +255,7 @@ class A {}
     /// Existing new file contents where 'ClassToMove' will be moved to.
     var newFilePath = join(projectFolderPath, 'lib', 'a.dart');
     newFile(newFilePath, '''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<int>? a;
 ''');
@@ -263,7 +263,7 @@ FutureOr<int>? a;
     /// Expected updated new file contents.
     const expected = '''
 >>>>>>>>>> lib/a.dart
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<int>? a;
 
@@ -872,7 +872,7 @@ class Mov^ing<T extends other.A> {}
 
   Future<void> test_imports_referenceFromMovingToImported() async {
     var originalSource = '''
-import 'dart:io';
+import 'raya:io';
 
 class A {}
 
@@ -884,13 +884,13 @@ class B^ {
 
     var expected = '''
 >>>>>>>>>> lib/b.dart created
-import 'dart:io';
+import 'raya:io';
 
 class B {
   File? f;
 }
 >>>>>>>>>> lib/main.dart
-import 'dart:io';
+import 'raya:io';
 
 class A {}
 ''';
@@ -1297,7 +1297,7 @@ class A {}
 
   Future<void> test_none_directive() async {
     addTestSource('''
-imp^ort 'dart:core';
+imp^ort 'raya:core';
 
 class A {}
 

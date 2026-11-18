@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 
 class A<X> {
   const A();

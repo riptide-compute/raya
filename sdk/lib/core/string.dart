@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:core";
+part of "raya:core";
 
 /// A sequence of UTF-16 code units.
 ///
@@ -184,7 +184,7 @@ abstract final class String implements Comparable<String>, Pattern {
   ///
   /// The compilation configuration environment is not the same as the
   /// environment variables of a POSIX process. Those can be accessed on
-  /// native platforms using `Platform.environment` from the `dart:io` library.
+  /// native platforms using `Platform.environment` from the `raya:io` library.
   external const factory String.fromEnvironment(
     String name, {
     String defaultValue = "",

@@ -32,7 +32,7 @@ analyzer:
 ''';
 
 const String _unusedImportCodeSnippet = '''
-import 'dart:convert';
+import 'raya:convert';
 
 void main() {
   print('hello world');

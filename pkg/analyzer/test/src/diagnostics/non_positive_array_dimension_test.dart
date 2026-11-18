@@ -18,7 +18,7 @@ main() {
 class NonPositiveArrayDimensionTest extends PubPackageResolutionTest {
   test_multi_negative() async {
     await resolveTestCodeWithDiagnostics('''
-import "dart:ffi";
+import "raya:ffi";
 
 final class MyStruct extends Struct {
   @Array.multi([-1])
@@ -31,7 +31,7 @@ final class MyStruct extends Struct {
 
   test_multi_oneOfMany() async {
     await resolveTestCodeWithDiagnostics('''
-import "dart:ffi";
+import "raya:ffi";
 
 final class MyStruct extends Struct {
   @Array.multi([1, 2, 3, -4, 5, 6])
@@ -44,7 +44,7 @@ final class MyStruct extends Struct {
 
   test_multi_positive() async {
     await resolveTestCodeWithDiagnostics('''
-import "dart:ffi";
+import "raya:ffi";
 
 final class MyStruct extends Struct {
   @Array.multi([1])
@@ -55,7 +55,7 @@ final class MyStruct extends Struct {
 
   test_multi_zero() async {
     await resolveTestCodeWithDiagnostics('''
-import "dart:ffi";
+import "raya:ffi";
 
 final class MyStruct extends Struct {
   @Array.multi([0])
@@ -68,7 +68,7 @@ final class MyStruct extends Struct {
 
   test_single_negative() async {
     await resolveTestCodeWithDiagnostics('''
-import "dart:ffi";
+import "raya:ffi";
 
 final class MyStruct extends Struct {
   @Array(-12)
@@ -81,7 +81,7 @@ final class MyStruct extends Struct {
 
   test_single_positive() async {
     await resolveTestCodeWithDiagnostics('''
-import "dart:ffi";
+import "raya:ffi";
 
 final class MyStruct extends Struct {
   @Array(1)
@@ -92,7 +92,7 @@ final class MyStruct extends Struct {
 
   test_single_zero() async {
     await resolveTestCodeWithDiagnostics('''
-import "dart:ffi";
+import "raya:ffi";
 
 final class MyStruct extends Struct {
   @Array(0)

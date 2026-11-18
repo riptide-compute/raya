@@ -6,7 +6,7 @@
 
 library test.mirrors.reader;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

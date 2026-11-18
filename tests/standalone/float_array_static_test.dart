@@ -11,7 +11,7 @@ library FloatArrayTest;
 
 import "package:expect/expect.dart";
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 void testIndexOf32() {
   var list = new Float32List(10);

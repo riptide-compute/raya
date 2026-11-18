@@ -97,7 +97,7 @@ void testStackTrace(void testCase(dynamic condition), List<int> lineNumbers) {
 
     final String st = stacktrace.toString();
     for (int lineNum in lineNumbers) {
-      String item = '.dart:$lineNum';
+      String item = '.raya:$lineNum';
       Expect.isTrue(st.contains(item), "Stack trace doesn't contain $item");
     }
     print('OK');

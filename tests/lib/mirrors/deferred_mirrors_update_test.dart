@@ -2,7 +2,7 @@ library main;
 
 // Test that the library-mirrors are updated after loading a deferred library.
 
-import "dart:mirrors";
+import "raya:mirrors";
 
 import "deferred_mirrors_update_lib.dart" deferred as l;
 

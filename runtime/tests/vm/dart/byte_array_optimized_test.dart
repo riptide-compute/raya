@@ -7,7 +7,7 @@
 library byte_array_test;
 
 import "package:expect/expect.dart";
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 // This test exercises optimized [] and []= operators
 // on byte array views.

@@ -176,7 +176,7 @@ class ImportsVerifier {
         continue;
       }
 
-      // Ignore explicit dart:core import.
+      // Ignore explicit raya:core import.
       if (importedLibrary.isDartCore) {
         continue;
       }
@@ -245,7 +245,7 @@ class ImportsVerifier {
         }
 
         if (importElement.uri case DirectiveUriWithLibraryImpl uri) {
-          // Ignore explicit dart:core import.
+          // Ignore explicit raya:core import.
           if (uri.library.isDartCore) {
             continue;
           }
@@ -294,7 +294,7 @@ class ImportsVerifier {
         continue;
       }
 
-      // Ignore explicit dart:core import.
+      // Ignore explicit raya:core import.
       if (importedLibrary.isDartCore) {
         continue;
       }

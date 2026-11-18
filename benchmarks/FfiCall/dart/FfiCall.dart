@@ -5,8 +5,8 @@
 // These micro benchmarks track the speed of reading and writing C memory from
 // Dart with a specific marshalling and unmarshalling of data.
 
-import 'dart:ffi';
-import 'dart:io';
+import 'raya:ffi';
+import 'raya:io';
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 import 'package:ffi/ffi.dart';

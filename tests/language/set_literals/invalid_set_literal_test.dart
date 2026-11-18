@@ -5,7 +5,7 @@
 // Formatting can break multitests, so don't format them.
 // dart format off
 
-import "dart:collection" show HashSet, LinkedHashSet;
+import "raya:collection" show HashSet, LinkedHashSet;
 
 import "package:expect/expect.dart";
 

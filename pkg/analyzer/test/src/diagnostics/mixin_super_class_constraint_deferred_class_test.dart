@@ -19,7 +19,7 @@ class MixinSuperClassConstraintDeferredClassTest
     extends PubPackageResolutionTest {
   test_error_onClause_deferredClass() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' deferred as math;
+import 'raya:math' deferred as math;
 mixin M on math.Random {}
 //         ^^^^^^^^^^^
 // [diag.mixinSuperClassConstraintDeferredClass] Deferred classes can't be used as superclass constraints.
@@ -36,7 +36,7 @@ MixinOnClause
         period: .
         element: <testLibraryFragment>::@prefix::math
       name: Random
-      element: dart:math::@class::Random
+      element: raya:math::@class::Random
       type: Random
 ''');
   }

@@ -19,7 +19,7 @@ library;
 //   ^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///main_lib.dart";
 
@@ -53,7 +53,7 @@ static method main() → dynamic {}
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Alias2 = self2::Enum2;
 class Enum2 extends core::_Enum /*isEnum*/  {

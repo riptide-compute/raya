@@ -1789,7 +1789,7 @@ class B<T? = dynamic> extends self::A<self::B::T%, core::bool> {}
     const oftenUsedPrefix = '''
 library test;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 ''';
     if (actualText.startsWith(oftenUsedPrefix)) {

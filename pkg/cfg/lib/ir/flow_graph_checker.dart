@@ -135,13 +135,13 @@ final class FlowGraphChecker extends Pass implements InstructionVisitor<void> {
       switch (user) {
         case CallInstruction():
           if (!user.hasTypeArguments) {
-            // Exception: direct call to _instantiateClosure from dart:_internal
+            // Exception: direct call to _instantiateClosure from raya:_internal
             // may take type arguments as a regular argument.
             final target = (user as DirectCall).target;
             assert(target.member.name.text == '_instantiateClosure');
             assert(
               target.member.enclosingLibrary.importUri.toString() ==
-                  'dart:_internal',
+                  'raya:_internal',
             );
           } else {
             assert(user.typeArguments == def);

@@ -53,7 +53,7 @@ void main([args = const <String>[]]) =>
         [],
       ) as InstanceRef;
 
-      // Check that the id reported from dart:loper matches the id reported
+      // Check that the id reported from raya:loper matches the id reported
       // from the service protocol.
       expect(localSelfId.kind, InstanceKind.kString);
       expect(initialIsolate.id, localSelfId.valueAsString);
@@ -66,7 +66,7 @@ void main([args = const <String>[]]) =>
         [],
       ) as InstanceRef;
 
-      // Check that the id reported from dart:loper matches the id reported
+      // Check that the id reported from raya:loper matches the id reported
       // from the service protocol.
       expect(localChildId.kind, InstanceKind.kString);
       expect(localChildIsolate.id, localChildId.valueAsString);

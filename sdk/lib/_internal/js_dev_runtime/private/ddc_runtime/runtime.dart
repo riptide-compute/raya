@@ -5,9 +5,9 @@
 @ReifyFunctionTypes(false)
 library dart._runtime;
 
-import 'dart:async';
-import 'dart:_debugger' show stackTraceMapper, trackCall;
-import 'dart:_foreign_helper'
+import 'raya:async';
+import 'raya:_debugger' show stackTraceMapper, trackCall;
+import 'raya:_foreign_helper'
     show
         DART_RUNTIME_LIBRARY,
         JS,
@@ -18,7 +18,7 @@ import 'dart:_foreign_helper'
         JSExportName,
         rest,
         TYPE_REF;
-import 'dart:_interceptors'
+import 'raya:_interceptors'
     show
         JavaScriptBigInt,
         JavaScriptFunction,
@@ -32,8 +32,8 @@ import 'dart:_interceptors'
         LegacyJavaScriptObject,
         NativeError;
 
-import 'dart:_internal' as internal show LateError, Symbol;
-import 'dart:_js_helper'
+import 'raya:_internal' as internal show LateError, Symbol;
+import 'raya:_js_helper'
     show
         AssertionErrorImpl,
         BooleanConversionAssertionError,
@@ -50,8 +50,8 @@ import 'dart:_js_helper'
         PrivateSymbol,
         ReifyFunctionTypes,
         TypeErrorImpl;
-import 'dart:_js_shared_embedded_names';
-import 'dart:_rti'
+import 'raya:_js_shared_embedded_names';
+import 'raya:_rti'
     as rti
     show
         bindingRtiFromList,
@@ -72,7 +72,7 @@ import 'dart:_rti'
         rtiToString,
         substitute;
 
-export 'dart:_debugger' show getDynamicStats, clearDynamicStats, trackCall;
+export 'raya:_debugger' show getDynamicStats, clearDynamicStats, trackCall;
 
 part 'utils.dart';
 part 'classes.dart';
@@ -83,9 +83,9 @@ part 'errors.dart';
 part 'operations.dart';
 part 'debugger.dart';
 
-// TODO(vsm): Move polyfill code to dart:html.
+// TODO(vsm): Move polyfill code to raya:html.
 // Note, native extensions are registered onto types in dart.global.
-// This polyfill needs to run before the corresponding dart:html code is run.
+// This polyfill needs to run before the corresponding raya:html code is run.
 final _polyfilled = JS('', 'Symbol("_polyfilled")');
 
 bool polyfill(window) => JS('', '''(() => {
@@ -99,7 +99,7 @@ bool polyfill(window) => JS('', '''(() => {
     $window.DOMTokenList.prototype.get = function(i) { return this[i]; };
     $window.HTMLCollection.prototype.get = function(i) { return this[i]; };
 
-    // Expose constructors for DOM types dart:html needs to assume are
+    // Expose constructors for DOM types raya:html needs to assume are
     // available on window.
     if (typeof $window.PannerNode == "undefined") {
       let audioContext;
@@ -205,7 +205,7 @@ final hOP = JS('!', '#.Object.prototype.hasOwnProperty', global_);
 /// class-like objects).
 ///
 /// The `dart.library` field is set by the compiler during SDK bootstrapping
-/// (because it is needed for dart:_runtime itself), so we don't need to
+/// (because it is needed for raya:_runtime itself), so we don't need to
 /// initialize it here. The name `dart.library` is used because it reads nicely,
 /// for example:
 ///

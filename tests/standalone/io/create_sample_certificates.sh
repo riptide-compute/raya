@@ -3,7 +3,7 @@
 # for details. All rights reserved. Use of this source code is governed by a
 # BSD-style license that can be found in the LICENSE file.
 
-# Script to create sample certificates for the dart:io SecureSocket tests.
+# Script to create sample certificates for the raya:io SecureSocket tests.
 # Creates a root certificate authority, an intermediate authority,
 # and a server certificate,
 

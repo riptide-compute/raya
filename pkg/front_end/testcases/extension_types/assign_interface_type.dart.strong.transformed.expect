@@ -3,27 +3,27 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/extension_types/assign_interface_type.dart:39:7: Error: A value of type 'C' can't be assigned to a variable of type 'Object'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   o = c; // Error
 //       ^
 //
 // pkg/front_end/testcases/extension_types/assign_interface_type.dart:41:7: Error: A value of type 'D2' can't be assigned to a variable of type 'Object'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   o = d2; // Error
 //       ^
 //
 // pkg/front_end/testcases/extension_types/assign_interface_type.dart:44:7: Error: A value of type 'G<T1>' can't be assigned to a variable of type 'Object'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   o = g1; // Error
 //       ^
 //
 // pkg/front_end/testcases/extension_types/assign_interface_type.dart:45:7: Error: A value of type 'G<T2>' can't be assigned to a variable of type 'Object'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   o = g2; // Error
 //       ^
 //
 // pkg/front_end/testcases/extension_types/assign_interface_type.dart:48:7: Error: A value of type 'Object' can't be assigned to a variable of type 'A'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'A' is from 'pkg/front_end/testcases/extension_types/assign_interface_type.dart'.
 //   a = o; // Error
 //       ^
@@ -49,7 +49,7 @@ library;
 //       ^
 //
 // pkg/front_end/testcases/extension_types/assign_interface_type.dart:58:7: Error: A value of type 'Object' can't be assigned to a variable of type 'B'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'B' is from 'pkg/front_end/testcases/extension_types/assign_interface_type.dart'.
 //   b = o; // Error
 //       ^
@@ -86,7 +86,7 @@ library;
 //       ^
 //
 // pkg/front_end/testcases/extension_types/assign_interface_type.dart:68:7: Error: A value of type 'Object' can't be assigned to a variable of type 'C'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   c = o; // Error
 //       ^
 //
@@ -121,7 +121,7 @@ library;
 //       ^
 //
 // pkg/front_end/testcases/extension_types/assign_interface_type.dart:78:7: Error: A value of type 'Object' can't be assigned to a variable of type 'D'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   d = o; // Error
 //       ^
 //
@@ -156,7 +156,7 @@ library;
 //       ^
 //
 // pkg/front_end/testcases/extension_types/assign_interface_type.dart:88:7: Error: A value of type 'Object' can't be assigned to a variable of type 'E'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   e = o; // Error
 //       ^
 //
@@ -187,7 +187,7 @@ library;
 //       ^
 //
 // pkg/front_end/testcases/extension_types/assign_interface_type.dart:98:7: Error: A value of type 'Object' can't be assigned to a variable of type 'F'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   f = o; // Error
 //       ^
 //
@@ -222,7 +222,7 @@ library;
 //       ^
 //
 // pkg/front_end/testcases/extension_types/assign_interface_type.dart:108:8: Error: A value of type 'Object' can't be assigned to a variable of type 'G<T1>'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   g1 = o; // Error
 //        ^
 //
@@ -257,7 +257,7 @@ library;
 //        ^
 //
 // pkg/front_end/testcases/extension_types/assign_interface_type.dart:118:8: Error: A value of type 'Object' can't be assigned to a variable of type 'G<T2>'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   g2 = o; // Error
 //        ^
 //
@@ -292,7 +292,7 @@ library;
 //        ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class A extends core::Object {
   synthetic constructor •() → self::A
@@ -386,27 +386,27 @@ static method test<T1 extends core::Object? = dynamic, T2 extends self::A, T3 ex
   o = a;
   o = b;
   o = invalid-expression "pkg/front_end/testcases/extension_types/assign_interface_type.dart:39:7: Error: A value of type 'C' can't be assigned to a variable of type 'Object'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   o = c; // Error
       ^" in let self::C% /* erasure=core::Object?, declared=! */ #t1 = c in #t1 == null ?{core::Object} #t1 as{TypeError} core::Object : #t1{core::Object};
   o = d;
   o = invalid-expression "pkg/front_end/testcases/extension_types/assign_interface_type.dart:41:7: Error: A value of type 'D2' can't be assigned to a variable of type 'Object'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   o = d2; // Error
       ^" in let self::D2% /* erasure=core::Object, declared=! */ #t2 = d2 in #t2 == null ?{core::Object} #t2 as{TypeError} core::Object : #t2{core::Object};
   o = e;
   o = f;
   o = invalid-expression "pkg/front_end/testcases/extension_types/assign_interface_type.dart:44:7: Error: A value of type 'G<T1>' can't be assigned to a variable of type 'Object'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   o = g1; // Error
       ^" in let self::G<self::test::T1%>% /* erasure=self::test::T1%, declared=! */ #t3 = g1 in #t3 == null ?{core::Object} #t3 as{TypeError} core::Object : #t3{core::Object};
   o = invalid-expression "pkg/front_end/testcases/extension_types/assign_interface_type.dart:45:7: Error: A value of type 'G<T2>' can't be assigned to a variable of type 'Object'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   o = g2; // Error
       ^" in let self::G<self::test::T2>% /* erasure=self::test::T2, declared=! */ #t4 = g2 in #t4 == null ?{core::Object} #t4 as{TypeError} core::Object : #t4{core::Object};
   o = g3;
   a = invalid-expression "pkg/front_end/testcases/extension_types/assign_interface_type.dart:48:7: Error: A value of type 'Object' can't be assigned to a variable of type 'A'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
  - 'A' is from 'pkg/front_end/testcases/extension_types/assign_interface_type.dart'.
   a = o; // Error
       ^" in o as{TypeError} self::A;
@@ -431,7 +431,7 @@ static method test<T1 extends core::Object? = dynamic, T2 extends self::A, T3 ex
   a = g2; // Error
       ^" in g2 as{TypeError} self::A;
   b = invalid-expression "pkg/front_end/testcases/extension_types/assign_interface_type.dart:58:7: Error: A value of type 'Object' can't be assigned to a variable of type 'B'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
  - 'B' is from 'pkg/front_end/testcases/extension_types/assign_interface_type.dart'.
   b = o; // Error
       ^" in o as{TypeError} self::B;
@@ -463,7 +463,7 @@ static method test<T1 extends core::Object? = dynamic, T2 extends self::A, T3 ex
   b = g2; // Error
       ^" in g2 as{TypeError} self::B;
   c = invalid-expression "pkg/front_end/testcases/extension_types/assign_interface_type.dart:68:7: Error: A value of type 'Object' can't be assigned to a variable of type 'C'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   c = o; // Error
       ^" in o as{TypeError} self::C% /* erasure=core::Object?, declared=! */;
   c = invalid-expression "pkg/front_end/testcases/extension_types/assign_interface_type.dart:69:7: Error: A value of type 'A' can't be assigned to a variable of type 'C'.
@@ -491,7 +491,7 @@ static method test<T1 extends core::Object? = dynamic, T2 extends self::A, T3 ex
   c = g2; // Error
       ^" in g2 as{TypeError} self::C% /* erasure=core::Object?, declared=! */;
   d = invalid-expression "pkg/front_end/testcases/extension_types/assign_interface_type.dart:78:7: Error: A value of type 'Object' can't be assigned to a variable of type 'D'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   d = o; // Error
       ^" in o as{TypeError} self::D /* erasure=core::Object */;
   d = invalid-expression "pkg/front_end/testcases/extension_types/assign_interface_type.dart:79:7: Error: A value of type 'A' can't be assigned to a variable of type 'D'.
@@ -519,7 +519,7 @@ static method test<T1 extends core::Object? = dynamic, T2 extends self::A, T3 ex
   d = g2; // Error
       ^" in g2 as{TypeError} self::D /* erasure=core::Object */;
   e = invalid-expression "pkg/front_end/testcases/extension_types/assign_interface_type.dart:88:7: Error: A value of type 'Object' can't be assigned to a variable of type 'E'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   e = o; // Error
       ^" in o as{TypeError} self::E /* erasure=self::B */;
   e = invalid-expression "pkg/front_end/testcases/extension_types/assign_interface_type.dart:89:7: Error: A value of type 'A' can't be assigned to a variable of type 'E'.
@@ -545,7 +545,7 @@ static method test<T1 extends core::Object? = dynamic, T2 extends self::A, T3 ex
   e = g2; // Error
       ^" in g2 as{TypeError} self::E /* erasure=self::B */;
   f = invalid-expression "pkg/front_end/testcases/extension_types/assign_interface_type.dart:98:7: Error: A value of type 'Object' can't be assigned to a variable of type 'F'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   f = o; // Error
       ^" in o as{TypeError} self::F /* erasure=self::B */;
   f = invalid-expression "pkg/front_end/testcases/extension_types/assign_interface_type.dart:99:7: Error: A value of type 'A' can't be assigned to a variable of type 'F'.
@@ -573,7 +573,7 @@ static method test<T1 extends core::Object? = dynamic, T2 extends self::A, T3 ex
   f = g2; // Error
       ^" in g2 as{TypeError} self::F /* erasure=self::B */;
   g1 = invalid-expression "pkg/front_end/testcases/extension_types/assign_interface_type.dart:108:8: Error: A value of type 'Object' can't be assigned to a variable of type 'G<T1>'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   g1 = o; // Error
        ^" in o as{TypeError} Never;
   g1 = invalid-expression "pkg/front_end/testcases/extension_types/assign_interface_type.dart:109:8: Error: A value of type 'A' can't be assigned to a variable of type 'G<T1>'.
@@ -601,7 +601,7 @@ static method test<T1 extends core::Object? = dynamic, T2 extends self::A, T3 ex
   g1 = g2; // Error
        ^" in g2 as{TypeError} Never;
   g2 = invalid-expression "pkg/front_end/testcases/extension_types/assign_interface_type.dart:118:8: Error: A value of type 'Object' can't be assigned to a variable of type 'G<T2>'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   g2 = o; // Error
        ^" in o as{TypeError} Never;
   g2 = invalid-expression "pkg/front_end/testcases/extension_types/assign_interface_type.dart:119:8: Error: A value of type 'A' can't be assigned to a variable of type 'G<T2>'.

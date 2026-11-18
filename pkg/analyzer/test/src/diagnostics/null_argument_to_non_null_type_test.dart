@@ -20,7 +20,7 @@ class NullArgumentToNonNullCompleterCompleteTest
     extends PubPackageResolutionTest {
   test_absent() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 void f() => Completer<int>().complete();
 //          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 // [diag.nullArgumentToNonNullType] 'Completer.complete' shouldn't be called with a 'null' argument for the non-nullable type argument 'int'.
@@ -29,7 +29,7 @@ void f() => Completer<int>().complete();
 
   test_dynamic() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 void f() {
   Completer<int>().complete(null as dynamic);
 }
@@ -38,7 +38,7 @@ void f() {
 
   test_null() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 void f() => Completer<int>().complete(null);
 //                                    ^^^^
 // [diag.nullArgumentToNonNullType] 'Completer.complete' shouldn't be called with a 'null' argument for the non-nullable type argument 'int'.
@@ -47,7 +47,7 @@ void f() => Completer<int>().complete(null);
 
   test_nullable() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 void f() {
   final c = Completer<int?>();
   c.complete();
@@ -58,7 +58,7 @@ void f() {
 
   test_nullType() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 void f(Null a) => Completer<int>().complete(a);
 //                                          ^
 // [diag.nullArgumentToNonNullType] 'Completer.complete' shouldn't be called with a 'null' argument for the non-nullable type argument 'int'.
@@ -78,7 +78,7 @@ void foo() => Future<int>.value();
 
   test_dynamic() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 void f() {
   Future<int>.value(null as dynamic);
 }

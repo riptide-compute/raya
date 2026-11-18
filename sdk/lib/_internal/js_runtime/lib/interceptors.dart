@@ -4,11 +4,11 @@
 
 library _interceptors;
 
-import 'dart:_js_embedded_names'
+import 'raya:_js_embedded_names'
     show DISPATCH_PROPERTY_NAME, TYPE_TO_INTERCEPTOR_MAP;
 
-import 'dart:collection' hide LinkedList, LinkedListEntry;
-import 'dart:_foreign_helper'
+import 'raya:collection' hide LinkedList, LinkedListEntry;
+import 'raya:_foreign_helper'
     show
         JS_FALSE,
         JS_GET_FLAG,
@@ -17,9 +17,9 @@ import 'dart:_foreign_helper'
         HArrayFlagsGet,
         HArrayFlagsSet,
         HArrayFlagsCheck;
-import 'dart:_internal' hide Symbol;
-import "dart:_internal" as _symbol_dev show Symbol;
-import 'dart:_js_helper'
+import 'raya:_internal' hide Symbol;
+import "raya:_internal" as _symbol_dev show Symbol;
+import 'raya:_js_helper'
     show
         allMatchesInStringUnchecked,
         JSSyntaxRegExp,
@@ -54,7 +54,7 @@ import 'dart:_js_helper'
         SafeToStringHook,
         TrustedGetRuntimeType;
 
-import 'dart:_foreign_helper'
+import 'raya:_foreign_helper'
     show
         getInterceptor,
         JS,
@@ -63,13 +63,13 @@ import 'dart:_foreign_helper'
         JS_INTERCEPTOR_CONSTANT,
         JS_STRING_CONCAT;
 
-import 'dart:_rti'
+import 'raya:_rti'
     show
         createRuntimeType,
         getRuntimeTypeOfArray,
         getRuntimeTypeOfInterceptorNotArray;
 
-import 'dart:math' show Random, ln2;
+import 'raya:math' show Random, ln2;
 
 part 'js_array.dart';
 part 'js_number.dart';
@@ -80,13 +80,13 @@ final String DART_CLOSURE_PROPERTY_NAME = getIsolateAffinityTag(
 );
 
 /// Present in JS functions that were converted specifically using
-/// `dart:js_interop`.
+/// `raya:js_interop`.
 final String DART_CLOSURE_DART_JSINTEROP_PROPERTY_NAME = getIsolateAffinityTag(
   r'_$dart_dartClosure_dartJSInterop',
 );
 
 /// Returns whether [f] is a wrapped Dart function of type [T] through
-/// `dart:js_interop`'s conversion methods.
+/// `raya:js_interop`'s conversion methods.
 bool isJSExportedDartFunction<T extends Function>(JavaScriptFunction f) {
   final function = JS('', '#.#', f, DART_CLOSURE_DART_JSINTEROP_PROPERTY_NAME);
   // We set this value so we know it always `is Function`.

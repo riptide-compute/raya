@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 part private_members_part.dart;
 abstract class _AbstractClass extends core::Object { // from org-dartlang-testcase:///private_members_part.dart

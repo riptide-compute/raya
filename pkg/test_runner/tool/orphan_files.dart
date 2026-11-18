@@ -10,7 +10,7 @@
 /// file is supposed to be a test but is silently getting ignored.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:analyzer/dart/analysis/analysis_context.dart';
 import 'package:analyzer/dart/analysis/analysis_context_collection.dart';
@@ -83,7 +83,7 @@ void _parseReferences(Set<String> importedPaths, String filePath) {
   var unit = (parseResult as ParsedUnitResult).unit;
 
   void add(String importPath) {
-    if (importPath.startsWith('dart:')) return;
+    if (importPath.startsWith('raya:')) return;
 
     var resolved = Uri.file(filePath).resolve(importPath).path;
     importedPaths.add(resolved);

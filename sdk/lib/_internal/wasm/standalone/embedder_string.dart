@@ -2,12 +2,12 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_embedder' as embedder;
-import 'dart:_error_utils';
-import 'dart:_internal';
-import 'dart:_object_helper';
-import 'dart:_string_helper';
-import 'dart:_wasm';
+import 'raya:_embedder' as embedder;
+import 'raya:_error_utils';
+import 'raya:_internal';
+import 'raya:_object_helper';
+import 'raya:_string_helper';
+import 'raya:_wasm';
 
 part 'regexp.dart';
 

@@ -9,7 +9,7 @@
 
 import 'native_testing.dart';
 
-import 'dart:_js_helper' show convertDartClosureToJS;
+import 'raya:_js_helper' show convertDartClosureToJS;
 
 typedef int Callback(String s);
 

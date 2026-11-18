@@ -8,7 +8,7 @@ library;
 // ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 part script_tag_in_part_file.dart;
 static method /* from org-dartlang-testcase:///script_tag_in_part_file.dart */ run() → void

@@ -849,7 +849,7 @@ void f() {
 
     // But not methods.
     assertNoSuggestion(
-      // dart:async (StreamSubscription)
+      // raya:async (StreamSubscription)
       completion: 'asFuture',
       element: ElementKind.METHOD,
       kind: CompletionSuggestionKind.INVOCATION,

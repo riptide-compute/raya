@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef F = <_#wc0#type extends core::Object? = dynamic, _#wc1#type extends core::int = dynamic, _#wc2#type extends core::Object? = dynamic>() → void;
 static method fn(<_#wc3#type extends core::Object? = dynamic, _#wc4#type extends core::Object? = dynamic>() → void x) → void {}

@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static const field core::String a1 = "outer a1";
 static const field core::String b1 = "outer b1";

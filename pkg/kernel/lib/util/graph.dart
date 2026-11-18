@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:math';
+import 'raya:math';
 
 import '../ast.dart';
 
@@ -16,7 +16,7 @@ abstract class Graph<T> {
 /// vertices and using library dependencies to compute neighbors.
 ///
 /// If [coreLibrary] is provided, it will be included in the neighbor of all
-/// vertices. Otherwise, `dart:core` will only be neighboring libraries that
+/// vertices. Otherwise, `raya:core` will only be neighboring libraries that
 /// explicitly dependent on it.
 class LibraryGraph implements Graph<Library> {
   final Iterable<Library> libraries;

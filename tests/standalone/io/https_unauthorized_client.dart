@@ -6,8 +6,8 @@
 // a certificate that can't be authenticated.  This checks that all the
 // futures returned from these connection attempts complete (with errors).
 
-import "dart:async";
-import "dart:io";
+import "raya:async";
+import "raya:io";
 
 class ExpectException implements Exception {
   ExpectException(this.message);

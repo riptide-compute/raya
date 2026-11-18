@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:developer';
-import 'dart:math' as math;
+import 'raya:convert';
+import 'raya:developer';
+import 'raya:math' as math;
 
 import 'package:front_end/src/api_prototype/external_effect.dart'
     show ExternalEffect;
@@ -229,8 +229,8 @@ class BytecodeGenerator extends RecursiveVisitor {
     bytecodeComponent = new Component(coreTypes);
     stringTable = bytecodeComponent.stringTable;
     objectTable = bytecodeComponent.objectTable;
-    ffiLibraryIndex = getLibraryIndexFor('dart:ffi');
-    developerLibraryIndex = getLibraryIndexFor('dart:developer');
+    ffiLibraryIndex = getLibraryIndexFor('raya:ffi');
+    developerLibraryIndex = getLibraryIndexFor('raya:developer');
   }
 
   @override
@@ -840,12 +840,12 @@ class BytecodeGenerator extends RecursiveVisitor {
       return false;
     }
     final library = member.enclosingLibrary;
-    if (library.importUri.scheme == 'dart' && member.name.isPrivate) {
+    if (library.importUri.scheme == 'raya' && member.name.isPrivate) {
       return false;
     }
     if (member is Procedure &&
         member.isStatic &&
-        library.importUri.toString() == 'dart:_internal') {
+        library.importUri.toString() == 'raya:_internal') {
       return false;
     }
     if (member is Procedure && member.isMemberSignature) {
@@ -1032,242 +1032,242 @@ class BytecodeGenerator extends RecursiveVisitor {
   LibraryIndex get libraryIndex => coreTypes.index;
 
   late Procedure growableListLiteral = libraryIndex.getProcedure(
-    'dart:core',
+    'raya:core',
     '_GrowableList',
     '_literal',
   );
 
   late Procedure mapFromLiteral = libraryIndex.getProcedure(
-    'dart:core',
+    'raya:core',
     'Map',
     '_fromLiteral',
   );
 
   late Procedure interpolateSingle = libraryIndex.getProcedure(
-    'dart:core',
+    'raya:core',
     '_StringBase',
     '_interpolateSingle',
   );
 
   late Procedure interpolate = libraryIndex.getProcedure(
-    'dart:core',
+    'raya:core',
     '_StringBase',
     '_interpolate',
   );
 
   late Procedure objectInstanceOf = libraryIndex.getProcedure(
-    'dart:core',
+    'raya:core',
     'Object',
     '_instanceOf',
   );
 
   late Procedure objectSimpleInstanceOf = libraryIndex.getProcedure(
-    'dart:core',
+    'raya:core',
     'Object',
     '_simpleInstanceOf',
   );
 
   late Procedure prependTypeArguments = libraryIndex.getTopLevelProcedure(
-    'dart:_internal',
+    'raya:_internal',
     '_prependTypeArguments',
   );
 
   late Procedure instantiateClosure = libraryIndex.getTopLevelProcedure(
-    'dart:_internal',
+    'raya:_internal',
     '_instantiateClosure',
   );
 
   late Procedure throwLocalNotInitialized = libraryIndex.getProcedure(
-    'dart:_internal',
+    'raya:_internal',
     'LateError',
     '_throwLocalNotInitialized',
   );
 
   late Procedure throwLocalAlreadyInitialized = libraryIndex.getProcedure(
-    'dart:_internal',
+    'raya:_internal',
     'LateError',
     '_throwLocalAlreadyInitialized',
   );
 
   late Procedure throwLocalAssignedDuringInitialization = libraryIndex
       .getProcedure(
-        'dart:_internal',
+        'raya:_internal',
         'LateError',
         '_throwLocalAssignedDuringInitialization',
       );
 
   late Procedure throwNewSourceAssertionError = libraryIndex.getProcedure(
-    'dart:core',
+    'raya:core',
     '_AssertionError',
     '_throwNewSource',
   );
 
   late Procedure throwNewNoSuchMethodError = libraryIndex.getProcedure(
-    'dart:core',
+    'raya:core',
     'NoSuchMethodError',
     '_throwNew',
   );
 
   late Procedure allocateInvocationMirror = libraryIndex.getProcedure(
-    'dart:core',
+    'raya:core',
     '_InvocationMirror',
     '_allocateInvocationMirror',
   );
 
   late Procedure loadLibrary = libraryIndex.getTopLevelProcedure(
-    'dart:core',
+    'raya:core',
     '_loadLibrary',
   );
 
   late Procedure checkLoaded = libraryIndex.getTopLevelProcedure(
-    'dart:core',
+    'raya:core',
     '_checkLoaded',
   );
 
   late Procedure unsafeCast = libraryIndex.getTopLevelProcedure(
-    'dart:_internal',
+    'raya:_internal',
     'unsafeCast',
   );
 
   late Procedure reachabilityFence = libraryIndex.getTopLevelProcedure(
-    'dart:_internal',
+    'raya:_internal',
     'reachabilityFence',
   );
 
   late Procedure iterableIterator = libraryIndex.getProcedure(
-    'dart:core',
+    'raya:core',
     'Iterable',
     'get:iterator',
   );
 
   late Procedure iteratorMoveNext = libraryIndex.getProcedure(
-    'dart:core',
+    'raya:core',
     'Iterator',
     'moveNext',
   );
 
   late Procedure iteratorCurrent = libraryIndex.getProcedure(
-    'dart:core',
+    'raya:core',
     'Iterator',
     'get:current',
   );
 
   late Procedure setAsyncThreadStackTrace = libraryIndex.getTopLevelProcedure(
-    'dart:async',
+    'raya:async',
     '_setAsyncThreadStackTrace',
   );
 
   late Procedure clearAsyncThreadStackTrace = libraryIndex.getTopLevelProcedure(
-    'dart:async',
+    'raya:async',
     '_clearAsyncThreadStackTrace',
   );
 
   late Procedure initAsync = libraryIndex.getProcedure(
-    'dart:async',
+    'raya:async',
     '_SuspendState',
     '_initAsync',
   );
 
   late Procedure suspendStateFunctionData = libraryIndex.getProcedure(
-    'dart:async',
+    'raya:async',
     '_SuspendState',
     LibraryIndex.getterPrefix + '_functionData',
   );
 
   late Procedure initAsyncStar = libraryIndex.getProcedure(
-    'dart:async',
+    'raya:async',
     '_SuspendState',
     '_initAsyncStar',
   );
 
   late Procedure initSyncStar = libraryIndex.getProcedure(
-    'dart:async',
+    'raya:async',
     '_SuspendState',
     '_initSyncStar',
   );
 
   late Procedure _await = libraryIndex.getProcedure(
-    'dart:async',
+    'raya:async',
     '_SuspendState',
     '_await',
   );
 
   late Procedure _awaitWithTypeCheck = libraryIndex.getProcedure(
-    'dart:async',
+    'raya:async',
     '_SuspendState',
     '_awaitWithTypeCheck',
   );
 
   late Procedure yieldAsyncStar = libraryIndex.getProcedure(
-    'dart:async',
+    'raya:async',
     '_SuspendState',
     '_yieldAsyncStar',
   );
 
   late Procedure suspendSyncStarAtStart = libraryIndex.getProcedure(
-    'dart:async',
+    'raya:async',
     '_SuspendState',
     '_suspendSyncStarAtStart',
   );
 
   late Procedure returnAsync = libraryIndex.getProcedure(
-    'dart:async',
+    'raya:async',
     '_SuspendState',
     '_returnAsync',
   );
 
   late Procedure returnAsyncStar = libraryIndex.getProcedure(
-    'dart:async',
+    'raya:async',
     '_SuspendState',
     '_returnAsyncStar',
   );
 
   late Procedure handleException = libraryIndex.getProcedure(
-    'dart:async',
+    'raya:async',
     '_SuspendState',
     '_handleException',
   );
 
   late Procedure asyncStarStreamControllerAdd = libraryIndex.getProcedure(
-    'dart:async',
+    'raya:async',
     '_AsyncStarStreamController',
     'add',
   );
 
   late Procedure asyncStarStreamControllerAddStream = libraryIndex.getProcedure(
-    'dart:async',
+    'raya:async',
     '_AsyncStarStreamController',
     'addStream',
   );
 
   late Field syncStarIteratorCurrent = libraryIndex.getField(
-    'dart:async',
+    'raya:async',
     '_SyncStarIterator',
     '_current',
   );
 
   late Field syncStarIteratorYieldStarIterable = libraryIndex.getField(
-    'dart:async',
+    'raya:async',
     '_SyncStarIterator',
     '_yieldStarIterable',
   );
 
-  late Library? dartFfiLibrary = ffiLibraryIndex.tryGetLibrary('dart:ffi');
+  late Library? dartFfiLibrary = ffiLibraryIndex.tryGetLibrary('raya:ffi');
 
   late Procedure? ffiCall = (dartFfiLibrary != null)
-      ? ffiLibraryIndex.getTopLevelProcedure('dart:ffi', '_ffiCall')
+      ? ffiLibraryIndex.getTopLevelProcedure('raya:ffi', '_ffiCall')
       : null;
 
   late Library? dartDeveloperLibrary = developerLibraryIndex.tryGetLibrary(
-    'dart:developer',
+    'raya:developer',
   );
 
   late Procedure? debugger = (dartDeveloperLibrary != null)
-      ? developerLibraryIndex.getTopLevelProcedure('dart:developer', 'debugger')
+      ? developerLibraryIndex.getTopLevelProcedure('raya:developer', 'debugger')
       : null;
 
   late Procedure ensureDeeplyImmutable = libraryIndex.getTopLevelProcedure(
-    'dart:_internal',
+    'raya:_internal',
     '_ensureDeeplyImmutable',
   );
 

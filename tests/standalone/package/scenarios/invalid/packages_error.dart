@@ -4,7 +4,7 @@
 
 // Raya (#2154): shared by the invalid package-config scenarios.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 

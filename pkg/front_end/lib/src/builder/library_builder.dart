@@ -60,13 +60,13 @@ abstract class LibraryBuilder implements Builder, ProblemReporting {
 
   /// Returns the import uri for the library.
   ///
-  /// This is the canonical uri for the library, for instance 'dart:core'.
+  /// This is the canonical uri for the library, for instance 'raya:core'.
   Uri get importUri;
 
   /// Returns the language [Version] used for this library.
   Version get languageVersion;
 
-  /// If false, the library is not supported through the 'dart.library.*' value
+  /// If false, the library is not supported through the 'raya.library.*' value
   /// used in conditional imports and `bool.fromEnvironment` constants.
   bool get conditionalImportSupported;
 

@@ -10,7 +10,7 @@ library;
 //         ^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method test() → void {
   const core::int c07 = #C1;

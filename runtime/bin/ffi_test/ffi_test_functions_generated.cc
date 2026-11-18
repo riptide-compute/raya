@@ -6120,7 +6120,7 @@ DART_EXPORT Struct8BytesMixed ReturnStruct8BytesMixed(float a0,
 // Used for testing structs and unions by value.
 // The minimum alignment of this struct is only 1 byte based on its fields.
 // Test that the memory backing these structs is the right size and that
-// dart:ffi trampolines do not write outside this size.
+// raya:ffi trampolines do not write outside this size.
 DART_EXPORT Struct9BytesHomogeneousUint8
 ReturnStruct9BytesHomogeneousUint8(uint8_t a0,
                                    uint8_t a1,
@@ -6287,7 +6287,7 @@ DART_EXPORT Struct17BytesInt ReturnStruct17BytesInt(int64_t a0,
 // Used for testing structs and unions by value.
 // The minimum alignment of this struct is only 1 byte based on its fields.
 // Test that the memory backing these structs is the right size and that
-// dart:ffi trampolines do not write outside this size.
+// raya:ffi trampolines do not write outside this size.
 DART_EXPORT Struct19BytesHomogeneousUint8
 ReturnStruct19BytesHomogeneousUint8(uint8_t a0,
                                     uint8_t a1,
@@ -14092,7 +14092,7 @@ DART_EXPORT intptr_t TestReturnStruct8BytesMixed(
 // Used for testing structs and unions by value.
 // The minimum alignment of this struct is only 1 byte based on its fields.
 // Test that the memory backing these structs is the right size and that
-// dart:ffi trampolines do not write outside this size.
+// raya:ffi trampolines do not write outside this size.
 DART_EXPORT intptr_t TestReturnStruct9BytesHomogeneousUint8(
     // NOLINTNEXTLINE(whitespace/parens)
     Struct9BytesHomogeneousUint8 (*f)(uint8_t a0,
@@ -14471,7 +14471,7 @@ DART_EXPORT intptr_t TestReturnStruct17BytesInt(
 // Used for testing structs and unions by value.
 // The minimum alignment of this struct is only 1 byte based on its fields.
 // Test that the memory backing these structs is the right size and that
-// dart:ffi trampolines do not write outside this size.
+// raya:ffi trampolines do not write outside this size.
 DART_EXPORT intptr_t TestReturnStruct19BytesHomogeneousUint8(
     // NOLINTNEXTLINE(whitespace/parens)
     Struct19BytesHomogeneousUint8 (*f)(uint8_t a0,
@@ -22404,7 +22404,7 @@ DART_EXPORT void TestAsyncReturnStruct8BytesMixed(
 // Used for testing structs and unions by value.
 // The minimum alignment of this struct is only 1 byte based on its fields.
 // Test that the memory backing these structs is the right size and that
-// dart:ffi trampolines do not write outside this size.
+// raya:ffi trampolines do not write outside this size.
 DART_EXPORT void TestAsyncReturnStruct9BytesHomogeneousUint8(
     // NOLINTNEXTLINE(whitespace/parens)
     void (*f)(uint8_t a0,
@@ -22568,7 +22568,7 @@ DART_EXPORT void TestAsyncReturnStruct17BytesInt(
 // Used for testing structs and unions by value.
 // The minimum alignment of this struct is only 1 byte based on its fields.
 // Test that the memory backing these structs is the right size and that
-// dart:ffi trampolines do not write outside this size.
+// raya:ffi trampolines do not write outside this size.
 DART_EXPORT void TestAsyncReturnStruct19BytesHomogeneousUint8(
     // NOLINTNEXTLINE(whitespace/parens)
     void (*f)(uint8_t a0,

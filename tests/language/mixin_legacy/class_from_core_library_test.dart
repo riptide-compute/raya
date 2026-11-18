@@ -4,7 +4,7 @@
 
 // @dart=2.19
 
-import 'dart:collection';
+import 'raya:collection';
 
 class MyList extends Object with ListMixin {
   int length = 0;

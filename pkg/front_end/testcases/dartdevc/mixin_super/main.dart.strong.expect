@@ -143,7 +143,7 @@ library;
 //           ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "main_lib.dart" as mai;
 
 import "org-dartlang-testcase:///main_lib.dart";
@@ -408,7 +408,7 @@ abstract class _Class6b&Class6a&Mixin2 = self::Class6a with mai::Mixin2 /*isAnon
 
 library;
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Super1 extends core::Object {
   field core::int field1 = 42;

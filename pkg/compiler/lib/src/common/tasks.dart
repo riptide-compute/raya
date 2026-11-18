@@ -4,7 +4,7 @@
 
 library;
 
-import 'dart:async'
+import 'raya:async'
     show Future, Zone, ZoneDelegate, ZoneSpecification, runZoned;
 
 import 'metrics.dart';

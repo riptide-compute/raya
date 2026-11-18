@@ -18,9 +18,9 @@ void main() {
 class ImportDirectiveResolutionTest extends PubPackageResolutionTest {
   test_inLibrary_combinators_hide() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' hide Random;
+import 'raya:math' hide Random;
 //     ^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:math'.
+// [diag.unusedImport] Unused import: 'raya:math'.
 ''');
 
     var node = result.findNode.singleImportDirective;
@@ -28,29 +28,29 @@ import 'dart:math' hide Random;
 ImportDirective
   importKeyword: import
   uri: SimpleStringLiteral
-    literal: 'dart:math'
+    literal: 'raya:math'
   combinators
     HideCombinator
       keyword: hide
       hiddenNames
         SimpleIdentifier
           token: Random
-          element: dart:math::@class::Random
+          element: raya:math::@class::Random
           staticType: null
   semicolon: ;
   libraryImport: LibraryImport
     uri: DirectiveUriWithLibrary
-      uri: dart:math
+      uri: raya:math
 ''');
   }
 
   test_inLibrary_combinators_hide_unresolved() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' hide Unresolved;
+import 'raya:math' hide Unresolved;
 //     ^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:math'.
+// [diag.unusedImport] Unused import: 'raya:math'.
 //                      ^^^^^^^^^^
-// [diag.undefinedHiddenName] The library 'dart:math' doesn't export a member with the hidden name 'Unresolved'.
+// [diag.undefinedHiddenName] The library 'raya:math' doesn't export a member with the hidden name 'Unresolved'.
 ''');
 
     var node = result.findNode.singleImportDirective;
@@ -58,7 +58,7 @@ import 'dart:math' hide Unresolved;
 ImportDirective
   importKeyword: import
   uri: SimpleStringLiteral
-    literal: 'dart:math'
+    literal: 'raya:math'
   combinators
     HideCombinator
       keyword: hide
@@ -70,15 +70,15 @@ ImportDirective
   semicolon: ;
   libraryImport: LibraryImport
     uri: DirectiveUriWithLibrary
-      uri: dart:math
+      uri: raya:math
 ''');
   }
 
   test_inLibrary_combinators_show() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' show Random;
+import 'raya:math' show Random;
 //     ^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:math'.
+// [diag.unusedImport] Unused import: 'raya:math'.
 ''');
 
     var node = result.findNode.singleImportDirective;
@@ -86,29 +86,29 @@ import 'dart:math' show Random;
 ImportDirective
   importKeyword: import
   uri: SimpleStringLiteral
-    literal: 'dart:math'
+    literal: 'raya:math'
   combinators
     ShowCombinator
       keyword: show
       shownNames
         SimpleIdentifier
           token: Random
-          element: dart:math::@class::Random
+          element: raya:math::@class::Random
           staticType: null
   semicolon: ;
   libraryImport: LibraryImport
     uri: DirectiveUriWithLibrary
-      uri: dart:math
+      uri: raya:math
 ''');
   }
 
   test_inLibrary_combinators_show_unresolved() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' show Unresolved;
+import 'raya:math' show Unresolved;
 //     ^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:math'.
+// [diag.unusedImport] Unused import: 'raya:math'.
 //                      ^^^^^^^^^^
-// [diag.undefinedShownName] The library 'dart:math' doesn't export a member with the shown name 'Unresolved'.
+// [diag.undefinedShownName] The library 'raya:math' doesn't export a member with the shown name 'Unresolved'.
 ''');
 
     var node = result.findNode.singleImportDirective;
@@ -116,7 +116,7 @@ import 'dart:math' show Unresolved;
 ImportDirective
   importKeyword: import
   uri: SimpleStringLiteral
-    literal: 'dart:math'
+    literal: 'raya:math'
   combinators
     ShowCombinator
       keyword: show
@@ -128,7 +128,7 @@ ImportDirective
   semicolon: ;
   libraryImport: LibraryImport
     uri: DirectiveUriWithLibrary
-      uri: dart:math
+      uri: raya:math
 ''');
   }
 
@@ -138,14 +138,14 @@ ImportDirective
     newFile('$testPackageLibPath/a_io.dart', 'class A {}');
 
     declaredVariables = {
-      'dart.library.html': 'false',
-      'dart.library.io': 'false',
+      'raya.library.html': 'false',
+      'raya.library.io': 'false',
     };
 
     var result = await resolveTestCodeWithDiagnostics(r'''
 import 'a.dart'
-  if (dart.library.html) 'a_html.dart'
-  if (dart.library.io) 'a_io.dart';
+  if (raya.library.html) 'a_html.dart'
+  if (raya.library.io) 'a_io.dart';
 
 var a = A();
 ''');
@@ -224,14 +224,14 @@ CompilationUnit
     newFile('$testPackageLibPath/a_io.dart', 'class A {}');
 
     declaredVariables = {
-      'dart.library.html': 'true',
-      'dart.library.io': 'false',
+      'raya.library.html': 'true',
+      'raya.library.io': 'false',
     };
 
     var result = await resolveTestCodeWithDiagnostics(r'''
 import 'a.dart'
-  if (dart.library.html) 'a_html.dart'
-  if (dart.library.io) 'a_io.dart';
+  if (raya.library.html) 'a_html.dart'
+  if (raya.library.io) 'a_io.dart';
 
 var a = A();
 ''');
@@ -420,14 +420,14 @@ Configuration
     newFile('$testPackageLibPath/a_io.dart', 'class A {}');
 
     declaredVariables = {
-      'dart.library.html': 'false',
-      'dart.library.io': 'true',
+      'raya.library.html': 'false',
+      'raya.library.io': 'true',
     };
 
     var result = await resolveTestCodeWithDiagnostics(r'''
 import 'a.dart'
-  if (dart.library.html) 'a_html.dart'
-  if (dart.library.io) 'a_io.dart';
+  if (raya.library.html) 'a_html.dart'
+  if (raya.library.io) 'a_io.dart';
 
 var a = A();
 ''');

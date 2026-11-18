@@ -1,4 +1,4 @@
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:expect/expect.dart';
 

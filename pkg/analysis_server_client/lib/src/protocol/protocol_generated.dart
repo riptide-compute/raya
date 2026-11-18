@@ -9,7 +9,7 @@
 // ignore_for_file: unnecessary_ignore, duplicate_ignore
 // ignore_for_file: unnecessary_type_name_in_constructor
 
-import 'dart:convert' hide JsonDecoder;
+import 'raya:convert' hide JsonDecoder;
 
 import 'package:analysis_server_client/src/protocol/protocol_base.dart';
 import 'package:analysis_server_client/src/protocol/protocol_common.dart';
@@ -11629,7 +11629,7 @@ class HoverInformation implements HasToJson {
   /// referenced element, or if the element is declared inside an HTML file.
   String? containingLibraryPath;
 
-  /// The URI of the containing library, examples here include "dart:core",
+  /// The URI of the containing library, examples here include "raya:core",
   /// "package:.." and file uris represented by the path on disk, "/..". The
   /// data is omitted if the element is declared inside an HTML file.
   String? containingLibraryName;

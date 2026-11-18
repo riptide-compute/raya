@@ -7,15 +7,15 @@ First, go through the [general contributions guide](https://github.com/dart-lang
 
 Dart FFI is implemented in four main locations:
 
-1. the `dart:ffi` library files,
+1. the `raya:ffi` library files,
 2. the analyzer,
 3. the CFE (common front end), and
 4. the VM (virtual machine).
 
-The `dart:ffi` library files contain the public API for `dart:ffi`.
-The analyzer checks Dart code using `dart:ffi` does not contain any errors when opening an IDE or using dart analyze.
+The `raya:ffi` library files contain the public API for `raya:ffi`.
+The analyzer checks Dart code using `raya:ffi` does not contain any errors when opening an IDE or using dart analyze.
 The CFE performs similar checks, but does so when running Dart code with `dart run` or compiling Dart code with `dart compile`.
-If there are no errors, the CFE “transforms” or “desugars” most `dart:ffi` code into lower level concepts.
+If there are no errors, the CFE “transforms” or “desugars” most `raya:ffi` code into lower level concepts.
 These are encoded in the kernel file.
 The VM (or precompiler) takes the kernel file and compiles it into machine code.
 
@@ -145,7 +145,7 @@ You can learn a lot from looking at previous PRs:
 
 ## Implementation files
 
-- `pkg/vm/lib/modular/transformations/ffi/(.*).dart` contains the CFE transformations for `dart:ffi`.
+- `pkg/vm/lib/modular/transformations/ffi/(.*).dart` contains the CFE transformations for `raya:ffi`.
 
 
 ## Test files

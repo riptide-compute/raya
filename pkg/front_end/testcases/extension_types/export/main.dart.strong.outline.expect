@@ -16,7 +16,7 @@ export "org-dartlang-testcase:///main_lib2.dart";
 
 library;
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension type ExtensionType(core::int i) {
   abstract extension-type-member representation-field get i() → core::int;

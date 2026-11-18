@@ -11,22 +11,22 @@ library;
 //                     ^
 //
 // pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:39:35: Error: Operator '[]' cannot be called on 'Map<dynamic, dynamic>?' because it is potentially null.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 // var topLevelIndexGet = nullableMap[0];
 //                                   ^
 //
 // pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:40:35: Error: Operator '[]=' cannot be called on 'Map<dynamic, dynamic>?' because it is potentially null.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 // var topLevelIndexSet = nullableMap[0] = 1;
 //                                   ^
 //
 // pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:41:38: Error: Operator '[]' cannot be called on 'Map<dynamic, dynamic>?' because it is potentially null.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 // var topLevelIndexGetSet = nullableMap[0] += 1;
 //                                      ^
 //
 // pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:41:38: Error: Operator '[]=' cannot be called on 'Map<dynamic, dynamic>?' because it is potentially null.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 // var topLevelIndexGetSet = nullableMap[0] += 1;
 //                                      ^
 //
@@ -61,19 +61,19 @@ library;
 //                                           ^^^^^^
 //
 // pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:47:52: Error: Can't use an expression of type 'Function?' as a function because it's potentially null.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 // Try calling using ?.call instead.
 // var topLevelFunctionImplicitCall = nullableFunction();
 //                                                    ^
 //
 // pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:48:53: Error: Method 'call' cannot be called on 'Function?' because it is potentially null.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 // Try calling using ?. instead.
 // var topLevelFunctionExplicitCall = nullableFunction.call();
 //                                                     ^^^^
 //
 // pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:49:48: Error: Property 'call' cannot be accessed on 'Function?' because it is potentially null.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 // Try accessing using ?. instead.
 // var topLevelFunctionTearOff = nullableFunction.call;
 //                                                ^^^^
@@ -216,22 +216,22 @@ library;
 //                    ^
 //
 // pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:78:34: Error: Operator '[]' cannot be called on 'Map<dynamic, dynamic>?' because it is potentially null.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //   var localIndexGet = nullableMap[0];
 //                                  ^
 //
 // pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:79:34: Error: Operator '[]=' cannot be called on 'Map<dynamic, dynamic>?' because it is potentially null.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //   var localIndexSet = nullableMap[0] = 1;
 //                                  ^
 //
 // pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:80:37: Error: Operator '[]' cannot be called on 'Map<dynamic, dynamic>?' because it is potentially null.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //   var localIndexGetSet = nullableMap[0] += 1;
 //                                     ^
 //
 // pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:80:37: Error: Operator '[]=' cannot be called on 'Map<dynamic, dynamic>?' because it is potentially null.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //   var localIndexGetSet = nullableMap[0] += 1;
 //                                     ^
 //
@@ -266,19 +266,19 @@ library;
 //                                          ^^^^^^
 //
 // pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:86:51: Error: Can't use an expression of type 'Function?' as a function because it's potentially null.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 // Try calling using ?.call instead.
 //   var localFunctionImplicitCall = nullableFunction();
 //                                                   ^
 //
 // pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:87:52: Error: Method 'call' cannot be called on 'Function?' because it is potentially null.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 // Try calling using ?. instead.
 //   var localFunctionExplicitCall = nullableFunction.call();
 //                                                    ^^^^
 //
 // pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:88:47: Error: Property 'call' cannot be accessed on 'Function?' because it is potentially null.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 // Try accessing using ?. instead.
 //   var localFunctionTearOff = nullableFunction.call;
 //                                               ^^^^
@@ -413,7 +413,7 @@ library;
 //        ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Class extends core::Object {
   field core::int property = 0;
@@ -450,18 +450,18 @@ static field core::int topLevelUnary = invalid-expression "pkg/front_end/testcas
 var topLevelUnary = -nullableInt;
                     ^" in self::nullableInt.{core::int::unary-}(){() → core::int};
 static field dynamic topLevelIndexGet = invalid-expression "pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:39:35: Error: Operator '[]' cannot be called on 'Map<dynamic, dynamic>?' because it is potentially null.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
 var topLevelIndexGet = nullableMap[0];
                                   ^" in self::nullableMap.{core::Map::[]}{<nullable>}.(0){(core::Object?) → dynamic};
 static field core::int topLevelIndexSet = let final core::Map<dynamic, dynamic>? #t1 = self::nullableMap in let final core::int #t2 = 0 in let final core::int #t3 = 1 in let final void #t4 = invalid-expression "pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:40:35: Error: Operator '[]=' cannot be called on 'Map<dynamic, dynamic>?' because it is potentially null.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
 var topLevelIndexSet = nullableMap[0] = 1;
                                   ^" in #t1.{core::Map::[]=}{<nullable>}.(#t2, #t3){(dynamic, dynamic) → void} in #t3;
 static field dynamic topLevelIndexGetSet = let final core::Map<dynamic, dynamic>? #t5 = self::nullableMap in let final core::int #t6 = 0 in let final dynamic #t7 = invalid-expression "pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:41:38: Error: Operator '[]' cannot be called on 'Map<dynamic, dynamic>?' because it is potentially null.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
 var topLevelIndexGetSet = nullableMap[0] += 1;
                                      ^" in #t5.{core::Map::[]}{<nullable>}.(#t6){(core::Object?) → dynamic}{dynamic}.+(1) in let final void #t8 = invalid-expression "pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:41:38: Error: Operator '[]=' cannot be called on 'Map<dynamic, dynamic>?' because it is potentially null.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
 var topLevelIndexGetSet = nullableMap[0] += 1;
                                      ^" in #t5.{core::Map::[]=}{<nullable>}.(#t6, #t7){(dynamic, dynamic) → void} in #t7;
 static field core::int topLevelPropertyGet = invalid-expression "pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:42:41: Error: Property 'property' cannot be accessed on 'Class?' because it is potentially null.
@@ -494,17 +494,17 @@ Try accessing using ?. instead.
 var topLevelMethodTearOff = nullableClass.method;
                                           ^^^^^^" in self::nullableClass.{self::Class::method}{<nullable>}.{() → core::int};
 static field invalid-type topLevelFunctionImplicitCall = invalid-expression "pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:47:52: Error: Can't use an expression of type 'Function?' as a function because it's potentially null.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
 Try calling using ?.call instead.
 var topLevelFunctionImplicitCall = nullableFunction();
                                                    ^" in self::nullableFunction{<nullable>}.();
 static field invalid-type topLevelFunctionExplicitCall = invalid-expression "pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:48:53: Error: Method 'call' cannot be called on 'Function?' because it is potentially null.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
 Try calling using ?. instead.
 var topLevelFunctionExplicitCall = nullableFunction.call();
                                                     ^^^^" in self::nullableFunction{<nullable>}.();
 static field core::Function? topLevelFunctionTearOff = invalid-expression "pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:49:48: Error: Property 'call' cannot be accessed on 'Function?' because it is potentially null.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
 Try accessing using ?. instead.
 var topLevelFunctionTearOff = nullableFunction.call;
                                                ^^^^" in self::nullableFunction;
@@ -657,18 +657,18 @@ static method test() → dynamic {
   var localUnary = -nullableInt;
                    ^" in self::nullableInt.{core::int::unary-}(){() → core::int};
   dynamic localIndexGet = invalid-expression "pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:78:34: Error: Operator '[]' cannot be called on 'Map<dynamic, dynamic>?' because it is potentially null.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
   var localIndexGet = nullableMap[0];
                                  ^" in self::nullableMap.{core::Map::[]}{<nullable>}.(0){(core::Object?) → dynamic};
   core::int localIndexSet = let final core::Map<dynamic, dynamic>? #t23 = self::nullableMap in let final core::int #t24 = 0 in let final core::int #t25 = 1 in let final void #t26 = invalid-expression "pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:79:34: Error: Operator '[]=' cannot be called on 'Map<dynamic, dynamic>?' because it is potentially null.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
   var localIndexSet = nullableMap[0] = 1;
                                  ^" in #t23.{core::Map::[]=}{<nullable>}.(#t24, #t25){(dynamic, dynamic) → void} in #t25;
   dynamic localIndexGetSet = let final core::Map<dynamic, dynamic>? #t27 = self::nullableMap in let final core::int #t28 = 0 in let final dynamic #t29 = invalid-expression "pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:80:37: Error: Operator '[]' cannot be called on 'Map<dynamic, dynamic>?' because it is potentially null.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
   var localIndexGetSet = nullableMap[0] += 1;
                                     ^" in #t27.{core::Map::[]}{<nullable>}.(#t28){(core::Object?) → dynamic}{dynamic}.+(1) in let final void #t30 = invalid-expression "pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:80:37: Error: Operator '[]=' cannot be called on 'Map<dynamic, dynamic>?' because it is potentially null.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
   var localIndexGetSet = nullableMap[0] += 1;
                                     ^" in #t27.{core::Map::[]=}{<nullable>}.(#t28, #t29){(dynamic, dynamic) → void} in #t29;
   core::int localPropertyGet = invalid-expression "pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:81:40: Error: Property 'property' cannot be accessed on 'Class?' because it is potentially null.
@@ -701,17 +701,17 @@ Try accessing using ?. instead.
   var localMethodTearOff = nullableClass.method;
                                          ^^^^^^" in self::nullableClass.{self::Class::method}{<nullable>}.{() → core::int};
   invalid-type localFunctionImplicitCall = invalid-expression "pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:86:51: Error: Can't use an expression of type 'Function?' as a function because it's potentially null.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
 Try calling using ?.call instead.
   var localFunctionImplicitCall = nullableFunction();
                                                   ^" in self::nullableFunction{<nullable>}.();
   invalid-type localFunctionExplicitCall = invalid-expression "pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:87:52: Error: Method 'call' cannot be called on 'Function?' because it is potentially null.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
 Try calling using ?. instead.
   var localFunctionExplicitCall = nullableFunction.call();
                                                    ^^^^" in self::nullableFunction{<nullable>}.();
   core::Function? localFunctionTearOff = invalid-expression "pkg/front_end/testcases/nnbd/potentially_nullable_access.dart:88:47: Error: Property 'call' cannot be accessed on 'Function?' because it is potentially null.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
 Try accessing using ?. instead.
   var localFunctionTearOff = nullableFunction.call;
                                               ^^^^" in self::nullableFunction;

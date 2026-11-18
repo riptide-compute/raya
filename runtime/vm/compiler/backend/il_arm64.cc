@@ -3975,8 +3975,8 @@ Condition DoubleTestOpInstr::EmitConditionCode(FlowGraphCompiler* compiler,
   V(Float32x4GreaterThanOrEqual, vcges)
 
 // Raya (SP-008): single-instruction shuffles. Lanes are taken from the mask
-// two bits at a time, X first (the dart:typed_data encoding).
-static bool EmitScShuffle(FlowGraphCompiler* compiler,
+// two bits at a time, X first (the raya:typed_data encoding).
+static bool EmitRayaShuffle(FlowGraphCompiler* compiler,
                           VRegister result,
                           VRegister value,
                           intptr_t mask) {
@@ -4026,7 +4026,7 @@ static bool EmitScShuffle(FlowGraphCompiler* compiler,
 }
 
 // Lanes X and Y come from [left], Z and W from [right].
-static bool EmitScShuffleMix(FlowGraphCompiler* compiler,
+static bool EmitRayaShuffleMix(FlowGraphCompiler* compiler,
                              VRegister result,
                              VRegister left,
                              VRegister right,
@@ -4068,7 +4068,7 @@ DEFINE_EMIT(SimdBinaryOp, (VRegister result, VRegister left, VRegister right)) {
     case SimdOpInstr::kInt32x4ShuffleMix: {
       const intptr_t mask = instr->mask();
       // Raya (SP-008): one instruction for the common two-source patterns.
-      if (EmitScShuffleMix(compiler, result, left, right, mask)) break;
+      if (EmitRayaShuffleMix(compiler, result, left, right, mask)) break;
       __ vinss(result, 0, left, (mask >> 0) & 0x3);
       __ vinss(result, 1, left, (mask >> 2) & 0x3);
       __ vinss(result, 2, right, (mask >> 4) & 0x3);
@@ -4099,52 +4099,52 @@ DEFINE_EMIT(SimdBinaryOp, (VRegister result, VRegister left, VRegister right)) {
       __ vmuldlane(result, left, right, 0);  // Raya (SP-008)
       break;
     // Raya (SP-008).
-    case SimdOpInstr::kScFloat32x4MulLane:
+    case SimdOpInstr::kRayaFloat32x4MulLane:
       __ vmulslane(result, left, right, instr->mask());
       break;
-    case SimdOpInstr::kScFloat64x2MulLane:
+    case SimdOpInstr::kRayaFloat64x2MulLane:
       __ vmuldlane(result, left, right, instr->mask());
       break;
-    case SimdOpInstr::kScFloat32x4Dot:
+    case SimdOpInstr::kRayaFloat32x4Dot:
       __ vmuls(VTMP, left, right);
       __ vfaddps(VTMP, VTMP, VTMP);
       __ faddps(VTMP, VTMP);
       __ fcvtds(result, VTMP);
       break;
-    case SimdOpInstr::kScFloat64x2Dot:
+    case SimdOpInstr::kRayaFloat64x2Dot:
       __ vmuld(VTMP, left, right);
       __ faddpd(result, VTMP);
       break;
-    case SimdOpInstr::kScFloat64x2PairToFloat32x4:
+    case SimdOpInstr::kRayaFloat64x2PairToFloat32x4:
       __ vfcvtn(result, left);
       __ vfcvtn2(result, right);
       break;
-    case SimdOpInstr::kScInt32x4Mul:
+    case SimdOpInstr::kRayaInt32x4Mul:
       __ vmulw(result, left, right);
       break;
-    case SimdOpInstr::kScInt32x4Equal:
+    case SimdOpInstr::kRayaInt32x4Equal:
       __ vcmeqw(result, left, right);
       break;
-    case SimdOpInstr::kScInt32x4GreaterThan:
+    case SimdOpInstr::kRayaInt32x4GreaterThan:
       __ vcmgtw(result, left, right);
       break;
-    case SimdOpInstr::kScFloat64x2Equal:
+    case SimdOpInstr::kRayaFloat64x2Equal:
       __ vfcmeqd(result, left, right);
       break;
-    case SimdOpInstr::kScFloat64x2NotEqual:
+    case SimdOpInstr::kRayaFloat64x2NotEqual:
       __ vfcmeqd(result, left, right);
       __ vnot(result, result);
       break;
-    case SimdOpInstr::kScFloat64x2GreaterThan:
+    case SimdOpInstr::kRayaFloat64x2GreaterThan:
       __ vfcmgtd(result, left, right);
       break;
-    case SimdOpInstr::kScFloat64x2GreaterThanOrEqual:
+    case SimdOpInstr::kRayaFloat64x2GreaterThanOrEqual:
       __ vfcmged(result, left, right);
       break;
-    case SimdOpInstr::kScFloat64x2LessThan:
+    case SimdOpInstr::kRayaFloat64x2LessThan:
       __ vfcmgtd(result, right, left);
       break;
-    case SimdOpInstr::kScFloat64x2LessThanOrEqual:
+    case SimdOpInstr::kRayaFloat64x2LessThanOrEqual:
       __ vfcmged(result, right, left);
       break;
     default:
@@ -4194,7 +4194,7 @@ DEFINE_EMIT(SimdUnaryOp, (VRegister result, VRegister value)) {
         __ vdups(result, value, 2);
       } else if (mask == 0xFF) {
         __ vdups(result, value, 3);
-      } else if (EmitScShuffle(compiler, result, value, mask)) {
+      } else if (EmitRayaShuffle(compiler, result, value, mask)) {
         // Raya (SP-008): one instruction for the common patterns.
       } else {
         for (intptr_t i = 0; i < 4; i++) {
@@ -4226,70 +4226,70 @@ DEFINE_EMIT(SimdUnaryOp, (VRegister result, VRegister value)) {
       __ vfcvtl(result, value);  // Raya (SP-008)
       break;
     // Raya (SP-008).
-    case SimdOpInstr::kScFloat32x4Sum:
+    case SimdOpInstr::kRayaFloat32x4Sum:
       __ vfaddps(VTMP, value, value);
       __ faddps(VTMP, VTMP);
       __ fcvtds(result, VTMP);
       break;
-    case SimdOpInstr::kScFloat64x2Sum:
+    case SimdOpInstr::kRayaFloat64x2Sum:
       __ faddpd(result, value);
       break;
-    case SimdOpInstr::kScFloat32x4MinLane:
+    case SimdOpInstr::kRayaFloat32x4MinLane:
       __ vfminvs(VTMP, value);
       __ fcvtds(result, VTMP);
       break;
-    case SimdOpInstr::kScFloat32x4MaxLane:
+    case SimdOpInstr::kRayaFloat32x4MaxLane:
       __ vfmaxvs(VTMP, value);
       __ fcvtds(result, VTMP);
       break;
-    case SimdOpInstr::kScFloat32x4Floor:
+    case SimdOpInstr::kRayaFloat32x4Floor:
       __ vfrintms(result, value);
       break;
-    case SimdOpInstr::kScFloat32x4Ceil:
+    case SimdOpInstr::kRayaFloat32x4Ceil:
       __ vfrintps(result, value);
       break;
-    case SimdOpInstr::kScFloat32x4Truncate:
+    case SimdOpInstr::kRayaFloat32x4Truncate:
       __ vfrintzs(result, value);
       break;
-    case SimdOpInstr::kScFloat32x4Round:
+    case SimdOpInstr::kRayaFloat32x4Round:
       __ vfrintas(result, value);
       break;
-    case SimdOpInstr::kScFloat64x2Floor:
+    case SimdOpInstr::kRayaFloat64x2Floor:
       __ vfrintmd(result, value);
       break;
-    case SimdOpInstr::kScFloat64x2Ceil:
+    case SimdOpInstr::kRayaFloat64x2Ceil:
       __ vfrintpd(result, value);
       break;
-    case SimdOpInstr::kScFloat64x2Truncate:
+    case SimdOpInstr::kRayaFloat64x2Truncate:
       __ vfrintzd(result, value);
       break;
-    case SimdOpInstr::kScFloat64x2Round:
+    case SimdOpInstr::kRayaFloat64x2Round:
       __ vfrintad(result, value);
       break;
-    case SimdOpInstr::kScFloat32x4ToInt32x4Truncated:
+    case SimdOpInstr::kRayaFloat32x4ToInt32x4Truncated:
       __ vfcvtzss(result, value);
       break;
-    case SimdOpInstr::kScInt32x4ToFloat32x4Value:
+    case SimdOpInstr::kRayaInt32x4ToFloat32x4Value:
       __ vscvtfs(result, value);
       break;
-    case SimdOpInstr::kScFloat32x4HighToFloat64x2:
+    case SimdOpInstr::kRayaFloat32x4HighToFloat64x2:
       __ vfcvtl2(result, value);
       break;
-    case SimdOpInstr::kScInt32x4ShiftLeft:
+    case SimdOpInstr::kRayaInt32x4ShiftLeft:
       if (instr->mask() == 0) {
         __ vmov(result, value);
       } else {
         __ vshlw(result, value, instr->mask());
       }
       break;
-    case SimdOpInstr::kScInt32x4ShiftRightArithmetic:
+    case SimdOpInstr::kRayaInt32x4ShiftRightArithmetic:
       if (instr->mask() == 0) {
         __ vmov(result, value);
       } else {
         __ vsshrw(result, value, instr->mask());
       }
       break;
-    case SimdOpInstr::kScInt32x4ShiftRightLogical:
+    case SimdOpInstr::kRayaInt32x4ShiftRightLogical:
       if (instr->mask() == 0) {
         __ vmov(result, value);
       } else {
@@ -4484,8 +4484,8 @@ DEFINE_EMIT(Int32x4Select,
 }
 
 // Raya (SP-008): fused multiply-add, acc + a * b with one rounding.
-DEFINE_EMIT(ScFma, (SameAsFirstInput, VRegister acc, VRegister a, VRegister b)) {
-  if (instr->kind() == SimdOpInstr::kScFloat32x4Fma) {
+DEFINE_EMIT(RayaFma, (SameAsFirstInput, VRegister acc, VRegister a, VRegister b)) {
+  if (instr->kind() == SimdOpInstr::kRayaFloat32x4Fma) {
     __ vfmlas(acc, a, b);
   } else {
     __ vfmlad(acc, a, b);
@@ -4532,20 +4532,20 @@ DEFINE_EMIT(Int32x4WithFlag,
   CASE(Float32x4Scale)                                                         \
   CASE(Float64x2FromDoubles)                                                   \
   CASE(Float64x2Scale)                                                         \
-  CASE(ScFloat32x4MulLane)                                                     \
-  CASE(ScFloat64x2MulLane)                                                     \
-  CASE(ScFloat32x4Dot)                                                         \
-  CASE(ScFloat64x2Dot)                                                         \
-  CASE(ScFloat64x2PairToFloat32x4)                                             \
-  CASE(ScInt32x4Mul)                                                           \
-  CASE(ScInt32x4Equal)                                                         \
-  CASE(ScInt32x4GreaterThan)                                                   \
-  CASE(ScFloat64x2Equal)                                                       \
-  CASE(ScFloat64x2NotEqual)                                                    \
-  CASE(ScFloat64x2GreaterThan)                                                 \
-  CASE(ScFloat64x2GreaterThanOrEqual)                                          \
-  CASE(ScFloat64x2LessThan)                                                    \
-  CASE(ScFloat64x2LessThanOrEqual)                                             \
+  CASE(RayaFloat32x4MulLane)                                                     \
+  CASE(RayaFloat64x2MulLane)                                                     \
+  CASE(RayaFloat32x4Dot)                                                         \
+  CASE(RayaFloat64x2Dot)                                                         \
+  CASE(RayaFloat64x2PairToFloat32x4)                                             \
+  CASE(RayaInt32x4Mul)                                                           \
+  CASE(RayaInt32x4Equal)                                                         \
+  CASE(RayaInt32x4GreaterThan)                                                   \
+  CASE(RayaFloat64x2Equal)                                                       \
+  CASE(RayaFloat64x2NotEqual)                                                    \
+  CASE(RayaFloat64x2GreaterThan)                                                 \
+  CASE(RayaFloat64x2GreaterThanOrEqual)                                          \
+  CASE(RayaFloat64x2LessThan)                                                    \
+  CASE(RayaFloat64x2LessThanOrEqual)                                             \
   ____(SimdBinaryOp)                                                           \
   SIMD_OP_SIMPLE_UNARY(CASE)                                                   \
   CASE(Float32x4GetX)                                                          \
@@ -4560,24 +4560,24 @@ DEFINE_EMIT(Int32x4WithFlag,
   CASE(Float64x2Splat)                                                         \
   CASE(Float64x2ToFloat32x4)                                                   \
   CASE(Float32x4ToFloat64x2)                                                   \
-  CASE(ScFloat32x4Sum)                                                         \
-  CASE(ScFloat64x2Sum)                                                         \
-  CASE(ScFloat32x4MinLane)                                                     \
-  CASE(ScFloat32x4MaxLane)                                                     \
-  CASE(ScFloat32x4Floor)                                                       \
-  CASE(ScFloat32x4Ceil)                                                        \
-  CASE(ScFloat32x4Truncate)                                                    \
-  CASE(ScFloat32x4Round)                                                       \
-  CASE(ScFloat64x2Floor)                                                       \
-  CASE(ScFloat64x2Ceil)                                                        \
-  CASE(ScFloat64x2Truncate)                                                    \
-  CASE(ScFloat64x2Round)                                                       \
-  CASE(ScFloat32x4ToInt32x4Truncated)                                          \
-  CASE(ScInt32x4ToFloat32x4Value)                                              \
-  CASE(ScFloat32x4HighToFloat64x2)                                             \
-  CASE(ScInt32x4ShiftLeft)                                                     \
-  CASE(ScInt32x4ShiftRightArithmetic)                                          \
-  CASE(ScInt32x4ShiftRightLogical)                                             \
+  CASE(RayaFloat32x4Sum)                                                         \
+  CASE(RayaFloat64x2Sum)                                                         \
+  CASE(RayaFloat32x4MinLane)                                                     \
+  CASE(RayaFloat32x4MaxLane)                                                     \
+  CASE(RayaFloat32x4Floor)                                                       \
+  CASE(RayaFloat32x4Ceil)                                                        \
+  CASE(RayaFloat32x4Truncate)                                                    \
+  CASE(RayaFloat32x4Round)                                                       \
+  CASE(RayaFloat64x2Floor)                                                       \
+  CASE(RayaFloat64x2Ceil)                                                        \
+  CASE(RayaFloat64x2Truncate)                                                    \
+  CASE(RayaFloat64x2Round)                                                       \
+  CASE(RayaFloat32x4ToInt32x4Truncated)                                          \
+  CASE(RayaInt32x4ToFloat32x4Value)                                              \
+  CASE(RayaFloat32x4HighToFloat64x2)                                             \
+  CASE(RayaInt32x4ShiftLeft)                                                     \
+  CASE(RayaInt32x4ShiftRightArithmetic)                                          \
+  CASE(RayaInt32x4ShiftRightLogical)                                             \
   ____(SimdUnaryOp)                                                            \
   CASE(Float32x4GetSignMask)                                                   \
   CASE(Int32x4GetSignMask)                                                     \
@@ -4620,11 +4620,11 @@ DEFINE_EMIT(Int32x4WithFlag,
   ____(Int32x4GetFlag)                                                         \
   CASE(Int32x4Select)                                                          \
   ____(Int32x4Select)                                                          \
-  CASE(ScFloat64x2Select)                                                      \
+  CASE(RayaFloat64x2Select)                                                      \
   ____(Int32x4Select)                                                          \
-  CASE(ScFloat32x4Fma)                                                         \
-  CASE(ScFloat64x2Fma)                                                         \
-  ____(ScFma)                                                                  \
+  CASE(RayaFloat32x4Fma)                                                         \
+  CASE(RayaFloat64x2Fma)                                                         \
+  ____(RayaFma)                                                                  \
   CASE(Int32x4WithFlagX)                                                       \
   CASE(Int32x4WithFlagY)                                                       \
   CASE(Int32x4WithFlagZ)                                                       \

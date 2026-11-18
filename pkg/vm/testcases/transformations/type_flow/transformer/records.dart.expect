@@ -1,6 +1,6 @@
 library #lib;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 
 [@vm.inferred-type.metadata=dart.core::_GrowableList<dart.core::Object>?]

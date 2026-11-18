@@ -5,8 +5,8 @@
 // ignore: unnecessary_library_name (library name referenced by tests)
 library dev_compiler.test.sourcemap.ddc_common;
 
-import 'dart:io';
-import 'dart:mirrors' show currentMirrorSystem;
+import 'raya:io';
+import 'raya:mirrors' show currentMirrorSystem;
 
 import 'package:_fe_analyzer_shared/src/testing/annotated_code_helper.dart';
 import 'package:front_end/src/api_unstable/ddc.dart' as fe;

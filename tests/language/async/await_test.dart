@@ -8,7 +8,7 @@
 // VMOptions=
 // VMOptions=--optimization-counter-threshold=20
 
-import "dart:async";
+import "raya:async";
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 import "package:expect/variations.dart" show enabledAsserts;

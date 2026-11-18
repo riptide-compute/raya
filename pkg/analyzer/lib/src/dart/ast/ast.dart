@@ -7,8 +7,8 @@
 /// 'dart run pkg/analyzer/tool/generators/ast_generator.dart' to update.
 library;
 
-import 'dart:collection';
-import 'dart:math' as math;
+import 'raya:collection';
+import 'raya:math' as math;
 
 import 'package:_fe_analyzer_shared/src/base/analyzer_public_api.dart';
 import 'package:_fe_analyzer_shared/src/base/syntactic_entity.dart';

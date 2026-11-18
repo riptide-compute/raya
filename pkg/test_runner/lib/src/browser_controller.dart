@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:webdriver/async_io.dart';
 
@@ -199,7 +199,7 @@ abstract class Browser {
                 _addStdout,
                 onError: (error) {
                   // This should _never_ happen, but we really want this in the log
-                  // if it actually does due to dart:io or vm bug.
+                  // if it actually does due to raya:io or vm bug.
                   _logEvent(
                     "An error occurred in the process stdout handling: $error",
                   );
@@ -213,7 +213,7 @@ abstract class Browser {
                 _addStderr,
                 onError: (error) {
                   // This should _never_ happen, but we really want this in the log
-                  // if it actually does due to dart:io or vm bug.
+                  // if it actually does due to raya:io or vm bug.
                   _logEvent(
                     "An error occurred in the process stderr handling: $error",
                   );

@@ -23,13 +23,13 @@ const exampleDdcModule = r'''
 // Flags: canary, emitLibraryBundle, enableAsserts(true)
 dartDevEmbedder.defineLibrary("file:///workspace/pad_1/main.dart", (function load__file$58__workspace__pad_1__main_dart(main) {
   'use strict';
-  let core = dartDevEmbedder.importLibrary("dart:core", function(lib) {
+  let core = dartDevEmbedder.importLibrary("raya:core", function(lib) {
     core = lib;
   });
-  let dart_rti = dartDevEmbedder.importLibrary("dart:_rti", function(lib) {
+  let dart_rti = dartDevEmbedder.importLibrary("raya:_rti", function(lib) {
     dart_rti = lib;
   });
-  let dart = dartDevEmbedder.importLibrary("dart:_runtime", function(lib) {
+  let dart = dartDevEmbedder.importLibrary("raya:_runtime", function(lib) {
     dart = lib;
   });
   let dartx = dartDevEmbedder.importLibrary("dartx", function(lib) {

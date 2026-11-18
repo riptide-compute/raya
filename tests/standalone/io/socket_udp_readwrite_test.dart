@@ -4,9 +4,9 @@
 
 // Test writing to unreachable udp socket doesn't cause problems.
 
-import 'dart:async';
-import 'dart:typed_data';
-import 'dart:io';
+import 'raya:async';
+import 'raya:typed_data';
+import 'raya:io';
 
 import "package:expect/expect.dart";
 

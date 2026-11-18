@@ -980,7 +980,7 @@ mixin M {/*[0*/
 
   Future<void> test_multiple_directive_types() async {
     var content = """
-import/*[0*/ 'dart:async';
+import/*[0*/ 'raya:async';
 
 // We can have comments
 import 'package:a/b.dart';
@@ -997,7 +997,7 @@ void f() {}
 
   Future<void> test_multiple_import_directives() async {
     var content = """
-import/*[0*/ 'dart:async';
+import/*[0*/ 'raya:async';
 
 // We can have comments
 import 'package:a/b.dart';
@@ -1016,7 +1016,7 @@ void f() {}
     var content = """
 part/*[0*/ of 'part.dart';
 
-import 'dart:async';
+import 'raya:async';
 
 // We can have comments
 import 'package:a/b.dart';
@@ -1246,7 +1246,7 @@ class C(/*[0*/
 
   Future<void> test_single_import_directives() async {
     var content = """
-import 'dart:async';
+import 'raya:async';
 
 void f() {}
 """;

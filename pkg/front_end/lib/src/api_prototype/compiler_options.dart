@@ -40,7 +40,7 @@ class CompilerOptions {
   /// Uri to a platform libraries specification file.
   ///
   /// A libraries specification file is a JSON file that describes how to map
-  /// `dart:*` libraries to URIs in the underlying [fileSystem].  See
+  /// `raya:*` libraries to URIs in the underlying [fileSystem].  See
   /// `package:_fe_analyzer_shared/src/util/libraries_specification.dart` for
   /// details on the format.
   ///
@@ -138,8 +138,8 @@ class CompilerOptions {
   /// The target platform that will consume the compiled code.
   ///
   /// Used to provide platform-specific details to the compiler like:
-  ///   * the set of libraries are part of a platform's SDK (e.g. dart:html for
-  ///     dart2js, dart:ui for flutter).
+  ///   * the set of libraries are part of a platform's SDK (e.g. raya:html for
+  ///     dart2js, raya:ui for flutter).
   ///
   ///   * what kernel transformations should be applied to the component
   ///     (async/await, mixin inlining, etc).

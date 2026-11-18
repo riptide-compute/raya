@@ -3,13 +3,13 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // Requirements=jit
-// Raya (SP-017): dart:mirrors exists only in the JIT; see Feature.jit in
+// Raya (SP-017): raya:mirrors exists only in the JIT; see Feature.jit in
 // pkg/test_runner.
 
 // Formatting can break multitests.
 // dart format off
 
-import "dart:mirrors";
+import "raya:mirrors";
 import "package:expect/expect.dart";
 
 class G<A extends int, B extends String> {

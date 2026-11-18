@@ -90,7 +90,7 @@ DotShorthandInvocation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   argumentList: ArgumentList
@@ -243,7 +243,7 @@ DotShorthandInvocation
         staticType: int
     rightParenthesis: )
   isDotShorthand: true
-  correspondingParameter: dart:core::@class::Object::@method::==::@formalParameter::other
+  correspondingParameter: raya:core::@class::Object::@method::==::@formalParameter::other
   staticInvokeType: C Function(int)
   staticType: C
 ''');
@@ -537,7 +537,7 @@ FunctionExpressionInvocation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   argumentList: ArgumentList
@@ -626,7 +626,7 @@ void main() {
 
   test_futureOr() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 class C {
   static C member() => C(1);
@@ -659,7 +659,7 @@ DotShorthandInvocation
 
   test_futureOr_nested() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 class C {
   static C member() => C(1);

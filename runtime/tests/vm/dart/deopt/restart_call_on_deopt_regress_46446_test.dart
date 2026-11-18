@@ -7,7 +7,7 @@
 
 // VMOptions=--disable-dart-dev --use-slow-path --deoptimize-on-runtime-call-every=3 --optimization-counter-threshold=10 --deterministic
 
-import 'dart:collection';
+import 'raya:collection';
 
 main() {
   final entry = Entry();

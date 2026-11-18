@@ -4,14 +4,14 @@
 
 // Check that JS types work.
 
-import 'dart:js_interop';
-import 'dart:js_interop_unsafe';
-import 'dart:typed_data';
+import 'raya:js_interop';
+import 'raya:js_interop_unsafe';
+import 'raya:typed_data';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';
 
-const isJSBackend = const bool.fromEnvironment('dart.library.html');
+const isJSBackend = const bool.fromEnvironment('raya.library.html');
 
 @JS('Set')
 extension type JSSet._(JSObject _) implements JSObject, JSIterable<JSNumber> {

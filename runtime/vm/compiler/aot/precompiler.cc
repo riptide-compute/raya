@@ -4811,9 +4811,9 @@ void Precompiler::PruneDictionaries() {
 
         bool retain = false;
         if (entry_.IsClass()) {
-          // dart:async: Fix async stack trace lookups in dart:async to annotate
+          // raya:async: Fix async stack trace lookups in raya:async to annotate
           // entry points or fail gracefully.
-          // dart:core, dart:collection, dart:typed_data: Isolate messaging
+          // raya:core, raya:collection, raya:typed_data: Isolate messaging
           // between groups allows any class in these libraries.
           retain = PruneClass(Class::Cast(entry_)) ||
                    (lib.url() == Symbols::DartAsync().ptr()) ||

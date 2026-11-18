@@ -8,7 +8,7 @@ library pow_test;
 
 import "package:expect/expect.dart";
 
-import 'dart:math';
+import 'raya:math';
 
 var expectedResults = [
   1,

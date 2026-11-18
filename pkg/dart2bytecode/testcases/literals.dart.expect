@@ -15,14 +15,14 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = ObjectRef const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {dart:core::_Enum::index (field): const 2, dart:core::_Enum::_name (field): 'elem3'}
+  [0] = ObjectRef const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {raya:core::_Enum::index (field): const 2, raya:core::_Enum::_name (field): 'elem3'}
 }
 
 
-Field 'c2', type = dart:core::String, reflectable, static, const, final, is-late, has-initializer
+Field 'c2', type = raya:core::String, reflectable, static, const, final, is-late, has-initializer
     value = 'hello!'
 
-Field 'c3', type = dart:core::int, reflectable, static, const, final, is-late, has-initializer
+Field 'c3', type = raya:core::int, reflectable, static, const, final, is-late, has-initializer
     value = const 6
 
 Field 'c4', type = DART_SDK/pkg/dart2bytecode/testcases/literals.dart::C, getter = 'get:c4', reflectable, static, const, final, is-late, has-initializer
@@ -51,7 +51,7 @@ ConstantPool {
 }
 
 
-Field 'fieldWithDoubleLiteralInitializer', type = dart:core::double, reflectable, static, is-late, has-initializer
+Field 'fieldWithDoubleLiteralInitializer', type = raya:core::double, reflectable, static, is-late, has-initializer
     value = const 1.0
 
 Function 'testConstants1', static, reflectable, debuggable
@@ -80,8 +80,8 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = ObjectRef const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {dart:core::_Enum::index (field): const 2, dart:core::_Enum::_name (field): 'elem3'}
-  [1] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = ObjectRef const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {raya:core::_Enum::index (field): const 2, raya:core::_Enum::_name (field): 'elem3'}
+  [1] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [2] = Reserved
   [3] = ObjectRef 'hello!'
   [4] = ObjectRef const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::C {DART_SDK/pkg/dart2bytecode/testcases/literals.dart::C::j (field): const 3, DART_SDK/pkg/dart2bytecode/testcases/literals.dart::B::i (field): const 15}
@@ -118,18 +118,18 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
   [2] = ObjectRef 'foo'
-  [3] = ObjectRef const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {dart:core::_Enum::index (field): const 1, dart:core::_Enum::_name (field): 'elem2'}
-  [4] = ObjectRef const List<dart:core::Object> [const 42, 'foo', dart:core::int]
-  [5] = ObjectRef const Map<dart:core::Map < dart:core::String, DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A >> ['E2', const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {dart:core::_Enum::index (field): const 1, dart:core::_Enum::_name (field): 'elem2'}, 'E4', const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {dart:core::_Enum::index (field): const 3, dart:core::_Enum::_name (field): 'elem4'}]
-  [6] = ObjectRef const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::D {DART_SDK/pkg/dart2bytecode/testcases/literals.dart::D::x (field): const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::C {DART_SDK/pkg/dart2bytecode/testcases/literals.dart::C::j (field): const 9, DART_SDK/pkg/dart2bytecode/testcases/literals.dart::B::i (field): const 30}, DART_SDK/pkg/dart2bytecode/testcases/literals.dart::D::y (field): const Map<dart:core::Map < dart:core::String, dart:core::Object >> ['foo', const 42, 'bar', const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::B {DART_SDK/pkg/dart2bytecode/testcases/literals.dart::B::i (field): const 6}]}
+  [3] = ObjectRef const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {raya:core::_Enum::index (field): const 1, raya:core::_Enum::_name (field): 'elem2'}
+  [4] = ObjectRef const List<raya:core::Object> [const 42, 'foo', raya:core::int]
+  [5] = ObjectRef const Map<raya:core::Map < raya:core::String, DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A >> ['E2', const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {raya:core::_Enum::index (field): const 1, raya:core::_Enum::_name (field): 'elem2'}, 'E4', const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {raya:core::_Enum::index (field): const 3, raya:core::_Enum::_name (field): 'elem4'}]
+  [6] = ObjectRef const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::D {DART_SDK/pkg/dart2bytecode/testcases/literals.dart::D::x (field): const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::C {DART_SDK/pkg/dart2bytecode/testcases/literals.dart::C::j (field): const 9, DART_SDK/pkg/dart2bytecode/testcases/literals.dart::B::i (field): const 30}, DART_SDK/pkg/dart2bytecode/testcases/literals.dart::D::y (field): const Map<raya:core::Map < raya:core::String, raya:core::Object >> ['foo', const 42, 'bar', const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::B {DART_SDK/pkg/dart2bytecode/testcases/literals.dart::B::i (field): const 6}]}
 }
 
 
 Function 'testListLiteral', static, reflectable, debuggable
-    parameters [dart:core::int 'a'] (required: 1)
+    parameters [raya:core::int 'a'] (required: 1)
     return-type void
 
 Bytecode {
@@ -154,22 +154,22 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = ObjectRef < dart:core::int >
-  [1] = DirectCall 'dart:core::_GrowableList::_literal3 (constructor)', ArgDesc num-args 3, num-type-args 1, names []
+  [0] = ObjectRef < raya:core::int >
+  [1] = DirectCall 'raya:core::_GrowableList::_literal3 (constructor)', ArgDesc num-args 3, num-type-args 1, names []
   [2] = Reserved
-  [3] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [3] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [4] = Reserved
-  [5] = ObjectRef < dart:core::String >
+  [5] = ObjectRef < raya:core::String >
   [6] = ObjectRef 'a'
-  [7] = InterfaceCall 'dart:core::int::toString', ArgDesc num-args 1, num-type-args 0, names []
+  [7] = InterfaceCall 'raya:core::int::toString', ArgDesc num-args 1, num-type-args 0, names []
   [8] = Reserved
   [9] = ObjectRef 'b'
 }
 
 
 Function 'testMapLiteral', static, reflectable, debuggable
-    type-params <'T' extends dart:core::Object? (default dynamic)>
-    parameters [dart:core::int 'a', dart:core::int 'b', DART_SDK/pkg/dart2bytecode/testcases/literals.dart::testMapLiteral::TypeParam/0 'c'] (required: 3)
+    type-params <'T' extends raya:core::Object? (default dynamic)>
+    parameters [raya:core::int 'a', raya:core::int 'b', DART_SDK/pkg/dart2bytecode/testcases/literals.dart::testMapLiteral::TypeParam/0 'c'] (required: 3)
     return-type void
 
 Bytecode {
@@ -251,25 +251,25 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = ObjectRef < dart:core::int, dart:core::int >
+  [0] = ObjectRef < raya:core::int, raya:core::int >
   [1] = ObjectRef < dynamic >
-  [2] = DirectCall 'dart:core::Map::_fromLiteral (constructor)', ArgDesc num-args 1, num-type-args 2, names []
+  [2] = DirectCall 'raya:core::Map::_fromLiteral (constructor)', ArgDesc num-args 1, num-type-args 2, names []
   [3] = Reserved
-  [4] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [4] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [5] = Reserved
-  [6] = ObjectRef < dart:core::String, dart:core::int >
+  [6] = ObjectRef < raya:core::String, raya:core::int >
   [7] = ObjectRef 'foo'
-  [8] = InterfaceCall 'dart:core::int::toString', ArgDesc num-args 1, num-type-args 0, names []
+  [8] = InterfaceCall 'raya:core::int::toString', ArgDesc num-args 1, num-type-args 0, names []
   [9] = Reserved
-  [10] = ObjectRef < dart:core::String, DART_SDK/pkg/dart2bytecode/testcases/literals.dart::testMapLiteral::TypeParam/0 >
+  [10] = ObjectRef < raya:core::String, DART_SDK/pkg/dart2bytecode/testcases/literals.dart::testMapLiteral::TypeParam/0 >
   [11] = ObjectRef const List<dynamic> []
-  [12] = ObjectRef < DART_SDK/pkg/dart2bytecode/testcases/literals.dart::testMapLiteral::TypeParam/0, dart:core::int >
+  [12] = ObjectRef < DART_SDK/pkg/dart2bytecode/testcases/literals.dart::testMapLiteral::TypeParam/0, raya:core::int >
 }
 
 
 Function 'testSetLiteral', static, reflectable, debuggable
-    type-params <'T' extends dart:core::Object? (default dynamic)>
-    parameters [dart:core::int 'a', dart:core::int 'b'] (required: 2)
+    type-params <'T' extends raya:core::Object? (default dynamic)>
+    parameters [raya:core::int 'a', raya:core::int 'b'] (required: 2)
     return-type void
 
 Bytecode {
@@ -331,17 +331,17 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = Class dart:_compact_hash::_Set
-  [1] = ObjectRef < dart:core::int >
-  [2] = DirectCall 'dart:_compact_hash::_Set:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = Class raya:_compact_hash::_Set
+  [1] = ObjectRef < raya:core::int >
+  [2] = DirectCall 'raya:_compact_hash::_Set:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [3] = Reserved
-  [4] = InterfaceCall 'dart:core::Set::add', ArgDesc num-args 2, num-type-args 0, names []
+  [4] = InterfaceCall 'raya:core::Set::add', ArgDesc num-args 2, num-type-args 0, names []
   [5] = Reserved
-  [6] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [6] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [7] = Reserved
-  [8] = ObjectRef < dart:core::String >
+  [8] = ObjectRef < raya:core::String >
   [9] = ObjectRef 'foo'
-  [10] = InterfaceCall 'dart:core::int::toString', ArgDesc num-args 1, num-type-args 0, names []
+  [10] = InterfaceCall 'raya:core::int::toString', ArgDesc num-args 1, num-type-args 0, names []
   [11] = Reserved
 }
 
@@ -364,14 +364,14 @@ Bytecode {
 }
 ConstantPool {
   [0] = ObjectRef const 'test_symbol'
-  [1] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [1] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [2] = Reserved
   [3] = ObjectRef const '_private_symbol'
 }
 
 
 Function 'testTypeLiteral', static, reflectable, debuggable
-    type-params <'T' extends dart:core::Object? (default dynamic)>
+    type-params <'T' extends raya:core::Object? (default dynamic)>
     parameters [] (required: 0)
     return-type void
 
@@ -391,8 +391,8 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = ObjectRef dart:core::String
-  [1] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = ObjectRef raya:core::String
+  [1] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [2] = Reserved
   [3] = Type DART_SDK/pkg/dart2bytecode/testcases/literals.dart::testTypeLiteral::TypeParam/0
 }
@@ -409,7 +409,7 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = ObjectRef const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::F < dart:core::int, dart:core::String > {}
+  [0] = ObjectRef const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::F < raya:core::int, raya:core::String > {}
 }
 
 
@@ -424,7 +424,7 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = ObjectRef FunctionType <'X' extends dart:core::Object? (default dynamic)> (null::TypeParam/0) -> null::TypeParam/0
+  [0] = ObjectRef FunctionType <'X' extends raya:core::Object? (default dynamic)> (null::TypeParam/0) -> null::TypeParam/0
 }
 
 
@@ -457,7 +457,7 @@ ConstantPool {
 }
 
 Class 'A', script = 'DART_SDK/pkg/dart2bytecode/testcases/literals.dart', enum
-    extends dart:core::_Enum
+    extends raya:core::_Enum
 
 Field 'elem1', type = DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A, getter = 'get:elem1', reflectable, static, const, final, is-late, has-initializer
     initializer
@@ -468,7 +468,7 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = ObjectRef const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {dart:core::_Enum::index (field): const 0, dart:core::_Enum::_name (field): 'elem1'}
+  [0] = ObjectRef const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {raya:core::_Enum::index (field): const 0, raya:core::_Enum::_name (field): 'elem1'}
 }
 
 
@@ -481,7 +481,7 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = ObjectRef const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {dart:core::_Enum::index (field): const 1, dart:core::_Enum::_name (field): 'elem2'}
+  [0] = ObjectRef const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {raya:core::_Enum::index (field): const 1, raya:core::_Enum::_name (field): 'elem2'}
 }
 
 
@@ -494,7 +494,7 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = ObjectRef const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {dart:core::_Enum::index (field): const 2, dart:core::_Enum::_name (field): 'elem3'}
+  [0] = ObjectRef const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {raya:core::_Enum::index (field): const 2, raya:core::_Enum::_name (field): 'elem3'}
 }
 
 
@@ -507,11 +507,11 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = ObjectRef const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {dart:core::_Enum::index (field): const 3, dart:core::_Enum::_name (field): 'elem4'}
+  [0] = ObjectRef const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {raya:core::_Enum::index (field): const 3, raya:core::_Enum::_name (field): 'elem4'}
 }
 
 
-Field 'values', type = dart:core::List < DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A >, getter = 'get:values', reflectable, static, const, final, is-late, has-initializer
+Field 'values', type = raya:core::List < DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A >, getter = 'get:values', reflectable, static, const, final, is-late, has-initializer
     initializer
 Bytecode {
   Entry                0
@@ -520,12 +520,12 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = ObjectRef const List<DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A> [const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {dart:core::_Enum::index (field): const 0, dart:core::_Enum::_name (field): 'elem1'}, const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {dart:core::_Enum::index (field): const 1, dart:core::_Enum::_name (field): 'elem2'}, const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {dart:core::_Enum::index (field): const 2, dart:core::_Enum::_name (field): 'elem3'}, const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {dart:core::_Enum::index (field): const 3, dart:core::_Enum::_name (field): 'elem4'}]
+  [0] = ObjectRef const List<DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A> [const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {raya:core::_Enum::index (field): const 0, raya:core::_Enum::_name (field): 'elem1'}, const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {raya:core::_Enum::index (field): const 1, raya:core::_Enum::_name (field): 'elem2'}, const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {raya:core::_Enum::index (field): const 2, raya:core::_Enum::_name (field): 'elem3'}, const DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A {raya:core::_Enum::index (field): const 3, raya:core::_Enum::_name (field): 'elem4'}]
 }
 
 
 Function '', constructor, const, reflectable
-    parameters [dart:core::int '#index', dart:core::String '#name'] (required: 2)
+    parameters [raya:core::int '#index', raya:core::String '#name'] (required: 2)
     return-type DART_SDK/pkg/dart2bytecode/testcases/literals.dart::A
 
 Bytecode {
@@ -540,14 +540,14 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::_Enum:: (constructor)', ArgDesc num-args 3, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::_Enum:: (constructor)', ArgDesc num-args 3, num-type-args 0, names []
   [1] = Reserved
 }
 
 
 Function '_enumToString', reflectable, debuggable
     parameters [] (required: 0)
-    return-type dart:core::String
+    return-type raya:core::String
 
 Bytecode {
   Entry                0
@@ -569,20 +569,20 @@ Bytecode {
 }
 ConstantPool {
   [0] = ObjectRef 'A.'
-  [1] = InterfaceCall 'dart:core::_Enum::get:_name', ArgDesc num-args 1, num-type-args 0, names []
+  [1] = InterfaceCall 'raya:core::_Enum::get:_name', ArgDesc num-args 1, num-type-args 0, names []
   [2] = Reserved
-  [3] = DirectCall 'dart:core::_StringBase::_interpolate', ArgDesc num-args 1, num-type-args 0, names []
+  [3] = DirectCall 'raya:core::_StringBase::_interpolate', ArgDesc num-args 1, num-type-args 0, names []
   [4] = Reserved
 }
 
 Class 'B', script = 'DART_SDK/pkg/dart2bytecode/testcases/literals.dart'
-    extends dart:core::Object
+    extends raya:core::Object
 
-Field 'i', type = dart:core::int, getter = 'get:i', reflectable, final
+Field 'i', type = raya:core::int, getter = 'get:i', reflectable, final
     value = null
 
 Function '', constructor, const, reflectable, debuggable
-    parameters [dart:core::int 'i'] (required: 1)
+    parameters [raya:core::int 'i'] (required: 1)
     return-type DART_SDK/pkg/dart2bytecode/testcases/literals.dart::B
 
 Bytecode {
@@ -600,18 +600,18 @@ Bytecode {
 ConstantPool {
   [0] = InstanceField DART_SDK/pkg/dart2bytecode/testcases/literals.dart::B::i (field)
   [1] = Reserved
-  [2] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [2] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [3] = Reserved
 }
 
 Class 'C', script = 'DART_SDK/pkg/dart2bytecode/testcases/literals.dart'
     extends DART_SDK/pkg/dart2bytecode/testcases/literals.dart::B
 
-Field 'j', type = dart:core::int, getter = 'get:j', reflectable, final
+Field 'j', type = raya:core::int, getter = 'get:j', reflectable, final
     value = null
 
 Function '', constructor, const, reflectable, debuggable
-    parameters [dart:core::int 'a', dart:core::int 'b', dart:core::int 'c'] (required: 3)
+    parameters [raya:core::int 'a', raya:core::int 'b', raya:core::int 'c'] (required: 3)
     return-type DART_SDK/pkg/dart2bytecode/testcases/literals.dart::C
 
 Bytecode {
@@ -639,16 +639,16 @@ ConstantPool {
 }
 
 Class 'D', script = 'DART_SDK/pkg/dart2bytecode/testcases/literals.dart'
-    extends dart:core::Object
+    extends raya:core::Object
 
-Field 'x', type = dart:core::Object?, getter = 'get:x', reflectable, final
+Field 'x', type = raya:core::Object?, getter = 'get:x', reflectable, final
     value = null
 
-Field 'y', type = dart:core::Object?, getter = 'get:y', reflectable, final
+Field 'y', type = raya:core::Object?, getter = 'get:y', reflectable, final
     value = null
 
 Function '', constructor, const, has-optional-positional-params, reflectable, debuggable
-    parameters [dart:core::Object? 'x', dart:core::Object? 'y'] (required: 1)
+    parameters [raya:core::Object? 'x', raya:core::Object? 'y'] (required: 1)
     return-type DART_SDK/pkg/dart2bytecode/testcases/literals.dart::D
 
 Bytecode {
@@ -674,13 +674,13 @@ ConstantPool {
   [2] = Reserved
   [3] = InstanceField DART_SDK/pkg/dart2bytecode/testcases/literals.dart::D::y (field)
   [4] = Reserved
-  [5] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [5] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [6] = Reserved
 }
 
 Class 'E', script = 'DART_SDK/pkg/dart2bytecode/testcases/literals.dart'
-    type-params <'T' extends dart:core::Object? (default dynamic)> (args: 1)
-    extends dart:core::Object
+    type-params <'T' extends raya:core::Object? (default dynamic)> (args: 1)
+    extends raya:core::Object
 
 
 Function '', constructor, const, reflectable, debuggable
@@ -697,13 +697,13 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
 Class 'F', script = 'DART_SDK/pkg/dart2bytecode/testcases/literals.dart'
-    type-params <'P' extends dart:core::Object? (default dynamic), 'Q' extends dart:core::Object? (default dynamic)> (args: 3)
-    extends DART_SDK/pkg/dart2bytecode/testcases/literals.dart::E < dart:core::Map < DART_SDK/pkg/dart2bytecode/testcases/literals.dart::F::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/literals.dart::F::TypeParam/1 > >
+    type-params <'P' extends raya:core::Object? (default dynamic), 'Q' extends raya:core::Object? (default dynamic)> (args: 3)
+    extends DART_SDK/pkg/dart2bytecode/testcases/literals.dart::E < raya:core::Map < DART_SDK/pkg/dart2bytecode/testcases/literals.dart::F::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/literals.dart::F::TypeParam/1 > >
 
 
 Function '', constructor, const, reflectable, debuggable

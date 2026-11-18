@@ -4,8 +4,8 @@
 //
 // Measures performance of RegExp reuse between isolates.
 
-import 'dart:async';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:isolate';
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 

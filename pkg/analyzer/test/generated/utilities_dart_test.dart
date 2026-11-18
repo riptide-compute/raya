@@ -15,14 +15,14 @@ main() {
 @reflectiveTest
 class ResolveRelativeUriTest {
   void test_absolute() {
-    _validate('dart:core', 'dart:async', 'dart:async');
-    _validate('package:foo/foo.dart', 'dart:async', 'dart:async');
+    _validate('raya:core', 'raya:async', 'raya:async');
+    _validate('package:foo/foo.dart', 'raya:async', 'raya:async');
     _validate('package:a/a.dart', 'package:b/b.dart', 'package:b/b.dart');
-    _validate('foo.dart', 'dart:async', 'dart:async');
+    _validate('foo.dart', 'raya:async', 'raya:async');
   }
 
   void test_absoluteDart_relative() {
-    _validate('dart:core', 'int.dart', 'dart:core/int.dart');
+    _validate('raya:core', 'int.dart', 'raya:core/int.dart');
   }
 
   void test_absolutePackage_relative() {

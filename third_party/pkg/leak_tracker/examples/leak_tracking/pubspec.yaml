@@ -1,0 +1,17 @@
+name: leak_tracker_minimal_flutter_example
+publish_to: none
+
+environment:
+  sdk: ^3.2.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # The version is `any` because it is defined by Flutter SDK.
+  leak_tracker: any
+
+dev_dependencies:
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true

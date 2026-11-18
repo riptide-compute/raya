@@ -4,8 +4,8 @@
 
 /// Tool for visualizing the source mapped parts of a generated JS file.
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 import 'package:source_maps/source_maps.dart';
 import '../helpers/sourcemap_html_helper.dart';
 

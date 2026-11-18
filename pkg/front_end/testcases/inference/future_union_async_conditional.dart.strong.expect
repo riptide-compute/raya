@@ -3,16 +3,16 @@ library test;
 // Problems in library:
 //
 // pkg/front_end/testcases/inference/future_union_async_conditional.dart:24:39: Error: A value of type 'Object' can't be returned from an async function with return type 'Future<int>'.
-//  - 'Object' is from 'dart:core'.
-//  - 'Future' is from 'dart:async'.
+//  - 'Object' is from 'raya:core'.
+//  - 'Future' is from 'raya:async'.
 //   return /*info:DOWN_CAST_COMPOSITE*/ y;
 //                                       ^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:async" as asy;
+import "raya:core" as core;
+import "raya:async" as asy;
 
-import "dart:async";
+import "raya:async";
 
 class MyFuture<T extends core::Object? = dynamic> extends core::Object implements asy::Future<self::MyFuture::T%> {
   constructor •() → self::MyFuture<self::MyFuture::T%>
@@ -40,8 +40,8 @@ static method g2(core::bool x) → asy::Future<core::int> async /* emittedValueT
 static method g3(core::bool x) → asy::Future<core::int> async /* emittedValueType= core::int */ {
   core::Object y = x ?{core::Object} 42 : asy::Future::value<core::int>(42);
   return invalid-expression "pkg/front_end/testcases/inference/future_union_async_conditional.dart:24:39: Error: A value of type 'Object' can't be returned from an async function with return type 'Future<int>'.
- - 'Object' is from 'dart:core'.
- - 'Future' is from 'dart:async'.
+ - 'Object' is from 'raya:core'.
+ - 'Future' is from 'raya:async'.
   return /*info:DOWN_CAST_COMPOSITE*/ y;
                                       ^" in y as{TypeError} core::int;
 }

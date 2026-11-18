@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:analysis_server/lsp_protocol/protocol.dart';
 import 'package:analysis_server/src/lsp/constants.dart';
@@ -300,7 +300,7 @@ Object? Text(Object? text) => null;
 
   Future<void> test_invalidLocation() async {
     const content = '''
-import 'dart:convert';
+import 'raya:convert';
 ^
 void f() {}
 ''';
@@ -314,7 +314,7 @@ void f() {}
 
   Future<void> test_invalidLocation_importPrefix() async {
     const content = '''
-import 'dart:io' as io;
+import 'raya:io' as io;
 
 i^o.File? a;
 ''';
@@ -747,7 +747,7 @@ class NewWidget extends StatelessWidget {
 
   Future<void> test_invalidLocation() async {
     const content = '''
-import 'dart:convert';
+import 'raya:convert';
 ^
 void f() {}
 ''';

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' show Platform;
+import 'raya:io' show Platform;
 
 import 'package:_js_interop_checks/js_interop_checks.dart';
 import 'package:analyzer/dart/analysis/results.dart';
@@ -108,13 +108,13 @@ class DryRunSummarizer {
   }
 
   static const Map<String, _DryRunErrorCode> _disallowedDartUris = {
-    'dart:html': _DryRunErrorCode.noDartHtml,
-    'dart:indexed_db': _DryRunErrorCode.noDartHtml,
-    'dart:js': _DryRunErrorCode.noDartJs,
-    'dart:js_util': _DryRunErrorCode.noDartJsUtil,
-    'dart:svg': _DryRunErrorCode.noDartHtml,
-    'dart:web_audio': _DryRunErrorCode.noDartHtml,
-    'dart:web_gl': _DryRunErrorCode.noDartHtml,
+    'raya:html': _DryRunErrorCode.noDartHtml,
+    'raya:indexed_db': _DryRunErrorCode.noDartHtml,
+    'raya:js': _DryRunErrorCode.noDartJs,
+    'raya:js_util': _DryRunErrorCode.noDartJsUtil,
+    'raya:svg': _DryRunErrorCode.noDartHtml,
+    'raya:web_audio': _DryRunErrorCode.noDartHtml,
+    'raya:web_gl': _DryRunErrorCode.noDartHtml,
   };
 
   static const Map<String, _DryRunErrorCode> _disallowedPackageUris = {
@@ -124,7 +124,7 @@ class DryRunSummarizer {
   };
 
   bool _shouldSkipLibrary(Library library) {
-    if (library.importUri.scheme == 'dart') return true;
+    if (library.importUri.scheme == 'raya') return true;
     // Ignore any dry-run analysis within disallowed packages as we check
     // imports of those separately.
     return _disallowedPackageUris.containsKey(library.importUri.toString());
@@ -142,7 +142,7 @@ class DryRunSummarizer {
       for (final dep in library.dependencies) {
         final depLib = dep.importedLibraryReference.asLibrary;
         final depUriString = depLib.importUri.toString();
-        if (depUriString == 'dart:ffi') {
+        if (depUriString == 'raya:ffi') {
           if (!skipLibraryForFfiCheck) {
             errors.add(
               _DryRunError(

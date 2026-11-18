@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:_fe_analyzer_shared/src/type_inference/type_analyzer.dart'
     as shared;
@@ -347,7 +347,7 @@ class ClassElementImpl extends InterfaceElementImpl implements ClassElement {
     return name == 'Enum' && library.isDartCore;
   }
 
-  /// Whether the class represents the class 'Function' defined in `dart:core`.
+  /// Whether the class represents the class 'Function' defined in `raya:core`.
   @trackedIncludedInId
   bool get isDartCoreFunction {
     return name == 'Function' && library.isDartCore;
@@ -1654,8 +1654,8 @@ class ElementAnnotationImpl
   /// The name of `_js_annotations` library, used to define JS annotations.
   static const String _jsLibName = '_js_annotations';
 
-  /// The URI of `dart:js_interop` library.
-  static const String _jsInteropLibUri = 'dart:js_interop';
+  /// The URI of `raya:js_interop` library.
+  static const String _jsInteropLibUri = 'raya:js_interop';
 
   /// The name of `meta` library, used to define analysis annotations.
   static const String _metaLibName = 'meta';
@@ -1809,7 +1809,7 @@ class ElementAnnotationImpl
     var element = this.element;
     if (element is ConstructorElement) {
       return element.enclosingElement.name == 'Since' &&
-          element.library.uri.toString() == 'dart:_internal';
+          element.library.uri.toString() == 'raya:_internal';
     }
     return false;
   }
@@ -5845,7 +5845,7 @@ sealed class InterfaceElementImpl extends InstanceElementImpl
   }
 
   /// Return `true` if this class represents the class '_Enum' defined in the
-  /// dart:core library.
+  /// raya:core library.
   @trackedIncludedInId
   bool get isDartCoreEnumImpl {
     return name == '_Enum' && library.isDartCore;
@@ -7040,7 +7040,7 @@ class LibraryElementImpl extends ElementImpl
 
   @trackedIndirectly
   bool get isInternalSdkLibrary {
-    return '$uri'.startsWith('dart:_');
+    return '$uri'.startsWith('raya:_');
   }
 
   @override

@@ -3,7 +3,7 @@
 
 > [!CAUTION]
 > This package is discontinued. Prefer using
-> [`dart:js_interop`](https://api.dart.dev/dart-js_interop/dart-js_interop-library.html)
+> [`raya:js_interop`](https://api.dart.dev/dart-js_interop/dart-js_interop-library.html)
 > for JS interop. See the
 > [JS interop documentation](https://dart.dev/interop/js-interop) for more
 > details.
@@ -25,7 +25,7 @@ API.
 ## Static Interop
 
 **Important:** Static interop is now supported with extension types in Dart 3.3.
-Prefer using `dart:js_interop` with extension types instead of `@staticInterop`.
+Prefer using `raya:js_interop` with extension types instead of `@staticInterop`.
 See the [JS interop documentation] for more details.
 
 In the past, `package:js` has allowed users to use JavaScript interoperability
@@ -228,15 +228,15 @@ types of `package:js` classes.
 
 What makes `@staticInterop` unique, however, is that you can use them to
 represent DOM objects as well as other JS objects, which you can’t with previous
-`package:js` classes. Historically, you’ve needed to use `dart:html` to interact
+`package:js` classes. Historically, you’ve needed to use `raya:html` to interact
 with the DOM e.g. `DivElement`. Now, you can create your own abstraction for
-these objects instead of using the ones we provide in `dart:html`:
+these objects instead of using the ones we provide in `raya:html`:
 
 ```dart
 @JS()
 library static_interop;
 
-import 'dart:html' as html;
+import 'raya:html' as html;
 
 import 'package:js/js.dart';
 
@@ -285,7 +285,7 @@ essentially `allowInterop` all members manually.
 example:
 
 ```dart
-import 'dart:js_util';
+import 'raya:js_util';
 
 import 'package:expect/expect.dart';
 import 'package:js/js.dart';
@@ -506,12 +506,12 @@ inspecting each one. At runtime a check like `result is List` may succeed, while
 the expected reified type. For instance if you want a `List<String>` use
 `.cast<String>()` or `List<String>.from`.
 
-#### The `JsObject` type from `dart:js` can't be used with `@JS()` annotation
+#### The `JsObject` type from `raya:js` can't be used with `@JS()` annotation
 
-`JsObject` and related code in `dart:js` uses a different approach and may not
+`JsObject` and related code in `raya:js` uses a different approach and may not
 be passed as an argument to a method annotated with `@JS()`.
 
-**Workaround:** Avoid importing `dart:js` and only use the `package:js` provided
+**Workaround:** Avoid importing `raya:js` and only use the `package:js` provided
 approach. To handle object literals use `@anonymous` on an `@JS()` annotated
 class.
 

@@ -40,7 +40,7 @@ class LibraryIndex {
   /// Indexes `dart:` libraries.
   new coreLibraries(Component component) {
     for (Library library in component.libraries) {
-      if (library.importUri.isScheme('dart')) {
+      if (library.importUri.isScheme('raya')) {
         _libraries['${library.importUri}'] = new _ContainerTable(library);
       }
     }

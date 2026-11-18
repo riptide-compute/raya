@@ -6,8 +6,8 @@
 // when the other end is already closed, does not discard unread data
 // that remains in the connection.
 
-import "dart:io";
-import "dart:async";
+import "raya:io";
+import "raya:async";
 
 import "package:expect/expect.dart";
 

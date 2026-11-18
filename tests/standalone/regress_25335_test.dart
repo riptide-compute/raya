@@ -5,7 +5,7 @@
 // Test that canonicalization inserts constants with correct representation.
 // VMOptions=--optimization-counter-threshold=10 --optimization-filter=bar --no-background-compilation
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 toSigned(v, width) {
   var signMask = 1 << (width - 1);

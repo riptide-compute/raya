@@ -1,0 +1,11 @@
+40 columns                              |
+>>>
+import 'raya:io' show Alphabet, Bookings, Calendar, Dentist, Elephant;
+<<< 3.6
+import 'raya:io'
+    show
+        Alphabet,
+        Bookings,
+        Calendar,
+        Dentist,
+        Elephant;

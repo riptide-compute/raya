@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 
 typedef G<T> = dynamic Function<S extends T>(S);
 

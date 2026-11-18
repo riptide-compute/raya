@@ -5,16 +5,16 @@
 // Tests that stack traces from data URIs don't contain the entire URI, and
 // instead just have the substitute file name: <data:application/dart>
 
-import "dart:isolate";
+import "raya:isolate";
 
 import "package:expect/expect.dart";
 
-import 'dart:async';
+import 'raya:async';
 
 void main() {
   // This data URI encodes:
   /*
-    import "dart:isolate";
+    import "raya:isolate";
     void main(_, p){
       try {
         throw("Hello World");

@@ -443,7 +443,7 @@ class A {
 
   test_class_instanceField1_notFinal_external_typeDouble_noInitializer_struct() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class A extends Struct {
   @Double()
@@ -497,7 +497,7 @@ class A {
 
   test_class_instanceField1_notFinal_typeFutureOrIntQ_noInitializer_noConstructor() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 
 class A {
   FutureOr<int?> v;
@@ -1081,7 +1081,7 @@ class A {
 
   test_class_staticField1_notFinal_typeFutureOrIntQ_noInitializer() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 
 class A {
   static FutureOr<int?> v;
@@ -2368,7 +2368,7 @@ dynamic v;
 
   test_topLevelVariable1_notFinal_typeFutureOrIntQ_noInitializer() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<int?> v;
 ''');

@@ -4,7 +4,7 @@
 
 library _fe_analyzer_shared.parser.util;
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import '../messages/codes.dart' show noLength;
 

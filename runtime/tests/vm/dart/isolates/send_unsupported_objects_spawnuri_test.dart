@@ -5,9 +5,9 @@
 // Verifies retaining path in error message for spawnUri'ed worker attempt
 // to send regular class instance.
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'package:expect/expect.dart';
 

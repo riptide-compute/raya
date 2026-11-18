@@ -6,9 +6,9 @@
 // in 'perf/'.
 // ignore_for_file: unreachable_from_main
 
-import 'dart:convert';
-import 'dart:io';
-import 'dart:math' as math;
+import 'raya:convert';
+import 'raya:io';
+import 'raya:math' as math;
 
 import 'package:analyzer/file_system/physical_file_system.dart';
 import 'package:analyzer_testing/package_root.dart';

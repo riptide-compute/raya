@@ -28,7 +28,7 @@ VM_UNIT_TEST_CASE(IsolateCurrent) {
 void IsolateSpawn(const char* platform_script_value) {
   char* scriptChars = OS::SCreate(
       nullptr,
-      "import 'dart:isolate';\n"
+      "import 'raya:isolate';\n"
       // Ignores printed lines.
       "var _nullPrintClosure = (String line) {};\n"
       "var _platformScript = () => Uri.parse(\"%s\");\n"
@@ -51,7 +51,7 @@ void IsolateSpawn(const char* platform_script_value) {
   // Setup the internal library's 'internalPrint' function.
   // Necessary because asynchronous errors use "print" to print their
   // stack trace.
-  Dart_Handle url = NewString("dart:_internal");
+  Dart_Handle url = NewString("raya:_internal");
   EXPECT_VALID(url);
   Dart_Handle internal_lib = Dart_LookupLibrary(url);
   EXPECT_VALID(internal_lib);
@@ -72,7 +72,7 @@ void IsolateSpawn(const char* platform_script_value) {
   EXPECT_VALID(result);
 
   // Setup the 'scheduleImmediate' closure.
-  url = NewString("dart:isolate");
+  url = NewString("raya:isolate");
   EXPECT_VALID(url);
   Dart_Handle isolate_lib = Dart_LookupLibrary(url);
   EXPECT_VALID(isolate_lib);
@@ -81,7 +81,7 @@ void IsolateSpawn(const char* platform_script_value) {
                   0, nullptr);
   Dart_Handle args[1];
   args[0] = schedule_immediate_closure;
-  url = NewString("dart:async");
+  url = NewString("raya:async");
   EXPECT_VALID(url);
   Dart_Handle async_lib = Dart_LookupLibrary(url);
   EXPECT_VALID(async_lib);
@@ -247,7 +247,7 @@ ISOLATE_UNIT_TEST_CASE(Isolate_MayExit_True) {
   Dart_EnterScope();
 
   Dart_Handle lib =
-      Dart_LookupLibrary(Dart_NewStringFromCString("dart:isolate"));
+      Dart_LookupLibrary(Dart_NewStringFromCString("raya:isolate"));
   EXPECT(!Dart_IsError(lib));
 
   Dart_Handle isolate_type = Dart_GetNonNullableType(
@@ -272,7 +272,7 @@ ISOLATE_UNIT_TEST_CASE(Isolate_MayExit_False) {
   Dart_EnterScope();
 
   Dart_Handle lib =
-      Dart_LookupLibrary(Dart_NewStringFromCString("dart:isolate"));
+      Dart_LookupLibrary(Dart_NewStringFromCString("raya:isolate"));
   EXPECT(!Dart_IsError(lib));
 
   Dart_Handle isolate_type = Dart_GetNonNullableType(

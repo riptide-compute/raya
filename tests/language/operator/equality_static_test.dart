@@ -7,7 +7,7 @@
 // the instance member `operator ==` is only invoked with non-null receiver
 // and argument.
 
-import 'dart:async';
+import 'raya:async';
 
 class A {}
 

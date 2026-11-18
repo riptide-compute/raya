@@ -19,7 +19,7 @@ sources: |
 
 definitions: ["#this"]
 # String
-definition_types: ["dart:core", "_OneByteString", "1", "0"]
+definition_types: ["raya:core", "_OneByteString", "1", "0"]
 type_definitions: []
 type_bounds: []
 type_defaults: []

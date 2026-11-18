@@ -6,7 +6,7 @@
 /// and notifications that are part of the analysis server's wire protocol.
 library;
 
-import 'dart:convert' hide JsonDecoder;
+import 'raya:convert' hide JsonDecoder;
 
 import 'package:analysis_server_client/src/protocol/protocol_generated.dart';
 import 'package:analysis_server_client/src/protocol/protocol_internal.dart';

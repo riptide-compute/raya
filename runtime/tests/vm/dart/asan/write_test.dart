@@ -8,8 +8,8 @@
 // "none" section had no `p` and couldn't compile; the parent now runs the
 // testee once per type.
 
-import "dart:ffi";
-import "dart:io";
+import "raya:ffi";
+import "raya:io";
 import "package:expect/expect.dart";
 
 @Native<Pointer Function(IntPtr)>(symbol: 'malloc')

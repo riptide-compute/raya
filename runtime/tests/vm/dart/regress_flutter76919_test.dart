@@ -6,7 +6,7 @@
 // Verifies that we don't try to strengthen an environmentless assertion
 // with a class check in AOT mode which crashes AOT compiler.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 import 'package:expect/expect.dart';
 
 class C<E, L extends List<E>> {

@@ -345,14 +345,14 @@ library
                 PrefixedIdentifier
                   prefix: SimpleIdentifier
                     token: Comparable @32
-                    element: dart:core::@class::Comparable
+                    element: raya:core::@class::Comparable
                     staticType: null
                   period: . @42
                   identifier: SimpleIdentifier
                     token: compare @43
-                    element: dart:core::@class::Comparable::@method::compare
+                    element: raya:core::@class::Comparable::@method::compare
                     staticType: int Function(Comparable<dynamic>, Comparable<dynamic>)
-                  element: dart:core::@class::Comparable::@method::compare
+                  element: raya:core::@class::Comparable::@method::compare
                   staticType: int Function(Comparable<dynamic>, Comparable<dynamic>)
   functions
     isOriginDeclaration isStatic f
@@ -362,7 +362,7 @@ library
         #E0 optionalPositional hasDefaultValue compare
           firstFragment: #F2
           type: int Function(InvalidType, InvalidType)
-            alias: dart:core::@typeAlias::Comparator
+            alias: raya:core::@typeAlias::Comparator
               typeArguments
                 InvalidType
           constantInitializer

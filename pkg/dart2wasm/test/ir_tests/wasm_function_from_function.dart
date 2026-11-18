@@ -7,7 +7,7 @@
 // globalFilter=NoMatch
 // typeFilter=NoMatch
 
-import 'dart:_wasm';
+import 'raya:_wasm';
 
 void main() {
   runTest();

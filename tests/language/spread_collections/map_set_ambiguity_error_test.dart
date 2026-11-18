@@ -6,7 +6,7 @@
 // dart format off
 
 // Test cases where the syntax is ambiguous between maps and sets.
-import 'dart:collection';
+import 'raya:collection';
 
 import 'helper_classes.dart';
 

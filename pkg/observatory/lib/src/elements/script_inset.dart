@@ -4,7 +4,7 @@
 
 library script_inset_element;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:web/web.dart';
 
@@ -503,8 +503,8 @@ class ScriptInsetElement extends CustomElement implements Renderable {
   S.Script? resolvePart(String relativeUri) {
     S.Script script = _loadedScript as S.Script;
     var rootUri = Uri.parse(script.library!.uri!);
-    if (rootUri.isScheme('dart')) {
-      // The relative paths from dart:* libraries to their parts are not valid.
+    if (rootUri.isScheme('raya')) {
+      // The relative paths from raya:* libraries to their parts are not valid.
       rootUri = Uri.parse(script.library!.uri! + '/');
     }
     var targetUri = rootUri.resolve(relativeUri);

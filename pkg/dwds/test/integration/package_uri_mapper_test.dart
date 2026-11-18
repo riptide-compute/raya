@@ -6,7 +6,7 @@
 @Timeout(Duration(minutes: 2))
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:dwds/dwds.dart';
 import 'package:file/local.dart';

@@ -1,6 +1,6 @@
 library test;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static field core::Map<core::int, core::String> x1;
 static field core::Map<core::num, core::Pattern> x2;

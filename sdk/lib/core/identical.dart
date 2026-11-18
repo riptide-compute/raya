@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:core";
+part of "raya:core";
 
 /// Check whether two object references are to the same object.
 ///
@@ -80,7 +80,7 @@ external bool identical(Object? a, Object? b);
 /// because a record doesn't have a guranteed persistent identity.
 /// A record values identity and identity hash code can change at any time.
 ///
-/// ```dart import:dart:collection
+/// ```dart import:raya:collection
 /// var identitySet = HashSet(equals: identical, hashCode: identityHashCode);
 /// var dt1 = DateTime.now();
 /// var dt2 = DateTime.fromMicrosecondsSinceEpoch(dt1.microsecondsSinceEpoch);

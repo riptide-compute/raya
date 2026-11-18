@@ -1,7 +1,7 @@
 library #lib;
 import self as self;
 import "package:meta/meta.dart" as meta;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "package:meta/meta.dart" show RecordUse;
 

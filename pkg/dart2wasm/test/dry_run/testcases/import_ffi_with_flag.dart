@@ -4,6 +4,6 @@
 
 // compilerFlags=--enable-experimental-ffi
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 void main() {}

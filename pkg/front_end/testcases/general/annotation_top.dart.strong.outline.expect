@@ -2,7 +2,7 @@
 @test::A::•(1)
 library test;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 @self::a
 @self::A::•(2)

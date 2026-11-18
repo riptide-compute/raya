@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:path/path.dart' as path;
 
@@ -28,9 +28,9 @@ Future<String> generateStressTest(List<String> testFiles) async {
 
   final sb = StringBuffer();
   sb.writeln(r'''
-import 'dart:async';
-import 'dart:isolate';
-import 'dart:io';
+import 'raya:async';
+import 'raya:isolate';
+import 'raya:io';
 
 ''');
   for (int i = 0; i < testFiles.length; ++i) {

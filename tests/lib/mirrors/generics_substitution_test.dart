@@ -4,7 +4,7 @@
 
 library test.generics_substitution;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

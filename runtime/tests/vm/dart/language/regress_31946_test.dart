@@ -4,7 +4,7 @@
 
 // VMOptions=--no_background_compilation --optimization_counter_threshold=10
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/expect.dart';
 

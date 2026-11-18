@@ -10,7 +10,7 @@
 ///
 
 // TODO(leafp): Consider splitting some of this out.
-part of "dart:_runtime";
+part of "raya:_runtime";
 
 /// Returns a new type that mixes members from base and the mixin.
 void applyMixin(
@@ -596,7 +596,7 @@ void classExtends(@notNull Object cls, @notNull Object superClass) {
 }
 
 /// A runtime mapping of interface type recipe to the symbol used to tag the
-/// class for simple identification in the dart:rti library.
+/// class for simple identification in the raya:rti library.
 ///
 /// Maps String -> JavaScript Symbol.
 final _typeTagSymbols = JS<Object>('!', 'new Map()');
@@ -613,16 +613,16 @@ Object typeTagSymbol(String recipe) {
 /// Attaches the class type recipe and the type tags for all implemented
 /// [interfaceRecipes] to [classRef].
 ///
-/// The tags are used for simple identification of instances in the dart:rti
+/// The tags are used for simple identification of instances in the raya:rti
 /// library.
 ///
 /// The first element of [interfaceRecipes] must always be the type recipe for
 /// the type represented by [classRef].
 void addRtiResources(Object classRef, JSArray<String> interfaceRecipes) {
-  // Create a rti object cache property used in dart:_rti.
+  // Create a rti object cache property used in raya:_rti.
   JS('', '#[#] = null', classRef, rti.constructorRtiCachePropertyName);
   // Attach the [classRef]'s own interface type recipe.
-  // The recipe is used in dart:_rti to create an [rti.Rti] instance when
+  // The recipe is used in raya:_rti to create an [rti.Rti] instance when
   // needed.
   JS(
     '',
@@ -632,7 +632,7 @@ void addRtiResources(Object classRef, JSArray<String> interfaceRecipes) {
     interfaceRecipes,
   );
   // Add specialized test resources used for fast interface type checks in
-  // dart:_rti.
+  // raya:_rti.
   var prototype = JS<Object>('!', '#.prototype', classRef);
   for (var recipe in interfaceRecipes) {
     var tagSymbol = typeTagSymbol(recipe);

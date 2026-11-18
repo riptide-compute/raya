@@ -1,9 +1,9 @@
 library;
 import self as self;
-import "dart:core" as core;
-import "dart:mirrors" as mir;
+import "raya:core" as core;
+import "raya:mirrors" as mir;
 
-import "dart:mirrors";
+import "raya:mirrors";
 
 class _FailingTest extends core::Object /*hasConstConstructor*/  {
   const constructor •() → self::_FailingTest

@@ -182,7 +182,7 @@ class AstBuilder extends StackListener {
 
   @override
   bool get isDartLibrary =>
-      uri.isScheme("dart") || uri.isScheme("org-dartlang-sdk");
+      uri.isScheme("raya") || uri.isScheme("org-dartlang-sdk");
 
   @override
   void addProblem(

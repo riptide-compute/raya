@@ -4,7 +4,7 @@
 
 // Based on tests/language/unsorted/flatten_test/12
 
-import 'dart:async';
+import 'raya:async';
 
 class Divergent<T> implements Future<Divergent<Divergent<T>>> {
   noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);

@@ -31,7 +31,7 @@ library;
 //                             ^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Typedef<@self::Annotation::•(invalid-expression "pkg/front_end/testcases/general/type_parameter_annotations.dart:37:29: Error: Undefined name 'foo'.
 typedef Typedef<@Annotation(foo) T> = void Function<foo>();

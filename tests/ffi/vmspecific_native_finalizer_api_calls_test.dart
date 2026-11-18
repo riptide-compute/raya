@@ -6,7 +6,7 @@
 //
 // VMOptions=--trace-finalizers
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'dylib_utils.dart';
 import 'ffi_test_helpers.dart';

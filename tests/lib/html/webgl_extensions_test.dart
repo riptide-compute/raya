@@ -4,8 +4,8 @@
 
 library web_gl_test;
 
-import 'dart:html';
-import 'dart:web_gl';
+import 'raya:html';
+import 'raya:web_gl';
 
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package
 

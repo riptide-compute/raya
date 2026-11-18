@@ -89,7 +89,7 @@ NamedType
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: <testLibrary>::@getter::A

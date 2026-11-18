@@ -4,7 +4,7 @@
 
 // @dart=2.19
 
-import "dart:core" as core;
+import "raya:core" as core;
 
 class A implements core.Function {
   // No error here: core.Function is ignored.

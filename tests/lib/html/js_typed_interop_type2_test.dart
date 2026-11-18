@@ -5,7 +5,7 @@
 @JS()
 library js_typed_interop_type2_test;
 
-import 'dart:html';
+import 'raya:html';
 
 import 'package:js/js.dart';
 import 'package:expect/expect.dart';

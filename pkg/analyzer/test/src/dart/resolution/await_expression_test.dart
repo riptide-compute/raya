@@ -27,7 +27,7 @@ f(Future<int> a) async {
 
   test_futureOr() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 f(FutureOr<int> a) async {
   await a;
@@ -38,7 +38,7 @@ f(FutureOr<int> a) async {
 
   test_futureOrQ() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 f(FutureOr<int>? a) async {
   await a;
@@ -97,7 +97,7 @@ AwaitExpression
     operator: .
     propertyName: SimpleIdentifier
       token: hashCode
-      element: dart:core::@class::Object::@getter::hashCode
+      element: raya:core::@class::Object::@getter::hashCode
       staticType: int
     staticType: int
   staticType: int
@@ -127,7 +127,7 @@ AwaitExpression
 
   test_unresolved_prefixedIdentifier() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as prefix;
+import 'raya:math' as prefix;
 
 void f() async {
   await prefix.unresolved;
@@ -177,7 +177,7 @@ AwaitExpression
       operator: .
       propertyName: SimpleIdentifier
         token: isEven
-        element: dart:core::@class::int::@getter::isEven
+        element: raya:core::@class::int::@getter::isEven
         staticType: bool
       staticType: bool
     operator: .

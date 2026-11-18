@@ -13,7 +13,7 @@ import '../diagnostic.dart' as diag;
 import '../extensions.dart';
 import '../util/leak_detector_visitor.dart';
 
-const _desc = r'Close instances of `dart:core` `Sink`.';
+const _desc = r'Close instances of `raya:core` `Sink`.';
 
 class CloseSinks extends AnalysisRule {
   new() : super(name: LintNames.close_sinks, description: _desc);

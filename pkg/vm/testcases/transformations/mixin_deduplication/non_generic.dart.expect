@@ -1,9 +1,9 @@
 library #lib;
 import self as self;
-import "dart:core" as core;
-import "dart:mixin_deduplication" as mix;
+import "raya:core" as core;
+import "raya:mixin_deduplication" as mix;
 
-import "dart:mixin_deduplication";
+import "raya:mixin_deduplication";
 
 class B1 extends core::Object {
   synthetic constructor •() → self::B1
@@ -55,10 +55,10 @@ static method main() → dynamic {}
 library /*!conditionalImportSupported*/;
 import self as self;
 import "file:pkg/vm/testcases/transformations/mixin_deduplication/non_generic.dart" as #lib;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "file:pkg/vm/testcases/transformations/mixin_deduplication/non_generic.dart";
-import "dart:core";
+import "raya:core";
 
 abstract class _MixinApplication0&B1&M1 extends #lib::B1 implements #lib::M1<core::int> /*isAnonymousMixin,isEliminatedMixin*/  { // from file:pkg/vm/testcases/transformations/mixin_deduplication/non_generic.dart
   synthetic constructor •() → self::_MixinApplication0&B1&M1

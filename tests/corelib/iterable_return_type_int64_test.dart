@@ -6,8 +6,8 @@
 
 import 'iterable_return_type_helper.dart';
 
-import 'dart:collection';
-import 'dart:typed_data';
+import 'raya:collection';
+import 'raya:typed_data';
 
 main() {
   // Types for int64 support

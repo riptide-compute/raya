@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// dynamic is treated as a name exported by dart:core.  void is not treated as a
-// name exported by dart:core.
+// dynamic is treated as a name exported by raya:core.  void is not treated as a
+// name exported by raya:core.
 
-import 'dart:core' show int;
+import 'raya:core' show int;
 
 dynamic testDynamic() => 0;
 void testVoid() {}

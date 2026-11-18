@@ -27,11 +27,11 @@ void main() {
       equals(StaticType(coreTypes.intNullableRawType)),
     );
 
-    final smiClass = coreTypes.index.getClass('dart:core', '_Smi');
+    final smiClass = coreTypes.index.getClass('raya:core', '_Smi');
     final smiType = ast.InterfaceType(smiClass, ast.Nullability.nonNullable);
     expect(astToIrTypes.translate(smiType), equals(IntType(smiType)));
 
-    final mintClass = coreTypes.index.getClass('dart:core', '_Mint');
+    final mintClass = coreTypes.index.getClass('raya:core', '_Mint');
     final mintType = ast.InterfaceType(mintClass, ast.Nullability.nonNullable);
     expect(astToIrTypes.translate(mintType), equals(IntType(mintType)));
   });
@@ -69,7 +69,7 @@ void main() {
     );
 
     final oneByteStringClass = coreTypes.index.getClass(
-      'dart:core',
+      'raya:core',
       '_OneByteString',
     );
     final oneByteStringType = ast.InterfaceType(
@@ -82,7 +82,7 @@ void main() {
     );
 
     final twoByteStringClass = coreTypes.index.getClass(
-      'dart:core',
+      'raya:core',
       '_TwoByteString',
     );
     final twoByteStringType = ast.InterfaceType(

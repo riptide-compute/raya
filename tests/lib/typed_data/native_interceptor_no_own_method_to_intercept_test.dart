@@ -4,7 +4,7 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 @pragma('dart2js:noInline')
 use(s) => s;

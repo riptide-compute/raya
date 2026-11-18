@@ -2,12 +2,12 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
+import 'raya:collection';
 // Benchmark for https://github.com/dart-lang/sdk/issues/48641.
 //
 // Measures the average time needed for a lookup in Sets of integers.
 
-import 'dart:math';
+import 'raya:math';
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 

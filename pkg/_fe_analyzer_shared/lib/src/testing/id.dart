@@ -53,7 +53,7 @@ abstract class Id {
 
   /// Indicates whether the id refers to an element defined outside of the test
   /// case itself (e.g. some tests may need to refer to properties of elements
-  /// in `dart:core`).
+  /// in `raya:core`).
   bool get isGlobal;
 
   /// Display name for this id.

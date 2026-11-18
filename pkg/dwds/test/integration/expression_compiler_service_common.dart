@@ -6,9 +6,9 @@
 @Timeout(Duration(minutes: 2))
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:dwds/sdk_configuration.dart';
 import 'package:dwds/src/services/expression_compiler.dart';

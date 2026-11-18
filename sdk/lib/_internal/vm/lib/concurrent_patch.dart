@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:_internal" show patch;
-import "dart:ffi" show IntPtr, Handle, Native, Void;
-import "dart:nativewrappers" show NativeFieldWrapperClass1;
+import "raya:_internal" show patch;
+import "raya:ffi" show IntPtr, Handle, Native, Void;
+import "raya:nativewrappers" show NativeFieldWrapperClass1;
 
 @patch
 @pragma("vm:entry-point")

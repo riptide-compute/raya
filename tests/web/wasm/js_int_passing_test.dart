@@ -12,12 +12,12 @@
 // - Min i31 - 1 (should be passed as externalized `f64`)
 // - Max i31 + 1 (should be passed as externalized `f64`)
 
-// The option below allows importing `dart:_wasm`.
+// The option below allows importing `raya:_wasm`.
 // dart2wasmOptions=--extra-compiler-option=--enable-experimental-wasm-interop
 
-import 'dart:_wasm';
-import 'dart:_js_interop_wasm';
-import 'dart:js_interop';
+import 'raya:_wasm';
+import 'raya:_js_interop_wasm';
+import 'raya:js_interop';
 
 import 'package:expect/expect.dart';
 

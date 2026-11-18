@@ -9,7 +9,7 @@ library;
 //                            ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class FooBase<Tf extends core::Object? = dynamic> extends core::Object {
   abstract get x() → core::int;

@@ -10,4 +10,4 @@ can-be-overridden:
     class: 'Sub1'
 
 callable:
-  - library: 'dart:core'
+  - library: 'raya:core'

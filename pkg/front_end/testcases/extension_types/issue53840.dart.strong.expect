@@ -61,21 +61,21 @@ library;
 //                                        ^
 //
 // pkg/front_end/testcases/extension_types/issue53840.dart:17:42: Error: The implemented interface 'Object' must be a supertype of the representation type 'String?' of extension type 'E3'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // Try changing the interface type to a supertype of 'String?' or the representation type to a subtype of 'Object'.
 // extension type E3(String? it) implements Object {} // Error.
 //                                          ^
 //
 // pkg/front_end/testcases/extension_types/issue53840.dart:18:37: Error: The implemented interface 'Object' must be a supertype of the representation type 'E3' of extension type 'E4'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // Try changing the interface type to a supertype of 'E3' or the representation type to a subtype of 'Object'.
 // extension type E4(E3 it) implements Object {} // Error.
 //                                     ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
-import "dart:async";
+import "raya:async";
 
 class A extends core::Object {
   synthetic constructor •() → self::A

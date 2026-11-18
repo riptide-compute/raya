@@ -4,11 +4,11 @@
 
 library;
 
-import 'dart:async' show Stream, Future;
+import 'raya:async' show Stream, Future;
 
-import 'dart:convert' show LineSplitter, utf8;
+import 'raya:convert' show LineSplitter, utf8;
 
-import 'dart:io'
+import 'raya:io'
     show Directory, File, FileSystemEntity, Platform, Process, ProcessResult;
 
 import '../testing.dart' show dartArguments, startDart;

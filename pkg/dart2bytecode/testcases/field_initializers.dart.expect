@@ -21,25 +21,25 @@ ConstantPool {
 }
 
 Class 'A', script = 'DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart'
-    extends dart:core::Object
+    extends raya:core::Object
 
-Field 'foo1', type = dart:core::int?, getter = 'get:foo1', setter = 'set:foo1', reflectable
+Field 'foo1', type = raya:core::int?, getter = 'get:foo1', setter = 'set:foo1', reflectable
     value = null
 
-Field 'foo2', type = dart:core::int?, getter = 'get:foo2', setter = 'set:foo2', reflectable, has-initializer
+Field 'foo2', type = raya:core::int?, getter = 'get:foo2', setter = 'set:foo2', reflectable, has-initializer
     value = null
 
-Field 'foo3', type = dart:core::int, getter = 'get:foo3', setter = 'set:foo3', reflectable, has-initializer
+Field 'foo3', type = raya:core::int, getter = 'get:foo3', setter = 'set:foo3', reflectable, has-initializer
     value = const 42
 
-Field 'foo4', type = dart:core::int?, getter = 'get:foo4', setter = 'set:foo4', reflectable
+Field 'foo4', type = raya:core::int?, getter = 'get:foo4', setter = 'set:foo4', reflectable
     value = null
 
-Field 'foo5', type = dart:core::int, getter = 'get:foo5', setter = 'set:foo5', reflectable, has-initializer
+Field 'foo5', type = raya:core::int, getter = 'get:foo5', setter = 'set:foo5', reflectable, has-initializer
     value = const 43
 
 Function '', constructor, reflectable, debuggable
-    parameters [dart:core::int? 'foo4'] (required: 1)
+    parameters [raya:core::int? 'foo4'] (required: 1)
     return-type DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A
 
 Bytecode {
@@ -70,13 +70,13 @@ ConstantPool {
   [3] = Reserved
   [4] = InstanceField DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A::foo5 (field)
   [5] = Reserved
-  [6] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [6] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [7] = Reserved
 }
 
 
 Function 'constr2', constructor, reflectable, debuggable
-    parameters [dart:core::int 'x', dart:core::int 'y'] (required: 2)
+    parameters [raya:core::int 'x', raya:core::int 'y'] (required: 2)
     return-type DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A
 
 Bytecode {
@@ -109,7 +109,7 @@ ConstantPool {
   [3] = Reserved
   [4] = InstanceField DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A::foo5 (field)
   [5] = Reserved
-  [6] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [6] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [7] = Reserved
 }
 
@@ -135,7 +135,7 @@ ConstantPool {
 
 
 Function 'redirecting2', constructor, reflectable, debuggable
-    parameters [dart:core::int 'a', dart:core::int 'b', dart:core::int 'c'] (required: 3)
+    parameters [raya:core::int 'a', raya:core::int 'b', raya:core::int 'c'] (required: 3)
     return-type DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A
 
 Bytecode {
@@ -159,13 +159,13 @@ ConstantPool {
 Class 'B', script = 'DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart'
     extends DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::A
 
-Field 'foo6', type = dart:core::int, getter = 'get:foo6', setter = 'set:foo6', reflectable, has-initializer
+Field 'foo6', type = raya:core::int, getter = 'get:foo6', setter = 'set:foo6', reflectable, has-initializer
     value = const 46
 
-Field 'foo7', type = dart:core::int, reflectable, static, is-late, has-initializer
+Field 'foo7', type = raya:core::int, reflectable, static, is-late, has-initializer
     value = const 47
 
-Field 'foo8', type = dart:core::int, reflectable, static, const, final, is-late, has-initializer
+Field 'foo8', type = raya:core::int, reflectable, static, const, final, is-late, has-initializer
     value = const 48
 
 Function '', constructor, reflectable, debuggable
@@ -194,7 +194,7 @@ ConstantPool {
 
 
 Function 'c2', constructor, reflectable, debuggable
-    parameters [dart:core::int 'i', dart:core::int 'j'] (required: 2)
+    parameters [raya:core::int 'i', raya:core::int 'j'] (required: 2)
     return-type DART_SDK/pkg/dart2bytecode/testcases/field_initializers.dart::B
 
 Bytecode {

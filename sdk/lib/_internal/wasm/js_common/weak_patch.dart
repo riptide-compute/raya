@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_internal' show patch, unsafeCast, checkValidWeakTarget;
-import 'dart:_js_helper' show isJSUndefined, JS;
-import 'dart:_wasm';
-import 'dart:js_interop' hide JS;
-import 'dart:js_interop' as js_interop;
+import 'raya:_internal' show patch, unsafeCast, checkValidWeakTarget;
+import 'raya:_js_helper' show isJSUndefined, JS;
+import 'raya:_wasm';
+import 'raya:js_interop' hide JS;
+import 'raya:js_interop' as js_interop;
 
 @patch
 class Expando<T extends Object> {

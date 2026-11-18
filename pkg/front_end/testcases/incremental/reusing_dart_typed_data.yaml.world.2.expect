@@ -8,7 +8,7 @@ library from "org-dartlang-test:///main.dart" as main {
 //                ^
 //
 
-  import "dart:typed_data";
+  import "raya:typed_data";
 
   abstract class Foo extends dart.typed_data::ByteBuffer {
     synthetic constructor •() → main::Foo

@@ -122,10 +122,10 @@ abstract class ClassElement implements InterfaceElement {
   /// Whether the class can be instantiated.
   bool get isConstructable;
 
-  /// Whether the class represents the class 'Enum' defined in `dart:core`.
+  /// Whether the class represents the class 'Enum' defined in `raya:core`.
   bool get isDartCoreEnum;
 
-  /// Whether the class represents the class 'Object' defined in `dart:core`.
+  /// Whether the class represents the class 'Object' defined in `raya:core`.
   bool get isDartCoreObject;
 
   /// Whether the class is exhaustive.
@@ -1905,7 +1905,7 @@ abstract class InterfaceElement implements InstanceElement {
   /// superclass is not explicitly specified, or the superclass cannot be
   /// resolved, then the implicit superclass `Object` is returned.
   ///
-  /// For [EnumElement] returns `Enum` from `dart:core`.
+  /// For [EnumElement] returns `Enum` from `raya:core`.
   ///
   /// For [MixinElement] always returns `null`.
   ///
@@ -2196,10 +2196,10 @@ abstract class LibraryElement implements Element {
   /// of this element's parent.
   String get identifier;
 
-  /// Whether the library is the `dart:async` library.
+  /// Whether the library is the `raya:async` library.
   bool get isDartAsync;
 
-  /// Whether the library is the `dart:core` library.
+  /// Whether the library is the `raya:core` library.
   bool get isDartCore;
 
   /// Whether the library is part of the SDK.
@@ -2426,7 +2426,7 @@ abstract class LibraryImport implements ElementDirective {
   ///
   /// A synthetic import is an import that is not represented in the source
   /// code explicitly, but is implied by the source code. This only happens for
-  /// an implicit import of `dart:core`.
+  /// an implicit import of `raya:core`.
   bool get isSynthetic;
 
   /// The [Namespace] that this directive contributes to the containing library.
@@ -3165,7 +3165,7 @@ abstract class TopLevelFunctionElement implements ExecutableElement {
   @override
   List<TopLevelFunctionFragment> get fragments;
 
-  /// Whether the function represents `identical` from the `dart:core` library.
+  /// Whether the function represents `identical` from the `raya:core` library.
   bool get isDartCoreIdentical;
 
   /// Whether the function is an entry point.

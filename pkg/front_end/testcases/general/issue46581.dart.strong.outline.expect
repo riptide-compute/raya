@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "issue46581_lib.dart" as iss;
 
 import "org-dartlang-testcase:///issue46581_lib.dart";
@@ -24,7 +24,7 @@ static method main() → void
 
 library;
 import self as iss;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class MyClass extends core::Object /*hasConstConstructor*/  {
   const constructor _() → iss::MyClass

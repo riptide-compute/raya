@@ -309,7 +309,7 @@ class RelevanceComputer {
       case TypeParameterSuggestion():
         return _computeTypeParameterRelevance(suggestion.element);
       case UriSuggestion():
-        return suggestion.uriStr == 'dart:core'
+        return suggestion.uriStr == 'raya:core'
             ? Relevance.importDartCore
             : Relevance.import;
     }

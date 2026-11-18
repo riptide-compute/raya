@@ -5,8 +5,8 @@
 /// @docImport 'package:analyzer/src/fasta/error_converter.dart';
 library;
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:analyzer_testing/package_root.dart' as pkg_root;
 import 'package:analyzer_testing/utilities/extensions/string.dart';

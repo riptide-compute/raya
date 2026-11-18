@@ -5,7 +5,7 @@
 library test;
 
 // TODO(johnniwinther): Support testing of internal libraries.
-import 'dart:_foreign_helper' show JS; // error
+import 'raya:_foreign_helper' show JS; // error
 
 test() {
   String x = JS('int', '42'); // error

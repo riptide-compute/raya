@@ -5,7 +5,7 @@
 @TestOn('windows')
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:dartdev/src/processes.dart';
 import 'package:test/test.dart';

@@ -8,7 +8,7 @@ static method test() → void
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Public_E = self2::_E% /* erasure=core::int, declared=! */;
 typedef Public_EConst = self2::_EConst% /* erasure=core::int, declared=! */;

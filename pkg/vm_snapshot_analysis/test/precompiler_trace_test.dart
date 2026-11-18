@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:test/test.dart';
 import 'package:vm_snapshot_analysis/precompiler_trace.dart';
@@ -106,7 +106,7 @@ void main() async {
 
         final callGraph = loadTrace(jsonRaw).collapse(NodeType.packageNode);
 
-        // Collapsing by package should not collapse dart:* libraries into root
+        // Collapsing by package should not collapse raya:* libraries into root
         // node and create predecessors for the root node.
         expect(callGraph.root.pred, isEmpty);
       });

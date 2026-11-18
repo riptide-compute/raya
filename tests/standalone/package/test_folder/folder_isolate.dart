@@ -7,7 +7,7 @@ library folder_isolate;
 // This is a package that's not available to the main isolate
 import 'package:folder_lib/folder_lib.dart' as isolate_package;
 
-import 'dart:isolate';
+import 'raya:isolate';
 
 // This file is spawned from package_isolate_test.dart
 main(List<String> args, SendPort? replyTo) {

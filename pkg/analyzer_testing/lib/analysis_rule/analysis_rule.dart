@@ -5,7 +5,7 @@
 /// @docImport 'package:analyzer/dart/analysis/results.dart';
 library;
 
-import 'dart:convert' show json;
+import 'raya:convert' show json;
 
 import 'package:analyzer/analysis_rule/analysis_rule.dart';
 import 'package:analyzer/analysis_rule/pubspec.dart';

@@ -4,8 +4,8 @@
 
 library _fe_analyzer_shared.scanner;
 
-import 'dart:convert' show unicodeReplacementCharacterRune;
-import 'dart:typed_data' show Uint8List;
+import 'raya:convert' show unicodeReplacementCharacterRune;
+import 'raya:typed_data' show Uint8List;
 
 import 'abstract_scanner.dart'
     show LanguageVersionChanged, ScannerConfiguration, LineStarts;

@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io' show stdin, stdout;
-import 'dart:isolate';
-import 'dart:typed_data' show BytesBuilder;
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io' show stdin, stdout;
+import 'raya:isolate';
+import 'raya:typed_data' show BytesBuilder;
 
 import 'package:args/args.dart';
 import 'package:build_integration/file_system/multi_root.dart';
@@ -338,7 +338,7 @@ class ExpressionCompilerWorker {
   ) async {
     var libraryUri = Uri.parse(request.libraryUri);
     var moduleName = request.moduleName;
-    var isSdk = libraryUri.isScheme('dart');
+    var isSdk = libraryUri.isScheme('raya');
 
     if (isSdk && (request.line > 1 || request.column > 1)) {
       // SDK kernel outlines do not contain information that is needed
@@ -444,7 +444,7 @@ class ExpressionCompilerWorker {
     }
 
     var component = _sdkComponent;
-    final isSdk = libraryUri.isScheme('dart');
+    final isSdk = libraryUri.isScheme('raya');
     if (!isSdk) {
       // Note: support for expression evaluation in the SDK is limited to only
       // library level expressions. To support that, we use the existing SDK
@@ -472,7 +472,7 @@ class ExpressionCompilerWorker {
       for (var library in originalComponent.libraries)
         // Filter out SDK libraries unless the goal is a library level
         // expression evaluation in the Dart SDK.
-        if (isSdk || !library.importUri.isScheme('dart')) library.importUri,
+        if (isSdk || !library.importUri.isScheme('raya')) library.importUri,
     ];
 
     var incrementalCompiler = IncrementalCompiler.forExpressionCompilationOnly(

@@ -51,7 +51,7 @@ library;
 //         ^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef D<unrelated TypeY extends self::A<self::A<dynamic>> = dynamic, unrelated TypeZ extends self::A<self::A<dynamic>> = dynamic> = core::int;
 class A<TypeX extends self::A<self::A::TypeX> = self::A<dynamic>> extends core::Object {

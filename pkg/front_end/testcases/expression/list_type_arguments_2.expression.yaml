@@ -6,7 +6,7 @@
 
 sources:
   main.dart: |
-    import "dart:developer";
+    import "raya:developer";
 
     void testFunction2<E extends String>(List<E> x) {
       debugger();
@@ -30,10 +30,10 @@ sources:
     }
 
 definitions: ["x"]
-definition_types: ["dart:core", "_GrowableList", "1", "1", "dart:core", "String", "1", "0"]
+definition_types: ["raya:core", "_GrowableList", "1", "1", "raya:core", "String", "1", "0"]
 type_definitions: ["E"]
-type_bounds: ["dart:core", "String", "1", "0"]
-type_defaults: ["dart:core", "String", "1", "0"]
+type_bounds: ["raya:core", "String", "1", "0"]
+type_defaults: ["raya:core", "String", "1", "0"]
 method: "testFunction2"
 static: true
 offset: 78

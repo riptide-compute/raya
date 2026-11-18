@@ -18,12 +18,12 @@ class SetFactorySpecializer extends BaseSpecializer {
 
   SetFactorySpecializer(CoreTypes coreTypes)
     : _linkedHashSetDefaultFactory = coreTypes.index.getProcedure(
-        'dart:collection',
+        'raya:collection',
         'LinkedHashSet',
         '',
       ),
       _internalLinkedHashSetConstructor = coreTypes.index.getConstructor(
-        'dart:_compact_hash',
+        'raya:_compact_hash',
         'DefaultSet',
         '',
       ) {

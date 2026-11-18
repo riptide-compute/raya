@@ -9,7 +9,7 @@
 
 import 'package:expect/expect.dart';
 
-import 'dart:core' as core;
+import 'raya:core' as core;
 
 // Applying a mixin with a class cycle causes a crash when trying to walk up the
 // prototype chain using `Object.getPrototypeOf()`.

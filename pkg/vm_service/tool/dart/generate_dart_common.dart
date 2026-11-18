@@ -632,8 +632,8 @@ class Type extends Member {
       gen.writeln('identityHashCode: 0,');
       gen.writeln('kind: InstanceKind.kNull,');
       gen.writeln("classRef: ClassRef(id: 'class/null',");
-      gen.writeln("library: LibraryRef(id: '', name: 'dart:core',");
-      gen.writeln("uri: 'dart:core',),");
+      gen.writeln("library: LibraryRef(id: '', name: 'raya:core',");
+      gen.writeln("uri: 'raya:core',),");
       gen.writeln("name: 'Null',),");
       gen.writeln(')');
     }

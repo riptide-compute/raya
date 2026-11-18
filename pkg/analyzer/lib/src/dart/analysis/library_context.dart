@@ -5,9 +5,9 @@
 /// @docImport 'package:analyzer/src/generated/engine.dart';
 library;
 
-import 'dart:async';
-import 'dart:collection';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:collection';
+import 'raya:typed_data';
 
 import 'package:analyzer/dart/analysis/declared_variables.dart';
 import 'package:analyzer/file_system/file_system.dart';

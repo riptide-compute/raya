@@ -6,11 +6,11 @@
 //
 // VMOptions=--experimental-shared-data
 
-import 'dart:concurrent';
-import 'dart:ffi';
-import 'dart:io';
-import 'dart:isolate';
-import 'dart:typed_data';
+import 'raya:concurrent';
+import 'raya:ffi';
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:typed_data';
 
 import "package:expect/async_helper.dart";
 import 'package:expect/expect.dart';

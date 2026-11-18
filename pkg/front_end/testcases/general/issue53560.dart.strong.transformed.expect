@@ -18,7 +18,7 @@ library;
 //                             ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef A<invariant X extends core::Object? = dynamic> = self::B<X%, (X%) → dynamic>;
 class B<T extends core::Object? = dynamic, Invariance extends (self::B::T%) → dynamic = (Never) → dynamic> extends core::Object {

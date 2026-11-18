@@ -5,7 +5,7 @@
 // VMOptions=--max_deoptimization_counter_threshold=1000 --optimization-counter-threshold=10 --no-background-compilation
 // VMOptions=--no-intrinsify
 
-import "dart:typed_data";
+import "raya:typed_data";
 
 import "package:expect/expect.dart";
 

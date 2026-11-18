@@ -9,7 +9,7 @@ static method main() → void {}
 
 library;
 import self as has;
-import "dart:core" as core;
+import "raya:core" as core;
 
 part has_part_of_lib.dart;
 extension type C(core::int i) { // from org-dartlang-testcase:///has_part_of_lib.dart

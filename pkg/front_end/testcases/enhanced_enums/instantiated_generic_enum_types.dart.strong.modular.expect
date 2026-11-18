@@ -24,13 +24,13 @@ library;
 //
 // pkg/front_end/testcases/enhanced_enums/instantiated_generic_enum_types.dart:30:7: Error: The argument type 'E<Object>' can't be assigned to the parameter type 'E<Never>'.
 //  - 'E' is from 'pkg/front_end/testcases/enhanced_enums/instantiated_generic_enum_types.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   boz(ei, es); // Error.
 //       ^
 //
 // pkg/front_end/testcases/enhanced_enums/instantiated_generic_enum_types.dart:30:11: Error: The argument type 'E<Object>' can't be assigned to the parameter type 'E<Never>'.
 //  - 'E' is from 'pkg/front_end/testcases/enhanced_enums/instantiated_generic_enum_types.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   boz(ei, es); // Error.
 //           ^
 //
@@ -45,7 +45,7 @@ library;
 //                ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class E<X extends core::Object? = dynamic> extends core::_Enum /*isEnum*/  {
   enum-element static const field self::E<core::int> one = #C4;
@@ -85,11 +85,11 @@ static method bar(self::E<core::int> ei, self::E<core::String> es) → dynamic {
 static method baz(self::E<core::Object> ei, self::E<core::Object> es) → dynamic {
   self::boz(invalid-expression "pkg/front_end/testcases/enhanced_enums/instantiated_generic_enum_types.dart:30:7: Error: The argument type 'E<Object>' can't be assigned to the parameter type 'E<Never>'.
  - 'E' is from 'pkg/front_end/testcases/enhanced_enums/instantiated_generic_enum_types.dart'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   boz(ei, es); // Error.
       ^" in ei as{TypeError} self::E<Never>, invalid-expression "pkg/front_end/testcases/enhanced_enums/instantiated_generic_enum_types.dart:30:11: Error: The argument type 'E<Object>' can't be assigned to the parameter type 'E<Never>'.
  - 'E' is from 'pkg/front_end/testcases/enhanced_enums/instantiated_generic_enum_types.dart'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   boz(ei, es); // Error.
           ^" in es as{TypeError} self::E<Never>);
   self::boz(invalid-expression "pkg/front_end/testcases/enhanced_enums/instantiated_generic_enum_types.dart:31:9: Error: The argument type 'E<int>' can't be assigned to the parameter type 'E<Never>'.

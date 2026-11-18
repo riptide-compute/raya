@@ -16,7 +16,7 @@ void main() {
 class DocImportCannotBeDeferredTest extends PubPackageResolutionTest {
   test_deferred() async {
     await resolveTestCodeWithDiagnostics(r'''
-/// @docImport 'dart:math' deferred as math;
+/// @docImport 'raya:math' deferred as math;
 //                         ^^^^^^^^
 // [diag.docImportCannotBeDeferred] Doc imports can't be deferred.
 //                                     ^^^^
@@ -27,7 +27,7 @@ class C {}
 
   test_notDeferred() async {
     await resolveTestCodeWithDiagnostics(r'''
-/// @docImport 'dart:math';
+/// @docImport 'raya:math';
 class C {}
 ''');
   }

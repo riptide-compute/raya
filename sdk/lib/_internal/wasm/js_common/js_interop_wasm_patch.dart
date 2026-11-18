@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:_internal" show patch;
-import "dart:_js_helper";
-import "dart:_wasm";
-import "dart:js_interop";
+import "raya:_internal" show patch;
+import "raya:_js_helper";
+import "raya:_wasm";
+import "raya:js_interop";
 
 @patch
 extension WasmExternRefToJSAny on WasmExternRef {

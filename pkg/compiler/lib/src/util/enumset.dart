@@ -4,7 +4,7 @@
 
 library;
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:meta/meta.dart';
 

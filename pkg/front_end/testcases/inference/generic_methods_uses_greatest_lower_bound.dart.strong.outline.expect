@@ -1,6 +1,6 @@
 library test;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef F = (core::int) → core::Iterable<core::num>;
 typedef G = (core::double) → core::List<core::int>;

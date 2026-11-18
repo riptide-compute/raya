@@ -1,11 +1,11 @@
 @#C2
 library static_interop;
 import self as self;
-import "dart:js_interop" as js_;
-import "dart:_js_annotations" as _js;
-import "dart:core" as core;
+import "raya:js_interop" as js_;
+import "raya:_js_annotations" as _js;
+import "raya:core" as core;
 
-import "dart:js_interop";
+import "raya:js_interop";
 
 @#C2
 @#C3

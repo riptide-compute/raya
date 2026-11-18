@@ -499,7 +499,7 @@ mixin {
   /// for things referenced in both projects.
   Future<void> test_overlappingDrivers() async {
     // Reference an SDK lib.
-    const content = "import 'dart:core';";
+    const content = "import 'raya:core';";
     // Project 1
     newFile(mainFilePath, content);
     // Project 2

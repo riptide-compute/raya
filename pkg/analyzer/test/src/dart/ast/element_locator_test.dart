@@ -48,7 +48,7 @@ void main() {
     var node = result.findNode.assignment('+=');
     var element = ElementLocator.locate(node);
     _assertElement(element, r'''
-dart:core::@class::num::@method::+
+raya:core::@class::num::@method::+
 ''');
   }
 
@@ -59,7 +59,7 @@ var x = 3 + 4;
     var node = result.findNode.binary('+');
     var element = ElementLocator.locate(node);
     _assertElement(element, r'''
-dart:core::@class::num::@method::+
+raya:core::@class::num::@method::+
 ''');
   }
 
@@ -230,12 +230,12 @@ enum E {
 
   test_locate_ExportDirective() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-export 'dart:core';
+export 'raya:core';
 ''');
     var node = result.findNode.export('export');
     var element = ElementLocator.locate(node);
     _assertElement(element, r'''
-dart:core
+raya:core
 ''');
   }
 
@@ -402,18 +402,18 @@ void main() {
     var node = result.findNode.simple('length');
     var element = ElementLocator.locate(node);
     _assertElement(element, r'''
-dart:core::@class::String::@getter::length
+raya:core::@class::String::@getter::length
 ''');
   }
 
   test_locate_ImportDirective() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:core';
+import 'raya:core';
 ''');
     var node = result.findNode.import('import');
     var element = ElementLocator.locate(node);
     _assertElement(element, r'''
-dart:core
+raya:core
 ''');
   }
 
@@ -430,7 +430,7 @@ void main() {
     var element = ElementLocator.locate(node);
     _assertElement(element, r'''
 SubstitutedMethodElementImpl
-  baseElement: dart:core::@class::List::@method::[]
+  baseElement: raya:core::@class::List::@method::[]
   substitution: {E: int}
 ''');
   }
@@ -630,7 +630,7 @@ void f(Object? x) {
     var node = result.findNode.patternField('isEven:');
     var element = ElementLocator.locate(node);
     _assertElement(element, r'''
-dart:core::@class::int::@getter::isEven
+raya:core::@class::int::@getter::isEven
 ''');
   }
 
@@ -641,13 +641,13 @@ int addOne(int x) => x++;
     var node = result.findNode.postfix('x++');
     var element = ElementLocator.locate(node);
     _assertElement(element, r'''
-dart:core::@class::num::@method::+
+raya:core::@class::num::@method::+
 ''');
   }
 
   test_locate_Prefix() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 math.Random? r;
 ''');
@@ -667,7 +667,7 @@ void f(int a) {
     var node = result.findNode.prefixed('a.isEven');
     var element = ElementLocator.locate(node);
     _assertElement(element, r'''
-dart:core::@class::int::@getter::isEven
+raya:core::@class::int::@getter::isEven
 ''');
   }
 
@@ -691,7 +691,7 @@ int addOne(int x) => ++x;
     var node = result.findNode.prefix('++x');
     var element = ElementLocator.locate(node);
     _assertElement(element, r'''
-dart:core::@class::num::@method::+
+raya:core::@class::num::@method::+
 ''');
   }
 

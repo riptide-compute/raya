@@ -194,7 +194,7 @@ String? areNameSpacesEquivalent({
         if (dillResult?.getable == null) {
           if ((sourceEntry.key == 'dynamic' || sourceEntry.key == 'Never') &&
               importUri == dartCore) {
-            // The source library builder for dart:core has synthetically
+            // The source library builder for raya:core has synthetically
             // injected builders for `dynamic` and `Never` which do not have
             // corresponding classes in the AST.
           } else {

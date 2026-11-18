@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:io";
+part of "raya:io";
 
 /// A Transport Layer Security (TLS) version.
 ///
-/// Only TLS versions supported by `dart:io` are included.
+/// Only TLS versions supported by `raya:io` are included.
 class TlsProtocolVersion {
   /// Transport Layer Security (TLS) Protocol Version 1.2.
   ///

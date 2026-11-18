@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_internal' show patch, Since;
-import 'dart:isolate';
-import 'dart:typed_data';
+import 'raya:_internal' show patch, Since;
+import 'raya:isolate';
+import 'raya:typed_data';
 
 @patch
 int sizeOf<T extends SizedNativeType>() => throw UnsupportedError('sizeOf');

@@ -53,7 +53,7 @@ library;
 //                        ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static field <X extends core::Object? = dynamic>(X%) → X% a = #C1;
 static field (core::int) → core::int b = self::a<core::int>;

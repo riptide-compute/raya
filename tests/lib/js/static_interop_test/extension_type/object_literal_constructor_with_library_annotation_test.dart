@@ -8,7 +8,7 @@
 @JS()
 library;
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'object_literal_constructor_test.dart' show testProperties;
 

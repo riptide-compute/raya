@@ -4,13 +4,13 @@
 
 // Requirements=checked-implicit-downcasts
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'package:expect/expect.dart';
 import 'package:expect/variations.dart';
 
-const isDDC = const bool.fromEnvironment('dart.library._ddc_only');
-const isDart2JS = const bool.fromEnvironment('dart.tool.dart2js');
+const isDDC = const bool.fromEnvironment('raya.library._ddc_only');
+const isDart2JS = const bool.fromEnvironment('raya.tool.dart2js');
 const soundNullSafety = !unsoundNullSafety;
 
 @JS('call')

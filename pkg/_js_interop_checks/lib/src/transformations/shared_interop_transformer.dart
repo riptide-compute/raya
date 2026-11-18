@@ -62,87 +62,87 @@ class SharedInteropTransformer extends Transformer {
     this._exportChecker,
     this._extensionIndex,
   ) : _supportsJsUtil = _typeEnvironment.coreTypes.index.containsLibrary(
-        'dart:js_util',
+        'raya:js_util',
       ),
       _callMethodVarArgs = _typeEnvironment.coreTypes.index
           .getTopLevelProcedure(
-            'dart:js_interop_unsafe',
+            'raya:js_interop_unsafe',
             'JSObjectUnsafeUtilExtension|callMethodVarArgs',
           ),
       _createJSInteropWrapper = _typeEnvironment.coreTypes.index
-          .getTopLevelProcedure('dart:js_interop', 'createJSInteropWrapper'),
+          .getTopLevelProcedure('raya:js_interop', 'createJSInteropWrapper'),
       _functionToJS = _typeEnvironment.coreTypes.index.getTopLevelProcedure(
-        'dart:js_interop',
+        'raya:js_interop',
         'FunctionToJSExportedDartFunction|get#toJS',
       ),
       _getProperty = _typeEnvironment.coreTypes.index.getTopLevelProcedure(
-        'dart:js_interop_unsafe',
+        'raya:js_interop_unsafe',
         'JSObjectUnsafeUtilExtension|[]',
       ),
       _globalContext = _typeEnvironment.coreTypes.index.getTopLevelProcedure(
-        'dart:js_interop',
+        'raya:js_interop',
         'get:globalContext',
       ),
       _instanceOfString = _typeEnvironment.coreTypes.index.getTopLevelProcedure(
-        'dart:js_interop',
+        'raya:js_interop',
         'JSAnyUtilityExtension|instanceOfString',
       ),
       _isA = _typeEnvironment.coreTypes.index.getTopLevelProcedure(
-        'dart:js_interop',
+        'raya:js_interop',
         'NullableObjectUtilExtension|isA',
       ),
       _isATearoff = _typeEnvironment.coreTypes.index.getTopLevelProcedure(
-        'dart:js_interop',
+        'raya:js_interop',
         'NullableObjectUtilExtension|${LibraryIndex.tearoffPrefix}isA',
       ),
       _isJSAny = _typeEnvironment.coreTypes.index.getTopLevelProcedure(
-        'dart:js_interop',
+        'raya:js_interop',
         '_isJSAny',
       ),
       _isJSBoxedDartObject = _typeEnvironment.coreTypes.index
-          .getTopLevelProcedure('dart:js_interop', '_isJSBoxedDartObject'),
+          .getTopLevelProcedure('raya:js_interop', '_isJSBoxedDartObject'),
       _isJSExportedDartFunction = _typeEnvironment.coreTypes.index
-          .getTopLevelProcedure('dart:js_interop', '_isJSExportedDartFunction'),
+          .getTopLevelProcedure('raya:js_interop', '_isJSExportedDartFunction'),
       _isJSObject = _typeEnvironment.coreTypes.index.getTopLevelProcedure(
-        'dart:js_interop',
+        'raya:js_interop',
         '_isJSObject',
       ),
       _isJSTypedArray = _typeEnvironment.coreTypes.index.getTopLevelProcedure(
-        'dart:js_interop',
+        'raya:js_interop',
         '_isJSTypedArray',
       ),
       _isNullableJSAny = _typeEnvironment.coreTypes.index.getTopLevelProcedure(
-        'dart:js_interop',
+        'raya:js_interop',
         '_isNullableJSAny',
       ),
       _isNullableJSBoxedDartObject = _typeEnvironment.coreTypes.index
           .getTopLevelProcedure(
-            'dart:js_interop',
+            'raya:js_interop',
             '_isNullableJSBoxedDartObject',
           ),
       _isNullableJSExportedDartFunction = _typeEnvironment.coreTypes.index
           .getTopLevelProcedure(
-            'dart:js_interop',
+            'raya:js_interop',
             '_isNullableJSExportedDartFunction',
           ),
       _isNullableJSObject = _typeEnvironment.coreTypes.index
-          .getTopLevelProcedure('dart:js_interop', '_isNullableJSObject'),
+          .getTopLevelProcedure('raya:js_interop', '_isNullableJSObject'),
       _isNullableJSTypedArray = _typeEnvironment.coreTypes.index
-          .getTopLevelProcedure('dart:js_interop', '_isNullableJSTypedArray'),
+          .getTopLevelProcedure('raya:js_interop', '_isNullableJSTypedArray'),
       _jsAny = _typeEnvironment.coreTypes.index.getExtensionType(
-        'dart:js_interop',
+        'raya:js_interop',
         'JSAny',
       ),
       _jsObject = _typeEnvironment.coreTypes.index.getExtensionType(
-        'dart:js_interop',
+        'raya:js_interop',
         'JSObject',
       ),
       _setProperty = _typeEnvironment.coreTypes.index.getTopLevelProcedure(
-        'dart:js_interop_unsafe',
+        'raya:js_interop_unsafe',
         'JSObjectUnsafeUtilExtension|[]=',
       ),
       _stringToJS = _typeEnvironment.coreTypes.index.getTopLevelProcedure(
-        'dart:js_interop',
+        'raya:js_interop',
         'StringToJSString|get#toJS',
       ),
       _staticInteropMockValidator = StaticInteropMockValidator(
@@ -152,16 +152,16 @@ class SharedInteropTransformer extends Transformer {
       ),
       _staticTypeContext = StatefulStaticTypeContext.stacked(_typeEnvironment),
       _typeofEquals = _typeEnvironment.coreTypes.index.getTopLevelProcedure(
-        'dart:js_interop',
+        'raya:js_interop',
         'JSAnyUtilityExtension|typeofEquals',
       );
 
   late final Procedure _createDartExport = _typeEnvironment.coreTypes.index
-      .getTopLevelProcedure('dart:js_util', 'createDartExport');
+      .getTopLevelProcedure('raya:js_util', 'createDartExport');
   late final Procedure _createStaticInteropMock = _typeEnvironment
       .coreTypes
       .index
-      .getTopLevelProcedure('dart:js_util', 'createStaticInteropMock');
+      .getTopLevelProcedure('raya:js_util', 'createStaticInteropMock');
 
   @override
   TreeNode visitLibrary(Library node) {
@@ -669,7 +669,7 @@ class SharedInteropTransformer extends Transformer {
         break;
       case 'JSObject' when interopTypeDecl == jsType:
         // Only do this special case when users are referring directly to the
-        // `dart:js_interop` type and not some wrapper.
+        // `raya:js_interop` type and not some wrapper.
         isJSAnyCheck = null;
         nullChecksNeeded = false;
         check = StaticInvocation(
@@ -679,7 +679,7 @@ class SharedInteropTransformer extends Transformer {
         break;
       case 'JSExportedDartFunction' when interopTypeDecl == jsType:
         // Only do this special case when users are referring directly to the
-        // `dart:js_interop` type and not some wrapper.
+        // `raya:js_interop` type and not some wrapper.
         isJSAnyCheck = null;
         nullChecksNeeded = false;
         check = StaticInvocation(
@@ -694,7 +694,7 @@ class SharedInteropTransformer extends Transformer {
         break;
       case 'JSTypedArray' when interopTypeDecl == jsType:
         // Only do this special case when users are referring directly to the
-        // `dart:js_interop` type and not some wrapper.
+        // `raya:js_interop` type and not some wrapper.
         isJSAnyCheck = null;
         nullChecksNeeded = false;
         check = StaticInvocation(
@@ -704,7 +704,7 @@ class SharedInteropTransformer extends Transformer {
         break;
       case 'JSBoxedDartObject' when interopTypeDecl == jsType:
         // Only do this special case when users are referring directly to the
-        // `dart:js_interop` type and not some wrapper.
+        // `raya:js_interop` type and not some wrapper.
 
         // Check whether the given value is the result of a previous call to
         // `toJSBox`.
@@ -819,8 +819,8 @@ class SharedInteropTransformer extends Transformer {
       ..parent = invocation.parent;
   }
 
-  // Various shared helpers to make calls to `dart:js_interop`/
-  // `dart:js_interop_unsafe` members easier. These helpers need to access the
+  // Various shared helpers to make calls to `raya:js_interop`/
+  // `raya:js_interop_unsafe` members easier. These helpers need to access the
   // current node's file offset so that the CFE verifier is happy.
 
   Expression asJSObject(Expression object, [bool nullable = false]) =>

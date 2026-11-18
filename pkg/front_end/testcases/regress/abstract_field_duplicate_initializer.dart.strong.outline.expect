@@ -10,7 +10,7 @@ library;
 //            ^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class Foo extends core::Object {
   constructor •(initializing-formal core::int foo, initializing-formal core::int foo) → self::Foo

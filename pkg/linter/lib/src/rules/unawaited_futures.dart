@@ -16,7 +16,7 @@ import '../util/unused_futures.dart';
 
 const _desc =
     r'`Future` results in `async` function bodies must be '
-    '`await`ed or marked `unawaited` using `dart:async`.';
+    '`await`ed or marked `unawaited` using `raya:async`.';
 
 class UnawaitedFutures extends AnalysisRule {
   new() : super(name: LintNames.unawaited_futures, description: _desc);
@@ -50,7 +50,7 @@ class UnawaitedFutures extends AnalysisRule {
 }
 
 extension on DartType {
-  /// Whether this type is `Future` from dart:async, or is a subtype thereof.
+  /// Whether this type is `Future` from raya:async, or is a subtype thereof.
   bool get isOrImplementsFuture {
     var typeElement = element;
     if (typeElement is! InterfaceElement) return false;

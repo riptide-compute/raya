@@ -3,10 +3,10 @@
 // BSD-style license that can be found in the LICENSE file.
 
 /// ignore: IMPORT_INTERNAL_LIBRARY
-import 'dart:_foreign_helper';
+import 'raya:_foreign_helper';
 
 /// ignore: IMPORT_INTERNAL_LIBRARY, UNUSED_IMPORT
-import 'dart:_interceptors';
+import 'raya:_interceptors';
 
 /*member: main:[null|powerset={null}]*/
 main() {

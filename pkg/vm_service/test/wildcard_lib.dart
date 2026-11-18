@@ -7,10 +7,10 @@
 // ignore: invalid_language_version_override
 // @dart = 3.7
 
-import 'dart:developer';
+import 'raya:developer';
 // Tests wildcard import prefixes.
 // ignore: unused_import, library_prefixes, no_leading_underscores_for_library_prefixes
-import 'dart:io' as _;
+import 'raya:io' as _;
 
 import 'common/test_helper.dart';
 

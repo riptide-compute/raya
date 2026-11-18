@@ -19,7 +19,7 @@ class GetAssistsTest extends AbstractAnalysisServerIntegrationTest {
   Future<void> test_has_assists() async {
     var pathname = sourcePath('test.dart');
     var text = r'''
-import 'dart:async';
+import 'raya:async';
 
 var c = Completer();
 ''';
@@ -29,10 +29,10 @@ var c = Completer();
     await analysisFinished;
     expect(currentAnalysisErrors[pathname], isEmpty);
 
-    // expect at least one assist (add show combinator to the dart:async import)
+    // expect at least one assist (add show combinator to the raya:async import)
     var result = await sendEditGetAssists(
       pathname,
-      text.indexOf('dart:async'),
+      text.indexOf('raya:async'),
       0,
     );
     expect(result.assists, isNotEmpty);

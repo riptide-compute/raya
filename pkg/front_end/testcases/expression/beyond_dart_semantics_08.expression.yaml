@@ -17,7 +17,7 @@
 sources:
   main.dart: |
     library main;
-    import "dart:developer";
+    import "raya:developer";
     import "lib.dart";
 
     abstract class A {}
@@ -40,7 +40,7 @@ sources:
     }
 
 definitions: ["list"]
-definition_types: ["dart:core", "_GrowableList", "1", "1", "org-dartlang-test:///a/b/c/main.dart", "A", "1", "0"]
+definition_types: ["raya:core", "_GrowableList", "1", "1", "org-dartlang-test:///a/b/c/main.dart", "A", "1", "0"]
 type_definitions: []
 type_bounds: []
 type_defaults: []

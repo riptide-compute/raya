@@ -1258,7 +1258,7 @@ compat_conflicts = {
 
 
 class Dart2JSBackend(HtmlDartGenerator):
-    """Generates a dart2js class for the dart:html library from a DOM IDL
+    """Generates a dart2js class for the raya:html library from a DOM IDL
   interface.
   """
 

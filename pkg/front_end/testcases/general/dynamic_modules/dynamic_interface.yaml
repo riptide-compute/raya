@@ -18,7 +18,7 @@ extendable:
     class: 'C7'
   - library: 'main_lib1.dart'
     class: ['C26', 'M3']
-  - library: 'dart:core'
+  - library: 'raya:core'
     class: 'Object'
   - library: 'main_lib5.dart'
     class: 'Lib5C1'
@@ -30,12 +30,12 @@ can-be-overridden:
   - library: 'main_lib1.dart'
     class: 'C4'
     member: 'field2'
-  - library: 'dart:core'
+  - library: 'raya:core'
     class: 'Object'
     member: 'noSuchMethod'
 
 callable:
-  - library: 'dart:core'
+  - library: 'raya:core'
   - library: 'main_lib1.dart'
     class: 'C2'
   - library: 'main_lib1.dart'

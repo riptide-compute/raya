@@ -78,7 +78,7 @@ FunctionExpressionInvocation
       arguments
         NamedType
           name: String
-          element: dart:core::@class::String
+          element: raya:core::@class::String
           type: String
       rightBracket: >
     argumentList: ArgumentList
@@ -185,7 +185,7 @@ FunctionExpressionInvocation
       arguments
         NamedType
           name: String
-          element: dart:core::@class::String
+          element: raya:core::@class::String
           type: String
       rightBracket: >
     argumentList: ArgumentList
@@ -325,7 +325,7 @@ PropertyAccess
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     argumentList: ArgumentList
@@ -423,7 +423,7 @@ PropertyAccess
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     argumentList: ArgumentList
@@ -603,7 +603,7 @@ MethodInvocation
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     argumentList: ArgumentList
@@ -709,7 +709,7 @@ MethodInvocation
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     argumentList: ArgumentList
@@ -840,7 +840,7 @@ BinaryExpression
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     argumentList: ArgumentList
@@ -989,7 +989,7 @@ BinaryExpression
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     argumentList: ArgumentList
@@ -1161,7 +1161,7 @@ AssignmentExpression
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       argumentList: ArgumentList
@@ -1283,7 +1283,7 @@ AssignmentExpression
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       argumentList: ArgumentList
@@ -1359,13 +1359,13 @@ AssignmentExpression
   operator: +=
   rightHandSide: IntegerLiteral
     literal: 0
-    correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+    correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
     staticType: int
   readElement: <testLibrary>::@extension::E::@getter::s
   readType: int
   writeElement: <testLibrary>::@extension::E::@setter::s
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -1393,7 +1393,7 @@ AssignmentExpression
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       argumentList: ArgumentList
@@ -1419,13 +1419,13 @@ AssignmentExpression
   operator: +=
   rightHandSide: IntegerLiteral
     literal: 0
-    correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+    correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
     staticType: int
   readElement: <testLibrary>::@extension::E::@getter::s
   readType: int
   writeElement: <testLibrary>::@extension::E::@setter::s
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -1476,13 +1476,13 @@ AssignmentExpression
   operator: +=
   rightHandSide: IntegerLiteral
     literal: 0
-    correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+    correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
     staticType: int
   readElement: package:test/lib.dart::@extension::E::@getter::s
   readType: int
   writeElement: package:test/lib.dart::@extension::E::@setter::s
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -1517,7 +1517,7 @@ AssignmentExpression
         arguments
           NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
         rightBracket: >
       argumentList: ArgumentList
@@ -1543,13 +1543,13 @@ AssignmentExpression
   operator: +=
   rightHandSide: IntegerLiteral
     literal: 0
-    correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+    correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
     staticType: int
   readElement: package:test/lib.dart::@extension::E::@getter::s
   readType: int
   writeElement: package:test/lib.dart::@extension::E::@setter::s
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }

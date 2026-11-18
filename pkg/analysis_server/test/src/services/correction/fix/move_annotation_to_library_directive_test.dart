@@ -27,7 +27,7 @@ class MoveAnnotationToLibraryDirectiveTest extends FixProcessorLintTest {
 /// Doc comment.
 library;
 @pragma('dart2js:late:trust')
-import 'dart:async';
+import 'raya:async';
 
 void f(Completer c) {}
 ''');
@@ -35,7 +35,7 @@ void f(Completer c) {}
 /// Doc comment.
 @pragma('dart2js:late:trust')
 library;
-import 'dart:async';
+import 'raya:async';
 
 void f(Completer c) {}
 ''');
@@ -44,7 +44,7 @@ void f(Completer c) {}
   Future<void> test_noExistingLibraryDirective_annotationIsFirst() async {
     await resolveTestCode('''
 @pragma('dart2js:late:trust')
-import 'dart:async';
+import 'raya:async';
 
 void f(Completer c) {}
 ''');
@@ -52,7 +52,7 @@ void f(Completer c) {}
 @pragma('dart2js:late:trust')
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 void f(Completer c) {}
 ''');
@@ -63,7 +63,7 @@ void f(Completer c) {}
     await resolveTestCode('''
 @deprecated
 @pragma('dart2js:late:trust')
-import 'dart:async';
+import 'raya:async';
 
 void f(Completer c) {}
 ''');
@@ -72,7 +72,7 @@ void f(Completer c) {}
 library;
 
 @deprecated
-import 'dart:async';
+import 'raya:async';
 
 void f(Completer c) {}
 ''');
@@ -85,7 +85,7 @@ void f(Completer c) {}
 // Comment 2.
 
 @pragma('dart2js:late:trust')
-import 'dart:async';
+import 'raya:async';
 
 void f(Completer c) {}
 ''');
@@ -97,7 +97,7 @@ void f(Completer c) {}
 @pragma('dart2js:late:trust')
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 void f(Completer c) {}
 ''');
@@ -112,7 +112,7 @@ void f(Completer c) {}
 
 @deprecated
 @pragma('dart2js:late:trust')
-import 'dart:async';
+import 'raya:async';
 
 void f(Completer c) {}
 ''');
@@ -128,7 +128,7 @@ library;
 
 
 @deprecated
-import 'dart:async';
+import 'raya:async';
 
 void f(Completer c) {}
 ''');

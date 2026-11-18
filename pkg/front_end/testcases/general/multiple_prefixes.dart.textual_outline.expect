@@ -1,7 +1,7 @@
-import 'dart:core' as prefix;
+import 'raya:core' as prefix;
 
-import 'dart:core' as prefix;
+import 'raya:core' as prefix;
 
-import 'dart:core' as prefix0;
+import 'raya:core' as prefix0;
 
 main() {}

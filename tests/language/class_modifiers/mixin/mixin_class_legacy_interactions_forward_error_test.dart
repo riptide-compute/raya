@@ -7,7 +7,7 @@
 // Test the behavior of mixing in classes defined in a 3.0 library (both SDK
 // and non SDK) when the mixin happens in a pre 3.0 library.
 
-import 'dart:collection';
+import 'raya:collection';
 import 'mixin_class_lib.dart';
 
 /// Test mixing in things from the SDK core libraries.

@@ -277,9 +277,9 @@ void foo3() {}
 
   test_importDirective_show_name() async {
     var result = await _resolveTestCode(r'''
-import 'dart:async';
-import 'dart:math' show ^;
-import 'dart:io';
+import 'raya:async';
+import 'raya:math' show ^;
+import 'raya:io';
 ''');
 
     _assertWholeUnitResolved(result);
@@ -287,9 +287,9 @@ import 'dart:io';
 
   test_importDirective_uri() async {
     var result = await _resolveTestCode(r'''
-import 'dart:async';
-import 'dart:ma^'
-import 'dart:io';
+import 'raya:async';
+import 'raya:ma^'
+import 'raya:io';
 ''');
 
     _assertWholeUnitResolved(result);

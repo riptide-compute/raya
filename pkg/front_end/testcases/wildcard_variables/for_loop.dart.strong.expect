@@ -27,8 +27,8 @@ library;
 //                                        ^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:async" as asy;
+import "raya:core" as core;
+import "raya:async" as asy;
 
 static method test() → dynamic async /* emittedValueType= dynamic */ {
   for (wildcard core::int _#wc0#var = 0, wildcard core::int _#wc1#var = 2; ; ) {

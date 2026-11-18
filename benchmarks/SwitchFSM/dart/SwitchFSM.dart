@@ -25,7 +25,7 @@
 /// The data is passed to the recogizer as a Uint8List to minimize the time to
 /// access the bytes of the ASCII '0' / '1' character input sequence.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 import 'package:expect/expect.dart';

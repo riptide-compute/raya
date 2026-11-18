@@ -4,6 +4,6 @@
 
 library regress_21998_lib2;
 
-import 'dart:math';
+import 'raya:math';
 
 lib2_max(a, b) => max<num>(a, b);

@@ -5,7 +5,7 @@
 // Regression test: ensure that async for loops remain async for loops when
 // mixed in.
 
-import 'dart:async';
+import 'raya:async';
 
 mixin _Mixin {
   Future<int> stuff(Stream<int> values) async {

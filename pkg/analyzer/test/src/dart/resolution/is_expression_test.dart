@@ -78,7 +78,7 @@ IsExpression
   isOperator: is
   type: NamedType
     name: double
-    element: dart:core::@class::double
+    element: raya:core::@class::double
     type: double
   staticType: bool
 ''');
@@ -101,7 +101,7 @@ IsExpression
   isOperator: is
   type: NamedType
     name: int
-    element: dart:core::@class::int
+    element: raya:core::@class::int
     type: int
   staticType: bool
 ''');
@@ -125,7 +125,7 @@ IsExpression
   notOperator: !
   type: NamedType
     name: int
-    element: dart:core::@class::int
+    element: raya:core::@class::int
     type: int
   staticType: bool
 ''');

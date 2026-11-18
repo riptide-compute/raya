@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:dartdev/src/commands/compile.dart';
@@ -286,7 +286,7 @@ See https://dart.dev/to/package-descriptors for more details.''', verbose) {
         hide: !verbose,
         valueHelp: 'path',
         help:
-            'The path to a directory that dart:io calls will treat as the '
+            'The path to a directory that raya:io calls will treat as the '
             'root of the filesystem.',
       )
       ..addOption(

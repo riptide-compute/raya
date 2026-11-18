@@ -167,7 +167,7 @@ suggestions
   test_afterCascade_onlyStatic_notFromSuperclass_async_partial() async {
     allowedIdentifiers = {'wait'};
     await computeSuggestions('''
-import "dart:async" as async;
+import "raya:async" as async;
 void f() {
   async.Future..w^()
 }
@@ -411,7 +411,7 @@ suggestions
   test_betweenPeriods_onlyStatic_notFromSuperclass_async_partial() async {
     allowedIdentifiers = {'wait'};
     await computeSuggestions('''
-import "dart:async" as async;
+import "raya:async" as async;
 void f() {async.Future.^.w()}
 ''');
     assertResponse(r'''

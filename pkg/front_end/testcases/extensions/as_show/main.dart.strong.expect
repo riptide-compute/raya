@@ -1,12 +1,12 @@
 library;
 import self as self;
 import "main_lib.dart" as mai;
-import "dart:test" as test;
+import "raya:test" as test;
 
 import "org-dartlang-testcase:///main_lib.dart" as lib1;
 import "org-dartlang-testcase:///main_lib.dart" show Extension1;
-import "dart:test" as lib2;
-import "dart:test" show Extension2;
+import "raya:test" as lib2;
+import "raya:test" show Extension2;
 
 static method main() → dynamic {
   mai::Extension1|method1(0);
@@ -17,7 +17,7 @@ static method main() → dynamic {
 
 library;
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension Extension1 on core::int {
   method method1 = mai::Extension1|method1;
@@ -29,7 +29,7 @@ static extension-member method Extension1|get#method1(lowered final core::int #t
 
 library;
 import self as test;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension Extension2 on core::String {
   method method2 = test::Extension2|method2;

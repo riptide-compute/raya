@@ -19,7 +19,7 @@ class CancelSubscriptionsTest extends LintRuleTest {
 
   test_extensionType_implementsStreamSubscription_canceled() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(Stream stream) {
   E e = E(stream.listen((_) {}));
   e.cancel();
@@ -30,7 +30,7 @@ extension type E(StreamSubscription _s) implements StreamSubscription {}
 
   test_extensionType_implementsStreamSubscription_notCanceled() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 void f(Stream stream) {
   E [!e = E(stream.listen((_) {}))!];
 }
@@ -40,14 +40,14 @@ extension type E(StreamSubscription _s) implements StreamSubscription {}
 
   test_extensionType_representation_notCanceled() async {
     await assertNoDiagnostics(r'''
-  import 'dart:async';
+  import 'raya:async';
   extension type E(StreamSubscription _s) {}
   ''');
   }
 
   test_localVariable_canceled_cascade() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(Stream stream) {
   var s = stream.listen((_) {})..cancel();
 }
@@ -56,7 +56,7 @@ void f(Stream stream) {
 
   test_localVariable_canceled_inMethodInvocation() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(Stream stream) {
   StreamSubscription s = stream.listen((_) {});
   unawaited(s.cancel());
@@ -66,7 +66,7 @@ void f(Stream stream) {
 
   test_localVariable_canceled_nullAware() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 StreamSubscription? f(StreamSubscription? s) {
   StreamSubscription? s2 = s;
   s2?.cancel();
@@ -79,7 +79,7 @@ StreamSubscription? f(StreamSubscription? s) {
     // This may not be the desired behavior, counting a tear-off as a valid call
     // to `cancel`. But it is the current behavior.
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(Stream stream) {
   StreamSubscription s = stream.listen((_) {});
   s.cancel;
@@ -89,7 +89,7 @@ void f(Stream stream) {
 
   test_localVariable_notCanceled() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 void f(Stream stream) {
   StreamSubscription [!s = stream.listen((_) {})!];
 }
@@ -98,14 +98,14 @@ void f(Stream stream) {
 
   test_parameter_notCanceled() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 void f(StreamSubscription s) {}
 ''');
   }
 
   test_privateField_canceled() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   late StreamSubscription _subscription;
   void f(Stream stream) {
@@ -120,7 +120,7 @@ class A {
 
   test_privateField_canceled_nullable() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   StreamSubscription? _subscription;
   void f(Stream stream) {
@@ -145,7 +145,7 @@ class A {
   )
   test_privateField_canceled_outsideTheClass() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   late StreamSubscription _subscription;
   void f(Stream stream) {
@@ -163,7 +163,7 @@ class B {
 
   test_privateField_canceled_withNullCheck() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class C<T> {
   StreamSubscription<T>? subscription;
   void unsubscribe() {
@@ -178,7 +178,7 @@ class C<T> {
 
   test_privateField_initializedInConstructorInitializer_notCanceled() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   StreamSubscription _subscription;
   A(StreamSubscription subscription) : _subscription = subscription;
@@ -191,7 +191,7 @@ class A {
 
   test_privateField_initializedInConstructorInitializer_primaryConstructorBody_notCanceled() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class A(StreamSubscription subscription) {
   StreamSubscription _subscription;
   this : _subscription = subscription;
@@ -204,7 +204,7 @@ class A(StreamSubscription subscription) {
 
   test_privateField_initializedInFieldFormalParameter_notCanceled() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   StreamSubscription _subscription;
   A(this._subscription);
@@ -217,7 +217,7 @@ class A {
 
   test_privateField_notCanceled() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   late StreamSubscription [!_subscription!];
   void f(Stream stream) {
@@ -229,7 +229,7 @@ class A {
 
   test_privateField_originPrimaryConstructor_canceled() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class A(var StreamSubscription _subscription) {
   void f(Stream stream) {
     _subscription = stream.listen((_) {});
@@ -243,7 +243,7 @@ class A(var StreamSubscription _subscription) {
 
   test_privateField_originPrimaryConstructor_notCanceled() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 // ignore: unused_field_from_primary_constructor
 class A([!var StreamSubscription _subscription!]) {
   void f(Stream stream) {
@@ -255,7 +255,7 @@ class A([!var StreamSubscription _subscription!]) {
 
   test_publicField_notCanceled() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 class A {
   late StreamSubscription [!subscription!];
   void f(Stream stream) {
@@ -267,7 +267,7 @@ class A {
 
   test_topLevelVariable_notCanceled() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 late StreamSubscription subscription;
 void f(Stream stream) {
   subscription = stream.listen((_) {});

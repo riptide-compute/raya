@@ -183,8 +183,8 @@ class Expectation._(
   /// Skips this test because it is not intended to be meaningful for a certain
   /// reason or on some configuration.
   ///
-  /// For example, tests that use dart:io are SkipByDesign on the browser since
-  /// dart:io isn't supported there.
+  /// For example, tests that use raya:io are SkipByDesign on the browser since
+  /// raya:io isn't supported there.
   static final Expectation skipByDesign = Expectation._(
     'SkipByDesign',
     isMeta: true,

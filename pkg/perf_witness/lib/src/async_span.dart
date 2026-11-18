@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:developer';
+import 'raya:async';
+import 'raya:developer';
 
 import '../server.dart';
 
@@ -39,7 +39,7 @@ import '../server.dart';
 /// }
 /// ```
 //
-/// There is no functionality available in `dart:developer` which would allow
+/// There is no functionality available in `raya:developer` which would allow
 /// to create proper span structure to automatically accurately capture the
 /// work done in `a`, `b` and `c`. The best you can do is to manually wrap
 /// synchronous parts of work into `timeSync`.

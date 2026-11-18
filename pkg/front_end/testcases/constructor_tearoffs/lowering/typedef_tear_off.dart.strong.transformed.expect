@@ -81,7 +81,7 @@ library;
 //        ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef DA1 = self::A;
 typedef DA2<unrelated X extends core::num> = self::A;

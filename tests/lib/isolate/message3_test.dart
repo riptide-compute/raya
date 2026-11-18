@@ -9,15 +9,15 @@
 
 library MessageTest;
 
-import 'dart:async';
-import 'dart:collection';
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:collection';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 void echoMain(msg) {
   SendPort replyTo = msg[0];

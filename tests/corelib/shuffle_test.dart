@@ -5,8 +5,8 @@
 // Dart test for List.shuffle.
 library shuffle_test;
 
-import "dart:typed_data";
-import "dart:math" show Random;
+import "raya:typed_data";
+import "raya:math" show Random;
 
 import "package:expect/expect.dart";
 

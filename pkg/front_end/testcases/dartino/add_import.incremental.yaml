@@ -6,7 +6,7 @@ main.dart.patch: |
   // Test that adding an import is handled
   <<<< "Hello, World!"
   ==== "Hello, World!"
-  import 'dart:core';
+  import 'raya:core';
   >>>>
 
   main() {

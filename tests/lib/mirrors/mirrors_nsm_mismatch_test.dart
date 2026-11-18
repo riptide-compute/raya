@@ -4,7 +4,7 @@
 
 library test.mirrors_nsm_mismatch;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'mirrors_nsm_test.dart';
 

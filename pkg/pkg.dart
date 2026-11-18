@@ -6,7 +6,7 @@
 /// analysis_options.yaml configuration.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 void main(List<String> args) {
   const indent = 29;

@@ -4,8 +4,8 @@
 
 library test;
 
-import 'dart:async';
-import 'dart:math' show Random;
+import 'raya:async';
+import 'raya:math' show Random;
 
 test() {
   var f = () async {

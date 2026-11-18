@@ -275,7 +275,7 @@ class CollectionMethodsUnrelatedTypeQueueTest extends LintRuleTest {
 
   test_remove_related_subtype() async {
     await assertNoDiagnostics('''
-import 'dart:collection';
+import 'raya:collection';
 void f(Queue<num> queue) {
   queue.remove(1);
 }
@@ -284,7 +284,7 @@ void f(Queue<num> queue) {
 
   test_remove_unrelated() async {
     await assertDiagnosticsFromMarkup('''
-import 'dart:collection';
+import 'raya:collection';
 void f(Queue<num> queue) {
   queue.remove([!'1'!]);
 }

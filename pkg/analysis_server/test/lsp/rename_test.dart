@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:analysis_server/lsp_protocol/protocol.dart';
 import 'package:analysis_server/src/lsp/constants.dart';
@@ -155,7 +155,7 @@ void [!aaaa!]^<T>() {}
 
   Future<void> test_prepare_importPrefix() {
     const content = '''
-import 'dart:async' as [!myPr^efix!];
+import 'raya:async' as [!myPr^efix!];
 ''';
 
     return _test_prepare(content, 'myPrefix');
@@ -163,7 +163,7 @@ import 'dart:async' as [!myPr^efix!];
 
   Future<void> test_prepare_importWithoutPrefix() {
     const content = '''
-imp[!^!]ort 'dart:async';
+imp[!^!]ort 'raya:async';
 ''';
 
     return _test_prepare(content, '');
@@ -171,7 +171,7 @@ imp[!^!]ort 'dart:async';
 
   Future<void> test_prepare_importWithPrefix() {
     const content = '''
-imp^ort 'dart:async' as [!myPrefix!];
+imp^ort 'raya:async' as [!myPrefix!];
 ''';
 
     return _test_prepare(content, 'myPrefix');
@@ -900,10 +900,10 @@ void newName<T>() {}
 
   Future<void> test_rename_importPrefix() {
     const content = '''
-import 'dart:async' as myPr^efix;
+import 'raya:async' as myPr^efix;
 ''';
     const expectedContent = '''
-import 'dart:async' as myNewPrefix;
+import 'raya:async' as myNewPrefix;
 ''';
     return _test_rename_withDocumentChanges(
       content,
@@ -914,10 +914,10 @@ import 'dart:async' as myNewPrefix;
 
   Future<void> test_rename_importWithoutPrefix() {
     const content = '''
-imp^ort 'dart:async';
+imp^ort 'raya:async';
 ''';
     const expectedContent = '''
-import 'dart:async' as myAddedPrefix;
+import 'raya:async' as myAddedPrefix;
 ''';
     return _test_rename_withDocumentChanges(
       content,
@@ -928,10 +928,10 @@ import 'dart:async' as myAddedPrefix;
 
   Future<void> test_rename_importWithPrefix() {
     const content = '''
-imp^ort 'dart:async' as myPrefix;
+imp^ort 'raya:async' as myPrefix;
 ''';
     const expectedContent = '''
-import 'dart:async' as myNewPrefix;
+import 'raya:async' as myNewPrefix;
 ''';
     return _test_rename_withDocumentChanges(
       content,
@@ -942,12 +942,12 @@ import 'dart:async' as myNewPrefix;
 
   Future<void> test_rename_importWithPrefix_atUse() {
     const content = '''
-import 'dart:async' as asyync;
+import 'raya:async' as asyync;
 
 void f(asy^ync.Future f1, asyync.Future f2) {}
 ''';
     const expectedContent = '''
-import 'dart:async' as async;
+import 'raya:async' as async;
 
 void f(async.Future f1, async.Future f2) {}
 ''';

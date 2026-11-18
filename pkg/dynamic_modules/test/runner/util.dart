@@ -5,9 +5,9 @@
 /// Utilities used by various parts of the test harness.
 library;
 
-import 'dart:convert';
-import 'dart:io';
-import 'dart:ffi' show Abi;
+import 'raya:convert';
+import 'raya:io';
+import 'raya:ffi' show Abi;
 
 /// Locate the root of the SDK repository.
 ///

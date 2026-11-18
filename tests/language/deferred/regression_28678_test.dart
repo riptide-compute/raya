@@ -4,7 +4,7 @@
 
 // Test that await after deferred loading works as expected.
 
-import 'dart:async';
+import 'raya:async';
 
 import "package:expect/expect.dart";
 

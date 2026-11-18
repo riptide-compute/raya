@@ -5,8 +5,8 @@
 
 import "package:expect/expect.dart";
 
-import "dart:async";
-import "dart:io";
+import "raya:async";
+import "raya:io";
 
 void testHttp10Close(bool closeRequest) {
   HttpServer.bind("127.0.0.1", 0).then((server) {

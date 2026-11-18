@@ -22,23 +22,23 @@ library;
 //               ^
 //
 // pkg/front_end/testcases/nnbd/issue41102.dart:37:14: Error: Operator '[]' cannot be called on 'List<dynamic>?' because it is potentially null.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // final s8 = s7[0];
 //              ^
 //
 // pkg/front_end/testcases/nnbd/issue41102.dart:39:14: Error: Operator '[]=' cannot be called on 'List<dynamic>?' because it is potentially null.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // final s9 = s7[0] = 0;
 //              ^
 //
 // pkg/front_end/testcases/nnbd/issue41102.dart:41:16: Error: Property 'length' cannot be accessed on 'List<dynamic>?' because it is potentially null.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // Try accessing using ?. instead.
 // final s10 = s7.length;
 //                ^^^^^^
 //
 // pkg/front_end/testcases/nnbd/issue41102.dart:43:16: Error: Property 'length' cannot be accessed on 'List<dynamic>?' because it is potentially null.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 // Try accessing using ?. instead.
 // final s11 = s7.length = 0;
 //                ^^^^^^
@@ -57,10 +57,10 @@ library;
 //                   ^
 //
 import self as self;
-import "dart:async" as asy;
-import "dart:core" as core;
+import "raya:async" as asy;
+import "raya:core" as core;
 
-import "dart:async";
+import "raya:async";
 
 static final field asy::StreamTransformer<core::Object?, core::Object?> t = new asy::_StreamHandlerTransformer::•<core::Object?, core::Object?>(handleData: (core::Object? data, asy::EventSink<core::Object?> sink) → void => asy::Future::microtask<void>(() → void => sink.{asy::EventSink::add}(data){(core::Object?) → void}), handleDone: (asy::EventSink<core::Object?> sink) → void => asy::Future::microtask<void>(() → void => sink.{asy::EventSink::close}(){() → void}));
 static final field core::List<dynamic> s1 = <dynamic>[];
@@ -88,20 +88,20 @@ final s6 = s5 + 0;
               ^" in self::s5.{core::num::+}(0){(core::num) → core::num};
 static field core::List<dynamic>? s7;
 static final field dynamic s8 = invalid-expression "pkg/front_end/testcases/nnbd/issue41102.dart:37:14: Error: Operator '[]' cannot be called on 'List<dynamic>?' because it is potentially null.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
 final s8 = s7[0];
              ^" in self::s7.{core::List::[]}{<nullable>}.(0){(core::int) → dynamic};
 static final field core::int s9 = let final core::List<dynamic>? #t2 = self::s7 in let final core::int #t3 = 0 in let final core::int #t4 = 0 in let final void #t5 = invalid-expression "pkg/front_end/testcases/nnbd/issue41102.dart:39:14: Error: Operator '[]=' cannot be called on 'List<dynamic>?' because it is potentially null.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
 final s9 = s7[0] = 0;
              ^" in #t2.{core::List::[]=}{<nullable>}.(#t3, #t4){(core::int, dynamic) → void} in #t4;
 static final field core::int s10 = invalid-expression "pkg/front_end/testcases/nnbd/issue41102.dart:41:16: Error: Property 'length' cannot be accessed on 'List<dynamic>?' because it is potentially null.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
 Try accessing using ?. instead.
 final s10 = s7.length;
                ^^^^^^" in self::s7.{core::List::length}{<nullable>}.{core::int};
 static final field core::int s11 = invalid-expression "pkg/front_end/testcases/nnbd/issue41102.dart:43:16: Error: Property 'length' cannot be accessed on 'List<dynamic>?' because it is potentially null.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
 Try accessing using ?. instead.
 final s11 = s7.length = 0;
                ^^^^^^" in self::s7.{core::List::length}{<nullable>}. = 0;

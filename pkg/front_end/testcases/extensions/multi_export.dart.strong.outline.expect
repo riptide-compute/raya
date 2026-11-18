@@ -61,7 +61,7 @@ class SubClass4 extends mul::Class {
 
 library;
 import self as mul;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Class extends core::Object {
   synthetic constructor •() → mul::Class

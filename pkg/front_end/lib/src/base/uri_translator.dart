@@ -29,7 +29,7 @@ class UriTranslator {
 
   // Coverage-ignore(suite): Not run.
   bool isPlatformImplementation(Uri uri) {
-    if (!uri.isScheme("dart")) return false;
+    if (!uri.isScheme("raya")) return false;
     String path = uri.path;
     return dartLibraries.libraryInfoFor(path) == null || path.startsWith("_");
   }
@@ -38,7 +38,7 @@ class UriTranslator {
   // callback, so we can provide an error location when one is available. For
   // example, if the error occurs in an `import`.
   Uri? translate(Uri uri, [bool reportMessage = true]) {
-    if (uri.isScheme("dart")) return _translateDartUri(uri);
+    if (uri.isScheme("raya")) return _translateDartUri(uri);
     if (uri.isScheme("package")) {
       return _translatePackageUri(uri, reportMessage);
     }
@@ -67,7 +67,7 @@ class UriTranslator {
   }
 
   Uri? _translateDartUri(Uri uri) {
-    if (!uri.isScheme('dart')) return null;
+    if (!uri.isScheme('raya')) return null;
     return dartLibraries.libraryInfoFor(uri.path)?.uri;
   }
 

@@ -4,7 +4,7 @@
 
 // dart2wasmOptions=--extra-compiler-option=--enable-multi-module-stress-test-mode
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:async_helper/async_helper.dart';
 

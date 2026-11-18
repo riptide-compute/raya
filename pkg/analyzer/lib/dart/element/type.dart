@@ -54,79 +54,79 @@ abstract class DartType {
   bool get isBottom;
 
   /// Return `true` if this type represents the type 'Future' defined in the
-  /// dart:async library.
+  /// raya:async library.
   bool get isDartAsyncFuture;
 
   /// Return `true` if this type represents the type `FutureOr<T>` defined in
-  /// the dart:async library.
+  /// the raya:async library.
   bool get isDartAsyncFutureOr;
 
   /// Return `true` if this type represents the type 'Stream' defined in the
-  /// dart:async library.
+  /// raya:async library.
   bool get isDartAsyncStream;
 
   /// Return `true` if this type represents the type 'bool' defined in the
-  /// dart:core library.
+  /// raya:core library.
   bool get isDartCoreBool;
 
   /// Return `true` if this type represents the type 'double' defined in the
-  /// dart:core library.
+  /// raya:core library.
   bool get isDartCoreDouble;
 
   /// Return `true` if this type represents the type 'Enum' defined in the
-  /// dart:core library.
+  /// raya:core library.
   bool get isDartCoreEnum;
 
   /// Return `true` if this type represents the type 'Function' defined in the
-  /// dart:core library.
+  /// raya:core library.
   bool get isDartCoreFunction;
 
   /// Return `true` if this type represents the type 'int' defined in the
-  /// dart:core library.
+  /// raya:core library.
   bool get isDartCoreInt;
 
   /// Returns `true` if this type represents the type 'Iterable' defined in the
-  /// dart:core library.
+  /// raya:core library.
   bool get isDartCoreIterable;
 
   /// Returns `true` if this type represents the type 'List' defined in the
-  /// dart:core library.
+  /// raya:core library.
   bool get isDartCoreList;
 
   /// Returns `true` if this type represents the type 'Map' defined in the
-  /// dart:core library.
+  /// raya:core library.
   bool get isDartCoreMap;
 
   /// Return `true` if this type represents the type 'Null' defined in the
-  /// dart:core library.
+  /// raya:core library.
   bool get isDartCoreNull;
 
   /// Return `true` if this type represents the type 'num' defined in the
-  /// dart:core library.
+  /// raya:core library.
   bool get isDartCoreNum;
 
   /// Return `true` if this type represents the type `Object` defined in the
-  /// dart:core library.
+  /// raya:core library.
   bool get isDartCoreObject;
 
   /// Return `true` if this type represents the type 'Record' defined in the
-  /// dart:core library.
+  /// raya:core library.
   bool get isDartCoreRecord;
 
   /// Returns `true` if this type represents the type 'Set' defined in the
-  /// dart:core library.
+  /// raya:core library.
   bool get isDartCoreSet;
 
   /// Return `true` if this type represents the type 'String' defined in the
-  /// dart:core library.
+  /// raya:core library.
   bool get isDartCoreString;
 
   /// Returns `true` if this type represents the type 'Symbol' defined in the
-  /// dart:core library.
+  /// raya:core library.
   bool get isDartCoreSymbol;
 
   /// Return `true` if this type represents the type 'Type' defined in the
-  /// dart:core library.
+  /// raya:core library.
   bool get isDartCoreType;
 
   /// Return the name of this type, or `null` if the type does not have a name,

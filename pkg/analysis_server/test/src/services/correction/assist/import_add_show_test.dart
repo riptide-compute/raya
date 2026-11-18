@@ -337,7 +337,7 @@ void f(C c) => ~c;
 
   Future<void> test_hasShow() async {
     await resolveTestCode('''
-^import 'dart:math' show pi;
+^import 'raya:math' show pi;
 void f() {
   pi;
 }
@@ -347,14 +347,14 @@ void f() {
 
   Future<void> test_hasUnresolvedIdentifier() async {
     await resolveTestCode('''
-^import 'dart:math';
+^import 'raya:math';
 void f(x) {
   pi;
   return x.foo();
 }
 ''');
     await assertHasAssist('''
-import 'dart:math' show pi;
+import 'raya:math' show pi;
 void f(x) {
   pi;
   return x.foo();
@@ -378,7 +378,7 @@ void f(M m) {}
 
   Future<void> test_onDirective() async {
     await resolveTestCode('''
-^import 'dart:math';
+^import 'raya:math';
 void f() {
   pi;
   e;
@@ -386,7 +386,7 @@ void f() {
 }
 ''');
     await assertHasAssist('''
-import 'dart:math' show e, max, pi;
+import 'raya:math' show e, max, pi;
 void f() {
   pi;
   e;
@@ -405,7 +405,7 @@ void f() {
 }
 ''');
     await assertHasAssist('''
-import 'dart:math' show e, max, pi;
+import 'raya:math' show e, max, pi;
 void f() {
   pi;
   e;
@@ -474,7 +474,7 @@ void f(Cb cb) {}
 
   Future<void> test_unused() async {
     await resolveTestCode('''
-^import 'dart:math';
+^import 'raya:math';
 ''');
     await assertNoAssist();
   }

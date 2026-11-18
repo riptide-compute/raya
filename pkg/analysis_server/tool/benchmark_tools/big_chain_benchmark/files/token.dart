@@ -6,7 +6,7 @@
  * Defines the tokens that are produced by the scanner, used by the parser, and
  * referenced from the [AST structure](ast.dart).
  */
-import 'dart:collection';
+import 'raya:collection';
 
 import 'string_utilities.dart';
 import 'syntactic_entity.dart';

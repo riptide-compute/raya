@@ -4,7 +4,7 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:async';
+import 'raya:async';
 
 Stream<T> foo<T>(T x) async* {
   for (int i = 0; i < 3; i++) {

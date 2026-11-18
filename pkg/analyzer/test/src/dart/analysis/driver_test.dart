@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:analyzer/analysis_rule/analysis_rule.dart';
 import 'package:analyzer/analysis_rule/rule_context.dart';
@@ -237,10 +237,10 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -250,10 +250,10 @@ driver
           id: file_1
           kind: library_1
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_1
             cycle_1
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_1
               apiSignature_1
           unlinkedKey: k00
@@ -1681,7 +1681,7 @@ part of 'a.dart';
 [status] idle
 [future] getErrors A1
   MissingSdkLibraryResult #0
-    missingUri: dart:async
+    missingUri: raya:async
 ''');
   }
 
@@ -1699,7 +1699,7 @@ part of 'a.dart';
 [status] idle
 [future] getErrors A1
   MissingSdkLibraryResult #0
-    missingUri: dart:core
+    missingUri: raya:core
 ''');
   }
 
@@ -2171,7 +2171,7 @@ class B {}
 [status] idle
 [future] getLibraryByUri A1
   MissingSdkLibraryResult #0
-    missingUri: dart:async
+    missingUri: raya:async
 ''');
   }
 
@@ -2189,7 +2189,7 @@ class B {}
 [status] idle
 [future] getLibraryByUri A1
   MissingSdkLibraryResult #0
-    missingUri: dart:core
+    missingUri: raya:core
 ''');
   }
 
@@ -2449,7 +2449,7 @@ part of 'a.dart';
 [status] idle
 [future] getResolvedLibrary A1
   MissingSdkLibraryResult #0
-    missingUri: dart:async
+    missingUri: raya:async
 ''');
   }
 
@@ -2470,7 +2470,7 @@ part of 'a.dart';
 [status] idle
 [future] getResolvedLibrary A1
   MissingSdkLibraryResult #0
-    missingUri: dart:core
+    missingUri: raya:core
 ''');
   }
 
@@ -2642,7 +2642,7 @@ part of 'a.dart';
 [status] idle
 [future] getResolvedLibraryByUri A1
   MissingSdkLibraryResult #0
-    missingUri: dart:async
+    missingUri: raya:async
 ''');
   }
 
@@ -2663,7 +2663,7 @@ part of 'a.dart';
 [status] idle
 [future] getResolvedLibraryByUri A1
   MissingSdkLibraryResult #0
-    missingUri: dart:core
+    missingUri: raya:core
 ''');
   }
 
@@ -3001,7 +3001,7 @@ part of 'a.dart';
 [status] idle
 [future] getResolvedUnit A1
   MissingSdkLibraryResult #0
-    missingUri: dart:async
+    missingUri: raya:async
 ''');
   }
 
@@ -3022,7 +3022,7 @@ part of 'a.dart';
 [status] idle
 [future] getResolvedUnit A1
   MissingSdkLibraryResult #0
-    missingUri: dart:core
+    missingUri: raya:core
 ''');
   }
 
@@ -3451,7 +3451,7 @@ import 'package:test/b.dart';
 [status] idle
 [future] getUnitElement A1
   MissingSdkLibraryResult #0
-    missingUri: dart:async
+    missingUri: raya:async
 ''');
   }
 
@@ -3469,7 +3469,7 @@ import 'package:test/b.dart';
 [status] idle
 [future] getUnitElement A1
   MissingSdkLibraryResult #0
-    missingUri: dart:core
+    missingUri: raya:core
 ''');
   }
 
@@ -3686,10 +3686,10 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_1 dart:core synthetic
+              library_1 raya:core synthetic
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -3748,10 +3748,10 @@ driver
           id: file_0
           kind: library_7
             libraryImports
-              library_1 dart:core synthetic
+              library_1 raya:core synthetic
             fileKinds: library_7
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_7
               apiSignature_1
           unlinkedKey: k02
@@ -4303,7 +4303,7 @@ final a = new A();
     var a = newFile('$testPackageLibPath/a.dart', r'''
 // @dart = 3.4
 // preEnhancedParts
-import 'dart:async';
+import 'raya:async';
 part 'b.dart';
 ''');
 
@@ -23797,7 +23797,7 @@ class A {}
 ''',
       testCode: r'''
 import 'a.dart';
-export 'dart:core' show int, dynamic, Never;
+export 'raya:core' show int, dynamic, Never;
 ''',
       operation: _FineOperationTestFileGetErrors(),
       expectedInitialEvents: r'''
@@ -23821,12 +23821,12 @@ export 'dart:core' show int, dynamic, Never;
       int: #M4
     reExportMap
       int: #M4
-    exportedLibraryUris: dart:core
+    exportedLibraryUris: raya:core
   requirements
     exportRequirements
       package:test/test.dart
         exports
-          dart:core
+          raya:core
             combinators
               show Never, dynamic, int
             int: #M4
@@ -24131,15 +24131,15 @@ export 'a.dart';
     hashForRequirements: #H0
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           foo: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo: #M2
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
     exportMapId: #M3
     exportMap
       E: #M0
@@ -24185,21 +24185,21 @@ extension E on int {
     hashForRequirements: #H2
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           bar: #M5
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           bar: #M6
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo: #M2
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
     exportMapId: #M3
     exportMap
       E: #M0
@@ -24243,21 +24243,21 @@ export 'a.dart';
     hashForRequirements: #H0
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           bar: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           bar: #M3
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo: #M4
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
     exportMapId: #M5
     exportMap
       E: #M0
@@ -24303,21 +24303,21 @@ extension E on int {
     hashForRequirements: #H2
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           bar: #M7
             flags: isOriginGetterSetter
-            type: double @ dart:core
+            type: double @ raya:core
           foo: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           bar: #M8
             flags: isOriginDeclaration isSimplyBounded
-            returnType: double @ dart:core
+            returnType: double @ raya:core
           foo: #M4
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
     exportMapId: #M5
     exportMap
       E: #M0
@@ -24361,21 +24361,21 @@ export 'a.dart';
     hashForRequirements: #H0
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           bar: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           bar: #M3
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo: #M4
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
     exportMapId: #M5
     exportMap
       E: #M0
@@ -24420,15 +24420,15 @@ extension E on int {
     hashForRequirements: #H2
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           foo: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo: #M4
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
     exportMapId: #M5
     exportMap
       E: #M0
@@ -24469,7 +24469,7 @@ export 'a.dart';
     hashForRequirements: #H0
     declaredExtensions
       E1: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
     exportMapId: #M1
     exportMap
       E1: #M0
@@ -24513,9 +24513,9 @@ extension E2 on int {}
     hashForRequirements: #H2
     declaredExtensions
       E1: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
       E2: #M3
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
     exportMapId: #M4
     exportMap
       E1: #M0
@@ -24585,9 +24585,9 @@ export 'a.dart';
     hashForRequirements: #H0
     declaredExtensions
       E1: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
       E2: #M1
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
     exportMapId: #M2
     exportMap
       E1: #M0
@@ -24636,7 +24636,7 @@ extension E1 on int {}
     hashForRequirements: #H2
     declaredExtensions
       E1: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
     exportMapId: #M4
     exportMap
       E1: #M0
@@ -24700,7 +24700,7 @@ export 'a.dart';
     hashForRequirements: #H0
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredMethods
           foo: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -24751,7 +24751,7 @@ extension E on int {
     hashForRequirements: #H2
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredMethods
           bar: #M4
             flags: isOriginDeclaration isSimplyBounded
@@ -24804,7 +24804,7 @@ export 'a.dart';
     hashForRequirements: #H0
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredMethods
           bar: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -24859,13 +24859,13 @@ extension E on int {
     hashForRequirements: #H2
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredMethods
           bar: #M5
             flags: isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo: #M2
             flags: isOriginDeclaration isSimplyBounded
@@ -24914,7 +24914,7 @@ export 'a.dart';
     hashForRequirements: #H0
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredMethods
           bar: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -24968,7 +24968,7 @@ extension E on int {
     hashForRequirements: #H2
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredMethods
           foo: #M2
             flags: isOriginDeclaration isSimplyBounded
@@ -25016,17 +25016,17 @@ export 'a.dart';
     hashForRequirements: #H0
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           foo: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo=: #M2
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
     exportMapId: #M3
     exportMap
@@ -25073,26 +25073,26 @@ extension E on int {
     hashForRequirements: #H2
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           bar: #M5
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           bar=: #M6
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo=: #M2
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
     exportMapId: #M3
     exportMap
@@ -25137,26 +25137,26 @@ export 'a.dart';
     hashForRequirements: #H0
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           bar: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           bar=: #M3
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo=: #M4
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
     exportMapId: #M5
     exportMap
@@ -25203,26 +25203,26 @@ extension E on int {
     hashForRequirements: #H2
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           bar: #M7
             flags: isOriginGetterSetter
-            type: double @ dart:core
+            type: double @ raya:core
           foo: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           bar=: #M8
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required double @ dart:core
+                required double @ raya:core
               returnType: void
           foo=: #M4
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
     exportMapId: #M5
     exportMap
@@ -25267,26 +25267,26 @@ export 'a.dart';
     hashForRequirements: #H0
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           bar: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           bar=: #M3
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo=: #M4
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
     exportMapId: #M5
     exportMap
@@ -25332,17 +25332,17 @@ extension E on int {
     hashForRequirements: #H2
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           foo: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo=: #M4
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
     exportMapId: #M5
     exportMap
@@ -33204,7 +33204,7 @@ void f() {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M1
     exportMapId: #M2
     exportMap
@@ -33349,7 +33349,7 @@ void f() {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M1
     exportMapId: #M2
     exportMap
@@ -33498,12 +33498,12 @@ void f() {
         flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
         functionType: FunctionType
           positional
-            required int @ dart:core
+            required int @ raya:core
           returnType: void
     declaredVariables
       foo: #M1
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
     exportMapId: #M2
     exportMap
       foo=: #M0
@@ -33659,12 +33659,12 @@ void f() {
         flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
         functionType: FunctionType
           positional
-            required int @ dart:core
+            required int @ raya:core
           returnType: void
     declaredVariables
       foo: #M1
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
     exportMapId: #M2
     exportMap
       foo=: #M0
@@ -33820,7 +33820,7 @@ void f() {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M1
     exportMapId: #M2
     exportMap
@@ -35090,7 +35090,7 @@ void main() {}
 
     await _runChangeScenarioTA(
       initialA: r'''
-export 'dart:math' show min;
+export 'raya:math' show min;
 ''',
       testCode: r'''
 import 'a.dart';
@@ -35107,12 +35107,12 @@ import 'a.dart';
       min: #M1
     reExportMap
       min: #M1
-    exportedLibraryUris: dart:math
+    exportedLibraryUris: raya:math
   requirements
     exportRequirements
       package:test/a.dart
         exports
-          dart:math
+          raya:math
             combinators
               show min
             min: #M1
@@ -35131,12 +35131,12 @@ import 'a.dart';
       package:test/a.dart
         libraryMetadataId: #M3
         exportMapId: #M0
-        exportedLibraryUris: dart:math
+        exportedLibraryUris: raya:math
 [status] idle
 ''',
       updatedA: r'''
-export 'dart:io' show exit;
-export 'dart:math' show min;
+export 'raya:io' show exit;
+export 'raya:math' show min;
 ''',
       expectedUpdatedEvents: r'''
 [status] working
@@ -35153,16 +35153,16 @@ export 'dart:math' show min;
     reExportMap
       exit: #M5
       min: #M1
-    exportedLibraryUris: dart:io dart:math
+    exportedLibraryUris: raya:io raya:math
   requirements
     exportRequirements
       package:test/a.dart
         exports
-          dart:io
+          raya:io
             combinators
               show exit
             exit: #M5
-          dart:math
+          raya:math
             combinators
               show min
             min: #M1
@@ -35172,8 +35172,8 @@ export 'dart:math' show min;
   library: /home/test/lib/test.dart
   libraryExportedUrisMismatch
     libraryUri: package:test/a.dart
-    expected: dart:math
-    actual: dart:io dart:math
+    expected: raya:math
+    actual: raya:io raya:math
 [operation] analyzeFile
   file: /home/test/lib/test.dart
   library: /home/test/lib/test.dart
@@ -35184,7 +35184,7 @@ export 'dart:math' show min;
       package:test/a.dart
         libraryMetadataId: #M3
         exportMapId: #M4
-        exportedLibraryUris: dart:io dart:math
+        exportedLibraryUris: raya:io raya:math
 [status] idle
 ''',
     );
@@ -38205,7 +38205,7 @@ library;
 [operation] checkLibraryDiagnosticsRequirements
   library: /home/test/lib/test.dart
   topLevelIdMismatch
-    libraryUri: dart:core
+    libraryUri: raya:core
     name: int
     expectedId: #M1
     actualId: #M2
@@ -57201,7 +57201,7 @@ class C {}
     declaredClasses
       A: #M0
         flags: isFinal isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         allSubtypes: #M1
         interface: #M2
       B: #M1
@@ -57210,7 +57210,7 @@ class C {}
         interface: #M3
       C: #M4
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M5
     exportMapId: #M6
     exportMap
@@ -57231,7 +57231,7 @@ class D extends B {}
     declaredClasses
       A: #M0
         flags: isFinal isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         allSubtypes: #M1 #M7
         interface: #M2
       B: #M1
@@ -57240,7 +57240,7 @@ class D extends B {}
         interface: #M3
       C: #M4
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M5
       D: #M7
         flags: isSimplyBounded
@@ -57272,7 +57272,7 @@ class extends A {}
     declaredClasses
       A: #M0
         flags: isFinal isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         allSubtypes: []
         interface: #M1
     exportMapId: #M2
@@ -57291,7 +57291,7 @@ class C extends A {}
     declaredClasses
       A: #M0
         flags: isFinal isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         allSubtypes: #M3
         interface: #M1
       C: #M3
@@ -57322,7 +57322,7 @@ mixin B on A {}
     declaredClasses
       A: #M0
         flags: isFinal isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         allSubtypes: #M1
         interface: #M2
     declaredMixins
@@ -57348,7 +57348,7 @@ mixin C implements A {}
     declaredClasses
       A: #M0
         flags: isFinal isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         allSubtypes: #M1 #M5
         interface: #M2
     declaredMixins
@@ -57360,7 +57360,7 @@ mixin C implements A {}
       C: #M5
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         interfaces
           A @ package:test/test.dart
         interface: #M6
@@ -57388,7 +57388,7 @@ class A {}
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M1
     exportMapId: #M2
     exportMap
@@ -57405,7 +57405,7 @@ class B extends A {}
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M1
       B: #M3
         flags: isSimplyBounded
@@ -57436,7 +57436,7 @@ class C {}
     declaredClasses
       A: #M0
         flags: isAbstract isSealed isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         allSubtypes: #M1
         directSubtypesOfSealed: #M1
         interface: #M2
@@ -57447,7 +57447,7 @@ class C {}
         interface: #M3
       C: #M4
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M5
     exportMapId: #M6
     exportMap
@@ -57468,7 +57468,7 @@ final class D extends B {}
     declaredClasses
       A: #M0
         flags: isAbstract isSealed isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         allSubtypes: #M1 #M7
         directSubtypesOfSealed: #M1
         interface: #M2
@@ -57479,7 +57479,7 @@ final class D extends B {}
         interface: #M3
       C: #M4
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M5
       D: #M7
         flags: isFinal isSimplyBounded
@@ -59275,28 +59275,28 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredConstructors
           foo1: #M1
               flags: isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 returnType: A @ package:test/test.dart
-              superConstructor: (dart:core, interfaceConstructor, Object, new) #M2
+              superConstructor: (raya:core, interfaceConstructor, Object, new) #M2
           foo2: #M3
               flags: isConst isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 returnType: A @ package:test/test.dart
-              superConstructor: (dart:core, interfaceConstructor, Object, new) #M2
+              superConstructor: (raya:core, interfaceConstructor, Object, new) #M2
           foo3: #M4
               flags: isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 returnType: A @ package:test/test.dart
-              superConstructor: (dart:core, interfaceConstructor, Object, new) #M2
+              superConstructor: (raya:core, interfaceConstructor, Object, new) #M2
           foo4: #M5
               flags: isConst isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 returnType: A @ package:test/test.dart
-              superConstructor: (dart:core, interfaceConstructor, Object, new) #M2
+              superConstructor: (raya:core, interfaceConstructor, Object, new) #M2
         interface: #M6
     exportMapId: #M7
     exportMap
@@ -59317,28 +59317,28 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredConstructors
           foo1: #M1
               flags: isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 returnType: A @ package:test/test.dart
-              superConstructor: (dart:core, interfaceConstructor, Object, new) #M2
+              superConstructor: (raya:core, interfaceConstructor, Object, new) #M2
           foo2: #M3
               flags: isConst isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 returnType: A @ package:test/test.dart
-              superConstructor: (dart:core, interfaceConstructor, Object, new) #M2
+              superConstructor: (raya:core, interfaceConstructor, Object, new) #M2
           foo3: #M8
               flags: isConst isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 returnType: A @ package:test/test.dart
-              superConstructor: (dart:core, interfaceConstructor, Object, new) #M2
+              superConstructor: (raya:core, interfaceConstructor, Object, new) #M2
           foo4: #M9
               flags: isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 returnType: A @ package:test/test.dart
-              superConstructor: (dart:core, interfaceConstructor, Object, new) #M2
+              superConstructor: (raya:core, interfaceConstructor, Object, new) #M2
         interface: #M6
     exportMapId: #M7
     exportMap
@@ -59366,28 +59366,28 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredConstructors
           foo1: #M1
               flags: isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 returnType: A @ package:test/test.dart
-              superConstructor: (dart:core, interfaceConstructor, Object, new) #M2
+              superConstructor: (raya:core, interfaceConstructor, Object, new) #M2
           foo2: #M3
               flags: isExternal isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 returnType: A @ package:test/test.dart
-              superConstructor: (dart:core, interfaceConstructor, Object, new) #M2
+              superConstructor: (raya:core, interfaceConstructor, Object, new) #M2
           foo3: #M4
               flags: isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 returnType: A @ package:test/test.dart
-              superConstructor: (dart:core, interfaceConstructor, Object, new) #M2
+              superConstructor: (raya:core, interfaceConstructor, Object, new) #M2
           foo4: #M5
               flags: isExternal isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 returnType: A @ package:test/test.dart
-              superConstructor: (dart:core, interfaceConstructor, Object, new) #M2
+              superConstructor: (raya:core, interfaceConstructor, Object, new) #M2
         interface: #M6
     exportMapId: #M7
     exportMap
@@ -59408,28 +59408,28 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredConstructors
           foo1: #M1
               flags: isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 returnType: A @ package:test/test.dart
-              superConstructor: (dart:core, interfaceConstructor, Object, new) #M2
+              superConstructor: (raya:core, interfaceConstructor, Object, new) #M2
           foo2: #M3
               flags: isExternal isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 returnType: A @ package:test/test.dart
-              superConstructor: (dart:core, interfaceConstructor, Object, new) #M2
+              superConstructor: (raya:core, interfaceConstructor, Object, new) #M2
           foo3: #M8
               flags: isExternal isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 returnType: A @ package:test/test.dart
-              superConstructor: (dart:core, interfaceConstructor, Object, new) #M2
+              superConstructor: (raya:core, interfaceConstructor, Object, new) #M2
           foo4: #M9
               flags: isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 returnType: A @ package:test/test.dart
-              superConstructor: (dart:core, interfaceConstructor, Object, new) #M2
+              superConstructor: (raya:core, interfaceConstructor, Object, new) #M2
         interface: #M6
     exportMapId: #M7
     exportMap
@@ -59457,13 +59457,13 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredConstructors
           foo1: #M1
               flags: isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 returnType: A @ package:test/test.dart
-              superConstructor: (dart:core, interfaceConstructor, Object, new) #M2
+              superConstructor: (raya:core, interfaceConstructor, Object, new) #M2
           foo2: #M3
               flags: isFactory isOriginDeclaration isSimplyBounded
               functionType: FunctionType
@@ -59472,7 +59472,7 @@ class A {
               flags: isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 returnType: A @ package:test/test.dart
-              superConstructor: (dart:core, interfaceConstructor, Object, new) #M2
+              superConstructor: (raya:core, interfaceConstructor, Object, new) #M2
           foo4: #M5
               flags: isFactory isOriginDeclaration isSimplyBounded
               functionType: FunctionType
@@ -59497,13 +59497,13 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredConstructors
           foo1: #M1
               flags: isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 returnType: A @ package:test/test.dart
-              superConstructor: (dart:core, interfaceConstructor, Object, new) #M2
+              superConstructor: (raya:core, interfaceConstructor, Object, new) #M2
           foo2: #M3
               flags: isFactory isOriginDeclaration isSimplyBounded
               functionType: FunctionType
@@ -59516,7 +59516,7 @@ class A {
               flags: isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 returnType: A @ package:test/test.dart
-              superConstructor: (dart:core, interfaceConstructor, Object, new) #M2
+              superConstructor: (raya:core, interfaceConstructor, Object, new) #M2
         interface: #M6
     exportMapId: #M7
     exportMap
@@ -59820,7 +59820,7 @@ class C extends B {}
     declaredClasses
       A: #M0
         flags: isAbstract isSealed isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         directSubtypesOfSealed: #M1
         interface: #M2
       B: #M1
@@ -59850,7 +59850,7 @@ class D extends A {}
     declaredClasses
       A: #M0
         flags: isAbstract isSealed isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         directSubtypesOfSealed: #M1 #M7
         interface: #M2
       B: #M1
@@ -60222,11 +60222,11 @@ class const A(int foo. int bar) {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           a: #M1
             flags: hasImplicitType hasInitializer isFinal isOriginDeclaration isTypeInferredFromInitializer
-            type: int @ dart:core
+            type: int @ raya:core
             constInitializer
               tokenBuffer: foo
               tokenLengthList: [3]
@@ -60235,7 +60235,7 @@ class const A(int foo. int bar) {
         declaredGetters
           a: #M2
             flags: isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M3
           map
             a: #M2
@@ -60257,11 +60257,11 @@ class const A(int foo, int bar) {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           a: #M5
             flags: hasImplicitType hasInitializer isFinal isOriginDeclaration isTypeInferredFromInitializer
-            type: int @ dart:core
+            type: int @ raya:core
             constInitializer
               tokenBuffer: bar
               tokenLengthList: [3]
@@ -60270,7 +60270,7 @@ class const A(int foo, int bar) {
         declaredGetters
           a: #M2
             flags: isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M3
           map
             a: #M2
@@ -60299,11 +60299,11 @@ class const A(int foo) {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           a: #M1
             flags: hasImplicitType hasInitializer isFinal isOriginDeclaration isTypeInferredFromInitializer
-            type: int @ dart:core
+            type: int @ raya:core
             constInitializer
               tokenBuffer: foo
               tokenLengthList: [3]
@@ -60312,7 +60312,7 @@ class const A(int foo) {
         declaredGetters
           a: #M2
             flags: isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M3
           map
             a: #M2
@@ -60335,11 +60335,11 @@ class const A(int foo) {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           a: #M1
             flags: hasImplicitType hasInitializer isFinal isOriginDeclaration isTypeInferredFromInitializer
-            type: int @ dart:core
+            type: int @ raya:core
             constInitializer
               tokenBuffer: foo
               tokenLengthList: [3]
@@ -60347,17 +60347,17 @@ class const A(int foo) {
                 2 = formalParameter 0
           b: #M5
             flags: hasImplicitType hasInitializer isFinal isOriginDeclaration isTypeInferredFromInitializer
-            type: int @ dart:core
+            type: int @ raya:core
             constInitializer
               tokenBuffer: 0
               tokenLengthList: [1]
         declaredGetters
           a: #M2
             flags: isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           b: #M6
             flags: isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M7
           map
             a: #M2
@@ -60677,33 +60677,33 @@ class A<T> {
         typeParameters
           #0 covariant
             bound: <null>
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: hasEnclosingTypeParameterReference isFinal isOriginDeclaration
             type: typeParameter#0?
           foo2: #M2
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo3: #M3
             flags: hasEnclosingTypeParameterReference isFinal isOriginDeclaration
             type: typeParameter#0?
           foo4: #M4
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
         declaredGetters
           foo1: #M5
             flags: hasEnclosingTypeParameterReference isOriginVariable isSimplyBounded
             returnType: typeParameter#0?
           foo2: #M6
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo3: #M7
             flags: hasEnclosingTypeParameterReference isOriginVariable isSimplyBounded
             returnType: typeParameter#0?
           foo4: #M8
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
         interface: #M9
           map
             foo1: #M5
@@ -60737,17 +60737,17 @@ class A<T> {
         typeParameters
           #0 covariant
             bound: <null>
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: hasEnclosingTypeParameterReference isFinal isOriginDeclaration
             type: typeParameter#0?
           foo2: #M2
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo3: #M11
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo4: #M12
             flags: hasEnclosingTypeParameterReference isFinal isOriginDeclaration
             type: typeParameter#0?
@@ -60757,10 +60757,10 @@ class A<T> {
             returnType: typeParameter#0?
           foo2: #M6
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo3: #M13
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo4: #M14
             flags: hasEnclosingTypeParameterReference isOriginVariable isSimplyBounded
             returnType: typeParameter#0?
@@ -60802,33 +60802,33 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: hasImplicitType hasInitializer isFinal isOriginDeclaration isTypeInferredFromInitializer
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: hasInitializer isFinal isOriginDeclaration
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: hasImplicitType hasInitializer isFinal isOriginDeclaration isTypeInferredFromInitializer
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: hasInitializer isFinal isOriginDeclaration
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M6
             flags: isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M7
             flags: isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M8
             flags: isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M9
           map
             foo1: #M5
@@ -60859,33 +60859,33 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: hasImplicitType hasInitializer isFinal isOriginDeclaration isTypeInferredFromInitializer
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: hasInitializer isFinal isOriginDeclaration
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M11
             flags: hasInitializer isFinal isOriginDeclaration
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M12
             flags: hasImplicitType hasInitializer isFinal isOriginDeclaration isTypeInferredFromInitializer
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M6
             flags: isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M7
             flags: isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M8
             flags: isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M9
           map
             foo1: #M5
@@ -60924,33 +60924,33 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: hasInitializer isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo2: #M2
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo3: #M3
             flags: hasInitializer isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo4: #M4
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo2: #M6
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo3: #M7
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo4: #M8
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
         interface: #M9
           map
             foo1: #M5
@@ -60981,33 +60981,33 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: hasInitializer isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo2: #M2
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo3: #M11
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo4: #M12
             flags: hasInitializer isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo2: #M6
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo3: #M7
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo4: #M8
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
         interface: #M9
           map
             foo1: #M5
@@ -61046,57 +61046,57 @@ class A {
     declaredClasses
       A: #M0
         flags: hasNonFinalField isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isAbstract isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo2: #M2
             flags: isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo3: #M3
             flags: isAbstract isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo4: #M4
             flags: isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
         declaredGetters
           foo1: #M5
             flags: isAbstract isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo2: #M6
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo3: #M7
             flags: isAbstract isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo4: #M8
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
         declaredSetters
           foo1=: #M9
             flags: isAbstract isOriginVariable isSimplyBounded
             functionType: FunctionType
               positional
-                required int? @ dart:core
+                required int? @ raya:core
               returnType: void
           foo2=: #M10
             flags: isOriginVariable isSimplyBounded
             functionType: FunctionType
               positional
-                required int? @ dart:core
+                required int? @ raya:core
               returnType: void
           foo3=: #M11
             flags: isAbstract isOriginVariable isSimplyBounded
             functionType: FunctionType
               positional
-                required int? @ dart:core
+                required int? @ raya:core
               returnType: void
           foo4=: #M12
             flags: isOriginVariable isSimplyBounded
             functionType: FunctionType
               positional
-                required int? @ dart:core
+                required int? @ raya:core
               returnType: void
         interface: #M13
           map
@@ -61132,57 +61132,57 @@ class A {
     declaredClasses
       A: #M0
         flags: hasNonFinalField isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isAbstract isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo2: #M2
             flags: isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo3: #M15
             flags: isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo4: #M16
             flags: isAbstract isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
         declaredGetters
           foo1: #M5
             flags: isAbstract isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo2: #M6
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo3: #M17
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo4: #M18
             flags: isAbstract isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
         declaredSetters
           foo1=: #M9
             flags: isAbstract isOriginVariable isSimplyBounded
             functionType: FunctionType
               positional
-                required int? @ dart:core
+                required int? @ raya:core
               returnType: void
           foo2=: #M10
             flags: isOriginVariable isSimplyBounded
             functionType: FunctionType
               positional
-                required int? @ dart:core
+                required int? @ raya:core
               returnType: void
           foo3=: #M19
             flags: isOriginVariable isSimplyBounded
             functionType: FunctionType
               positional
-                required int? @ dart:core
+                required int? @ raya:core
               returnType: void
           foo4=: #M20
             flags: isAbstract isOriginVariable isSimplyBounded
             functionType: FunctionType
               positional
-                required int? @ dart:core
+                required int? @ raya:core
               returnType: void
         interface: #M21
           map
@@ -61284,57 +61284,57 @@ class A {
     declaredClasses
       A: #M0
         flags: hasNonFinalField isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isCovariant isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo2: #M2
             flags: isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo3: #M3
             flags: isCovariant isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo4: #M4
             flags: isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo2: #M6
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo3: #M7
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo4: #M8
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
         declaredSetters
           foo1=: #M9
             flags: isOriginVariable isSimplyBounded
             functionType: FunctionType
               positional
-                required int? @ dart:core
+                required int? @ raya:core
               returnType: void
           foo2=: #M10
             flags: isOriginVariable isSimplyBounded
             functionType: FunctionType
               positional
-                required int? @ dart:core
+                required int? @ raya:core
               returnType: void
           foo3=: #M11
             flags: isOriginVariable isSimplyBounded
             functionType: FunctionType
               positional
-                required int? @ dart:core
+                required int? @ raya:core
               returnType: void
           foo4=: #M12
             flags: isOriginVariable isSimplyBounded
             functionType: FunctionType
               positional
-                required int? @ dart:core
+                required int? @ raya:core
               returnType: void
         interface: #M13
           map
@@ -61374,57 +61374,57 @@ class A {
     declaredClasses
       A: #M0
         flags: hasNonFinalField isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isCovariant isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo2: #M2
             flags: isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo3: #M15
             flags: isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo4: #M16
             flags: isCovariant isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo2: #M6
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo3: #M7
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo4: #M8
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
         declaredSetters
           foo1=: #M9
             flags: isOriginVariable isSimplyBounded
             functionType: FunctionType
               positional
-                required int? @ dart:core
+                required int? @ raya:core
               returnType: void
           foo2=: #M10
             flags: isOriginVariable isSimplyBounded
             functionType: FunctionType
               positional
-                required int? @ dart:core
+                required int? @ raya:core
               returnType: void
           foo3=: #M17
             flags: isOriginVariable isSimplyBounded
             functionType: FunctionType
               positional
-                required int? @ dart:core
+                required int? @ raya:core
               returnType: void
           foo4=: #M18
             flags: isOriginVariable isSimplyBounded
             functionType: FunctionType
               positional
-                required int? @ dart:core
+                required int? @ raya:core
               returnType: void
         interface: #M19
           map
@@ -61472,33 +61472,33 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isExternal isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo2: #M2
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo3: #M3
             flags: isExternal isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo4: #M4
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo2: #M6
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo3: #M7
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo4: #M8
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
         interface: #M9
           map
             foo1: #M5
@@ -61529,33 +61529,33 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isExternal isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo2: #M2
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo3: #M11
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo4: #M12
             flags: isExternal isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo2: #M6
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo3: #M7
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo4: #M8
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
         interface: #M9
           map
             foo1: #M5
@@ -61755,51 +61755,51 @@ class B {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           _foo1: #M1
             flags: isFinal isOriginDeclaration isPromotable
-            type: int? @ dart:core
+            type: int? @ raya:core
           _foo2: #M2
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           _foo3: #M3
             flags: isFinal isOriginDeclaration isPromotable
-            type: int? @ dart:core
+            type: int? @ raya:core
           _foo4: #M4
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
         declaredGetters
           _foo1: #M5
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           _foo2: #M6
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           _foo3: #M7
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           _foo4: #M8
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
         interface: #M9
       B: #M10
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           _foo2: #M11
             flags: isOriginGetterSetter
-            type: int? @ dart:core
+            type: int? @ raya:core
           _foo4: #M12
             flags: isOriginGetterSetter
-            type: int? @ dart:core
+            type: int? @ raya:core
         declaredGetters
           _foo2: #M13
             flags: isAbstract isOriginDeclaration isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           _foo4: #M14
             flags: isAbstract isOriginDeclaration isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
         interface: #M15
     exportMapId: #M16
     exportMap
@@ -61826,51 +61826,51 @@ class B {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           _foo1: #M1
             flags: isFinal isOriginDeclaration isPromotable
-            type: int? @ dart:core
+            type: int? @ raya:core
           _foo2: #M2
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           _foo3: #M17
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           _foo4: #M18
             flags: isFinal isOriginDeclaration isPromotable
-            type: int? @ dart:core
+            type: int? @ raya:core
         declaredGetters
           _foo1: #M5
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           _foo2: #M6
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           _foo3: #M7
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           _foo4: #M8
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
         interface: #M9
       B: #M10
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           _foo2: #M11
             flags: isOriginGetterSetter
-            type: int? @ dart:core
+            type: int? @ raya:core
           _foo3: #M19
             flags: isOriginGetterSetter
-            type: int? @ dart:core
+            type: int? @ raya:core
         declaredGetters
           _foo2: #M13
             flags: isAbstract isOriginDeclaration isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           _foo3: #M20
             flags: isAbstract isOriginDeclaration isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
         interface: #M15
     exportMapId: #M16
     exportMap
@@ -61900,33 +61900,33 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isFinal isOriginDeclaration isStatic
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo2: #M2
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo3: #M3
             flags: isFinal isOriginDeclaration isStatic
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo4: #M4
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginVariable isSimplyBounded isStatic
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo2: #M6
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo3: #M7
             flags: isOriginVariable isSimplyBounded isStatic
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo4: #M8
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
         interface: #M9
           map
             foo2: #M6
@@ -61953,33 +61953,33 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isFinal isOriginDeclaration isStatic
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo2: #M2
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo3: #M11
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo4: #M12
             flags: isFinal isOriginDeclaration isStatic
-            type: int? @ dart:core
+            type: int? @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginVariable isSimplyBounded isStatic
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo2: #M6
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo3: #M13
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo4: #M14
             flags: isOriginVariable isSimplyBounded isStatic
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
         interface: #M15
           map
             foo2: #M6
@@ -62014,33 +62014,33 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo2: #M2
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo4: #M4
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo2: #M6
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo3: #M7
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo4: #M8
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
         interface: #M9
           map
             foo1: #M5
@@ -62071,33 +62071,33 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo2: #M2
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo3: #M11
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
           foo4: #M12
             flags: isOriginGetterSetter
-            type: int? @ dart:core
+            type: int? @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo2: #M6
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo3: #M13
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
           foo4: #M14
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
         interface: #M15
           map
             foo1: #M5
@@ -63314,33 +63314,33 @@ abstract class A<T> {
         typeParameters
           #0 covariant
             bound: <null>
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: hasEnclosingTypeParameterReference isAbstract isOriginDeclaration isSimplyBounded
             returnType: typeParameter#0
           foo2: #M6
             flags: isAbstract isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M7
             flags: hasEnclosingTypeParameterReference isAbstract isOriginDeclaration isSimplyBounded
             returnType: typeParameter#0
           foo4: #M8
             flags: isAbstract isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M9
           map
             foo1: #M5
@@ -63369,17 +63369,17 @@ abstract class A<T> {
         typeParameters
           #0 covariant
             bound: <null>
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M11
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M12
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
@@ -63389,10 +63389,10 @@ abstract class A<T> {
             returnType: typeParameter#0
           foo2: #M6
             flags: isAbstract isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M13
             flags: isAbstract isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M14
             flags: hasEnclosingTypeParameterReference isAbstract isOriginDeclaration isSimplyBounded
             returnType: typeParameter#0
@@ -63427,14 +63427,14 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
             type: dynamic
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
             type: dynamic
@@ -63444,7 +63444,7 @@ class A {
             returnType: dynamic
           foo2: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M6
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             returnType: dynamic
@@ -63475,7 +63475,7 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
@@ -63485,7 +63485,7 @@ class A {
             type: dynamic
           foo3: #M10
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M4
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
@@ -63495,7 +63495,7 @@ class A {
             returnType: dynamic
           foo3: #M12
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M13
           map
             foo1: #M4
@@ -63537,33 +63537,33 @@ class B extends A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M6
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M7
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M8
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M9
           map
             foo1: #M5
@@ -63581,29 +63581,29 @@ class B extends A {
         declaredFields
           foo1: #M11
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M12
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M13
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M14
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M15
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M16
             flags: invokesSuperSelf isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M17
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M18
             flags: invokesSuperSelf isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M19
           map
             foo1: #M15
@@ -63652,33 +63652,33 @@ class B extends A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M6
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M7
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M8
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M9
           map
             foo1: #M5
@@ -63696,29 +63696,29 @@ class B extends A {
         declaredFields
           foo1: #M11
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M12
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M13
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M14
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M15
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M16
             flags: invokesSuperSelf isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M21
             flags: invokesSuperSelf isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M22
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M23
           map
             foo1: #M15
@@ -63768,33 +63768,33 @@ abstract class A {
     declaredClasses
       A: #M0
         flags: isAbstract isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M6
             flags: isAbstract isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M7
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M8
             flags: isAbstract isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M9
           map
             foo1: #M5
@@ -63823,33 +63823,33 @@ abstract class A {
     declaredClasses
       A: #M0
         flags: isAbstract isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M6
             flags: isAbstract isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M11
             flags: isAbstract isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M12
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M13
           map
             foo1: #M5
@@ -63885,33 +63885,33 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M6
             flags: isExternal isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M7
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M8
             flags: isExternal isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M9
           map
             foo1: #M5
@@ -63942,33 +63942,33 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M6
             flags: isExternal isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M11
             flags: isExternal isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M12
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M13
           map
             foo1: #M5
@@ -64006,33 +64006,33 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M6
             flags: isOriginDeclaration isSimplyBounded isStatic
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M7
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M8
             flags: isOriginDeclaration isSimplyBounded isStatic
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M9
           map
             foo1: #M5
@@ -64059,33 +64059,33 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M11
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M12
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M6
             flags: isOriginDeclaration isSimplyBounded isStatic
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M13
             flags: isOriginDeclaration isSimplyBounded isStatic
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M14
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M15
           map
             foo1: #M5
@@ -64222,15 +64222,15 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo: #M2
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M3
           map
             foo: #M2
@@ -64252,15 +64252,15 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo: #M5
             flags: isOriginGetterSetter
-            type: double @ dart:core
+            type: double @ raya:core
         declaredGetters
           foo: #M6
             flags: isOriginDeclaration isSimplyBounded
-            returnType: double @ dart:core
+            returnType: double @ raya:core
         interface: #M7
           map
             foo: #M6
@@ -64796,15 +64796,15 @@ class B {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           a: #M1
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
         declaredGetters
           a: #M2
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
         interface: #M3
           map
             a: #M2
@@ -64812,21 +64812,21 @@ class B {
             a: #M2
       B: #M4
         flags: hasNonFinalField isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           a: #M5
             flags: isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
         declaredGetters
           a: #M6
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
         declaredSetters
           a=: #M7
             flags: isOriginVariable isSimplyBounded
             functionType: FunctionType
               positional
-                required int? @ dart:core
+                required int? @ raya:core
               returnType: void
         interface: #M8
           map
@@ -64855,21 +64855,21 @@ class B {
     declaredClasses
       A: #M0
         flags: hasNonFinalField isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           a: #M10
             flags: isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
         declaredGetters
           a: #M2
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
         declaredSetters
           a=: #M11
             flags: isOriginVariable isSimplyBounded
             functionType: FunctionType
               positional
-                required int? @ dart:core
+                required int? @ raya:core
               returnType: void
         interface: #M12
           map
@@ -64880,15 +64880,15 @@ class B {
             a=: #M11
       B: #M4
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           a: #M13
             flags: isFinal isOriginDeclaration
-            type: int? @ dart:core
+            type: int? @ raya:core
         declaredGetters
           a: #M6
             flags: isOriginVariable isSimplyBounded
-            returnType: int? @ dart:core
+            returnType: int? @ raya:core
         interface: #M14
           map
             a: #M6
@@ -67288,13 +67288,13 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo: #M1
             flags: isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               named
-                a: required int @ dart:core
+                a: required int @ raya:core
               returnType: void
         interface: #M2
           map
@@ -67317,13 +67317,13 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo: #M4
             flags: isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               named
-                a: required double @ dart:core
+                a: required double @ raya:core
               returnType: void
         interface: #M5
           map
@@ -68181,7 +68181,7 @@ abstract class A<T> {
         typeParameters
           #0 covariant
             bound: <null>
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: hasEnclosingTypeParameterReference isAbstract isOriginDeclaration isSimplyBounded
@@ -68227,7 +68227,7 @@ abstract class A<T> {
         typeParameters
           #0 covariant
             bound: <null>
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: hasEnclosingTypeParameterReference isAbstract isOriginDeclaration isSimplyBounded
@@ -68276,7 +68276,7 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
@@ -68317,7 +68317,7 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
@@ -68376,7 +68376,7 @@ class B extends A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -68477,7 +68477,7 @@ class B extends A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -68575,7 +68575,7 @@ abstract class A {
     declaredClasses
       A: #M0
         flags: isAbstract isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -68621,7 +68621,7 @@ abstract class A {
     declaredClasses
       A: #M0
         flags: isAbstract isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -68674,7 +68674,7 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -68722,7 +68722,7 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -68780,14 +68780,14 @@ abstract class B {
     declaredClasses
       A: #M0
         flags: isAbstract isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           ==: #M1
             flags: isAbstract isOperatorEqualWithParameterTypeFromObject isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required Object @ dart:core
-              returnType: bool @ dart:core
+                required Object @ raya:core
+              returnType: bool @ raya:core
         interface: #M2
           map
             ==: #M1
@@ -68800,14 +68800,14 @@ abstract class B {
             ==: #M3
       B: #M4
         flags: isAbstract isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           ==: #M5
             flags: isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required Object? @ dart:core
-              returnType: bool @ dart:core
+                required Object? @ raya:core
+              returnType: bool @ raya:core
         interface: #M6
           map
             ==: #M5
@@ -68838,14 +68838,14 @@ abstract class B {
     declaredClasses
       A: #M0
         flags: isAbstract isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           ==: #M8
             flags: isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required Object? @ dart:core
-              returnType: bool @ dart:core
+                required Object? @ raya:core
+              returnType: bool @ raya:core
         interface: #M9
           map
             ==: #M8
@@ -68858,14 +68858,14 @@ abstract class B {
             ==: #M3
       B: #M4
         flags: isAbstract isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           ==: #M10
             flags: isAbstract isOperatorEqualWithParameterTypeFromObject isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required Object @ dart:core
-              returnType: bool @ dart:core
+                required Object @ raya:core
+              returnType: bool @ raya:core
         interface: #M11
           map
             ==: #M10
@@ -68903,7 +68903,7 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -68947,7 +68947,7 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -69002,33 +69002,33 @@ class C implements A, B {
     declaredClasses
       A: #M0
         flags: isAbstract isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo: #M1
             flags: isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required double @ dart:core
+                required double @ raya:core
               returnType: void
         interface: #M2
           map
             foo: #M1
       B: #M3
         flags: isAbstract isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo: #M4
             flags: isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M5
           map
             foo: #M4
       C: #M6
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interfaces
           A @ package:test/test.dart
           B @ package:test/test.dart
@@ -69069,33 +69069,33 @@ class C implements A, B {
     declaredClasses
       A: #M0
         flags: isAbstract isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo: #M10
             flags: isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required String @ dart:core
+                required String @ raya:core
               returnType: void
         interface: #M11
           map
             foo: #M10
       B: #M3
         flags: isAbstract isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo: #M4
             flags: isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M5
           map
             foo: #M4
       C: #M6
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interfaces
           A @ package:test/test.dart
           B @ package:test/test.dart
@@ -69287,12 +69287,12 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo: #M1
             flags: isOriginDeclaration isSimplyBounded
             functionType: FunctionType
-              returnType: int @ dart:core
+              returnType: int @ raya:core
         interface: #M2
           map
             foo: #M1
@@ -69314,12 +69314,12 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo: #M4
             flags: isOriginDeclaration isSimplyBounded
             functionType: FunctionType
-              returnType: double @ dart:core
+              returnType: double @ raya:core
         interface: #M5
           map
             foo: #M4
@@ -69873,7 +69873,7 @@ class A<T> {
         typeParameters
           #0 covariant
             bound: <null>
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo: #M1
             flags: hasEnclosingTypeParameterReference isOriginDeclaration isSimplyBounded
@@ -69881,7 +69881,7 @@ class A<T> {
               typeParameters
                 #0 covariant
                   bound: <null>
-              returnType: Map @ dart:core
+              returnType: Map @ raya:core
                 typeParameter#1
                 typeParameter#0
         interface: #M2
@@ -69909,7 +69909,7 @@ class A<T> {
         typeParameters
           #0 covariant
             bound: <null>
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           bar: #M4
             flags: isOriginDeclaration isSimplyBounded
@@ -69921,7 +69921,7 @@ class A<T> {
               typeParameters
                 #0 covariant
                   bound: <null>
-              returnType: Map @ dart:core
+              returnType: Map @ raya:core
                 typeParameter#1
                 typeParameter#0
         interface: #M5
@@ -70171,20 +70171,20 @@ final class D {}
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M1
       B: #M2
         flags: isFinal isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         allSubtypes: []
         interface: #M3
       C: #M4
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M5
       D: #M6
         flags: isFinal isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         allSubtypes: []
         interface: #M7
     exportMapId: #M8
@@ -70207,21 +70207,21 @@ class D {}
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M1
       B: #M2
         flags: isFinal isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         allSubtypes: []
         interface: #M3
       C: #M9
         flags: isFinal isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         allSubtypes: []
         interface: #M10
       D: #M11
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M12
     exportMapId: #M13
     exportMap
@@ -70434,21 +70434,21 @@ sealed class D {}
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M1
       B: #M2
         flags: isAbstract isSealed isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         allSubtypes: []
         directSubtypesOfSealed: []
         interface: #M3
       C: #M4
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M5
       D: #M6
         flags: isAbstract isSealed isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         allSubtypes: []
         directSubtypesOfSealed: []
         interface: #M7
@@ -70472,23 +70472,23 @@ class D {}
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M1
       B: #M2
         flags: isAbstract isSealed isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         allSubtypes: []
         directSubtypesOfSealed: []
         interface: #M3
       C: #M9
         flags: isAbstract isSealed isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         allSubtypes: []
         directSubtypesOfSealed: []
         interface: #M10
       D: #M11
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M12
     exportMapId: #M13
     exportMap
@@ -71748,20 +71748,20 @@ abstract class A<T> {
         typeParameters
           #0 covariant
             bound: <null>
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasEnclosingTypeParameterReference hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
@@ -71773,7 +71773,7 @@ abstract class A<T> {
             flags: hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M7
             flags: hasEnclosingTypeParameterReference hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
@@ -71785,7 +71785,7 @@ abstract class A<T> {
             flags: hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M9
           map
@@ -71815,17 +71815,17 @@ abstract class A<T> {
         typeParameters
           #0 covariant
             bound: <null>
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M11
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M12
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
@@ -71840,13 +71840,13 @@ abstract class A<T> {
             flags: hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M13
             flags: hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M14
             flags: hasEnclosingTypeParameterReference hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
@@ -71892,44 +71892,44 @@ class B extends A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M6
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M7
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M8
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M9
           map
@@ -71948,40 +71948,40 @@ class B extends A {
         declaredFields
           foo1: #M11
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M12
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M13
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M14
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M15
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M16
             flags: hasImplicitReturnType invokesSuperSelf isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M17
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M18
             flags: hasImplicitReturnType invokesSuperSelf isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M19
           map
@@ -72031,44 +72031,44 @@ class B extends A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M6
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M7
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M8
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M9
           map
@@ -72087,40 +72087,40 @@ class B extends A {
         declaredFields
           foo1: #M11
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M12
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M13
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M14
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M15
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M16
             flags: hasImplicitReturnType invokesSuperSelf isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M21
             flags: hasImplicitReturnType invokesSuperSelf isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M22
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M23
           map
@@ -72171,44 +72171,44 @@ abstract class A {
     declaredClasses
       A: #M0
         flags: isAbstract isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M6
             flags: hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M7
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M8
             flags: hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M9
           map
@@ -72238,44 +72238,44 @@ abstract class A {
     declaredClasses
       A: #M0
         flags: isAbstract isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M6
             flags: hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M11
             flags: hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M12
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M13
           map
@@ -72312,44 +72312,44 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M6
             flags: hasImplicitReturnType isExternal isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M7
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M8
             flags: hasImplicitReturnType isExternal isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M9
           map
@@ -72381,44 +72381,44 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M6
             flags: hasImplicitReturnType isExternal isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M11
             flags: hasImplicitReturnType isExternal isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M12
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M13
           map
@@ -72457,44 +72457,44 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M6
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M7
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M8
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M9
           map
@@ -72522,44 +72522,44 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M11
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M12
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M6
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M13
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M14
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M15
           map
@@ -73206,18 +73206,18 @@ abstract class C implements A, B {}
     declaredClasses
       A: #M0
         flags: isAbstract isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo: #M1
             flags: isOriginGetterSetter
-            type: List @ dart:core
+            type: List @ raya:core
               dynamic
         declaredSetters
           foo=: #M2
             flags: hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required List @ dart:core
+                required List @ raya:core
                   dynamic
               returnType: void
         interface: #M3
@@ -73225,18 +73225,18 @@ abstract class C implements A, B {}
             foo=: #M2
       B: #M4
         flags: isAbstract isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo: #M5
             flags: isOriginGetterSetter
-            type: List @ dart:core
+            type: List @ raya:core
               void
         declaredSetters
           foo=: #M6
             flags: hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required List @ dart:core
+                required List @ raya:core
                   void
               returnType: void
         interface: #M7
@@ -73244,7 +73244,7 @@ abstract class C implements A, B {}
             foo=: #M6
       C: #M8
         flags: isAbstract isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interfaces
           A @ package:test/test.dart
           B @ package:test/test.dart
@@ -73279,18 +73279,18 @@ abstract class C implements A, B {}
     declaredClasses
       A: #M0
         flags: isAbstract isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo: #M1
             flags: isOriginGetterSetter
-            type: List @ dart:core
+            type: List @ raya:core
               dynamic
         declaredSetters
           foo=: #M2
             flags: hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required List @ dart:core
+                required List @ raya:core
                   dynamic
               returnType: void
         interface: #M3
@@ -73298,26 +73298,26 @@ abstract class C implements A, B {}
             foo=: #M2
       B: #M4
         flags: isAbstract isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo: #M12
             flags: isOriginGetterSetter
-            type: List @ dart:core
-              int @ dart:core
+            type: List @ raya:core
+              int @ raya:core
         declaredSetters
           foo=: #M13
             flags: hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required List @ dart:core
-                  int @ dart:core
+                required List @ raya:core
+                  int @ raya:core
               returnType: void
         interface: #M14
           map
             foo=: #M13
       C: #M8
         flags: isAbstract isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interfaces
           A @ package:test/test.dart
           B @ package:test/test.dart
@@ -73353,17 +73353,17 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo=: #M2
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M3
           map
@@ -73386,17 +73386,17 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo: #M5
             flags: isOriginGetterSetter
-            type: double @ dart:core
+            type: double @ raya:core
         declaredSetters
           foo=: #M6
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required double @ dart:core
+                required double @ raya:core
               returnType: void
         interface: #M7
           map
@@ -75237,16 +75237,16 @@ const b = 0 + a;
     declaredGetters
       b: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: double @ dart:core
+        returnType: double @ raya:core
     declaredVariables
       b: #M1
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: double @ dart:core
+        type: double @ raya:core
         constInitializer
           tokenBuffer: 0+a
           tokenLengthList: [1, 1, 1]
           elements
-            [0] (dart:core, instanceMethod, num, +) #M2
+            [0] (raya:core, instanceMethod, num, +) #M2
           elementIndexList
             0 = null
             7 = element 0
@@ -75265,27 +75265,27 @@ const b = 0 + a;
     declaredGetters
       a: #M4
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       b: #M5
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       a: #M6
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: 1
           tokenLengthList: [1]
       b: #M7
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: 0+a
           tokenLengthList: [1, 1, 1]
           elements
             [0] (package:test/test.dart, topLevelGetter, a) <null>
             [1] (package:test/test.dart, topLevelVariable, a) <null>
-            [2] (dart:core, instanceMethod, num, +) #M2
+            [2] (raya:core, instanceMethod, num, +) #M2
           elementIndexList
             7 = element 0
             23 = element 1
@@ -75313,27 +75313,27 @@ const b = 1 + a;
     declaredGetters
       a: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       b: #M1
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       a: #M2
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: 0
           tokenLengthList: [1]
       b: #M3
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: 1+a
           tokenLengthList: [1, 1, 1]
           elements
             [0] (package:test/test.dart, topLevelGetter, a) <null>
             [1] (package:test/test.dart, topLevelVariable, a) <null>
-            [2] (dart:core, instanceMethod, num, +) #M4
+            [2] (raya:core, instanceMethod, num, +) #M4
           elementIndexList
             7 = element 0
             23 = element 1
@@ -75353,16 +75353,16 @@ const b = 1 + a;
     declaredGetters
       b: #M6
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: double @ dart:core
+        returnType: double @ raya:core
     declaredVariables
       b: #M7
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: double @ dart:core
+        type: double @ raya:core
         constInitializer
           tokenBuffer: 1+a
           tokenLengthList: [1, 1, 1]
           elements
-            [0] (dart:core, instanceMethod, num, +) #M4
+            [0] (raya:core, instanceMethod, num, +) #M4
           elementIndexList
             0 = null
             7 = element 0
@@ -75427,11 +75427,11 @@ const a = 0..abs();
     declaredGetters
       a: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       a: #M1
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           isValid: false
     exportMapId: #M2
@@ -75449,19 +75449,19 @@ const b = 0;
     declaredGetters
       a: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       b: #M3
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       a: #M4
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           isValid: false
       b: #M5
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: 0
           tokenLengthList: [1]
@@ -75770,12 +75770,12 @@ const a = -'' + 1;
     hashForRequirements: #H0
     declaredExtensions
       E: #M0
-        extendedType: Object @ dart:core
+        extendedType: Object @ raya:core
         declaredMethods
           unary-: #M1
             flags: isOriginDeclaration isSimplyBounded
             functionType: FunctionType
-              returnType: int @ dart:core
+              returnType: int @ raya:core
     exportMapId: #M2
     exportMap
       E: #M0
@@ -75786,17 +75786,17 @@ const a = -'' + 1;
     declaredGetters
       a: #M3
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       a: #M4
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: -''+1
           tokenLengthList: [1, 2, 1, 1]
           elements
             [0] (package:test/a.dart, instanceMethod, E, unary-) #M1
-            [1] (dart:core, instanceMethod, num, +) #M5
+            [1] (raya:core, instanceMethod, num, +) #M5
           elementIndexList
             7 = element 0
             23 = element 1
@@ -75815,17 +75815,17 @@ const a = -'' + 2;
     declaredGetters
       a: #M3
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       a: #M7
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: -''+2
           tokenLengthList: [1, 2, 1, 1]
           elements
             [0] (package:test/a.dart, instanceMethod, E, unary-) #M1
-            [1] (dart:core, instanceMethod, num, +) #M5
+            [1] (raya:core, instanceMethod, num, +) #M5
           elementIndexList
             7 = element 0
             23 = element 1
@@ -75855,16 +75855,16 @@ const b = 0.length + 1;
     declaredGetters
       b: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       b: #M1
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: 0.length+1
           tokenLengthList: [1, 1, 6, 1, 1]
           elements
-            [0] (dart:core, instanceMethod, num, +) #M2
+            [0] (raya:core, instanceMethod, num, +) #M2
           elementIndexList
             4 = methodOfUnnamedExtension
             7 = element 0
@@ -75885,16 +75885,16 @@ const b = 0.length + 2;
     declaredGetters
       b: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       b: #M4
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: 0.length+2
           tokenLengthList: [1, 1, 6, 1, 1]
           elements
-            [0] (dart:core, instanceMethod, num, +) #M2
+            [0] (raya:core, instanceMethod, num, +) #M2
           elementIndexList
             4 = methodOfUnnamedExtension
             7 = element 0
@@ -75924,16 +75924,16 @@ const a = -'' + 1;
     declaredGetters
       a: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       a: #M1
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: -''+1
           tokenLengthList: [1, 2, 1, 1]
           elements
-            [0] (dart:core, instanceMethod, num, +) #M2
+            [0] (raya:core, instanceMethod, num, +) #M2
           elementIndexList
             4 = methodOfUnnamedExtension
             7 = element 0
@@ -75954,16 +75954,16 @@ const a = -'' + 2;
     declaredGetters
       a: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       a: #M4
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: -''+2
           tokenLengthList: [1, 2, 1, 1]
           elements
-            [0] (dart:core, instanceMethod, num, +) #M2
+            [0] (raya:core, instanceMethod, num, +) #M2
           elementIndexList
             4 = methodOfUnnamedExtension
             7 = element 0
@@ -76037,7 +76037,7 @@ class A {}
             elementIndexList
               0 = null
               0 = null
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M1
     exportMapId: #M2
     exportMap
@@ -76062,7 +76062,7 @@ class A {}
               0 = null
               0 = null
               0 = null
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M4
     exportMapId: #M5
     exportMap
@@ -76094,7 +76094,7 @@ class A {}
               0 = null
               0 = null
               0 = null
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M1
     exportMapId: #M2
     exportMap
@@ -76118,7 +76118,7 @@ class A {}
             elementIndexList
               0 = null
               0 = null
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M4
     exportMapId: #M5
     exportMap
@@ -76131,7 +76131,7 @@ class A {}
     configuration.withElementManifests = true;
     await _runLibraryManifestScenario(
       initialCode: r'''
-import 'dart:core' as core;
+import 'raya:core' as core;
 const a = 0 as core.int;
 ''',
       expectedInitialEvents: r'''
@@ -76142,16 +76142,16 @@ const a = 0 as core.int;
     declaredGetters
       a: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       a: #M1
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: 0ascore.int
           tokenLengthList: [1, 2, 4, 1, 3]
           elements
-            [0] (dart:core, class_, int) #M2
+            [0] (raya:core, class_, int) #M2
           elementIndexList
             3 = importPrefix
             7 = element 0
@@ -76160,7 +76160,7 @@ const a = 0 as core.int;
       a: #M0
 ''',
       updatedCode: r'''
-import 'dart:core' as core;
+import 'raya:core' as core;
 const a = 0 as core.int;
 const b = 0;
 ''',
@@ -76171,25 +76171,25 @@ const b = 0;
     declaredGetters
       a: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       b: #M4
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       a: #M1
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: 0ascore.int
           tokenLengthList: [1, 2, 4, 1, 3]
           elements
-            [0] (dart:core, class_, int) #M2
+            [0] (raya:core, class_, int) #M2
           elementIndexList
             3 = importPrefix
             7 = element 0
       b: #M5
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: 0
           tokenLengthList: [1]
@@ -76215,11 +76215,11 @@ const a = [0][0];
     declaredGetters
       a: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       a: #M1
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           isValid: false
     exportMapId: #M2
@@ -76237,19 +76237,19 @@ const b = 0;
     declaredGetters
       a: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       b: #M3
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       a: #M4
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           isValid: false
       b: #M5
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: 0
           tokenLengthList: [1]
@@ -76605,11 +76605,11 @@ const a = 0.abs();
     declaredGetters
       a: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       a: #M1
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           isValid: false
     exportMapId: #M2
@@ -76627,19 +76627,19 @@ const b = 0;
     declaredGetters
       a: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       b: #M3
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       a: #M4
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           isValid: false
       b: #M5
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: 0
           tokenLengthList: [1]
@@ -76665,16 +76665,16 @@ const a = identical(0, 1);
     declaredGetters
       a: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: bool @ dart:core
+        returnType: bool @ raya:core
     declaredVariables
       a: #M1
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: bool @ dart:core
+        type: bool @ raya:core
         constInitializer
           tokenBuffer: identical(0,1)
           tokenLengthList: [9, 1, 1, 1, 1, 1]
           elements
-            [0] (dart:core, topLevelFunction, identical) #M2
+            [0] (raya:core, topLevelFunction, identical) #M2
           elementIndexList
             7 = element 0
     exportMapId: #M3
@@ -76692,24 +76692,24 @@ const b = 0;
     declaredGetters
       a: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: bool @ dart:core
+        returnType: bool @ raya:core
       b: #M4
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       a: #M1
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: bool @ dart:core
+        type: bool @ raya:core
         constInitializer
           tokenBuffer: identical(0,1)
           tokenLengthList: [9, 1, 1, 1, 1, 1]
           elements
-            [0] (dart:core, topLevelFunction, identical) #M2
+            [0] (raya:core, topLevelFunction, identical) #M2
           elementIndexList
             7 = element 0
       b: #M5
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: 0
           tokenLengthList: [1]
@@ -76745,11 +76745,11 @@ const x = foo;
     declaredGetters
       foo: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       foo: #M1
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: 0
           tokenLengthList: [1]
@@ -76762,11 +76762,11 @@ const x = foo;
     declaredGetters
       foo: #M3
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       foo: #M4
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: 0
           tokenLengthList: [1]
@@ -76806,7 +76806,7 @@ class A {}
     declaredClasses
       A: #M9
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M10
     declaredGetters
       x: #M6
@@ -76946,20 +76946,20 @@ const b = a++;
     declaredGetters
       a: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       b: #M1
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       a: #M2
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: 0
           tokenLengthList: [1]
       b: #M3
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           isValid: false
     exportMapId: #M4
@@ -76979,28 +76979,28 @@ const c = 0;
     declaredGetters
       a: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       b: #M1
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       c: #M5
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       a: #M2
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: 0
           tokenLengthList: [1]
       b: #M6
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           isValid: false
       c: #M7
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: 0
           tokenLengthList: [1]
@@ -77027,11 +77027,11 @@ const a = 0!;
     declaredGetters
       a: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       a: #M1
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           isValid: false
     exportMapId: #M2
@@ -77049,19 +77049,19 @@ const b = 0;
     declaredGetters
       a: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       b: #M3
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       a: #M4
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           isValid: false
       b: #M5
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: 0
           tokenLengthList: [1]
@@ -77245,27 +77245,27 @@ const d = prefix.A.b;
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           a: #M1
             flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-            type: int @ dart:core
+            type: int @ raya:core
             constInitializer
               tokenBuffer: 0
               tokenLengthList: [1]
           b: #M2
             flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-            type: int @ dart:core
+            type: int @ raya:core
             constInitializer
               tokenBuffer: 0
               tokenLengthList: [1]
         declaredGetters
           a: #M3
             flags: isOriginVariable isSimplyBounded isStatic
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           b: #M4
             flags: isOriginVariable isSimplyBounded isStatic
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M5
     exportMapId: #M6
     exportMap
@@ -77276,14 +77276,14 @@ const d = prefix.A.b;
     declaredGetters
       c: #M7
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       d: #M8
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       c: #M9
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: prefix.A.a
           tokenLengthList: [6, 1, 1, 1, 1]
@@ -77298,7 +77298,7 @@ const d = prefix.A.b;
             39 = element 2
       d: #M10
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: prefix.A.b
           tokenLengthList: [6, 1, 1, 1, 1]
@@ -77330,27 +77330,27 @@ class A {
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           a: #M1
             flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-            type: int @ dart:core
+            type: int @ raya:core
             constInitializer
               tokenBuffer: 0
               tokenLengthList: [1]
           b: #M12
             flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-            type: int @ dart:core
+            type: int @ raya:core
             constInitializer
               tokenBuffer: 1
               tokenLengthList: [1]
         declaredGetters
           a: #M3
             flags: isOriginVariable isSimplyBounded isStatic
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           b: #M4
             flags: isOriginVariable isSimplyBounded isStatic
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M5
     exportMapId: #M6
     exportMap
@@ -77369,14 +77369,14 @@ class A {
     declaredGetters
       c: #M7
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       d: #M8
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       c: #M9
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: prefix.A.a
           tokenLengthList: [6, 1, 1, 1, 1]
@@ -77391,7 +77391,7 @@ class A {
             39 = element 2
       d: #M13
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
         constInitializer
           tokenBuffer: prefix.A.b
           tokenLengthList: [6, 1, 1, 1, 1]
@@ -78007,7 +78007,7 @@ const x = A;
     declaredTypeAliases
       A: #M0
         flags: isProperRename isSimplyBounded
-        aliasedType: int @ dart:core
+        aliasedType: int @ raya:core
     exportMapId: #M1
     exportMap
       A: #M0
@@ -78017,11 +78017,11 @@ const x = A;
     declaredGetters
       x: #M2
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: Type @ dart:core
+        returnType: Type @ raya:core
     declaredVariables
       x: #M3
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: Type @ dart:core
+        type: Type @ raya:core
         constInitializer
           tokenBuffer: A
           tokenLengthList: [1]
@@ -78045,14 +78045,14 @@ const y = double;
     declaredGetters
       x: #M2
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: Type @ dart:core
+        returnType: Type @ raya:core
       y: #M5
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: Type @ dart:core
+        returnType: Type @ raya:core
     declaredVariables
       x: #M3
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: Type @ dart:core
+        type: Type @ raya:core
         constInitializer
           tokenBuffer: A
           tokenLengthList: [1]
@@ -78062,12 +78062,12 @@ const y = double;
             7 = element 0
       y: #M6
         flags: hasImplicitType hasInitializer isConst isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: Type @ dart:core
+        type: Type @ raya:core
         constInitializer
           tokenBuffer: double
           tokenLengthList: [6]
           elements
-            [0] (dart:core, class_, double) #M7
+            [0] (raya:core, class_, double) #M7
           elementIndexList
             7 = element 0
     exportMapId: #M8
@@ -80074,7 +80074,7 @@ extension A on int {
     hashForRequirements: #H0
     declaredExtensions
       A: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredMethods
           foo: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -80096,7 +80096,7 @@ extension A on double {
     hashForRequirements: #H1
     declaredExtensions
       A: #M3
-        extendedType: double @ dart:core
+        extendedType: double @ raya:core
         declaredMethods
           foo: #M4
             flags: isOriginDeclaration isSimplyBounded
@@ -80247,33 +80247,33 @@ extension E<T> on int {
         typeParameters
           #0 covariant
             bound: <null>
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           foo1: #M1
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: hasEnclosingTypeParameterReference isOriginDeclaration isSimplyBounded
             returnType: typeParameter#0
           foo2: #M6
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M7
             flags: hasEnclosingTypeParameterReference isOriginDeclaration isSimplyBounded
             returnType: typeParameter#0
           foo4: #M8
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
     exportMapId: #M9
     exportMap
       E: #M0
@@ -80296,17 +80296,17 @@ extension E<T> on int {
         typeParameters
           #0 covariant
             bound: <null>
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           foo1: #M1
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M10
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M11
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
@@ -80316,10 +80316,10 @@ extension E<T> on int {
             returnType: typeParameter#0
           foo2: #M6
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M12
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M13
             flags: hasEnclosingTypeParameterReference isOriginDeclaration isSimplyBounded
             returnType: typeParameter#0
@@ -80348,14 +80348,14 @@ extension E on int {
     hashForRequirements: #H0
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
             type: dynamic
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
             type: dynamic
@@ -80365,7 +80365,7 @@ extension E on int {
             returnType: dynamic
           foo2: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M6
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             returnType: dynamic
@@ -80387,7 +80387,7 @@ extension E on int {
     hashForRequirements: #H1
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
@@ -80397,7 +80397,7 @@ extension E on int {
             type: dynamic
           foo3: #M9
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M4
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
@@ -80407,7 +80407,7 @@ extension E on int {
             returnType: dynamic
           foo3: #M11
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
     exportMapId: #M7
     exportMap
       E: #M0
@@ -80434,33 +80434,33 @@ extension E on int {
     hashForRequirements: #H0
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M6
             flags: isExternal isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M7
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M8
             flags: isExternal isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
     exportMapId: #M9
     exportMap
       E: #M0
@@ -80480,33 +80480,33 @@ extension E on int {
     hashForRequirements: #H1
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M6
             flags: isExternal isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M10
             flags: isExternal isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M11
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
     exportMapId: #M9
     exportMap
       E: #M0
@@ -80533,33 +80533,33 @@ extension E on int {
     hashForRequirements: #H0
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M6
             flags: isOriginDeclaration isSimplyBounded isStatic
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M7
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M8
             flags: isOriginDeclaration isSimplyBounded isStatic
-            returnType: int @ dart:core
+            returnType: int @ raya:core
     exportMapId: #M9
     exportMap
       E: #M0
@@ -80579,33 +80579,33 @@ extension E on int {
     hashForRequirements: #H1
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M10
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M11
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M6
             flags: isOriginDeclaration isSimplyBounded isStatic
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M12
             flags: isOriginDeclaration isSimplyBounded isStatic
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M13
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
     exportMapId: #M9
     exportMap
       E: #M0
@@ -80787,7 +80787,7 @@ extension E<T> on int {
         typeParameters
           #0 covariant
             bound: <null>
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredMethods
           foo1: #M1
             flags: hasEnclosingTypeParameterReference isOriginDeclaration isSimplyBounded
@@ -80827,7 +80827,7 @@ extension E<T> on int {
         typeParameters
           #0 covariant
             bound: <null>
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredMethods
           foo1: #M1
             flags: hasEnclosingTypeParameterReference isOriginDeclaration isSimplyBounded
@@ -80870,7 +80870,7 @@ extension E on int {
     hashForRequirements: #H0
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredMethods
           foo1: #M1
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
@@ -80902,7 +80902,7 @@ extension E on int {
     hashForRequirements: #H1
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredMethods
           foo1: #M1
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
@@ -80942,7 +80942,7 @@ extension E on int {
     hashForRequirements: #H0
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredMethods
           foo1: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -80979,7 +80979,7 @@ extension E on int {
     hashForRequirements: #H1
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredMethods
           foo1: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -81023,7 +81023,7 @@ extension E on int {
     hashForRequirements: #H0
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredMethods
           foo1: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -81060,7 +81060,7 @@ extension E on int {
     hashForRequirements: #H1
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredMethods
           foo1: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -81252,20 +81252,20 @@ extension E<T> on int {
         typeParameters
           #0 covariant
             bound: <null>
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           foo1: #M1
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasEnclosingTypeParameterReference hasImplicitReturnType isOriginDeclaration isSimplyBounded
@@ -81277,7 +81277,7 @@ extension E<T> on int {
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M7
             flags: hasEnclosingTypeParameterReference hasImplicitReturnType isOriginDeclaration isSimplyBounded
@@ -81289,7 +81289,7 @@ extension E<T> on int {
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
     exportMapId: #M9
     exportMap
@@ -81313,17 +81313,17 @@ extension E<T> on int {
         typeParameters
           #0 covariant
             bound: <null>
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           foo1: #M1
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M10
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M11
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
@@ -81338,13 +81338,13 @@ extension E<T> on int {
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M12
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M13
             flags: hasEnclosingTypeParameterReference hasImplicitReturnType isOriginDeclaration isSimplyBounded
@@ -81378,44 +81378,44 @@ extension E on int {
     hashForRequirements: #H0
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M6
             flags: hasImplicitReturnType isExternal isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M7
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M8
             flags: hasImplicitReturnType isExternal isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
     exportMapId: #M9
     exportMap
@@ -81436,44 +81436,44 @@ extension E on int {
     hashForRequirements: #H1
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M6
             flags: hasImplicitReturnType isExternal isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M10
             flags: hasImplicitReturnType isExternal isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M11
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
     exportMapId: #M9
     exportMap
@@ -81501,44 +81501,44 @@ extension E on int {
     hashForRequirements: #H0
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M6
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M7
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M8
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
     exportMapId: #M9
     exportMap
@@ -81559,44 +81559,44 @@ extension E on int {
     hashForRequirements: #H1
     declaredExtensions
       E: #M0
-        extendedType: int @ dart:core
+        extendedType: int @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M10
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M11
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M6
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M12
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M13
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
     exportMapId: #M9
     exportMap
@@ -81832,40 +81832,40 @@ extension type E(int it) {
     declaredExtensionTypes
       E: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           it: #M1
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           it: #M2
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         declaredConstructors
           foo1: #M3
               flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required this int @ dart:core
+                  required this int @ raya:core
                 returnType: E @ package:test/test.dart
           foo2: #M4
               flags: isConst isExtensionTypeMember isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required this int @ dart:core
+                  required this int @ raya:core
                 returnType: E @ package:test/test.dart
           foo3: #M5
               flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required this int @ dart:core
+                  required this int @ raya:core
                 returnType: E @ package:test/test.dart
           foo4: #M6
               flags: isConst isExtensionTypeMember isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required this int @ dart:core
+                  required this int @ raya:core
                 returnType: E @ package:test/test.dart
         interface: #M7
           map
@@ -81891,40 +81891,40 @@ extension type E(int it) {
     declaredExtensionTypes
       E: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           it: #M1
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           it: #M2
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         declaredConstructors
           foo1: #M3
               flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required this int @ dart:core
+                  required this int @ raya:core
                 returnType: E @ package:test/test.dart
           foo2: #M4
               flags: isConst isExtensionTypeMember isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required this int @ dart:core
+                  required this int @ raya:core
                 returnType: E @ package:test/test.dart
           foo3: #M9
               flags: isConst isExtensionTypeMember isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required this int @ dart:core
+                  required this int @ raya:core
                 returnType: E @ package:test/test.dart
           foo4: #M10
               flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required this int @ dart:core
+                  required this int @ raya:core
                 returnType: E @ package:test/test.dart
         interface: #M7
           map
@@ -81957,40 +81957,40 @@ extension type E(int it) {
     declaredExtensionTypes
       E: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           it: #M1
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           it: #M2
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         declaredConstructors
           foo1: #M3
               flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required this int @ dart:core
+                  required this int @ raya:core
                 returnType: E @ package:test/test.dart
           foo2: #M4
               flags: isExtensionTypeMember isExternal isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required int @ dart:core
+                  required int @ raya:core
                 returnType: E @ package:test/test.dart
           foo3: #M5
               flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required this int @ dart:core
+                  required this int @ raya:core
                 returnType: E @ package:test/test.dart
           foo4: #M6
               flags: isExtensionTypeMember isExternal isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required int @ dart:core
+                  required int @ raya:core
                 returnType: E @ package:test/test.dart
         interface: #M7
           map
@@ -82016,40 +82016,40 @@ extension type E(int it) {
     declaredExtensionTypes
       E: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           it: #M1
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           it: #M2
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         declaredConstructors
           foo1: #M3
               flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required this int @ dart:core
+                  required this int @ raya:core
                 returnType: E @ package:test/test.dart
           foo2: #M4
               flags: isExtensionTypeMember isExternal isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required int @ dart:core
+                  required int @ raya:core
                 returnType: E @ package:test/test.dart
           foo3: #M9
               flags: isExtensionTypeMember isExternal isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required int @ dart:core
+                  required int @ raya:core
                 returnType: E @ package:test/test.dart
           foo4: #M10
               flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required this int @ dart:core
+                  required this int @ raya:core
                 returnType: E @ package:test/test.dart
         interface: #M7
           map
@@ -82082,40 +82082,40 @@ extension type E(int it) {
     declaredExtensionTypes
       E: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           it: #M1
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           it: #M2
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         declaredConstructors
           foo1: #M3
               flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required this int @ dart:core
+                  required this int @ raya:core
                 returnType: E @ package:test/test.dart
           foo2: #M4
               flags: isExtensionTypeMember isFactory isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required int @ dart:core
+                  required int @ raya:core
                 returnType: E @ package:test/test.dart
           foo3: #M5
               flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required this int @ dart:core
+                  required this int @ raya:core
                 returnType: E @ package:test/test.dart
           foo4: #M6
               flags: isExtensionTypeMember isFactory isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required int @ dart:core
+                  required int @ raya:core
                 returnType: E @ package:test/test.dart
         interface: #M7
           map
@@ -82141,40 +82141,40 @@ extension type E(int it) {
     declaredExtensionTypes
       E: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           it: #M1
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           it: #M2
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         declaredConstructors
           foo1: #M3
               flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required this int @ dart:core
+                  required this int @ raya:core
                 returnType: E @ package:test/test.dart
           foo2: #M4
               flags: isExtensionTypeMember isFactory isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required int @ dart:core
+                  required int @ raya:core
                 returnType: E @ package:test/test.dart
           foo3: #M9
               flags: isExtensionTypeMember isFactory isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required int @ dart:core
+                  required int @ raya:core
                 returnType: E @ package:test/test.dart
           foo4: #M10
               flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
               functionType: FunctionType
                 positional
-                  required this int @ dart:core
+                  required this int @ raya:core
                 returnType: E @ package:test/test.dart
         interface: #M7
           map
@@ -82370,13 +82370,13 @@ extension type E<T>(T it) {
             type: typeParameter#0
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           it: #M5
             flags: hasEnclosingTypeParameterReference isFinal isOriginDeclaringFormalParameter
             type: typeParameter#0
@@ -82386,13 +82386,13 @@ extension type E<T>(T it) {
             returnType: typeParameter#0
           foo2: #M7
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M8
             flags: hasEnclosingTypeParameterReference isExtensionTypeMember isOriginDeclaration isSimplyBounded
             returnType: typeParameter#0
           foo4: #M9
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           it: #M10
             flags: hasEnclosingTypeParameterReference isExtensionTypeMember isOriginVariable isSimplyBounded
             returnType: typeParameter#0
@@ -82439,10 +82439,10 @@ extension type E<T>(T it) {
             type: typeParameter#0
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M13
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M14
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
@@ -82455,10 +82455,10 @@ extension type E<T>(T it) {
             returnType: typeParameter#0
           foo2: #M7
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M15
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M16
             flags: hasEnclosingTypeParameterReference isExtensionTypeMember isOriginDeclaration isSimplyBounded
             returnType: typeParameter#0
@@ -82503,34 +82503,34 @@ extension type E(int it) {
     declaredExtensionTypes
       E: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
             type: dynamic
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
             type: dynamic
           it: #M4
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded
             returnType: dynamic
           foo2: #M6
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M7
             flags: hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded
             returnType: dynamic
           it: #M8
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M9
           map
             foo1: #M5
@@ -82560,8 +82560,8 @@ extension type E(int it) {
     declaredExtensionTypes
       E: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
@@ -82571,10 +82571,10 @@ extension type E(int it) {
             type: dynamic
           foo3: #M12
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           it: #M4
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded
@@ -82584,10 +82584,10 @@ extension type E(int it) {
             returnType: dynamic
           foo3: #M14
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           it: #M8
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M15
           map
             foo1: #M5
@@ -82625,40 +82625,40 @@ extension type E(int it) {
     declaredExtensionTypes
       E: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           it: #M5
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M6
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M7
             flags: isExtensionTypeMember isExternal isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M8
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M9
             flags: isExtensionTypeMember isExternal isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           it: #M10
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M11
           map
             foo1: #M6
@@ -82691,40 +82691,40 @@ extension type E(int it) {
     declaredExtensionTypes
       E: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           it: #M5
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M6
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M7
             flags: isExtensionTypeMember isExternal isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M13
             flags: isExtensionTypeMember isExternal isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M14
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           it: #M10
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M15
           map
             foo1: #M6
@@ -82764,40 +82764,40 @@ extension type E(int it) {
     declaredExtensionTypes
       E: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           it: #M5
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M6
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M7
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded isStatic
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M8
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M9
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded isStatic
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           it: #M10
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M11
           map
             foo1: #M6
@@ -82826,40 +82826,40 @@ extension type E(int it) {
     declaredExtensionTypes
       E: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M13
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M14
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           it: #M5
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M6
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M7
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded isStatic
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M15
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded isStatic
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M16
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           it: #M10
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M17
           map
             foo1: #M6
@@ -83173,25 +83173,25 @@ extension type A(int it) {
     declaredExtensionTypes
       A: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           it: #M1
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           it: #M2
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         declaredMethods
           bar: #M3
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
             functionType: FunctionType
-              returnType: int @ dart:core
+              returnType: int @ raya:core
           foo: #M4
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
             functionType: FunctionType
-              returnType: int @ dart:core
+              returnType: int @ raya:core
         interface: #M5
           map
             bar: #M3
@@ -83218,25 +83218,25 @@ extension type A(int it) {
     declaredExtensionTypes
       A: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           it: #M1
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           it: #M2
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         declaredMethods
           bar: #M7
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
             functionType: FunctionType
-              returnType: double @ dart:core
+              returnType: double @ raya:core
           foo: #M4
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
             functionType: FunctionType
-              returnType: int @ dart:core
+              returnType: int @ raya:core
         interface: #M8
           map
             bar: #M7
@@ -83482,16 +83482,16 @@ extension type E(int it) {
     declaredExtensionTypes
       E: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           it: #M1
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           it: #M2
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         declaredMethods
           foo1: #M3
             flags: hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded
@@ -83534,16 +83534,16 @@ extension type E(int it) {
     declaredExtensionTypes
       E: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           it: #M1
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           it: #M2
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         declaredMethods
           foo1: #M3
             flags: hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded
@@ -83594,16 +83594,16 @@ extension type E(int it) {
     declaredExtensionTypes
       E: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           it: #M1
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           it: #M2
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         declaredMethods
           foo1: #M3
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
@@ -83653,16 +83653,16 @@ extension type E(int it) {
     declaredExtensionTypes
       E: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           it: #M1
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           it: #M2
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         declaredMethods
           foo1: #M3
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
@@ -83719,16 +83719,16 @@ extension type E(int it) {
     declaredExtensionTypes
       E: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           it: #M1
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           it: #M2
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         declaredMethods
           foo1: #M3
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
@@ -83774,16 +83774,16 @@ extension type E(int it) {
     declaredExtensionTypes
       E: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           it: #M1
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           it: #M2
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         declaredMethods
           foo1: #M3
             flags: isExtensionTypeMember isOriginDeclaration isSimplyBounded
@@ -84191,13 +84191,13 @@ extension type E<T>(T it) {
             type: typeParameter#0
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           it: #M5
             flags: hasEnclosingTypeParameterReference isFinal isOriginDeclaringFormalParameter
             type: typeParameter#0
@@ -84216,7 +84216,7 @@ extension type E<T>(T it) {
             flags: hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M9
             flags: hasEnclosingTypeParameterReference hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded
@@ -84228,7 +84228,7 @@ extension type E<T>(T it) {
             flags: hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M11
           map
@@ -84273,10 +84273,10 @@ extension type E<T>(T it) {
             type: typeParameter#0
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M13
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M14
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
@@ -84298,13 +84298,13 @@ extension type E<T>(T it) {
             flags: hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M15
             flags: hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M16
             flags: hasEnclosingTypeParameterReference hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded
@@ -84351,52 +84351,52 @@ extension type E(int it) {
     declaredExtensionTypes
       E: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           it: #M5
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           it: #M6
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         declaredSetters
           foo1=: #M7
             flags: hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M8
             flags: hasImplicitReturnType isExtensionTypeMember isExternal isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M9
             flags: hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M10
             flags: hasImplicitReturnType isExtensionTypeMember isExternal isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M11
           map
@@ -84430,52 +84430,52 @@ extension type E(int it) {
     declaredExtensionTypes
       E: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           it: #M5
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           it: #M6
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         declaredSetters
           foo1=: #M7
             flags: hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M8
             flags: hasImplicitReturnType isExtensionTypeMember isExternal isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M13
             flags: hasImplicitReturnType isExtensionTypeMember isExternal isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M14
             flags: hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M15
           map
@@ -84516,52 +84516,52 @@ extension type E(int it) {
     declaredExtensionTypes
       E: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           it: #M5
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           it: #M6
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         declaredSetters
           foo1=: #M7
             flags: hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M8
             flags: hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded isStatic
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M9
             flags: hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M10
             flags: hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded isStatic
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M11
           map
@@ -84591,52 +84591,52 @@ extension type E(int it) {
     declaredExtensionTypes
       E: #M0
         flags: isSimplyBounded
-        representationType: int @ dart:core
-        typeErasure: int @ dart:core
+        representationType: int @ raya:core
+        typeErasure: int @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M13
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M14
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           it: #M5
             flags: isFinal isOriginDeclaringFormalParameter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           it: #M6
             flags: isExtensionTypeMember isOriginVariable isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         declaredSetters
           foo1=: #M7
             flags: hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M8
             flags: hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded isStatic
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M15
             flags: hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded isStatic
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M16
             flags: hasImplicitReturnType isExtensionTypeMember isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M17
           map
@@ -85331,7 +85331,7 @@ void foo() {}
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M1
     declaredFunctions
       foo: #M2
@@ -85370,12 +85370,12 @@ final b = 0;
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M1
     declaredGetters
       b: #M4
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredFunctions
       foo: #M2
         flags: isOriginDeclaration isSimplyBounded isStatic
@@ -85396,7 +85396,7 @@ final b = 0;
     declaredVariables
       b: #M5
         flags: hasImplicitType hasInitializer isFinal isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
     exportMapId: #M6
     exportMap
       A: #M0
@@ -85424,7 +85424,7 @@ void foo() {}
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M1
     declaredFunctions
       foo: #M2
@@ -85466,12 +85466,12 @@ final b = 0;
     declaredClasses
       A: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         interface: #M1
     declaredGetters
       b: #M4
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredFunctions
       foo: #M2
         flags: isOriginDeclaration isSimplyBounded isStatic
@@ -85495,7 +85495,7 @@ final b = 0;
     declaredVariables
       b: #M5
         flags: hasImplicitType hasInitializer isFinal isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
     exportMapId: #M6
     exportMap
       A: #M0
@@ -86798,33 +86798,33 @@ mixin M<T> {
           #0 covariant
             bound: <null>
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredFields
           foo1: #M1
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: hasEnclosingTypeParameterReference isAbstract isOriginDeclaration isSimplyBounded
             returnType: typeParameter#0
           foo2: #M6
             flags: isAbstract isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M7
             flags: hasEnclosingTypeParameterReference isAbstract isOriginDeclaration isSimplyBounded
             returnType: typeParameter#0
           foo4: #M8
             flags: isAbstract isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M9
           map
             foo1: #M5
@@ -86854,17 +86854,17 @@ mixin M<T> {
           #0 covariant
             bound: <null>
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredFields
           foo1: #M1
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M11
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M12
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
@@ -86874,10 +86874,10 @@ mixin M<T> {
             returnType: typeParameter#0
           foo2: #M6
             flags: isAbstract isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M13
             flags: isAbstract isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M14
             flags: hasEnclosingTypeParameterReference isAbstract isOriginDeclaration isSimplyBounded
             returnType: typeParameter#0
@@ -86913,14 +86913,14 @@ mixin M {
       M: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
             type: dynamic
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
             type: dynamic
@@ -86930,7 +86930,7 @@ mixin M {
             returnType: dynamic
           foo2: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M6
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             returnType: dynamic
@@ -86962,7 +86962,7 @@ mixin M {
       M: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
@@ -86972,7 +86972,7 @@ mixin M {
             type: dynamic
           foo3: #M10
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M4
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
@@ -86982,7 +86982,7 @@ mixin M {
             returnType: dynamic
           foo3: #M12
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M13
           map
             foo1: #M4
@@ -87024,33 +87024,33 @@ mixin M on S {
     declaredClasses
       S: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M6
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M7
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M8
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M9
           map
             foo1: #M5
@@ -87070,29 +87070,29 @@ mixin M on S {
         declaredFields
           foo1: #M11
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M12
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M13
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M14
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M15
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M16
             flags: invokesSuperSelf isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M17
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M18
             flags: invokesSuperSelf isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M19
           map
             foo1: #M15
@@ -87141,33 +87141,33 @@ mixin M on S {
     declaredClasses
       S: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M6
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M7
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M8
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M9
           map
             foo1: #M5
@@ -87187,29 +87187,29 @@ mixin M on S {
         declaredFields
           foo1: #M22
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M23
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M24
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M25
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M26
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M27
             flags: invokesSuperSelf isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M28
             flags: invokesSuperSelf isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M29
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M30
           map
             foo1: #M26
@@ -87260,33 +87260,33 @@ mixin M {
       M: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M6
             flags: isAbstract isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M7
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M8
             flags: isAbstract isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M9
           map
             foo1: #M5
@@ -87316,33 +87316,33 @@ mixin M {
       M: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M6
             flags: isAbstract isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M11
             flags: isAbstract isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M12
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M13
           map
             foo1: #M5
@@ -87379,33 +87379,33 @@ mixin M {
       M: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M6
             flags: isExternal isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M7
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M8
             flags: isExternal isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M9
           map
             foo1: #M5
@@ -87437,33 +87437,33 @@ mixin M {
       M: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M6
             flags: isExternal isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M11
             flags: isExternal isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M12
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M13
           map
             foo1: #M5
@@ -87502,33 +87502,33 @@ mixin M {
       M: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M6
             flags: isOriginDeclaration isSimplyBounded isStatic
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M7
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M8
             flags: isOriginDeclaration isSimplyBounded isStatic
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M9
           map
             foo1: #M5
@@ -87556,33 +87556,33 @@ mixin M {
       M: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M11
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M12
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo1: #M5
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo2: #M6
             flags: isOriginDeclaration isSimplyBounded isStatic
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo3: #M13
             flags: isOriginDeclaration isSimplyBounded isStatic
-            returnType: int @ dart:core
+            returnType: int @ raya:core
           foo4: #M14
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M15
           map
             foo1: #M5
@@ -87720,15 +87720,15 @@ mixin A {
       A: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredFields
           foo: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredGetters
           foo: #M2
             flags: isOriginDeclaration isSimplyBounded
-            returnType: int @ dart:core
+            returnType: int @ raya:core
         interface: #M3
           map
             foo: #M2
@@ -87751,15 +87751,15 @@ mixin A {
       A: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredFields
           foo: #M5
             flags: isOriginGetterSetter
-            type: double @ dart:core
+            type: double @ raya:core
         declaredGetters
           foo: #M6
             flags: isOriginDeclaration isSimplyBounded
-            returnType: double @ dart:core
+            returnType: double @ raya:core
         interface: #M7
           map
             foo: #M6
@@ -88662,7 +88662,7 @@ mixin M<T> {
           #0 covariant
             bound: <null>
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: hasEnclosingTypeParameterReference isAbstract isOriginDeclaration isSimplyBounded
@@ -88709,7 +88709,7 @@ mixin M<T> {
           #0 covariant
             bound: <null>
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: hasEnclosingTypeParameterReference isAbstract isOriginDeclaration isSimplyBounded
@@ -88759,7 +88759,7 @@ mixin M {
       M: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
@@ -88801,7 +88801,7 @@ mixin M {
       M: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
@@ -88856,7 +88856,7 @@ mixin M on S {
     declaredClasses
       S: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -88955,7 +88955,7 @@ mixin M on S {
     declaredClasses
       S: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -89056,7 +89056,7 @@ mixin M {
       M: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -89103,7 +89103,7 @@ mixin M {
       M: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -89157,7 +89157,7 @@ mixin M {
       M: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -89206,7 +89206,7 @@ mixin M {
       M: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -89262,7 +89262,7 @@ mixin M {
       M: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -89307,7 +89307,7 @@ mixin M {
       M: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredMethods
           foo1: #M1
             flags: isOriginDeclaration isSimplyBounded
@@ -89506,12 +89506,12 @@ mixin A {
       A: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredMethods
           foo: #M1
             flags: isOriginDeclaration isSimplyBounded
             functionType: FunctionType
-              returnType: int @ dart:core
+              returnType: int @ raya:core
         interface: #M2
           map
             foo: #M1
@@ -89534,12 +89534,12 @@ mixin A {
       A: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredMethods
           foo: #M4
             flags: isOriginDeclaration isSimplyBounded
             functionType: FunctionType
-              returnType: double @ dart:core
+              returnType: double @ raya:core
         interface: #M5
           map
             foo: #M4
@@ -89706,7 +89706,7 @@ mixin A<T> {
           #0 covariant
             bound: <null>
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredMethods
           foo: #M1
             flags: hasEnclosingTypeParameterReference isOriginDeclaration isSimplyBounded
@@ -89714,7 +89714,7 @@ mixin A<T> {
               typeParameters
                 #0 covariant
                   bound: <null>
-              returnType: Map @ dart:core
+              returnType: Map @ raya:core
                 typeParameter#1
                 typeParameter#0
         interface: #M2
@@ -89743,7 +89743,7 @@ mixin A<T> {
           #0 covariant
             bound: <null>
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredMethods
           bar: #M4
             flags: isOriginDeclaration isSimplyBounded
@@ -89755,7 +89755,7 @@ mixin A<T> {
               typeParameters
                 #0 covariant
                   bound: <null>
-              returnType: Map @ dart:core
+              returnType: Map @ raya:core
                 typeParameter#1
                 typeParameter#0
         interface: #M5
@@ -89891,22 +89891,22 @@ base mixin D {}
       A: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         interface: #M1
       B: #M2
         flags: isBase isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         interface: #M3
       C: #M4
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         interface: #M5
       D: #M6
         flags: isBase isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         interface: #M7
     exportMapId: #M8
     exportMap
@@ -89929,22 +89929,22 @@ mixin D {}
       A: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         interface: #M1
       B: #M2
         flags: isBase isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         interface: #M3
       C: #M9
         flags: isBase isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         interface: #M10
       D: #M11
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         interface: #M12
     exportMapId: #M13
     exportMap
@@ -90665,20 +90665,20 @@ mixin M<T> {
           #0 covariant
             bound: <null>
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredFields
           foo1: #M1
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasEnclosingTypeParameterReference hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
@@ -90690,7 +90690,7 @@ mixin M<T> {
             flags: hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M7
             flags: hasEnclosingTypeParameterReference hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
@@ -90702,7 +90702,7 @@ mixin M<T> {
             flags: hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M9
           map
@@ -90733,17 +90733,17 @@ mixin M<T> {
           #0 covariant
             bound: <null>
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredFields
           foo1: #M1
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M11
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M12
             flags: hasEnclosingTypeParameterReference isOriginGetterSetter
             type: typeParameter#0
@@ -90758,13 +90758,13 @@ mixin M<T> {
             flags: hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M13
             flags: hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M14
             flags: hasEnclosingTypeParameterReference hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
@@ -90810,44 +90810,44 @@ mixin M on S {
     declaredClasses
       S: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M6
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M7
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M8
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M9
           map
@@ -90868,40 +90868,40 @@ mixin M on S {
         declaredFields
           foo1: #M11
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M12
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M13
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M14
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M15
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M16
             flags: hasImplicitReturnType invokesSuperSelf isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M17
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M18
             flags: hasImplicitReturnType invokesSuperSelf isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M19
           map
@@ -90951,44 +90951,44 @@ mixin M on S {
     declaredClasses
       S: #M0
         flags: isSimplyBounded
-        supertype: Object @ dart:core
+        supertype: Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M6
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M7
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M8
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M9
           map
@@ -91009,40 +91009,40 @@ mixin M on S {
         declaredFields
           foo1: #M22
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M23
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M24
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M25
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M26
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M27
             flags: hasImplicitReturnType invokesSuperSelf isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M28
             flags: hasImplicitReturnType invokesSuperSelf isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M29
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M30
           map
@@ -91094,44 +91094,44 @@ mixin M {
       M: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M6
             flags: hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M7
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M8
             flags: hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M9
           map
@@ -91162,44 +91162,44 @@ mixin M {
       M: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M6
             flags: hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M11
             flags: hasImplicitReturnType isAbstract isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M12
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M13
           map
@@ -91237,44 +91237,44 @@ mixin M {
       M: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M6
             flags: hasImplicitReturnType isExternal isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M7
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M8
             flags: hasImplicitReturnType isExternal isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M9
           map
@@ -91307,44 +91307,44 @@ mixin M {
       M: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M6
             flags: hasImplicitReturnType isExternal isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M11
             flags: hasImplicitReturnType isExternal isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M12
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M13
           map
@@ -91384,44 +91384,44 @@ mixin M {
       M: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M3
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M4
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M6
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M7
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M8
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M9
           map
@@ -91450,44 +91450,44 @@ mixin M {
       M: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredFields
           foo1: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
           foo2: #M2
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo3: #M11
             flags: isOriginGetterSetter isStatic
-            type: int @ dart:core
+            type: int @ raya:core
           foo4: #M12
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo1=: #M5
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo2=: #M6
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo3=: #M13
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
           foo4=: #M14
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M15
           map
@@ -91821,17 +91821,17 @@ mixin A {
       A: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredFields
           foo: #M1
             flags: isOriginGetterSetter
-            type: int @ dart:core
+            type: int @ raya:core
         declaredSetters
           foo=: #M2
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required int @ dart:core
+                required int @ raya:core
               returnType: void
         interface: #M3
           map
@@ -91855,17 +91855,17 @@ mixin A {
       A: #M0
         flags: isSimplyBounded
         superclassConstraints
-          Object @ dart:core
+          Object @ raya:core
         declaredFields
           foo: #M5
             flags: isOriginGetterSetter
-            type: double @ dart:core
+            type: double @ raya:core
         declaredSetters
           foo=: #M6
             flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded
             functionType: FunctionType
               positional
-                required double @ dart:core
+                required double @ raya:core
               returnType: void
         interface: #M7
           map
@@ -95023,7 +95023,7 @@ get foo3 => 0;
         returnType: dynamic
       foo2: #M1
         flags: isOriginDeclaration isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       foo3: #M2
         flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
         returnType: dynamic
@@ -95033,7 +95033,7 @@ get foo3 => 0;
         type: dynamic
       foo2: #M4
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
       foo3: #M5
         flags: isOriginGetterSetter isStatic
         type: dynamic
@@ -95061,7 +95061,7 @@ int get foo3 => 0;
         returnType: dynamic
       foo3: #M8
         flags: isOriginDeclaration isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       foo1: #M3
         flags: isOriginGetterSetter isStatic
@@ -95071,7 +95071,7 @@ int get foo3 => 0;
         type: dynamic
       foo3: #M10
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
     exportMapId: #M11
     exportMap
       foo1: #M0
@@ -95098,29 +95098,29 @@ external int get foo4;
     declaredGetters
       foo1: #M0
         flags: isOriginDeclaration isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       foo2: #M1
         flags: isExternal isOriginDeclaration isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       foo3: #M2
         flags: isOriginDeclaration isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       foo4: #M3
         flags: isExternal isOriginDeclaration isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       foo1: #M4
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
       foo2: #M5
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
       foo3: #M6
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
       foo4: #M7
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
     exportMapId: #M8
     exportMap
       foo1: #M0
@@ -95141,29 +95141,29 @@ int get foo4 => 4;
     declaredGetters
       foo1: #M0
         flags: isOriginDeclaration isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       foo2: #M1
         flags: isExternal isOriginDeclaration isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       foo3: #M9
         flags: isExternal isOriginDeclaration isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       foo4: #M10
         flags: isOriginDeclaration isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       foo1: #M4
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
       foo2: #M5
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
       foo3: #M6
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
       foo4: #M7
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
     exportMapId: #M11
     exportMap
       foo1: #M0
@@ -95427,30 +95427,30 @@ set foo3(int value) {}
         flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
         functionType: FunctionType
           positional
-            required int @ dart:core
+            required int @ raya:core
           returnType: void
       foo2=: #M1
         flags: isOriginDeclaration isSimplyBounded isStatic
         functionType: FunctionType
           positional
-            required int @ dart:core
+            required int @ raya:core
           returnType: void
       foo3=: #M2
         flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
         functionType: FunctionType
           positional
-            required int @ dart:core
+            required int @ raya:core
           returnType: void
     declaredVariables
       foo1: #M3
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
       foo2: #M4
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
       foo3: #M5
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
     exportMapId: #M6
     exportMap
       foo1=: #M0
@@ -95471,30 +95471,30 @@ void set foo3(int value) {}
         flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
         functionType: FunctionType
           positional
-            required int @ dart:core
+            required int @ raya:core
           returnType: void
       foo2=: #M7
         flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
         functionType: FunctionType
           positional
-            required int @ dart:core
+            required int @ raya:core
           returnType: void
       foo3=: #M8
         flags: isOriginDeclaration isSimplyBounded isStatic
         functionType: FunctionType
           positional
-            required int @ dart:core
+            required int @ raya:core
           returnType: void
     declaredVariables
       foo1: #M3
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
       foo2: #M4
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
       foo3: #M5
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
     exportMapId: #M9
     exportMap
       foo1=: #M0
@@ -95523,39 +95523,39 @@ external set foo4(int value);
         flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
         functionType: FunctionType
           positional
-            required int @ dart:core
+            required int @ raya:core
           returnType: void
       foo2=: #M1
         flags: hasImplicitReturnType isExternal isOriginDeclaration isSimplyBounded isStatic
         functionType: FunctionType
           positional
-            required int @ dart:core
+            required int @ raya:core
           returnType: void
       foo3=: #M2
         flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
         functionType: FunctionType
           positional
-            required int @ dart:core
+            required int @ raya:core
           returnType: void
       foo4=: #M3
         flags: hasImplicitReturnType isExternal isOriginDeclaration isSimplyBounded isStatic
         functionType: FunctionType
           positional
-            required int @ dart:core
+            required int @ raya:core
           returnType: void
     declaredVariables
       foo1: #M4
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
       foo2: #M5
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
       foo3: #M6
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
       foo4: #M7
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
     exportMapId: #M8
     exportMap
       foo1=: #M0
@@ -95578,39 +95578,39 @@ set foo4(int value) {}
         flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
         functionType: FunctionType
           positional
-            required int @ dart:core
+            required int @ raya:core
           returnType: void
       foo2=: #M1
         flags: hasImplicitReturnType isExternal isOriginDeclaration isSimplyBounded isStatic
         functionType: FunctionType
           positional
-            required int @ dart:core
+            required int @ raya:core
           returnType: void
       foo3=: #M9
         flags: hasImplicitReturnType isExternal isOriginDeclaration isSimplyBounded isStatic
         functionType: FunctionType
           positional
-            required int @ dart:core
+            required int @ raya:core
           returnType: void
       foo4=: #M10
         flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
         functionType: FunctionType
           positional
-            required int @ dart:core
+            required int @ raya:core
           returnType: void
     declaredVariables
       foo1: #M4
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
       foo2: #M5
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
       foo3: #M6
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
       foo4: #M7
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
     exportMapId: #M11
     exportMap
       foo1=: #M0
@@ -95637,12 +95637,12 @@ set a(int _) {}
         flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
         functionType: FunctionType
           positional
-            required int @ dart:core
+            required int @ raya:core
           returnType: void
     declaredVariables
       a: #M1
         flags: isOriginGetterSetter isStatic
-        type: int @ dart:core
+        type: int @ raya:core
     exportMapId: #M2
     exportMap
       a=: #M0
@@ -95659,12 +95659,12 @@ set a(double _) {}
         flags: hasImplicitReturnType isOriginDeclaration isSimplyBounded isStatic
         functionType: FunctionType
           positional
-            required double @ dart:core
+            required double @ raya:core
           returnType: void
     declaredVariables
       a: #M4
         flags: isOriginGetterSetter isStatic
-        type: double @ dart:core
+        type: double @ raya:core
     exportMapId: #M5
     exportMap
       a=: #M3
@@ -95932,29 +95932,29 @@ final int foo4 = 0;
     declaredGetters
       foo1: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       foo2: #M1
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       foo3: #M2
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       foo4: #M3
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       foo1: #M4
         flags: hasImplicitType hasInitializer isFinal isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
       foo2: #M5
         flags: hasInitializer isFinal isOriginDeclaration isStatic
-        type: int @ dart:core
+        type: int @ raya:core
       foo3: #M6
         flags: hasImplicitType hasInitializer isFinal isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
       foo4: #M7
         flags: hasInitializer isFinal isOriginDeclaration isStatic
-        type: int @ dart:core
+        type: int @ raya:core
     exportMapId: #M8
     exportMap
       foo1: #M0
@@ -95975,29 +95975,29 @@ final foo4 = 0;
     declaredGetters
       foo1: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       foo2: #M1
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       foo3: #M2
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
       foo4: #M3
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int @ dart:core
+        returnType: int @ raya:core
     declaredVariables
       foo1: #M4
         flags: hasImplicitType hasInitializer isFinal isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
       foo2: #M5
         flags: hasInitializer isFinal isOriginDeclaration isStatic
-        type: int @ dart:core
+        type: int @ raya:core
       foo3: #M9
         flags: hasInitializer isFinal isOriginDeclaration isStatic
-        type: int @ dart:core
+        type: int @ raya:core
       foo4: #M10
         flags: hasImplicitType hasInitializer isFinal isOriginDeclaration isStatic isTypeInferredFromInitializer
-        type: int @ dart:core
+        type: int @ raya:core
     exportMapId: #M8
     exportMap
       foo1: #M0
@@ -96026,29 +96026,29 @@ final int? foo4;
     declaredGetters
       foo1: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
       foo2: #M1
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
       foo3: #M2
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
       foo4: #M3
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
     declaredVariables
       foo1: #M4
         flags: hasInitializer isFinal isOriginDeclaration isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
       foo2: #M5
         flags: isFinal isOriginDeclaration isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
       foo3: #M6
         flags: hasInitializer isFinal isOriginDeclaration isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
       foo4: #M7
         flags: isFinal isOriginDeclaration isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
     exportMapId: #M8
     exportMap
       foo1: #M0
@@ -96069,29 +96069,29 @@ final int? foo4 = 0;
     declaredGetters
       foo1: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
       foo2: #M1
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
       foo3: #M2
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
       foo4: #M3
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
     declaredVariables
       foo1: #M4
         flags: hasInitializer isFinal isOriginDeclaration isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
       foo2: #M5
         flags: isFinal isOriginDeclaration isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
       foo3: #M9
         flags: isFinal isOriginDeclaration isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
       foo4: #M10
         flags: hasInitializer isFinal isOriginDeclaration isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
     exportMapId: #M8
     exportMap
       foo1: #M0
@@ -96172,29 +96172,29 @@ final int? foo4;
     declaredGetters
       foo1: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
       foo2: #M1
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
       foo3: #M2
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
       foo4: #M3
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
     declaredVariables
       foo1: #M4
         flags: isExternal isFinal isOriginDeclaration isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
       foo2: #M5
         flags: isFinal isOriginDeclaration isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
       foo3: #M6
         flags: isExternal isFinal isOriginDeclaration isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
       foo4: #M7
         flags: isFinal isOriginDeclaration isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
     exportMapId: #M8
     exportMap
       foo1: #M0
@@ -96215,29 +96215,29 @@ external final int? foo4;
     declaredGetters
       foo1: #M0
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
       foo2: #M1
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
       foo3: #M2
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
       foo4: #M3
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
     declaredVariables
       foo1: #M4
         flags: isExternal isFinal isOriginDeclaration isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
       foo2: #M5
         flags: isFinal isOriginDeclaration isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
       foo3: #M9
         flags: isFinal isOriginDeclaration isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
       foo4: #M10
         flags: isExternal isFinal isOriginDeclaration isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
     exportMapId: #M8
     exportMap
       foo1: #M0
@@ -96376,29 +96376,29 @@ final int? foo4;
     declaredGetters
       foo1: #M0
         flags: isOriginDeclaration isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
       foo2: #M1
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
       foo3: #M2
         flags: isOriginDeclaration isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
       foo4: #M3
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
     declaredVariables
       foo1: #M4
         flags: isOriginGetterSetter isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
       foo2: #M5
         flags: isFinal isOriginDeclaration isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
       foo3: #M6
         flags: isOriginGetterSetter isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
       foo4: #M7
         flags: isFinal isOriginDeclaration isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
     exportMapId: #M8
     exportMap
       foo1: #M0
@@ -96419,29 +96419,29 @@ int? get foo4 => 0;
     declaredGetters
       foo1: #M0
         flags: isOriginDeclaration isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
       foo2: #M1
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
       foo3: #M9
         flags: isOriginVariable isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
       foo4: #M10
         flags: isOriginDeclaration isSimplyBounded isStatic
-        returnType: int? @ dart:core
+        returnType: int? @ raya:core
     declaredVariables
       foo1: #M4
         flags: isOriginGetterSetter isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
       foo2: #M5
         flags: isFinal isOriginDeclaration isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
       foo3: #M11
         flags: isFinal isOriginDeclaration isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
       foo4: #M12
         flags: isOriginGetterSetter isStatic
-        type: int? @ dart:core
+        type: int? @ raya:core
     exportMapId: #M13
     exportMap
       foo1: #M0
@@ -98928,28 +98928,28 @@ typedef D<T extends num> = List<T>;
         typeParameters
           #0 covariant
             bound: <null>
-        aliasedType: List @ dart:core
+        aliasedType: List @ raya:core
           typeParameter#0
       B: #M1
         flags: isSimplyBounded
         typeParameters
           #0 covariant
-            bound: num @ dart:core
-        aliasedType: List @ dart:core
+            bound: num @ raya:core
+        aliasedType: List @ raya:core
           typeParameter#0
       C: #M2
         flags: isProperRename isSimplyBounded
         typeParameters
           #0 covariant
             bound: <null>
-        aliasedType: List @ dart:core
+        aliasedType: List @ raya:core
           typeParameter#0
       D: #M3
         flags: isSimplyBounded
         typeParameters
           #0 covariant
-            bound: num @ dart:core
-        aliasedType: List @ dart:core
+            bound: num @ raya:core
+        aliasedType: List @ raya:core
           typeParameter#0
     exportMapId: #M4
     exportMap
@@ -98974,28 +98974,28 @@ typedef D<T> = List<T>;
         typeParameters
           #0 covariant
             bound: <null>
-        aliasedType: List @ dart:core
+        aliasedType: List @ raya:core
           typeParameter#0
       B: #M1
         flags: isSimplyBounded
         typeParameters
           #0 covariant
-            bound: num @ dart:core
-        aliasedType: List @ dart:core
+            bound: num @ raya:core
+        aliasedType: List @ raya:core
           typeParameter#0
       C: #M5
         flags: isSimplyBounded
         typeParameters
           #0 covariant
-            bound: num @ dart:core
-        aliasedType: List @ dart:core
+            bound: num @ raya:core
+        aliasedType: List @ raya:core
           typeParameter#0
       D: #M6
         flags: isProperRename isSimplyBounded
         typeParameters
           #0 covariant
             bound: <null>
-        aliasedType: List @ dart:core
+        aliasedType: List @ raya:core
           typeParameter#0
     exportMapId: #M7
     exportMap
@@ -99027,25 +99027,25 @@ typedef D<T extends List<T>> = int;
         typeParameters
           #0 unrelated
             bound: <null>
-        aliasedType: int @ dart:core
+        aliasedType: int @ raya:core
       B: #M1
         typeParameters
           #0 unrelated
-            bound: List @ dart:core
+            bound: List @ raya:core
               typeParameter#0
-        aliasedType: int @ dart:core
+        aliasedType: int @ raya:core
       C: #M2
         flags: isSimplyBounded
         typeParameters
           #0 unrelated
             bound: <null>
-        aliasedType: int @ dart:core
+        aliasedType: int @ raya:core
       D: #M3
         typeParameters
           #0 unrelated
-            bound: List @ dart:core
+            bound: List @ raya:core
               typeParameter#0
-        aliasedType: int @ dart:core
+        aliasedType: int @ raya:core
     exportMapId: #M4
     exportMap
       A: #M0
@@ -99069,25 +99069,25 @@ typedef D<T> = int;
         typeParameters
           #0 unrelated
             bound: <null>
-        aliasedType: int @ dart:core
+        aliasedType: int @ raya:core
       B: #M1
         typeParameters
           #0 unrelated
-            bound: List @ dart:core
+            bound: List @ raya:core
               typeParameter#0
-        aliasedType: int @ dart:core
+        aliasedType: int @ raya:core
       C: #M5
         typeParameters
           #0 unrelated
-            bound: List @ dart:core
+            bound: List @ raya:core
               typeParameter#0
-        aliasedType: int @ dart:core
+        aliasedType: int @ raya:core
       D: #M6
         flags: isSimplyBounded
         typeParameters
           #0 unrelated
             bound: <null>
-        aliasedType: int @ dart:core
+        aliasedType: int @ raya:core
     exportMapId: #M7
     exportMap
       A: #M0
@@ -99114,8 +99114,8 @@ typedef F<X extends num> = List<X>;
         flags: isSimplyBounded
         typeParameters
           #0 covariant
-            bound: num @ dart:core
-        aliasedType: List @ dart:core
+            bound: num @ raya:core
+        aliasedType: List @ raya:core
           typeParameter#0
     exportMapId: #M1
     exportMap
@@ -99133,8 +99133,8 @@ typedef F<X extends int> = List<X>;
         flags: isSimplyBounded
         typeParameters
           #0 covariant
-            bound: int @ dart:core
-        aliasedType: List @ dart:core
+            bound: int @ raya:core
+        aliasedType: List @ raya:core
           typeParameter#0
     exportMapId: #M3
     exportMap

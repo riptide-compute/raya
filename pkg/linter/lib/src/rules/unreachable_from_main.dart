@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:analyzer/analysis_rule/analysis_rule.dart';
 import 'package:analyzer/analysis_rule/rule_context.dart';
@@ -292,7 +292,7 @@ class _ReferenceVisitor extends RecursiveAstVisitor<void> {
   @override
   void visitMethodDeclaration(MethodDeclaration node) {
     if (node.name.lexeme == 'toJson' && !node.isStatic) {
-      // The 'dart:convert' library uses dynamic invocation to call `toJson` on
+      // The 'raya:convert' library uses dynamic invocation to call `toJson` on
       // arbitrary objects. Any declaration of `toJson` is automatically
       // reachable.
       var element = node.declaredFragment?.element;

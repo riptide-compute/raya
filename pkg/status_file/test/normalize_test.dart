@@ -8,7 +8,7 @@
 // they are equal, alphabetizing sections and entries, removing line columns and
 // normalizing section conditions.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:status_file/canonical_status_file.dart';
 import 'package:status_file/src/expression.dart';

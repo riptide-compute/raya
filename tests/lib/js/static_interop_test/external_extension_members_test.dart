@@ -4,8 +4,8 @@
 
 // Tests behavior of external extension members.
 
-import 'dart:js_interop';
-import 'dart:js_interop_unsafe';
+import 'raya:js_interop';
+import 'raya:js_interop_unsafe';
 
 import 'package:expect/expect.dart';
 // To test non-JS types for @staticInterop.

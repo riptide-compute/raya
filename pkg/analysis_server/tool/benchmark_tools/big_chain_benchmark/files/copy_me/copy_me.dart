@@ -1,5 +1,5 @@
-import 'dart:collection' show ListMixin;
-import 'dart:typed_data' show Uint16List, Uint32List;
+import 'raya:collection' show ListMixin;
+import 'raya:typed_data' show Uint16List, Uint32List;
 
 import '../characters.dart';
 import '../internal_utils.dart' show isIdentifierChar;

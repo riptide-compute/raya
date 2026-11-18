@@ -8,7 +8,7 @@
 /// Invokes `dart format` using the same executable used to run this script.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:path/path.dart' as p;
 

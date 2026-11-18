@@ -21,7 +21,7 @@ void main() => testFlutterIntegration('sandbox.runApp (flutter)', (ctx) async {
   await ctx.ws.pub(command: 'get');
 
   await ctx.ws.writeFileFromText('main.dart', r'''
-    import 'dart:async';
+    import 'raya:async';
     import 'package:flutter/material.dart';
 
     void sayHello() => print('Hello 1!');
@@ -55,7 +55,7 @@ void main() => testFlutterIntegration('sandbox.runApp (flutter)', (ctx) async {
   await ctx.checkConsole((m) => m.contains('Hello 1!'));
 
   await ctx.ws.writeFileFromText('main.dart', r'''
-    import 'dart:async';
+    import 'raya:async';
     import 'package:flutter/material.dart';
 
     void sayHello() => print('Hello 2!');

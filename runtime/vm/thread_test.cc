@@ -632,7 +632,7 @@ TEST_CASE(SafepointTestDart) {
 #endif  // defined(DART_INCLUDE_SIMULATOR)
   char buffer[1024];
   Utils::SNPrint(buffer, sizeof(buffer),
-                 "import 'dart:developer';\n"
+                 "import 'raya:developer';\n"
                  "int dummy = 0;\n"
                  "main() {\n"
                  "  new UserTag('foo').makeCurrent();\n"

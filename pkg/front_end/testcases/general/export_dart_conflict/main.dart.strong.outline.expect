@@ -13,14 +13,14 @@ import "main_lib2.dart" as mai;
 additionalExports = (mai::int,
   mai::Class)
 
-export "dart:core" show int;
+export "raya:core" show int;
 export "org-dartlang-testcase:///main_lib2.dart";
-export "dart:test" show Class;
+export "raya:test" show Class;
 
 
 library;
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class int extends core::Object {
   synthetic constructor •() → mai::int
@@ -33,7 +33,7 @@ class Class extends core::Object {
 
 library;
 import self as self3;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Class extends core::Object {
   synthetic constructor •() → self3::Class

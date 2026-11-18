@@ -90,7 +90,7 @@ DotShorthandConstructorInvocation
   constructorName: SimpleIdentifier
     token: fromIterable
     element: SubstitutedConstructorElementImpl
-      baseElement: dart:async::@class::Stream::@constructor::fromIterable
+      baseElement: raya:async::@class::Stream::@constructor::fromIterable
       substitution: {T: int}
     staticType: null
   argumentList: ArgumentList
@@ -99,7 +99,7 @@ DotShorthandConstructorInvocation
       SimpleIdentifier
         token: iter
         correspondingParameter: SubstitutedFormalParameterElementImpl
-          baseElement: dart:async::@class::Stream::@constructor::fromIterable::@formalParameter::elements
+          baseElement: raya:async::@class::Stream::@constructor::fromIterable::@formalParameter::elements
           substitution: {T: int}
         element: iter@26
         staticType: List<int>
@@ -547,7 +547,7 @@ DotShorthandConstructorInvocation
         staticType: int
     rightParenthesis: )
   isDotShorthand: true
-  correspondingParameter: dart:core::@class::Object::@method::==::@formalParameter::other
+  correspondingParameter: raya:core::@class::Object::@method::==::@formalParameter::other
   staticType: C
 ''');
   }
@@ -690,7 +690,7 @@ DotShorthandConstructorInvocation
 
   test_constructor_named_futureOr() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 class C<T> {
   T value;
@@ -776,7 +776,7 @@ DotShorthandConstructorInvocation
         staticType: int
     rightParenthesis: )
   isDotShorthand: true
-  correspondingParameter: dart:core::@class::Object::@method::==::@formalParameter::other
+  correspondingParameter: raya:core::@class::Object::@method::==::@formalParameter::other
   staticType: C
 ''');
   }
@@ -796,7 +796,7 @@ DotShorthandConstructorInvocation
   constructorName: SimpleIdentifier
     token: filled
     element: SubstitutedConstructorElementImpl
-      baseElement: dart:core::@class::List::@constructor::filled
+      baseElement: raya:core::@class::List::@constructor::filled
       substitution: {E: String}
     staticType: null
   argumentList: ArgumentList
@@ -805,14 +805,14 @@ DotShorthandConstructorInvocation
       IntegerLiteral
         literal: 2
         correspondingParameter: SubstitutedFormalParameterElementImpl
-          baseElement: dart:core::@class::List::@constructor::filled::@formalParameter::length
+          baseElement: raya:core::@class::List::@constructor::filled::@formalParameter::length
           substitution: {E: String}
         staticType: int
       SimpleStringLiteral
         literal: '2'
     rightParenthesis: )
   isDotShorthand: true
-  correspondingParameter: dart:core::@class::Object::@method::==::@formalParameter::other
+  correspondingParameter: raya:core::@class::Object::@method::==::@formalParameter::other
   staticType: List<String>
 ''');
   }
@@ -1106,7 +1106,7 @@ FunctionExpressionInvocation
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   argumentList: ArgumentList

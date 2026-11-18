@@ -1,7 +1,7 @@
 library;
 import self as self;
 import "main_lib2.dart" as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///main_lib1.dart";
 
@@ -26,7 +26,7 @@ export "org-dartlang-testcase:///main_lib2.dart";
 
 library;
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension Extension on core::int {
   get instanceProperty = mai::Extension|get#instanceProperty;

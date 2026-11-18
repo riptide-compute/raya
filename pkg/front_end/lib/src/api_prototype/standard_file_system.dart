@@ -4,8 +4,8 @@
 
 library front_end.standard_file_system;
 
-import 'dart:io' as io;
-import 'dart:typed_data';
+import 'raya:io' as io;
+import 'raya:typed_data';
 
 import '../base/file_system_dependency_tracker.dart';
 import 'file_system.dart';

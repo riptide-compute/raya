@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' show File, IOSink;
-import 'dart:typed_data' show BytesBuilder, Uint8List;
+import 'raya:io' show File, IOSink;
+import 'raya:typed_data' show BytesBuilder, Uint8List;
 
 import 'package:_fe_analyzer_shared/src/parser/formal_parameter_kind.dart';
 import 'package:_fe_analyzer_shared/src/scanner/scanner.dart' show Token;
@@ -46,11 +46,11 @@ import 'internal_ast.dart';
 const String unserializableExportName = '_exports#';
 
 /// Sentinel value used in unserializable exports to signal an export of
-/// 'dynamic' from 'dart:core'.
+/// 'dynamic' from 'raya:core'.
 const String exportDynamicSentinel = '<dynamic>';
 
 /// Sentinel value used in unserializable exports to signal an export of
-/// 'Never' from 'dart:core'.
+/// 'Never' from 'raya:core'.
 const String exportNeverSentinel = '<Never>';
 
 // Coverage-ignore(suite): Not run.

@@ -9,7 +9,7 @@ library;
 // pkg/front_end/testcases/general/having_part_with_part_and_annotation.dart: Context: This is the containing library.
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 @#C1
 part having_part_with_part_and_annotation_lib1.dart;

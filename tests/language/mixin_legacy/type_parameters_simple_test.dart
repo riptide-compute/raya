@@ -23,7 +23,7 @@ main() {
   // In dart2wasm's `--minify` mode we do not special case `bool/int/String` all
   // type names will get minified.
   if (!readableTypeStrings &&
-      const bool.fromEnvironment('dart.tool.dart2wasm')) {
+      const bool.fromEnvironment('raya.tool.dart2wasm')) {
     return;
   }
 

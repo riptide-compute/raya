@@ -49,7 +49,7 @@ library
               asOperator: as @29
               type: NamedType
                 name: int @32
-                element: dart:core::@class::int
+                element: raya:core::@class::int
                 type: int
               staticType: int
           inducedGetter: #F4
@@ -128,7 +128,7 @@ library
                 readType: int
                 writeElement: <testLibrary>::@getter::a
                 writeType: InvalidType
-                element: dart:core::@class::num::@method::+
+                element: raya:core::@class::num::@method::+
                 staticType: int
               rightParenthesis: ) @30
               staticType: int
@@ -196,14 +196,14 @@ library
                   operator: .. @14
                   propertyName: SimpleIdentifier
                     token: isEven @16
-                    element: dart:core::@class::int::@getter::isEven
+                    element: raya:core::@class::int::@getter::isEven
                     staticType: bool
                   staticType: bool
                 MethodInvocation
                   operator: .. @25
                   methodName: SimpleIdentifier
                     token: abs @27
-                    element: dart:core::@class::int::@method::abs
+                    element: raya:core::@class::int::@method::abs
                     staticType: int Function()
                   argumentList: ArgumentList
                     leftParenthesis: ( @30
@@ -1074,7 +1074,7 @@ library
                 arguments
                   NamedType
                     name: int @30
-                    element: dart:core::@class::int
+                    element: raya:core::@class::int
                     type: int
                 rightBracket: > @33
               staticType: void Function(int)
@@ -1171,7 +1171,7 @@ library
                 staticType: int
               rightBracket: ] @41
               element: SubstitutedMethodElementImpl
-                baseElement: dart:core::@class::List::@method::[]
+                baseElement: raya:core::@class::List::@method::[]
                 substitution: {E: int}
               staticType: int
           inducedGetter: #F6
@@ -1311,7 +1311,7 @@ library
                         arguments
                           NamedType
                             name: int @150
-                            element: dart:core::@class::int
+                            element: raya:core::@class::int
                             type: int
                         rightBracket: > @153
                       element: <testLibrary>::@class::P2
@@ -1423,7 +1423,7 @@ library
                       rightParenthesis: ) @37
                     staticInvokeType: int Function()
                     staticType: int
-                  element: dart:core::@class::num::@method::+
+                  element: raya:core::@class::num::@method::+
                   staticInvokeType: num Function(num)
                   staticType: int
               inducedGetter: #F3
@@ -1941,7 +1941,7 @@ library
               operator: . @15
               methodName: SimpleIdentifier
                 token: codeUnitAt @16
-                element: dart:core::@class::String::@method::codeUnitAt
+                element: raya:core::@class::String::@method::codeUnitAt
                 staticType: int Function(int)
               argumentList: ArgumentList
                 leftParenthesis: ( @26
@@ -2046,7 +2046,7 @@ library
                   rightParenthesis: ) @18
                 staticInvokeType: int Function()
                 staticType: int
-              element: dart:core::@class::num::@method::+
+              element: raya:core::@class::num::@method::+
               staticInvokeType: num Function(num)
               staticType: int
           inducedGetter: #F2
@@ -2156,7 +2156,7 @@ library
               rightOperand: IntegerLiteral
                 literal: 5 @36
                 staticType: int
-              element: dart:core::@class::num::@method::+
+              element: raya:core::@class::num::@method::+
               staticInvokeType: num Function(num)
               staticType: int
           inducedGetter: #F4
@@ -2245,11 +2245,11 @@ library
                     arguments
                       NamedType
                         name: int @64
-                        element: dart:core::@class::int
+                        element: raya:core::@class::int
                         type: int
                       NamedType
                         name: String @69
-                        element: dart:core::@class::String
+                        element: raya:core::@class::String
                         type: String
                     rightBracket: > @75
                   element: <testLibrary>::@class::C
@@ -2350,11 +2350,11 @@ library
                     arguments
                       NamedType
                         name: int @36
-                        element: dart:core::@class::int
+                        element: raya:core::@class::int
                         type: int
                       NamedType
                         name: String @41
-                        element: dart:core::@class::String
+                        element: raya:core::@class::String
                         type: String
                     rightBracket: > @47
                   element: package:test/a.dart::@class::C
@@ -2442,11 +2442,11 @@ library
                     arguments
                       NamedType
                         name: int @43
-                        element: dart:core::@class::int
+                        element: raya:core::@class::int
                         type: int
                       NamedType
                         name: String @48
-                        element: dart:core::@class::String
+                        element: raya:core::@class::String
                         type: String
                     rightBracket: > @54
                   element: package:test/a.dart::@class::C
@@ -2726,11 +2726,11 @@ library
                     arguments
                       NamedType
                         name: int @50
-                        element: dart:core::@class::int
+                        element: raya:core::@class::int
                         type: int
                       NamedType
                         name: String @55
-                        element: dart:core::@class::String
+                        element: raya:core::@class::String
                         type: String
                     rightBracket: > @61
                   element: <testLibrary>::@class::C
@@ -2811,11 +2811,11 @@ library
                     arguments
                       NamedType
                         name: int @36
-                        element: dart:core::@class::int
+                        element: raya:core::@class::int
                         type: int
                       NamedType
                         name: String @41
-                        element: dart:core::@class::String
+                        element: raya:core::@class::String
                         type: String
                     rightBracket: > @47
                   element: package:test/a.dart::@class::C
@@ -2890,11 +2890,11 @@ library
                     arguments
                       NamedType
                         name: int @43
-                        element: dart:core::@class::int
+                        element: raya:core::@class::int
                         type: int
                       NamedType
                         name: String @48
-                        element: dart:core::@class::String
+                        element: raya:core::@class::String
                         type: String
                     rightBracket: > @54
                   element: package:test/a.dart::@class::C
@@ -3966,7 +3966,7 @@ library
               isOperator: is @25
               type: NamedType
                 name: int @28
-                element: dart:core::@class::int
+                element: raya:core::@class::int
                 type: int
               staticType: bool
           inducedGetter: #F4
@@ -4060,7 +4060,7 @@ library
               operator: . @60
               propertyName: SimpleIdentifier
                 token: length @61
-                element: dart:core::@class::String::@getter::length
+                element: raya:core::@class::String::@getter::length
                 staticType: int
               staticType: int
           inducedGetter: #F6
@@ -4148,7 +4148,7 @@ library
               operator: . @35
               propertyName: SimpleIdentifier
                 token: length @36
-                element: dart:core::@class::String::@getter::length
+                element: raya:core::@class::String::@getter::length
                 staticType: int
               staticType: int
           inducedGetter: #F2
@@ -4223,7 +4223,7 @@ library
               operator: . @42
               propertyName: SimpleIdentifier
                 token: length @43
-                element: dart:core::@class::String::@getter::length
+                element: raya:core::@class::String::@getter::length
                 staticType: int
               staticType: int
           inducedGetter: #F2
@@ -4269,7 +4269,7 @@ library
               operator: . @15
               propertyName: SimpleIdentifier
                 token: length @16
-                element: dart:core::@class::String::@getter::length
+                element: raya:core::@class::String::@getter::length
                 staticType: int
               staticType: int
           inducedGetter: #F2
@@ -4324,9 +4324,9 @@ library
               period: . @35
               identifier: SimpleIdentifier
                 token: length @36
-                element: dart:core::@class::String::@getter::length
+                element: raya:core::@class::String::@getter::length
                 staticType: int
-              element: dart:core::@class::String::@getter::length
+              element: raya:core::@class::String::@getter::length
               staticType: int
           inducedGetter: #F4
       getters
@@ -4396,9 +4396,9 @@ library
               period: . @29
               identifier: SimpleIdentifier
                 token: length @30
-                element: dart:core::@class::String::@getter::length
+                element: raya:core::@class::String::@getter::length
                 staticType: int
-              element: dart:core::@class::String::@getter::length
+              element: raya:core::@class::String::@getter::length
               staticType: int
           inducedGetter: #F2
       getters
@@ -4463,7 +4463,7 @@ library
               operator: . @36
               propertyName: SimpleIdentifier
                 token: length @37
-                element: dart:core::@class::String::@getter::length
+                element: raya:core::@class::String::@getter::length
                 staticType: int
               staticType: int
           inducedGetter: #F2
@@ -4586,7 +4586,7 @@ library
                 arguments
                   NamedType
                     name: int @24
-                    element: dart:core::@class::int
+                    element: raya:core::@class::int
                     type: int
                 rightBracket: > @27
               leftBracket: [ @28
@@ -4647,7 +4647,7 @@ library
                 arguments
                   NamedType
                     name: int @24
-                    element: dart:core::@class::int
+                    element: raya:core::@class::int
                     type: int
                 rightBracket: > @27
               leftBracket: [ @28
@@ -4763,7 +4763,7 @@ library
                 arguments
                   NamedType
                     name: int @24
-                    element: dart:core::@class::int
+                    element: raya:core::@class::int
                     type: int
                 rightBracket: > @27
               leftBracket: [ @28
@@ -4776,7 +4776,7 @@ library
                       arguments
                         NamedType
                           name: int @36
-                          element: dart:core::@class::int
+                          element: raya:core::@class::int
                           type: int
                       rightBracket: > @39
                     leftBracket: [ @40
@@ -4834,7 +4834,7 @@ library
                 arguments
                   NamedType
                     name: int @24
-                    element: dart:core::@class::int
+                    element: raya:core::@class::int
                     type: int
                 rightBracket: > @27
               leftBracket: [ @28
@@ -4847,7 +4847,7 @@ library
                       arguments
                         NamedType
                           name: int @37
-                          element: dart:core::@class::int
+                          element: raya:core::@class::int
                           type: int
                       rightBracket: > @40
                     leftBracket: [ @41
@@ -4903,11 +4903,11 @@ library
                 arguments
                   NamedType
                     name: int @24
-                    element: dart:core::@class::int
+                    element: raya:core::@class::int
                     type: int
                   NamedType
                     name: int @29
-                    element: dart:core::@class::int
+                    element: raya:core::@class::int
                     type: int
                 rightBracket: > @32
               leftBracket: { @33
@@ -5031,11 +5031,11 @@ library
                 arguments
                   NamedType
                     name: int @24
-                    element: dart:core::@class::int
+                    element: raya:core::@class::int
                     type: int
                   NamedType
                     name: int @29
-                    element: dart:core::@class::int
+                    element: raya:core::@class::int
                     type: int
                 rightBracket: > @32
               leftBracket: { @33
@@ -5048,11 +5048,11 @@ library
                       arguments
                         NamedType
                           name: int @41
-                          element: dart:core::@class::int
+                          element: raya:core::@class::int
                           type: int
                         NamedType
                           name: int @46
-                          element: dart:core::@class::int
+                          element: raya:core::@class::int
                           type: int
                       rightBracket: > @49
                     leftBracket: { @50
@@ -5117,11 +5117,11 @@ library
                 arguments
                   NamedType
                     name: int @24
-                    element: dart:core::@class::int
+                    element: raya:core::@class::int
                     type: int
                   NamedType
                     name: int @29
-                    element: dart:core::@class::int
+                    element: raya:core::@class::int
                     type: int
                 rightBracket: > @32
               leftBracket: { @33
@@ -5134,11 +5134,11 @@ library
                       arguments
                         NamedType
                           name: int @42
-                          element: dart:core::@class::int
+                          element: raya:core::@class::int
                           type: int
                         NamedType
                           name: int @47
-                          element: dart:core::@class::int
+                          element: raya:core::@class::int
                           type: int
                       rightBracket: > @50
                     leftBracket: { @51
@@ -5205,7 +5205,7 @@ library
                 arguments
                   NamedType
                     name: int @30
-                    element: dart:core::@class::int
+                    element: raya:core::@class::int
                     type: int
                 rightBracket: > @33
               argumentList: ArgumentList
@@ -5378,7 +5378,7 @@ library
                       rightOperand: IntegerLiteral
                         literal: 2 @44
                         staticType: int
-                      element: dart:core::@class::num::@method::+
+                      element: raya:core::@class::num::@method::+
                       staticInvokeType: num Function(num)
                       staticType: int
           getters
@@ -5453,7 +5453,7 @@ library
                       rightOperand: IntegerLiteral
                         literal: 2 @45
                         staticType: int
-                      element: dart:core::@class::num::@method::+
+                      element: raya:core::@class::num::@method::+
                       staticInvokeType: num Function(num)
                       staticType: int
           getters
@@ -5529,7 +5529,7 @@ library
                       rightOperand: IntegerLiteral
                         literal: 2 @40
                         staticType: int
-                      element: dart:core::@class::num::@method::+
+                      element: raya:core::@class::num::@method::+
                       staticInvokeType: num Function(num)
                       staticType: int
             #F4 isConst isOriginDeclaration named (nameOffset:55) (firstTokenOffset:47) (offset:55)
@@ -5549,7 +5549,7 @@ library
                       rightOperand: IntegerLiteral
                         literal: 2 @69
                         staticType: int
-                      element: dart:core::@class::num::@method::+
+                      element: raya:core::@class::num::@method::+
                       staticInvokeType: num Function(num)
                       staticType: int
           methods
@@ -5567,7 +5567,7 @@ library
                       rightOperand: IntegerLiteral
                         literal: 2 @107
                         staticType: int
-                      element: dart:core::@class::num::@method::+
+                      element: raya:core::@class::num::@method::+
                       staticInvokeType: num Function(num)
                       staticType: int
             #F8 isComplete isOriginDeclaration methodPositionalWithoutDefault (nameOffset:121) (firstTokenOffset:116) (offset:121)
@@ -5589,7 +5589,7 @@ library
                       rightOperand: IntegerLiteral
                         literal: 2 @187
                         staticType: int
-                      element: dart:core::@class::num::@method::+
+                      element: raya:core::@class::num::@method::+
                       staticInvokeType: num Function(num)
                       staticType: int
             #F12 isComplete isOriginDeclaration methodNamedWithoutDefault (nameOffset:201) (firstTokenOffset:196) (offset:201)
@@ -5696,7 +5696,7 @@ library
               readType: int
               writeElement: <testLibrary>::@getter::a
               writeType: InvalidType
-              element: dart:core::@class::num::@method::+
+              element: raya:core::@class::num::@method::+
               staticType: int
           inducedGetter: #F4
       getters
@@ -5834,7 +5834,7 @@ library
                 token: a @24
                 element: <testLibrary>::@getter::a
                 staticType: int
-              element: dart:core::@class::int::@method::unary-
+              element: raya:core::@class::int::@method::unary-
               staticType: int
           inducedGetter: #F4
       getters
@@ -5962,7 +5962,7 @@ library
               readType: int
               writeElement: <testLibrary>::@getter::a
               writeType: InvalidType
-              element: dart:core::@class::num::@method::+
+              element: raya:core::@class::num::@method::+
               staticType: int
           inducedGetter: #F4
       getters
@@ -6935,7 +6935,7 @@ library
               rightOperand: IntegerLiteral
                 literal: 2 @27
                 staticType: int
-              element: dart:core::@class::num::@method::+
+              element: raya:core::@class::num::@method::+
               staticInvokeType: num Function(num)
               staticType: int
           inducedGetter: #F4
@@ -7007,7 +7007,7 @@ library
               rightOperand: IntegerLiteral
                 literal: 2 @32
                 staticType: int
-              element: dart:core::@class::num::@method::+
+              element: raya:core::@class::num::@method::+
               staticInvokeType: num Function(num)
               staticType: int
           inducedGetter: #F2
@@ -7074,7 +7074,7 @@ library
               rightOperand: IntegerLiteral
                 literal: 2 @39
                 staticType: int
-              element: dart:core::@class::num::@method::+
+              element: raya:core::@class::num::@method::+
               staticInvokeType: num Function(num)
               staticType: int
           inducedGetter: #F2
@@ -7246,7 +7246,7 @@ library
             TypeLiteral
               type: NamedType
                 name: Null @115
-                element: dart:core::@class::Null
+                element: raya:core::@class::Null
                 type: Null
               staticType: Type
           inducedGetter: #F20
@@ -7256,7 +7256,7 @@ library
             TypeLiteral
               type: NamedType
                 name: Object @137
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 type: Object
               staticType: Type
           inducedGetter: #F22
@@ -7383,7 +7383,7 @@ library
         isConst isOriginImplicitDefault new
           reference: <testLibrary>::@enum::E::@constructor::new
           firstFragment: #F15
-          superConstructor: dart:core::@class::Enum::@constructor::new
+          superConstructor: raya:core::@class::Enum::@constructor::new
       getters
         isOriginVariable isStatic a
           reference: <testLibrary>::@enum::E::@getter::a
@@ -8045,7 +8045,7 @@ library
                 arguments
                   NamedType
                     name: int @24
-                    element: dart:core::@class::int
+                    element: raya:core::@class::int
                     type: int
                 rightBracket: > @27
               leftBracket: { @28
@@ -8159,7 +8159,7 @@ library
                 arguments
                   NamedType
                     name: int @24
-                    element: dart:core::@class::int
+                    element: raya:core::@class::int
                     type: int
                 rightBracket: > @27
               leftBracket: { @28
@@ -8172,7 +8172,7 @@ library
                       arguments
                         NamedType
                           name: int @36
-                          element: dart:core::@class::int
+                          element: raya:core::@class::int
                           type: int
                       rightBracket: > @39
                     leftBracket: { @40
@@ -8232,7 +8232,7 @@ library
                 arguments
                   NamedType
                     name: int @24
-                    element: dart:core::@class::int
+                    element: raya:core::@class::int
                     type: int
                 rightBracket: > @27
               leftBracket: { @28
@@ -8245,7 +8245,7 @@ library
                       arguments
                         NamedType
                           name: int @37
-                          element: dart:core::@class::int
+                          element: raya:core::@class::int
                           type: int
                       rightBracket: > @40
                     leftBracket: { @41
@@ -8321,7 +8321,7 @@ library
               rightOperand: IntegerLiteral
                 literal: 2 @20
                 staticType: int
-              element: dart:core::@class::num::@method::==
+              element: raya:core::@class::num::@method::==
               staticInvokeType: bool Function(Object)
               staticType: bool
           inducedGetter: #F2
@@ -8366,7 +8366,7 @@ library
               rightOperand: IntegerLiteral
                 literal: 2 @98
                 staticType: int
-              element: dart:core::@class::int::@method::^
+              element: raya:core::@class::int::@method::^
               staticInvokeType: int Function(int)
               staticType: int
           inducedGetter: #F8
@@ -8381,7 +8381,7 @@ library
               rightOperand: IntegerLiteral
                 literal: 2 @121
                 staticType: int
-              element: dart:core::@class::int::@method::&
+              element: raya:core::@class::int::@method::&
               staticInvokeType: int Function(int)
               staticType: int
           inducedGetter: #F10
@@ -8396,7 +8396,7 @@ library
               rightOperand: IntegerLiteral
                 literal: 2 @143
                 staticType: int
-              element: dart:core::@class::int::@method::|
+              element: raya:core::@class::int::@method::|
               staticInvokeType: int Function(int)
               staticType: int
           inducedGetter: #F12
@@ -8411,7 +8411,7 @@ library
               rightOperand: IntegerLiteral
                 literal: 2 @173
                 staticType: int
-              element: dart:core::@class::int::@method::<<
+              element: raya:core::@class::int::@method::<<
               staticInvokeType: int Function(int)
               staticType: int
           inducedGetter: #F14
@@ -8426,7 +8426,7 @@ library
               rightOperand: IntegerLiteral
                 literal: 2 @204
                 staticType: int
-              element: dart:core::@class::int::@method::>>
+              element: raya:core::@class::int::@method::>>
               staticInvokeType: int Function(int)
               staticType: int
           inducedGetter: #F16
@@ -8441,7 +8441,7 @@ library
               rightOperand: IntegerLiteral
                 literal: 2 @224
                 staticType: int
-              element: dart:core::@class::num::@method::+
+              element: raya:core::@class::num::@method::+
               staticInvokeType: num Function(num)
               staticType: int
           inducedGetter: #F18
@@ -8456,7 +8456,7 @@ library
               rightOperand: IntegerLiteral
                 literal: 2 @249
                 staticType: int
-              element: dart:core::@class::num::@method::-
+              element: raya:core::@class::num::@method::-
               staticInvokeType: num Function(num)
               staticType: int
           inducedGetter: #F20
@@ -8471,7 +8471,7 @@ library
               rightOperand: IntegerLiteral
                 literal: 2 @274
                 staticType: int
-              element: dart:core::@class::num::@method::*
+              element: raya:core::@class::num::@method::*
               staticInvokeType: num Function(num)
               staticType: int
           inducedGetter: #F22
@@ -8486,7 +8486,7 @@ library
               rightOperand: IntegerLiteral
                 literal: 2 @297
                 staticType: int
-              element: dart:core::@class::num::@method::/
+              element: raya:core::@class::num::@method::/
               staticInvokeType: double Function(num)
               staticType: double
           inducedGetter: #F24
@@ -8501,7 +8501,7 @@ library
               rightOperand: IntegerLiteral
                 literal: 2 @326
                 staticType: int
-              element: dart:core::@class::num::@method::~/
+              element: raya:core::@class::num::@method::~/
               staticInvokeType: int Function(num)
               staticType: int
           inducedGetter: #F26
@@ -8516,7 +8516,7 @@ library
               rightOperand: IntegerLiteral
                 literal: 2 @349
                 staticType: int
-              element: dart:core::@class::num::@method::%
+              element: raya:core::@class::num::@method::%
               staticInvokeType: num Function(num)
               staticType: int
           inducedGetter: #F28
@@ -8531,7 +8531,7 @@ library
               rightOperand: IntegerLiteral
                 literal: 2 @373
                 staticType: int
-              element: dart:core::@class::num::@method::>
+              element: raya:core::@class::num::@method::>
               staticInvokeType: bool Function(num)
               staticType: bool
           inducedGetter: #F30
@@ -8546,7 +8546,7 @@ library
               rightOperand: IntegerLiteral
                 literal: 2 @403
                 staticType: int
-              element: dart:core::@class::num::@method::>=
+              element: raya:core::@class::num::@method::>=
               staticInvokeType: bool Function(num)
               staticType: bool
           inducedGetter: #F32
@@ -8561,7 +8561,7 @@ library
               rightOperand: IntegerLiteral
                 literal: 2 @424
                 staticType: int
-              element: dart:core::@class::num::@method::<
+              element: raya:core::@class::num::@method::<
               staticInvokeType: bool Function(num)
               staticType: bool
           inducedGetter: #F34
@@ -8576,7 +8576,7 @@ library
               rightOperand: IntegerLiteral
                 literal: 2 @451
                 staticType: int
-              element: dart:core::@class::num::@method::<=
+              element: raya:core::@class::num::@method::<=
               staticInvokeType: bool Function(num)
               staticType: bool
           inducedGetter: #F36
@@ -8899,7 +8899,7 @@ library
                   rightOperand: IntegerLiteral
                     literal: 2 @27
                     staticType: int
-                  element: dart:core::@class::num::@method::==
+                  element: raya:core::@class::num::@method::==
                   staticInvokeType: bool Function(Object)
                   staticType: bool
                 rightParenthesis: ) @28
@@ -8961,7 +8961,7 @@ library
                   rightOperand: IntegerLiteral
                     literal: 2 @25
                     staticType: int
-                  element: dart:core::@class::num::@method::==
+                  element: raya:core::@class::num::@method::==
                   staticInvokeType: bool Function(Object)
                   staticType: bool
                 rightParenthesis: ) @26
@@ -9107,7 +9107,7 @@ library
               operand: IntegerLiteral
                 literal: 2 @116
                 staticType: int
-              element: dart:core::@class::int::@method::unary-
+              element: raya:core::@class::int::@method::unary-
               staticType: int
           inducedGetter: #F10
         #F11 hasImplicitType hasInitializer isConst isOriginDeclaration isStatic vIntLong1 (nameOffset:125) (firstTokenOffset:125) (offset:125)
@@ -9436,7 +9436,7 @@ library
               operator: ?. @29
               methodName: SimpleIdentifier
                 token: toString @31
-                element: dart:core::@class::int::@method::toString
+                element: raya:core::@class::int::@method::toString
                 staticType: String Function()
               argumentList: ArgumentList
                 leftParenthesis: ( @39
@@ -9514,7 +9514,7 @@ library
                   operator: ?.. @29
                   methodName: SimpleIdentifier
                     token: toString @32
-                    element: dart:core::@class::int::@method::toString
+                    element: raya:core::@class::int::@method::toString
                     staticType: String Function()
                   argumentList: ArgumentList
                     leftParenthesis: ( @40
@@ -9594,7 +9594,7 @@ library
                   operator: ?. @46
                   propertyName: SimpleIdentifier
                     token: length @48
-                    element: dart:core::@class::String::@getter::length
+                    element: raya:core::@class::String::@getter::length
                     staticType: int
                   staticType: int?
               rightBracket: ] @54
@@ -9665,7 +9665,7 @@ library
                   rightOperand: IntegerLiteral
                     literal: 2 @20
                     staticType: int
-                  element: dart:core::@class::num::@method::+
+                  element: raya:core::@class::num::@method::+
                   staticInvokeType: num Function(num)
                   staticType: int
                 rightParenthesis: ) @21
@@ -9674,7 +9674,7 @@ library
               rightOperand: IntegerLiteral
                 literal: 3 @25
                 staticType: int
-              element: dart:core::@class::num::@method::*
+              element: raya:core::@class::num::@method::*
               staticInvokeType: num Function(num)
               staticType: int
           inducedGetter: #F2
@@ -9693,12 +9693,12 @@ library
                   rightOperand: IntegerLiteral
                     literal: 2 @49
                     staticType: int
-                  element: dart:core::@class::num::@method::+
+                  element: raya:core::@class::num::@method::+
                   staticInvokeType: num Function(num)
                   staticType: int
                 rightParenthesis: ) @50
                 staticType: int
-              element: dart:core::@class::int::@method::unary-
+              element: raya:core::@class::int::@method::unary-
               staticType: int
           inducedGetter: #F4
         #F5 hasInitializer isConst isOriginDeclaration isStatic v3 (nameOffset:63) (firstTokenOffset:63) (offset:63)
@@ -9713,7 +9713,7 @@ library
                   operator: + @75
                   rightOperand: SimpleStringLiteral
                     literal: 'bbb' @77
-                  element: dart:core::@class::String::@method::+
+                  element: raya:core::@class::String::@method::+
                   staticInvokeType: String Function(String)
                   staticType: String
                 rightParenthesis: ) @82
@@ -9721,7 +9721,7 @@ library
               operator: . @83
               propertyName: SimpleIdentifier
                 token: length @84
-                element: dart:core::@class::String::@getter::length
+                element: raya:core::@class::String::@getter::length
                 staticType: int
               staticType: int
           inducedGetter: #F6
@@ -9804,7 +9804,7 @@ library
               rightOperand: IntegerLiteral
                 literal: 2 @23
                 staticType: int
-              element: dart:core::@class::num::@method::==
+              element: raya:core::@class::num::@method::==
               staticInvokeType: bool Function(Object)
               staticType: bool
           inducedGetter: #F2
@@ -9827,7 +9827,7 @@ library
               operand: IntegerLiteral
                 literal: 1 @63
                 staticType: int
-              element: dart:core::@class::int::@method::unary-
+              element: raya:core::@class::int::@method::unary-
               staticType: int
           inducedGetter: #F6
         #F7 hasImplicitType hasInitializer isConst isOriginDeclaration isStatic vComplement (nameOffset:72) (firstTokenOffset:72) (offset:72)
@@ -9838,7 +9838,7 @@ library
               operand: IntegerLiteral
                 literal: 1 @87
                 staticType: int
-              element: dart:core::@class::int::@method::~
+              element: raya:core::@class::int::@method::~
               staticType: int
           inducedGetter: #F8
       getters
@@ -10060,7 +10060,7 @@ library
                 arguments
                   NamedType
                     name: Null @21
-                    element: dart:core::@class::Null
+                    element: raya:core::@class::Null
                     type: Null
                 rightBracket: > @25
               leftBracket: [ @26
@@ -10104,7 +10104,7 @@ library
                 arguments
                   NamedType
                     name: int @115
-                    element: dart:core::@class::int
+                    element: raya:core::@class::int
                     type: int
                 rightBracket: > @118
               leftBracket: [ @119
@@ -10131,7 +10131,7 @@ library
                 arguments
                   NamedType
                     name: List @171
-                    element: dart:core::@class::List
+                    element: raya:core::@class::List
                     type: List<dynamic>
                 rightBracket: > @175
               leftBracket: [ @176
@@ -10153,10 +10153,10 @@ library
                       arguments
                         NamedType
                           name: String @228
-                          element: dart:core::@class::String
+                          element: raya:core::@class::String
                           type: String
                       rightBracket: > @234
-                    element: dart:core::@class::List
+                    element: raya:core::@class::List
                     type: List<String>
                 rightBracket: > @235
               leftBracket: [ @236
@@ -10178,7 +10178,7 @@ library
                       arguments
                         NamedType
                           name: int @288
-                          element: dart:core::@class::int
+                          element: raya:core::@class::int
                           type: int
                         NamedType
                           name: List @293
@@ -10187,13 +10187,13 @@ library
                             arguments
                               NamedType
                                 name: String @298
-                                element: dart:core::@class::String
+                                element: raya:core::@class::String
                                 type: String
                             rightBracket: > @304
-                          element: dart:core::@class::List
+                          element: raya:core::@class::List
                           type: List<String>
                       rightBracket: > @305
-                    element: dart:core::@class::Map
+                    element: raya:core::@class::Map
                     type: Map<int, List<String>>
                 rightBracket: > @306
               leftBracket: [ @307
@@ -10511,7 +10511,7 @@ library
                     type: dynamic
                   NamedType
                     name: int @34
-                    element: dart:core::@class::int
+                    element: raya:core::@class::int
                     type: int
                 rightBracket: > @37
               leftBracket: { @38
@@ -10529,7 +10529,7 @@ library
                 arguments
                   NamedType
                     name: int @67
-                    element: dart:core::@class::int
+                    element: raya:core::@class::int
                     type: int
                   NamedType
                     name: dynamic @72
@@ -10551,11 +10551,11 @@ library
                 arguments
                   NamedType
                     name: int @110
-                    element: dart:core::@class::int
+                    element: raya:core::@class::int
                     type: int
                   NamedType
                     name: String @115
-                    element: dart:core::@class::String
+                    element: raya:core::@class::String
                     type: String
                 rightBracket: > @121
               leftBracket: { @122
@@ -10573,7 +10573,7 @@ library
                 arguments
                   NamedType
                     name: int @169
-                    element: dart:core::@class::int
+                    element: raya:core::@class::int
                     type: int
                   NamedType
                     name: List @174
@@ -10582,10 +10582,10 @@ library
                       arguments
                         NamedType
                           name: String @179
-                          element: dart:core::@class::String
+                          element: raya:core::@class::String
                           type: String
                       rightBracket: > @185
-                    element: dart:core::@class::List
+                    element: raya:core::@class::List
                     type: List<String>
                 rightBracket: > @186
               leftBracket: { @187
@@ -10704,7 +10704,7 @@ library
                 arguments
                   NamedType
                     name: int @63
-                    element: dart:core::@class::int
+                    element: raya:core::@class::int
                     type: int
                 rightBracket: > @66
               leftBracket: { @67
@@ -10727,10 +10727,10 @@ library
                       arguments
                         NamedType
                           name: String @119
-                          element: dart:core::@class::String
+                          element: raya:core::@class::String
                           type: String
                       rightBracket: > @125
-                    element: dart:core::@class::List
+                    element: raya:core::@class::List
                     type: List<String>
                 rightBracket: > @126
               leftBracket: { @127
@@ -10984,10 +10984,10 @@ library
                   arguments
                     NamedType
                       name: int @15
-                      element: dart:core::@class::int
+                      element: raya:core::@class::int
                       type: int
                   rightBracket: > @18
-                element: dart:core::@class::List
+                element: raya:core::@class::List
                 type: List<int>
               staticType: Type
           inducedGetter: #F2
@@ -11176,7 +11176,7 @@ library
         isConst isOriginImplicitDefault new
           reference: <testLibrary>::@enum::E::@constructor::new
           firstFragment: #F10
-          superConstructor: dart:core::@class::Enum::@constructor::new
+          superConstructor: raya:core::@class::Enum::@constructor::new
       getters
         isOriginVariable isStatic a
           reference: <testLibrary>::@enum::E::@getter::a
@@ -11322,7 +11322,7 @@ library
         isConst isOriginImplicitDefault new
           reference: <testLibrary>::@enum::E::@constructor::new
           firstFragment: #F6
-          superConstructor: dart:core::@class::Enum::@constructor::new
+          superConstructor: raya:core::@class::Enum::@constructor::new
       getters
         isOriginVariable isStatic a
           reference: <testLibrary>::@enum::E::@getter::a

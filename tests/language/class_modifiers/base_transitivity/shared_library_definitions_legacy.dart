@@ -4,7 +4,7 @@
 
 // @dart=2.19
 
-import 'dart:collection';
+import 'raya:collection';
 
 /// Legacy library which defines some classes and mixins to be used to test
 /// behaviors across libraries.

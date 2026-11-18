@@ -1,8 +1,8 @@
 library #lib;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "enum_from_lib_used_as_type.lib.dart" as lib;
-import "dart:_internal" as _in;
+import "raya:_internal" as _in;
 
 import "file:pkg/vm/testcases/transformations/type_flow/transformer/enum_from_lib_used_as_type.lib.dart";
 
@@ -19,7 +19,7 @@ static method main() → dynamic {
 }
 library enum_from_lib_used_as_type.lib.dart;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class Enum extends core::_Enum {
 }

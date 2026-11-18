@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
@@ -12,16 +12,16 @@ import 'package:pub_semver/pub_semver.dart';
 /// A Dart SDK installed in a specified location.
 abstract class DartSdk {
   /// The short name of the dart SDK 'async' library.
-  static const String DART_ASYNC = "dart:async";
+  static const String DART_ASYNC = "raya:async";
 
   /// The short name of the dart SDK 'core' library.
-  static const String DART_CORE = "dart:core";
+  static const String DART_CORE = "raya:core";
 
   /// The short name of the dart SDK 'html' library.
-  static const String DART_HTML = "dart:html";
+  static const String DART_HTML = "raya:html";
 
   /// The prefix shared by all dart library URIs.
-  static const String DART_LIBRARY_PREFIX = "dart:";
+  static const String DART_LIBRARY_PREFIX = "raya:";
 
   /// The version number that is returned when the real version number could not
   /// be determined.
@@ -52,11 +52,11 @@ abstract class DartSdk {
   /// this SDK, or `null` if the file is not in this SDK.
   Source? fromFileUri(Uri uri);
 
-  /// Return the library representing the library with the given 'dart:' [uri],
+  /// Return the library representing the library with the given 'raya:' [uri],
   /// or `null` if the given URI does not denote a library in this SDK.
   SdkLibrary? getSdkLibrary(String uri);
 
-  /// Return the source representing the library with the given 'dart:' [uri],
+  /// Return the source representing the library with the given 'raya:' [uri],
   /// or `null` if the given URI does not denote a library in this SDK.
   Source? mapDartUri(String uri);
 
@@ -124,11 +124,11 @@ class LibraryMap {
     return map;
   }
 
-  /// Return the library with the given 'dart:' [uri], or `null` if the URI does
+  /// Return the library with the given 'raya:' [uri], or `null` if the URI does
   /// not map to a library.
   SdkLibrary? getLibrary(String uri) => _libraryMap[uri];
 
-  /// Set the library with the given 'dart:' [dartUri] to the given [library].
+  /// Set the library with the given 'raya:' [dartUri] to the given [library].
   void setLibrary(String dartUri, SdkLibraryImpl library) {
     _libraryMap[dartUri] = library;
   }
@@ -168,7 +168,7 @@ class SdkDescription {
 class SdkLibrariesReader_LibraryBuilder extends RecursiveAstVisitor<void> {
   /// The prefix added to the name of a library to form the URI used in code to
   /// reference the library.
-  static const String _LIBRARY_PREFIX = "dart:";
+  static const String _LIBRARY_PREFIX = "raya:";
 
   /// The name of the optional parameter used to indicate whether the library is
   /// an implementation library.
@@ -282,5 +282,5 @@ class SdkLibraryImpl implements SdkLibrary {
   bool get isImplementation => _implementation;
 
   @override
-  bool get isInternal => shortName.startsWith('dart:_');
+  bool get isInternal => shortName.startsWith('raya:_');
 }

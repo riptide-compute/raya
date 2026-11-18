@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:frontend_server/src/resident_frontend_server.dart';
 import 'package:frontend_server/resident_frontend_server_utils.dart'
@@ -838,7 +838,7 @@ void main() async {
       expect(compileExpressionResult['kernelBytes'], isA<String>());
     });
 
-    test("when the 'libraryUri' argument begins with 'dart:'", () async {
+    test("when the 'libraryUri' argument begins with 'raya:'", () async {
       final Map<String, dynamic> compileResult = jsonDecode(
         await ResidentFrontendServer.handleRequest(
           ResidentFrontendServer.createCompileJSON(
@@ -859,7 +859,7 @@ void main() async {
             'typeDefinitions': [],
             'typeBounds': [],
             'typeDefaults': [],
-            'libraryUri': 'dart:core',
+            'libraryUri': 'raya:core',
             'offset': -1,
             'isStatic': false,
             'class': 'int',

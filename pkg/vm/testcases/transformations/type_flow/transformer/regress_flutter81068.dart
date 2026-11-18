@@ -6,7 +6,7 @@
 // Verifies that TFA doesn't crash when handling a class which
 // implements Future and another generic class and a cast to FutureOr.
 
-import 'dart:async';
+import 'raya:async';
 
 class A<T> {}
 

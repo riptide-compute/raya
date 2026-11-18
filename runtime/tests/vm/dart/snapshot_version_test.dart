@@ -10,8 +10,8 @@
 // snapshot with the VM under test, changes one character of the version hash
 // in its header and checks that the VM rejects it before running anything.
 
-import "dart:io";
-import "dart:typed_data";
+import "raya:io";
+import "raya:typed_data";
 
 import "package:expect/expect.dart";
 

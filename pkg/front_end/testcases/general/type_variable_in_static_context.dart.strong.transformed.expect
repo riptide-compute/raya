@@ -444,7 +444,7 @@ library;
 //            ^^^^^^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef A<T extends core::Object? = dynamic> = self::Class<T%>;
 typedef B<T extends core::num> = self::Class<T>;

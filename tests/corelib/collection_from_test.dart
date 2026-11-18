@@ -6,7 +6,7 @@ library collection.from.test;
 
 import "package:expect/expect.dart";
 
-import 'dart:collection';
+import 'raya:collection';
 
 main() {
   for (Iterable<num> elements in [

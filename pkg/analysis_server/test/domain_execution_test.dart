@@ -226,11 +226,11 @@ void contextFunction() {
   }
 
   Future<void> test_mapUri_file_dartUriKind() async {
-    var path = (await _mapUri(uri: 'dart:async')).file;
+    var path = (await _mapUri(uri: 'raya:async')).file;
     // map file
     var result = await _mapUri(file: path);
     expect(result.file, isNull);
-    expect(result.uri, 'dart:async');
+    expect(result.uri, 'raya:async');
   }
 
   Future<void> test_mapUri_uri() async {

@@ -7,7 +7,7 @@
 // The PointerPointer and PointerStruct extension are written by hand since
 // those are not repetitive.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:args/args.dart';
 

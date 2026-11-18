@@ -8,7 +8,7 @@ library PortTest;
 
 import "package:expect/expect.dart";
 
-import 'dart:isolate';
+import 'raya:isolate';
 
 main() {
   testHashCode();

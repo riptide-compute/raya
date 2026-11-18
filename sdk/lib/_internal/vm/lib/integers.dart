@@ -165,7 +165,7 @@ abstract final class _IntegerImplementation implements int {
 
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   int get trailingZeroBitCount {
     final int v = this;
     return ((v - 1) & ~v).oneBitCount;
@@ -173,7 +173,7 @@ abstract final class _IntegerImplementation implements int {
 
   @pragma("vm:recognized", "other")
   @pragma("vm:prefer-inline")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   int get oneBitCount {
     int v = this;
     v = v - ((v >>> 1) & 0x5555555555555555);
@@ -541,12 +541,12 @@ final class _Smi extends _IntegerImplementation {
   int get _identityHashCode => hashCode;
 
   @pragma("vm:recognized", "graph-intrinsic")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:disable-unboxed-parameters")
   @pragma("vm:external-name", "Smi_bitNegate")
   external int operator ~();
   @pragma("vm:recognized", "asm-intrinsic")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:external-name", "Smi_bitLength")
   external int get bitLength;
 
@@ -744,7 +744,7 @@ final class _Mint extends _IntegerImplementation {
   int get _identityHashCode => hashCode;
   @pragma("vm:external-name", "Mint_bitNegate")
   external int operator ~();
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:external-name", "Mint_bitLength")
   external int get bitLength;
 }

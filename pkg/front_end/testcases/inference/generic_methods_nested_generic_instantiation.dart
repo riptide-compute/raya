@@ -4,7 +4,7 @@
 
 library test;
 
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 class Trace {
   List<Frame> frames = [];

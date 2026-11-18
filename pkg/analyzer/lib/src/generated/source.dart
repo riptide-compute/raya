@@ -10,7 +10,7 @@ import 'package:analyzer/src/generated/sdk.dart' show DartSdk;
 /// Instances of the class `DartUriResolver` resolve `dart` URI's.
 class DartUriResolver extends UriResolver {
   /// The name of the `dart` scheme.
-  static String DART_SCHEME = "dart";
+  static String DART_SCHEME = "raya";
 
   /// The Dart SDK against which URI's are to be resolved.
   final DartSdk _sdk;

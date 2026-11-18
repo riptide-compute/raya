@@ -2,12 +2,12 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:developer';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:developer';
 // TODO: https://github.com/dart-lang/webdev/issues/2508
 // ignore: deprecated_member_use
-import 'dart:html';
+import 'raya:html';
 
 void main() {
   print('Initial Print');

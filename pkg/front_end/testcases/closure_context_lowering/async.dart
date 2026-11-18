@@ -4,7 +4,7 @@
 
 // Copied from pkg/dart2bytecode/testcases/async.dart
 
-import 'dart:async';
+import 'raya:async';
 
 Future<int> foo() async => 42;
 

@@ -20,7 +20,7 @@
 
 // Dart test for using a built-in identifier as a library prefix.
 
-import "dart:core" // Fine unless imported with a built-in identifier as prefix.
+import "raya:core" // Fine unless imported with a built-in identifier as prefix.
 deferred as abstract //    //# deferred-abstract: syntax error
 deferred as as //          //# deferred-as: syntax error
 deferred as covariant //   //# deferred-covariant: syntax error

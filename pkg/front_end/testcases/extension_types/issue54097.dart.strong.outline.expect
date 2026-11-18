@@ -93,7 +93,7 @@ library;
 //                    ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef F1<unrelated X extends invalid-type = self::E1<dynamic>% /* erasure=dynamic, declared=! */> = core::int;
 typedef G1 = <X extends invalid-type = dynamic>() → void;

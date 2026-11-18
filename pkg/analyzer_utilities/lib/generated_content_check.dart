@@ -1,5 +1,5 @@
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:analyzer_utilities/tools.dart';
 import 'package:package_config/package_config.dart';

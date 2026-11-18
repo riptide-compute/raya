@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "main_lib1.dart" as mai;
 import "main_lib2.dart" as mai2;
 
@@ -141,7 +141,7 @@ static method method3(self::Main1 main1, self::Main2 main2, mai::Lib1a lib1a, ma
 
 library;
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 import "main.dart" as self;
 import "main_lib2.dart" as mai2;
 
@@ -282,7 +282,7 @@ static method method3(self::Main1 main1, self::Main2 main2, mai::Lib1a lib1a, ma
 
 library;
 import self as mai2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Lib2 extends core::_Enum /*isEnum*/  {
   enum-element static const field mai2::Lib2 a = #C15;

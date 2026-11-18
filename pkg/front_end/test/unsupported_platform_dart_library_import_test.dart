@@ -14,16 +14,16 @@ import 'package:front_end/src/testing/compiler_common.dart' show compileScript;
 import 'package:kernel/target/targets.dart';
 
 const String testSource = '''
-import 'dart:async';
-import 'dart:ffi';
-import 'dart:html';
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:ffi';
+import 'raya:html';
+import 'raya:io';
+import 'raya:isolate';
 
 main() {}
 ''';
 
-/// Check that a warning is reported for imports of platform-specific dart:*
+/// Check that a warning is reported for imports of platform-specific raya:*
 /// libraries when includeUnsupportedPlatformLibraryStubs is true.
 Future<void> testUnsupportedPlatformImportWarning() async {
   var unsupportedLibraryUris = <String>[];
@@ -47,10 +47,10 @@ Future<void> testUnsupportedPlatformImportWarning() async {
     }
     ..environmentDefines = {};
   await compileScript(testSource, options: options);
-  Expect.listEquals(unsupportedLibraryUris, ['dart:ffi']);
+  Expect.listEquals(unsupportedLibraryUris, ['raya:ffi']);
 }
 
-/// Check that an error is reported for imports of platform-specific dart:*
+/// Check that an error is reported for imports of platform-specific raya:*
 /// libraries when includeUnsupportedPlatformLibraryStubs is false.
 Future<void> testUnsupportedPlatformImportError() async {
   var unsupportedLibraryUris = <String>[];
@@ -72,7 +72,7 @@ Future<void> testUnsupportedPlatformImportError() async {
     }
     ..environmentDefines = {};
   await compileScript(testSource, options: options);
-  Expect.listEquals(unsupportedLibraryUris, ['dart:ffi']);
+  Expect.listEquals(unsupportedLibraryUris, ['raya:ffi']);
 }
 
 void main() {

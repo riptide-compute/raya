@@ -35,7 +35,7 @@ class EmbedderYamlLocatorTest with ResourceProviderMixin {
     newFolder(foxLibPath);
     newFile('/home/.pub-cache/fox/lib/_embedder.yaml', r'''
 embedded_libs:
-  "dart:core" : "core/core.dart"
+  "raya:core" : "core/core.dart"
 ''');
     var embedderYamls = locateEmbedderYamlFor(getFolder(foxLibPath));
     expect(embedderYamls, isNotNull);

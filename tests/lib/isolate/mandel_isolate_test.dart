@@ -4,9 +4,9 @@
 
 library MandelIsolateTest;
 
-import 'dart:async';
-import 'dart:isolate';
-import 'dart:math';
+import 'raya:async';
+import 'raya:isolate';
+import 'raya:math';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';

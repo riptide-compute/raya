@@ -36,7 +36,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -86,7 +86,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -121,7 +121,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -156,7 +156,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -446,7 +446,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -503,7 +503,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -604,7 +604,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -657,7 +657,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -759,12 +759,12 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
     type: C<int>
-  correspondingParameter: dart:core::@class::Object::@method::==::@formalParameter::other
+  correspondingParameter: raya:core::@class::Object::@method::==::@formalParameter::other
   staticType: Type
 ''');
   }
@@ -784,7 +784,7 @@ TypeLiteral
     name: C
     element: <testLibrary>::@class::C
     type: C<dynamic>
-  correspondingParameter: dart:core::@class::Object::@method::==::@formalParameter::other
+  correspondingParameter: raya:core::@class::Object::@method::==::@formalParameter::other
   staticType: Type
 ''');
   }
@@ -814,12 +814,12 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
     type: C<int>
-  correspondingParameter: dart:core::@class::Object::@method::==::@formalParameter::other
+  correspondingParameter: raya:core::@class::Object::@method::==::@formalParameter::other
   staticType: Type
 ''');
   }
@@ -846,7 +846,7 @@ TypeLiteral
     name: C
     element: package:test/a.dart::@class::C
     type: C<dynamic>
-  correspondingParameter: dart:core::@class::Object::@method::==::@formalParameter::other
+  correspondingParameter: raya:core::@class::Object::@method::==::@formalParameter::other
   staticType: Type
 ''');
   }
@@ -933,7 +933,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -967,7 +967,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -1064,7 +1064,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -1097,7 +1097,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -1123,7 +1123,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -1156,7 +1156,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -1318,7 +1318,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -1367,7 +1367,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -1437,7 +1437,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -1499,7 +1499,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -2460,7 +2460,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -2509,7 +2509,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -2695,7 +2695,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -2724,7 +2724,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -2760,7 +2760,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -2794,7 +2794,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -3019,7 +3019,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -3068,7 +3068,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -3119,7 +3119,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -3148,7 +3148,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -3184,7 +3184,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -3218,7 +3218,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -3243,7 +3243,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -3292,7 +3292,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -3513,7 +3513,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -3552,7 +3552,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -3752,7 +3752,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -3805,7 +3805,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -4063,7 +4063,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -4095,7 +4095,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -4134,7 +4134,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -4173,7 +4173,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -4355,7 +4355,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -4408,7 +4408,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -4459,7 +4459,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -4508,7 +4508,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -4694,7 +4694,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -4723,7 +4723,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -4759,7 +4759,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -4793,7 +4793,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -4822,7 +4822,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -4858,7 +4858,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -5283,7 +5283,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -5310,7 +5310,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -5337,11 +5337,11 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -5370,7 +5370,7 @@ TypeLiteral
       arguments
         NamedType
           name: String
-          element: dart:core::@class::String
+          element: raya:core::@class::String
           type: String
       rightBracket: >
     element: <testLibrary>::@class::C
@@ -5419,7 +5419,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@class::C
@@ -5503,7 +5503,7 @@ TypeLiteral
 
   test_class_yieldStatement_expression_noPrefix() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 class C {}
 Stream<Type> f() async* {
   yield C;
@@ -5523,7 +5523,7 @@ TypeLiteral
 
   test_class_yieldStatement_expression_star_noPrefix() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 class C {}
 Stream<Type> f() async* {
   yield* C;
@@ -5548,7 +5548,7 @@ TypeLiteral
 class C {}
 ''');
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 import 'a.dart' as a;
 Stream<Type> f() async* {
   yield* a.C;
@@ -5577,7 +5577,7 @@ TypeLiteral
 class C<T> {}
 ''');
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 import 'a.dart' as a;
 Stream<Type> f() async* {
   yield a.C;
@@ -5680,7 +5680,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@typeAlias::CA
@@ -5709,7 +5709,7 @@ TypeLiteral
       arguments
         NamedType
           name: String
-          element: dart:core::@class::String
+          element: raya:core::@class::String
           type: String
       rightBracket: >
     element: <testLibrary>::@typeAlias::CA
@@ -5781,7 +5781,7 @@ TypeLiteral
       arguments
         NamedType
           name: String
-          element: dart:core::@class::String
+          element: raya:core::@class::String
           type: String
       rightBracket: >
     element: <testLibrary>::@typeAlias::CA
@@ -5817,7 +5817,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@typeAlias::CA
@@ -5870,7 +5870,7 @@ TypeLiteral
 
   test_dynamic_argumentList_argument_withPrefix() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 void f(core.Type t) {}
 void g() {
   f(core.dynamic);
@@ -5925,14 +5925,14 @@ TypeLiteral
     name: dynamic
     element: dynamic
     type: dynamic
-  correspondingParameter: dart:core::@class::Object::@method::==::@formalParameter::other
+  correspondingParameter: raya:core::@class::Object::@method::==::@formalParameter::other
   staticType: Type
 ''');
   }
 
   test_dynamic_binaryExpression_rightOperand_withPrefix() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 void f() {
   core.int == core.dynamic;
 }
@@ -5949,7 +5949,7 @@ TypeLiteral
     name: dynamic
     element: dynamic
     type: dynamic
-  correspondingParameter: dart:core::@class::Object::@method::==::@formalParameter::other
+  correspondingParameter: raya:core::@class::Object::@method::==::@formalParameter::other
   staticType: Type
 ''');
   }
@@ -5990,7 +5990,7 @@ TypeLiteral
 
   test_dynamic_expressionStatement_expression_noPrefix_explicitCore() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:core';
+import 'raya:core';
 
 void f() {
   dynamic;
@@ -6028,7 +6028,7 @@ TypeLiteral
 
   test_dynamic_expressionStatement_expression_withPrefix_explicitCore() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:core' as core;
+import 'raya:core' as core;
 
 void f() {
   core.dynamic;
@@ -6068,7 +6068,7 @@ TypeLiteral
 
   test_dynamic_listLiteral_elements_withPrefix() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 var l = [core.dynamic];
 ''');
 
@@ -6162,7 +6162,7 @@ TypeLiteral
 
   test_dynamic_returnStatement_expression_withPrefix() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 core.Type f() {
   return core.dynamic;
 }
@@ -6219,7 +6219,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -6228,7 +6228,7 @@ FunctionReference
 
   test_dynamic_variableDeclaration_initializer_withPrefix() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 var t = core.dynamic;
 ''');
 
@@ -6304,7 +6304,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@extensionType::A
@@ -6353,7 +6353,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@extensionType::A
@@ -6431,7 +6431,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@mixin::M
@@ -6480,7 +6480,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@mixin::M
@@ -6535,7 +6535,7 @@ TypeLiteral
 
   test_never_argumentList_argument_withPrefix_notInstantiated() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 void f(core.Type t) {}
 void g() {
   f(core.Never);
@@ -6560,7 +6560,7 @@ TypeLiteral
 
   test_never_argumentList_argument_withPrefix_notInstantiated_hasTypeArguments() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 void f(core.Object? x) {}
 void g() {
   f(core.Never<core.int>);
@@ -6592,7 +6592,7 @@ FunctionReference
           period: .
           element: <testLibraryFragment>::@prefix::core
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   correspondingParameter: <testLibrary>::@function::f::@formalParameter::x
@@ -6602,7 +6602,7 @@ FunctionReference
 
   test_never_argumentList_argument_withPrefix_notInstantiated_parenthesized() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 void f(core.Type t) {}
 void g() {
   f((core.Never));
@@ -6626,7 +6626,7 @@ TypeLiteral
 
   test_never_binaryExpression_rightOperand_ifNull_withPrefix_notInstantiated() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 core.Object? x;
 var y = x ?? core.Never;
 ''');
@@ -6661,14 +6661,14 @@ TypeLiteral
     name: Never
     element: Never
     type: Never
-  correspondingParameter: dart:core::@class::Object::@method::==::@formalParameter::other
+  correspondingParameter: raya:core::@class::Object::@method::==::@formalParameter::other
   staticType: Type
 ''');
   }
 
   test_never_binaryExpression_rightOperand_withPrefix_notInstantiated() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 void f() {
   core.int == core.Never;
 }
@@ -6685,14 +6685,14 @@ TypeLiteral
     name: Never
     element: Never
     type: Never
-  correspondingParameter: dart:core::@class::Object::@method::==::@formalParameter::other
+  correspondingParameter: raya:core::@class::Object::@method::==::@formalParameter::other
   staticType: Type
 ''');
   }
 
   test_never_conditionalExpression_elseExpression_withPrefix_notInstantiated() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 core.bool b = true;
 var y = b ? core.int : core.Never;
 ''');
@@ -6714,7 +6714,7 @@ TypeLiteral
 
   test_never_conditionalExpression_thenExpression_withPrefix_notInstantiated() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 core.bool b = true;
 var y = b ? core.Never : core.int;
 ''');
@@ -6770,7 +6770,7 @@ TypeLiteral
 
   test_never_listLiteral_elements_withPrefix_notInstantiated() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 var l = [core.Never];
 ''');
 
@@ -6791,7 +6791,7 @@ TypeLiteral
 
   test_never_listLiteral_ifElement_withPrefix_notInstantiated() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 core.bool b = true;
 var l = [if (b) core.Never];
 ''');
@@ -6813,7 +6813,7 @@ TypeLiteral
 
   test_never_listLiteral_nullAwareSpread_withPrefix_notInstantiated() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 var l = [...?core.Never];
 //       ^^^^
 // [diag.invalidNullAwareOperator] The receiver can't be null, so the null-aware operator '?...' is unnecessary.
@@ -6838,7 +6838,7 @@ TypeLiteral
 
   test_never_listLiteral_spread_withPrefix_notInstantiated() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 var l = [...core.Never];
 //          ^^^^^^^^^^
 // [diag.notIterableSpread] Spread elements in list or set literals must implement 'Iterable'.
@@ -6879,7 +6879,7 @@ TypeLiteral
 
   test_never_returnStatement_expression_withPrefix_notInstantiated() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 core.Type f() {
   return core.Never;
 }
@@ -6902,7 +6902,7 @@ TypeLiteral
 
   test_never_setLiteral_ifElement_else_withPrefix_notInstantiated() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 core.Set<core.Object> f(core.bool b) {
   return {if (b) core.int else core.Never};
 }
@@ -6959,7 +6959,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -6968,7 +6968,7 @@ FunctionReference
 
   test_never_variableDeclaration_initializer_withPrefix_notInstantiated() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 var t = core.Never;
 ''');
 
@@ -7098,7 +7098,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@typeAlias::Fn
@@ -7133,7 +7133,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@typeAlias::Fn
@@ -7177,7 +7177,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@typeAlias::Fn
@@ -7214,7 +7214,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@typeAlias::Fn
@@ -7249,7 +7249,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@typeAlias::Fn
@@ -7286,7 +7286,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@typeAlias::Fn
@@ -7321,7 +7321,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@typeAlias::Fn
@@ -7349,7 +7349,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@typeAlias::Fn
@@ -7379,7 +7379,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@typeAlias::Fn
@@ -7410,11 +7410,11 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         NamedType
           name: String
-          element: dart:core::@class::String
+          element: raya:core::@class::String
           type: String
       rightBracket: >
     element: <testLibrary>::@typeAlias::Fn
@@ -7446,7 +7446,7 @@ TypeLiteral
       arguments
         NamedType
           name: String
-          element: dart:core::@class::String
+          element: raya:core::@class::String
           type: String
       rightBracket: >
     element: <testLibrary>::@typeAlias::Fn
@@ -7499,7 +7499,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: package:test/a.dart::@typeAlias::Fn
@@ -7583,7 +7583,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   correspondingParameter: <testLibrary>::@class::C::@method::f::@formalParameter::x
@@ -7649,7 +7649,7 @@ TypeLiteral
     name: T
     element: #E0 T
     type: T
-  correspondingParameter: dart:core::@class::Object::@method::==::@formalParameter::other
+  correspondingParameter: raya:core::@class::Object::@method::==::@formalParameter::other
   staticType: Type
 ''');
   }
@@ -7945,7 +7945,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -7968,7 +7968,7 @@ TypeLiteral
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     element: <testLibrary>::@typeAlias::T

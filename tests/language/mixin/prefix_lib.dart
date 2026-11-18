@@ -4,7 +4,7 @@
 
 library mixin_prefix_lib;
 
-import "dart:convert" as convert;
+import "raya:convert" as convert;
 
 mixin MixinClass {
   String bar() => convert.jsonEncode({'a': 1});

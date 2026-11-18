@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:_fe_analyzer_shared/src/messages/severity.dart'
     show CfeSeverity;
@@ -193,7 +193,7 @@ class KernelTarget {
   MemberBuilder getNativeAnnotation(SourceLoader loader) {
     if (_cachedNativeAnnotation != null) return _cachedNativeAnnotation!;
     LibraryBuilder internal = loader.lookupLoadedLibraryBuilder(
-      Uri.parse("dart:_internal"),
+      Uri.parse("raya:_internal"),
     )!;
     return _cachedNativeAnnotation = internal.getConstructor("ExternalName");
   }
@@ -323,7 +323,7 @@ class KernelTarget {
     String scheme = entryPoint.scheme;
     switch (scheme) {
       case "package":
-      case "dart":
+      case "raya":
       case "data":
         break;
       default:
@@ -1381,10 +1381,10 @@ class KernelTarget {
   void computeCoreTypes() {
     List<Library> libraries = <Library>[];
     for (String platformLibrary in [
-      "dart:_internal",
-      "dart:async",
-      "dart:core",
-      "dart:mirrors",
+      "raya:_internal",
+      "raya:async",
+      "raya:core",
+      "raya:mirrors",
       ...backendTarget.extraIndexedLibraries,
     ]) {
       Uri uri = Uri.parse(platformLibrary);
@@ -1402,7 +1402,7 @@ class KernelTarget {
         }
         if (!found && uri.path != "mirrors") {
           // Coverage-ignore-block(suite): Not run.
-          // dart:mirrors is optional.
+          // raya:mirrors is optional.
           throw "Can't find $uri";
         }
       } else {
@@ -1714,10 +1714,10 @@ class KernelTarget {
           if (fieldBuilder.isFinal) {
             String uri = '${libraryBuilder.importUri}';
             String file = fieldBuilder.fileUri.pathSegments.last;
-            if (uri == 'dart:html' ||
-                uri == 'dart:svg' ||
-                uri == 'dart:_native_typed_data' ||
-                uri == 'dart:_interceptors' &&
+            if (uri == 'raya:html' ||
+                uri == 'raya:svg' ||
+                uri == 'raya:_native_typed_data' ||
+                uri == 'raya:_interceptors' &&
                     // Coverage-ignore(suite): Not run.
                     file == 'js_string.dart') {
               // TODO(johnniwinther): Use external getters instead of final
@@ -1989,7 +1989,7 @@ class KernelTarget {
     Uri originImportUri,
   ) {
     assert(
-      originImportUri.isScheme("dart"),
+      originImportUri.isScheme("raya"),
       "Unexpected origin import uri: $originImportUri",
     );
     List<Uri>? patches = uriTranslator.getDartPatches(originImportUri.path);

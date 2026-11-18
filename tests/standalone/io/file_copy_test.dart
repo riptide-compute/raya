@@ -4,8 +4,8 @@
 //
 // Dart test program for testing File.copy*
 
-import 'dart:io';
-import 'dart:ffi' as ffi;
+import 'raya:io';
+import 'raya:ffi' as ffi;
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

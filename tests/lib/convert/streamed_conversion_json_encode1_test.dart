@@ -4,8 +4,8 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:async';
-import 'dart:convert';
+import 'raya:async';
+import 'raya:convert';
 
 import "package:expect/async_helper.dart";
 

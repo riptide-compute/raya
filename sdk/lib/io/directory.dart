@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:io";
+part of "raya:io";
 
 /// A reference to a directory (or _folder_) on the file system.
 ///
@@ -32,7 +32,7 @@ part of "dart:io";
 /// named directory and all its necessary parent directories,
 /// if they do not already exist.
 /// ```dart
-/// import 'dart:io';
+/// import 'raya:io';
 ///
 /// void main() async {
 ///   // Creates dir/ and dir/subdir/.
@@ -49,7 +49,7 @@ part of "dart:io";
 /// The list method returns a [Stream] of [FileSystemEntity] objects.
 /// Listen on the stream to access each object as it is found:
 /// ```dart
-/// import 'dart:io';
+/// import 'raya:io';
 ///
 /// void main() async {
 ///   // Get the system temp directory.
@@ -76,7 +76,7 @@ part of "dart:io";
 /// the [exists] method, which determines whether the directory exists,
 /// returns a boolean value asynchronously using a [Future].
 /// ```dart
-/// import 'dart:io';
+/// import 'raya:io';
 ///
 /// void main() async {
 ///   final myDir = Directory('dir');

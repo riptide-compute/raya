@@ -5,9 +5,9 @@
 // This test ensures that certain core libraries are "empty" in product mode (thereby
 // ensuring the right conditional pragma annotations were used).
 
-import "dart:async";
-import "dart:io";
-import 'dart:typed_data';
+import "raya:async";
+import "raya:io";
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 // ignore: import_of_legacy_library_into_null_safe
@@ -52,14 +52,14 @@ Future main(List<String> args) async {
     new BinaryBuilderWithMetadata(bytes).readComponent(component);
 
     final libVmService = component.libraries.singleWhere(
-      (lib) => lib.importUri.toString() == 'dart:_vmservice',
+      (lib) => lib.importUri.toString() == 'raya:_vmservice',
     );
     Expect.isTrue(libVmService.procedures.isEmpty);
     Expect.isTrue(libVmService.classes.isEmpty);
     Expect.isTrue(libVmService.fields.isEmpty);
 
     final libVmServiceIo = component.libraries.singleWhere(
-      (lib) => lib.importUri.toString() == 'dart:vmservice_io',
+      (lib) => lib.importUri.toString() == 'raya:vmservice_io',
     );
     Expect.isTrue(libVmServiceIo.procedures.isEmpty);
     Expect.isTrue(libVmServiceIo.classes.isEmpty);

@@ -35,7 +35,7 @@ library;
 //            ^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class M1 extends core::Enum /*isMixinDeclaration*/  {
   final field core::int values;

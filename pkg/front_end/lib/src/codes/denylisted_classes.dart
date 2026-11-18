@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// List of special classes in dart:core that can't be subclassed.
+// List of special classes in raya:core that can't be subclassed.
 const List<String> denylistedCoreClasses = [
   "bool",
   "int",
@@ -13,7 +13,7 @@ const List<String> denylistedCoreClasses = [
   "Record",
 ];
 
-// List of special classes in dart:typed_data that can't be subclassed.
+// List of special classes in raya:typed_data that can't be subclassed.
 const List<String> denylistedTypedDataClasses = [
   "ByteBuffer",
   "ByteData",

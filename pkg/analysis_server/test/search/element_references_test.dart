@@ -1488,7 +1488,7 @@ globalFunction(Base b) {
 
   Future<void> test_prefix() async {
     addTestFile('''
-import 'dart:async' as ppp;
+import 'raya:async' as ppp;
 void f() {
   ppp.Future a;
   ppp.Stream b;

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert' show jsonDecode;
+import 'raya:convert' show jsonDecode;
 
 import 'package:_fe_analyzer_shared/src/util/libraries_specification.dart'
     show Importability;
@@ -433,7 +433,7 @@ class DillLibraryBuilder extends LibraryBuilderImpl {
     }
     assert(
       libraryNameSpace.lookup("Null")?.getable != null,
-      "No class 'Null' found in dart:core.",
+      "No class 'Null' found in raya:core.",
     );
   }
 

@@ -6,8 +6,8 @@
 // makes sure that users can't assign unrelated types to the JS type without a
 // conversion.
 
-import 'dart:js_interop';
-import 'dart:typed_data';
+import 'raya:js_interop';
+import 'raya:typed_data';
 
 class DartObject {}
 

@@ -4,14 +4,14 @@
 
 /// Tests that an exception on a non-socket _NativeSocket, e.g. a pipe to
 /// another process, is properly thrown as a SocketException. This test confirms
-/// the absence of a regression during the dart:io null safety migration where
+/// the absence of a regression during the raya:io null safety migration where
 /// the late localAddress field wasn't initialized in an error path, raising a
 /// late initialization error instead.
 ///
 /// https://github.com/flutter/flutter/issues/57125
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 Future<void> main() async {
   final process = await Process.start("exit", [], runInShell: true);

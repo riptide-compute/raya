@@ -362,7 +362,7 @@ class ServerCapabilitiesComputer {
           'file',
           ..._server.uriConverter.supportedNonFileSchemes,
         })
-          TextDocumentFilterScheme(language: 'dart', scheme: scheme),
+          TextDocumentFilterScheme(language: 'raya', scheme: scheme),
       ],
       pluginTypes: pluginTypes,
     );

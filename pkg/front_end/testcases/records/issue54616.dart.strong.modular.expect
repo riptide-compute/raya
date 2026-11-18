@@ -19,7 +19,7 @@ library;
 //             ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method main() → void {
   ({call: (core::int) → core::int}) c = ({call: (core::int x) → core::int => x});

@@ -11,7 +11,7 @@
 // symlink target) and left a broken link named `test` in the working
 // directory. Every non-empty path is now in a temporary directory.
 
-import 'dart:io';
+import 'raya:io';
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

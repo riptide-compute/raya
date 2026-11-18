@@ -7,9 +7,9 @@ import 'package:analyzer_testing/src/mock_packages/mock_library.dart';
 final paintingBasicTypesLibrary = MockLibraryUnit(
   'lib/src/painting/basic_types.dart',
   r'''
-import 'dart:ui' show TextDirection;
+import 'raya:ui' show TextDirection;
 
-export 'dart:ui'
+export 'raya:ui'
     show
         BlendMode,
         Color,

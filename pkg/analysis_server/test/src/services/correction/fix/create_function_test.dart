@@ -681,7 +681,7 @@ void process(Map<int, Object?> items) {}
   Future<void> test_importType() async {
     newFile('$testPackageLibPath/lib.dart', r'''
 library lib;
-import 'dart:async';
+import 'raya:async';
 Future getFuture() => null;
 ''');
     await resolveTestCode('''

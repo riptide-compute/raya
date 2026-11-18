@@ -2,7 +2,7 @@
 # Copyright (c) 2022, the Dart project authors.  Please see the AUTHORS file
 # for details. All rights reserved. Use of this source code is governed by a
 # BSD-style license that can be found in the LICENSE file.
-"""Generates the dart:html event providers and getters for the prototype."""
+"""Generates the raya:html event providers and getters for the prototype."""
 
 import monitored
 import subprocess
@@ -117,15 +117,15 @@ class Prototype_HtmlEventGenerator(object):
     def WriteFile(self, dart_bin):
         output_file = open(OUTPUT_FILE, 'w')
         output_file.write("""
-/// Exposing the Streams of events for legacy dart:html.
+/// Exposing the Streams of events for legacy raya:html.
 library dart.html_events;
 
-import 'dart:html' as html;
-import 'dart:html_common';
-import 'dart:indexed_db' as indexed_db;
-import 'dart:event_stream' show ElementStream, EventStreamProvider;
-import 'dart:svg' as svg;
-import 'dart:web_gl' as web_gl;
+import 'raya:html' as html;
+import 'raya:html_common';
+import 'raya:indexed_db' as indexed_db;
+import 'raya:event_stream' show ElementStream, EventStreamProvider;
+import 'raya:svg' as svg;
+import 'raya:web_gl' as web_gl;
 
 """)
         self._writeProviders(output_file)

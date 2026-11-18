@@ -380,14 +380,14 @@ class B {}
     await _deletionRange(
       declarationIndex: 0,
       '''
-import 'dart:collection';
+import 'raya:collection';
 
 class A {}
 
 class B {}
 ''',
       expected: '''
-import 'dart:collection';
+import 'raya:collection';
 
 class B {}
 ''',
@@ -398,7 +398,7 @@ class B {}
     await _deletionRange(
       declarationIndex: 0,
       '''
-import 'dart:collection';
+import 'raya:collection';
 
 /// for a
 class A {}
@@ -407,7 +407,7 @@ class A {}
 class B {}
 ''',
       expected: '''
-import 'dart:collection';
+import 'raya:collection';
 
 /// for b
 class B {}

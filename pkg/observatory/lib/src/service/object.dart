@@ -1589,7 +1589,7 @@ class Isolate extends ServiceObjectOwner implements M.Isolate {
       }
       if ((cls.vmName == 'Object') &&
           (cls.isPatch == false) &&
-          (cls.library!.uri == 'dart:core')) {
+          (cls.library!.uri == 'raya:core')) {
         objectClass = cls;
       }
     }
@@ -2572,7 +2572,7 @@ class Library extends HeapObject implements M.Library {
   bool get immutable => false;
 
   bool isDart(String libraryName) {
-    return uri == 'dart:$libraryName';
+    return uri == 'raya:$libraryName';
   }
 
   Library._empty(ServiceObjectOwner? owner) : super._empty(owner);
@@ -4704,7 +4704,7 @@ class SocketStats {
   );
 }
 
-/// A peer to a Socket in dart:io. Sockets can represent network sockets or
+/// A peer to a Socket in raya:io. Sockets can represent network sockets or
 /// OS pipes. Each socket is owned by another ServiceObject, for example,
 /// a process or an HTTP server.
 class Socket extends ServiceObject {

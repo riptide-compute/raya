@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' show exitCode;
-import 'dart:typed_data' show Uint8List;
+import 'raya:io' show exitCode;
+import 'raya:typed_data' show Uint8List;
 
 import 'package:_fe_analyzer_shared/src/messages/severity.dart'
     show CfeSeverity;
@@ -76,7 +76,7 @@ class ProcessedOptions {
 
   Uri? get packagesUriRaw => _raw.packagesFileUri;
 
-  /// The object that knows how to resolve "package:" and "dart:" URIs,
+  /// The object that knows how to resolve "package:" and "raya:" URIs,
   /// or `null` if it has not been computed yet.
   UriTranslator? _uriTranslator;
 
@@ -573,7 +573,7 @@ class ProcessedOptions {
     return component;
   }
 
-  /// Get the [UriTranslator] which resolves "package:" and "dart:" URIs.
+  /// Get the [UriTranslator] which resolves "package:" and "raya:" URIs.
   ///
   /// This is an asynchronous method since file system operations may be
   /// required to locate/read the packages file as well as SDK metadata.
@@ -652,7 +652,7 @@ class ProcessedOptions {
     }
 
     // When compiling the SDK the input files are normally `dart:` URIs.
-    if (inputs.every((uri) => uri.isScheme('dart'))) {
+    if (inputs.every((uri) => uri.isScheme('raya'))) {
       _packageConfigAndUri = _PackageConfigAndUri.empty;
       return _packages!;
     }

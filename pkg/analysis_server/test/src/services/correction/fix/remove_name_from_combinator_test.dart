@@ -21,14 +21,14 @@ class RemoveNameFromCombinatorTest extends FixProcessorTest {
 
   Future<void> test_duplicateHiddenName_last() async {
     await resolveTestCode('''
-import 'dart:math' hide cos, sin, sin;
+import 'raya:math' hide cos, sin, sin;
 
 void f() {
   print(min(0, 1));
 }
 ''');
     await assertHasFix('''
-import 'dart:math' hide cos, sin;
+import 'raya:math' hide cos, sin;
 
 void f() {
   print(min(0, 1));
@@ -38,14 +38,14 @@ void f() {
 
   Future<void> test_duplicateHiddenName_middle() async {
     await resolveTestCode('''
-import 'dart:math' hide cos, cos, sin;
+import 'raya:math' hide cos, cos, sin;
 
 void f() {
   print(min(0, 1));
 }
 ''');
     await assertHasFix('''
-import 'dart:math' hide cos, sin;
+import 'raya:math' hide cos, sin;
 
 void f() {
   print(min(0, 1));
@@ -58,14 +58,14 @@ void f() {
     // It appears that the hint does not detect names that are duplicated across
     // multiple combinators.
     await resolveTestCode('''
-import 'dart:math' hide cos, sin hide sin;
+import 'raya:math' hide cos, sin hide sin;
 
 void f() {
   print(min(0, 1));
 }
 ''');
     await assertHasFix('''
-import 'dart:math' hide cos, sin;
+import 'raya:math' hide cos, sin;
 
 void f() {
   print(min(0, 1));
@@ -78,14 +78,14 @@ void f() {
     // It appears that the hint does not detect names that are duplicated across
     // multiple combinators.
     await resolveTestCode('''
-import 'dart:math' hide cos hide cos hide sin;
+import 'raya:math' hide cos hide cos hide sin;
 
 void f() {
   print(min(0, 1));
 }
 ''');
     await assertHasFix('''
-import 'dart:math' hide cos hide sin;
+import 'raya:math' hide cos hide sin;
 
 void f() {
   print(min(0, 1));
@@ -95,14 +95,14 @@ void f() {
 
   Future<void> test_duplicateShownName_last() async {
     await resolveTestCode('''
-import 'dart:math' show cos, sin, sin;
+import 'raya:math' show cos, sin, sin;
 
 f(x) {
   print(cos(x) + sin(x));
 }
 ''');
     await assertHasFix('''
-import 'dart:math' show cos, sin;
+import 'raya:math' show cos, sin;
 
 f(x) {
   print(cos(x) + sin(x));
@@ -112,14 +112,14 @@ f(x) {
 
   Future<void> test_duplicateShownName_middle() async {
     await resolveTestCode('''
-import 'dart:math' show cos, cos, sin;
+import 'raya:math' show cos, cos, sin;
 
 f(x) {
   print(cos(x) + sin(x));
 }
 ''');
     await assertHasFix('''
-import 'dart:math' show cos, sin;
+import 'raya:math' show cos, sin;
 
 f(x) {
   print(cos(x) + sin(x));
@@ -129,14 +129,14 @@ f(x) {
 
   Future<void> test_undefinedHiddenName_first() async {
     await resolveTestCode('''
-import 'dart:math' hide aaa, sin, tan;
+import 'raya:math' hide aaa, sin, tan;
 
 f(x) {
   print(cos(x));
 }
 ''');
     await assertHasFix('''
-import 'dart:math' hide sin, tan;
+import 'raya:math' hide sin, tan;
 
 f(x) {
   print(cos(x));
@@ -146,14 +146,14 @@ f(x) {
 
   Future<void> test_undefinedHiddenName_last() async {
     await resolveTestCode('''
-import 'dart:math' hide cos, sin, xxx;
+import 'raya:math' hide cos, sin, xxx;
 
 f(x) {
   print(tan(x));
 }
 ''');
     await assertHasFix('''
-import 'dart:math' hide cos, sin;
+import 'raya:math' hide cos, sin;
 
 f(x) {
   print(tan(x));
@@ -163,14 +163,14 @@ f(x) {
 
   Future<void> test_undefinedHiddenName_middle() async {
     await resolveTestCode('''
-import 'dart:math' hide cos, mmm, tan;
+import 'raya:math' hide cos, mmm, tan;
 
 f(x) {
   print(sin(x));
 }
 ''');
     await assertHasFix('''
-import 'dart:math' hide cos, tan;
+import 'raya:math' hide cos, tan;
 
 f(x) {
   print(sin(x));
@@ -181,7 +181,7 @@ f(x) {
   Future<void> test_undefinedHiddenName_only_first() async {
     await resolveTestCode('''
 // ignore: multiple_combinators
-import 'dart:math' hide aaa hide cos, sin;
+import 'raya:math' hide aaa hide cos, sin;
 
 void f() {
   print(min(0, 1));
@@ -189,7 +189,7 @@ void f() {
 ''');
     await assertHasFix('''
 // ignore: multiple_combinators
-import 'dart:math' hide cos, sin;
+import 'raya:math' hide cos, sin;
 
 void f() {
   print(min(0, 1));
@@ -200,7 +200,7 @@ void f() {
   Future<void> test_undefinedHiddenName_only_last() async {
     await resolveTestCode('''
 // ignore: multiple_combinators
-import 'dart:math' hide cos, sin hide aaa;
+import 'raya:math' hide cos, sin hide aaa;
 
 void f() {
   print(min(0, 1));
@@ -208,7 +208,7 @@ void f() {
 ''');
     await assertHasFix('''
 // ignore: multiple_combinators
-import 'dart:math' hide cos, sin;
+import 'raya:math' hide cos, sin;
 
 void f() {
   print(min(0, 1));
@@ -219,7 +219,7 @@ void f() {
   Future<void> test_undefinedHiddenName_only_middle() async {
     await resolveTestCode('''
 // ignore: multiple_combinators
-import 'dart:math' hide cos hide aaa hide sin;
+import 'raya:math' hide cos hide aaa hide sin;
 
 void f() {
   print(min(0, 1));
@@ -227,7 +227,7 @@ void f() {
 ''');
     await assertHasFix('''
 // ignore: multiple_combinators
-import 'dart:math' hide cos hide sin;
+import 'raya:math' hide cos hide sin;
 
 void f() {
   print(min(0, 1));
@@ -237,36 +237,36 @@ void f() {
 
   Future<void> test_undefinedHiddenName_only_only() async {
     await resolveTestCode('''
-import 'dart:math' hide aaa;
+import 'raya:math' hide aaa;
 var c = sin(0.3);
 ''');
     await assertHasFix('''
-import 'dart:math';
+import 'raya:math';
 var c = sin(0.3);
 ''');
   }
 
   Future<void> test_undefinedHiddenName_only_only_withAs() async {
     await resolveTestCode('''
-import 'dart:math' as math hide aaa;
+import 'raya:math' as math hide aaa;
 var c = math.sin(0.3);
 ''');
     await assertHasFix('''
-import 'dart:math' as math;
+import 'raya:math' as math;
 var c = math.sin(0.3);
 ''');
   }
 
   Future<void> test_undefinedShownName_first() async {
     await resolveTestCode('''
-import 'dart:math' show aaa, sin, tan;
+import 'raya:math' show aaa, sin, tan;
 
 f(x) {
   print(sin(x) + tan(x));
 }
 ''');
     await assertHasFix('''
-import 'dart:math' show sin, tan;
+import 'raya:math' show sin, tan;
 
 f(x) {
   print(sin(x) + tan(x));
@@ -276,14 +276,14 @@ f(x) {
 
   Future<void> test_undefinedShownName_last() async {
     await resolveTestCode('''
-import 'dart:math' show cos, sin, xxx;
+import 'raya:math' show cos, sin, xxx;
 
 f(x) {
   print(cos(x) + sin(x));
 }
 ''');
     await assertHasFix('''
-import 'dart:math' show cos, sin;
+import 'raya:math' show cos, sin;
 
 f(x) {
   print(cos(x) + sin(x));
@@ -293,14 +293,14 @@ f(x) {
 
   Future<void> test_undefinedShownName_middle() async {
     await resolveTestCode('''
-import 'dart:math' show cos, mmm, tan;
+import 'raya:math' show cos, mmm, tan;
 
 f(x) {
   print(cos(x) + tan(x));
 }
 ''');
     await assertHasFix('''
-import 'dart:math' show cos, tan;
+import 'raya:math' show cos, tan;
 
 f(x) {
   print(cos(x) + tan(x));
@@ -310,14 +310,14 @@ f(x) {
 
   Future<void> test_unusedShownName_first() async {
     await resolveTestCode('''
-import 'dart:math' show cos, sin, tan;
+import 'raya:math' show cos, sin, tan;
 
 f(x) {
   print(sin(x) + tan(x));
 }
 ''');
     await assertHasFix('''
-import 'dart:math' show sin, tan;
+import 'raya:math' show sin, tan;
 
 f(x) {
   print(sin(x) + tan(x));
@@ -327,14 +327,14 @@ f(x) {
 
   Future<void> test_unusedShownName_last() async {
     await resolveTestCode('''
-import 'dart:math' show cos, sin, tan;
+import 'raya:math' show cos, sin, tan;
 
 f(x) {
   print(cos(x) + sin(x));
 }
 ''');
     await assertHasFix('''
-import 'dart:math' show cos, sin;
+import 'raya:math' show cos, sin;
 
 f(x) {
   print(cos(x) + sin(x));
@@ -344,14 +344,14 @@ f(x) {
 
   Future<void> test_unusedShownName_middle() async {
     await resolveTestCode('''
-import 'dart:math' show cos, sin, tan;
+import 'raya:math' show cos, sin, tan;
 
 f(x) {
   print(cos(x) + tan(x));
 }
 ''');
     await assertHasFix('''
-import 'dart:math' show cos, tan;
+import 'raya:math' show cos, tan;
 
 f(x) {
   print(cos(x) + tan(x));

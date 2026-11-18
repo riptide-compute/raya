@@ -62,12 +62,12 @@ library
               atSign: @ @72
               name: SimpleIdentifier
                 token: Object @73
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @79
                 rightParenthesis: ) @80
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
         #F4 AnnotationThenComment (nameOffset:156) (firstTokenOffset:108) (offset:156)
           element: <testLibrary>::@typeAlias::AnnotationThenComment
           documentationComment: /// Comment 1.\n/// Comment 2.
@@ -76,12 +76,12 @@ library
               atSign: @ @108
               name: SimpleIdentifier
                 token: Object @109
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @115
                 rightParenthesis: ) @116
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
         #F5 CommentThenAnnotation (nameOffset:230) (firstTokenOffset:182) (offset:230)
           element: <testLibrary>::@typeAlias::CommentThenAnnotation
           documentationComment: /// Comment 1.\n/// Comment 2.
@@ -90,12 +90,12 @@ library
               atSign: @ @212
               name: SimpleIdentifier
                 token: Object @213
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @219
                 rightParenthesis: ) @220
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
         #F6 CommentAroundAnnotation (nameOffset:304) (firstTokenOffset:271) (offset:304)
           element: <testLibrary>::@typeAlias::CommentAroundAnnotation
           documentationComment: /// Comment 2.
@@ -104,12 +104,12 @@ library
               atSign: @ @271
               name: SimpleIdentifier
                 token: Object @272
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @278
                 rightParenthesis: ) @279
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
   typeAliases
     isSimplyBounded Raw
       reference: <testLibrary>::@typeAlias::Raw
@@ -128,12 +128,12 @@ library
           atSign: @ @72
           name: SimpleIdentifier
             token: Object @73
-            element: dart:core::@class::Object
+            element: raya:core::@class::Object
             staticType: null
           arguments: ArgumentList
             leftParenthesis: ( @79
             rightParenthesis: ) @80
-          element: dart:core::@class::Object::@constructor::new
+          element: raya:core::@class::Object::@constructor::new
       aliasedType: dynamic Function()
     isSimplyBounded AnnotationThenComment
       reference: <testLibrary>::@typeAlias::AnnotationThenComment
@@ -144,12 +144,12 @@ library
           atSign: @ @108
           name: SimpleIdentifier
             token: Object @109
-            element: dart:core::@class::Object
+            element: raya:core::@class::Object
             staticType: null
           arguments: ArgumentList
             leftParenthesis: ( @115
             rightParenthesis: ) @116
-          element: dart:core::@class::Object::@constructor::new
+          element: raya:core::@class::Object::@constructor::new
       aliasedType: dynamic Function()
     isSimplyBounded CommentThenAnnotation
       reference: <testLibrary>::@typeAlias::CommentThenAnnotation
@@ -160,12 +160,12 @@ library
           atSign: @ @212
           name: SimpleIdentifier
             token: Object @213
-            element: dart:core::@class::Object
+            element: raya:core::@class::Object
             staticType: null
           arguments: ArgumentList
             leftParenthesis: ( @219
             rightParenthesis: ) @220
-          element: dart:core::@class::Object::@constructor::new
+          element: raya:core::@class::Object::@constructor::new
       aliasedType: dynamic Function()
     isSimplyBounded CommentAroundAnnotation
       reference: <testLibrary>::@typeAlias::CommentAroundAnnotation
@@ -176,12 +176,12 @@ library
           atSign: @ @271
           name: SimpleIdentifier
             token: Object @272
-            element: dart:core::@class::Object
+            element: raya:core::@class::Object
             staticType: null
           arguments: ArgumentList
             leftParenthesis: ( @278
             rightParenthesis: ) @279
-          element: dart:core::@class::Object::@constructor::new
+          element: raya:core::@class::Object::@constructor::new
       aliasedType: dynamic Function()
 ''');
   }
@@ -232,12 +232,12 @@ library
               atSign: @ @94
               name: SimpleIdentifier
                 token: Object @95
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @101
                 rightParenthesis: ) @102
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
         #F4 AnnotationThenComment (nameOffset:189) (firstTokenOffset:141) (offset:189)
           element: <testLibrary>::@typeAlias::AnnotationThenComment
           documentationComment: /// Comment 1.\n/// Comment 2.
@@ -246,12 +246,12 @@ library
               atSign: @ @141
               name: SimpleIdentifier
                 token: Object @142
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @148
                 rightParenthesis: ) @149
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
         #F5 CommentThenAnnotation (nameOffset:274) (firstTokenOffset:226) (offset:274)
           element: <testLibrary>::@typeAlias::CommentThenAnnotation
           documentationComment: /// Comment 1.\n/// Comment 2.
@@ -260,12 +260,12 @@ library
               atSign: @ @256
               name: SimpleIdentifier
                 token: Object @257
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @263
                 rightParenthesis: ) @264
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
         #F6 CommentAroundAnnotation (nameOffset:359) (firstTokenOffset:326) (offset:359)
           element: <testLibrary>::@typeAlias::CommentAroundAnnotation
           documentationComment: /// Comment 2.
@@ -274,12 +274,12 @@ library
               atSign: @ @326
               name: SimpleIdentifier
                 token: Object @327
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @333
                 rightParenthesis: ) @334
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
   typeAliases
     isSimplyBounded Raw
       reference: <testLibrary>::@typeAlias::Raw
@@ -298,12 +298,12 @@ library
           atSign: @ @94
           name: SimpleIdentifier
             token: Object @95
-            element: dart:core::@class::Object
+            element: raya:core::@class::Object
             staticType: null
           arguments: ArgumentList
             leftParenthesis: ( @101
             rightParenthesis: ) @102
-          element: dart:core::@class::Object::@constructor::new
+          element: raya:core::@class::Object::@constructor::new
       aliasedType: dynamic Function()
     isSimplyBounded AnnotationThenComment
       reference: <testLibrary>::@typeAlias::AnnotationThenComment
@@ -314,12 +314,12 @@ library
           atSign: @ @141
           name: SimpleIdentifier
             token: Object @142
-            element: dart:core::@class::Object
+            element: raya:core::@class::Object
             staticType: null
           arguments: ArgumentList
             leftParenthesis: ( @148
             rightParenthesis: ) @149
-          element: dart:core::@class::Object::@constructor::new
+          element: raya:core::@class::Object::@constructor::new
       aliasedType: dynamic Function()
     isSimplyBounded CommentThenAnnotation
       reference: <testLibrary>::@typeAlias::CommentThenAnnotation
@@ -330,12 +330,12 @@ library
           atSign: @ @256
           name: SimpleIdentifier
             token: Object @257
-            element: dart:core::@class::Object
+            element: raya:core::@class::Object
             staticType: null
           arguments: ArgumentList
             leftParenthesis: ( @263
             rightParenthesis: ) @264
-          element: dart:core::@class::Object::@constructor::new
+          element: raya:core::@class::Object::@constructor::new
       aliasedType: dynamic Function()
     isSimplyBounded CommentAroundAnnotation
       reference: <testLibrary>::@typeAlias::CommentAroundAnnotation
@@ -346,12 +346,12 @@ library
           atSign: @ @326
           name: SimpleIdentifier
             token: Object @327
-            element: dart:core::@class::Object
+            element: raya:core::@class::Object
             staticType: null
           arguments: ArgumentList
             leftParenthesis: ( @333
             rightParenthesis: ) @334
-          element: dart:core::@class::Object::@constructor::new
+          element: raya:core::@class::Object::@constructor::new
       aliasedType: dynamic Function()
 ''');
   }

@@ -618,7 +618,7 @@ NotAvailableExternalElement
 
   Future<void> test_methodInvocation_notAvailable_sdk() async {
     var availability = await _analyzeAvailability(r'''
-import 'dart:math';
+import 'raya:math';
 
 void f() {
   ^min(0, 1);

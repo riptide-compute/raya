@@ -24,15 +24,15 @@ class SortCombinatorsBulkTest extends BulkFixProcessorTest {
 
   Future<void> test_bulk() async {
     await resolveTestCode('''
-import 'dart:io' hide FileSystemEntity, Directory;
-import 'dart:math' hide min, max;
+import 'raya:io' hide FileSystemEntity, Directory;
+import 'raya:math' hide min, max;
 
 File io() => File('');
 double math() => pi;
 ''');
     await assertHasFix('''
-import 'dart:io' hide Directory, FileSystemEntity;
-import 'dart:math' hide max, min;
+import 'raya:io' hide Directory, FileSystemEntity;
+import 'raya:math' hide max, min;
 
 File io() => File('');
 double math() => pi;
@@ -45,8 +45,8 @@ class SortCombinatorsInFileTest extends FixInFileProcessorTest {
   Future<void> test_File() async {
     createAnalysisOptionsFile(lints: [LintNames.combinators_ordering]);
     await resolveTestCode(r'''
-import 'dart:io' hide FileSystemEntity, Directory;
-import 'dart:math' hide min, max;
+import 'raya:io' hide FileSystemEntity, Directory;
+import 'raya:math' hide min, max;
 
 File io() => File('');
 double math() => pi;
@@ -54,8 +54,8 @@ double math() => pi;
     var fixes = await getFixesForFirstError();
     expect(fixes, hasLength(1));
     assertProduces(fixes.first, r'''
-import 'dart:io' hide Directory, FileSystemEntity;
-import 'dart:math' hide max, min;
+import 'raya:io' hide Directory, FileSystemEntity;
+import 'raya:math' hide max, min;
 
 File io() => File('');
 double math() => pi;
@@ -73,12 +73,12 @@ class SortCombinatorsTest extends FixProcessorLintTest {
 
   Future<void> test_comment() async {
     await resolveTestCode('''
-import 'dart:math' hide min, /* e */ max;
+import 'raya:math' hide min, /* e */ max;
 
 double f() => pi;
 ''');
     await assertHasFix('''
-import 'dart:math' hide max, /* e */ min;
+import 'raya:math' hide max, /* e */ min;
 
 double f() => pi;
 ''');
@@ -86,12 +86,12 @@ double f() => pi;
 
   Future<void> test_hide() async {
     await resolveTestCode('''
-import 'dart:math' hide min, max;
+import 'raya:math' hide min, max;
 
 double f() => pi;
 ''');
     await assertHasFix('''
-import 'dart:math' hide max, min;
+import 'raya:math' hide max, min;
 
 double f() => pi;
 ''');
@@ -99,12 +99,12 @@ double f() => pi;
 
   Future<void> test_show() async {
     await resolveTestCode('''
-import 'dart:math' show min, max;
+import 'raya:math' show min, max;
 
 int f() => max(min(1, 2), 1);
 ''');
     await assertHasFix('''
-import 'dart:math' show max, min;
+import 'raya:math' show max, min;
 
 int f() => max(min(1, 2), 1);
 ''');

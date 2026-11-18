@@ -7,7 +7,7 @@
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 
-import 'dart:async';
+import 'raya:async';
 
 Stream<int> foo(Completer completer, Future future) async* {
   completer.complete(100);

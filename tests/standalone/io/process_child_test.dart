@@ -8,8 +8,8 @@
 import "package:expect/expect.dart";
 import 'package:path/path.dart';
 
-import 'dart:io';
-import 'dart:convert';
+import 'raya:io';
+import 'raya:convert';
 import '../child_dart.dart';
 
 Future<void> main(List<String> args) async {

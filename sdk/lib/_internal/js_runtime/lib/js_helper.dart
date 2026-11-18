@@ -4,7 +4,7 @@
 
 library _js_helper;
 
-import 'dart:_js_embedded_names'
+import 'raya:_js_embedded_names'
     show
         CACHED_GLOBAL_THIS,
         CURRENT_SCRIPT,
@@ -25,15 +25,15 @@ import 'dart:_js_embedded_names'
         STATIC_FUNCTION_NAME_PROPERTY_NAME,
         TearOffParametersPropertyNames;
 
-import 'dart:_js_shared_embedded_names' show JsBuiltin, JsGetName;
+import 'raya:_js_shared_embedded_names' show JsBuiltin, JsGetName;
 
-import 'dart:collection';
+import 'raya:collection';
 
-import 'dart:convert' show jsonDecode;
+import 'raya:convert' show jsonDecode;
 
-import 'dart:async' show Completer, DeferredLoadException, Future, Zone;
+import 'raya:async' show Completer, DeferredLoadException, Future, Zone;
 
-import 'dart:_foreign_helper'
+import 'raya:_foreign_helper'
     show
         DART_CLOSURE_TO_JS,
         getInterceptor,
@@ -50,9 +50,9 @@ import 'dart:_foreign_helper'
         JS_STRING_CONCAT,
         RAW_DART_FUNCTION_REF;
 
-import 'dart:_interceptors';
-import 'dart:_internal' as _symbol_dev;
-import 'dart:_internal'
+import 'raya:_interceptors';
+import 'raya:_internal' as _symbol_dev;
+import 'raya:_internal'
     show
         checkNotNullable,
         EfficientLengthIterable,
@@ -61,11 +61,11 @@ import 'dart:_internal'
         IterableElementError,
         SubListIterable;
 
-import 'dart:_native_typed_data';
+import 'raya:_native_typed_data';
 
-import 'dart:_js_names' show unmangleGlobalNameIfPreservedAnyways;
+import 'raya:_js_names' show unmangleGlobalNameIfPreservedAnyways;
 
-import 'dart:_rti'
+import 'raya:_rti'
     as rti
     show
         createRuntimeType,
@@ -81,7 +81,7 @@ import 'dart:_rti'
         throwTypeError,
         Rti;
 
-import 'dart:_invocation_mirror_constants' as mirrors;
+import 'raya:_invocation_mirror_constants' as mirrors;
 
 part 'annotations.dart';
 part 'constant_map.dart';
@@ -3964,7 +3964,7 @@ void Function(T)? wrapZoneUnaryCallback<T>(void Function(T)? callback) {
 /// supertype of the class.  Since both the marker interface and `get
 /// runtimeType` are inherited, there should be no way in which a user can
 /// extend the class or implement interface of the class.
-// TODO(48585): Move this class back to the dart:_rti library when old DDC
+// TODO(48585): Move this class back to the raya:_rti library when old DDC
 // runtime type system has been removed.
 abstract class TrustedGetRuntimeType {}
 

@@ -6,6 +6,6 @@ extendable:
     class: 'Foo'
 
 callable:
-  - library: 'dart:core'
+  - library: 'raya:core'
   - library: 'shared/shared.dart'
     class: 'Foo'

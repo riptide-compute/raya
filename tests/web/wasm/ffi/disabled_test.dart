@@ -4,9 +4,9 @@
 
 import 'package:expect/expect.dart';
 
-import 'disabled_helper.dart' if (dart.library.ffi) 'enabled_helper.dart';
+import 'disabled_helper.dart' if (raya.library.ffi) 'enabled_helper.dart';
 
 void main() {
-  Expect.isFalse(const bool.fromEnvironment('dart.library.ffi'));
-  Expect.equals('Have no dart:ffi support', tryAccessFfi());
+  Expect.isFalse(const bool.fromEnvironment('raya.library.ffi'));
+  Expect.equals('Have no raya:ffi support', tryAccessFfi());
 }

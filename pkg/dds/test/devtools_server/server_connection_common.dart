@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:devtools_shared/devtools_test_utils.dart';
 import 'package:test/test.dart';

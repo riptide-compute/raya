@@ -423,7 +423,7 @@ class DartCompletionRequest {
     return false;
   }
 
-  /// Answer the [DartType] for Object in dart:core
+  /// Answer the [DartType] for Object in raya:core
   InterfaceType get objectType => libraryElement.typeProvider.objectType;
 
   /// The length of the text to be replaced if the remainder of the identifier

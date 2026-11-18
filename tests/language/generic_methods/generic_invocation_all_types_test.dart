@@ -7,7 +7,7 @@
 
 // Note: it doesn't really matter what we import here; it's just a handy library
 // that has declares a types so that we can refer a type via a prefix.
-import 'dart:async' as prefix;
+import 'raya:async' as prefix;
 
 import '../syntax_helper.dart';
 

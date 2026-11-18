@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:typed_data';
 
 // Note that these values MUST match the arguments to -add_empty_section in
 // runtime/BUILD.gn.

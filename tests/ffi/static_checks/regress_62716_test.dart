@@ -4,8 +4,8 @@
 
 // Regression test for https://github.com/dart-lang/sdk/issues/62716
 
-import 'dart:ffi';
-import 'dart:nativewrappers';
+import 'raya:ffi';
+import 'raya:nativewrappers';
 
 extension on int {
   @Native<Void Function(Pointer<Void>)>(symbol: 'x')

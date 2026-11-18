@@ -4,9 +4,9 @@
 
 library test.metadata_allowed_values;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 //     ^
-// [web] Dart library 'dart:mirrors' is not available on this platform.
+// [web] Dart library 'raya:mirrors' is not available on this platform.
 import 'package:expect/expect.dart';
 
 import 'metadata_allowed_values_import.dart'; // Unprefixed.

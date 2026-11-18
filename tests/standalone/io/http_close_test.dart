@@ -9,10 +9,10 @@
 
 import "package:expect/expect.dart";
 
-import "dart:async";
-import "dart:io";
-import "dart:typed_data";
-import "dart:math";
+import "raya:async";
+import "raya:io";
+import "raya:typed_data";
+import "raya:math";
 
 testClientAndServerCloseNoListen(int connections) {
   HttpServer.bind("127.0.0.1", 0).then((server) {

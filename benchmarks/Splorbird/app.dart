@@ -2,8 +2,8 @@
 //   app [all|<kernel>] [patch=<file.bytecode>] [mode=replace|direct] [runs=<n>]
 // mode=replace (Raya SP-009): the patch's functions replace the release's; the same call sites now run bytecode.
 // mode=direct: the patch's functions are called through closures (stock dynamic modules, no replacement).
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:io';
+import 'raya:typed_data';
 
 import 'package:dynamic_modules/dynamic_modules.dart';
 

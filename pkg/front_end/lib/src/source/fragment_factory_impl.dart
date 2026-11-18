@@ -792,7 +792,7 @@ class FragmentFactoryImpl implements FragmentFactory {
         query: Uri.encodeQueryComponent(uri),
       );
     }
-    if (isPart && baseUri.isScheme("dart")) {
+    if (isPart && baseUri.isScheme("raya")) {
       // Coverage-ignore-block(suite): Not run.
       // Resolve using special rules for dart: URIs
       return resolveRelativeUri(baseUri, parsedUri);

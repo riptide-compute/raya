@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:io';
+import 'raya:typed_data';
 
 import 'package:heapsnapshot/src/cli.dart';
 import 'package:path/path.dart' as path;
@@ -200,7 +200,7 @@ size       unique-size  count     class     data
         expectLogPattern('''
 size       count     class
 --------   --------  --------
-  1205 kb       1    _ExternalUint8Array dart:typed_data
+  1205 kb       1    _ExternalUint8Array raya:typed_data
     ''');
 
         await run('dstats etd');
@@ -314,7 +314,7 @@ The traverse filter expression "Foo:List \^Bar" matches:
 size       count     class
 --------   --------  --------
 0 kb       1    WeakTest .*/cli_test.dart
-0 kb       1    Object dart:core
+0 kb       1    Object raya:core
 0 kb       1    Root
 0 kb       1    Isolate
 --------   --------
@@ -363,7 +363,7 @@ class Global {
       '${foos.map((l) => l.use).toList()}|${bars.map((l) => l.use).toList()}|$sharedString';
 }
 
-// In order to create external typed data, we rely on the fact that dart:io will
+// In order to create external typed data, we rely on the fact that raya:io will
 // produce `Uint8List`s with external typed data if reading files that will not
 // report their length (such as /dev/zero).
 final bool supportsExternalTypedDataTest = File('/dev/zero').existsSync();

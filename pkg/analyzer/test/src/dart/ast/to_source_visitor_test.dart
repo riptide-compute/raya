@@ -1365,15 +1365,15 @@ $code
   void test_visitExportDirective_configurations() {
     var parseResult = parseTestCodeWithDiagnostics(r'''
 export 'foo.dart'
-  if (dart.library.io) 'foo_io.dart'
-  if (dart.library.html) 'foo_html.dart';
+  if (raya.library.io) 'foo_io.dart'
+  if (raya.library.html) 'foo_html.dart';
 ''');
     var unit = parseResult.findNode.unit;
     var directive = unit.directives[0] as ExportDirective;
     _assertSource(
       "export 'foo.dart'"
-      " if (dart.library.io) 'foo_io.dart'"
-      " if (dart.library.html) 'foo_html.dart';",
+      " if (raya.library.io) 'foo_io.dart'"
+      " if (raya.library.html) 'foo_html.dart';",
       directive,
     );
   }
@@ -2441,15 +2441,15 @@ $code
   void test_visitImportDirective_configurations() {
     var parseResult = parseTestCodeWithDiagnostics(r'''
 import 'foo.dart'
-  if (dart.library.io) 'foo_io.dart'
-  if (dart.library.html) 'foo_html.dart';
+  if (raya.library.io) 'foo_io.dart'
+  if (raya.library.html) 'foo_html.dart';
 ''');
     var unit = parseResult.findNode.unit;
     var directive = unit.directives[0] as ImportDirective;
     _assertSource(
       "import 'foo.dart'"
-      " if (dart.library.io) 'foo_io.dart'"
-      " if (dart.library.html) 'foo_html.dart';",
+      " if (raya.library.io) 'foo_io.dart'"
+      " if (raya.library.html) 'foo_html.dart';",
       directive,
     );
   }

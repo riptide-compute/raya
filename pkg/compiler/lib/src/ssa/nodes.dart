@@ -120,7 +120,7 @@ abstract class HVisitor<R> {
   R visitTypeKnown(HTypeKnown node);
   R visitYield(HYield node);
 
-  // Instructions for 'dart:_rti'.
+  // Instructions for 'raya:_rti'.
   R visitIsTest(HIsTest node);
   R visitIsTestSimple(HIsTestSimple node);
   R visitAsCheck(HAsCheck node);

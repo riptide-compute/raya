@@ -7,7 +7,7 @@
 /// The interceptor for JavaScriptObjects was not emitted if the only
 /// uses were implicit through a cast and no direct instantiation.
 
-import 'dart:js_interop' hide JS;
+import 'raya:js_interop' hide JS;
 
 import 'package:js/js.dart';
 

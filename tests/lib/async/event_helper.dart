@@ -4,7 +4,7 @@
 
 library event_helper;
 
-import 'dart:async';
+import 'raya:async';
 
 abstract class Event {
   void replay(EventSink sink);

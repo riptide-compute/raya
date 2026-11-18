@@ -5,7 +5,7 @@
 // Test that the experiment in the 'SharedOptions' comment is passed by the
 // test runner.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 

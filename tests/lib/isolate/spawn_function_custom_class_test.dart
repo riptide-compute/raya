@@ -9,7 +9,7 @@
 
 library spawn_tests;
 
-import 'dart:isolate';
+import 'raya:isolate';
 
 import 'package:expect/expect.dart';
 

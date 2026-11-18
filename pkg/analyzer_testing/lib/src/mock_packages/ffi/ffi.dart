@@ -8,7 +8,7 @@ import 'package:analyzer_testing/src/mock_packages/mock_library.dart';
 final List<MockLibraryUnit> units = [_ffiUnit];
 
 final _ffiUnit = MockLibraryUnit('lib/ffi.dart', r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 const CallocAllocator calloc = CallocAllocator._();
 

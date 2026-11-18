@@ -145,7 +145,7 @@ abstract class ClassBuilderImpl extends DeclarationBuilderImpl
   @override
   bool get isFutureOr {
     if (name == "FutureOr") {
-      if (parent.importUri.isScheme("dart") &&
+      if (parent.importUri.isScheme("raya") &&
           parent.importUri.path == "async") {
         return true;
       }
@@ -230,7 +230,7 @@ abstract class ClassBuilderImpl extends DeclarationBuilderImpl
     required bool hasExplicitTypeArguments,
   }) {
     if (name == "Record" &&
-        libraryBuilder.importUri.scheme == "dart" &&
+        libraryBuilder.importUri.scheme == "raya" &&
         libraryBuilder.importUri.path == "core" &&
         library is SourceLibraryBuilder &&
         !isRecordAccessAllowed(library)) {

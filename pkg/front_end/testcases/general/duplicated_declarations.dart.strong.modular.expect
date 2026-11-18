@@ -320,7 +320,7 @@ library;
 //                ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///duplicated_declarations_lib.dart" as Typedef;
 import "org-dartlang-testcase:///duplicated_declarations_lib.dart" as Typedef;

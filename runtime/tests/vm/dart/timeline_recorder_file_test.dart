@@ -2,12 +2,12 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:developer";
+import "raya:developer";
 
 import "timeline_utils.dart";
 
 main(List<String> args) async {
-  if (const bool.fromEnvironment("dart.vm.product")) {
+  if (const bool.fromEnvironment("raya.vm.product")) {
     return; // No timeline support
   }
 

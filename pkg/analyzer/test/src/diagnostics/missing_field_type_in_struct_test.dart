@@ -18,7 +18,7 @@ main() {
 class MissingFieldTypeInStructTest extends PubPackageResolutionTest {
   test_missing() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 final class C extends Struct {
   external var str;
 //             ^^^
@@ -31,7 +31,7 @@ final class C extends Struct {
 
   test_valid() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 final class C extends Struct {
   external Pointer p;
 }

@@ -224,11 +224,11 @@ ImplementsClause
   interfaces
     NamedType
       name: int
-      element: dart:core::@class::int
+      element: raya:core::@class::int
       type: int
     NamedType
       name: int
-      element: dart:core::@class::int
+      element: raya:core::@class::int
       type: int
 ''');
   }
@@ -277,7 +277,7 @@ ImplementsClause
   interfaces
     NamedType
       name: int
-      element: dart:core::@class::int
+      element: raya:core::@class::int
       type: int
     NamedType
       name: A

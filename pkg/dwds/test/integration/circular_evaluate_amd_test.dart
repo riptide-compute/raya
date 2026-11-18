@@ -7,7 +7,7 @@
 @Timeout(Duration(minutes: 5))
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:dwds/expression_compiler.dart';
 import 'package:dwds_test_common/test_sdk_configuration.dart';

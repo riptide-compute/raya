@@ -9,7 +9,7 @@
 import 'package:expect/expect.dart';
 import 'package:js/js.dart';
 
-const isDart2JS = const bool.fromEnvironment('dart.tool.dart2js');
+const isDart2JS = const bool.fromEnvironment('raya.tool.dart2js');
 
 @JS()
 external void eval(String code);

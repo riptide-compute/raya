@@ -4,7 +4,7 @@
 
 library deferred_constants1_lib3;
 
-import 'dart:async';
+import 'raya:async';
 
 class C {
   final value;

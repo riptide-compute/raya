@@ -14,7 +14,7 @@
 // dart format off
 
 import "package:expect/expect.dart";
-import "dart:io";
+import "raya:io";
 import "process_test_util.dart";
 
 void checkFileEmpty(String fileName) {
