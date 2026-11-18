@@ -60,7 +60,7 @@ Running a remote package executable:
   dart run <remote-package>[:<executable?]@[<descriptor>]> [args]
 
 <dart-file>
-  A path to a Dart script (e.g., `bin/main.dart`).
+  A path to a Dart script (e.g., `bin/main.ray`).
 
 <local-package>
   The name of a package in the local package resolution.

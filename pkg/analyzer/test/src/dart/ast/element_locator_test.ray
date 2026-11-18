@@ -464,7 +464,7 @@ void main() {
     var node = result.findNode.instanceCreation('A();');
     var element = ElementLocator.locate(node);
     _assertElement(element, r'''
-package:test/a.dart::@class::A::@constructor::new
+package:test/a.ray::@class::A::@constructor::new
 ''');
   }
 
@@ -760,7 +760,7 @@ export 'foo.ray';
     var node = result.findNode.stringLiteral('foo.ray');
     var element = ElementLocator.locate(node);
     _assertElement(element, r'''
-package:test/foo.dart
+package:test/foo.ray
 ''');
   }
 
@@ -785,7 +785,7 @@ import 'foo.ray';
     var node = result.findNode.stringLiteral('foo.ray');
     var element = ElementLocator.locate(node);
     _assertElement(element, r'''
-package:test/foo.dart
+package:test/foo.ray
 ''');
   }
 

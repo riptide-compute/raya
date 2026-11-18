@@ -423,9 +423,9 @@ FunctionReference
     period: .
     identifier: SimpleIdentifier
       token: E
-      element: package:test/a.dart::@extension::E
+      element: package:test/a.ray::@extension::E
       staticType: dynamic
-    element: package:test/a.dart::@extension::E
+    element: package:test/a.ray::@extension::E
     staticType: dynamic
   typeArguments: TypeArgumentList
     leftBracket: <
@@ -1246,14 +1246,14 @@ ImplicitCallReference
       period: .
       identifier: SimpleIdentifier
         token: C
-        element: package:test/a.dart::@class::C
+        element: package:test/a.ray::@class::C
         staticType: null
-      element: package:test/a.dart::@class::C
+      element: package:test/a.ray::@class::C
       staticType: null
     operator: .
     propertyName: SimpleIdentifier
       token: v
-      element: package:test/a.dart::@class::C::@getter::v
+      element: package:test/a.ray::@class::C::@getter::v
       staticType: C
     staticType: C
   typeArguments: TypeArgumentList
@@ -1264,7 +1264,7 @@ ImplicitCallReference
         element: raya:core::@class::int
         type: int
     rightBracket: >
-  element: package:test/a.dart::@class::C::@method::call
+  element: package:test/a.ray::@class::C::@method::call
   staticType: int Function(int)
   typeArgumentTypes
     int
@@ -1297,9 +1297,9 @@ ImplicitCallReference
     period: .
     identifier: SimpleIdentifier
       token: c
-      element: package:test/a.dart::@getter::c
+      element: package:test/a.ray::@getter::c
       staticType: C
-    element: package:test/a.dart::@getter::c
+    element: package:test/a.ray::@getter::c
     staticType: C
   typeArguments: TypeArgumentList
     leftBracket: <
@@ -1309,7 +1309,7 @@ ImplicitCallReference
         element: raya:core::@class::int
         type: int
     rightBracket: >
-  element: package:test/a.dart::@class::C::@method::call
+  element: package:test/a.ray::@class::C::@method::call
   staticType: int Function(int)
   typeArgumentTypes
     int
@@ -2225,14 +2225,14 @@ FunctionReference
       period: .
       identifier: SimpleIdentifier
         token: a
-        element: package:test/a.dart::@getter::a
+        element: package:test/a.ray::@getter::a
         staticType: A
-      element: package:test/a.dart::@getter::a
+      element: package:test/a.ray::@getter::a
       staticType: A
     operator: .
     propertyName: SimpleIdentifier
       token: foo
-      element: package:test/a.dart::@class::A::@method::foo
+      element: package:test/a.ray::@class::A::@method::foo
       staticType: void Function<T>(T)
     staticType: void Function<T>(T)
   typeArguments: TypeArgumentList
@@ -2276,9 +2276,9 @@ FunctionReference
       period: .
       identifier: SimpleIdentifier
         token: a
-        element: package:test/a.dart::@getter::a
+        element: package:test/a.ray::@getter::a
         staticType: A
-      element: package:test/a.dart::@getter::a
+      element: package:test/a.ray::@getter::a
       staticType: A
     operator: .
     propertyName: SimpleIdentifier
@@ -2990,9 +2990,9 @@ ExpressionStatement
     period: .
     identifier: SimpleIdentifier
       token: loadLibrary
-      element: package:test/a.dart::@function::loadLibrary
+      element: package:test/a.ray::@function::loadLibrary
       staticType: Future<dynamic> Function()
-    element: package:test/a.dart::@function::loadLibrary
+    element: package:test/a.ray::@function::loadLibrary
     staticType: Future<dynamic> Function()
   semicolon: ;
 ''');
@@ -3508,14 +3508,14 @@ FunctionReference
       period: .
       identifier: SimpleIdentifier
         token: A
-        element: package:test/a.dart::@class::A
+        element: package:test/a.ray::@class::A
         staticType: null
-      element: package:test/a.dart::@class::A
+      element: package:test/a.ray::@class::A
       staticType: null
     operator: .
     propertyName: SimpleIdentifier
       token: foo
-      element: package:test/a.dart::@class::A::@method::foo
+      element: package:test/a.ray::@class::A::@method::foo
       staticType: void Function<T>(T)
     staticType: void Function<T>(T)
   typeArguments: TypeArgumentList
@@ -3558,14 +3558,14 @@ FunctionReference
       period: .
       identifier: SimpleIdentifier
         token: A
-        element: package:test/a.dart::@class::A
+        element: package:test/a.ray::@class::A
         staticType: null
-      element: package:test/a.dart::@class::A
+      element: package:test/a.ray::@class::A
       staticType: null
     operator: .
     propertyName: SimpleIdentifier
       token: foo
-      element: package:test/a.dart::@class::A::@method::foo
+      element: package:test/a.ray::@class::A::@method::foo
       staticType: void Function<T>(T)
     staticType: void Function<T>(T)
   typeArguments: TypeArgumentList
@@ -3609,14 +3609,14 @@ FunctionReference
       period: .
       identifier: SimpleIdentifier
         token: TA
-        element: package:test/a.dart::@typeAlias::TA
+        element: package:test/a.ray::@typeAlias::TA
         staticType: Type
-      element: package:test/a.dart::@typeAlias::TA
+      element: package:test/a.ray::@typeAlias::TA
       staticType: Type
     operator: .
     propertyName: SimpleIdentifier
       token: foo
-      element: package:test/a.dart::@class::A::@method::foo
+      element: package:test/a.ray::@class::A::@method::foo
       staticType: void Function<T>(T)
     staticType: void Function<T>(T)
   typeArguments: TypeArgumentList
@@ -3836,9 +3836,9 @@ FunctionReference
     period: .
     identifier: SimpleIdentifier
       token: foo
-      element: package:test/a.dart::@function::foo
+      element: package:test/a.ray::@function::foo
       staticType: void Function<T>(T)
-    element: package:test/a.dart::@function::foo
+    element: package:test/a.ray::@function::foo
     staticType: void Function<T>(T)
   typeArguments: TypeArgumentList
     leftBracket: <
@@ -3880,9 +3880,9 @@ FunctionReference
     period: .
     identifier: SimpleIdentifier
       token: foo
-      element: package:test/a.dart::@function::foo
+      element: package:test/a.ray::@function::foo
       staticType: void Function<T>(T)
-    element: package:test/a.dart::@function::foo
+    element: package:test/a.ray::@function::foo
     staticType: void Function<T>(T)
   typeArguments: TypeArgumentList
     leftBracket: <
@@ -4027,9 +4027,9 @@ FunctionReference
     period: .
     identifier: SimpleIdentifier
       token: foo
-      element: package:test/a.dart::@getter::foo
+      element: package:test/a.ray::@getter::foo
       staticType: void Function<T>(T)
-    element: package:test/a.dart::@getter::foo
+    element: package:test/a.ray::@getter::foo
     staticType: void Function<T>(T)
   typeArguments: TypeArgumentList
     leftBracket: <

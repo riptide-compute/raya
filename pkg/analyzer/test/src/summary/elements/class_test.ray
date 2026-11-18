@@ -222,11 +222,11 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a1.dart
+          uri: package:test/a1.ray
           partKeywordOffset: 0
           unit: #F1
         part_1
-          uri: package:test/a2.dart
+          uri: package:test/a2.ray
           partKeywordOffset: 16
           unit: #F2
       classes
@@ -237,18 +237,18 @@ library
             #F5 isOriginImplicitDefault new (nameOffset:<null>) (firstTokenOffset:<null>) (offset:39)
               element: <testLibrary>::@class::A::@constructor::new
               typeName: A
-    #F1 package:test/a1.dart
+    #F1 package:test/a1.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
       nextFragment: #F6
       parts
         part_2
-          uri: package:test/a11.dart
+          uri: package:test/a11.ray
           partKeywordOffset: 21
           unit: #F6
         part_3
-          uri: package:test/a12.dart
+          uri: package:test/a12.ray
           partKeywordOffset: 38
           unit: #F7
       classes
@@ -256,7 +256,7 @@ library
           element: <testLibrary>::@class::A
           previousFragment: #F3
           nextFragment: #F8
-    #F6 package:test/a11.dart
+    #F6 package:test/a11.ray
       element: <testLibrary>
       enclosingFragment: #F1
       previousFragment: #F1
@@ -266,7 +266,7 @@ library
           element: <testLibrary>::@class::A
           previousFragment: #F4
           nextFragment: #F9
-    #F7 package:test/a12.dart
+    #F7 package:test/a12.ray
       element: <testLibrary>
       enclosingFragment: #F1
       previousFragment: #F6
@@ -276,18 +276,18 @@ library
           element: <testLibrary>::@class::A
           previousFragment: #F8
           nextFragment: #F10
-    #F2 package:test/a2.dart
+    #F2 package:test/a2.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F7
       nextFragment: #F11
       parts
         part_4
-          uri: package:test/a21.dart
+          uri: package:test/a21.ray
           partKeywordOffset: 21
           unit: #F11
         part_5
-          uri: package:test/a22.dart
+          uri: package:test/a22.ray
           partKeywordOffset: 38
           unit: #F12
       classes
@@ -295,7 +295,7 @@ library
           element: <testLibrary>::@class::A
           previousFragment: #F9
           nextFragment: #F13
-    #F11 package:test/a21.dart
+    #F11 package:test/a21.ray
       element: <testLibrary>
       enclosingFragment: #F2
       previousFragment: #F2
@@ -305,7 +305,7 @@ library
           element: <testLibrary>::@class::A
           previousFragment: #F10
           nextFragment: #F14
-    #F12 package:test/a22.dart
+    #F12 package:test/a22.ray
       element: <testLibrary>
       enclosingFragment: #F2
       previousFragment: #F11
@@ -7283,7 +7283,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       topLevelVariables
         #F1 hasImplicitType hasInitializer isConst isOriginDeclaration isStatic x (nameOffset:24) (firstTokenOffset:24) (offset:24)
           element: <testLibrary>::@topLevelVariable::x
@@ -7292,14 +7292,14 @@ library
               constructorName: ConstructorName
                 type: NamedType
                   name: B @28
-                  element: package:test/a.dart::@class::B
+                  element: package:test/a.ray::@class::B
                   type: B
                 period: . @29
                 name: SimpleIdentifier
                   token: named @30
-                  element: package:test/a.dart::@class::B::@constructor::named
+                  element: package:test/a.ray::@class::B::@constructor::named
                   staticType: null
-                element: package:test/a.dart::@class::B::@constructor::named
+                element: package:test/a.ray::@class::B::@constructor::named
               argumentList: ArgumentList
                 leftParenthesis: ( @35
                 rightParenthesis: ) @36
@@ -7877,7 +7877,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       classes
         #F1 isMixinApplication class A (nameOffset:24) (firstTokenOffset:18) (offset:24)
           element: <testLibrary>::@class::A
@@ -8308,7 +8308,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       classes
         #F1 class M (nameOffset:24) (firstTokenOffset:18) (offset:24)
           element: <testLibrary>::@class::M
@@ -8349,8 +8349,8 @@ library
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: package:test/a.dart::@class::Base::@constructor::new
-          superConstructor: package:test/a.dart::@class::Base::@constructor::new
+              element: package:test/a.ray::@class::Base::@constructor::new
+          superConstructor: package:test/a.ray::@class::Base::@constructor::new
         isConst isOriginMixinApplication named
           reference: <testLibrary>::@class::MixinApp::@constructor::named
           firstFragment: #F5
@@ -8360,13 +8360,13 @@ library
               period: . @0
               constructorName: SimpleIdentifier
                 token: named @-1
-                element: package:test/a.dart::@class::Base::@constructor::named
+                element: package:test/a.ray::@class::Base::@constructor::named
                 staticType: null
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: package:test/a.dart::@class::Base::@constructor::named
-          superConstructor: package:test/a.dart::@class::Base::@constructor::named
+              element: package:test/a.ray::@class::Base::@constructor::named
+          superConstructor: package:test/a.ray::@class::Base::@constructor::named
 ''');
   }
 
@@ -8393,7 +8393,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       classes
         #F1 isMixinClass class M (nameOffset:30) (firstTokenOffset:18) (offset:30)
           element: <testLibrary>::@class::M
@@ -8473,8 +8473,8 @@ library
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: package:test/a.dart::@class::Base::@constructor::new
-          superConstructor: package:test/a.dart::@class::Base::@constructor::new
+              element: package:test/a.ray::@class::Base::@constructor::new
+          superConstructor: package:test/a.ray::@class::Base::@constructor::new
         isOriginMixinApplication named
           reference: <testLibrary>::@class::MixinApp::@constructor::named
           firstFragment: #F9
@@ -8484,13 +8484,13 @@ library
               period: . @0
               constructorName: SimpleIdentifier
                 token: named @-1
-                element: package:test/a.dart::@class::Base::@constructor::named
+                element: package:test/a.ray::@class::Base::@constructor::named
                 staticType: null
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: package:test/a.dart::@class::Base::@constructor::named
-          superConstructor: package:test/a.dart::@class::Base::@constructor::named
+              element: package:test/a.ray::@class::Base::@constructor::named
+          superConstructor: package:test/a.ray::@class::Base::@constructor::named
 ''');
   }
 
@@ -8517,7 +8517,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       classes
         #F1 isMixinClass class M (nameOffset:30) (firstTokenOffset:18) (offset:30)
           element: <testLibrary>::@class::M
@@ -8597,8 +8597,8 @@ library
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: package:test/a.dart::@class::Base::@constructor::new
-          superConstructor: package:test/a.dart::@class::Base::@constructor::new
+              element: package:test/a.ray::@class::Base::@constructor::new
+          superConstructor: package:test/a.ray::@class::Base::@constructor::new
         isConst isOriginMixinApplication named
           reference: <testLibrary>::@class::MixinApp::@constructor::named
           firstFragment: #F9
@@ -8608,13 +8608,13 @@ library
               period: . @0
               constructorName: SimpleIdentifier
                 token: named @-1
-                element: package:test/a.dart::@class::Base::@constructor::named
+                element: package:test/a.ray::@class::Base::@constructor::named
                 staticType: null
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: package:test/a.dart::@class::Base::@constructor::named
-          superConstructor: package:test/a.dart::@class::Base::@constructor::named
+              element: package:test/a.ray::@class::Base::@constructor::named
+          superConstructor: package:test/a.ray::@class::Base::@constructor::named
 ''');
   }
 
@@ -8648,7 +8648,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       classes
         #F1 class M (nameOffset:24) (firstTokenOffset:18) (offset:24)
           element: <testLibrary>::@class::M
@@ -8735,8 +8735,8 @@ library
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: package:test/a.dart::@class::Base::@constructor::new
-          superConstructor: package:test/a.dart::@class::Base::@constructor::new
+              element: package:test/a.ray::@class::Base::@constructor::new
+          superConstructor: package:test/a.ray::@class::Base::@constructor::new
         isOriginMixinApplication noArgs
           reference: <testLibrary>::@class::MixinApp::@constructor::noArgs
           firstFragment: #F5
@@ -8746,13 +8746,13 @@ library
               period: . @0
               constructorName: SimpleIdentifier
                 token: noArgs @-1
-                element: package:test/a.dart::@class::Base::@constructor::noArgs
+                element: package:test/a.ray::@class::Base::@constructor::noArgs
                 staticType: null
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: package:test/a.dart::@class::Base::@constructor::noArgs
-          superConstructor: package:test/a.dart::@class::Base::@constructor::noArgs
+              element: package:test/a.ray::@class::Base::@constructor::noArgs
+          superConstructor: package:test/a.ray::@class::Base::@constructor::noArgs
         isOriginMixinApplication requiredArg
           reference: <testLibrary>::@class::MixinApp::@constructor::requiredArg
           firstFragment: #F6
@@ -8766,7 +8766,7 @@ library
               period: . @0
               constructorName: SimpleIdentifier
                 token: requiredArg @-1
-                element: package:test/a.dart::@class::Base::@constructor::requiredArg
+                element: package:test/a.ray::@class::Base::@constructor::requiredArg
                 staticType: null
               argumentList: ArgumentList
                 leftParenthesis: ( @0
@@ -8776,8 +8776,8 @@ library
                     element: <testLibrary>::@class::MixinApp::@constructor::requiredArg::@formalParameter::x
                     staticType: dynamic
                 rightParenthesis: ) @0
-              element: package:test/a.dart::@class::Base::@constructor::requiredArg
-          superConstructor: package:test/a.dart::@class::Base::@constructor::requiredArg
+              element: package:test/a.ray::@class::Base::@constructor::requiredArg
+          superConstructor: package:test/a.ray::@class::Base::@constructor::requiredArg
         isOriginMixinApplication positionalArg
           reference: <testLibrary>::@class::MixinApp::@constructor::positionalArg
           firstFragment: #F8
@@ -8794,7 +8794,7 @@ library
               period: . @0
               constructorName: SimpleIdentifier
                 token: positionalArg @-1
-                element: package:test/a.dart::@class::Base::@constructor::positionalArg
+                element: package:test/a.ray::@class::Base::@constructor::positionalArg
                 staticType: null
               argumentList: ArgumentList
                 leftParenthesis: ( @0
@@ -8804,8 +8804,8 @@ library
                     element: <testLibrary>::@class::MixinApp::@constructor::positionalArg::@formalParameter::x
                     staticType: bool
                 rightParenthesis: ) @0
-              element: package:test/a.dart::@class::Base::@constructor::positionalArg
-          superConstructor: package:test/a.dart::@class::Base::@constructor::positionalArg
+              element: package:test/a.ray::@class::Base::@constructor::positionalArg
+          superConstructor: package:test/a.ray::@class::Base::@constructor::positionalArg
         isOriginMixinApplication positionalArg2
           reference: <testLibrary>::@class::MixinApp::@constructor::positionalArg2
           firstFragment: #F10
@@ -8822,7 +8822,7 @@ library
               period: . @0
               constructorName: SimpleIdentifier
                 token: positionalArg2 @-1
-                element: package:test/a.dart::@class::Base::@constructor::positionalArg2
+                element: package:test/a.ray::@class::Base::@constructor::positionalArg2
                 staticType: null
               argumentList: ArgumentList
                 leftParenthesis: ( @0
@@ -8832,8 +8832,8 @@ library
                     element: <testLibrary>::@class::MixinApp::@constructor::positionalArg2::@formalParameter::x
                     staticType: bool
                 rightParenthesis: ) @0
-              element: package:test/a.dart::@class::Base::@constructor::positionalArg2
-          superConstructor: package:test/a.dart::@class::Base::@constructor::positionalArg2
+              element: package:test/a.ray::@class::Base::@constructor::positionalArg2
+          superConstructor: package:test/a.ray::@class::Base::@constructor::positionalArg2
         isOriginMixinApplication namedArg
           reference: <testLibrary>::@class::MixinApp::@constructor::namedArg
           firstFragment: #F12
@@ -8850,7 +8850,7 @@ library
               period: . @0
               constructorName: SimpleIdentifier
                 token: namedArg @-1
-                element: package:test/a.dart::@class::Base::@constructor::namedArg
+                element: package:test/a.ray::@class::Base::@constructor::namedArg
                 staticType: null
               argumentList: ArgumentList
                 leftParenthesis: ( @0
@@ -8860,8 +8860,8 @@ library
                     element: <testLibrary>::@class::MixinApp::@constructor::namedArg::@formalParameter::x
                     staticType: int
                 rightParenthesis: ) @0
-              element: package:test/a.dart::@class::Base::@constructor::namedArg
-          superConstructor: package:test/a.dart::@class::Base::@constructor::namedArg
+              element: package:test/a.ray::@class::Base::@constructor::namedArg
+          superConstructor: package:test/a.ray::@class::Base::@constructor::namedArg
         isOriginMixinApplication namedArg2
           reference: <testLibrary>::@class::MixinApp::@constructor::namedArg2
           firstFragment: #F14
@@ -8878,7 +8878,7 @@ library
               period: . @0
               constructorName: SimpleIdentifier
                 token: namedArg2 @-1
-                element: package:test/a.dart::@class::Base::@constructor::namedArg2
+                element: package:test/a.ray::@class::Base::@constructor::namedArg2
                 staticType: null
               argumentList: ArgumentList
                 leftParenthesis: ( @0
@@ -8888,8 +8888,8 @@ library
                     element: <testLibrary>::@class::MixinApp::@constructor::namedArg2::@formalParameter::x
                     staticType: bool
                 rightParenthesis: ) @0
-              element: package:test/a.dart::@class::Base::@constructor::namedArg2
-          superConstructor: package:test/a.dart::@class::Base::@constructor::namedArg2
+              element: package:test/a.ray::@class::Base::@constructor::namedArg2
+          superConstructor: package:test/a.ray::@class::Base::@constructor::namedArg2
 ''');
   }
 
@@ -25627,7 +25627,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo.dart
+        package:test/foo.ray
       classes
         #F1 class C (nameOffset:26) (firstTokenOffset:20) (offset:26)
           element: <testLibrary>::@class::C
@@ -25650,7 +25650,7 @@ library
         isFactory isOriginDeclaration isRedirecting new
           reference: <testLibrary>::@class::C::@constructor::new
           firstFragment: #F2
-          redirectedConstructor: package:test/foo.dart::@class::D::@constructor::named
+          redirectedConstructor: package:test/foo.ray::@class::D::@constructor::named
         isOriginDeclaration _
           reference: <testLibrary>::@class::C::@constructor::_
           firstFragment: #F3
@@ -25679,7 +25679,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo.dart
+        package:test/foo.ray
       classes
         #F1 class C (nameOffset:26) (firstTokenOffset:20) (offset:26)
           element: <testLibrary>::@class::C
@@ -25713,7 +25713,7 @@ library
           reference: <testLibrary>::@class::C::@constructor::new
           firstFragment: #F4
           redirectedConstructor: SubstitutedConstructorElementImpl
-            baseElement: package:test/foo.dart::@class::D::@constructor::named
+            baseElement: package:test/foo.ray::@class::D::@constructor::named
             substitution: {T: U, U: T}
         hasEnclosingTypeParameterReference isOriginDeclaration _
           reference: <testLibrary>::@class::C::@constructor::_
@@ -25743,7 +25743,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo.dart as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
+        package:test/foo.ray as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
       prefixes
         <testLibraryFragment>::@prefix::foo
           fragments: @21
@@ -25769,7 +25769,7 @@ library
         isFactory isOriginDeclaration isRedirecting new
           reference: <testLibrary>::@class::C::@constructor::new
           firstFragment: #F2
-          redirectedConstructor: package:test/foo.dart::@class::D::@constructor::named
+          redirectedConstructor: package:test/foo.ray::@class::D::@constructor::named
         isOriginDeclaration _
           reference: <testLibrary>::@class::C::@constructor::_
           firstFragment: #F3
@@ -25798,7 +25798,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo.dart as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
+        package:test/foo.ray as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
       prefixes
         <testLibraryFragment>::@prefix::foo
           fragments: @21
@@ -25835,7 +25835,7 @@ library
           reference: <testLibrary>::@class::C::@constructor::new
           firstFragment: #F4
           redirectedConstructor: SubstitutedConstructorElementImpl
-            baseElement: package:test/foo.dart::@class::D::@constructor::named
+            baseElement: package:test/foo.ray::@class::D::@constructor::named
             substitution: {T: U, U: T}
         hasEnclosingTypeParameterReference isOriginDeclaration _
           reference: <testLibrary>::@class::C::@constructor::_
@@ -26332,7 +26332,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo.dart
+        package:test/foo.ray
       classes
         #F1 class C (nameOffset:26) (firstTokenOffset:20) (offset:26)
           element: <testLibrary>::@class::C
@@ -26355,7 +26355,7 @@ library
         isFactory isOriginDeclaration isRedirecting new
           reference: <testLibrary>::@class::C::@constructor::new
           firstFragment: #F2
-          redirectedConstructor: package:test/foo.dart::@class::D::@constructor::new
+          redirectedConstructor: package:test/foo.ray::@class::D::@constructor::new
         isOriginDeclaration _
           reference: <testLibrary>::@class::C::@constructor::_
           firstFragment: #F3
@@ -26384,7 +26384,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo.dart
+        package:test/foo.ray
       classes
         #F1 class C (nameOffset:26) (firstTokenOffset:20) (offset:26)
           element: <testLibrary>::@class::C
@@ -26418,7 +26418,7 @@ library
           reference: <testLibrary>::@class::C::@constructor::new
           firstFragment: #F4
           redirectedConstructor: SubstitutedConstructorElementImpl
-            baseElement: package:test/foo.dart::@class::D::@constructor::new
+            baseElement: package:test/foo.ray::@class::D::@constructor::new
             substitution: {T: U, U: T}
         hasEnclosingTypeParameterReference isOriginDeclaration _
           reference: <testLibrary>::@class::C::@constructor::_
@@ -26449,7 +26449,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo.dart
+        package:test/foo.ray
       classes
         #F1 class C (nameOffset:26) (firstTokenOffset:20) (offset:26)
           element: <testLibrary>::@class::C
@@ -26472,7 +26472,7 @@ library
         isFactory isOriginDeclaration isRedirecting new
           reference: <testLibrary>::@class::C::@constructor::new
           firstFragment: #F2
-          redirectedConstructor: package:test/foo.dart::@class::B::@constructor::new
+          redirectedConstructor: package:test/foo.ray::@class::B::@constructor::new
         isOriginDeclaration _
           reference: <testLibrary>::@class::C::@constructor::_
           firstFragment: #F3
@@ -26501,7 +26501,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo.dart as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
+        package:test/foo.ray as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
       prefixes
         <testLibraryFragment>::@prefix::foo
           fragments: @21
@@ -26527,7 +26527,7 @@ library
         isFactory isOriginDeclaration isRedirecting new
           reference: <testLibrary>::@class::C::@constructor::new
           firstFragment: #F2
-          redirectedConstructor: package:test/foo.dart::@class::D::@constructor::new
+          redirectedConstructor: package:test/foo.ray::@class::D::@constructor::new
         isOriginDeclaration _
           reference: <testLibrary>::@class::C::@constructor::_
           firstFragment: #F3
@@ -26556,7 +26556,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo.dart as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
+        package:test/foo.ray as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
       prefixes
         <testLibraryFragment>::@prefix::foo
           fragments: @21
@@ -26593,7 +26593,7 @@ library
           reference: <testLibrary>::@class::C::@constructor::new
           firstFragment: #F4
           redirectedConstructor: SubstitutedConstructorElementImpl
-            baseElement: package:test/foo.dart::@class::D::@constructor::new
+            baseElement: package:test/foo.ray::@class::D::@constructor::new
             substitution: {T: U, U: T}
         hasEnclosingTypeParameterReference isOriginDeclaration _
           reference: <testLibrary>::@class::C::@constructor::_
@@ -26624,7 +26624,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo.dart as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
+        package:test/foo.ray as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
       prefixes
         <testLibraryFragment>::@prefix::foo
           fragments: @21
@@ -26650,7 +26650,7 @@ library
         isFactory isOriginDeclaration isRedirecting new
           reference: <testLibrary>::@class::C::@constructor::new
           firstFragment: #F2
-          redirectedConstructor: package:test/foo.dart::@class::B::@constructor::new
+          redirectedConstructor: package:test/foo.ray::@class::B::@constructor::new
         isOriginDeclaration _
           reference: <testLibrary>::@class::C::@constructor::_
           firstFragment: #F3
@@ -32922,7 +32922,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       classes
         #F1 class C (nameOffset:24) (firstTokenOffset:18) (offset:24)
           element: <testLibrary>::@class::C
@@ -32985,7 +32985,7 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 14
           unit: #F1
       classes
@@ -33003,7 +33003,7 @@ library
             #F4 isComplete isOriginVariable b (nameOffset:<null>) (firstTokenOffset:<null>) (offset:48)
               element: <testLibrary>::@class::C::@getter::b
               inducingVariable: #F3
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0

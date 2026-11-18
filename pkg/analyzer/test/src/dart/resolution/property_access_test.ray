@@ -1883,7 +1883,7 @@ void f() {
 PropertyAccess
   target: SimpleIdentifier
     token: r
-    element: package:test/a.dart::@getter::r
+    element: package:test/a.ray::@getter::r
     staticType: ({int foo})
   operator: .
   propertyName: SimpleIdentifier
@@ -2156,7 +2156,7 @@ void f() {
 PropertyAccess
   target: SimpleIdentifier
     token: r
-    element: package:test/a.dart::@getter::r
+    element: package:test/a.ray::@getter::r
     staticType: (int, String)
   operator: .
   propertyName: SimpleIdentifier

@@ -129,7 +129,7 @@ main([List<String> args = const []]) {
       expectLogPattern(r'''
   size       count     class
   --------   --------  --------
-  0 kb       1    Global .*/cli_test.dart
+  0 kb       1    Global .*/cli_test.ray
     ''');
 
       // Test loading from file & do remaining tests.
@@ -160,7 +160,7 @@ Known named sets:
       expectLogPattern('''
 size *count *class
 -------- *-------- *--------
-0 kb *1 *Global .*cli_test.dart
+0 kb *1 *Global .*cli_test.ray
     ''');
 
       await run('dstats -c filter (closure global) String');
@@ -217,8 +217,8 @@ size       unique-size  count     class                data
       expectLogPattern('''
 size       count     class
 --------   --------  --------
-     0 kb       2    Foo .*cli_test.dart
-     0 kb       2    Bar .*cli_test.dart
+     0 kb       2    Foo .*cli_test.ray
+     0 kb       2    Bar .*cli_test.ray
 --------   --------
      0 kb       4
     ''');
@@ -228,14 +228,14 @@ size       count     class
   _List@\d+ .* {
     type_arguments
     length_
-    \[0\] *Foo@\d+ .*/cli_test.dart
-    \[1\] *Foo@\d+ .*/cli_test.dart
+    \[0\] *Foo@\d+ .*/cli_test.ray
+    \[1\] *Foo@\d+ .*/cli_test.ray
   }
   _List@\d+ .* {
     type_arguments
     length_
-    \[0\] *Bar@\d+ .*/cli_test.dart
-    \[1\] *Bar@\d+ .*/cli_test.dart
+    \[0\] *Bar@\d+ .*/cli_test.ray
+    \[1\] *Bar@\d+ .*/cli_test.ray
   }
     ''');
 
@@ -254,45 +254,45 @@ Global@\d+ .*/cli_test.dart.* {
       expectLogPattern(r'''
 There are 2 retaining paths of
 _OneByteString
-⮑ ・Foo.fooLocal .*/cli_test.dart
+⮑ ・Foo.fooLocal .*/cli_test.ray
     ⮑ ・_List
-        ⮑ ・Global.foos .*/cli_test.dart
+        ⮑ ・Global.foos .*/cli_test.ray
             ⮑ ・Isolate.global
                 ⮑ ・Root
 
 
 There are 2 retaining paths of
 _OneByteString
-⮑ ・Foo.fooUnique .*/cli_test.dart
+⮑ ・Foo.fooUnique .*/cli_test.ray
     ⮑ ・_List
-        ⮑ ・Global.foos .*/cli_test.dart
+        ⮑ ・Global.foos .*/cli_test.ray
             ⮑ ・Isolate.global
                 ⮑ ・Root
 
 
 There are 2 retaining paths of
 _OneByteString
-⮑ ・Bar.barLocal .*/cli_test.dart
+⮑ ・Bar.barLocal .*/cli_test.ray
     ⮑ ・_List
-        ⮑ ・Global.bars .*/cli_test.dart
+        ⮑ ・Global.bars .*/cli_test.ray
             ⮑ ・Isolate.global
                 ⮑ ・Root
 
 
 There are 2 retaining paths of
 _OneByteString
-⮑ ・Bar.barUnique .*/cli_test.dart
+⮑ ・Bar.barUnique .*/cli_test.ray
     ⮑ ・_List
-        ⮑ ・Global.bars .*/cli_test.dart
+        ⮑ ・Global.bars .*/cli_test.ray
             ⮑ ・Isolate.global
                 ⮑ ・Root
 
 
 There are 1 retaining paths of
 _OneByteString
-⮑ ﹢Foo.fooShared .*/cli_test.dart
+⮑ ﹢Foo.fooShared .*/cli_test.ray
     ⮑ ・_List
-        ⮑ ・Global.foos .*/cli_test.dart
+        ⮑ ・Global.foos .*/cli_test.ray
             ⮑ ・Isolate.global
                 ⮑ ・Root
     ''');
@@ -313,7 +313,7 @@ The traverse filter expression "Foo:List \^Bar" matches:
       expectLogPattern(r'''
 size       count     class
 --------   --------  --------
-0 kb       1    WeakTest .*/cli_test.dart
+0 kb       1    WeakTest .*/cli_test.ray
 0 kb       1    Object raya:core
 0 kb       1    Root
 0 kb       1    Isolate

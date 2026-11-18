@@ -19,7 +19,7 @@ void main(List<String> args) {
       print('''
 Usage:
 
-    dart check_equivalence.dart [options] <dill1> <dill2>
+    dart check_equivalence.ray [options] <dill1> <dill2>
 ''');
     },
   );

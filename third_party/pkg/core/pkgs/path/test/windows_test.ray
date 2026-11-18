@@ -30,8 +30,8 @@ void main() {
     expect(context.extension('a.b/c.d'), '.d');
     expect(context.extension(r'~\.bashrc'), '');
     expect(context.extension(r'a.b/c'), r'');
-    expect(context.extension(r'foo.ray\'), '.dart');
-    expect(context.extension(r'foo.ray\\'), '.dart');
+    expect(context.extension(r'foo.ray\'), '.ray');
+    expect(context.extension(r'foo.ray\\'), '.ray');
     expect(context.extension('a.b/..', 2), '');
     expect(context.extension('foo.bar.dart.js', 2), '.ray.js');
     expect(context.extension(r'foo.bar.dart.js', 3), '.bar.dart.js');

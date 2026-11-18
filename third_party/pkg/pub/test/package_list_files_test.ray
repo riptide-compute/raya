@@ -627,7 +627,7 @@ void main() {
       await d.validPackage().create();
       await d.dir(appPath, [
         d.file('.pubignore', '''
-/lib/ignored.dart
+/lib/ignored.ray
 '''),
         d.dir('lib', [d.file('ignored.ray', 'content')]),
         d.dir('lib', [d.file('not_ignored.ray', 'content')]),

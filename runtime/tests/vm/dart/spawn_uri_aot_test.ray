@@ -57,7 +57,7 @@ main(List<String> args) async {
 
     for (final basename in ['main', 'spawnee', 'spawnee_checked']) {
       final script = path.join(dir, '$basename.ray');
-      final scriptDill = path.join(dir, '$basename.dart.dill');
+      final scriptDill = path.join(dir, '$basename.ray.dill');
       final bool checked = basename.endsWith('_checked');
 
       await run(genKernel, <String>[
@@ -69,7 +69,7 @@ main(List<String> args) async {
         script,
       ]);
 
-      final scriptAot = path.join(dir, '$basename.dart.dill.so');
+      final scriptAot = path.join(dir, '$basename.ray.dill.so');
       await run(genSnapshot, <String>[
         if (checked) '--enable-asserts',
         if (!Platform.isMacOS) ...[

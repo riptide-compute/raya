@@ -81,4 +81,4 @@ void main(List<String> arguments) async {
 const String usage = '''
 A tool to triage issues from https://github.com/dart-lang/sdk.
 
-usage: dart bin/triage.dart [options] <issue>''';
+usage: dart bin/triage.ray [options] <issue>''';

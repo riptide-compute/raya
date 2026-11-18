@@ -131,7 +131,7 @@ final currentExpectations = [
   """
 #0    foo (%test%)
 <asynchronous suspension>
-#1    Stream.reduce.<anonymous closure> (stream.dart)
+#1    Stream.reduce.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #2    runTest (%test%)
 <asynchronous suspension>
@@ -141,7 +141,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.reduce.<anonymous closure> (stream.dart)
+#2    Stream.reduce.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -152,7 +152,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.reduce.<anonymous closure> (stream.dart)
+#2    Stream.reduce.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -163,7 +163,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.reduce.<anonymous closure> (stream.dart)
+#2    Stream.reduce.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -175,7 +175,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.reduce.<anonymous closure> (stream.dart)
+#3    Stream.reduce.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -188,7 +188,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.reduce.<anonymous closure> (stream.dart)
+#3    Stream.reduce.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -198,7 +198,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.reduce.<anonymous closure> (stream.dart)
+#2    Stream.reduce.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -209,7 +209,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.reduce.<anonymous closure> (stream.dart)
+#2    Stream.reduce.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -218,7 +218,7 @@ final currentExpectations = [
   """
 #0    foo (%test%)
 <asynchronous suspension>
-#1    Stream.fold.<anonymous closure> (stream.dart)
+#1    Stream.fold.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #2    runTest (%test%)
 <asynchronous suspension>
@@ -228,7 +228,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.fold.<anonymous closure> (stream.dart)
+#2    Stream.fold.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -239,7 +239,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.fold.<anonymous closure> (stream.dart)
+#2    Stream.fold.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -250,7 +250,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.fold.<anonymous closure> (stream.dart)
+#2    Stream.fold.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -262,7 +262,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.fold.<anonymous closure> (stream.dart)
+#3    Stream.fold.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -275,7 +275,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.fold.<anonymous closure> (stream.dart)
+#3    Stream.fold.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -285,7 +285,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.fold.<anonymous closure> (stream.dart)
+#2    Stream.fold.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -296,7 +296,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.fold.<anonymous closure> (stream.dart)
+#2    Stream.fold.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -305,7 +305,7 @@ final currentExpectations = [
   """
 #0    foo (%test%)
 <asynchronous suspension>
-#1    Stream.join.<anonymous closure> (stream.dart)
+#1    Stream.join.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #2    runTest (%test%)
 <asynchronous suspension>
@@ -315,7 +315,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.join.<anonymous closure> (stream.dart)
+#2    Stream.join.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -326,7 +326,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.join.<anonymous closure> (stream.dart)
+#2    Stream.join.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -337,7 +337,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.join.<anonymous closure> (stream.dart)
+#2    Stream.join.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -349,7 +349,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.join.<anonymous closure> (stream.dart)
+#3    Stream.join.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -362,7 +362,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.join.<anonymous closure> (stream.dart)
+#3    Stream.join.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -372,7 +372,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.join.<anonymous closure> (stream.dart)
+#2    Stream.join.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -383,7 +383,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.join.<anonymous closure> (stream.dart)
+#2    Stream.join.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -392,7 +392,7 @@ final currentExpectations = [
   """
 #0    foo (%test%)
 <asynchronous suspension>
-#1    Stream.contains.<anonymous closure> (stream.dart)
+#1    Stream.contains.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #2    runTest (%test%)
 <asynchronous suspension>
@@ -402,7 +402,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.contains.<anonymous closure> (stream.dart)
+#2    Stream.contains.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -413,7 +413,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.contains.<anonymous closure> (stream.dart)
+#2    Stream.contains.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -424,7 +424,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.contains.<anonymous closure> (stream.dart)
+#2    Stream.contains.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -436,7 +436,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.contains.<anonymous closure> (stream.dart)
+#3    Stream.contains.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -449,7 +449,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.contains.<anonymous closure> (stream.dart)
+#3    Stream.contains.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -458,7 +458,7 @@ final currentExpectations = [
   """
 #0    foo (%test%)
 <asynchronous suspension>
-#1    Stream.forEach.<anonymous closure> (stream.dart)
+#1    Stream.forEach.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #2    runTest (%test%)
 <asynchronous suspension>
@@ -468,7 +468,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.forEach.<anonymous closure> (stream.dart)
+#2    Stream.forEach.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -479,7 +479,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.forEach.<anonymous closure> (stream.dart)
+#2    Stream.forEach.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -490,7 +490,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.forEach.<anonymous closure> (stream.dart)
+#2    Stream.forEach.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -502,7 +502,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.forEach.<anonymous closure> (stream.dart)
+#3    Stream.forEach.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -515,7 +515,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.forEach.<anonymous closure> (stream.dart)
+#3    Stream.forEach.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -525,7 +525,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.forEach.<anonymous closure> (stream.dart)
+#2    Stream.forEach.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -536,7 +536,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.forEach.<anonymous closure> (stream.dart)
+#2    Stream.forEach.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -545,7 +545,7 @@ final currentExpectations = [
   """
 #0    foo (%test%)
 <asynchronous suspension>
-#1    Stream.every.<anonymous closure> (stream.dart)
+#1    Stream.every.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #2    runTest (%test%)
 <asynchronous suspension>
@@ -555,7 +555,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.every.<anonymous closure> (stream.dart)
+#2    Stream.every.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -566,7 +566,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.every.<anonymous closure> (stream.dart)
+#2    Stream.every.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -577,7 +577,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.every.<anonymous closure> (stream.dart)
+#2    Stream.every.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -589,7 +589,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.every.<anonymous closure> (stream.dart)
+#3    Stream.every.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -602,7 +602,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.every.<anonymous closure> (stream.dart)
+#3    Stream.every.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -612,7 +612,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.every.<anonymous closure> (stream.dart)
+#2    Stream.every.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -623,7 +623,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.every.<anonymous closure> (stream.dart)
+#2    Stream.every.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -632,7 +632,7 @@ final currentExpectations = [
   """
 #0    foo (%test%)
 <asynchronous suspension>
-#1    Stream.any.<anonymous closure> (stream.dart)
+#1    Stream.any.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #2    runTest (%test%)
 <asynchronous suspension>
@@ -642,7 +642,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.any.<anonymous closure> (stream.dart)
+#2    Stream.any.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -653,7 +653,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.any.<anonymous closure> (stream.dart)
+#2    Stream.any.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -664,7 +664,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.any.<anonymous closure> (stream.dart)
+#2    Stream.any.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -676,7 +676,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.any.<anonymous closure> (stream.dart)
+#3    Stream.any.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -689,7 +689,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.any.<anonymous closure> (stream.dart)
+#3    Stream.any.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -699,7 +699,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.any.<anonymous closure> (stream.dart)
+#2    Stream.any.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -710,7 +710,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.any.<anonymous closure> (stream.dart)
+#2    Stream.any.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -719,7 +719,7 @@ final currentExpectations = [
   """
 #0    foo (%test%)
 <asynchronous suspension>
-#1    Stream.length.<anonymous closure> (stream.dart)
+#1    Stream.length.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #2    runTest (%test%)
 <asynchronous suspension>
@@ -729,7 +729,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.length.<anonymous closure> (stream.dart)
+#2    Stream.length.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -740,7 +740,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.length.<anonymous closure> (stream.dart)
+#2    Stream.length.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -751,7 +751,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.length.<anonymous closure> (stream.dart)
+#2    Stream.length.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -763,7 +763,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.length.<anonymous closure> (stream.dart)
+#3    Stream.length.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -776,7 +776,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.length.<anonymous closure> (stream.dart)
+#3    Stream.length.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -786,7 +786,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.length.<anonymous closure> (stream.dart)
+#2    Stream.length.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -797,7 +797,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.length.<anonymous closure> (stream.dart)
+#2    Stream.length.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -806,7 +806,7 @@ final currentExpectations = [
   """
 #0    foo (%test%)
 <asynchronous suspension>
-#1    Stream.isEmpty.<anonymous closure> (stream.dart)
+#1    Stream.isEmpty.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #2    runTest (%test%)
 <asynchronous suspension>
@@ -816,7 +816,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.isEmpty.<anonymous closure> (stream.dart)
+#2    Stream.isEmpty.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -827,7 +827,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.isEmpty.<anonymous closure> (stream.dart)
+#2    Stream.isEmpty.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -838,7 +838,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.isEmpty.<anonymous closure> (stream.dart)
+#2    Stream.isEmpty.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -850,7 +850,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.isEmpty.<anonymous closure> (stream.dart)
+#3    Stream.isEmpty.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -863,7 +863,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.isEmpty.<anonymous closure> (stream.dart)
+#3    Stream.isEmpty.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -872,7 +872,7 @@ final currentExpectations = [
   """
 #0    foo (%test%)
 <asynchronous suspension>
-#1    Stream.toList.<anonymous closure> (stream.dart)
+#1    Stream.toList.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #2    runTest (%test%)
 <asynchronous suspension>
@@ -882,7 +882,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.toList.<anonymous closure> (stream.dart)
+#2    Stream.toList.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -893,7 +893,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.toList.<anonymous closure> (stream.dart)
+#2    Stream.toList.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -904,7 +904,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.toList.<anonymous closure> (stream.dart)
+#2    Stream.toList.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -916,7 +916,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.toList.<anonymous closure> (stream.dart)
+#3    Stream.toList.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -929,7 +929,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.toList.<anonymous closure> (stream.dart)
+#3    Stream.toList.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -939,7 +939,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.toList.<anonymous closure> (stream.dart)
+#2    Stream.toList.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -950,7 +950,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.toList.<anonymous closure> (stream.dart)
+#2    Stream.toList.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -959,7 +959,7 @@ final currentExpectations = [
   """
 #0    foo (%test%)
 <asynchronous suspension>
-#1    Stream.toSet.<anonymous closure> (stream.dart)
+#1    Stream.toSet.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #2    runTest (%test%)
 <asynchronous suspension>
@@ -969,7 +969,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.toSet.<anonymous closure> (stream.dart)
+#2    Stream.toSet.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -980,7 +980,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.toSet.<anonymous closure> (stream.dart)
+#2    Stream.toSet.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -991,7 +991,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.toSet.<anonymous closure> (stream.dart)
+#2    Stream.toSet.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1003,7 +1003,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.toSet.<anonymous closure> (stream.dart)
+#3    Stream.toSet.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -1016,7 +1016,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.toSet.<anonymous closure> (stream.dart)
+#3    Stream.toSet.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -1026,7 +1026,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.toSet.<anonymous closure> (stream.dart)
+#2    Stream.toSet.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1037,7 +1037,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.toSet.<anonymous closure> (stream.dart)
+#2    Stream.toSet.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1046,7 +1046,7 @@ final currentExpectations = [
   """
 #0    foo (%test%)
 <asynchronous suspension>
-#1    Stream.first.<anonymous closure> (stream.dart)
+#1    Stream.first.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #2    runTest (%test%)
 <asynchronous suspension>
@@ -1056,7 +1056,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.first.<anonymous closure> (stream.dart)
+#2    Stream.first.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1067,7 +1067,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.first.<anonymous closure> (stream.dart)
+#2    Stream.first.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1078,7 +1078,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.first.<anonymous closure> (stream.dart)
+#2    Stream.first.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1090,7 +1090,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.first.<anonymous closure> (stream.dart)
+#3    Stream.first.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -1103,7 +1103,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.first.<anonymous closure> (stream.dart)
+#3    Stream.first.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -1112,7 +1112,7 @@ final currentExpectations = [
   """
 #0    foo (%test%)
 <asynchronous suspension>
-#1    Stream.last.<anonymous closure> (stream.dart)
+#1    Stream.last.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #2    runTest (%test%)
 <asynchronous suspension>
@@ -1122,7 +1122,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.last.<anonymous closure> (stream.dart)
+#2    Stream.last.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1133,7 +1133,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.last.<anonymous closure> (stream.dart)
+#2    Stream.last.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1144,7 +1144,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.last.<anonymous closure> (stream.dart)
+#2    Stream.last.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1156,7 +1156,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.last.<anonymous closure> (stream.dart)
+#3    Stream.last.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -1169,7 +1169,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.last.<anonymous closure> (stream.dart)
+#3    Stream.last.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -1179,7 +1179,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.last.<anonymous closure> (stream.dart)
+#2    Stream.last.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1190,7 +1190,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.last.<anonymous closure> (stream.dart)
+#2    Stream.last.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1199,7 +1199,7 @@ final currentExpectations = [
   """
 #0    foo (%test%)
 <asynchronous suspension>
-#1    Stream.single.<anonymous closure> (stream.dart)
+#1    Stream.single.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #2    runTest (%test%)
 <asynchronous suspension>
@@ -1209,7 +1209,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.single.<anonymous closure> (stream.dart)
+#2    Stream.single.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1220,7 +1220,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.single.<anonymous closure> (stream.dart)
+#2    Stream.single.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1231,7 +1231,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.single.<anonymous closure> (stream.dart)
+#2    Stream.single.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1243,7 +1243,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.single.<anonymous closure> (stream.dart)
+#3    Stream.single.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -1256,7 +1256,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.single.<anonymous closure> (stream.dart)
+#3    Stream.single.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -1266,7 +1266,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.single.<anonymous closure> (stream.dart)
+#2    Stream.single.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1277,7 +1277,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.single.<anonymous closure> (stream.dart)
+#2    Stream.single.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1286,7 +1286,7 @@ final currentExpectations = [
   """
 #0    foo (%test%)
 <asynchronous suspension>
-#1    Stream.singleWhere.<anonymous closure> (stream.dart)
+#1    Stream.singleWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #2    runTest (%test%)
 <asynchronous suspension>
@@ -1296,7 +1296,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.singleWhere.<anonymous closure> (stream.dart)
+#2    Stream.singleWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1307,7 +1307,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.singleWhere.<anonymous closure> (stream.dart)
+#2    Stream.singleWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1318,7 +1318,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.singleWhere.<anonymous closure> (stream.dart)
+#2    Stream.singleWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1330,7 +1330,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.singleWhere.<anonymous closure> (stream.dart)
+#3    Stream.singleWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -1343,7 +1343,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.singleWhere.<anonymous closure> (stream.dart)
+#3    Stream.singleWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -1353,7 +1353,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.singleWhere.<anonymous closure> (stream.dart)
+#2    Stream.singleWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1364,7 +1364,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.singleWhere.<anonymous closure> (stream.dart)
+#2    Stream.singleWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1373,7 +1373,7 @@ final currentExpectations = [
   """
 #0    foo (%test%)
 <asynchronous suspension>
-#1    Stream.firstWhere.<anonymous closure> (stream.dart)
+#1    Stream.firstWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #2    runTest (%test%)
 <asynchronous suspension>
@@ -1383,7 +1383,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.firstWhere.<anonymous closure> (stream.dart)
+#2    Stream.firstWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1394,7 +1394,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.firstWhere.<anonymous closure> (stream.dart)
+#2    Stream.firstWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1405,7 +1405,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.firstWhere.<anonymous closure> (stream.dart)
+#2    Stream.firstWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1417,7 +1417,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.firstWhere.<anonymous closure> (stream.dart)
+#3    Stream.firstWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -1430,7 +1430,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.firstWhere.<anonymous closure> (stream.dart)
+#3    Stream.firstWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -1439,7 +1439,7 @@ final currentExpectations = [
   """
 #0    foo (%test%)
 <asynchronous suspension>
-#1    Stream.lastWhere.<anonymous closure> (stream.dart)
+#1    Stream.lastWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #2    runTest (%test%)
 <asynchronous suspension>
@@ -1449,7 +1449,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.lastWhere.<anonymous closure> (stream.dart)
+#2    Stream.lastWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1460,7 +1460,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.lastWhere.<anonymous closure> (stream.dart)
+#2    Stream.lastWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1471,7 +1471,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.lastWhere.<anonymous closure> (stream.dart)
+#2    Stream.lastWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1483,7 +1483,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.lastWhere.<anonymous closure> (stream.dart)
+#3    Stream.lastWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -1496,7 +1496,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.lastWhere.<anonymous closure> (stream.dart)
+#3    Stream.lastWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -1506,7 +1506,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.lastWhere.<anonymous closure> (stream.dart)
+#2    Stream.lastWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1517,7 +1517,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.lastWhere.<anonymous closure> (stream.dart)
+#2    Stream.lastWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1526,7 +1526,7 @@ final currentExpectations = [
   """
 #0    foo (%test%)
 <asynchronous suspension>
-#1    Stream.elementAt.<anonymous closure> (stream.dart)
+#1    Stream.elementAt.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #2    runTest (%test%)
 <asynchronous suspension>
@@ -1536,7 +1536,7 @@ final currentExpectations = [
 #0    baz (%test%)
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.elementAt.<anonymous closure> (stream.dart)
+#2    Stream.elementAt.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1547,7 +1547,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.elementAt.<anonymous closure> (stream.dart)
+#2    Stream.elementAt.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1558,7 +1558,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #1    foo (%test%)
 <asynchronous suspension>
-#2    Stream.elementAt.<anonymous closure> (stream.dart)
+#2    Stream.elementAt.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #3    runTest (%test%)
 <asynchronous suspension>
@@ -1570,7 +1570,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.elementAt.<anonymous closure> (stream.dart)
+#3    Stream.elementAt.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
@@ -1583,84 +1583,84 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    foo (%test%)
 <asynchronous suspension>
-#3    Stream.elementAt.<anonymous closure> (stream.dart)
+#3    Stream.elementAt.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #4    runTest (%test%)
 <asynchronous suspension>
 #5    main (%test%)
 <asynchronous suspension>""",
   """
-#0    Stream.reduce.<anonymous closure> (stream.dart)
+#0    Stream.reduce.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #1    runTest (%test%)
 <asynchronous suspension>
 #2    main (%test%)
 <asynchronous suspension>""",
   """
-#0    Stream.first.<anonymous closure> (stream.dart)
+#0    Stream.first.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #1    runTest (%test%)
 <asynchronous suspension>
 #2    main (%test%)
 <asynchronous suspension>""",
   """
-#0    Stream.last.<anonymous closure> (stream.dart)
+#0    Stream.last.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #1    runTest (%test%)
 <asynchronous suspension>
 #2    main (%test%)
 <asynchronous suspension>""",
   """
-#0    Stream.single.<anonymous closure> (stream.dart)
+#0    Stream.single.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #1    runTest (%test%)
 <asynchronous suspension>
 #2    main (%test%)
 <asynchronous suspension>""",
   """
-#0    Stream.single.<anonymous closure> (stream.dart)
+#0    Stream.single.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #1    runTest (%test%)
 <asynchronous suspension>
 #2    main (%test%)
 <asynchronous suspension>""",
   """
-#0    Stream.single.<anonymous closure> (stream.dart)
+#0    Stream.single.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #1    runTest (%test%)
 <asynchronous suspension>
 #2    main (%test%)
 <asynchronous suspension>""",
   """
-#0    Stream.singleWhere.<anonymous closure> (stream.dart)
+#0    Stream.singleWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #1    runTest (%test%)
 <asynchronous suspension>
 #2    main (%test%)
 <asynchronous suspension>""",
   """
-#0    Stream.singleWhere.<anonymous closure>.<anonymous closure> (stream.dart)
+#0    Stream.singleWhere.<anonymous closure>.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #1    runTest (%test%)
 <asynchronous suspension>
 #2    main (%test%)
 <asynchronous suspension>""",
   """
-#0    Stream.firstWhere.<anonymous closure> (stream.dart)
+#0    Stream.firstWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #1    runTest (%test%)
 <asynchronous suspension>
 #2    main (%test%)
 <asynchronous suspension>""",
   """
-#0    Stream.lastWhere.<anonymous closure> (stream.dart)
+#0    Stream.lastWhere.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #1    runTest (%test%)
 <asynchronous suspension>
 #2    main (%test%)
 <asynchronous suspension>""",
   """
-#0    Stream.elementAt.<anonymous closure> (stream.dart)
+#0    Stream.elementAt.<anonymous closure> (stream.ray)
 <asynchronous suspension>
 #1    runTest (%test%)
 <asynchronous suspension>

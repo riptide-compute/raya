@@ -739,8 +739,8 @@ void f(A a) {}
 NamedType
   name: A
   element: multiplyDefinedElement
-    package:test/a.dart::@class::A
-    package:test/b.dart::@class::A
+    package:test/a.ray::@class::A
+    package:test/b.ray::@class::A
   type: InvalidType
 ''');
   }

@@ -144,7 +144,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart as a (nameOffset:19) (firstTokenOffset:<null>) (offset:19)
+        package:test/a.ray as a (nameOffset:19) (firstTokenOffset:<null>) (offset:19)
       prefixes
         <testLibraryFragment>::@prefix::a
           fragments: @19
@@ -185,7 +185,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       classes
         #F1 class C (nameOffset:33) (firstTokenOffset:18) (offset:33)
           element: <testLibrary>::@class::C
@@ -882,7 +882,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo.dart as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
+        package:test/foo.ray as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
       prefixes
         <testLibraryFragment>::@prefix::foo
           fragments: @21
@@ -923,7 +923,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo.dart as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
+        package:test/foo.ray as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
       prefixes
         <testLibraryFragment>::@prefix::foo
           fragments: @21
@@ -964,7 +964,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo.dart as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
+        package:test/foo.ray as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
       prefixes
         <testLibraryFragment>::@prefix::foo
           fragments: @21
@@ -1268,7 +1268,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo.dart as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
+        package:test/foo.ray as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
       prefixes
         <testLibraryFragment>::@prefix::foo
           fragments: @21
@@ -1309,7 +1309,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo.dart as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
+        package:test/foo.ray as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
       prefixes
         <testLibraryFragment>::@prefix::foo
           fragments: @21
@@ -1350,7 +1350,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo.dart as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
+        package:test/foo.ray as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
       prefixes
         <testLibraryFragment>::@prefix::foo
           fragments: @21
@@ -1536,7 +1536,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       functions
         #F1 isComplete isOriginDeclaration isStatic f (nameOffset:37) (firstTokenOffset:18) (offset:37)
           element: <testLibrary>::@function::f
@@ -1545,7 +1545,7 @@ library
               atSign: @ @18
               name: SimpleIdentifier
                 token: A @19
-                element: package:test/a.dart::@class::A
+                element: package:test/a.ray::@class::A
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @20
@@ -1557,7 +1557,7 @@ library
                       literal: 42 @28
                       staticType: int
                 rightParenthesis: ) @30
-              element: package:test/a.dart::@class::A::@constructor::new
+              element: package:test/a.ray::@class::A::@constructor::new
   functions
     isOriginDeclaration isStatic f
       reference: <testLibrary>::@function::f
@@ -1567,7 +1567,7 @@ library
           atSign: @ @18
           name: SimpleIdentifier
             token: A @19
-            element: package:test/a.dart::@class::A
+            element: package:test/a.ray::@class::A
             staticType: null
           arguments: ArgumentList
             leftParenthesis: ( @20
@@ -1579,7 +1579,7 @@ library
                   literal: 42 @28
                   staticType: int
             rightParenthesis: ) @30
-          element: package:test/a.dart::@class::A::@constructor::new
+          element: package:test/a.ray::@class::A::@constructor::new
       returnType: void
 ''');
   }
@@ -1765,7 +1765,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/foo.dart
+        package:test/foo.ray
           metadata
             Annotation
               atSign: @ @0
@@ -2741,7 +2741,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo.dart
+        package:test/foo.ray
           metadata
             Annotation
               atSign: @ @0
@@ -2998,7 +2998,7 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 12
           metadata
             Annotation
@@ -3009,7 +3009,7 @@ library
                 staticType: null
               element: raya:core::@getter::deprecated
           unit: #F1
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -5232,7 +5232,7 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 22
           metadata
             Annotation
@@ -5244,7 +5244,7 @@ library
               element: <testLibrary>::@getter::foo
           unit: #F1
         part_1
-          uri: package:test/b.dart
+          uri: package:test/b.ray
           partKeywordOffset: 43
           metadata
             Annotation
@@ -5267,12 +5267,12 @@ library
         #F4 isComplete isOriginVariable isStatic foo (nameOffset:<null>) (firstTokenOffset:<null>) (offset:65)
           element: <testLibrary>::@getter::foo
           inducingVariable: #F3
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
       nextFragment: #F2
-    #F2 package:test/b.dart
+    #F2 package:test/b.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F1
@@ -5749,7 +5749,7 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/foo.dart
+          uri: package:test/foo.ray
           partKeywordOffset: 3
           metadata
             Annotation
@@ -5772,7 +5772,7 @@ library
         #F3 isComplete isOriginVariable isStatic a (nameOffset:<null>) (firstTokenOffset:<null>) (offset:27)
           element: <testLibrary>::@getter::a
           inducingVariable: #F2
-    #F1 package:test/foo.dart
+    #F1 package:test/foo.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -5816,7 +5816,7 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/foo.dart
+          uri: package:test/foo.ray
           partKeywordOffset: 15
           metadata
             Annotation
@@ -5839,7 +5839,7 @@ library
         #F3 isComplete isOriginVariable isStatic a (nameOffset:<null>) (firstTokenOffset:<null>) (offset:39)
           element: <testLibrary>::@getter::a
           inducingVariable: #F2
-    #F1 package:test/foo.dart
+    #F1 package:test/foo.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -5896,10 +5896,10 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 0
           unit: #F1
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -5939,10 +5939,10 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 0
           unit: #F1
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -5977,10 +5977,10 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 0
           unit: #F1
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -6021,17 +6021,17 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/b.dart
+          uri: package:test/b.ray
           partKeywordOffset: 0
           unit: #F1
-    #F1 package:test/b.dart
+    #F1 package:test/b.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
       nextFragment: #F2
       parts
         part_1
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 33
           metadata
             Annotation
@@ -6042,7 +6042,7 @@ library
                 staticType: null
               element: raya:core::@getter::deprecated
           unit: #F2
-    #F2 package:test/a.dart
+    #F2 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F1
       previousFragment: #F1
@@ -6066,7 +6066,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart as a (nameOffset:19) (firstTokenOffset:<null>) (offset:19)
+        package:test/a.ray as a (nameOffset:19) (firstTokenOffset:<null>) (offset:19)
       prefixes
         <testLibraryFragment>::@prefix::a
           fragments: @19
@@ -7462,7 +7462,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo.dart as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
+        package:test/foo.ray as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
       prefixes
         <testLibraryFragment>::@prefix::foo
           fragments: @21
@@ -7933,8 +7933,8 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
-        package:test/b.dart
+        package:test/a.ray
+        package:test/b.ray
       classes
         #F1 class C (nameOffset:44) (firstTokenOffset:35) (offset:44)
           element: <testLibrary>::@class::C

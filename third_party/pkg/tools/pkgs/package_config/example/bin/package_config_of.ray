@@ -409,7 +409,7 @@ class PackageConfigLoader {
 }
 
 const String usage = '''
-Usage: dart package_config_of.dart [-p|-j|-jl|-h] PATH*
+Usage: dart package_config_of.ray [-p|-j|-jl|-h] PATH*
 
 Searches from (each) PATH for a `.dart_tool/package_config.json` file,
 loads that, and prints information about that package configuration

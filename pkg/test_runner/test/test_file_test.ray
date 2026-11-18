@@ -754,7 +754,7 @@ import 'helper.ray';
 void f(C c) {
   c.value.isEven;
   /\/      ^^^^^^
-  /\/ [analyzer 1 see helper.dart] Error.BAD
+  /\/ [analyzer 1 see helper.ray] Error.BAD
 }
 """,
       additionalFiles: {
@@ -762,7 +762,7 @@ void f(C c) {
 class C {
   int? get value => 0;
   /\/       ^^^^^
-  /\/ [context 1 for cross_file_test.dart] Context in helper.
+  /\/ [context 1 for cross_file_test.ray] Context in helper.
 }
 """,
       },
@@ -803,7 +803,7 @@ import 'helper.ray';
 class C {
   int? get value => 0;
   /\/       ^^^^^
-  /\/ [context 1 for other_test.dart] Context in helper.
+  /\/ [context 1 for other_test.ray] Context in helper.
 }
 """,
       },
@@ -829,7 +829,7 @@ void f(C c) {
 class C {
   int? get value => 0;
   /\/       ^^^^^
-  /\/ [context 1 for cross_file_test.dart] Context in helper.
+  /\/ [context 1 for cross_file_test.ray] Context in helper.
 }
 """,
       },
@@ -849,7 +849,7 @@ import 'helper.ray';
 class C {
   int? get value => 0;
   /\/       ^^^^^
-  /\/ [context 1 for cross_file_test.dart] Context in helper.
+  /\/ [context 1 for cross_file_test.ray] Context in helper.
 }
 """,
       },
@@ -864,7 +864,7 @@ class C {
       source: """
 bad.use;
 /\/      ^^^
-/\/ [analyzer 1 see helper.dart] Error.BAD
+/\/ [analyzer 1 see helper.ray] Error.BAD
 """,
       additionalFiles: {
         "helper.ray": """
@@ -884,7 +884,7 @@ class C {
       source: """
 bad.use;
 /\/      ^^^
-/\/ [analyzer 1 see missing_helper.dart] Error.BAD
+/\/ [analyzer 1 see missing_helper.ray] Error.BAD
 """,
     ),
     ["Context file", "missing_helper.ray", "was not parsed", "Error.BAD"],

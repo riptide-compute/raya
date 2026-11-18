@@ -59,7 +59,7 @@ void main(List<String> rawArguments) {
       stderr.write('''
 The file $outputString is not up to date. Regenerate using
 
-  dart tools/yaml2json.dart $inputString $outputString
+  dart tools/yaml2json.ray $inputString $outputString
 ''');
       exit(1);
     }

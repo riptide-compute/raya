@@ -188,14 +188,14 @@ ConstantPattern
       period: .
       identifier: SimpleIdentifier
         token: A
-        element: package:test/a.dart::@class::A
+        element: package:test/a.ray::@class::A
         staticType: null
-      element: package:test/a.dart::@class::A
+      element: package:test/a.ray::@class::A
       staticType: null
     operator: .
     propertyName: SimpleIdentifier
       token: foo
-      element: package:test/a.dart::@class::A::@getter::foo
+      element: package:test/a.ray::@class::A::@getter::foo
       staticType: int
     staticType: int
   matchedValueType: dynamic
@@ -226,9 +226,9 @@ ConstantPattern
     period: .
     identifier: SimpleIdentifier
       token: foo
-      element: package:test/a.dart::@getter::foo
+      element: package:test/a.ray::@getter::foo
       staticType: int
-    element: package:test/a.dart::@getter::foo
+    element: package:test/a.ray::@getter::foo
     staticType: int
   matchedValueType: dynamic
 ''');
@@ -507,9 +507,9 @@ ConstantPattern
         period: .
         element: <testLibraryFragment>::@prefix::prefix
       name: A
-      element: package:test/a.dart::@typeAlias::A
+      element: package:test/a.ray::@typeAlias::A
       type: int
-        alias: package:test/a.dart::@typeAlias::A
+        alias: package:test/a.ray::@typeAlias::A
     staticType: Type
   matchedValueType: Object?
 ''');

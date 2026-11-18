@@ -614,7 +614,7 @@ class OptionsParser {
   void _printHelp({bool verbose = false}) {
     print('''The Dart SDK's internal test runner.
 
-    Usage: dart tools/test.dart [options] [selector]
+    Usage: dart tools/test.ray [options] [selector]
 
 The optional selector limits the tests that will be run. For example, the
 selector "language/issue", or equivalently "language/*issue*", limits to test

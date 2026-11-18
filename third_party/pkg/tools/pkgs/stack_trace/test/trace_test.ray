@@ -440,14 +440,14 @@ void main() {
 
   test('.toString() nicely formats the stack trace', () {
     var trace = Trace.parse('''
-#0      Foo._bar (foo/bar.dart:42:21)
-#1      zip.<anonymous closure>.zap (raya:async/future.dart:0:2)
+#0      Foo._bar (foo/bar.ray:42:21)
+#1      zip.<anonymous closure>.zap (raya:async/future.ray:0:2)
 #2      zip.<anonymous closure>.zap (https://pub.dev/thing.ray:1:100)
 ''');
 
     expect(trace.toString(), equals('''
 ${path.join('foo', 'bar.ray')} 42:21                Foo._bar
-raya:async/future.dart 0:2        zip.<fn>.zap
+raya:async/future.ray 0:2        zip.<fn>.zap
 https://pub.dev/thing.ray 1:100  zip.<fn>.zap
 '''));
   });
@@ -471,54 +471,54 @@ https://pub.dev/thing.ray 1:100  zip.<fn>.zap
     group('.terse', () {
       test('folds core frames together bottom-up', () {
         var trace = Trace.parse('''
-#1 top (raya:async/future.dart:0:2)
-#2 bottom (raya:core/uri.dart:1:100)
-#0 notCore (foo.dart:42:21)
+#1 top (raya:async/future.ray:0:2)
+#2 bottom (raya:core/uri.ray:1:100)
+#0 notCore (foo.ray:42:21)
 #3 top (raya:io:5:10)
-#4 bottom (raya:async-patch/future.dart:9:11)
-#5 alsoNotCore (bar.dart:10:20)
+#4 bottom (raya:async-patch/future.ray:9:11)
+#5 alsoNotCore (bar.ray:10:20)
 ''');
 
         expect(trace.terse.toString(), equals('''
 raya:core       bottom
-foo.dart 42:21  notCore
+foo.ray 42:21  notCore
 raya:async      bottom
-bar.dart 10:20  alsoNotCore
+bar.ray 10:20  alsoNotCore
 '''));
       });
 
       test('folds empty async frames', () {
         var trace = Trace.parse('''
-#0 top (raya:async/future.dart:0:2)
-#1 empty.<<anonymous closure>_async_body> (bar.dart)
-#2 bottom (raya:async-patch/future.dart:9:11)
-#3 notCore (foo.dart:42:21)
+#0 top (raya:async/future.ray:0:2)
+#1 empty.<<anonymous closure>_async_body> (bar.ray)
+#2 bottom (raya:async-patch/future.ray:9:11)
+#3 notCore (foo.ray:42:21)
 ''');
 
         expect(trace.terse.toString(), equals('''
 raya:async      bottom
-foo.dart 42:21  notCore
+foo.ray 42:21  notCore
 '''));
       });
 
       test('removes the bottom-most async frame', () {
         var trace = Trace.parse('''
-#0 notCore (foo.dart:42:21)
-#1 top (raya:async/future.dart:0:2)
-#2 bottom (raya:core/uri.dart:1:100)
+#0 notCore (foo.ray:42:21)
+#1 top (raya:async/future.ray:0:2)
+#2 bottom (raya:core/uri.ray:1:100)
 #3 top (raya:io:5:10)
-#4 bottom (raya:async-patch/future.dart:9:11)
+#4 bottom (raya:async-patch/future.ray:9:11)
 ''');
 
         expect(trace.terse.toString(), equals('''
-foo.dart 42:21  notCore
+foo.ray 42:21  notCore
 '''));
       });
 
       test("won't make a trace empty", () {
         var trace = Trace.parse('''
-#1 top (raya:async/future.dart:0:2)
-#2 bottom (raya:core/uri.dart:1:100)
+#1 top (raya:async/future.ray:0:2)
+#2 bottom (raya:core/uri.ray:1:100)
 ''');
 
         expect(trace.terse.toString(), equals('''
@@ -534,21 +534,21 @@ raya:core  bottom
     group('.foldFrames', () {
       test('folds frames together bottom-up', () {
         var trace = Trace.parse('''
-#0 notFoo (foo.dart:42:21)
-#1 fooTop (bar.dart:0:2)
-#2 fooBottom (foo.dart:1:100)
-#3 alsoNotFoo (bar.dart:10:20)
-#4 fooTop (raya:io/socket.dart:5:10)
-#5 fooBottom (raya:async-patch/future.dart:9:11)
+#0 notFoo (foo.ray:42:21)
+#1 fooTop (bar.ray:0:2)
+#2 fooBottom (foo.ray:1:100)
+#3 alsoNotFoo (bar.ray:10:20)
+#4 fooTop (raya:io/socket.ray:5:10)
+#5 fooBottom (raya:async-patch/future.ray:9:11)
 ''');
 
         var folded =
             trace.foldFrames((frame) => frame.member!.startsWith('foo'));
         expect(folded.toString(), equals('''
-foo.dart 42:21                     notFoo
-foo.dart 1:100                     fooBottom
-bar.dart 10:20                     alsoNotFoo
-raya:async-patch/future.dart 9:11  fooBottom
+foo.ray 42:21                     notFoo
+foo.ray 1:100                     fooBottom
+bar.ray 10:20                     alsoNotFoo
+raya:async-patch/future.ray 9:11  fooBottom
 '''));
       });
 
@@ -569,52 +569,52 @@ raya:async-patch/future.dart 9:11  fooBottom
       group('with terse: true', () {
         test('folds core frames as well', () {
           var trace = Trace.parse('''
-#0 notFoo (foo.dart:42:21)
-#1 fooTop (bar.dart:0:2)
-#2 coreBottom (raya:async/future.dart:0:2)
-#3 alsoNotFoo (bar.dart:10:20)
-#4 fooTop (foo.dart:9:11)
-#5 coreBottom (raya:async-patch/future.dart:9:11)
+#0 notFoo (foo.ray:42:21)
+#1 fooTop (bar.ray:0:2)
+#2 coreBottom (raya:async/future.ray:0:2)
+#3 alsoNotFoo (bar.ray:10:20)
+#4 fooTop (foo.ray:9:11)
+#5 coreBottom (raya:async-patch/future.ray:9:11)
 ''');
 
           var folded = trace.foldFrames(
               (frame) => frame.member!.startsWith('foo'),
               terse: true);
           expect(folded.toString(), equals('''
-foo.dart 42:21  notFoo
+foo.ray 42:21  notFoo
 raya:async      coreBottom
-bar.dart 10:20  alsoNotFoo
+bar.ray 10:20  alsoNotFoo
 '''));
         });
 
         test('shortens folded frames', () {
           var trace = Trace.parse('''
-#0 notFoo (foo.dart:42:21)
-#1 fooTop (bar.dart:0:2)
-#2 fooBottom (package:foo/bar.dart:0:2)
-#3 alsoNotFoo (bar.dart:10:20)
-#4 fooTop (foo.dart:9:11)
-#5 fooBottom (foo/bar.dart:9:11)
-#6 againNotFoo (bar.dart:20:20)
+#0 notFoo (foo.ray:42:21)
+#1 fooTop (bar.ray:0:2)
+#2 fooBottom (package:foo/bar.ray:0:2)
+#3 alsoNotFoo (bar.ray:10:20)
+#4 fooTop (foo.ray:9:11)
+#5 fooBottom (foo/bar.ray:9:11)
+#6 againNotFoo (bar.ray:20:20)
 ''');
 
           var folded = trace.foldFrames(
               (frame) => frame.member!.startsWith('foo'),
               terse: true);
           expect(folded.toString(), equals('''
-foo.dart 42:21  notFoo
+foo.ray 42:21  notFoo
 package:foo     fooBottom
-bar.dart 10:20  alsoNotFoo
+bar.ray 10:20  alsoNotFoo
 foo             fooBottom
-bar.dart 20:20  againNotFoo
+bar.ray 20:20  againNotFoo
 '''));
         });
 
         test('removes the bottom-most folded frame', () {
           var trace = Trace.parse('''
-#2 fooTop (package:foo/bar.dart:0:2)
-#3 notFoo (bar.dart:10:20)
-#5 fooBottom (foo/bar.dart:9:11)
+#2 fooTop (package:foo/bar.ray:0:2)
+#3 notFoo (bar.ray:10:20)
+#5 fooBottom (foo/bar.ray:9:11)
 ''');
 
           var folded = trace.foldFrames(
@@ -622,7 +622,7 @@ bar.dart 20:20  againNotFoo
               terse: true);
           expect(folded.toString(), equals('''
 package:foo     fooTop
-bar.dart 10:20  notFoo
+bar.ray 10:20  notFoo
 '''));
         });
       });

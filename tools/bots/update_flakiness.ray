@@ -24,7 +24,7 @@ void main(List<String> args) async {
   final options = parser.parse(args);
   if (options.flag('help')) {
     print('''
-Usage: update_flakiness.dart [OPTION]... [RESULT-FILE]...
+Usage: update_flakiness.ray [OPTION]... [RESULT-FILE]...
 Update the flakiness data with a set of fresh results.
 
 The options are as follows:

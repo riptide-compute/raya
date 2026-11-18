@@ -365,14 +365,14 @@ CommentReference
   expression: PrefixedIdentifier
     prefix: SimpleIdentifier
       token: A
-      element: package:test/foo.dart::@class::A
+      element: package:test/foo.ray::@class::A
       staticType: null
     period: .
     identifier: SimpleIdentifier
       token: named
-      element: package:test/foo.dart::@class::A::@constructor::named
+      element: package:test/foo.ray::@class::A::@constructor::named
       staticType: null
-    element: package:test/foo.dart::@class::A::@constructor::named
+    element: package:test/foo.ray::@class::A::@constructor::named
     staticType: null
 ''');
   }
@@ -397,14 +397,14 @@ CommentReference
   expression: PrefixedIdentifier
     prefix: SimpleIdentifier
       token: A
-      element: package:test/foo.dart::@class::A
+      element: package:test/foo.ray::@class::A
       staticType: null
     period: .
     identifier: SimpleIdentifier
       token: new
-      element: package:test/foo.dart::@class::A::@constructor::new
+      element: package:test/foo.ray::@class::A::@constructor::new
       staticType: null
-    element: package:test/foo.dart::@class::A::@constructor::new
+    element: package:test/foo.ray::@class::A::@constructor::new
     staticType: null
 ''');
   }
@@ -429,14 +429,14 @@ CommentReference
   expression: PrefixedIdentifier
     prefix: SimpleIdentifier
       token: A
-      element: package:test/foo.dart::@class::A
+      element: package:test/foo.ray::@class::A
       staticType: null
     period: .
     identifier: SimpleIdentifier
       token: foo
-      element: package:test/foo.dart::@class::A::@getter::foo
+      element: package:test/foo.ray::@class::A::@getter::foo
       staticType: null
-    element: package:test/foo.dart::@class::A::@getter::foo
+    element: package:test/foo.ray::@class::A::@getter::foo
     staticType: null
 ''');
   }
@@ -461,14 +461,14 @@ CommentReference
   expression: PrefixedIdentifier
     prefix: SimpleIdentifier
       token: A
-      element: package:test/foo.dart::@class::A
+      element: package:test/foo.ray::@class::A
       staticType: null
     period: .
     identifier: SimpleIdentifier
       token: foo
-      element: package:test/foo.dart::@class::A::@method::foo
+      element: package:test/foo.ray::@class::A::@method::foo
       staticType: null
-    element: package:test/foo.dart::@class::A::@method::foo
+    element: package:test/foo.ray::@class::A::@method::foo
     staticType: null
 ''');
   }
@@ -493,14 +493,14 @@ CommentReference
   expression: PrefixedIdentifier
     prefix: SimpleIdentifier
       token: A
-      element: package:test/foo.dart::@class::A
+      element: package:test/foo.ray::@class::A
       staticType: null
     period: .
     identifier: SimpleIdentifier
       token: foo
-      element: package:test/foo.dart::@class::A::@getter::foo
+      element: package:test/foo.ray::@class::A::@getter::foo
       staticType: null
-    element: package:test/foo.dart::@class::A::@getter::foo
+    element: package:test/foo.ray::@class::A::@getter::foo
     staticType: null
 ''');
   }
@@ -525,14 +525,14 @@ CommentReference
   expression: PrefixedIdentifier
     prefix: SimpleIdentifier
       token: A
-      element: package:test/foo.dart::@class::A
+      element: package:test/foo.ray::@class::A
       staticType: null
     period: .
     identifier: SimpleIdentifier
       token: foo
-      element: package:test/foo.dart::@class::A::@method::foo
+      element: package:test/foo.ray::@class::A::@method::foo
       staticType: null
-    element: package:test/foo.dart::@class::A::@method::foo
+    element: package:test/foo.ray::@class::A::@method::foo
     staticType: null
 ''');
   }
@@ -557,14 +557,14 @@ CommentReference
   expression: PrefixedIdentifier
     prefix: SimpleIdentifier
       token: A
-      element: package:test/foo.dart::@class::A
+      element: package:test/foo.ray::@class::A
       staticType: null
     period: .
     identifier: SimpleIdentifier
       token: foo
-      element: package:test/foo.dart::@class::A::@setter::foo
+      element: package:test/foo.ray::@class::A::@setter::foo
       staticType: null
-    element: package:test/foo.dart::@class::A::@setter::foo
+    element: package:test/foo.ray::@class::A::@setter::foo
     staticType: null
 ''');
   }
@@ -589,14 +589,14 @@ CommentReference
   expression: PrefixedIdentifier
     prefix: SimpleIdentifier
       token: E
-      element: package:test/foo.dart::@extension::E
+      element: package:test/foo.ray::@extension::E
       staticType: null
     period: .
     identifier: SimpleIdentifier
       token: foo
-      element: package:test/foo.dart::@extension::E::@getter::foo
+      element: package:test/foo.ray::@extension::E::@getter::foo
       staticType: null
-    element: package:test/foo.dart::@extension::E::@getter::foo
+    element: package:test/foo.ray::@extension::E::@getter::foo
     staticType: null
 ''');
   }
@@ -621,14 +621,14 @@ CommentReference
   expression: PrefixedIdentifier
     prefix: SimpleIdentifier
       token: E
-      element: package:test/foo.dart::@extension::E
+      element: package:test/foo.ray::@extension::E
       staticType: null
     period: .
     identifier: SimpleIdentifier
       token: foo
-      element: package:test/foo.dart::@extension::E::@method::foo
+      element: package:test/foo.ray::@extension::E::@method::foo
       staticType: null
-    element: package:test/foo.dart::@extension::E::@method::foo
+    element: package:test/foo.ray::@extension::E::@method::foo
     staticType: null
 ''');
   }
@@ -653,14 +653,14 @@ CommentReference
   expression: PrefixedIdentifier
     prefix: SimpleIdentifier
       token: E
-      element: package:test/foo.dart::@extension::E
+      element: package:test/foo.ray::@extension::E
       staticType: null
     period: .
     identifier: SimpleIdentifier
       token: foo
-      element: package:test/foo.dart::@extension::E::@setter::foo
+      element: package:test/foo.ray::@extension::E::@setter::foo
       staticType: null
-    element: package:test/foo.dart::@extension::E::@setter::foo
+    element: package:test/foo.ray::@extension::E::@setter::foo
     staticType: null
 ''');
   }
@@ -685,14 +685,14 @@ CommentReference
   expression: PrefixedIdentifier
     prefix: SimpleIdentifier
       token: E
-      element: package:test/foo.dart::@extension::E
+      element: package:test/foo.ray::@extension::E
       staticType: null
     period: .
     identifier: SimpleIdentifier
       token: foo
-      element: package:test/foo.dart::@extension::E::@getter::foo
+      element: package:test/foo.ray::@extension::E::@getter::foo
       staticType: null
-    element: package:test/foo.dart::@extension::E::@getter::foo
+    element: package:test/foo.ray::@extension::E::@getter::foo
     staticType: null
 ''');
   }
@@ -717,14 +717,14 @@ CommentReference
   expression: PrefixedIdentifier
     prefix: SimpleIdentifier
       token: E
-      element: package:test/foo.dart::@extension::E
+      element: package:test/foo.ray::@extension::E
       staticType: null
     period: .
     identifier: SimpleIdentifier
       token: foo
-      element: package:test/foo.dart::@extension::E::@method::foo
+      element: package:test/foo.ray::@extension::E::@method::foo
       staticType: null
-    element: package:test/foo.dart::@extension::E::@method::foo
+    element: package:test/foo.ray::@extension::E::@method::foo
     staticType: null
 ''');
   }
@@ -749,14 +749,14 @@ CommentReference
   expression: PrefixedIdentifier
     prefix: SimpleIdentifier
       token: E
-      element: package:test/foo.dart::@extension::E
+      element: package:test/foo.ray::@extension::E
       staticType: null
     period: .
     identifier: SimpleIdentifier
       token: foo
-      element: package:test/foo.dart::@extension::E::@setter::foo
+      element: package:test/foo.ray::@extension::E::@setter::foo
       staticType: null
-    element: package:test/foo.dart::@extension::E::@setter::foo
+    element: package:test/foo.ray::@extension::E::@setter::foo
     staticType: null
 ''');
   }
@@ -1858,7 +1858,7 @@ void f() {}
 CommentReference
   expression: SimpleIdentifier
     token: foo
-    element: package:test/foo.dart::@getter::foo
+    element: package:test/foo.ray::@getter::foo
     staticType: null
 ''');
   }
@@ -1909,7 +1909,7 @@ void f() {}
 CommentReference
   expression: SimpleIdentifier
     token: C
-    element: package:test/one.dart::@class::C
+    element: package:test/one.ray::@class::C
     staticType: null
 ''');
   }
@@ -1939,7 +1939,7 @@ CommentReference
   newKeyword: new
   expression: SimpleIdentifier
     token: A
-    element: package:test/foo.dart::@class::A::@constructor::new
+    element: package:test/foo.ray::@class::A::@constructor::new
     staticType: null
 ''');
 
@@ -1950,14 +1950,14 @@ CommentReference
   expression: PrefixedIdentifier
     prefix: SimpleIdentifier
       token: A
-      element: package:test/foo.dart::@class::A
+      element: package:test/foo.ray::@class::A
       staticType: null
     period: .
     identifier: SimpleIdentifier
       token: named
-      element: package:test/foo.dart::@class::A::@constructor::named
+      element: package:test/foo.ray::@class::A::@constructor::named
       staticType: null
-    element: package:test/foo.dart::@class::A::@constructor::named
+    element: package:test/foo.ray::@class::A::@constructor::named
     staticType: null
 ''');
   }
@@ -1982,7 +1982,7 @@ enum E {
 CommentReference
   expression: SimpleIdentifier
     token: foo
-    element: package:test/foo.dart::@function::foo
+    element: package:test/foo.ray::@function::foo
     staticType: null
 ''');
   }
@@ -2004,7 +2004,7 @@ extension type ET(int it) {}
 CommentReference
   expression: SimpleIdentifier
     token: foo
-    element: package:test/foo.dart::@function::foo
+    element: package:test/foo.ray::@function::foo
     staticType: null
 ''');
   }
@@ -2027,7 +2027,7 @@ class C {
 CommentReference
   expression: SimpleIdentifier
     token: A
-    element: package:test/foo.dart::@class::A
+    element: package:test/foo.ray::@class::A
     staticType: null
 ''');
   }
@@ -2048,7 +2048,7 @@ library;
 CommentReference
   expression: SimpleIdentifier
     token: A
-    element: package:test/foo.dart::@class::A
+    element: package:test/foo.ray::@class::A
     staticType: null
 ''');
   }
@@ -2070,7 +2070,7 @@ void f() {}
 CommentReference
   expression: SimpleIdentifier
     token: foo
-    element: package:test/foo.dart::@function::foo
+    element: package:test/foo.ray::@function::foo
     staticType: null
 ''');
   }
@@ -2091,7 +2091,7 @@ int x = 1;
 CommentReference
   expression: SimpleIdentifier
     token: A
-    element: package:test/foo.dart::@class::A
+    element: package:test/foo.ray::@class::A
     staticType: null
 ''');
   }
@@ -2113,7 +2113,7 @@ typedef T = int;
 CommentReference
   expression: SimpleIdentifier
     token: foo
-    element: package:test/foo.dart::@function::foo
+    element: package:test/foo.ray::@function::foo
     staticType: null
 ''');
   }

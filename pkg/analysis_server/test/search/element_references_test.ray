@@ -1074,7 +1074,7 @@ class B {
 LOCAL_VARIABLE a
 CONSTRUCTOR named
 CLASS B
-COMPILATION_UNIT test.dart
+COMPILATION_UNIT test.ray
 LIBRARY my_lib''');
   }
 
@@ -1096,7 +1096,7 @@ class B {
 LOCAL_VARIABLE a
 CONSTRUCTOR
 CLASS B
-COMPILATION_UNIT test.dart
+COMPILATION_UNIT test.ray
 LIBRARY my_lib''');
   }
 
@@ -1120,7 +1120,7 @@ extension E on A {
     expect(getPathString(result.path), '''
 METHOD bar
 EXTENSION E
-COMPILATION_UNIT test.dart
+COMPILATION_UNIT test.ray
 LIBRARY''');
   }
 
@@ -1144,7 +1144,7 @@ extension on A {
     expect(getPathString(result.path), '''
 METHOD bar
 EXTENSION
-COMPILATION_UNIT test.dart
+COMPILATION_UNIT test.ray
 LIBRARY''');
   }
 
@@ -1163,7 +1163,7 @@ void f() {
     expect(getPathString(result.path), '''
 LOCAL_VARIABLE a
 FUNCTION f
-COMPILATION_UNIT test.dart
+COMPILATION_UNIT test.ray
 LIBRARY my_lib''');
   }
 

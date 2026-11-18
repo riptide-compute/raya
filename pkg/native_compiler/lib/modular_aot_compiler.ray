@@ -159,7 +159,7 @@ final ArgParser _argParser = ArgParser(allowTrailingOptions: true)
 
 final String _usage =
     '''
-Usage: modular_aot_compiler --platform vm_platform.dill [--import-dill other.dill] [options] input.dart
+Usage: modular_aot_compiler --platform vm_platform.dill [--import-dill other.dill] [options] input.ray
 Compiles Dart sources to modular snapshot with native code.
 
 Options:

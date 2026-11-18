@@ -52,7 +52,7 @@ class AddImportPrefixTest extends RefactoringTest
 import 'package:test/main.ray';^
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:test/main.ray' as main;
 ''';
     await _assertRefactoring(
@@ -66,7 +66,7 @@ import 'package:test/main.ray' as main;
 import 'package:test/main.ray'^;
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:test/main.ray' as main;
 ''';
     await _assertRefactoring(
@@ -80,7 +80,7 @@ import 'package:test/main.ray' as main;
 im^port 'package:test/main.ray';
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:test/main.ray' as main;
 ''';
     await _assertRefactoring(
@@ -94,7 +94,7 @@ import 'package:test/main.ray' as main;
 import 'package:test/ma^in.ray';
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:test/main.ray' as main;
 ''';
     await _assertRefactoring(
@@ -111,7 +111,7 @@ import 'package:x2/main.ray' as main2;
 ^import 'package:test/main.ray';
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:x0/main.ray' as main;
 import 'package:x1/main.ray' as main1;
 import 'package:x2/main.ray' as main2;
@@ -128,7 +128,7 @@ import 'package:test/main.ray' as main3;
 ^import '1. - !foo"bar.ray';
 ''';
     var expected = r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import '1. - !foo"bar.ray' as foo_bar;
 ''';
     await _assertRefactoring(
@@ -142,7 +142,7 @@ import '1. - !foo"bar.ray' as foo_bar;
 ^import 'class.ray';
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'class.ray' as prefix;
 ''';
     await _assertRefactoring(
@@ -156,7 +156,7 @@ import 'class.ray' as prefix;
 ^import 'package:test/main.ray';
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:test/main.ray' as main;
 ''';
     await _assertRefactoring(
@@ -170,7 +170,7 @@ import 'package:test/main.ray' as main;
 ^import 'package:invalid/missing_file.ray';
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:invalid/missing_file.ray' as missing_file;
 ''';
     await _assertRefactoring(
@@ -184,7 +184,7 @@ import 'package:invalid/missing_file.ray' as missing_file;
 ^import 'main.ray';
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'main.ray' as main;
 ''';
     await _assertRefactoring(
@@ -198,7 +198,7 @@ import 'main.ray' as main;
 ^import 'missing_file.ray';
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'missing_file.ray' as missing_file;
 ''';
     await _assertRefactoring(
@@ -212,7 +212,7 @@ import 'missing_file.ray' as missing_file;
 ^import 'foo - bar.ray';
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'foo - bar.ray' as foo_bar;
 ''';
     await _assertRefactoring(
@@ -228,7 +228,7 @@ import 'foo - bar.ray' as foo_bar;
 ^import 'package:test/main.ray';
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:test/main.ray' as custom_prefix;
 ''';
 

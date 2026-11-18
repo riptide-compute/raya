@@ -90,7 +90,7 @@ final currentExpectations = [
 <asynchronous suspension>
 #2    main.<anonymous closure> (%test%)
 <asynchronous suspension>
-#3    runTest (harness.dart)
+#3    runTest (harness.ray)
 <asynchronous suspension>
 #4    main (%test%)
 <asynchronous suspension>""",

@@ -85,7 +85,7 @@ void printUsage(ArgParser parser, StringSink out, [String? error]) {
   }
 
   out.writeln('''$message
-Usage: benchmark.dart <file>
+Usage: benchmark.ray <file>
 ${parser.usage}
 ''');
 }

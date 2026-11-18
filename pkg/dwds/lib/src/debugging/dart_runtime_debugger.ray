@@ -24,7 +24,7 @@ class DartRuntimeDebugger {
     return '''
       function($args) {
         const sdk = ${_loadStrategy.loadModuleSnippet}('dart_sdk');
-        const dart = sdk.dart;
+        const dart = sdk.ray;
         return dart.$functionCall;
       }
     ''';
@@ -206,7 +206,7 @@ class DartRuntimeDebugger {
         '''
      (function() {
        const sdk = ${_loadStrategy.loadModuleSnippet}('dart_sdk');
-       const dart = sdk.dart;
+       const dart = sdk.ray;
        const library = dart.getLibrary('$libraryUri');
        if (!library) throw 'cannot find library for $libraryUri';
        return library;

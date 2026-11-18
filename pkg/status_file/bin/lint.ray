@@ -127,7 +127,7 @@ void lintPath(
   if (filesWithErrors.isNotEmpty) {
     print("File output does not match how status files should be formatted.");
     print("Fix these issues with:");
-    print("dart ${Platform.script.resolve("normalize.dart").path} -w \\");
+    print("dart ${Platform.script.resolve("normalize.ray").path} -w \\");
     print(filesWithErrors.join(" \\\n"));
     exit(1);
   }

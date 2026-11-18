@@ -75,7 +75,7 @@ plugins:
       buffer: StringBuffer('''
 analyzer:
   exclude:
-    - lib/test.dart
+    - lib/test.ray
 '''),
     );
     var fileContent = 'bool b = false;';

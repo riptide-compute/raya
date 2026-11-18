@@ -515,8 +515,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -528,8 +528,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -541,8 +541,8 @@ driver
               libraries: library_1
               apiSignature_1
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: library_2
@@ -554,8 +554,8 @@ driver
               libraries: library_2
               apiSignature_2
           unlinkedKey: k00
-      /home/test/lib/d.dart
-        uri: package:test/d.dart
+      /home/test/lib/d.ray
+        uri: package:test/d.ray
         current
           id: file_3
           kind: library_3
@@ -586,8 +586,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_10
@@ -600,8 +600,8 @@ driver
               libraries: library_10
               apiSignature_4
           unlinkedKey: k01
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -615,8 +615,8 @@ driver
               users: cycle_5
           referencingFiles: file_0
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: library_2
@@ -628,8 +628,8 @@ driver
               libraries: library_2
               apiSignature_2
           unlinkedKey: k00
-      /home/test/lib/d.dart
-        uri: package:test/d.dart
+      /home/test/lib/d.ray
+        uri: package:test/d.ray
         current
           id: file_3
           kind: library_3
@@ -660,8 +660,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_10
@@ -674,8 +674,8 @@ driver
               libraries: library_10
               apiSignature_5
           unlinkedKey: k01
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_11
@@ -690,8 +690,8 @@ driver
               users: cycle_6
           referencingFiles: file_0
           unlinkedKey: k02
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: library_2
@@ -705,8 +705,8 @@ driver
               users: cycle_7
           referencingFiles: file_1
           unlinkedKey: k00
-      /home/test/lib/d.dart
-        uri: package:test/d.dart
+      /home/test/lib/d.ray
+        uri: package:test/d.ray
         current
           id: file_3
           kind: library_3
@@ -737,8 +737,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_10
@@ -751,8 +751,8 @@ driver
               libraries: library_10
               apiSignature_7
           unlinkedKey: k01
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_12
@@ -768,8 +768,8 @@ driver
               users: cycle_8
           referencingFiles: file_0
           unlinkedKey: k03
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: library_2
@@ -781,8 +781,8 @@ driver
               libraries: library_2
               apiSignature_2
           unlinkedKey: k00
-      /home/test/lib/d.dart
-        uri: package:test/d.dart
+      /home/test/lib/d.ray
+        uri: package:test/d.ray
         current
           id: file_3
           kind: library_3
@@ -815,8 +815,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_13
@@ -828,8 +828,8 @@ driver
               libraries: library_13
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_12
@@ -843,8 +843,8 @@ driver
               libraries: library_12
               apiSignature_8
           unlinkedKey: k03
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: library_2
@@ -856,8 +856,8 @@ driver
               libraries: library_2
               apiSignature_2
           unlinkedKey: k00
-      /home/test/lib/d.dart
-        uri: package:test/d.dart
+      /home/test/lib/d.ray
+        uri: package:test/d.ray
         current
           id: file_3
           kind: library_3
@@ -897,8 +897,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -913,8 +913,8 @@ driver
               apiSignature_0
           referencingFiles: file_1
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -943,8 +943,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_8
@@ -958,8 +958,8 @@ driver
               users: cycle_3
           referencingFiles: file_1
           unlinkedKey: k02
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -999,8 +999,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -1014,8 +1014,8 @@ driver
               apiSignature_0
           referencingFiles: file_1
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -1043,8 +1043,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_8
@@ -1058,8 +1058,8 @@ driver
               users: cycle_3
           referencingFiles: file_1
           unlinkedKey: k02
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -1127,8 +1127,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -1163,8 +1163,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -1214,8 +1214,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -1253,8 +1253,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -1291,8 +1291,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -1336,8 +1336,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -1345,7 +1345,7 @@ driver
               inSummary raya:core synthetic
             libraryExports
               inSummary raya:async
-              inSummary package:foo/foo.dart
+              inSummary package:foo/foo.ray
               library_1
             fileKinds: library_0
             cycle_0
@@ -1353,8 +1353,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -1372,7 +1372,7 @@ driver
     libraryCycles
     elementFactory
       hasReader
-        package:foo/foo.dart
+        package:foo/foo.ray
 ''');
   }
 
@@ -1403,15 +1403,15 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
             libraryImports
               inSummary raya:core synthetic
             libraryExports
-              inSummary package:foo/foo2.dart notLibrary
+              inSummary package:foo/foo2.ray notLibrary
               library_1
             fileKinds: library_0
             cycle_0
@@ -1419,8 +1419,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -1438,7 +1438,7 @@ driver
     libraryCycles
     elementFactory
       hasReader
-        package:foo/foo.dart
+        package:foo/foo.ray
 ''');
   }
 
@@ -1458,8 +1458,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -1481,7 +1481,7 @@ driver
 
   test_newFile_library_exports_noRelativeUriStr() async {
     var a = newFile('$testPackageLibPath/a.ray', r'''
-export '${'foo.dart'}';
+export '${'foo.ray'}';
 ''');
 
     fileStateFor(a);
@@ -1495,8 +1495,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -1532,8 +1532,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -1570,8 +1570,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -1585,8 +1585,8 @@ driver
               users: cycle_2
           referencingFiles: file_2
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -1600,8 +1600,8 @@ driver
               users: cycle_2
           referencingFiles: file_2
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: library_2
@@ -1642,16 +1642,16 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: partOfName_0
             name: my.lib
           referencingFiles: file_1
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -1687,8 +1687,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -1725,8 +1725,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -1763,8 +1763,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -1806,14 +1806,14 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
             libraryImports
               inSummary raya:async
-              inSummary package:foo/foo.dart
+              inSummary package:foo/foo.ray
               library_1
               inSummary raya:core synthetic
             fileKinds: library_0
@@ -1822,8 +1822,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -1841,7 +1841,7 @@ driver
     libraryCycles
     elementFactory
       hasReader
-        package:foo/foo.dart
+        package:foo/foo.ray
 ''');
   }
 
@@ -1872,13 +1872,13 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
             libraryImports
-              inSummary package:foo/foo2.dart notLibrary
+              inSummary package:foo/foo2.ray notLibrary
               library_1
               inSummary raya:core synthetic
             fileKinds: library_0
@@ -1887,8 +1887,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -1906,7 +1906,7 @@ driver
     libraryCycles
     elementFactory
       hasReader
-        package:foo/foo.dart
+        package:foo/foo.ray
 ''');
   }
 
@@ -1930,8 +1930,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -1945,8 +1945,8 @@ driver
               users: cycle_2
           referencingFiles: file_2
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -1960,8 +1960,8 @@ driver
               users: cycle_2
           referencingFiles: file_2
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: library_2
@@ -2000,8 +2000,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -2015,8 +2015,8 @@ driver
               users: cycle_1
           referencingFiles: file_1
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -2052,8 +2052,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -2074,7 +2074,7 @@ driver
 
   test_newFile_library_imports_noRelativeUriStr() async {
     var a = newFile('$testPackageLibPath/a.ray', r'''
-import '${'foo.dart'}';
+import '${'foo.ray'}';
 ''');
 
     fileStateFor(a);
@@ -2088,8 +2088,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -2124,8 +2124,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -2164,16 +2164,16 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: partOfName_0
             name: my.lib
           referencingFiles: file_1
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -2212,8 +2212,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -2227,8 +2227,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -2257,8 +2257,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_8
@@ -2272,8 +2272,8 @@ driver
               libraries: library_8
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -2308,8 +2308,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -2346,8 +2346,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -2369,7 +2369,7 @@ driver
 
   test_newFile_library_parts_invalidUri_interpolation() {
     var a = newFile('$testPackageLibPath/a.ray', r'''
-part '${'foo.dart'}';
+part '${'foo.ray'}';
 ''');
 
     fileStateFor(a);
@@ -2383,8 +2383,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -2420,8 +2420,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -2468,8 +2468,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: partOfUriKnown_0
@@ -2477,8 +2477,8 @@ driver
             library: library_2
           referencingFiles: file_2
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -2486,8 +2486,8 @@ driver
             library: library_2
           referencingFiles: file_2
           unlinkedKey: k01
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: library_2
@@ -2522,8 +2522,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: partOfUriKnown_9
@@ -2531,8 +2531,8 @@ driver
             library: library_2
           referencingFiles: file_2
           unlinkedKey: k03
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -2540,8 +2540,8 @@ driver
             library: library_2
           referencingFiles: file_2
           unlinkedKey: k01
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: library_2
@@ -2576,8 +2576,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: partOfUriKnown_9
@@ -2585,8 +2585,8 @@ driver
             library: library_2
           referencingFiles: file_2
           unlinkedKey: k03
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_10
@@ -2594,8 +2594,8 @@ driver
             library: library_2
           referencingFiles: file_2
           unlinkedKey: k04
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: library_2
@@ -2632,8 +2632,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -2666,8 +2666,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -2708,8 +2708,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_0
           kind: partOfName_0
@@ -2733,8 +2733,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_0
           kind: partOfName_0
@@ -2742,8 +2742,8 @@ driver
             library: library_1
           referencingFiles: file_1
           unlinkedKey: k00
-      /home/test/lib/nested/a.dart
-        uri: package:test/nested/a.dart
+      /home/test/lib/nested/a.ray
+        uri: package:test/nested/a.ray
         current
           id: file_1
           kind: library_1
@@ -2786,8 +2786,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -2802,8 +2802,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfName_1
@@ -2829,8 +2829,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -2845,8 +2845,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfName_1
@@ -2884,8 +2884,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -2900,8 +2900,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfName_1
@@ -2942,8 +2942,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -2958,8 +2958,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_1
           kind: partOfName_1
@@ -2984,8 +2984,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -3000,8 +3000,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_8
           kind: library_8
@@ -3016,8 +3016,8 @@ driver
               libraries: library_8
               apiSignature_1
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_1
           kind: partOfName_1
@@ -3041,8 +3041,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -3057,8 +3057,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_8
           kind: library_9
@@ -3073,8 +3073,8 @@ driver
               libraries: library_9
               apiSignature_1
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_1
           kind: partOfName_1
@@ -3098,8 +3098,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_10
@@ -3114,8 +3114,8 @@ driver
               libraries: library_10
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_8
           kind: library_9
@@ -3130,8 +3130,8 @@ driver
               libraries: library_9
               apiSignature_1
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_1
           kind: partOfName_1
@@ -3156,8 +3156,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_11
@@ -3169,8 +3169,8 @@ driver
               libraries: library_11
               apiSignature_2
           unlinkedKey: k02
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_8
           kind: library_9
@@ -3185,8 +3185,8 @@ driver
               libraries: library_9
               apiSignature_1
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_1
           kind: partOfName_1
@@ -3211,8 +3211,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_11
@@ -3224,8 +3224,8 @@ driver
               libraries: library_11
               apiSignature_2
           unlinkedKey: k02
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_8
           kind: library_12
@@ -3237,8 +3237,8 @@ driver
               libraries: library_12
               apiSignature_3
           unlinkedKey: k02
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_1
           kind: partOfName_1
@@ -3264,8 +3264,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_11
@@ -3277,8 +3277,8 @@ driver
               libraries: library_11
               apiSignature_2
           unlinkedKey: k02
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_8
           kind: library_13
@@ -3293,8 +3293,8 @@ driver
               libraries: library_13
               apiSignature_1
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_1
           kind: partOfName_1
@@ -3322,8 +3322,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_14
@@ -3338,8 +3338,8 @@ driver
               libraries: library_14
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_8
           kind: library_13
@@ -3354,8 +3354,8 @@ driver
               libraries: library_13
               apiSignature_1
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_1
           kind: partOfName_1
@@ -3392,8 +3392,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -3407,8 +3407,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -3449,8 +3449,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -3464,8 +3464,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfName_1
@@ -3474,8 +3474,8 @@ driver
               partOfUriKnown_2
           referencingFiles: file_0 file_2
           unlinkedKey: k01
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: partOfUriKnown_2
@@ -3514,8 +3514,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -3529,8 +3529,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -3570,8 +3570,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -3583,8 +3583,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -3615,8 +3615,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_8
@@ -3630,8 +3630,8 @@ driver
               libraries: library_8
               apiSignature_1
           unlinkedKey: k02
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -3655,8 +3655,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_8
@@ -3670,8 +3670,8 @@ driver
               libraries: library_8
               apiSignature_1
           unlinkedKey: k02
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_9
@@ -3712,8 +3712,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -3727,8 +3727,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -3742,8 +3742,8 @@ driver
               libraries: library_1
               apiSignature_1
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: partOfUriKnown_2
@@ -3773,8 +3773,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: partOfUriUnknown_0
@@ -3788,7 +3788,7 @@ driver
 
   test_newFile_partOfUri_noRelativeUriStr() async {
     var a = newFile('$testPackageLibPath/a.ray', r'''
-part of '${'foo.dart'}';
+part of '${'foo.ray'}';
 ''');
 
     fileStateFor(a);
@@ -3802,8 +3802,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: partOfUriUnknown_0
@@ -3831,8 +3831,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: partOfUriUnknown_0
@@ -3864,8 +3864,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -3879,8 +3879,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -3915,8 +3915,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -3928,8 +3928,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -3951,8 +3951,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_8
@@ -3964,8 +3964,8 @@ driver
               libraries: library_8
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -3994,8 +3994,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -4007,8 +4007,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -4045,8 +4045,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -4060,8 +4060,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -4071,8 +4071,8 @@ driver
               partOfUriKnown_2
           referencingFiles: file_0
           unlinkedKey: k01
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: partOfUriKnown_2
@@ -4109,8 +4109,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -4122,8 +4122,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -4131,8 +4131,8 @@ driver
             partIncludes
               partOfUriKnown_2
           unlinkedKey: k01
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: partOfUriKnown_2
@@ -4171,8 +4171,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -4186,8 +4186,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -4195,8 +4195,8 @@ driver
             library: library_0
           referencingFiles: file_0
           unlinkedKey: k01
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: partOfUriKnown_2
@@ -4233,8 +4233,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -4248,8 +4248,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -4273,8 +4273,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -4288,8 +4288,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_8
           kind: library_8
@@ -4303,8 +4303,8 @@ driver
               libraries: library_8
               apiSignature_1
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -4328,8 +4328,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -4343,8 +4343,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_8
           kind: library_9
@@ -4358,8 +4358,8 @@ driver
               libraries: library_9
               apiSignature_1
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -4383,8 +4383,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_10
@@ -4398,8 +4398,8 @@ driver
               libraries: library_10
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_8
           kind: library_9
@@ -4413,8 +4413,8 @@ driver
               libraries: library_9
               apiSignature_1
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -4440,8 +4440,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_11
@@ -4453,8 +4453,8 @@ driver
               libraries: library_11
               apiSignature_2
           unlinkedKey: k02
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_8
           kind: library_9
@@ -4468,8 +4468,8 @@ driver
               libraries: library_9
               apiSignature_1
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -4493,8 +4493,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_11
@@ -4506,8 +4506,8 @@ driver
               libraries: library_11
               apiSignature_2
           unlinkedKey: k02
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_8
           kind: library_12
@@ -4519,8 +4519,8 @@ driver
               libraries: library_12
               apiSignature_3
           unlinkedKey: k02
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -4545,8 +4545,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_11
@@ -4558,8 +4558,8 @@ driver
               libraries: library_11
               apiSignature_2
           unlinkedKey: k02
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_8
           kind: library_13
@@ -4573,8 +4573,8 @@ driver
               libraries: library_13
               apiSignature_1
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -4600,8 +4600,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_14
@@ -4615,8 +4615,8 @@ driver
               libraries: library_14
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_8
           kind: library_13
@@ -4630,8 +4630,8 @@ driver
               libraries: library_13
               apiSignature_1
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -4667,8 +4667,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -4682,8 +4682,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -4716,8 +4716,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -4731,8 +4731,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_8
@@ -4770,8 +4770,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -4787,8 +4787,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -4821,8 +4821,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -4838,8 +4838,8 @@ driver
               libraries: library_0
               apiSignature_1
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_8
@@ -4872,8 +4872,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -4889,8 +4889,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_9
@@ -4933,8 +4933,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -4950,8 +4950,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -4961,8 +4961,8 @@ driver
               partOfUriKnown_2
           referencingFiles: file_0
           unlinkedKey: k01
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: partOfUriKnown_2
@@ -4995,8 +4995,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -5012,8 +5012,8 @@ driver
               libraries: library_0
               apiSignature_1
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -5023,8 +5023,8 @@ driver
               partOfUriKnown_9
           referencingFiles: file_0
           unlinkedKey: k01
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: partOfUriKnown_9
@@ -5057,8 +5057,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -5074,8 +5074,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -5085,8 +5085,8 @@ driver
               partOfUriKnown_10
           referencingFiles: file_0
           unlinkedKey: k01
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: partOfUriKnown_10
@@ -5124,8 +5124,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -5140,8 +5140,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -5174,8 +5174,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -5190,8 +5190,8 @@ driver
               libraries: library_0
               apiSignature_1
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_8
@@ -5224,8 +5224,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -5240,8 +5240,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_9
@@ -5284,8 +5284,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -5300,8 +5300,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -5311,8 +5311,8 @@ driver
               partOfUriKnown_2
           referencingFiles: file_0
           unlinkedKey: k01
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: partOfUriKnown_2
@@ -5345,8 +5345,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -5361,8 +5361,8 @@ driver
               libraries: library_0
               apiSignature_1
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -5372,8 +5372,8 @@ driver
               partOfUriKnown_9
           referencingFiles: file_0
           unlinkedKey: k01
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: partOfUriKnown_9
@@ -5406,8 +5406,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -5422,8 +5422,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -5433,8 +5433,8 @@ driver
               partOfUriKnown_10
           referencingFiles: file_0
           unlinkedKey: k01
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: partOfUriKnown_10
@@ -5476,8 +5476,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -5491,8 +5491,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -5502,8 +5502,8 @@ driver
               partOfUriKnown_2
           referencingFiles: file_0
           unlinkedKey: k01
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: partOfUriKnown_2
@@ -5539,8 +5539,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -5554,8 +5554,8 @@ driver
               libraries: library_0
               apiSignature_1
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_12
@@ -5566,8 +5566,8 @@ driver
               partOfUriKnown_13
           referencingFiles: file_0
           unlinkedKey: k03
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: partOfUriKnown_2
@@ -5577,8 +5577,8 @@ driver
               library_9 raya:io
           referencingFiles: file_1
           unlinkedKey: k02
-      /home/test/lib/d.dart
-        uri: package:test/d.dart
+      /home/test/lib/d.ray
+        uri: package:test/d.ray
         current
           id: file_12
           kind: partOfUriKnown_13
@@ -5607,8 +5607,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -5622,8 +5622,8 @@ driver
               libraries: library_0
               apiSignature_2
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_14
@@ -5633,8 +5633,8 @@ driver
               partOfUriKnown_13
           referencingFiles: file_0
           unlinkedKey: k05
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: partOfUriKnown_2
@@ -5642,8 +5642,8 @@ driver
             libraryImports
               library_9 raya:io
           unlinkedKey: k02
-      /home/test/lib/d.dart
-        uri: package:test/d.dart
+      /home/test/lib/d.ray
+        uri: package:test/d.ray
         current
           id: file_12
           kind: partOfUriKnown_13
@@ -5683,8 +5683,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -5698,8 +5698,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -5709,8 +5709,8 @@ driver
               library_2
           referencingFiles: file_0
           unlinkedKey: k01
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: library_2
@@ -5745,8 +5745,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -5760,8 +5760,8 @@ driver
               libraries: library_0
               apiSignature_2
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -5771,8 +5771,8 @@ driver
               library_9
           referencingFiles: file_0
           unlinkedKey: k01
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: library_9
@@ -5819,8 +5819,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: partOfName_0
@@ -5828,8 +5828,8 @@ driver
             library: library_2
           referencingFiles: file_2
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfName_1
@@ -5837,8 +5837,8 @@ driver
             library: library_2
           referencingFiles: file_2
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: library_2
@@ -5875,16 +5875,16 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: partOfName_0
             libraries: library_9
             name: my
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfName_1
@@ -5892,8 +5892,8 @@ driver
             library: library_9
           referencingFiles: file_2
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: library_9
@@ -5940,8 +5940,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: partOfUriKnown_0
@@ -5949,8 +5949,8 @@ driver
             library: library_2
           referencingFiles: file_2
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -5958,8 +5958,8 @@ driver
             library: library_2
           referencingFiles: file_2
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: library_2
@@ -5995,15 +5995,15 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: partOfUriKnown_0
             uriFile: file_2
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -6011,8 +6011,8 @@ driver
             library: library_9
           referencingFiles: file_2
           unlinkedKey: k00
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: library_9
@@ -6052,8 +6052,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -6068,8 +6068,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -6103,8 +6103,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -6119,8 +6119,8 @@ driver
               libraries: library_0
               apiSignature_2
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfName_8
@@ -6150,8 +6150,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -6185,8 +6185,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: partOfName_7
@@ -6218,8 +6218,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -6233,8 +6233,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -6269,8 +6269,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -6284,8 +6284,8 @@ driver
               libraries: library_0
               apiSignature_2
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_8
@@ -6326,8 +6326,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: partOfName_0
@@ -6335,8 +6335,8 @@ driver
             library: library_1
           referencingFiles: file_1
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -6367,8 +6367,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: partOfName_0
@@ -6376,8 +6376,8 @@ driver
             library: library_1
           referencingFiles: file_1 file_8
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -6392,8 +6392,8 @@ driver
               libraries: library_1
               apiSignature_0
           unlinkedKey: k01
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_8
           kind: library_8
@@ -6431,8 +6431,8 @@ class A2 {}
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: partOfName_9
@@ -6440,8 +6440,8 @@ class A2 {}
             library: library_1
           referencingFiles: file_1 file_8
           unlinkedKey: k02
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -6456,8 +6456,8 @@ class A2 {}
               libraries: library_1
               apiSignature_2
           unlinkedKey: k01
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_8
           kind: library_8
@@ -6503,8 +6503,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -6518,8 +6518,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -6529,8 +6529,8 @@ driver
               partOfUriKnown_2
           referencingFiles: file_0
           unlinkedKey: k01
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: partOfUriKnown_2
@@ -6558,8 +6558,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -6573,8 +6573,8 @@ driver
               libraries: library_0
               apiSignature_1
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -6584,8 +6584,8 @@ driver
               partOfUriKnown_9
           referencingFiles: file_0
           unlinkedKey: k01
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_2
           kind: partOfUriKnown_9
@@ -6620,8 +6620,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -6635,8 +6635,8 @@ driver
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: partOfUriKnown_1
@@ -6666,8 +6666,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: library_0
@@ -6681,8 +6681,8 @@ driver
               libraries: library_0
               apiSignature_1
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_8
@@ -6725,8 +6725,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: partOfUriKnown_0
@@ -6734,8 +6734,8 @@ driver
             library: library_1
           referencingFiles: file_1
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -6764,8 +6764,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: partOfUriKnown_0
@@ -6773,8 +6773,8 @@ driver
             library: library_1
           referencingFiles: file_1 file_8
           unlinkedKey: k00
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -6788,8 +6788,8 @@ driver
               libraries: library_1
               apiSignature_0
           unlinkedKey: k01
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_8
           kind: library_8
@@ -6828,8 +6828,8 @@ driver
     workPriority: nothing
   fileSystemState
     files
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         current
           id: file_0
           kind: partOfUriKnown_9
@@ -6837,8 +6837,8 @@ driver
             library: library_1
           referencingFiles: file_1 file_8
           unlinkedKey: k02
-      /home/test/lib/b.dart
-        uri: package:test/b.dart
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
         current
           id: file_1
           kind: library_1
@@ -6852,8 +6852,8 @@ driver
               libraries: library_1
               apiSignature_2
           unlinkedKey: k01
-      /home/test/lib/c.dart
-        uri: package:test/c.dart
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
         current
           id: file_8
           kind: library_8

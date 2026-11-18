@@ -32,11 +32,11 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
   exportEntries
-    exported[(0, 0)] package:test/a.dart::@class::C
+    exported[(0, 0)] package:test/a.ray::@class::C
   exportNamespace
-    C: package:test/a.dart::@class::C
+    C: package:test/a.ray::@class::C
 ''');
   }
 
@@ -57,11 +57,11 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
   exportEntries
-    exported[(0, 0)] package:test/a.dart::@class::C
+    exported[(0, 0)] package:test/a.ray::@class::C
   exportNamespace
-    C: package:test/a.dart::@class::C
+    C: package:test/a.ray::@class::C
 ''');
   }
 
@@ -89,11 +89,11 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/foo.dart
+        package:test/foo.ray
   exportEntries
-    exported[(0, 0)] package:test/foo.dart::@class::A
+    exported[(0, 0)] package:test/foo.ray::@class::A
   exportNamespace
-    A: package:test/foo.dart::@class::A
+    A: package:test/foo.ray::@class::A
 ''');
   }
 
@@ -124,11 +124,11 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/foo_io.dart
+        package:test/foo_io.ray
   exportEntries
-    exported[(0, 0)] package:test/foo_io.dart::@class::A
+    exported[(0, 0)] package:test/foo_io.ray::@class::A
   exportNamespace
-    A: package:test/foo_io.dart::@class::A
+    A: package:test/foo_io.ray::@class::A
 ''');
   }
 
@@ -159,11 +159,11 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/foo_html.dart
+        package:test/foo_html.ray
   exportEntries
-    exported[(0, 0)] package:test/foo_html.dart::@class::A
+    exported[(0, 0)] package:test/foo_html.ray::@class::A
   exportNamespace
-    A: package:test/foo_html.dart::@class::A
+    A: package:test/foo_html.ray::@class::A
 ''');
   }
 
@@ -186,7 +186,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
       classes
         #F1 class X (nameOffset:24) (firstTokenOffset:18) (offset:24)
           element: <testLibrary>::@class::X
@@ -203,10 +203,10 @@ library
           reference: <testLibrary>::@class::X::@constructor::new
           firstFragment: #F2
   exportEntries
-    exported[(0, 0)] package:test/a.dart::@class::A
+    exported[(0, 0)] package:test/a.ray::@class::A
     declared <testLibrary>::@class::X
   exportNamespace
-    A: package:test/a.dart::@class::A
+    A: package:test/a.ray::@class::A
     X: <testLibrary>::@class::X
 ''');
   }
@@ -226,11 +226,11 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
   exportEntries
-    exported[(0, 0)] package:test/a.dart::@function::f
+    exported[(0, 0)] package:test/a.ray::@function::f
   exportNamespace
-    f: package:test/a.dart::@function::f
+    f: package:test/a.ray::@function::f
 ''');
   }
 
@@ -248,7 +248,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
 ''');
   }
 
@@ -270,15 +270,15 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
           combinators
             hide: A, C
   exportEntries
-    exported[(0, 0)] package:test/a.dart::@class::B
-    exported[(0, 0)] package:test/a.dart::@class::D
+    exported[(0, 0)] package:test/a.ray::@class::B
+    exported[(0, 0)] package:test/a.ray::@class::D
   exportNamespace
-    B: package:test/a.dart::@class::B
-    D: package:test/a.dart::@class::D
+    B: package:test/a.ray::@class::B
+    D: package:test/a.ray::@class::D
 ''');
   }
 
@@ -300,14 +300,14 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
           combinators
             hide: A
             show: C
   exportEntries
-    exported[(0, 0)] package:test/a.dart::@class::C
+    exported[(0, 0)] package:test/a.ray::@class::C
   exportNamespace
-    C: package:test/a.dart::@class::C
+    C: package:test/a.ray::@class::C
 ''');
   }
 
@@ -341,8 +341,8 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/b.dart
-        package:test/c.dart
+        package:test/b.ray
+        package:test/c.ray
       classes
         #F1 class X (nameOffset:41) (firstTokenOffset:35) (offset:41)
           element: <testLibrary>::@class::X
@@ -359,14 +359,14 @@ library
           reference: <testLibrary>::@class::X::@constructor::new
           firstFragment: #F2
   exportEntries
-    exported[(0, 0), (0, 1)] package:test/a.dart::@class::A
-    exported[(0, 0)] package:test/b.dart::@class::B
-    exported[(0, 1)] package:test/c.dart::@class::C
+    exported[(0, 0), (0, 1)] package:test/a.ray::@class::A
+    exported[(0, 0)] package:test/b.ray::@class::B
+    exported[(0, 1)] package:test/c.ray::@class::C
     declared <testLibrary>::@class::X
   exportNamespace
-    A: package:test/a.dart::@class::A
-    B: package:test/b.dart::@class::B
-    C: package:test/c.dart::@class::C
+    A: package:test/a.ray::@class::A
+    B: package:test/b.ray::@class::B
+    C: package:test/c.ray::@class::C
     X: <testLibrary>::@class::X
 ''');
   }
@@ -386,11 +386,11 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
   exportEntries
-    exported[(0, 0)] package:test/a.dart::@setter::f
+    exported[(0, 0)] package:test/a.ray::@setter::f
   exportNamespace
-    f=: package:test/a.dart::@setter::f
+    f=: package:test/a.ray::@setter::f
 ''');
   }
 
@@ -412,15 +412,15 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
           combinators
             show: A, C
   exportEntries
-    exported[(0, 0)] package:test/a.dart::@class::A
-    exported[(0, 0)] package:test/a.dart::@class::C
+    exported[(0, 0)] package:test/a.ray::@class::A
+    exported[(0, 0)] package:test/a.ray::@class::C
   exportNamespace
-    A: package:test/a.dart::@class::A
-    C: package:test/a.dart::@class::C
+    A: package:test/a.ray::@class::A
+    C: package:test/a.ray::@class::C
 ''');
   }
 
@@ -440,15 +440,15 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
           combinators
             show: f
   exportEntries
-    exported[(0, 0)] package:test/a.dart::@getter::f
-    exported[(0, 0)] package:test/a.dart::@setter::f
+    exported[(0, 0)] package:test/a.ray::@getter::f
+    exported[(0, 0)] package:test/a.ray::@setter::f
   exportNamespace
-    f: package:test/a.dart::@getter::f
-    f=: package:test/a.dart::@setter::f
+    f: package:test/a.ray::@getter::f
+    f=: package:test/a.ray::@setter::f
 ''');
   }
 
@@ -467,11 +467,11 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
   exportEntries
-    exported[(0, 0)] package:test/a.dart::@typeAlias::F
+    exported[(0, 0)] package:test/a.ray::@typeAlias::F
   exportNamespace
-    F: package:test/a.dart::@typeAlias::F
+    F: package:test/a.ray::@typeAlias::F
 ''');
   }
 
@@ -487,7 +487,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/foo.dart
+        package:test/foo.ray
 ''');
   }
 
@@ -506,13 +506,13 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
   exportEntries
-    exported[(0, 0)] package:test/a.dart::@getter::x
-    exported[(0, 0)] package:test/a.dart::@setter::x
+    exported[(0, 0)] package:test/a.ray::@getter::x
+    exported[(0, 0)] package:test/a.ray::@setter::x
   exportNamespace
-    x: package:test/a.dart::@getter::x
-    x=: package:test/a.dart::@setter::x
+    x: package:test/a.ray::@getter::x
+    x=: package:test/a.ray::@setter::x
 ''');
   }
 
@@ -531,11 +531,11 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
   exportEntries
-    exported[(0, 0)] package:test/a.dart::@getter::x
+    exported[(0, 0)] package:test/a.ray::@getter::x
   exportNamespace
-    x: package:test/a.dart::@getter::x
+    x: package:test/a.ray::@getter::x
 ''');
   }
 
@@ -554,11 +554,11 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
   exportEntries
-    exported[(0, 0)] package:test/a.dart::@getter::x
+    exported[(0, 0)] package:test/a.ray::@getter::x
   exportNamespace
-    x: package:test/a.dart::@getter::x
+    x: package:test/a.ray::@getter::x
 ''');
   }
 
@@ -590,7 +590,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/bar.dart
+        package:test/bar.ray
       classes
         #F1 hasExtendsClause class B (nameOffset:26) (firstTokenOffset:20) (offset:26)
           element: <testLibrary>::@class::B
@@ -607,7 +607,7 @@ library
         isOriginImplicitDefault new
           reference: <testLibrary>::@class::B::@constructor::new
           firstFragment: #F2
-          superConstructor: package:test/foo.dart::@class::A::@constructor::new
+          superConstructor: package:test/foo.ray::@class::A::@constructor::new
 ''');
 
     var typeA = library.getClass('B')!.supertype!;
@@ -647,7 +647,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/bar.dart
+        package:test/bar.ray
       classes
         #F1 hasExtendsClause class B (nameOffset:26) (firstTokenOffset:20) (offset:26)
           element: <testLibrary>::@class::B
@@ -664,7 +664,7 @@ library
         isOriginImplicitDefault new
           reference: <testLibrary>::@class::B::@constructor::new
           firstFragment: #F2
-          superConstructor: package:test/foo_io.dart::@class::A::@constructor::new
+          superConstructor: package:test/foo_io.ray::@class::A::@constructor::new
 ''');
 
     var typeA = library.getClass('B')!.supertype!;
@@ -704,7 +704,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/bar.dart
+        package:test/bar.ray
       classes
         #F1 hasExtendsClause class B (nameOffset:26) (firstTokenOffset:20) (offset:26)
           element: <testLibrary>::@class::B
@@ -721,7 +721,7 @@ library
         isOriginImplicitDefault new
           reference: <testLibrary>::@class::B::@constructor::new
           firstFragment: #F2
-          superConstructor: package:test/foo_html.dart::@class::A::@constructor::new
+          superConstructor: package:test/foo_html.ray::@class::A::@constructor::new
 ''');
 
     var typeA = library.getClass('B')!.supertype!;
@@ -749,8 +749,8 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
-        package:test/b.dart
+        package:test/a.ray
+        package:test/b.ray
   exportEntries
   exportNamespace
 ''');
@@ -780,72 +780,72 @@ library
       enclosingElement3: <null>
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           enclosingElement3: <testLibraryFragment>
-          unit: <testLibrary>::@fragment::package:test/a.dart
+          unit: <testLibrary>::@fragment::package:test/a.ray
       classes
         class A @21
           reference: <testLibraryFragment>::@class::A
           enclosingElement3: <testLibraryFragment>
-          augmentation: <testLibrary>::@fragment::package:test/a.dart::@classAugmentation::A
+          augmentation: <testLibrary>::@fragment::package:test/a.ray::@classAugmentation::A
           constructors
             synthetic @-1
               reference: <testLibraryFragment>::@class::A::@constructor::new
               enclosingElement3: <testLibraryFragment>::@class::A
           augmented
-    <testLibrary>::@fragment::package:test/a.dart
+    <testLibrary>::@fragment::package:test/a.ray
       enclosingElement3: <testLibraryFragment>
       classes
         augment class A @35
-          reference: <testLibrary>::@fragment::package:test/a.dart::@classAugmentation::A
-          enclosingElement3: <testLibrary>::@fragment::package:test/a.dart
+          reference: <testLibrary>::@fragment::package:test/a.ray::@classAugmentation::A
+          enclosingElement3: <testLibrary>::@fragment::package:test/a.ray
           augmentationTarget: <testLibraryFragment>::@class::A
         class B @46
-          reference: <testLibrary>::@fragment::package:test/a.dart::@class::B
-          enclosingElement3: <testLibrary>::@fragment::package:test/a.dart
+          reference: <testLibrary>::@fragment::package:test/a.ray::@class::B
+          enclosingElement3: <testLibrary>::@fragment::package:test/a.ray
           constructors
             synthetic @-1
-              reference: <testLibrary>::@fragment::package:test/a.dart::@class::B::@constructor::new
-              enclosingElement3: <testLibrary>::@fragment::package:test/a.dart::@class::B
+              reference: <testLibrary>::@fragment::package:test/a.ray::@class::B::@constructor::new
+              enclosingElement3: <testLibrary>::@fragment::package:test/a.ray::@class::B
   exportEntries
-    declared <testLibrary>::@fragment::package:test/a.dart::@class::B
+    declared <testLibrary>::@fragment::package:test/a.ray::@class::B
     declared <testLibraryFragment>::@class::A
   exportNamespace
     A: <testLibraryFragment>::@class::A
-    B: <testLibrary>::@fragment::package:test/a.dart::@class::B
+    B: <testLibrary>::@fragment::package:test/a.ray::@class::B
 ----------------------------------------
 library
   reference: <testLibrary>
   fragments
     <testLibraryFragment>
       element: <testLibrary>
-      nextFragment: <testLibrary>::@fragment::package:test/a.dart
+      nextFragment: <testLibrary>::@fragment::package:test/a.ray
       classes
         class A @21
           reference: <testLibraryFragment>::@class::A
           element: <testLibrary>::@class::A
-          nextFragment: <testLibrary>::@fragment::package:test/a.dart::@classAugmentation::A
+          nextFragment: <testLibrary>::@fragment::package:test/a.ray::@classAugmentation::A
           constructors
             synthetic new
               reference: <testLibraryFragment>::@class::A::@constructor::new
               element: <testLibraryFragment>::@class::A::@constructor::new#element
               typeName: A
-    <testLibrary>::@fragment::package:test/a.dart
+    <testLibrary>::@fragment::package:test/a.ray
       element: <testLibrary>
       enclosingFragment: <testLibraryFragment>
       previousFragment: <testLibraryFragment>
       classes
         class A @35
-          reference: <testLibrary>::@fragment::package:test/a.dart::@classAugmentation::A
+          reference: <testLibrary>::@fragment::package:test/a.ray::@classAugmentation::A
           element: <testLibrary>::@class::A
           previousFragment: <testLibraryFragment>::@class::A
         class B @46
-          reference: <testLibrary>::@fragment::package:test/a.dart::@class::B
+          reference: <testLibrary>::@fragment::package:test/a.ray::@class::B
           element: <testLibrary>::@class::B
           constructors
             synthetic new
-              reference: <testLibrary>::@fragment::package:test/a.dart::@class::B::@constructor::new
-              element: <testLibrary>::@fragment::package:test/a.dart::@class::B::@constructor::new#element
+              reference: <testLibrary>::@fragment::package:test/a.ray::@class::B::@constructor::new
+              element: <testLibrary>::@fragment::package:test/a.ray::@class::B::@constructor::new#element
               typeName: B
   classes
     class A
@@ -856,16 +856,16 @@ library
           firstFragment: <testLibraryFragment>::@class::A::@constructor::new
     class B
       reference: <testLibrary>::@class::B
-      firstFragment: <testLibrary>::@fragment::package:test/a.dart::@class::B
+      firstFragment: <testLibrary>::@fragment::package:test/a.ray::@class::B
       constructors
         synthetic new
-          firstFragment: <testLibrary>::@fragment::package:test/a.dart::@class::B::@constructor::new
+          firstFragment: <testLibrary>::@fragment::package:test/a.ray::@class::B::@constructor::new
   exportEntries
-    declared <testLibrary>::@fragment::package:test/a.dart::@class::B
+    declared <testLibrary>::@fragment::package:test/a.ray::@class::B
     declared <testLibraryFragment>::@class::A
   exportNamespace
     A: <testLibraryFragment>::@class::A
-    B: <testLibrary>::@fragment::package:test/a.dart::@class::B
+    B: <testLibrary>::@fragment::package:test/a.ray::@class::B
 ''');
   }
 
@@ -911,11 +911,11 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/d.dart
+          uri: package:test/d.ray
           partKeywordOffset: 0
           unit: #F1
         part_1
-          uri: package:test/e.dart
+          uri: package:test/e.ray
           partKeywordOffset: 15
           unit: #F2
       classes
@@ -925,20 +925,20 @@ library
             #F4 isOriginImplicitDefault new (nameOffset:<null>) (firstTokenOffset:<null>) (offset:37)
               element: <testLibrary>::@class::X::@constructor::new
               typeName: X
-    #F1 package:test/d.dart
+    #F1 package:test/d.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
       nextFragment: #F2
       libraryExports
-        package:test/a.dart
-    #F2 package:test/e.dart
+        package:test/a.ray
+    #F2 package:test/e.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F1
       libraryExports
-        package:test/b.dart
-        package:test/c.dart
+        package:test/b.ray
+        package:test/c.ray
   classes
     isSimplyBounded class X
       reference: <testLibrary>::@class::X
@@ -948,16 +948,16 @@ library
           reference: <testLibrary>::@class::X::@constructor::new
           firstFragment: #F4
   exportEntries
-    exported[(1, 0)] package:test/a.dart::@class::A
-    exported[(2, 0)] package:test/b.dart::@class::B1
-    exported[(2, 0)] package:test/b.dart::@class::B2
-    exported[(2, 1)] package:test/c.dart::@class::C
+    exported[(1, 0)] package:test/a.ray::@class::A
+    exported[(2, 0)] package:test/b.ray::@class::B1
+    exported[(2, 0)] package:test/b.ray::@class::B2
+    exported[(2, 1)] package:test/c.ray::@class::C
     declared <testLibrary>::@class::X
   exportNamespace
-    A: package:test/a.dart::@class::A
-    B1: package:test/b.dart::@class::B1
-    B2: package:test/b.dart::@class::B2
-    C: package:test/c.dart::@class::C
+    A: package:test/a.ray::@class::A
+    B1: package:test/b.ray::@class::B1
+    B2: package:test/b.ray::@class::B2
+    C: package:test/c.ray::@class::C
     X: <testLibrary>::@class::X
 ''');
   }
@@ -991,7 +991,7 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/b.dart
+          uri: package:test/b.ray
           partKeywordOffset: 0
           unit: #F1
       classes
@@ -1001,12 +1001,12 @@ library
             #F3 isOriginImplicitDefault new (nameOffset:<null>) (firstTokenOffset:<null>) (offset:22)
               element: <testLibrary>::@class::X::@constructor::new
               typeName: X
-    #F1 package:test/b.dart
+    #F1 package:test/b.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
           combinators
             hide: A2, A4
   classes
@@ -1018,12 +1018,12 @@ library
           reference: <testLibrary>::@class::X::@constructor::new
           firstFragment: #F3
   exportEntries
-    exported[(1, 0)] package:test/a.dart::@class::A1
-    exported[(1, 0)] package:test/a.dart::@class::A3
+    exported[(1, 0)] package:test/a.ray::@class::A1
+    exported[(1, 0)] package:test/a.ray::@class::A3
     declared <testLibrary>::@class::X
   exportNamespace
-    A1: package:test/a.dart::@class::A1
-    A3: package:test/a.dart::@class::A3
+    A1: package:test/a.ray::@class::A1
+    A3: package:test/a.ray::@class::A3
     X: <testLibrary>::@class::X
 ''');
   }
@@ -1056,7 +1056,7 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/b.dart
+          uri: package:test/b.ray
           partKeywordOffset: 0
           unit: #F1
       classes
@@ -1066,12 +1066,12 @@ library
             #F3 isOriginImplicitDefault new (nameOffset:<null>) (firstTokenOffset:<null>) (offset:22)
               element: <testLibrary>::@class::X::@constructor::new
               typeName: X
-    #F1 package:test/b.dart
+    #F1 package:test/b.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
           combinators
             show: A1, A3
   classes
@@ -1083,12 +1083,12 @@ library
           reference: <testLibrary>::@class::X::@constructor::new
           firstFragment: #F3
   exportEntries
-    exported[(1, 0)] package:test/a.dart::@class::A1
-    exported[(1, 0)] package:test/a.dart::@class::A3
+    exported[(1, 0)] package:test/a.ray::@class::A1
+    exported[(1, 0)] package:test/a.ray::@class::A3
     declared <testLibrary>::@class::X
   exportNamespace
-    A1: package:test/a.dart::@class::A1
-    A3: package:test/a.dart::@class::A3
+    A1: package:test/a.ray::@class::A1
+    A3: package:test/a.ray::@class::A3
     X: <testLibrary>::@class::X
 ''');
   }
@@ -1117,60 +1117,60 @@ library
       enclosingElement3: <null>
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           enclosingElement3: <testLibraryFragment>
-          unit: <testLibrary>::@fragment::package:test/a.dart
+          unit: <testLibrary>::@fragment::package:test/a.ray
       mixins
         mixin A @21
           reference: <testLibraryFragment>::@mixin::A
           enclosingElement3: <testLibraryFragment>
-          augmentation: <testLibrary>::@fragment::package:test/a.dart::@mixinAugmentation::A
+          augmentation: <testLibrary>::@fragment::package:test/a.ray::@mixinAugmentation::A
           superclassConstraints
             Object
           augmented
             superclassConstraints
               Object
-    <testLibrary>::@fragment::package:test/a.dart
+    <testLibrary>::@fragment::package:test/a.ray
       enclosingElement3: <testLibraryFragment>
       mixins
         augment mixin A @35
-          reference: <testLibrary>::@fragment::package:test/a.dart::@mixinAugmentation::A
-          enclosingElement3: <testLibrary>::@fragment::package:test/a.dart
+          reference: <testLibrary>::@fragment::package:test/a.ray::@mixinAugmentation::A
+          enclosingElement3: <testLibrary>::@fragment::package:test/a.ray
           augmentationTarget: <testLibraryFragment>::@mixin::A
         mixin B @46
-          reference: <testLibrary>::@fragment::package:test/a.dart::@mixin::B
-          enclosingElement3: <testLibrary>::@fragment::package:test/a.dart
+          reference: <testLibrary>::@fragment::package:test/a.ray::@mixin::B
+          enclosingElement3: <testLibrary>::@fragment::package:test/a.ray
           superclassConstraints
             Object
   exportEntries
-    declared <testLibrary>::@fragment::package:test/a.dart::@mixin::B
+    declared <testLibrary>::@fragment::package:test/a.ray::@mixin::B
     declared <testLibraryFragment>::@mixin::A
   exportNamespace
     A: <testLibraryFragment>::@mixin::A
-    B: <testLibrary>::@fragment::package:test/a.dart::@mixin::B
+    B: <testLibrary>::@fragment::package:test/a.ray::@mixin::B
 ----------------------------------------
 library
   reference: <testLibrary>
   fragments
     <testLibraryFragment>
       element: <testLibrary>
-      nextFragment: <testLibrary>::@fragment::package:test/a.dart
+      nextFragment: <testLibrary>::@fragment::package:test/a.ray
       mixins
         mixin A @21
           reference: <testLibraryFragment>::@mixin::A
           element: <testLibrary>::@mixin::A
-          nextFragment: <testLibrary>::@fragment::package:test/a.dart::@mixinAugmentation::A
-    <testLibrary>::@fragment::package:test/a.dart
+          nextFragment: <testLibrary>::@fragment::package:test/a.ray::@mixinAugmentation::A
+    <testLibrary>::@fragment::package:test/a.ray
       element: <testLibrary>
       enclosingFragment: <testLibraryFragment>
       previousFragment: <testLibraryFragment>
       mixins
         mixin A @35
-          reference: <testLibrary>::@fragment::package:test/a.dart::@mixinAugmentation::A
+          reference: <testLibrary>::@fragment::package:test/a.ray::@mixinAugmentation::A
           element: <testLibrary>::@mixin::A
           previousFragment: <testLibraryFragment>::@mixin::A
         mixin B @46
-          reference: <testLibrary>::@fragment::package:test/a.dart::@mixin::B
+          reference: <testLibrary>::@fragment::package:test/a.ray::@mixin::B
           element: <testLibrary>::@mixin::B
   mixins
     mixin A
@@ -1180,15 +1180,15 @@ library
         Object
     mixin B
       reference: <testLibrary>::@mixin::B
-      firstFragment: <testLibrary>::@fragment::package:test/a.dart::@mixin::B
+      firstFragment: <testLibrary>::@fragment::package:test/a.ray::@mixin::B
       superclassConstraints
         Object
   exportEntries
-    declared <testLibrary>::@fragment::package:test/a.dart::@mixin::B
+    declared <testLibrary>::@fragment::package:test/a.ray::@mixin::B
     declared <testLibraryFragment>::@mixin::A
   exportNamespace
     A: <testLibraryFragment>::@mixin::A
-    B: <testLibrary>::@fragment::package:test/a.dart::@mixin::B
+    B: <testLibrary>::@fragment::package:test/a.ray::@mixin::B
 ''');
   }
 
@@ -1220,7 +1220,7 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 0
           unit: #F1
       classes
@@ -1230,14 +1230,14 @@ library
             #F3 isOriginImplicitDefault new (nameOffset:<null>) (firstTokenOffset:<null>) (offset:22)
               element: <testLibrary>::@class::C::@constructor::new
               typeName: C
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
       nextFragment: #F4
       parts
         part_1
-          uri: package:test/b.dart
+          uri: package:test/b.ray
           partKeywordOffset: 21
           unit: #F4
       classes
@@ -1247,7 +1247,7 @@ library
             #F6 isOriginImplicitDefault new (nameOffset:<null>) (firstTokenOffset:<null>) (offset:42)
               element: <testLibrary>::@class::A::@constructor::new
               typeName: A
-    #F4 package:test/b.dart
+    #F4 package:test/b.ray
       element: <testLibrary>
       enclosingFragment: #F1
       previousFragment: #F1
@@ -1327,7 +1327,7 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/c.dart
+          uri: package:test/c.ray
           partKeywordOffset: 0
           unit: #F1
       classes
@@ -1337,24 +1337,24 @@ library
             #F3 isOriginImplicitDefault new (nameOffset:<null>) (firstTokenOffset:<null>) (offset:22)
               element: <testLibrary>::@class::X::@constructor::new
               typeName: X
-    #F1 package:test/c.dart
+    #F1 package:test/c.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
       nextFragment: #F4
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
       parts
         part_1
-          uri: package:test/d.dart
+          uri: package:test/d.ray
           partKeywordOffset: 21
           unit: #F4
-    #F4 package:test/d.dart
+    #F4 package:test/d.ray
       element: <testLibrary>
       enclosingFragment: #F1
       previousFragment: #F1
       libraryExports
-        package:test/b.dart
+        package:test/b.ray
   classes
     isSimplyBounded class X
       reference: <testLibrary>::@class::X
@@ -1364,12 +1364,12 @@ library
           reference: <testLibrary>::@class::X::@constructor::new
           firstFragment: #F3
   exportEntries
-    exported[(1, 0)] package:test/a.dart::@class::A
-    exported[(2, 0)] package:test/b.dart::@class::B
+    exported[(1, 0)] package:test/a.ray::@class::A
+    exported[(2, 0)] package:test/b.ray::@class::B
     declared <testLibrary>::@class::X
   exportNamespace
-    A: package:test/a.dart::@class::A
-    B: package:test/b.dart::@class::B
+    A: package:test/a.ray::@class::A
+    B: package:test/b.ray::@class::B
     X: <testLibrary>::@class::X
 ''');
   }
@@ -1394,10 +1394,10 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 0
           unit: #F1
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -1469,10 +1469,10 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 0
           unit: #F1
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -1536,7 +1536,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/test.dart
+        package:test/test.ray
 ''');
   }
 
@@ -1566,7 +1566,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
 ''');
   }
 
@@ -1614,7 +1614,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/foo.dart
+        package:test/foo.ray
 ''');
   }
 }

@@ -1942,29 +1942,29 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a1.dart
+          uri: package:test/a1.ray
           partKeywordOffset: 0
           unit: #F1
         part_1
-          uri: package:test/a2.dart
+          uri: package:test/a2.ray
           partKeywordOffset: 16
           unit: #F2
       functions
         #F3 isComplete isOriginDeclaration isStatic foo (nameOffset:38) (firstTokenOffset:33) (offset:38)
           element: <testLibrary>::@function::foo
           nextFragment: #F4
-    #F1 package:test/a1.dart
+    #F1 package:test/a1.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
       nextFragment: #F5
       parts
         part_2
-          uri: package:test/a11.dart
+          uri: package:test/a11.ray
           partKeywordOffset: 21
           unit: #F5
         part_3
-          uri: package:test/a12.dart
+          uri: package:test/a12.ray
           partKeywordOffset: 38
           unit: #F6
       functions
@@ -1972,7 +1972,7 @@ library
           element: <testLibrary>::@function::foo
           previousFragment: #F3
           nextFragment: #F7
-    #F5 package:test/a11.dart
+    #F5 package:test/a11.ray
       element: <testLibrary>
       enclosingFragment: #F1
       previousFragment: #F1
@@ -1982,7 +1982,7 @@ library
           element: <testLibrary>::@function::foo
           previousFragment: #F4
           nextFragment: #F8
-    #F6 package:test/a12.dart
+    #F6 package:test/a12.ray
       element: <testLibrary>
       enclosingFragment: #F1
       previousFragment: #F5
@@ -1992,18 +1992,18 @@ library
           element: <testLibrary>::@function::foo
           previousFragment: #F7
           nextFragment: #F9
-    #F2 package:test/a2.dart
+    #F2 package:test/a2.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F6
       nextFragment: #F10
       parts
         part_4
-          uri: package:test/a21.dart
+          uri: package:test/a21.ray
           partKeywordOffset: 21
           unit: #F10
         part_5
-          uri: package:test/a22.dart
+          uri: package:test/a22.ray
           partKeywordOffset: 38
           unit: #F11
       functions
@@ -2011,7 +2011,7 @@ library
           element: <testLibrary>::@function::foo
           previousFragment: #F8
           nextFragment: #F12
-    #F10 package:test/a21.dart
+    #F10 package:test/a21.ray
       element: <testLibrary>
       enclosingFragment: #F2
       previousFragment: #F2
@@ -2021,7 +2021,7 @@ library
           element: <testLibrary>::@function::foo
           previousFragment: #F9
           nextFragment: #F13
-    #F11 package:test/a22.dart
+    #F11 package:test/a22.ray
       element: <testLibrary>
       enclosingFragment: #F2
       previousFragment: #F10
@@ -2676,7 +2676,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
 ''');
   }
 
@@ -2695,7 +2695,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
           combinators
             hide: main
 ''');
@@ -2721,10 +2721,10 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 17
           unit: #F1
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -3627,7 +3627,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
 ''');
   }
 
@@ -3645,7 +3645,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
 ''');
   }
 
@@ -3694,7 +3694,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
 ''');
   }
 
@@ -3733,7 +3733,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
 ''');
   }
 
@@ -3803,7 +3803,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryExports
-        package:test/a.dart
+        package:test/a.ray
 ''');
   }
 

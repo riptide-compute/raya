@@ -367,7 +367,7 @@ var a = [!''!];
 
     var title = 'Convert to double quoted string';
     var expected = r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 var a = "";
 ''';
 
@@ -384,7 +384,7 @@ Future<void> [!f!]() {}
 
     var title = "Add 'async' modifier";
     var expected = r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 Future<void> f() async {}
 ''';
 
@@ -402,7 +402,7 @@ void f() {
 
     var title = 'Extract Method';
     var expected = r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 void f() {
   newMethod();
 }
@@ -427,7 +427,7 @@ FutureOr<void>? a;
 
     var title = 'Organize Imports';
     var expected = r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'raya:async';
 
 FutureOr<void>? a;

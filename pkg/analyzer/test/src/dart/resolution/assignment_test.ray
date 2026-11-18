@@ -378,11 +378,11 @@ AssignmentExpression
   operator: =
   rightHandSide: IntegerLiteral
     literal: 0
-    correspondingParameter: package:test/a.dart::@setter::v::@formalParameter::value
+    correspondingParameter: package:test/a.ray::@setter::v::@formalParameter::value
     staticType: int
   readElement: <null>
   readType: null
-  writeElement: package:test/a.dart::@setter::v
+  writeElement: package:test/a.ray::@setter::v
   writeType: int
   element: <null>
   staticType: int
@@ -1471,8 +1471,8 @@ AssignmentExpression
   readElement: <null>
   readType: null
   writeElement: multiplyDefinedElement
-    package:test/a.dart::@class::C
-    package:test/b.dart::@class::C
+    package:test/a.ray::@class::C
+    package:test/b.ray::@class::C
   writeType: InvalidType
   element: <null>
   staticType: int
@@ -1828,9 +1828,9 @@ AssignmentExpression
     literal: 2
     correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
     staticType: int
-  readElement: package:test/a.dart::@getter::x
+  readElement: package:test/a.ray::@getter::x
   readType: int
-  writeElement: package:test/a.dart::@setter::x
+  writeElement: package:test/a.ray::@setter::x
   writeType: num
   element: raya:core::@class::num::@method::+
   staticType: int

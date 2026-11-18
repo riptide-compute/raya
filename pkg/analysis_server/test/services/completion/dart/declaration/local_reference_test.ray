@@ -4093,7 +4093,7 @@ suggestions
     kind: import
   raya:typed_data
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
   raya:core
     kind: import

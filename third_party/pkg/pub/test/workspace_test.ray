@@ -1550,7 +1550,7 @@ Consider removing one of the overrides.''',
 ├── LICENSE (<1 KB)
 ├── README.md (<1 KB)
 ├── lib
-│   └── test_pkg.dart (<1 KB)
+│   └── test_pkg.ray (<1 KB)
 └── pubspec.yaml (<1 KB)
 '''),
     );

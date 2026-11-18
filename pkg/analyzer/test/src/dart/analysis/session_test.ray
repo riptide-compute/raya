@@ -912,10 +912,10 @@ class B {}
 
     await _assertFileUnitElementResultText(testFile, r'''
 unitElementResult
-  path: /home/test/lib/test.dart
-  uri: package:test/test.dart
+  path: /home/test/lib/test.ray
+  uri: package:test/test.ray
   element
-    library: package:test/test.dart
+    library: package:test/test.ray
     classes: A, B
 ''');
   }
@@ -933,10 +933,10 @@ part 'a.ray';
 
     await _assertFileUnitElementResultText(a, r'''
 unitElementResult
-  path: /home/test/lib/a.dart
-  uri: package:test/a.dart
+  path: /home/test/lib/a.ray
+  uri: package:test/a.ray
   element
-    library: package:test/test.dart
+    library: package:test/test.ray
     classes: A, B
 ''');
   }
@@ -950,10 +950,10 @@ class B {}
 
     await _assertFileUnitElementResultText(a, r'''
 unitElementResult
-  path: /home/test/lib/a.dart
-  uri: package:test/a.dart
+  path: /home/test/lib/a.ray
+  uri: package:test/a.ray
   element
-    library: package:test/a.dart
+    library: package:test/a.ray
     classes: A, B
 ''');
   }
@@ -972,10 +972,10 @@ part 'a.ray';
 
     await _assertFileUnitElementResultText(a, r'''
 unitElementResult
-  path: /home/test/lib/a.dart
-  uri: package:test/a.dart
+  path: /home/test/lib/a.ray
+  uri: package:test/a.ray
   element
-    library: package:test/test.dart
+    library: package:test/test.ray
     classes: A, B
 ''');
   }
@@ -989,10 +989,10 @@ class B {}
 
     await _assertFileUnitElementResultText(a, r'''
 unitElementResult
-  path: /home/test/lib/a.dart
-  uri: package:test/a.dart
+  path: /home/test/lib/a.ray
+  uri: package:test/a.ray
   element
-    library: package:test/a.dart
+    library: package:test/a.ray
     classes: A, B
 ''');
   }
@@ -1006,10 +1006,10 @@ class B {}
 
     await _assertFileUnitElementResultText(a, r'''
 unitElementResult
-  path: /home/test/lib/a.dart
-  uri: package:test/a.dart
+  path: /home/test/lib/a.ray
+  uri: package:test/a.ray
   element
-    library: package:test/a.dart
+    library: package:test/a.ray
     classes: A, B
 ''');
   }

@@ -32,7 +32,7 @@ void main() {
         test('success 2', () {});
         test('success 3', () {});''',
       '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: success 1
         +1: success 1
         +1: success 2
@@ -50,23 +50,23 @@ void main() {
         test('failure 2', () => throw TestFailure('oh no'));
         test('failure 3', () => throw TestFailure('oh no'));''',
       '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: failure 1
         +0 -1: failure 1 [E]
           oh no
-          test.dart 6:33  main.<fn>
+          test.ray 6:33  main.<fn>
 
 
         +0 -1: failure 2
         +0 -2: failure 2 [E]
           oh no
-          test.dart 7:33  main.<fn>
+          test.ray 7:33  main.<fn>
 
 
         +0 -2: failure 3
         +0 -3: failure 3 [E]
           oh no
-          test.dart 8:33  main.<fn>
+          test.ray 8:33  main.<fn>
 
 
         +0 -3: Some tests failed.''',
@@ -100,11 +100,11 @@ void main() {
         test('failure 2', () => throw TestFailure('oh no'));
         test('success 2', () {});''',
       '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: failure 1
         +0 -1: failure 1 [E]
           oh no
-          test.dart 6:33  main.<fn>
+          test.ray 6:33  main.<fn>
 
 
         +0 -1: success 1
@@ -112,7 +112,7 @@ void main() {
         +1 -1: failure 2
         +1 -2: failure 2 [E]
           oh no
-          test.dart 8:33  main.<fn>
+          test.ray 8:33  main.<fn>
 
 
         +1 -2: success 2
@@ -135,26 +135,26 @@ void main() {
         });
         test('wait', () => completer.future);''',
       '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: failures
         +0 -1: failures [E]
           first error
-          test.dart 10:34  main.<fn>.<fn>
+          test.ray 10:34  main.<fn>.<fn>
           ===== asynchronous gap ===========================
           raya:async       new Future.microtask
-          test.dart 10:18  main.<fn>
+          test.ray 10:18  main.<fn>
 
           second error
-          test.dart 11:34  main.<fn>.<fn>
+          test.ray 11:34  main.<fn>.<fn>
           ===== asynchronous gap ===========================
           raya:async       new Future.microtask
-          test.dart 11:18  main.<fn>
+          test.ray 11:18  main.<fn>
 
           third error
-          test.dart 12:34  main.<fn>.<fn>
+          test.ray 12:34  main.<fn>.<fn>
           ===== asynchronous gap ===========================
           raya:async       new Future.microtask
-          test.dart 12:18  main.<fn>
+          test.ray 12:18  main.<fn>
 
 
         +0 -1: wait
@@ -173,11 +173,11 @@ void main() {
                'more... okay, that should do it.',
            () => throw TestFailure('oh no'));''',
       '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: really ... than that. No, yet longer. Even more. We have to get to at least 200 characters. I know that seems like a lot, but I believe in you. A little more... okay, that should do it.
         +0 -1: really gosh dang long test name. Even longer than that. No, yet longer. Even more. We have to get to at least 200 characters. I know that seems like a lot, but I believe in you. A little more... okay, that should do it. [E]
           oh no
-          test.dart 11:18  main.<fn>
+          test.ray 11:18  main.<fn>
 
 
         +0 -1: Some tests failed.''',
@@ -195,7 +195,7 @@ void main() {
           print("four");
         });''',
         '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: test
         one
         two
@@ -229,7 +229,7 @@ void main() {
           return testDone.future;
         });''',
         '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: test
         +1: test
         +1: wait
@@ -270,22 +270,22 @@ void main() {
 
         test('wait', () => completer.future);''',
         '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: test
         one
         two
 
         +0 -1: test [E]
           first error
-          test.dart 24:11  main.<fn>
+          test.ray 24:11  main.<fn>
 
         three
         four
           second error
-          test.dart 13:13  main.<fn>.<fn>
+          test.ray 13:13  main.<fn>.<fn>
           ===== asynchronous gap ===========================
           raya:async       scheduleMicrotask
-          test.dart 10:11  main.<fn>
+          test.ray 10:11  main.<fn>
 
         five
         six
@@ -306,7 +306,7 @@ void main() {
                  'you. A little more... okay, that should do it.',
              () => print('hello'));''',
         '''
-          +0: loading test.dart
+          +0: loading test.ray
           +0: really ... than that. No, yet longer. Even more. We have to get to at least 200 characters. I know that seems like a lot, but I believe in you. A little more... okay, that should do it.
           +0: really gosh dang long test name. Even longer than that. No, yet longer. Even more. We have to get to at least 200 characters. I know that seems like a lot, but I believe in you. A little more... okay, that should do it.
           hello
@@ -325,7 +325,7 @@ void main() {
             print('goodbye');
           });''',
         '''
-          +0: loading test.dart
+          +0: loading test.ray
           +0: slow
           hello
           goodbye
@@ -344,7 +344,7 @@ void main() {
           test('skip 2', () {}, skip: true);
           test('skip 3', () {}, skip: true);''',
         '''
-          +0: loading test.dart
+          +0: loading test.ray
           +0: skip 1
           +0 ~1: skip 1
           +0 ~1: skip 2
@@ -364,7 +364,7 @@ void main() {
             test('test 3', () {});
           }, skip: true);''',
         '''
-          +0: loading test.dart
+          +0: loading test.ray
           +0: skip test 1
           +0 ~1: skip test 1
           +0 ~1: skip test 2
@@ -383,7 +383,7 @@ void main() {
           test('skip 2', () {}, skip: true);
           test('success 2', () {});''',
         '''
-          +0: loading test.dart
+          +0: loading test.ray
           +0: skip 1
           +0 ~1: skip 1
           +0 ~1: success 1
@@ -407,11 +407,11 @@ void main() {
           test('skip 2', () {}, skip: true);
           test('success 2', () {});''',
         '''
-          +0: loading test.dart
+          +0: loading test.ray
           +0: failure 1
           +0 -1: failure 1 [E]
             oh no
-            test.dart 6:35  main.<fn>
+            test.ray 6:35  main.<fn>
 
 
           +0 -1: skip 1
@@ -421,7 +421,7 @@ void main() {
           +1 ~1 -1: failure 2
           +1 ~1 -2: failure 2 [E]
             oh no
-            test.dart 9:35  main.<fn>
+            test.ray 9:35  main.<fn>
 
 
           +1 ~1 -2: skip 2
@@ -438,7 +438,7 @@ void main() {
           test('skip 1', () {}, skip: 'some reason');
           test('skip 2', () {}, skip: 'or another');''',
         '''
-          +0: loading test.dart
+          +0: loading test.ray
           +0 ~1: skip 1
           +0 ~2: skip 2
           +0 ~2: All tests skipped.''',
@@ -452,7 +452,7 @@ void main() {
           test('skip 1', () {}, skip: 'some reason');
           test('skip 2', () {}, skip: 'or another');''',
         '''
-          +0: loading test.dart
+          +0: loading test.ray
           +0: skip 1
           +1: skip 1
           +1: skip 2
@@ -467,11 +467,11 @@ void main() {
     await _expectReport(
       '''test('failure 1', () => throw TestFailure('oh no'));''',
       '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: failure 1
         +0 -1: failure 1 [E]
           oh no
-          test.dart 6:25  main.<fn>
+          test.ray 6:25  main.<fn>
         +0 -1: Some tests failed.
         Consider enabling the flag chain-stack-traces to receive more detailed exceptions.
         For example, 'dart test --chain-stack-traces'.''',
@@ -489,13 +489,13 @@ void main() {
           expect(1, equals(2));
         });''',
         '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: failure
         +0 -1: failure [E]
           Expected: <2>
             Actual: <1>
 
-        To run this test again: $executablePath test test.dart -p vm --plain-name 'failure'
+        To run this test again: $executablePath test test.ray -p vm --plain-name 'failure'
 
         +0 -1: Some tests failed.''',
       );
@@ -508,13 +508,13 @@ void main() {
           expect(1, equals(2));
         });''',
         '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: failure with a ' in the name
         +0 -1: failure with a ' in the name [E]
           Expected: <2>
             Actual: <1>
 
-        To run this test again: $executablePath test test.dart -p vm --plain-name 'failure with a '\\'' in the name'
+        To run this test again: $executablePath test test.ray -p vm --plain-name 'failure with a '\\'' in the name'
 
         +0 -1: Some tests failed.''',
       );
@@ -531,13 +531,13 @@ void main() {
           expect(1, equals(2));
         });''',
         '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: failure
         +0 -1: failure [E]
           Expected: <2>
             Actual: <1>
 
-        To run this test again: $executablePath test test.dart -p vm --plain-name "failure"
+        To run this test again: $executablePath test test.ray -p vm --plain-name "failure"
 
         +0 -1: Some tests failed.''',
       );
@@ -550,13 +550,13 @@ void main() {
           expect(1, equals(2));
         });''',
         '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: failure with a " in the name
         +0 -1: failure with a " in the name [E]
           Expected: <2>
             Actual: <1>
 
-        To run this test again: $executablePath test test.dart -p vm --plain-name "failure with a """ in the name"
+        To run this test again: $executablePath test test.ray -p vm --plain-name "failure with a """ in the name"
 
         +0 -1: Some tests failed.''',
       );

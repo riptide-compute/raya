@@ -120,7 +120,7 @@ class A {}
     expect(analyzedFilesReceived, isTrue);
 
     analyzedFilesReceived = false;
-    modifyTestFile('import "${toUriStr('/foo.dart')}";');
+    modifyTestFile('import "${toUriStr('/foo.ray')}";');
     await prepareAnalyzedFiles();
     assertHasFile(foo);
   }

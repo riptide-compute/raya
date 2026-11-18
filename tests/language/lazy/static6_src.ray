@@ -4,7 +4,7 @@
 
 /*
  * A lot of comments to make sure that the lazy initialization code has a
- * position that does not fit into lazy_static6_test.dart file.
+ * position that does not fit into lazy_static6_test.ray file.
  ******************************************************************************
  ******************************************************************************
  ******************************************************************************

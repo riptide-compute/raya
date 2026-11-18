@@ -63,7 +63,7 @@ void f() {
 }
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class C {
   factory name() => C._()
   C._();
@@ -93,7 +93,7 @@ void f() {
     // Unfortunately, the refactor doesn't get the AST for the constructor
     // declaration, so it doesn't know about the space after `factory`.
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class C {
   factory name () => C._()
   C._();
@@ -123,7 +123,7 @@ void f() {
     // Unfortunately, the refactor doesn't get the AST for the constructor
     // declaration, so it doesn't know about the space after `factory`.
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class C {
   factory name () => C._()
   C._();
@@ -176,7 +176,7 @@ void f() {
 }
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class C {
   new name();
 }
@@ -204,7 +204,7 @@ void f() {
     // Unfortunately, the refactor doesn't get the AST for the constructor
     // declaration, so it doesn't know about the space after `new`.
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class C {
   new name ();
 }
@@ -232,7 +232,7 @@ void f() {
     // Unfortunately, the refactor doesn't get the AST for the constructor
     // declaration, so it doesn't know about the space after `new`.
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class C {
   new name ();
 }
@@ -258,7 +258,7 @@ void f() {
 }
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class C {
   C.name();
 }
@@ -286,7 +286,7 @@ void f() {
 }
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class C {
   C.name1();
 
@@ -340,7 +340,7 @@ void f() {
 }
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class C.customName() {}
 
 void f() {
@@ -400,7 +400,7 @@ void f() {
 }
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class C.name() {}
 
 void f() {
@@ -447,7 +447,7 @@ enum E {
 }
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 enum E {
   a.name();
 
@@ -469,7 +469,7 @@ enum E {
 }
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 enum E {
   a.name();
 
@@ -489,7 +489,7 @@ enum E^() {
 }
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 enum E.name() {
   a.name()
 }
@@ -521,7 +521,7 @@ void f() {
 }
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 extension type E.name(int x) {}
 
 void f() {

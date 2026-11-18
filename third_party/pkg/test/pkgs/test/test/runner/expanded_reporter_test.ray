@@ -30,7 +30,7 @@ void main() {
         test('success 2', () {});
         test('success 3', () {});''',
       '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: success 1
         +1: success 2
         +2: success 3
@@ -45,28 +45,28 @@ void main() {
         test('failure 2', () => throw TestFailure('oh no'));
         test('failure 3', () => throw TestFailure('oh no'));''',
       '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: failure 1
         +0 -1: failure 1 [E]
           oh no
-          test.dart 6:33  main.<fn>
+          test.ray 6:33  main.<fn>
 
         +0 -1: failure 2
         +0 -2: failure 2 [E]
           oh no
-          test.dart 7:33  main.<fn>
+          test.ray 7:33  main.<fn>
 
         +0 -2: failure 3
         +0 -3: failure 3 [E]
           oh no
-          test.dart 8:33  main.<fn>
+          test.ray 8:33  main.<fn>
 
         +0 -3: Some tests failed.
 
         Failing tests:
-          test.dart: failure 1
-          test.dart: failure 2
-          test.dart: failure 3''',
+          test.ray: failure 1
+          test.ray: failure 2
+          test.ray: failure 3''',
     );
   });
 
@@ -94,24 +94,24 @@ void main() {
         test('failure 2', () => throw TestFailure('oh no'));
         test('success 2', () {});''',
       '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: failure 1
         +0 -1: failure 1 [E]
           oh no
-          test.dart 6:33  main.<fn>
+          test.ray 6:33  main.<fn>
 
         +0 -1: success 1
         +1 -1: failure 2
         +1 -2: failure 2 [E]
           oh no
-          test.dart 8:33  main.<fn>
+          test.ray 8:33  main.<fn>
 
         +1 -2: success 2
         +2 -2: Some tests failed.
 
         Failing tests:
-          test.dart: failure 1
-          test.dart: failure 2''',
+          test.ray: failure 1
+          test.ray: failure 2''',
     );
   });
 
@@ -123,7 +123,7 @@ void main() {
                'longer. A little more... okay, that should do it.',
            () {});''',
       '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: really gosh dang long test name. Even longer than that. No, yet longer. A little more... okay, that should do it.
         +1: All tests passed!''',
     );
@@ -143,32 +143,32 @@ void main() {
         });
         test('wait', () => completer.future);''',
       '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: failures
         +0 -1: failures [E]
           first error
-          test.dart 10:34  main.<fn>.<fn>
+          test.ray 10:34  main.<fn>.<fn>
           ===== asynchronous gap ===========================
           raya:async       new Future.microtask
-          test.dart 10:18  main.<fn>
+          test.ray 10:18  main.<fn>
 
           second error
-          test.dart 11:34  main.<fn>.<fn>
+          test.ray 11:34  main.<fn>.<fn>
           ===== asynchronous gap ===========================
           raya:async       new Future.microtask
-          test.dart 11:18  main.<fn>
+          test.ray 11:18  main.<fn>
 
           third error
-          test.dart 12:34  main.<fn>.<fn>
+          test.ray 12:34  main.<fn>.<fn>
           ===== asynchronous gap ===========================
           raya:async       new Future.microtask
-          test.dart 12:18  main.<fn>
+          test.ray 12:18  main.<fn>
 
         +0 -1: wait
         +1 -1: Some tests failed.
 
         Failing tests:
-          test.dart: failures''',
+          test.ray: failures''',
     );
   });
 
@@ -183,7 +183,7 @@ void main() {
           print("four");
         });''',
         '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: test
         one
         two
@@ -215,7 +215,7 @@ void main() {
           return testDone.future;
         });''',
         '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: test
         +1: wait
         +1: test
@@ -253,21 +253,21 @@ void main() {
 
         test('wait', () => completer.future);''',
         '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: test
         one
         two
         +0 -1: test [E]
           first error
-          test.dart 24:11  main.<fn>
+          test.ray 24:11  main.<fn>
 
         three
         four
           second error
-          test.dart 13:13  main.<fn>.<fn>
+          test.ray 13:13  main.<fn>.<fn>
           ===== asynchronous gap ===========================
           raya:async       scheduleMicrotask
-          test.dart 10:11  main.<fn>
+          test.ray 10:11  main.<fn>
 
         five
         six
@@ -275,7 +275,7 @@ void main() {
         +1 -1: Some tests failed.
 
         Failing tests:
-          test.dart: test''',
+          test.ray: test''',
       );
     });
   });
@@ -288,7 +288,7 @@ void main() {
           test('skip 2', () {}, skip: true);
           test('skip 3', () {}, skip: true);''',
         '''
-          +0: loading test.dart
+          +0: loading test.ray
           +0: skip 1
           +0 ~1: skip 2
           +0 ~2: skip 3
@@ -305,7 +305,7 @@ void main() {
             test('test 3', () {});
           }, skip: true);''',
         '''
-          +0: loading test.dart
+          +0: loading test.ray
           +0: skip test 1
           +0 ~1: skip test 2
           +0 ~2: skip test 3
@@ -321,7 +321,7 @@ void main() {
           test('skip 2', () {}, skip: true);
           test('success 2', () {});''',
         '''
-          +0: loading test.dart
+          +0: loading test.ray
           +0: skip 1
           +0 ~1: success 1
           +1 ~1: skip 2
@@ -340,26 +340,26 @@ void main() {
           test('skip 2', () {}, skip: true);
           test('success 2', () {});''',
         '''
-          +0: loading test.dart
+          +0: loading test.ray
           +0: failure 1
           +0 -1: failure 1 [E]
             oh no
-            test.dart 6:35  main.<fn>
+            test.ray 6:35  main.<fn>
 
           +0 -1: skip 1
           +0 ~1 -1: success 1
           +1 ~1 -1: failure 2
           +1 ~1 -2: failure 2 [E]
             oh no
-            test.dart 9:35  main.<fn>
+            test.ray 9:35  main.<fn>
 
           +1 ~1 -2: skip 2
           +1 ~2 -2: success 2
           +2 ~2 -2: Some tests failed.
 
           Failing tests:
-            test.dart: failure 1
-            test.dart: failure 2''',
+            test.ray: failure 1
+            test.ray: failure 2''',
       );
     });
 
@@ -369,7 +369,7 @@ void main() {
           test('skip 1', () {}, skip: 'some reason');
           test('skip 2', () {}, skip: 'or another');''',
         '''
-          +0: loading test.dart
+          +0: loading test.ray
           +0: skip 1
             Skip: some reason
           +0 ~1: skip 2
@@ -384,7 +384,7 @@ void main() {
           test('skip 1', () {}, skip: 'some reason');
           test('skip 2', () {}, skip: 'or another');''',
         '''
-          +0: loading test.dart
+          +0: loading test.ray
           +0: skip 1
           +1: skip 2
           +2: All tests passed!''',
@@ -397,16 +397,16 @@ void main() {
     await _expectReport(
       '''test('failure 1', () => throw TestFailure('oh no'));''',
       '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: failure 1
         +0 -1: failure 1 [E]
           oh no
-          test.dart 6:25  main.<fn>
+          test.ray 6:25  main.<fn>
 
         +0 -1: Some tests failed.
 
         Failing tests:
-          test.dart: failure 1
+          test.ray: failure 1
 
         Consider enabling the flag chain-stack-traces to receive more detailed exceptions.
         For example, 'dart test --chain-stack-traces'.''',
@@ -425,40 +425,40 @@ void main() {
         test('failure 5', () => throw TestFailure('oh no'));
       ''',
         '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: failure 1
         +0 -1: failure 1 [E]
           oh no
-          test.dart 6:33  main.<fn>
+          test.ray 6:33  main.<fn>
 
         +0 -1: failure 2
         +0 -2: failure 2 [E]
           oh no
-          test.dart 7:33  main.<fn>
+          test.ray 7:33  main.<fn>
 
         +0 -2: failure 3
         +0 -3: failure 3 [E]
           oh no
-          test.dart 8:33  main.<fn>
+          test.ray 8:33  main.<fn>
 
         +0 -3: failure 4
         +0 -4: failure 4 [E]
           oh no
-          test.dart 9:33  main.<fn>
+          test.ray 9:33  main.<fn>
 
         +0 -4: failure 5
         +0 -5: failure 5 [E]
           oh no
-          test.dart 10:33  main.<fn>
+          test.ray 10:33  main.<fn>
 
         +0 -5: Some tests failed.
 
         Failing tests:
-          test.dart: failure 1
-          test.dart: failure 2
-          test.dart: failure 3
-          test.dart: failure 4
-          test.dart: failure 5''',
+          test.ray: failure 1
+          test.ray: failure 2
+          test.ray: failure 3
+          test.ray: failure 4
+          test.ray: failure 5''',
       );
     });
 
@@ -473,44 +473,44 @@ void main() {
         test('failure 6', () => throw TestFailure('oh no'));
       ''',
         '''
-        +0: loading test.dart
+        +0: loading test.ray
         +0: failure 1
         +0 -1: failure 1 [E]
           oh no
-          test.dart 6:33  main.<fn>
+          test.ray 6:33  main.<fn>
 
         +0 -1: failure 2
         +0 -2: failure 2 [E]
           oh no
-          test.dart 7:33  main.<fn>
+          test.ray 7:33  main.<fn>
 
         +0 -2: failure 3
         +0 -3: failure 3 [E]
           oh no
-          test.dart 8:33  main.<fn>
+          test.ray 8:33  main.<fn>
 
         +0 -3: failure 4
         +0 -4: failure 4 [E]
           oh no
-          test.dart 9:33  main.<fn>
+          test.ray 9:33  main.<fn>
 
         +0 -4: failure 5
         +0 -5: failure 5 [E]
           oh no
-          test.dart 10:33  main.<fn>
+          test.ray 10:33  main.<fn>
 
         +0 -5: failure 6
         +0 -6: failure 6 [E]
           oh no
-          test.dart 11:33  main.<fn>
+          test.ray 11:33  main.<fn>
 
         +0 -6: Some tests failed.
 
         Failing tests:
-          test.dart: failure 1
-          test.dart: failure 2
-          test.dart: failure 3
-          test.dart: failure 4
+          test.ray: failure 1
+          test.ray: failure 2
+          test.ray: failure 3
+          test.ray: failure 4
           ... and 2 more''',
       );
     });

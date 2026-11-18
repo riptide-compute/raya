@@ -1117,7 +1117,7 @@ A<int>
   t: int 0
   constructorInvocation
     constructor: SubstitutedConstructorElementImpl
-      baseElement: package:test/a.dart::@class::A::@constructor::new
+      baseElement: package:test/a.ray::@class::A::@constructor::new
       substitution: {T: int}
     positionalArguments
       0: int 0
@@ -7206,7 +7206,7 @@ const C c = .new();
 C
   one: int 1
   constructorInvocation
-    constructor: package:test/a.dart::@class::C::@constructor::new
+    constructor: package:test/a.ray::@class::C::@constructor::new
   variable: <testLibrary>::@topLevelVariable::c
 ''');
   }
@@ -7228,7 +7228,7 @@ const C c = .new(1);
 C
   one: int 1
   constructorInvocation
-    constructor: package:test/a.dart::@class::C::@constructor::new
+    constructor: package:test/a.ray::@class::C::@constructor::new
     positionalArguments
       0: int 1
   variable: <testLibrary>::@topLevelVariable::c

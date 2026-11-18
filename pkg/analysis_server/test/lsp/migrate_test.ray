@@ -326,13 +326,13 @@ Would bump SDK constraints in 1 package(s):
 Pre-migration fixes:
   2 fixes would be made in 1 file.
 
-  my_project/lib/main.dart
+  my_project/lib/main.ray
     extraneous_modifier • 2 fixes
 
 Post-migration fixes:
   2 fixes would be made in 1 file.
 
-  my_project/lib/main.dart
+  my_project/lib/main.ray
     unnecessary_type_name_in_constructor • 2 fixes''',
     );
   }
@@ -496,16 +496,16 @@ Bumped SDK constraints in 1 package(s):
 Pre-migration fixes:
   2 fixes made in 1 file.
 
-  my_project/lib/main.dart
+  my_project/lib/main.ray
     extraneous_modifier • 2 fixes
 
 Post-migration fixes:
   2 fixes made in 1 file.
 
-  my_project/lib/main.dart
+  my_project/lib/main.ray
     unnecessary_type_name_in_constructor • 2 fixes''',
       expectedEdit: '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class C {
   new(int x);
   new name(String s);
@@ -561,22 +561,22 @@ Bumped SDK constraints in 2 package(s):
 Pre-migration fixes:
   2 fixes made in 2 files.
 
-  my_project/lib/main.dart
+  my_project/lib/main.ray
     extraneous_modifier • 1 fix
 
-  other_package/lib/other.dart
+  other_package/lib/other.ray
     extraneous_modifier • 1 fix
 
 Post-migration fixes:
   2 fixes made in 2 files.
 
-  my_project/lib/main.dart
+  my_project/lib/main.ray
     unnecessary_type_name_in_constructor • 1 fix
 
-  other_package/lib/other.dart
+  other_package/lib/other.ray
     unnecessary_type_name_in_constructor • 1 fix''',
       expectedEdit: '''
->>>>>>>>>> ../other_package/lib/other.dart
+>>>>>>>>>> ../other_package/lib/other.ray
 class D {
   new(int y);
 }
@@ -584,7 +584,7 @@ class D {
 name: other_package
 environment:
   sdk: '^3.13.0'
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class C {
   new(int x);
 }
@@ -621,10 +621,10 @@ Bumped SDK constraints in 1 package(s):
 Post-migration fixes:
   2 fixes made in 1 file.
 
-  my_project/lib/main.dart
+  my_project/lib/main.ray
     unnecessary_type_name_in_constructor • 2 fixes''',
       expectedEdit: '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class C {
   new();
   new name();
@@ -657,10 +657,10 @@ Bumped SDK constraints in 1 package(s):
 Pre-migration fixes:
   2 fixes made in 1 file.
 
-  my_project/lib/main.dart
+  my_project/lib/main.ray
     extraneous_modifier • 2 fixes''',
       expectedEdit: '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 void m(int x, y) {}
 >>>>>>>>>> pubspec.yaml
 name: test_project
@@ -692,15 +692,15 @@ Bumped SDK constraints in 1 package(s):
 Pre-migration fixes:
   2 fixes made in 2 files.
 
-  my_project/lib/main.dart
+  my_project/lib/main.ray
     extraneous_modifier • 1 fix
 
-  my_project/lib/other.dart
+  my_project/lib/other.ray
     extraneous_modifier • 1 fix''',
       expectedEdit: '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 void m(int x) {}
->>>>>>>>>> lib/other.dart
+>>>>>>>>>> lib/other.ray
 void f(y) {}
 >>>>>>>>>> pubspec.yaml
 name: test_project
@@ -745,19 +745,19 @@ Bumped SDK constraints in 2 package(s):
 Pre-migration fixes:
   2 fixes made in 2 files.
 
-  my_project/lib/main.dart
+  my_project/lib/main.ray
     extraneous_modifier • 1 fix
 
-  other_package/lib/other.dart
+  other_package/lib/other.ray
     extraneous_modifier • 1 fix''',
       expectedEdit: '''
->>>>>>>>>> ../other_package/lib/other.dart
+>>>>>>>>>> ../other_package/lib/other.ray
 void f(y) {}
 >>>>>>>>>> ../other_package/pubspec.yaml
 name: other_package
 environment:
   sdk: '^3.13.0'
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 void m(int x) {}
 >>>>>>>>>> pubspec.yaml
 name: test_project
@@ -802,15 +802,15 @@ Bumped SDK constraints in 1 package(s):
 Pre-migration fixes:
   2 fixes made in 2 files.
 
-  my_project/lib/a.dart
+  my_project/lib/a.ray
     extraneous_modifier • 1 fix
 
-  my_project/lib/src/b.dart
+  my_project/lib/src/b.ray
     extraneous_modifier • 1 fix''',
       expectedEdit: '''
->>>>>>>>>> lib/a.dart
+>>>>>>>>>> lib/a.ray
 void m(int x) {}
->>>>>>>>>> lib/src/b.dart
+>>>>>>>>>> lib/src/b.ray
 void f(int y) {}
 >>>>>>>>>> pubspec.yaml
 name: test_project
@@ -885,10 +885,10 @@ Bumped SDK constraints in 1 package(s):
 Pre-migration fixes:
   1 fix made in 1 file.
 
-  my_project/lib/main.dart
+  my_project/lib/main.ray
     avoid_final_parameters • 1 fix''',
       expectedEdit: '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 void m(int x) {}
 >>>>>>>>>> pubspec.yaml
 name: test_project

@@ -393,7 +393,7 @@ ArgParser argParser = new ArgParser(allowTrailingOptions: true)
 
 String usage =
     '''
-Usage: server [options] [input.dart]
+Usage: server [options] [input.ray]
 
 If filename or uri pointing to the entrypoint is provided on the command line,
 then the server compiles it, generates dill file and exits.
@@ -401,8 +401,8 @@ If no entrypoint is provided on the command line, server waits for
 instructions from stdin.
 
 Instructions:
-- compile <input.dart>
-- recompile [<input.dart>] <boundary-key>
+- compile <input.ray>
+- recompile [<input.ray>] <boundary-key>
 <invalidated file uri>
 <invalidated file uri>
 ...

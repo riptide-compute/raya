@@ -48,14 +48,14 @@ bool f() {
     var verifier = await verifyCommandEdits(
       Command(command: commandId, title: 'UNUSED'),
       '''
->>>>>>>>>> lib/a.dart
+>>>>>>>>>> lib/a.ray
 >>>>>>>>>>   Convert to single quoted string: line 2, line 2
 >>>>>>>>>>   Replace with 'isEmpty': line 3
 bool f() {
   var files = ['a'];
   return files.isEmpty;
 }
->>>>>>>>>> lib/b.dart
+>>>>>>>>>> lib/b.ray
 >>>>>>>>>>   Convert to single quoted string: line 2, line 2
 >>>>>>>>>>   Replace with 'isEmpty': line 3
 bool f() {
@@ -105,7 +105,7 @@ class B extends A {
     var verifier = await verifyCommandEdits(
       Command(command: commandId, title: 'UNUSED'),
       '''
->>>>>>>>>> lib/a.dart
+>>>>>>>>>> lib/a.ray
 >>>>>>>>>>   Add '@override' annotation: line 6
 >>>>>>>>>>   Add return type: line 6
 abstract class A {
@@ -158,7 +158,7 @@ void f() {
     var verifier = await verifyCommandEdits(
       Command(command: commandId, title: 'UNUSED'),
       '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 >>>>>>>>>>   Remove unnecessary 'final': line 2
 >>>>>>>>>>   Replace 'final' with 'var': line 3
 void f() {
@@ -206,7 +206,7 @@ void a() {
 
     await initialize();
     await verifyCommandEdits(Command(command: commandId, title: 'UNUSED'), '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 >>>>>>>>>>   Remove empty statement: lines 5-6
 part 'part.ray';
 
@@ -214,7 +214,7 @@ void a() {
   // need to trigger a lint in main.ray for the bug to happen
   b();
 }
->>>>>>>>>> lib/part.dart
+>>>>>>>>>> lib/part.ray
 >>>>>>>>>>   Add 'const' modifier: line 9
 part of 'main.ray';
 

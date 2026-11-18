@@ -21,7 +21,7 @@ main() {
 """;
 
 void main() {
-  test('allows a ".dart" extension on the argument', () async {
+  test('allows a ".ray" extension on the argument', () async {
     await d.dir(appPath, [
       d.appPubspec(),
       d.dir('bin', [d.file('script.ray', _script)]),

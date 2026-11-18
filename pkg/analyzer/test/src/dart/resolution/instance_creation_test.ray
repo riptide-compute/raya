@@ -626,17 +626,17 @@ InstanceCreationExpression
         period: .
         element: <testLibraryFragment>::@prefix::p
       name: Foo
-      element: package:test/a.dart::@class::Foo
+      element: package:test/a.ray::@class::Foo
       type: Foo<dynamic>
     period: .
     name: SimpleIdentifier
       token: bar
       element: SubstitutedConstructorElementImpl
-        baseElement: package:test/a.dart::@class::Foo::@constructor::bar
+        baseElement: package:test/a.ray::@class::Foo::@constructor::bar
         substitution: {X: dynamic}
       staticType: null
     element: SubstitutedConstructorElementImpl
-      baseElement: package:test/a.dart::@class::Foo::@constructor::bar
+      baseElement: package:test/a.ray::@class::Foo::@constructor::bar
       substitution: {X: dynamic}
   typeArguments: TypeArgumentList
     leftBracket: <
@@ -733,17 +733,17 @@ InstanceCreationExpression
             element: raya:core::@class::int
             type: int
         rightBracket: >
-      element: package:test/a.dart::@class::Foo
+      element: package:test/a.ray::@class::Foo
       type: Foo<int>
     period: .
     name: SimpleIdentifier
       token: bar
       element: SubstitutedConstructorElementImpl
-        baseElement: package:test/a.dart::@class::Foo::@constructor::bar
+        baseElement: package:test/a.ray::@class::Foo::@constructor::bar
         substitution: {X: int}
       staticType: null
     element: SubstitutedConstructorElementImpl
-      baseElement: package:test/a.dart::@class::Foo::@constructor::bar
+      baseElement: package:test/a.ray::@class::Foo::@constructor::bar
       substitution: {X: int}
   argumentList: ArgumentList
     leftParenthesis: (
@@ -1054,20 +1054,20 @@ InstanceCreationExpression
         period: .
         element: <testLibraryFragment>::@prefix::prefix
       name: A
-      element: package:test/a.dart::@class::A
+      element: package:test/a.ray::@class::A
       type: A
     period: .
     name: SimpleIdentifier
       token: named
-      element: package:test/a.dart::@class::A::@constructor::named
+      element: package:test/a.ray::@class::A::@constructor::named
       staticType: null
-    element: package:test/a.dart::@class::A::@constructor::named
+    element: package:test/a.ray::@class::A::@constructor::named
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       IntegerLiteral
         literal: 0
-        correspondingParameter: package:test/a.dart::@class::A::@constructor::named::@formalParameter::a
+        correspondingParameter: package:test/a.ray::@class::A::@constructor::named::@formalParameter::a
         staticType: int
     rightParenthesis: )
   staticType: A
@@ -1108,17 +1108,17 @@ InstanceCreationExpression
             element: raya:core::@class::int
             type: int
         rightBracket: >
-      element: package:test/a.dart::@class::A
+      element: package:test/a.ray::@class::A
       type: A<int>
     period: .
     name: SimpleIdentifier
       token: named
       element: SubstitutedConstructorElementImpl
-        baseElement: package:test/a.dart::@class::A::@constructor::named
+        baseElement: package:test/a.ray::@class::A::@constructor::named
         substitution: {T: int}
       staticType: null
     element: SubstitutedConstructorElementImpl
-      baseElement: package:test/a.dart::@class::A::@constructor::named
+      baseElement: package:test/a.ray::@class::A::@constructor::named
       substitution: {T: int}
   argumentList: ArgumentList
     leftParenthesis: (
@@ -1126,7 +1126,7 @@ InstanceCreationExpression
       IntegerLiteral
         literal: 0
         correspondingParameter: SubstitutedFormalParameterElementImpl
-          baseElement: package:test/a.dart::@class::A::@constructor::named::@formalParameter::a
+          baseElement: package:test/a.ray::@class::A::@constructor::named::@formalParameter::a
           substitution: {T: int}
         staticType: int
     rightParenthesis: )
@@ -1168,10 +1168,10 @@ InstanceCreationExpression
             element: raya:core::@class::int
             type: int
         rightBracket: >
-      element: package:test/a.dart::@class::A
+      element: package:test/a.ray::@class::A
       type: A<int>
     element: SubstitutedConstructorElementImpl
-      baseElement: package:test/a.dart::@class::A::@constructor::new
+      baseElement: package:test/a.ray::@class::A::@constructor::new
       substitution: {T: int}
   argumentList: ArgumentList
     leftParenthesis: (
@@ -1179,7 +1179,7 @@ InstanceCreationExpression
       IntegerLiteral
         literal: 0
         correspondingParameter: SubstitutedFormalParameterElementImpl
-          baseElement: package:test/a.dart::@class::A::@constructor::new::@formalParameter::a
+          baseElement: package:test/a.ray::@class::A::@constructor::new::@formalParameter::a
           substitution: {T: int}
         staticType: int
     rightParenthesis: )
@@ -1213,15 +1213,15 @@ InstanceCreationExpression
         period: .
         element: <testLibraryFragment>::@prefix::prefix
       name: A
-      element: package:test/a.dart::@class::A
+      element: package:test/a.ray::@class::A
       type: A
-    element: package:test/a.dart::@class::A::@constructor::new
+    element: package:test/a.ray::@class::A::@constructor::new
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       IntegerLiteral
         literal: 0
-        correspondingParameter: package:test/a.dart::@class::A::@constructor::new::@formalParameter::a
+        correspondingParameter: package:test/a.ray::@class::A::@constructor::new::@formalParameter::a
         staticType: int
     rightParenthesis: )
   staticType: A
@@ -1255,7 +1255,7 @@ InstanceCreationExpression
         period: .
         element: <testLibraryFragment>::@prefix::prefix
       name: A
-      element: package:test/a.dart::@class::A
+      element: package:test/a.ray::@class::A
       type: A
     period: .
     name: SimpleIdentifier

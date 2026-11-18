@@ -46,10 +46,10 @@ library
         raya:io
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 18
           unit: #F1
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -78,10 +78,10 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 0
           unit: #F1
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -120,10 +120,10 @@ library
         raya:io
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 18
           unit: #F1
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -152,10 +152,10 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 0
           unit: #F1
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -212,24 +212,24 @@ part 'b.ray';
       ],
       [],
       r'''
-package:test/test.dart
+package:test/test.ray
   accessibleExtensions
     raya:core::@extension::EnumName
-    package:test/x.dart::@extension::X
-package:test/a.dart
+    package:test/x.ray::@extension::X
+package:test/a.ray
   accessibleExtensions
     raya:core::@extension::EnumName
-    package:test/x.dart::@extension::X
-    package:test/y.dart::@extension::Y
-package:test/aa.dart
+    package:test/x.ray::@extension::X
+    package:test/y.ray::@extension::Y
+package:test/aa.ray
   accessibleExtensions
     raya:core::@extension::EnumName
-    package:test/x.dart::@extension::X
-    package:test/y.dart::@extension::Y
-package:test/b.dart
+    package:test/x.ray::@extension::X
+    package:test/y.ray::@extension::Y
+package:test/b.ray
   accessibleExtensions
     raya:core::@extension::EnumName
-    package:test/x.dart::@extension::X
+    package:test/x.ray::@extension::X
 ''',
     );
   }
@@ -274,24 +274,24 @@ part 'b.ray';
       ],
       [],
       r'''
-package:test/test.dart
+package:test/test.ray
   accessibleExtensions
     raya:core::@extension::EnumName
-    package:test/x.dart::@extension::X
-package:test/a.dart
+    package:test/x.ray::@extension::X
+package:test/a.ray
   accessibleExtensions
     raya:core::@extension::EnumName
-    package:test/x.dart::@extension::X
-    package:test/y.dart::@extension::Y
-package:test/aa.dart
+    package:test/x.ray::@extension::X
+    package:test/y.ray::@extension::Y
+package:test/aa.ray
   accessibleExtensions
     raya:core::@extension::EnumName
-    package:test/x.dart::@extension::X
-    package:test/y.dart::@extension::Y
-package:test/b.dart
+    package:test/x.ray::@extension::X
+    package:test/y.ray::@extension::Y
+package:test/b.ray
   accessibleExtensions
     raya:core::@extension::EnumName
-    package:test/x.dart::@extension::X
+    package:test/x.ray::@extension::X
 ''',
     );
   }
@@ -324,19 +324,19 @@ extension Z on int {}
       ],
       [],
       r'''
-package:test/test.dart
+package:test/test.ray
   accessibleExtensions
     <testLibrary>::@extension::A
     <testLibrary>::@extension::B
     raya:core::@extension::EnumName
     <testLibrary>::@extension::Z
-package:test/a.dart
+package:test/a.ray
   accessibleExtensions
     <testLibrary>::@extension::A
     <testLibrary>::@extension::B
     raya:core::@extension::EnumName
     <testLibrary>::@extension::Z
-package:test/aa.dart
+package:test/aa.ray
   accessibleExtensions
     <testLibrary>::@extension::A
     <testLibrary>::@extension::B
@@ -359,7 +359,7 @@ extension on int {}
       [Uri.parse('package:test/test.ray')],
       [''],
       r'''
-package:test/test.dart
+package:test/test.ray
   <empty>
     getter: <null>
   accessibleExtensions
@@ -384,12 +384,12 @@ part 'a.ray';
       [Uri.parse('package:test/test.ray'), Uri.parse('package:test/a.ray')],
       ['prefix.exitCode'],
       r'''
-package:test/test.dart
+package:test/test.ray
   prefix.exitCode
     prefix: <testLibraryFragment>::@prefix::prefix
     getter: raya:io::@getter::exitCode
     setter: raya:io::@setter::exitCode
-package:test/a.dart
+package:test/a.ray
   prefix.exitCode
     prefix: <testLibraryFragment>::@prefix::prefix
     getter: raya:io::@getter::exitCode
@@ -429,33 +429,33 @@ part 'a.ray';
       ],
       ['prefix.File', 'prefix.Random'],
       r'''
-package:test/test.dart
+package:test/test.ray
   prefix.File
     prefix: <testLibraryFragment>::@prefix::prefix
     getter: raya:io::@class::File
   prefix.Random
     prefix: <testLibraryFragment>::@prefix::prefix
     getter: <null>
-package:test/a.dart
+package:test/a.ray
   prefix.File
-    prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
+    prefix: <testLibrary>::@fragment::package:test/a.ray::@prefix::prefix
     getter: raya:io::@class::File
   prefix.Random
-    prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
+    prefix: <testLibrary>::@fragment::package:test/a.ray::@prefix::prefix
     getter: raya:math::@class::Random
-package:test/aa.dart
+package:test/aa.ray
   prefix.File
-    prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
+    prefix: <testLibrary>::@fragment::package:test/a.ray::@prefix::prefix
     getter: raya:io::@class::File
   prefix.Random
-    prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
+    prefix: <testLibrary>::@fragment::package:test/a.ray::@prefix::prefix
     getter: raya:math::@class::Random
-package:test/aaa.dart
+package:test/aaa.ray
   prefix.File
-    prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
+    prefix: <testLibrary>::@fragment::package:test/a.ray::@prefix::prefix
     getter: raya:io::@class::File
   prefix.Random
-    prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
+    prefix: <testLibrary>::@fragment::package:test/a.ray::@prefix::prefix
     getter: raya:math::@class::Random
 ''',
     );
@@ -486,26 +486,26 @@ part 'a.ray';
       ],
       ['prefix.File', 'prefix.Random'],
       r'''
-package:test/test.dart
+package:test/test.ray
   prefix.File
     prefix: <testLibraryFragment>::@prefix::prefix
     getter: raya:io::@class::File
   prefix.Random
     prefix: <testLibraryFragment>::@prefix::prefix
     getter: <null>
-package:test/a.dart
+package:test/a.ray
   prefix.File
     prefix: <testLibraryFragment>::@prefix::prefix
     getter: raya:io::@class::File
   prefix.Random
     prefix: <testLibraryFragment>::@prefix::prefix
     getter: <null>
-package:test/aa.dart
+package:test/aa.ray
   prefix.File
-    prefix: <testLibrary>::@fragment::package:test/aa.dart::@prefix::prefix
+    prefix: <testLibrary>::@fragment::package:test/aa.ray::@prefix::prefix
     getter: raya:io::@class::File
   prefix.Random
-    prefix: <testLibrary>::@fragment::package:test/aa.dart::@prefix::prefix
+    prefix: <testLibrary>::@fragment::package:test/aa.ray::@prefix::prefix
     getter: raya:math::@class::Random
 ''',
     );
@@ -537,7 +537,7 @@ part 'a.ray';
       ],
       ['loadLibrary', 'prefix.File', 'prefix.Random'],
       r'''
-package:test/test.dart
+package:test/test.ray
   loadLibrary
     getter: <null>
   prefix.File
@@ -546,23 +546,23 @@ package:test/test.dart
   prefix.Random
     prefix: <testLibraryFragment>::@prefix::prefix
     getter: <null>
-package:test/a.dart
+package:test/a.ray
   loadLibrary
     getter: <null>
   prefix.File
-    prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
+    prefix: <testLibrary>::@fragment::package:test/a.ray::@prefix::prefix
     getter: <null>
   prefix.Random
-    prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
+    prefix: <testLibrary>::@fragment::package:test/a.ray::@prefix::prefix
     getter: raya:math::@class::Random
-package:test/aa.dart
+package:test/aa.ray
   loadLibrary
     getter: <null>
   prefix.File
-    prefix: <testLibrary>::@fragment::package:test/aa.dart::@prefix::prefix
+    prefix: <testLibrary>::@fragment::package:test/aa.ray::@prefix::prefix
     getter: <null>
   prefix.Random
-    prefix: <testLibrary>::@fragment::package:test/aa.dart::@prefix::prefix
+    prefix: <testLibrary>::@fragment::package:test/aa.ray::@prefix::prefix
     getter: raya:math::@class::Random
 ''',
     );
@@ -587,7 +587,7 @@ import 'b.ray' as prefix;
       [Uri.parse('package:test/test.ray')],
       ['prefix.A'],
       r'''
-package:test/test.dart
+package:test/test.ray
   prefix.A
     prefix: <testLibraryFragment>::@prefix::prefix
     getter: <null>
@@ -614,15 +614,15 @@ import 'b.ray' as prefix;
       [Uri.parse('package:test/test.ray')],
       ['prefix.foo'],
       r'''
-package:test/test.dart
+package:test/test.ray
   prefix.foo
     prefix: <testLibraryFragment>::@prefix::prefix
     getter: multiplyDefinedElement
-      package:test/a.dart::@getter::foo
-      package:test/b.dart::@getter::foo
+      package:test/a.ray::@getter::foo
+      package:test/b.ray::@getter::foo
     setter: multiplyDefinedElement
-      package:test/a.dart::@setter::foo
-      package:test/b.dart::@setter::foo
+      package:test/a.ray::@setter::foo
+      package:test/b.ray::@setter::foo
 ''',
     );
   }
@@ -642,11 +642,11 @@ import 'raya:math' as prefix;
       [Uri.parse('package:test/test.ray')],
       ['prefix.pi'],
       r'''
-package:test/test.dart
+package:test/test.ray
   prefix.pi
     prefix: <testLibraryFragment>::@prefix::prefix
-    getter: package:test/a.dart::@getter::pi
-    setter: package:test/a.dart::@setter::pi
+    getter: package:test/a.ray::@getter::pi
+    setter: package:test/a.ray::@setter::pi
 ''',
     );
   }
@@ -666,11 +666,11 @@ import 'a.ray' as prefix;
       [Uri.parse('package:test/test.ray')],
       ['prefix.pi'],
       r'''
-package:test/test.dart
+package:test/test.ray
   prefix.pi
     prefix: <testLibraryFragment>::@prefix::prefix
-    getter: package:test/a.dart::@getter::pi
-    setter: package:test/a.dart::@setter::pi
+    getter: package:test/a.ray::@getter::pi
+    setter: package:test/a.ray::@setter::pi
 ''',
     );
   }
@@ -694,11 +694,11 @@ import 'b.ray' as prefix;
       [Uri.parse('package:test/test.ray')],
       ['prefix.foo'],
       r'''
-package:test/test.dart
+package:test/test.ray
   prefix.foo
     prefix: <testLibraryFragment>::@prefix::prefix
-    getter: package:test/a.dart::@getter::foo
-    setter: package:test/a.dart::@setter::foo
+    getter: package:test/a.ray::@getter::foo
+    setter: package:test/a.ray::@setter::foo
 ''',
     );
   }
@@ -722,11 +722,11 @@ import 'b.ray' as prefix2;
       [Uri.parse('package:test/test.ray')],
       ['prefix.foo', 'prefix.bar', 'prefix2.foo', 'prefix2.bar'],
       r'''
-package:test/test.dart
+package:test/test.ray
   prefix.foo
     prefix: <testLibraryFragment>::@prefix::prefix
-    getter: package:test/a.dart::@getter::foo
-    setter: package:test/a.dart::@setter::foo
+    getter: package:test/a.ray::@getter::foo
+    setter: package:test/a.ray::@setter::foo
   prefix.bar
     prefix: <testLibraryFragment>::@prefix::prefix
     getter: <null>
@@ -735,8 +735,8 @@ package:test/test.dart
     getter: <null>
   prefix2.bar
     prefix2: <testLibraryFragment>::@prefix::prefix2
-    getter: package:test/b.dart::@getter::bar
-    setter: package:test/b.dart::@setter::bar
+    getter: package:test/b.ray::@getter::bar
+    setter: package:test/b.ray::@setter::bar
 ''',
     );
   }
@@ -751,7 +751,7 @@ import 'raya:math' as math;
       [Uri.parse('package:test/test.ray')],
       ['math.noSuchElement'],
       r'''
-package:test/test.dart
+package:test/test.ray
   math.noSuchElement
     math: <testLibraryFragment>::@prefix::math
     getter: <null>
@@ -769,7 +769,7 @@ import 'raya:math' as math hide sin;
       [Uri.parse('package:test/test.ray')],
       ['math.sin', 'math.cos'],
       r'''
-package:test/test.dart
+package:test/test.ray
   math.sin
     math: <testLibraryFragment>::@prefix::math
     getter: <null>
@@ -790,7 +790,7 @@ import 'raya:math' as math show sin;
       [Uri.parse('package:test/test.ray')],
       ['math.sin', 'math.cos'],
       r'''
-package:test/test.dart
+package:test/test.ray
   math.sin
     math: <testLibraryFragment>::@prefix::math
     getter: raya:math::@function::sin
@@ -831,27 +831,27 @@ part 'a.ray';
       ],
       ['prefix.File', 'prefix.Directory'],
       r'''
-package:test/test.dart
+package:test/test.ray
   prefix.File
     prefix: <testLibraryFragment>::@prefix::prefix
     getter: raya:io::@class::File
   prefix.Directory
     prefix: <testLibraryFragment>::@prefix::prefix
     getter: raya:io::@class::Directory
-package:test/a.dart
+package:test/a.ray
   prefix.File
-    prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
+    prefix: <testLibrary>::@fragment::package:test/a.ray::@prefix::prefix
     getter: raya:io::@class::File
   prefix.Directory
-    prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
-    getter: package:test/x.dart::@class::Directory
-package:test/aa.dart
+    prefix: <testLibrary>::@fragment::package:test/a.ray::@prefix::prefix
+    getter: package:test/x.ray::@class::Directory
+package:test/aa.ray
   prefix.File
-    prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
+    prefix: <testLibrary>::@fragment::package:test/a.ray::@prefix::prefix
     getter: raya:io::@class::File
   prefix.Directory
-    prefix: <testLibrary>::@fragment::package:test/a.dart::@prefix::prefix
-    getter: package:test/x.dart::@class::Directory
+    prefix: <testLibrary>::@fragment::package:test/a.ray::@prefix::prefix
+    getter: package:test/x.ray::@class::Directory
 ''',
     );
   }
@@ -881,13 +881,13 @@ part 'b.ray';
       ],
       ['foo'],
       r'''
-package:test/test.dart
+package:test/test.ray
   foo
     getter: <testLibrary>::@function::foo
-package:test/a.dart
+package:test/a.ray
   foo
     getter: <testLibrary>::@function::foo
-package:test/b.dart
+package:test/b.ray
   foo
     getter: <testLibrary>::@function::foo
 ''',
@@ -916,24 +916,24 @@ part 'a.ray';
       [Uri.parse('package:test/test.ray'), Uri.parse('package:test/a.ray')],
       ['A', 'B', 'C', 'D'],
       r'''
-package:test/test.dart
+package:test/test.ray
   A
     getter: <null>
   B
-    getter: package:test/x.dart::@class::B
+    getter: package:test/x.ray::@class::B
   C
     getter: <null>
   D
-    getter: package:test/x.dart::@class::D
-package:test/a.dart
+    getter: package:test/x.ray::@class::D
+package:test/a.ray
   A
     getter: <null>
   B
-    getter: package:test/x.dart::@class::B
+    getter: package:test/x.ray::@class::B
   C
     getter: <null>
   D
-    getter: package:test/x.dart::@class::D
+    getter: package:test/x.ray::@class::D
 ''',
     );
   }
@@ -960,20 +960,20 @@ part 'a.ray';
       [Uri.parse('package:test/test.ray'), Uri.parse('package:test/a.ray')],
       ['A', 'B', 'C', 'D'],
       r'''
-package:test/test.dart
+package:test/test.ray
   A
     getter: <null>
   B
-    getter: package:test/x.dart::@class::B
+    getter: package:test/x.ray::@class::B
   C
     getter: <null>
   D
     getter: <null>
-package:test/a.dart
+package:test/a.ray
   A
     getter: <null>
   B
-    getter: package:test/x.dart::@class::B
+    getter: package:test/x.ray::@class::B
   C
     getter: <null>
   D
@@ -1004,22 +1004,22 @@ part 'a.ray';
       [Uri.parse('package:test/test.ray'), Uri.parse('package:test/a.ray')],
       ['A', 'B', 'C', 'D'],
       r'''
-package:test/test.dart
+package:test/test.ray
   A
-    getter: package:test/x.dart::@class::A
+    getter: package:test/x.ray::@class::A
   B
     getter: <null>
   C
-    getter: package:test/x.dart::@class::C
+    getter: package:test/x.ray::@class::C
   D
     getter: <null>
-package:test/a.dart
+package:test/a.ray
   A
-    getter: package:test/x.dart::@class::A
+    getter: package:test/x.ray::@class::A
   B
     getter: <null>
   C
-    getter: package:test/x.dart::@class::C
+    getter: package:test/x.ray::@class::C
   D
     getter: <null>
 ''',
@@ -1048,18 +1048,18 @@ part 'a.ray';
       [Uri.parse('package:test/test.ray'), Uri.parse('package:test/a.ray')],
       ['A', 'B', 'C', 'D'],
       r'''
-package:test/test.dart
+package:test/test.ray
   A
-    getter: package:test/x.dart::@class::A
+    getter: package:test/x.ray::@class::A
   B
     getter: <null>
   C
     getter: <null>
   D
     getter: <null>
-package:test/a.dart
+package:test/a.ray
   A
-    getter: package:test/x.dart::@class::A
+    getter: package:test/x.ray::@class::A
   B
     getter: <null>
   C
@@ -1105,17 +1105,17 @@ part 'b.ray';
       ],
       ['exitCode'],
       r'''
-package:test/test.dart
+package:test/test.ray
   exitCode
     getter: raya:io::@getter::exitCode
     setter: raya:io::@setter::exitCode
-package:test/a.dart
+package:test/a.ray
   exitCode
-    getter: package:test/x.dart::@getter::exitCode
-package:test/aa.dart
+    getter: package:test/x.ray::@getter::exitCode
+package:test/aa.ray
   exitCode
-    getter: package:test/x.dart::@getter::exitCode
-package:test/b.dart
+    getter: package:test/x.ray::@getter::exitCode
+package:test/b.ray
   exitCode
     getter: raya:io::@getter::exitCode
     setter: raya:io::@setter::exitCode
@@ -1137,10 +1137,10 @@ part 'a.ray';
       [Uri.parse('package:test/test.ray'), Uri.parse('package:test/a.ray')],
       ['Object'],
       r'''
-package:test/test.dart
+package:test/test.ray
   Object
     getter: raya:core::@class::Object
-package:test/a.dart
+package:test/a.ray
   Object
     getter: raya:core::@class::Object
 ''',
@@ -1162,13 +1162,13 @@ part 'a.ray';
       [Uri.parse('package:test/test.ray'), Uri.parse('package:test/a.ray')],
       ['exit', 'exitCode'],
       r'''
-package:test/test.dart
+package:test/test.ray
   exit
     getter: raya:io::@function::exit
   exitCode
     getter: raya:io::@getter::exitCode
     setter: raya:io::@setter::exitCode
-package:test/a.dart
+package:test/a.ray
   exit
     getter: raya:io::@function::exit
   exitCode
@@ -1208,18 +1208,18 @@ part 'b.ray';
       ],
       ['exitCode'],
       r'''
-package:test/test.dart
+package:test/test.ray
   exitCode
     getter: <null>
-package:test/a.dart
+package:test/a.ray
   exitCode
     getter: raya:io::@getter::exitCode
     setter: raya:io::@setter::exitCode
-package:test/aa.dart
+package:test/aa.ray
   exitCode
     getter: raya:io::@getter::exitCode
     setter: raya:io::@setter::exitCode
-package:test/b.dart
+package:test/b.ray
   exitCode
     getter: <null>
 ''',
@@ -1251,13 +1251,13 @@ part 'b.ray';
       ],
       ['exitCode'],
       r'''
-package:test/test.dart
+package:test/test.ray
   exitCode
     getter: <testLibrary>::@getter::exitCode
-package:test/a.dart
+package:test/a.ray
   exitCode
     getter: <testLibrary>::@getter::exitCode
-package:test/b.dart
+package:test/b.ray
   exitCode
     getter: <testLibrary>::@getter::exitCode
 ''',
@@ -1289,15 +1289,15 @@ part 'b.ray';
       ],
       ['exitCode'],
       r'''
-package:test/test.dart
+package:test/test.ray
   exitCode
     getter: <null>
     setter: <testLibrary>::@setter::exitCode
-package:test/a.dart
+package:test/a.ray
   exitCode
     getter: <null>
     setter: <testLibrary>::@setter::exitCode
-package:test/b.dart
+package:test/b.ray
   exitCode
     getter: <null>
     setter: <testLibrary>::@setter::exitCode
@@ -1332,21 +1332,21 @@ class Z {}
       ],
       ['A', 'B', 'Z'],
       r'''
-package:test/test.dart
+package:test/test.ray
   A
     getter: <testLibrary>::@class::A
   B
     getter: <testLibrary>::@class::B
   Z
     getter: <testLibrary>::@class::Z
-package:test/a.dart
+package:test/a.ray
   A
     getter: <testLibrary>::@class::A
   B
     getter: <testLibrary>::@class::B
   Z
     getter: <testLibrary>::@class::Z
-package:test/aa.dart
+package:test/aa.ray
   A
     getter: <testLibrary>::@class::A
   B
@@ -1375,7 +1375,7 @@ class _Z {}
       [Uri.parse('package:test/test.ray'), Uri.parse('package:test/a.ray')],
       ['_A', '_Z', '_foo'],
       r'''
-package:test/test.dart
+package:test/test.ray
   _A
     getter: <testLibrary>::@class::_A
   _Z
@@ -1383,7 +1383,7 @@ package:test/test.dart
   _foo
     getter: <null>
     setter: <testLibrary>::@setter::_foo
-package:test/a.dart
+package:test/a.ray
   _A
     getter: <testLibrary>::@class::_A
   _Z
@@ -1410,10 +1410,10 @@ part 'a.ray';
       [Uri.parse('package:test/test.ray'), Uri.parse('package:test/a.ray')],
       ['_'],
       r'''
-package:test/test.dart
+package:test/test.ray
   _
     getter: <testLibrary>::@class::_
-package:test/a.dart
+package:test/a.ray
   _
     getter: <testLibrary>::@class::_
 ''',
@@ -1440,18 +1440,18 @@ part 'a.ray';
       [Uri.parse('package:test/test.ray'), Uri.parse('package:test/a.ray')],
       ['_.X'],
       r'''
-package:test/test.dart
+package:test/test.ray
   _.X
     _: <null>
   accessibleExtensions
     raya:core::@extension::EnumName
-    package:test/x.dart::@extension::X
-package:test/a.dart
+    package:test/x.ray::@extension::X
+package:test/a.ray
   _.X
     _: <null>
   accessibleExtensions
     raya:core::@extension::EnumName
-    package:test/x.dart::@extension::X
+    package:test/x.ray::@extension::X
 ''',
     );
   }
@@ -1477,20 +1477,20 @@ part 'a.ray';
       [Uri.parse('package:test/test.ray'), Uri.parse('package:test/a.ray')],
       ['_.X'],
       r'''
-package:test/test.dart
+package:test/test.ray
   _.X
     _: <testLibraryFragment>::@prefix::_
-    getter: package:test/x.dart::@extension::X
+    getter: package:test/x.ray::@extension::X
   accessibleExtensions
     raya:core::@extension::EnumName
-    package:test/x.dart::@extension::X
-package:test/a.dart
+    package:test/x.ray::@extension::X
+package:test/a.ray
   _.X
     _: <testLibraryFragment>::@prefix::_
-    getter: package:test/x.dart::@extension::X
+    getter: package:test/x.ray::@extension::X
   accessibleExtensions
     raya:core::@extension::EnumName
-    package:test/x.dart::@extension::X
+    package:test/x.ray::@extension::X
 ''',
     );
   }

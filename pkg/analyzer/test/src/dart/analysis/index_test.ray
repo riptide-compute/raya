@@ -4396,21 +4396,21 @@ class Z implements E, D {
 ''');
 
     assertSubtypeIndexText(result, r'''
-/home/test/lib/a.dart;/home/test/lib/a.dart;A -> X
+/home/test/lib/a.ray;/home/test/lib/a.ray;A -> X
   field1
   field2
   getter1
   method1
   setter1
-/home/test/lib/a.dart;/home/test/lib/a.dart;B -> Y
+/home/test/lib/a.ray;/home/test/lib/a.ray;B -> Y
   methodY
-/home/test/lib/a.dart;/home/test/lib/a.dart;C -> Y
+/home/test/lib/a.ray;/home/test/lib/a.ray;C -> Y
   methodY
-/home/test/lib/a.dart;/home/test/lib/a.dart;D -> Z
+/home/test/lib/a.ray;/home/test/lib/a.ray;D -> Z
   methodZ
-/home/test/lib/a.dart;/home/test/lib/a.dart;E -> Z
+/home/test/lib/a.ray;/home/test/lib/a.ray;E -> Z
   methodZ
-/sdk/lib/core/core.dart;/sdk/lib/core/core.dart;Object -> Y
+/sdk/lib/core/core.ray;/sdk/lib/core/core.ray;Object -> Y
   methodY
 ''');
   }
@@ -4435,7 +4435,7 @@ class X extends A {
 ''');
 
     assertSubtypeIndexText(result, r'''
-/home/test/lib/a.dart;/home/test/lib/b.dart;A -> X
+/home/test/lib/a.ray;/home/test/lib/b.ray;A -> X
   methodX
 ''');
   }
@@ -4461,13 +4461,13 @@ class Y = A with B implements C, D;
 ''');
 
     assertSubtypeIndexText(result, r'''
-/home/test/lib/a.dart;/home/test/lib/a.dart;A -> X
-/home/test/lib/a.dart;/home/test/lib/a.dart;A -> Y
-/home/test/lib/a.dart;/home/test/lib/a.dart;B -> X
-/home/test/lib/a.dart;/home/test/lib/a.dart;B -> Y
-/home/test/lib/a.dart;/home/test/lib/a.dart;C -> X
-/home/test/lib/a.dart;/home/test/lib/a.dart;C -> Y
-/home/test/lib/a.dart;/home/test/lib/a.dart;D -> Y
+/home/test/lib/a.ray;/home/test/lib/a.ray;A -> X
+/home/test/lib/a.ray;/home/test/lib/a.ray;A -> Y
+/home/test/lib/a.ray;/home/test/lib/a.ray;B -> X
+/home/test/lib/a.ray;/home/test/lib/a.ray;B -> Y
+/home/test/lib/a.ray;/home/test/lib/a.ray;C -> X
+/home/test/lib/a.ray;/home/test/lib/a.ray;C -> Y
+/home/test/lib/a.ray;/home/test/lib/a.ray;D -> Y
 ''');
   }
 
@@ -4495,7 +4495,7 @@ enum E implements A {
 ''');
 
     assertSubtypeIndexText(result, r'''
-/home/test/lib/test.dart;/home/test/lib/test.dart;A -> E
+/home/test/lib/test.ray;/home/test/lib/test.ray;A -> E
   foo
 ''');
   }
@@ -4511,7 +4511,7 @@ enum E with M {
 ''');
 
     assertSubtypeIndexText(result, r'''
-/home/test/lib/test.dart;/home/test/lib/test.dart;M -> E
+/home/test/lib/test.ray;/home/test/lib/test.ray;M -> E
   foo
 ''');
   }
@@ -4533,7 +4533,7 @@ extension type X(A it) implements A {
 ''');
 
     assertSubtypeIndexText(result, r'''
-/home/test/lib/a.dart;/home/test/lib/a.dart;A -> X
+/home/test/lib/a.ray;/home/test/lib/a.ray;A -> X
   method1
   method3
 ''');
@@ -4556,7 +4556,7 @@ extension type X(int it) implements A {
 ''');
 
     assertSubtypeIndexText(result, r'''
-/home/test/lib/a.dart;/home/test/lib/a.dart;A -> X
+/home/test/lib/a.ray;/home/test/lib/a.ray;A -> X
   method1
   method3
 ''');
@@ -4578,12 +4578,12 @@ mixin Y on A, B implements C;
 ''');
 
     assertSubtypeIndexText(result, r'''
-/home/test/lib/a.dart;/home/test/lib/a.dart;A -> X
-/home/test/lib/a.dart;/home/test/lib/a.dart;A -> Y
-/home/test/lib/a.dart;/home/test/lib/a.dart;B -> X
-/home/test/lib/a.dart;/home/test/lib/a.dart;B -> Y
-/home/test/lib/a.dart;/home/test/lib/a.dart;C -> X
-/home/test/lib/a.dart;/home/test/lib/a.dart;C -> Y
+/home/test/lib/a.ray;/home/test/lib/a.ray;A -> X
+/home/test/lib/a.ray;/home/test/lib/a.ray;A -> Y
+/home/test/lib/a.ray;/home/test/lib/a.ray;B -> X
+/home/test/lib/a.ray;/home/test/lib/a.ray;B -> Y
+/home/test/lib/a.ray;/home/test/lib/a.ray;C -> X
+/home/test/lib/a.ray;/home/test/lib/a.ray;C -> Y
 ''');
   }
 

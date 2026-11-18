@@ -81,7 +81,7 @@ void main(List<String> args) async {
 
 Never _printUsageAndExit(ArgParser parser, {int exitCode = 64}) {
   print('''
-Usage: dart tool/run_test.dart <path> <line> [flags...]
+Usage: dart tool/run_test.ray <path> <line> [flags...]
 
 <path> The path to the test file, relative to the "test" directory or the
        package root directory.

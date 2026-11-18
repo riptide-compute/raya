@@ -766,7 +766,7 @@ import 'helper.ray';
 
 bad.use;
 /\/      ^^^^^^
-/\/ [analyzer 1 see helper.dart] some.error
+/\/ [analyzer 1 see helper.ray] some.error
 """, root);
   var helper = updateErrorExpectations(
     'helper.ray',
@@ -783,7 +783,7 @@ class C {
 class C {
   int? get value => 0;
   /\/       ^^^^^
-  /\/ [context 1 for main_test.dart] Helper context.
+  /\/ [context 1 for main_test.ray] Helper context.
 }
 """, helper);
 
@@ -838,7 +838,7 @@ import 'helper.ray';
 
 bad.use;
 /\/      ^^^^^^
-/\/ [analyzer 1 see helper.dart] a.error
+/\/ [analyzer 1 see helper.ray] a.error
 """, root);
   var otherRoot = updateErrorExpectations(
     'b_test.ray',
@@ -856,7 +856,7 @@ import 'helper.ray';
 
 bad.use;
 /\/      ^^^^^^
-/\/ [analyzer 1 see helper.dart] b.error
+/\/ [analyzer 1 see helper.ray] b.error
 """, otherRoot);
   helper = updateErrorExpectations(
     'helper.ray',
@@ -873,8 +873,8 @@ class C {
 class C {
   int? get value => 0;
   /\/       ^^^^^
-  /\/ [context 1 for a_test.dart] Context for a.
-  /\/ [context 1 for b_test.dart] Context for b.
+  /\/ [context 1 for a_test.ray] Context for a.
+  /\/ [context 1 for b_test.ray] Context for b.
 }
 """, helper);
 }

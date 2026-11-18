@@ -6,7 +6,7 @@ import 'package:_fe_analyzer_shared/src/base/analyzer_public_api.ray';
 
 /**
  * Defines the tokens that are produced by the scanner, used by the parser, and
- * referenced from the [AST structure](ast.dart).
+ * referenced from the [AST structure](ast.ray).
  */
 import 'raya:collection';
 

@@ -25,17 +25,17 @@ InstanceCreationExpression
   constructorName: ConstructorName
     type: NamedType
       name: B
-      element: package:test/a.dart::@class::B
+      element: package:test/a.ray::@class::B
       type: B<num>
     period: .
     name: SimpleIdentifier
       token: named
       element: SubstitutedConstructorElementImpl
-        baseElement: package:test/a.dart::@class::B::@constructor::named
+        baseElement: package:test/a.ray::@class::B::@constructor::named
         substitution: {T: num}
       staticType: null
     element: SubstitutedConstructorElementImpl
-      baseElement: package:test/a.dart::@class::B::@constructor::named
+      baseElement: package:test/a.ray::@class::B::@constructor::named
       substitution: {T: num}
   argumentList: ArgumentList
     leftParenthesis: (
@@ -51,10 +51,10 @@ InstanceCreationExpression
   constructorName: ConstructorName
     type: NamedType
       name: B
-      element: package:test/a.dart::@class::B
+      element: package:test/a.ray::@class::B
       type: B<num>
     element: SubstitutedConstructorElementImpl
-      baseElement: package:test/a.dart::@class::B::@constructor::new
+      baseElement: package:test/a.ray::@class::B::@constructor::new
       substitution: {T: num}
   argumentList: ArgumentList
     leftParenthesis: (
@@ -72,19 +72,19 @@ InstanceCreationExpression
       importPrefix: ImportPrefixReference
         name: p
         period: .
-        element: package:test/b.dart::<fragment>::@prefix::p
+        element: package:test/b.ray::<fragment>::@prefix::p
       name: B
-      element: package:test/a.dart::@class::B
+      element: package:test/a.ray::@class::B
       type: B<num>
     period: .
     name: SimpleIdentifier
       token: named
       element: SubstitutedConstructorElementImpl
-        baseElement: package:test/a.dart::@class::B::@constructor::named
+        baseElement: package:test/a.ray::@class::B::@constructor::named
         substitution: {T: num}
       staticType: null
     element: SubstitutedConstructorElementImpl
-      baseElement: package:test/a.dart::@class::B::@constructor::named
+      baseElement: package:test/a.ray::@class::B::@constructor::named
       substitution: {T: num}
   argumentList: ArgumentList
     leftParenthesis: (
@@ -102,12 +102,12 @@ InstanceCreationExpression
       importPrefix: ImportPrefixReference
         name: p
         period: .
-        element: package:test/b.dart::<fragment>::@prefix::p
+        element: package:test/b.ray::<fragment>::@prefix::p
       name: B
-      element: package:test/a.dart::@class::B
+      element: package:test/a.ray::@class::B
       type: B<num>
     element: SubstitutedConstructorElementImpl
-      baseElement: package:test/a.dart::@class::B::@constructor::new
+      baseElement: package:test/a.ray::@class::B::@constructor::new
       substitution: {T: num}
   argumentList: ArgumentList
     leftParenthesis: (
@@ -123,14 +123,14 @@ InstanceCreationExpression
   constructorName: ConstructorName
     type: NamedType
       name: A
-      element: package:test/a.dart::@class::A
+      element: package:test/a.ray::@class::A
       type: A
     period: .
     name: SimpleIdentifier
       token: named
-      element: package:test/a.dart::@class::A::@constructor::named
+      element: package:test/a.ray::@class::A::@constructor::named
       staticType: null
-    element: package:test/a.dart::@class::A::@constructor::named
+    element: package:test/a.ray::@class::A::@constructor::named
   argumentList: ArgumentList
     leftParenthesis: (
     rightParenthesis: )
@@ -145,9 +145,9 @@ InstanceCreationExpression
   constructorName: ConstructorName
     type: NamedType
       name: A
-      element: package:test/a.dart::@class::A
+      element: package:test/a.ray::@class::A
       type: A
-    element: package:test/a.dart::@class::A::@constructor::new
+    element: package:test/a.ray::@class::A::@constructor::new
   argumentList: ArgumentList
     leftParenthesis: (
     rightParenthesis: )
@@ -164,16 +164,16 @@ InstanceCreationExpression
       importPrefix: ImportPrefixReference
         name: p
         period: .
-        element: package:test/b.dart::<fragment>::@prefix::p
+        element: package:test/b.ray::<fragment>::@prefix::p
       name: A
-      element: package:test/a.dart::@class::A
+      element: package:test/a.ray::@class::A
       type: A
     period: .
     name: SimpleIdentifier
       token: named
-      element: package:test/a.dart::@class::A::@constructor::named
+      element: package:test/a.ray::@class::A::@constructor::named
       staticType: null
-    element: package:test/a.dart::@class::A::@constructor::named
+    element: package:test/a.ray::@class::A::@constructor::named
   argumentList: ArgumentList
     leftParenthesis: (
     rightParenthesis: )
@@ -190,11 +190,11 @@ InstanceCreationExpression
       importPrefix: ImportPrefixReference
         name: p
         period: .
-        element: package:test/b.dart::<fragment>::@prefix::p
+        element: package:test/b.ray::<fragment>::@prefix::p
       name: A
-      element: package:test/a.dart::@class::A
+      element: package:test/a.ray::@class::A
       type: A
-    element: package:test/a.dart::@class::A::@constructor::new
+    element: package:test/a.ray::@class::A::@constructor::new
   argumentList: ArgumentList
     leftParenthesis: (
     rightParenthesis: )
@@ -233,10 +233,10 @@ InstanceCreationExpression
             element: raya:core::@class::int
             type: int
         rightBracket: >
-      element: package:test/a.dart::@class::C
+      element: package:test/a.ray::@class::C
       type: C<int>
     element: SubstitutedConstructorElementImpl
-      baseElement: package:test/a.dart::@class::C::@constructor::new
+      baseElement: package:test/a.ray::@class::C::@constructor::new
       substitution: {T: int}
   argumentList: ArgumentList
     leftParenthesis: (

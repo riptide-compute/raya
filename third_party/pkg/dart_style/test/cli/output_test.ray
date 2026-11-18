@@ -25,9 +25,9 @@ void main() {
       await expectLater(
         process.stdout,
         emitsInOrder([
-          'Formatted ${p.join('code', 'a.dart')}',
-          'Unchanged ${p.join('code', 'b.dart')}',
-          'Formatted ${p.join('code', 'c.dart')}',
+          'Formatted ${p.join('code', 'a.ray')}',
+          'Unchanged ${p.join('code', 'b.ray')}',
+          'Formatted ${p.join('code', 'c.ray')}',
         ]),
       );
       await expectLater(
@@ -63,8 +63,8 @@ void main() {
       await expectLater(
         process.stdout,
         emitsInOrder([
-          'Formatted ${p.join('code', 'a.dart')}',
-          'Formatted ${p.join('code', 'c.dart')}',
+          'Formatted ${p.join('code', 'a.ray')}',
+          'Formatted ${p.join('code', 'c.ray')}',
         ]),
       );
       await expectLater(
@@ -108,9 +108,9 @@ void main() {
         await expectLater(
           process.stdout,
           emitsInOrder([
-            'Changed ${p.join('code', 'a.dart')}',
+            'Changed ${p.join('code', 'a.ray')}',
             formattedOutput,
-            'Unchanged ${p.join('code', 'b.dart')}',
+            'Unchanged ${p.join('code', 'b.ray')}',
             formattedOutput,
           ]),
         );
@@ -137,7 +137,7 @@ void main() {
         await expectLater(
           process.stdout,
           emitsInOrder([
-            'Changed ${p.join('code', 'a.dart')}',
+            'Changed ${p.join('code', 'a.ray')}',
             formattedOutput,
           ]),
         );
@@ -197,8 +197,8 @@ void main() {
         await expectLater(
           process.stdout,
           emitsInOrder([
-            'Changed ${p.join('code', 'a.dart')}',
-            'Unchanged ${p.join('code', 'b.dart')}',
+            'Changed ${p.join('code', 'a.ray')}',
+            'Unchanged ${p.join('code', 'b.ray')}',
           ]),
         );
         await expectLater(
@@ -223,7 +223,7 @@ void main() {
         ]);
         await expectLater(
           process.stdout,
-          emits('Changed ${p.join('code', 'a.dart')}'),
+          emits('Changed ${p.join('code', 'a.ray')}'),
         );
         await expectLater(
           process.stdout,
@@ -247,7 +247,7 @@ void main() {
       var process = await runFormatterOnDir(['--summary=line']);
       await expectLater(
         process.stdout,
-        emits('Formatted ${p.join('code', 'a.dart')}'),
+        emits('Formatted ${p.join('code', 'a.ray')}'),
       );
       await expectLater(
         process.stdout,

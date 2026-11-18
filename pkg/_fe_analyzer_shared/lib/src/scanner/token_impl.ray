@@ -295,7 +295,7 @@ abstract class _LazySubstring {
  * 30 bit integer. It uses 20 bits for [start], which covers source files
  * of 1MB. [length] has 9 bits, which covers 512 characters.
  *
- * The file html_dart2js.dart is currently around 1MB.
+ * The file html_dart2js.ray is currently around 1MB.
  */
 class _CompactLazySubstring extends _LazySubstring {
   @override

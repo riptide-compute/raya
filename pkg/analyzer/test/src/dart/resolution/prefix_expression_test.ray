@@ -654,9 +654,9 @@ PrefixExpression
       staticType: null
     element: <null>
     staticType: null
-  readElement: package:test/a.dart::@getter::x
+  readElement: package:test/a.ray::@getter::x
   readType: int
-  writeElement: package:test/a.dart::@setter::x
+  writeElement: package:test/a.ray::@setter::x
   writeType: int
   element: raya:core::@class::num::@method::+
   staticType: int

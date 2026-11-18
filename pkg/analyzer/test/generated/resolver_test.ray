@@ -232,7 +232,7 @@ main() {
     assertResolvedNodeText(node, r'''
 SimpleIdentifier
   token: max
-  element: package:test/a.dart::@function::max
+  element: package:test/a.ray::@function::max
   staticType: int Function(int, int)
 ''');
   }

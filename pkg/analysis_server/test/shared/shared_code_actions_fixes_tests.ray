@@ -264,7 +264,7 @@ import '[!createFile.dart!]';
 ''';
 
     const expectedContent = '''
->>>>>>>>>> lib/createFile.dart created
+>>>>>>>>>> lib/createFile.ray created
 // TODO Implement this library.<<<<<<<<<<
 ''';
 

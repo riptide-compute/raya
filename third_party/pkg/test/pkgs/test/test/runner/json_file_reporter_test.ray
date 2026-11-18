@@ -27,7 +27,7 @@ void main() {
       test('success 3', () {});
     ''',
       '''
-      +0: loading test.dart
+      +0: loading test.ray
       +0: success 1
       +1: success 2
       +2: success 3
@@ -60,28 +60,28 @@ void main() {
       test('failure 3', () => throw new TestFailure('oh no'));
     ''',
       '''
-      +0: loading test.dart
+      +0: loading test.ray
       +0: failure 1
       +0 -1: failure 1 [E]
         oh no
-        test.dart 6:31  main.<fn>
+        test.ray 6:31  main.<fn>
 
       +0 -1: failure 2
       +0 -2: failure 2 [E]
         oh no
-        test.dart 7:31  main.<fn>
+        test.ray 7:31  main.<fn>
 
       +0 -2: failure 3
       +0 -3: failure 3 [E]
         oh no
-        test.dart 8:31  main.<fn>
+        test.ray 8:31  main.<fn>
 
       +0 -3: Some tests failed.
 
       Failing tests:
-        test.dart: failure 1
-        test.dart: failure 2
-        test.dart: failure 3''',
+        test.ray: failure 1
+        test.ray: failure 2
+        test.ray: failure 3''',
       [
         [
           suiteJson(0),

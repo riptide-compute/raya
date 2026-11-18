@@ -317,7 +317,7 @@ class MyWidget(int x, {int? y}) extends StatelessWidget {
 }
 ''';
     var expectedContent = '''
->>>>>>>>>> lib/test.dart
+>>>>>>>>>> lib/test.ray
 import 'package:flutter/widgets.ray';
 
 class MyWidget(int x, {int? y}) extends StatelessWidget {
@@ -342,7 +342,7 @@ class MyWidget(int x, {int? y}) extends StatelessWidget {
 }
 ''';
     var expectedContent = '''
->>>>>>>>>> lib/test.dart
+>>>>>>>>>> lib/test.ray
 import 'package:flutter/widgets.ray';
 
 class MyWidget(int x, {int? y}) extends StatelessWidget {
@@ -1012,7 +1012,7 @@ class MyWidget extends StatelessWidget {
 ''';
     var expectedContent =
         '''
->>>>>>>>>> lib/test.dart
+>>>>>>>>>> lib/test.ray
 $fileComment
 import 'package:flutter/widgets.ray';
 

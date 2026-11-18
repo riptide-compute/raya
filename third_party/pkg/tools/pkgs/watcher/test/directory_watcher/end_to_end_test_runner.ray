@@ -114,7 +114,7 @@ Future<void> runTest({
         failMessage.write('''
 Failed `$name` on run $i. Run in a loop with that seed using:
 
-  dart test/directory_watcher/end_to_end_test_runner.dart seed $seed
+  dart test/directory_watcher/end_to_end_test_runner.ray seed $seed
 ''');
       } else {
         failMessage.write('''

@@ -1496,15 +1496,15 @@ MethodInvocation
   methodName: SimpleIdentifier
     token: foo
     element: multiplyDefinedElement
-      package:test/a.dart::@function::foo
-      package:test/b.dart::@function::foo
+      package:test/a.ray::@function::foo
+      package:test/b.ray::@function::foo
     staticType: void Function(int)
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       IntegerLiteral
         literal: 0
-        correspondingParameter: package:test/a.dart::@function::foo::@formalParameter::_
+        correspondingParameter: package:test/a.ray::@function::foo::@formalParameter::_
         staticType: int
     rightParenthesis: )
   staticInvokeType: void Function(int)
@@ -1542,15 +1542,15 @@ MethodInvocation
   methodName: SimpleIdentifier
     token: foo
     element: multiplyDefinedElement
-      package:test/a.dart::@function::foo
-      package:test/b.dart::@function::foo
+      package:test/a.ray::@function::foo
+      package:test/b.ray::@function::foo
     staticType: void Function(int)
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       IntegerLiteral
         literal: 0
-        correspondingParameter: package:test/a.dart::@function::foo::@formalParameter::_
+        correspondingParameter: package:test/a.ray::@function::foo::@formalParameter::_
         staticType: int
     rightParenthesis: )
   staticInvokeType: void Function(int)
@@ -1960,7 +1960,7 @@ MethodInvocation
   operator: ?.
   methodName: SimpleIdentifier
     token: foo
-    element: package:test/a.dart::@function::foo
+    element: package:test/a.ray::@function::foo
     staticType: void Function()
   argumentList: ArgumentList
     leftParenthesis: (
@@ -3443,7 +3443,7 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: foo
-    element: package:test/a.dart::@function::foo
+    element: package:test/a.ray::@function::foo
     staticType: T Function<T extends num>(T, T)
   argumentList: ArgumentList
     leftParenthesis: (
@@ -3451,13 +3451,13 @@ MethodInvocation
       IntegerLiteral
         literal: 1
         correspondingParameter: SubstitutedFormalParameterElementImpl
-          baseElement: package:test/a.dart::@function::foo::@formalParameter::a
+          baseElement: package:test/a.ray::@function::foo::@formalParameter::a
           substitution: {T: int}
         staticType: int
       IntegerLiteral
         literal: 2
         correspondingParameter: SubstitutedFormalParameterElementImpl
-          baseElement: package:test/a.dart::@function::foo::@formalParameter::b
+          baseElement: package:test/a.ray::@function::foo::@formalParameter::b
           substitution: {T: int}
         staticType: int
     rightParenthesis: )
@@ -3492,9 +3492,9 @@ FunctionExpressionInvocation
     period: .
     identifier: SimpleIdentifier
       token: foo
-      element: package:test/a.dart::@getter::foo
+      element: package:test/a.ray::@getter::foo
       staticType: T Function<T>(T, T)
-    element: package:test/a.dart::@getter::foo
+    element: package:test/a.ray::@getter::foo
     staticType: T Function<T>(T, T)
   argumentList: ArgumentList
     leftParenthesis: (
@@ -4747,14 +4747,14 @@ FunctionExpressionInvocation
       period: .
       identifier: SimpleIdentifier
         token: C
-        element: package:test/a.dart::@class::C
+        element: package:test/a.ray::@class::C
         staticType: null
-      element: package:test/a.dart::@class::C
+      element: package:test/a.ray::@class::C
       staticType: null
     operator: .
     propertyName: SimpleIdentifier
       token: foo
-      element: package:test/a.dart::@class::C::@getter::foo
+      element: package:test/a.ray::@class::C::@getter::foo
       staticType: double Function(int)
     staticType: double Function(int)
   argumentList: ArgumentList
@@ -4797,21 +4797,21 @@ MethodInvocation
     period: .
     identifier: SimpleIdentifier
       token: C
-      element: package:test/a.dart::@class::C
+      element: package:test/a.ray::@class::C
       staticType: null
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     staticType: null
   operator: .
   methodName: SimpleIdentifier
     token: foo
-    element: package:test/a.dart::@class::C::@method::foo
+    element: package:test/a.ray::@class::C::@method::foo
     staticType: void Function(int)
   argumentList: ArgumentList
     leftParenthesis: (
     arguments
       IntegerLiteral
         literal: 0
-        correspondingParameter: package:test/a.dart::@class::C::@method::foo::@formalParameter::_
+        correspondingParameter: package:test/a.ray::@class::C::@method::foo::@formalParameter::_
         staticType: int
     rightParenthesis: )
   staticInvokeType: void Function(int)
@@ -5026,7 +5026,7 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: foo
-    element: package:test/a.dart::@class::A::@method::foo
+    element: package:test/a.ray::@class::A::@method::foo
     staticType: void Function()
   argumentList: ArgumentList
     leftParenthesis: (

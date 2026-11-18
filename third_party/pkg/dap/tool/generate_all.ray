@@ -88,7 +88,7 @@ $dartSdkLicense
 ------------------
 
 Files: debugAdapterProtocol.json
-Files: lib/protocol_generated.dart
+Files: lib/protocol_generated.ray
 
 ${licenseResp.body}
 ''';

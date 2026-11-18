@@ -72,10 +72,10 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 14
           unit: #F1
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -2133,7 +2133,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       topLevelVariables
         #F1 hasImplicitType hasInitializer isOriginDeclaration isStatic x (nameOffset:22) (firstTokenOffset:22) (offset:22)
           element: <testLibrary>::@topLevelVariable::x
@@ -2192,7 +2192,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       topLevelVariables
         #F1 hasImplicitType hasInitializer isOriginDeclaration isStatic x (nameOffset:22) (firstTokenOffset:22) (offset:22)
           element: <testLibrary>::@topLevelVariable::x
@@ -2251,7 +2251,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       topLevelVariables
         #F1 hasImplicitType hasInitializer isOriginDeclaration isStatic x (nameOffset:22) (firstTokenOffset:22) (offset:22)
           element: <testLibrary>::@topLevelVariable::x
@@ -2310,7 +2310,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       topLevelVariables
         #F1 hasImplicitType hasInitializer isOriginDeclaration isStatic x (nameOffset:22) (firstTokenOffset:22) (offset:22)
           element: <testLibrary>::@topLevelVariable::x
@@ -2690,7 +2690,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       classes
         #F1 hasExtendsClause class C (nameOffset:24) (firstTokenOffset:18) (offset:24)
           element: <testLibrary>::@class::C
@@ -2715,7 +2715,7 @@ library
         isOriginImplicitDefault new
           reference: <testLibrary>::@class::C::@constructor::new
           firstFragment: #F2
-          superConstructor: package:test/a.dart::@class::D::@constructor::new
+          superConstructor: package:test/a.ray::@class::D::@constructor::new
       methods
         isOriginDeclaration f
           reference: <testLibrary>::@class::C::@method::f
@@ -3076,7 +3076,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       classes
         #F1 hasExtendsClause class B (nameOffset:24) (firstTokenOffset:18) (offset:24)
           element: <testLibrary>::@class::B
@@ -3099,7 +3099,7 @@ library
         isOriginImplicitDefault new
           reference: <testLibrary>::@class::B::@constructor::new
           firstFragment: #F2
-          superConstructor: package:test/a.dart::@class::A::@constructor::new
+          superConstructor: package:test/a.ray::@class::A::@constructor::new
       methods
         isOriginDeclaration m
           reference: <testLibrary>::@class::B::@method::m
@@ -3257,7 +3257,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo.dart as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
+        package:test/foo.ray as foo (nameOffset:21) (firstTokenOffset:<null>) (offset:21)
       prefixes
         <testLibraryFragment>::@prefix::foo
           fragments: @21
@@ -3798,7 +3798,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart deferred as a (nameOffset:28) (firstTokenOffset:<null>) (offset:28)
+        package:test/a.ray deferred as a (nameOffset:28) (firstTokenOffset:<null>) (offset:28)
       prefixes
         <testLibraryFragment>::@prefix::a
           fragments: @28
@@ -3967,7 +3967,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       topLevelVariables
         #F1 hasImplicitType hasInitializer isOriginDeclaration isStatic y (nameOffset:22) (firstTokenOffset:22) (offset:22)
           element: <testLibrary>::@topLevelVariable::y
@@ -4696,8 +4696,8 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
-        package:test/b.dart
+        package:test/a.ray
+        package:test/b.ray
       topLevelVariables
         #F1 hasImplicitType hasInitializer isOriginDeclaration isStatic v (nameOffset:39) (firstTokenOffset:39) (offset:39)
           element: <testLibrary>::@topLevelVariable::v
@@ -6223,7 +6223,7 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 12
           unit: #F1
       topLevelVariables
@@ -6268,7 +6268,7 @@ library
           formalParameters
             #F13 requiredPositional value (nameOffset:<null>) (firstTokenOffset:<null>) (offset:40)
               element: <testLibrary>::@setter::f::@formalParameter::value
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -6473,7 +6473,7 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 12
           unit: #F1
       classes
@@ -6529,7 +6529,7 @@ library
       typeAliases
         #F10 F (nameOffset:62) (firstTokenOffset:54) (offset:62)
           element: <testLibrary>::@typeAlias::F
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -6726,14 +6726,14 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 12
           unit: #F1
         part_1
-          uri: package:test/b.dart
+          uri: package:test/b.ray
           partKeywordOffset: 27
           unit: #F2
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -6791,7 +6791,7 @@ library
       typeAliases
         #F11 F (nameOffset:45) (firstTokenOffset:37) (offset:45)
           element: <testLibrary>::@typeAlias::F
-    #F2 package:test/b.dart
+    #F2 package:test/b.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F1
@@ -6984,10 +6984,10 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 12
           unit: #F1
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -7590,7 +7590,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       topLevelVariables
         #F1 isOriginDeclaration isStatic c (nameOffset:20) (firstTokenOffset:20) (offset:20)
           element: <testLibrary>::@topLevelVariable::c
@@ -7650,7 +7650,7 @@ library
       reference: <testLibrary>::@topLevelVariable::f
       firstFragment: #F7
       type: dynamic Function()
-        alias: package:test/a.dart::@typeAlias::F
+        alias: package:test/a.ray::@typeAlias::F
       getter: <testLibrary>::@getter::f
       setter: <testLibrary>::@setter::f
   getters
@@ -7668,7 +7668,7 @@ library
       reference: <testLibrary>::@getter::f
       firstFragment: #F8
       returnType: dynamic Function()
-        alias: package:test/a.dart::@typeAlias::F
+        alias: package:test/a.ray::@typeAlias::F
       variable: <testLibrary>::@topLevelVariable::f
   setters
     isOriginVariable isStatic c
@@ -7696,7 +7696,7 @@ library
         #E2 requiredPositional value
           firstFragment: #F12
           type: dynamic Function()
-            alias: package:test/a.dart::@typeAlias::F
+            alias: package:test/a.ray::@typeAlias::F
       returnType: void
       variable: <testLibrary>::@topLevelVariable::f
 ''');
@@ -7727,7 +7727,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       topLevelVariables
         #F1 isOriginDeclaration isStatic c (nameOffset:20) (firstTokenOffset:20) (offset:20)
           element: <testLibrary>::@topLevelVariable::c
@@ -7787,7 +7787,7 @@ library
       reference: <testLibrary>::@topLevelVariable::f
       firstFragment: #F7
       type: dynamic Function()
-        alias: package:test/b.dart::@typeAlias::F
+        alias: package:test/b.ray::@typeAlias::F
       getter: <testLibrary>::@getter::f
       setter: <testLibrary>::@setter::f
   getters
@@ -7805,7 +7805,7 @@ library
       reference: <testLibrary>::@getter::f
       firstFragment: #F8
       returnType: dynamic Function()
-        alias: package:test/b.dart::@typeAlias::F
+        alias: package:test/b.ray::@typeAlias::F
       variable: <testLibrary>::@topLevelVariable::f
   setters
     isOriginVariable isStatic c
@@ -7833,7 +7833,7 @@ library
         #E2 requiredPositional value
           firstFragment: #F12
           type: dynamic Function()
-            alias: package:test/b.dart::@typeAlias::F
+            alias: package:test/b.ray::@typeAlias::F
       returnType: void
       variable: <testLibrary>::@topLevelVariable::f
 ''');
@@ -7867,7 +7867,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       topLevelVariables
         #F1 isOriginDeclaration isStatic c (nameOffset:20) (firstTokenOffset:20) (offset:20)
           element: <testLibrary>::@topLevelVariable::c
@@ -7927,7 +7927,7 @@ library
       reference: <testLibrary>::@topLevelVariable::f
       firstFragment: #F7
       type: dynamic Function()
-        alias: package:test/c.dart::@typeAlias::F
+        alias: package:test/c.ray::@typeAlias::F
       getter: <testLibrary>::@getter::f
       setter: <testLibrary>::@setter::f
   getters
@@ -7945,7 +7945,7 @@ library
       reference: <testLibrary>::@getter::f
       firstFragment: #F8
       returnType: dynamic Function()
-        alias: package:test/c.dart::@typeAlias::F
+        alias: package:test/c.ray::@typeAlias::F
       variable: <testLibrary>::@topLevelVariable::f
   setters
     isOriginVariable isStatic c
@@ -7973,7 +7973,7 @@ library
         #E2 requiredPositional value
           firstFragment: #F12
           type: dynamic Function()
-            alias: package:test/c.dart::@typeAlias::F
+            alias: package:test/c.ray::@typeAlias::F
       returnType: void
       variable: <testLibrary>::@topLevelVariable::f
 ''');
@@ -8007,7 +8007,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a/a.dart
+        package:test/a/a.ray
       topLevelVariables
         #F1 isOriginDeclaration isStatic c (nameOffset:22) (firstTokenOffset:22) (offset:22)
           element: <testLibrary>::@topLevelVariable::c
@@ -8067,7 +8067,7 @@ library
       reference: <testLibrary>::@topLevelVariable::f
       firstFragment: #F7
       type: dynamic Function()
-        alias: package:test/a/c/c.dart::@typeAlias::F
+        alias: package:test/a/c/c.ray::@typeAlias::F
       getter: <testLibrary>::@getter::f
       setter: <testLibrary>::@setter::f
   getters
@@ -8085,7 +8085,7 @@ library
       reference: <testLibrary>::@getter::f
       firstFragment: #F8
       returnType: dynamic Function()
-        alias: package:test/a/c/c.dart::@typeAlias::F
+        alias: package:test/a/c/c.ray::@typeAlias::F
       variable: <testLibrary>::@topLevelVariable::f
   setters
     isOriginVariable isStatic c
@@ -8113,7 +8113,7 @@ library
         #E2 requiredPositional value
           firstFragment: #F12
           type: dynamic Function()
-            alias: package:test/a/c/c.dart::@typeAlias::F
+            alias: package:test/a/c/c.ray::@typeAlias::F
       returnType: void
       variable: <testLibrary>::@topLevelVariable::f
 ''');
@@ -8144,7 +8144,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a/a.dart
+        package:test/a/a.ray
       topLevelVariables
         #F1 isOriginDeclaration isStatic c (nameOffset:22) (firstTokenOffset:22) (offset:22)
           element: <testLibrary>::@topLevelVariable::c
@@ -8204,7 +8204,7 @@ library
       reference: <testLibrary>::@topLevelVariable::f
       firstFragment: #F7
       type: dynamic Function()
-        alias: package:test/a/b/b.dart::@typeAlias::F
+        alias: package:test/a/b/b.ray::@typeAlias::F
       getter: <testLibrary>::@getter::f
       setter: <testLibrary>::@setter::f
   getters
@@ -8222,7 +8222,7 @@ library
       reference: <testLibrary>::@getter::f
       firstFragment: #F8
       returnType: dynamic Function()
-        alias: package:test/a/b/b.dart::@typeAlias::F
+        alias: package:test/a/b/b.ray::@typeAlias::F
       variable: <testLibrary>::@topLevelVariable::f
   setters
     isOriginVariable isStatic c
@@ -8250,7 +8250,7 @@ library
         #E2 requiredPositional value
           firstFragment: #F12
           type: dynamic Function()
-            alias: package:test/a/b/b.dart::@typeAlias::F
+            alias: package:test/a/b/b.ray::@typeAlias::F
       returnType: void
       variable: <testLibrary>::@topLevelVariable::f
 ''');
@@ -8283,7 +8283,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       topLevelVariables
         #F1 isOriginDeclaration isStatic c (nameOffset:20) (firstTokenOffset:20) (offset:20)
           element: <testLibrary>::@topLevelVariable::c
@@ -8343,7 +8343,7 @@ library
       reference: <testLibrary>::@topLevelVariable::f
       firstFragment: #F7
       type: dynamic Function()
-        alias: package:test/a.dart::@typeAlias::F
+        alias: package:test/a.ray::@typeAlias::F
       getter: <testLibrary>::@getter::f
       setter: <testLibrary>::@setter::f
   getters
@@ -8361,7 +8361,7 @@ library
       reference: <testLibrary>::@getter::f
       firstFragment: #F8
       returnType: dynamic Function()
-        alias: package:test/a.dart::@typeAlias::F
+        alias: package:test/a.ray::@typeAlias::F
       variable: <testLibrary>::@topLevelVariable::f
   setters
     isOriginVariable isStatic c
@@ -8389,7 +8389,7 @@ library
         #E2 requiredPositional value
           firstFragment: #F12
           type: dynamic Function()
-            alias: package:test/a.dart::@typeAlias::F
+            alias: package:test/a.ray::@typeAlias::F
       returnType: void
       variable: <testLibrary>::@topLevelVariable::f
 ''');
@@ -8422,7 +8422,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       topLevelVariables
         #F1 isOriginDeclaration isStatic c1 (nameOffset:21) (firstTokenOffset:21) (offset:21)
           element: <testLibrary>::@topLevelVariable::c1
@@ -8525,7 +8525,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a/b.dart
+        package:test/a/b.ray
       topLevelVariables
         #F1 isOriginDeclaration isStatic c (nameOffset:22) (firstTokenOffset:22) (offset:22)
           element: <testLibrary>::@topLevelVariable::c
@@ -8585,7 +8585,7 @@ library
       reference: <testLibrary>::@topLevelVariable::f
       firstFragment: #F7
       type: dynamic Function()
-        alias: package:test/a/b.dart::@typeAlias::F
+        alias: package:test/a/b.ray::@typeAlias::F
       getter: <testLibrary>::@getter::f
       setter: <testLibrary>::@setter::f
   getters
@@ -8603,7 +8603,7 @@ library
       reference: <testLibrary>::@getter::f
       firstFragment: #F8
       returnType: dynamic Function()
-        alias: package:test/a/b.dart::@typeAlias::F
+        alias: package:test/a/b.ray::@typeAlias::F
       variable: <testLibrary>::@topLevelVariable::f
   setters
     isOriginVariable isStatic c
@@ -8631,7 +8631,7 @@ library
         #E2 requiredPositional value
           firstFragment: #F12
           type: dynamic Function()
-            alias: package:test/a/b.dart::@typeAlias::F
+            alias: package:test/a/b.ray::@typeAlias::F
       returnType: void
       variable: <testLibrary>::@topLevelVariable::f
 ''');
@@ -8659,7 +8659,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       topLevelVariables
         #F1 isOriginDeclaration isStatic c (nameOffset:20) (firstTokenOffset:20) (offset:20)
           element: <testLibrary>::@topLevelVariable::c
@@ -8719,7 +8719,7 @@ library
       reference: <testLibrary>::@topLevelVariable::f
       firstFragment: #F7
       type: dynamic Function()
-        alias: package:test/a.dart::@typeAlias::F
+        alias: package:test/a.ray::@typeAlias::F
       getter: <testLibrary>::@getter::f
       setter: <testLibrary>::@setter::f
   getters
@@ -8737,7 +8737,7 @@ library
       reference: <testLibrary>::@getter::f
       firstFragment: #F8
       returnType: dynamic Function()
-        alias: package:test/a.dart::@typeAlias::F
+        alias: package:test/a.ray::@typeAlias::F
       variable: <testLibrary>::@topLevelVariable::f
   setters
     isOriginVariable isStatic c
@@ -8765,7 +8765,7 @@ library
         #E2 requiredPositional value
           firstFragment: #F12
           type: dynamic Function()
-            alias: package:test/a.dart::@typeAlias::F
+            alias: package:test/a.ray::@typeAlias::F
       returnType: void
       variable: <testLibrary>::@topLevelVariable::f
 ''');

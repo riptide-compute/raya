@@ -45,7 +45,7 @@ class RemoveImportPrefixTest extends RefactoringTest {
 ^import 'package:path/path.ray' as path;
 ''';
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:path/path.ray';
 ''';
     await _assertRefactoring(

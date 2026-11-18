@@ -27,9 +27,9 @@ import "incremental_utils.ray" as util;
 
 Never usage(String extraMessage) {
   print("""Usage as something like:
-    out/ReleaseX64/dart pkg/front_end/test/incremental_flutter_tester.dart \
+    out/ReleaseX64/dart pkg/front_end/test/incremental_flutter_tester.ray \
       --fast --experimental \
-      --input=/wherever/flutter/examples/flutter_gallery/lib/main.dart \
+      --input=/wherever/flutter/examples/flutter_gallery/lib/main.ray \
       --flutter_patched_sdk_dir=/wherever/flutter_patched_sdk/
 
     Note that the flutter stuff can be fetched, prepared and compiled via the

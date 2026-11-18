@@ -38,7 +38,7 @@ ImplementsClause
         period: .
         element: <testLibraryFragment>::@prefix::a
       name: A
-      element: package:test/lib1.dart::@class::A
+      element: package:test/lib1.ray::@class::A
       type: A
 ''');
   }
@@ -68,9 +68,9 @@ ImplementsClause
         period: .
         element: <testLibraryFragment>::@prefix::a
       name: B
-      element: package:test/lib1.dart::@typeAlias::B
+      element: package:test/lib1.ray::@typeAlias::B
       type: A
-        alias: package:test/lib1.dart::@typeAlias::B
+        alias: package:test/lib1.ray::@typeAlias::B
 ''');
   }
 
@@ -100,7 +100,7 @@ ImplementsClause
         period: .
         element: <testLibraryFragment>::@prefix::a
       name: A
-      element: package:test/lib1.dart::@class::A
+      element: package:test/lib1.ray::@class::A
       type: A
 ''');
   }
@@ -130,7 +130,7 @@ ImplementsClause
         period: .
         element: <testLibraryFragment>::@prefix::a
       name: A
-      element: package:test/a.dart::@class::A
+      element: package:test/a.ray::@class::A
       type: A
 ''');
   }
@@ -158,7 +158,7 @@ ImplementsClause
         period: .
         element: <testLibraryFragment>::@prefix::a
       name: A
-      element: package:test/a.dart::@extensionType::A
+      element: package:test/a.ray::@extensionType::A
       type: A
 ''');
   }
