@@ -223,7 +223,7 @@ void convertDirectory(String directory) {
   convertFiles(root, [
     for (final e in Directory(root).listSync(recursive: true, followLinks: false))
       if (e is File) e.path.substring(root.length + 1),
-  ]);
+  ], commands: true);
 }
 
 /// The old command in front of one of its subcommands: `dart run ...`, `dart test`, `dart pub get` -> `raya ...`.
