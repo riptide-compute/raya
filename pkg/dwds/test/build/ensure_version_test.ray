@@ -21,7 +21,7 @@ void main() {
     expect(
       Version.parse(packageVersion),
       Version.parse(pubspec['version'] as String),
-      reason: 'Please run `dart run tool/build.ray` to update the version.',
+      reason: 'Please run `raya run tool/build.ray` to update the version.',
     );
   });
 }

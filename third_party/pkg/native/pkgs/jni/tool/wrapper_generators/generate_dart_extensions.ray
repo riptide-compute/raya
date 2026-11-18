@@ -26,10 +26,10 @@ const writeLocalEnvExtensions = false;
 
 void executeDartFormat(List<Uri> files) {
   final paths = files.map((u) => u.toFilePath()).toList();
-  logger.info('execute dart format ${paths.join(" ")}');
+  logger.info('execute raya format ${paths.join(" ")}');
   final format = Process.runSync('dart', ['format', ...paths]);
   if (format.exitCode != 0) {
-    logger.severe('dart format exited with ${format.exitCode}');
+    logger.severe('raya format exited with ${format.exitCode}');
     stderr.writeln(format.stderr);
   }
 }

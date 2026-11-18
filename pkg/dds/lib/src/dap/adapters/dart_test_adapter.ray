@@ -108,13 +108,13 @@ class DartTestDebugAdapter extends DartDebugAdapter<DartLaunchRequestArguments,
 
     vmArgs = [
       ...vmArgs,
-      // TODO(dantup): This should be changed from "dart run test:test" to
-      // "dart test" once the start-paused flags are working correctly.
+      // TODO(dantup): This should be changed from "raya run test:test" to
+      // "raya test" once the start-paused flags are working correctly.
       // Currently they start paused but do not write the vm-service-info file
       // to give us the VM-service URI.
       // https://github.com/dart-lang/sdk/issues/44200#issuecomment-726869539
       // We should also ensure DDS is disabled (this may need a new flag since
-      // we can't disable-dart-dev to get "dart test") and devtools is not
+      // we can't disable-dart-dev to get "raya test") and devtools is not
       // served.
       'run',
       '--no-serve-devtools',

@@ -1,1 +1,1 @@
-Demonstrates using package:objective_c: `dart run lib/main.ray`
+Demonstrates using package:objective_c: `raya run lib/main.ray`

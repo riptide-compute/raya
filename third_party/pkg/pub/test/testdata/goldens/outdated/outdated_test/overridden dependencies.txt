@@ -171,7 +171,7 @@ baz           *2.0.0 (overridden)  *1.0.0      2.0.0       2.0.0
 foo           *1.0.1 (overridden)  *1.0.0      *1.0.0      2.0.0   
 
 1 dependency is constrained to a version that is older than a resolvable version.
-To update it, edit pubspec.yaml, or run `dart pub upgrade --major-versions`.
+To update it, edit pubspec.yaml, or run `raya pub upgrade --major-versions`.
 
 -------------------------------- END OF OUTPUT ---------------------------------
 

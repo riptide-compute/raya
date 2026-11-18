@@ -14,7 +14,7 @@ void main([List<String> args = const []]) async {
     return;
   }
 
-  // No --source option, `dart run` from source does not output target program
+  // No --source option, `raya run` from source does not output target program
   // stdout.
 
   for (final package in [
@@ -24,7 +24,7 @@ void main([List<String> args = const []]) async {
     'native_dynamic_linking',
     'system_library',
   ]) {
-    test('package:$package dart test', timeout: longTimeout, () async {
+    test('package:$package raya test', timeout: longTimeout, () async {
       await nativeAssetsTest(package, usePubWorkspace: true,
           (packageUri) async {
         final result = await runDart(
@@ -49,7 +49,7 @@ void main([List<String> args = const []]) async {
   }
 
   for (final compiler in ['kernel', 'cli']) {
-    test('dart run test:test', timeout: longTimeout, () async {
+    test('raya run test:test', timeout: longTimeout, () async {
       await nativeAssetsTest('native_add', (packageUri) async {
         final result = await runDart(
           arguments: [
@@ -114,7 +114,7 @@ void main([List<String> args = const []]) async {
   for (final compiler in ['kernel', 'cli']) {
     for (final usePubWorkspace in [true, false]) {
       test(
-        'dart test with user defines',
+        'raya test with user defines',
         timeout: longTimeout,
         () async {
           await nativeAssetsTest('user_defines',
@@ -142,7 +142,7 @@ void main([List<String> args = const []]) async {
     }
   }
 
-  test('package:treeshaking_dylib_record_use dart test', timeout: longTimeout,
+  test('package:treeshaking_dylib_record_use raya test', timeout: longTimeout,
       () async {
     await nativeAssetsTest('treeshaking_dylib_record_use',
         usePubWorkspace: true, (packageUri) async {

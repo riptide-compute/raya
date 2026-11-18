@@ -6,7 +6,7 @@
 
 library ray.async;
 
-// dart format off
+// raya format off
 // Format wants to add a line between the `part ...` and the `//   ^^^`.
 part 'raya:async/future.ray';
 //   ^^^^^^^^^^^^^^^^^^^^^^^^

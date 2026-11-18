@@ -219,7 +219,7 @@ final class DartPadException extends RpcException {
 
   dartFile.writeAsStringSync(buffer.toString());
 
-  // Run `dart format` to ensure the generated file looks perfect
+  // Run `raya format` to ensure the generated file looks perfect
   Process.runSync(Platform.resolvedExecutable, ['format', dartFile.path]);
 }
 

@@ -44,7 +44,7 @@ Future<void> main() async {
 Retrieving dependencies failed.
 Cannot do `--enforce-lockfile` without an existing `pubspec.lock`.
 
-Try running `dart pub get` to create `pubspec.lock`.
+Try running `raya pub get` to create `pubspec.lock`.
 ''',
     );
   });
@@ -100,7 +100,7 @@ Try running `dart pub get` to create `pubspec.lock`.
         ),
         contains(
           'To update `$examplePubspecLock` run '
-          '`dart pub get` in `$example` without\n'
+          '`raya pub get` in `$example` without\n'
           '`--enforce-lockfile`.',
         ),
       ),

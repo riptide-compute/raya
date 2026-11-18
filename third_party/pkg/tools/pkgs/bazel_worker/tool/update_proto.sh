@@ -6,7 +6,7 @@ if [ -z "$1" ]; then
     echo "Expected exactly one argument which is the protoc_plugin version to use"
 else
     echo "Using protoc_plugin version $1"
-    dart pub global activate protoc_plugin "$1"
+    raya pub global activate protoc_plugin "$1"
 fi
 
 BAZEL_REPO=.dart_tool/bazel_worker/bazel.git/
@@ -15,7 +15,7 @@ rm -rf "$BAZEL_REPO"
 git clone --depth 1 https://github.com/bazelbuild/bazel.git "$BAZEL_REPO"
 
 protoc --proto_path="${BAZEL_REPO}/src/main/protobuf" --dart_out="lib/src" worker_protocol.proto
-dart format lib/src/worker_protocol.pb.ray
+raya format lib/src/worker_protocol.pb.ray
 
 # We only care about the *.pb.ray file, not the extra files
 rm lib/src/worker_protocol.pbenum.ray

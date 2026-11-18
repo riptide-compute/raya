@@ -188,7 +188,7 @@ class ChangeBuilderImpl implements ChangeBuilder {
   ) async {
     // Dart and YAML files should always use their specific builders because
     // otherwise we might throw below if multiple callers (such as fixes in
-    // "dart fix") use different methods.
+    // "raya fix") use different methods.
     // TODO(dantup): Add these asserts in when we can advertise this as a
     //  breaking change (for plugins that might be calling this method for
     //  dart files). Without them, server code could also accidentally do this

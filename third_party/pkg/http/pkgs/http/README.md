@@ -289,13 +289,13 @@ To use an HTTP client implementation other than the default, you must:
 
 ### 1. Add the HTTP client as a dependency.
 
-To add a package compatible with the Dart SDK to your project, use `dart pub add`.
+To add a package compatible with the Dart SDK to your project, use `raya pub add`.
 
 For example:
 
 ```terminal
 # Replace  "fetch_client" with the package that you want to use.
-dart pub add fetch_client
+raya pub add fetch_client
 ```
 
 To add a package that requires the Flutter SDK, use `flutter pub add`.
@@ -410,7 +410,7 @@ a reduced application size.
 
 ```terminal
 $ flutter build appbundle --dart-define=no_default_http_client=true ...
-$ dart compile exe --define=no_default_http_client=true ...
+$ raya compile exe --define=no_default_http_client=true ...
 ```
 
 [browserclient]: https://pub.dev/documentation/http/latest/browser_client/BrowserClient-class.html

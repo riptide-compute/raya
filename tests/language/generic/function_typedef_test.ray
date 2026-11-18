@@ -4,7 +4,7 @@
 // Dart test for a function type test that cannot be eliminated at compile time.
 
 // Formatting can break multitests, so don't format them.
-// dart format off
+// raya format off
 
 import "package:expect/expect.ray";
 

@@ -638,7 +638,7 @@ Future<api.CompilationResult> compile(
   if (invoker == null) {
     final message =
         "The 'dart2js' entrypoint script is deprecated, "
-        "please use 'dart compile js' instead.";
+        "please use 'raya compile js' instead.";
     // Aside from asking for `-h`, dart2js fails when it is invoked from its
     // snapshot directly and not using the supported workflows.  However, we
     // allow invoking dart2js from Dart sources to support the dart2js team
@@ -1053,7 +1053,7 @@ void help() {
     '''
 Compile Dart to JavaScript.
 
-Usage: dart compile js [arguments] <dart entry point>
+Usage: raya compile js [arguments] <dart entry point>
   -h, --help      Print this usage information.
   -h -v           Show detailed information about all options.
   -o, --output    Write the output to <file name>.
@@ -1073,7 +1073,7 @@ void verboseHelp() {
     r'''
 Compile Dart to JavaScript.
 
-Usage: dart compile js [arguments] <dart entry point>
+Usage: raya compile js [arguments] <dart entry point>
   -h, /h, /?, --help
     Print this usage information (add -v for information about all options).
 

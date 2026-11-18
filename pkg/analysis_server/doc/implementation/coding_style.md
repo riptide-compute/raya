@@ -49,7 +49,7 @@ lint rules that keep us honest, but not all.
 ### Formatting and sorting
 
 All of our source code is expected to be
-- formatted by the `dart format` command, and
+- formatted by the `raya format` command, and
 - sorted according to the Sort Members command (available in IDEs).
 
 (With the exception that we don't sort in either the `dartdoc` or `markdown`

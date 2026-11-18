@@ -24,7 +24,7 @@ void format() {
     expect(result.stdout, contains('Idiomatically format Dart source code.'));
     expect(
       result.stdout,
-      contains('Usage: dart format [options...] <files or directories...>'),
+      contains('Usage: raya format [options...] <files or directories...>'),
     );
 
     // Does not show verbose help.
@@ -39,7 +39,7 @@ void format() {
     expect(result.stdout, contains('Idiomatically format Dart source code.'));
     expect(
       result.stdout,
-      contains('Usage: dart format [options...] <files or directories...>'),
+      contains('Usage: raya format [options...] <files or directories...>'),
     );
 
     // Shows verbose help.

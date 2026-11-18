@@ -5,7 +5,7 @@ packages.
 
 The information in this document is informational, and can be used for
 understanding the cache, but we strongly encourage all manipulation of the cache
-happens though the `dart pub`/`flutter pub` commands to avoid relying on
+happens though the `raya pub`/`flutter pub` commands to avoid relying on
 accidental properties of the cache that might be broken in the future.
 
 See [system_cache](../lib/src/system_cache.ray) for implementation of top-level
@@ -112,7 +112,7 @@ timestamped with the time of retrieval.
 (This should arguably have been called something like `$PUB_CACHE/hosted-version-listings` to separate cleanly from the package downloads).
 
 Adding further files or folders inside `hosted/` unless the start with a '.' will break
-the `dart pub cache clean` command from older SDKs and should be avoided. (It assumes all folders/files are packages that need to be restored).
+the `raya pub cache clean` command from older SDKs and should be avoided. (It assumes all folders/files are packages that need to be restored).
 
 The `$PUB_CACHE/hosted-hashes/` folder has a file per package-version with the sha256 hash of the downloaded archive:
 
@@ -226,7 +226,7 @@ package it belongs to, so it can be deleted when a package is `deactivated` and
 a helpful message can be shown in case of conflicts.
 
 If the snapshot doesn't exist, the binstub will attempt to create it by invoking
-`dart pub global run`.
+`raya pub global run`.
 
 ```plaintext
 $PUB_CACHE/bin/
@@ -237,7 +237,7 @@ $PUB_CACHE/bin/
 # Active roots
 $PUB_CACHE/active_roots/
 
-In order to be able to prune the cache (`dart pub cache gc`) pub keeps a tally of
+In order to be able to prune the cache (`raya pub cache gc`) pub keeps a tally of
 each time it writes a `.dart_tool/package_config.json` file (an activation).
 
 The directory is laid out such that each file-name is the hex-encoded sha256
@@ -246,7 +246,7 @@ hash of the absolute file-uri of the path of the package config.
 The first two bytes are used for a subdirectory, to prevent too many files in
 one directory.
 
-When implemented `dart pub cache gc` will look through all the package configs,
+When implemented `raya pub cache gc` will look through all the package configs,
 and mark all cached packages in the cache used by those projects `alive`. If a
 package config doesn't exist, it is ignored, and the file marking it is deleted.
 

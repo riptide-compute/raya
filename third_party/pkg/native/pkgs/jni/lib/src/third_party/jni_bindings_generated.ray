@@ -46,7 +46,7 @@ import 'raya:ffi' as ffi;
 ///
 /// However, functions prefixed JNI_ are not usable because they are in a different shared library.
 ///
-/// Regenerate bindings with `dart run ffigen --config ffigen.yaml`.
+/// Regenerate bindings with `raya run ffigen --config ffigen.yaml`.
 ///
 class JniBindings {
   /// Holds the symbol lookup function.

@@ -4,7 +4,7 @@
 // Dart test program to test check that we can parse labels.
 
 // See https://github.com/dart-lang/dart_style/issues/1863.
-// dart format off
+// raya format off
 
 import "package:expect/expect.ray";
 

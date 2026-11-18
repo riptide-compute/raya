@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // Formatting can break multitests, so don't format them.
-// dart format off
+// raya format off
 
 // dart2wasmOptions=-O0 --extra-compiler-option=--omit-explicit-checks
 

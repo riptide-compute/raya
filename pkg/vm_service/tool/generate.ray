@@ -114,7 +114,7 @@ Future<void> _runDartFormat(String outDirPath) async {
   ProcessResult result =
       Process.runSync(Platform.resolvedExecutable, ['format', outDirPath]);
   if (result.exitCode != 0) {
-    print('dart format: ${result.stdout}\n${result.stderr}');
+    print('raya format: ${result.stdout}\n${result.stderr}');
     throw result.exitCode;
   }
 }

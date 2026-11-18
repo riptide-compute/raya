@@ -4,7 +4,7 @@
 // Check that private raya:_ libraries cannot be imported.
 
 // The formatter puts a blank line above the static error marker.
-// dart format off
+// raya format off
 
 import "raya:_internal";
 //     ^^^^^^^^^^^^^^^^

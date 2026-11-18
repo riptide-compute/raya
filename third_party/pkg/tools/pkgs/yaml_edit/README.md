@@ -53,7 +53,7 @@ Testing is done in two strategies: Unit testing (`/test/editor_test.ray`) and
 Golden testing (`/test/golden_test.ray`). More information on Golden testing
 and the input/output format can be found at `/test/testdata/README.md`.
 
-These tests are automatically run with `dart test`.
+These tests are automatically run with `raya test`.
 
 ## Limitations
 

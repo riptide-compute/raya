@@ -36,7 +36,7 @@ void updateVersion(Version version) {
 
   // Update the version constant in formatter_options.ray (minus any
   // pre-release prefix). We remove the `-wip` eagerly so that the version
-  // number shown by `dart format --version` is the version that *will* be
+  // number shown by `raya format --version` is the version that *will* be
   // published, even though we roll into the Dart SDK before publishing the
   // final version.
   var withoutPrerelease = Version(version.major, version.minor, version.patch);

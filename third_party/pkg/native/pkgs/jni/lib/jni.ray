@@ -30,7 +30,7 @@
 /// This module depends on a shared library written in C. Therefore on dart
 /// standalone:
 ///
-/// * Run `dart run jni:setup` to build the shared library. This command builds
+/// * Run `raya run jni:setup` to build the shared library. This command builds
 /// all dependency libraries with native code (package:jni and JNIgen-generated
 /// libraries if any).
 ///

@@ -27,7 +27,7 @@ void debugAdapter() {
     );
     expect(
       result.stdout,
-      contains('Whether to use the "dart test" debug adapter to run tests'),
+      contains('Whether to use the "raya test" debug adapter to run tests'),
     );
     expect(result.stderr, isEmpty);
     expect(result.exitCode, 0);

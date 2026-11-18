@@ -1,9 +1,9 @@
 ## Running
 After generating `pdfbox_plugin` bindings in the parent directory
 
-* setup native libraries: `dart run jni:setup`
+* setup native libraries: `raya run jni:setup`
 
-* `dart run bin/pdf_info.ray <Path_to_PDF_File>`
+* `raya run bin/pdf_info.ray <Path_to_PDF_File>`
 
 Alternatively, it's possible to compile `bin/pdf_info.ray` and then run it.
 

@@ -28,7 +28,7 @@ void main() {
         reason:
             'The hash of web/client.ray does not match clientDartHash '
             'in injected_client_js.dart. '
-            'Please run `dart run tool/build.ray` to regenerate the asset.',
+            'Please run `raya run tool/build.ray` to regenerate the asset.',
       );
     });
 

@@ -8,7 +8,7 @@ artifacts. The organization of that folder is what this document is trying to de
 
 The information in this document is informational, and can be used for
 understanding the cache, but we strongly encourage all manipulation of the
-`.dart_tool/pub` folder happens though the `dart pub`/`flutter pub` commands to
+`.dart_tool/pub` folder happens though the `raya pub`/`flutter pub` commands to
 avoid relying on accidental properties that might be broken in the future.
 
 ## Precompilation cache
@@ -25,14 +25,14 @@ avoid relying on accidental properties that might be broken in the future.
 
 ```
 
-When `dart run <package>:<executable>` is called, pub will try to find `<executable>` in
+When `raya run <package>:<executable>` is called, pub will try to find `<executable>` in
 the package `<package>` and compile it as a "dill" file (using
 `package:frontend_server_client`).
 
 The output will be stored in The dill file will be stored in
 `.dart_tool/pub/bin/<package>/<executable>.dart-<sdk-version>.snapshot`.
 
-This can be used to run the executable by invoking (done implicitly by `dart run`):
+This can be used to run the executable by invoking (done implicitly by `raya run`):
 
 ```
 dart .dart_tool/pub/bin/<package>/<executable>.dart-<sdk-version>.snapshot

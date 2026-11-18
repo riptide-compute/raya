@@ -36,12 +36,12 @@ jobs:
           sdk: ${{ matrix.sdk }}
       - id: install
         name: Install dependencies
-        run: dart pub get
+        run: raya pub get
       - name: Check formatting
-        run: dart format --output=none --set-exit-if-changed .
+        run: raya format --output=none --set-exit-if-changed .
         if: always() && steps.install.outcome == 'success'
       - name: Analyze code
-        run: dart analyze
+        run: raya analyze
         if: always() && steps.install.outcome == 'success'
 
   test:
@@ -59,15 +59,15 @@ jobs:
           sdk: ${{ matrix.sdk }}
       - id: install
         name: Install dependencies
-        run: dart pub get
+        run: raya pub get
       - name: Run VM tests
-        run: dart test --platform vm
+        run: raya test --platform vm
         if: always() && steps.install.outcome == 'success'
       - name: Run Chrome tests
-        run: dart test --platform chrome
+        run: raya test --platform chrome
         if: always() && steps.install.outcome == 'success'
       - name: Run Chrome tests - wasm
-        run: dart test --platform chrome --compiler dart2wasm
+        run: raya test --platform chrome --compiler dart2wasm
         if: always() && steps.install.outcome == 'success' && matrix.sdk == 'dev'
 
   # Run analysis against the oldest supported pub constraints.
@@ -76,5 +76,5 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - uses: dart-lang/setup-dart@65eb853c7ba17dde3be364c3d2858773e7144260
-      - run: dart pub downgrade
-      - run: dart analyze
+      - run: raya pub downgrade
+      - run: raya analyze

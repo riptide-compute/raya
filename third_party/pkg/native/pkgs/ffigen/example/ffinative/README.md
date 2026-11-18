@@ -5,6 +5,6 @@ A simple example generating `Native` bindings for a very small header file (`hea
 ## Generating bindings
 At the root of this example (`example/simple`), run -
 ```
-dart run ffigen --config config.yaml
+raya run ffigen --config config.yaml
 ```
 This will generate bindings in a file: [generated_bindings.ray](./generated_bindings.ray).

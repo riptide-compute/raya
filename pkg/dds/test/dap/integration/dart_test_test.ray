@@ -12,13 +12,13 @@ main() {
   late DapTestSession dap;
   setUp(() async {
     dap = await DapTestSession.setUp(additionalArgs: ['--test']);
-    // For "dart run test:test" to work we must always have a cwd set.
+    // For "raya run test:test" to work we must always have a cwd set.
     dap.client.defaultCwd = dap.testAppDir.path;
     await dap.addPackageDependency(dap.testAppDir, 'test');
   });
   tearDown(() => dap.tearDown());
 
-  group('dart test', () {
+  group('raya test', () {
     /// A helper that verifies a full set of expected test results for the
     /// [simpleTestProgram] script.
     void expectStandardSimpleTestResults(TestEvents events) {
@@ -90,7 +90,7 @@ main() {
         launch: () => client.launch(
           testFile.path,
           noDebug: true,
-          // It's up to the calling IDE to pass the correct args for 'dart test'
+          // It's up to the calling IDE to pass the correct args for 'raya test'
           // if it wants to run a subset of tests.
           args: [
             '--plain-name',

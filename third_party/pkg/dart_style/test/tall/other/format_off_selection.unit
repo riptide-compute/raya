@@ -2,64 +2,64 @@
 >>> Selection start inside disabled formatting.
 main() {
   here   +   gets   +   format‹ted    ;
-  // dart format off
+  // raya format off
   here   +   does  ›  +    not   ;
-  // dart format on
+  // raya format on
   but   +   here   +    does   ;
 }
 <<< 3.7
 main() {
   here + gets + format‹ted;
-  // dart format off
+  // raya format off
   here   +   does  ›  +    not   ;
-  // dart format on
+  // raya format on
   but + here + does;
 }
 >>> Selection end inside disabled formatting.
 main() {
   here   +   gets   +   formatted    ;
-  // dart format off
+  // raya format off
   here   +   does  ‹  +    not   ;
-  // dart format on
+  // raya format on
   but   +   here   +    do›es   ;
 }
 <<< 3.7
 main() {
   here + gets + formatted;
-  // dart format off
+  // raya format off
   here   +   does  ‹  +    not   ;
-  // dart format on
+  // raya format on
   but + here + do›es;
 }
 >>> Selection inside disabled formatting.
 main() {
   here   +   gets   +   formatted    ;
-  // dart format off
+  // raya format off
   here  ‹ +   does    + ›   not   ;
-  // dart format on
+  // raya format on
   but   +   here   +    does   ;
 }
 <<< 3.7
 main() {
   here + gets + formatted;
-  // dart format off
+  // raya format off
   here  ‹ +   does    + ›   not   ;
-  // dart format on
+  // raya format on
   but + here + does;
 }
 >>> Selection around disabled formatting.
 main() {
   here   +   gets   +   format‹ted    ;
-  // dart format off
+  // raya format off
   here   +   does    +    not   ;
-  // dart format on
+  // raya format on
   but   +   here   +    do›es   ;
 }
 <<< 3.7
 main() {
   here + gets + format‹ted;
-  // dart format off
+  // raya format off
   here   +   does    +    not   ;
-  // dart format on
+  // raya format on
   but + here + do›es;
 }

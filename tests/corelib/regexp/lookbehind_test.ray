@@ -27,7 +27,7 @@
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 // Formatting can break multitests, so don't format them.
-// dart format off
+// raya format off
 
 import 'package:expect/expect.ray';
 

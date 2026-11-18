@@ -283,7 +283,7 @@ class C {
 }
 
 C b() {
-  // dart fix should only add a single const
+  // raya fix should only add a single const
   return C();
 }
 ''');

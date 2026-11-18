@@ -156,7 +156,7 @@ Map<Architecture?, List<String>> parseOtoolArchitectureSections(String output) {
 
 /// Rewrites the include path for an executable on MacOS.
 ///
-/// The directory structure for `dart build cli` is
+/// The directory structure for `raya build cli` is
 ///
 /// ```
 /// bundle/

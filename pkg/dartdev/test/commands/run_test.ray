@@ -113,7 +113,7 @@ void run() {
     expect(
       result.stdout,
       contains(
-        'Usage: dart run [vm-options] <dart-file>|<local-pkg>|<remote-pkg>@<descriptor> <program-args...>',
+        'Usage: raya run [vm-options] <dart-file>|<local-pkg>|<remote-pkg>@<descriptor> <program-args...>',
       ),
     );
     expect(result.stderr, isEmpty);
@@ -132,7 +132,7 @@ void run() {
     expect(
       result.stdout,
       contains(
-        'dart run [vm-options] <dart-file>|<local-pkg>|<remote-pkg>@<descriptor> <program-args...>',
+        'raya run [vm-options] <dart-file>|<local-pkg>|<remote-pkg>@<descriptor> <program-args...>',
       ),
     );
     expect(result.stderr, isEmpty);
@@ -326,7 +326,7 @@ void main(List<String> args) => print("$b $args");
     //   --pause-isolate-on-unhandled-exception
     //   --warn-on-pause-with-no-debugger
     //
-    // This test ensures that allowed arguments for dart run which are valid VM
+    // This test ensures that allowed arguments for raya run which are valid VM
     // arguments are properly handled by the VM.
     void onData1(event) {
       if (event.contains('The Dart VM service is listening on')) {
@@ -460,7 +460,7 @@ void main(List<String> args) => print("$b $args");
   test('fails when provided verbose VM flags', () async {
     p = project(mainSrc: "void main() { print('Hello World'); }");
 
-    // Any VM flags not listed under 'dart run help --verbose' should be passed
+    // Any VM flags not listed under 'raya run help --verbose' should be passed
     // before a dartdev command.
     ProcessResult result = await p.run([
       'run',
@@ -479,7 +479,7 @@ void main(List<String> args) => print("$b $args");
   test('fails when provided unlisted VM flags', () async {
     p = project(mainSrc: "void main() { print('Hello World'); }");
 
-    // Any VM flags not listed under 'dart run help --verbose' should be passed
+    // Any VM flags not listed under 'raya run help --verbose' should be passed
     // before a dartdev command.
     ProcessResult result = await p.run([
       'run',
@@ -562,7 +562,7 @@ void main(List<String> args) => print("$b $args");
       'run',
       '--enable-service-port-fallback',
       // This argument must be the final option before the script name to
-      // correctly reproduce the failure. Without the fix, dart run's argument
+      // correctly reproduce the failure. Without the fix, raya run's argument
       // parser will assume the argument after --observe is the value for
       // --observe, causing the script path to be swallowed, resulting in Pub
       // trying to resolve the package path for the empty string.
@@ -718,7 +718,7 @@ main() => print('b:b');
 
   group('DDS', () {
     group('disable', () {
-      test('dart run simple', () async {
+      test('raya run simple', () async {
         p = project(mainSrc: observeScript);
         await p.runWithVmService([
           'run',
@@ -739,7 +739,7 @@ main() => print('b:b');
     });
 
     group('explicit enable', () {
-      test('dart run simple', () async {
+      test('raya run simple', () async {
         p = project(mainSrc: observeScript);
         final tempDir = Directory.systemTemp.createTempSync('a');
         final serviceInfo = path.join(tempDir.path, 'service.json');
@@ -769,7 +769,7 @@ main() => print('b:b');
   });
 
   group('DevTools', () {
-    test('dart run simple', () async {
+    test('raya run simple', () async {
       p = project(mainSrc: observeScript);
       await p.runWithVmService([
         'run',
@@ -786,7 +786,7 @@ main() => print('b:b');
       ], onVmServicesData(p));
     });
 
-    test('dart run explicit', () async {
+    test('raya run explicit', () async {
       p = project(mainSrc: observeScript);
       await p.runWithVmService([
         'run',
@@ -805,7 +805,7 @@ main() => print('b:b');
       ], onVmServicesData(p));
     });
 
-    test('dart run disabled', () async {
+    test('raya run disabled', () async {
       p = project(mainSrc: observeScript);
       await p.runWithVmService([
         'run',
@@ -824,7 +824,7 @@ main() => print('b:b');
       ], onVmServicesData(p, expectDevtoolsMsg: false));
     });
 
-    test('dart run VM service not enabled', () async {
+    test('raya run VM service not enabled', () async {
       p = project(mainSrc: "void main() { print('Hello World'); }");
       ProcessResult result = await p.run([
         'run',
@@ -886,7 +886,7 @@ main() => print('b:b');
       ], onVmServicesData(p, expectDtdMsg: true));
     });
 
-    test('dart run', () async {
+    test('raya run', () async {
       p = project(mainSrc: observeScript);
       await p.runWithVmService([
         'run',
@@ -1550,7 +1550,7 @@ Future<void> main() async {
     //   --pause-isolate-on-unhandled-exception
     //   --warn-on-pause-with-no-debugger
     //
-    // This test ensures that allowed arguments for dart run which are valid VM
+    // This test ensures that allowed arguments for raya run which are valid VM
     // arguments are properly handled by the VM.
     void onData1(event) {
       if (event.contains('The Dart VM service is listening on')) {

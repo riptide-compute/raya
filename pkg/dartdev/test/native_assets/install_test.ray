@@ -98,15 +98,15 @@ The `@<descriptor>` can be a version constraint (for hosted packages) or a
 pub descriptor (consistent with pubspec.yaml).
 
 Examples:
-  dart install <pkg>
-  dart install <pkg>@^3.0.0
-  dart install '<pkg>@{hosted: https://pub.dev, version: ^3.0.0}'
-  dart install '<pkg>@{git: {url: https://github.com/<owner>/<repo>, path: <path>}}'
-  dart install '<pkg>@{path: /path/to/<pkg>}'
+  raya install <pkg>
+  raya install <pkg>@^3.0.0
+  raya install '<pkg>@{hosted: https://pub.dev, version: ^3.0.0}'
+  raya install '<pkg>@{git: {url: https://github.com/<owner>/<repo>, path: <path>}}'
+  raya install '<pkg>@{path: /path/to/<pkg>}'
 
 See https://dart.dev/to/package-descriptors for more details.
 
-Usage: dart install <package>[@<descriptor>]
+Usage: raya install <package>[@<descriptor>]
 -h, --help         Print this usage information.
     --overwrite    Overwrite executables from other packages with the same name.
 
@@ -135,7 +135,7 @@ Remove a globally installed Dart CLI tool.
 Completely deletes all installed versions of <package> and all executables from
 <package> placed on PATH.
 
-Usage: dart uninstall <package>
+Usage: raya uninstall <package>
 -h, --help    Print this usage information.
 
 Run "dart help" to see global options.
@@ -237,7 +237,7 @@ Run "dart help" to see global options.
       testName += ' in ${workingDirectory.toFilePath()}';
     }
 
-    skippableTest('dart install $testName', timeout: longTimeout, () async {
+    skippableTest('raya install $testName', timeout: longTimeout, () async {
       await inTempDir((tempUri) async {
         final binDir = Directory.fromUri(tempUri.resolve('install/bin'));
 
@@ -301,7 +301,7 @@ Run "dart help" to see global options.
   for (final testArguments in argumentssGit) {
     var testName = testArguments.join(' ');
 
-    skippableTest('dart install $testName', timeout: longTimeout, () async {
+    skippableTest('raya install $testName', timeout: longTimeout, () async {
       await inTempDir((tempUri) async {
         final gitUri = tempUri.resolve('app.git/');
         await Directory.fromUri(gitUri.resolve('bin/')).create(recursive: true);
@@ -394,7 +394,7 @@ Run "dart help" to see global options.
     });
   }
 
-  skippableTest('dart install ~/.dart/install/bin/ not on PATH', () async {
+  skippableTest('raya install ~/.dart/install/bin/ not on PATH', () async {
     await inTempDir((tempUri) async {
       final environment = {_dartDirectoryEnvKey: tempUri.toFilePath()};
 
@@ -432,7 +432,7 @@ Run "dart help" to see global options.
   });
 
   skippableTest(
-    'dart install dart_app (with build hooks and code assets)',
+    'raya install dart_app (with build hooks and code assets)',
     timeout: longTimeout,
     () async {
       await inTempDir((tempUri) async {
@@ -510,7 +510,7 @@ Run "dart help" to see global options.
     },
   );
 
-  skippableTest('dart install --overwrite', timeout: longTimeout, () async {
+  skippableTest('raya install --overwrite', timeout: longTimeout, () async {
     await inTempDir((tempUri) async {
       final binDir = Directory.fromUri(tempUri.resolve('install/bin'));
 
@@ -592,7 +592,7 @@ Run "dart help" to see global options.
     });
   });
 
-  skippableTest('dart install check exit codes', timeout: longTimeout, () async {
+  skippableTest('raya install check exit codes', timeout: longTimeout, () async {
     await inTempDir((tempUri) async {
       final binDir = Directory.fromUri(tempUri.resolve('install/bin'));
 
@@ -651,7 +651,7 @@ void main(List<String> args) {
   });
 
   skippableTest(
-    'dart install hooks user-defines and failures',
+    'raya install hooks user-defines and failures',
     timeout: longTimeout,
     () async {
       await inTempDir((tempUri) async {
@@ -739,7 +739,7 @@ void main(List<String> args) async {
   );
 
   skippableTest(
-    'dart install uninstalls old versions',
+    'raya install uninstalls old versions',
     timeout: longTimeout,
     () async {
       await inTempDir((tempUri) async {
@@ -805,7 +805,7 @@ void main(List<String> args) async {
     },
   );
 
-  skippableTest('dart uninstall', timeout: longTimeout, () async {
+  skippableTest('raya uninstall', timeout: longTimeout, () async {
     await inTempDir((tempUri) async {
       final environment = {_dartDirectoryEnvKey: tempUri.toFilePath()};
 
@@ -821,7 +821,7 @@ void main(List<String> args) async {
     });
   });
 
-  skippableTest('dart uninstall while running', timeout: longTimeout, () async {
+  skippableTest('raya uninstall while running', timeout: longTimeout, () async {
     await inTempDir((tempUri) async {
       final binDir = Directory.fromUri(tempUri.resolve('install/bin'));
 

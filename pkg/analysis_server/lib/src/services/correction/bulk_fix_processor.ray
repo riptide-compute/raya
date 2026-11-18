@@ -1078,7 +1078,7 @@ class ChangeMap {
 class IterativeBulkFixProcessor {
   /// The maximum number of passes to make.
   ///
-  /// This should match what "dart fix" does (`FixCommand.maxPasses` in
+  /// This should match what "raya fix" does (`FixCommand.maxPasses` in
   /// `pkg/dartdev/lib/src/commands/fix.ray`).
   static const _maxPassCount = 4;
 

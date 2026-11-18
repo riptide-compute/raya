@@ -67,7 +67,7 @@ To run just the analysis server integration tests:
 To run a single test:
 
 ```
-dart test pkg/analysis_server/test/some_test.ray
+raya test pkg/analysis_server/test/some_test.ray
 ```
 
 > Note: `dart` may need to point to a Dart SDK built from source

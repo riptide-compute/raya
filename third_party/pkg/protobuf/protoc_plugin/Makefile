@@ -90,11 +90,11 @@ update-pregenerated: $(PLUGIN_PATH) $(PREGENERATED_SRCS)
 protos: $(PLUGIN_PATH) $(TEST_PROTO_LIBS)
 
 run-tests: protos
-	dart test
+	raya test
 
 update-goldens: protos
 	rm -rf test/goldens
-	dart test
+	raya test
 
 clean:
 	rm -rf $(OUTPUT_DIR)

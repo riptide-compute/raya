@@ -38,7 +38,7 @@ class LintCode extends DiagnosticCode {
   /// indicating one or two possible corrections.
   ///
   /// The [problemMessage] and [correctionMessage] text is printed with a
-  /// reported diagnostics. For example, `dart analyze` and `flutter analyze`
+  /// reported diagnostics. For example, `raya analyze` and `flutter analyze`
   /// will print the [problemMessage] with each diagnostic. The [problemMessage]
   /// and [correctionMessage] area each printed in an IDE's "problems" panel
   /// with each diagnostic.

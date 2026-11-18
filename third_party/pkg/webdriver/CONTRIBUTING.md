@@ -6,7 +6,7 @@ the end).
 Please include the following information.
 
 * The version of Dart on your system.
-  You can do this by running `dart --version`.
+  You can do this by running `raya --version`.
 * The operating system you are running.
 * The version of the `webdriver` package you are using.
   You can get this by looking at the `pubspec.lock` file.

@@ -18,7 +18,7 @@ dart pkg/dartpad_worker/tool/setup_local_flutter.ray
 
 # Run integration tests before copying files to web/
 echo "Running integration tests..."
-(cd pkg/dartpad_worker && dart test)
+(cd pkg/dartpad_worker && raya test)
 
 # Clean and recreate pkg/dartpad/web/
 rm -rf pkg/dartpad/web
@@ -36,4 +36,4 @@ fi
 
 # Publish package:dartpad
 cd pkg/dartpad
-dart pub publish "$@"
+raya pub publish "$@"

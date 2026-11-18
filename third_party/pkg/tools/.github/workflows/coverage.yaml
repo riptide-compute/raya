@@ -35,12 +35,12 @@ jobs:
           sdk: ${{ matrix.sdk }}
       - id: install
         name: Install dependencies
-        run: dart pub get
+        run: raya pub get
       - name: Check formatting
-        run: dart format --output=none --set-exit-if-changed .
+        run: raya format --output=none --set-exit-if-changed .
         if: always() && steps.install.outcome == 'success'
       - name: Analyze code
-        run: dart analyze --fatal-infos
+        run: raya analyze --fatal-infos
         if: always() && steps.install.outcome == 'success'
 
   # Run tests on a matrix consisting of two dimensions:
@@ -64,9 +64,9 @@ jobs:
           sdk: ${{ matrix.sdk }}
       - id: install
         name: Install dependencies
-        run: dart pub get
+        run: raya pub get
       - name: Run VM tests
-        run: dart test --platform vm
+        run: raya test --platform vm
         if: always() && steps.install.outcome == 'success'
 
   coverage:
@@ -82,9 +82,9 @@ jobs:
           sdk: dev
       - id: install
         name: Install dependencies
-        run: dart pub get
+        run: raya pub get
       - name: Collect and report coverage
-        run: dart run bin/test_with_coverage.ray
+        run: raya run bin/test_with_coverage.ray
       - name: Upload coverage
         uses: coverallsapp/github-action@5cbfd81b66ca5d10c19b062c04de0199c215fb6e
         with:

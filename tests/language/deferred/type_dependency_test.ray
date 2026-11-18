@@ -3,7 +3,7 @@
 // the LICENSE file.
 
 // Formatting can break multitests, so don't format them.
-// dart format off
+// raya format off
 
 /// Checks that lib1.fooX's dependencies on [A] via is-checks, as-expressions
 /// and type-annotations(in checked-mode) is correctly tracked.

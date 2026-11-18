@@ -169,7 +169,7 @@ void main() {
 To run the unit tests:
 
 ```
-~/src/vector_math/> dart test
+~/src/vector_math/> raya test
 ```
 
 To automatically generate the latest version of `vector_math_64`:

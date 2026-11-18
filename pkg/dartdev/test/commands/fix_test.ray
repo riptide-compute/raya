@@ -56,7 +56,7 @@ ${result.stderr}
         result.stdout,
         contains('Apply automated fixes to Dart source code.'),
       );
-      expect(result.stdout, contains('Usage: dart fix [arguments]'));
+      expect(result.stdout, contains('Usage: raya fix [arguments]'));
     });
 
     test('--help --verbose', () async {
@@ -168,10 +168,10 @@ linter:
           '  annotate_overrides $bullet 1 fix',
           '  prefer_single_quotes $bullet 2 fixes',
           'To fix an individual diagnostic, run one of:',
-          '  dart fix --apply --code=annotate_overrides .',
-          '  dart fix --apply --code=prefer_single_quotes .',
+          '  raya fix --apply --code=annotate_overrides .',
+          '  raya fix --apply --code=prefer_single_quotes .',
           'To fix all diagnostics, run:',
-          '  dart fix --apply .',
+          '  raya fix --apply .',
         ]),
       );
     });
@@ -482,7 +482,7 @@ linter:
       p!.file('lib/part.ray', '''
 part of 'main.ray';
 Stream<String> b() {
-  // dart fix should only add a single const
+  // raya fix should only add a single const
   return Stream.empty();
 }
 ''');

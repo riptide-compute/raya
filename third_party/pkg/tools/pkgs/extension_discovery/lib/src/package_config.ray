@@ -73,7 +73,7 @@ Future<PackageConfig> loadPackageConfig(
 /// invalid.
 ///
 /// Mostly, this will happen if dependencies are not resolved, the solution is
-/// call `dart pub get`.
+/// call `raya pub get`.
 final class PackageConfigException implements Exception {
   final String message;
   PackageConfigException._(this.message);

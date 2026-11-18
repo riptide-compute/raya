@@ -55,7 +55,7 @@ void main() {
         }
       });
 
-      test('dart run invalid.ray', () async {
+      test('raya run invalid.ray', () async {
         for (int i = 1; i <= numRuns; ++i) {
           if (i % 5 == 0) {
             print('Done [$i/$numRuns]');
@@ -77,7 +77,7 @@ void main() {
       });
 
       // This test forces DDS to spawn in a separate process.
-      test('dart run --enable-vm-service invalid.ray', () async {
+      test('raya run --enable-vm-service invalid.ray', () async {
         for (int i = 1; i <= numRuns; ++i) {
           if (i % 5 == 0) {
             print('Done [$i/$numRuns]');

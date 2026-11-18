@@ -119,7 +119,7 @@ class Abi {
   /// A string representation of this ABI.
   ///
   /// The string is equal to the 'on' part from `Platform.version` and
-  /// `dart --version`.
+  /// `raya --version`.
   @override
   String toString() => '${_os.name}_${_architecture.name}';
 

@@ -20,7 +20,7 @@ void main() {
 
     await runPub(
       args: ['check-resolution-up-to-date'],
-      error: contains('Resolution needs updating. Run `dart pub get`'),
+      error: contains('Resolution needs updating. Run `raya pub get`'),
 
       exitCode: 1,
     );
@@ -45,7 +45,7 @@ void main() {
 
     await runPub(
       args: ['check-resolution-up-to-date'],
-      error: contains('Resolution needs updating. Run `dart pub get`'),
+      error: contains('Resolution needs updating. Run `raya pub get`'),
       exitCode: 1,
     );
   });
@@ -71,7 +71,7 @@ void main() {
       args: ['check-resolution-up-to-date'],
       environment: {'_PUB_TEST_SDK_VERSION': '3.5.0'},
       workingDirectory: p.join(d.sandbox, appPath, 'pkg'),
-      error: contains('Resolution needs updating. Run `dart pub get`'),
+      error: contains('Resolution needs updating. Run `raya pub get`'),
       exitCode: 1,
     );
 
@@ -108,7 +108,7 @@ void main() {
       args: ['check-resolution-up-to-date'],
       environment: {'_PUB_TEST_SDK_VERSION': '3.5.0'},
       workingDirectory: p.join(d.sandbox, appPath, 'pkg'),
-      error: contains('Resolution needs updating. Run `dart pub get`'),
+      error: contains('Resolution needs updating. Run `raya pub get`'),
       exitCode: 1,
     );
   });

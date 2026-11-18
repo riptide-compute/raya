@@ -57,7 +57,7 @@ class RunCommand extends PubCommand {
   Future<void> runProtected() async {
     if (deprecated) {
       await log.errorsOnlyUnlessTerminal(() {
-        log.message('Deprecated. Use `dart run` instead.');
+        log.message('Deprecated. Use `raya run` instead.');
       });
     }
     await Entrypoint.ensureUpToDate(entrypoint.workspaceRoot.dir, cache: cache);

@@ -40,7 +40,7 @@ direct dependencies:
 foo           *1.0.0 (retracted) (advisory)  1.2.0       1.2.0       1.2.0   
 
 1 upgradable dependency is locked (in pubspec.lock) to an older version.
-To update it, use `dart pub upgrade`.
+To update it, use `raya pub upgrade`.
 
 foo
     Version 1.0.0 is retracted. See https://dart.dev/go/package-retraction
@@ -63,7 +63,7 @@ direct dependencies:
 foo           *1.0.0 (retracted) (advisory)  1.2.0       1.2.0       1.2.0   
 
 1 upgradable dependency is locked (in pubspec.lock) to an older version.
-To update it, use `dart pub upgrade`.
+To update it, use `raya pub upgrade`.
 
 foo
     Version 1.0.0 is retracted. See https://dart.dev/go/package-retraction
@@ -89,7 +89,7 @@ transitive dependencies:
 transitive    1.2.3                          -           -           1.2.3   
 
 1 upgradable dependency is locked (in pubspec.lock) to an older version.
-To update it, use `dart pub upgrade`.
+To update it, use `raya pub upgrade`.
 
 foo
     Version 1.0.0 is retracted. See https://dart.dev/go/package-retraction
@@ -112,7 +112,7 @@ direct dependencies:
 foo           *1.0.0 (retracted) (advisory)  1.2.0       1.2.0       1.2.0   
 
 1 upgradable dependency is locked (in pubspec.lock) to an older version.
-To update it, use `dart pub upgrade`.
+To update it, use `raya pub upgrade`.
 
 foo
     Version 1.0.0 is retracted. See https://dart.dev/go/package-retraction
@@ -135,7 +135,7 @@ direct dependencies:
 foo           *1.0.0 (retracted) (advisory)  1.2.0       1.2.0       1.2.0   
 
 1 upgradable dependency is locked (in pubspec.lock) to an older version.
-To update it, use `dart pub upgrade`.
+To update it, use `raya pub upgrade`.
 
 foo
     Version 1.0.0 is retracted. See https://dart.dev/go/package-retraction
@@ -158,7 +158,7 @@ direct dependencies:
 foo           *1.0.0 (retracted) (advisory)  1.2.0       1.2.0       1.2.0   
 
 1 upgradable dependency is locked (in pubspec.lock) to an older version.
-To update it, use `dart pub upgrade`.
+To update it, use `raya pub upgrade`.
 
 foo
     Version 1.0.0 is retracted. See https://dart.dev/go/package-retraction

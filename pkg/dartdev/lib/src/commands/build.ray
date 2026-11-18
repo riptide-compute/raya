@@ -52,7 +52,7 @@ class BuildCommand extends DartdevCommand {
   CommandCategory get commandCategory => CommandCategory.project;
 }
 
-/// Subcommand for `dart build cli`.
+/// Subcommand for `raya build cli`.
 ///
 /// Expects [Directory.current] to contain a Dart project with a bin/ directory.
 class BuildCliSubcommand extends CompileSubcommandCommand {
@@ -224,7 +224,7 @@ then that is used instead.''',
     // AOT compilation isn't supported on ia32. Currently, generating an
     // executable only supports AOT runtimes, so these commands are disabled.
     if (Platform.version.contains('ia32')) {
-      stderr.writeln("'dart build' is not supported on x86 architectures.");
+      stderr.writeln("'raya build' is not supported on x86 architectures.");
       return 64;
     }
 
@@ -265,7 +265,7 @@ then that is used instead.''',
       outputDirString.normalizeCanonicalizePath().makeFolder(),
     );
     if (await File.fromUri(outputUri.resolve('pubspec.yaml')).exists()) {
-      stderr.writeln("'dart build' refuses to delete your project.");
+      stderr.writeln("'raya build' refuses to delete your project.");
       stderr.writeln('Requested output directory: ${outputUri.toFilePath()}');
       return 128;
     }
@@ -449,7 +449,7 @@ then that is used instead.''',
       for (final e in executables) {
         String? recordedUsagesPath;
         if (recordUseEnabled) {
-          // Enable concurrently running `dart build cli`. Don't store file in
+          // Enable concurrently running `raya build cli`. Don't store file in
           // .dart_tool/.
           recordedUsagesPath = path.join(tempDir.path, 'recorded_usages.json');
         }
@@ -523,7 +523,7 @@ then that is used instead.''',
             .where((e) => e.linkMode == StaticLinking());
         if (staticAssets.isNotEmpty) {
           stderr.write(
-            """'dart build' does not yet support CodeAssets with static linking.
+            """'raya build' does not yet support CodeAssets with static linking.
 Use linkMode as dynamic library instead.""",
           );
           return 255;
@@ -571,7 +571,7 @@ extension on String {
   String makeFolder() => endsWith('\\') || endsWith('/') ? this : '$this/';
 }
 
-/// The executables to build in a `dart build cli` app bundle.
+/// The executables to build in a `raya build cli` app bundle.
 ///
 /// All entry points must be in the same package.
 ///

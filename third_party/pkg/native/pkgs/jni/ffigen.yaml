@@ -1,4 +1,4 @@
-# Run with `dart run ffigen --config ffigen.yaml`.
+# Run with `raya run ffigen --config ffigen.yaml`.
 name: JniBindings
 description: |
   Bindings for libdartjni.so which is part of jni plugin.
@@ -7,7 +7,7 @@ description: |
 
   However, functions prefixed JNI_ are not usable because they are in a different shared library.
 
-  Regenerate bindings with `dart run ffigen --config ffigen.yaml`.
+  Regenerate bindings with `raya run ffigen --config ffigen.yaml`.
 output: 'lib/src/third_party/jni_bindings_generated.ray'
 headers:
   entry-points:

@@ -91,7 +91,7 @@ void comparePaths(String path1, String path2) {
   if (diffProc.exitCode != 0) {
     final originalDiff = diffProc.stdout;
     log.warning(
-        'Paths $path1 and $path2 differ, Running dart format on $path1.');
+        'Paths $path1 and $path2 differ, Running raya format on $path1.');
     Process.runSync(dartExecutable, ['format', path1]);
     final fallbackDiffProc =
         Process.runSync('git', [...diffCommand, path1, path2]);
@@ -173,7 +173,7 @@ Future<void> failIfSummarizerNotBuilt() async {
   if (!jarExists) {
     stderr.writeln();
     log.fatal('Please build summarizer by running '
-        '`dart run jnigen:setup` and try again');
+        '`raya run jnigen:setup` and try again');
   }
   final isJarStale = jarExists &&
       await isPackageModifiedAfter(
@@ -181,7 +181,7 @@ Future<void> failIfSummarizerNotBuilt() async {
   if (isJarStale) {
     stderr.writeln();
     log.fatal('Summarizer is not rebuilt after recent changes. '
-        'Please run `dart run jnigen:setup` and try again.');
+        'Please run `raya run jnigen:setup` and try again.');
   }
 }
 

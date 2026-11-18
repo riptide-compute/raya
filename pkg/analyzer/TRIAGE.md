@@ -101,7 +101,7 @@ reflecting that.
 
 * "commonly used" - Particularly in the case of automation, either metrics
   indicate the automation is triggered manually a high percentage of the time
-  (IntelliJ), or it is triggered as part of bulk operations e.g. `dart fix`.
+  (IntelliJ), or it is triggered as part of bulk operations e.g. `raya fix`.
 * "edge cases" - Impacting only small parts of the ecosystem.  For example,
   one package, or one key user with a workaround.  Note this is an edge case
   from the perspective of the ecosystem vs. language definition.  If it isn't

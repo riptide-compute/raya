@@ -12,7 +12,7 @@
 // Licensed under the Unicode Inc. License Agreement
 // (https://www.unicode.org/license.txt, ../../third_party/third_party/Unicode_Consortium/UNICODE_LICENSE.txt)
 // ignore_for_file: lines_longer_than_80_chars
-// dart format off
+// raya format off
 
 // Grapheme cluster tests.
 const List<List<String>> splitTests = [
@@ -5965,7 +5965,7 @@ const List<List<String>> emojis = [
     '\u{1fae9}',
   ], // E16.0  [1] (🫩)       face with bags under eyes
 ];
-// dart format on
+// raya format on
 // BMP character in each category, if any, -1 if none.
 const lowerChars = <int>[
   0xd,

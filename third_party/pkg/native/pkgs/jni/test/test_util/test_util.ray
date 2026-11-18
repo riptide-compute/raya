@@ -27,7 +27,7 @@ void checkDylibIsUpToDate() {
         ? 'not up-to-date with source modifications'
         : 'not built';
     var message = '\nFatal: dartjni.$dllSuffix is $cause. Please run '
-        '`dart run jni:setup` and try again.';
+        '`raya run jni:setup` and try again.';
     if (stderr.supportsAnsiEscapes) {
       message = ansiRed + message + ansiDefault;
     }

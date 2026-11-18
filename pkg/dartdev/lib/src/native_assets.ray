@@ -102,7 +102,7 @@ class DartNativeAssetsBuilder {
   /// If provided, only native assets of all transitive dependencies of
   /// [runPackageName] are built.
   ///
-  /// Used in `dart run` and `dart test`.
+  /// Used in `raya run` and `raya test`.
   Future<Uri?> compileNativeAssetsJitYamlFile() async {
     final assets = await compileNativeAssetsJit();
     if (assets == null) return null;

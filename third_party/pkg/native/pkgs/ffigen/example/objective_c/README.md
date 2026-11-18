@@ -32,7 +32,7 @@ add them to your include set, or set `Interfaces.includeTransitive` to `true`.
 At the root of this example (`example/objective_c`), run:
 
 ```
-dart run generate_code.ray
+raya run generate_code.ray
 ```
 
 This will generate [avf_audio_bindings.ray](./avf_audio_bindings.ray).

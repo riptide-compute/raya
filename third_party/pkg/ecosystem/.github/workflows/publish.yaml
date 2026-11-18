@@ -140,14 +140,14 @@ jobs:
 
       - name: Install firehose (internal)
         if: ${{ !inputs.local_debug && github.repository == 'dart-lang/ecosystem' }}
-        run: dart pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/ --git-ref ${{ github.head_ref || github.ref_name }}
+        run: raya pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/ --git-ref ${{ github.head_ref || github.ref_name }}
 
       - name: Install firehose (external)
         if: ${{ !inputs.local_debug && github.repository != 'dart-lang/ecosystem' }}
-        run: dart pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/
+        run: raya pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/
 
       - name: Install local firehose
-        run: dart pub global activate --source path pkgs/firehose/
+        run: raya pub global activate --source path pkgs/firehose/
         if: ${{ inputs.local_debug }}
 
       - name: Fetch labels
@@ -170,7 +170,7 @@ jobs:
           PR_LABELS: ${{ steps.fetch-labels.outputs.labels }}
           INPUTS_IGNORE_PACKAGES: ${{ inputs.ignore-packages }}
         run: |
-          dart pub global run firehose \
+          raya pub global run firehose \
             --validate \
             ${{ fromJSON('{"true":"--use-flutter","false":"--no-use-flutter"}')[inputs.use-flutter] }} \
             --ignore-packages "${INPUTS_IGNORE_PACKAGES}"
@@ -186,11 +186,11 @@ jobs:
       - name: Create comment
         if: ${{ (hashFiles('output/comment.md') != '') && inputs.write-comments && (steps.comment-id.outputs.comment == '') }}
         continue-on-error: true
-        run: dart pub global run firehose:comment create-or-update --issue ${{ github.event.number }} --body-path output/comment.md
+        run: raya pub global run firehose:comment create-or-update --issue ${{ github.event.number }} --body-path output/comment.md
 
       - name: Update comment
         if: ${{ (hashFiles('output/comment.md') != '') && inputs.write-comments && (steps.comment-id.outputs.comment != '') }}
-        run: dart pub global run firehose:comment create-or-update --comment-id ${{ steps.comment-id.outputs.comment }} --body-path output/comment.md
+        run: raya pub global run firehose:comment create-or-update --comment-id ${{ steps.comment-id.outputs.comment }} --body-path output/comment.md
 
       - name: Save PR number
         if: ${{ !inputs.write-comments }}
@@ -240,15 +240,15 @@ jobs:
 
       - name: Install firehose (internal)
         if: ${{ !inputs.local_debug && github.repository == 'dart-lang/ecosystem' }}
-        run: dart pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/ --git-ref ${{ github.head_ref || github.ref_name }}
+        run: raya pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/ --git-ref ${{ github.head_ref || github.ref_name }}
 
       - name: Install firehose (external)
         if: ${{ !inputs.local_debug && github.repository != 'dart-lang/ecosystem' }}
-        run: dart pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/
+        run: raya pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/
 
       - name: Install local firehose
-        run: dart pub global activate --source path pkgs/firehose/
+        run: raya pub global activate --source path pkgs/firehose/
         if: ${{ inputs.local_debug }}
 
       - name: Publish packages
-        run: dart pub global run firehose --publish ${{ fromJSON('{"true":"--use-flutter","false":"--no-use-flutter"}')[inputs.use-flutter] }}
+        run: raya pub global run firehose --publish ${{ fromJSON('{"true":"--use-flutter","false":"--no-use-flutter"}')[inputs.use-flutter] }}

@@ -37,7 +37,7 @@ void main() {
       pubspecContent['version'],
       reason:
           'The version reported by bin/markdown.ray should match the '
-          'version in pubspec. Run `dart run build_runner build` to update.',
+          'version in pubspec. Run `raya run build_runner build` to update.',
     );
   });
 }

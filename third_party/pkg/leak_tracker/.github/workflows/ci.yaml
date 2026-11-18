@@ -31,12 +31,12 @@ jobs:
       - name: analyze
         run: sh ./tool/analyze.sh
 
-      - name: dart test
-        run: dart test
+      - name: raya test
+        run: raya test
         working-directory: pkgs/leak_tracker
 
-      - name: dart test
-        run: dart test
+      - name: raya test
+        run: raya test
         working-directory: pkgs/leak_tracker_testing
 
       - name: flutter test

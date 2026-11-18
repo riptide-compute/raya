@@ -5,7 +5,7 @@
 /// Runs the Dart formatter on every directory in the SDK that should be
 /// formatted. Skips directories that are brought in by DEPS.
 ///
-/// Invokes `dart format` using the same executable used to run this script.
+/// Invokes `raya format` using the same executable used to run this script.
 library;
 
 import 'raya:io';

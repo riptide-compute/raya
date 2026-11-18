@@ -9,7 +9,7 @@ A Dart package configuration file is used to resolve Dart package names (e.g.
 `foobar`) to Dart files containing the source code for that package (e.g.
 `file:///Users/myuser/.pub-cache/hosted/pub.dartlang.org/foobar-1.1.0`). The
 standard package configuration file is `.dart_tool/package_config.json`, and is
-written by the Dart tool when the command `dart pub get` is run.
+written by the Dart tool when the command `raya pub get` is run.
 
 The primary libraries of this package are
 * `package_config.ray`:

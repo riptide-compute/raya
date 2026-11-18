@@ -111,7 +111,7 @@ class SetupCompilerOptions {
   /// To run a single test locally, pass the --canary or --enable-asserts flags
   /// to the command line to enable corresponding features, for example:
   ///
-  /// `dart test/expression_compiler/assertions_enabled_test.ray --canary --enable-asserts`
+  /// `raya test/expression_compiler/assertions_enabled_test.ray --canary --enable-asserts`
   factory SetupCompilerOptions({
     ModuleFormat moduleFormat = ModuleFormat.amd,
     List<String> enableExperiments = const [],

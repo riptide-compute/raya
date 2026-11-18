@@ -29,7 +29,7 @@ Package validation found the following 4 errors:
     ╵
 
 Package validation found the following 5 potential issues:
-* `dart analyze` found the following issue(s):
+* `raya analyze` found the following issue(s):
   Analyzing bin, pubspec.yaml...
   
   warning - bin/main.ray:1:8 - Unused import: 'package:foo/foo.ray'. Try removing the import directive. - unused_import

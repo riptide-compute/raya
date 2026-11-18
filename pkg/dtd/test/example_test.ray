@@ -18,7 +18,7 @@ void main() {
   /// Gets the URI for [filename] in the example folder.
   Uri getExampleFileUri(String filename) {
     // Use resolvePackageUriSync and not Platform.script so that this works
-    // when run through 'dart test'.
+    // when run through 'raya test'.
     return Isolate.resolvePackageUriSync(
       Uri.parse('package:dtd/'),
     )!

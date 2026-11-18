@@ -71,7 +71,7 @@ mixin SharedDtdTests
     on LspRequestHelpersMixin, LspEditHelpersMixin, LspVerifyEditHelpersMixin {
   /// The name of the DTD service that methods will be registered under.
 
-  /// The `dart tooling-daemon` process we've spawned to connect to.
+  /// The `raya tooling-daemon` process we've spawned to connect to.
   late DtdProcess dtdProcess;
 
   /// The URI we can connect to [dtdProcess] using.

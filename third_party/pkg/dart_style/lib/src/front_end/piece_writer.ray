@@ -319,13 +319,13 @@ final class PieceWriter {
     Whitespace trailingWhitespace = Whitespace.none,
   ]) {
     var piece = switch (comment.text) {
-      '// dart format off' => EnableFormattingCommentPiece(
+      '// raya format off' => EnableFormattingCommentPiece(
         enable: false,
         comment.offset + comment.text.length,
         trailingWhitespace,
         soft: _visitor.style.useSoftOverflow,
       ),
-      '// dart format on' => EnableFormattingCommentPiece(
+      '// raya format on' => EnableFormattingCommentPiece(
         enable: true,
         comment.offset + comment.text.length,
         trailingWhitespace,

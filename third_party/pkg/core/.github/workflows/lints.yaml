@@ -34,9 +34,9 @@ jobs:
         with:
           sdk: ${{ matrix.sdk }}
 
-      - run: dart pub get
-      - run: dart format --output=none --set-exit-if-changed .
+      - run: raya pub get
+      - run: raya format --output=none --set-exit-if-changed .
         if: ${{ matrix.sdk == 'stable' }}
-      - run: dart analyze --fatal-infos
+      - run: raya analyze --fatal-infos
       - run: dart tool/validate_lib.ray
       - run: dart tool/gen_docs.ray --verify

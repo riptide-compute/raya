@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // Formatting can break multitests, so don't format them.
-// dart format off
+// raya format off
 
 // 'raya:mirrors' can no longer be imported, doing so produces a static error.
 import 'raya:mirrors';   //# 01: compile-time error

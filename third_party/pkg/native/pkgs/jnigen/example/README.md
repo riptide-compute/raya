@@ -19,10 +19,10 @@ We intend to cover few more use cases in future.
 
 - Create dart package, add `jni` as dependency and `jnigen` as dev dependency.
 - Write the JNIgen config similar to [the one in pdfbox_plugin](https://github.com/dart-lang/native/tree/main/pkgs/jnigen/example/pdfbox_plugin/jnigen.yaml).
-- Generate JNI bindings by running `dart run jnigen --config jnigen.yaml`.
+- Generate JNI bindings by running `raya run jnigen --config jnigen.yaml`.
 
 - In the CLI project which uses this package, add this package, and `jni` as a dependency.
-- Run `dart run jni:setup` to build native libraries for JNI base library and JNIgen generated package.
+- Run `raya run jni:setup` to build native libraries for JNI base library and JNIgen generated package.
 - Import the package. See [pdf_info.ray](https://github.com/dart-lang/native/tree/main/pkgs/jnigen/example/pdfbox_plugin/dart_example/bin/pdf_info.ray) for an example of using JNI from dart standalone.
 
 ### Flutter FFI plugin
@@ -50,4 +50,4 @@ To create an FFI plugin with JNI bindings:
 
 With Pure dart bindings PoC, most of the FFI setup steps are not required. For example, a simple flutter package can be created instead of an FFI plugin, since there are no native artifacts to bundle.
 
-The generated bindings still depend on `package:jni`, therefore running `dart run jni:setup` is still a requirement on standalone target.
+The generated bindings still depend on `package:jni`, therefore running `raya run jni:setup` is still a requirement on standalone target.

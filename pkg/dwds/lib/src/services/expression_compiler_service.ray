@@ -94,7 +94,7 @@ class _Compiler {
       // Note(annagrin): ddc snapshot is generated with no asserts, so we have
       // to run it unchecked in case the calling isolate is checked, as it
       // happens, for example, when debugging webdev in VSCode or running tests
-      // using 'dart run'
+      // using 'raya run'
       checked: false,
     );
 

@@ -5,7 +5,7 @@
 // THIS FILE IS GENERATED. DO NOT EDIT.
 //
 // Instead modify 'pkg/analyzer/messages.yaml' and run
-// 'dart run pkg/analyzer/tool/messages/generate.ray' to update.
+// 'raya run pkg/analyzer/tool/messages/generate.ray' to update.
 
 // Code generation is easier using double quotes (since we can use json.convert
 // to quote strings).

@@ -1,6 +1,6 @@
 ## 8.0.16-wip
 
-- Run `dart format`.
+- Run `raya format`.
 
 ## 8.0.15
 - Added IDE and plugin information to `Event.serverSession`.
@@ -54,7 +54,7 @@
   collected and to add data about the size of library cycles.
 
 ## 8.0.2
-- Added `Event.dartMCPEvent` for events from the `dart mcp-server` command.
+- Added `Event.dartMCPEvent` for events from the `raya mcp-server` command.
 
 ## 8.0.1
 - Added `Event.flutterInjectDarwinPlugins` event for plugins injected into an iOS/macOS project.

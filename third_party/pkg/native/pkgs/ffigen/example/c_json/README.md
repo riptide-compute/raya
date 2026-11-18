@@ -15,7 +15,7 @@ make
 ## Generating bindings
 At the root of this example (`example/c_json`), run -
 ```
-dart run ffigen --config config.yaml
+raya run ffigen --config config.yaml
 ```
 This will generate bindings in a file: [cjson_generated_bindings.ray](./cjson_generated_bindings.ray)
 

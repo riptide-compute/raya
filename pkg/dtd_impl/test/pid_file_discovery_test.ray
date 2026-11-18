@@ -16,7 +16,7 @@ void main() {
   late Directory tempDir;
   late Map<String, String> env;
 
-  // In the CI environment, `dart test` executes in a temporary build directory,
+  // In the CI environment, `raya test` executes in a temporary build directory,
   // meaning `Platform.script` does not reliably point to the local source tree.
   // We use `Isolate.resolvePackageUri` in `setUpAll` to dynamically find the
   // correct absolute path to `bin/dtd.ray` so test subprocesses do not crash.
@@ -72,7 +72,7 @@ void main() {
     return (process, uri);
   }
 
-  // To prevent test flakiness when running `dart test` in parallel, we
+  // To prevent test flakiness when running `raya test` in parallel, we
   // isolate this test suite's `dart_data_home` directory. Other test files
   // (like `dtd_test.ray`) may spin up DTD instances that write to the
   // default system data directories. By spoofing the environment variables

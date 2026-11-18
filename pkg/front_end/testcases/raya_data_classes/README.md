@@ -38,7 +38,7 @@ leaves the file unchanged. Phase 2: teach dart_style the modifier.
 
 Guarding tests:
 - `tests/language/raya_data_classes/data_class_test.ray` (run by
-  `tool/raya_check_data_classes.sh <sdk>`: JIT, AOT, `dart analyze`, and
+  `tool/raya_check_data_classes.sh <sdk>`: JIT, AOT, `raya analyze`, and
   rejected without the flag);
 - `pkg/_fe_analyzer_shared/test/parser/raya_data_class_test.ray`;
 - `pkg/analyzer/test/src/raya/raya_data_class_test.ray`.

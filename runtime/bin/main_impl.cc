@@ -1404,7 +1404,7 @@ void main(int argc, char** argv) {
   if (script_name == nullptr &&
       Options::gen_snapshot_kind() != SnapshotKind::kNone) {
     Syslog::PrintErr(
-        "Snapshot generation should be done using the 'dart compile' "
+        "Snapshot generation should be done using the 'raya compile' "
         "command.\n");
     Platform::Exit(kErrorExitCode);
   }

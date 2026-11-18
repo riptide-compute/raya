@@ -4,7 +4,7 @@ This package offers support for writing Dart analysis server plugins, for Dart
 3.10 (Flutter 3.38) and later.
 
 Analysis server plugins empower developers to contribute their own Dart static
-analysis in IDEs and at the command line via `dart analyze` and `flutter
+analysis in IDEs and at the command line via `raya analyze` and `flutter
 analyze`. Analysis server plugins can offer the following static analyses:
 
 * analysis rules, which report diagnostics in the IDE, and at the command line

@@ -79,7 +79,7 @@ for pub in "$mono"/packages/*/pubspec.yaml; do
   pkg="$(dirname "$pub")"
   [[ -d "$pkg/test" ]] || continue
   if grep -q 'sdk: flutter' "$pub"; then continue; fi
-  echo "   dart test $(basename "$pkg")"
+  echo "   raya test $(basename "$pkg")"
   (cd "$pkg" && "$sdk/bin/dart" pub get && "$sdk/bin/dart" test) > "$log_dir/mono-$(basename "$pkg").log" 2>&1 \
     || fail "monorepo package $(basename "$pkg") (see $log_dir/mono-$(basename "$pkg").log)"
 done

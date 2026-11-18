@@ -10,7 +10,7 @@ with:
    * An in-memory file system,
    * The Dart LSP server,
    * The Dart Development Compiler (DDC),
-   * A subset of `dart pub` commands for dependency resolution.
+   * A subset of `raya pub` commands for dependency resolution.
  * A **Sandbox**, an isolated `iframe` containing bootstrap code necessary to:
    * Run, hot-reload and hot-restart DDC compiled Dart code, and,
    * Proxy console output and _unhandled exceptions_ out of the iframe.

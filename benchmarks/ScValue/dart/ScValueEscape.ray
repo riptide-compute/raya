@@ -4,7 +4,7 @@
 // value is allocated once, where it escapes. Needs its own `==` (identity is
 // unspecified for value classes).
 //
-//   dart compile exe benchmarks/RayaValue/dart/RayaValueEscape.ray
+//   raya compile exe benchmarks/RayaValue/dart/RayaValueEscape.ray
 //   ./RayaValueEscape.exe; add --no-raya-value-rematerialize to gen_snapshot to compare
 
 @pragma('raya:value')

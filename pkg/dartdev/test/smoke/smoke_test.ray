@@ -47,7 +47,7 @@ void main() {
       observeScript = path.join(op.dirPath, op.relativeFilePath);
     });
 
-    test('dart run smoke.ray', () async {
+    test('raya run smoke.ray', () async {
       for (int i = 1; i <= numRuns; ++i) {
         if (i % 5 == 0) {
           print('Done [$i/$numRuns]');
@@ -60,7 +60,7 @@ void main() {
     });
 
     // This test forces DDS to spawn in a separate process.
-    test('dart run --enable-vm-service smoke.ray', () async {
+    test('raya run --enable-vm-service smoke.ray', () async {
       for (int i = 1; i <= numRuns; ++i) {
         if (i % 5 == 0) {
           print('Done [$i/$numRuns]');
@@ -89,7 +89,7 @@ void main() {
       }
     });
 
-    test('dart run --enable-vm-service smoke.ray with used port', () async {
+    test('raya run --enable-vm-service smoke.ray with used port', () async {
       final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       final process = await Process.start(Platform.executable, [
         'run',

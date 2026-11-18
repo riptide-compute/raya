@@ -23,7 +23,7 @@ flutter analyze --fatal-infos
 cd -
 
 cd $TOOL_DIR/../pkgs/leak_tracker
-dart analyze --fatal-infos
+raya analyze --fatal-infos
 cd -
 
 cd $TOOL_DIR/../pkgs/leak_tracker_flutter_testing
@@ -31,9 +31,9 @@ flutter analyze --fatal-infos
 cd -
 
 cd $TOOL_DIR/../pkgs/leak_tracker_testing
-dart analyze --fatal-infos
+raya analyze --fatal-infos
 cd -
 
 cd $TOOL_DIR/../pkgs/memory_usage
-dart analyze --fatal-infos
+raya analyze --fatal-infos
 cd -

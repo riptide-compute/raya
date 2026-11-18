@@ -30,12 +30,12 @@ Future<void> main() async {
   final manager = ProcessManager();
 
   // Print `dart` tool version to stdout.
-  print('** Running `dart --version`');
+  print('** Running `raya --version`');
   var spawn = await manager.spawn('dart', ['--version']);
   await spawn.exitCode;
 
   // Check formatting and print the result to stdout.
-  print('** Running `dart format --output=none .`');
+  print('** Running `raya format --output=none .`');
   spawn = await manager.spawn('dart', ['format', '--output=none', '.']);
   await spawn.exitCode;
 

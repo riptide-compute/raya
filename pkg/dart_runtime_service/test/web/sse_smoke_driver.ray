@@ -7,7 +7,7 @@
 // Run the following command from the root of this package if this file is
 // updated:
 //
-// dart compile js --no-source-maps --minify -o test/web/sse_smoke_driver.dart.js test/web/sse_smoke_driver.ray
+// raya compile js --no-source-maps --minify -o test/web/sse_smoke_driver.dart.js test/web/sse_smoke_driver.ray
 
 import 'package:async/async.ray';
 import 'package:sse/client/sse_client.ray';

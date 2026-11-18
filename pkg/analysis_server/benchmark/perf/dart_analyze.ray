@@ -115,7 +115,7 @@ class CmdLineOneProjectBenchmark extends AbstractCmdLineBenchmark {
   new()
     : super(
         'dart-analyze-one-project',
-        'Run dart analyze on one project with and without a cache',
+        'Run raya analyze on one project with and without a cache',
         kind: 'group',
       );
 
@@ -131,7 +131,7 @@ class CmdLineSeveralProjectsBenchmark extends AbstractCmdLineBenchmark {
   new()
     : super(
         'dart-analyze-several-projects',
-        'Run dart analyze on several projects with and without a cache',
+        'Run raya analyze on several projects with and without a cache',
         kind: 'group',
       );
 
@@ -158,7 +158,7 @@ class CmdLineSmallFileBenchmark extends AbstractCmdLineBenchmark {
   new()
     : super(
         'dart-analyze-small-file',
-        'Run dart analyze on a small file with and without a cache',
+        'Run raya analyze on a small file with and without a cache',
         kind: 'group',
       );
 

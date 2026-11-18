@@ -14,13 +14,13 @@ need to be incorporated.
 To extract messages, run the `extract_to_arb.ray` program.
 
 ```
-dart run intl_translation:extract_to_arb --output-dir=target/directory \
+raya run intl_translation:extract_to_arb --output-dir=target/directory \
     my_program.ray more_of_my_program.ray
 ```
 
 This supports wildcards. For example, to extract messages from a series of files in path `lib/**/*.ray`, you can run
 ```dart
-dart run intl_translation:extract_to_arb --output-dir=target/directory
+raya run intl_translation:extract_to_arb --output-dir=target/directory
       lib/**/*.ray
 ```
 
@@ -33,7 +33,7 @@ program.
 This expects to receive a series of files, one per locale.
 
 ```
-dart run intl_translation:generate_from_arb --generated-file-prefix=<prefix> \
+raya run intl_translation:generate_from_arb --generated-file-prefix=<prefix> \
     <my_dart_files> <translated_ARB_files>
 ```
 

@@ -76,7 +76,7 @@ Please include the information below in your report, along with
 any other information that may help us track it down. Thanks!
 -------------------- %< --------------------
     $_binaryName arguments: ${args.rest.join(' ')}
-    dart --version: ${Platform.version}
+    raya --version: ${Platform.version}
 
 $error
 $stackTrace

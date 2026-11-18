@@ -58,7 +58,7 @@ The recommended approach is going to be something like the following:
 * Compile a small wasm module via emscripten with a single C function that will be called from dart code
 * The Dart code can use the `dart:ffi` and `@Native` annotations to import the C function and call it.
 * The Dart code can also use `package:web` to interact with the DOM, in order to input and output information to the user.
-* Compile the Dart code to WebAssembly using `dart compile wasm`. The compiler outputs a `main.dart.mjs` file that is produced alongside the `main.dart.wasm` file. This is used to instantiate and invoke the webassembly-compiled dart program. Usage in JavaScript should look something like this:
+* Compile the Dart code to WebAssembly using `raya compile wasm`. The compiler outputs a `main.dart.mjs` file that is produced alongside the `main.dart.wasm` file. This is used to instantiate and invoke the webassembly-compiled dart program. Usage in JavaScript should look something like this:
 
 ```
 import 'main.dart.mjs' as dartProgram;
@@ -216,8 +216,8 @@ This will likely involve:
  * Using `package:analyzer` to extract documentation comments.
  * Using `package:markdown` to extract code samples.
  * Testing these code samples by:
-   * Running `dart analyze` on the code sample,
-   * Passing the code sample through `dart format`, and/or,
+   * Running `raya analyze` on the code sample,
+   * Passing the code sample through `raya format`, and/or,
    * Running the code sample in an isolate and compare stdout to comments from the sample.
 
 For this project, we'll finish the [`dartdoc_test`](https://pub.dev/packages/dartdoc_test) package, such that it can be used by

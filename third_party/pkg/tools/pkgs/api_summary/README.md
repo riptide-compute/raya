@@ -18,10 +18,10 @@ containing a `pubspec.yaml` file.
 
 ### Installing Globally
 
-Activate the package using `dart pub global`:
+Activate the package using `raya pub global`:
 
 ```bash
-dart pub global activate api_summary
+raya pub global activate api_summary
 ```
 
 Then run the tool:
@@ -36,13 +36,13 @@ Or, to run against the package in the current working directory, just run:
 api_summary
 ```
 
-### Running via `dart run`
+### Running via `raya run`
 
 Alternatively, you can run the executable from within a package directory if
 `api_summary` is a dependency:
 
 ```bash
-dart run api_summary
+raya run api_summary
 ```
 
 ### Options

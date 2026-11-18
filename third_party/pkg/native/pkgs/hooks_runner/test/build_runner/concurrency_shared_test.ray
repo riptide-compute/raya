@@ -43,7 +43,7 @@ void main() async {
         return result;
       }
 
-      // Simulate running `dart run` concurrently in 3 different terminals.
+      // Simulate running `raya run` concurrently in 3 different terminals.
       // Twice for the same target and also for a different target.
       final results = await Future.wait([
         runBuildInProcess(Target.androidArm64),

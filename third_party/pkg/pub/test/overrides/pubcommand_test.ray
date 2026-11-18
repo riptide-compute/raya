@@ -28,7 +28,7 @@ void main() {
     final bs = ByteSink();
 
     Future<int?> pub(List<String> args) async {
-      bs.add(utf8.encode('\$ dart pub ${args.join(' ')}\n'));
+      bs.add(utf8.encode('\$ raya pub ${args.join(' ')}\n'));
       return await Runner(
         fileSystem: fs,
         stdout: bs,
@@ -89,7 +89,7 @@ class Runner extends CommandRunner<int> {
     required this.stdout,
     required this.stderr,
     required this.httpClient,
-  }) : super('dart', 'dart pub emulator') {
+  }) : super('dart', 'raya pub emulator') {
     addCommand(
       pubCommand(
         isVerbose: () => false,

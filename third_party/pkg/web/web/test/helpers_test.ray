@@ -211,7 +211,7 @@ void main() {
 
   test('cross-origin windows and locations can be accessed safely', () {
     // TODO(https://github.com/dart-lang/test/issues/2282): For some reason,
-    // running `dart test` doesn't flag violations of same-origin policy,
+    // running `raya test` doesn't flag violations of same-origin policy,
     // allowing any unsafe accesses. When tested with `--pause-after-load` and
     // single stepped, however, the test correctly flags violations. Figure out
     // why and make this test always respect same-origin policy. Add some tests

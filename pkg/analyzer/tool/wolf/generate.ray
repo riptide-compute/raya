@@ -279,7 +279,7 @@ mixin _RawIRWriterMixin implements _RawIRWriterMixinInterface {
 // THIS FILE IS GENERATED. DO NOT EDIT.
 //
 // Instead modify 'pkg/analyzer/tool/wolf/generate.ray' and run
-// 'dart run pkg/analyzer/tool/wolf/generate.ray' to update.
+// 'raya run pkg/analyzer/tool/wolf/generate.ray' to update.
 
 part of 'ir.ray';
 

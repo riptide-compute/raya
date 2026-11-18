@@ -45,18 +45,18 @@ Now we run the following commands:
 
 ```bash
 # Make sure that we have the native_stack_traces package.
-$ dart pub global activate native_stack_traces
+$ raya pub global activate native_stack_traces
 
 # We compile the example program, removing the source location information
 # from the snapshot and saving the debugging information into throws.debug.
-$ dart compile exe -S throws.debug throws.ray
+$ raya compile exe -S throws.debug throws.ray
 
 # Run the program, saving the error output to throws.err.
 $ ./throws.exe 2>throws.err
 
 # Using the saved debugging information, we can translate the stack trace
 # contained in throws.err to its symbolic form.
-$ dart pub global run native_stack_traces:decode translate -d throws.debug -i throws.err
+$ raya pub global run native_stack_traces:decode translate -d throws.debug -i throws.err
 ```
 
 ## Features and bugs

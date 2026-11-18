@@ -143,7 +143,7 @@ void main(List<String> arguments) {
             'get',
           ], workingDirectory: dir).exitCode !=
           0) {
-        print('WARNING: Got non 0 exit-code from dart pub get call.');
+        print('WARNING: Got non 0 exit-code from raya pub get call.');
       }
     }
 

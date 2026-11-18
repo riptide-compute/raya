@@ -103,7 +103,7 @@ class FixRunner<T extends Logger> extends CommandRunner<int> {
   FixRunner({required this.logger})
     : super(
         'fix_runner',
-        'A command-line utility for testing the `dart fix` command.',
+        'A command-line utility for testing the `raya fix` command.',
       ) {
     addCommand(FixCommand());
     _supportedOptions.forEach(argParser.addOption);

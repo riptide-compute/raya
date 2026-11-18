@@ -40,7 +40,7 @@ final class Extension {
   /// In Dart code the `package:<package>/<path>` will be resolved as
   /// `<rootUri>/<packageUri>/<path>`.
   ///
-  /// If dependencies are installed using `dart pub`, then this is
+  /// If dependencies are installed using `raya pub`, then this is
   /// **always** `lib/`.
   ///
   /// See `packageUri` in the [specification for `package_config.json`][1],
@@ -117,7 +117,7 @@ final class Extension {
 /// This method will throw [PackageConfigException], if the
 /// `.dart_tool/package_config.json` file specified in [packageConfig] could not
 /// be loaded or is invalid. This usually happens if dependencies are not
-/// resolved, and users can probably address it by running `dart pub get`.
+/// resolved, and users can probably address it by running `raya pub get`.
 ///
 /// But, **do consider catch** [PackageConfigException] and handling the failure
 /// to load extensions appropriately.

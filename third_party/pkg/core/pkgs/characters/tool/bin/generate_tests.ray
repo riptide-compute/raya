@@ -74,7 +74,7 @@ void generateTests(
     derivedData,
   ]);
   buffer.writeln('// ignore_for_file: lines_longer_than_80_chars');
-  buffer.writeln('// dart format off');
+  buffer.writeln('// raya format off');
   buffer.writeln();
 
   // Example character of a category which is in the upper planes.
@@ -92,7 +92,7 @@ void generateTests(
     dryrun: dryrun,
   );
 
-  buffer.writeln('// dart format on');
+  buffer.writeln('// raya format on');
 
   writeOtherCategories(buffer, categories, lowerChars, upperChars);
 

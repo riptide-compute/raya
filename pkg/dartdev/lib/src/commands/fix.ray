@@ -24,7 +24,7 @@ class FixCommand extends DartdevCommand {
 
 This tool looks for and fixes analysis issues that have associated automated fixes.
 
-To use the tool, run either ['dart fix --dry-run'] for a preview of the proposed changes for a project, or ['dart fix --apply'] to apply the changes.''';
+To use the tool, run either ['raya fix --dry-run'] for a preview of the proposed changes for a project, or ['raya fix --apply'] to apply the changes.''';
 
   /// The maximum number of times that fixes will be requested from the server.
   static const maxPasses = 4;
@@ -400,12 +400,12 @@ To use the tool, run either ['dart fix --dry-run'] for a preview of the proposed
 
     log.stdout('To fix an individual diagnostic, run one of:');
     for (var code in codes.sorted()) {
-      log.stdout('  dart fix --apply --code=$code $argsTarget');
+      log.stdout('  raya fix --apply --code=$code $argsTarget');
     }
 
     log.stdout('');
     log.stdout('To fix all diagnostics, run:');
-    log.stdout('  dart fix --apply $argsTarget');
+    log.stdout('  raya fix --apply $argsTarget');
   }
 
   void _printDetails(Map<String, BulkFix> detailsMap, io.Directory workingDir) {

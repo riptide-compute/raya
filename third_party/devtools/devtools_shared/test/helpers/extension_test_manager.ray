@@ -102,7 +102,7 @@ class ExtensionTestManager {
     for (final packageRoot in packageRoots) {
       expect(File(p.join(packageRoot.path, 'pubspec.yaml')).existsSync(), true);
 
-      // Run `dart pub get` on this package to generate the
+      // Run `raya pub get` on this package to generate the
       // `.dart_tool/package_config.json` file.
       final process = await Process.run(Platform.resolvedExecutable, [
         'pub',

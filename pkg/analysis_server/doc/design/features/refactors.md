@@ -51,7 +51,7 @@ Fixes can be initiated to
 - fix all of the locations in a single file where a single diagnostic is
   reported
 - fix all of the locations of all diagnostics in all files in the workspace
-  (via `dart fix` and in LSP-based IDEs)
+  (via `raya fix` and in LSP-based IDEs)
 
 ### Assists
 

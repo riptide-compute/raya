@@ -14,7 +14,7 @@ class SurveyManager {
   /// The period to wait after startup before first checking for surveys.
   ///
   /// This delay avoids showing too many prompts at startup (the IDE may prompt
-  /// to fetch packages and the server may prompt for analytics or "dart fix").
+  /// to fetch packages and the server may prompt for analytics or "raya fix").
   final Duration _initialDelay;
 
   /// The period to wait between checks for surveys.
@@ -45,7 +45,7 @@ class SurveyManager {
     this._instrumentationService,
     this._analytics, {
     // Delay the first check slightly because there are other prompts that
-    // may appear at startup (fetching packages, analytics, "dart fix") that
+    // may appear at startup (fetching packages, analytics, "raya fix") that
     // we aren't coordinated with.
     this._initialDelay = const Duration(minutes: 5),
     this._checkFrequency = const Duration(hours: 24),

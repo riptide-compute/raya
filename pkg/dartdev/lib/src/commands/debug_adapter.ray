@@ -55,7 +55,7 @@ class DebugAdapterCommand extends DartdevCommand {
         argTest,
         defaultsTo: false,
         help:
-            'Whether to use the "dart test" debug adapter to run tests'
+            'Whether to use the "raya test" debug adapter to run tests'
             ' and emit custom events for test progress/results.',
       );
   }

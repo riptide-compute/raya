@@ -62,13 +62,13 @@ As a consequence, running tests is a bit more complicated than we'd like:
 2. Run a test. All files suffixed with `_test.ray` are tests.
 
    ```
-   dart test test/path/to/the_test.ray -r expanded -p vm
+   raya test test/path/to/the_test.ray -r expanded -p vm
    ```
 
    Or to run _all_ tests:
 
    ```
-   dart test -r expanded -p vm
+   raya test -r expanded -p vm
    ```
 
    You should probably go get a coffee or something, this is gonna take a while.

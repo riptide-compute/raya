@@ -3,7 +3,7 @@
 This document describes the Dart Tooling Daemon protocol. This daemon, and it's
 protocol is meant to facilitate communication channels between various tools.
 
-To start a tooling daemon run `dart tooling-daemon`.
+To start a tooling daemon run `raya tooling-daemon`.
 
 If you have access to `Dart` then you can use the [package:dtd](#packagedtd)
 package.

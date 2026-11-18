@@ -506,7 +506,7 @@ Future<void> _implicitPubGet(
   expect(output, contains('Resolving dependencies'));
 }
 
-/// Ensures that pub doesn't require "dart pub get" for the current package.
+/// Ensures that pub doesn't require "raya pub get" for the current package.
 Future<void> _noImplicitPubGet({Map<String, String?>? environment}) async {
   final buffer = StringBuffer();
   await runEmbeddingToBuffer(

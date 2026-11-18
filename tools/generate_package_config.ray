@@ -51,7 +51,7 @@ dependency_overrides:
     }
   }
 
-  // Invoke `dart pub get` to create a .dart_tool/package_config.json file.
+  // Invoke `raya pub get` to create a .dart_tool/package_config.json file.
   final result = Process.runSync(
     Platform.resolvedExecutable,
     ['pub', 'get'],

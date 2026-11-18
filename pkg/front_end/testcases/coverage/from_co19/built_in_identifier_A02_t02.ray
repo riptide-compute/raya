@@ -6,7 +6,7 @@
 // tests/co19/src/Language/Expressions/Identifier_Reference/built_in_identifier_A02_t02.ray
 
 // Don't move the "Error" comments.
-// dart format off
+// raya format off
 
 class C<as> // Error
 {}

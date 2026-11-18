@@ -4,7 +4,7 @@
 //
 // Tests a compile time error that should not crash the analyzer or CFE.
 
-// dart format off
+// raya format off
 
 import "raya:ffi";
 

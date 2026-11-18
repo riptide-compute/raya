@@ -1,4 +1,4 @@
-# Regenerate the JNI Bindings using: dart run jnigen --config jnigen.yaml
+# Regenerate the JNI Bindings using: raya run jnigen --config jnigen.yaml
 
 summarizer:
   backend: asm

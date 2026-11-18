@@ -4,7 +4,7 @@
 
 # Run
 #
-#     dart run pkg/analyzer/tool/messages/generate.ray
+#     raya run pkg/analyzer/tool/messages/generate.ray
 #
 # to regenerate messages after having edited this file.
 

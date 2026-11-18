@@ -194,7 +194,7 @@ Future<String> computeJsTypeSupertypes() async {
 
 // Generated code. Do not modify by hand.
 // Generated from Dart SDK ${Platform.version.split(' ').first}
-// To update run: dart run js_interop_gen/tool/update_supertypes.ray
+// To update run: raya run js_interop_gen/tool/update_supertypes.ray
 
 const Map<String, String?> jsTypeSupertypes = {
 ${jsTypeSupertypes.entries.map((e) => "  ${e.key}: ${e.value},").join('\n')}
@@ -235,7 +235,7 @@ Future<void> checkJsTypeSupertypes() async {
       );
       print(
         ansi.yellow.wrap(
-          'Run: dart run js_interop_gen/tool/update_supertypes.ray',
+          'Run: raya run js_interop_gen/tool/update_supertypes.ray',
         ),
       );
     }
@@ -243,7 +243,7 @@ Future<void> checkJsTypeSupertypes() async {
     print(ansi.yellow.wrap('WARNING: js_type_supertypes.ray does not exist!'));
     print(
       ansi.yellow.wrap(
-        'Run: dart run js_interop_gen/tool/update_supertypes.ray',
+        'Run: raya run js_interop_gen/tool/update_supertypes.ray',
       ),
     );
   }

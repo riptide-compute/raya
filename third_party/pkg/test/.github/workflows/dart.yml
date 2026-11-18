@@ -36,11 +36,11 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - name: mono_repo self validate
-        run: dart pub global activate mono_repo 6.6.2
+        run: raya pub global activate mono_repo 6.6.2
       - name: mono_repo self validate
-        run: dart pub global run mono_repo generate --validate
+        run: raya pub global run mono_repo generate --validate
   job_002:
-    name: "analyze_and_format; linux; Dart 3.11.0; PKGS: integration_tests/regression, integration_tests/wasm; `dart format --output=none --set-exit-if-changed .`, `dart analyze --fatal-infos`"
+    name: "analyze_and_format; linux; Dart 3.11.0; PKGS: integration_tests/regression, integration_tests/wasm; `raya format --output=none --set-exit-if-changed .`, `raya analyze --fatal-infos`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -61,33 +61,33 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: integration_tests_regression_pub_upgrade
-        name: integration_tests/regression; dart pub upgrade
-        run: dart pub upgrade
+        name: integration_tests/regression; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: integration_tests/regression
-      - name: "integration_tests/regression; dart format --output=none --set-exit-if-changed ."
-        run: "dart format --output=none --set-exit-if-changed ."
+      - name: "integration_tests/regression; raya format --output=none --set-exit-if-changed ."
+        run: "raya format --output=none --set-exit-if-changed ."
         if: "always() && steps.integration_tests_regression_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/regression
-      - name: "integration_tests/regression; dart analyze --fatal-infos"
-        run: dart analyze --fatal-infos
+      - name: "integration_tests/regression; raya analyze --fatal-infos"
+        run: raya analyze --fatal-infos
         if: "always() && steps.integration_tests_regression_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/regression
       - id: integration_tests_wasm_pub_upgrade
-        name: integration_tests/wasm; dart pub upgrade
-        run: dart pub upgrade
+        name: integration_tests/wasm; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: integration_tests/wasm
-      - name: "integration_tests/wasm; dart format --output=none --set-exit-if-changed ."
-        run: "dart format --output=none --set-exit-if-changed ."
+      - name: "integration_tests/wasm; raya format --output=none --set-exit-if-changed ."
+        run: "raya format --output=none --set-exit-if-changed ."
         if: "always() && steps.integration_tests_wasm_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/wasm
-      - name: "integration_tests/wasm; dart analyze --fatal-infos"
-        run: dart analyze --fatal-infos
+      - name: "integration_tests/wasm; raya analyze --fatal-infos"
+        run: raya analyze --fatal-infos
         if: "always() && steps.integration_tests_wasm_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/wasm
   job_003:
-    name: "analyze_and_format; linux; Dart 3.11.0; PKGS: pkgs/checks, pkgs/checks_codegen, pkgs/matcher, pkgs/test_core; `dart analyze`"
+    name: "analyze_and_format; linux; Dart 3.11.0; PKGS: pkgs/checks, pkgs/checks_codegen, pkgs/matcher, pkgs/test_core; `raya analyze`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -108,43 +108,43 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_checks_pub_upgrade
-        name: pkgs/checks; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/checks; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/checks
-      - name: pkgs/checks; dart analyze
-        run: dart analyze
+      - name: pkgs/checks; raya analyze
+        run: raya analyze
         if: "always() && steps.pkgs_checks_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/checks
       - id: pkgs_checks_codegen_pub_upgrade
-        name: pkgs/checks_codegen; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/checks_codegen; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/checks_codegen
-      - name: pkgs/checks_codegen; dart analyze
-        run: dart analyze
+      - name: pkgs/checks_codegen; raya analyze
+        run: raya analyze
         if: "always() && steps.pkgs_checks_codegen_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/checks_codegen
       - id: pkgs_matcher_pub_upgrade
-        name: pkgs/matcher; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/matcher; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/matcher
-      - name: pkgs/matcher; dart analyze
-        run: dart analyze
+      - name: pkgs/matcher; raya analyze
+        run: raya analyze
         if: "always() && steps.pkgs_matcher_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/matcher
       - id: pkgs_test_core_pub_upgrade
-        name: pkgs/test_core; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test_core; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test_core
-      - name: pkgs/test_core; dart analyze
-        run: dart analyze
+      - name: pkgs/test_core; raya analyze
+        run: raya analyze
         if: "always() && steps.pkgs_test_core_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test_core
   job_004:
-    name: "analyze_and_format; linux; Dart dev; PKGS: integration_tests/regression, integration_tests/spawn_hybrid, integration_tests/wasm, pkgs/checks, pkgs/matcher, pkgs/test, pkgs/test_api, pkgs/test_core; `dart format --output=none --set-exit-if-changed .`, `dart analyze --fatal-infos`"
+    name: "analyze_and_format; linux; Dart dev; PKGS: integration_tests/regression, integration_tests/spawn_hybrid, integration_tests/wasm, pkgs/checks, pkgs/matcher, pkgs/test, pkgs/test_api, pkgs/test_core; `raya format --output=none --set-exit-if-changed .`, `raya analyze --fatal-infos`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -165,111 +165,111 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: integration_tests_regression_pub_upgrade
-        name: integration_tests/regression; dart pub upgrade
-        run: dart pub upgrade
+        name: integration_tests/regression; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: integration_tests/regression
-      - name: "integration_tests/regression; dart format --output=none --set-exit-if-changed ."
-        run: "dart format --output=none --set-exit-if-changed ."
+      - name: "integration_tests/regression; raya format --output=none --set-exit-if-changed ."
+        run: "raya format --output=none --set-exit-if-changed ."
         if: "always() && steps.integration_tests_regression_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/regression
-      - name: "integration_tests/regression; dart analyze --fatal-infos"
-        run: dart analyze --fatal-infos
+      - name: "integration_tests/regression; raya analyze --fatal-infos"
+        run: raya analyze --fatal-infos
         if: "always() && steps.integration_tests_regression_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/regression
       - id: integration_tests_spawn_hybrid_pub_upgrade
-        name: integration_tests/spawn_hybrid; dart pub upgrade
-        run: dart pub upgrade
+        name: integration_tests/spawn_hybrid; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: integration_tests/spawn_hybrid
-      - name: "integration_tests/spawn_hybrid; dart format --output=none --set-exit-if-changed ."
-        run: "dart format --output=none --set-exit-if-changed ."
+      - name: "integration_tests/spawn_hybrid; raya format --output=none --set-exit-if-changed ."
+        run: "raya format --output=none --set-exit-if-changed ."
         if: "always() && steps.integration_tests_spawn_hybrid_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/spawn_hybrid
-      - name: "integration_tests/spawn_hybrid; dart analyze --fatal-infos"
-        run: dart analyze --fatal-infos
+      - name: "integration_tests/spawn_hybrid; raya analyze --fatal-infos"
+        run: raya analyze --fatal-infos
         if: "always() && steps.integration_tests_spawn_hybrid_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/spawn_hybrid
       - id: integration_tests_wasm_pub_upgrade
-        name: integration_tests/wasm; dart pub upgrade
-        run: dart pub upgrade
+        name: integration_tests/wasm; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: integration_tests/wasm
-      - name: "integration_tests/wasm; dart format --output=none --set-exit-if-changed ."
-        run: "dart format --output=none --set-exit-if-changed ."
+      - name: "integration_tests/wasm; raya format --output=none --set-exit-if-changed ."
+        run: "raya format --output=none --set-exit-if-changed ."
         if: "always() && steps.integration_tests_wasm_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/wasm
-      - name: "integration_tests/wasm; dart analyze --fatal-infos"
-        run: dart analyze --fatal-infos
+      - name: "integration_tests/wasm; raya analyze --fatal-infos"
+        run: raya analyze --fatal-infos
         if: "always() && steps.integration_tests_wasm_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/wasm
       - id: pkgs_checks_pub_upgrade
-        name: pkgs/checks; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/checks; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/checks
-      - name: "pkgs/checks; dart format --output=none --set-exit-if-changed ."
-        run: "dart format --output=none --set-exit-if-changed ."
+      - name: "pkgs/checks; raya format --output=none --set-exit-if-changed ."
+        run: "raya format --output=none --set-exit-if-changed ."
         if: "always() && steps.pkgs_checks_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/checks
-      - name: "pkgs/checks; dart analyze --fatal-infos"
-        run: dart analyze --fatal-infos
+      - name: "pkgs/checks; raya analyze --fatal-infos"
+        run: raya analyze --fatal-infos
         if: "always() && steps.pkgs_checks_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/checks
       - id: pkgs_matcher_pub_upgrade
-        name: pkgs/matcher; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/matcher; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/matcher
-      - name: "pkgs/matcher; dart format --output=none --set-exit-if-changed ."
-        run: "dart format --output=none --set-exit-if-changed ."
+      - name: "pkgs/matcher; raya format --output=none --set-exit-if-changed ."
+        run: "raya format --output=none --set-exit-if-changed ."
         if: "always() && steps.pkgs_matcher_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/matcher
-      - name: "pkgs/matcher; dart analyze --fatal-infos"
-        run: dart analyze --fatal-infos
+      - name: "pkgs/matcher; raya analyze --fatal-infos"
+        run: raya analyze --fatal-infos
         if: "always() && steps.pkgs_matcher_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/matcher
       - id: pkgs_test_pub_upgrade
-        name: pkgs/test; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test
-      - name: "pkgs/test; dart format --output=none --set-exit-if-changed ."
-        run: "dart format --output=none --set-exit-if-changed ."
+      - name: "pkgs/test; raya format --output=none --set-exit-if-changed ."
+        run: "raya format --output=none --set-exit-if-changed ."
         if: "always() && steps.pkgs_test_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test
-      - name: "pkgs/test; dart analyze --fatal-infos"
-        run: dart analyze --fatal-infos
+      - name: "pkgs/test; raya analyze --fatal-infos"
+        run: raya analyze --fatal-infos
         if: "always() && steps.pkgs_test_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test
       - id: pkgs_test_api_pub_upgrade
-        name: pkgs/test_api; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test_api; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test_api
-      - name: "pkgs/test_api; dart format --output=none --set-exit-if-changed ."
-        run: "dart format --output=none --set-exit-if-changed ."
+      - name: "pkgs/test_api; raya format --output=none --set-exit-if-changed ."
+        run: "raya format --output=none --set-exit-if-changed ."
         if: "always() && steps.pkgs_test_api_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test_api
-      - name: "pkgs/test_api; dart analyze --fatal-infos"
-        run: dart analyze --fatal-infos
+      - name: "pkgs/test_api; raya analyze --fatal-infos"
+        run: raya analyze --fatal-infos
         if: "always() && steps.pkgs_test_api_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test_api
       - id: pkgs_test_core_pub_upgrade
-        name: pkgs/test_core; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test_core; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test_core
-      - name: "pkgs/test_core; dart format --output=none --set-exit-if-changed ."
-        run: "dart format --output=none --set-exit-if-changed ."
+      - name: "pkgs/test_core; raya format --output=none --set-exit-if-changed ."
+        run: "raya format --output=none --set-exit-if-changed ."
         if: "always() && steps.pkgs_test_core_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test_core
-      - name: "pkgs/test_core; dart analyze --fatal-infos"
-        run: dart analyze --fatal-infos
+      - name: "pkgs/test_core; raya analyze --fatal-infos"
+        run: raya analyze --fatal-infos
         if: "always() && steps.pkgs_test_core_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test_core
   job_005:
-    name: "analyze_and_format; linux; Dart dev; PKG: pkgs/checks_codegen; `dart format --output=none --set-exit-if-changed .`, `dart run build_runner build`, `dart analyze --fatal-infos`"
+    name: "analyze_and_format; linux; Dart dev; PKG: pkgs/checks_codegen; `raya format --output=none --set-exit-if-changed .`, `raya run build_runner build`, `raya analyze --fatal-infos`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -290,24 +290,24 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_checks_codegen_pub_upgrade
-        name: pkgs/checks_codegen; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/checks_codegen; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/checks_codegen
-      - name: "pkgs/checks_codegen; dart format --output=none --set-exit-if-changed ."
-        run: "dart format --output=none --set-exit-if-changed ."
+      - name: "pkgs/checks_codegen; raya format --output=none --set-exit-if-changed ."
+        run: "raya format --output=none --set-exit-if-changed ."
         if: "always() && steps.pkgs_checks_codegen_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/checks_codegen
-      - name: pkgs/checks_codegen; dart run build_runner build
-        run: dart run build_runner build
+      - name: pkgs/checks_codegen; raya run build_runner build
+        run: raya run build_runner build
         if: "always() && steps.pkgs_checks_codegen_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/checks_codegen
-      - name: "pkgs/checks_codegen; dart analyze --fatal-infos"
-        run: dart analyze --fatal-infos
+      - name: "pkgs/checks_codegen; raya analyze --fatal-infos"
+        run: raya analyze --fatal-infos
         if: "always() && steps.pkgs_checks_codegen_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/checks_codegen
   job_006:
-    name: "analyze_and_format; windows; Dart 3.11.0; PKG: integration_tests/wasm; `dart format --output=none --set-exit-if-changed .`, `dart analyze --fatal-infos`"
+    name: "analyze_and_format; windows; Dart 3.11.0; PKG: integration_tests/wasm; `raya format --output=none --set-exit-if-changed .`, `raya analyze --fatal-infos`"
     runs-on: windows-latest
     steps:
       - name: Setup Dart SDK
@@ -318,20 +318,20 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: integration_tests_wasm_pub_upgrade
-        name: integration_tests/wasm; dart pub upgrade
-        run: dart pub upgrade
+        name: integration_tests/wasm; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: integration_tests/wasm
-      - name: "integration_tests/wasm; dart format --output=none --set-exit-if-changed ."
-        run: "dart format --output=none --set-exit-if-changed ."
+      - name: "integration_tests/wasm; raya format --output=none --set-exit-if-changed ."
+        run: "raya format --output=none --set-exit-if-changed ."
         if: "always() && steps.integration_tests_wasm_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/wasm
-      - name: "integration_tests/wasm; dart analyze --fatal-infos"
-        run: dart analyze --fatal-infos
+      - name: "integration_tests/wasm; raya analyze --fatal-infos"
+        run: raya analyze --fatal-infos
         if: "always() && steps.integration_tests_wasm_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/wasm
   job_007:
-    name: "analyze_and_format; windows; Dart dev; PKG: integration_tests/wasm; `dart format --output=none --set-exit-if-changed .`, `dart analyze --fatal-infos`"
+    name: "analyze_and_format; windows; Dart dev; PKG: integration_tests/wasm; `raya format --output=none --set-exit-if-changed .`, `raya analyze --fatal-infos`"
     runs-on: windows-latest
     steps:
       - name: Setup Dart SDK
@@ -342,20 +342,20 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: integration_tests_wasm_pub_upgrade
-        name: integration_tests/wasm; dart pub upgrade
-        run: dart pub upgrade
+        name: integration_tests/wasm; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: integration_tests/wasm
-      - name: "integration_tests/wasm; dart format --output=none --set-exit-if-changed ."
-        run: "dart format --output=none --set-exit-if-changed ."
+      - name: "integration_tests/wasm; raya format --output=none --set-exit-if-changed ."
+        run: "raya format --output=none --set-exit-if-changed ."
         if: "always() && steps.integration_tests_wasm_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/wasm
-      - name: "integration_tests/wasm; dart analyze --fatal-infos"
-        run: dart analyze --fatal-infos
+      - name: "integration_tests/wasm; raya analyze --fatal-infos"
+        run: raya analyze --fatal-infos
         if: "always() && steps.integration_tests_wasm_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/wasm
   job_008:
-    name: "unit_test; linux; Dart 3.11.0; PKG: integration_tests/regression; `dart test`"
+    name: "unit_test; linux; Dart 3.11.0; PKG: integration_tests/regression; `raya test`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -376,12 +376,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: integration_tests_regression_pub_upgrade
-        name: integration_tests/regression; dart pub upgrade
-        run: dart pub upgrade
+        name: integration_tests/regression; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: integration_tests/regression
-      - name: integration_tests/regression; dart test
-        run: dart test
+      - name: integration_tests/regression; raya test
+        run: raya test
         if: "always() && steps.integration_tests_regression_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/regression
     needs:
@@ -393,7 +393,7 @@ jobs:
       - job_006
       - job_007
   job_009:
-    name: "unit_test; linux; Dart 3.11.0; PKG: pkgs/checks; `dart test`"
+    name: "unit_test; linux; Dart 3.11.0; PKG: pkgs/checks; `raya test`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -414,12 +414,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_checks_pub_upgrade
-        name: pkgs/checks; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/checks; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/checks
-      - name: pkgs/checks; dart test
-        run: dart test
+      - name: pkgs/checks; raya test
+        run: raya test
         if: "always() && steps.pkgs_checks_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/checks
     needs:
@@ -431,7 +431,7 @@ jobs:
       - job_006
       - job_007
   job_010:
-    name: "unit_test; linux; Dart 3.11.0; PKG: pkgs/matcher; `dart test`"
+    name: "unit_test; linux; Dart 3.11.0; PKG: pkgs/matcher; `raya test`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -452,12 +452,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_matcher_pub_upgrade
-        name: pkgs/matcher; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/matcher; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/matcher
-      - name: pkgs/matcher; dart test
-        run: dart test
+      - name: pkgs/matcher; raya test
+        run: raya test
         if: "always() && steps.pkgs_matcher_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/matcher
     needs:
@@ -469,7 +469,7 @@ jobs:
       - job_006
       - job_007
   job_011:
-    name: "unit_test; linux; Dart 3.11.0; PKG: pkgs/test_core; `dart test`"
+    name: "unit_test; linux; Dart 3.11.0; PKG: pkgs/test_core; `raya test`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -490,12 +490,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_core_pub_upgrade
-        name: pkgs/test_core; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test_core; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test_core
-      - name: pkgs/test_core; dart test
-        run: dart test
+      - name: pkgs/test_core; raya test
+        run: raya test
         if: "always() && steps.pkgs_test_core_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test_core
     needs:
@@ -507,7 +507,7 @@ jobs:
       - job_006
       - job_007
   job_012:
-    name: "unit_test; linux; Dart 3.11.0; PKG: integration_tests/spawn_hybrid; `dart test -p chrome,vm,node`"
+    name: "unit_test; linux; Dart 3.11.0; PKG: integration_tests/spawn_hybrid; `raya test -p chrome,vm,node`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -528,12 +528,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: integration_tests_spawn_hybrid_pub_upgrade
-        name: integration_tests/spawn_hybrid; dart pub upgrade
-        run: dart pub upgrade
+        name: integration_tests/spawn_hybrid; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: integration_tests/spawn_hybrid
-      - name: "integration_tests/spawn_hybrid; dart test -p chrome,vm,node"
-        run: "dart test -p chrome,vm,node"
+      - name: "integration_tests/spawn_hybrid; raya test -p chrome,vm,node"
+        run: "raya test -p chrome,vm,node"
         if: "always() && steps.integration_tests_spawn_hybrid_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/spawn_hybrid
     needs:
@@ -545,7 +545,7 @@ jobs:
       - job_006
       - job_007
   job_013:
-    name: "unit_test; linux; Dart 3.11.0; PKG: integration_tests/wasm; `xvfb-run -s \"-screen 0 1024x768x24\" dart test --timeout=60s`"
+    name: "unit_test; linux; Dart 3.11.0; PKG: integration_tests/wasm; `xvfb-run -s \"-screen 0 1024x768x24\" raya test --timeout=60s`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -566,12 +566,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: integration_tests_wasm_pub_upgrade
-        name: integration_tests/wasm; dart pub upgrade
-        run: dart pub upgrade
+        name: integration_tests/wasm; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: integration_tests/wasm
-      - name: "integration_tests/wasm; xvfb-run -s \"-screen 0 1024x768x24\" dart test --timeout=60s"
-        run: "xvfb-run -s \"-screen 0 1024x768x24\" dart test --timeout=60s"
+      - name: "integration_tests/wasm; xvfb-run -s \"-screen 0 1024x768x24\" raya test --timeout=60s"
+        run: "xvfb-run -s \"-screen 0 1024x768x24\" raya test --timeout=60s"
         if: "always() && steps.integration_tests_wasm_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/wasm
     needs:
@@ -583,7 +583,7 @@ jobs:
       - job_006
       - job_007
   job_014:
-    name: "unit_test; linux; Dart 3.11.0; PKG: pkgs/checks_codegen; `dart run build_runner build`, `dart test`"
+    name: "unit_test; linux; Dart 3.11.0; PKG: pkgs/checks_codegen; `raya run build_runner build`, `raya test`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -604,16 +604,16 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_checks_codegen_pub_upgrade
-        name: pkgs/checks_codegen; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/checks_codegen; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/checks_codegen
-      - name: pkgs/checks_codegen; dart run build_runner build
-        run: dart run build_runner build
+      - name: pkgs/checks_codegen; raya run build_runner build
+        run: raya run build_runner build
         if: "always() && steps.pkgs_checks_codegen_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/checks_codegen
-      - name: pkgs/checks_codegen; dart test
-        run: dart test
+      - name: pkgs/checks_codegen; raya test
+        run: raya test
         if: "always() && steps.pkgs_checks_codegen_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/checks_codegen
     needs:
@@ -625,7 +625,7 @@ jobs:
       - job_006
       - job_007
   job_015:
-    name: "unit_test; linux; Dart 3.11.0; PKG: pkgs/test; `xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 0`"
+    name: "unit_test; linux; Dart 3.11.0; PKG: pkgs/test; `xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 0`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -646,12 +646,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_pub_upgrade
-        name: pkgs/test; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test
-      - name: "pkgs/test; xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 0"
-        run: "xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 0"
+      - name: "pkgs/test; xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 0"
+        run: "xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 0"
         if: "always() && steps.pkgs_test_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test
     needs:
@@ -663,7 +663,7 @@ jobs:
       - job_006
       - job_007
   job_016:
-    name: "unit_test; linux; Dart 3.11.0; PKG: pkgs/test; `xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 1`"
+    name: "unit_test; linux; Dart 3.11.0; PKG: pkgs/test; `xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 1`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -684,12 +684,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_pub_upgrade
-        name: pkgs/test; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test
-      - name: "pkgs/test; xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 1"
-        run: "xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 1"
+      - name: "pkgs/test; xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 1"
+        run: "xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 1"
         if: "always() && steps.pkgs_test_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test
     needs:
@@ -701,7 +701,7 @@ jobs:
       - job_006
       - job_007
   job_017:
-    name: "unit_test; linux; Dart 3.11.0; PKG: pkgs/test; `xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 2`"
+    name: "unit_test; linux; Dart 3.11.0; PKG: pkgs/test; `xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 2`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -722,12 +722,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_pub_upgrade
-        name: pkgs/test; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test
-      - name: "pkgs/test; xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 2"
-        run: "xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 2"
+      - name: "pkgs/test; xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 2"
+        run: "xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 2"
         if: "always() && steps.pkgs_test_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test
     needs:
@@ -739,7 +739,7 @@ jobs:
       - job_006
       - job_007
   job_018:
-    name: "unit_test; linux; Dart 3.11.0; PKG: pkgs/test; `xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 3`"
+    name: "unit_test; linux; Dart 3.11.0; PKG: pkgs/test; `xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 3`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -760,12 +760,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_pub_upgrade
-        name: pkgs/test; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test
-      - name: "pkgs/test; xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 3"
-        run: "xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 3"
+      - name: "pkgs/test; xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 3"
+        run: "xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 3"
         if: "always() && steps.pkgs_test_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test
     needs:
@@ -777,7 +777,7 @@ jobs:
       - job_006
       - job_007
   job_019:
-    name: "unit_test; linux; Dart 3.11.0; PKG: pkgs/test; `xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 4`"
+    name: "unit_test; linux; Dart 3.11.0; PKG: pkgs/test; `xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 4`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -798,12 +798,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_pub_upgrade
-        name: pkgs/test; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test
-      - name: "pkgs/test; xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 4"
-        run: "xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 4"
+      - name: "pkgs/test; xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 4"
+        run: "xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 4"
         if: "always() && steps.pkgs_test_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test
     needs:
@@ -815,7 +815,7 @@ jobs:
       - job_006
       - job_007
   job_020:
-    name: "unit_test; linux; Dart 3.11.0; PKG: pkgs/test_api; `dart test --preset travis -x browser -c kernel,exe`"
+    name: "unit_test; linux; Dart 3.11.0; PKG: pkgs/test_api; `raya test --preset travis -x browser -c kernel,exe`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -836,12 +836,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_api_pub_upgrade
-        name: pkgs/test_api; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test_api; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test_api
-      - name: "pkgs/test_api; dart test --preset travis -x browser -c kernel,exe"
-        run: "dart test --preset travis -x browser -c kernel,exe"
+      - name: "pkgs/test_api; raya test --preset travis -x browser -c kernel,exe"
+        run: "raya test --preset travis -x browser -c kernel,exe"
         if: "always() && steps.pkgs_test_api_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test_api
     needs:
@@ -853,7 +853,7 @@ jobs:
       - job_006
       - job_007
   job_021:
-    name: "unit_test; linux; Dart dev; PKG: integration_tests/regression; `dart test`"
+    name: "unit_test; linux; Dart dev; PKG: integration_tests/regression; `raya test`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -874,12 +874,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: integration_tests_regression_pub_upgrade
-        name: integration_tests/regression; dart pub upgrade
-        run: dart pub upgrade
+        name: integration_tests/regression; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: integration_tests/regression
-      - name: integration_tests/regression; dart test
-        run: dart test
+      - name: integration_tests/regression; raya test
+        run: raya test
         if: "always() && steps.integration_tests_regression_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/regression
     needs:
@@ -891,7 +891,7 @@ jobs:
       - job_006
       - job_007
   job_022:
-    name: "unit_test; linux; Dart dev; PKG: pkgs/checks; `dart test`"
+    name: "unit_test; linux; Dart dev; PKG: pkgs/checks; `raya test`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -912,12 +912,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_checks_pub_upgrade
-        name: pkgs/checks; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/checks; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/checks
-      - name: pkgs/checks; dart test
-        run: dart test
+      - name: pkgs/checks; raya test
+        run: raya test
         if: "always() && steps.pkgs_checks_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/checks
     needs:
@@ -929,7 +929,7 @@ jobs:
       - job_006
       - job_007
   job_023:
-    name: "unit_test; linux; Dart dev; PKG: pkgs/matcher; `dart test`"
+    name: "unit_test; linux; Dart dev; PKG: pkgs/matcher; `raya test`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -950,12 +950,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_matcher_pub_upgrade
-        name: pkgs/matcher; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/matcher; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/matcher
-      - name: pkgs/matcher; dart test
-        run: dart test
+      - name: pkgs/matcher; raya test
+        run: raya test
         if: "always() && steps.pkgs_matcher_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/matcher
     needs:
@@ -967,7 +967,7 @@ jobs:
       - job_006
       - job_007
   job_024:
-    name: "unit_test; linux; Dart dev; PKG: pkgs/test_core; `dart test`"
+    name: "unit_test; linux; Dart dev; PKG: pkgs/test_core; `raya test`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -988,12 +988,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_core_pub_upgrade
-        name: pkgs/test_core; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test_core; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test_core
-      - name: pkgs/test_core; dart test
-        run: dart test
+      - name: pkgs/test_core; raya test
+        run: raya test
         if: "always() && steps.pkgs_test_core_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test_core
     needs:
@@ -1005,7 +1005,7 @@ jobs:
       - job_006
       - job_007
   job_025:
-    name: "unit_test; linux; Dart dev; PKG: integration_tests/spawn_hybrid; `dart test -p chrome,vm,node`"
+    name: "unit_test; linux; Dart dev; PKG: integration_tests/spawn_hybrid; `raya test -p chrome,vm,node`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -1026,12 +1026,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: integration_tests_spawn_hybrid_pub_upgrade
-        name: integration_tests/spawn_hybrid; dart pub upgrade
-        run: dart pub upgrade
+        name: integration_tests/spawn_hybrid; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: integration_tests/spawn_hybrid
-      - name: "integration_tests/spawn_hybrid; dart test -p chrome,vm,node"
-        run: "dart test -p chrome,vm,node"
+      - name: "integration_tests/spawn_hybrid; raya test -p chrome,vm,node"
+        run: "raya test -p chrome,vm,node"
         if: "always() && steps.integration_tests_spawn_hybrid_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/spawn_hybrid
     needs:
@@ -1043,7 +1043,7 @@ jobs:
       - job_006
       - job_007
   job_026:
-    name: "unit_test; linux; Dart dev; PKG: integration_tests/wasm; `xvfb-run -s \"-screen 0 1024x768x24\" dart test --timeout=60s`"
+    name: "unit_test; linux; Dart dev; PKG: integration_tests/wasm; `xvfb-run -s \"-screen 0 1024x768x24\" raya test --timeout=60s`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -1064,12 +1064,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: integration_tests_wasm_pub_upgrade
-        name: integration_tests/wasm; dart pub upgrade
-        run: dart pub upgrade
+        name: integration_tests/wasm; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: integration_tests/wasm
-      - name: "integration_tests/wasm; xvfb-run -s \"-screen 0 1024x768x24\" dart test --timeout=60s"
-        run: "xvfb-run -s \"-screen 0 1024x768x24\" dart test --timeout=60s"
+      - name: "integration_tests/wasm; xvfb-run -s \"-screen 0 1024x768x24\" raya test --timeout=60s"
+        run: "xvfb-run -s \"-screen 0 1024x768x24\" raya test --timeout=60s"
         if: "always() && steps.integration_tests_wasm_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/wasm
     needs:
@@ -1081,7 +1081,7 @@ jobs:
       - job_006
       - job_007
   job_027:
-    name: "unit_test; linux; Dart dev; PKG: pkgs/checks_codegen; `dart run build_runner build`, `dart test`"
+    name: "unit_test; linux; Dart dev; PKG: pkgs/checks_codegen; `raya run build_runner build`, `raya test`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -1102,16 +1102,16 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_checks_codegen_pub_upgrade
-        name: pkgs/checks_codegen; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/checks_codegen; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/checks_codegen
-      - name: pkgs/checks_codegen; dart run build_runner build
-        run: dart run build_runner build
+      - name: pkgs/checks_codegen; raya run build_runner build
+        run: raya run build_runner build
         if: "always() && steps.pkgs_checks_codegen_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/checks_codegen
-      - name: pkgs/checks_codegen; dart test
-        run: dart test
+      - name: pkgs/checks_codegen; raya test
+        run: raya test
         if: "always() && steps.pkgs_checks_codegen_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/checks_codegen
     needs:
@@ -1123,7 +1123,7 @@ jobs:
       - job_006
       - job_007
   job_028:
-    name: "unit_test; linux; Dart dev; PKG: pkgs/test; `xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 0`"
+    name: "unit_test; linux; Dart dev; PKG: pkgs/test; `xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 0`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -1144,12 +1144,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_pub_upgrade
-        name: pkgs/test; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test
-      - name: "pkgs/test; xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 0"
-        run: "xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 0"
+      - name: "pkgs/test; xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 0"
+        run: "xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 0"
         if: "always() && steps.pkgs_test_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test
     needs:
@@ -1161,7 +1161,7 @@ jobs:
       - job_006
       - job_007
   job_029:
-    name: "unit_test; linux; Dart dev; PKG: pkgs/test; `xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 1`"
+    name: "unit_test; linux; Dart dev; PKG: pkgs/test; `xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 1`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -1182,12 +1182,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_pub_upgrade
-        name: pkgs/test; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test
-      - name: "pkgs/test; xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 1"
-        run: "xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 1"
+      - name: "pkgs/test; xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 1"
+        run: "xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 1"
         if: "always() && steps.pkgs_test_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test
     needs:
@@ -1199,7 +1199,7 @@ jobs:
       - job_006
       - job_007
   job_030:
-    name: "unit_test; linux; Dart dev; PKG: pkgs/test; `xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 2`"
+    name: "unit_test; linux; Dart dev; PKG: pkgs/test; `xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 2`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -1220,12 +1220,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_pub_upgrade
-        name: pkgs/test; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test
-      - name: "pkgs/test; xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 2"
-        run: "xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 2"
+      - name: "pkgs/test; xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 2"
+        run: "xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 2"
         if: "always() && steps.pkgs_test_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test
     needs:
@@ -1237,7 +1237,7 @@ jobs:
       - job_006
       - job_007
   job_031:
-    name: "unit_test; linux; Dart dev; PKG: pkgs/test; `xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 3`"
+    name: "unit_test; linux; Dart dev; PKG: pkgs/test; `xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 3`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -1258,12 +1258,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_pub_upgrade
-        name: pkgs/test; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test
-      - name: "pkgs/test; xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 3"
-        run: "xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 3"
+      - name: "pkgs/test; xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 3"
+        run: "xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 3"
         if: "always() && steps.pkgs_test_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test
     needs:
@@ -1275,7 +1275,7 @@ jobs:
       - job_006
       - job_007
   job_032:
-    name: "unit_test; linux; Dart dev; PKG: pkgs/test; `xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 4`"
+    name: "unit_test; linux; Dart dev; PKG: pkgs/test; `xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 4`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -1296,12 +1296,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_pub_upgrade
-        name: pkgs/test; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test
-      - name: "pkgs/test; xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 4"
-        run: "xvfb-run -s \"-screen 0 1024x768x24\" dart test --preset travis --total-shards 5 --shard-index 4"
+      - name: "pkgs/test; xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 4"
+        run: "xvfb-run -s \"-screen 0 1024x768x24\" raya test --preset travis --total-shards 5 --shard-index 4"
         if: "always() && steps.pkgs_test_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test
     needs:
@@ -1313,7 +1313,7 @@ jobs:
       - job_006
       - job_007
   job_033:
-    name: "unit_test; linux; Dart dev; PKG: pkgs/test_api; `dart test --preset travis -x browser -c kernel,exe`"
+    name: "unit_test; linux; Dart dev; PKG: pkgs/test_api; `raya test --preset travis -x browser -c kernel,exe`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -1334,12 +1334,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_api_pub_upgrade
-        name: pkgs/test_api; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test_api; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test_api
-      - name: "pkgs/test_api; dart test --preset travis -x browser -c kernel,exe"
-        run: "dart test --preset travis -x browser -c kernel,exe"
+      - name: "pkgs/test_api; raya test --preset travis -x browser -c kernel,exe"
+        run: "raya test --preset travis -x browser -c kernel,exe"
         if: "always() && steps.pkgs_test_api_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test_api
     needs:
@@ -1351,7 +1351,7 @@ jobs:
       - job_006
       - job_007
   job_034:
-    name: "unit_test; osx; Dart 3.11.0; PKG: pkgs/test; `dart test --preset travis --total-shards 5 --shard-index 0`"
+    name: "unit_test; osx; Dart 3.11.0; PKG: pkgs/test; `raya test --preset travis --total-shards 5 --shard-index 0`"
     runs-on: macos-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -1372,12 +1372,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_pub_upgrade
-        name: pkgs/test; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test
-      - name: "pkgs/test; dart test --preset travis --total-shards 5 --shard-index 0"
-        run: dart test --preset travis --total-shards 5 --shard-index 0
+      - name: "pkgs/test; raya test --preset travis --total-shards 5 --shard-index 0"
+        run: raya test --preset travis --total-shards 5 --shard-index 0
         if: "always() && steps.pkgs_test_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test
     needs:
@@ -1389,7 +1389,7 @@ jobs:
       - job_006
       - job_007
   job_035:
-    name: "unit_test; osx; Dart 3.11.0; PKG: pkgs/test; `dart test --preset travis --total-shards 5 --shard-index 1`"
+    name: "unit_test; osx; Dart 3.11.0; PKG: pkgs/test; `raya test --preset travis --total-shards 5 --shard-index 1`"
     runs-on: macos-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -1410,12 +1410,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_pub_upgrade
-        name: pkgs/test; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test
-      - name: "pkgs/test; dart test --preset travis --total-shards 5 --shard-index 1"
-        run: dart test --preset travis --total-shards 5 --shard-index 1
+      - name: "pkgs/test; raya test --preset travis --total-shards 5 --shard-index 1"
+        run: raya test --preset travis --total-shards 5 --shard-index 1
         if: "always() && steps.pkgs_test_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test
     needs:
@@ -1427,7 +1427,7 @@ jobs:
       - job_006
       - job_007
   job_036:
-    name: "unit_test; osx; Dart 3.11.0; PKG: pkgs/test; `dart test --preset travis --total-shards 5 --shard-index 2`"
+    name: "unit_test; osx; Dart 3.11.0; PKG: pkgs/test; `raya test --preset travis --total-shards 5 --shard-index 2`"
     runs-on: macos-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -1448,12 +1448,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_pub_upgrade
-        name: pkgs/test; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test
-      - name: "pkgs/test; dart test --preset travis --total-shards 5 --shard-index 2"
-        run: dart test --preset travis --total-shards 5 --shard-index 2
+      - name: "pkgs/test; raya test --preset travis --total-shards 5 --shard-index 2"
+        run: raya test --preset travis --total-shards 5 --shard-index 2
         if: "always() && steps.pkgs_test_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test
     needs:
@@ -1465,7 +1465,7 @@ jobs:
       - job_006
       - job_007
   job_037:
-    name: "unit_test; osx; Dart 3.11.0; PKG: pkgs/test; `dart test --preset travis --total-shards 5 --shard-index 3`"
+    name: "unit_test; osx; Dart 3.11.0; PKG: pkgs/test; `raya test --preset travis --total-shards 5 --shard-index 3`"
     runs-on: macos-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -1486,12 +1486,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_pub_upgrade
-        name: pkgs/test; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test
-      - name: "pkgs/test; dart test --preset travis --total-shards 5 --shard-index 3"
-        run: dart test --preset travis --total-shards 5 --shard-index 3
+      - name: "pkgs/test; raya test --preset travis --total-shards 5 --shard-index 3"
+        run: raya test --preset travis --total-shards 5 --shard-index 3
         if: "always() && steps.pkgs_test_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test
     needs:
@@ -1503,7 +1503,7 @@ jobs:
       - job_006
       - job_007
   job_038:
-    name: "unit_test; osx; Dart 3.11.0; PKG: pkgs/test; `dart test --preset travis --total-shards 5 --shard-index 4`"
+    name: "unit_test; osx; Dart 3.11.0; PKG: pkgs/test; `raya test --preset travis --total-shards 5 --shard-index 4`"
     runs-on: macos-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -1524,12 +1524,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_pub_upgrade
-        name: pkgs/test; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test
-      - name: "pkgs/test; dart test --preset travis --total-shards 5 --shard-index 4"
-        run: dart test --preset travis --total-shards 5 --shard-index 4
+      - name: "pkgs/test; raya test --preset travis --total-shards 5 --shard-index 4"
+        run: raya test --preset travis --total-shards 5 --shard-index 4
         if: "always() && steps.pkgs_test_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test
     needs:
@@ -1541,7 +1541,7 @@ jobs:
       - job_006
       - job_007
   job_039:
-    name: "unit_test; windows; Dart 3.11.0; PKG: integration_tests/spawn_hybrid; `dart test -p chrome,vm,node`"
+    name: "unit_test; windows; Dart 3.11.0; PKG: integration_tests/spawn_hybrid; `raya test -p chrome,vm,node`"
     runs-on: windows-latest
     steps:
       - name: Setup Dart SDK
@@ -1552,12 +1552,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: integration_tests_spawn_hybrid_pub_upgrade
-        name: integration_tests/spawn_hybrid; dart pub upgrade
-        run: dart pub upgrade
+        name: integration_tests/spawn_hybrid; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: integration_tests/spawn_hybrid
-      - name: "integration_tests/spawn_hybrid; dart test -p chrome,vm,node"
-        run: "dart test -p chrome,vm,node"
+      - name: "integration_tests/spawn_hybrid; raya test -p chrome,vm,node"
+        run: "raya test -p chrome,vm,node"
         if: "always() && steps.integration_tests_spawn_hybrid_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/spawn_hybrid
     needs:
@@ -1569,7 +1569,7 @@ jobs:
       - job_006
       - job_007
   job_040:
-    name: "unit_test; windows; Dart 3.11.0; PKG: integration_tests/wasm; `dart test --timeout=60s`"
+    name: "unit_test; windows; Dart 3.11.0; PKG: integration_tests/wasm; `raya test --timeout=60s`"
     runs-on: windows-latest
     steps:
       - name: Setup Dart SDK
@@ -1580,12 +1580,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: integration_tests_wasm_pub_upgrade
-        name: integration_tests/wasm; dart pub upgrade
-        run: dart pub upgrade
+        name: integration_tests/wasm; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: integration_tests/wasm
-      - name: "integration_tests/wasm; dart test --timeout=60s"
-        run: "dart test --timeout=60s"
+      - name: "integration_tests/wasm; raya test --timeout=60s"
+        run: "raya test --timeout=60s"
         if: "always() && steps.integration_tests_wasm_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/wasm
     needs:
@@ -1597,7 +1597,7 @@ jobs:
       - job_006
       - job_007
   job_041:
-    name: "unit_test; windows; Dart 3.11.0; PKG: pkgs/test; `dart test --preset travis --total-shards 5 --shard-index 0`"
+    name: "unit_test; windows; Dart 3.11.0; PKG: pkgs/test; `raya test --preset travis --total-shards 5 --shard-index 0`"
     runs-on: windows-latest
     steps:
       - name: Setup Dart SDK
@@ -1608,12 +1608,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_pub_upgrade
-        name: pkgs/test; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test
-      - name: "pkgs/test; dart test --preset travis --total-shards 5 --shard-index 0"
-        run: dart test --preset travis --total-shards 5 --shard-index 0
+      - name: "pkgs/test; raya test --preset travis --total-shards 5 --shard-index 0"
+        run: raya test --preset travis --total-shards 5 --shard-index 0
         if: "always() && steps.pkgs_test_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test
     needs:
@@ -1625,7 +1625,7 @@ jobs:
       - job_006
       - job_007
   job_042:
-    name: "unit_test; windows; Dart 3.11.0; PKG: pkgs/test; `dart test --preset travis --total-shards 5 --shard-index 1`"
+    name: "unit_test; windows; Dart 3.11.0; PKG: pkgs/test; `raya test --preset travis --total-shards 5 --shard-index 1`"
     runs-on: windows-latest
     steps:
       - name: Setup Dart SDK
@@ -1636,12 +1636,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_pub_upgrade
-        name: pkgs/test; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test
-      - name: "pkgs/test; dart test --preset travis --total-shards 5 --shard-index 1"
-        run: dart test --preset travis --total-shards 5 --shard-index 1
+      - name: "pkgs/test; raya test --preset travis --total-shards 5 --shard-index 1"
+        run: raya test --preset travis --total-shards 5 --shard-index 1
         if: "always() && steps.pkgs_test_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test
     needs:
@@ -1653,7 +1653,7 @@ jobs:
       - job_006
       - job_007
   job_043:
-    name: "unit_test; windows; Dart 3.11.0; PKG: pkgs/test; `dart test --preset travis --total-shards 5 --shard-index 2`"
+    name: "unit_test; windows; Dart 3.11.0; PKG: pkgs/test; `raya test --preset travis --total-shards 5 --shard-index 2`"
     runs-on: windows-latest
     steps:
       - name: Setup Dart SDK
@@ -1664,12 +1664,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_pub_upgrade
-        name: pkgs/test; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test
-      - name: "pkgs/test; dart test --preset travis --total-shards 5 --shard-index 2"
-        run: dart test --preset travis --total-shards 5 --shard-index 2
+      - name: "pkgs/test; raya test --preset travis --total-shards 5 --shard-index 2"
+        run: raya test --preset travis --total-shards 5 --shard-index 2
         if: "always() && steps.pkgs_test_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test
     needs:
@@ -1681,7 +1681,7 @@ jobs:
       - job_006
       - job_007
   job_044:
-    name: "unit_test; windows; Dart 3.11.0; PKG: pkgs/test; `dart test --preset travis --total-shards 5 --shard-index 3`"
+    name: "unit_test; windows; Dart 3.11.0; PKG: pkgs/test; `raya test --preset travis --total-shards 5 --shard-index 3`"
     runs-on: windows-latest
     steps:
       - name: Setup Dart SDK
@@ -1692,12 +1692,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_pub_upgrade
-        name: pkgs/test; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test
-      - name: "pkgs/test; dart test --preset travis --total-shards 5 --shard-index 3"
-        run: dart test --preset travis --total-shards 5 --shard-index 3
+      - name: "pkgs/test; raya test --preset travis --total-shards 5 --shard-index 3"
+        run: raya test --preset travis --total-shards 5 --shard-index 3
         if: "always() && steps.pkgs_test_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test
     needs:
@@ -1709,7 +1709,7 @@ jobs:
       - job_006
       - job_007
   job_045:
-    name: "unit_test; windows; Dart 3.11.0; PKG: pkgs/test; `dart test --preset travis --total-shards 5 --shard-index 4`"
+    name: "unit_test; windows; Dart 3.11.0; PKG: pkgs/test; `raya test --preset travis --total-shards 5 --shard-index 4`"
     runs-on: windows-latest
     steps:
       - name: Setup Dart SDK
@@ -1720,12 +1720,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs_test_pub_upgrade
-        name: pkgs/test; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/test; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/test
-      - name: "pkgs/test; dart test --preset travis --total-shards 5 --shard-index 4"
-        run: dart test --preset travis --total-shards 5 --shard-index 4
+      - name: "pkgs/test; raya test --preset travis --total-shards 5 --shard-index 4"
+        run: raya test --preset travis --total-shards 5 --shard-index 4
         if: "always() && steps.pkgs_test_pub_upgrade.conclusion == 'success'"
         working-directory: pkgs/test
     needs:
@@ -1737,7 +1737,7 @@ jobs:
       - job_006
       - job_007
   job_046:
-    name: "unit_test; windows; Dart dev; PKG: integration_tests/spawn_hybrid; `dart test -p chrome,vm,node`"
+    name: "unit_test; windows; Dart dev; PKG: integration_tests/spawn_hybrid; `raya test -p chrome,vm,node`"
     runs-on: windows-latest
     steps:
       - name: Setup Dart SDK
@@ -1748,12 +1748,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: integration_tests_spawn_hybrid_pub_upgrade
-        name: integration_tests/spawn_hybrid; dart pub upgrade
-        run: dart pub upgrade
+        name: integration_tests/spawn_hybrid; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: integration_tests/spawn_hybrid
-      - name: "integration_tests/spawn_hybrid; dart test -p chrome,vm,node"
-        run: "dart test -p chrome,vm,node"
+      - name: "integration_tests/spawn_hybrid; raya test -p chrome,vm,node"
+        run: "raya test -p chrome,vm,node"
         if: "always() && steps.integration_tests_spawn_hybrid_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/spawn_hybrid
     needs:
@@ -1765,7 +1765,7 @@ jobs:
       - job_006
       - job_007
   job_047:
-    name: "unit_test; windows; Dart dev; PKG: integration_tests/wasm; `dart test --timeout=60s`"
+    name: "unit_test; windows; Dart dev; PKG: integration_tests/wasm; `raya test --timeout=60s`"
     runs-on: windows-latest
     steps:
       - name: Setup Dart SDK
@@ -1776,12 +1776,12 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: integration_tests_wasm_pub_upgrade
-        name: integration_tests/wasm; dart pub upgrade
-        run: dart pub upgrade
+        name: integration_tests/wasm; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: integration_tests/wasm
-      - name: "integration_tests/wasm; dart test --timeout=60s"
-        run: "dart test --timeout=60s"
+      - name: "integration_tests/wasm; raya test --timeout=60s"
+        run: "raya test --timeout=60s"
         if: "always() && steps.integration_tests_wasm_pub_upgrade.conclusion == 'success'"
         working-directory: integration_tests/wasm
     needs:

@@ -29,11 +29,11 @@ jobs:
         with:
           sdk: dev
       - name: Install dependencies
-        run: dart pub upgrade
+        run: raya pub upgrade
       - name: Verify formatting
-        run: dart format --output=none --set-exit-if-changed .
+        run: raya format --output=none --set-exit-if-changed .
       - name: Analyze project source
-        run: dart analyze --fatal-infos
+        run: raya analyze --fatal-infos
   test:
     runs-on: ${{ matrix.os }}
     strategy:
@@ -46,6 +46,6 @@ jobs:
         with:
           sdk: ${{ matrix.sdk }}
       - name: Install dependencies
-        run: dart pub upgrade
+        run: raya pub upgrade
       - name: Run Tests
-        run: dart test
+        run: raya test

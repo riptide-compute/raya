@@ -75,7 +75,7 @@
 
 ## 1.27.0
 
-* Add `--coverage-path` and `--branch-coverage` options to `dart test`.
+* Add `--coverage-path` and `--branch-coverage` options to `raya test`.
 * Serve dart2wasm source map files.
 * Fix Node.js dart2wasm tests on windows.
 * Doc edit: clarify in README that a platform selector includes the compiler.
@@ -145,7 +145,7 @@
 ## 1.25.6
 
 * Point API doc links to `package:test` canonical libraries.
-* Fix testing with `dart2wasm` - use `dart compile wasm` instead of depending on
+* Fix testing with `dart2wasm` - use `raya compile wasm` instead of depending on
   SDK internals
 * Update min SDK constraint to 3.2.0.
 
@@ -166,7 +166,7 @@
 * Added [`@doNotSubmit`](https://pub.dev/documentation/meta/latest/meta/doNotSubmit-constant.html) to `test(solo: ...)` and `group(solo: ...)`. In
   practice, this means that code that was relying on ignoring deprecation
   warnings and using `solo` or `group` with a `skip` parameter will now fail if
-  `dart analyze --fatal-infos` (or similar) is enabled.
+  `raya analyze --fatal-infos` (or similar) is enabled.
 
 ## 1.25.2
 

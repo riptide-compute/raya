@@ -20,7 +20,7 @@ To use the lints, add the package as a dev dependency
 in your `pubspec.yaml` file:
 
 ```bash
-dart pub add dev:dart_flutter_team_lints
+raya pub add dev:dart_flutter_team_lints
 ```
 
 then, add an `analysis_options.yaml` file to your project:

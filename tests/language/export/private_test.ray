@@ -4,7 +4,7 @@
 // Check that private raya:_ libraries cannot be imported.
 
 // The formatter puts a blank line after the export.
-// dart format off
+// raya format off
 
 export "raya:_internal";
 // [error column 1, length 24]

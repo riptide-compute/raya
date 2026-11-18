@@ -36,7 +36,7 @@ The logic for serializing `arb` message files into data files.
 ## Example
 Add `package:messages` to your dependencies:
 ```bash
-dart pub add messages
+raya pub add messages
 ```
 
 Given translation message files in two languages:
@@ -67,7 +67,7 @@ This translated file was created by a translator given the reference `en.arb`.
 ```
 you can then run
 
-`dart run messages`
+`raya run messages`
 
 This will generate both code to call your messages, as well as data files which will be shipped with your application. You can then use these generated files by importing the generated files:
 

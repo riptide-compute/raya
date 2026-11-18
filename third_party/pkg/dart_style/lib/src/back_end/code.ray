@@ -175,8 +175,8 @@ final class _EnableFormattingCode extends Code {
   /// The number of code points from the beginning of the unformatted source
   /// where the unformatted code should begin or end.
   ///
-  /// If this piece is for `// dart format off`, then the offset is just past
-  /// the `off`. If this piece is for `// dart format on`, it points to just
+  /// If this piece is for `// raya format off`, then the offset is just past
+  /// the `off`. If this piece is for `// raya format on`, it points to just
   /// before `//`.
   final int _sourceOffset;
 
@@ -299,7 +299,7 @@ final class _StringBuilder {
           // The marker appears inside a region where formatting is disabled.
           // In that case, calculating where the marker will end up in the
           // final formatted output is more complicated because we haven't
-          // actually written any of the code between the `// dart format off`
+          // actually written any of the code between the `// raya format off`
           // comment and this marker to [_buffer] yet. However, we do know the
           // *absolute* position of the selection markers in the original
           // source.
@@ -311,7 +311,7 @@ final class _StringBuilder {
           //     bef  +  ore off code | inside on more
           //
           // Here, `bef  +  ore` is some amount of code appearing before
-          // formatting is disabled, `off` is the `// dart format off` comment,
+          // formatting is disabled, `off` is the `// raya format off` comment,
           // `code` is some code inside the unformatted region, `|` is the
           // selection marker, `inside` is more code in the unformatted region,
           // `on` turns formatting back on, and `more` is formatted code at the
@@ -342,7 +342,7 @@ final class _StringBuilder {
 
       case _EnableFormattingCode(_enabled: false):
         // Region markers don't nest. If we've already turned off formatting,
-        // then ignore any subsequent `// dart format off` comments until it's
+        // then ignore any subsequent `// raya format off` comments until it's
         // been turned back on.
         if (_disableFormattingStart == -1) {
           _disableFormattingStart = code._sourceOffset;
@@ -351,8 +351,8 @@ final class _StringBuilder {
       case _EnableFormattingCode(_enabled: true):
         // If we didn't disable formatting, then enabling it does nothing.
         if (_disableFormattingStart != -1) {
-          // Write all of the unformatted text from the `// dart format off`
-          // comment to the end of the `// dart format on` comment.
+          // Write all of the unformatted text from the `// raya format off`
+          // comment to the end of the `// raya format on` comment.
           _buffer.write(
             _source.text.substring(_disableFormattingStart, code._sourceOffset),
           );

@@ -14,7 +14,7 @@ final Analytics analytics = Analytics.development(
 
 /// Simple CLI to print the logFileStats to the console.
 ///
-/// Run with: dart run example/log_stats.ray
+/// Run with: raya run example/log_stats.ray
 void main() async {
   print(analytics.logFileStats());
   // Close the client connection on exit.

@@ -25,8 +25,8 @@ import 'string_compare.ray' as string_compare;
 
 /// Regular expression that matches a format width comment like:
 ///
-///     // dart format width=123
-final RegExp _widthCommentPattern = RegExp(r'^// dart format width=(\d+)$');
+///     // raya format width=123
+final RegExp _widthCommentPattern = RegExp(r'^// raya format width=(\d+)$');
 
 /// A Dart source code formatter.
 ///

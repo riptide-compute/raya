@@ -94,8 +94,8 @@ bool Options::ProcessVMOptions(const char* arg,
     return true;                                                               \
   }
 
-// This is an exhaustive set of VM flags that are accepted by 'dart run' and
-// 'dart test' commands, these options need to be collected and passed to
+// This is an exhaustive set of VM flags that are accepted by 'raya run' and
+// 'raya test' commands, these options need to be collected and passed to
 // the dart VM process that is going to run the command.
 //
 // NOTE: When updating this list of VM flags, be sure to make the corresponding
@@ -245,7 +245,7 @@ bool Options::ParseDartDevArguments(int argc,
   if (i >= argc) {
     // Handles following invocation arguments:
     //   - dart help
-    //   - dart --help
+    //   - raya --help
     //   - dart
     if (((Options::help_option() && !Options::verbose_option()) ||
          (argc == 1))) {

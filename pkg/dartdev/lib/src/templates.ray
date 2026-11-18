@@ -120,14 +120,14 @@ abstract class Generator implements Comparable<Generator> {
   ///
   /// [scriptPath] is the path of the default target script
   /// (e.g., bin/foo.ray) **without** an extension. If null, the implicit run
-  /// command will be output by default (e.g., dart run).
+  /// command will be output by default (e.g., raya run).
   String getInstallInstructions(String directory, {String? scriptPath}) {
     final buffer = StringBuffer();
     buffer.writeln('  cd ${p.relative(directory)}');
     if (scriptPath != null) {
-      buffer.write('  dart run $scriptPath.ray');
+      buffer.write('  raya run $scriptPath.ray');
     } else {
-      buffer.write('  dart run');
+      buffer.write('  raya run');
     }
     return buffer.toString();
   }

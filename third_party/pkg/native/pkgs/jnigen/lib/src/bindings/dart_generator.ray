@@ -192,9 +192,9 @@ const _\$jniVersionCheck =
     $_jni.JniVersionCheck($jniMajorVersion, $jniMinorVersion);
 ''';
 
-  /// Run dart format command on [path].
+  /// Run raya format command on [path].
   Future<void> _runDartFormat(String path) async {
-    log.info('Running dart format...');
+    log.info('Running raya format...');
     final formatRes = await Process.run(dartExecutable, ['format', path]);
     // if negative exit code, likely due to an interrupt.
     if (formatRes.exitCode > 0) {

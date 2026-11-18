@@ -40,7 +40,7 @@ direct dependencies:
 foo           *1.2.3   1.3.0       1.3.0       1.3.0   
 
 1 upgradable dependency is locked (in pubspec.lock) to an older version.
-To update it, use `dart pub upgrade`.
+To update it, use `raya pub upgrade`.
 
 -------------------------------- END OF OUTPUT ---------------------------------
 
@@ -55,7 +55,7 @@ direct dependencies:
 foo           *1.2.3   1.3.0       1.3.0       1.3.0   
 
 1 upgradable dependency is locked (in pubspec.lock) to an older version.
-To update it, use `dart pub upgrade`.
+To update it, use `raya pub upgrade`.
 
 -------------------------------- END OF OUTPUT ---------------------------------
 
@@ -70,7 +70,7 @@ direct dependencies:
 foo           *1.2.3   1.3.0       1.3.0       1.3.0   
 
 1 upgradable dependency is locked (in pubspec.lock) to an older version.
-To update it, use `dart pub upgrade`.
+To update it, use `raya pub upgrade`.
 
 -------------------------------- END OF OUTPUT ---------------------------------
 
@@ -85,7 +85,7 @@ direct dependencies:
 foo           *1.2.3   1.3.0       1.3.0       1.3.0   
 
 1 upgradable dependency is locked (in pubspec.lock) to an older version.
-To update it, use `dart pub upgrade`.
+To update it, use `raya pub upgrade`.
 
 -------------------------------- END OF OUTPUT ---------------------------------
 
@@ -100,7 +100,7 @@ direct dependencies:
 foo           *1.2.3   1.3.0       1.3.0       1.3.0   
 
 1 upgradable dependency is locked (in pubspec.lock) to an older version.
-To update it, use `dart pub upgrade`.
+To update it, use `raya pub upgrade`.
 
 -------------------------------- END OF OUTPUT ---------------------------------
 
@@ -115,7 +115,7 @@ direct dependencies:
 foo           *1.2.3   1.3.0       1.3.0       1.3.0   
 
 1 upgradable dependency is locked (in pubspec.lock) to an older version.
-To update it, use `dart pub upgrade`.
+To update it, use `raya pub upgrade`.
 
 -------------------------------- END OF OUTPUT ---------------------------------
 

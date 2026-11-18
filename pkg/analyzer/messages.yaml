@@ -4,7 +4,7 @@
 
 # Run
 #
-#     dart run pkg/analyzer/tool/messages/generate.ray
+#     raya run pkg/analyzer/tool/messages/generate.ray
 #
 # to regenerate messages after having edited this file.
 
@@ -396,7 +396,7 @@ AnalysisOptionsWarningCode:
 
       If the URI is correct but the package isn't a dependency, add a
       `dev_dependency` for the package to the `pubspec.yaml` file and run
-      `dart pub get` or `flutter pub get`.
+      `raya pub get` or `flutter pub get`.
     comment: |-
       An error code indicating a specified include file could not be found.
   incompatibleLint:

@@ -90,7 +90,7 @@ class KernelAssetAbsolutePath implements KernelAssetPath {
 /// 2. The `.kernel` file when executing from a kernel file.
 /// 3. The `.aotsnapshot` file when executing from an AOT snapshot with the Dart
 ///    AOT runtime.
-/// 4. The executable when executing a Dart app compiled with `dart compile exe`
+/// 4. The executable when executing a Dart app compiled with `raya compile exe`
 ///    to a single file.
 ///
 /// Note when writing your own embedder, make sure the `Dart_CreateIsolateGroup`

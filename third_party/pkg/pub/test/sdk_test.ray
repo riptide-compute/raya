@@ -206,7 +206,7 @@ Because myapp depends on foo from sdk which doesn't exist (unknown SDK "unknown"
               Because myapp depends on foo from sdk which doesn't exist (the
                 Flutter SDK is not available), version solving failed.
 
-              Flutter users should use `flutter pub` instead of `dart pub`.
+              Flutter users should use `flutter pub` instead of `raya pub`.
             """),
             exitCode: exit_codes.UNAVAILABLE,
           );
@@ -339,7 +339,7 @@ Because myapp depends on foo from sdk which doesn't exist (unknown SDK "unknown"
 
              You can try the following suggestion to make the pubspec resolve:
 
-             * Try updating the following constraints: dart pub add
+             * Try updating the following constraints: raya pub add
                foo:'{"version":"^0.0.1","sdk":"dart"}'
             '''),
           );

@@ -77,7 +77,7 @@ These tests require the assets be built. Build these locally with:
 ./tools/build.py -m release -a x64 dartpad
 ```
 
-And run tests locally with `dart test`, see `dart_test.yaml` for details on the
+And run tests locally with `raya test`, see `dart_test.yaml` for details on the
 configuration.
 
 To run Flutter specific tests you also run:

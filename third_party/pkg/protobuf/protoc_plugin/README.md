@@ -33,7 +33,7 @@ sure you have the latest version of Dart installed.
 **The recommended way** is to activate the latest published version of the
 plugin:
 
-    $ dart pub global activate protoc_plugin
+    $ raya pub global activate protoc_plugin
 
 Make sure you have `~/.pub-cache/bin` in your `PATH`.
 
@@ -42,7 +42,7 @@ in your `PATH`.
 
 **To build from the source:**
 
-- Run `dart pub get` in `protoc_plugin` directory
+- Run `raya pub get` in `protoc_plugin` directory
 - Add `protoc_plugin/bin` to your `PATH`, or pass the path to
   `protoc_plugin/bin/protoc-gen-dart` to `protoc`'s `--plugin` option.
 
@@ -51,8 +51,8 @@ The `protoc-gen-dart` executable is a Dart script and requires presence of
 
 **To build a standalone executable from the source:**
 
-- Run `dart pub get` in `protoc_plugin`
-- Build standalone executable with `dart compile exe bin/protoc_plugin.ray` in
+- Run `raya pub get` in `protoc_plugin`
+- Build standalone executable with `raya compile exe bin/protoc_plugin.ray` in
   `protoc_plugin`
 
 The generated executable does not require a `dart` executable to run. You
@@ -158,7 +158,7 @@ Here are some ways to get protoc:
 If the version installed this way doesn't work, an alternative is to
 [compile protoc from source](https://developers.google.com/protocol-buffers/docs/downloads).
 
-Remember to run the tests. That is as easy as `dart pub get` and then `make
+Remember to run the tests. That is as easy as `raya pub get` and then `make
 run-tests`.
 
 ## Useful references

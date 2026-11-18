@@ -40,11 +40,11 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pub-cache-
 
-      - run: dart pub get
+      - run: raya pub get
 
-      - run: dart analyze --fatal-infos
+      - run: raya analyze --fatal-infos
 
-      - run: dart format --output=none --set-exit-if-changed .
+      - run: raya format --output=none --set-exit-if-changed .
         if: ${{ matrix.sdk == 'stable' }}
 
-      - run: dart test
+      - run: raya test

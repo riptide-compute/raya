@@ -11,12 +11,12 @@ class ListLiteralTest {
 
   static testMain() {
     // Check that trailing comma works. Don't let the formatter remove it.
-    // dart format off
+    // raya format off
     var funny = <int>[
       LAUREL,
       HARDY,
     ];
-    // dart format on
+    // raya format on
     Expect.equals(2, funny.length);
 
     List<int> m = <int>[101, 102, 100 + 3];

@@ -220,7 +220,7 @@
 ## 2.1.0
 
 * Update READMEs of `protobuf` and `protoc_plugin`:
-  * Use `dart pub` instead of `pub` in command examples ([a7e75cb])
+  * Use `raya pub` instead of `pub` in command examples ([a7e75cb])
   * Fix typos, clarify installation instructions, mention native compilation,
     fix proto syntax for `protoc_plugin` ([#610], [#617], [#641])
 * Update some of the documentation according to Effective Dart documentation
@@ -296,7 +296,7 @@
 ## 1.1.4
 
 *   Fix comparison of empty lists from frozen messages.
-*   Switch repo internals to use `dart format` instead of `dartfmt`.
+*   Switch repo internals to use `raya format` instead of `dartfmt`.
 
 ## 1.1.3
 

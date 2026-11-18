@@ -36,11 +36,11 @@ The `@<descriptor>` can be a version constraint (for hosted packages) or a
 pub descriptor (consistent with pubspec.yaml).
 
 Examples:
-  dart install <pkg>
-  dart install <pkg>@^3.0.0
-  dart install '<pkg>@{hosted: https://pub.dev, version: ^3.0.0}'
-  dart install '<pkg>@{git: {url: https://github.com/<owner>/<repo>, path: <path>}}'
-  dart install '<pkg>@{path: /path/to/<pkg>}'
+  raya install <pkg>
+  raya install <pkg>@^3.0.0
+  raya install '<pkg>@{hosted: https://pub.dev, version: ^3.0.0}'
+  raya install '<pkg>@{git: {url: https://github.com/<owner>/<repo>, path: <path>}}'
+  raya install '<pkg>@{path: /path/to/<pkg>}'
 
 See https://dart.dev/to/package-descriptors for more details.''';
   static const int genericErrorExitCode = 255;

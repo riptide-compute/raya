@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 /// Constants for use in metadata annotations to provide hints to dart2js,
-/// which is the compiler used by `dart compile js`.
+/// which is the compiler used by `raya compile js`.
 ///
 /// This is an experimental feature and not expected to be useful except for low
 /// level framework authors.

@@ -39,7 +39,7 @@ For more information about topics, visit
 
 ## Where these lints are used
 
-When creating a new Dart project using the [`dart create`][dart create] command,
+When creating a new Dart project using the [`raya create`][raya create] command,
 the `recommended` set of lints from `package:lints` is enabled by default.
 
 When uploading a package to the [pub.dev] package repository, packages are
@@ -47,7 +47,7 @@ When uploading a package to the [pub.dev] package repository, packages are
 
 ## Enabling the lints
 
-For new apps created with `dart create` the `recommended` set of lints are
+For new apps created with `raya create` the `recommended` set of lints are
 enabled by default.
 
 For existing apps or packages, you can enable these lints via:
@@ -55,7 +55,7 @@ For existing apps or packages, you can enable these lints via:
 1.  In a terminal, located at the root of your package, run this command:
 
     ```terminal
-    dart pub add dev:lints
+    raya pub add dev:lints
     ```
 
 2.  Create a new `analysis_options.yaml` file, next to the pubspec, that
@@ -76,7 +76,7 @@ For existing apps or packages, you can enable these lints via:
 To upgrade to the latest version of the lint set, run:
 
 ```
-dart pub add dev:lints
+raya pub add dev:lints
 ```
 
 ## Customizing the predefined lint sets
@@ -105,7 +105,7 @@ we know to write Dart code. The process we use is:
 See [rules.md](https://github.com/dart-lang/core/blob/main/pkgs/lints/rules.md)
 for a list of rules that make up the core and recommended rule sets.
 
-[dart create]: https://dart.dev/tools/dart-create
+[raya create]: https://dart.dev/tools/dart-create
 [scoring]: https://pub.dev/help/scoring
 [customizing static analysis]: https://dart.dev/tools/analysis
 [rules]: https://dart.dev/tools/linter-rules

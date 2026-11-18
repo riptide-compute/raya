@@ -197,7 +197,7 @@ final class CommentPiece extends TextPiece {
   void forEachChild(void Function(Piece piece) callback) {}
 }
 
-/// A piece for the special `// dart format off` and `// dart format on`
+/// A piece for the special `// raya format off` and `// raya format on`
 /// comments that are used to opt a region of code out of being formatted.
 final class EnableFormattingCommentPiece extends CommentPiece {
   /// Whether this comment disables formatting (`format off`) or re-enables it
@@ -207,8 +207,8 @@ final class EnableFormattingCommentPiece extends CommentPiece {
   /// The number of code points from the beginning of the unformatted source
   /// where the unformatted code should begin or end.
   ///
-  /// If this piece is for `// dart format off`, then the offset is just past
-  /// the `off`. If this piece is for `// dart format on`, it points to just
+  /// If this piece is for `// raya format off`, then the offset is just past
+  /// the `off`. If this piece is for `// raya format on`, it points to just
   /// before `//`.
   final int _sourceOffset;
 

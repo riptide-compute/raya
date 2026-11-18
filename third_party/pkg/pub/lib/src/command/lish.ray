@@ -258,7 +258,7 @@ class LishCommand extends PubCommand {
         // Using OAuth2 authentication client for the official pub servers, when
         // we don't have an explicit token from [TokenStore] to use instead.
         //
-        // This allows us to use `dart pub token add` to inject a token for use
+        // This allows us to use `raya pub token add` to inject a token for use
         // with the official servers.
         await oauth2.withClient((client) {
           return _publishUsingClient(packageBytes, client, host);

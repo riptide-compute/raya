@@ -12,24 +12,24 @@ import "package:expect/expect.ray";
 void main() async {
   asyncStart();
   // Retain the whitespace, and lack of whitespace, between `?` and `.`.
-  // dart format off
+  // raya format off
   var cList = <C>[
     ? .cn, ?.cn, ? .c1, ?.c2,
     ? .getNone(), ?.getNone(), ? .getSome(3), ?.getSome(4),
   ];
-  // dart format on
+  // raya format on
   Expect.listEquals([c1, c2, c3, c4], cList);
 
-  // dart format off
+  // raya format off
   var eList = <E>[
     ? .vn(), ?.vn(), ? .v1(), ?.v2(),
     ? .en, ?.en, ? .e3, ?.e4,
     ? .getNone(), ?.getNone(), ? .getSome(5), ?.getSome(6),
   ];
-  // dart format on
+  // raya format on
   Expect.listEquals([e1, e2, e3, e4, e5, e6], eList);
 
-  // dart format off
+  // raya format off
   var cMap = <C, C>{
     ? .getNone(): c0,
     ?.getNone(): c0,
@@ -56,7 +56,7 @@ void main() async {
     ? .getSome(7): ?.getSome(7),
     ?.getSome(8): ?.getSome(8),
   };
-  // dart format on
+  // raya format on
   Expect.mapEquals({
     c1: c1,
     c2: c2,
@@ -68,7 +68,7 @@ void main() async {
     c8: c8,
   }, cMap);
 
-  // dart format off
+  // raya format off
   var eMap = <E, E>{
     ? .getNone(): e0,
     ?.getNone(): e0,
@@ -95,7 +95,7 @@ void main() async {
     ? .getSome(7): ?.getSome(7),
     ?.getSome(8): ?.getSome(8),
   };
-  // dart format on
+  // raya format on
   Expect.mapEquals({
     e1: e1,
     e2: e2,
@@ -107,33 +107,33 @@ void main() async {
     e8: e8,
   }, cMap);
 
-  // dart format off
+  // raya format off
   var cSet = <C>{
      ? .cn, ?.cn, ? .c1, ?.c2,
      ? .getNone(), ?.getNone(), ? .getSome(3), ?.getSome(4),
   };
-  // dart format on
+  // raya format on
   Expect.setEquals({c1, c2, c3, c4}, cSet);
 
-  // dart format off
+  // raya format off
   var eSet = <E>{
      ? .vn(), ?.vn(), ? .v1(), ?.v2(),
      ? .en, ?.en, ? .e3, ?.e4,
      ? .getNone(), ?.getNone(), ? .getSome(5), ?.getSome(6),
   };
-  // dart format on
+  // raya format on
   Expect.setEquals({e1, e2, e3, e4, e5, e6}, eSet);
 
   // -- Constant collections.
 
-  // dart format off
+  // raya format off
   const ccList = <C>[
     ? .cn, ?.cn, ? .c1, ?.c1,
   ];
-  // dart format on
+  // raya format on
   Expect.listEquals([c1, c1], ccList);
 
-  // dart format off
+  // raya format off
   const ccMap = <C, C> {
     ? .cn: c0,
     ?.cn: c0,
@@ -148,10 +148,10 @@ void main() async {
     ?.c5: ?.c5,
     ? .c6: ? .c6,
   };
-  // dart format on
+  // raya format on
   Expect.mapEquals({c1: c1, c2: c2, c3: c3, c4: c4, c5: c5, c6: c6}, ccMap);
 
-  // dart format off
+  // raya format off
   const ceMap = <E, E> {
     ? .vn(): e0,
     ?.vn(): e0,
@@ -170,28 +170,28 @@ void main() async {
     ? .v5(): ? .v5(),
     ?.v6(): ?.v6(),
   };
-  // dart format on
+  // raya format on
   Expect.mapEquals({e1: e1, e2: e2, e3: e3, e4: e4, e5: e5, e6: e6}, ceMap);
 
-  // dart format off
+  // raya format off
   const ccSet = <C>{
      ? .cn, ?.cn, ? .c1, ?.c2,
   };
-  // dart format on
+  // raya format on
   Expect.setEquals({c1, c2}, ccSet);
 
-  // dart format off
+  // raya format off
   const ceSet = <E>{
      ? .vn(), ?.vn(), ? .v1(), ?.v2(),
      ? .en, ?.en, ? .e3, ?.e4,
   };
-  // dart format on
+  // raya format on
   Expect.setEquals({e1, e2, e3, e4}, ceSet);
 
   // Check that this also works inside other elements:
   var yes = DateTime.now().millisecondsSinceEpoch > 0;
   var cNestList = <C>[
-    // dart format off
+    // raya format off
     for (var i in [1]) ? .cn, for (var i in [1]) ?.cn,
     for (var i in [1]) ? .c1, for (var i in [1]) ?.c2,
     if (yes) ? .getNone(), if (yes) ?.getNone(),
@@ -201,11 +201,11 @@ void main() async {
     await for (var i in Stream.value(1)) ?.cn,
     await for (var i in Stream.value(1)) ? .c7,
     await for (var i in Stream.value(1)) ?.c8,
-    // dart format on
+    // raya format on
   ];
   Expect.listEquals([c1, c2, c3, c4, c5, c6, c7, c8], cNestList);
   var cNestMap = <C, C>{
-    // dart format off
+    // raya format off
     for (var i in [1]) ? .cn: c0, for (var i in [1]) ?.cn: c0,
     for (var i in [1]) c0: ? .cn, for (var i in [1]) c0: ?.cn,
     for (var i in [1]) ? .cn: c0, for (var i in [1]) ?.cn: c0,
@@ -229,7 +229,7 @@ void main() async {
     await for (var i in Stream.value(1)) ?.cn: ?.cn,
     await for (var i in Stream.value(1)) ? .c7: ? .c7,
     await for (var i in Stream.value(1)) ?.c8: ?.c8,
-    // dart format on
+    // raya format on
   };
   Expect.mapEquals({
     c1: c1,
@@ -243,7 +243,7 @@ void main() async {
   }, cNestMap);
 
   var cNestSet = <C>{
-    // dart format off
+    // raya format off
     for (var i in [1]) ? .cn, for (var i in [1]) ?.cn,
     for (var i in [1]) ? .c1, for (var i in [1]) ?.c2,
     if (yes) ? .getNone(), if (yes) ?.getNone(),
@@ -253,7 +253,7 @@ void main() async {
     await for (var i in Stream.value(1)) ?.cn,
     await for (var i in Stream.value(1)) ? .c7,
     await for (var i in Stream.value(1)) ?.c8,
-    // dart format on
+    // raya format on
   };
   Expect.setEquals({c1, c2, c3, c4, c5, c6, c7, c8}, cNestSet);
 

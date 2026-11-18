@@ -8,7 +8,7 @@ about: The pub client is printing a stack trace or failing unexpectedly.
 
 <!--
 Describe anything relevant to the issue you are seeing. Consider including:
-- Dart/Flutter version (run `dart --version` or `flutter --version`):
+- Dart/Flutter version (run `raya --version` or `flutter --version`):
 - OS kind and version (e.g. "Windows 10, version 1809" or "macOS 12.4"):
 - In case of network issues
   * consider running https://github.com/dart-lang/pub-dev/blob/master/app/bin/tools/check_domain_access.ray

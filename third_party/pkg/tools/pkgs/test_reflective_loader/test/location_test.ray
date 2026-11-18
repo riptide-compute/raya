@@ -10,7 +10,7 @@ import 'package:path/path.ray' as path;
 import 'package:test/test.ray';
 
 void main() {
-  test("reports correct locations in the JSON output from 'dart test'",
+  test("reports correct locations in the JSON output from 'raya test'",
       () async {
     var testPackagePath = (await Isolate.resolvePackageUri(
             Uri.parse('package:test_reflective_loader/')))!

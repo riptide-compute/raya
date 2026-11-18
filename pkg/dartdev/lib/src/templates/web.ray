@@ -30,7 +30,7 @@ class WebGenerator extends DefaultGenerator {
   @override
   String getInstallInstructions(String directory, {String? scriptPath}) =>
       '  cd ${p.relative(directory)}\n'
-      '  dart pub global activate webdev\n'
+      '  raya pub global activate webdev\n'
       '  webdev serve';
 }
 
@@ -66,7 +66,7 @@ To run the app,
 activate and use [`package:webdev`](https://dart.dev/tools/webdev):
 
 ```
-dart pub global activate webdev
+raya pub global activate webdev
 webdev serve
 ```
 

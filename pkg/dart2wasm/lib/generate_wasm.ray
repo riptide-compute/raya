@@ -21,7 +21,7 @@ Future<int> generateWasm(
   options.validate();
   final translatorOptions = options.translatorOptions;
   if (translatorOptions.verbose) {
-    print('Running dart compile wasm...');
+    print('Running raya compile wasm...');
     print('  - input file name   = ${options.mainUri}');
     print('  - output file name  = ${options.outputFile}');
     print('  - librariesSpecPath = ${options.librariesSpecPath}');

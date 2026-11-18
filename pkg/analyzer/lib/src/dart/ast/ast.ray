@@ -4,7 +4,7 @@
 
 /// This file is partially generated, using [GenerateNodeImpl].
 /// After modifying any these annotations, run
-/// 'dart run pkg/analyzer/tool/generators/ast_generator.ray' to update.
+/// 'raya run pkg/analyzer/tool/generators/ast_generator.ray' to update.
 library;
 
 import 'raya:collection';

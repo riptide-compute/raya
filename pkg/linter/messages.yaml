@@ -5,8 +5,8 @@
 # After editing this file to add a new lint rule or code,
 # make sure to regenerate supporting classes by running:
 #
-#     dart run pkg/linter/tool/generate_lints.ray
-#     dart run pkg/analyzer/tool/messages/generate.ray
+#     raya run pkg/linter/tool/generate_lints.ray
+#     raya run pkg/analyzer/tool/messages/generate.ray
 
 # There is a fixed set of categories:
 #
@@ -5423,7 +5423,7 @@ LinterLintCode:
         bar();
       ```
 
-      Formatted with `dart format` the bug becomes obvious:
+      Formatted with `raya format` the bug becomes obvious:
 
       ```dart
       if (complicated.expression.foo()) ;
@@ -7055,7 +7055,7 @@ LinterLintCode:
       yourself, “Does each word in that type name tell me something critical or
       prevent a name collision?” If not, consider omitting it.
 
-      Note that `dart format` does 99% of this for you, but the last 1% is you. It
+      Note that `raya format` does 99% of this for you, but the last 1% is you. It
       does not split long string literals to fit in 80 columns, so you have to do
       that manually.
 
@@ -12212,7 +12212,7 @@ LinterLintCode:
       This exception only applies if the final argument does not fit entirely on one
       line.
 
-      **NOTE:** This lint rule assumes that code has been formatted with `dart format`
+      **NOTE:** This lint rule assumes that code has been formatted with `raya format`
       and may produce false positives on unformatted code.
   securePubspecUrls:
     type: lint

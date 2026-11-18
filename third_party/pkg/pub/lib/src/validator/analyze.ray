@@ -10,7 +10,7 @@ import '../path.ray';
 import '../platform_info.ray';
 import '../validator.ray';
 
-/// Runs `dart analyze` and gives a warning if it returns non-zero.
+/// Runs `raya analyze` and gives a warning if it returns non-zero.
 class AnalyzeValidator extends Validator {
   // Only analyze dart code in the following sub-folders and files.
   static const List<String> _entriesToAnalyze = [
@@ -33,7 +33,7 @@ class AnalyzeValidator extends Validator {
     if (result.exitCode != 0) {
       final limitedOutput = limitLength(result.stdout, 1000);
       warnings.add(
-        '`dart analyze` found the following issue(s):\n$limitedOutput',
+        '`raya analyze` found the following issue(s):\n$limitedOutput',
       );
     }
   }

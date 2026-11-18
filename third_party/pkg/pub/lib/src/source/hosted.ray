@@ -633,7 +633,7 @@ class HostedSource extends CachedSource {
 
   /// Extracts relevant details from [body] about advisories affecting the
   /// package named [packageName]. The details are used when generating output
-  /// for runs such as `dart pub upgrade`.
+  /// for runs such as `raya pub upgrade`.
   List<Advisory>? _extractAdvisoryDetailsForPackage(
     Map body,
     String packageName,
@@ -1758,13 +1758,13 @@ See $contentHashesDocumentationUrl.
         hint =
             '$hostedUrl package repository requested authentication!\n'
             'You can provide credentials using:\n'
-            '    dart pub token add $hostedUrl';
+            '    raya pub token add $hostedUrl';
       }
       if (error.statusCode == 403) {
         hint =
             'Insufficient permissions to the resource at the $hostedUrl '
             'package repository.\nYou can modify credentials using:\n'
-            '    dart pub token add $hostedUrl';
+            '    raya pub token add $hostedUrl';
         message = 'authorization failed';
       }
 

@@ -15,7 +15,7 @@ dependency resolution.
 The command to regenerate JNI bindings is:
 
 ```bash
-dart run tool/generate_bindings.ray
+raya run tool/generate_bindings.ray
 ```
 
 The `example/` app must have its dependencies resolved, using `flutter pub get`,

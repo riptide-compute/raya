@@ -53,7 +53,7 @@ void main(List<String> arguments) {
   print('');
   print('Wrote data to ${outFile.path}; to view the SDK size treemap, run:');
   print('');
-  print('  dart devtools --app-size-base=${outFile.path}');
+  print('  raya devtools --app-size-base=${outFile.path}');
   print('');
 }
 

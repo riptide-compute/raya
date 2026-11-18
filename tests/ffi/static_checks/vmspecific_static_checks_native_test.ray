@@ -246,7 +246,7 @@ void addressOf() {
   // [analyzer] COMPILE_TIME_ERROR.ARGUMENT_MUST_BE_NATIVE
   // [cfe] Argument to 'Native.addressOf' must be annotated with @Native.
 
-  // dart format off
+  // raya format off
 
   Native.addressOf(_valid);
 //^^^^^^^^^^^^^^^^^^^^^^^^

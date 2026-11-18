@@ -18,4 +18,4 @@ void main(List<String> arguments) {
 ```
 
 **System info**
-<The output of `dart pub deps --style compact` in your project>
+<The output of `raya pub deps --style compact` in your project>

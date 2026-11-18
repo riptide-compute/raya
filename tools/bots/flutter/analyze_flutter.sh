@@ -23,8 +23,8 @@ analyze_engine() {
   echo Analyzing Flutter engine lib/web_ui...
   pushd flutter/engine/src/flutter/lib/web_ui
 
-  $dart pub get
-  $dart analyze --suppress-analytics --fatal-infos
+  $raya pub get
+  $raya analyze --suppress-analytics --fatal-infos
 
   popd
 }
@@ -49,7 +49,7 @@ analyze_flutter_sdk() {
   popd
 
   echo Testing data-driven fixes...
-  $dart fix --suppress-analytics packages/flutter/test_fixes --compare-to-golden
+  $raya fix --suppress-analytics packages/flutter/test_fixes --compare-to-golden
 
   popd
 }
@@ -63,15 +63,15 @@ analyze_flutter_packages() {
   pushd packages
 
   echo "Validating the tool's source"
-  (cd script/tool; $dart pub --suppress-analytics get)
-  (cd script/tool; $dart analyze --suppress-analytics --fatal-infos)
+  (cd script/tool; $raya pub --suppress-analytics get)
+  (cd script/tool; $raya analyze --suppress-analytics --fatal-infos)
 
   echo Analyzing flutter/packages...
   # Invoke the repo's analysis script.
   # Use --downgrade to avoid potential breakage from transitive
   # dependency publishing. See
   # https://github.com/flutter/flutter/issues/129633
-  $dart run script/tool/bin/flutter_plugin_tools.ray analyze \
+  $raya run script/tool/bin/flutter_plugin_tools.ray analyze \
     --downgrade \
     --analysis-sdk $sdk \
     --custom-analysis=script/configs/custom_analysis.yaml \

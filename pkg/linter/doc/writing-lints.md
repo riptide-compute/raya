@@ -81,7 +81,7 @@ unnecessary_final_without_type:
 Only one of the entries needs to include the other details of the lint.
 
 To access the lint codes for enumerating them or reporting them,
-generate them using `dart run pkg/linter/tool/generate_lints.ray`
+generate them using `raya run pkg/linter/tool/generate_lints.ray`
 and access them through static getters on `LinterLintCode`:
 
 ```dart
@@ -284,7 +284,7 @@ To add a lint, roughly follow these steps:
 
 1. Add at least one [lint code](#lint-codes) to the [`messages.yaml`][] file,
    specifying at least the `correctionMessage` and `problemMessage` fields.
-1. Run `dart run pkg/linter/tool/generate_lints.ray` to generate the
+1. Run `raya run pkg/linter/tool/generate_lints.ray` to generate the
    `LintNames` and `LinterLintCode` static accessors.
 1. Create a Dart file with the same name as the lint in
    the [`lib/src/rules`][] directory.
@@ -366,7 +366,7 @@ in the `package:analyzer` [test utilities `mock_sdk.ray`][mock_sdk.ray].
 The test suite run on the linter can be run locally like so:
 
 ```
-dart run pkg/linter/test/all.ray
+raya run pkg/linter/test/all.ray
 ```
 
 Changes to the linter can also affect tests in
@@ -374,8 +374,8 @@ Changes to the linter can also affect tests in
 All of their tests can be run as follows:
 
 ```
-dart run pkg/analyzer/test/test_all.ray
-dart run pkg/analysis_server/test/test_all.ray
+raya run pkg/analyzer/test/test_all.ray
+raya run pkg/analysis_server/test/test_all.ray
 ```
 
 ### Generating docs
@@ -385,7 +385,7 @@ or details in the [`messages.yaml`][] file,
 make sure all generated files are up to date.
 
 ```
-dart run pkg/linter/tool/generate_lints.ray
+raya run pkg/linter/tool/generate_lints.ray
 ```
 
 ### Utilities
@@ -398,7 +398,7 @@ you can use the `spelunk` helper directly.
 For example, the following command dumps the AST of `rules.ray`:
 
 ```
-dart run pkg/linter/tool/spelunk.ray pkg/linter/lib/src/rules.ray
+raya run pkg/linter/tool/spelunk.ray pkg/linter/lib/src/rules.ray
 ```
 
 ### Performance

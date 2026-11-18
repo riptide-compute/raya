@@ -3,7 +3,7 @@
 # BSD-style license that can be found in the LICENSE file.
 
 # =================== GENERATING TEST BINDINGS ==================
-#    dart run ffigen --config test/error_method_test/config.yaml
+#    raya run ffigen --config test/error_method_test/config.yaml
 # ===============================================================
 
 name: NativeObjCLibrary
