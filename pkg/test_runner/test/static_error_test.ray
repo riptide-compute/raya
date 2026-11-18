@@ -151,13 +151,13 @@ void testValidate() {
       makeError(line: 3, column: 2, length: 3, analyzerError: "ERR.Z"),
     ],
     """
-- Wrong error location test.dart line 1, column 2, length 3: ERR.A
+- Wrong error location test.ray line 1, column 2, length 3: ERR.A
   Expected column 2 but was column 9.
 
-- Wrong error location test.dart line 2, column 2, length 3: ERR.B
+- Wrong error location test.ray line 2, column 2, length 3: ERR.B
   Expected length 3 but was length 9.
 
-- Wrong message at test.dart line 3, column 2, length 3: ERR.Z
+- Wrong message at test.ray line 3, column 2, length 3: ERR.Z
   Expected: ERR.C""",
   );
 
@@ -165,7 +165,7 @@ void testValidate() {
     [makeError(line: 4, column: 2, length: 3, cfeError: "Four.")],
     [makeError(line: 4, column: 2, length: 3, cfeError: "Zzz.")],
     """
-- Wrong message at test.dart line 4, column 2, length 3: Zzz.
+- Wrong message at test.ray line 4, column 2, length 3: Zzz.
   Expected: Four.""",
   );
 
@@ -173,7 +173,7 @@ void testValidate() {
     [makeError(line: 5, column: 2, length: 3, webError: "Web 5.")],
     [makeError(line: 5, column: 2, length: 3, webError: "Web Z.")],
     """
-- Wrong message at test.dart line 5, column 2, length 3: Web Z.
+- Wrong message at test.ray line 5, column 2, length 3: Web Z.
   Expected: Web 5.""",
   );
 
@@ -194,13 +194,13 @@ void testValidate() {
       makeError(line: 7, column: 2, length: 3, cfeError: "7."),
     ],
     """
-- Unexpected error at test.dart line 1, column 2, length 3: 1.
+- Unexpected error at test.ray line 1, column 2, length 3: 1.
 
-- Unexpected error at test.dart line 3, column 2, length 3: 3.
+- Unexpected error at test.ray line 3, column 2, length 3: 3.
 
-- Unexpected error at test.dart line 5, column 2, length 3: 5.
+- Unexpected error at test.ray line 5, column 2, length 3: 5.
 
-- Unexpected error at test.dart line 7, column 2, length 3: 7.""",
+- Unexpected error at test.ray line 7, column 2, length 3: 7.""",
   );
 
   // Missing errors.
@@ -217,11 +217,11 @@ void testValidate() {
       makeError(line: 4, column: 2, length: 3, analyzerError: "ERR.D"),
     ],
     """
-- Missing expected error at test.dart line 1, column 2, length 3: ERR.A
+- Missing expected error at test.ray line 1, column 2, length 3: ERR.A
 
-- Missing expected error at test.dart line 3, column 2, length 3: ERR.C
+- Missing expected error at test.ray line 3, column 2, length 3: ERR.C
 
-- Missing expected error at test.dart line 5, column 2, length 3: ERR.E""",
+- Missing expected error at test.ray line 5, column 2, length 3: ERR.E""",
   );
 
   // Unspecified errors.
@@ -240,9 +240,9 @@ void testValidate() {
       makeError(line: 9, column: 9, length: 3, cfeError: "Actual 2."),
     ],
     """
-- Missing expected unspecified error at test.dart line 2, column 2, length 3.
+- Missing expected unspecified error at test.ray line 2, column 2, length 3.
 
-- Unexpected error at test.dart line 9, column 9, length 3: Actual 2.""",
+- Unexpected error at test.ray line 9, column 9, length 3: Actual 2.""",
   );
 
   // Unspecified errors can match multiple errors on the same line.
@@ -302,13 +302,13 @@ void testValidate() {
       makeError(line: 1, column: 2, length: 1, cfeError: "wrong 3"),
     ],
     '''
-- Wrong message at test.dart line 1, column 2, length 1: wrong 1
+- Wrong message at test.ray line 1, column 2, length 1: wrong 1
   Expected: message 1
 
-- Wrong message at test.dart line 1, column 2, length 1: wrong 2
+- Wrong message at test.ray line 1, column 2, length 1: wrong 2
   Expected: message 2
 
-- Unexpected error at test.dart line 1, column 2, length 1: wrong 3''',
+- Unexpected error at test.ray line 1, column 2, length 1: wrong 3''',
   );
 
   // Prefer match over wrong message.
@@ -322,9 +322,9 @@ void testValidate() {
       makeError(line: 10, column: 1, length: 1, cfeError: "match"),
     ],
     '''
-- Missing expected error at test.dart line 10, column 1, length 1: a wrong message
+- Missing expected error at test.ray line 10, column 1, length 1: a wrong message
 
-- Unexpected error at test.dart line 1, column 1, length 1: match''',
+- Unexpected error at test.ray line 1, column 1, length 1: match''',
   );
 
   // Combined.
@@ -344,15 +344,15 @@ void testValidate() {
       makeError(line: 40, column: 4, length: 4, cfeError: "match"),
     ],
     '''
-- Wrong error location test.dart line 30, column 3, length 3: wrong location
+- Wrong error location test.ray line 30, column 3, length 3: wrong location
   Expected line 30 but was line 10.
 
-- Wrong message at test.dart line 20, column 2, length 2: wrong message
+- Wrong message at test.ray line 20, column 2, length 2: wrong message
   Expected: message
 
-- Missing expected error at test.dart line 20, column 2, length 2: missing
+- Missing expected error at test.ray line 20, column 2, length 2: missing
 
-- Unexpected error at test.dart line 1, column 2, length 1: unexpected''',
+- Unexpected error at test.ray line 1, column 2, length 1: unexpected''',
   );
 
   // If expectation has context, actual must match it.
@@ -409,7 +409,7 @@ void testValidate() {
       ),
     ],
     """
-- Wrong context message at test.dart line 4, column 5, length 6: Context Z.
+- Wrong context message at test.ray line 4, column 5, length 6: Context Z.
   Expected: Context A.""",
   );
 
@@ -439,7 +439,7 @@ void testValidate() {
       ),
     ],
     """
-- Missing expected context message at test.dart line 4, column 5, length 6: Context A.""",
+- Missing expected context message at test.ray line 4, column 5, length 6: Context A.""",
   );
 
   // Missing all actual context.
@@ -458,9 +458,9 @@ void testValidate() {
     ],
     [makeError(line: 1, column: 2, length: 3, cfeError: "Error.")],
     """
-- Missing expected context message at test.dart line 4, column 5, length 6: Context A.
+- Missing expected context message at test.ray line 4, column 5, length 6: Context A.
 
-- Missing expected context message at test.dart line 7, column 8, length 9: Context B.""",
+- Missing expected context message at test.ray line 7, column 8, length 9: Context B.""",
   );
 
   // Unexpected extra actual context.
@@ -489,7 +489,7 @@ void testValidate() {
       ),
     ],
     """
-- Unexpected context message at test.dart line 7, column 8, length 9: Context B.""",
+- Unexpected context message at test.ray line 7, column 8, length 9: Context B.""",
   );
 
   // Actual context owned by wrong error.
@@ -539,9 +539,9 @@ void testValidate() {
       ),
     ],
     """
-- Missing expected context message at test.dart line 33, column 5, length 6: Context.
+- Missing expected context message at test.ray line 33, column 5, length 6: Context.
 
-- Unexpected context message at test.dart line 33, column 5, length 6: Context.""",
+- Unexpected context message at test.ray line 33, column 5, length 6: Context.""",
   );
 
   // If expectation has no context at all, then ignore actual context.

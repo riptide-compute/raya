@@ -16,7 +16,7 @@ void main() {
   var overwriteOptions = FormatterOptions();
   var followOptions = FormatterOptions(followLinks: true);
 
-  test('handles directory ending in ".dart"', () async {
+  test('handles directory ending in ".ray"', () async {
     await d.dir('code.ray', [d.file('a.ray', unformattedSource)]).create();
 
     await formatPaths(overwriteOptions, [d.sandbox]);

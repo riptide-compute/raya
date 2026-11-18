@@ -162,7 +162,7 @@ ExportDirective
       uri: SimpleStringLiteral
         literal: 'a_html.ray'
       resolvedUri: DirectiveUriWithSource
-        source: package:test/a_html.dart
+        source: package:test/a_html.ray
     Configuration
       ifKeyword: if
       leftParenthesis: (
@@ -177,11 +177,11 @@ ExportDirective
       uri: SimpleStringLiteral
         literal: 'a_io.ray'
       resolvedUri: DirectiveUriWithSource
-        source: package:test/a_io.dart
+        source: package:test/a_io.ray
   semicolon: ;
   libraryExport: LibraryExport
     uri: DirectiveUriWithLibrary
-      uri: package:test/a.dart
+      uri: package:test/a.ray
 ''');
   }
 
@@ -222,7 +222,7 @@ ExportDirective
       uri: SimpleStringLiteral
         literal: 'a_html.ray'
       resolvedUri: DirectiveUriWithSource
-        source: package:test/a_html.dart
+        source: package:test/a_html.ray
     Configuration
       ifKeyword: if
       leftParenthesis: (
@@ -237,11 +237,11 @@ ExportDirective
       uri: SimpleStringLiteral
         literal: 'a_io.ray'
       resolvedUri: DirectiveUriWithSource
-        source: package:test/a_io.dart
+        source: package:test/a_io.ray
   semicolon: ;
   libraryExport: LibraryExport
     uri: DirectiveUriWithLibrary
-      uri: package:test/a_html.dart
+      uri: package:test/a_html.ray
 ''');
   }
 
@@ -282,7 +282,7 @@ ExportDirective
       uri: SimpleStringLiteral
         literal: 'a_html.ray'
       resolvedUri: DirectiveUriWithSource
-        source: package:test/a_html.dart
+        source: package:test/a_html.ray
     Configuration
       ifKeyword: if
       leftParenthesis: (
@@ -297,11 +297,11 @@ ExportDirective
       uri: SimpleStringLiteral
         literal: 'a_io.ray'
       resolvedUri: DirectiveUriWithSource
-        source: package:test/a_io.dart
+        source: package:test/a_io.ray
   semicolon: ;
   libraryExport: LibraryExport
     uri: DirectiveUriWithLibrary
-      uri: package:test/a_io.dart
+      uri: package:test/a_io.ray
 ''');
   }
 
@@ -321,7 +321,7 @@ ExportDirective
   semicolon: ;
   libraryExport: LibraryExport
     uri: DirectiveUriWithLibrary
-      uri: package:test/a.dart
+      uri: package:test/a.ray
 ''');
   }
 
@@ -341,7 +341,7 @@ ExportDirective
   semicolon: ;
   libraryExport: LibraryExport
     uri: DirectiveUriWithLibrary
-      uri: package:test/a.dart
+      uri: package:test/a.ray
 ''');
   }
 
@@ -365,7 +365,7 @@ ExportDirective
   semicolon: ;
   libraryExport: LibraryExport
     uri: DirectiveUriWithLibrary
-      uri: package:foo/foo.dart
+      uri: package:foo/foo.ray
 ''');
   }
 
@@ -473,7 +473,7 @@ ExportDirective
   semicolon: ;
   libraryExport: LibraryExport
     uri: DirectiveUriWithSource
-      source: package:test/a.dart
+      source: package:test/a.ray
 ''');
   }
 
@@ -497,7 +497,7 @@ ExportDirective
   semicolon: ;
   libraryExport: LibraryExport
     uri: DirectiveUriWithSource
-      source: package:test/a.dart
+      source: package:test/a.ray
 ''');
   }
 
@@ -527,7 +527,7 @@ ExportDirective
   semicolon: ;
   libraryExport: LibraryExport
     uri: DirectiveUriWithSource
-      source: package:foo/foo2.dart
+      source: package:foo/foo2.ray
 ''');
   }
 
@@ -556,7 +556,7 @@ ExportDirective
   semicolon: ;
   libraryExport: LibraryExport
     uri: DirectiveUriWithLibrary
-      uri: package:test/c.dart
+      uri: package:test/c.ray
 ''');
   }
 
@@ -585,7 +585,7 @@ ExportDirective
   semicolon: ;
   libraryExport: LibraryExport
     uri: DirectiveUriWithLibrary
-      uri: package:test/c.dart
+      uri: package:test/c.ray
 ''');
   }
 
@@ -715,7 +715,7 @@ ExportDirective
   semicolon: ;
   libraryExport: LibraryExport
     uri: DirectiveUriWithSource
-      source: package:test/c.dart
+      source: package:test/c.ray
 ''');
   }
 
@@ -748,7 +748,7 @@ ExportDirective
   semicolon: ;
   libraryExport: LibraryExport
     uri: DirectiveUriWithSource
-      source: package:test/c.dart
+      source: package:test/c.ray
 ''');
   }
 }

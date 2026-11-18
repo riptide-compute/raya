@@ -874,7 +874,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/nullSafe.dart
+        package:test/nullSafe.ray
       classes
         #F1 hasExtendsClause class X1 (nameOffset:31) (firstTokenOffset:25) (offset:31)
           element: <testLibrary>::@class::X1
@@ -921,7 +921,7 @@ library
         isOriginImplicitDefault new
           reference: <testLibrary>::@class::X1::@constructor::new
           firstFragment: #F2
-          superConstructor: package:test/nullSafe.dart::@class::NullSafeDefault::@constructor::new
+          superConstructor: package:test/nullSafe.ray::@class::NullSafeDefault::@constructor::new
       methods
         isOriginDeclaration ==
           reference: <testLibrary>::@class::X1::@method::==
@@ -939,7 +939,7 @@ library
         isOriginImplicitDefault new
           reference: <testLibrary>::@class::X2::@constructor::new
           firstFragment: #F6
-          superConstructor: package:test/nullSafe.dart::@class::NullSafeObject::@constructor::new
+          superConstructor: package:test/nullSafe.ray::@class::NullSafeObject::@constructor::new
       methods
         isOriginDeclaration ==
           reference: <testLibrary>::@class::X2::@method::==
@@ -957,7 +957,7 @@ library
         isOriginImplicitDefault new
           reference: <testLibrary>::@class::X3::@constructor::new
           firstFragment: #F10
-          superConstructor: package:test/nullSafe.dart::@class::NullSafeInt::@constructor::new
+          superConstructor: package:test/nullSafe.ray::@class::NullSafeInt::@constructor::new
       methods
         isOriginDeclaration ==
           reference: <testLibrary>::@class::X3::@method::==
@@ -1320,7 +1320,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/b.dart
+        package:test/b.ray
       classes
         #F1 class C (nameOffset:24) (firstTokenOffset:18) (offset:24)
           element: <testLibrary>::@class::C
@@ -1344,7 +1344,7 @@ library
           reference: <testLibrary>::@class::C::@method::f
           firstFragment: #F3
           returnType: O Function(O)
-            alias: package:test/a.dart::@typeAlias::F
+            alias: package:test/a.ray::@typeAlias::F
               typeArguments
                 O
 ''');
@@ -1859,8 +1859,8 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
-        package:test/b.dart
+        package:test/a.ray
+        package:test/b.ray
       functions
         #F1 hasImplicitReturnType isComplete isOriginDeclaration isStatic foo (nameOffset:35) (firstTokenOffset:35) (offset:35)
           element: <testLibrary>::@function::foo
@@ -1871,8 +1871,8 @@ library
                 SimpleIdentifier
                   token: V @44
                   element: multiplyDefinedElement
-                    package:test/a.dart::@function::V
-                    package:test/b.dart::@function::V
+                    package:test/a.ray::@function::V
+                    package:test/b.ray::@function::V
                   staticType: InvalidType
   functions
     isOriginDeclaration isStatic foo
@@ -1912,7 +1912,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/c.dart
+        package:test/c.ray
       functions
         #F1 hasImplicitReturnType isComplete isOriginDeclaration isStatic foo (nameOffset:18) (firstTokenOffset:18) (offset:18)
           element: <testLibrary>::@function::foo
@@ -1922,7 +1922,7 @@ library
               initializer: expression_0
                 SimpleIdentifier
                   token: V @27
-                  element: package:test/a.dart::@function::V
+                  element: package:test/a.ray::@function::V
                   staticType: dynamic Function()
   functions
     isOriginDeclaration isStatic foo
@@ -2042,7 +2042,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/c.dart
+        package:test/c.ray
       topLevelVariables
         #F1 hasInitializer isOriginDeclaration isStatic v (nameOffset:20) (firstTokenOffset:20) (offset:20)
           element: <testLibrary>::@topLevelVariable::v
@@ -2108,7 +2108,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/d.dart
+        package:test/d.ray
       topLevelVariables
         #F1 hasInitializer isOriginDeclaration isStatic v (nameOffset:20) (firstTokenOffset:20) (offset:20)
           element: <testLibrary>::@topLevelVariable::v
@@ -2176,7 +2176,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/c.dart
+        package:test/c.ray
       topLevelVariables
         #F1 hasInitializer isOriginDeclaration isStatic v (nameOffset:20) (firstTokenOffset:20) (offset:20)
           element: <testLibrary>::@topLevelVariable::v

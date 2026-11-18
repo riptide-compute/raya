@@ -38,7 +38,7 @@ AssignmentExpression
   leftHandSide: PrefixedIdentifier
     prefix: SimpleIdentifier
       token: A
-      element: package:test/a.dart::@class::A
+      element: package:test/a.ray::@class::A
       staticType: null
     period: .
     identifier: SimpleIdentifier
@@ -50,11 +50,11 @@ AssignmentExpression
   operator: =
   rightHandSide: IntegerLiteral
     literal: 0
-    correspondingParameter: package:test/a.dart::@class::A::@setter::_foo::@formalParameter::value
+    correspondingParameter: package:test/a.ray::@class::A::@setter::_foo::@formalParameter::value
     staticType: int
   readElement: <null>
   readType: null
-  writeElement: package:test/a.dart::@class::A::@setter::_foo
+  writeElement: package:test/a.ray::@class::A::@setter::_foo
   writeType: int
   element: <null>
   staticType: int
@@ -98,7 +98,7 @@ AssignmentExpression
   leftHandSide: PrefixedIdentifier
     prefix: SimpleIdentifier
       token: A
-      element: package:test/a.dart::@class::A
+      element: package:test/a.ray::@class::A
       staticType: null
     period: .
     identifier: SimpleIdentifier
@@ -110,11 +110,11 @@ AssignmentExpression
   operator: =
   rightHandSide: IntegerLiteral
     literal: 0
-    correspondingParameter: package:test/a.dart::@class::A::@setter::_foo::@formalParameter::_
+    correspondingParameter: package:test/a.ray::@class::A::@setter::_foo::@formalParameter::_
     staticType: int
   readElement: <null>
   readType: null
-  writeElement: package:test/a.dart::@class::A::@setter::_foo
+  writeElement: package:test/a.ray::@class::A::@setter::_foo
   writeType: int
   element: <null>
   staticType: int
@@ -143,7 +143,7 @@ AssignmentExpression
   leftHandSide: PrefixedIdentifier
     prefix: SimpleIdentifier
       token: A
-      element: package:test/a.dart::@class::A
+      element: package:test/a.ray::@class::A
       staticType: null
     period: .
     identifier: SimpleIdentifier
@@ -155,11 +155,11 @@ AssignmentExpression
   operator: =
   rightHandSide: IntegerLiteral
     literal: 0
-    correspondingParameter: package:test/a.dart::@class::A::@setter::_foo::@formalParameter::_
+    correspondingParameter: package:test/a.ray::@class::A::@setter::_foo::@formalParameter::_
     staticType: int
   readElement: <null>
   readType: null
-  writeElement: package:test/a.dart::@class::A::@setter::_foo
+  writeElement: package:test/a.ray::@class::A::@setter::_foo
   writeType: int
   element: <null>
   staticType: int

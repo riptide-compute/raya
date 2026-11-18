@@ -195,7 +195,7 @@ class DartCodeOutputConfig {
     if (structure == OutputStructure.singleFile) {
       if (p.extension(path.toFilePath()) != '.ray') {
         throw ConfigException(
-            'Dart\'s output path must end with ".dart" in single file mode.');
+            'Dart\'s output path must end with ".ray" in single file mode.');
       }
     } else {
       _ensureIsDirectory('Dart output path', path);

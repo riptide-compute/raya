@@ -43,8 +43,8 @@ import 'b.ray';
 
     assertStateString(r'''
 files
-  /workspace/dart/test/lib/a.dart
-    uri: package:dart.test/a.dart
+  /workspace/dart/test/lib/a.ray
+    uri: package:dart.test/a.ray
     current
       id: file_0
       kind: library_0
@@ -60,8 +60,8 @@ files
       unlinkedKey: k00
     unlinkedGet: []
     unlinkedPut: [k00]
-  /workspace/dart/test/lib/b.dart
-    uri: package:dart.test/b.dart
+  /workspace/dart/test/lib/b.ray
+    uri: package:dart.test/b.ray
     current
       id: file_1
       kind: library_1
@@ -77,8 +77,8 @@ files
       unlinkedKey: k01
     unlinkedGet: []
     unlinkedPut: [k01]
-  /workspace/dart/test/lib/c.dart
-    uri: package:dart.test/c.dart
+  /workspace/dart/test/lib/c.ray
+    uri: package:dart.test/c.ray
     current
       id: file_2
       kind: library_2
@@ -95,26 +95,26 @@ files
     unlinkedGet: []
     unlinkedPut: [k02]
 libraryCycles
-  /workspace/dart/test/lib/a.dart
+  /workspace/dart/test/lib/a.ray
     current: cycle_0
       key: k03
     get: []
     put: [k03]
-  /workspace/dart/test/lib/b.dart
+  /workspace/dart/test/lib/b.ray
     current: cycle_1
       key: k04
     get: []
     put: [k04]
-  /workspace/dart/test/lib/c.dart
+  /workspace/dart/test/lib/c.ray
     current: cycle_2
       key: k05
     get: []
     put: [k05]
 elementFactory
   hasElement
-    package:dart.test/a.dart
-    package:dart.test/b.dart
-    package:dart.test/c.dart
+    package:dart.test/a.ray
+    package:dart.test/b.ray
+    package:dart.test/c.ray
 unlinkedUnitStore
   1: [k00, k01, k02, k06, k07, k08, k09, k10, k11]
 byteStore
@@ -125,8 +125,8 @@ byteStore
     await resolveFile(c);
     assertStateString(r'''
 files
-  /workspace/dart/test/lib/a.dart
-    uri: package:dart.test/a.dart
+  /workspace/dart/test/lib/a.ray
+    uri: package:dart.test/a.ray
     current
       id: file_0
       kind: library_0
@@ -142,8 +142,8 @@ files
       unlinkedKey: k00
     unlinkedGet: []
     unlinkedPut: [k00]
-  /workspace/dart/test/lib/b.dart
-    uri: package:dart.test/b.dart
+  /workspace/dart/test/lib/b.ray
+    uri: package:dart.test/b.ray
     current
       id: file_1
       kind: library_1
@@ -159,8 +159,8 @@ files
       unlinkedKey: k01
     unlinkedGet: []
     unlinkedPut: [k01]
-  /workspace/dart/test/lib/c.dart
-    uri: package:dart.test/c.dart
+  /workspace/dart/test/lib/c.ray
+    uri: package:dart.test/c.ray
     current
       id: file_2
       kind: library_2
@@ -177,26 +177,26 @@ files
     unlinkedGet: []
     unlinkedPut: [k02]
 libraryCycles
-  /workspace/dart/test/lib/a.dart
+  /workspace/dart/test/lib/a.ray
     current: cycle_0
       key: k03
     get: []
     put: [k03]
-  /workspace/dart/test/lib/b.dart
+  /workspace/dart/test/lib/b.ray
     current: cycle_1
       key: k04
     get: []
     put: [k04]
-  /workspace/dart/test/lib/c.dart
+  /workspace/dart/test/lib/c.ray
     current: cycle_2
       key: k05
     get: []
     put: [k05]
 elementFactory
   hasElement
-    package:dart.test/a.dart
-    package:dart.test/b.dart
-    package:dart.test/c.dart
+    package:dart.test/a.ray
+    package:dart.test/b.ray
+    package:dart.test/c.ray
 unlinkedUnitStore
   1: [k00, k01, k02, k06, k07, k08, k09, k10, k11]
 byteStore
@@ -207,8 +207,8 @@ byteStore
     await resolveFile(a);
     assertStateString(r'''
 files
-  /workspace/dart/test/lib/a.dart
-    uri: package:dart.test/a.dart
+  /workspace/dart/test/lib/a.ray
+    uri: package:dart.test/a.ray
     current
       id: file_0
       kind: library_0
@@ -224,8 +224,8 @@ files
       unlinkedKey: k00
     unlinkedGet: []
     unlinkedPut: [k00]
-  /workspace/dart/test/lib/b.dart
-    uri: package:dart.test/b.dart
+  /workspace/dart/test/lib/b.ray
+    uri: package:dart.test/b.ray
     current
       id: file_1
       kind: library_1
@@ -241,8 +241,8 @@ files
       unlinkedKey: k01
     unlinkedGet: []
     unlinkedPut: [k01]
-  /workspace/dart/test/lib/c.dart
-    uri: package:dart.test/c.dart
+  /workspace/dart/test/lib/c.ray
+    uri: package:dart.test/c.ray
     current
       id: file_2
       kind: library_2
@@ -259,26 +259,26 @@ files
     unlinkedGet: []
     unlinkedPut: [k02]
 libraryCycles
-  /workspace/dart/test/lib/a.dart
+  /workspace/dart/test/lib/a.ray
     current: cycle_0
       key: k03
     get: []
     put: [k03]
-  /workspace/dart/test/lib/b.dart
+  /workspace/dart/test/lib/b.ray
     current: cycle_1
       key: k04
     get: []
     put: [k04]
-  /workspace/dart/test/lib/c.dart
+  /workspace/dart/test/lib/c.ray
     current: cycle_2
       key: k05
     get: []
     put: [k05]
 elementFactory
   hasElement
-    package:dart.test/a.dart
-    package:dart.test/b.dart
-    package:dart.test/c.dart
+    package:dart.test/a.ray
+    package:dart.test/b.ray
+    package:dart.test/c.ray
 unlinkedUnitStore
   1: [k00, k01, k02, k06, k07, k08, k09, k10, k11]
 byteStore
@@ -289,12 +289,12 @@ byteStore
     fileResolver.changeFiles([a.path]);
     assertStateString(r'''
 files
-  /workspace/dart/test/lib/a.dart
-    uri: package:dart.test/a.dart
+  /workspace/dart/test/lib/a.ray
+    uri: package:dart.test/a.ray
     unlinkedGet: []
     unlinkedPut: [k00]
-  /workspace/dart/test/lib/b.dart
-    uri: package:dart.test/b.dart
+  /workspace/dart/test/lib/b.ray
+    uri: package:dart.test/b.ray
     current
       id: file_1
       kind: library_1
@@ -308,25 +308,25 @@ files
       unlinkedKey: k01
     unlinkedGet: []
     unlinkedPut: [k01]
-  /workspace/dart/test/lib/c.dart
-    uri: package:dart.test/c.dart
+  /workspace/dart/test/lib/c.ray
+    uri: package:dart.test/c.ray
     unlinkedGet: []
     unlinkedPut: [k02]
 libraryCycles
-  /workspace/dart/test/lib/a.dart
+  /workspace/dart/test/lib/a.ray
     get: []
     put: [k03]
-  /workspace/dart/test/lib/b.dart
+  /workspace/dart/test/lib/b.ray
     current: cycle_1
       key: k04
     get: []
     put: [k04]
-  /workspace/dart/test/lib/c.dart
+  /workspace/dart/test/lib/c.ray
     get: []
     put: [k05]
 elementFactory
   hasElement
-    package:dart.test/b.dart
+    package:dart.test/b.ray
 unlinkedUnitStore
   1: [k01, k06, k07, k08, k09, k10, k11]
 byteStore
@@ -337,8 +337,8 @@ byteStore
     await resolveFile(c);
     assertStateString(r'''
 files
-  /workspace/dart/test/lib/a.dart
-    uri: package:dart.test/a.dart
+  /workspace/dart/test/lib/a.ray
+    uri: package:dart.test/a.ray
     current
       id: file_9
       kind: library_9
@@ -354,8 +354,8 @@ files
       unlinkedKey: k00
     unlinkedGet: []
     unlinkedPut: [k00, k00]
-  /workspace/dart/test/lib/b.dart
-    uri: package:dart.test/b.dart
+  /workspace/dart/test/lib/b.ray
+    uri: package:dart.test/b.ray
     current
       id: file_1
       kind: library_1
@@ -371,8 +371,8 @@ files
       unlinkedKey: k01
     unlinkedGet: []
     unlinkedPut: [k01]
-  /workspace/dart/test/lib/c.dart
-    uri: package:dart.test/c.dart
+  /workspace/dart/test/lib/c.ray
+    uri: package:dart.test/c.ray
     current
       id: file_10
       kind: library_10
@@ -389,26 +389,26 @@ files
     unlinkedGet: []
     unlinkedPut: [k02, k02]
 libraryCycles
-  /workspace/dart/test/lib/a.dart
+  /workspace/dart/test/lib/a.ray
     current: cycle_4
       key: k03
     get: []
     put: [k03, k03]
-  /workspace/dart/test/lib/b.dart
+  /workspace/dart/test/lib/b.ray
     current: cycle_1
       key: k04
     get: []
     put: [k04]
-  /workspace/dart/test/lib/c.dart
+  /workspace/dart/test/lib/c.ray
     current: cycle_5
       key: k05
     get: []
     put: [k05, k05]
 elementFactory
   hasElement
-    package:dart.test/a.dart
-    package:dart.test/b.dart
-    package:dart.test/c.dart
+    package:dart.test/a.ray
+    package:dart.test/b.ray
+    package:dart.test/c.ray
 unlinkedUnitStore
   1: [k00, k01, k02, k06, k07, k08, k09, k10, k11]
 byteStore
@@ -555,8 +555,8 @@ class B extends A {}
     await resolveFile(b);
     assertStateString(r'''
 files
-  /workspace/dart/test/lib/a.dart
-    uri: package:dart.test/a.dart
+  /workspace/dart/test/lib/a.ray
+    uri: package:dart.test/a.ray
     current
       id: file_0
       kind: library_0
@@ -572,8 +572,8 @@ files
       unlinkedKey: k00
     unlinkedGet: []
     unlinkedPut: [k00]
-  /workspace/dart/test/lib/b.dart
-    uri: package:dart.test/b.dart
+  /workspace/dart/test/lib/b.ray
+    uri: package:dart.test/b.ray
     current
       id: file_1
       kind: partOfUriKnown_1
@@ -584,14 +584,14 @@ files
     unlinkedGet: []
     unlinkedPut: [k01]
 libraryCycles
-  /workspace/dart/test/lib/a.dart
+  /workspace/dart/test/lib/a.ray
     current: cycle_0
       key: k02
     get: []
     put: [k02]
 elementFactory
   hasElement
-    package:dart.test/a.dart
+    package:dart.test/a.ray
 unlinkedUnitStore
   1: [k00, k01, k03, k04, k05, k06, k07, k08]
 byteStore
@@ -602,16 +602,16 @@ byteStore
     fileResolver.changeFiles([b.path]);
     assertStateString(r'''
 files
-  /workspace/dart/test/lib/a.dart
-    uri: package:dart.test/a.dart
+  /workspace/dart/test/lib/a.ray
+    uri: package:dart.test/a.ray
     unlinkedGet: []
     unlinkedPut: [k00]
-  /workspace/dart/test/lib/b.dart
-    uri: package:dart.test/b.dart
+  /workspace/dart/test/lib/b.ray
+    uri: package:dart.test/b.ray
     unlinkedGet: []
     unlinkedPut: [k01]
 libraryCycles
-  /workspace/dart/test/lib/a.dart
+  /workspace/dart/test/lib/a.ray
     get: []
     put: [k02]
 elementFactory
@@ -625,8 +625,8 @@ byteStore
     await resolveFile(b);
     assertStateString(r'''
 files
-  /workspace/dart/test/lib/a.dart
-    uri: package:dart.test/a.dart
+  /workspace/dart/test/lib/a.ray
+    uri: package:dart.test/a.ray
     current
       id: file_8
       kind: library_8
@@ -642,8 +642,8 @@ files
       unlinkedKey: k00
     unlinkedGet: []
     unlinkedPut: [k00, k00]
-  /workspace/dart/test/lib/b.dart
-    uri: package:dart.test/b.dart
+  /workspace/dart/test/lib/b.ray
+    uri: package:dart.test/b.ray
     current
       id: file_9
       kind: partOfUriKnown_9
@@ -654,14 +654,14 @@ files
     unlinkedGet: []
     unlinkedPut: [k01, k01]
 libraryCycles
-  /workspace/dart/test/lib/a.dart
+  /workspace/dart/test/lib/a.ray
     current: cycle_2
       key: k02
     get: []
     put: [k02, k02]
 elementFactory
   hasElement
-    package:dart.test/a.dart
+    package:dart.test/a.ray
 unlinkedUnitStore
   1: [k00, k01, k03, k04, k05, k06, k07, k08]
 byteStore
@@ -689,8 +689,8 @@ import 'a.ray';
     await resolveFile(c);
     assertStateString(r'''
 files
-  /workspace/dart/test/lib/a.dart
-    uri: package:dart.test/a.dart
+  /workspace/dart/test/lib/a.ray
+    uri: package:dart.test/a.ray
     current
       id: file_0
       kind: library_0
@@ -708,8 +708,8 @@ files
       unlinkedKey: k00
     unlinkedGet: []
     unlinkedPut: [k00]
-  /workspace/dart/test/lib/b.dart
-    uri: package:dart.test/b.dart
+  /workspace/dart/test/lib/b.ray
+    uri: package:dart.test/b.ray
     current
       id: file_1
       kind: partOfUriKnown_1
@@ -719,8 +719,8 @@ files
       unlinkedKey: k01
     unlinkedGet: []
     unlinkedPut: [k01]
-  /workspace/dart/test/lib/c.dart
-    uri: package:dart.test/c.dart
+  /workspace/dart/test/lib/c.ray
+    uri: package:dart.test/c.ray
     current
       id: file_2
       kind: library_2
@@ -736,20 +736,20 @@ files
     unlinkedGet: []
     unlinkedPut: [k02]
 libraryCycles
-  /workspace/dart/test/lib/a.dart
+  /workspace/dart/test/lib/a.ray
     current: cycle_0
       key: k03
     get: []
     put: [k03]
-  /workspace/dart/test/lib/c.dart
+  /workspace/dart/test/lib/c.ray
     current: cycle_1
       key: k04
     get: []
     put: [k04]
 elementFactory
   hasElement
-    package:dart.test/a.dart
-    package:dart.test/c.dart
+    package:dart.test/a.ray
+    package:dart.test/c.ray
 unlinkedUnitStore
   1: [k00, k01, k02, k05, k06, k07, k08, k09, k10]
 byteStore
@@ -760,23 +760,23 @@ byteStore
     fileResolver.changeFiles([b.path]);
     assertStateString(r'''
 files
-  /workspace/dart/test/lib/a.dart
-    uri: package:dart.test/a.dart
+  /workspace/dart/test/lib/a.ray
+    uri: package:dart.test/a.ray
     unlinkedGet: []
     unlinkedPut: [k00]
-  /workspace/dart/test/lib/b.dart
-    uri: package:dart.test/b.dart
+  /workspace/dart/test/lib/b.ray
+    uri: package:dart.test/b.ray
     unlinkedGet: []
     unlinkedPut: [k01]
-  /workspace/dart/test/lib/c.dart
-    uri: package:dart.test/c.dart
+  /workspace/dart/test/lib/c.ray
+    uri: package:dart.test/c.ray
     unlinkedGet: []
     unlinkedPut: [k02]
 libraryCycles
-  /workspace/dart/test/lib/a.dart
+  /workspace/dart/test/lib/a.ray
     get: []
     put: [k03]
-  /workspace/dart/test/lib/c.dart
+  /workspace/dart/test/lib/c.ray
     get: []
     put: [k04]
 elementFactory
@@ -790,8 +790,8 @@ byteStore
     await resolveFile(c);
     assertStateString(r'''
 files
-  /workspace/dart/test/lib/a.dart
-    uri: package:dart.test/a.dart
+  /workspace/dart/test/lib/a.ray
+    uri: package:dart.test/a.ray
     current
       id: file_9
       kind: library_9
@@ -809,8 +809,8 @@ files
       unlinkedKey: k00
     unlinkedGet: []
     unlinkedPut: [k00, k00]
-  /workspace/dart/test/lib/b.dart
-    uri: package:dart.test/b.dart
+  /workspace/dart/test/lib/b.ray
+    uri: package:dart.test/b.ray
     current
       id: file_10
       kind: partOfUriKnown_10
@@ -820,8 +820,8 @@ files
       unlinkedKey: k01
     unlinkedGet: []
     unlinkedPut: [k01, k01]
-  /workspace/dart/test/lib/c.dart
-    uri: package:dart.test/c.dart
+  /workspace/dart/test/lib/c.ray
+    uri: package:dart.test/c.ray
     current
       id: file_11
       kind: library_11
@@ -837,20 +837,20 @@ files
     unlinkedGet: []
     unlinkedPut: [k02, k02]
 libraryCycles
-  /workspace/dart/test/lib/a.dart
+  /workspace/dart/test/lib/a.ray
     current: cycle_3
       key: k03
     get: []
     put: [k03, k03]
-  /workspace/dart/test/lib/c.dart
+  /workspace/dart/test/lib/c.ray
     current: cycle_4
       key: k04
     get: []
     put: [k04, k04]
 elementFactory
   hasElement
-    package:dart.test/a.dart
-    package:dart.test/c.dart
+    package:dart.test/a.ray
+    package:dart.test/c.ray
 unlinkedUnitStore
   1: [k00, k01, k02, k05, k06, k07, k08, k09, k10]
 byteStore
@@ -971,8 +971,8 @@ class A {}
     await resolveFile(a);
     assertStateString(r'''
 files
-  /workspace/dart/test/lib/a.dart
-    uri: package:dart.test/a.dart
+  /workspace/dart/test/lib/a.ray
+    uri: package:dart.test/a.ray
     current
       id: file_0
       kind: library_0
@@ -987,14 +987,14 @@ files
     unlinkedGet: []
     unlinkedPut: [k00]
 libraryCycles
-  /workspace/dart/test/lib/a.dart
+  /workspace/dart/test/lib/a.ray
     current: cycle_0
       key: k01
     get: []
     put: [k01]
 elementFactory
   hasElement
-    package:dart.test/a.dart
+    package:dart.test/a.ray
 unlinkedUnitStore
   1: [k00, k02, k03, k04, k05, k06, k07]
 byteStore
@@ -1007,12 +1007,12 @@ byteStore
     // The byte store is empty - no unlinked or linked data.
     assertStateString(r'''
 files
-  /workspace/dart/test/lib/a.dart
-    uri: package:dart.test/a.dart
+  /workspace/dart/test/lib/a.ray
+    uri: package:dart.test/a.ray
     unlinkedGet: []
     unlinkedPut: [k00]
 libraryCycles
-  /workspace/dart/test/lib/a.dart
+  /workspace/dart/test/lib/a.ray
     get: []
     put: [k01]
 elementFactory
@@ -1561,8 +1561,8 @@ final b = a;
     await fileResolver.linkLibraries2(path: a.path);
     assertStateString(r'''
 files
-  /workspace/dart/test/lib/a.dart
-    uri: package:dart.test/a.dart
+  /workspace/dart/test/lib/a.ray
+    uri: package:dart.test/a.ray
     current
       id: file_0
       kind: library_0
@@ -1577,14 +1577,14 @@ files
     unlinkedGet: []
     unlinkedPut: [k00]
 libraryCycles
-  /workspace/dart/test/lib/a.dart
+  /workspace/dart/test/lib/a.ray
     current: cycle_0
       key: k01
     get: [k01]
     put: [k01]
 elementFactory
   hasReader
-    package:dart.test/a.dart
+    package:dart.test/a.ray
 unlinkedUnitStore
   1: [k00, k02, k03, k04, k05, k06, k07]
 byteStore
@@ -1594,8 +1594,8 @@ byteStore
     await fileResolver.getLibraryByUri2(uriStr: 'package:dart.test/a.ray');
     assertStateString(r'''
 files
-  /workspace/dart/test/lib/a.dart
-    uri: package:dart.test/a.dart
+  /workspace/dart/test/lib/a.ray
+    uri: package:dart.test/a.ray
     current
       id: file_0
       kind: library_0
@@ -1610,16 +1610,16 @@ files
     unlinkedGet: []
     unlinkedPut: [k00]
 libraryCycles
-  /workspace/dart/test/lib/a.dart
+  /workspace/dart/test/lib/a.ray
     current: cycle_0
       key: k01
     get: [k01]
     put: [k01]
 elementFactory
   hasElement
-    package:dart.test/a.dart
+    package:dart.test/a.ray
   hasReader
-    package:dart.test/a.dart
+    package:dart.test/a.ray
 unlinkedUnitStore
   1: [k00, k02, k03, k04, k05, k06, k07]
 byteStore
@@ -1633,8 +1633,8 @@ byteStore
     // The reference count for each data is exactly `1`.
     assertStateString(r'''
 files
-  /workspace/dart/test/lib/a.dart
-    uri: package:dart.test/a.dart
+  /workspace/dart/test/lib/a.ray
+    uri: package:dart.test/a.ray
     current
       id: file_0
       kind: library_0
@@ -1650,8 +1650,8 @@ files
       unlinkedKey: k00
     unlinkedGet: []
     unlinkedPut: [k00]
-  /workspace/dart/test/lib/b.dart
-    uri: package:dart.test/b.dart
+  /workspace/dart/test/lib/b.ray
+    uri: package:dart.test/b.ray
     current
       id: file_7
       kind: library_7
@@ -1667,21 +1667,21 @@ files
     unlinkedGet: []
     unlinkedPut: [k08]
 libraryCycles
-  /workspace/dart/test/lib/a.dart
+  /workspace/dart/test/lib/a.ray
     current: cycle_0
       key: k01
     get: [k01]
     put: [k01, k01]
-  /workspace/dart/test/lib/b.dart
+  /workspace/dart/test/lib/b.ray
     current: cycle_2
       key: k09
     get: [k09]
     put: [k09]
 elementFactory
   hasElement
-    package:dart.test/a.dart
+    package:dart.test/a.ray
   hasReader
-    package:dart.test/b.dart
+    package:dart.test/b.ray
 unlinkedUnitStore
   1: [k00, k02, k03, k04, k05, k06, k07, k08]
 byteStore
@@ -1701,8 +1701,8 @@ byteStore
     // read a.ray to access them, so we keep it as a reader.
     assertStateString(r'''
 files
-  /workspace/dart/test/lib/a.dart
-    uri: package:dart.test/a.dart
+  /workspace/dart/test/lib/a.ray
+    uri: package:dart.test/a.ray
     current
       id: file_0
       kind: library_0
@@ -1718,8 +1718,8 @@ files
       unlinkedKey: k00
     unlinkedGet: []
     unlinkedPut: [k00]
-  /workspace/dart/test/lib/b.dart
-    uri: package:dart.test/b.dart
+  /workspace/dart/test/lib/b.ray
+    uri: package:dart.test/b.ray
     current
       id: file_7
       kind: library_7
@@ -1735,22 +1735,22 @@ files
     unlinkedGet: []
     unlinkedPut: [k08]
 libraryCycles
-  /workspace/dart/test/lib/a.dart
+  /workspace/dart/test/lib/a.ray
     current: cycle_0
       key: k01
     get: [k01]
     put: [k01, k01]
-  /workspace/dart/test/lib/b.dart
+  /workspace/dart/test/lib/b.ray
     current: cycle_2
       key: k09
     get: [k09]
     put: [k09]
 elementFactory
   hasElement
-    package:dart.test/a.dart
-    package:dart.test/b.dart
+    package:dart.test/a.ray
+    package:dart.test/b.ray
   hasReader
-    package:dart.test/b.dart
+    package:dart.test/b.ray
 unlinkedUnitStore
   1: [k00, k02, k03, k04, k05, k06, k07, k08]
 byteStore
@@ -1773,8 +1773,8 @@ var foo = 0;
     // The reference count for each data is exactly `1`.
     assertStateString(r'''
 files
-  /workspace/dart/test/lib/test.dart
-    uri: package:dart.test/test.dart
+  /workspace/dart/test/lib/test.ray
+    uri: package:dart.test/test.ray
     current
       id: file_0
       kind: library_0
@@ -1789,14 +1789,14 @@ files
     unlinkedGet: []
     unlinkedPut: [k00]
 libraryCycles
-  /workspace/dart/test/lib/test.dart
+  /workspace/dart/test/lib/test.ray
     current: cycle_0
       key: k01
     get: [k01]
     put: [k01]
 elementFactory
   hasReader
-    package:dart.test/test.dart
+    package:dart.test/test.ray
 unlinkedUnitStore
   1: [k00, k02, k03, k04, k05, k06, k07]
 byteStore
@@ -1817,8 +1817,8 @@ var foo = 0;
     // We created the library element for the test file, using the reader.
     assertStateString(r'''
 files
-  /workspace/dart/test/lib/test.dart
-    uri: package:dart.test/test.dart
+  /workspace/dart/test/lib/test.ray
+    uri: package:dart.test/test.ray
     current
       id: file_0
       kind: library_0
@@ -1833,16 +1833,16 @@ files
     unlinkedGet: []
     unlinkedPut: [k00]
 libraryCycles
-  /workspace/dart/test/lib/test.dart
+  /workspace/dart/test/lib/test.ray
     current: cycle_0
       key: k01
     get: [k01]
     put: [k01]
 elementFactory
   hasElement
-    package:dart.test/test.dart
+    package:dart.test/test.ray
   hasReader
-    package:dart.test/test.dart
+    package:dart.test/test.ray
 unlinkedUnitStore
   1: [k00, k02, k03, k04, k05, k06, k07]
 byteStore
@@ -1933,8 +1933,8 @@ class C {}
     await resolveFile(c);
     assertStateString(r'''
 files
-  /workspace/dart/aaa/lib/a.dart
-    uri: package:dart.aaa/a.dart
+  /workspace/dart/aaa/lib/a.ray
+    uri: package:dart.aaa/a.ray
     current
       id: file_0
       kind: library_0
@@ -1950,8 +1950,8 @@ files
       unlinkedKey: k00
     unlinkedGet: []
     unlinkedPut: [k00]
-  /workspace/dart/aaa/lib/b.dart
-    uri: package:dart.aaa/b.dart
+  /workspace/dart/aaa/lib/b.ray
+    uri: package:dart.aaa/b.ray
     current
       id: file_1
       kind: library_1
@@ -1966,8 +1966,8 @@ files
       unlinkedKey: k01
     unlinkedGet: []
     unlinkedPut: [k01]
-  /workspace/dart/aaa/lib/c.dart
-    uri: package:dart.aaa/c.dart
+  /workspace/dart/aaa/lib/c.ray
+    uri: package:dart.aaa/c.ray
     current
       id: file_2
       kind: library_2
@@ -1983,26 +1983,26 @@ files
     unlinkedGet: []
     unlinkedPut: [k02]
 libraryCycles
-  /workspace/dart/aaa/lib/a.dart
+  /workspace/dart/aaa/lib/a.ray
     current: cycle_0
       key: k03
     get: []
     put: [k03]
-  /workspace/dart/aaa/lib/b.dart
+  /workspace/dart/aaa/lib/b.ray
     current: cycle_1
       key: k04
     get: []
     put: [k04]
-  /workspace/dart/aaa/lib/c.dart
+  /workspace/dart/aaa/lib/c.ray
     current: cycle_2
       key: k05
     get: []
     put: [k05]
 elementFactory
   hasElement
-    package:dart.aaa/a.dart
-    package:dart.aaa/b.dart
-    package:dart.aaa/c.dart
+    package:dart.aaa/a.ray
+    package:dart.aaa/b.ray
+    package:dart.aaa/c.ray
 unlinkedUnitStore
   1: [k00, k01, k02, k06, k07, k08, k09, k10, k11]
 byteStore
@@ -2014,8 +2014,8 @@ byteStore
     // No data for b.ray anymore.
     assertStateString(r'''
 files
-  /workspace/dart/aaa/lib/a.dart
-    uri: package:dart.aaa/a.dart
+  /workspace/dart/aaa/lib/a.ray
+    uri: package:dart.aaa/a.ray
     current
       id: file_0
       kind: library_0
@@ -2031,12 +2031,12 @@ files
       unlinkedKey: k00
     unlinkedGet: []
     unlinkedPut: [k00]
-  /workspace/dart/aaa/lib/b.dart
-    uri: package:dart.aaa/b.dart
+  /workspace/dart/aaa/lib/b.ray
+    uri: package:dart.aaa/b.ray
     unlinkedGet: []
     unlinkedPut: [k01]
-  /workspace/dart/aaa/lib/c.dart
-    uri: package:dart.aaa/c.dart
+  /workspace/dart/aaa/lib/c.ray
+    uri: package:dart.aaa/c.ray
     current
       id: file_2
       kind: library_2
@@ -2052,23 +2052,23 @@ files
     unlinkedGet: []
     unlinkedPut: [k02]
 libraryCycles
-  /workspace/dart/aaa/lib/a.dart
+  /workspace/dart/aaa/lib/a.ray
     current: cycle_0
       key: k03
     get: []
     put: [k03]
-  /workspace/dart/aaa/lib/b.dart
+  /workspace/dart/aaa/lib/b.ray
     get: []
     put: [k04]
-  /workspace/dart/aaa/lib/c.dart
+  /workspace/dart/aaa/lib/c.ray
     current: cycle_2
       key: k05
     get: []
     put: [k05]
 elementFactory
   hasElement
-    package:dart.aaa/a.dart
-    package:dart.aaa/c.dart
+    package:dart.aaa/a.ray
+    package:dart.aaa/c.ray
 unlinkedUnitStore
   1: [k00, k02, k06, k07, k08, k09, k10, k11]
 byteStore
@@ -2107,8 +2107,8 @@ import 'c.ray';
     await resolveFile(f);
     assertStateString(r'''
 files
-  /workspace/dart/aaa/lib/a.dart
-    uri: package:dart.aaa/a.dart
+  /workspace/dart/aaa/lib/a.ray
+    uri: package:dart.aaa/a.ray
     current
       id: file_0
       kind: library_0
@@ -2124,8 +2124,8 @@ files
       unlinkedKey: k00
     unlinkedGet: []
     unlinkedPut: [k00]
-  /workspace/dart/aaa/lib/b.dart
-    uri: package:dart.aaa/b.dart
+  /workspace/dart/aaa/lib/b.ray
+    uri: package:dart.aaa/b.ray
     current
       id: file_1
       kind: library_1
@@ -2141,8 +2141,8 @@ files
       unlinkedKey: k01
     unlinkedGet: []
     unlinkedPut: [k01]
-  /workspace/dart/aaa/lib/c.dart
-    uri: package:dart.aaa/c.dart
+  /workspace/dart/aaa/lib/c.ray
+    uri: package:dart.aaa/c.ray
     current
       id: file_2
       kind: library_2
@@ -2158,8 +2158,8 @@ files
       unlinkedKey: k02
     unlinkedGet: []
     unlinkedPut: [k02]
-  /workspace/dart/aaa/lib/d.dart
-    uri: package:dart.aaa/d.dart
+  /workspace/dart/aaa/lib/d.ray
+    uri: package:dart.aaa/d.ray
     current
       id: file_3
       kind: library_3
@@ -2174,8 +2174,8 @@ files
       unlinkedKey: k03
     unlinkedGet: []
     unlinkedPut: [k03]
-  /workspace/dart/aaa/lib/e.dart
-    uri: package:dart.aaa/e.dart
+  /workspace/dart/aaa/lib/e.ray
+    uri: package:dart.aaa/e.ray
     current
       id: file_4
       kind: library_4
@@ -2191,8 +2191,8 @@ files
       unlinkedKey: k04
     unlinkedGet: []
     unlinkedPut: [k04]
-  /workspace/dart/aaa/lib/f.dart
-    uri: package:dart.aaa/f.dart
+  /workspace/dart/aaa/lib/f.ray
+    uri: package:dart.aaa/f.ray
     current
       id: file_5
       kind: library_5
@@ -2208,44 +2208,44 @@ files
     unlinkedGet: []
     unlinkedPut: [k05]
 libraryCycles
-  /workspace/dart/aaa/lib/a.dart
+  /workspace/dart/aaa/lib/a.ray
     current: cycle_0
       key: k06
     get: []
     put: [k06]
-  /workspace/dart/aaa/lib/b.dart
+  /workspace/dart/aaa/lib/b.ray
     current: cycle_1
       key: k07
     get: []
     put: [k07]
-  /workspace/dart/aaa/lib/c.dart
+  /workspace/dart/aaa/lib/c.ray
     current: cycle_2
       key: k08
     get: []
     put: [k08]
-  /workspace/dart/aaa/lib/d.dart
+  /workspace/dart/aaa/lib/d.ray
     current: cycle_3
       key: k09
     get: []
     put: [k09]
-  /workspace/dart/aaa/lib/e.dart
+  /workspace/dart/aaa/lib/e.ray
     current: cycle_4
       key: k10
     get: []
     put: [k10]
-  /workspace/dart/aaa/lib/f.dart
+  /workspace/dart/aaa/lib/f.ray
     current: cycle_5
       key: k11
     get: []
     put: [k11]
 elementFactory
   hasElement
-    package:dart.aaa/a.dart
-    package:dart.aaa/b.dart
-    package:dart.aaa/c.dart
-    package:dart.aaa/d.dart
-    package:dart.aaa/e.dart
-    package:dart.aaa/f.dart
+    package:dart.aaa/a.ray
+    package:dart.aaa/b.ray
+    package:dart.aaa/c.ray
+    package:dart.aaa/d.ray
+    package:dart.aaa/e.ray
+    package:dart.aaa/f.ray
 unlinkedUnitStore
   1: [k00, k01, k02, k03, k04, k05, k12, k13, k14, k15, k16, k17]
 byteStore
@@ -2256,8 +2256,8 @@ byteStore
     // No data for b.ray and e.ray anymore.
     assertStateString(r'''
 files
-  /workspace/dart/aaa/lib/a.dart
-    uri: package:dart.aaa/a.dart
+  /workspace/dart/aaa/lib/a.ray
+    uri: package:dart.aaa/a.ray
     current
       id: file_0
       kind: library_0
@@ -2273,12 +2273,12 @@ files
       unlinkedKey: k00
     unlinkedGet: []
     unlinkedPut: [k00]
-  /workspace/dart/aaa/lib/b.dart
-    uri: package:dart.aaa/b.dart
+  /workspace/dart/aaa/lib/b.ray
+    uri: package:dart.aaa/b.ray
     unlinkedGet: []
     unlinkedPut: [k01]
-  /workspace/dart/aaa/lib/c.dart
-    uri: package:dart.aaa/c.dart
+  /workspace/dart/aaa/lib/c.ray
+    uri: package:dart.aaa/c.ray
     current
       id: file_2
       kind: library_2
@@ -2294,8 +2294,8 @@ files
       unlinkedKey: k02
     unlinkedGet: []
     unlinkedPut: [k02]
-  /workspace/dart/aaa/lib/d.dart
-    uri: package:dart.aaa/d.dart
+  /workspace/dart/aaa/lib/d.ray
+    uri: package:dart.aaa/d.ray
     current
       id: file_3
       kind: library_3
@@ -2310,12 +2310,12 @@ files
       unlinkedKey: k03
     unlinkedGet: []
     unlinkedPut: [k03]
-  /workspace/dart/aaa/lib/e.dart
-    uri: package:dart.aaa/e.dart
+  /workspace/dart/aaa/lib/e.ray
+    uri: package:dart.aaa/e.ray
     unlinkedGet: []
     unlinkedPut: [k04]
-  /workspace/dart/aaa/lib/f.dart
-    uri: package:dart.aaa/f.dart
+  /workspace/dart/aaa/lib/f.ray
+    uri: package:dart.aaa/f.ray
     current
       id: file_5
       kind: library_5
@@ -2331,38 +2331,38 @@ files
     unlinkedGet: []
     unlinkedPut: [k05]
 libraryCycles
-  /workspace/dart/aaa/lib/a.dart
+  /workspace/dart/aaa/lib/a.ray
     current: cycle_0
       key: k06
     get: []
     put: [k06]
-  /workspace/dart/aaa/lib/b.dart
+  /workspace/dart/aaa/lib/b.ray
     get: []
     put: [k07]
-  /workspace/dart/aaa/lib/c.dart
+  /workspace/dart/aaa/lib/c.ray
     current: cycle_2
       key: k08
     get: []
     put: [k08]
-  /workspace/dart/aaa/lib/d.dart
+  /workspace/dart/aaa/lib/d.ray
     current: cycle_3
       key: k09
     get: []
     put: [k09]
-  /workspace/dart/aaa/lib/e.dart
+  /workspace/dart/aaa/lib/e.ray
     get: []
     put: [k10]
-  /workspace/dart/aaa/lib/f.dart
+  /workspace/dart/aaa/lib/f.ray
     current: cycle_5
       key: k11
     get: []
     put: [k11]
 elementFactory
   hasElement
-    package:dart.aaa/a.dart
-    package:dart.aaa/c.dart
-    package:dart.aaa/d.dart
-    package:dart.aaa/f.dart
+    package:dart.aaa/a.ray
+    package:dart.aaa/c.ray
+    package:dart.aaa/d.ray
+    package:dart.aaa/f.ray
 unlinkedUnitStore
   1: [k00, k02, k03, k05, k12, k13, k14, k15, k16, k17]
 byteStore
@@ -2383,8 +2383,8 @@ class A {}
     // No b.ray anywhere.
     assertStateString(r'''
 files
-  /workspace/dart/aaa/lib/a.dart
-    uri: package:dart.aaa/a.dart
+  /workspace/dart/aaa/lib/a.ray
+    uri: package:dart.aaa/a.ray
     current
       id: file_0
       kind: library_0
@@ -2399,14 +2399,14 @@ files
     unlinkedGet: []
     unlinkedPut: [k00]
 libraryCycles
-  /workspace/dart/aaa/lib/a.dart
+  /workspace/dart/aaa/lib/a.ray
     current: cycle_0
       key: k01
     get: []
     put: [k01]
 elementFactory
   hasElement
-    package:dart.aaa/a.dart
+    package:dart.aaa/a.ray
 unlinkedUnitStore
   1: [k00, k02, k03, k04, k05, k06, k07]
 byteStore

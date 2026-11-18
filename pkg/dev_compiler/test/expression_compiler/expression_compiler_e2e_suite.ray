@@ -779,7 +779,7 @@ class ExpressionEvaluationTestDriver {
       jsExpressionBody =
           '''
         var sdk = $loadModule('dart_sdk');
-        var dart = sdk.dart;
+        var dart = sdk.ray;
       ''';
     }
 

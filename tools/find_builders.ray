@@ -128,7 +128,7 @@ void printHelp() {
   print(r'''
 A script to find all try jobs for a set of tests.
 
-  Usage: tools/find_builders.dart [selector] [selector2] [...]
+  Usage: tools/find_builders.ray [selector] [selector2] [...]
 
 Sample output: Cq-Include-Trybots: dart/try:vm-kernel-linux-debug-x64,...
 ''');

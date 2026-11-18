@@ -43,7 +43,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo.dart
+        package:test/foo.ray
       classes
         #F1 hasExtendsClause class B (nameOffset:108) (firstTokenOffset:102) (offset:108)
           element: <testLibrary>::@class::B
@@ -60,7 +60,7 @@ library
         isOriginImplicitDefault new
           reference: <testLibrary>::@class::B::@constructor::new
           firstFragment: #F2
-          superConstructor: package:test/foo.dart::@class::A::@constructor::new
+          superConstructor: package:test/foo.ray::@class::A::@constructor::new
 ''');
 
     var typeA = library.getClass('B')!.supertype!;
@@ -97,7 +97,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo_io.dart
+        package:test/foo_io.ray
       classes
         #F1 hasExtendsClause class B (nameOffset:108) (firstTokenOffset:102) (offset:108)
           element: <testLibrary>::@class::B
@@ -114,7 +114,7 @@ library
         isOriginImplicitDefault new
           reference: <testLibrary>::@class::B::@constructor::new
           firstFragment: #F2
-          superConstructor: package:test/foo_io.dart::@class::A::@constructor::new
+          superConstructor: package:test/foo_io.ray::@class::A::@constructor::new
 ''');
 
     var typeA = library.getClass('B')!.supertype!;
@@ -151,7 +151,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo_io.dart
+        package:test/foo_io.ray
       classes
         #F1 hasExtendsClause class B (nameOffset:128) (firstTokenOffset:122) (offset:128)
           element: <testLibrary>::@class::B
@@ -168,7 +168,7 @@ library
         isOriginImplicitDefault new
           reference: <testLibrary>::@class::B::@constructor::new
           firstFragment: #F2
-          superConstructor: package:test/foo_io.dart::@class::A::@constructor::new
+          superConstructor: package:test/foo_io.ray::@class::A::@constructor::new
 ''');
 
     var typeA = library.getClass('B')!.supertype!;
@@ -205,7 +205,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo_html.dart
+        package:test/foo_html.ray
       classes
         #F1 hasExtendsClause class B (nameOffset:108) (firstTokenOffset:102) (offset:108)
           element: <testLibrary>::@class::B
@@ -222,7 +222,7 @@ library
         isOriginImplicitDefault new
           reference: <testLibrary>::@class::B::@constructor::new
           firstFragment: #F2
-          superConstructor: package:test/foo_html.dart::@class::A::@constructor::new
+          superConstructor: package:test/foo_html.ray::@class::A::@constructor::new
 ''');
 
     var typeA = library.getClass('B')!.supertype!;
@@ -259,7 +259,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo_html.dart
+        package:test/foo_html.ray
       classes
         #F1 hasExtendsClause class B (nameOffset:128) (firstTokenOffset:122) (offset:128)
           element: <testLibrary>::@class::B
@@ -276,7 +276,7 @@ library
         isOriginImplicitDefault new
           reference: <testLibrary>::@class::B::@constructor::new
           firstFragment: #F2
-          superConstructor: package:test/foo_html.dart::@class::A::@constructor::new
+          superConstructor: package:test/foo_html.ray::@class::A::@constructor::new
 ''');
 
     var typeA = library.getClass('B')!.supertype!;
@@ -331,7 +331,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart deferred as p (nameOffset:28) (firstTokenOffset:<null>) (offset:28)
+        package:test/a.ray deferred as p (nameOffset:28) (firstTokenOffset:<null>) (offset:28)
       prefixes
         <testLibraryFragment>::@prefix::p
           fragments: @28
@@ -551,7 +551,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart as a (nameOffset:19) (firstTokenOffset:<null>) (offset:19)
+        package:test/a.ray as a (nameOffset:19) (firstTokenOffset:<null>) (offset:19)
       prefixes
         <testLibraryFragment>::@prefix::a
           fragments: @19
@@ -634,7 +634,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/test.dart as p (nameOffset:22) (firstTokenOffset:<null>) (offset:22)
+        package:test/test.ray as p (nameOffset:22) (firstTokenOffset:<null>) (offset:22)
       prefixes
         <testLibraryFragment>::@prefix::p
           fragments: @22
@@ -780,7 +780,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
           combinators
             show: loadLibrary
       topLevelVariables
@@ -849,8 +849,8 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
-        package:test/b.dart
+        package:test/a.ray
+        package:test/b.ray
       topLevelVariables
         #F1 isOriginDeclaration isStatic c (nameOffset:37) (firstTokenOffset:37) (offset:37)
           element: <testLibrary>::@topLevelVariable::c
@@ -982,7 +982,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/test.dart
+        package:test/test.ray
 ''');
   }
 
@@ -1012,7 +1012,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
 ''');
   }
 
@@ -1222,8 +1222,8 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
-        package:test/b.dart
+        package:test/a.ray
+        package:test/b.ray
       topLevelVariables
         #F1 hasInitializer isOriginDeclaration isStatic v (nameOffset:37) (firstTokenOffset:37) (offset:37)
           element: <testLibrary>::@topLevelVariable::v
@@ -1282,7 +1282,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/foo.dart
+        package:test/foo.ray
 ''');
   }
 }

@@ -141,7 +141,7 @@ FunctionExpressionInvocation
           element: <testLibrary>::@function::f::@formalParameter::a
           staticType: A
       rightParenthesis: )
-    element: package:test/lib.dart::@extension::E
+    element: package:test/lib.ray::@extension::E
     extendedType: A
     staticType: null
   argumentList: ArgumentList
@@ -150,7 +150,7 @@ FunctionExpressionInvocation
       SimpleStringLiteral
         literal: ''
     rightParenthesis: )
-  element: package:test/lib.dart::@extension::E::@method::call
+  element: package:test/lib.ray::@extension::E::@method::call
   staticInvokeType: int Function(String)
   staticType: int
 ''');
@@ -197,7 +197,7 @@ FunctionExpressionInvocation
           element: <testLibrary>::@function::f::@formalParameter::a
           staticType: A
       rightParenthesis: )
-    element: package:test/lib.dart::@extension::E
+    element: package:test/lib.ray::@extension::E
     extendedType: A
     staticType: null
     typeArgumentTypes
@@ -209,7 +209,7 @@ FunctionExpressionInvocation
         literal: ''
     rightParenthesis: )
   element: SubstitutedMethodElementImpl
-    baseElement: package:test/lib.dart::@extension::E::@method::call
+    baseElement: package:test/lib.ray::@extension::E::@method::call
     substitution: {T: String}
   staticInvokeType: int Function(String)
   staticType: int
@@ -383,13 +383,13 @@ PropertyAccess
           element: <testLibrary>::@function::f::@formalParameter::a
           staticType: A
       rightParenthesis: )
-    element: package:test/lib.dart::@extension::E
+    element: package:test/lib.ray::@extension::E
     extendedType: A
     staticType: null
   operator: .
   propertyName: SimpleIdentifier
     token: g
-    element: package:test/lib.dart::@extension::E::@getter::g
+    element: package:test/lib.ray::@extension::E::@getter::g
     staticType: int
   staticType: int
 ''');
@@ -435,7 +435,7 @@ PropertyAccess
           element: <testLibrary>::@function::f::@formalParameter::a
           staticType: A
       rightParenthesis: )
-    element: package:test/lib.dart::@extension::E
+    element: package:test/lib.ray::@extension::E
     extendedType: A
     staticType: null
     typeArgumentTypes
@@ -443,7 +443,7 @@ PropertyAccess
   operator: .
   propertyName: SimpleIdentifier
     token: g
-    element: package:test/lib.dart::@extension::E::@getter::g
+    element: package:test/lib.ray::@extension::E::@getter::g
     staticType: int
   staticType: int
 ''');
@@ -665,13 +665,13 @@ MethodInvocation
           element: <testLibrary>::@function::f::@formalParameter::a
           staticType: A
       rightParenthesis: )
-    element: package:test/lib.dart::@extension::E
+    element: package:test/lib.ray::@extension::E
     extendedType: A
     staticType: null
   operator: .
   methodName: SimpleIdentifier
     token: m
-    element: package:test/lib.dart::@extension::E::@method::m
+    element: package:test/lib.ray::@extension::E::@method::m
     staticType: void Function()
   argumentList: ArgumentList
     leftParenthesis: (
@@ -721,7 +721,7 @@ MethodInvocation
           element: <testLibrary>::@function::f::@formalParameter::a
           staticType: A
       rightParenthesis: )
-    element: package:test/lib.dart::@extension::E
+    element: package:test/lib.ray::@extension::E
     extendedType: A
     staticType: null
     typeArgumentTypes
@@ -729,7 +729,7 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: m
-    element: package:test/lib.dart::@extension::E::@method::m
+    element: package:test/lib.ray::@extension::E::@method::m
     staticType: void Function()
   argumentList: ArgumentList
     leftParenthesis: (
@@ -947,15 +947,15 @@ BinaryExpression
           element: <testLibrary>::@function::f::@formalParameter::a
           staticType: A
       rightParenthesis: )
-    element: package:test/lib.dart::@extension::E
+    element: package:test/lib.ray::@extension::E
     extendedType: A
     staticType: null
   operator: +
   rightOperand: IntegerLiteral
     literal: 1
-    correspondingParameter: package:test/lib.dart::@extension::E::@method::+::@formalParameter::offset
+    correspondingParameter: package:test/lib.ray::@extension::E::@method::+::@formalParameter::offset
     staticType: int
-  element: package:test/lib.dart::@extension::E::@method::+
+  element: package:test/lib.ray::@extension::E::@method::+
   staticInvokeType: void Function(int)
   staticType: void
 ''');
@@ -1001,7 +1001,7 @@ BinaryExpression
           element: <testLibrary>::@function::f::@formalParameter::a
           staticType: A
       rightParenthesis: )
-    element: package:test/lib.dart::@extension::E
+    element: package:test/lib.ray::@extension::E
     extendedType: A
     staticType: null
     typeArgumentTypes
@@ -1009,9 +1009,9 @@ BinaryExpression
   operator: +
   rightOperand: IntegerLiteral
     literal: 1
-    correspondingParameter: package:test/lib.dart::@extension::E::@method::+::@formalParameter::offset
+    correspondingParameter: package:test/lib.ray::@extension::E::@method::+::@formalParameter::offset
     staticType: int
-  element: package:test/lib.dart::@extension::E::@method::+
+  element: package:test/lib.ray::@extension::E::@method::+
   staticInvokeType: void Function(int)
   staticType: void
 ''');
@@ -1231,7 +1231,7 @@ AssignmentExpression
             element: <testLibrary>::@function::f::@formalParameter::a
             staticType: A
         rightParenthesis: )
-      element: package:test/lib.dart::@extension::E
+      element: package:test/lib.ray::@extension::E
       extendedType: A
       staticType: null
     operator: .
@@ -1243,11 +1243,11 @@ AssignmentExpression
   operator: =
   rightHandSide: IntegerLiteral
     literal: 0
-    correspondingParameter: package:test/lib.dart::@extension::E::@setter::s::@formalParameter::x
+    correspondingParameter: package:test/lib.ray::@extension::E::@setter::s::@formalParameter::x
     staticType: int
   readElement: <null>
   readType: null
-  writeElement: package:test/lib.dart::@extension::E::@setter::s
+  writeElement: package:test/lib.ray::@extension::E::@setter::s
   writeType: int
   element: <null>
   staticType: int
@@ -1295,7 +1295,7 @@ AssignmentExpression
             element: <testLibrary>::@function::f::@formalParameter::a
             staticType: A
         rightParenthesis: )
-      element: package:test/lib.dart::@extension::E
+      element: package:test/lib.ray::@extension::E
       extendedType: A
       staticType: null
       typeArgumentTypes
@@ -1309,11 +1309,11 @@ AssignmentExpression
   operator: =
   rightHandSide: IntegerLiteral
     literal: 0
-    correspondingParameter: package:test/lib.dart::@extension::E::@setter::s::@formalParameter::x
+    correspondingParameter: package:test/lib.ray::@extension::E::@setter::s::@formalParameter::x
     staticType: int
   readElement: <null>
   readType: null
-  writeElement: package:test/lib.dart::@extension::E::@setter::s
+  writeElement: package:test/lib.ray::@extension::E::@setter::s
   writeType: int
   element: <null>
   staticType: int
@@ -1464,7 +1464,7 @@ AssignmentExpression
             element: <testLibrary>::@function::f::@formalParameter::a
             staticType: A
         rightParenthesis: )
-      element: package:test/lib.dart::@extension::E
+      element: package:test/lib.ray::@extension::E
       extendedType: A
       staticType: null
     operator: .
@@ -1478,9 +1478,9 @@ AssignmentExpression
     literal: 0
     correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
     staticType: int
-  readElement: package:test/lib.dart::@extension::E::@getter::s
+  readElement: package:test/lib.ray::@extension::E::@getter::s
   readType: int
-  writeElement: package:test/lib.dart::@extension::E::@setter::s
+  writeElement: package:test/lib.ray::@extension::E::@setter::s
   writeType: int
   element: raya:core::@class::num::@method::+
   staticType: int
@@ -1529,7 +1529,7 @@ AssignmentExpression
             element: <testLibrary>::@function::f::@formalParameter::a
             staticType: A
         rightParenthesis: )
-      element: package:test/lib.dart::@extension::E
+      element: package:test/lib.ray::@extension::E
       extendedType: A
       staticType: null
       typeArgumentTypes
@@ -1545,9 +1545,9 @@ AssignmentExpression
     literal: 0
     correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
     staticType: int
-  readElement: package:test/lib.dart::@extension::E::@getter::s
+  readElement: package:test/lib.ray::@extension::E::@getter::s
   readType: int
-  writeElement: package:test/lib.dart::@extension::E::@setter::s
+  writeElement: package:test/lib.ray::@extension::E::@setter::s
   writeType: int
   element: raya:core::@class::num::@method::+
   staticType: int

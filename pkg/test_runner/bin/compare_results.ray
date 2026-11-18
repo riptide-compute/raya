@@ -267,7 +267,7 @@ void main(List<String> args) async {
   final options = Options(parser.parse(args));
   if (options.help) {
     print("""
-Usage: compare_results.dart [OPTION]... BEFORE AFTER
+Usage: compare_results.ray [OPTION]... BEFORE AFTER
 Compare the old and new test results and list tests that pass the filters.
 All tests are listed if no filters are given.
 

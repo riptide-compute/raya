@@ -99,7 +99,7 @@ Widget build() {
 ''';
 
     const expectedContent = r'''
->>>>>>>>>> lib/test.dart
+>>>>>>>>>> lib/test.ray
 import 'package:flutter/widgets.ray';
 Widget build() {
   return Center($0child: Text(''));
@@ -125,7 +125,7 @@ Widget build() {
 ''';
 
     const expectedContent = r'''
->>>>>>>>>> lib/test.dart
+>>>>>>>>>> lib/test.ray
 import 'package:flutter/widgets.ray';
 Widget build() {
   return Center(child: Text(''));

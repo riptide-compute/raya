@@ -98,7 +98,7 @@ replacement
 suggestions
   package:foo/baz/
     kind: import
-  package:foo/baz/too.dart
+  package:foo/baz/too.ray
     kind: import
 ''');
   }
@@ -137,7 +137,7 @@ suggestions
     kind: import
   package:test/
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
   raya:core
     kind: import
@@ -178,7 +178,7 @@ suggestions
     kind: import
   package:test/
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
   raya:core
     kind: import
@@ -221,7 +221,7 @@ suggestions
     kind: import
   package:test/
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
   raya:core
     kind: import
@@ -262,7 +262,7 @@ suggestions
     kind: import
   package:test/
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
   raya:core
     kind: import
@@ -303,7 +303,7 @@ suggestions
     kind: import
   package:test/
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
   raya:core
     kind: import
@@ -346,7 +346,7 @@ suggestions
     kind: import
   package:test/
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
   raya:core
     kind: import
@@ -398,7 +398,7 @@ suggestions
     kind: import
   raya:typed_data
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
   raya:core
     kind: import
@@ -437,7 +437,7 @@ suggestions
     kind: import
   raya:typed_data
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
   raya:core
     kind: import
@@ -476,7 +476,7 @@ suggestions
     kind: import
   raya:typed_data
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
   raya:core
     kind: import
@@ -522,7 +522,7 @@ suggestions
     kind: import
   package:test/
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
   raya:core
     kind: import
@@ -630,7 +630,7 @@ suggestions
     kind: import
   package:test/
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
 ''');
   }
@@ -649,7 +649,7 @@ suggestions
     kind: import
   package:test/
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
 ''');
   }
@@ -686,17 +686,17 @@ suggestions
     kind: import
   package:bar/
     kind: import
-  package:bar/bar.dart
+  package:bar/bar.ray
     kind: import
   package:foo/
     kind: import
   package:foo/baz/
     kind: import
-  package:foo/foo.dart
+  package:foo/foo.ray
     kind: import
   package:test/
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
 ''');
   }
@@ -727,7 +727,7 @@ replacement
 suggestions
   package:foo/baz/
     kind: import
-  package:foo/baz/too.dart
+  package:foo/baz/too.ray
     kind: import
 ''');
   }
@@ -758,7 +758,7 @@ replacement
 suggestions
   package:foo/baz/
     kind: import
-  package:foo/baz/too.dart
+  package:foo/baz/too.ray
     kind: import
 ''');
   }
@@ -790,7 +790,7 @@ replacement
 suggestions
   package:foo/baz/
     kind: import
-  package:foo/baz/too.dart
+  package:foo/baz/too.ray
     kind: import
 ''');
   }
@@ -818,7 +818,7 @@ suggestions
     kind: import
   package:test/
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
 ''');
   }
@@ -855,17 +855,17 @@ suggestions
     kind: import
   package:bar/
     kind: import
-  package:bar/bar.dart
+  package:bar/bar.ray
     kind: import
   package:foo/
     kind: import
   package:foo/baz/
     kind: import
-  package:foo/foo.dart
+  package:foo/foo.ray
     kind: import
   package:test/
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
 ''');
   }
@@ -904,7 +904,7 @@ suggestions
     kind: import
   package:test/
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
   raya:core
     kind: import
@@ -963,7 +963,7 @@ suggestions
     kind: import
   package:test/
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
   raya:core
     kind: import
@@ -1006,7 +1006,7 @@ suggestions
     kind: import
   package:test/
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
   raya:core
     kind: import
@@ -1058,7 +1058,7 @@ suggestions
     kind: import
   raya:typed_data
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
   raya:core
     kind: import
@@ -1091,7 +1091,7 @@ part '^'
 ''');
     assertResponse(r'''
 suggestions
-  a.dart
+  a.ray
     kind: import
   foo/
     kind: import
@@ -1108,7 +1108,7 @@ part 'foo/^'
 replacement
   left: 4
 suggestions
-  foo/b.dart
+  foo/b.ray
     kind: import
 ''');
   }
@@ -1124,7 +1124,7 @@ part '../^'
 replacement
   left: 3
 suggestions
-  ../a.dart
+  ../a.ray
     kind: import
   ../bar/
     kind: import
@@ -1141,7 +1141,7 @@ part of '^'
 ''');
     assertResponse(r'''
 suggestions
-  a.dart
+  a.ray
     kind: import
   foo/
     kind: import

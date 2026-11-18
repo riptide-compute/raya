@@ -113,7 +113,7 @@ void main(List<String> args) async {
     buffer.write('''
 /*
    Generated with:
-     dart pkg/vm/tool/generate_entry_point_shims.dart \\
+     dart pkg/vm/tool/generate_entry_point_shims.ray \\
          ''');
     if (createUninitializedInstanceMethods) {
       buffer.write('-u ');

@@ -94,7 +94,7 @@ void f() {
       status,
       RefactoringProblemSeverity.ERROR,
       expectedMessage:
-          "Renamed class will be invisible in '${convertPath("lib/lib.dart")}'.",
+          "Renamed class will be invisible in '${convertPath("lib/lib.ray")}'.",
     );
   }
 

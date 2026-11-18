@@ -39,19 +39,19 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 17
           unit: #F1
         part_1
-          uri: package:test/b.dart
+          uri: package:test/b.ray
           partKeywordOffset: 32
           unit: #F2
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
       nextFragment: #F2
-    #F2 package:test/b.dart
+    #F2 package:test/b.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F1
@@ -109,34 +109,34 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 0
           unit: #F1
         part_1
-          uri: package:test/b.dart
+          uri: package:test/b.ray
           partKeywordOffset: 15
           unit: #F2
       classes
         #F3 class Z (nameOffset:37) (firstTokenOffset:31) (offset:37)
           element: <testLibrary>::@class::Z
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
       nextFragment: #F4
       parts
         part_2
-          uri: package:test/a11.dart
+          uri: package:test/a11.ray
           partKeywordOffset: 21
           unit: #F4
         part_3
-          uri: package:test/a12.dart
+          uri: package:test/a12.ray
           partKeywordOffset: 38
           unit: #F5
       classes
         #F6 class A (nameOffset:61) (firstTokenOffset:55) (offset:61)
           element: <testLibrary>::@class::A
-    #F4 package:test/a11.dart
+    #F4 package:test/a11.ray
       element: <testLibrary>
       enclosingFragment: #F1
       previousFragment: #F1
@@ -144,7 +144,7 @@ library
       classes
         #F7 class A11 (nameOffset:24) (firstTokenOffset:18) (offset:24)
           element: <testLibrary>::@class::A11
-    #F5 package:test/a12.dart
+    #F5 package:test/a12.ray
       element: <testLibrary>
       enclosingFragment: #F1
       previousFragment: #F4
@@ -152,21 +152,21 @@ library
       classes
         #F8 class A12 (nameOffset:24) (firstTokenOffset:18) (offset:24)
           element: <testLibrary>::@class::A12
-    #F2 package:test/b.dart
+    #F2 package:test/b.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F5
       nextFragment: #F9
       parts
         part_4
-          uri: package:test/b11.dart
+          uri: package:test/b11.ray
           partKeywordOffset: 21
           unit: #F9
         part_5
-          uri: package:test/b12.dart
+          uri: package:test/b12.ray
           partKeywordOffset: 38
           unit: #F10
-    #F9 package:test/b11.dart
+    #F9 package:test/b11.ray
       element: <testLibrary>
       enclosingFragment: #F2
       previousFragment: #F2
@@ -174,7 +174,7 @@ library
       classes
         #F11 class B11 (nameOffset:24) (firstTokenOffset:18) (offset:24)
           element: <testLibrary>::@class::B11
-    #F10 package:test/b12.dart
+    #F10 package:test/b12.ray
       element: <testLibrary>
       enclosingFragment: #F2
       previousFragment: #F9
@@ -242,7 +242,7 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 17
           unit: #F1
       classes
@@ -252,7 +252,7 @@ library
             #F3 isOriginImplicitDefault new (nameOffset:<null>) (firstTokenOffset:<null>) (offset:39)
               element: <testLibrary>::@class::A::@constructor::new
               typeName: A
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -300,7 +300,7 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 0
           unit: #F1
       classes
@@ -310,7 +310,7 @@ library
             #F3 isOriginImplicitDefault new (nameOffset:<null>) (firstTokenOffset:<null>) (offset:22)
               element: <testLibrary>::@class::A::@constructor::new
               typeName: A
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -449,19 +449,19 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 0
           unit: #F1
         part_1
-          uri: package:test/b.dart
+          uri: package:test/b.ray
           partKeywordOffset: 15
           unit: #F2
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
       nextFragment: #F2
-    #F2 package:test/b.dart
+    #F2 package:test/b.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F1
@@ -519,34 +519,34 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 0
           unit: #F1
         part_1
-          uri: package:test/b.dart
+          uri: package:test/b.ray
           partKeywordOffset: 15
           unit: #F2
       classes
         #F3 class Z (nameOffset:37) (firstTokenOffset:31) (offset:37)
           element: <testLibrary>::@class::Z
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
       nextFragment: #F4
       parts
         part_2
-          uri: package:test/a11.dart
+          uri: package:test/a11.ray
           partKeywordOffset: 21
           unit: #F4
         part_3
-          uri: package:test/a12.dart
+          uri: package:test/a12.ray
           partKeywordOffset: 38
           unit: #F5
       classes
         #F6 class A (nameOffset:61) (firstTokenOffset:55) (offset:61)
           element: <testLibrary>::@class::A
-    #F4 package:test/a11.dart
+    #F4 package:test/a11.ray
       element: <testLibrary>
       enclosingFragment: #F1
       previousFragment: #F1
@@ -554,7 +554,7 @@ library
       classes
         #F7 class A11 (nameOffset:24) (firstTokenOffset:18) (offset:24)
           element: <testLibrary>::@class::A11
-    #F5 package:test/a12.dart
+    #F5 package:test/a12.ray
       element: <testLibrary>
       enclosingFragment: #F1
       previousFragment: #F4
@@ -562,21 +562,21 @@ library
       classes
         #F8 class A12 (nameOffset:24) (firstTokenOffset:18) (offset:24)
           element: <testLibrary>::@class::A12
-    #F2 package:test/b.dart
+    #F2 package:test/b.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F5
       nextFragment: #F9
       parts
         part_4
-          uri: package:test/b11.dart
+          uri: package:test/b11.ray
           partKeywordOffset: 21
           unit: #F9
         part_5
-          uri: package:test/b12.dart
+          uri: package:test/b12.ray
           partKeywordOffset: 38
           unit: #F10
-    #F9 package:test/b11.dart
+    #F9 package:test/b11.ray
       element: <testLibrary>
       enclosingFragment: #F2
       previousFragment: #F2
@@ -584,7 +584,7 @@ library
       classes
         #F11 class B11 (nameOffset:24) (firstTokenOffset:18) (offset:24)
           element: <testLibrary>::@class::B11
-    #F10 package:test/b12.dart
+    #F10 package:test/b12.ray
       element: <testLibrary>
       enclosingFragment: #F2
       previousFragment: #F9

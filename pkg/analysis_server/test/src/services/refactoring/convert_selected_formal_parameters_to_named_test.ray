@@ -33,7 +33,7 @@ void f() {
 ''');
 
     await verifyRefactoring(r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {
   new _();
   factory({int? b, required int a}) => A._();
@@ -58,7 +58,7 @@ void f() {
 ''');
 
     await verifyRefactoring(r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {
   new();
   factory named({int? b, required int a}) => A();
@@ -82,7 +82,7 @@ void f() {
 ''');
 
     await verifyRefactoring(r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {
   new named({int? b, required int a});
 }
@@ -105,7 +105,7 @@ void f() {
 ''');
 
     await verifyRefactoring(r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {
   new({int? b, required int a});
 }
@@ -126,7 +126,7 @@ void f() {
 ''');
 
     await verifyRefactoring(r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 void test({int a, required int b, required int c, int d}) {}
 
 void f() {
@@ -145,7 +145,7 @@ void f() {
 ''');
 
     await verifyRefactoring(r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 void test(int a, {required int b, required int c}) {}
 
 void f() {
@@ -193,7 +193,7 @@ void f() {
 ''');
 
     await verifyRefactoring(r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 void test(int a, int d, {required int b, required int c}) {}
 
 void f() {
@@ -212,7 +212,7 @@ class A(int ^a, {int? b}) {
 ''');
 
     await verifyRefactoring(r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A({int? b, required int a}) {
   this {
     A(b: 1, a: 0);
@@ -231,7 +231,7 @@ class A(int a, [!final int b, int c!], {int? d}) {
 ''');
 
     await verifyRefactoring(r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A(int a, {int? d, required final int b, required int c}) {
   this {
     A(0, d: 1, b: 1, c: 2);
@@ -250,7 +250,7 @@ class A.named(int ^a, {int? b}) {
 ''');
 
     await verifyRefactoring(r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A.named({int? b, required int a}) {
   this {
     A.named(b: 1, a: 0);
@@ -269,7 +269,7 @@ class C(this.^_a, {this._b}) {
 ''');
 
     await verifyRefactoring(r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class C({this._b, required this._a}) {
   this {
     C(a: 0, b: 1);
@@ -292,7 +292,7 @@ void f() {
 ''');
 
     await verifyRefactoring(r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class C {
   int _a;
 
@@ -332,7 +332,7 @@ void f() {
 ''');
 
     await verifyRefactoring(r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 void test(int a, {required int b}) {}
 
 void f() {
@@ -351,7 +351,7 @@ void f() {
 ''');
 
     await verifyRefactoring(r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 void test(int a, {required int b, int c}) {}
 
 void f() {
@@ -370,7 +370,7 @@ void f() {
 ''');
 
     await verifyRefactoring(r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 void test(int a, {required int? b}) {}
 
 void f() {
@@ -413,7 +413,7 @@ void f() {
 ''');
 
     await verifyRefactoring(r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 void test(int b, {required int a}) {}
 
 void f() {
@@ -432,7 +432,7 @@ void f() {
 ''');
 
     await verifyRefactoring(r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 void test(int a, {required int b}) {}
 
 void f() {
@@ -451,7 +451,7 @@ void f() {
 ''');
 
     await verifyRefactoring(r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 void test(int a, int c, {required int b}) {}
 
 void f() {
@@ -472,7 +472,7 @@ void f() {
 ''');
 
     await verifyRefactoring(r'''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 void test({required int b, required int a}) {}
 
 void f() {

@@ -63,15 +63,15 @@ void main() {
       '''
         ::group::❌ failure 1 (failed)
         oh no
-        test.dart 6:33  main.<fn>
+        test.ray 6:33  main.<fn>
         ::endgroup::
         ::group::❌ failure 2 (failed)
         oh no
-        test.dart 7:33  main.<fn>
+        test.ray 7:33  main.<fn>
         ::endgroup::
         ::group::❌ failure 3 (failed)
         oh no
-        test.dart 8:33  main.<fn>
+        test.ray 8:33  main.<fn>
         ::endgroup::
         ::error::0 tests passed, 3 failed.''',
     );
@@ -106,14 +106,14 @@ void main() {
       '''
         ::group::❌ failure 1 (failed)
         oh no
-        test.dart 6:33  main.<fn>
+        test.ray 6:33  main.<fn>
         ::endgroup::
         ::group::✅ Passing tests
         ✅ success 1
         ::endgroup::
         ::group::❌ failure 2 (failed)
         oh no
-        test.dart 8:33  main.<fn>
+        test.ray 8:33  main.<fn>
         ::endgroup::
         ::group::✅ Passing tests
         ✅ success 2
@@ -150,11 +150,11 @@ void main() {
       '''
         ::group::❌ failures (failed)
         first error
-        test.dart 10:34  main.<fn>.<fn>
+        test.ray 10:34  main.<fn>.<fn>
         second error
-        test.dart 11:34  main.<fn>.<fn>
+        test.ray 11:34  main.<fn>.<fn>
         third error
-        test.dart 12:34  main.<fn>.<fn>
+        test.ray 12:34  main.<fn>.<fn>
         ::endgroup::
         ::group::✅ Passing tests
         ✅ wait
@@ -179,13 +179,13 @@ void main() {
         ::endgroup::
         ::group::❌ fail after completion (failed after test completion)
         foo
-        test.dart 8:62  main.<fn>.<fn>
+        test.ray 8:62  main.<fn>.<fn>
         ::endgroup::
         ::group::❌ fail after completion (failed after test completion)
         This test failed after it had already completed.
         Make sure to use a matching library which informs the test runner
         of pending async work.
-        test.dart 8:62  main.<fn>.<fn>
+        test.ray 8:62  main.<fn>.<fn>
         ::endgroup::
         ::group::✅ Passing tests
         ✅ second test so that the first failure is reported
@@ -323,7 +323,7 @@ void main() {
         '''
           ::group::❌ failure 1 (failed)
           oh no
-          test.dart 6:35  main.<fn>
+          test.ray 6:35  main.<fn>
           ::endgroup::
           ::group::⏭️ Skipped tests
           ⏭️ skip 1 (skipped)
@@ -333,7 +333,7 @@ void main() {
           ::endgroup::
           ::group::❌ failure 2 (failed)
           oh no
-          test.dart 9:35  main.<fn>
+          test.ray 9:35  main.<fn>
           ::endgroup::
           ::group::⏭️ Skipped tests
           ⏭️ skip 2 (skipped)

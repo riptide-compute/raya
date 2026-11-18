@@ -155,7 +155,7 @@ The name is used for distinguishing logs.
         })
         .join('\n');
     return '''
-Usage: tools/bisect.dart $exampleArguments
+Usage: tools/bisect.ray $exampleArguments
 
 This script starts a bisection in the provided SDK path.
 

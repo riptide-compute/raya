@@ -2506,7 +2506,7 @@ suggestions
     kind: import
   package:test/
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
   raya:core
     kind: import
@@ -8920,7 +8920,7 @@ suggestions
     kind: import
   package:test/
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
   raya:core
     kind: import
@@ -8985,7 +8985,7 @@ suggestions
     kind: import
   package:test/
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
   raya:core
     kind: import
@@ -9029,13 +9029,13 @@ suggestions
     kind: import
   raya:math
     kind: import
-  my_lib.dart
+  my_lib.ray
     kind: import
   package:
     kind: import
   package:test/
     kind: import
-  package:test/test.dart
+  package:test/test.ray
     kind: import
 ''');
   }

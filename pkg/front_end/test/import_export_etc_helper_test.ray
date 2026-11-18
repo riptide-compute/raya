@@ -13,8 +13,8 @@ import "bar.ray";
 """).getContent(),
     """
 Imports:
- - foo.dart
- - bar.dart
+ - foo.ray
+ - bar.ray
 """
         .trim(),
   );
@@ -25,12 +25,12 @@ Imports:
 import "foo"
             ".ray";
 import '''
-bar.dart''';
+bar.ray''';
 """).getContent(),
     """
 Imports:
- - foo.dart
- - bar.dart
+ - foo.ray
+ - bar.ray
 """
         .trim(),
   );
@@ -43,8 +43,8 @@ export "bar.ray";
 """).getContent(),
     """
 Exports:
- - foo.dart
- - bar.dart
+ - foo.ray
+ - bar.ray
 """
         .trim(),
   );
@@ -55,12 +55,12 @@ Exports:
 export "foo"
 ".ray";
 export '''
-bar.dart''';
+bar.ray''';
 """).getContent(),
     """
 Exports:
- - foo.dart
- - bar.dart
+ - foo.ray
+ - bar.ray
 """
         .trim(),
   );
@@ -73,8 +73,8 @@ part "bar.ray";
 """).getContent(),
     """
 Parts:
- - foo.dart
- - bar.dart
+ - foo.ray
+ - bar.ray
 """
         .trim(),
   );
@@ -85,12 +85,12 @@ Parts:
 part "foo"
 ".ray";
 part '''
-bar.dart''';
+bar.ray''';
 """).getContent(),
     """
 Parts:
- - foo.dart
- - bar.dart
+ - foo.ray
+ - bar.ray
 """
         .trim(),
   );
@@ -102,7 +102,7 @@ part of "foo.ray";
 """).getContent(),
     """
 Part of uris:
- - foo.dart
+ - foo.ray
 """
         .trim(),
   );
@@ -113,12 +113,12 @@ Part of uris:
 part of "foo"
 ".ray";
 part of '''
-bar.dart''';
+bar.ray''';
 """).getContent(),
     """
 Part of uris:
- - foo.dart
- - bar.dart
+ - foo.ray
+ - bar.ray
 """
         .trim(),
   );
@@ -203,9 +203,9 @@ import "foo"
 export "foo"
 ".ray";
 export '''
-bar.dart''';
+bar.ray''';
 import '''
-bar.dart''';
+bar.ray''';
 
 part "foo.ray";
 part "bar.ray";
@@ -213,14 +213,14 @@ part "bar.ray";
 part "foo"
 ".ray";
 part '''
-bar.dart''';
+bar.ray''';
 
 part of "foo.ray";
 
 part of "foo"
 ".ray";
 part of '''
-bar.dart''';
+bar.ray''';
 
 part of foo;
 part of foo.bar;
@@ -250,24 +250,24 @@ library;
 """).getContent(),
     """
 Imports:
- - foo.dart
- - bar.dart
- - foo.dart
- - bar.dart
+ - foo.ray
+ - bar.ray
+ - foo.ray
+ - bar.ray
 Exports:
- - foo.dart
- - bar.dart
- - foo.dart
- - bar.dart
+ - foo.ray
+ - bar.ray
+ - foo.ray
+ - bar.ray
 Parts:
- - foo.dart
- - bar.dart
- - foo.dart
- - bar.dart
+ - foo.ray
+ - bar.ray
+ - foo.ray
+ - bar.ray
 Part of uris:
- - foo.dart
- - foo.dart
- - bar.dart
+ - foo.ray
+ - foo.ray
+ - bar.ray
 Part of identifiers:
  - foo
  - foo.bar

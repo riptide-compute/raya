@@ -214,7 +214,7 @@ ExtendsClause
     importPrefix: ImportPrefixReference
       name: p
       period: .
-      element: package:test/a.dart::<fragment>::@prefix::p
+      element: package:test/a.ray::<fragment>::@prefix::p
     name: A
     element: <null>
     type: InvalidType
@@ -242,7 +242,7 @@ ExtendsClause
     importPrefix: ImportPrefixReference
       name: p
       period: .
-      element: package:test/a.dart::@fragment::package:test/test.dart::@prefix::p
+      element: package:test/a.ray::@fragment::package:test/test.ray::@prefix::p
     name: A
     element: <null>
     type: InvalidType

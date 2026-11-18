@@ -25,9 +25,9 @@ class DirectiveUriTest extends AbstractCompletionDriverTest {
 replacement
   left: 4
 suggestions
-  package:foo/foo01.dart
+  package:foo/foo01.ray
     kind: import
-  package:foo/foo02.dart
+  package:foo/foo02.ray
     kind: import
 ''');
       },
@@ -44,9 +44,9 @@ replacement
   left: 4
   right: 3
 suggestions
-  package:foo/foo01.dart
+  package:foo/foo01.ray
     kind: import
-  package:foo/foo02.dart
+  package:foo/foo02.ray
     kind: import
 ''');
       },

@@ -399,7 +399,7 @@ void testTestExtraction() {
       new impl.TestParseError(
         """Parse error(s):
 
-darttest:/foo.dart:3:21: Expected an identifier, but got ','.
+darttest:/foo.ray:3:21: Expected an identifier, but got ','.
 // DartDocTest(2+40+, 42]
                     ^""",
         68,
@@ -416,7 +416,7 @@ darttest:/foo.dart:3:21: Expected an identifier, but got ','.
       new impl.TestParseError(
         """Parse error(s):
 
-darttest:/foo.dart:6:25: Expected an identifier, but got ')'.
+darttest:/foo.ray:6:25: Expected an identifier, but got ')'.
 // DartDocTest(2+40, 42+)
                         ^""",
         148,

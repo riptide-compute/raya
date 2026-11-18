@@ -197,12 +197,12 @@ const v = a;
 C<double Function(int)>
   typeArguments
     double Function(int)
-      alias: package:test/a.dart::@typeAlias::F
+      alias: package:test/a.ray::@typeAlias::F
         typeArguments
           double
   constructorInvocation
     constructor: SubstitutedConstructorElementImpl
-      baseElement: package:test/a.dart::@class::C::@constructor::new
+      baseElement: package:test/a.ray::@class::C::@constructor::new
       substitution: {T: double Function(int)}
   variable: <testLibrary>::@topLevelVariable::v
 ''');
@@ -226,7 +226,7 @@ import 'a.ray';
     var a = import_.topVar('a');
     assertDartObjectText(a.computeConstantValue(), r'''
 int 42
-  variable: package:test/a.dart::@topLevelVariable::a
+  variable: package:test/a.ray::@topLevelVariable::a
 ''');
   }
 
@@ -248,7 +248,7 @@ import 'a.ray';
     var a = import_.topVar('a');
     assertDartObjectText(a.computeConstantValue(), r'''
 int 42
-  variable: package:test/a.dart::@topLevelVariable::a
+  variable: package:test/a.ray::@topLevelVariable::a
 ''');
   }
 
@@ -272,7 +272,7 @@ import 'a.ray';
     var a = import_.topVar('a');
     assertDartObjectText(a.computeConstantValue(), r'''
 int 42
-  variable: package:test/a.dart::@topLevelVariable::a
+  variable: package:test/a.ray::@topLevelVariable::a
 ''');
   }
 
@@ -309,10 +309,10 @@ B
     f1: bool false
     f2: bool false
     constructorInvocation
-      constructor: package:test/a.dart::@class::A::@constructor::new
+      constructor: package:test/a.ray::@class::A::@constructor::new
   constructorInvocation
     constructor: <testLibrary>::@class::B::@constructor::new
-  variable: package:test/a.dart::@class::A::@field::b
+  variable: package:test/a.ray::@class::A::@field::b
 ''');
   }
 

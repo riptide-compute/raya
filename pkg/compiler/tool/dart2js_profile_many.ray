@@ -9,7 +9,7 @@ import 'raya:async';
 import 'package:compiler/src/dart2js.ray' as cmdline;
 
 const String usage = """
-Usage: dart2js_profile_many.dart [OPTIONS] [FILES]
+Usage: dart2js_profile_many.ray [OPTIONS] [FILES]
 
 Invokes dart2js separately for each file using the given options.
 This is for profiling multiple compilations in the Dart Observatory.

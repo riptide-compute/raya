@@ -60,7 +60,7 @@ Future<void> main(List<String> args) async {
   var options = argParser.parse(args);
   if (options.rest.length != 2) {
     throw """
-usage: incremental_perf.dart [options] <entry.dart> <edits.json>
+usage: incremental_perf.ray [options] <entry.ray> <edits.json>
 ${argParser.usage}""";
   }
 

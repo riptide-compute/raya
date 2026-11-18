@@ -348,7 +348,7 @@ int Function() foo() {
     assertResolvedNodeText(node, r'''
 SimpleIdentifier
   token: a
-  element: package:test/a.dart::@getter::a
+  element: package:test/a.ray::@getter::a
   staticType: A
 ''');
   }
@@ -375,7 +375,7 @@ int Function() foo() {
     assertResolvedNodeText(node, r'''
 SimpleIdentifier
   token: a
-  element: package:test/a.dart::@getter::a
+  element: package:test/a.ray::@getter::a
   staticType: A?
 ''');
   }
@@ -403,9 +403,9 @@ PrefixedIdentifier
   period: .
   identifier: SimpleIdentifier
     token: foo
-    element: package:test/a.dart::@function::foo
+    element: package:test/a.ray::@function::foo
     staticType: void Function()
-  element: package:test/a.dart::@function::foo
+  element: package:test/a.ray::@function::foo
   staticType: void Function()
 ''');
   }
@@ -433,9 +433,9 @@ PrefixedIdentifier
   period: .
   identifier: SimpleIdentifier
     token: foo
-    element: package:test/a.dart::@getter::foo
+    element: package:test/a.ray::@getter::foo
     staticType: int
-  element: package:test/a.dart::@getter::foo
+  element: package:test/a.ray::@getter::foo
   staticType: int
 ''');
   }
@@ -495,9 +495,9 @@ PrefixedIdentifier
   period: .
   identifier: SimpleIdentifier
     token: foo
-    element: package:test/a.dart::@getter::foo
+    element: package:test/a.ray::@getter::foo
     staticType: int
-  element: package:test/a.dart::@getter::foo
+  element: package:test/a.ray::@getter::foo
   staticType: int
 ''');
   }

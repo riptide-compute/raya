@@ -13,10 +13,10 @@ Future<void> main(List<String> args) async {
 
   Example run:
   out/ReleaseX64/dart-sdk/bin/dart \\
-     pkg/analysis_server/tool/lspTestWithParameters.dart \\
+     pkg/analysis_server/tool/lspTestWithParameters.ray \\
      --root=pkg/analysis_server \\
      --sdk=out/ReleaseX64/dart-sdk/ \\
-     --click=pkg/analyzer/lib/src/dart/analysis/driver.dart \\
+     --click=pkg/analyzer/lib/src/dart/analysis/driver.ray \\
      --line=506 \\
      --column=20
 

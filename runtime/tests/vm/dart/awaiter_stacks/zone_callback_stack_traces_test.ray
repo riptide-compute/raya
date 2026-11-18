@@ -93,46 +93,46 @@ Future<void> main() async {
 final currentExpectations = [
   """
 #0    _registerUnaryCallback (%test%)
-#1    _CustomZone.registerUnaryCallback (zone.dart)
+#1    _CustomZone.registerUnaryCallback (zone.ray)
 #2    foo (%test%)
 #3    bar (%test%)
-#4    _rootRun (zone_root.dart)
-#5    _CustomZone.run (zone.dart)
+#4    _rootRun (zone_root.ray)
+#5    _CustomZone.run (zone.ray)
 #6    runTest (%test%)
 #7    main (%test%)
-#8    _delayEntrypointInvocation.<anonymous closure> (isolate_patch.dart)
-#9    _RawReceivePort._handleMessage (isolate_patch.dart)""",
+#8    _delayEntrypointInvocation.<anonymous closure> (isolate_patch.ray)
+#9    _RawReceivePort._handleMessage (isolate_patch.ray)""",
   """
 #0    _registerBinaryCallback (%test%)
-#1    _CustomZone.registerBinaryCallback (zone.dart)
+#1    _CustomZone.registerBinaryCallback (zone.ray)
 #2    foo (%test%)
 #3    bar (%test%)
-#4    _rootRun (zone_root.dart)
-#5    _CustomZone.run (zone.dart)
+#4    _rootRun (zone_root.ray)
+#5    _CustomZone.run (zone.ray)
 #6    runTest (%test%)
 #7    main (%test%)
-#8    _delayEntrypointInvocation.<anonymous closure> (isolate_patch.dart)
-#9    _RawReceivePort._handleMessage (isolate_patch.dart)""",
+#8    _delayEntrypointInvocation.<anonymous closure> (isolate_patch.ray)
+#9    _RawReceivePort._handleMessage (isolate_patch.ray)""",
   """
 #0    _registerUnaryCallback (%test%)
-#1    _CustomZone.registerUnaryCallback (zone.dart)
+#1    _CustomZone.registerUnaryCallback (zone.ray)
 #2    bar (%test%)
-#3    _rootRun (zone_root.dart)
-#4    _CustomZone.run (zone.dart)
+#3    _rootRun (zone_root.ray)
+#4    _CustomZone.run (zone.ray)
 #5    runTest (%test%)
 #6    main (%test%)
-#7    _delayEntrypointInvocation.<anonymous closure> (isolate_patch.dart)
-#8    _RawReceivePort._handleMessage (isolate_patch.dart)""",
+#7    _delayEntrypointInvocation.<anonymous closure> (isolate_patch.ray)
+#8    _RawReceivePort._handleMessage (isolate_patch.ray)""",
   """
 #0    _registerBinaryCallback (%test%)
-#1    _CustomZone.registerBinaryCallback (zone.dart)
+#1    _CustomZone.registerBinaryCallback (zone.ray)
 #2    bar (%test%)
-#3    _rootRun (zone_root.dart)
-#4    _CustomZone.run (zone.dart)
+#3    _rootRun (zone_root.ray)
+#4    _CustomZone.run (zone.ray)
 #5    runTest (%test%)
 #6    main (%test%)
-#7    _delayEntrypointInvocation.<anonymous closure> (isolate_patch.dart)
-#8    _RawReceivePort._handleMessage (isolate_patch.dart)""",
+#7    _delayEntrypointInvocation.<anonymous closure> (isolate_patch.ray)
+#8    _RawReceivePort._handleMessage (isolate_patch.ray)""",
   """
 #0    foo (%test%)
 <asynchronous suspension>
@@ -147,28 +147,28 @@ final currentExpectations = [
 <asynchronous suspension>""",
   """
 #0    _registerUnaryCallback (%test%)
-#1    _CustomZone.registerUnaryCallback (zone.dart)
-#2    Future.then (future_impl.dart)
-#3    Future.timeout (future_impl.dart)
+#1    _CustomZone.registerUnaryCallback (zone.ray)
+#2    Future.then (future_impl.ray)
+#3    Future.timeout (future_impl.ray)
 #4    bar (%test%)
 <asynchronous suspension>
 #5    main (%test%)
 <asynchronous suspension>""",
   """
 #0    _registerBinaryCallback (%test%)
-#1    _CustomZone.registerBinaryCallback (zone.dart)
-#2    _registerErrorHandler (future_impl.dart)
-#3    Future.then (future_impl.dart)
-#4    Future.timeout (future_impl.dart)
+#1    _CustomZone.registerBinaryCallback (zone.ray)
+#2    _registerErrorHandler (future_impl.ray)
+#3    Future.then (future_impl.ray)
+#4    Future.timeout (future_impl.ray)
 #5    bar (%test%)
 <asynchronous suspension>
 #6    main (%test%)
 <asynchronous suspension>""",
   """
 #0    bar.<anonymous closure> (%test%)
-#1    _rootRun (zone_root.dart)
-#2    _CustomZone.run (zone.dart)
-#3    Future.timeout.<anonymous closure> (future_impl.dart)
+#1    _rootRun (zone_root.ray)
+#2    _CustomZone.run (zone.ray)
+#3    Future.timeout.<anonymous closure> (future_impl.ray)
 <asynchronous suspension>
 #4    bar (%test%)
 <asynchronous suspension>

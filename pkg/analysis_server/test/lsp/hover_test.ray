@@ -1453,7 +1453,7 @@ class C<[!^_!]> {}
 ''';
     var expected = '''
 ```dart
-library package:test/main.dart
+library package:test/main.ray
 ```
 Declared in *package:test/main.dart*.
 

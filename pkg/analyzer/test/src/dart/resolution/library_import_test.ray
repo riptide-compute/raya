@@ -173,7 +173,7 @@ CompilationUnit
           uri: SimpleStringLiteral
             literal: 'a_html.ray'
           resolvedUri: DirectiveUriWithSource
-            source: package:test/a_html.dart
+            source: package:test/a_html.ray
         Configuration
           ifKeyword: if
           leftParenthesis: (
@@ -188,11 +188,11 @@ CompilationUnit
           uri: SimpleStringLiteral
             literal: 'a_io.ray'
           resolvedUri: DirectiveUriWithSource
-            source: package:test/a_io.dart
+            source: package:test/a_io.ray
       semicolon: ;
       libraryImport: LibraryImport
         uri: DirectiveUriWithLibrary
-          uri: package:test/a.dart
+          uri: package:test/a.ray
   declarations
     TopLevelVariableDeclaration
       variables: VariableDeclarationList
@@ -205,9 +205,9 @@ CompilationUnit
               constructorName: ConstructorName
                 type: NamedType
                   name: A
-                  element: package:test/a.dart::@class::A
+                  element: package:test/a.ray::@class::A
                   type: A
-                element: package:test/a.dart::@class::A::@constructor::new
+                element: package:test/a.ray::@class::A::@constructor::new
               argumentList: ArgumentList
                 leftParenthesis: (
                 rightParenthesis: )
@@ -259,7 +259,7 @@ CompilationUnit
           uri: SimpleStringLiteral
             literal: 'a_html.ray'
           resolvedUri: DirectiveUriWithSource
-            source: package:test/a_html.dart
+            source: package:test/a_html.ray
         Configuration
           ifKeyword: if
           leftParenthesis: (
@@ -274,11 +274,11 @@ CompilationUnit
           uri: SimpleStringLiteral
             literal: 'a_io.ray'
           resolvedUri: DirectiveUriWithSource
-            source: package:test/a_io.dart
+            source: package:test/a_io.ray
       semicolon: ;
       libraryImport: LibraryImport
         uri: DirectiveUriWithLibrary
-          uri: package:test/a_html.dart
+          uri: package:test/a_html.ray
   declarations
     TopLevelVariableDeclaration
       variables: VariableDeclarationList
@@ -291,9 +291,9 @@ CompilationUnit
               constructorName: ConstructorName
                 type: NamedType
                   name: A
-                  element: package:test/a_html.dart::@class::A
+                  element: package:test/a_html.ray::@class::A
                   type: A
-                element: package:test/a_html.dart::@class::A::@constructor::new
+                element: package:test/a_html.ray::@class::A::@constructor::new
               argumentList: ArgumentList
                 leftParenthesis: (
                 rightParenthesis: )
@@ -410,7 +410,7 @@ Configuration
   uri: SimpleStringLiteral
     literal: 'a.ray'
   resolvedUri: DirectiveUriWithSource
-    source: package:test/a.dart
+    source: package:test/a.ray
 ''');
   }
 
@@ -455,7 +455,7 @@ CompilationUnit
           uri: SimpleStringLiteral
             literal: 'a_html.ray'
           resolvedUri: DirectiveUriWithSource
-            source: package:test/a_html.dart
+            source: package:test/a_html.ray
         Configuration
           ifKeyword: if
           leftParenthesis: (
@@ -470,11 +470,11 @@ CompilationUnit
           uri: SimpleStringLiteral
             literal: 'a_io.ray'
           resolvedUri: DirectiveUriWithSource
-            source: package:test/a_io.dart
+            source: package:test/a_io.ray
       semicolon: ;
       libraryImport: LibraryImport
         uri: DirectiveUriWithLibrary
-          uri: package:test/a_io.dart
+          uri: package:test/a_io.ray
   declarations
     TopLevelVariableDeclaration
       variables: VariableDeclarationList
@@ -487,9 +487,9 @@ CompilationUnit
               constructorName: ConstructorName
                 type: NamedType
                   name: A
-                  element: package:test/a_io.dart::@class::A
+                  element: package:test/a_io.ray::@class::A
                   type: A
-                element: package:test/a_io.dart::@class::A::@constructor::new
+                element: package:test/a_io.ray::@class::A::@constructor::new
               argumentList: ArgumentList
                 leftParenthesis: (
                 rightParenthesis: )
@@ -517,7 +517,7 @@ ImportDirective
   semicolon: ;
   libraryImport: LibraryImport
     uri: DirectiveUriWithLibrary
-      uri: package:test/a.dart
+      uri: package:test/a.ray
 ''');
   }
 
@@ -537,7 +537,7 @@ ImportDirective
   semicolon: ;
   libraryImport: LibraryImport
     uri: DirectiveUriWithLibrary
-      uri: package:test/a.dart
+      uri: package:test/a.ray
 ''');
   }
 
@@ -562,7 +562,7 @@ ImportDirective
   semicolon: ;
   libraryImport: LibraryImport
     uri: DirectiveUriWithLibrary
-      uri: package:foo/foo.dart
+      uri: package:foo/foo.ray
 ''');
   }
 
@@ -656,7 +656,7 @@ ImportDirective
   semicolon: ;
   libraryImport: LibraryImport
     uri: DirectiveUriWithSource
-      source: package:test/a.dart
+      source: package:test/a.ray
 ''');
   }
 
@@ -680,7 +680,7 @@ ImportDirective
   semicolon: ;
   libraryImport: LibraryImport
     uri: DirectiveUriWithSource
-      source: package:test/a.dart
+      source: package:test/a.ray
 ''');
   }
 
@@ -710,7 +710,7 @@ ImportDirective
   semicolon: ;
   libraryImport: LibraryImport
     uri: DirectiveUriWithSource
-      source: package:foo/foo2.dart
+      source: package:foo/foo2.ray
 ''');
   }
 
@@ -742,7 +742,7 @@ ImportDirective
   semicolon: ;
   libraryImport: LibraryImport
     uri: DirectiveUriWithLibrary
-      uri: package:test/c.dart
+      uri: package:test/c.ray
 ''');
   }
 
@@ -771,7 +771,7 @@ ImportDirective
   semicolon: ;
   libraryImport: LibraryImport
     uri: DirectiveUriWithLibrary
-      uri: package:test/c.dart
+      uri: package:test/c.ray
 ''');
   }
 
@@ -902,7 +902,7 @@ ImportDirective
   semicolon: ;
   libraryImport: LibraryImport
     uri: DirectiveUriWithSource
-      source: package:test/c.dart
+      source: package:test/c.ray
 ''');
   }
 
@@ -936,7 +936,7 @@ ImportDirective
   semicolon: ;
   libraryImport: LibraryImport
     uri: DirectiveUriWithSource
-      source: package:test/c.dart
+      source: package:test/c.ray
 ''');
   }
 }

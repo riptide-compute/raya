@@ -340,7 +340,7 @@ void printUsage(ArgParser parser, {String? error, bool printOptions = false}) {
     exitCode = 1;
   }
   print("""
-Usage: test.dart -b [BUILDER] -n [CONFIGURATION] [OPTION]... [--]
+Usage: test.ray -b [BUILDER] -n [CONFIGURATION] [OPTION]... [--]
                  [TEST.PY OPTION]... [SELECTOR]...
 
 Run tests and compare with the results on the given builder. Either the -n or

@@ -245,7 +245,7 @@ different kernel AST for the same Dart programs.
 
 In order to re-generate expectations run test with -D$kUpdateExpectations=true VM option:
 
-  dart -DupdateExpectations=true pkg/native_compiler/test/ir_test.dart
+  dart -DupdateExpectations=true pkg/native_compiler/test/ir_test.ray
 
 """);
     }

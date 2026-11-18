@@ -52,8 +52,8 @@ class InteractiveFormsMoveTopLevelToFileTest extends MoveTopLevelToFileTest
 
     /// Expected new file content.
     const expected = '''
->>>>>>>>>> lib/main.dart empty
->>>>>>>>>> lib/my_new_class.dart created
+>>>>>>>>>> lib/main.ray empty
+>>>>>>>>>> lib/my_new_class.ray created
 class A {}
 ''';
 
@@ -150,14 +150,14 @@ void function^ToMove() {
     var declarationName = 'functionToMove';
 
     var expected = '''
->>>>>>>>>> lib/function_to_move.dart created
+>>>>>>>>>> lib/function_to_move.ray created
 import 'package:test/getter.ray';
 import 'package:test/setter.ray';
 
 void functionToMove() {
   splitVariable += 1;
 }
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:test/getter.ray';
 import 'package:test/setter.ray';
 ''';
@@ -181,11 +181,11 @@ class B {}
     var declarationName = 'ClassToMove';
 
     var expected = '''
->>>>>>>>>> lib/class_to_move.dart created
+>>>>>>>>>> lib/class_to_move.ray created
 // File header.
 
 class ClassToMove {}
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 // File header.
 
 class A {}
@@ -210,11 +210,11 @@ int? a;
 
     /// Expected updated new file contents.
     const expected = '''
->>>>>>>>>> lib/a.dart
+>>>>>>>>>> lib/a.ray
 int? a;
 
 class A {}
->>>>>>>>>> lib/main.dart empty
+>>>>>>>>>> lib/main.ray empty
 ''';
 
     await initializeServer();
@@ -235,13 +235,13 @@ int? a;
 
     /// Expected updated new file contents.
     const expected = '''
->>>>>>>>>> lib/a.dart
+>>>>>>>>>> lib/a.ray
 // This is a file header
 
 int? a;
 
 class A {}
->>>>>>>>>> lib/main.dart empty
+>>>>>>>>>> lib/main.ray empty
 ''';
 
     await initializeServer();
@@ -262,13 +262,13 @@ FutureOr<int>? a;
 
     /// Expected updated new file contents.
     const expected = '''
->>>>>>>>>> lib/a.dart
+>>>>>>>>>> lib/a.ray
 import 'raya:async';
 
 FutureOr<int>? a;
 
 class A {}
->>>>>>>>>> lib/main.dart empty
+>>>>>>>>>> lib/main.ray empty
 ''';
 
     await initializeServer();
@@ -290,11 +290,11 @@ A? mov^ing;
     var declarationName = 'moving';
 
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:test/a.ray';
 
 A? staying;
->>>>>>>>>> lib/moving.dart created
+>>>>>>>>>> lib/moving.ray created
 import 'package:test/a.ray';
 
 A? moving;
@@ -328,14 +328,14 @@ void ^f() {
     var declarationName = 'f';
 
     var expected = '''
->>>>>>>>>> lib/f.dart created
+>>>>>>>>>> lib/f.ray created
 import 'package:test/extensions.ray';
 import 'package:test/main.ray';
 
 void f() {
   A().extensionMethod();
 }
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:test/extensions.ray';
 
 class A {}
@@ -372,14 +372,14 @@ void ^f() {
     var declarationName = 'f';
 
     var expected = '''
->>>>>>>>>> lib/f.dart created
+>>>>>>>>>> lib/f.ray created
 import 'package:test/extensions.ray';
 import 'package:test/main.ray';
 
 void f() {
   A() + A();
 }
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:test/extensions.ray';
 
 class A {}
@@ -415,11 +415,11 @@ class Mov^ing extends Staying with PackageMixin {}
     var declarationName = 'Moving';
 
     var expected = '''
->>>>>>>>>> tool/main.dart
+>>>>>>>>>> tool/main.ray
 import 'package:test/mixin.ray';
 
 class Staying {}
->>>>>>>>>> tool/moving.dart created
+>>>>>>>>>> tool/moving.ray created
 import 'package:test/mixin.ray';
 import 'main.ray';
 
@@ -585,11 +585,11 @@ void ^moving() {
     var movingDeclarationName = 'moving';
 
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:test/extensions.ray' as other;
 
 class A {}
->>>>>>>>>> lib/moving.dart created
+>>>>>>>>>> lib/moving.ray created
 import 'package:test/extensions.ray' as other;
 import 'package:test/main.ray';
 
@@ -628,11 +628,11 @@ void ^moving() {
     var movingDeclarationName = 'moving';
 
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:test/extensions.ray' as other;
 
 class A {}
->>>>>>>>>> lib/moving.dart created
+>>>>>>>>>> lib/moving.ray created
 import 'package:test/extensions.ray' as other;
 import 'package:test/main.ray';
 
@@ -883,13 +883,13 @@ class B^ {
     var declarationName = 'B';
 
     var expected = '''
->>>>>>>>>> lib/b.dart created
+>>>>>>>>>> lib/b.ray created
 import 'raya:io';
 
 class B {
   File? f;
 }
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'raya:io';
 
 class A {}
@@ -910,11 +910,11 @@ class ClassToMove^ extends A {}
     var declarationName = 'ClassToMove';
 
     var expected = '''
->>>>>>>>>> lib/class_to_move.dart created
+>>>>>>>>>> lib/class_to_move.ray created
 import 'package:test/main.ray';
 
 class ClassToMove extends A {}
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {}
 ''';
     await _singleDeclaration(
@@ -933,9 +933,9 @@ class B^ {}
     var declarationName = 'B';
 
     var expected = '''
->>>>>>>>>> lib/b.dart created
+>>>>>>>>>> lib/b.ray created
 class B {}
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:test/b.ray';
 
 class A extends B {}
@@ -962,14 +962,14 @@ B? b;
 ''';
 
     var expected = '''
->>>>>>>>>> lib/b.dart created
+>>>>>>>>>> lib/b.ray created
 class B {}
->>>>>>>>>> lib/c.dart
+>>>>>>>>>> lib/c.ray
 import 'package:test/b.ray';
 import 'package:test/main.ray';
 
 B? b;
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {}
 ''';
     await _singleDeclaration(
@@ -998,9 +998,9 @@ void f(p.B a, q.B b, B c) {}
 ''';
 
     var expected = '''
->>>>>>>>>> lib/b.dart created
+>>>>>>>>>> lib/b.ray created
 class B {}
->>>>>>>>>> lib/c.dart
+>>>>>>>>>> lib/c.ray
 import 'package:test/b.ray';
 import 'package:test/b.ray' as p;
 import 'package:test/b.ray' as q;
@@ -1009,7 +1009,7 @@ import 'package:test/main.ray' as p;
 import 'package:test/main.ray' as q;
 
 void f(p.B a, q.B b, B c) {}
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {}
 ''';
     await _singleDeclaration(
@@ -1036,14 +1036,14 @@ p.B? b;
 ''';
 
     var expected = '''
->>>>>>>>>> lib/b.dart created
+>>>>>>>>>> lib/b.ray created
 class B {}
->>>>>>>>>> lib/c.dart
+>>>>>>>>>> lib/c.ray
 import 'package:test/b.ray' as p;
 import 'package:test/main.ray' as p;
 
 p.B? b;
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {}
 ''';
     await _singleDeclaration(
@@ -1080,11 +1080,11 @@ A? mov^ing;
     var declarationName = 'moving';
 
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:test/a.ray';
 
 A? staying;
->>>>>>>>>> lib/moving.dart
+>>>>>>>>>> lib/moving.ray
 import 'package:test/a.ray';
 
 A? moving;
@@ -1121,11 +1121,11 @@ A? mov^ing;
     var declarationName = 'moving';
 
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:test/a.ray' show A;
 
 A? staying;
->>>>>>>>>> lib/moving.dart
+>>>>>>>>>> lib/moving.ray
 import 'package:test/a.ray';
 
 A? moving;
@@ -1153,11 +1153,11 @@ A? mov^ing;
     var declarationName = 'moving';
 
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:test/a.ray' show A;
 
 A? staying;
->>>>>>>>>> lib/moving.dart created
+>>>>>>>>>> lib/moving.ray created
 import 'package:test/a.ray' show A;
 
 A? moving;
@@ -1180,9 +1180,9 @@ class B {}
     var declarationName = 'ClassToMove';
 
     var expected = '''
->>>>>>>>>> lib/class_to_move.dart created
+>>>>>>>>>> lib/class_to_move.ray created
 class ClassToMove {}
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {}
 
 class B {}
@@ -1205,9 +1205,9 @@ class B {}
     var declarationName = 'ExtensionTypeToMove';
 
     var expected = '''
->>>>>>>>>> lib/extension_type_to_move.dart created
+>>>>>>>>>> lib/extension_type_to_move.ray created
 extension type ExtensionTypeToMove(int i) {}
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {}
 
 class B {}
@@ -1240,11 +1240,11 @@ class B {}
 ''';
 
     var expected = '''
->>>>>>>>>> lib/class_to_move1.dart created
+>>>>>>>>>> lib/class_to_move1.ray created
 class ClassToMove1 {}
 
 class ClassToMove2 {}
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {}
 
 class B {}
@@ -1268,11 +1268,11 @@ class B {}
 ''';
 
     var expected = '''
->>>>>>>>>> lib/class_to_move1.dart created
+>>>>>>>>>> lib/class_to_move1.ray created
 class ClassToMove1 {}
 extension on int {}
 class ClassToMove2 {}
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {}
 
 class B {}
@@ -1327,14 +1327,14 @@ void function^ToMove() {
     var declarationName = 'functionToMove';
 
     var expected = '''
->>>>>>>>>> lib/function_to_move.dart created
+>>>>>>>>>> lib/function_to_move.ray created
 import 'package:test/getter.ray';
 import 'package:test/setter.ray';
 
 void functionToMove() {
   splitVariable++;
 }
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:test/getter.ray';
 import 'package:test/setter.ray';
 ''';
@@ -1350,9 +1350,9 @@ import 'package:test/setter.ray';
     var declarationName = 'A';
 
     var expected = '''
->>>>>>>>>> lib/a.dart created
+>>>>>>>>>> lib/a.ray created
 class A {}<<<<<<<<<<
->>>>>>>>>> lib/main.dart empty
+>>>>>>>>>> lib/main.ray empty
 ''';
 
     // Expect begin/end progress updates without a create, since the
@@ -1372,9 +1372,9 @@ class A {}<<<<<<<<<<
     var declarationName = 'A';
 
     var expected = '''
->>>>>>>>>> lib/a.dart created
+>>>>>>>>>> lib/a.ray created
 class A {}<<<<<<<<<<
->>>>>>>>>> lib/main.dart empty
+>>>>>>>>>> lib/main.ray empty
 ''';
 
     var didGetProgressNotifications = false;
@@ -1394,9 +1394,9 @@ class A {}<<<<<<<<<<
     var declarationName = 'A';
 
     var expected = '''
->>>>>>>>>> lib/a.dart created
+>>>>>>>>>> lib/a.ray created
 class A {}<<<<<<<<<<
->>>>>>>>>> lib/main.dart empty
+>>>>>>>>>> lib/main.ray empty
 ''';
 
     // Expect create/begin/end progress updates, because in this case the server
@@ -1437,12 +1437,12 @@ class Neither {}
 ''';
 
     var expected = '''
->>>>>>>>>> lib/either.dart created
+>>>>>>>>>> lib/either.ray created
 sealed class Either {}
 
 enum Left implements Either { v }
 enum Right implements Either { v }
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 
 class Neither {}
 ''';
@@ -1464,12 +1464,12 @@ class Neither {}
 ''';
 
     var expected = '''
->>>>>>>>>> lib/either.dart created
+>>>>>>>>>> lib/either.ray created
 sealed class Either {}
 
 class Left extends Either {}
 class Right extends Either {}
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 
 class Neither {}
 ''';
@@ -1529,12 +1529,12 @@ class Neither {}
 
     // TODO(dantup): Track down where this extra newline is coming from.
     var expected = '''
->>>>>>>>>> lib/either.dart created
+>>>>>>>>>> lib/either.ray created
 sealed class Either {}
 
 class Left extends Either {}
 class Right extends Either {}
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:test/either.ray';
 
 
@@ -1560,12 +1560,12 @@ class Neither {}
 ''';
 
     var expected = '''
->>>>>>>>>> lib/either.dart created
+>>>>>>>>>> lib/either.ray created
 sealed class Either {}
 
 class Left extends Either {}
 class Right extends Either {}
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 
 class Neither {}
 ''';
@@ -1587,12 +1587,12 @@ class Neither {}
 ''';
 
     var expected = '''
->>>>>>>>>> lib/either.dart created
+>>>>>>>>>> lib/either.ray created
 sealed class Either {}
 
 mixin Left implements Either {}
 mixin Right implements Either {}
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 
 class Neither {}
 ''';
@@ -1616,12 +1616,12 @@ class SubSubSubclass extends SubSubclass {}
 ''';
 
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:test/sealed_root.ray';
 
 
 class SubSubSubclass extends SubSubclass {}
->>>>>>>>>> lib/sealed_root.dart created
+>>>>>>>>>> lib/sealed_root.ray created
 sealed class SealedRoot {}
 
 class Subclass extends SealedRoot {}
@@ -1646,10 +1646,10 @@ class B {}
     var declarationName = 'A';
 
     var expected = '''
->>>>>>>>>> lib/a.dart created
+>>>>>>>>>> lib/a.ray created
 ///
 class A {}
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 
 class B {}
 ''';
@@ -1671,9 +1671,9 @@ class B {}
     var declarationName = 'ClassToMove';
 
     var expected = '''
->>>>>>>>>> lib/class_to_move.dart created
+>>>>>>>>>> lib/class_to_move.ray created
 class ClassToMove<T> {}
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {}
 
 class B {}
@@ -1696,9 +1696,9 @@ class B {}
     var declarationName = 'EnumToMove';
 
     var expected = '''
->>>>>>>>>> lib/enum_to_move.dart created
+>>>>>>>>>> lib/enum_to_move.ray created
 enum EnumToMove { a, b }
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {}
 
 class B {}
@@ -1721,9 +1721,9 @@ class B {}
     var declarationName = 'ExtensionToMove';
 
     var expected = '''
->>>>>>>>>> lib/extension_to_move.dart created
+>>>>>>>>>> lib/extension_to_move.ray created
 extension ExtensionToMove on int { }
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {}
 
 class B {}
@@ -1746,9 +1746,9 @@ class B {}
     var declarationName = 'ExtensionTypeToMove';
 
     var expected = '''
->>>>>>>>>> lib/extension_type_to_move.dart created
+>>>>>>>>>> lib/extension_type_to_move.ray created
 extension type ExtensionTypeToMove(String _) {}
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {}
 
 class B {}
@@ -1771,9 +1771,9 @@ class B {}
     var declarationName = 'functionToMove';
 
     var expected = '''
->>>>>>>>>> lib/function_to_move.dart created
+>>>>>>>>>> lib/function_to_move.ray created
 void functionToMove() { }
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {}
 
 class B {}
@@ -1796,9 +1796,9 @@ class B {}
     var declarationName = 'functionToMove';
 
     var expected = '''
->>>>>>>>>> lib/function_to_move.dart created
+>>>>>>>>>> lib/function_to_move.ray created
 void functionToMove() { }
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {}
 
 class B {}
@@ -1821,11 +1821,11 @@ class B {}
     var declarationName = 'MixinToMove';
 
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {}
 
 class B {}
->>>>>>>>>> lib/mixin_to_move.dart created
+>>>>>>>>>> lib/mixin_to_move.ray created
 mixin MixinToMove { }
 ''';
     await _singleDeclaration(
@@ -1853,11 +1853,11 @@ part of 'main.ray';
 ''');
 
     var expected = '''
->>>>>>>>>> lib/class_to_move.dart
+>>>>>>>>>> lib/class_to_move.ray
 part of 'main.ray';
 
 class ClassToMove {}
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 part 'class_to_move.ray';
 ''';
 
@@ -1886,11 +1886,11 @@ part 'main.ray';
 ''');
 
     var expected = '''
->>>>>>>>>> lib/class_to_move.dart
+>>>>>>>>>> lib/class_to_move.ray
 part 'main.ray';
 
 class ClassToMove {}
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 part of 'class_to_move.ray';
 ''';
 
@@ -1928,11 +1928,11 @@ part 'class_to_move.ray';
 ''';
 
     var expected = '''
->>>>>>>>>> lib/class_to_move.dart
+>>>>>>>>>> lib/class_to_move.ray
 part of 'containing_library.ray';
 
 class ClassToMove {}
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 part of 'containing_library.ray';
 ''';
     await _singleDeclaration(
@@ -1966,11 +1966,11 @@ void f() {
     var declarationName = 'variableToMove';
 
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {}
 
 class B {}
->>>>>>>>>> lib/other.dart
+>>>>>>>>>> lib/other.ray
 import "package:test/variable_to_move.ray";
 
 import "main.ray";
@@ -1978,7 +1978,7 @@ import "main.ray";
 void f() {
   print(variableToMove);
 }
->>>>>>>>>> lib/variable_to_move.dart created
+>>>>>>>>>> lib/variable_to_move.ray created
 int variableToMove = 3;
 ''';
 
@@ -2002,11 +2002,11 @@ class B {}
     var declarationName = 'TypeToMove';
 
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {}
 
 class B {}
->>>>>>>>>> lib/type_to_move.dart created
+>>>>>>>>>> lib/type_to_move.ray created
 typedef TypeToMove = void Function();
 ''';
     await _singleDeclaration(
@@ -2035,11 +2035,11 @@ class B {}
 ''';
 
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {}
 
 class B {}
->>>>>>>>>> lib/newFile.dart created
+>>>>>>>>>> lib/newFile.ray created
 var a = 1, b = 2;
 ''';
 
@@ -2062,11 +2062,11 @@ class B {}
     var declarationName = 'variableToMove';
 
     var expected = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class A {}
 
 class B {}
->>>>>>>>>> lib/variable_to_move.dart created
+>>>>>>>>>> lib/variable_to_move.ray created
 int variableToMove = 3;
 ''';
     await _singleDeclaration(
@@ -2139,9 +2139,9 @@ ${code.markedCode}
 
     var expected =
         '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'package:test/other.ray' as other;
->>>>>>>>>> lib/moving.dart created
+>>>>>>>>>> lib/moving.ray created
 import 'package:test/other.ray' as other;
 
 ${code.code}
@@ -2193,8 +2193,8 @@ class OriginalInteractiveRefactorsMoveTopLevelToFileTest
 
     /// Expected new file content.
     const expected = '''
->>>>>>>>>> lib/main.dart empty
->>>>>>>>>> lib/my_new_class.dart created
+>>>>>>>>>> lib/main.ray empty
+>>>>>>>>>> lib/my_new_class.ray created
 class A {}
 ''';
 

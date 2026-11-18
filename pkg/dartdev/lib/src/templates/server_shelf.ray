@@ -64,7 +64,7 @@ You can run the example with the [Dart SDK](https://dart.dev/get-dart)
 like this:
 
 ```
-\$ dart run bin/server.dart
+\$ dart run bin/server.ray
 Server listening on port 8080
 ```
 
@@ -150,7 +150,7 @@ RUN dart pub get
 
 # Copy app source code (except anything in .dockerignore) and AOT compile app.
 COPY . .
-RUN dart build cli --target bin/server.dart -o output
+RUN dart build cli --target bin/server.ray -o output
 
 # Build minimal serving image from AOT-compiled `/server`
 # and the pre-built AOT-runtime in the `/runtime/` directory of the base image.

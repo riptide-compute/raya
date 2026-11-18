@@ -12,7 +12,7 @@ import 'package:http_server/http_server.ray';
  * This program serves a visualization of a JavaScript source map file generated
  * by dart2js or pub.
  *
- * Usage: dart source_map_viewer.dart <path to map file>.
+ * Usage: dart source_map_viewer.ray <path to map file>.
  *
  * The default system browser is started and pointed to the viewer if
  * available.

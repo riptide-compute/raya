@@ -420,7 +420,7 @@ $_usage''');
       'with platform specific relative paths containing query params',
       () async {
         await d.dir('foo', [d.file('test.ray', _success)]).create();
-        var test = await runTest(['${p.join('foo', 'test.dart')}?line=6']);
+        var test = await runTest(['${p.join('foo', 'test.ray')}?line=6']);
         expect(test.stdout, emitsThrough(contains('+1: All tests passed!')));
         await test.shouldExit(0);
       },

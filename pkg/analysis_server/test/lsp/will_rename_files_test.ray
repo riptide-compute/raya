@@ -42,9 +42,9 @@ class WillRenameFilesTest extends AbstractLspAnalysisServerTest {
     var otherContent = "part of '../main.ray';";
 
     var expectedContent = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 part '../dest2/other.ray';<<<<<<<<<<
->>>>>>>>>> lib/other/other.dart
+>>>>>>>>>> lib/other/other.ray
 part of '../dest1/main.ray';<<<<<<<<<<
 ''';
 
@@ -121,7 +121,7 @@ class A {}
 ''';
 
     var expectedContent = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'other_new.ray';
 
 final a = A();
@@ -156,7 +156,7 @@ class A {}
 ''';
 
     var expectedMainContent = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'folder_new/other.ray';
 
 final a = A();

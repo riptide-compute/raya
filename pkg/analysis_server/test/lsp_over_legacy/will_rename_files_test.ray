@@ -91,9 +91,9 @@ class WillRenameFilesTest extends LspOverLegacyTest {
     var otherContent = "part of '../test.ray';";
 
     var expectedContent = '''
->>>>>>>>>> lib/other/other.dart
+>>>>>>>>>> lib/other/other.ray
 part of '../dest1/test.ray';<<<<<<<<<<
->>>>>>>>>> lib/test.dart
+>>>>>>>>>> lib/test.ray
 part '../dest2/other.ray';<<<<<<<<<<
 ''';
 
@@ -130,7 +130,7 @@ class A {}
 ''');
 
     var expectedContent = normalizeNewlinesForPlatform('''
->>>>>>>>>> lib/test.dart
+>>>>>>>>>> lib/test.ray
 import 'other_new.ray';
 
 final a = A();

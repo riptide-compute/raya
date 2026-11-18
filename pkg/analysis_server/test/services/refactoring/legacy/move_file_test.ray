@@ -34,7 +34,7 @@ import 'raya:math';
 import '22/c.ray';
 export '333/d.ray';
 part 'a.ray';
-part '${toUriStr('/absolute/uri.dart')}';
+part '${toUriStr('/absolute/uri.ray')}';
 ''');
     await analyzeTestPackageFiles();
     // perform refactoring
@@ -49,7 +49,7 @@ import 'raya:math';
 import 'c.ray';
 export '../333/d.ray';
 part '../a.ray';
-part '${toUriStr('/absolute/uri.dart')}';
+part '${toUriStr('/absolute/uri.ray')}';
 ''');
   }
 
@@ -498,7 +498,7 @@ import 'b.ray';
     await _assertFailedRefactoring(
       RefactoringProblemSeverity.FATAL,
       expectedMessage:
-          '${convertPath('/home/test/test_missing.dart')} does not exist.',
+          '${convertPath('/home/test/test_missing.ray')} does not exist.',
     );
   }
 

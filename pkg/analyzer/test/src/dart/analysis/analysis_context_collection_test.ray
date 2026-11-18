@@ -242,7 +242,7 @@ contexts
   /home
     workspace: workspace_0
     analyzedFiles
-      /home/test/lib/a.dart
+      /home/test/lib/a.ray
         workspacePackage_0_0
 workspaces
   workspace_0: BasicWorkspace
@@ -274,7 +274,7 @@ contexts
   /home
     workspace: workspace_0
     analyzedFiles
-      /home/test/lib/a.dart
+      /home/test/lib/a.ray
         analysisOptions_0
         workspacePackage_0_0
 analysisOptions
@@ -307,7 +307,7 @@ contexts
   /home
     workspace: workspace_0
     analyzedFiles
-      /home/test/lib/a.dart
+      /home/test/lib/a.ray
         analysisOptions_0
         workspacePackage_0_0
 analysisOptions
@@ -361,12 +361,12 @@ contexts
     packagesFile: /home/test/.dart_tool/package_config.json
     workspace: workspace_0
     analyzedFiles
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         analysisOptions_0
         workspacePackage_0_0
-      /home/test/lib/nestedNoYaml/a.dart
-        uri: package:test/nestedNoYaml/a.dart
+      /home/test/lib/nestedNoYaml/a.ray
+        uri: package:test/nestedNoYaml/a.ray
         analysisOptions_0
         workspacePackage_0_0
   /home/test/lib/nested
@@ -374,8 +374,8 @@ contexts
     optionsFile: /home/test/lib/analysis_options.yaml
     workspace: workspace_1
     analyzedFiles
-      /home/test/lib/nested/lib/c.dart
-        uri: package:nested/c.dart
+      /home/test/lib/nested/lib/c.ray
+        uri: package:nested/c.ray
         analysisOptions_0
         workspacePackage_1_0
 analysisOptions
@@ -428,8 +428,8 @@ contexts
     packagesFile: /home/test/.dart_tool/package_config.json
     workspace: workspace_0
     analyzedFiles
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         analysisOptions_0
         workspacePackage_0_0
 analysisOptions
@@ -513,8 +513,8 @@ contexts
     packagesFile: /home/test/.dart_tool/package_config.json
     workspace: workspace_0
     analyzedFiles
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         analysisOptions_0
         workspacePackage_0_0
 analysisOptions
@@ -591,12 +591,12 @@ contexts
     packagesFile: /home/test/.dart_tool/package_config.json
     workspace: workspace_0
     analyzedFiles
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         analysisOptions_0
         workspacePackage_0_0
-      /home/test/lib/nested/b.dart
-        uri: package:test/nested/b.dart
+      /home/test/lib/nested/b.ray
+        uri: package:test/nested/b.ray
         analysisOptions_1
         workspacePackage_0_0
 analysisOptions
@@ -643,12 +643,12 @@ contexts
     packagesFile: /home/test/.dart_tool/package_config.json
     workspace: workspace_0
     analyzedFiles
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         analysisOptions_0
         workspacePackage_0_0
-      /home/test/lib/nested/b.dart
-        uri: package:test/nested/b.dart
+      /home/test/lib/nested/b.ray
+        uri: package:test/nested/b.ray
         analysisOptions_1
         workspacePackage_0_0
 analysisOptions
@@ -713,16 +713,16 @@ contexts
     packagesFile: /home/test/.dart_tool/package_config.json
     workspace: workspace_0
     analyzedFiles
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         analysisOptions_0
         workspacePackage_0_0
-      /home/test/lib/nested/b.dart
-        uri: package:test/nested/b.dart
+      /home/test/lib/nested/b.ray
+        uri: package:test/nested/b.ray
         analysisOptions_1
         workspacePackage_0_0
-      /home/test/lib/nested/nested/c.dart
-        uri: package:test/nested/nested/c.dart
+      /home/test/lib/nested/nested/c.ray
+        uri: package:test/nested/nested/c.ray
         analysisOptions_2
         workspacePackage_0_0
     excludedGlobs
@@ -779,12 +779,12 @@ contexts
     packagesFile: /home/test/.dart_tool/package_config.json
     workspace: workspace_0
     analyzedFiles
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         analysisOptions_0
         workspacePackage_0_0
-      /home/test/lib/nested/b.dart
-        uri: package:test/nested/b.dart
+      /home/test/lib/nested/b.ray
+        uri: package:test/nested/b.ray
         analysisOptions_1
         workspacePackage_0_0
 analysisOptions
@@ -833,12 +833,12 @@ contexts
     packagesFile: /home/test/.dart_tool/package_config.json
     workspace: workspace_0
     analyzedFiles
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         analysisOptions_0
         workspacePackage_0_0
-      /home/test/lib/nested/b.dart
-        uri: package:test/nested/b.dart
+      /home/test/lib/nested/b.ray
+        uri: package:test/nested/b.ray
         analysisOptions_0
         workspacePackage_0_0
 analysisOptions
@@ -889,12 +889,12 @@ contexts
     packagesFile: /home/test/.dart_tool/package_config.json
     workspace: workspace_0
     analyzedFiles
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         analysisOptions_0
         workspacePackage_0_0
-      /home/test/lib/nested/b.dart
-        uri: package:test/nested/b.dart
+      /home/test/lib/nested/b.ray
+        uri: package:test/nested/b.ray
         analysisOptions_0
         workspacePackage_0_0
 analysisOptions
@@ -941,15 +941,15 @@ contexts
     packagesFile: /home/test/.dart_tool/package_config.json
     workspace: workspace_0
     analyzedFiles
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         workspacePackage_0_0
   /home/test/nested
     packagesFile: /home/test/nested/.dart_tool/package_config.json
     workspace: workspace_1
     analyzedFiles
-      /home/test/nested/lib/b.dart
-        uri: package:nested/b.dart
+      /home/test/nested/lib/b.ray
+        uri: package:nested/b.ray
         workspacePackage_1_0
 workspaces
   workspace_0: PackageConfigWorkspace
@@ -987,8 +987,8 @@ contexts
     packagesFile: /home/test/.dart_tool/package_config.json
     workspace: workspace_0
     analyzedFiles
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         workspacePackage_0_0
 workspaces
   workspace_0: PackageConfigWorkspace
@@ -1024,8 +1024,8 @@ contexts
     packagesFile: /home/test/.dart_tool/package_config.json
     workspace: workspace_0
     analyzedFiles
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         analysisOptions_0
         workspacePackage_0_0
 analysisOptions
@@ -1067,8 +1067,8 @@ contexts
     packagesFile: /home/test/.dart_tool/package_config.json
     workspace: workspace_0
     analyzedFiles
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         analysisOptions_0
         workspacePackage_0_0
 analysisOptions
@@ -1116,16 +1116,16 @@ contexts
     packagesFile: /home/test/.dart_tool/package_config.json
     workspace: workspace_0
     analyzedFiles
-      /home/test/lib/a.dart
-        uri: package:test/a.dart
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
         analysisOptions_0
         workspacePackage_0_0
   /home/test/nested
     packagesFile: /home/test/nested/.dart_tool/package_config.json
     workspace: workspace_1
     analyzedFiles
-      /home/test/nested/lib/b.dart
-        uri: package:nested/b.dart
+      /home/test/nested/lib/b.ray
+        uri: package:nested/b.ray
         analysisOptions_0
         workspacePackage_1_0
 analysisOptions
@@ -1197,8 +1197,8 @@ contexts
     packagesFile: /home/.dart_tool/package_config.json
     workspace: workspace_0
     analyzedFiles
-      /home/package1/lib/library1.dart
-        uri: package:package1/library1.dart
+      /home/package1/lib/library1.ray
+        uri: package:package1/library1.ray
         workspacePackage_0_0
 workspaces
   workspace_0: PackageConfigWorkspace
@@ -1266,11 +1266,11 @@ contexts
     packagesFile: /home/.dart_tool/package_config.json
     workspace: workspace_0
     analyzedFiles
-      /home/package1/lib/library1.dart
-        uri: package:package1/library1.dart
+      /home/package1/lib/library1.ray
+        uri: package:package1/library1.ray
         workspacePackage_0_0
-      /home/package2/lib/library2.dart
-        uri: package:package2/library2.dart
+      /home/package2/lib/library2.ray
+        uri: package:package2/library2.ray
         workspacePackage_0_1
 workspaces
   workspace_0: PackageConfigWorkspace
@@ -1352,11 +1352,11 @@ contexts
     packagesFile: /home/.dart_tool/package_config.json
     workspace: workspace_0
     analyzedFiles
-      /home/package1/lib/library1.dart
-        uri: package:package1/library1.dart
+      /home/package1/lib/library1.ray
+        uri: package:package1/library1.ray
         workspacePackage_0_0
-      /home/package2/lib/library2.dart
-        uri: package:package2/library2.dart
+      /home/package2/lib/library2.ray
+        uri: package:package2/library2.ray
         workspacePackage_0_1
 workspaces
   workspace_0: PackageConfigWorkspace
@@ -1427,12 +1427,12 @@ contexts
     packagesFile: /home/.dart_tool/package_config.json
     workspace: workspace_0
     analyzedFiles
-      /home/package1/lib/library1.dart
-        uri: package:package1/library1.dart
+      /home/package1/lib/library1.ray
+        uri: package:package1/library1.ray
         analysisOptions_0
         workspacePackage_0_0
-      /home/package2/lib/library2.dart
-        uri: package:package2/library2.dart
+      /home/package2/lib/library2.ray
+        uri: package:package2/library2.ray
         analysisOptions_1
         workspacePackage_0_1
 analysisOptions
@@ -1507,11 +1507,11 @@ contexts
     packagesFile: /home/.dart_tool/package_config.json
     workspace: workspace_0
     analyzedFiles
-      /home/package1/lib/library1.dart
-        uri: package:package1/library1.dart
+      /home/package1/lib/library1.ray
+        uri: package:package1/library1.ray
         workspacePackage_0_0
-      /home/package2/lib/library2.dart
-        uri: package:package2/library2.dart
+      /home/package2/lib/library2.ray
+        uri: package:package2/library2.ray
         workspacePackage_0_1
 workspaces
   workspace_0: PackageConfigWorkspace
@@ -1583,11 +1583,11 @@ contexts
     packagesFile: /home/.dart_tool/package_config.json
     workspace: workspace_0
     analyzedFiles
-      /home/package1/lib/library1.dart
-        uri: package:package1/library1.dart
+      /home/package1/lib/library1.ray
+        uri: package:package1/library1.ray
         workspacePackage_0_0
-      /home/package2/lib/library2.dart
-        uri: package:package2/library2.dart
+      /home/package2/lib/library2.ray
+        uri: package:package2/library2.ray
         workspacePackage_0_1
 workspaces
   workspace_0: PackageConfigWorkspace
@@ -1649,8 +1649,8 @@ contexts
     packagesFile: /home/.dart_tool/package_config.json
     workspace: workspace_0
     analyzedFiles
-      /home/packages/package1/lib/package1.dart
-        uri: package:package1/package1.dart
+      /home/packages/package1/lib/package1.ray
+        uri: package:package1/package1.ray
         analysisOptions_0
         workspacePackage_0_0
 analysisOptions
@@ -1709,8 +1709,8 @@ contexts
     packagesFile: /home/.dart_tool/package_config.json
     workspace: workspace_0
     analyzedFiles
-      /home/lib/package1/lib/package1.dart
-        uri: package:package1/package1.dart
+      /home/lib/package1/lib/package1.ray
+        uri: package:package1/package1.ray
         workspacePackage_0_0
 workspaces
   workspace_0: PackageConfigWorkspace

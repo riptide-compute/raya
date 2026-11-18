@@ -373,8 +373,8 @@ class Main {}
 final a = new [!Ma^in!]();
 ''';
     const expectedContent = '''
->>>>>>>>>> lib/main.dart renamed to lib/my_new_main.dart
->>>>>>>>>> lib/my_new_main.dart renamed from lib/main.dart
+>>>>>>>>>> lib/main.ray renamed to lib/my_new_main.ray
+>>>>>>>>>> lib/my_new_main.ray renamed from lib/main.ray
 class MyNewMain {}
 final a = new MyNewMain();
 ''';
@@ -428,8 +428,8 @@ class Main {}
 final a = new [!Ma^in!]();
 ''';
     const expectedContent = '''
->>>>>>>>>> lib/main.dart renamed to lib/my_new_main.dart
->>>>>>>>>> lib/my_new_main.dart renamed from lib/main.dart
+>>>>>>>>>> lib/main.ray renamed to lib/my_new_main.ray
+>>>>>>>>>> lib/my_new_main.ray renamed from lib/main.ray
 class MyNewMain {}
 final a = new MyNewMain();
 ''';
@@ -459,10 +459,10 @@ final a = Ma^in();
     // by us. Instead, the client will send the rename event back to the server
     // and it would be handled normally as if the user had done it locally.
     const expectedContent = '''
->>>>>>>>>> lib/main.dart renamed to lib/my_new_main.dart
->>>>>>>>>> lib/my_new_main.dart renamed from lib/main.dart
+>>>>>>>>>> lib/main.ray renamed to lib/my_new_main.ray
+>>>>>>>>>> lib/my_new_main.ray renamed from lib/main.ray
 class MyNewMain {}
->>>>>>>>>> lib/other.dart
+>>>>>>>>>> lib/other.ray
 import 'main.ray';
 
 final a = MyNewMain();
@@ -599,7 +599,7 @@ class MyClass {}
 final a = n^ew MyClass();
 ''';
     const expectedContent = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class MyOtherClass {}
 class MyOtherClass {}
 final a = new MyOtherClass();
@@ -682,7 +682,7 @@ final a = n^ew MyClass();
 
     var code = TestCode.parse(content);
     const expectedContent = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class MyOtherClass {}
 class MyOtherClass {}
 final a = new MyOtherClass();
@@ -1010,10 +1010,10 @@ final a = new My^Class();
 class MyClass {}
 ''';
     const expectedContent = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 import 'referenced.ray';
 final a = new MyNewClass();
->>>>>>>>>> lib/referenced.dart
+>>>>>>>>>> lib/referenced.ray
 class MyNewClass {}
 ''';
     const mainVersion = 111;
@@ -1386,7 +1386,7 @@ class MyClass {}
 final a = new My^Class();
 ''';
     const expectedContent = '''
->>>>>>>>>> lib/main.dart
+>>>>>>>>>> lib/main.ray
 class MyNewClass {}
 final a = new MyNewClass();
 ''';

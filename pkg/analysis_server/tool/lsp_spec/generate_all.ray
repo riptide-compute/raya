@@ -131,7 +131,7 @@ $dartSdkLicense
 ------------------
 
 Files: lsp_meta_model.json
-Files: lib/protocol_custom_generated.dart, lib/protocol_generated.dart
+Files: lib/protocol_custom_generated.ray, lib/protocol_generated.ray
 
 ${licenseResp.body}
 ''');

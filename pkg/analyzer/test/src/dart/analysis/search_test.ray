@@ -1892,7 +1892,7 @@ void f() {
     await driver.applyPendingFileChanges();
 
     await assertElementReferencesText(element, r'''
-test.dart f@5
+test.ray f@5
   23 2:13 |myDiagnosticCode| REFERENCE qualified
 ''');
   }
@@ -2326,7 +2326,7 @@ void useA(A a) {}
 ''');
     var element = result.findElement.constructor('foo');
     await assertElementReferencesText(element, r'''
-package:test/other.dart useConstructor@26
+package:test/other.ray useConstructor@26
   53 4:9 |foo| DOT_SHORTHANDS_CONSTRUCTOR_INVOCATION qualified
 ''');
   }
@@ -2487,7 +2487,7 @@ void useA(A a) {}
 ''');
     var element = result.findElement.unnamedConstructor('A');
     await assertElementReferencesText(element, r'''
-package:test/other.dart useConstructor@26
+package:test/other.ray useConstructor@26
   53 4:9 |new| DOT_SHORTHANDS_CONSTRUCTOR_INVOCATION qualified
 ''');
   }
@@ -2628,7 +2628,7 @@ class A {
 ''');
     var element = result.findElement.unnamedConstructor('A');
     await assertElementReferencesText(element, r'''
-package:test/other.dart f@26
+package:test/other.ray f@26
   35 4:4 || INVOCATION qualified
 ''');
   }
@@ -2756,9 +2756,9 @@ typedef B = A<int>;
 ''');
     var element = result.findElement.unnamedConstructor('A');
     await assertElementReferencesText(element, r'''
-package:test/other.dart new@null
+package:test/other.ray new@null
   54 4:14 || INVOCATION qualified
-package:test/other.dart useConstructor@66
+package:test/other.ray useConstructor@66
   88 8:4 || INVOCATION qualified
 ''');
   }
@@ -2783,9 +2783,9 @@ typedef C = B;
 ''');
     var element = result.findElement.unnamedConstructor('A');
     await assertElementReferencesText(element, r'''
-package:test/other.dart new@null
+package:test/other.ray new@null
   54 4:14 || INVOCATION qualified
-package:test/other.dart useConstructor@66
+package:test/other.ray useConstructor@66
   88 8:4 || INVOCATION qualified
 ''');
   }
@@ -3354,7 +3354,7 @@ class A {
     // Look up field 'x' and assert that its reference is correctly found.
     var field = result.findElement.fieldFormalParameter('x');
     await assertElementReferencesText(field, r'''
-package:test/other.dart x@52
+package:test/other.ray x@52
   52 4:12 |x| REFERENCE_BY_NAMED_ARGUMENT qualified
 ''');
   }
@@ -5394,7 +5394,7 @@ main() {
 
     var element = result.findElement.localVar('v');
     await assertElementReferencesText(element, r'''
-package:aaa/a.dart main@0
+package:aaa/a.ray main@0
   20 3:3 |v| WRITE
   29 4:3 |v| READ_WRITE
   39 5:3 |v| READ
@@ -5537,7 +5537,7 @@ void useA(A a) {}
     var element = result.findElement.method('foo');
 
     await assertElementReferencesText(element, r'''
-package:test/other.dart useFoo@26
+package:test/other.ray useFoo@26
   45 4:9 |foo| INVOCATION qualified
 ''');
   }
@@ -5560,7 +5560,7 @@ typedef B = A;
     var element = result.findElement.method('foo');
 
     await assertElementReferencesText(element, r'''
-package:test/other.dart useFoo@26
+package:test/other.ray useFoo@26
   41 4:5 |foo| INVOCATION qualified
   52 5:5 |foo| REFERENCE qualified
 ''');
@@ -6437,7 +6437,7 @@ main() {
 ''');
     var element = result.findElement.prefix('ppp');
     await assertElementReferencesText(element, r'''
-package:test/my_part.dart c@27
+package:test/my_part.ray c@27
   16 2:1 |ppp| REFERENCE
 <testLibraryFragment> main@65
   76 5:3 |ppp| REFERENCE
@@ -6496,10 +6496,10 @@ main() {
 
     var element = result.findElement.prefix('ppp');
     await assertElementReferencesText(element, r'''
-package:aaa/a.dart main@65
+package:aaa/a.ray main@65
   76 5:3 |ppp| REFERENCE
   92 6:3 |ppp| REFERENCE
-package:aaa/my_part.dart c@27
+package:aaa/my_part.ray c@27
   16 2:1 |ppp| REFERENCE
 ''');
   }
@@ -6524,9 +6524,9 @@ _C v;
 ''');
     var element = result.findElement.class_('_C');
     await assertElementReferencesText(element, r'''
-package:test/part1.dart v1@16
+package:test/part1.ray v1@16
   13 1:14 |_C| REFERENCE
-package:test/part2.dart v2@16
+package:test/part2.ray v2@16
   13 1:14 |_C| REFERENCE
 <testLibraryFragment> v@85
   82 6:1 |_C| REFERENCE
@@ -6559,9 +6559,9 @@ _C v1;
         .partFind('package:test/part1.ray')
         .class_('_C');
     await assertElementReferencesText(element, r'''
-package:test/part1.dart v1@28
+package:test/part1.ray v1@28
   25 3:1 |_C| REFERENCE
-package:test/part2.dart v2@16
+package:test/part2.ray v2@16
   13 1:14 |_C| REFERENCE
 <testLibraryFragment> v@54
   51 4:1 |_C| REFERENCE
@@ -6598,11 +6598,11 @@ _C v;
 
     var element = result.findElement.class_('_C');
     await assertElementReferencesText(element, r'''
-package:aaa/a.dart v@66
+package:aaa/a.ray v@66
   63 5:1 |_C| REFERENCE
-package:aaa/part1.dart v1@16
+package:aaa/part1.ray v1@16
   13 1:14 |_C| REFERENCE
-package:aaa/part2.dart v2@16
+package:aaa/part2.ray v2@16
   13 1:14 |_C| REFERENCE
 ''');
   }

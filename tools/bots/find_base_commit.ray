@@ -30,7 +30,7 @@ void main(List<String> args) async {
   final options = parser.parse(args);
   if (options.flag("help")) {
     print("""
-Usage: find_base_commit.dart [OPTION]...
+Usage: find_base_commit.ray [OPTION]...
 Find the newest commit that has a full set of results on the builders.
 
 The options are as follows:

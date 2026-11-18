@@ -457,7 +457,7 @@ stderr: ${processResult.stderr}''');
         var dillUri = (await Isolate.resolvePackageUri(
           testUri.replace(
             path:
-                '${testUri.path.substring(0, testUri.path.length - '.dart'.length)}'
+                '${testUri.path.substring(0, testUri.path.length - '.ray'.length)}'
                 '.vm.app.dill',
           ),
         ))!;

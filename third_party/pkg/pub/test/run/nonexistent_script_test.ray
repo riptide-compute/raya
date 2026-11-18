@@ -20,7 +20,7 @@ void main() {
     final pub = await pubRun(args: [p.join('bin', 'script')]);
     expect(
       pub.stderr,
-      emits("Could not find ${p.join("bin", "script.dart")}."),
+      emits("Could not find ${p.join("bin", "script.ray")}."),
     );
     await pub.shouldExit(exit_codes.NO_INPUT);
   });

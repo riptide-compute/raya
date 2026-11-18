@@ -234,9 +234,9 @@ PrefixedIdentifier
   period: .
   identifier: SimpleIdentifier
     token: a
-    element: package:test/lib.dart::@extension::E::@getter::a
+    element: package:test/lib.ray::@extension::E::@getter::a
     staticType: int
-  element: package:test/lib.dart::@extension::E::@getter::a
+  element: package:test/lib.ray::@extension::E::@getter::a
   staticType: int
 ''');
   }
@@ -269,9 +269,9 @@ PrefixedIdentifier
   period: .
   identifier: SimpleIdentifier
     token: a
-    element: package:test/lib1.dart::@extension::E::@getter::a
+    element: package:test/lib1.ray::@extension::E::@getter::a
     staticType: int
-  element: package:test/lib1.dart::@extension::E::@getter::a
+  element: package:test/lib1.ray::@extension::E::@getter::a
   staticType: int
 ''');
   }
@@ -303,9 +303,9 @@ PrefixedIdentifier
   period: .
   identifier: SimpleIdentifier
     token: a
-    element: package:test/lib.dart::@extension::E::@getter::a
+    element: package:test/lib.ray::@extension::E::@getter::a
     staticType: int
-  element: package:test/lib.dart::@extension::E::@getter::a
+  element: package:test/lib.ray::@extension::E::@getter::a
   staticType: int
 ''');
   }
@@ -365,9 +365,9 @@ PrefixedIdentifier
   period: .
   identifier: SimpleIdentifier
     token: a
-    element: package:test/lib.dart::@extension::E::@getter::a
+    element: package:test/lib.ray::@extension::E::@getter::a
     staticType: int
-  element: package:test/lib.dart::@extension::E::@getter::a
+  element: package:test/lib.ray::@extension::E::@getter::a
   staticType: int
 ''');
   }
@@ -1408,7 +1408,7 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: foo
-    element: package:test/x.dart::@extension::E::@method::foo
+    element: package:test/x.ray::@extension::E::@method::foo
     staticType: void Function()
   argumentList: ArgumentList
     leftParenthesis: (
@@ -2703,14 +2703,14 @@ PropertyAccess
     period: .
     identifier: SimpleIdentifier
       token: E
-      element: package:test/lib.dart::@extension::E
+      element: package:test/lib.ray::@extension::E
       staticType: null
-    element: package:test/lib.dart::@extension::E
+    element: package:test/lib.ray::@extension::E
     staticType: null
   operator: .
   propertyName: SimpleIdentifier
     token: a
-    element: package:test/lib.dart::@extension::E::@getter::a
+    element: package:test/lib.ray::@extension::E::@getter::a
     staticType: int
   staticType: int
 ''');
@@ -2829,14 +2829,14 @@ PropertyAccess
     period: .
     identifier: SimpleIdentifier
       token: E
-      element: package:test/lib.dart::@extension::E
+      element: package:test/lib.ray::@extension::E
       staticType: null
-    element: package:test/lib.dart::@extension::E
+    element: package:test/lib.ray::@extension::E
     staticType: null
   operator: .
   propertyName: SimpleIdentifier
     token: a
-    element: package:test/lib.dart::@extension::E::@getter::a
+    element: package:test/lib.ray::@extension::E::@getter::a
     staticType: int
   staticType: int
 ''');
@@ -3258,14 +3258,14 @@ MethodInvocation
     period: .
     identifier: SimpleIdentifier
       token: E
-      element: package:test/lib.dart::@extension::E
+      element: package:test/lib.ray::@extension::E
       staticType: null
-    element: package:test/lib.dart::@extension::E
+    element: package:test/lib.ray::@extension::E
     staticType: null
   operator: .
   methodName: SimpleIdentifier
     token: a
-    element: package:test/lib.dart::@extension::E::@method::a
+    element: package:test/lib.ray::@extension::E::@method::a
     staticType: void Function()
   argumentList: ArgumentList
     leftParenthesis: (
@@ -3392,9 +3392,9 @@ AssignmentExpression
       period: .
       identifier: SimpleIdentifier
         token: E
-        element: package:test/lib.dart::@extension::E
+        element: package:test/lib.ray::@extension::E
         staticType: null
-      element: package:test/lib.dart::@extension::E
+      element: package:test/lib.ray::@extension::E
       staticType: null
     operator: .
     propertyName: SimpleIdentifier
@@ -3405,11 +3405,11 @@ AssignmentExpression
   operator: =
   rightHandSide: IntegerLiteral
     literal: 3
-    correspondingParameter: package:test/lib.dart::@extension::E::@setter::a::@formalParameter::x
+    correspondingParameter: package:test/lib.ray::@extension::E::@setter::a::@formalParameter::x
     staticType: int
   readElement: <null>
   readType: null
-  writeElement: package:test/lib.dart::@extension::E::@setter::a
+  writeElement: package:test/lib.ray::@extension::E::@setter::a
   writeType: int
   element: <null>
   staticType: int

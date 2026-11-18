@@ -64,7 +64,7 @@ void f(int? a) {}
     // No errors after initial analysis.
     assertNotificationsText(r'''
 AnalysisErrors
-  file: /home/dart/my/lib/test.dart
+  file: /home/dart/my/lib/test.ray
   errors: empty
 ''');
 
@@ -79,9 +79,9 @@ AnalysisErrors
     // BUILD file change caused rebuilding analysis contexts.
     assertNotificationsText(r'''
 AnalysisFlush
-  /home/dart/my/lib/test.dart
+  /home/dart/my/lib/test.ray
 AnalysisErrors
-  file: /home/dart/my/lib/test.dart
+  file: /home/dart/my/lib/test.ray
   errors: empty
 ''');
   }
@@ -106,10 +106,10 @@ AnalysisErrors
   file: /home/test/pubspec.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 AnalysisErrors
-  file: /home/test/lib/b.dart
+  file: /home/test/lib/b.ray
   errors: notEmpty
 ''');
 
@@ -117,7 +117,7 @@ AnalysisErrors
     newAnalysisOptionsYamlFile(testPackageRootPath, r'''
 analyzer:
   exclude:
-    - lib/b.dart
+    - lib/b.ray
 ''');
 
     await pumpEventQueue(times: 5000);
@@ -126,8 +126,8 @@ analyzer:
     // Errors for all files were flushed, b.ray is not reported.
     assertNotificationsText(r'''
 AnalysisFlush
-  /home/test/lib/a.dart
-  /home/test/lib/b.dart
+  /home/test/lib/a.ray
+  /home/test/lib/b.ray
   /home/test/pubspec.yaml
 AnalysisErrors
   file: /home/test/pubspec.yaml
@@ -136,7 +136,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 ''');
   }
@@ -154,7 +154,7 @@ AnalysisErrors
   file: /home/test/pubspec.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 ''');
 
@@ -169,7 +169,7 @@ analyzer:
     // Both files were analyzed.
     assertNotificationsText(r'''
 AnalysisFlush
-  /home/test/lib/a.dart
+  /home/test/lib/a.ray
   /home/test/pubspec.yaml
 AnalysisErrors
   file: /home/test/pubspec.yaml
@@ -178,7 +178,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: notEmpty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 ''');
   }
@@ -202,7 +202,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: empty
 ''');
 
@@ -246,7 +246,7 @@ AnalysisErrors
     // We created a.ray, so it should be analyzed.
     assertNotificationsText(r'''
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 ''');
   }
@@ -272,7 +272,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/b.dart
+  file: /home/test/lib/b.ray
   errors: notEmpty
 ''');
 
@@ -286,7 +286,7 @@ class A {}
     // We added a.ray with `A`, so no errors.
     assertNotificationsText(r'''
 AnalysisErrors
-  file: /home/test/lib/b.dart
+  file: /home/test/lib/b.ray
   errors: empty
 ''');
   }
@@ -318,7 +318,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/b.dart
+  file: /home/test/lib/b.ray
   errors: notEmpty
 ''');
 
@@ -332,7 +332,7 @@ class A {}
     // We added a.ray with `A`, so no errors.
     assertNotificationsText(r'''
 AnalysisErrors
-  file: /home/test/lib/b.dart
+  file: /home/test/lib/b.ray
   errors: empty
 ''');
   }
@@ -354,7 +354,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: empty
 ''');
 
@@ -393,7 +393,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: empty
 ''');
 
@@ -440,7 +440,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/test.dart
+  file: /home/test/lib/test.ray
   errors: notEmpty
 ''');
 
@@ -459,7 +459,7 @@ AnalysisErrors
     assertNotificationsText(r'''
 AnalysisFlush
   /home/test/analysis_options.yaml
-  /home/test/lib/test.dart
+  /home/test/lib/test.ray
   /home/test/pubspec.yaml
 AnalysisErrors
   file: /home/test/pubspec.yaml
@@ -468,7 +468,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/test.dart
+  file: /home/test/lib/test.ray
   errors: empty
 ''');
   }
@@ -495,7 +495,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 ''');
 
@@ -512,7 +512,7 @@ dependencies: true
     assertNotificationsText(r'''
 AnalysisFlush
   /home/test/analysis_options.yaml
-  /home/test/lib/a.dart
+  /home/test/lib/a.ray
   /home/test/pubspec.yaml
 AnalysisErrors
   file: /home/test/pubspec.yaml
@@ -521,7 +521,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 ''');
   }
@@ -544,7 +544,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 ''');
 
@@ -570,7 +570,7 @@ AnalysisErrors
     newFile(optionsPath, r'''
 analyzer:
   exclude:
-    - lib/b.dart
+    - lib/b.ray
 ''');
 
     await setRoots(included: [workspaceRootPath], excluded: []);
@@ -585,10 +585,10 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 AnalysisErrors
-  file: /home/test/lib/c.dart
+  file: /home/test/lib/c.ray
   errors: notEmpty
 ''');
 
@@ -596,7 +596,7 @@ AnalysisErrors
     newFile(optionsPath, r'''
 analyzer:
   exclude:
-    - lib/c.dart
+    - lib/c.ray
 ''');
 
     await pumpEventQueue(times: 5000);
@@ -607,8 +607,8 @@ analyzer:
     assertNotificationsText(r'''
 AnalysisFlush
   /home/test/analysis_options.yaml
-  /home/test/lib/a.dart
-  /home/test/lib/c.dart
+  /home/test/lib/a.ray
+  /home/test/lib/c.ray
   /home/test/pubspec.yaml
 AnalysisErrors
   file: /home/test/pubspec.yaml
@@ -617,10 +617,10 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 AnalysisErrors
-  file: /home/test/lib/b.dart
+  file: /home/test/lib/b.ray
   errors: notEmpty
 ''');
   }
@@ -653,7 +653,7 @@ AnalysisErrors
   file: /home/test/AndroidManifest.xml
   errors: notEmpty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: empty
 ''');
 
@@ -698,10 +698,10 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/b.dart
+  file: /home/test/lib/b.ray
   errors: notEmpty
 ''');
 
@@ -713,10 +713,10 @@ AnalysisErrors
     // The update of a.ray fixed the error in b.ray
     assertNotificationsText(r'''
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/b.dart
+  file: /home/test/lib/b.ray
   errors: empty
 ''');
   }
@@ -748,7 +748,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/b.dart
+  file: /home/test/lib/b.ray
   errors: notEmpty
 ''');
 
@@ -762,7 +762,7 @@ class A {}
     // We changed a.ray, to have `A`, so no errors.
     assertNotificationsText(r'''
 AnalysisErrors
-  file: /home/test/lib/b.dart
+  file: /home/test/lib/b.ray
   errors: empty
 ''');
   }
@@ -800,7 +800,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/b.dart
+  file: /home/test/lib/b.ray
   errors: notEmpty
 ''');
 
@@ -813,7 +813,7 @@ class A {}
     // We changed a.ray, to have `A`, so no errors.
     assertNotificationsText(r'''
 AnalysisErrors
-  file: /home/test/lib/b.dart
+  file: /home/test/lib/b.ray
   errors: empty
 ''');
   }
@@ -841,7 +841,7 @@ AnalysisErrors
   file: /home/test/lib/fix_data/foo.yaml
   errors: notEmpty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: empty
 ''');
 
@@ -889,7 +889,7 @@ AnalysisErrors
   file: /home/test/lib/fix_data.yaml
   errors: notEmpty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: empty
 ''');
 
@@ -935,7 +935,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/test.dart
+  file: /home/test/lib/test.ray
   errors: empty
 ''');
 
@@ -957,7 +957,7 @@ AnalysisErrors
     await _waitAnalysisComplete();
     assertNotificationsText(r'''
 AnalysisErrors
-  file: /home/test/lib/test.dart
+  file: /home/test/lib/test.ray
   errors: notEmpty
 ''');
   }
@@ -988,7 +988,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/test.dart
+  file: /home/test/lib/test.ray
   errors: notEmpty
 ''');
 
@@ -1006,7 +1006,7 @@ AnalysisErrors
     assertNotificationsText(r'''
 AnalysisFlush
   /home/test/analysis_options.yaml
-  /home/test/lib/test.dart
+  /home/test/lib/test.ray
   /home/test/pubspec.yaml
 AnalysisErrors
   file: /home/test/pubspec.yaml
@@ -1015,7 +1015,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/test.dart
+  file: /home/test/lib/test.ray
   errors: empty
 ''');
   }
@@ -1031,7 +1031,7 @@ AnalysisErrors
     newFile(optionsPath, r'''
 analyzer:
   exclude:
-    - lib/b.dart
+    - lib/b.ray
 ''');
 
     await setRoots(included: [workspaceRootPath], excluded: []);
@@ -1046,7 +1046,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 ''');
 
@@ -1060,16 +1060,16 @@ AnalysisErrors
     assertNotificationsText(r'''
 AnalysisFlush
   /home/test/analysis_options.yaml
-  /home/test/lib/a.dart
+  /home/test/lib/a.ray
   /home/test/pubspec.yaml
 AnalysisErrors
   file: /home/test/pubspec.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 AnalysisErrors
-  file: /home/test/lib/b.dart
+  file: /home/test/lib/b.ray
   errors: notEmpty
 ''');
   }
@@ -1103,7 +1103,7 @@ AnalysisErrors
   file: /home/test/AndroidManifest.xml
   errors: notEmpty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: empty
 ''');
 
@@ -1140,7 +1140,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 ''');
 
@@ -1154,7 +1154,7 @@ AnalysisErrors
     await server.onAnalysisComplete;
     assertNotificationsText(r'''
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 ''');
 
@@ -1181,7 +1181,7 @@ AnalysisErrors
     await server.onAnalysisComplete;
     assertNotificationsText(r'''
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 ''');
 
@@ -1191,7 +1191,7 @@ AnalysisErrors
     await server.onAnalysisComplete;
     assertNotificationsText(r'''
 AnalysisFlush
-  /home/test/lib/a.dart
+  /home/test/lib/a.ray
 ''');
   }
 
@@ -1212,7 +1212,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 ''');
 
@@ -1223,7 +1223,7 @@ AnalysisErrors
     // We deleted a.ray, its errors should be flushed.
     assertNotificationsText(r'''
 AnalysisFlush
-  /home/test/lib/a.dart
+  /home/test/lib/a.ray
 ''');
   }
 
@@ -1260,7 +1260,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/b.dart
+  file: /home/test/lib/b.ray
   errors: empty
 ''');
 
@@ -1272,7 +1272,7 @@ AnalysisErrors
     // TODO(scheglov): Should we get flush for a.ray also?
     assertNotificationsText(r'''
 AnalysisErrors
-  file: /home/test/lib/b.dart
+  file: /home/test/lib/b.ray
   errors: notEmpty
 ''');
   }
@@ -1300,7 +1300,7 @@ AnalysisErrors
   file: /home/test/lib/fix_data.yaml
   errors: notEmpty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: empty
 ''');
 
@@ -1346,7 +1346,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/test.dart
+  file: /home/test/lib/test.ray
   errors: empty
 ''');
 
@@ -1361,7 +1361,7 @@ AnalysisErrors
     assertNotificationsText(r'''
 AnalysisFlush
   /home/test/analysis_options.yaml
-  /home/test/lib/test.dart
+  /home/test/lib/test.ray
   /home/test/pubspec.yaml
 AnalysisErrors
   file: /home/test/pubspec.yaml
@@ -1370,7 +1370,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/test.dart
+  file: /home/test/lib/test.ray
   errors: notEmpty
 ''');
   }
@@ -1396,7 +1396,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 ''');
 
@@ -1409,7 +1409,7 @@ AnalysisErrors
     await server.onAnalysisComplete;
     assertNotificationsText(r'''
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 ''');
 
@@ -1430,7 +1430,7 @@ AnalysisErrors
     await server.onAnalysisComplete;
     assertNotificationsText(r'''
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: empty
 ''');
   }
@@ -1464,16 +1464,16 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/foo/lib/a.dart
+  file: /home/foo/lib/a.ray
   errors: empty
 AnalysisErrors
-  file: /home/bar/lib/c.dart
+  file: /home/bar/lib/c.ray
   errors: empty
 AnalysisErrors
-  file: /home/foo/lib/b.dart
+  file: /home/foo/lib/b.ray
   errors: empty
 AnalysisErrors
-  file: /home/bar/lib/d.dart
+  file: /home/bar/lib/d.ray
   errors: empty
 ''');
   }
@@ -1570,7 +1570,7 @@ AnalysisErrors
     await server.onAnalysisComplete;
     assertNotificationsText(r'''
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 ''');
   }
@@ -1588,7 +1588,7 @@ AnalysisErrors
     // So, only a.ray is analyzed, and b.ray is not.
     assertNotificationsText(r'''
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 ''');
 
@@ -1599,7 +1599,7 @@ AnalysisErrors
     // So, both a.ray and b.ray are analyzed.
     assertNotificationsText(r'''
 AnalysisFlush
-  /home/test/lib/a.dart
+  /home/test/lib/a.ray
 AnalysisErrors
   file: /home/test/pubspec.yaml
   errors: empty
@@ -1607,10 +1607,10 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 AnalysisErrors
-  file: /home/test/lib/b.dart
+  file: /home/test/lib/b.ray
   errors: notEmpty
 ''');
   }
@@ -1636,13 +1636,13 @@ AnalysisErrors
     // And the file that is not in there is not analyzed.
     assertNotificationsText(r'''
 AnalysisErrors
-  file: /home/test/lib/foo/1.dart
+  file: /home/test/lib/foo/1.ray
   errors: notEmpty
 AnalysisErrors
-  file: /home/test/lib/foo/2.dart
+  file: /home/test/lib/foo/2.ray
   errors: notEmpty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 ''');
   }
@@ -1671,7 +1671,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 ''');
   }
@@ -1710,7 +1710,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 ''');
   }
@@ -1731,7 +1731,7 @@ AnalysisErrors
     // The not existing root does not prevent analysis of the existing one.
     assertNotificationsText(r'''
 AnalysisErrors
-  file: /home/test/lib/exiting/1.dart
+  file: /home/test/lib/exiting/1.ray
   errors: notEmpty
 ''');
   }
@@ -1759,7 +1759,7 @@ AnalysisErrors
   file: /home/test/pubspec.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 ''');
   }
@@ -1792,7 +1792,7 @@ AnalysisErrors
   file: /home/test/AndroidManifest.xml
   errors: notEmpty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: empty
 ''');
   }
@@ -1884,7 +1884,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/a.dart
+  file: /home/test/lib/a.ray
   errors: notEmpty
 ''');
   }
@@ -1921,7 +1921,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/test.dart
+  file: /home/test/lib/test.ray
   errors: empty
 ''');
   }
@@ -1941,7 +1941,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/test.dart
+  file: /home/test/lib/test.ray
   errors: notEmpty
 ''');
 
@@ -1955,7 +1955,7 @@ AnalysisErrors
     await server.onAnalysisComplete;
     assertNotificationsText(r'''
 AnalysisErrors
-  file: /home/test/lib/test.dart
+  file: /home/test/lib/test.ray
   errors: empty
 ''');
   }
@@ -1982,7 +1982,7 @@ AnalysisErrors
   file: /home/test/analysis_options.yaml
   errors: empty
 AnalysisErrors
-  file: /home/test/lib/test.dart
+  file: /home/test/lib/test.ray
   errors: notEmpty
 ''');
 
@@ -1997,7 +1997,7 @@ AnalysisErrors
     await server.onAnalysisComplete;
     assertNotificationsText(r'''
 AnalysisErrors
-  file: /home/test/lib/test.dart
+  file: /home/test/lib/test.ray
   errors: empty
 ''');
   }

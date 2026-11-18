@@ -47,11 +47,11 @@ final currentExpectations = [
 #0    secondMethod (%test%)
 #1    firstMethod (%test%)
 #2    main.<anonymous closure> (%test%)
-#3    Declarer.test.<anonymous closure>.<anonymous closure> (declarer.dart)
+#3    Declarer.test.<anonymous closure>.<anonymous closure> (declarer.ray)
 <asynchronous suspension>
-#4    Declarer.test.<anonymous closure> (declarer.dart)
+#4    Declarer.test.<anonymous closure> (declarer.ray)
 <asynchronous suspension>
-#5    Invoker._waitForOutstandingCallbacks.<anonymous closure> (invoker.dart)
+#5    Invoker._waitForOutstandingCallbacks.<anonymous closure> (invoker.ray)
 <asynchronous suspension>""",
 ];
 // CURRENT EXPECTATIONS END

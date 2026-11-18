@@ -1731,16 +1731,16 @@ B
   a: A
     f: int 42
     constructorInvocation
-      constructor: package:test/a.dart::@class::A::@constructor::new
+      constructor: package:test/a.ray::@class::A::@constructor::new
       positionalArguments
         0: int 42
   constructorInvocation
-    constructor: package:test/a.dart::@class::B::@constructor::new
+    constructor: package:test/a.ray::@class::B::@constructor::new
     positionalArguments
       0: A
         f: int 42
         constructorInvocation
-          constructor: package:test/a.dart::@class::A::@constructor::new
+          constructor: package:test/a.ray::@class::A::@constructor::new
           positionalArguments
             0: int 42
 ''');
@@ -1773,7 +1773,7 @@ void f(B b) {}
 A
   f: int 42
   constructorInvocation
-    constructor: package:test/a.dart::@class::A::@constructor::named
+    constructor: package:test/a.ray::@class::A::@constructor::named
     positionalArguments
       0: int 42
 ''');
@@ -1806,7 +1806,7 @@ void f(B b) {}
 A
   f: int 42
   constructorInvocation
-    constructor: package:test/a.dart::@class::A::@constructor::new
+    constructor: package:test/a.ray::@class::A::@constructor::new
     positionalArguments
       0: int 42
 ''');
@@ -1839,31 +1839,31 @@ Annotation
     period: .
     identifier: SimpleIdentifier
       token: A
-      element: package:test/a.dart::@class::A
+      element: package:test/a.ray::@class::A
       staticType: null
-    element: package:test/a.dart::@class::A
+    element: package:test/a.ray::@class::A
     staticType: null
   period: .
   constructorName: SimpleIdentifier
     token: named
-    element: package:test/a.dart::@class::A::@constructor::named
+    element: package:test/a.ray::@class::A::@constructor::named
     staticType: null
   arguments: ArgumentList
     leftParenthesis: (
     arguments
       IntegerLiteral
         literal: 42
-        correspondingParameter: package:test/a.dart::@class::A::@constructor::named::@formalParameter::f
+        correspondingParameter: package:test/a.ray::@class::A::@constructor::named::@formalParameter::f
         staticType: int
     rightParenthesis: )
-  element: package:test/a.dart::@class::A::@constructor::named
+  element: package:test/a.ray::@class::A::@constructor::named
 ''');
 
     _assertAnnotationValueText(node, '''
 A
   f: int 42
   constructorInvocation
-    constructor: package:test/a.dart::@class::A::@constructor::named
+    constructor: package:test/a.ray::@class::A::@constructor::named
     positionalArguments
       0: int 42
 ''');
@@ -1894,21 +1894,21 @@ Annotation
     period: .
     identifier: SimpleIdentifier
       token: A
-      element: package:test/a.dart::@class::A
+      element: package:test/a.ray::@class::A
       staticType: null
-    element: package:test/a.dart::@class::A
+    element: package:test/a.ray::@class::A
     staticType: null
   period: .
   constructorName: SimpleIdentifier
     token: foo
-    element: package:test/a.dart::@class::A::@getter::foo
+    element: package:test/a.ray::@class::A::@getter::foo
     staticType: null
-  element: package:test/a.dart::@class::A::@getter::foo
+  element: package:test/a.ray::@class::A::@getter::foo
 ''');
 
     _assertAnnotationValueText(node, '''
 int 42
-  variable: package:test/a.dart::@class::A::@field::foo
+  variable: package:test/a.ray::@class::A::@field::foo
 ''');
   }
 
@@ -1939,26 +1939,26 @@ Annotation
     period: .
     identifier: SimpleIdentifier
       token: A
-      element: package:test/a.dart::@class::A
+      element: package:test/a.ray::@class::A
       staticType: null
-    element: package:test/a.dart::@class::A
+    element: package:test/a.ray::@class::A
     staticType: null
   arguments: ArgumentList
     leftParenthesis: (
     arguments
       IntegerLiteral
         literal: 42
-        correspondingParameter: package:test/a.dart::@class::A::@constructor::new::@formalParameter::f
+        correspondingParameter: package:test/a.ray::@class::A::@constructor::new::@formalParameter::f
         staticType: int
     rightParenthesis: )
-  element: package:test/a.dart::@class::A::@constructor::new
+  element: package:test/a.ray::@class::A::@constructor::new
 ''');
 
     _assertAnnotationValueText(node, '''
 A
   f: int 42
   constructorInvocation
-    constructor: package:test/a.dart::@class::A::@constructor::new
+    constructor: package:test/a.ray::@class::A::@constructor::new
     positionalArguments
       0: int 42
 ''');
@@ -1988,16 +1988,16 @@ Annotation
     period: .
     identifier: SimpleIdentifier
       token: foo
-      element: package:test/a.dart::@getter::foo
+      element: package:test/a.ray::@getter::foo
       staticType: null
-    element: package:test/a.dart::@getter::foo
+    element: package:test/a.ray::@getter::foo
     staticType: null
-  element: package:test/a.dart::@getter::foo
+  element: package:test/a.ray::@getter::foo
 ''');
 
     _assertAnnotationValueText(node, '''
 int 42
-  variable: package:test/a.dart::@topLevelVariable::foo
+  variable: package:test/a.ray::@topLevelVariable::foo
 ''');
   }
 
@@ -2028,20 +2028,20 @@ Annotation
     period: .
     identifier: SimpleIdentifier
       token: B
-      element: package:test/a.dart::@typeAlias::B
+      element: package:test/a.ray::@typeAlias::B
       staticType: null
-    element: package:test/a.dart::@typeAlias::B
+    element: package:test/a.ray::@typeAlias::B
     staticType: null
   period: .
   constructorName: SimpleIdentifier
     token: foo
-    element: package:test/a.dart::@class::A::@getter::foo
+    element: package:test/a.ray::@class::A::@getter::foo
     staticType: null
-  element: package:test/a.dart::@class::A::@getter::foo
+  element: package:test/a.ray::@class::A::@getter::foo
 ''');
     _assertAnnotationValueText(node, '''
 int 42
-  variable: package:test/a.dart::@class::A::@field::foo
+  variable: package:test/a.ray::@class::A::@field::foo
 ''');
   }
 
@@ -2073,15 +2073,15 @@ Annotation
     period: .
     identifier: SimpleIdentifier
       token: B
-      element: package:test/a.dart::@typeAlias::B
+      element: package:test/a.ray::@typeAlias::B
       staticType: null
-    element: package:test/a.dart::@typeAlias::B
+    element: package:test/a.ray::@typeAlias::B
     staticType: null
   period: .
   constructorName: SimpleIdentifier
     token: named
     element: SubstitutedConstructorElementImpl
-      baseElement: package:test/a.dart::@class::A::@constructor::named
+      baseElement: package:test/a.ray::@class::A::@constructor::named
       substitution: {T: int}
     staticType: null
   arguments: ArgumentList
@@ -2090,12 +2090,12 @@ Annotation
       IntegerLiteral
         literal: 42
         correspondingParameter: SubstitutedFieldFormalParameterElementImpl
-          baseElement: package:test/a.dart::@class::A::@constructor::named::@formalParameter::f
+          baseElement: package:test/a.ray::@class::A::@constructor::named::@formalParameter::f
           substitution: {T: int}
         staticType: int
     rightParenthesis: )
   element: SubstitutedConstructorElementImpl
-    baseElement: package:test/a.dart::@class::A::@constructor::named
+    baseElement: package:test/a.ray::@class::A::@constructor::named
     substitution: {T: int}
 ''');
     _assertAnnotationValueText(node, r'''
@@ -2103,7 +2103,7 @@ A<int>
   f: int 42
   constructorInvocation
     constructor: SubstitutedConstructorElementImpl
-      baseElement: package:test/a.dart::@class::A::@constructor::named
+      baseElement: package:test/a.ray::@class::A::@constructor::named
       substitution: {T: int}
     positionalArguments
       0: int 42
@@ -2138,9 +2138,9 @@ Annotation
     period: .
     identifier: SimpleIdentifier
       token: B
-      element: package:test/a.dart::@typeAlias::B
+      element: package:test/a.ray::@typeAlias::B
       staticType: null
-    element: package:test/a.dart::@typeAlias::B
+    element: package:test/a.ray::@typeAlias::B
     staticType: null
   arguments: ArgumentList
     leftParenthesis: (
@@ -2148,12 +2148,12 @@ Annotation
       IntegerLiteral
         literal: 42
         correspondingParameter: SubstitutedFieldFormalParameterElementImpl
-          baseElement: package:test/a.dart::@class::A::@constructor::new::@formalParameter::f
+          baseElement: package:test/a.ray::@class::A::@constructor::new::@formalParameter::f
           substitution: {T: int}
         staticType: int
     rightParenthesis: )
   element: SubstitutedConstructorElementImpl
-    baseElement: package:test/a.dart::@class::A::@constructor::new
+    baseElement: package:test/a.ray::@class::A::@constructor::new
     substitution: {T: int}
 ''');
     _assertAnnotationValueText(node, r'''
@@ -2161,7 +2161,7 @@ A<int>
   f: int 42
   constructorInvocation
     constructor: SubstitutedConstructorElementImpl
-      baseElement: package:test/a.dart::@class::A::@constructor::new
+      baseElement: package:test/a.ray::@class::A::@constructor::new
       substitution: {T: int}
     positionalArguments
       0: int 42
@@ -2196,9 +2196,9 @@ Annotation
     period: .
     identifier: SimpleIdentifier
       token: B
-      element: package:test/a.dart::@typeAlias::B
+      element: package:test/a.ray::@typeAlias::B
       staticType: null
-    element: package:test/a.dart::@typeAlias::B
+    element: package:test/a.ray::@typeAlias::B
     staticType: null
   typeArguments: TypeArgumentList
     leftBracket: <
@@ -2212,7 +2212,7 @@ Annotation
   constructorName: SimpleIdentifier
     token: named
     element: SubstitutedConstructorElementImpl
-      baseElement: package:test/a.dart::@class::A::@constructor::named
+      baseElement: package:test/a.ray::@class::A::@constructor::named
       substitution: {T: int}
     staticType: null
   arguments: ArgumentList
@@ -2221,12 +2221,12 @@ Annotation
       IntegerLiteral
         literal: 42
         correspondingParameter: SubstitutedFieldFormalParameterElementImpl
-          baseElement: package:test/a.dart::@class::A::@constructor::named::@formalParameter::f
+          baseElement: package:test/a.ray::@class::A::@constructor::named::@formalParameter::f
           substitution: {T: int}
         staticType: int
     rightParenthesis: )
   element: SubstitutedConstructorElementImpl
-    baseElement: package:test/a.dart::@class::A::@constructor::named
+    baseElement: package:test/a.ray::@class::A::@constructor::named
     substitution: {T: int}
 ''');
     _assertAnnotationValueText(node, r'''
@@ -2234,7 +2234,7 @@ A<int>
   f: int 42
   constructorInvocation
     constructor: SubstitutedConstructorElementImpl
-      baseElement: package:test/a.dart::@class::A::@constructor::named
+      baseElement: package:test/a.ray::@class::A::@constructor::named
       substitution: {T: int}
     positionalArguments
       0: int 42
@@ -2269,9 +2269,9 @@ Annotation
     period: .
     identifier: SimpleIdentifier
       token: B
-      element: package:test/a.dart::@typeAlias::B
+      element: package:test/a.ray::@typeAlias::B
       staticType: null
-    element: package:test/a.dart::@typeAlias::B
+    element: package:test/a.ray::@typeAlias::B
     staticType: null
   typeArguments: TypeArgumentList
     leftBracket: <
@@ -2287,12 +2287,12 @@ Annotation
       IntegerLiteral
         literal: 42
         correspondingParameter: SubstitutedFieldFormalParameterElementImpl
-          baseElement: package:test/a.dart::@class::A::@constructor::new::@formalParameter::f
+          baseElement: package:test/a.ray::@class::A::@constructor::new::@formalParameter::f
           substitution: {T: int}
         staticType: int
     rightParenthesis: )
   element: SubstitutedConstructorElementImpl
-    baseElement: package:test/a.dart::@class::A::@constructor::new
+    baseElement: package:test/a.ray::@class::A::@constructor::new
     substitution: {T: int}
 ''');
     _assertAnnotationValueText(node, r'''
@@ -2300,7 +2300,7 @@ A<int>
   f: int 42
   constructorInvocation
     constructor: SubstitutedConstructorElementImpl
-      baseElement: package:test/a.dart::@class::A::@constructor::new
+      baseElement: package:test/a.ray::@class::A::@constructor::new
       substitution: {T: int}
     positionalArguments
       0: int 42

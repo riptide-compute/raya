@@ -233,7 +233,7 @@ runtime.jsInteropNonNullAsserts($jsInteropNonNullAsserts);
       libraryImports =
           """
         let sdk = dart_library.import("dart_sdk", "$appName");
-        let runtime = sdk.dart;
+        let runtime = sdk.ray;
         let getStackTraceString = function(error) {
           return runtime.stackTrace(error).toString();
         }
@@ -288,7 +288,7 @@ $packagePaths
         src="/root_dart/third_party/requirejs/require.js"></script>
 <script type="text/javascript">
 requirejs(["$testName", "dart_sdk"], function($testId, sdk) {
-  let runtime = sdk.dart;
+  let runtime = sdk.ray;
   let getStackTraceString = function(error) {
     return runtime.stackTrace(error).toString();
   }

@@ -36,7 +36,7 @@ class DiagnosticDomainTest extends PubPackageAnalysisServerTest {
     var context = result.contexts.singleWhere(
       (context) => context.name == testPackageRoot.path,
     );
-    expect(context.explicitFileCount, 1); /* test.dart */
+    expect(context.explicitFileCount, 1); /* test.ray */
 
     expect(context.implicitFileCount, 6);
 

@@ -43,15 +43,15 @@ void main() {
       '''
         +0 -1: failure 1 [E]
           oh no
-          test.dart 6:33  main.<fn>
+          test.ray 6:33  main.<fn>
 
         +0 -2: failure 2 [E]
           oh no
-          test.dart 7:33  main.<fn>
+          test.ray 7:33  main.<fn>
 
         +0 -3: failure 3 [E]
           oh no
-          test.dart 8:33  main.<fn>
+          test.ray 8:33  main.<fn>
 
         +0 -3: Some tests failed.''',
     );
@@ -86,11 +86,11 @@ void main() {
       '''
         +0 -1: failure 1 [E]
           oh no
-          test.dart 6:33  main.<fn>
+          test.ray 6:33  main.<fn>
 
         +1 -2: failure 2 [E]
           oh no
-          test.dart 8:33  main.<fn>
+          test.ray 8:33  main.<fn>
 
         +2 -2: Some tests failed.''',
     );
@@ -178,15 +178,15 @@ void main() {
         two
         +0 -1: test [E]
           first error
-          test.dart 24:11  main.<fn>
+          test.ray 24:11  main.<fn>
 
         three
         four
           second error
-          test.dart 13:13  main.<fn>.<fn>
+          test.ray 13:13  main.<fn>.<fn>
           ===== asynchronous gap ===========================
           raya:async       scheduleMicrotask
-          test.dart 10:11  main.<fn>
+          test.ray 10:11  main.<fn>
 
         five
         six
@@ -231,11 +231,11 @@ void main() {
         '''
           +0 -1: failure 1 [E]
             oh no
-            test.dart 6:35  main.<fn>
+            test.ray 6:35  main.<fn>
 
           +1 ~1 -2: failure 2 [E]
             oh no
-            test.dart 9:35  main.<fn>
+            test.ray 9:35  main.<fn>
 
           +2 ~2 -2: Some tests failed.''',
       );
@@ -248,7 +248,7 @@ void main() {
       '''
         +0 -1: failure 1 [E]
           oh no
-          test.dart 6:25  main.<fn>
+          test.ray 6:25  main.<fn>
 
         +0 -1: Some tests failed.
 

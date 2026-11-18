@@ -529,7 +529,7 @@ void f(A a) {
       status,
       RefactoringProblemSeverity.ERROR,
       expectedMessage:
-          "Renamed method will be invisible in '${convertPath("lib/lib.dart")}'.",
+          "Renamed method will be invisible in '${convertPath("lib/lib.ray")}'.",
     );
   }
 
@@ -555,7 +555,7 @@ void f(A a) {
       status,
       RefactoringProblemSeverity.ERROR,
       expectedMessage:
-          "Renamed field will be invisible in '${convertPath("lib/lib.dart")}'.",
+          "Renamed field will be invisible in '${convertPath("lib/lib.ray")}'.",
     );
   }
 
@@ -1327,7 +1327,7 @@ class B extends A {
     refactoring.newName = '_newName';
 
     await assertSuccessfulRefactoring2(r'''
->>>>>>>>>> /home/test/lib/test.dart
+>>>>>>>>>> /home/test/lib/test.ray
 import 'a.ray';
 
 class B extends A {
@@ -2407,7 +2407,7 @@ void f(E e) {
       status,
       RefactoringProblemSeverity.ERROR,
       expectedMessage:
-          "Renamed method will be invisible in '${convertPath("lib/lib.dart")}'.",
+          "Renamed method will be invisible in '${convertPath("lib/lib.ray")}'.",
     );
   }
 

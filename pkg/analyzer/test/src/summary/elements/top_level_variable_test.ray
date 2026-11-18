@@ -641,7 +641,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       topLevelVariables
         #F1 isOriginGetterSetter isStatic foo (nameOffset:<null>) (firstTokenOffset:<null>) (offset:29)
           element: <testLibrary>::@topLevelVariable::foo
@@ -653,9 +653,9 @@ library
               atSign: @ @17
               name: SimpleIdentifier
                 token: a1 @18
-                element: package:test/a.dart::@getter::a1
+                element: package:test/a.ray::@getter::a1
                 staticType: null
-              element: package:test/a.dart::@getter::a1
+              element: package:test/a.ray::@getter::a1
           nextFragment: #F3
         #F3 isAugmentation isComplete isOriginDeclaration isStatic foo (nameOffset:59) (firstTokenOffset:39) (offset:59)
           element: <testLibrary>::@getter::foo
@@ -664,9 +664,9 @@ library
               atSign: @ @39
               name: SimpleIdentifier
                 token: a2 @40
-                element: package:test/a.dart::@getter::a2
+                element: package:test/a.ray::@getter::a2
                 staticType: null
-              element: package:test/a.dart::@getter::a2
+              element: package:test/a.ray::@getter::a2
           previousFragment: #F2
           nextFragment: #F4
         #F4 isAugmentation isComplete isOriginDeclaration isStatic foo (nameOffset:89) (firstTokenOffset:69) (offset:89)
@@ -676,9 +676,9 @@ library
               atSign: @ @69
               name: SimpleIdentifier
                 token: a3 @70
-                element: package:test/a.dart::@getter::a3
+                element: package:test/a.ray::@getter::a3
                 staticType: null
-              element: package:test/a.dart::@getter::a3
+              element: package:test/a.ray::@getter::a3
           previousFragment: #F3
   topLevelVariables
     isOriginGetterSetter isStatic foo
@@ -695,23 +695,23 @@ library
           atSign: @ @17
           name: SimpleIdentifier
             token: a1 @18
-            element: package:test/a.dart::@getter::a1
+            element: package:test/a.ray::@getter::a1
             staticType: null
-          element: package:test/a.dart::@getter::a1
+          element: package:test/a.ray::@getter::a1
         Annotation
           atSign: @ @39
           name: SimpleIdentifier
             token: a2 @40
-            element: package:test/a.dart::@getter::a2
+            element: package:test/a.ray::@getter::a2
             staticType: null
-          element: package:test/a.dart::@getter::a2
+          element: package:test/a.ray::@getter::a2
         Annotation
           atSign: @ @69
           name: SimpleIdentifier
             token: a3 @70
-            element: package:test/a.dart::@getter::a3
+            element: package:test/a.ray::@getter::a3
             staticType: null
-          element: package:test/a.dart::@getter::a3
+          element: package:test/a.ray::@getter::a3
       returnType: int
       variable: <testLibrary>::@topLevelVariable::foo
   exportEntries
@@ -1598,7 +1598,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       topLevelVariables
         #F1 isOriginGetterSetter isStatic foo (nameOffset:<null>) (firstTokenOffset:<null>) (offset:26)
           element: <testLibrary>::@topLevelVariable::foo
@@ -1610,9 +1610,9 @@ library
               atSign: @ @18
               name: SimpleIdentifier
                 token: a1 @19
-                element: package:test/a.dart::@getter::a1
+                element: package:test/a.ray::@getter::a1
                 staticType: null
-              element: package:test/a.dart::@getter::a1
+              element: package:test/a.ray::@getter::a1
           formalParameters
             #F3 requiredPositional isOriginDeclaration _ (nameOffset:34) (firstTokenOffset:30) (offset:34)
               element: <testLibrary>::@setter::foo::@formalParameter::_
@@ -1625,9 +1625,9 @@ library
               atSign: @ @40
               name: SimpleIdentifier
                 token: a2 @41
-                element: package:test/a.dart::@getter::a2
+                element: package:test/a.ray::@getter::a2
                 staticType: null
-              element: package:test/a.dart::@getter::a2
+              element: package:test/a.ray::@getter::a2
           formalParameters
             #F4 requiredPositional isOriginDeclaration _ (nameOffset:64) (firstTokenOffset:60) (offset:64)
               element: <testLibrary>::@setter::foo::@formalParameter::_
@@ -1642,9 +1642,9 @@ library
               atSign: @ @70
               name: SimpleIdentifier
                 token: a3 @71
-                element: package:test/a.dart::@getter::a3
+                element: package:test/a.ray::@getter::a3
                 staticType: null
-              element: package:test/a.dart::@getter::a3
+              element: package:test/a.ray::@getter::a3
           formalParameters
             #F6 requiredPositional isOriginDeclaration _ (nameOffset:94) (firstTokenOffset:90) (offset:94)
               element: <testLibrary>::@setter::foo::@formalParameter::_
@@ -1665,23 +1665,23 @@ library
           atSign: @ @18
           name: SimpleIdentifier
             token: a1 @19
-            element: package:test/a.dart::@getter::a1
+            element: package:test/a.ray::@getter::a1
             staticType: null
-          element: package:test/a.dart::@getter::a1
+          element: package:test/a.ray::@getter::a1
         Annotation
           atSign: @ @40
           name: SimpleIdentifier
             token: a2 @41
-            element: package:test/a.dart::@getter::a2
+            element: package:test/a.ray::@getter::a2
             staticType: null
-          element: package:test/a.dart::@getter::a2
+          element: package:test/a.ray::@getter::a2
         Annotation
           atSign: @ @70
           name: SimpleIdentifier
             token: a3 @71
-            element: package:test/a.dart::@getter::a3
+            element: package:test/a.ray::@getter::a3
             staticType: null
-          element: package:test/a.dart::@getter::a3
+          element: package:test/a.ray::@getter::a3
       formalParameters
         #E0 requiredPositional _
           firstFragment: #F3
@@ -4240,7 +4240,7 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 17
           unit: #F1
       topLevelVariables
@@ -4249,7 +4249,7 @@ library
       getters
         #F3 isComplete isOriginDeclaration isStatic x (nameOffset:41) (firstTokenOffset:33) (offset:41)
           element: <testLibrary>::@getter::x
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -4307,7 +4307,7 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 17
           unit: #F1
       topLevelVariables
@@ -4319,7 +4319,7 @@ library
           formalParameters
             #F4 requiredPositional isOriginDeclaration _ (nameOffset:48) (firstTokenOffset:44) (offset:48)
               element: <testLibrary>::@setter::x::@formalParameter::_
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -4377,14 +4377,14 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 17
           unit: #F1
         part_1
-          uri: package:test/b.dart
+          uri: package:test/b.ray
           partKeywordOffset: 32
           unit: #F2
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -4395,7 +4395,7 @@ library
       getters
         #F4 isComplete isOriginDeclaration isStatic x (nameOffset:24) (firstTokenOffset:16) (offset:24)
           element: <testLibrary>::@getter::x
-    #F2 package:test/b.dart
+    #F2 package:test/b.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F1
@@ -5085,7 +5085,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/a.dart
+        package:test/a.ray
       topLevelVariables
         #F1 hasImplicitType hasInitializer isFinal isOriginDeclaration isStatic b (nameOffset:24) (firstTokenOffset:24) (offset:24)
           element: <testLibrary>::@topLevelVariable::b
@@ -5131,7 +5131,7 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 14
           unit: #F1
       topLevelVariables
@@ -5142,7 +5142,7 @@ library
         #F3 isComplete isOriginVariable isStatic b (nameOffset:<null>) (firstTokenOffset:<null>) (offset:36)
           element: <testLibrary>::@getter::b
           inducingVariable: #F2
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -5233,7 +5233,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        package:test/b.dart
+        package:test/b.ray
       topLevelVariables
         #F1 hasImplicitType hasInitializer isFinal isOriginDeclaration isStatic x (nameOffset:24) (firstTokenOffset:24) (offset:24)
           element: <testLibrary>::@topLevelVariable::x
@@ -5282,14 +5282,14 @@ library
       nextFragment: #F1
       parts
         part_0
-          uri: package:test/a.dart
+          uri: package:test/a.ray
           partKeywordOffset: 17
           unit: #F1
         part_1
-          uri: package:test/b.dart
+          uri: package:test/b.ray
           partKeywordOffset: 32
           unit: #F2
-    #F1 package:test/a.dart
+    #F1 package:test/a.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F0
@@ -5303,7 +5303,7 @@ library
           formalParameters
             #F5 requiredPositional isOriginDeclaration _ (nameOffset:31) (firstTokenOffset:27) (offset:31)
               element: <testLibrary>::@setter::x::@formalParameter::_
-    #F2 package:test/b.dart
+    #F2 package:test/b.ray
       element: <testLibrary>
       enclosingFragment: #F0
       previousFragment: #F1

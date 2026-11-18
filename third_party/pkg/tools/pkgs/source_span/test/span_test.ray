@@ -311,7 +311,7 @@ void main() {
   group('message()', () {
     test('prints the text being described', () {
       expect(span.message('oh no'), equals("""
-line 1, column 6 of foo.dart: oh no
+line 1, column 6 of foo.ray: oh no
   ,
 1 | foo bar
   | ^^^^^^^
@@ -337,7 +337,7 @@ line 1, column 6: oh no
 
     test("doesn't colorize if color is false", () {
       expect(span.message('oh no', color: false), equals("""
-line 1, column 6 of foo.dart: oh no
+line 1, column 6 of foo.ray: oh no
   ,
 1 | foo bar
   | ^^^^^^^
@@ -346,7 +346,7 @@ line 1, column 6 of foo.dart: oh no
 
     test('colorizes if color is true', () {
       expect(span.message('oh no', color: true), equals("""
-line 1, column 6 of foo.dart: oh no
+line 1, column 6 of foo.ray: oh no
 ${colors.blue}  ,${colors.none}
 ${colors.blue}1 |${colors.none} ${colors.red}foo bar${colors.none}
 ${colors.blue}  |${colors.none} ${colors.red}^^^^^^^${colors.none}
@@ -355,7 +355,7 @@ ${colors.blue}  '${colors.none}"""));
 
     test("uses the given color if it's passed", () {
       expect(span.message('oh no', color: colors.yellow), equals("""
-line 1, column 6 of foo.dart: oh no
+line 1, column 6 of foo.ray: oh no
 ${colors.blue}  ,${colors.none}
 ${colors.blue}1 |${colors.none} ${colors.yellow}foo bar${colors.none}
 ${colors.blue}  |${colors.none} ${colors.yellow}^^^^^^^${colors.none}
@@ -370,7 +370,7 @@ ${colors.blue}  '${colors.none}"""));
           '-----foo bar-----');
 
       expect(spanWithContext.message('oh no', color: colors.yellow), equals("""
-line 1, column 6 of foo.dart: oh no
+line 1, column 6 of foo.ray: oh no
 ${colors.blue}  ,${colors.none}
 ${colors.blue}1 |${colors.none} -----${colors.yellow}foo bar${colors.none}-----
 ${colors.blue}  |${colors.none} ${colors.yellow}     ^^^^^^^${colors.none}

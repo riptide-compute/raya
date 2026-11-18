@@ -124,7 +124,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -159,7 +159,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   correspondingParameter: <testLibrary>::@function::f::@formalParameter::t
   staticType: Type
@@ -187,7 +187,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<dynamic>
   correspondingParameter: <testLibrary>::@function::f::@formalParameter::t
   staticType: Type
@@ -233,7 +233,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -282,7 +282,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -327,7 +327,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -376,7 +376,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -421,7 +421,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -506,7 +506,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   correspondingParameter: <testLibrary>::@setter::t::@formalParameter::value
   staticType: Type
@@ -534,7 +534,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<dynamic>
   correspondingParameter: <testLibrary>::@setter::t::@formalParameter::value
   staticType: Type
@@ -580,7 +580,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -660,7 +660,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -686,7 +686,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<dynamic>
   staticType: Type
 ''');
@@ -734,7 +734,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   correspondingParameter: <null>
   staticType: Type
@@ -817,7 +817,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   correspondingParameter: raya:core::@class::Object::@method::==::@formalParameter::other
   staticType: Type
@@ -844,7 +844,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<dynamic>
   correspondingParameter: raya:core::@class::Object::@method::==::@formalParameter::other
   staticType: Type
@@ -890,7 +890,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -970,7 +970,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -996,7 +996,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -1041,7 +1041,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -1100,7 +1100,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -1159,7 +1159,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -1206,7 +1206,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -1247,7 +1247,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -1296,7 +1296,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -1370,7 +1370,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -1394,7 +1394,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<dynamic>
   staticType: Type
 ''');
@@ -1468,7 +1468,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -1502,7 +1502,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -1555,7 +1555,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -1600,7 +1600,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -1649,7 +1649,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -1694,7 +1694,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -1743,7 +1743,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -1798,7 +1798,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -1843,7 +1843,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -1888,7 +1888,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -1933,7 +1933,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -1978,7 +1978,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -2023,7 +2023,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -2068,7 +2068,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -2113,7 +2113,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -2158,7 +2158,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -2203,7 +2203,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -2252,7 +2252,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -2298,7 +2298,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   correspondingParameter: <null>
   staticType: Type
@@ -2348,7 +2348,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -2389,7 +2389,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -2438,7 +2438,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -2512,7 +2512,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -2536,7 +2536,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<dynamic>
   staticType: Type
 ''');
@@ -2581,7 +2581,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -2626,7 +2626,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -2671,7 +2671,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -2763,7 +2763,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -2797,7 +2797,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -2852,7 +2852,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -2907,7 +2907,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -2952,7 +2952,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -2997,7 +2997,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -3071,7 +3071,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -3095,7 +3095,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<dynamic>
   staticType: Type
 ''');
@@ -3187,7 +3187,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -3221,7 +3221,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -3295,7 +3295,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -3319,7 +3319,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<dynamic>
   staticType: Type
 ''');
@@ -3374,7 +3374,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -3429,7 +3429,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -3484,7 +3484,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -3555,7 +3555,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -3602,7 +3602,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -3665,7 +3665,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -3728,7 +3728,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -3808,7 +3808,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -3834,7 +3834,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<dynamic>
   staticType: Type
 ''');
@@ -3889,7 +3889,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -3934,7 +3934,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -3989,7 +3989,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -4034,7 +4034,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -4137,7 +4137,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -4176,7 +4176,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -4221,7 +4221,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -4276,7 +4276,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -4331,7 +4331,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -4411,7 +4411,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -4437,7 +4437,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<dynamic>
   staticType: Type
 ''');
@@ -4511,7 +4511,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -4535,7 +4535,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<dynamic>
   staticType: Type
 ''');
@@ -4580,7 +4580,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -4625,7 +4625,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -4670,7 +4670,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -4762,7 +4762,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -4796,7 +4796,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -4861,7 +4861,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -4912,7 +4912,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -4963,7 +4963,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -5014,7 +5014,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -5089,7 +5089,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -5120,7 +5120,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -5171,7 +5171,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -5220,7 +5220,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -5261,7 +5261,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -5422,7 +5422,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<int>
   staticType: Type
 ''');
@@ -5446,7 +5446,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<dynamic>
   staticType: Type
 ''');
@@ -5495,7 +5495,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -5566,7 +5566,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C
   staticType: Type
 ''');
@@ -5593,7 +5593,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: C
-    element: package:test/a.dart::@class::C
+    element: package:test/a.ray::@class::C
     type: C<dynamic>
   staticType: Type
 ''');
@@ -5820,9 +5820,9 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@typeAlias::CA
+    element: package:test/a.ray::@typeAlias::CA
     type: C<int>
-      alias: package:test/a.dart::@typeAlias::CA
+      alias: package:test/a.ray::@typeAlias::CA
         typeArguments
           int
   staticType: Type
@@ -6282,7 +6282,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: E
-    element: package:test/a.dart::@enum::E
+    element: package:test/a.ray::@enum::E
     type: E
   staticType: Type
 ''');
@@ -6356,7 +6356,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@extensionType::A
+    element: package:test/a.ray::@extensionType::A
     type: A<int>
   staticType: Type
 ''');
@@ -6380,7 +6380,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: A
-    element: package:test/a.dart::@extensionType::A
+    element: package:test/a.ray::@extensionType::A
     type: A
   staticType: Type
 ''');
@@ -6408,9 +6408,9 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: F
-    element: package:test/a.dart::@typeAlias::F
+    element: package:test/a.ray::@typeAlias::F
     type: void Function()
-      alias: package:test/a.dart::@typeAlias::F
+      alias: package:test/a.ray::@typeAlias::F
   staticType: Type
 ''');
   }
@@ -6483,7 +6483,7 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@mixin::M
+    element: package:test/a.ray::@mixin::M
     type: M<int>
   staticType: Type
 ''');
@@ -6507,7 +6507,7 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: M
-    element: package:test/a.dart::@mixin::M
+    element: package:test/a.ray::@mixin::M
     type: M<dynamic>
   staticType: Type
 ''');
@@ -7008,9 +7008,9 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: F
-    element: package:test/a.dart::@typeAlias::F
+    element: package:test/a.ray::@typeAlias::F
     type: void Function()
-      alias: package:test/a.dart::@typeAlias::F
+      alias: package:test/a.ray::@typeAlias::F
   staticType: Type
 ''');
   }
@@ -7037,9 +7037,9 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: A
-    element: package:test/a.dart::@typeAlias::A
+    element: package:test/a.ray::@typeAlias::A
     type: void Function()
-      alias: package:test/a.dart::@typeAlias::A
+      alias: package:test/a.ray::@typeAlias::A
   staticType: Type
 ''');
   }
@@ -7066,9 +7066,9 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: A
-    element: package:test/a.dart::@typeAlias::A
+    element: package:test/a.ray::@typeAlias::A
     type: List<int>
-      alias: package:test/a.dart::@typeAlias::A
+      alias: package:test/a.ray::@typeAlias::A
   staticType: Type
 ''');
   }
@@ -7180,9 +7180,9 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@typeAlias::Fn
+    element: package:test/a.ray::@typeAlias::Fn
     type: void Function(int)
-      alias: package:test/a.dart::@typeAlias::Fn
+      alias: package:test/a.ray::@typeAlias::Fn
         typeArguments
           int
   staticType: Type
@@ -7502,9 +7502,9 @@ TypeLiteral
           element: raya:core::@class::int
           type: int
       rightBracket: >
-    element: package:test/a.dart::@typeAlias::Fn
+    element: package:test/a.ray::@typeAlias::Fn
     type: void Function(int)
-      alias: package:test/a.dart::@typeAlias::Fn
+      alias: package:test/a.ray::@typeAlias::Fn
         typeArguments
           int
   staticType: Type
@@ -7529,9 +7529,9 @@ TypeLiteral
       period: .
       element: <testLibraryFragment>::@prefix::a
     name: F
-    element: package:test/a.dart::@typeAlias::F
+    element: package:test/a.ray::@typeAlias::F
     type: void Function()
-      alias: package:test/a.dart::@typeAlias::F
+      alias: package:test/a.ray::@typeAlias::F
   staticType: Type
 ''');
   }

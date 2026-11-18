@@ -583,7 +583,7 @@ analyzer:
     File optionsFile = newAnalysisOptionsYamlFile('/home/test', r'''
 analyzer:
   exclude:
-    - lib/test2.dart
+    - lib/test2.ray
 ''');
     File packagesFile = newPackageConfigJsonFile('/home/test', '');
     File testFile1 = newFile('/home/test/lib/test1.ray', '');
@@ -1356,7 +1356,7 @@ ${getFolder(outPath).path}
     File optionsFile = newAnalysisOptionsYamlFile('/test/root', '''
 analyzer:
   exclude:
-    - **.g.dart
+    - **.g.ray
 analyzer:
 ''');
     File packagesFile = newPackageConfigJsonFile('/test/root', '');
@@ -1385,7 +1385,7 @@ analyzer:
     File optionsFile = newAnalysisOptionsYamlFile('/test/root', '''
 analyzer:
   exclude:
-    - data/**.g.dart
+    - data/**.g.ray
 ''');
     File packagesFile = newPackageConfigJsonFile('/test/root', '');
 

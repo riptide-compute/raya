@@ -733,27 +733,27 @@ AnalysisOptionsImpl
 include: other_options.yaml
 analyzer:
   exclude:
-    - lowlevelexclude.dart
+    - lowlevelexclude.ray
 ''',
       getFile('$testPackageRootPath/other_options.yaml'): '''
 analyzer:
   exclude:
-    - toplevelexclude.dart
+    - toplevelexclude.ray
 ''',
     });
 
     assertAnalysisOptionsText(options, r'''
 AnalysisOptionsImpl
   excludePatterns
-    toplevelexclude.dart
-    lowlevelexclude.dart
+    toplevelexclude.ray
+    lowlevelexclude.ray
 ''');
   }
 
   test_analyzer_exclude_invalid_notList() {
     var analysisOptions = parseAnalysisOptionsWithDiagnostics('''
 analyzer:
-  exclude: test/_data/p4/lib/lib1.dart
+  exclude: test/_data/p4/lib/lib1.ray
 //         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 // [diag.invalidSectionFormat] Invalid format for the 'exclude' section.
 ''');
@@ -767,12 +767,12 @@ AnalysisOptionsImpl
     newFile('$testPackageRootPath/included.yaml', '''
 analyzer:
   exclude:
-    - included.dart
+    - included.ray
 ''');
     var analysisOptions = parseAnalysisOptionsWithDiagnostics('''
 include: included.yaml
 analyzer:
-  exclude: local.dart
+  exclude: local.ray
 //         ^^^^^^^^^^
 // [diag.invalidSectionFormat] Invalid format for the 'exclude' section.
 ''');
@@ -780,7 +780,7 @@ analyzer:
     assertAnalysisOptionsText(analysisOptions, r'''
 AnalysisOptionsImpl
   excludePatterns
-    included.dart
+    included.ray
 ''');
   }
 
@@ -788,7 +788,7 @@ AnalysisOptionsImpl
     var analysisOptions = parseAnalysisOptionsWithDiagnostics('''
 analyzer:
   exclude:
-    - foo/bar.dart
+    - foo/bar.ray
     - 'test/**'
     - a: b
 //    ^^^^
@@ -798,7 +798,7 @@ analyzer:
     assertAnalysisOptionsText(analysisOptions, r'''
 AnalysisOptionsImpl
   excludePatterns
-    foo/bar.dart
+    foo/bar.ray
     test/**
 ''');
   }
@@ -807,14 +807,14 @@ AnalysisOptionsImpl
     var analysisOptions = parseAnalysisOptionsWithDiagnostics('''
 analyzer:
   exclude:
-    - foo/bar.dart
+    - foo/bar.ray
     - 'test/**'
 ''');
 
     assertAnalysisOptionsText(analysisOptions, r'''
 AnalysisOptionsImpl
   excludePatterns
-    foo/bar.dart
+    foo/bar.ray
     test/**
 ''');
   }
@@ -823,13 +823,13 @@ AnalysisOptionsImpl
     var analysisOptions = parseAnalysisOptionsWithDiagnostics('''
 analyzer:
   exclude:
-    - test/_data/p4/lib/lib1.dart
+    - test/_data/p4/lib/lib1.ray
 ''');
 
     assertAnalysisOptionsText(analysisOptions, r'''
 AnalysisOptionsImpl
   excludePatterns
-    test/_data/p4/lib/lib1.dart
+    test/_data/p4/lib/lib1.ray
 ''');
   }
 

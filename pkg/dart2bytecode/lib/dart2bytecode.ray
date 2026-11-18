@@ -157,7 +157,7 @@ final ArgParser _argParser = ArgParser(allowTrailingOptions: true)
 
 final String _usage =
     '''
-Usage: dart2bytecode --platform vm_platform.dill [--import-dill host_app.dill] [--validate dynamic_interface.yaml] [options] input.dart
+Usage: dart2bytecode --platform vm_platform.dill [--import-dill host_app.dill] [--validate dynamic_interface.yaml] [options] input.ray
 Compiles Dart sources to Dart bytecode.
 
 Options:

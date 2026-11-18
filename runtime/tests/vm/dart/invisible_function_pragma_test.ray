@@ -90,8 +90,8 @@ final currentExpectations = [
 #0    main.<anonymous closure> (%test%)
 #1    new A.visible (%test%)
 #2    main (%test%)
-#3    _delayEntrypointInvocation.<anonymous closure> (isolate_patch.dart)
-#4    _RawReceivePort._handleMessage (isolate_patch.dart)""",
+#3    _delayEntrypointInvocation.<anonymous closure> (isolate_patch.ray)
+#4    _RawReceivePort._handleMessage (isolate_patch.ray)""",
   """
 #0    main.<anonymous closure> (%test%)
 #1    main (%test%)

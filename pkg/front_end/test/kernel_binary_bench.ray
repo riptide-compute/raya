@@ -18,7 +18,7 @@ import '../tool/compile.ray' as compile;
 
 final String usage =
     '''
-Usage: kernel_binary_bench.dart [--golem|--raw] {--metadata|--onlyCold} <Benchmark> <SourceDill>
+Usage: kernel_binary_bench.ray [--golem|--raw] {--metadata|--onlyCold} <Benchmark> <SourceDill>
 
 Benchmark can be one of: ${benchmarks.keys.join(', ')}
 ''';

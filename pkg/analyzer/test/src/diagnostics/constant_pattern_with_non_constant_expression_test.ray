@@ -124,14 +124,14 @@ GuardedPattern
         period: .
         identifier: SimpleIdentifier
           token: A
-          element: package:test/a.dart::@class::A
+          element: package:test/a.ray::@class::A
           staticType: null
-        element: package:test/a.dart::@class::A
+        element: package:test/a.ray::@class::A
         staticType: null
       operator: .
       propertyName: SimpleIdentifier
         token: a
-        element: package:test/a.dart::@class::A::@getter::a
+        element: package:test/a.ray::@class::A::@getter::a
         staticType: int
       staticType: int
     matchedValueType: dynamic
@@ -166,14 +166,14 @@ GuardedPattern
         period: .
         identifier: SimpleIdentifier
           token: A
-          element: package:test/a.dart::@class::A
+          element: package:test/a.ray::@class::A
           staticType: null
-        element: package:test/a.dart::@class::A
+        element: package:test/a.ray::@class::A
         staticType: null
       operator: .
       propertyName: SimpleIdentifier
         token: a
-        element: package:test/a.dart::@class::A::@getter::a
+        element: package:test/a.ray::@class::A::@getter::a
         staticType: int
       staticType: int
     matchedValueType: dynamic

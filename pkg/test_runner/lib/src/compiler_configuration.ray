@@ -522,7 +522,7 @@ class Dart2jsCompilerConfiguration extends CompilerConfiguration {
     // should be passed to computeCompilationArtifact, instead?
     var inputFile = arguments.last;
     var inputFilename = Uri.file(inputFile).pathSegments.last;
-    var out = "$tempDir/${inputFilename.replaceAll('.dart', '.js')}";
+    var out = "$tempDir/${inputFilename.replaceAll('.ray', '.js')}";
     var commands = [
       computeCompilationCommand(out, compilerArguments, environmentOverrides),
     ];
@@ -617,7 +617,7 @@ class Dart2WasmCompilerConfiguration extends CompilerConfiguration {
 
     var inputFile = arguments.last;
     var inputFilename = Uri.file(inputFile).pathSegments.last;
-    var out = "$tempDir/${inputFilename.replaceAll('.dart', '.wasm')}";
+    var out = "$tempDir/${inputFilename.replaceAll('.ray', '.wasm')}";
     var commands = [
       computeCompilationCommand(out, compilerArguments, environmentOverrides),
     ];

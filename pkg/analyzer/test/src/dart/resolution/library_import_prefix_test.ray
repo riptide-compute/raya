@@ -200,7 +200,7 @@ f() {
     assertResolvedNodeText(node, r'''
 SimpleIdentifier
   token: a
-  element: package:test/a.dart::@getter::a
+  element: package:test/a.ray::@getter::a
   staticType: int
 ''');
   }

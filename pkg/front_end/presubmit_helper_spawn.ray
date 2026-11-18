@@ -68,7 +68,7 @@ ${e.toString().trim()}
 $st
 ============
 
-To reproduce open up compile_and_lint_impl.dart and insert
+To reproduce open up compile_and_lint_impl.ray and insert
 
 $sb
 

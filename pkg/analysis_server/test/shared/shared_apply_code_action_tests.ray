@@ -177,7 +177,7 @@ var a = [!!]'';
     // Verify that executing the command produces the correct edits (which will
     // come back via `workspace/applyEdit`).
     await verifyCommandEdits(command, r'''
->>>>>>>>>> lib/test.dart
+>>>>>>>>>> lib/test.ray
 var a = "";
 ''');
 

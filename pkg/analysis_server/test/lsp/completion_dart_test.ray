@@ -4606,7 +4606,7 @@ void f() {
     );
 
     await verifyCommandEdits(resolved.command!, '''
->>>>>>>>>> lib/parent.dart
+>>>>>>>>>> lib/parent.ray
 import '../other_file.ray';
 
 part 'main.ray';

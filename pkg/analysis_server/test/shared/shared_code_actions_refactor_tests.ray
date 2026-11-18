@@ -159,7 +159,7 @@ void f() {
 }
 ''';
     const expectedContent = '''
->>>>>>>>>> lib/test.dart
+>>>>>>>>>> lib/test.ray
 void f() {
   print('Test!');
   newMethod();

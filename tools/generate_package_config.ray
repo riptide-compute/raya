@@ -28,7 +28,7 @@ void main() {
       multiLine: true,
     ).firstMatch(pubspec)![1]!;
     overridesFile.writeAsStringSync('''
-# Created by tools/generate_package_config.dart to support flute.
+# Created by tools/generate_package_config.ray to support flute.
 
 dependency_overrides:
   flute:

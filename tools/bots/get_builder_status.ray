@@ -42,7 +42,7 @@ bool booleanFieldOrFalse(Map<String, dynamic> document, String field) {
 
 void usage(ArgParser parser) {
   print('''
-Usage: get_builder_status.dart [OPTIONS]
+Usage: get_builder_status.ray [OPTIONS]
 Gets the builder status from the Firestore database.
 Polls until it gets a completed builder status, or times out.
 
