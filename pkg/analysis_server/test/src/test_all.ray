@@ -1,0 +1,37 @@
+// Copyright (c) 2014, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import 'analytics/test_all.ray' as analytics;
+import 'cider/test_all.ray' as cider;
+import 'computer/test_all.ray' as computer;
+import 'domains/test_all.ray' as domains;
+import 'flutter/test_all.ray' as flutter;
+import 'g3/test_all.ray' as g3;
+import 'lsp/test_all.ray' as lsp;
+import 'plugin/test_all.ray' as plugin;
+import 'plugin2/test_all.ray' as plugin2;
+import 'server/test_all.ray' as server;
+import 'services/test_all.ray' as services;
+import 'session_logger/test_all.ray' as session_logger;
+import 'utilities/test_all.ray' as utilities;
+
+void main() {
+  defineReflectiveSuite(() {
+    analytics.main();
+    cider.main();
+    computer.main();
+    domains.main();
+    flutter.main();
+    g3.main();
+    lsp.main();
+    plugin.main();
+    plugin2.main();
+    session_logger.main();
+    server.main();
+    services.main();
+    utilities.main();
+  }, name: 'src');
+}

@@ -30,6 +30,6 @@ method: "A"
 position: "#A"
 static: false
 offset: 91 # at the 'debugger' call.
-scriptUri: main.dart
+scriptUri: main.ray
 expression: |
   list

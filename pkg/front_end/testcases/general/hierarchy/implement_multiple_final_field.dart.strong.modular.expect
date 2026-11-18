@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/implement_multiple_final_field.dart:21:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/implement_multiple_final_field.ray:21:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
 //  - ConcreteClass.declareAbstractImplementMultipleField
 //  - Interface1.implementMultipleField
 //  - Interface2.implementMultipleField
@@ -13,17 +13,17 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ConcreteClass implements Interface1, Interface2 {
 //       ^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/implement_multiple_final_field.dart:24:22: Context: 'ConcreteClass.declareAbstractImplementMultipleField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/implement_multiple_final_field.ray:24:22: Context: 'ConcreteClass.declareAbstractImplementMultipleField' is defined here.
 //   abstract final int declareAbstractImplementMultipleField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/implement_multiple_final_field.dart:6:13: Context: 'Interface1.implementMultipleField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/implement_multiple_final_field.ray:6:13: Context: 'Interface1.implementMultipleField' is defined here.
 //   final int implementMultipleField = 0;
 //             ^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/implement_multiple_final_field.dart:14:13: Context: 'Interface2.implementMultipleField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/implement_multiple_final_field.ray:14:13: Context: 'Interface2.implementMultipleField' is defined here.
 //   final int implementMultipleField = 0;
 //             ^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/implement_multiple_final_field.dart:33:7: Error: The non-abstract class 'ConcreteSub' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/implement_multiple_final_field.ray:33:7: Error: The non-abstract class 'ConcreteSub' is missing implementations for these members:
 //  - AbstractClass.declareAbstractImplementMultipleField
 //  - Interface1.declareAbstractImplementMultipleField
 //  - Interface1.implementMultipleField
@@ -36,19 +36,19 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ConcreteSub extends AbstractClass {}
 //       ^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/implement_multiple_final_field.dart:30:22: Context: 'AbstractClass.declareAbstractImplementMultipleField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/implement_multiple_final_field.ray:30:22: Context: 'AbstractClass.declareAbstractImplementMultipleField' is defined here.
 //   abstract final int declareAbstractImplementMultipleField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/implement_multiple_final_field.dart:10:13: Context: 'Interface1.declareAbstractImplementMultipleField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/implement_multiple_final_field.ray:10:13: Context: 'Interface1.declareAbstractImplementMultipleField' is defined here.
 //   final int declareAbstractImplementMultipleField = 0;
 //             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/implement_multiple_final_field.dart:6:13: Context: 'Interface1.implementMultipleField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/implement_multiple_final_field.ray:6:13: Context: 'Interface1.implementMultipleField' is defined here.
 //   final int implementMultipleField = 0;
 //             ^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/implement_multiple_final_field.dart:18:13: Context: 'Interface2.declareAbstractImplementMultipleField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/implement_multiple_final_field.ray:18:13: Context: 'Interface2.declareAbstractImplementMultipleField' is defined here.
 //   final int declareAbstractImplementMultipleField = 0;
 //             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/implement_multiple_final_field.dart:14:13: Context: 'Interface2.implementMultipleField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/implement_multiple_final_field.ray:14:13: Context: 'Interface2.implementMultipleField' is defined here.
 //   final int implementMultipleField = 0;
 //             ^^^^^^^^^^^^^^^^^^^^^^
 //

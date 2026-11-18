@@ -1,4 +1,4 @@
-package:analyzer_testing/analysis_rule/analysis_rule.dart:
+package:analyzer_testing/analysis_rule/analysis_rule.ray:
   contextMessage (function: ExpectedContextMessage Function(File, int, int, {deprecated String? text, List<Pattern> textContains}))
   error (function: ExpectedDiagnostic Function(DiagnosticCode, int, int, {List<ExpectedContextMessage>? contextMessages, Pattern? correctionContains, deprecated Pattern? messageContains, List<Pattern> messageContainsAll}))
   AnalysisRuleTest (class extends PubPackageResolutionTest, abstract):
@@ -14,10 +14,10 @@ package:analyzer_testing/analysis_rule/analysis_rule.dart:
     unexpectedMessage (method: String Function(List<Diagnostic>))
   PackageBuilder (class extends Object):
     addFile (method: void Function(String, String))
-package:analyzer_testing/experiments/experiments.dart:
+package:analyzer_testing/experiments/experiments.ray:
   experimentsForTests (static getter: List<String>)
   experimentsForTests= (static setter: List<String>)
-package:analyzer_testing/mock_packages/mock_packages.dart:
+package:analyzer_testing/mock_packages/mock_packages.ray:
   BlazeMockPackages (class extends Object):
     instance (static getter: BlazeMockPackages)
     addFlutter (method: void Function(ResourceProvider))
@@ -33,15 +33,15 @@ package:analyzer_testing/mock_packages/mock_packages.dart:
     addSkyEngine (method: Folder Function({required String sdkPath}))
     addTestReflectiveLoader (method: Folder Function())
     addVectorMath (method: Folder Function())
-package:analyzer_testing/package_config_file_builder.dart:
+package:analyzer_testing/package_config_file_builder.ray:
   PackageConfigFileBuilder (class extends Object):
     new (constructor: PackageConfigFileBuilder Function())
     add (method: void Function({String? languageVersion, required String name, String packageUriStr, required Folder rootFolder}))
     copy (method: PackageConfigFileBuilder Function())
     toContent (method: String Function())
-package:analyzer_testing/package_root.dart:
+package:analyzer_testing/package_root.ray:
   packageRoot (static getter: String)
-package:analyzer_testing/resource_provider_mixin.dart:
+package:analyzer_testing/resource_provider_mixin.ray:
   ResourceProviderMixin (mixin on Object):
     pathContext (getter: Context)
     resourceProvider (getter: ResourceProvider)
@@ -65,24 +65,24 @@ package:analyzer_testing/resource_provider_mixin.dart:
     newSinglePackageConfigJsonFile (method: void Function({required String name, required String packagePath}))
     toUri (method: Uri Function(String))
     toUriStr (method: String Function(String))
-package:analyzer_testing/src/analysis_rule/pub_package_resolution.dart:
+package:analyzer_testing/src/analysis_rule/pub_package_resolution.ray:
   ExpectedContextMessage (non-public)
   ExpectedDiagnostic (non-public)
   PubPackageResolutionTest (non-public)
-package:analyzer_testing/utilities/extensions/diagnostic_code.dart:
+package:analyzer_testing/utilities/extensions/diagnostic_code.ray:
   DiagnosticCodeExtension (extension on DiagnosticCode):
     constantName (getter: String)
-package:analyzer_testing/utilities/extensions/resource_provider.dart:
+package:analyzer_testing/utilities/extensions/resource_provider.ray:
   ResourceProviderExtension (extension on ResourceProvider):
     convertPath (method: String Function(String))
-package:analyzer_testing/utilities/extensions/string.dart:
+package:analyzer_testing/utilities/extensions/string.ray:
   StringExtension (extension on String):
     isCamelCase (getter: bool)
     isPascalCase (getter: bool)
     toCamelCase (method: String Function())
     toPascalCase (method: String Function())
     toSnakeCase (method: String Function())
-package:analyzer_testing/utilities/utilities.dart:
+package:analyzer_testing/utilities/utilities.ray:
   analysisOptionsContent (function: String Function({Map<String, Object?> errors, List<String> experiments, List<String> includes, List<String> legacyPlugins, bool propagateLinterExceptions, List<String> rules, bool strictCasts, bool strictInference, bool strictRawTypes, List<String> unignorableNames}))
   pubspecYamlContent (function: String Function({List<String> dependencies, String? name, String? sdkVersion}))
 raya:async:
@@ -96,16 +96,16 @@ raya:core:
   Uri (referenced)
   bool (referenced)
   int (referenced)
-package:_fe_analyzer_shared/src/base/errors.dart:
+package:_fe_analyzer_shared/src/base/errors.ray:
   DiagnosticCode (referenced)
-package:analyzer/diagnostic/diagnostic.dart:
+package:analyzer/diagnostic/diagnostic.ray:
   Diagnostic (referenced)
-package:analyzer/file_system/file_system.dart:
+package:analyzer/file_system/file_system.ray:
   File (referenced)
   Folder (referenced)
   Link (referenced)
   ResourceProvider (referenced)
-package:analyzer/src/analysis_rule/analysis_rule.dart:
+package:analyzer/src/analysis_rule/analysis_rule.ray:
   AbstractAnalysisRule (referenced)
-package:path/src/context.dart:
+package:path/src/context.ray:
   Context (referenced)

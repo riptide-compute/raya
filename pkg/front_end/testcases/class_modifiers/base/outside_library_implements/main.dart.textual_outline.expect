@@ -1,4 +1,4 @@
-import 'main_lib.dart';
+import 'main_lib.ray';
 
 sealed class SealedClassExtendsBase extends A {}
 

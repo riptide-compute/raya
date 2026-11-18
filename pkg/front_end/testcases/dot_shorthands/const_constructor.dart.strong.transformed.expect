@@ -19,11 +19,11 @@ constants  {
 }
 
 Extra constant evaluation status:
-Evaluated: StaticInvocation @ org-dartlang-testcase:///const_constructor.dart:12:12 -> BoolConstant(true)
+Evaluated: StaticInvocation @ org-dartlang-testcase:///const_constructor.ray:12:12 -> BoolConstant(true)
 Extra constant evaluation: evaluated: 2, effectively constant: 1
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///const_constructor.dart:
-- Color.red (from org-dartlang-testcase:///const_constructor.dart:7:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///const_constructor.ray:
+- Color.red (from org-dartlang-testcase:///const_constructor.ray:7:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

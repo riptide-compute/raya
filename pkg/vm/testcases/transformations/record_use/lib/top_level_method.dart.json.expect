@@ -16,7 +16,7 @@
           "name": "someTopLevelMethod"
         }
       ],
-      "uri": "package:record_use_test/top_level_method.dart"
+      "uri": "package:record_use_test/top_level_method.ray"
     }
   ],
   "loading_units": [

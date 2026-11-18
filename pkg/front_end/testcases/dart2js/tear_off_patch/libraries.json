@@ -4,9 +4,9 @@
     "libraries": {
       "test": {
         "patches": [
-          "patch_lib.dart"
+          "patch_lib.ray"
         ],
-        "uri": "origin_lib.dart"
+        "uri": "origin_lib.ray"
       }
     }
   }

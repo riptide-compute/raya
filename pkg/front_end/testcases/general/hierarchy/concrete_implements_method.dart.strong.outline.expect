@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/concrete_implements_method.dart:5:7: Error: The non-abstract class 'Interface' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/concrete_implements_method.ray:5:7: Error: The non-abstract class 'Interface' is missing implementations for these members:
 //  - Interface.declaredAbstractImplementsAbstractMethod
 //  - Interface.declaredConcreteImplementsAbstractMethod
 //  - Interface.implementedAbstractMethod
@@ -13,17 +13,17 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class Interface {
 //       ^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_implements_method.dart:16:8: Context: 'Interface.declaredAbstractImplementsAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_implements_method.ray:16:8: Context: 'Interface.declaredAbstractImplementsAbstractMethod' is defined here.
 //   void declaredAbstractImplementsAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_implements_method.dart:14:8: Context: 'Interface.declaredConcreteImplementsAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_implements_method.ray:14:8: Context: 'Interface.declaredConcreteImplementsAbstractMethod' is defined here.
 //   void declaredConcreteImplementsAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_implements_method.dart:8:8: Context: 'Interface.implementedAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_implements_method.ray:8:8: Context: 'Interface.implementedAbstractMethod' is defined here.
 //   void implementedAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/concrete_implements_method.dart:19:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/concrete_implements_method.ray:19:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
 //  - ConcreteClass.declaredAbstractImplementsAbstractMethod
 //  - ConcreteClass.declaredAbstractImplementsConcreteMethod
 //  - ConcreteClass.declaredAbstractMethod
@@ -36,19 +36,19 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ConcreteClass implements Interface {
 //       ^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_implements_method.dart:30:8: Context: 'ConcreteClass.declaredAbstractImplementsAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_implements_method.ray:30:8: Context: 'ConcreteClass.declaredAbstractImplementsAbstractMethod' is defined here.
 //   void declaredAbstractImplementsAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_implements_method.dart:26:8: Context: 'ConcreteClass.declaredAbstractImplementsConcreteMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_implements_method.ray:26:8: Context: 'ConcreteClass.declaredAbstractImplementsConcreteMethod' is defined here.
 //   void declaredAbstractImplementsConcreteMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_implements_method.dart:22:8: Context: 'ConcreteClass.declaredAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_implements_method.ray:22:8: Context: 'ConcreteClass.declaredAbstractMethod' is defined here.
 //   void declaredAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_implements_method.dart:8:8: Context: 'Interface.implementedAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_implements_method.ray:8:8: Context: 'Interface.implementedAbstractMethod' is defined here.
 //   void implementedAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_implements_method.dart:6:8: Context: 'Interface.implementedConcreteMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_implements_method.ray:6:8: Context: 'Interface.implementedConcreteMethod' is defined here.
 //   void implementedConcreteMethod() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^
 //

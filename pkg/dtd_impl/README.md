@@ -18,7 +18,7 @@ To run the tooling daemon compiled with the Dart SDK:
 - make sure to build with `create_platform_sdk`
 - e.g. `./tools/build.py create_platform_sdk`
 
-2. run `dart tooling-daemon`
+2. run `raya tooling-daemon`
     > :info The dart binary should be the one you just built in step 1.
 
 ### Testing changes locally
@@ -26,12 +26,12 @@ To run the tooling daemon compiled with the Dart SDK:
 To quickly test changes to the tooling daemon, start it by running:
 
 ```bash
-dart run bin/dtd.dart
+raya run bin/dtd.ray
 ```
 
 ## Running tests
 
-To run the tests under the `test/` directory, run `dart test test/`.
+To run the tests under the `test/` directory, run `raya test test/`.
 
 However, if you are testing changes that span `pkg/dtd` and `pkg/dtd_impl`,
 you'll need to build the Dart SDK, and then use the built Dart executable to run

@@ -2,20 +2,20 @@
 # for details. All rights reserved. Use of this source code is governed by a
 # BSD-style license that can be found in the LICENSE file.
 extendable:
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     class: 'A'
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     class: 'M'
 
 callable:
   - library: 'raya:core'
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     class: 'M'
-  - library: 'shared/shared_old.dart'
+  - library: 'shared/shared_old.ray'
     class: 'M3'
 
 can-be-overridden:
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     class: 'A'
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     class: 'M'

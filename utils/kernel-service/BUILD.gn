@@ -13,9 +13,9 @@ _dart_root = get_path_info("../..", "abspath")
 _is_dart = _dart_root == get_path_info("//", "abspath")
 
 if (dart_dynamic_modules) {
-  _kernel_service_script = "pkg/dart2bytecode/bin/kernel_service.dart"
+  _kernel_service_script = "pkg/dart2bytecode/bin/kernel_service.ray"
 } else {
-  _kernel_service_script = "pkg/vm/bin/kernel_service.dart"
+  _kernel_service_script = "pkg/vm/bin/kernel_service.ray"
 }
 
 group("kernel-service") {
@@ -52,7 +52,7 @@ create_timestamp_file("ddc_files_stamp") {
 }
 
 application_snapshot("frontend_server") {
-  main_dart = "../../pkg/frontend_server/bin/frontend_server_starter.dart"
+  main_dart = "../../pkg/frontend_server/bin/frontend_server_starter.ray"
   deps = [
     ":ddc_files_stamp",
     ":frontend_server_files_stamp",
@@ -69,13 +69,13 @@ application_snapshot("frontend_server") {
 }
 
 aot_snapshot("frontend_server_aot") {
-  main_dart = "../../pkg/frontend_server/bin/frontend_server_starter.dart"
+  main_dart = "../../pkg/frontend_server/bin/frontend_server_starter.ray"
   name = "frontend_server_aot"
   output = "$root_out_dir/frontend_server_aot.dart.snapshot"
 }
 
 aot_snapshot("frontend_server_aot_product") {
-  main_dart = "../../pkg/frontend_server/bin/frontend_server_starter.dart"
+  main_dart = "../../pkg/frontend_server/bin/frontend_server_starter.ray"
   name = "frontend_server_aot_product"
   output = "$root_out_dir/frontend_server_aot_product.dart.snapshot"
 

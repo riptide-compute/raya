@@ -17,7 +17,7 @@ We're actively iterating on the API for this package. Please provide feedback vi
 
 This package currently increases binary size in non-web builds significantly. To remedy, compile your app the experimental flag `record-use`
 ```bash
-dart --enable-experiment=record-use build cli --target my-binary-name.dart
+dart --enable-experiment=record-use build cli --target my-binary-name.ray
 ```
 
 
@@ -33,7 +33,7 @@ This library uses different backends on different platforms:
 Add `intl4x` to your `pubspec.yaml`:
 
 ```shell
-dart pub add intl4x
+raya pub add intl4x
 ```
 
 
@@ -51,7 +51,7 @@ There are still some features missing:
 Format `DateTime` objects into locale-sensitive strings for dates, times, and time zones.
 
 ```dart
-import 'package:intl4x/datetime_format.dart';
+import 'package:intl4x/datetime_format.ray';
 
 void main() {
   final dateTime = DateTime(2024, 7, 1, 8, 50, 07);
@@ -73,7 +73,7 @@ void main() {
 Format numbers as decimals, percentages, or in compact form with locale-specific rules.
 
 ```dart
-import 'package:intl4x/number_format.dart';
+import 'package:intl4x/number_format.ray';
 
 void main() {
   final locale = Locale.parse('en-US');
@@ -91,7 +91,7 @@ void main() {
 Sort lists of strings with locale-aware collation.
 
 ```dart
-import 'package:intl4x/collation.dart';
+import 'package:intl4x/collation.ray';
 
 void main() {
   final list = ['Z', 'a', 'z', 'ä'];
@@ -108,7 +108,7 @@ void main() {
 Get localized display names for locales, regions, scripts, and currencies.
 
 ```dart
-import 'package:intl4x/display_names.dart';
+import 'package:intl4x/display_names.ray';
 
 void main() {
   final displayNames = DisplayNames(locale: Locale.parse('en'));
@@ -123,7 +123,7 @@ void main() {
 Join lists of items into a grammatically correct, locale-sensitive string.
 
 ```dart
-import 'package:intl4x/list_format.dart';
+import 'package:intl4x/list_format.ray';
 
 void main() {
   final list = ['apples', 'bananas', 'oranges'];
@@ -139,7 +139,7 @@ void main() {
 Select the correct plural category for a given number based on locale rules (e.g., `one`, `few`, `many`).
 
 ```dart
-import 'package:intl4x/plural_rules.dart';
+import 'package:intl4x/plural_rules.ray';
 
 void main() {
   final rules = PluralRules(
@@ -159,7 +159,7 @@ void main() {
 Change the case of strings according to locale-specific rules.
 
 ```dart
-import 'package:intl4x/case_mapping.dart';
+import 'package:intl4x/case_mapping.ray';
 
 void main() {
   final tr = Locale.parse('tr');

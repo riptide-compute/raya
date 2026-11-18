@@ -1,17 +1,17 @@
 main = <No Member>;
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "package:moduleB/lib.dart";
+  import "package:moduleB/lib.ray";
 
   static const field dart.core::bool constA = #C1;
 }
-library from "package:moduleB/lib.dart" as lib {
+library from "package:moduleB/lib.ray" as lib {
 
-  import "package:moduleC/lib.dart";
+  import "package:moduleC/lib.ray";
 
   static const field dart.core::bool constB = false || lib2::constC;
 }
-library from "package:moduleC/lib.dart" as lib2 {
+library from "package:moduleC/lib.ray" as lib2 {
 
   static const field dart.core::bool constC = true;
 }

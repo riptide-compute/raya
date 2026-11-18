@@ -2,7 +2,7 @@ name: CategoryTestObjCLibrary
 description: 'Tests handling Objective-C categories'
 language: objc
 output:
-  bindings: 'category_test_bindings.dart'
+  bindings: 'category_test_bindings.ray'
   objc-bindings: 'category_test_bindings.m'
 exclude-all-by-default: true
 objc-interfaces:

@@ -9,9 +9,9 @@ type: newworld
 target: dartdevc
 trackCreationLocations: true
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
+      main.ray: |
         @pragma('track-creation-locations')
         abstract class Component {
           const Component({this.key});

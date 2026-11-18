@@ -1,14 +1,14 @@
 main = <No Member>;
-library from "org-dartlang-test:///lib1.dart" as lib1 {
+library from "org-dartlang-test:///lib1.ray" as lib1 {
 additionalExports = (lib2::Enum,
   lib2::Mixin,
   lib2::NamedMixinApplication,
   lib2::Typedef)
 
-  export "org-dartlang-test:///lib2.dart";
+  export "org-dartlang-test:///lib2.ray";
 
 }
-library from "org-dartlang-test:///lib2.dart" as lib2 {
+library from "org-dartlang-test:///lib2.ray" as lib2 {
 
   typedef Typedef = dart.core::int;
   class Enum extends dart.core::_Enum /*isEnum*/  {
@@ -29,9 +29,9 @@ library from "org-dartlang-test:///lib2.dart" as lib2 {
       ;
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///lib1.dart";
+  import "org-dartlang-test:///lib1.ray";
 
   static method method(dart.core::int t, lib2::Enum e, lib2::Mixin m, lib2::NamedMixinApplication a) → void {}
 }
@@ -47,8 +47,8 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-test:///lib2.dart:
-- Enum. (from org-dartlang-test:///lib2.dart:2:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-test:///lib2.ray:
+- Enum. (from org-dartlang-test:///lib2.ray:2:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
 

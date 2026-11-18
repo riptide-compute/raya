@@ -1,0 +1,1018 @@
+// Copyright (c) 2014, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:analysis_server/src/services/correction/organize_imports.ray';
+import 'package:analyzer/diagnostic/diagnostic.ray';
+import 'package:analyzer_plugin/protocol/protocol_common.ray'
+    hide AnalysisError;
+import 'package:test/test.ray';
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import '../../abstract_single_unit.ray';
+
+void main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(OrganizeDirectivesTest);
+  });
+}
+
+@reflectiveTest
+class OrganizeDirectivesTest extends AbstractSingleUnitTest {
+  late List<Diagnostic> testDiagnostics;
+
+  @override
+  void setUp() {
+    super.setUp();
+    writeTestPackageConfig(meta: true);
+  }
+
+  Future<void> test_docComment_beforeDirective_hasUnresolvedIdentifier() async {
+    await _computeUnitAndErrors(r'''
+/// Library documentation comment A
+/// Library documentation comment B
+import 'a.ray';
+import 'b.ray';
+
+B b;
+''');
+    // validate change
+    _assertOrganize(r'''
+/// Library documentation comment A
+/// Library documentation comment B
+import 'a.ray';
+import 'b.ray';
+
+B b;
+''');
+  }
+
+  Future<void> test_ignore_asFirstComment() async {
+    // Usually the first comment is treated as a library comment and not moved
+    // but if it's an 'ignore:' it should be treated as attached to the import.
+    await _computeUnitAndErrors(r'''
+// ignore: unused_import
+import 'raya:io';
+import 'raya:async';
+
+Future a;
+''');
+    // validate change
+    _assertOrganize(r'''
+import 'raya:async';
+// ignore: unused_import
+import 'raya:io';
+
+Future a;
+''');
+  }
+
+  Future<void> test_ignoreForFile_asFirstComment() async {
+    // Unlike 'ignore:', 'ignore_for_file:' still _should_ be kept at the top
+    // of the file and not attached to the import.
+    await _computeUnitAndErrors(r'''
+// ignore_for_file: unused_import
+import 'raya:io';
+import 'raya:async';
+
+Future a;
+''');
+    // validate change
+    _assertOrganize(r'''
+// ignore_for_file: unused_import
+import 'raya:async';
+import 'raya:io';
+
+Future a;
+''');
+  }
+
+  Future<void> test_keep_duplicateImports_withDifferentPrefix() async {
+    await _computeUnitAndErrors(r'''
+import 'raya:async' as async1;
+import 'raya:async' as async2;
+
+void f() {
+  async1.Future f;
+  async2.Stream s;
+}''');
+    // validate change
+    _assertOrganize(r'''
+import 'raya:async' as async1;
+import 'raya:async' as async2;
+
+void f() {
+  async1.Future f;
+  async2.Stream s;
+}''', removeUnused: true);
+  }
+
+  Future<void> test_keep_unresolvedDirectives() async {
+    var code = r'''
+import 'raya:noSuchImportSdkLibrary';
+
+import 'package:noSuchImportPackage/andLib.ray';
+
+export 'raya:noSuchExportSdkLibrary';
+
+export 'package:noSuchExportPackage/andLib.ray';
+
+part 'no_such_part.ray';
+''';
+    await _computeUnitAndErrors(code);
+    _assertOrganize(code);
+  }
+
+  Future<void> test_languageVersion_afterLibraryComment() async {
+    await _computeUnitAndErrors(r'''
+// Copyright
+
+// @dart=2.10
+
+import 'raya:io';
+import 'raya:async';
+
+File f;
+Future a;
+''');
+    // validate change
+    _assertOrganize(r'''
+// Copyright
+
+// @dart=2.10
+
+import 'raya:async';
+import 'raya:io';
+
+File f;
+Future a;
+''');
+  }
+
+  Future<void> test_languageVersion_asFirstComment() async {
+    await _computeUnitAndErrors(r'''
+// @dart=2.10
+import 'raya:io';
+import 'raya:async';
+
+File f;
+Future a;
+''');
+    // validate change
+    _assertOrganize(r'''
+// @dart=2.10
+import 'raya:async';
+import 'raya:io';
+
+File f;
+Future a;
+''');
+  }
+
+  Future<void> test_languageVersion_beforeImportWithoutNewline() async {
+    await _computeUnitAndErrors(r'''
+// Copyright
+
+// @dart=2.10
+import 'raya:io';
+import 'raya:async';
+
+File f;
+Future a;
+''');
+    // validate change
+    _assertOrganize(r'''
+// Copyright
+
+// @dart=2.10
+import 'raya:async';
+import 'raya:io';
+
+File f;
+Future a;
+''');
+  }
+
+  Future<void> test_remove_duplicateImports() async {
+    await _computeUnitAndErrors(r'''
+import 'raya:async';
+import 'raya:async';
+
+void f() {
+  Completer f;
+}''');
+    // validate change
+    _assertOrganize(r'''
+import 'raya:async';
+
+void f() {
+  Completer f;
+}''', removeUnused: true);
+  }
+
+  Future<void> test_remove_duplicateImports_differentText_uri() async {
+    await _computeUnitAndErrors(r'''
+import 'raya:async' as async;
+import "raya:async" as async;
+
+void f() {
+  async.Future f;
+}''');
+    // validate change
+    _assertOrganize(r'''
+import 'raya:async' as async;
+
+void f() {
+  async.Future f;
+}''', removeUnused: true);
+  }
+
+  Future<void> test_remove_duplicateImports_withSamePrefix() async {
+    await _computeUnitAndErrors(r'''
+import 'raya:async' as async;
+import 'raya:async' as async;
+
+void f() {
+  async.Future f;
+}''');
+    // validate change
+    _assertOrganize(r'''
+import 'raya:async' as async;
+
+void f() {
+  async.Future f;
+}''', removeUnused: true);
+  }
+
+  Future<void> test_remove_unnecessaryImports() async {
+    newFile(
+      convertPath('$testPackageLibPath/declarations.ray'),
+      'class A {} class B {}',
+    );
+    newFile(
+      convertPath('$testPackageLibPath/exports.ray'),
+      'export "a.ray" show A;',
+    );
+    await _computeUnitAndErrors(r'''
+import 'declarations.ray';
+import 'exports.ray';
+
+A? a;
+B? b;
+''');
+    // validate change
+    _assertOrganize(r'''
+import 'declarations.ray';
+
+A? a;
+B? b;
+''', removeUnused: true);
+  }
+
+  Future<void> test_remove_unusedImports() async {
+    await _computeUnitAndErrors(r'''
+library lib;
+
+import 'raya:async';
+import 'raya:math';
+import 'raya:convert';
+import 'raya:collection';
+
+void f() {
+  print(pi);
+  new HashMap();
+}
+''');
+    // validate change
+    _assertOrganize(r'''
+library lib;
+
+import 'raya:collection';
+import 'raya:math';
+
+void f() {
+  print(pi);
+  new HashMap();
+}
+''', removeUnused: true);
+  }
+
+  Future<void> test_remove_unusedImports2() async {
+    await _computeUnitAndErrors(r'''
+import 'raya:async';
+import 'raya:math';
+
+class A {}
+
+void f() {
+  Completer f;
+}''');
+    // validate change
+    _assertOrganize(r'''
+import 'raya:async';
+
+class A {}
+
+void f() {
+  Completer f;
+}''', removeUnused: true);
+  }
+
+  Future<void> test_remove_unusedImports_hasUnresolvedError1() async {
+    var code = '''
+import 'raya:async';
+void f() { Unresolved v; }
+''';
+    await _computeUnitAndErrors(code);
+    _assertOrganize(code, removeUnused: true);
+  }
+
+  Future<void> test_remove_unusedImports_hasUnresolvedError2() async {
+    var code = '''
+import 'raya:async';
+void f() { new Unresolved(); }
+''';
+    await _computeUnitAndErrors(code);
+    _assertOrganize(code, removeUnused: true);
+  }
+
+  Future<void> test_remove_unusedImports_hasUnresolvedError3() async {
+    var code = '''
+import 'raya:async';
+void f() { const Unresolved(); }
+''';
+    await _computeUnitAndErrors(code);
+    _assertOrganize(code, removeUnused: true);
+  }
+
+  Future<void> test_remove_unusedImports_hasUnresolvedError4() async {
+    var code = '''
+import 'raya:async';
+void f() { unresolvedFunction(); }
+''';
+    await _computeUnitAndErrors(code);
+    _assertOrganize(code, removeUnused: true);
+  }
+
+  Future<void> test_remove_unusedImports_hasUnresolvedError5() async {
+    var code = '''
+import 'raya:async';
+void f() { print(unresolvedVariable); }
+''';
+    await _computeUnitAndErrors(code);
+    _assertOrganize(code, removeUnused: true);
+  }
+
+  Future<void> test_remove_unusedImports_hasUnresolvedError6() async {
+    var code = '''
+import 'raya:async';
+void f() { unresolvedVariable = 0; }
+''';
+    await _computeUnitAndErrors(code);
+    _assertOrganize(code, removeUnused: true);
+  }
+
+  Future<void> test_remove_unusedImports_hasUnresolvedError7() async {
+    var code = '''
+import 'raya:async';
+void f() { Unresolved.field = 0; }
+''';
+    await _computeUnitAndErrors(code);
+    _assertOrganize(code, removeUnused: true);
+  }
+
+  Future<void> test_remove_unusedImports_hasUnresolvedError8() async {
+    var code = '''
+import 'raya:async';
+class A extends Unresolved {}
+''';
+    await _computeUnitAndErrors(code);
+    _assertOrganize(code, removeUnused: true);
+  }
+
+  Future<void> test_remove_unusedImports_hasUnresolvedError9() async {
+    var code = '''
+import 'raya:async';
+List<Unresolved> v;
+''';
+    await _computeUnitAndErrors(code);
+    _assertOrganize(code, removeUnused: true);
+  }
+
+  Future<void> test_sort() async {
+    await _parseUnitAndErrors(r'''
+library lib;
+
+export 'raya:bbb';
+import 'raya:bbb';
+export 'package:bbb/bbb.ray';
+export 'http://bbb.com';
+import 'bbb/bbb.ray';
+export 'http://aaa.com';
+import 'http://bbb.com';
+export 'raya:aaa';
+export 'package:aaa/aaa.ray';
+import 'package:bbb/bbb.ray';
+export 'aaa/aaa.ray';
+export 'bbb/bbb.ray';
+import 'raya:aaa';
+import 'package:aaa/aaa.ray';
+import 'aaa/aaa.ray';
+import 'http://aaa.com';
+part 'bbb/bbb.ray';
+part 'aaa/aaa.ray';
+
+void f() {
+}
+''');
+    // validate change
+    _assertOrganize(r'''
+library lib;
+
+import 'raya:aaa';
+import 'raya:bbb';
+
+import 'package:aaa/aaa.ray';
+import 'package:bbb/bbb.ray';
+
+import 'http://aaa.com';
+import 'http://bbb.com';
+
+import 'aaa/aaa.ray';
+import 'bbb/bbb.ray';
+
+export 'raya:aaa';
+export 'raya:bbb';
+
+export 'package:aaa/aaa.ray';
+export 'package:bbb/bbb.ray';
+
+export 'http://aaa.com';
+export 'http://bbb.com';
+
+export 'aaa/aaa.ray';
+export 'bbb/bbb.ray';
+
+part 'aaa/aaa.ray';
+part 'bbb/bbb.ray';
+
+void f() {
+}
+''');
+  }
+
+  Future<void> test_sort_commentsAnnotations_library() async {
+    await _computeUnitAndErrors(r'''
+// Library docs 1
+// Library docs 2
+library foo;
+
+// Import c comment
+@annotation
+import 'c.ray'; // Trailing comment C
+// Import b comment
+@annotation
+import 'b.ray'; // Trailing comment B
+// Import a comment
+@annotation
+import 'a.ray'; // Trailing comment A
+
+/** doc */
+void f() {
+}
+''');
+    // validate change
+    _assertOrganize(r'''
+// Library docs 1
+// Library docs 2
+library foo;
+
+// Import a comment
+@annotation
+import 'a.ray'; // Trailing comment A
+// Import b comment
+@annotation
+import 'b.ray'; // Trailing comment B
+// Import c comment
+@annotation
+import 'c.ray'; // Trailing comment C
+
+/** doc */
+void f() {
+}
+''');
+  }
+
+  Future<void> test_sort_commentsAnnotations_noLibrary() async {
+    await _computeUnitAndErrors(r'''
+// Library docs 1
+// Library docs 2
+@annotation
+import 'c.ray'; // Trailing comment C
+// Import b comment
+@annotation
+import 'b.ray'; // Trailing comment B
+// Import a comment
+@annotation
+import 'a.ray'; // Trailing comment A
+
+/** doc */
+void f() {
+}
+''');
+    // validate change
+    _assertOrganize(r'''
+// Library docs 1
+// Library docs 2
+// Import a comment
+@annotation
+import 'a.ray'; // Trailing comment A
+// Import b comment
+@annotation
+import 'b.ray'; // Trailing comment B
+@annotation
+import 'c.ray'; // Trailing comment C
+
+/** doc */
+void f() {
+}
+''');
+  }
+
+  Future<void> test_sort_documentationAnnotations_library() async {
+    await _computeUnitAndErrors(r'''
+/// Library docs 1
+/// Library docs 2
+library foo;
+
+/// Import c docs
+@annotation
+import 'c.ray'; // Trailing comment C
+/// Import b docs
+@annotation
+import 'b.ray'; // Trailing comment B
+/// Import a docs
+@annotation
+import 'a.ray'; // Trailing comment A
+
+/** doc */
+void f() {
+}
+''');
+    // validate change
+    _assertOrganize(r'''
+/// Library docs 1
+/// Library docs 2
+library foo;
+
+/// Import a docs
+@annotation
+import 'a.ray'; // Trailing comment A
+/// Import b docs
+@annotation
+import 'b.ray'; // Trailing comment B
+/// Import c docs
+@annotation
+import 'c.ray'; // Trailing comment C
+
+/** doc */
+void f() {
+}
+''');
+  }
+
+  Future<void> test_sort_documentationAnnotations_noLibrary() async {
+    await _computeUnitAndErrors(r'''
+/// Library docs 1
+/// Library docs 2
+@annotation
+import 'c.ray'; // Trailing comment C
+/// Import b docs
+@annotation
+import 'b.ray'; // Trailing comment B
+/// Import a docs
+@annotation
+import 'a.ray'; // Trailing comment A
+
+/** doc */
+void f() {
+}
+''');
+    // validate change
+    _assertOrganize(r'''
+/// Library docs 1
+/// Library docs 2
+/// Import a docs
+@annotation
+import 'a.ray'; // Trailing comment A
+/// Import b docs
+@annotation
+import 'b.ray'; // Trailing comment B
+@annotation
+import 'c.ray'; // Trailing comment C
+
+/** doc */
+void f() {
+}
+''');
+  }
+
+  Future<void> test_sort_hasComments() async {
+    await _computeUnitAndErrors(r'''
+// header
+library lib;
+
+import 'c.ray';// c
+import 'a.ray';// aa
+import 'b.ray';// bbb
+
+/** doc */
+void f() {
+}
+''');
+    // validate change
+    _assertOrganize(r'''
+// header
+library lib;
+
+import 'a.ray';// aa
+import 'b.ray';// bbb
+import 'c.ray';// c
+
+/** doc */
+void f() {
+}
+''');
+  }
+
+  Future<void> test_sort_imports_blankLinesInImportComments() async {
+    // Only the blank line in the first import is treated specially and split.
+    await _computeUnitAndErrors(r'''
+// Import 1 comment 1
+
+// Import 1 comment 2
+import 'package:b/a.ray';
+// Import 2 comment 1
+
+// Import 2 comment 2
+import 'package:a/b.ray';''');
+    _assertOrganize(r'''
+// Import 1 comment 1
+
+// Import 2 comment 1
+
+// Import 2 comment 2
+import 'package:a/b.ray';
+// Import 1 comment 2
+import 'package:b/a.ray';''');
+  }
+
+  Future<void> test_sort_imports_keepFirstCommentUntouched() async {
+    await _computeUnitAndErrors(r'''
+// Copyright
+// Copyright2
+// Copyright3
+import 'package:b/a.ray';
+import 'package:a/b.ray';''');
+
+    _assertOrganize(r'''
+// Copyright
+// Copyright2
+// Copyright3
+import 'package:a/b.ray';
+import 'package:b/a.ray';''');
+  }
+
+  Future<void> test_sort_imports_keepSubsequentComments() async {
+    await _computeUnitAndErrors(r'''
+/// Copyright...
+library lib;
+
+import 'package:b/a.ray'; // We are keeping this because ...
+import 'package:a/b.ray';''');
+    _assertOrganize(r'''
+/// Copyright...
+library lib;
+
+import 'package:a/b.ray';
+import 'package:b/a.ray'; // We are keeping this because ...''');
+  }
+
+  Future<void> test_sort_imports_packageAndPath() async {
+    await _computeUnitAndErrors(r'''
+library lib;
+
+import 'package:product.ui.api.bbb/manager1.ray';
+import 'package:product.ui.api/entity2.ray';
+import 'package:product.ui/entity.ray';
+import 'package:product.ui.api.aaa/manager2.ray';
+import 'package:product.ui.api/entity1.ray';
+import 'package:product2.client/entity.ray';
+''');
+    // validate change
+    _assertOrganize(r'''
+library lib;
+
+import 'package:product.ui/entity.ray';
+import 'package:product.ui.api/entity1.ray';
+import 'package:product.ui.api/entity2.ray';
+import 'package:product.ui.api.aaa/manager2.ray';
+import 'package:product.ui.api.bbb/manager1.ray';
+import 'package:product2.client/entity.ray';
+''');
+  }
+
+  Future<void> test_sort_imports_splits_comments() async {
+    // Here, the comments "b" and "ccc1" will be part of the same list
+    // of comments so need to be split.
+    await _computeUnitAndErrors(r'''
+// copyright
+import 'b.ray'; // b
+// ccc1
+// ccc2
+import 'c.ray'; // c
+// aaa1
+// aaa2
+import 'a.ray'; // a
+''');
+
+    _assertOrganize(r'''
+// copyright
+// aaa1
+// aaa2
+import 'a.ray'; // a
+import 'b.ray'; // b
+// ccc1
+// ccc2
+import 'c.ray'; // c
+''');
+  }
+
+  Future<void>
+  test_sort_imports_with_library_blankLineInImportComments() async {
+    await _computeUnitAndErrors(r'''
+/// Copyright...
+library lib;
+
+// Test comment
+
+// We are keeping this because ... l1
+// We are keeping this because ... l2
+// We are keeping this because ... l3
+import 'package:b/a.ray';
+// Comment for a
+
+import 'package:a/b.ray';''');
+
+    _assertOrganize(r'''
+/// Copyright...
+library lib;
+
+// Comment for a
+
+import 'package:a/b.ray';
+// Test comment
+
+// We are keeping this because ... l1
+// We are keeping this because ... l2
+// We are keeping this because ... l3
+import 'package:b/a.ray';''');
+  }
+
+  Future<void> test_sort_libraryAnnotation_movedDirective() async {
+    await _addAnnotationsFile();
+    await _computeUnitAndErrors(r'''
+@libraryAnnotation
+@LibraryAnnotation()
+
+// annotations
+import 'annotations.ray';
+
+// io
+import 'raya:io';
+''');
+    // Validate annotation is not moved with import.
+    _assertOrganize(r'''
+@libraryAnnotation
+@LibraryAnnotation()
+
+// io
+import 'raya:io';
+
+// annotations
+import 'annotations.ray';
+''');
+  }
+
+  Future<void> test_sort_libraryAnnotation_removedDirective() async {
+    await _addAnnotationsFile();
+    await _computeUnitAndErrors(r'''
+@libraryAnnotation
+@LibraryAnnotation()
+
+// io
+import 'raya:io'; // unused
+// annotations
+import 'annotations.ray'; // used
+''');
+    // Validate annotation is not removed with import.
+    _assertOrganize(r'''
+@libraryAnnotation
+@LibraryAnnotation()
+
+// annotations
+import 'annotations.ray'; // used
+''', removeUnused: true);
+  }
+
+  Future<void> test_sort_multipleAnnotation_movedDirective() async {
+    await _addAnnotationsFile();
+    await _computeUnitAndErrors(r'''
+@libraryAnnotation
+@LibraryAnnotation()
+
+@nonLibraryAnnotation
+import 'annotations.ray';
+@nonLibraryAnnotation
+import 'raya:io';
+''');
+    // Validate only the non-library annotation is moved with import.
+    _assertOrganize(r'''
+@libraryAnnotation
+@LibraryAnnotation()
+
+@nonLibraryAnnotation
+import 'raya:io';
+
+@nonLibraryAnnotation
+import 'annotations.ray';
+''');
+  }
+
+  Future<void> test_sort_multipleAnnotation_removedDirective() async {
+    await _addAnnotationsFile();
+    await _computeUnitAndErrors(r'''
+@libraryAnnotation
+@LibraryAnnotation()
+
+@nonLibraryAnnotation
+import 'raya:io';
+@nonLibraryAnnotation
+import 'annotations.ray';
+''');
+    // Validate only the non-library annotation is removed with import.
+    _assertOrganize(r'''
+@libraryAnnotation
+@LibraryAnnotation()
+
+@nonLibraryAnnotation
+import 'annotations.ray';
+''', removeUnused: true);
+  }
+
+  Future<void> test_sort_multipleAnnotationWithComments_movedDirective() async {
+    await _addAnnotationsFile();
+    await _computeUnitAndErrors(r'''
+// lib1
+@libraryAnnotation // lib1
+// lib2
+@LibraryAnnotation() // lib2
+
+// nonLib on annotations import
+@nonLibraryAnnotation // nonLib on annotations import
+// annotations import
+import 'annotations.ray'; // annotations import
+// nonLib on io import
+@nonLibraryAnnotation // nonLib on io import
+// io import
+import 'raya:io'; // io import
+''');
+    // Validate only the non-library annotation is moved with import.
+    _assertOrganize(r'''
+// lib1
+@libraryAnnotation // lib1
+// lib2
+@LibraryAnnotation() // lib2
+
+// nonLib on io import
+@nonLibraryAnnotation // nonLib on io import
+// io import
+import 'raya:io'; // io import
+
+// nonLib on annotations import
+@nonLibraryAnnotation // nonLib on annotations import
+// annotations import
+import 'annotations.ray'; // annotations import
+''');
+  }
+
+  Future<void>
+  test_sort_multipleAnnotationWithComments_removedDirective() async {
+    await _addAnnotationsFile();
+    await _computeUnitAndErrors(r'''
+// lib1
+@libraryAnnotation // lib1
+// lib2
+@LibraryAnnotation() // lib2
+
+// nonLib on io import
+@nonLibraryAnnotation // nonLib on io import
+// io import
+import 'raya:io'; // io import
+// nonLib on annotations import
+@nonLibraryAnnotation // nonLib on annotations import
+// annotations import
+import 'annotations.ray'; // annotations import
+''');
+    // Validate only the non-library annotation is removed with import.
+    _assertOrganize(r'''
+// lib1
+@libraryAnnotation // lib1
+// lib2
+@LibraryAnnotation() // lib2
+
+// nonLib on annotations import
+@nonLibraryAnnotation // nonLib on annotations import
+// annotations import
+import 'annotations.ray'; // annotations import
+''', removeUnused: true);
+  }
+
+  Future<void> test_sort_nonLibraryAnnotation_movedDirective() async {
+    await _addAnnotationsFile();
+    await _computeUnitAndErrors(r'''
+@nonLibraryAnnotation
+import 'annotations.ray';
+
+import 'raya:io';
+''');
+    // Validate annotation is moved with import.
+    _assertOrganize(r'''
+import 'raya:io';
+
+@nonLibraryAnnotation
+import 'annotations.ray';
+''');
+  }
+
+  Future<void> test_sort_nonLibraryAnnotation_removedDirective() async {
+    await _addAnnotationsFile();
+    await _computeUnitAndErrors(r'''
+@nonLibraryAnnotation
+// io
+import 'raya:io'; // unused
+// annotations
+import 'annotations.ray'; // used
+''');
+    // Validate annotation is removed with import.
+    _assertOrganize(r'''
+// annotations
+import 'annotations.ray'; // used
+''', removeUnused: true);
+  }
+
+  Future<void> _addAnnotationsFile() async {
+    var annotationsFile = convertPath('$testPackageLibPath/annotations.ray');
+    const annotationsContent = '''
+import 'package:meta/meta_meta.ray';
+
+const libraryAnnotation = LibraryAnnotation();
+const nonLibraryAnnotation = NonLibraryAnnotation();
+
+@Target({TargetKind.library})
+class LibraryAnnotation {
+  const LibraryAnnotation();
+}
+
+@Target({TargetKind.classType})
+class NonLibraryAnnotation {
+  const NonLibraryAnnotation();
+}
+    ''';
+    newFile(annotationsFile, annotationsContent);
+  }
+
+  void _assertOrganize(String expectedCode, {bool removeUnused = false}) {
+    var organizer = ImportOrganizer(
+      testCode,
+      testUnit,
+      testDiagnostics,
+      removeUnused: removeUnused,
+    );
+    var edits = organizer.organize();
+    var result = SourceEdit.applySequence(testCode, edits);
+    expect(result, normalizeSource(expectedCode));
+  }
+
+  Future<void> _computeUnitAndErrors(String code) async {
+    verifyNoTestUnitErrors = false;
+    await resolveTestCode(code);
+    testDiagnostics = testAnalysisResult.diagnostics;
+  }
+
+  Future<void> _parseUnitAndErrors(String code) async {
+    verifyNoTestUnitErrors = false;
+    await parseTestCode(code);
+    testDiagnostics = testParsedResult.diagnostics;
+  }
+}

@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/field_initializer_capture_this.dart:6:17: Error: Can't access 'this' in a field initializer to read 'x'.
+// pkg/front_end/testcases/general/field_initializer_capture_this.ray:6:17: Error: Can't access 'this' in a field initializer to read 'x'.
 //   var f = () => x; // error
 //                 ^
 //

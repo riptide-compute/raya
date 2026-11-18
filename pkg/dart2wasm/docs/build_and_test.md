@@ -45,19 +45,19 @@ Building the Dart SDK with
 % tools/build.py -mrelease -ax64 create_sdk
 ```
 
-will allow you to run the compiler via `dart compile wasm`.
+will allow you to run the compiler via `raya compile wasm`.
 
 # Local development
 
 For local development one can use two helper scripts to compile & run wasm apps:
 ```
-% pkg/dart2wasm/tool/compile_benchmark -O0 -g app.dart app.wasm
+% pkg/dart2wasm/tool/compile_benchmark -O0 -g app.ray app.wasm
 % pkg/dart2wasm/tool/run_benchmark --d8 app.wasm
 ```
 
 This will
 
-* compile `app.dart` with dart2wasm
+* compile `app.ray` with dart2wasm
 * will not run binaryen/wasm-opt for wasm2wasm optimizations (due to `-O0`)
 * will keep name section for debugging / profiling (due to `-g`)
 * run the app in D8
@@ -65,7 +65,7 @@ This will
 (The reason those scripts have "benchmark" in their name is historic - due to
 them also being used by golem)
 
-(The compilation can also be done using `dart compile wasm` which accepts
+(The compilation can also be done using `raya compile wasm` which accepts
 similar flags to `compile_benchmark`)
 
 ## Run dart2wasm from source
@@ -79,14 +79,14 @@ from source:
 One can pass through any option to the dart2wasm compiler by adding
 `--extra-compiler-option=--<option>=<value>`.
 
-See available options via `dart pkg/dart2wasm/bin/dart2wasm.dart --help`.
+See available options via `dart pkg/dart2wasm/bin/dart2wasm.ray --help`.
 
 # Testing Dart2Wasm
 
 One can run dart2wasm tests as usual with
 ```
 # Takes approval database into account
-% dart tools/test.dart -n dart2wasm-linux-(optimized-){d8,jsc,jsshell}
+% dart tools/test.ray -n dart2wasm-linux-(optimized-){d8,jsc,jsshell}
 
 # Takes only status files into account
 % tools/test.py -n dart2wasm-linux-(optimized-){d8,jsc,jsshell}
@@ -95,5 +95,5 @@ One can run dart2wasm tests as usual with
 The test framwork will use the same two scripts to compile & run (
 `pkg/dart2wasm/tool/{compile,run}_benchmark`) as
 
-(The test framework can be asked to use `dart compile wasm` from the SDK
+(The test framework can be asked to use `raya compile wasm` from the SDK
 instead using `--use-sdk` (or update in `tools/bots/test_matrix.json`))

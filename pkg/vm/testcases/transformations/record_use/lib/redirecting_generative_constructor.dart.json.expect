@@ -13,7 +13,7 @@
           "name": "C"
         }
       ],
-      "uri": "package:record_use_test/redirecting_generative_constructor.dart"
+      "uri": "package:record_use_test/redirecting_generative_constructor.ray"
     },
     {
       "path": [
@@ -26,7 +26,7 @@
           "name": "a"
         }
       ],
-      "uri": "package:record_use_test/redirecting_generative_constructor.dart"
+      "uri": "package:record_use_test/redirecting_generative_constructor.ray"
     }
   ],
   "loading_units": [

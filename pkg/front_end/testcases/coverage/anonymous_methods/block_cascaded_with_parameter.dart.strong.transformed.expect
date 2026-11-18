@@ -88,16 +88,16 @@ static method main() → void {
 
 
 Extra constant evaluation status:
-Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.dart:6:3 -> IntConstant(1)
-Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.dart:6:3 -> IntConstant(1)
-Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.dart:10:3 -> IntConstant(1)
-Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.dart:10:3 -> IntConstant(1)
-Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.dart:14:3 -> IntConstant(1)
-Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.dart:14:3 -> IntConstant(1)
-Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.dart:18:3 -> IntConstant(1)
-Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.dart:18:3 -> IntConstant(1)
-Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.dart:21:3 -> IntConstant(1)
-Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.dart:21:3 -> IntConstant(1)
-Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.dart:24:3 -> IntConstant(1)
-Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.dart:24:3 -> IntConstant(1)
+Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.ray:6:3 -> IntConstant(1)
+Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.ray:6:3 -> IntConstant(1)
+Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.ray:10:3 -> IntConstant(1)
+Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.ray:10:3 -> IntConstant(1)
+Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.ray:14:3 -> IntConstant(1)
+Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.ray:14:3 -> IntConstant(1)
+Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.ray:18:3 -> IntConstant(1)
+Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.ray:18:3 -> IntConstant(1)
+Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.ray:21:3 -> IntConstant(1)
+Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.ray:21:3 -> IntConstant(1)
+Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.ray:24:3 -> IntConstant(1)
+Evaluated: VariableGet @ org-dartlang-testcase:///block_cascaded_with_parameter.ray:24:3 -> IntConstant(1)
 Extra constant evaluation: evaluated: 36, effectively constant: 12

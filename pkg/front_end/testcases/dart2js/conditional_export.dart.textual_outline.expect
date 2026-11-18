@@ -1,8 +1,8 @@
-import 'conditional_export_lib1.dart' as a;
+import 'conditional_export_lib1.ray' as a;
 
-import 'conditional_export_lib2.dart' as b;
+import 'conditional_export_lib2.ray' as b;
 
-import 'conditional_export_lib3.dart' as c;
+import 'conditional_export_lib3.ray' as c;
 
 testA(a.HttpRequest request) {}
 

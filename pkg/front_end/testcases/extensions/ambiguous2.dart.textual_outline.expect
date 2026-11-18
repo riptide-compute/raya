@@ -1,5 +1,5 @@
-import 'ambiguous_lib1.dart';
+import 'ambiguous_lib1.ray';
 
-import 'ambiguous_lib2.dart';
+import 'ambiguous_lib2.ray';
 
 test() {}

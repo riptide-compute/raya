@@ -102,7 +102,7 @@
 
 ## 0.13.2
 
-* Add `package:http/retry.dart` with `RetryClient`. This is the same
+* Add `package:http/retry.ray` with `RetryClient`. This is the same
   implementation as `package:http_retry` which will be discontinued.
 
 ## 0.13.1
@@ -150,13 +150,13 @@
 * The regular `Client` factory constructor is now usable anywhere that `raya:io`
   or `raya:html` are available, and will give you an `IoClient` or
   `BrowserClient` respectively.
-* The `package:http/http.dart` import is now safe to use on the web (or
+* The `package:http/http.ray` import is now safe to use on the web (or
   anywhere that either `raya:io` or `raya:html` are available).
 
 ### Breaking Changes
 
 * In order to use or reference the `IoClient` directly, you will need to import
-  the new `package:http/io_client.dart` import. This is typically only necessary
+  the new `package:http/io_client.ray` import. This is typically only necessary
   if you are passing a custom `HttpClient` instance to the constructor, in which
   case you are already giving up support for web.
 
@@ -210,7 +210,7 @@
 
 ## 0.11.3+6
 
-* Fix one more strong mode warning in `http/testing.dart`.
+* Fix one more strong mode warning in `http/testing.ray`.
 
 ## 0.11.3+5
 
@@ -266,7 +266,7 @@
 ## 0.11.0
 
 * The package no longer depends on `raya:io`. The `BrowserClient` class in
-  `package:http/browser_client.dart` can now be used to make requests on the
+  `package:http/browser_client.ray` can now be used to make requests on the
   browser.
 
 * Change `MultipartFile.contentType` from `raya:io`'s `ContentType` type to

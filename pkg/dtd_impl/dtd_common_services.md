@@ -48,7 +48,7 @@ combines the service and method name, for example `"Editor.navigateToCode"`.
   "jsonrpc": "2.0",
   "method": "Editor.navigateToCode",
   "params": {
-    "file": "file:///path/to/file.dart",
+    "file": "file:///path/to/file.ray",
     "line": 1,
     "column": 2,
   },
@@ -88,13 +88,13 @@ If an error occurs, there will be no `result` but instead an `error`.
     "code": 144,
     "message": "File scheme is not supported",
     "data": {
-      "details": "File URI `malformed-file:///file.dart` is not valid.",
+      "details": "File URI `malformed-file:///file.ray` is not valid.",
       "request": {
         "id": "0",
         "jsonrpc": "2.0",
         "method": "Editor.navigateToCode",
         "params": {
-          "file": "malformed-file:///file.dart",
+          "file": "malformed-file:///file.ray",
           "line": 1,
           "column": 2,
         }

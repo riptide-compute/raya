@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.dart:5:7: Error: The non-abstract class 'Super' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.ray:5:7: Error: The non-abstract class 'Super' is missing implementations for these members:
 //  - Super.extendedAbstractField
 //  - Super.extendedAbstractMixedInAbstractField
 //  - Super.extendedAbstractMixedInConcreteField
@@ -13,17 +13,17 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class Super {
 //       ^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.dart:8:22: Context: 'Super.extendedAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.ray:8:22: Context: 'Super.extendedAbstractField' is defined here.
 //   abstract final int extendedAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.dart:16:22: Context: 'Super.extendedAbstractMixedInAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.ray:16:22: Context: 'Super.extendedAbstractMixedInAbstractField' is defined here.
 //   abstract final int extendedAbstractMixedInAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.dart:12:22: Context: 'Super.extendedAbstractMixedInConcreteField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.ray:12:22: Context: 'Super.extendedAbstractMixedInConcreteField' is defined here.
 //   abstract final int extendedAbstractMixedInConcreteField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.dart:19:13: Error: The non-abstract class 'Mixin' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.ray:19:13: Error: The non-abstract class 'Mixin' is missing implementations for these members:
 //  - Mixin.extendedAbstractMixedInAbstractField
 //  - Mixin.extendedConcreteMixedInAbstractField
 //  - Mixin.mixedInAbstractField
@@ -34,17 +34,17 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // mixin class Mixin {
 //             ^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.dart:30:22: Context: 'Mixin.extendedAbstractMixedInAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.ray:30:22: Context: 'Mixin.extendedAbstractMixedInAbstractField' is defined here.
 //   abstract final int extendedAbstractMixedInAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.dart:28:22: Context: 'Mixin.extendedConcreteMixedInAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.ray:28:22: Context: 'Mixin.extendedConcreteMixedInAbstractField' is defined here.
 //   abstract final int extendedConcreteMixedInAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.dart:22:22: Context: 'Mixin.mixedInAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.ray:22:22: Context: 'Mixin.mixedInAbstractField' is defined here.
 //   abstract final int mixedInAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.dart:33:7: Error: The non-abstract class 'ClassMixin' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.ray:33:7: Error: The non-abstract class 'ClassMixin' is missing implementations for these members:
 //  - Mixin.extendedAbstractMixedInAbstractField
 //  - Mixin.mixedInAbstractField
 //  - Super.extendedAbstractField
@@ -56,20 +56,20 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ClassMixin extends Super with Mixin {}
 //       ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.dart:30:22: Context: 'Mixin.extendedAbstractMixedInAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.ray:30:22: Context: 'Mixin.extendedAbstractMixedInAbstractField' is defined here.
 //   abstract final int extendedAbstractMixedInAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.dart:22:22: Context: 'Mixin.mixedInAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.ray:22:22: Context: 'Mixin.mixedInAbstractField' is defined here.
 //   abstract final int mixedInAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.dart:8:22: Context: 'Super.extendedAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.ray:8:22: Context: 'Super.extendedAbstractField' is defined here.
 //   abstract final int extendedAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.dart:16:22: Context: 'Super.extendedAbstractMixedInAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.ray:16:22: Context: 'Super.extendedAbstractMixedInAbstractField' is defined here.
 //   abstract final int extendedAbstractMixedInAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.dart:35:7: Error: The non-abstract class 'NamedMixin' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.ray:35:7: Error: The non-abstract class 'NamedMixin' is missing implementations for these members:
 //  - Mixin.extendedAbstractMixedInAbstractField
 //  - Mixin.mixedInAbstractField
 //  - Super.extendedAbstractField
@@ -81,16 +81,16 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class NamedMixin = Super with Mixin;
 //       ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.dart:30:22: Context: 'Mixin.extendedAbstractMixedInAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.ray:30:22: Context: 'Mixin.extendedAbstractMixedInAbstractField' is defined here.
 //   abstract final int extendedAbstractMixedInAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.dart:22:22: Context: 'Mixin.mixedInAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.ray:22:22: Context: 'Mixin.mixedInAbstractField' is defined here.
 //   abstract final int mixedInAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.dart:8:22: Context: 'Super.extendedAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.ray:8:22: Context: 'Super.extendedAbstractField' is defined here.
 //   abstract final int extendedAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.dart:16:22: Context: 'Super.extendedAbstractMixedInAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_final_field.ray:16:22: Context: 'Super.extendedAbstractMixedInAbstractField' is defined here.
 //   abstract final int extendedAbstractMixedInAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //

@@ -2,35 +2,35 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/class_modifiers/final/outside_library/main.dart:7:39: Error: The class 'A' can't be extended outside of its library because it's a final class.
+// pkg/front_end/testcases/class_modifiers/final/outside_library/main.ray:7:39: Error: The class 'A' can't be extended outside of its library because it's a final class.
 // final class ExtendsFinalClass extends A {} /* Error */
 //                                       ^
 //
-// pkg/front_end/testcases/class_modifiers/final/outside_library/main.dart:9:45: Error: The class 'A' can't be implemented outside of its library because it's a final class.
+// pkg/front_end/testcases/class_modifiers/final/outside_library/main.ray:9:45: Error: The class 'A' can't be implemented outside of its library because it's a final class.
 // final class ImplementsFinalClass implements A {} /* Error */
 //                                             ^
 //
-// pkg/front_end/testcases/class_modifiers/final/outside_library/main.dart:11:42: Error: The class 'A' can't be implemented outside of its library because it's a final class.
+// pkg/front_end/testcases/class_modifiers/final/outside_library/main.ray:11:42: Error: The class 'A' can't be implemented outside of its library because it's a final class.
 // enum EnumImplementsFinalMixin implements A { x } /* Error */
 //                                          ^
 //
-// pkg/front_end/testcases/class_modifiers/final/outside_library/main.dart:13:24: Error: The class 'A' can't be used as a mixin superclass constraint outside of its library because it's a final class.
+// pkg/front_end/testcases/class_modifiers/final/outside_library/main.ray:13:24: Error: The class 'A' can't be used as a mixin superclass constraint outside of its library because it's a final class.
 // base mixin MixinOnA on A {} /* Error */
 //                        ^
 //
-// pkg/front_end/testcases/class_modifiers/final/outside_library/main.dart:15:25: Error: The class 'A' can't be used as a mixin superclass constraint outside of its library because it's a final class.
+// pkg/front_end/testcases/class_modifiers/final/outside_library/main.ray:15:25: Error: The class 'A' can't be used as a mixin superclass constraint outside of its library because it's a final class.
 // base mixin MixinOnAB on A, B {} /* Error */
 //                         ^
 //
-// pkg/front_end/testcases/class_modifiers/final/outside_library/main.dart:15:28: Error: The class 'B' can't be used as a mixin superclass constraint outside of its library because it's a final class.
+// pkg/front_end/testcases/class_modifiers/final/outside_library/main.ray:15:28: Error: The class 'B' can't be used as a mixin superclass constraint outside of its library because it's a final class.
 // base mixin MixinOnAB on A, B {} /* Error */
 //                            ^
 //
 import self as self;
-import "main_lib.dart" as mai;
+import "main_lib.ray" as mai;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 final class ExtendsFinalClass extends mai::A {
   synthetic constructor •() → self::ExtendsFinalClass
@@ -73,6 +73,6 @@ final class B extends core::Object {
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.dart:11:46 -> InstanceConstant(const EnumImplementsFinalMixin{_Enum.index: 0, _Enum._name: "x"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///main.dart:11:6 -> ListConstant(const <EnumImplementsFinalMixin>[const EnumImplementsFinalMixin{_Enum.index: 0, _Enum._name: "x"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.ray:11:46 -> InstanceConstant(const EnumImplementsFinalMixin{_Enum.index: 0, _Enum._name: "x"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///main.ray:11:6 -> ListConstant(const <EnumImplementsFinalMixin>[const EnumImplementsFinalMixin{_Enum.index: 0, _Enum._name: "x"}])
 Extra constant evaluation: evaluated: 7, effectively constant: 2

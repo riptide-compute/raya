@@ -7,11 +7,11 @@
     {
       "name": "sourcemaps",
       "kind": "Chain",
-      "source": "sourcemaps_suite.dart",
+      "source": "sourcemaps_suite.ray",
       "root": "testfiles",
       "status": "sourcemaps.status",
       "pattern": [
-        "\\.dart$",
+        "\\.ray$",
         "\\.unformatteddart$"
       ],
       "exclude": []
@@ -19,22 +19,22 @@
     {
       "name": "stacktrace",
       "kind": "Chain",
-      "source": "stacktrace_suite.dart",
+      "source": "stacktrace_suite.ray",
       "root": "stacktrace_testfiles",
       "status": "stacktrace.status",
       "pattern": [
-        "\\.dart$"
+        "\\.ray$"
       ],
       "exclude": []
     },
     {
       "name": "stacktrace_ddc_library_bundle",
       "kind": "Chain",
-      "source": "stacktrace_ddc_library_bundle_suite.dart",
+      "source": "stacktrace_ddc_library_bundle_suite.ray",
       "root": "stacktrace_testfiles",
       "status": "stacktrace_ddc_library_bundle.status",
       "pattern": [
-        "\\.dart$"
+        "\\.ray$"
       ],
       "exclude": []
     }

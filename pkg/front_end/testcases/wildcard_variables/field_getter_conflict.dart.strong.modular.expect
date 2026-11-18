@@ -2,10 +2,10 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/wildcard_variables/field_getter_conflict.dart:7:14: Error: '_' is already declared in this scope.
+// pkg/front_end/testcases/wildcard_variables/field_getter_conflict.ray:7:14: Error: '_' is already declared in this scope.
 //   static int _ = 1;
 //              ^
-// pkg/front_end/testcases/wildcard_variables/field_getter_conflict.dart:6:18: Context: Previous declaration of '_'.
+// pkg/front_end/testcases/wildcard_variables/field_getter_conflict.ray:6:18: Context: Previous declaration of '_'.
 //   static int get _ => 1;
 //                  ^
 //

@@ -8,41 +8,41 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "b.dart";
+      main.ray: |
+        import "b.ray";
         main() {
           print("Hello no. 0");
           b();
         }
-      b.dart: |
+      b.ray: |
         b() {
           print("b");
         }
     expectedLibraryCount: 2
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     invalidate:
-      - b.dart
+      - b.ray
     sources:
-      main.dart: |
-        import "b.dart";
+      main.ray: |
+        import "b.ray";
         main() {
           print("Hello no. 0");
           b();
         }
     expectedLibraryCount: 1
     advancedInvalidation: outlineChange
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     checkInvalidatedFiles: false
     worldType: updated
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import "b.dart";
+      main.ray: |
+        import "b.ray";
         main() {
           print("Hello no. 1");
           b();
@@ -50,15 +50,15 @@ worlds:
     expectedLibraryCount: 1
     advancedInvalidation: problemsInLibrary
 
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     checkInvalidatedFiles: false
     worldType: updated
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import "b.dart";
+      main.ray: |
+        import "b.ray";
         main() {
           print("Hello no. 1");
           b();

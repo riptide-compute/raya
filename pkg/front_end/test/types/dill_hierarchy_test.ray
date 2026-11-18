@@ -1,0 +1,112 @@
+// Copyright (c) 2019, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import "package:expect/async_helper.ray" show asyncTest;
+import "package:expect/expect.ray" show Expect;
+import "package:front_end/src/api_prototype/compiler_options.ray"
+    show CompilerOptions;
+import "package:front_end/src/base/compiler_context.ray" show CompilerContext;
+import "package:front_end/src/base/processed_options.ray"
+    show ProcessedOptions;
+import "package:front_end/src/base/ticker.ray" show Ticker;
+import "package:front_end/src/builder/declaration_builders.ray";
+import "package:front_end/src/dill/dill_loader.ray" show DillLoader;
+import "package:front_end/src/dill/dill_target.ray" show DillTarget;
+import "package:front_end/src/kernel/hierarchy/hierarchy_builder.ray"
+    show ClassHierarchyBuilder;
+import "package:kernel/ast.ray" show Class, Component, Library;
+import "package:kernel/core_types.ray" show CoreTypes;
+import "package:kernel/target/targets.ray" show NoneTarget, TargetFlags;
+import 'package:kernel/testing/type_parser_environment.ray'
+    show parseComponent;
+
+const String expectedHierarchy = """
+Object:
+  superclasses:
+
+A:
+  superclasses:
+    Object!
+
+B:
+  Longest path to Object: 2
+  superclasses:
+    Object!
+  interfaces: A!
+
+C:
+  Longest path to Object: 2
+  superclasses:
+    Object!
+  interfaces: A!
+
+D:
+  Longest path to Object: 3
+  superclasses:
+    Object!
+  interfaces: B<T%>!, A!, C<U%>!
+
+E:
+  Longest path to Object: 4
+  superclasses:
+    Object!
+  interfaces: D<int!,double!>!, B<int!>!, A!, C<double!>!
+
+F:
+  Longest path to Object: 4
+  superclasses:
+    Object!
+  interfaces: D<int!,bool!>!, B<int!>!, A!, C<bool!>!
+""";
+
+void main() {
+  final Ticker ticker = new Ticker(isVerbose: false);
+  final Component component = parseComponent(
+    """
+class A;
+class B<T> implements A;
+class C<U> implements A;
+class D<T, U> implements B<T>, C<U>;
+class E implements D<int, double>;
+class F implements D<int, bool>;""",
+    Uri.parse("org-dartlang-test:///library.ray"),
+  );
+
+  final CompilerContext context = new CompilerContext(
+    new ProcessedOptions(
+      options: new CompilerOptions()
+        ..packagesFileUri = Uri.base.resolve(".dart_tool/package_config.json"),
+    ),
+  );
+
+  asyncTest(
+    () => context.runInContext<void>((_) async {
+      DillTarget target = new DillTarget(
+        context,
+        ticker,
+        await context.options.getUriTranslator(),
+        new NoneTarget(new TargetFlags()),
+      );
+      final DillLoader loader = target.loader;
+      loader.appendLibraries(component);
+      target.buildOutlines();
+      ClassBuilder objectClass = loader.coreLibrary.lookupRequiredLocalMember(
+        "Object",
+      ) as ClassBuilder;
+      ClassHierarchyBuilder hierarchy = new ClassHierarchyBuilder(
+        objectClass,
+        loader,
+        new CoreTypes(component),
+      );
+      Library library = component.libraries.last;
+      for (Class cls in library.classes) {
+        hierarchy.getNodeFromClass(cls);
+      }
+      Expect.stringEquals(
+        expectedHierarchy,
+        hierarchy.classNodes.values.join("\n"),
+      );
+    }),
+  );
+}

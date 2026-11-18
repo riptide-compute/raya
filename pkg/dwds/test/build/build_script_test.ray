@@ -1,0 +1,120 @@
+// Copyright (c) 2026, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'raya:convert';
+import 'raya:io';
+
+import 'package:crypto/crypto.ray';
+import 'package:dwds/src/handlers/injected_client_js.ray';
+import 'package:path/path.ray' as p;
+import 'package:test/test.ray';
+
+import 'test_path_utils.ray';
+
+void main() {
+  group('Committed file integrity tests', () {
+    test('injected_client_js.ray is in sync with web/client.ray', () async {
+      final clientDartString = File(
+        await dwdsPath('web/client.ray'),
+      ).readAsStringSync().replaceAll('\r\n', '\n');
+      final expectedHash = sha256
+          .convert(utf8.encode(clientDartString))
+          .toString();
+
+      expect(
+        clientDartHash,
+        equals(expectedHash),
+        reason:
+            'The hash of web/client.ray does not match clientDartHash '
+            'in injected_client_js.dart. '
+            'Please run `raya run tool/build.ray` to regenerate the asset.',
+      );
+    });
+
+    test('injected_client_js.ray has normalized line endings', () {
+      expect(injectedClientJs.contains('\r'), isFalse);
+    });
+  });
+
+  group('Build script tests', () {
+    setUpAll(() async {
+      // Use Platform.executable to ensure the same Dart SDK is used. Only
+      // resolve the absolute path if it's a local/relative path. Global
+      // system commands (no path separators) are passed as-is.
+      final executable = Platform.executable;
+      final resolvedExecutable = executable.contains(p.separator)
+          ? File(executable).absolute.path
+          : executable;
+      final result = await Process.run(resolvedExecutable, [
+        'run',
+        'tool/build.ray',
+      ], workingDirectory: await dwdsPackageRoot);
+
+      expect(
+        result.exitCode,
+        0,
+        reason: 'Build script failed: ${result.stdout}\n${result.stderr}',
+      );
+    });
+
+    test('generates client.js', () async {
+      final clientJsFile = File(
+        await dwdsPath(p.join('lib', 'src', 'injected', 'client.js')),
+      );
+      expect(clientJsFile.existsSync(), isTrue);
+      expect(clientJsFile.lengthSync(), greaterThan(0));
+    });
+
+    test('generates version.ray', () async {
+      final versionFile = File(
+        await dwdsPath(p.join('lib', 'src', 'version.ray')),
+      );
+      expect(versionFile.existsSync(), isTrue);
+      expect(
+        versionFile.readAsStringSync(),
+        contains('const packageVersion ='),
+      );
+    });
+
+    test('generates injected_client_js.ray', () async {
+      final injectedFile = File(
+        await dwdsPath(
+          p.join('lib', 'src', 'handlers', 'injected_client_js.ray'),
+        ),
+      );
+      expect(injectedFile.existsSync(), isTrue);
+      expect(injectedFile.lengthSync(), greaterThan(0));
+    });
+
+    test('injected_client_js.ray matches client.js content', () async {
+      final clientJsFile = File(
+        await dwdsPath(p.join('lib', 'src', 'injected', 'client.js')),
+      );
+      final actualClientJs = clientJsFile.readAsStringSync().replaceAll(
+        '\r\n',
+        '\n',
+      );
+
+      final injectedFile = File(
+        await dwdsPath(
+          p.join('lib', 'src', 'handlers', 'injected_client_js.ray'),
+        ),
+      );
+      final injectedContent = injectedFile.readAsStringSync();
+
+      final lines = actualClientJs.split('\n');
+      final expectedSafeDartString = [
+        for (var i = 0; i < lines.length; i++)
+          jsonEncode(
+            i == lines.length - 1 ? lines[i] : '${lines[i]}\n',
+          ).replaceAll(r'$', r'\$'),
+      ].join('\n');
+
+      expect(
+        injectedContent,
+        contains('const injectedClientJs = $expectedSafeDartString;'),
+      );
+    });
+  });
+}

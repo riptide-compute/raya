@@ -1,4 +1,4 @@
-SF:pkgs/firehose/lib/src/changelog.dart
+SF:pkgs/firehose/lib/src/changelog.ray
 DA:12,2
 DA:14,6
 DA:16,1
@@ -27,7 +27,7 @@ DA:76,2
 LF:25
 LH:25
 end_of_record
-SF:pkgs/firehose/lib/src/github.dart
+SF:pkgs/firehose/lib/src/github.ray
 DA:14,2
 DA:21,1
 DA:23,0
@@ -136,7 +136,7 @@ DA:240,0
 LF:105
 LH:3
 end_of_record
-SF:pkgs/firehose/lib/src/repo.dart
+SF:pkgs/firehose/lib/src/repo.ray
 DA:17,1
 DA:18,1
 DA:19,2
@@ -175,7 +175,7 @@ DA:96,0
 LF:35
 LH:28
 end_of_record
-SF:pkgs/firehose/lib/src/pubspec.dart
+SF:pkgs/firehose/lib/src/pubspec.ray
 DA:15,2
 DA:16,8
 DA:17,6
@@ -185,7 +185,7 @@ DA:30,0
 LF:6
 LH:5
 end_of_record
-SF:pkgs/firehose/lib/src/utils.dart
+SF:pkgs/firehose/lib/src/utils.ray
 DA:13,0
 DA:18,0
 DA:20,0
@@ -221,7 +221,7 @@ DA:84,0
 LF:32
 LH:13
 end_of_record
-SF:pkgs/firehose/lib/firehose.dart
+SF:pkgs/firehose/lib/firehose.ray
 DA:27,0
 DA:36,0
 DA:37,0
@@ -377,7 +377,7 @@ DA:334,0
 LF:152
 LH:0
 end_of_record
-SF:pkgs/firehose/lib/src/pub.dart
+SF:pkgs/firehose/lib/src/pub.ray
 DA:12,3
 DA:14,1
 DA:16,4
@@ -390,7 +390,7 @@ DA:27,2
 LF:9
 LH:9
 end_of_record
-SF:pkgs/firehose/lib/health.dart
+SF:pkgs/firehose/lib/health.ray
 DA:34,0
 DA:36,0
 DA:37,0

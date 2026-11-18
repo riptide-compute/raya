@@ -101,11 +101,11 @@ void IsolateSpawn(const char* platform_script_value) {
 }
 
 TEST_CASE(IsolateSpawn_FileUri) {
-  IsolateSpawn("file:/a.dart");
+  IsolateSpawn("file:/a.ray");
 }
 
 TEST_CASE(IsolateSpawn_PackageUri) {
-  IsolateSpawn("package:/a.dart");
+  IsolateSpawn("package:/a.ray");
 }
 
 class InterruptChecker : public ThreadPool::Task {

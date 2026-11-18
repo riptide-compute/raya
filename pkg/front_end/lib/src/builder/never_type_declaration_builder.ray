@@ -1,0 +1,56 @@
+// Copyright (c) 2019, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:kernel/ast.ray' show DartType, Nullability;
+import 'package:kernel/class_hierarchy.ray';
+
+import '../base/uris.ray';
+import 'declaration_builders.ray';
+import 'library_builder.ray';
+import 'nullability_builder.ray';
+import 'type_builder.ray';
+
+class NeverTypeDeclarationBuilder extends BuiltinTypeDeclarationBuilder {
+  final LibraryBuilder coreLibrary;
+
+  new(DartType type, this.coreLibrary, int charOffset)
+    : super("Never", type, coreLibrary, charOffset) {
+    assert(coreLibrary.importUri == dartCore);
+  }
+
+  @override
+  DartType buildAliasedType(
+    LibraryBuilder library,
+    NullabilityBuilder nullabilityBuilder,
+    List<TypeBuilder>? arguments,
+    TypeUse typeUse,
+    Uri fileUri,
+    int charOffset,
+    ClassHierarchyBase? hierarchy, {
+    required bool hasExplicitTypeArguments,
+  }) {
+    return type.withDeclaredNullability(nullabilityBuilder.build());
+  }
+
+  @override
+  // Coverage-ignore(suite): Not run.
+  DartType buildAliasedTypeWithBuiltArguments(
+    LibraryBuilder library,
+    Nullability nullability,
+    List<DartType> arguments,
+    TypeUse typeUse,
+    Uri fileUri,
+    int charOffset, {
+    required bool hasExplicitTypeArguments,
+  }) {
+    return type.withDeclaredNullability(nullability);
+  }
+
+  @override
+  Nullability computeNullabilityWithArguments(
+    List<TypeBuilder>? typeArguments, {
+    required Map<TypeParameterBuilder, TraversalState>
+    typeParametersTraversalState,
+  }) => Nullability.nonNullable;
+}

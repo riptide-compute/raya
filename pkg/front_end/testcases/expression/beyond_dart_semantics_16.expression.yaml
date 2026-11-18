@@ -5,9 +5,9 @@
 # Late final field has a setter.
 
 sources:
-  main.dart: |
+  main.ray: |
     import 'raya:developer';
-    import 'lib.dart';
+    import 'lib.ray';
 
     class _A extends B {
       void foo() {
@@ -19,8 +19,8 @@ sources:
     void main() {
       _A().foo();
     }
-  lib.dart: |
-    import 'main.dart';
+  lib.ray: |
+    import 'main.ray';
     class B {
       late final int? _a;
     }
@@ -34,6 +34,6 @@ position: "#_A"
 method: "foo"
 static: false
 offset: 85
-scriptUri: main.dart
+scriptUri: main.ray
 expression: |
   _a = 42

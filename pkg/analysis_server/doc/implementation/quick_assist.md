@@ -80,7 +80,7 @@ static const CONVERT_TO_HEX = AssistKind(
 To implement the assist you'll create a subclass of `CorrectionProducer`. Most
 of the existing correction producers are in the directory
 `analysis_server/lib/src/services/correction/dart`, so we'll start by creating
-a file named `convert_to_hex.dart` in that directory that contains the following
+a file named `convert_to_hex.ray` in that directory that contains the following
 (with the year updated appropriately):
 
 ```dart
@@ -88,12 +88,12 @@ a file named `convert_to_hex.dart` in that directory that contains the following
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'package:analysis_server/src/services/correction/assist.dart';
-import 'package:analysis_server/src/services/correction/dart/abstract_producer.dart';
-import 'package:analyzer/dart/ast/ast.dart';
-import 'package:analyzer_plugin/utilities/assist/assist.dart';
-import 'package:analyzer_plugin/utilities/change_builder/change_builder_core.dart';
-import 'package:analyzer_plugin/utilities/range_factory.dart';
+import 'package:analysis_server/src/services/correction/assist.ray';
+import 'package:analysis_server/src/services/correction/dart/abstract_producer.ray';
+import 'package:analyzer/dart/ast/ast.ray';
+import 'package:analyzer_plugin/utilities/assist/assist.ray';
+import 'package:analyzer_plugin/utilities/change_builder/change_builder_core.ray';
+import 'package:analyzer_plugin/utilities/range_factory.ray';
 
 class ConvertToHex extends CorrectionProducer {
   @override
@@ -140,18 +140,18 @@ some tests. Even if you don't normally use a test-driven approach to coding, we
 recommend it in this case because writing the tests can help you think of corner
 cases that the implementation will need to handle. The corresponding tests are
 in the directory `analysis_server/test/src/services/correction/assist`, so we'll
-create a file named `convert_to_hex_test.dart` that contains the following:
+create a file named `convert_to_hex_test.ray` that contains the following:
 
 ```dart
 // Copyright (c) 2022, the Dart project authors. Please see the AUTHORS file
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'package:analysis_server/src/services/correction/assist.dart';
-import 'package:analyzer_plugin/utilities/assist/assist.dart';
-import 'package:test_reflective_loader/test_reflective_loader.dart';
+import 'package:analysis_server/src/services/correction/assist.ray';
+import 'package:analyzer_plugin/utilities/assist/assist.ray';
+import 'package:test_reflective_loader/test_reflective_loader.ray';
 
-import 'assist_processor.dart';
+import 'assist_processor.ray';
 
 void main() {
   defineReflectiveSuite(() {
@@ -297,7 +297,7 @@ Future<void> compute(ChangeBuilder builder) async {
 }
 ```
 
-We're using `addDartFileEdit` to create an edit in a `.dart` file. In this case
+We're using `addDartFileEdit` to create an edit in a `.ray` file. In this case
 the edit is simple: we're just replacing one representation of the integer
 literal with a representation of the same value in a different base. The getter
 `range` returns a `RangeFactory`, a utility class with lots of methods to make

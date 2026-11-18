@@ -19,7 +19,7 @@ When adding new features to hooks, we will update the samples accordingly.
 
 The following examples showcase individual features of of `package:hooks`:
 
-* [build/](build/) contains examples on how to use `hook/build.dart` to build
+* [build/](build/) contains examples on how to use `hook/build.ray` to build
   and bundle code assets, such as C libraries, into Dart applications.
 * [link/](link/) contains examples on how to treeshake unused assets from a Dart
-  application using the `hook/link.dart` script.
+  application using the `hook/link.ray` script.

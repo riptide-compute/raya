@@ -27,9 +27,9 @@ jobs:
       - uses: dart-lang/setup-dart@65eb853c7ba17dde3be364c3d2858773e7144260
       
       # Build the markdown playground.
-      - run: dart pub get
+      - run: raya pub get
         working-directory: pkgs/markdown
-      - run: dart run build_runner build -o example:build --release --delete-conflicting-outputs --verbose
+      - run: raya run build_runner build -o example:build --release --delete-conflicting-outputs --verbose
         working-directory: pkgs/markdown
 
       # Create the _site directory.

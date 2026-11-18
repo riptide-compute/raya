@@ -2,110 +2,110 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extension_types/implements_conflicts.dart:64:12: Error: The setter conflicts with declaration 'method4'.
+// pkg/front_end/testcases/extension_types/implements_conflicts.ray:64:12: Error: The setter conflicts with declaration 'method4'.
 //   void set method4(int value) {} /* Error */
 //            ^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts.dart:63:8: Context: Conflicting declaration 'method4'.
+// pkg/front_end/testcases/extension_types/implements_conflicts.ray:63:8: Context: Conflicting declaration 'method4'.
 //   void method4() {} /* Error */
 //        ^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements_conflicts.dart:7:16: Error: The extension type 'ExtensionType1a' can't inherit the member 'method1' as both an extension type member and a non-extension type member.
+// pkg/front_end/testcases/extension_types/implements_conflicts.ray:7:16: Error: The extension type 'ExtensionType1a' can't inherit the member 'method1' as both an extension type member and a non-extension type member.
 // Try declaring a member 'method1' in 'ExtensionType1a' to resolve the conflict.
 // extension type ExtensionType1a(ClassA c) /* Error */
 //                ^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:10:8: Context: This is the inherited extension type member.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:10:8: Context: This is the inherited extension type member.
 //   void method1() {
 //        ^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:6:8: Context: This is the inherited non-extension type member.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:6:8: Context: This is the inherited non-extension type member.
 //   void method1() {}
 //        ^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements_conflicts.dart:15:16: Error: The extension type 'ExtensionType2a' can't inherit the member 'method1' as both an extension type member and a non-extension type member.
+// pkg/front_end/testcases/extension_types/implements_conflicts.ray:15:16: Error: The extension type 'ExtensionType2a' can't inherit the member 'method1' as both an extension type member and a non-extension type member.
 // Try declaring a member 'method1' in 'ExtensionType2a' to resolve the conflict.
 // extension type ExtensionType2a(ClassC c) /* Error */
 //                ^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:10:8: Context: This is one of the inherited extension type members.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:10:8: Context: This is one of the inherited extension type members.
 //   void method1() {
 //        ^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:24:8: Context: This is one of the inherited extension type members.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:24:8: Context: This is one of the inherited extension type members.
 //   void method1() {
 //        ^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:30:8: Context: This is the inherited non-extension type member.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:30:8: Context: This is the inherited non-extension type member.
 //   void method1() {}
 //        ^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements_conflicts.dart:23:16: Error: The extension type 'ExtensionType3a' can't inherit the member 'method1' as both an extension type member and a non-extension type member.
+// pkg/front_end/testcases/extension_types/implements_conflicts.ray:23:16: Error: The extension type 'ExtensionType3a' can't inherit the member 'method1' as both an extension type member and a non-extension type member.
 // Try declaring a member 'method1' in 'ExtensionType3a' to resolve the conflict.
 // extension type ExtensionType3a(ClassC c) /* Error */
 //                ^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:10:8: Context: This is the inherited extension type member.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:10:8: Context: This is the inherited extension type member.
 //   void method1() {
 //        ^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:6:8: Context: This is one of the inherited non-extension type members.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:6:8: Context: This is one of the inherited non-extension type members.
 //   void method1() {}
 //        ^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:20:8: Context: This is one of the inherited non-extension type members.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:20:8: Context: This is one of the inherited non-extension type members.
 //   void method1() {}
 //        ^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements_conflicts.dart:31:16: Error: The extension type 'ExtensionType4a' can't inherit the member 'method1' from more than one extension type.
+// pkg/front_end/testcases/extension_types/implements_conflicts.ray:31:16: Error: The extension type 'ExtensionType4a' can't inherit the member 'method1' from more than one extension type.
 // Try declaring a member 'method1' in 'ExtensionType4a' to resolve the conflict.
 // extension type ExtensionType4a(ClassC c) /* Error */
 //                ^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:10:8: Context: This is one of the inherited extension type members.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:10:8: Context: This is one of the inherited extension type members.
 //   void method1() {
 //        ^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:24:8: Context: This is one of the inherited extension type members.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:24:8: Context: This is one of the inherited extension type members.
 //   void method1() {
 //        ^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements_conflicts.dart:67:16: Error: Can't inherit members that conflict with each other.
+// pkg/front_end/testcases/extension_types/implements_conflicts.ray:67:16: Error: Can't inherit members that conflict with each other.
 // extension type ExtensionType9a(ClassJK n) /* Error */
 //                ^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:76:8: Context: This is one inherited member.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:76:8: Context: This is one inherited member.
 //   void method4() {}
 //        ^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:80:12: Context: This is the other inherited member.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:80:12: Context: This is the other inherited member.
 //   void set method4(int value) {}
 //            ^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements_conflicts.dart:76:16: Error: Can't inherit members that conflict with each other.
+// pkg/front_end/testcases/extension_types/implements_conflicts.ray:76:16: Error: Can't inherit members that conflict with each other.
 // extension type ExtensionType10a(ClassJK i) /* Error */
 //                ^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:86:8: Context: This is one inherited member.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:86:8: Context: This is one inherited member.
 //   void method4() {}
 //        ^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:90:12: Context: This is the other inherited member.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:90:12: Context: This is the other inherited member.
 //   void set method4(int value) {}
 //            ^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements_conflicts.dart:42:16: Error: Extension type 'ExtensionType6a' inherits multiple members named 'method2' with incompatible signatures.
+// pkg/front_end/testcases/extension_types/implements_conflicts.ray:42:16: Error: Extension type 'ExtensionType6a' inherits multiple members named 'method2' with incompatible signatures.
 // Try adding a declaration of 'method2' to 'ExtensionType6a'.
 // extension type ExtensionType6a(ClassF c) /* Error */
 //                ^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:46:5: Context: This is one of the inherited members.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:46:5: Context: This is one of the inherited members.
 //   A method2() => new A();
 //     ^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:50:5: Context: This is one of the inherited members.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:50:5: Context: This is one of the inherited members.
 //   B method2() => new B();
 //     ^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements_conflicts.dart:49:16: Error: Extension type 'ExtensionType7a' inherits multiple members named 'method2' with incompatible signatures.
+// pkg/front_end/testcases/extension_types/implements_conflicts.ray:49:16: Error: Extension type 'ExtensionType7a' inherits multiple members named 'method2' with incompatible signatures.
 // Try adding a declaration of 'method2' to 'ExtensionType7a'.
 // extension type ExtensionType7a(ClassF c) /* Error */
 //                ^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:46:5: Context: This is one of the inherited members.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:46:5: Context: This is one of the inherited members.
 //   A method2() => new A();
 //     ^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:50:5: Context: This is one of the inherited members.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:50:5: Context: This is one of the inherited members.
 //   B method2() => new B();
 //     ^^^^^^^
 //
 import self as self;
-import "implements_conflicts_lib.dart" as imp;
+import "implements_conflicts_lib.ray" as imp;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///implements_conflicts_lib.dart";
+import "org-dartlang-testcase:///implements_conflicts_lib.ray";
 
 extension type ExtensionType1a(imp::ClassA c) implements imp::ClassA, imp::ExtensionTypeA% /* erasure=imp::ClassA, declared=! */ {
   abstract extension-type-member representation-field get c() → imp::ClassA;
@@ -519,24 +519,24 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:83:16: Error: Can't inherit members that conflict with each other.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:83:16: Error: Can't inherit members that conflict with each other.
 // abstract class ClassJK implements ClassJ, ClassK {}
 //                ^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:76:8: Context: This is one inherited member.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:76:8: Context: This is one inherited member.
 //   void method4() {}
 //        ^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:80:12: Context: This is the other inherited member.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:80:12: Context: This is the other inherited member.
 //   void set method4(int value) {}
 //            ^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:121:16: Error: The extension type 'ExtensionTypeLN' can't inherit the member 'property' as both an extension type member and a non-extension type member.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:121:16: Error: The extension type 'ExtensionTypeLN' can't inherit the member 'property' as both an extension type member and a non-extension type member.
 // Try declaring a member 'property' in 'ExtensionTypeLN' to resolve the conflict.
 // extension type ExtensionTypeLN(ClassLN i) implements ClassLN, ExtensionTypeN {}
 //                ^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:118:12: Context: This is the inherited extension type member.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:118:12: Context: This is the inherited extension type member.
 //   void set property(int value) {}
 //            ^^^^^^^^
-// pkg/front_end/testcases/extension_types/implements_conflicts_lib.dart:112:12: Context: This is the inherited non-extension type member.
+// pkg/front_end/testcases/extension_types/implements_conflicts_lib.ray:112:12: Context: This is the inherited non-extension type member.
 //   void set property(int value) {}
 //            ^^^^^^^^
 //

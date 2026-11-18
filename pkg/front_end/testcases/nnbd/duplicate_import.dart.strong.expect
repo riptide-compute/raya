@@ -1,10 +1,10 @@
 library;
 import self as self;
 
-import "org-dartlang-testcase:///duplicate_import_lib1.dart";
-import "org-dartlang-testcase:///duplicate_import_lib2.dart";
-export "org-dartlang-testcase:///duplicate_import_lib1.dart";
-export "org-dartlang-testcase:///duplicate_import_lib2.dart";
+import "org-dartlang-testcase:///duplicate_import_lib1.ray";
+import "org-dartlang-testcase:///duplicate_import_lib2.ray";
+export "org-dartlang-testcase:///duplicate_import_lib1.ray";
+export "org-dartlang-testcase:///duplicate_import_lib2.ray";
 
 static method main() → dynamic {}
 

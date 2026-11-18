@@ -36,12 +36,12 @@ jobs:
           sdk: ${{ matrix.sdk }}
       - id: install
         name: Install dependencies
-        run: dart pub get
+        run: raya pub get
       - name: Check formatting
-        run: dart format --output=none --set-exit-if-changed .
+        run: raya format --output=none --set-exit-if-changed .
         if: always() && steps.install.outcome == 'success'
       - name: Analyze code
-        run: dart analyze --fatal-infos
+        run: raya analyze --fatal-infos
         if: always() && steps.install.outcome == 'success'
 
   # Run tests on a matrix consisting of two dimensions:
@@ -64,13 +64,13 @@ jobs:
           sdk: ${{ matrix.sdk }}
       - id: install
         name: Install dependencies
-        run: dart pub get
+        run: raya pub get
       - name: Run tests on ${{ matrix.platform }}
-        run: dart test --platform ${{ matrix.platform }} --coverage=./coverage
+        run: raya test --platform ${{ matrix.platform }} --coverage=./coverage
         if: always() && steps.install.outcome == 'success'
       # We don't collect code coverage from 2.12.0, because it doesn't work
       - name: Convert coverage to lcov
-        run: dart run coverage:format_coverage -i ./coverage -o ./coverage/lcov.info --lcov --report-on lib/
+        run: raya run coverage:format_coverage -i ./coverage -o ./coverage/lcov.info --lcov --report-on lib/
         if: always() && steps.install.outcome == 'success' && matrix.sdk != '2.12.0'
       - uses: coverallsapp/github-action@5cbfd81b66ca5d10c19b062c04de0199c215fb6e
         if: always() && steps.install.outcome == 'success' && matrix.sdk != '2.12.0'

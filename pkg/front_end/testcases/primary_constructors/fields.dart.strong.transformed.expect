@@ -2,20 +2,20 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/primary_constructors/fields.dart:14:6: Error: The setter 'b' isn't defined for the type 'C1'.
-//  - 'C1' is from 'pkg/front_end/testcases/primary_constructors/fields.dart'.
+// pkg/front_end/testcases/primary_constructors/fields.ray:14:6: Error: The setter 'b' isn't defined for the type 'C1'.
+//  - 'C1' is from 'pkg/front_end/testcases/primary_constructors/fields.ray'.
 // Try correcting the name to the name of an existing setter, or defining a setter or field named 'b'.
 //   c1.b = '5'; // Error
 //      ^
 //
-// pkg/front_end/testcases/primary_constructors/fields.dart:15:6: Error: The getter 'c' isn't defined for the type 'C1'.
-//  - 'C1' is from 'pkg/front_end/testcases/primary_constructors/fields.dart'.
+// pkg/front_end/testcases/primary_constructors/fields.ray:15:6: Error: The getter 'c' isn't defined for the type 'C1'.
+//  - 'C1' is from 'pkg/front_end/testcases/primary_constructors/fields.ray'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named 'c'.
 //   c1.c; // Error
 //      ^
 //
-// pkg/front_end/testcases/primary_constructors/fields.dart:16:6: Error: The setter 'c' isn't defined for the type 'C1'.
-//  - 'C1' is from 'pkg/front_end/testcases/primary_constructors/fields.dart'.
+// pkg/front_end/testcases/primary_constructors/fields.ray:16:6: Error: The setter 'c' isn't defined for the type 'C1'.
+//  - 'C1' is from 'pkg/front_end/testcases/primary_constructors/fields.ray'.
 // Try correcting the name to the name of an existing setter, or defining a setter or field named 'c'.
 //   c1.c = 6.0; // Error
 //      ^
@@ -52,18 +52,18 @@ class C4 extends core::Object {
     ;
 }
 static method test(self::C1 c1) → dynamic {
-  invalid-expression "pkg/front_end/testcases/primary_constructors/fields.dart:14:6: Error: The setter 'b' isn't defined for the type 'C1'.
- - 'C1' is from 'pkg/front_end/testcases/primary_constructors/fields.dart'.
+  invalid-expression "pkg/front_end/testcases/primary_constructors/fields.ray:14:6: Error: The setter 'b' isn't defined for the type 'C1'.
+ - 'C1' is from 'pkg/front_end/testcases/primary_constructors/fields.ray'.
 Try correcting the name to the name of an existing setter, or defining a setter or field named 'b'.
   c1.b = '5'; // Error
      ^" in c1.{<unresolved>}b = "5";
-  invalid-expression "pkg/front_end/testcases/primary_constructors/fields.dart:15:6: Error: The getter 'c' isn't defined for the type 'C1'.
- - 'C1' is from 'pkg/front_end/testcases/primary_constructors/fields.dart'.
+  invalid-expression "pkg/front_end/testcases/primary_constructors/fields.ray:15:6: Error: The getter 'c' isn't defined for the type 'C1'.
+ - 'C1' is from 'pkg/front_end/testcases/primary_constructors/fields.ray'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'c'.
   c1.c; // Error
      ^" in c1{<unresolved>}.c;
-  invalid-expression "pkg/front_end/testcases/primary_constructors/fields.dart:16:6: Error: The setter 'c' isn't defined for the type 'C1'.
- - 'C1' is from 'pkg/front_end/testcases/primary_constructors/fields.dart'.
+  invalid-expression "pkg/front_end/testcases/primary_constructors/fields.ray:16:6: Error: The setter 'c' isn't defined for the type 'C1'.
+ - 'C1' is from 'pkg/front_end/testcases/primary_constructors/fields.ray'.
 Try correcting the name to the name of an existing setter, or defining a setter or field named 'c'.
   c1.c = 6.0; // Error
      ^" in c1.{<unresolved>}c = 6.0;

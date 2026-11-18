@@ -1,0 +1,3 @@
+import "bar.ray";
+
+class Foo = Object with Bar implements Baz;

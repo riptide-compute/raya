@@ -13,7 +13,7 @@
 
 - Populate the pubspec `repository` field.
 - Fixed examples in `readme.md`.
-- Added `example/example.dart`
+- Added `example/example.ray`
 - Require Dart >=2.17
 
 ## 2.0.2

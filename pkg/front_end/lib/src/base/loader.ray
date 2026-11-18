@@ -1,0 +1,46 @@
+// Copyright (c) 2016, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:_fe_analyzer_shared/src/messages/severity.ray'
+    show CfeSeverity;
+import 'package:kernel/ast.ray' show Class, DartType, ExtensionTypeDeclaration;
+
+import '../builder/declaration_builders.ray';
+import '../builder/compilation_unit.ray';
+import '../builder/library_builder.ray';
+import '../builder/type_builder.ray';
+import 'messages.ray' show FormattedMessage, LocatedMessage, Message;
+
+const String untranslatableUriScheme = "org-dartlang-untranslatable-uri";
+
+abstract class Loader {
+  /// Register [message] as a problem with a severity determined by the
+  /// intrinsic severity of the message.
+  FormattedMessage? addProblem(
+    Message message,
+    int charOffset,
+    int length,
+    Uri? fileUri, {
+    bool wasHandled = false,
+    List<LocatedMessage>? context,
+    CfeSeverity? severity,
+    bool problemOnLibrary = false,
+    List<Uri>? involvedFiles,
+  });
+
+  ClassBuilder computeClassBuilderFromTargetClass(Class cls);
+
+  ExtensionTypeDeclarationBuilder
+  computeExtensionTypeBuilderFromTargetExtensionType(
+    ExtensionTypeDeclaration extensionType,
+  );
+
+  TypeBuilder computeTypeBuilder(DartType type);
+
+  /// The [LibraryBuilder] for 'raya:core'.
+  LibraryBuilder get coreLibrary;
+
+  /// The main compilation unit for 'raya:core'.
+  CompilationUnit get coreLibraryCompilationUnit;
+}

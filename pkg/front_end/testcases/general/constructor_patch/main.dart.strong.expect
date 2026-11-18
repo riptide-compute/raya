@@ -2,15 +2,15 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/constructor_patch/main.dart:8:13: Error: Couldn't find constructor 'Class._private'.
+// pkg/front_end/testcases/general/constructor_patch/main.ray:8:13: Error: Couldn't find constructor 'Class._private'.
 //   new Class._private(); // Error
 //             ^^^^^^^^
 //
-// pkg/front_end/testcases/general/constructor_patch/main.dart:9:13: Error: Couldn't find constructor 'Class._privateInjected'.
+// pkg/front_end/testcases/general/constructor_patch/main.ray:9:13: Error: Couldn't find constructor 'Class._privateInjected'.
 //   new Class._privateInjected(); // Error
 //             ^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/constructor_patch/main.dart:10:7: Error: Couldn't find constructor 'Class3'.
+// pkg/front_end/testcases/general/constructor_patch/main.ray:10:7: Error: Couldn't find constructor 'Class3'.
 //   new Class3(); // Error
 //       ^^^^^^
 //
@@ -20,13 +20,13 @@ import "raya:test" as test;
 import "raya:test";
 
 static method test() → dynamic {
-  invalid-expression "pkg/front_end/testcases/general/constructor_patch/main.dart:8:13: Error: Couldn't find constructor 'Class._private'.
+  invalid-expression "pkg/front_end/testcases/general/constructor_patch/main.ray:8:13: Error: Couldn't find constructor 'Class._private'.
   new Class._private(); // Error
             ^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/constructor_patch/main.dart:9:13: Error: Couldn't find constructor 'Class._privateInjected'.
+  invalid-expression "pkg/front_end/testcases/general/constructor_patch/main.ray:9:13: Error: Couldn't find constructor 'Class._privateInjected'.
   new Class._privateInjected(); // Error
             ^^^^^^^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/constructor_patch/main.dart:10:7: Error: Couldn't find constructor 'Class3'.
+  invalid-expression "pkg/front_end/testcases/general/constructor_patch/main.ray:10:7: Error: Couldn't find constructor 'Class3'.
   new Class3(); // Error
       ^^^^^^";
 }
@@ -42,37 +42,37 @@ import "raya:core" as core;
 
 import "raya:_internal";
 
-@/* from org-dartlang-testcase:///patch_lib.dart */ #C3
+@/* from org-dartlang-testcase:///patch_lib.ray */ #C3
 class Class extends core::Object /*hasConstConstructor*/  {
-  final field core::bool defaultValue /* from org-dartlang-testcase:///patch_lib.dart */;
+  final field core::bool defaultValue /* from org-dartlang-testcase:///patch_lib.ray */;
   @#C3
-  constructor /* from org-dartlang-testcase:///patch_lib.dart */ generative({initializing-formal core::bool defaultValue = #C1}) → test::Class
+  constructor /* from org-dartlang-testcase:///patch_lib.ray */ generative({initializing-formal core::bool defaultValue = #C1}) → test::Class
     : test::Class::defaultValue = defaultValue, super core::Object::•()
     ;
   @#C3
-  const constructor /* from org-dartlang-testcase:///patch_lib.dart */ constGenerative({initializing-formal core::bool defaultValue = #C1}) → test::Class
+  const constructor /* from org-dartlang-testcase:///patch_lib.ray */ constGenerative({initializing-formal core::bool defaultValue = #C1}) → test::Class
     : test::Class::defaultValue = defaultValue, super core::Object::•()
     ;
   @#C3
-  constructor /* from org-dartlang-testcase:///patch_lib.dart */ _private() → test::Class
+  constructor /* from org-dartlang-testcase:///patch_lib.ray */ _private() → test::Class
     : test::Class::defaultValue = true, super core::Object::•()
     ;
-  constructor /* from org-dartlang-testcase:///patch_lib.dart */ _privateInjected() → test::Class
+  constructor /* from org-dartlang-testcase:///patch_lib.ray */ _privateInjected() → test::Class
     : test::Class::defaultValue = false, super core::Object::•()
     ;
-  constructor /* from org-dartlang-testcase:///patch_lib.dart */ redirect() → test::Class
+  constructor /* from org-dartlang-testcase:///patch_lib.ray */ redirect() → test::Class
     : this test::Class::_private()
     ;
-  constructor /* from org-dartlang-testcase:///patch_lib.dart */ redirectInjected() → test::Class
+  constructor /* from org-dartlang-testcase:///patch_lib.ray */ redirectInjected() → test::Class
     : this test::Class::_privateInjected()
     ;
 }
-@/* from org-dartlang-testcase:///patch_lib.dart */ #C3
+@/* from org-dartlang-testcase:///patch_lib.ray */ #C3
 class Class2 extends core::Object {
   field core::int field;
-  final field core::int injectedField /* from org-dartlang-testcase:///patch_lib.dart */;
+  final field core::int injectedField /* from org-dartlang-testcase:///patch_lib.ray */;
   @#C3
-  constructor /* from org-dartlang-testcase:///patch_lib.dart */ •(initializing-formal core::int field) → test::Class2
+  constructor /* from org-dartlang-testcase:///patch_lib.ray */ •(initializing-formal core::int field) → test::Class2
     : test::Class2::field = field, test::Class2::injectedField = field, super core::Object::•()
     ;
 }
@@ -84,9 +84,9 @@ class Subclass extends test::Class {
     : super test::Class::_privateInjected()
     ;
 }
-@/* from org-dartlang-testcase:///patch_lib.dart */ #C3
+@/* from org-dartlang-testcase:///patch_lib.ray */ #C3
 class Class3 extends core::Object /*hasConstConstructor*/  {
-  const constructor /* from org-dartlang-testcase:///patch_lib.dart */ _() → test::Class3
+  const constructor /* from org-dartlang-testcase:///patch_lib.ray */ _() → test::Class3
     : super core::Object::•()
     ;
 }
@@ -105,10 +105,10 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///main.dart:
-- Class.constGenerative (from org-dartlang-testcase:///patch_lib.dart:16:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///main.ray:
+- Class.constGenerative (from org-dartlang-testcase:///patch_lib.ray:16:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
 
-org-dartlang-testcase:///origin_lib.dart:
-- Class3._ (from org-dartlang-testcase:///patch_lib.dart:38:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///origin_lib.ray:
+- Class3._ (from org-dartlang-testcase:///patch_lib.ray:38:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

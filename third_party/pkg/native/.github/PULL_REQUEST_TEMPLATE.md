@@ -13,7 +13,7 @@ Thanks for filing a pull request!
 ## PR Checklist
 
 - [ ] I’ve reviewed the [contributor guide](https://github.com/dart-lang/native/blob/main/CONTRIBUTING.md) and applied the relevant portions to this PR.
-- [ ] I've run `dart tool/ci.dart --all` locally and resolved all issues identified. This ensures the PR is formatted, has no lint errors, and ran all code generators. This applies to the packages part of the toplevel `pubspec.yaml` workspace.
+- [ ] I've run `dart tool/ci.ray --all` locally and resolved all issues identified. This ensures the PR is formatted, has no lint errors, and ran all code generators. This applies to the packages part of the toplevel `pubspec.yaml` workspace.
 - [ ] All existing and new tests are passing. I added new tests to check the change I am making.
 - [ ] The PR is actually solving the issue. PRs that don't solve the issue will be closed. Please be respectful of the maintainers' time. If it's not clear what the issue is, feel free to ask questions on the GitHub issue before submitting a PR.
 - [ ] I have updated `CHANGELOG.md` for the relevant packages. (Not needed for small changes such as doc typos).

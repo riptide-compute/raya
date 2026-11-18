@@ -18,7 +18,7 @@ enum ErrorKind {
 
   /// This error code can be used to support non-compliant (with respect to
   /// Dart Language Specification) Dart VM native clauses. See
-  /// [dart_vm_native.dart].
+  /// [dart_vm_native.ray].
   ExpectedClassBodyToSkip,
 
   ExpectedDeclaration,
@@ -77,7 +77,7 @@ enum ErrorKind {
 
   /// This error code can be used to support non-compliant (with respect to
   /// Dart Language Specification) Dart VM native clauses. See
-  /// [dart_vm_native.dart].
+  /// [dart_vm_native.ray].
   ExpectedClassBodyToSkip,
 
   ExpectedDeclaration,

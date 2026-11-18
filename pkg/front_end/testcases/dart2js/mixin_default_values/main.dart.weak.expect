@@ -1,10 +1,10 @@
 library;
 import self as self;
-import "b_lib.dart" as b_l;
-import "a_lib.dart" as a_l;
+import "b_lib.ray" as b_l;
+import "a_lib.ray" as a_l;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///b_lib.dart";
+import "org-dartlang-testcase:///b_lib.ray";
 
 static method main() → dynamic {
   b_l::B bInst = new b_l::B::•();
@@ -19,11 +19,11 @@ static method expect(dynamic expected, dynamic actual) → dynamic {
 library;
 import self as b_l;
 import "raya:core" as core;
-import "a_lib.dart" as a_l;
-import "m_lib.dart" as m_l;
+import "a_lib.ray" as a_l;
+import "m_lib.ray" as m_l;
 
-import "org-dartlang-testcase:///a_lib.dart";
-import "org-dartlang-testcase:///m_lib.dart";
+import "org-dartlang-testcase:///a_lib.ray";
+import "org-dartlang-testcase:///m_lib.ray";
 
 class B extends b_l::_B&A&M {
   constructor •({core::double d = #C1}) → b_l::B
@@ -45,9 +45,9 @@ abstract class _B&A&M = a_l::A with m_l::M /*isAnonymousMixin*/  {
 
 library;
 import self as m_l;
-import "a_lib.dart" as a_l;
+import "a_lib.ray" as a_l;
 
-import "org-dartlang-testcase:///a_lib.dart";
+import "org-dartlang-testcase:///a_lib.ray";
 
 abstract class M extends a_l::A /*isMixinDeclaration*/  {
   method m1() → dynamic {}
@@ -57,7 +57,7 @@ library;
 import self as a_l;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///t_lib.dart";
+import "org-dartlang-testcase:///t_lib.ray";
 
 class A extends core::Object {
   final field core::double d;

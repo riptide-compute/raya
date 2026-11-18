@@ -32,7 +32,7 @@ jobs:
       - uses: dart-lang/setup-dart@65eb853c7ba17dde3be364c3d2858773e7144260
       
       - name: Install dependencies
-        run: dart pub get
+        run: raya pub get
 
-      - name: Run crash_test.dart
-        run: dart test -P crash_test test/crash_test.dart
+      - name: Run crash_test.ray
+        run: raya test -P crash_test test/crash_test.ray

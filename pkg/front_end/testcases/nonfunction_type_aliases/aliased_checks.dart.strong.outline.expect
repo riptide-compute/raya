@@ -2,147 +2,147 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:20:17: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
-//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart'.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:20:17: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
+//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // bar3a<X extends B<A<int>>>() => throw 42;
 //                 ^
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:7:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:7:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef B<X extends A<X>> = A<X>;
 //           ^
 //
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:21:19: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
-//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart'.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:21:19: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
+//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // bar3b<X extends A<B<A<int>>>>() => throw 42;
 //                   ^
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:7:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:7:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef B<X extends A<X>> = A<X>;
 //           ^
 //
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:23:22: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
-//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart'.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:23:22: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
+//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class Bar1<X extends B<A<int>>> {
 //                      ^
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:7:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:7:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef B<X extends A<X>> = A<X>;
 //           ^
 //
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:29:24: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
-//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart'.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:29:24: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
+//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class Bar2<X extends A<B<A<int>>>> {
 //                        ^
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:7:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:7:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef B<X extends A<X>> = A<X>;
 //           ^
 //
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:26:22: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
-//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart'.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:26:22: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
+//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   barBar13<X extends B<A<int>>>() => throw 42;
 //                      ^
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:7:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:7:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef B<X extends A<X>> = A<X>;
 //           ^
 //
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:32:24: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
-//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart'.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:32:24: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
+//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   barBar23<X extends A<B<A<int>>>>() => throw 42;
 //                        ^
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:7:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:7:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef B<X extends A<X>> = A<X>;
 //           ^
 //
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:14:1: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
-//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart'.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:14:1: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
+//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // B<A<int>> bar1a() => throw 42;
 // ^
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:7:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:7:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef B<X extends A<X>> = A<X>;
 //           ^
 //
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:15:3: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
-//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart'.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:15:3: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
+//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // A<B<A<int>>> bar1b() => throw 42;
 //   ^
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:7:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:7:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef B<X extends A<X>> = A<X>;
 //           ^
 //
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:17:7: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
-//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart'.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:17:7: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
+//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // bar2a(B<A<int>> x) => throw 42;
 //       ^
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:7:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:7:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef B<X extends A<X>> = A<X>;
 //           ^
 //
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:18:9: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
-//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart'.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:18:9: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
+//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // bar2b(A<B<A<int>>> x) => throw 42;
 //         ^
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:7:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:7:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef B<X extends A<X>> = A<X>;
 //           ^
 //
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:24:3: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
-//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart'.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:24:3: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
+//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   B<A<int>> barBar11() => throw 42;
 //   ^
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:7:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:7:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef B<X extends A<X>> = A<X>;
 //           ^
 //
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:25:12: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
-//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart'.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:25:12: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
+//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   barBar12(B<A<int>> x) => throw 42;
 //            ^
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:7:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:7:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef B<X extends A<X>> = A<X>;
 //           ^
 //
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:30:5: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
-//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart'.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:30:5: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
+//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   A<B<A<int>>> barBar21() => throw 42;
 //     ^
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:7:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:7:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef B<X extends A<X>> = A<X>;
 //           ^
 //
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:31:14: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
-//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart'.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:31:14: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
+//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   barBar22(A<B<A<int>>> x) => throw 42;
 //              ^
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:7:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:7:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef B<X extends A<X>> = A<X>;
 //           ^
 //
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:35:16: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
-//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart'.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:35:16: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
+//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // typedef Baz1 = B<A<int>>;
 //                ^
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:7:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:7:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef B<X extends A<X>> = A<X>;
 //           ^
 //
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:36:18: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
-//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart'.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:36:18: Error: Type argument 'A<int>' doesn't conform to the bound 'A<X>' of the type variable 'X' on 'B'.
+//  - 'A' is from 'pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // typedef Baz2 = A<B<A<int>>>;
 //                  ^
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.dart:7:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks.ray:7:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef B<X extends A<X>> = A<X>;
 //           ^
 //

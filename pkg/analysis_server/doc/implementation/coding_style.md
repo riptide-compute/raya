@@ -49,7 +49,7 @@ lint rules that keep us honest, but not all.
 ### Formatting and sorting
 
 All of our source code is expected to be
-- formatted by the `dart format` command, and
+- formatted by the `raya format` command, and
 - sorted according to the Sort Members command (available in IDEs).
 
 (With the exception that we don't sort in either the `dartdoc` or `markdown`
@@ -75,8 +75,8 @@ using lowercase_with_underscores][do name import prefixes].)
 [do name import prefixes]: https://dart.dev/effective-dart/style#do-name-import-prefixes-using-lowercase_with_underscores
 
 However, the examples in the Dart style guide all use the name of the file with
-the `.dart` suffix removed. That's the standard we follow, with the exception
-that we also drop `_test.dart` for test files. That includes using the prefix
+the `.ray` suffix removed. That's the standard we follow, with the exception
+that we also drop `_test.ray` for test files. That includes using the prefix
 `path` for the path package, even though it's a commonly used variable name. In
 code where there would be a conflict, we prefix the variable name with a
 qualifying noun to form a unique name, such as `filePath`.

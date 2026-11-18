@@ -2,15 +2,15 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/check_deferred_as_check.dart:9:8: Error: The type 'C' is deferred loaded via prefix 'lib' and can't be used as a type annotation.
-//  - 'C' is from 'pkg/front_end/testcases/general/deferred_lib.dart'.
+// pkg/front_end/testcases/general/check_deferred_as_check.ray:9:8: Error: The type 'C' is deferred loaded via prefix 'lib' and can't be used as a type annotation.
+//  - 'C' is from 'pkg/front_end/testcases/general/deferred_lib.ray'.
 // Try removing 'deferred' from the import of 'lib' or use a supertype of 'C' that isn't deferred.
 //   x as lib.C;
 //        ^^^^^
 //
 import self as self;
 
-import "org-dartlang-testcase:///deferred_lib.dart" deferred as lib;
+import "org-dartlang-testcase:///deferred_lib.ray" deferred as lib;
 
 static method main() → dynamic {}
 static method test(dynamic x) → dynamic {

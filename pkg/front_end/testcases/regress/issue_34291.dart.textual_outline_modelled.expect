@@ -1,4 +1,4 @@
-import "issue_34291_lib.dart" as lib;
+import "issue_34291_lib.ray" as lib;
 
 class B {}
 

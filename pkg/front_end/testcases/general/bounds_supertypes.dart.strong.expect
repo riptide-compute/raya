@@ -2,701 +2,701 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:13:25: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:13:25: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 // class ExtendsT1 extends F {} // Error
 //                         ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:15:25: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:15:25: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class ExtendsT2 extends F<dynamic> {} // Error
 //                         ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:17:25: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:17:25: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class ExtendsT3 extends F<Class> {} // Error
 //                         ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:19:25: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:19:25: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class ExtendsT4 extends F<Class<dynamic>> {} // Error
 //                         ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:25:25: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:25:25: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
 //  - 'Object' is from 'raya:core'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class ExtendsT7 extends F<Object> {} // Error
 //                         ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:27:25: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:27:25: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class ExtendsT8 extends F<int> {} // Error
 //                         ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:29:25: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:29:25: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 // class ExtendsS1 extends G {} // Error
 //                         ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:31:25: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:31:25: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class ExtendsS2 extends G<dynamic> {} // Error
 //                         ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:33:25: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:33:25: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class ExtendsS3 extends G<Class> {} // Error
 //                         ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:35:25: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:35:25: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class ExtendsS4 extends G<Class<dynamic>> {} // Error
 //                         ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:41:25: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:41:25: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
 //  - 'Object' is from 'raya:core'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class ExtendsS7 extends G<Object> {} // Error
 //                         ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:43:25: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:43:25: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class ExtendsS8 extends G<int> {} // Error
 //                         ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:45:31: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:45:31: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 // class ImplementsT1 implements F {} // Error
 //                               ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:47:31: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:47:31: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class ImplementsT2 implements F<dynamic> {} // Error
 //                               ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:49:31: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:49:31: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class ImplementsT3 implements F<Class> {} // Error
 //                               ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:51:31: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:51:31: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class ImplementsT4 implements F<Class<dynamic>> {} // Error
 //                               ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:57:31: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:57:31: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
 //  - 'Object' is from 'raya:core'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class ImplementsT7 implements F<Object> {} // Error
 //                               ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:59:31: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:59:31: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class ImplementsT8 implements F<int> {} // Error
 //                               ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:61:31: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:61:31: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 // class ImplementsS1 implements G {} // Error
 //                               ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:63:31: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:63:31: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class ImplementsS2 implements G<dynamic> {} // Error
 //                               ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:65:31: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:65:31: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class ImplementsS3 implements G<Class> {} // Error
 //                               ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:67:31: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:67:31: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class ImplementsS4 implements G<Class<dynamic>> {} // Error
 //                               ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:73:31: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:73:31: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
 //  - 'Object' is from 'raya:core'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class ImplementsS7 implements G<Object> {} // Error
 //                               ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:75:31: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:75:31: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class ImplementsS8 implements G<int> {} // Error
 //                               ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:109:34: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:109:34: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 // enum EnumImplementsT1 implements F /* Error */ { a }
 //                                  ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:111:34: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:111:34: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumImplementsT2 implements F<dynamic> /* Error */ { a }
 //                                  ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:113:34: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:113:34: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumImplementsT3 implements F<Class> /* Error */ { a }
 //                                  ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:115:34: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:115:34: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumImplementsT4 implements F<Class<dynamic>> /* Error */ { a }
 //                                  ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:121:34: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:121:34: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
 //  - 'Object' is from 'raya:core'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumImplementsT7 implements F<Object> /* Error */ { a }
 //                                  ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:123:34: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:123:34: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumImplementsT8 implements F<int> /* Error */ { a }
 //                                  ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:125:34: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:125:34: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 // enum EnumImplementsS1 implements G /* Error */ { a }
 //                                  ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:127:34: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:127:34: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumImplementsS2 implements G<dynamic> /* Error */ { a }
 //                                  ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:129:34: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:129:34: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumImplementsS3 implements G<Class> /* Error */ { a }
 //                                  ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:131:34: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:131:34: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumImplementsS4 implements G<Class<dynamic>> /* Error */ { a }
 //                                  ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:137:34: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:137:34: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
 //  - 'Object' is from 'raya:core'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumImplementsS7 implements G<Object> /* Error */ { a }
 //                                  ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:139:34: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:139:34: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumImplementsS8 implements G<int> /* Error */ { a }
 //                                  ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:173:20: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:173:20: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 // mixin MixinOnT1 on F {} // Error
 //                    ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:175:20: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:175:20: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // mixin MixinOnT2 on F<dynamic> {} // Error
 //                    ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:177:20: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:177:20: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // mixin MixinOnT3 on F<Class> {} // Error
 //                    ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:179:20: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:179:20: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // mixin MixinOnT4 on F<Class<dynamic>> {} // Error
 //                    ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:185:20: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:185:20: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
 //  - 'Object' is from 'raya:core'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // mixin MixinOnT7 on F<Object> {} // Error
 //                    ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:187:20: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:187:20: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // mixin MixinOnT8 on F<int> {} // Error
 //                    ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:189:20: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:189:20: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 // mixin MixinOnS1 on G {} // Error
 //                    ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:191:20: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:191:20: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // mixin MixinOnS2 on G<dynamic> {} // Error
 //                    ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:193:20: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:193:20: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // mixin MixinOnS3 on G<Class> {} // Error
 //                    ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:195:20: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:195:20: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // mixin MixinOnS4 on G<Class<dynamic>> {} // Error
 //                    ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:201:20: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:201:20: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
 //  - 'Object' is from 'raya:core'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // mixin MixinOnS7 on G<Object> {} // Error
 //                    ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:203:20: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:203:20: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // mixin MixinOnS8 on G<int> {} // Error
 //                    ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:217:28: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:217:28: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
 //  - 'Object' is from 'raya:core'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // extension ExtensionOnT7 on F<Object> {} // Error
 //                            ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:219:28: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:219:28: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // extension ExtensionOnT8 on F<int> {} // Error
 //                            ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:233:28: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:233:28: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
 //  - 'Object' is from 'raya:core'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // extension ExtensionOnS7 on G<Object> {} // Error
 //                            ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:235:28: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:235:28: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // extension ExtensionOnS8 on G<int> {} // Error
 //                            ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:77:19: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:77:19: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 // class WithT1 with F {} // Error
 //                   ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:79:19: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:79:19: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class WithT2 with F<dynamic> {} // Error
 //                   ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:81:19: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:81:19: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class WithT3 with F<Class> {} // Error
 //                   ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:83:19: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:83:19: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class WithT4 with F<Class<dynamic>> {} // Error
 //                   ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:89:19: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:89:19: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
 //  - 'Object' is from 'raya:core'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class WithT7 with F<Object> {} // Error
 //                   ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:91:19: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:91:19: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class WithT8 with F<int> {} // Error
 //                   ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:141:22: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:141:22: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 // enum EnumWithT1 with F /* Error */ { a }
 //                      ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:143:22: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:143:22: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumWithT2 with F<dynamic> /* Error */ { a }
 //                      ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:145:22: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:145:22: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumWithT3 with F<Class> /* Error */ { a }
 //                      ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:147:22: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:147:22: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumWithT4 with F<Class<dynamic>> /* Error */ { a }
 //                      ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:153:22: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:153:22: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
 //  - 'Object' is from 'raya:core'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumWithT7 with F<Object> /* Error */ { a }
 //                      ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:155:22: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:155:22: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumWithT8 with F<int> /* Error */ { a }
 //                      ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class<X>;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:93:19: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:93:19: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 // class WithS1 with G {} // Error
 //                   ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:95:19: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:95:19: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class WithS2 with G<dynamic> {} // Error
 //                   ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:97:19: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:97:19: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class WithS3 with G<Class> {} // Error
 //                   ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:99:19: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:99:19: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class WithS4 with G<Class<dynamic>> {} // Error
 //                   ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:105:19: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:105:19: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
 //  - 'Object' is from 'raya:core'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class WithS7 with G<Object> {} // Error
 //                   ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:107:19: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:107:19: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // class WithS8 with G<int> {} // Error
 //                   ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:157:22: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:157:22: Error: Inferred type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 // enum EnumWithS1 with G /* Error */ { a }
 //                      ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:159:22: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:159:22: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumWithS2 with G<dynamic> /* Error */ { a }
 //                      ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:161:22: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:161:22: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumWithS3 with G<Class> /* Error */ { a }
 //                      ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:163:22: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:163:22: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumWithS4 with G<Class<dynamic>> /* Error */ { a }
 //                      ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:169:22: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:169:22: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
 //  - 'Object' is from 'raya:core'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumWithS7 with G<Object> /* Error */ { a }
 //                      ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
-// pkg/front_end/testcases/general/bounds_supertypes.dart:171:22: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:171:22: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.ray'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumWithS8 with G<int> /* Error */ { a }
 //                      ^
-// pkg/front_end/testcases/general/bounds_supertypes.dart:11:15: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_supertypes.ray:11:15: Context: This is the type variable whose bound isn't conformed to.
 // mixin class G<X extends Class<X>> {}
 //               ^
 //
@@ -1546,54 +1546,54 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///bounds_supertypes.dart:
-- EnumImplementsT1. (from org-dartlang-testcase:///bounds_supertypes.dart:109:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- EnumImplementsT2. (from org-dartlang-testcase:///bounds_supertypes.dart:111:6)
-- EnumImplementsT3. (from org-dartlang-testcase:///bounds_supertypes.dart:113:6)
-- EnumImplementsT4. (from org-dartlang-testcase:///bounds_supertypes.dart:115:6)
-- EnumImplementsT5. (from org-dartlang-testcase:///bounds_supertypes.dart:117:6)
-- EnumImplementsT6. (from org-dartlang-testcase:///bounds_supertypes.dart:119:6)
-- EnumImplementsT7. (from org-dartlang-testcase:///bounds_supertypes.dart:121:6)
-- EnumImplementsT8. (from org-dartlang-testcase:///bounds_supertypes.dart:123:6)
-- EnumImplementsS1. (from org-dartlang-testcase:///bounds_supertypes.dart:125:6)
-- EnumImplementsS2. (from org-dartlang-testcase:///bounds_supertypes.dart:127:6)
-- EnumImplementsS3. (from org-dartlang-testcase:///bounds_supertypes.dart:129:6)
-- EnumImplementsS4. (from org-dartlang-testcase:///bounds_supertypes.dart:131:6)
-- EnumImplementsS5. (from org-dartlang-testcase:///bounds_supertypes.dart:133:6)
-- EnumImplementsS6. (from org-dartlang-testcase:///bounds_supertypes.dart:135:6)
-- EnumImplementsS7. (from org-dartlang-testcase:///bounds_supertypes.dart:137:6)
-- EnumImplementsS8. (from org-dartlang-testcase:///bounds_supertypes.dart:139:6)
-- EnumWithT1. (from org-dartlang-testcase:///bounds_supertypes.dart:141:6)
-- _EnumWithT1&_Enum&F. (from org-dartlang-testcase:///bounds_supertypes.dart:141:6)
-- EnumWithT2. (from org-dartlang-testcase:///bounds_supertypes.dart:143:6)
-- _EnumWithT2&_Enum&F. (from org-dartlang-testcase:///bounds_supertypes.dart:143:6)
-- EnumWithT3. (from org-dartlang-testcase:///bounds_supertypes.dart:145:6)
-- _EnumWithT3&_Enum&F. (from org-dartlang-testcase:///bounds_supertypes.dart:145:6)
-- EnumWithT4. (from org-dartlang-testcase:///bounds_supertypes.dart:147:6)
-- _EnumWithT4&_Enum&F. (from org-dartlang-testcase:///bounds_supertypes.dart:147:6)
-- EnumWithT5. (from org-dartlang-testcase:///bounds_supertypes.dart:149:6)
-- _EnumWithT5&_Enum&F. (from org-dartlang-testcase:///bounds_supertypes.dart:149:6)
-- EnumWithT6. (from org-dartlang-testcase:///bounds_supertypes.dart:151:6)
-- _EnumWithT6&_Enum&F. (from org-dartlang-testcase:///bounds_supertypes.dart:151:6)
-- EnumWithT7. (from org-dartlang-testcase:///bounds_supertypes.dart:153:6)
-- _EnumWithT7&_Enum&F. (from org-dartlang-testcase:///bounds_supertypes.dart:153:6)
-- EnumWithT8. (from org-dartlang-testcase:///bounds_supertypes.dart:155:6)
-- _EnumWithT8&_Enum&F. (from org-dartlang-testcase:///bounds_supertypes.dart:155:6)
-- EnumWithS1. (from org-dartlang-testcase:///bounds_supertypes.dart:157:6)
-- _EnumWithS1&_Enum&G. (from org-dartlang-testcase:///bounds_supertypes.dart:157:6)
-- EnumWithS2. (from org-dartlang-testcase:///bounds_supertypes.dart:159:6)
-- _EnumWithS2&_Enum&G. (from org-dartlang-testcase:///bounds_supertypes.dart:159:6)
-- EnumWithS3. (from org-dartlang-testcase:///bounds_supertypes.dart:161:6)
-- _EnumWithS3&_Enum&G. (from org-dartlang-testcase:///bounds_supertypes.dart:161:6)
-- EnumWithS4. (from org-dartlang-testcase:///bounds_supertypes.dart:163:6)
-- _EnumWithS4&_Enum&G. (from org-dartlang-testcase:///bounds_supertypes.dart:163:6)
-- EnumWithS5. (from org-dartlang-testcase:///bounds_supertypes.dart:165:6)
-- _EnumWithS5&_Enum&G. (from org-dartlang-testcase:///bounds_supertypes.dart:165:6)
-- EnumWithS6. (from org-dartlang-testcase:///bounds_supertypes.dart:167:6)
-- _EnumWithS6&_Enum&G. (from org-dartlang-testcase:///bounds_supertypes.dart:167:6)
-- EnumWithS7. (from org-dartlang-testcase:///bounds_supertypes.dart:169:6)
-- _EnumWithS7&_Enum&G. (from org-dartlang-testcase:///bounds_supertypes.dart:169:6)
-- EnumWithS8. (from org-dartlang-testcase:///bounds_supertypes.dart:171:6)
-- _EnumWithS8&_Enum&G. (from org-dartlang-testcase:///bounds_supertypes.dart:171:6)
+org-dartlang-testcase:///bounds_supertypes.ray:
+- EnumImplementsT1. (from org-dartlang-testcase:///bounds_supertypes.ray:109:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- EnumImplementsT2. (from org-dartlang-testcase:///bounds_supertypes.ray:111:6)
+- EnumImplementsT3. (from org-dartlang-testcase:///bounds_supertypes.ray:113:6)
+- EnumImplementsT4. (from org-dartlang-testcase:///bounds_supertypes.ray:115:6)
+- EnumImplementsT5. (from org-dartlang-testcase:///bounds_supertypes.ray:117:6)
+- EnumImplementsT6. (from org-dartlang-testcase:///bounds_supertypes.ray:119:6)
+- EnumImplementsT7. (from org-dartlang-testcase:///bounds_supertypes.ray:121:6)
+- EnumImplementsT8. (from org-dartlang-testcase:///bounds_supertypes.ray:123:6)
+- EnumImplementsS1. (from org-dartlang-testcase:///bounds_supertypes.ray:125:6)
+- EnumImplementsS2. (from org-dartlang-testcase:///bounds_supertypes.ray:127:6)
+- EnumImplementsS3. (from org-dartlang-testcase:///bounds_supertypes.ray:129:6)
+- EnumImplementsS4. (from org-dartlang-testcase:///bounds_supertypes.ray:131:6)
+- EnumImplementsS5. (from org-dartlang-testcase:///bounds_supertypes.ray:133:6)
+- EnumImplementsS6. (from org-dartlang-testcase:///bounds_supertypes.ray:135:6)
+- EnumImplementsS7. (from org-dartlang-testcase:///bounds_supertypes.ray:137:6)
+- EnumImplementsS8. (from org-dartlang-testcase:///bounds_supertypes.ray:139:6)
+- EnumWithT1. (from org-dartlang-testcase:///bounds_supertypes.ray:141:6)
+- _EnumWithT1&_Enum&F. (from org-dartlang-testcase:///bounds_supertypes.ray:141:6)
+- EnumWithT2. (from org-dartlang-testcase:///bounds_supertypes.ray:143:6)
+- _EnumWithT2&_Enum&F. (from org-dartlang-testcase:///bounds_supertypes.ray:143:6)
+- EnumWithT3. (from org-dartlang-testcase:///bounds_supertypes.ray:145:6)
+- _EnumWithT3&_Enum&F. (from org-dartlang-testcase:///bounds_supertypes.ray:145:6)
+- EnumWithT4. (from org-dartlang-testcase:///bounds_supertypes.ray:147:6)
+- _EnumWithT4&_Enum&F. (from org-dartlang-testcase:///bounds_supertypes.ray:147:6)
+- EnumWithT5. (from org-dartlang-testcase:///bounds_supertypes.ray:149:6)
+- _EnumWithT5&_Enum&F. (from org-dartlang-testcase:///bounds_supertypes.ray:149:6)
+- EnumWithT6. (from org-dartlang-testcase:///bounds_supertypes.ray:151:6)
+- _EnumWithT6&_Enum&F. (from org-dartlang-testcase:///bounds_supertypes.ray:151:6)
+- EnumWithT7. (from org-dartlang-testcase:///bounds_supertypes.ray:153:6)
+- _EnumWithT7&_Enum&F. (from org-dartlang-testcase:///bounds_supertypes.ray:153:6)
+- EnumWithT8. (from org-dartlang-testcase:///bounds_supertypes.ray:155:6)
+- _EnumWithT8&_Enum&F. (from org-dartlang-testcase:///bounds_supertypes.ray:155:6)
+- EnumWithS1. (from org-dartlang-testcase:///bounds_supertypes.ray:157:6)
+- _EnumWithS1&_Enum&G. (from org-dartlang-testcase:///bounds_supertypes.ray:157:6)
+- EnumWithS2. (from org-dartlang-testcase:///bounds_supertypes.ray:159:6)
+- _EnumWithS2&_Enum&G. (from org-dartlang-testcase:///bounds_supertypes.ray:159:6)
+- EnumWithS3. (from org-dartlang-testcase:///bounds_supertypes.ray:161:6)
+- _EnumWithS3&_Enum&G. (from org-dartlang-testcase:///bounds_supertypes.ray:161:6)
+- EnumWithS4. (from org-dartlang-testcase:///bounds_supertypes.ray:163:6)
+- _EnumWithS4&_Enum&G. (from org-dartlang-testcase:///bounds_supertypes.ray:163:6)
+- EnumWithS5. (from org-dartlang-testcase:///bounds_supertypes.ray:165:6)
+- _EnumWithS5&_Enum&G. (from org-dartlang-testcase:///bounds_supertypes.ray:165:6)
+- EnumWithS6. (from org-dartlang-testcase:///bounds_supertypes.ray:167:6)
+- _EnumWithS6&_Enum&G. (from org-dartlang-testcase:///bounds_supertypes.ray:167:6)
+- EnumWithS7. (from org-dartlang-testcase:///bounds_supertypes.ray:169:6)
+- _EnumWithS7&_Enum&G. (from org-dartlang-testcase:///bounds_supertypes.ray:169:6)
+- EnumWithS8. (from org-dartlang-testcase:///bounds_supertypes.ray:171:6)
+- _EnumWithS8&_Enum&G. (from org-dartlang-testcase:///bounds_supertypes.ray:171:6)

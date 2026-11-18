@@ -1,22 +1,22 @@
 main = main::main;
-library from "org-dartlang-test:///libA.dart" as libA {
+library from "org-dartlang-test:///libA.ray" as libA {
 
-  import "org-dartlang-test:///main.dart";
+  import "org-dartlang-test:///main.ray";
 
   static method whatever(main::Foo foo) → dynamic {
     dart.core::print(foo);
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 //
 // Problems in library:
 //
-// org-dartlang-test:///main.dart:7:32: Error: Expected ';' after this.
+// org-dartlang-test:///main.ray:7:32: Error: Expected ';' after this.
 //   toString() { return '$message!!!' } // missing ; still
 //                                ^^^^
 //
 
-  import "org-dartlang-test:///libA.dart";
+  import "org-dartlang-test:///libA.ray";
 
   class Foo extends dart.core::Object {
     final field dynamic message;
@@ -66,8 +66,8 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-test:///main.dart:
-- CompilationStrategy. (from org-dartlang-test:///main.dart:17:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-test:///main.ray:
+- CompilationStrategy. (from org-dartlang-test:///main.ray:17:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
 

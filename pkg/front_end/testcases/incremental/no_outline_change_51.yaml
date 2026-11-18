@@ -6,49 +6,49 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
-        part 'part.dart';
+      main.ray: |
+        import 'lib.ray';
+        part 'part.ray';
         main() {
           print(baz());
         }
-      part.dart: |
-        part of 'main.dart';
+      part.ray: |
+        part of 'main.ray';
         String foo() {
           return "foo";
         }
-      lib.dart: |
-        import 'main.dart';
+      lib.ray: |
+        import 'main.ray';
         String baz() {
           return foo();
         }
     expectedLibraryCount: 2
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - part.dart
+      - part.ray
     sources:
-      part.dart: |
-        part of 'main.dart';
+      part.ray: |
+        part of 'main.ray';
         String foo() {
           return "foo!";
         }
     expectedLibraryCount: 2
     advancedInvalidation: bodiesOnly
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
-    errors: true # lib.dart calls foo, but foo no longer exists.
+    errors: true # lib.ray calls foo, but foo no longer exists.
     expectInitializeFromDill: false
     invalidate:
-      - part.dart
+      - part.ray
     sources:
-      part.dart: |
-        part of 'main.dart';
+      part.ray: |
+        part of 'main.ray';
         String bar() {
           return "bar";
         }

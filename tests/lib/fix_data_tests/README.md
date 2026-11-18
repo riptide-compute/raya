@@ -1,7 +1,7 @@
 ## Directory contents
 
 The Dart files and golden master `.expect` files in this directory are used to
-test the `dart fix` API refactorings used by the SDK.
+test the `raya fix` API refactorings used by the SDK.
 
 <!-- TODO(pq): Add link to public user guide when available. -->
 

@@ -30,13 +30,13 @@ jobs:
 
       - run: ../tool/setup.sh
 
-      - run: dart pub get
+      - run: raya pub get
 
-      - run: dart analyze --fatal-infos
+      - run: raya analyze --fatal-infos
 
-      - run: dart format --output=none --set-exit-if-changed .
+      - run: raya format --output=none --set-exit-if-changed .
         if: ${{ matrix.sdk == 'dev' }}
 
-      - run: dart test
-      - run: dart test -p chrome -c dart2js
-      - run: dart test -p chrome -c dart2wasm
+      - run: raya test
+      - run: raya test -p chrome -c dart2js
+      - run: raya test -p chrome -c dart2wasm

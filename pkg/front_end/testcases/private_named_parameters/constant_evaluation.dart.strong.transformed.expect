@@ -20,6 +20,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///constant_evaluation.dart:
-- C. (from org-dartlang-testcase:///constant_evaluation.dart:8:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///constant_evaluation.ray:
+- C. (from org-dartlang-testcase:///constant_evaluation.ray:8:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

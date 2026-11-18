@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/pattern_with_partial_missing_type_argument.dart:6:24: Error: Expected a type, but got ','.
+// pkg/front_end/testcases/regress/pattern_with_partial_missing_type_argument.ray:6:24: Error: Expected a type, but got ','.
 //   var [Map</* missing*/, (void, void)> a] = bar;
 //                        ^
 //
-// pkg/front_end/testcases/regress/pattern_with_partial_missing_type_argument.dart:6:24: Error: This couldn't be parsed.
+// pkg/front_end/testcases/regress/pattern_with_partial_missing_type_argument.ray:6:24: Error: This couldn't be parsed.
 //   var [Map</* missing*/, (void, void)> a] = bar;
 //                        ^
 //

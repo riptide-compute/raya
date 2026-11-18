@@ -2,22 +2,22 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/class_modifiers/invalid_enum_modifiers.dart:5:1: Error: Enums can't be declared to be 'base'.
+// pkg/front_end/testcases/class_modifiers/invalid_enum_modifiers.ray:5:1: Error: Enums can't be declared to be 'base'.
 // Try removing the keyword 'base'.
 // base enum Base { v }
 // ^^^^
 //
-// pkg/front_end/testcases/class_modifiers/invalid_enum_modifiers.dart:6:1: Error: Enums can't be declared to be 'final'.
+// pkg/front_end/testcases/class_modifiers/invalid_enum_modifiers.ray:6:1: Error: Enums can't be declared to be 'final'.
 // Try removing the keyword 'final'.
 // final enum Final { v }
 // ^^^^^
 //
-// pkg/front_end/testcases/class_modifiers/invalid_enum_modifiers.dart:7:1: Error: Enums can't be declared to be 'interface'.
+// pkg/front_end/testcases/class_modifiers/invalid_enum_modifiers.ray:7:1: Error: Enums can't be declared to be 'interface'.
 // Try removing the keyword 'interface'.
 // interface enum Interface { v }
 // ^^^^^^^^^
 //
-// pkg/front_end/testcases/class_modifiers/invalid_enum_modifiers.dart:8:1: Error: Enums can't be declared to be 'sealed'.
+// pkg/front_end/testcases/class_modifiers/invalid_enum_modifiers.ray:8:1: Error: Enums can't be declared to be 'sealed'.
 // Try removing the keyword 'sealed'.
 // sealed enum Sealed { v }
 // ^^^^^^
@@ -64,12 +64,12 @@ class Sealed extends core::_Enum /*isEnum*/  {
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///invalid_enum_modifiers.dart:5:18 -> InstanceConstant(const Base{_Enum.index: 0, _Enum._name: "v"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///invalid_enum_modifiers.dart:5:11 -> ListConstant(const <Base>[const Base{_Enum.index: 0, _Enum._name: "v"}])
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///invalid_enum_modifiers.dart:6:20 -> InstanceConstant(const Final{_Enum.index: 0, _Enum._name: "v"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///invalid_enum_modifiers.dart:6:12 -> ListConstant(const <Final>[const Final{_Enum.index: 0, _Enum._name: "v"}])
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///invalid_enum_modifiers.dart:7:28 -> InstanceConstant(const Interface{_Enum.index: 0, _Enum._name: "v"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///invalid_enum_modifiers.dart:7:16 -> ListConstant(const <Interface>[const Interface{_Enum.index: 0, _Enum._name: "v"}])
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///invalid_enum_modifiers.dart:8:22 -> InstanceConstant(const Sealed{_Enum.index: 0, _Enum._name: "v"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///invalid_enum_modifiers.dart:8:13 -> ListConstant(const <Sealed>[const Sealed{_Enum.index: 0, _Enum._name: "v"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///invalid_enum_modifiers.ray:5:18 -> InstanceConstant(const Base{_Enum.index: 0, _Enum._name: "v"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///invalid_enum_modifiers.ray:5:11 -> ListConstant(const <Base>[const Base{_Enum.index: 0, _Enum._name: "v"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///invalid_enum_modifiers.ray:6:20 -> InstanceConstant(const Final{_Enum.index: 0, _Enum._name: "v"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///invalid_enum_modifiers.ray:6:12 -> ListConstant(const <Final>[const Final{_Enum.index: 0, _Enum._name: "v"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///invalid_enum_modifiers.ray:7:28 -> InstanceConstant(const Interface{_Enum.index: 0, _Enum._name: "v"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///invalid_enum_modifiers.ray:7:16 -> ListConstant(const <Interface>[const Interface{_Enum.index: 0, _Enum._name: "v"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///invalid_enum_modifiers.ray:8:22 -> InstanceConstant(const Sealed{_Enum.index: 0, _Enum._name: "v"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///invalid_enum_modifiers.ray:8:13 -> ListConstant(const <Sealed>[const Sealed{_Enum.index: 0, _Enum._name: "v"}])
 Extra constant evaluation: evaluated: 28, effectively constant: 8

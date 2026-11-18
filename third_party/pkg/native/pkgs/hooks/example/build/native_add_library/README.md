@@ -9,7 +9,7 @@ Run tests with `dart --enable-experiment=native-assets test`.
 
 A typical layout of a package with native code is:
 
-* `hook/build.dart` implements the CLI that communicates which native assets to
+* `hook/build.ray` implements the CLI that communicates which native assets to
   build/bundle with the Dart/Flutter SDK.
 * `lib/` contains Dart code which uses [`raya:ffi`] and [`package:ffigen`]
   to call into native code.

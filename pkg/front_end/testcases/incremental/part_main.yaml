@@ -6,33 +6,33 @@
 
 type: newworld
 worlds:
-  - entry: first.dart
+  - entry: first.ray
     sources:
-      first.dart: |
+      first.ray: |
         library first;
 
-        part 'second.dart';
+        part 'second.ray';
 
         main() {
           method1();
           method2();
         }
         method1() {}
-      second.dart: |
+      second.ray: |
         part of first;
 
         method2() {}
     expectedLibraryCount: 1
-  - entry: first.dart
+  - entry: first.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      [second.dart, first.dart]
+      [second.ray, first.ray]
     sources:
-      first.dart: |
+      first.ray: |
         library first;
 
-        part 'second.dart';
+        part 'second.ray';
 
         main() {
           method1();
@@ -41,7 +41,7 @@ worlds:
         method1() {
           print('method1');
         }
-      second.dart: |
+      second.ray: |
         part of first;
 
         method2() {

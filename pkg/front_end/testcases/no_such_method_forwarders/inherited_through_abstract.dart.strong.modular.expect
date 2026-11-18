@@ -2,14 +2,14 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/no_such_method_forwarders/inherited_through_abstract.dart:17:7: Error: The implementation of 'method4' in the non-abstract class 'Class' does not conform to its interface.
+// pkg/front_end/testcases/no_such_method_forwarders/inherited_through_abstract.ray:17:7: Error: The implementation of 'method4' in the non-abstract class 'Class' does not conform to its interface.
 // class Class extends Abstract {
 //       ^^^^^
-// pkg/front_end/testcases/no_such_method_forwarders/inherited_through_abstract.dart:10:15: Context: The parameter 'i' of the method 'Super.method4' has type 'int', which does not match the corresponding type, 'num', in the overridden method, 'Class.method4'.
+// pkg/front_end/testcases/no_such_method_forwarders/inherited_through_abstract.ray:10:15: Context: The parameter 'i' of the method 'Super.method4' has type 'int', which does not match the corresponding type, 'num', in the overridden method, 'Class.method4'.
 // Change to a supertype of 'num', or, for a covariant parameter, a subtype.
 //   method4(int i) {}
 //               ^
-// pkg/front_end/testcases/no_such_method_forwarders/inherited_through_abstract.dart:22:3: Context: This is the overridden method ('method4').
+// pkg/front_end/testcases/no_such_method_forwarders/inherited_through_abstract.ray:22:3: Context: This is the overridden method ('method4').
 //   method4(num i);
 //   ^
 //

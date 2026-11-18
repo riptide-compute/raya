@@ -1,6 +1,6 @@
 import 'raya:ffi';
 
-import "package:ffi/ffi.dart";
+import "package:ffi/ffi.ray";
 
 final class StructInlineArrayMultiDimensional extends Struct {
   @Array(2, 2, 2)

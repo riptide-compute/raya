@@ -1,7 +1,7 @@
 name: CastTestObjCLibrary
 description: 'Tests casting objects'
 language: objc
-output: 'cast_test_bindings.dart'
+output: 'cast_test_bindings.ray'
 exclude-all-by-default: true
 objc-interfaces:
   include:

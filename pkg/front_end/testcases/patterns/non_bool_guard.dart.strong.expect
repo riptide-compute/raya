@@ -2,17 +2,17 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/patterns/non_bool_guard.dart:7:28: Error: Conditions must have a static type of 'bool'.
+// pkg/front_end/testcases/patterns/non_bool_guard.ray:7:28: Error: Conditions must have a static type of 'bool'.
 // Try changing the condition.
 //     case [var a, _] when a - 1:
 //                            ^
 //
-// pkg/front_end/testcases/patterns/non_bool_guard.dart:15:32: Error: Conditions must have a static type of 'bool'.
+// pkg/front_end/testcases/patterns/non_bool_guard.ray:15:32: Error: Conditions must have a static type of 'bool'.
 // Try changing the condition.
 //   if (v case [var a, _] when a - 1) {
 //                                ^
 //
-// pkg/front_end/testcases/patterns/non_bool_guard.dart:22:21: Error: Conditions must have a static type of 'bool'.
+// pkg/front_end/testcases/patterns/non_bool_guard.ray:22:21: Error: Conditions must have a static type of 'bool'.
 // Try changing the condition.
 //   [var a, _] when a - 1 => "match",
 //                     ^
@@ -27,7 +27,7 @@ static method test1(core::List<core::int> v) → core::String {
     final const synthesized core::int #0#2 = #C1;
     {
       hoisted core::int a;
-      if(#0#0.{core::List::length}{core::int} =={core::num::==}{(core::Object) → core::bool} #C1 && (let final dynamic #t1 = a = #0#0.{core::List::[]}(0){(core::int) → core::int} in true) && invalid-expression "pkg/front_end/testcases/patterns/non_bool_guard.dart:7:28: Error: Conditions must have a static type of 'bool'.
+      if(#0#0.{core::List::length}{core::int} =={core::num::==}{(core::Object) → core::bool} #C1 && (let final dynamic #t1 = a = #0#0.{core::List::[]}(0){(core::int) → core::int} in true) && invalid-expression "pkg/front_end/testcases/patterns/non_bool_guard.ray:7:28: Error: Conditions must have a static type of 'bool'.
 Try changing the condition.
     case [var a, _] when a - 1:
                            ^") {
@@ -51,7 +51,7 @@ static method test2(core::List<core::int> v) → core::String {
     final const synthesized core::int #0#2 = #C1;
     {
       hoisted core::int a;
-      if(#0#0.{core::List::length}{core::int} =={core::num::==}{(core::Object) → core::bool} #C1 && (let final dynamic #t2 = a = #0#0.{core::List::[]}(0){(core::int) → core::int} in true) && invalid-expression "pkg/front_end/testcases/patterns/non_bool_guard.dart:15:32: Error: Conditions must have a static type of 'bool'.
+      if(#0#0.{core::List::length}{core::int} =={core::num::==}{(core::Object) → core::bool} #C1 && (let final dynamic #t2 = a = #0#0.{core::List::[]}(0){(core::int) → core::int} in true) && invalid-expression "pkg/front_end/testcases/patterns/non_bool_guard.ray:15:32: Error: Conditions must have a static type of 'bool'.
 Try changing the condition.
   if (v case [var a, _] when a - 1) {
                                ^") {
@@ -70,7 +70,7 @@ static method test3(core::List<core::int> v) → core::String
     {
       {
         hoisted core::int a;
-        if(#0#0.{core::List::length}{core::int} =={core::num::==}{(core::Object) → core::bool} #C1 && (let final dynamic #t4 = a = #0#0.{core::List::[]}(0){(core::int) → core::int} in true) && invalid-expression "pkg/front_end/testcases/patterns/non_bool_guard.dart:22:21: Error: Conditions must have a static type of 'bool'.
+        if(#0#0.{core::List::length}{core::int} =={core::num::==}{(core::Object) → core::bool} #C1 && (let final dynamic #t4 = a = #0#0.{core::List::[]}(0){(core::int) → core::int} in true) && invalid-expression "pkg/front_end/testcases/patterns/non_bool_guard.ray:22:21: Error: Conditions must have a static type of 'bool'.
 Try changing the condition.
   [var a, _] when a - 1 => \"match\",
                     ^") {

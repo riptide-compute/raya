@@ -38,8 +38,8 @@ jobs:
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: pkgs__shelf_compliance_pub_upgrade
-        name: pkgs/_shelf_compliance; dart pub upgrade
-        run: dart pub upgrade
+        name: pkgs/_shelf_compliance; raya pub upgrade
+        run: raya pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkgs/_shelf_compliance
       - name: pkgs/_shelf_compliance; tool/run_tests_with_dotnet.sh

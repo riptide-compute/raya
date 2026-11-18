@@ -1,14 +1,14 @@
 main = main::main;
-library from "package:js/js.dart" as js {
+library from "package:js/js.ray" as js {
 additionalExports = (_js::JS,
   js_::staticInterop)
 
   export "raya:_js_annotations" show JS, staticInterop;
 
 }
-library from "org-dartlang-test:///lib1.dart" as lib1 {
+library from "org-dartlang-test:///lib1.ray" as lib1 {
 
-  import "org-dartlang-test:///lib2.dart";
+  import "org-dartlang-test:///lib2.ray";
 
   class Class extends dart.core::Object {
     synthetic constructor •() → lib1::Class
@@ -34,9 +34,9 @@ library from "org-dartlang-test:///lib1.dart" as lib1 {
   static set topLevelSetter((sta::StaticJSClass) → void f) → void {}
 }
 @#C2
-library static_interop from "org-dartlang-test:///lib2.dart" as sta {
+library static_interop from "org-dartlang-test:///lib2.ray" as sta {
 
-  import "package:js/js.dart";
+  import "package:js/js.ray";
 
   @#C4
   @#C5
@@ -56,10 +56,10 @@ library static_interop from "org-dartlang-test:///lib2.dart" as sta {
     sta::eval("function JSClass() {}");
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///lib1.dart";
-  import "org-dartlang-test:///lib2.dart";
+  import "org-dartlang-test:///lib1.ray";
+  import "org-dartlang-test:///lib2.ray";
 
   class Subclass extends lib1::Class {
     synthetic constructor •() → main::Subclass
@@ -103,7 +103,7 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-test:///lib2.dart:
-- JS. (from org-dartlang-sdk:///lib/js/_js_annotations.dart)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
+org-dartlang-test:///lib2.ray:
+- JS. (from org-dartlang-sdk:///lib/js/_js_annotations.ray)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)
 

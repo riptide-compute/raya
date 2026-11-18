@@ -183,7 +183,7 @@ short/splitting/    - Test line splitting behavior.
 short/whitespace/   - Test whitespace insertion and removal.
 ```
 
-These tests are all run by `short_format_test.dart`.
+These tests are all run by `short_format_test.ray`.
 
 The newer tall style tests are:
 
@@ -203,6 +203,6 @@ tall/type/         - Type annotations.
 tall/variable/     - Top-level and local variable declarations.
 ```
 
-These tests are all run by `tall_format_test.dart`.
+These tests are all run by `tall_format_test.ray`.
 
 Eventually support for the older "short" style will be removed.

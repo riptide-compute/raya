@@ -1,5 +1,5 @@
 main = mai::main;
-library from "org-dartlang-test:///main2.dart" as mai {
+library from "org-dartlang-test:///main2.ray" as mai {
 
   static method main() → dynamic {
     dart.core::print("I'm main2!");

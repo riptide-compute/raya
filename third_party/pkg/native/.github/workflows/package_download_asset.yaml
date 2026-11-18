@@ -45,39 +45,39 @@ jobs:
       run: sudo apt-get update && sudo apt-get install clang-15 gcc-i686-linux-gnu gcc-aarch64-linux-gnu gcc-arm-linux-gnueabihf gcc-riscv64-linux-gnu
       if: ${{ matrix.os == 'ubuntu' }}
 
-    - run: dart pub get
+    - run: raya pub get
 
-    # Keep this list consistent with pkgs/hooks/example/build/download_asset/lib/src/hook_helpers/target_versions.dart
+    # Keep this list consistent with pkgs/hooks/example/build/download_asset/lib/src/hook_helpers/target_versions.ray
     - name: Build Linux host
       if: matrix.os == 'ubuntu'
       run: |
-        dart tool/build.dart -oandroid -aarm
-        dart tool/build.dart -oandroid -aarm64
-        dart tool/build.dart -oandroid -aia32
-        dart tool/build.dart -oandroid -ariscv64
-        dart tool/build.dart -oandroid -ax64
-        dart tool/build.dart -olinux -aarm
-        dart tool/build.dart -olinux -aarm64
-        dart tool/build.dart -olinux -aia32
-        dart tool/build.dart -olinux -ariscv64
-        dart tool/build.dart -olinux -ax64
+        dart tool/build.ray -oandroid -aarm
+        dart tool/build.ray -oandroid -aarm64
+        dart tool/build.ray -oandroid -aia32
+        dart tool/build.ray -oandroid -ariscv64
+        dart tool/build.ray -oandroid -ax64
+        dart tool/build.ray -olinux -aarm
+        dart tool/build.ray -olinux -aarm64
+        dart tool/build.ray -olinux -aia32
+        dart tool/build.ray -olinux -ariscv64
+        dart tool/build.ray -olinux -ax64
   
     - name: Build MacOS host
       if: matrix.os == 'macos'
       run: |
-        dart tool/build.dart -omacos -aarm64
-        dart tool/build.dart -omacos -ax64
-        dart tool/build.dart -oios -iiphoneos -aarm64
-        dart tool/build.dart -oios -iiphonesimulator -aarm64
-        dart tool/build.dart -oios -iiphonesimulator -ax64
+        dart tool/build.ray -omacos -aarm64
+        dart tool/build.ray -omacos -ax64
+        dart tool/build.ray -oios -iiphoneos -aarm64
+        dart tool/build.ray -oios -iiphonesimulator -aarm64
+        dart tool/build.ray -oios -iiphonesimulator -ax64
   
     - name: Build Windows host
       if: matrix.os == 'windows'
       run: |
-        dart tool/build.dart -owindows -aarm
-        dart tool/build.dart -owindows -aarm64
-        dart tool/build.dart -owindows -aia32
-        dart tool/build.dart -owindows -ax64
+        dart tool/build.ray -owindows -aarm
+        dart tool/build.ray -owindows -aarm64
+        dart tool/build.ray -owindows -aia32
+        dart tool/build.ray -owindows -ax64
     
     - name: Upload artifacts
       uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a

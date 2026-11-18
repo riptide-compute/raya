@@ -16,7 +16,7 @@
           "name": "idExtractor"
         }
       ],
-      "uri": "package:record_use_test/function_invocation.dart"
+      "uri": "package:record_use_test/function_invocation.ray"
     }
   ],
   "loading_units": [

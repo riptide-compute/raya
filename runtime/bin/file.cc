@@ -1434,7 +1434,7 @@ CObject* File::LockRequest(const CObjectArray& request) {
              : CObject::NewOSError();
 }
 
-// Inspired by sdk/lib/core/uri.dart
+// Inspired by sdk/lib/core/uri.ray
 UriDecoder::UriDecoder(const char* uri) : uri_(uri) {
   const char* ch = uri;
   while ((*ch != '\0') && (*ch != '%')) {

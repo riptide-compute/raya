@@ -1,4 +1,4 @@
-import 'const_patterns.dart' as prefix;
+import 'const_patterns.ray' as prefix;
 
 const int value = 42;
 

@@ -1190,7 +1190,7 @@ TimelineStream::TimelineStream(const char* name,
 #endif
 {
 #if defined(DART_HOST_OS_MACOS)
-  macos_log_ = os_log_create("Dart", name);
+  macos_log_ = os_log_create("Raya", name);
   has_static_labels_ = has_static_labels;
 #endif
 }

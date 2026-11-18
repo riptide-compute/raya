@@ -1,0 +1,25 @@
+// Copyright (c) 2014, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import 'completion_test.ray' as completion;
+import 'declaration/test_all.ray' as declaration;
+import 'location/test_all.ray' as location;
+import 'relevance/test_all.ray' as relevance_tests;
+import 'shadowing_test.ray' as shadowing_test;
+import 'text_expectations.ray';
+import 'visibility/test_all.ray' as visibility;
+
+void main() {
+  defineReflectiveSuite(() {
+    completion.main();
+    declaration.main();
+    location.main();
+    relevance_tests.main();
+    shadowing_test.main();
+    visibility.main();
+    defineReflectiveTests(UpdateTextExpectations);
+  }, name: 'dart');
+}

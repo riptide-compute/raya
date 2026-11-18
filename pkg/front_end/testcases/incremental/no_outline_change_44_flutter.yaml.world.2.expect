@@ -1,7 +1,7 @@
 main = <No Member>;
-library from "package:flutter/src/widgets/framework.dart" as fra {
+library from "package:flutter/src/widgets/framework.ray" as fra {
 
-  import "package:flutter/src/widgets/widget_inspector.dart";
+  import "package:flutter/src/widgets/widget_inspector.ray";
 
   abstract class Widget extends dart.core::Object implements wid::_HasCreationLocation {
     final field wid::_Location? wid::_location;
@@ -10,7 +10,7 @@ library from "package:flutter/src/widgets/framework.dart" as fra {
       ;
   }
 }
-library from "package:flutter/src/widgets/widget_inspector.dart" as wid {
+library from "package:flutter/src/widgets/widget_inspector.ray" as wid {
 
   abstract class _HasCreationLocation extends dart.core::Object {
     synthetic constructor •() → wid::_HasCreationLocation
@@ -25,9 +25,9 @@ library from "package:flutter/src/widgets/widget_inspector.dart" as wid {
       return new wid::_Location::•();
   }
 }
-library from "org-dartlang-test:///flutter_gallery/lib/main.dart" as main {
+library from "org-dartlang-test:///flutter_gallery/lib/main.ray" as main {
 
-  import "package:flutter/src/widgets/framework.dart";
+  import "package:flutter/src/widgets/framework.ray";
 
 }
 constants  {

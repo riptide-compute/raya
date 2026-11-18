@@ -2,7 +2,7 @@ library;
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///non_type_object_pattern.dart" as prefix;
+import "org-dartlang-testcase:///non_type_object_pattern.ray" as prefix;
 
 extension Extension on core::int {
 }

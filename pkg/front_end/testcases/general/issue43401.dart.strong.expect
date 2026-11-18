@@ -2,16 +2,16 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue43401.dart:10:21: Error: Expected ';' after this.
+// pkg/front_end/testcases/general/issue43401.ray:10:21: Error: Expected ';' after this.
 //   Object o = Object() Test<Object,Object>.>> ((Object o) => o);
 //                     ^
 //
-// pkg/front_end/testcases/general/issue43401.dart:10:43: Error: Expected an identifier, but got '>>'.
+// pkg/front_end/testcases/general/issue43401.ray:10:43: Error: Expected an identifier, but got '>>'.
 // Try inserting an identifier before '>>'.
 //   Object o = Object() Test<Object,Object>.>> ((Object o) => o);
 //                                           ^^
 //
-// pkg/front_end/testcases/general/issue43401.dart:10:43: Error: Expected an identifier, but got ''.
+// pkg/front_end/testcases/general/issue43401.ray:10:43: Error: Expected an identifier, but got ''.
 // Try inserting an identifier before ''.
 //   Object o = Object() Test<Object,Object>.>> ((Object o) => o);
 //                                           ^
@@ -26,7 +26,7 @@ static extension-member method Test|>><S extends core::Object? = dynamic, T exte
   return f(#this){(self::Test|>>::S%) → self::Test|>>::T%};
 static method test() → void {
   core::Object o = new core::Object::•();
-  invalid-expression "pkg/front_end/testcases/general/issue43401.dart:10:43: Error: Expected an identifier, but got ''.
+  invalid-expression "pkg/front_end/testcases/general/issue43401.ray:10:43: Error: Expected an identifier, but got ''.
 Try inserting an identifier before ''.
   Object o = Object() Test<Object,Object>.>> ((Object o) => o);
                                           ^"{<invalid>}.>>((core::Object o) → core::Object => o);

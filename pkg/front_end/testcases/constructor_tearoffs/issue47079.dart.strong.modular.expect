@@ -2,14 +2,14 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/constructor_tearoffs/issue47079.dart:6:7: Error: Couldn't find constructor 'A'.
+// pkg/front_end/testcases/constructor_tearoffs/issue47079.ray:6:7: Error: Couldn't find constructor 'A'.
 //   new A();
 //       ^
 //
 import self as self;
 
 static method test() → dynamic {
-  invalid-expression "pkg/front_end/testcases/constructor_tearoffs/issue47079.dart:6:7: Error: Couldn't find constructor 'A'.
+  invalid-expression "pkg/front_end/testcases/constructor_tearoffs/issue47079.ray:6:7: Error: Couldn't find constructor 'A'.
   new A();
       ^";
 }

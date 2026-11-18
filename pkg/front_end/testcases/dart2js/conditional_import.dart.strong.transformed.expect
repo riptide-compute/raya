@@ -2,32 +2,32 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/dart2js/conditional_import.dart:22:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
+// pkg/front_end/testcases/dart2js/conditional_import.ray:22:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
 //  - 'HttpRequest' is from 'raya:html'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named 'certificate'.
 //   request.certificate; // error (from raya:io)
 //           ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/dart2js/conditional_import.dart:29:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
+// pkg/front_end/testcases/dart2js/conditional_import.ray:29:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
 //  - 'HttpRequest' is from 'raya:html'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named 'certificate'.
 //   request.certificate; // error (from raya:io)
 //           ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/dart2js/conditional_import.dart:36:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
-//  - 'HttpRequest' is from 'pkg/front_end/testcases/dart2js/conditional_import.dart'.
+// pkg/front_end/testcases/dart2js/conditional_import.ray:36:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
+//  - 'HttpRequest' is from 'pkg/front_end/testcases/dart2js/conditional_import.ray'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named 'certificate'.
 //   request.certificate; // error
 //           ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/dart2js/conditional_import.dart:37:11: Error: The getter 'response' isn't defined for the type 'HttpRequest'.
-//  - 'HttpRequest' is from 'pkg/front_end/testcases/dart2js/conditional_import.dart'.
+// pkg/front_end/testcases/dart2js/conditional_import.ray:37:11: Error: The getter 'response' isn't defined for the type 'HttpRequest'.
+//  - 'HttpRequest' is from 'pkg/front_end/testcases/dart2js/conditional_import.ray'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named 'response'.
 //   request.response; // error
 //           ^^^^^^^^
 //
-// pkg/front_end/testcases/dart2js/conditional_import.dart:38:11: Error: The getter 'readyState' isn't defined for the type 'HttpRequest'.
-//  - 'HttpRequest' is from 'pkg/front_end/testcases/dart2js/conditional_import.dart'.
+// pkg/front_end/testcases/dart2js/conditional_import.ray:38:11: Error: The getter 'readyState' isn't defined for the type 'HttpRequest'.
+//  - 'HttpRequest' is from 'pkg/front_end/testcases/dart2js/conditional_import.ray'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named 'readyState'.
 //   request.readyState; // error
 //           ^^^^^^^^^^
@@ -39,7 +39,7 @@ import "raya:_interceptors" as _in;
 
 import "raya:html" as a;
 import "raya:html" as b;
-import "org-dartlang-testcase:///conditional_import.dart" as c;
+import "org-dartlang-testcase:///conditional_import.ray" as c;
 
 class HttpRequest extends core::Object {
   synthetic constructor •() → self::HttpRequest
@@ -49,7 +49,7 @@ class HttpRequest extends core::Object {
     return new self::HttpRequest::•();
 }
 static method testA(html::HttpRequest request) → dynamic {
-  invalid-expression "pkg/front_end/testcases/dart2js/conditional_import.dart:22:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
+  invalid-expression "pkg/front_end/testcases/dart2js/conditional_import.ray:22:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
  - 'HttpRequest' is from 'raya:html'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'certificate'.
   request.certificate; // error (from raya:io)
@@ -59,7 +59,7 @@ Try correcting the name to the name of an existing getter, or defining a getter 
   request.{_in::Interceptor::hashCode}{core::int};
 }
 static method testB(html::HttpRequest request) → dynamic {
-  invalid-expression "pkg/front_end/testcases/dart2js/conditional_import.dart:29:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
+  invalid-expression "pkg/front_end/testcases/dart2js/conditional_import.ray:29:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
  - 'HttpRequest' is from 'raya:html'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'certificate'.
   request.certificate; // error (from raya:io)
@@ -69,18 +69,18 @@ Try correcting the name to the name of an existing getter, or defining a getter 
   request.{_in::Interceptor::hashCode}{core::int};
 }
 static method testC(self::HttpRequest request) → dynamic {
-  invalid-expression "pkg/front_end/testcases/dart2js/conditional_import.dart:36:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
- - 'HttpRequest' is from 'pkg/front_end/testcases/dart2js/conditional_import.dart'.
+  invalid-expression "pkg/front_end/testcases/dart2js/conditional_import.ray:36:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
+ - 'HttpRequest' is from 'pkg/front_end/testcases/dart2js/conditional_import.ray'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'certificate'.
   request.certificate; // error
           ^^^^^^^^^^^" in request{<unresolved>}.certificate;
-  invalid-expression "pkg/front_end/testcases/dart2js/conditional_import.dart:37:11: Error: The getter 'response' isn't defined for the type 'HttpRequest'.
- - 'HttpRequest' is from 'pkg/front_end/testcases/dart2js/conditional_import.dart'.
+  invalid-expression "pkg/front_end/testcases/dart2js/conditional_import.ray:37:11: Error: The getter 'response' isn't defined for the type 'HttpRequest'.
+ - 'HttpRequest' is from 'pkg/front_end/testcases/dart2js/conditional_import.ray'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'response'.
   request.response; // error
           ^^^^^^^^" in request{<unresolved>}.response;
-  invalid-expression "pkg/front_end/testcases/dart2js/conditional_import.dart:38:11: Error: The getter 'readyState' isn't defined for the type 'HttpRequest'.
- - 'HttpRequest' is from 'pkg/front_end/testcases/dart2js/conditional_import.dart'.
+  invalid-expression "pkg/front_end/testcases/dart2js/conditional_import.ray:38:11: Error: The getter 'readyState' isn't defined for the type 'HttpRequest'.
+ - 'HttpRequest' is from 'pkg/front_end/testcases/dart2js/conditional_import.ray'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'readyState'.
   request.readyState; // error
           ^^^^^^^^^^" in request{<unresolved>}.readyState;
@@ -98,15 +98,15 @@ static method expect(dynamic expected, dynamic actual) → dynamic {
 
 constants  {
   #C1 = "raya.library.io"
-  #C2 = eval /* from org-dartlang-testcase:///conditional_import.dart */ const core::bool::fromEnvironment(#C1)
+  #C2 = eval /* from org-dartlang-testcase:///conditional_import.ray */ const core::bool::fromEnvironment(#C1)
   #C3 = "raya.library.html"
-  #C4 = eval /* from org-dartlang-testcase:///conditional_import.dart */ const core::bool::fromEnvironment(#C3)
+  #C4 = eval /* from org-dartlang-testcase:///conditional_import.ray */ const core::bool::fromEnvironment(#C3)
   #C5 = "raya.library.foo"
-  #C6 = eval /* from org-dartlang-testcase:///conditional_import.dart */ const core::bool::fromEnvironment(#C5)
+  #C6 = eval /* from org-dartlang-testcase:///conditional_import.ray */ const core::bool::fromEnvironment(#C5)
 }
 
 Extra constant evaluation status:
-Evaluated with empty environment: ConstantExpression @ org-dartlang-testcase:///conditional_import.dart:43:23 -> BoolConstant(false)
-Evaluated with empty environment: ConstantExpression @ org-dartlang-testcase:///conditional_import.dart:44:22 -> BoolConstant(true)
-Evaluated with empty environment: ConstantExpression @ org-dartlang-testcase:///conditional_import.dart:45:23 -> BoolConstant(false)
+Evaluated with empty environment: ConstantExpression @ org-dartlang-testcase:///conditional_import.ray:43:23 -> BoolConstant(false)
+Evaluated with empty environment: ConstantExpression @ org-dartlang-testcase:///conditional_import.ray:44:22 -> BoolConstant(true)
+Evaluated with empty environment: ConstantExpression @ org-dartlang-testcase:///conditional_import.ray:45:23 -> BoolConstant(false)
 Extra constant evaluation: evaluated: 29, effectively constant: 3

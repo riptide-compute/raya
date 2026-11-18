@@ -5,9 +5,9 @@
 type: newworld
 target: none
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main_lib1.dart: |
+      main_lib1.ray: |
         class SuperClass {
           void method(covariant int i) {}
         }
@@ -17,27 +17,27 @@ worlds:
         }
 
         class Class extends SuperClass with Mixin {}
-      main_lib2.dart: |
-        import 'main_lib1.dart';
+      main_lib2.ray: |
+        import 'main_lib1.ray';
 
         class SubClass extends Class {}
 
         method() => new SubClass().method(0);
-      main.dart: |
-        import 'main_lib2.dart';
+      main.ray: |
+        import 'main_lib2.ray';
 
         main() {
           method();
         }
     expectedLibraryCount: 3
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'main_lib2.dart';
+      main.ray: |
+        import 'main_lib2.ray';
 
         main() {
           method();
@@ -45,14 +45,14 @@ worlds:
         }
     expectedLibraryCount: 3
     advancedInvalidation: bodiesOnly
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'main_lib2.dart';
+      main.ray: |
+        import 'main_lib2.ray';
 
         main() {
           method();

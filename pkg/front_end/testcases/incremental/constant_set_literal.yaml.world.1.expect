@@ -1,11 +1,11 @@
 main = main::main;
-library from "org-dartlang-test:///lib.dart" as lib {
+library from "org-dartlang-test:///lib.ray" as lib {
 
   static const field dart.core::Set<dart.core::String> bar = #C3;
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///lib.dart";
+  import "org-dartlang-test:///lib.ray";
 
   static const field dart.core::Set<dart.core::String> foo = #C4;
   static method main() → dynamic {

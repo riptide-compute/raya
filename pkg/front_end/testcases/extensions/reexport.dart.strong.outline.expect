@@ -1,7 +1,7 @@
 library;
 import self as self;
 
-import "org-dartlang-testcase:///reexport_lib.dart";
+import "org-dartlang-testcase:///reexport_lib.ray";
 
 static method test() → dynamic
   ;
@@ -10,20 +10,20 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extensions/reexport_lib.dart:6:1: Error: 'ClashingExtension' is exported from both 'pkg/front_end/testcases/extensions/reexport_lib1.dart' and 'pkg/front_end/testcases/extensions/reexport_lib2.dart'.
-// export 'reexport_lib2.dart';
+// pkg/front_end/testcases/extensions/reexport_lib.ray:6:1: Error: 'ClashingExtension' is exported from both 'pkg/front_end/testcases/extensions/reexport_lib1.ray' and 'pkg/front_end/testcases/extensions/reexport_lib2.ray'.
+// export 'reexport_lib2.ray';
 // ^
 //
 import self as self2;
-import "reexport_lib1.dart" as ree;
-import "reexport_lib2.dart" as ree2;
+import "reexport_lib1.ray" as ree;
+import "reexport_lib2.ray" as ree2;
 additionalExports = (ree::UniqueExtension1,
   ree2::UniqueExtension2)
 
-export "org-dartlang-testcase:///reexport_lib1.dart";
-export "org-dartlang-testcase:///reexport_lib2.dart";
+export "org-dartlang-testcase:///reexport_lib1.ray";
+export "org-dartlang-testcase:///reexport_lib2.ray";
 
-static const field dynamic _exports# = "{\"ClashingExtension\":\"'ClashingExtension' is exported from both 'pkg/front_end/testcases/extensions/reexport_lib1.dart' and 'pkg/front_end/testcases/extensions/reexport_lib2.dart'.\"}";
+static const field dynamic _exports# = "{\"ClashingExtension\":\"'ClashingExtension' is exported from both 'pkg/front_end/testcases/extensions/reexport_lib1.ray' and 'pkg/front_end/testcases/extensions/reexport_lib2.ray'.\"}";
 
 library;
 import self as ree;

@@ -1,0 +1,16 @@
+/// Streaming tar implementation for Dart.
+///
+/// To read tar files, see [TarReader].
+/// To write tar files, use [tarWritingSink] or [tarWriter].
+library;
+
+// For dartdoc.
+import 'src/reader.ray';
+import 'src/writer.ray';
+
+export 'src/entry.ray' show TarEntry, SynchronousTarEntry;
+export 'src/exception.ray';
+export 'src/format.ray';
+export 'src/header.ray' show TarHeader, TypeFlag;
+export 'src/reader.ray' show TarReader;
+export 'src/writer.ray';

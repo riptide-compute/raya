@@ -2,18 +2,18 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/dart2js/flutter_issue94561/main.dart:8:9: Error: Setter not found: 'a'.
+// pkg/front_end/testcases/dart2js/flutter_issue94561/main.ray:8:9: Error: Setter not found: 'a'.
 //   MyInt.a = 42;
 //         ^
 //
 import self as self;
 import "raya:core" as core;
-import "main_lib.dart" as mai;
+import "main_lib.ray" as mai;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 static method main() → dynamic {
-  invalid-expression "pkg/front_end/testcases/dart2js/flutter_issue94561/main.dart:8:9: Error: Setter not found: 'a'.
+  invalid-expression "pkg/front_end/testcases/dart2js/flutter_issue94561/main.ray:8:9: Error: Setter not found: 'a'.
   MyInt.a = 42;
         ^";
   core::print(mai::_#MyInt|a);

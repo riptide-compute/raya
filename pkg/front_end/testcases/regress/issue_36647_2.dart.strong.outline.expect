@@ -1,36 +1,36 @@
 library;
 import self as self;
-import "issue_36647_2_lib1.dart" as iss;
+import "issue_36647_2_lib1.ray" as iss;
 additionalExports = (iss::foo,
   iss::foo,
   iss::bar,
   iss::baz)
 
-export "org-dartlang-testcase:///issue_36647_2_lib1.dart";
+export "org-dartlang-testcase:///issue_36647_2_lib1.ray";
 
 
 library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/issue_36647_2_lib1.dart:6:5: Error: 'foo' is already declared in this scope.
+// pkg/front_end/testcases/regress/issue_36647_2_lib1.ray:6:5: Error: 'foo' is already declared in this scope.
 // int foo = 43;
 //     ^^^
-// pkg/front_end/testcases/regress/issue_36647_2_lib1.dart:5:5: Context: Previous declaration of 'foo'.
+// pkg/front_end/testcases/regress/issue_36647_2_lib1.ray:5:5: Context: Previous declaration of 'foo'.
 // int foo = 42;
 //     ^^^
 //
-// pkg/front_end/testcases/regress/issue_36647_2_lib1.dart:8:14: Error: 'bar' is already declared in this scope.
+// pkg/front_end/testcases/regress/issue_36647_2_lib1.ray:8:14: Error: 'bar' is already declared in this scope.
 // typedef bool bar();
 //              ^^^
-// pkg/front_end/testcases/regress/issue_36647_2_lib1.dart:7:14: Context: Previous declaration of 'bar'.
+// pkg/front_end/testcases/regress/issue_36647_2_lib1.ray:7:14: Context: Previous declaration of 'bar'.
 // typedef bool bar();
 //              ^^^
 //
-// pkg/front_end/testcases/regress/issue_36647_2_lib1.dart:13:5: Error: 'baz' is already declared in this scope.
+// pkg/front_end/testcases/regress/issue_36647_2_lib1.ray:13:5: Error: 'baz' is already declared in this scope.
 // int baz() {
 //     ^^^
-// pkg/front_end/testcases/regress/issue_36647_2_lib1.dart:9:5: Context: Previous declaration of 'baz'.
+// pkg/front_end/testcases/regress/issue_36647_2_lib1.ray:9:5: Context: Previous declaration of 'baz'.
 // int baz() {
 //     ^^^
 //

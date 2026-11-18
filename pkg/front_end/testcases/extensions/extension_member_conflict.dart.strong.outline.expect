@@ -2,136 +2,136 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:7:11: Error: 'duplicateInstanceGetter' is already declared in this scope.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:7:11: Error: 'duplicateInstanceGetter' is already declared in this scope.
 //   int get duplicateInstanceGetter => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:6:11: Context: Previous declaration of 'duplicateInstanceGetter'.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:6:11: Context: Previous declaration of 'duplicateInstanceGetter'.
 //   int get duplicateInstanceGetter => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:10:12: Error: 'duplicateInstanceSetter' is already declared in this scope.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:10:12: Error: 'duplicateInstanceSetter' is already declared in this scope.
 //   void set duplicateInstanceSetter(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:9:12: Context: Previous declaration of 'duplicateInstanceSetter'.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:9:12: Context: Previous declaration of 'duplicateInstanceSetter'.
 //   void set duplicateInstanceSetter(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:13:8: Error: 'duplicateInstanceMethod' is already declared in this scope.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:13:8: Error: 'duplicateInstanceMethod' is already declared in this scope.
 //   void duplicateInstanceMethod() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:12:8: Context: Previous declaration of 'duplicateInstanceMethod'.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:12:8: Context: Previous declaration of 'duplicateInstanceMethod'.
 //   void duplicateInstanceMethod() {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:16:14: Error: 'duplicateStaticField' is already declared in this scope.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:16:14: Error: 'duplicateStaticField' is already declared in this scope.
 //   static int duplicateStaticField = 0;
 //              ^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:15:14: Context: Previous declaration of 'duplicateStaticField'.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:15:14: Context: Previous declaration of 'duplicateStaticField'.
 //   static int duplicateStaticField = 0;
 //              ^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:19:18: Error: 'duplicateStaticGetter' is already declared in this scope.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:19:18: Error: 'duplicateStaticGetter' is already declared in this scope.
 //   static int get duplicateStaticGetter => 0;
 //                  ^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:18:18: Context: Previous declaration of 'duplicateStaticGetter'.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:18:18: Context: Previous declaration of 'duplicateStaticGetter'.
 //   static int get duplicateStaticGetter => 0;
 //                  ^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:22:19: Error: 'duplicateStaticSetter' is already declared in this scope.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:22:19: Error: 'duplicateStaticSetter' is already declared in this scope.
 //   static void set duplicateStaticSetter(int value) {}
 //                   ^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:21:19: Context: Previous declaration of 'duplicateStaticSetter'.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:21:19: Context: Previous declaration of 'duplicateStaticSetter'.
 //   static void set duplicateStaticSetter(int value) {}
 //                   ^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:25:15: Error: 'duplicateStaticMethod' is already declared in this scope.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:25:15: Error: 'duplicateStaticMethod' is already declared in this scope.
 //   static void duplicateStaticMethod() {}
 //               ^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:24:15: Context: Previous declaration of 'duplicateStaticMethod'.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:24:15: Context: Previous declaration of 'duplicateStaticMethod'.
 //   static void duplicateStaticMethod() {}
 //               ^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:28:11: Error: 'duplicateInstanceGetterPlusSetter' is already declared in this scope.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:28:11: Error: 'duplicateInstanceGetterPlusSetter' is already declared in this scope.
 //   int get duplicateInstanceGetterPlusSetter => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:27:11: Context: Previous declaration of 'duplicateInstanceGetterPlusSetter'.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:27:11: Context: Previous declaration of 'duplicateInstanceGetterPlusSetter'.
 //   int get duplicateInstanceGetterPlusSetter => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:33:12: Error: 'duplicateInstanceSetterPlusGetter' is already declared in this scope.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:33:12: Error: 'duplicateInstanceSetterPlusGetter' is already declared in this scope.
 //   void set duplicateInstanceSetterPlusGetter(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:32:12: Context: Previous declaration of 'duplicateInstanceSetterPlusGetter'.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:32:12: Context: Previous declaration of 'duplicateInstanceSetterPlusGetter'.
 //   void set duplicateInstanceSetterPlusGetter(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:36:11: Error: 'duplicateInstanceGetterAndSetter' is already declared in this scope.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:36:11: Error: 'duplicateInstanceGetterAndSetter' is already declared in this scope.
 //   int get duplicateInstanceGetterAndSetter => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:35:11: Context: Previous declaration of 'duplicateInstanceGetterAndSetter'.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:35:11: Context: Previous declaration of 'duplicateInstanceGetterAndSetter'.
 //   int get duplicateInstanceGetterAndSetter => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:38:12: Error: 'duplicateInstanceGetterAndSetter' is already declared in this scope.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:38:12: Error: 'duplicateInstanceGetterAndSetter' is already declared in this scope.
 //   void set duplicateInstanceGetterAndSetter(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:37:12: Context: Previous declaration of 'duplicateInstanceGetterAndSetter'.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:37:12: Context: Previous declaration of 'duplicateInstanceGetterAndSetter'.
 //   void set duplicateInstanceGetterAndSetter(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:41:18: Error: 'duplicateStaticGetterPlusSetter' is already declared in this scope.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:41:18: Error: 'duplicateStaticGetterPlusSetter' is already declared in this scope.
 //   static int get duplicateStaticGetterPlusSetter => 0;
 //                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:40:18: Context: Previous declaration of 'duplicateStaticGetterPlusSetter'.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:40:18: Context: Previous declaration of 'duplicateStaticGetterPlusSetter'.
 //   static int get duplicateStaticGetterPlusSetter => 0;
 //                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:46:19: Error: 'duplicateStaticSetterPlusGetter' is already declared in this scope.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:46:19: Error: 'duplicateStaticSetterPlusGetter' is already declared in this scope.
 //   static void set duplicateStaticSetterPlusGetter(int value) {}
 //                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:45:19: Context: Previous declaration of 'duplicateStaticSetterPlusGetter'.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:45:19: Context: Previous declaration of 'duplicateStaticSetterPlusGetter'.
 //   static void set duplicateStaticSetterPlusGetter(int value) {}
 //                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:49:18: Error: 'duplicateStaticGetterAndSetter' is already declared in this scope.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:49:18: Error: 'duplicateStaticGetterAndSetter' is already declared in this scope.
 //   static int get duplicateStaticGetterAndSetter => 0;
 //                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:48:18: Context: Previous declaration of 'duplicateStaticGetterAndSetter'.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:48:18: Context: Previous declaration of 'duplicateStaticGetterAndSetter'.
 //   static int get duplicateStaticGetterAndSetter => 0;
 //                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:51:19: Error: 'duplicateStaticGetterAndSetter' is already declared in this scope.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:51:19: Error: 'duplicateStaticGetterAndSetter' is already declared in this scope.
 //   static void set duplicateStaticGetterAndSetter(int value) {}
 //                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:50:19: Context: Previous declaration of 'duplicateStaticGetterAndSetter'.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:50:19: Context: Previous declaration of 'duplicateStaticGetterAndSetter'.
 //   static void set duplicateStaticGetterAndSetter(int value) {}
 //                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:54:19: Error: Static property 'instanceGetterAndStaticSetter' conflicts with instance property of the same name.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:54:19: Error: Static property 'instanceGetterAndStaticSetter' conflicts with instance property of the same name.
 //   static void set instanceGetterAndStaticSetter(int value) {}
 //                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:53:11: Context: Conflicting instance property 'instanceGetterAndStaticSetter'.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:53:11: Context: Conflicting instance property 'instanceGetterAndStaticSetter'.
 //   int get instanceGetterAndStaticSetter => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:57:12: Error: Instance property 'instanceSetterAndStaticGetter' conflicts with static property of the same name.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:57:12: Error: Instance property 'instanceSetterAndStaticGetter' conflicts with static property of the same name.
 //   void set instanceSetterAndStaticGetter(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:56:18: Context: Conflicting static property 'instanceSetterAndStaticGetter'.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:56:18: Context: Conflicting static property 'instanceSetterAndStaticGetter'.
 //   static int get instanceSetterAndStaticGetter => 0;
 //                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:60:14: Error: 'instanceGetterAndStaticField' is already declared in this scope.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:60:14: Error: 'instanceGetterAndStaticField' is already declared in this scope.
 //   static int instanceGetterAndStaticField = 0;
 //              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:59:11: Context: Previous declaration of 'instanceGetterAndStaticField'.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:59:11: Context: Previous declaration of 'instanceGetterAndStaticField'.
 //   int get instanceGetterAndStaticField => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:63:20: Error: 'instanceGetterAndStaticField' is already declared in this scope.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:63:20: Error: 'instanceGetterAndStaticField' is already declared in this scope.
 //   static final int instanceGetterAndStaticField = 0;
 //                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extensions/extension_member_conflict.dart:59:11: Context: Previous declaration of 'instanceGetterAndStaticField'.
+// pkg/front_end/testcases/extensions/extension_member_conflict.ray:59:11: Context: Previous declaration of 'instanceGetterAndStaticField'.
 //   int get instanceGetterAndStaticField => 0;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //

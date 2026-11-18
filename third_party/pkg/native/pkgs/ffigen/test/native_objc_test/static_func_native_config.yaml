@@ -1,7 +1,7 @@
 name: StaticFuncTestObjCLibrary
 description: 'Test ObjC static functions using @Native'
 language: objc
-output: 'static_func_native_test_bindings.dart'
+output: 'static_func_native_test_bindings.ray'
 exclude-all-by-default: true
 ffi-native:
   asset-id: 'package:ffigen/objc_test'

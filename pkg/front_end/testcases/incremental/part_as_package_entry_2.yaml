@@ -4,7 +4,7 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     warnings: false
     checkEntries: false
     sources:
@@ -18,30 +18,30 @@ worlds:
             }
           ]
         }
-      main.dart: |
-        part of 'lib.dart';
+      main.ray: |
+        part of 'lib.ray';
         partMethod() {}
-      lib.dart: |
-        part 'main.dart';
+      lib.ray: |
+        part 'main.ray';
         main() {}
     expectedLibraryCount: 1
 
-  - entry: main.dart
+  - entry: main.ray
     warnings: false
     checkEntries: false
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     expectedLibraryCount: 1
     advancedInvalidation: bodiesOnly
 
-  - entry: main.dart
+  - entry: main.ray
     warnings: false
     checkEntries: false
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - lib.dart
+      - lib.ray
     expectedLibraryCount: 1
     advancedInvalidation: bodiesOnly

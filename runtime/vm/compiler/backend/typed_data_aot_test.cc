@@ -96,7 +96,7 @@ ISOLATE_UNIT_TEST_CASE(IRTest_TypedDataAOT_FunctionalGetSet) {
   auto check_il = [&](const char* name) {
     // Fill in the template with the [name].
     Utils::SNPrint(script_buffer, sizeof(script_buffer), kTemplate, name, name);
-    Utils::SNPrint(uri_buffer, sizeof(uri_buffer), "file:///reverse-%s.dart",
+    Utils::SNPrint(uri_buffer, sizeof(uri_buffer), "file:///reverse-%s.ray",
                    name);
     Utils::SNPrint(function_name, sizeof(function_name), "reverse%s", name);
 
@@ -199,7 +199,7 @@ ISOLATE_UNIT_TEST_CASE(IRTest_TypedDataAOT_FunctionalIndexError) {
     // Fill in the template with the [name].
     Utils::SNPrint(script_buffer, sizeof(script_buffer), kTemplate, name, name,
                    type);
-    Utils::SNPrint(uri_buffer, sizeof(uri_buffer), "file:///set-%s.dart", name);
+    Utils::SNPrint(uri_buffer, sizeof(uri_buffer), "file:///set-%s.ray", name);
     Utils::SNPrint(function_name, sizeof(function_name), "set%s", name);
 
     // Create a new library, load the function and compile it using our AOT

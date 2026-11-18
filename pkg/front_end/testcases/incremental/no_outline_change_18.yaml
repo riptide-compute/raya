@@ -7,34 +7,34 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     sources:
-      main.dart: |
-        export "lib1.dart" show x;
-        export "lib2.dart" show x;
+      main.ray: |
+        export "lib1.ray" show x;
+        export "lib2.ray" show x;
         main() {
           print("exports")
         }
-      lib1.dart: |
+      lib1.ray: |
         x() {
           print("lib1.x!");
         }
-      lib2.dart: |
+      lib2.ray: |
         x() {
           print("lib2.x!");
         }
     expectedLibraryCount: 3
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        export "lib1.dart" show x;
-        export "lib2.dart" show x;
+      main.ray: |
+        export "lib1.ray" show x;
+        export "lib2.ray" show x;
         main() {
           print("exports!")
         }

@@ -73,8 +73,8 @@ This will likely involve:
  * Using `package:analyzer` to extract documentation comments.
  * Using `package:markdown` to extract code samples.
  * Testing these code samples by:
-   * Running `dart analyze` on the code sample,
-   * Passing the code sample through `dart format`, and/or,
+   * Running `raya analyze` on the code sample,
+   * Passing the code sample through `raya format`, and/or,
    * Running the code sample in an isolate and compare stdout to comments from the sample.
 
 For this project, we'll finish the [`dartdoc_test`](https://pub.dev/packages/dartdoc_test) package, such that it can be used by

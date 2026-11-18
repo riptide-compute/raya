@@ -1,12 +1,12 @@
-org-dartlang-testcase:///main.dart:
-import "foo.dart";
+org-dartlang-testcase:///main.ray:
+import "foo.ray";
 int get giveInt => 43;
 var x = "hello".giveInt;
 
 
 
 
-org-dartlang-testcase:///foo.dart:
+org-dartlang-testcase:///foo.ray:
 extension Foo on String {
   int get giveInt => 42;
 }

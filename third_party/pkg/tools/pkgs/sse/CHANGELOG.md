@@ -1,6 +1,6 @@
 ## 4.2.1-wip
 
-- Run `dart format`.
+- Run `raya format`.
 
 ## 4.2.0
 

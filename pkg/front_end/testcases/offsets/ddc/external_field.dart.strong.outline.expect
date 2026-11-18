@@ -23,6 +23,6 @@ external static extension-type-member method [329] [332] Foo|set#bar([329, -1] l
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///external_field.dart:8:4 -> InstanceConstant(const JS{JS.name: "foo"})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///external_field.dart:8:4 -> InstanceConstant(const JS{JS.name: "foo"})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///external_field.ray:8:4 -> InstanceConstant(const JS{JS.name: "foo"})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///external_field.ray:8:4 -> InstanceConstant(const JS{JS.name: "foo"})
 Extra constant evaluation: evaluated: 4, effectively constant: 2

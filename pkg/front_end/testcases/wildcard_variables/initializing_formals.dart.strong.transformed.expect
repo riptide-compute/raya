@@ -2,15 +2,15 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/wildcard_variables/initializing_formals.dart:32:14: Error: Undefined name '_'.
+// pkg/front_end/testcases/wildcard_variables/initializing_formals.ray:32:14: Error: Undefined name '_'.
 //       assert(_ >= 0) // Error: no `_` in scope.
 //              ^
 //
-// pkg/front_end/testcases/wildcard_variables/initializing_formals.dart:15:38: Error: Can't access 'this' in a field initializer to read '_'.
+// pkg/front_end/testcases/wildcard_variables/initializing_formals.ray:15:38: Error: Can't access 'this' in a field initializer to read '_'.
 //   InitializerListError(this._) : x = _; // Error. `_` in initializer list.
 //                                      ^
 //
-// pkg/front_end/testcases/wildcard_variables/initializing_formals.dart:20:34: Error: '_' was already initialized by this constructor.
+// pkg/front_end/testcases/wildcard_variables/initializing_formals.ray:20:34: Error: '_' was already initialized by this constructor.
 //   MultipleThisError(this._, this._); // Error. Multiple `this._`.
 //                                  ^
 //
@@ -28,7 +28,7 @@ class InitializerListError extends core::Object {
   final field core::int _;
   final field core::int x;
   constructor •(wildcard initializing-formal core::int _#wc1#formal) → self::InitializerListError
-    : self::InitializerListError::_ = _#wc1#formal, self::InitializerListError::x = invalid-expression "pkg/front_end/testcases/wildcard_variables/initializing_formals.dart:15:38: Error: Can't access 'this' in a field initializer to read '_'.
+    : self::InitializerListError::_ = _#wc1#formal, self::InitializerListError::x = invalid-expression "pkg/front_end/testcases/wildcard_variables/initializing_formals.ray:15:38: Error: Can't access 'this' in a field initializer to read '_'.
   InitializerListError(this._) : x = _; // Error. `_` in initializer list.
                                      ^", super core::Object::•()
     ;
@@ -36,7 +36,7 @@ class InitializerListError extends core::Object {
 class MultipleThisError extends core::Object {
   final field core::int _;
   constructor •(wildcard initializing-formal core::int _#wc2#formal, wildcard initializing-formal core::int _#wc3#formal) → self::MultipleThisError
-    : self::MultipleThisError::_ = _#wc2#formal, invalid-initializer "pkg/front_end/testcases/wildcard_variables/initializing_formals.dart:20:34: Error: '_' was already initialized by this constructor.
+    : self::MultipleThisError::_ = _#wc2#formal, invalid-initializer "pkg/front_end/testcases/wildcard_variables/initializing_formals.ray:20:34: Error: '_' was already initialized by this constructor.
   MultipleThisError(this._, this._); // Error. Multiple `this._`.
                                  ^"
     ;
@@ -52,7 +52,7 @@ class B extends core::Object {
 class C extends self::B {
   final field core::int z;
   constructor •(super-initializing-formal core::int x, wildcard super-initializing-formal core::int _#wc5#formal, wildcard super-initializing-formal core::int _#wc6#formal, initializing-formal core::int z) → self::C
-    : self::C::z = z, assert(x.{core::num::>}(0){(core::num) → core::bool}), assert(invalid-expression "pkg/front_end/testcases/wildcard_variables/initializing_formals.dart:32:14: Error: Undefined name '_'.
+    : self::C::z = z, assert(x.{core::num::>}(0){(core::num) → core::bool}), assert(invalid-expression "pkg/front_end/testcases/wildcard_variables/initializing_formals.ray:32:14: Error: Undefined name '_'.
       assert(_ >= 0) // Error: no `_` in scope.
              ^"{<invalid>}.>=(0)), super self::B::•(x, _#wc5#formal, _#wc6#formal) {
     core::print(this.{self::B::_}{core::int});

@@ -1,5 +1,5 @@
 main = <No Member>;
-library from "package:flutter/object.dart" as obj {
+library from "package:flutter/object.ray" as obj {
 
   class RenderFoo extends obj::RenderObject {
     synthetic constructor •() → obj::RenderFoo
@@ -30,10 +30,10 @@ library from "package:flutter/object.dart" as obj {
       return this;
   }
 }
-library from "org-dartlang-test:///lib1.dart" as lib1 {
+library from "org-dartlang-test:///lib1.ray" as lib1 {
 
-  import "package:flutter/object.dart";
-  import "org-dartlang-test:///lib2.dart";
+  import "package:flutter/object.ray";
+  import "org-dartlang-test:///lib2.ray";
 
   abstract class Adaptor extends lib1::_Adaptor&RenderFoo&LibMixin {
     synthetic constructor •() → lib1::Adaptor
@@ -46,17 +46,17 @@ library from "org-dartlang-test:///lib1.dart" as lib1 {
       ;
   }
 }
-library from "org-dartlang-test:///lib2.dart" as lib2 {
+library from "org-dartlang-test:///lib2.ray" as lib2 {
 
-  import "package:flutter/object.dart";
+  import "package:flutter/object.ray";
 
   abstract class LibMixin extends obj::RenderObject /*isMixinDeclaration*/  {
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "package:flutter/object.dart";
-  import "org-dartlang-test:///lib1.dart";
+  import "package:flutter/object.ray";
+  import "org-dartlang-test:///lib1.ray";
 
   class AdaptorElement extends obj::RenderObject {
     synthetic constructor •() → main::AdaptorElement

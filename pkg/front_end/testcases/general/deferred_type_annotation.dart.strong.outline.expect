@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "deferred_lib.dart" as def;
+import "deferred_lib.ray" as def;
 
-import "org-dartlang-testcase:///deferred_lib.dart" deferred as d;
+import "org-dartlang-testcase:///deferred_lib.ray" deferred as d;
 
 static method bad(def::C x) → dynamic
   ;

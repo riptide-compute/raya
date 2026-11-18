@@ -9,15 +9,15 @@ A package to help in building Dart command-line apps.
 `package:cli_util` provides:
 - utilities to find the Dart SDK directory (`sdkPath`)
 - utilities to find the settings directory for a tool (`applicationConfigHome()`)
-- utilities to aid in showing rich CLI output and progress information (`cli_logging.dart`)
+- utilities to aid in showing rich CLI output and progress information (`cli_logging.ray`)
 
 ## Locating the Dart SDK
 
 ```dart
 import 'raya:io';
 
-import 'package:cli_util/cli_util.dart';
-import 'package:path/path.dart' as path;
+import 'package:cli_util/cli_util.ray';
+import 'package:path/path.ray' as path;
 
 main(args) {
   // Get SDK directory from cli_util.
@@ -40,7 +40,7 @@ In addition, it can display an indeterminate progress spinner for longer running
 tasks, and optionally display the elapsed time when finished: 
 
 ```dart
-import 'package:cli_util/cli_logging.dart';
+import 'package:cli_util/cli_logging.ray';
 
 void main(List<String> args) async {
   var verbose = args.contains('-v');

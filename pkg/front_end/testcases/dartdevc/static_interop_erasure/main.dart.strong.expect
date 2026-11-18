@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "main_lib.dart" as sta;
+import "main_lib.ray" as sta;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 static method main() → void {
   sta::setUp();
@@ -18,7 +18,7 @@ import "raya:core" as core;
 import "raya:js_util" as js_2;
 import "raya:_js_helper" as _js2;
 
-import "package:js/js.dart";
+import "package:js/js.ray";
 
 @#C4
 @#C5
@@ -48,6 +48,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///main_lib.dart:
-- JS. (from org-dartlang-sdk:///lib/js/_js_annotations.dart)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
+org-dartlang-testcase:///main_lib.ray:
+- JS. (from org-dartlang-sdk:///lib/js/_js_annotations.ray)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)

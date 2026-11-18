@@ -1,99 +1,99 @@
 Problems reported:
 
 parser/error_recovery/issue_48371_prime4:1:24: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" show enum;
+import "lib.ray" show enum;
                        ^^^^
 
 parser/error_recovery/issue_48371_prime4:2:24: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" hide enum;
+import "lib.ray" hide enum;
                        ^^^^
 
 parser/error_recovery/issue_48371_prime4:3:22: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" as enum show enum hide enum;
+import "lib.ray" as enum show enum hide enum;
                      ^^^^
 
 parser/error_recovery/issue_48371_prime4:3:32: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" as enum show enum hide enum;
+import "lib.ray" as enum show enum hide enum;
                                ^^^^
 
 parser/error_recovery/issue_48371_prime4:3:42: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" as enum show enum hide enum;
+import "lib.ray" as enum show enum hide enum;
                                          ^^^^
 
 parser/error_recovery/issue_48371_prime4:4:24: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" show enum hide enum as enum;
+import "lib.ray" show enum hide enum as enum;
                        ^^^^
 
 parser/error_recovery/issue_48371_prime4:4:34: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" show enum hide enum as enum;
+import "lib.ray" show enum hide enum as enum;
                                  ^^^^
 
 parser/error_recovery/issue_48371_prime4:4:42: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" show enum hide enum as enum;
+import "lib.ray" show enum hide enum as enum;
                                          ^^^^
 
 parser/error_recovery/issue_48371_prime4:4:39: The prefix ('as' clause) should come before any show/hide combinators.
-import "lib.dart" show enum hide enum as enum;
+import "lib.ray" show enum hide enum as enum;
                                       ^^
 
 parser/error_recovery/issue_48371_prime4:5:24: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" show enum, x, enum;
+import "lib.ray" show enum, x, enum;
                        ^^^^
 
 parser/error_recovery/issue_48371_prime4:5:33: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" show enum, x, enum;
+import "lib.ray" show enum, x, enum;
                                 ^^^^
 
 parser/error_recovery/issue_48371_prime4:6:24: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" hide enum, x, enum;
+import "lib.ray" hide enum, x, enum;
                        ^^^^
 
 parser/error_recovery/issue_48371_prime4:6:33: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" hide enum, x, enum;
+import "lib.ray" hide enum, x, enum;
                                 ^^^^
 
 parser/error_recovery/issue_48371_prime4:7:22: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" as enum show enum, x, enum hide enum, x, enum;
+import "lib.ray" as enum show enum, x, enum hide enum, x, enum;
                      ^^^^
 
 parser/error_recovery/issue_48371_prime4:7:32: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" as enum show enum, x, enum hide enum, x, enum;
+import "lib.ray" as enum show enum, x, enum hide enum, x, enum;
                                ^^^^
 
 parser/error_recovery/issue_48371_prime4:7:41: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" as enum show enum, x, enum hide enum, x, enum;
+import "lib.ray" as enum show enum, x, enum hide enum, x, enum;
                                         ^^^^
 
 parser/error_recovery/issue_48371_prime4:7:51: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" as enum show enum, x, enum hide enum, x, enum;
+import "lib.ray" as enum show enum, x, enum hide enum, x, enum;
                                                   ^^^^
 
 parser/error_recovery/issue_48371_prime4:7:60: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" as enum show enum, x, enum hide enum, x, enum;
+import "lib.ray" as enum show enum, x, enum hide enum, x, enum;
                                                            ^^^^
 
 parser/error_recovery/issue_48371_prime4:8:24: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" show enum, x, enum hide enum, x, enum as enum;
+import "lib.ray" show enum, x, enum hide enum, x, enum as enum;
                        ^^^^
 
 parser/error_recovery/issue_48371_prime4:8:33: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" show enum, x, enum hide enum, x, enum as enum;
+import "lib.ray" show enum, x, enum hide enum, x, enum as enum;
                                 ^^^^
 
 parser/error_recovery/issue_48371_prime4:8:43: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" show enum, x, enum hide enum, x, enum as enum;
+import "lib.ray" show enum, x, enum hide enum, x, enum as enum;
                                           ^^^^
 
 parser/error_recovery/issue_48371_prime4:8:52: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" show enum, x, enum hide enum, x, enum as enum;
+import "lib.ray" show enum, x, enum hide enum, x, enum as enum;
                                                    ^^^^
 
 parser/error_recovery/issue_48371_prime4:8:60: 'enum' can't be used as an identifier because it's a keyword.
-import "lib.dart" show enum, x, enum hide enum, x, enum as enum;
+import "lib.ray" show enum, x, enum hide enum, x, enum as enum;
                                                            ^^^^
 
 parser/error_recovery/issue_48371_prime4:8:57: The prefix ('as' clause) should come before any show/hide combinators.
-import "lib.dart" show enum, x, enum hide enum, x, enum as enum;
+import "lib.ray" show enum, x, enum hide enum, x, enum as enum;
                                                         ^^
 
 beginCompilationUnit(import)
@@ -101,8 +101,8 @@ beginCompilationUnit(import)
   endMetadataStar(0)
   beginUncategorizedTopLevelDeclaration(import)
     beginImport(import)
-      beginLiteralString("lib.dart")
-      endLiteralString(0, "lib.dart")
+      beginLiteralString("lib.ray")
+      endLiteralString(0, "lib.ray")
       beginConditionalUris(show)
       endConditionalUris(0)
       handleImportPrefix(null, null)
@@ -119,8 +119,8 @@ beginCompilationUnit(import)
   endMetadataStar(0)
   beginUncategorizedTopLevelDeclaration(import)
     beginImport(import)
-      beginLiteralString("lib.dart")
-      endLiteralString(0, "lib.dart")
+      beginLiteralString("lib.ray")
+      endLiteralString(0, "lib.ray")
       beginConditionalUris(hide)
       endConditionalUris(0)
       handleImportPrefix(null, null)
@@ -137,8 +137,8 @@ beginCompilationUnit(import)
   endMetadataStar(0)
   beginUncategorizedTopLevelDeclaration(import)
     beginImport(import)
-      beginLiteralString("lib.dart")
-      endLiteralString(0, "lib.dart")
+      beginLiteralString("lib.ray")
+      endLiteralString(0, "lib.ray")
       beginConditionalUris(as)
       endConditionalUris(0)
       handleRecoverableError(Message[Template(ExpectedIdentifierButGotKeyword), 'enum' can't be used as an identifier because it's a keyword., Try renaming this to be an identifier that isn't a keyword., {lexeme: enum}], enum, enum)
@@ -162,8 +162,8 @@ beginCompilationUnit(import)
   endMetadataStar(0)
   beginUncategorizedTopLevelDeclaration(import)
     beginImport(import)
-      beginLiteralString("lib.dart")
-      endLiteralString(0, "lib.dart")
+      beginLiteralString("lib.ray")
+      endLiteralString(0, "lib.ray")
       beginConditionalUris(show)
       endConditionalUris(0)
       handleImportPrefix(null, null)
@@ -194,8 +194,8 @@ beginCompilationUnit(import)
   endMetadataStar(0)
   beginUncategorizedTopLevelDeclaration(import)
     beginImport(import)
-      beginLiteralString("lib.dart")
-      endLiteralString(0, "lib.dart")
+      beginLiteralString("lib.ray")
+      endLiteralString(0, "lib.ray")
       beginConditionalUris(show)
       endConditionalUris(0)
       handleImportPrefix(null, null)
@@ -215,8 +215,8 @@ beginCompilationUnit(import)
   endMetadataStar(0)
   beginUncategorizedTopLevelDeclaration(import)
     beginImport(import)
-      beginLiteralString("lib.dart")
-      endLiteralString(0, "lib.dart")
+      beginLiteralString("lib.ray")
+      endLiteralString(0, "lib.ray")
       beginConditionalUris(hide)
       endConditionalUris(0)
       handleImportPrefix(null, null)
@@ -236,8 +236,8 @@ beginCompilationUnit(import)
   endMetadataStar(0)
   beginUncategorizedTopLevelDeclaration(import)
     beginImport(import)
-      beginLiteralString("lib.dart")
-      endLiteralString(0, "lib.dart")
+      beginLiteralString("lib.ray")
+      endLiteralString(0, "lib.ray")
       beginConditionalUris(as)
       endConditionalUris(0)
       handleRecoverableError(Message[Template(ExpectedIdentifierButGotKeyword), 'enum' can't be used as an identifier because it's a keyword., Try renaming this to be an identifier that isn't a keyword., {lexeme: enum}], enum, enum)
@@ -267,8 +267,8 @@ beginCompilationUnit(import)
   endMetadataStar(0)
   beginUncategorizedTopLevelDeclaration(import)
     beginImport(import)
-      beginLiteralString("lib.dart")
-      endLiteralString(0, "lib.dart")
+      beginLiteralString("lib.ray")
+      endLiteralString(0, "lib.ray")
       beginConditionalUris(show)
       endConditionalUris(0)
       handleImportPrefix(null, null)

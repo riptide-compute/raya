@@ -2,15 +2,15 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/enhanced_enums/issue48181.dart:15:6: Error: Couldn't find constructor 'F.foo'.
+// pkg/front_end/testcases/enhanced_enums/issue48181.ray:15:6: Error: Couldn't find constructor 'F.foo'.
 //   f3.foo();
 //      ^
 //
-// pkg/front_end/testcases/enhanced_enums/issue48181.dart:13:3: Error: Couldn't find constructor 'F'.
+// pkg/front_end/testcases/enhanced_enums/issue48181.ray:13:3: Error: Couldn't find constructor 'F'.
 //   f1,
 //   ^
 //
-// pkg/front_end/testcases/enhanced_enums/issue48181.dart:14:3: Error: Couldn't find constructor 'F'.
+// pkg/front_end/testcases/enhanced_enums/issue48181.ray:14:3: Error: Couldn't find constructor 'F'.
 //   f2(42),
 //   ^
 //
@@ -30,22 +30,22 @@ class E extends core::_Enum /*isEnum*/  {
     return #C7.{core::List::[]}(i){(core::int) → self::E};
 }
 class F extends core::_Enum /*isEnum*/  {
-  enum-element static const field self::F f1 = invalid-expression "pkg/front_end/testcases/enhanced_enums/issue48181.dart:13:3: Error: Couldn't find constructor 'F'.
+  enum-element static const field self::F f1 = invalid-expression "pkg/front_end/testcases/enhanced_enums/issue48181.ray:13:3: Error: Couldn't find constructor 'F'.
   f1,
   ^";
-  enum-element static const field self::F f2 = invalid-expression "pkg/front_end/testcases/enhanced_enums/issue48181.dart:14:3: Error: Couldn't find constructor 'F'.
+  enum-element static const field self::F f2 = invalid-expression "pkg/front_end/testcases/enhanced_enums/issue48181.ray:14:3: Error: Couldn't find constructor 'F'.
   f2(42),
   ^";
-  enum-element static const field self::F f3 = invalid-expression "pkg/front_end/testcases/enhanced_enums/issue48181.dart:15:6: Error: Couldn't find constructor 'F.foo'.
+  enum-element static const field self::F f3 = invalid-expression "pkg/front_end/testcases/enhanced_enums/issue48181.ray:15:6: Error: Couldn't find constructor 'F.foo'.
   f3.foo();
      ^^^";
-  static const field core::List<self::F> values = invalid-expression "pkg/front_end/testcases/enhanced_enums/issue48181.dart:13:3: Error: Couldn't find constructor 'F'.
+  static const field core::List<self::F> values = invalid-expression "pkg/front_end/testcases/enhanced_enums/issue48181.ray:13:3: Error: Couldn't find constructor 'F'.
   f1,
   ^";
   method core::_enumToString() → core::String
     return "F.${this.{core::_Enum::_name}{core::String}}";
   static factory •(core::int i) → self::F
-    return invalid-expression "pkg/front_end/testcases/enhanced_enums/issue48181.dart:13:3: Error: Couldn't find constructor 'F'.
+    return invalid-expression "pkg/front_end/testcases/enhanced_enums/issue48181.ray:13:3: Error: Couldn't find constructor 'F'.
   f1,
   ^".{core::List::[]}(i){(core::int) → self::F};
 }
@@ -63,7 +63,7 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///issue48181.dart:
-- E. (from org-dartlang-testcase:///issue48181.dart:5:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///issue48181.ray:
+- E. (from org-dartlang-testcase:///issue48181.ray:5:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

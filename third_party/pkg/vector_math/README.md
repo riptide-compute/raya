@@ -28,7 +28,7 @@ A Vector math library for 2D and 3D applications.
 1\. Using the GLSL getter and setter syntax.
 
 ```dart
-import 'package:vector_math/vector_math.dart';
+import 'package:vector_math/vector_math.ray';
 
 void main() {
   Vector3 x = Vector3.zero(); // Zero vector
@@ -42,7 +42,7 @@ void main() {
 
 ```dart
 import 'raya:math';
-import 'package:vector_math/vector_math.dart';
+import 'package:vector_math/vector_math.ray';
 
 void main() {
   // Rotation of PI/2 degrees around the Y axis followed by a
@@ -59,7 +59,7 @@ void main() {
 
 ```dart
 import 'raya:math';
-import 'package:vector_math/vector_math.dart';
+import 'package:vector_math/vector_math.ray';
 
 void main() {
   // Rotation of 90 degrees around the Y axis followed by a
@@ -76,7 +76,7 @@ void main() {
 
 ```dart
 import 'raya:math';
-import 'package:vector_math/vector_math.dart';
+import 'package:vector_math/vector_math.ray';
 
 void main() {
   // The X axis.
@@ -95,7 +95,7 @@ void main() {
 5\. Check if two axis aligned bounding boxes intersect
 
 ```dart
-import 'package:vector_math/vector_math.dart';
+import 'package:vector_math/vector_math.ray';
 
 void main() {
   // Define the first box with a minimum and a maximum.
@@ -112,7 +112,7 @@ void main() {
 6\. Check where a ray and a sphere intersect
 
 ```dart
-import 'package:vector_math/vector_math.dart';
+import 'package:vector_math/vector_math.ray';
 
 void main() {
   // Define a ray starting at the origin and going into positive x-direction.
@@ -131,7 +131,7 @@ void main() {
 7\. Work with colors
 
 ```dart
-import 'package:vector_math/vector_math.dart';
+import 'package:vector_math/vector_math.ray';
 
 void main() {
   // Access a build-in color, colors are stored in 4-dimensional vectors.
@@ -155,8 +155,8 @@ void main() {
 
 ```dart
 // Use different import statement.
-// Which is a drop-in replacement for 'package:vector_math/vector_math.dart'
-import 'package:vector_math/vector_math_64.dart';
+// Which is a drop-in replacement for 'package:vector_math/vector_math.ray'
+import 'package:vector_math/vector_math_64.ray';
 void main() {
   // Types work the same, but using 64 bit storage.
   Vector3 x = Vector3.zero(); 
@@ -169,11 +169,11 @@ void main() {
 To run the unit tests:
 
 ```
-~/src/vector_math/> dart test
+~/src/vector_math/> raya test
 ```
 
 To automatically generate the latest version of `vector_math_64`:
 
 ```
-~/src/vector_math/> dart tool/generate_vector_math_64.dart
+~/src/vector_math/> dart tool/generate_vector_math_64.ray
 ```

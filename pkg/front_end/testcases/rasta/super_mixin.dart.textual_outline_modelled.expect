@@ -1,4 +1,4 @@
-import "mixin_library.dart" show Mixin;
+import "mixin_library.ray" show Mixin;
 
 class C<V> extends Super<V> with Mixin<V> {}
 

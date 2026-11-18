@@ -1,17 +1,17 @@
 library;
 import self as self;
 
-import "org-dartlang-testcase:///extension_from_dill_lib.dart";
+import "org-dartlang-testcase:///extension_from_dill_lib.ray";
 
 static method main() → dynamic
   ;
 
 library;
 import self as self2;
-import "extension_from_dill_lib2.dart" as ext;
+import "extension_from_dill_lib2.ray" as ext;
 additionalExports = (ext::Extension)
 
-export "org-dartlang-testcase:///extension_from_dill_lib2.dart";
+export "org-dartlang-testcase:///extension_from_dill_lib2.ray";
 
 
 library;

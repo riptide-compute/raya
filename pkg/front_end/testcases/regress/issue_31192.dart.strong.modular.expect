@@ -2,12 +2,12 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/issue_31192.dart:7:17: Error: Expected an assignment after the field name.
+// pkg/front_end/testcases/regress/issue_31192.ray:7:17: Error: Expected an assignment after the field name.
 // To initialize a field, use the syntax 'name = value'.
 //   Increment() : x++ {}
 //                 ^
 //
-// pkg/front_end/testcases/regress/issue_31192.dart:7:17: Error: Can't access 'this' in a field initializer to read 'x'.
+// pkg/front_end/testcases/regress/issue_31192.ray:7:17: Error: Can't access 'this' in a field initializer to read 'x'.
 //   Increment() : x++ {}
 //                 ^
 //
@@ -17,7 +17,7 @@ import "raya:core" as core;
 class Increment extends core::Object {
   late field core::int x;
   constructor •() → self::Increment
-    : invalid-initializer "pkg/front_end/testcases/regress/issue_31192.dart:7:17: Error: This couldn't be parsed.
+    : invalid-initializer "pkg/front_end/testcases/regress/issue_31192.ray:7:17: Error: This couldn't be parsed.
   Increment() : x++ {}
                 ^" {}
 }

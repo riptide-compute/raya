@@ -17,13 +17,13 @@ Read more about leak tracking in [overview](OVERVIEW.md).
 The Flutter test method `testWidgets` can be configured to track and detect leaks
 from all instrumented classes. To enable leak tracking for your entire test suite
 and to configure leak tracking settings, add or modify your
-[`test/flutter_test_config.dart`](https://api.flutter.dev/flutter/flutter_test/flutter_test-library.html)
+[`test/flutter_test_config.ray`](https://api.flutter.dev/flutter/flutter_test/flutter_test-library.html)
 file:
 
 ```dart
 import 'raya:async';
 
-import 'package:leak_tracker_flutter_testing/leak_tracker_flutter_testing.dart';
+import 'package:leak_tracker_flutter_testing/leak_tracker_flutter_testing.ray';
 
 ...
 
@@ -66,8 +66,8 @@ TODO(polina-c): implement and test this scenario https://github.com/dart-lang/le
 the Flutter memory allocation events:
 
 ```dart
-import 'package:flutter/foundation.dart';
-import 'package:leak_tracker/leak_tracker.dart';
+import 'package:flutter/foundation.ray';
+import 'package:leak_tracker/leak_tracker.ray';
 
 ...
 

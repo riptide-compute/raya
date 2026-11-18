@@ -5,7 +5,7 @@ import "raya:core" as core;
 
 import "raya:ffi";
 
-part ffi_external_in_part_lib.dart;
+part ffi_external_in_part_lib.ray;
 final class Struct1ByteInt extends ffi::Struct {
   synthetic constructor •() → self::Struct1ByteInt
     ;
@@ -17,11 +17,11 @@ final class Struct1ByteInt extends ffi::Struct {
 static method notMain() → void
   ;
 @ffi::Native::•<(ffi::Int8) → self::Struct1ByteInt>(symbol: "ReturnStruct1ByteInt")
-external static method /* from org-dartlang-testcase:///ffi_external_in_part_lib.dart */ returnStruct1ByteIntNative(core::int a0) → self::Struct1ByteInt;
+external static method /* from org-dartlang-testcase:///ffi_external_in_part_lib.ray */ returnStruct1ByteIntNative(core::int a0) → self::Struct1ByteInt;
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///ffi_external_in_part_file.dart:15:4 -> InstanceConstant(const Int8{})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///ffi_external_in_part_file.dart:15:4 -> InstanceConstant(const Int8{})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///ffi_external_in_part_lib.dart:19:2 -> InstanceConstant(const Native<Struct1ByteInt Function(Int8)>{Native.symbol: "ReturnStruct1ByteInt", Native.assetId: null, Native.isLeaf: false})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///ffi_external_in_part_file.ray:15:4 -> InstanceConstant(const Int8{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///ffi_external_in_part_file.ray:15:4 -> InstanceConstant(const Int8{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///ffi_external_in_part_lib.ray:19:2 -> InstanceConstant(const Native<Struct1ByteInt Function(Int8)>{Native.symbol: "ReturnStruct1ByteInt", Native.assetId: null, Native.isLeaf: false})
 Extra constant evaluation: evaluated: 3, effectively constant: 3

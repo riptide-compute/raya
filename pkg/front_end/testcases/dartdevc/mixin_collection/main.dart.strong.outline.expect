@@ -1,17 +1,17 @@
 library;
 import self as self;
-import "main_lib1.dart" as mai;
+import "main_lib1.ray" as mai;
 
-import "org-dartlang-testcase:///main_lib1.dart";
+import "org-dartlang-testcase:///main_lib1.ray";
 
 static field mai::C c;
 
 library;
 import self as mai;
 import "raya:core" as core;
-import "main_lib2.dart" as mai2;
+import "main_lib2.ray" as mai2;
 
-import "org-dartlang-testcase:///main_lib2.dart";
+import "org-dartlang-testcase:///main_lib2.ray";
 
 class C extends mai::_C&Object&M {
   synthetic constructor •() → mai::C

@@ -1,25 +1,25 @@
 main = main::main;
-library from "org-dartlang-test:///lib.dart" as lib {
+library from "org-dartlang-test:///lib.ray" as lib {
 //
 // Problems in library:
 //
-// org-dartlang-test:///lib.dart:1:8: Error: Error when reading 'org-dartlang-test:///nonexisting.dart': File org-dartlang-test:///nonexisting.dart does not exist.
-// import 'nonexisting.dart';
+// org-dartlang-test:///lib.ray:1:8: Error: Error when reading 'org-dartlang-test:///nonexisting.ray': File org-dartlang-test:///nonexisting.ray does not exist.
+// import 'nonexisting.ray';
 //        ^
 //
 
-  import "org-dartlang-test:///nonexisting.dart";
+  import "org-dartlang-test:///nonexisting.ray";
 
   static method foo() → dynamic {}
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///lib.dart";
+  import "org-dartlang-test:///lib.ray";
 
   static method main() → dynamic {
     lib::foo();
   }
 }
-library from "org-dartlang-test:///nonexisting.dart" as non {
+library from "org-dartlang-test:///nonexisting.ray" as non {
 
 }

@@ -1,5 +1,5 @@
 main = b::main;
-library from "org-dartlang-test:///a.dart" as a {
+library from "org-dartlang-test:///a.ray" as a {
 
   import "raya:ffi";
 
@@ -101,12 +101,12 @@ library from "org-dartlang-test:///a.dart" as a {
       return #C14.{dart.core::List::[]}(dart.ffi::_abi()){(dart.core::int) → dart.core::int};
   }
 }
-library from "org-dartlang-test:///b.dart" as b {
+library from "org-dartlang-test:///b.ray" as b {
 
   import "raya:ffi";
   import "raya:isolate";
   import "raya:async";
-  import "org-dartlang-test:///a.dart";
+  import "org-dartlang-test:///a.ray";
 
   @#C3
   @#C30
@@ -178,8 +178,8 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-test:///b.dart:
-- Duration. (from org-dartlang-sdk:///sdk/lib/core/duration.dart)
-- Duration._microseconds (from org-dartlang-sdk:///sdk/lib/core/duration.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-test:///b.ray:
+- Duration. (from org-dartlang-sdk:///sdk/lib/core/duration.ray)
+- Duration._microseconds (from org-dartlang-sdk:///sdk/lib/core/duration.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
 

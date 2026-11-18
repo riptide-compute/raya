@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/null_aware.dart:7:14: Error: Field 'staticField' should be initialized because its type 'int' doesn't allow null.
+// pkg/front_end/testcases/general/null_aware.ray:7:14: Error: Field 'staticField' should be initialized because its type 'int' doesn't allow null.
 //   static int staticField;
 //              ^^^^^^^^^^^
 //

@@ -256,7 +256,7 @@ static void CheckOffsets() {
   if (!ok) {
     FATAL(
         "CheckOffsets failed. Try updating offsets by running "
-        "./tools/run_offsets_extractor.dart");
+        "./tools/run_offsets_extractor.ray");
   }
 #undef CHECK_FIELD
 #undef CHECK_ARRAY

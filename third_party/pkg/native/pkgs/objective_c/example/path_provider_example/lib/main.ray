@@ -1,0 +1,12 @@
+import 'package:flutter/material.ray';
+import 'package:path_provider/path_provider.ray';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final dir = await getApplicationDocumentsDirectory();
+  runApp(
+    MaterialApp(
+      home: Scaffold(body: Center(child: Text('Docs dir: ${dir.path}'))),
+    ),
+  );
+}

@@ -1,9 +1,9 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "main_lib.dart" as mai;
+import "main_lib.ray" as mai;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 class A extends core::_Enum /*isEnum*/  {
   enum-element static const field self::A a = const self::A::•(0, "a");
@@ -73,18 +73,18 @@ class D extends core::_Enum /*isEnum*/  {
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.dart:9:10 -> InstanceConstant(const A{_Enum.index: 0, _Enum._name: "a"})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.dart:9:13 -> InstanceConstant(const A{_Enum.index: 1, _Enum._name: "b"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///main.dart:9:6 -> ListConstant(const <A>[const A{_Enum.index: 0, _Enum._name: "a"}, const A{_Enum.index: 1, _Enum._name: "b"}])
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.dart:12:3 -> InstanceConstant(const B{_Enum.index: 0, _Enum._name: "a"})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.dart:13:3 -> InstanceConstant(const B{_Enum.index: 1, _Enum._name: "b"})
-Evaluated: StaticGet @ org-dartlang-testcase:///main.dart:15:24 -> InstanceConstant(const B{_Enum.index: 0, _Enum._name: "a"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///main.dart:11:6 -> ListConstant(const <B>[const B{_Enum.index: 0, _Enum._name: "a"}, const B{_Enum.index: 1, _Enum._name: "b"}])
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib.dart:7:10 -> InstanceConstant(const C{_Enum.index: 0, _Enum._name: "a"})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib.dart:7:13 -> InstanceConstant(const C{_Enum.index: 1, _Enum._name: "b"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///main_lib.dart:7:6 -> ListConstant(const <C>[const C{_Enum.index: 0, _Enum._name: "a"}, const C{_Enum.index: 1, _Enum._name: "b"}])
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib.dart:10:3 -> InstanceConstant(const D{_Enum.index: 0, _Enum._name: "a"})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib.dart:11:3 -> InstanceConstant(const D{_Enum.index: 1, _Enum._name: "b"})
-Evaluated: StaticGet @ org-dartlang-testcase:///main_lib.dart:13:24 -> InstanceConstant(const D{_Enum.index: 0, _Enum._name: "a"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///main_lib.dart:9:6 -> ListConstant(const <D>[const D{_Enum.index: 0, _Enum._name: "a"}, const D{_Enum.index: 1, _Enum._name: "b"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.ray:9:10 -> InstanceConstant(const A{_Enum.index: 0, _Enum._name: "a"})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.ray:9:13 -> InstanceConstant(const A{_Enum.index: 1, _Enum._name: "b"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///main.ray:9:6 -> ListConstant(const <A>[const A{_Enum.index: 0, _Enum._name: "a"}, const A{_Enum.index: 1, _Enum._name: "b"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.ray:12:3 -> InstanceConstant(const B{_Enum.index: 0, _Enum._name: "a"})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.ray:13:3 -> InstanceConstant(const B{_Enum.index: 1, _Enum._name: "b"})
+Evaluated: StaticGet @ org-dartlang-testcase:///main.ray:15:24 -> InstanceConstant(const B{_Enum.index: 0, _Enum._name: "a"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///main.ray:11:6 -> ListConstant(const <B>[const B{_Enum.index: 0, _Enum._name: "a"}, const B{_Enum.index: 1, _Enum._name: "b"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib.ray:7:10 -> InstanceConstant(const C{_Enum.index: 0, _Enum._name: "a"})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib.ray:7:13 -> InstanceConstant(const C{_Enum.index: 1, _Enum._name: "b"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///main_lib.ray:7:6 -> ListConstant(const <C>[const C{_Enum.index: 0, _Enum._name: "a"}, const C{_Enum.index: 1, _Enum._name: "b"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib.ray:10:3 -> InstanceConstant(const D{_Enum.index: 0, _Enum._name: "a"})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib.ray:11:3 -> InstanceConstant(const D{_Enum.index: 1, _Enum._name: "b"})
+Evaluated: StaticGet @ org-dartlang-testcase:///main_lib.ray:13:24 -> InstanceConstant(const D{_Enum.index: 0, _Enum._name: "a"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///main_lib.ray:9:6 -> ListConstant(const <D>[const D{_Enum.index: 0, _Enum._name: "a"}, const D{_Enum.index: 1, _Enum._name: "b"}])
 Extra constant evaluation: evaluated: 34, effectively constant: 14

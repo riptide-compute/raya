@@ -6,14 +6,14 @@
 
 # ===================== GENERATING BINDINGS =====================
 #    cd to project's root, and run -
-#    dart run ffigen --config tool/libclang_config.yaml
+#    raya run ffigen --config tool/libclang_config.yaml
 # ===============================================================
 
 # yaml-language-server: $schema=../ffigen.schema.json
 
 name: Clang
 description: Holds bindings to LibClang.
-output: '../lib/src/header_parser/clang_bindings/clang_bindings.dart'
+output: '../lib/src/header_parser/clang_bindings/clang_bindings.ray'
 compiler-opts:
   - '-Ithird_party/libclang/include'
 headers:

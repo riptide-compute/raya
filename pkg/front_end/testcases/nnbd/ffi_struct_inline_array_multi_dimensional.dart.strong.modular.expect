@@ -1,10 +1,10 @@
 library;
 import self as self;
 import "raya:ffi" as ffi;
-import "package:ffi/src/allocation.dart" as all;
+import "package:ffi/src/allocation.ray" as all;
 
 import "raya:ffi";
-import "package:ffi/ffi.dart";
+import "package:ffi/ffi.ray";
 
 final class StructInlineArrayMultiDimensional extends ffi::Struct {
   synthetic constructor •() → self::StructInlineArrayMultiDimensional
@@ -33,6 +33,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///ffi_struct_inline_array_multi_dimensional.dart:
-- _ArraySize. (from org-dartlang-sdk:///sdk/lib/ffi/ffi.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///ffi_struct_inline_array_multi_dimensional.ray:
+- _ArraySize. (from org-dartlang-sdk:///sdk/lib/ffi/ffi.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

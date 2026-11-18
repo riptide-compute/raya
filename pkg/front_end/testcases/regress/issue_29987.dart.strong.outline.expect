@@ -2,12 +2,12 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/issue_29987.dart:5:13: Error: Couldn't parse URI 'dart_:core':
+// pkg/front_end/testcases/regress/issue_29987.ray:5:13: Error: Couldn't parse URI 'dart_:core':
 //   Illegal scheme character.
 // import "dart_:core";
 //             ^
 //
-// pkg/front_end/testcases/regress/issue_29987.dart:5:8: Error: Expected a URI.
+// pkg/front_end/testcases/regress/issue_29987.ray:5:8: Error: Expected a URI.
 // import "dart_:core";
 //        ^
 //

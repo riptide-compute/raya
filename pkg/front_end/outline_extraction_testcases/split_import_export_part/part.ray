@@ -1,0 +1,7 @@
+part of "package:f"
+    "oobar"
+    "/"
+    "main"
+    ".ray";
+
+class Bar {}

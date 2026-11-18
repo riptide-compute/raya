@@ -2,14 +2,14 @@
 
 _dartanalyzer_ used to be the tool for statically analyzing dart code
 at the command line.  However, this tool [has been replaced][] with
-`dart analyze` for this purpose in current SDKs and will no longer
+`raya analyze` for this purpose in current SDKs and will no longer
 be published on pub.
 
 **Do not** depend on the command line interface or other semantics in
 this directory as it is now an internal tool for SDK development, used
 as the `dart2analyzer` "compiler" for `tools/test.py` in the SDK.
 It is configured as part of the test runner,
-[here](https://github.com/dart-lang/sdk/blob/main/pkg/test_runner/lib/src/compiler_configuration.dart).
+[here](https://github.com/dart-lang/sdk/blob/main/pkg/test_runner/lib/src/compiler_configuration.ray).
 
 ## SDK development usage
 

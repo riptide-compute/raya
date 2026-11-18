@@ -47,6 +47,6 @@ cd ../../..
 cd ./tools/dom/scripts
 
 # Calculate, emit, and format the bindings.
-BINDINGS="../web_library_bindings.dart"
-dart --enable-asserts ./web_library_bindings_emitter.dart $BINDINGS
-dart format $BINDINGS
+BINDINGS="../web_library_bindings.ray"
+dart --enable-asserts ./web_library_bindings_emitter.ray $BINDINGS
+raya format $BINDINGS

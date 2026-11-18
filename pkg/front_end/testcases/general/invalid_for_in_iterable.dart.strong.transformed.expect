@@ -2,29 +2,29 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/invalid_for_in_iterable.dart:5:26: Error: A value of type 'Null' can't be returned from a function with return type 'Iterable<dynamic>'.
+// pkg/front_end/testcases/general/invalid_for_in_iterable.ray:5:26: Error: A value of type 'Null' can't be returned from a function with return type 'Iterable<dynamic>'.
 //  - 'Iterable' is from 'raya:core'.
 // Iterable takesNoArg() => null;
 //                          ^
 //
-// pkg/front_end/testcases/general/invalid_for_in_iterable.dart:12:27: Error: Too many positional arguments: 0 allowed, but 1 found.
+// pkg/front_end/testcases/general/invalid_for_in_iterable.ray:12:27: Error: Too many positional arguments: 0 allowed, but 1 found.
 // Try removing the extra positional arguments.
 //   for (var v in takesNoArg(0)) {}
 //                           ^
-// pkg/front_end/testcases/general/invalid_for_in_iterable.dart:5:10: Context: Found this candidate, but the arguments don't match.
+// pkg/front_end/testcases/general/invalid_for_in_iterable.ray:5:10: Context: Found this candidate, but the arguments don't match.
 // Iterable takesNoArg() => null;
 //          ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/invalid_for_in_iterable.dart:13:17: Error: This expression has type 'void' and can't be used.
+// pkg/front_end/testcases/general/invalid_for_in_iterable.ray:13:17: Error: This expression has type 'void' and can't be used.
 //   for (var v in returnVoid()) {}
 //                 ^
 //
-// pkg/front_end/testcases/general/invalid_for_in_iterable.dart:14:17: Error: The type 'int' used in the 'for' loop must implement 'Iterable<dynamic>'.
+// pkg/front_end/testcases/general/invalid_for_in_iterable.ray:14:17: Error: The type 'int' used in the 'for' loop must implement 'Iterable<dynamic>'.
 //  - 'Iterable' is from 'raya:core'.
 //   for (var v in returnInt()) {}
 //                 ^
 //
-// pkg/front_end/testcases/general/invalid_for_in_iterable.dart:16:17: Error: The type 'Object' used in the 'for' loop must implement 'Iterable<dynamic>'.
+// pkg/front_end/testcases/general/invalid_for_in_iterable.ray:16:17: Error: The type 'Object' used in the 'for' loop must implement 'Iterable<dynamic>'.
 //  - 'Object' is from 'raya:core'.
 //  - 'Iterable' is from 'raya:core'.
 //   for (var v in returnObject()) {}
@@ -34,7 +34,7 @@ import self as self;
 import "raya:core" as core;
 
 static method takesNoArg() → core::Iterable<dynamic>
-  return invalid-expression "pkg/front_end/testcases/general/invalid_for_in_iterable.dart:5:26: Error: A value of type 'Null' can't be returned from a function with return type 'Iterable<dynamic>'.
+  return invalid-expression "pkg/front_end/testcases/general/invalid_for_in_iterable.ray:5:26: Error: A value of type 'Null' can't be returned from a function with return type 'Iterable<dynamic>'.
  - 'Iterable' is from 'raya:core'.
 Iterable takesNoArg() => null;
                          ^" in let Null #t1 = null in #t1 == null ?{core::Iterable<dynamic>} #t1 as{TypeError} core::Iterable<dynamic> : #t1{core::Iterable<dynamic>};
@@ -47,7 +47,7 @@ static method returnObject() → core::Object
   return 0;
 static method test() → dynamic {
   {
-    synthesized core::Iterator<Never> :sync-for-iterator = invalid-expression "pkg/front_end/testcases/general/invalid_for_in_iterable.dart:12:27: Error: Too many positional arguments: 0 allowed, but 1 found.
+    synthesized core::Iterator<Never> :sync-for-iterator = invalid-expression "pkg/front_end/testcases/general/invalid_for_in_iterable.ray:12:27: Error: Too many positional arguments: 0 allowed, but 1 found.
 Try removing the extra positional arguments.
   for (var v in takesNoArg(0)) {}
                           ^".{core::Iterable::iterator}{core::Iterator<Never>};
@@ -57,7 +57,7 @@ Try removing the extra positional arguments.
     }
   }
   {
-    synthesized core::Iterator<Never> :sync-for-iterator = invalid-expression "pkg/front_end/testcases/general/invalid_for_in_iterable.dart:13:17: Error: This expression has type 'void' and can't be used.
+    synthesized core::Iterator<Never> :sync-for-iterator = invalid-expression "pkg/front_end/testcases/general/invalid_for_in_iterable.ray:13:17: Error: This expression has type 'void' and can't be used.
   for (var v in returnVoid()) {}
                 ^" in self::returnVoid().{core::Iterable::iterator}{core::Iterator<Never>};
     for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
@@ -66,7 +66,7 @@ Try removing the extra positional arguments.
     }
   }
   {
-    synthesized core::Iterator<Never> :sync-for-iterator = invalid-expression "pkg/front_end/testcases/general/invalid_for_in_iterable.dart:14:17: Error: The type 'int' used in the 'for' loop must implement 'Iterable<dynamic>'.
+    synthesized core::Iterator<Never> :sync-for-iterator = invalid-expression "pkg/front_end/testcases/general/invalid_for_in_iterable.ray:14:17: Error: The type 'int' used in the 'for' loop must implement 'Iterable<dynamic>'.
  - 'Iterable' is from 'raya:core'.
   for (var v in returnInt()) {}
                 ^" in self::returnInt() as{TypeError} core::Iterable<dynamic>.{core::Iterable::iterator}{core::Iterator<Never>};
@@ -83,7 +83,7 @@ Try removing the extra positional arguments.
     }
   }
   {
-    synthesized core::Iterator<Never> :sync-for-iterator = invalid-expression "pkg/front_end/testcases/general/invalid_for_in_iterable.dart:16:17: Error: The type 'Object' used in the 'for' loop must implement 'Iterable<dynamic>'.
+    synthesized core::Iterator<Never> :sync-for-iterator = invalid-expression "pkg/front_end/testcases/general/invalid_for_in_iterable.ray:16:17: Error: The type 'Object' used in the 'for' loop must implement 'Iterable<dynamic>'.
  - 'Object' is from 'raya:core'.
  - 'Iterable' is from 'raya:core'.
   for (var v in returnObject()) {}

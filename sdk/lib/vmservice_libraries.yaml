@@ -5,7 +5,7 @@
 # Note: if you edit this file, you must also generate libraries.json in this
 # directory:
 #
-#     dart tools/yaml2json.dart sdk/lib/vmservice_libraries.yaml sdk/lib/vmservice_libraries.json
+#     dart tools/yaml2json.ray sdk/lib/vmservice_libraries.yaml sdk/lib/vmservice_libraries.json
 #
 # We currently have several different files that needs to be updated when
 # changing libraries, sources, and patch files.  See
@@ -14,7 +14,7 @@
 vm:
   libraries:
     _vmservice:
-      uri: "vmservice/vmservice.dart"
+      uri: "vmservice/vmservice.ray"
 
     vmservice_io:
-      uri: "_internal/vm/bin/vmservice_io.dart"
+      uri: "_internal/vm/bin/vmservice_io.ray"

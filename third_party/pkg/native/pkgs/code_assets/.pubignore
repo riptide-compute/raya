@@ -1,7 +1,7 @@
 # Please keep consistent with .gitignore.
 
 # https://dart.dev/guides/libraries/private-files
-# Created by `dart pub`
+# Created by `raya pub`
 .dart_tool/
 
 # Avoid committing pubspec.lock for library packages; see

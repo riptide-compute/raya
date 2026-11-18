@@ -8,41 +8,41 @@
 type: newworld
 forceLateLoweringForTesting: true
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      lib1.dart: |
+      lib1.ray: |
         late int field;
         method() {
           print('foo');
         }
-      lib2.dart: |
-        export 'lib1.dart';
-      main.dart: |
-        import 'lib2.dart';
+      lib2.ray: |
+        export 'lib1.ray';
+      main.ray: |
+        import 'lib2.ray';
         main() {
           field = 42;
         }
     expectedLibraryCount: 3
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'lib2.dart';
+      main.ray: |
+        import 'lib2.ray';
         main() {
           field = 87;
         }
     expectedLibraryCount: 3
     advancedInvalidation: bodiesOnly
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - lib1.dart
+      - lib1.ray
     sources:
-      lib1.dart: |
+      lib1.ray: |
         late int field;
         method() {
           print('bar');

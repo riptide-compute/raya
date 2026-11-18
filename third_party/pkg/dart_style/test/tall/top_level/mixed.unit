@@ -1,25 +1,25 @@
 40 columns                              |
 >>> Insert blank between library and import.
 library foo;
-import 'a.dart';
+import 'a.ray';
 <<< 3.7
 library foo;
 
-import 'a.dart';
+import 'a.ray';
 >>> Insert blank between library and export.
 library foo;
-export 'a.dart';
+export 'a.ray';
 <<< 3.7
 library foo;
 
-export 'a.dart';
+export 'a.ray';
 >>> Insert blank between library and part.
 library foo;
-part 'a.dart';
+part 'a.ray';
 <<< 3.7
 library foo;
 
-part 'a.dart';
+part 'a.ray';
 >>> Collapse extra newlines between declarations.
 
 

@@ -1,9 +1,9 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "main_lib.dart" as mai;
+import "main_lib.ray" as mai;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 extension type SameString(core::String s) {
   abstract extension-type-member representation-field get s() → core::String;
@@ -138,25 +138,25 @@ static extension-type-member synthetic method ExtGeneric|constructor#_#new#tearO
 
 
 Extra constant evaluation status:
-Evaluated: StaticInvocation @ org-dartlang-testcase:///main.dart:7:21 -> StringConstant("hello")
-Evaluated: StaticInvocation @ org-dartlang-testcase:///main.dart:9:32 -> StringConstant("hello world")
-Evaluated: StaticInvocation @ org-dartlang-testcase:///main.dart:15:23 -> NullConstant(null)
-Evaluated: StaticInvocation @ org-dartlang-testcase:///main.dart:17:23 -> StringConstant("hello")
-Evaluated: StaticInvocation @ org-dartlang-testcase:///main.dart:21:22 -> StringConstant("hello")
-Evaluated: StaticInvocation @ org-dartlang-testcase:///main.dart:23:22 -> NullConstant(null)
-Evaluated: StaticInvocation @ org-dartlang-testcase:///main.dart:25:22 -> StringConstant("hello")
-Evaluated: StaticInvocation @ org-dartlang-testcase:///main.dart:64:20 -> StringConstant("hello")
-Evaluated: StaticInvocation @ org-dartlang-testcase:///main.dart:66:30 -> StringConstant("hello world")
-Evaluated: StaticInvocation @ org-dartlang-testcase:///main.dart:68:22 -> NullConstant(null)
-Evaluated: StaticInvocation @ org-dartlang-testcase:///main.dart:70:22 -> StringConstant("hello")
-Evaluated: StaticInvocation @ org-dartlang-testcase:///main.dart:72:21 -> StringConstant("hello")
-Evaluated: StaticInvocation @ org-dartlang-testcase:///main.dart:74:21 -> NullConstant(null)
-Evaluated: StaticInvocation @ org-dartlang-testcase:///main.dart:76:21 -> StringConstant("hello")
-Evaluated: StaticInvocation @ org-dartlang-testcase:///main_lib.dart:5:20 -> StringConstant("hello")
-Evaluated: StaticInvocation @ org-dartlang-testcase:///main_lib.dart:7:30 -> StringConstant("hello world")
-Evaluated: StaticInvocation @ org-dartlang-testcase:///main_lib.dart:13:22 -> NullConstant(null)
-Evaluated: StaticInvocation @ org-dartlang-testcase:///main_lib.dart:15:22 -> StringConstant("hello")
-Evaluated: StaticInvocation @ org-dartlang-testcase:///main_lib.dart:19:21 -> StringConstant("hello")
-Evaluated: StaticInvocation @ org-dartlang-testcase:///main_lib.dart:21:21 -> NullConstant(null)
-Evaluated: StaticInvocation @ org-dartlang-testcase:///main_lib.dart:23:21 -> StringConstant("hello")
+Evaluated: StaticInvocation @ org-dartlang-testcase:///main.ray:7:21 -> StringConstant("hello")
+Evaluated: StaticInvocation @ org-dartlang-testcase:///main.ray:9:32 -> StringConstant("hello world")
+Evaluated: StaticInvocation @ org-dartlang-testcase:///main.ray:15:23 -> NullConstant(null)
+Evaluated: StaticInvocation @ org-dartlang-testcase:///main.ray:17:23 -> StringConstant("hello")
+Evaluated: StaticInvocation @ org-dartlang-testcase:///main.ray:21:22 -> StringConstant("hello")
+Evaluated: StaticInvocation @ org-dartlang-testcase:///main.ray:23:22 -> NullConstant(null)
+Evaluated: StaticInvocation @ org-dartlang-testcase:///main.ray:25:22 -> StringConstant("hello")
+Evaluated: StaticInvocation @ org-dartlang-testcase:///main.ray:64:20 -> StringConstant("hello")
+Evaluated: StaticInvocation @ org-dartlang-testcase:///main.ray:66:30 -> StringConstant("hello world")
+Evaluated: StaticInvocation @ org-dartlang-testcase:///main.ray:68:22 -> NullConstant(null)
+Evaluated: StaticInvocation @ org-dartlang-testcase:///main.ray:70:22 -> StringConstant("hello")
+Evaluated: StaticInvocation @ org-dartlang-testcase:///main.ray:72:21 -> StringConstant("hello")
+Evaluated: StaticInvocation @ org-dartlang-testcase:///main.ray:74:21 -> NullConstant(null)
+Evaluated: StaticInvocation @ org-dartlang-testcase:///main.ray:76:21 -> StringConstant("hello")
+Evaluated: StaticInvocation @ org-dartlang-testcase:///main_lib.ray:5:20 -> StringConstant("hello")
+Evaluated: StaticInvocation @ org-dartlang-testcase:///main_lib.ray:7:30 -> StringConstant("hello world")
+Evaluated: StaticInvocation @ org-dartlang-testcase:///main_lib.ray:13:22 -> NullConstant(null)
+Evaluated: StaticInvocation @ org-dartlang-testcase:///main_lib.ray:15:22 -> StringConstant("hello")
+Evaluated: StaticInvocation @ org-dartlang-testcase:///main_lib.ray:19:21 -> StringConstant("hello")
+Evaluated: StaticInvocation @ org-dartlang-testcase:///main_lib.ray:21:21 -> NullConstant(null)
+Evaluated: StaticInvocation @ org-dartlang-testcase:///main_lib.ray:23:21 -> StringConstant("hello")
 Extra constant evaluation: evaluated: 55, effectively constant: 21

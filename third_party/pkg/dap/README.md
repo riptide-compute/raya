@@ -8,7 +8,7 @@ DAP Specification, downloaded from:
 This accompanying file is the version of the specification that was used to
 generate a portion of the Dart code used to support the protocol.
 
-To regenerate the generated code, run the script in "tool/dap/generate_all.dart"
+To regenerate the generated code, run the script in "tool/dap/generate_all.ray"
 with no arguments. To download the latest version of the specification before
 regenerating the code, run the same script with the "--download" argument.
 

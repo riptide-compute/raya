@@ -28,15 +28,15 @@ static method method(self::A a) → core::String
 
 
 Extra constant evaluation status:
-Evaluated with empty environment: ConstructorInvocation @ org-dartlang-testcase:///enum_from_environment.dart:6:3 -> InstanceConstant(const A{A.value: const B{B.value: 0.0}, _Enum.index: 0.0, _Enum._name: "a"})
-Evaluated with empty environment: StaticGet @ org-dartlang-testcase:///enum_from_environment.dart:6:7 -> InstanceConstant(const B{B.value: 0.0})
-Evaluated with empty environment: ConstructorInvocation @ org-dartlang-testcase:///enum_from_environment.dart:7:3 -> InstanceConstant(const A{A.value: const B{B.value: 0.0}, _Enum.index: 1.0, _Enum._name: "b"})
-Evaluated with empty environment: StaticGet @ org-dartlang-testcase:///enum_from_environment.dart:7:7 -> InstanceConstant(const B{B.value: 0.0})
-Evaluated with empty environment: ListLiteral @ org-dartlang-testcase:///enum_from_environment.dart:5:6 -> ListConstant(const <A>[const A{A.value: const B{B.value: 0.0}, _Enum.index: 0.0, _Enum._name: "a"}, const A{A.value: const B{B.value: 0.0}, _Enum.index: 1.0, _Enum._name: "b"}])
-Evaluated with empty environment: StaticGet @ org-dartlang-testcase:///enum_from_environment.dart:5:6 -> InstanceConstant(const A{A.value: const B{B.value: 0.0}, _Enum.index: 0.0, _Enum._name: "a"})
-Evaluated with empty environment: StaticGet @ org-dartlang-testcase:///enum_from_environment.dart:5:6 -> InstanceConstant(const A{A.value: const B{B.value: 0.0}, _Enum.index: 1.0, _Enum._name: "b"})
-Evaluated with empty environment: ConstructorInvocation @ org-dartlang-testcase:///enum_from_environment.dart:19:28 -> InstanceConstant(const B{B.value: 0.0})
-Evaluated with empty environment: StaticInvocation @ org-dartlang-testcase:///enum_from_environment.dart:19:36 -> DoubleConstant(0.0)
-Evaluated with empty environment: ConstructorInvocation @ org-dartlang-testcase:///enum_from_environment.dart:20:28 -> InstanceConstant(const B{B.value: 0.0})
-Evaluated with empty environment: StaticInvocation @ org-dartlang-testcase:///enum_from_environment.dart:20:36 -> DoubleConstant(0.0)
+Evaluated with empty environment: ConstructorInvocation @ org-dartlang-testcase:///enum_from_environment.ray:6:3 -> InstanceConstant(const A{A.value: const B{B.value: 0.0}, _Enum.index: 0.0, _Enum._name: "a"})
+Evaluated with empty environment: StaticGet @ org-dartlang-testcase:///enum_from_environment.ray:6:7 -> InstanceConstant(const B{B.value: 0.0})
+Evaluated with empty environment: ConstructorInvocation @ org-dartlang-testcase:///enum_from_environment.ray:7:3 -> InstanceConstant(const A{A.value: const B{B.value: 0.0}, _Enum.index: 1.0, _Enum._name: "b"})
+Evaluated with empty environment: StaticGet @ org-dartlang-testcase:///enum_from_environment.ray:7:7 -> InstanceConstant(const B{B.value: 0.0})
+Evaluated with empty environment: ListLiteral @ org-dartlang-testcase:///enum_from_environment.ray:5:6 -> ListConstant(const <A>[const A{A.value: const B{B.value: 0.0}, _Enum.index: 0.0, _Enum._name: "a"}, const A{A.value: const B{B.value: 0.0}, _Enum.index: 1.0, _Enum._name: "b"}])
+Evaluated with empty environment: StaticGet @ org-dartlang-testcase:///enum_from_environment.ray:5:6 -> InstanceConstant(const A{A.value: const B{B.value: 0.0}, _Enum.index: 0.0, _Enum._name: "a"})
+Evaluated with empty environment: StaticGet @ org-dartlang-testcase:///enum_from_environment.ray:5:6 -> InstanceConstant(const A{A.value: const B{B.value: 0.0}, _Enum.index: 1.0, _Enum._name: "b"})
+Evaluated with empty environment: ConstructorInvocation @ org-dartlang-testcase:///enum_from_environment.ray:19:28 -> InstanceConstant(const B{B.value: 0.0})
+Evaluated with empty environment: StaticInvocation @ org-dartlang-testcase:///enum_from_environment.ray:19:36 -> DoubleConstant(0.0)
+Evaluated with empty environment: ConstructorInvocation @ org-dartlang-testcase:///enum_from_environment.ray:20:28 -> InstanceConstant(const B{B.value: 0.0})
+Evaluated with empty environment: StaticInvocation @ org-dartlang-testcase:///enum_from_environment.ray:20:36 -> DoubleConstant(0.0)
 Extra constant evaluation: evaluated: 20, effectively constant: 11

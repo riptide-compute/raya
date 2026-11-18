@@ -4,7 +4,7 @@
 
 ## 3.0.7
 
-- Run `dart format` with the new style.
+- Run `raya format` with the new style.
 - Performance improvements.
 - Updated web conditional import to use `js_interop` to support WebAssembly.
 

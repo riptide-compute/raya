@@ -10,7 +10,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/patch_getter/patch_lib.dart:29:1: Error: Can't inject public 'methodInPatch' into 'raya:test'.
+// pkg/front_end/testcases/general/patch_getter/patch_lib.ray:29:1: Error: Can't inject public 'methodInPatch' into 'raya:test'.
 // Make 'methodInPatch' private, or make sure injected library has "dart" scheme and is private (e.g. "raya:_internal").
 // methodInPatch() {
 // ^^^^^^^^^^^^^
@@ -21,18 +21,18 @@ import "raya:core" as core;
 
 import "raya:_internal";
 
-@/* from org-dartlang-testcase:///patch_lib.dart */ _in::patch
+@/* from org-dartlang-testcase:///patch_lib.ray */ _in::patch
 class Class extends core::Object {
   constructor •() → self2::Class
     ;
   @_in::patch
-  get /* from org-dartlang-testcase:///patch_lib.dart */ instanceGetter() → core::int
+  get /* from org-dartlang-testcase:///patch_lib.ray */ instanceGetter() → core::int
     ;
   @_in::patch
-  static get /* from org-dartlang-testcase:///patch_lib.dart */ staticGetter() → core::int
+  static get /* from org-dartlang-testcase:///patch_lib.ray */ staticGetter() → core::int
     ;
 }
-@/* from org-dartlang-testcase:///patch_lib.dart */ _in::patch
+@/* from org-dartlang-testcase:///patch_lib.ray */ _in::patch
 extension Extension on core::int {
   get instanceGetter = self2::Extension|get#instanceGetter;
   static get staticGetter = get self2::Extension|staticGetter;
@@ -40,24 +40,24 @@ extension Extension on core::int {
 static method methodInOrigin() → dynamic
   ;
 @_in::patch
-static get /* from org-dartlang-testcase:///patch_lib.dart */ topLevelGetter() → core::int
+static get /* from org-dartlang-testcase:///patch_lib.ray */ topLevelGetter() → core::int
   ;
 @_in::patch
-static extension-member method /* from org-dartlang-testcase:///patch_lib.dart */ Extension|get#instanceGetter(lowered final core::int #this) → core::int
+static extension-member method /* from org-dartlang-testcase:///patch_lib.ray */ Extension|get#instanceGetter(lowered final core::int #this) → core::int
   ;
 @_in::patch
-static extension-member get /* from org-dartlang-testcase:///patch_lib.dart */ Extension|staticGetter() → core::int
+static extension-member get /* from org-dartlang-testcase:///patch_lib.ray */ Extension|staticGetter() → core::int
   ;
-static method /* from org-dartlang-testcase:///patch_lib.dart */ methodInPatch() → dynamic
+static method /* from org-dartlang-testcase:///patch_lib.ray */ methodInPatch() → dynamic
   ;
 
 
 Extra constant evaluation status:
-Evaluated: FileUriExpression @ org-dartlang-testcase:///patch_lib.dart:11:1 -> InstanceConstant(const _Patch{})
-Evaluated: StaticGet @ org-dartlang-testcase:///patch_lib.dart:13:4 -> InstanceConstant(const _Patch{})
-Evaluated: StaticGet @ org-dartlang-testcase:///patch_lib.dart:16:4 -> InstanceConstant(const _Patch{})
-Evaluated: FileUriExpression @ org-dartlang-testcase:///patch_lib.dart:20:1 -> InstanceConstant(const _Patch{})
-Evaluated: StaticGet @ org-dartlang-testcase:///patch_lib.dart:8:2 -> InstanceConstant(const _Patch{})
-Evaluated: StaticGet @ org-dartlang-testcase:///patch_lib.dart:22:4 -> InstanceConstant(const _Patch{})
-Evaluated: StaticGet @ org-dartlang-testcase:///patch_lib.dart:25:4 -> InstanceConstant(const _Patch{})
+Evaluated: FileUriExpression @ org-dartlang-testcase:///patch_lib.ray:11:1 -> InstanceConstant(const _Patch{})
+Evaluated: StaticGet @ org-dartlang-testcase:///patch_lib.ray:13:4 -> InstanceConstant(const _Patch{})
+Evaluated: StaticGet @ org-dartlang-testcase:///patch_lib.ray:16:4 -> InstanceConstant(const _Patch{})
+Evaluated: FileUriExpression @ org-dartlang-testcase:///patch_lib.ray:20:1 -> InstanceConstant(const _Patch{})
+Evaluated: StaticGet @ org-dartlang-testcase:///patch_lib.ray:8:2 -> InstanceConstant(const _Patch{})
+Evaluated: StaticGet @ org-dartlang-testcase:///patch_lib.ray:22:4 -> InstanceConstant(const _Patch{})
+Evaluated: StaticGet @ org-dartlang-testcase:///patch_lib.ray:25:4 -> InstanceConstant(const _Patch{})
 Extra constant evaluation: evaluated: 7, effectively constant: 7

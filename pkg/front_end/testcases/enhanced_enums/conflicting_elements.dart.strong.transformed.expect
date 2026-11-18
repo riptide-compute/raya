@@ -2,70 +2,70 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/enhanced_enums/conflicting_elements.dart:8:13: Error: 'element' is already declared in this scope.
+// pkg/front_end/testcases/enhanced_enums/conflicting_elements.ray:8:13: Error: 'element' is already declared in this scope.
 //   final int element = 42; // Error.
 //             ^^^^^^^
-// pkg/front_end/testcases/enhanced_enums/conflicting_elements.dart:6:3: Context: Previous declaration of 'element'.
+// pkg/front_end/testcases/enhanced_enums/conflicting_elements.ray:6:3: Context: Previous declaration of 'element'.
 //   element;
 //   ^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/conflicting_elements.dart:13:3: Error: 'element' is already declared in this scope.
+// pkg/front_end/testcases/enhanced_enums/conflicting_elements.ray:13:3: Error: 'element' is already declared in this scope.
 //   element, // Error.
 //   ^^^^^^^
-// pkg/front_end/testcases/enhanced_enums/conflicting_elements.dart:12:3: Context: Previous declaration of 'element'.
+// pkg/front_end/testcases/enhanced_enums/conflicting_elements.ray:12:3: Context: Previous declaration of 'element'.
 //   element,
 //   ^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/conflicting_elements.dart:19:8: Error: 'element' is already declared in this scope.
+// pkg/front_end/testcases/enhanced_enums/conflicting_elements.ray:19:8: Error: 'element' is already declared in this scope.
 //   void element() {} // Error.
 //        ^^^^^^^
-// pkg/front_end/testcases/enhanced_enums/conflicting_elements.dart:17:3: Context: Previous declaration of 'element'.
+// pkg/front_end/testcases/enhanced_enums/conflicting_elements.ray:17:3: Context: Previous declaration of 'element'.
 //   element;
 //   ^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/conflicting_elements.dart:25:15: Error: 'element' is already declared in this scope.
+// pkg/front_end/testcases/enhanced_enums/conflicting_elements.ray:25:15: Error: 'element' is already declared in this scope.
 //   static void element() {} // Error.
 //               ^^^^^^^
-// pkg/front_end/testcases/enhanced_enums/conflicting_elements.dart:23:3: Context: Previous declaration of 'element'.
+// pkg/front_end/testcases/enhanced_enums/conflicting_elements.ray:23:3: Context: Previous declaration of 'element'.
 //   element;
 //   ^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/conflicting_elements.dart:31:14: Error: 'element' is already declared in this scope.
+// pkg/front_end/testcases/enhanced_enums/conflicting_elements.ray:31:14: Error: 'element' is already declared in this scope.
 //   static int element = 42; // Error.
 //              ^^^^^^^
-// pkg/front_end/testcases/enhanced_enums/conflicting_elements.dart:29:3: Context: Previous declaration of 'element'.
+// pkg/front_end/testcases/enhanced_enums/conflicting_elements.ray:29:3: Context: Previous declaration of 'element'.
 //   element;
 //   ^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/conflicting_elements.dart:37:12: Error: Instance property 'element' conflicts with static property of the same name.
+// pkg/front_end/testcases/enhanced_enums/conflicting_elements.ray:37:12: Error: Instance property 'element' conflicts with static property of the same name.
 //   void set element(E6 value) {}
 //            ^^^^^^^
-// pkg/front_end/testcases/enhanced_enums/conflicting_elements.dart:35:3: Context: Conflicting static property 'element'.
+// pkg/front_end/testcases/enhanced_enums/conflicting_elements.ray:35:3: Context: Conflicting static property 'element'.
 //   element; // Error.
 //   ^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/conflicting_elements.dart:51:3: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/enhanced_enums/conflicting_elements.ray:51:3: Error: Can't declare a member that conflicts with an inherited one.
 //   element, // Error.
 //   ^^^^^^^
-// pkg/front_end/testcases/enhanced_enums/conflicting_elements.dart:47:12: Context: This is the inherited member.
+// pkg/front_end/testcases/enhanced_enums/conflicting_elements.ray:47:12: Context: This is the inherited member.
 //   void set element(dynamic value) {}
 //            ^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/conflicting_elements.dart:59:3: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/enhanced_enums/conflicting_elements.ray:59:3: Error: Can't declare a member that conflicts with an inherited one.
 //   element, // Error.
 //   ^^^^^^^
-// pkg/front_end/testcases/enhanced_enums/conflicting_elements.dart:55:7: Context: This is the inherited member.
+// pkg/front_end/testcases/enhanced_enums/conflicting_elements.ray:55:7: Context: This is the inherited member.
 //   int element = 42;
 //       ^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/conflicting_elements.dart:67:3: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/enhanced_enums/conflicting_elements.ray:67:3: Error: Can't declare a member that conflicts with an inherited one.
 //   element, // Error.
 //   ^^^^^^^
-// pkg/front_end/testcases/enhanced_enums/conflicting_elements.dart:63:8: Context: This is the inherited member.
+// pkg/front_end/testcases/enhanced_enums/conflicting_elements.ray:63:8: Context: This is the inherited member.
 //   void element() {}
 //        ^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/conflicting_elements.dart:58:6: Error: A constant constructor can't call a non-constant super constructor.
+// pkg/front_end/testcases/enhanced_enums/conflicting_elements.ray:58:6: Error: A constant constructor can't call a non-constant super constructor.
 // enum E9 with A9 {
 //      ^
 //
@@ -217,18 +217,18 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///conflicting_elements.dart:
-- E1. (from org-dartlang-testcase:///conflicting_elements.dart:5:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- E2. (from org-dartlang-testcase:///conflicting_elements.dart:11:6)
-- E3. (from org-dartlang-testcase:///conflicting_elements.dart:16:6)
-- E4. (from org-dartlang-testcase:///conflicting_elements.dart:22:6)
-- E5. (from org-dartlang-testcase:///conflicting_elements.dart:28:6)
-- E6. (from org-dartlang-testcase:///conflicting_elements.dart:34:6)
-- E7. (from org-dartlang-testcase:///conflicting_elements.dart:40:6)
-- E8. (from org-dartlang-testcase:///conflicting_elements.dart:50:6)
-- _E8&_Enum&A8. (from org-dartlang-testcase:///conflicting_elements.dart:50:6)
-- E9. (from org-dartlang-testcase:///conflicting_elements.dart:58:6)
-- E10. (from org-dartlang-testcase:///conflicting_elements.dart:66:6)
-- _E10&_Enum&A10. (from org-dartlang-testcase:///conflicting_elements.dart:66:6)
+org-dartlang-testcase:///conflicting_elements.ray:
+- E1. (from org-dartlang-testcase:///conflicting_elements.ray:5:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- E2. (from org-dartlang-testcase:///conflicting_elements.ray:11:6)
+- E3. (from org-dartlang-testcase:///conflicting_elements.ray:16:6)
+- E4. (from org-dartlang-testcase:///conflicting_elements.ray:22:6)
+- E5. (from org-dartlang-testcase:///conflicting_elements.ray:28:6)
+- E6. (from org-dartlang-testcase:///conflicting_elements.ray:34:6)
+- E7. (from org-dartlang-testcase:///conflicting_elements.ray:40:6)
+- E8. (from org-dartlang-testcase:///conflicting_elements.ray:50:6)
+- _E8&_Enum&A8. (from org-dartlang-testcase:///conflicting_elements.ray:50:6)
+- E9. (from org-dartlang-testcase:///conflicting_elements.ray:58:6)
+- E10. (from org-dartlang-testcase:///conflicting_elements.ray:66:6)
+- _E10&_Enum&A10. (from org-dartlang-testcase:///conflicting_elements.ray:66:6)

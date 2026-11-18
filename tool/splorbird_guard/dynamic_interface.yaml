@@ -1,5 +1,5 @@
 callable:
-  - library: 'dart:core'
-  - library: 'dart:async'
-  - library: 'dart:typed_data'
-  - library: 'lib.dart'
+  - library: 'raya:core'
+  - library: 'raya:async'
+  - library: 'raya:typed_data'
+  - library: 'lib.ray'

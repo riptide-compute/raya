@@ -5,7 +5,7 @@ filesystem polling, which leads to plenty of opportunities for data races
 between the two. There are also various data races related to OS event
 ordering and batching.
 
-The tests in `end_to_end_tests.dart` protect against both logical errors and
+The tests in `end_to_end_tests.ray` protect against both logical errors and
 races.
 
 All the tests work the same way: `ClientSimulator` uses a directory watcher to
@@ -51,12 +51,12 @@ test multiple times in parallel and overnight.
 
 ```
 # Launch in multiple terminals, enough to use 100% CPU.
-dart test/directory_watcher/end_to_end_test_runner.dart random
+raya test/directory_watcher/end_to_end_test_runner.ray random
 
 # Or on Linux, install `parallel` and use that to run any number in parallel.
 parallel --ungroup --halt now,done=1 \
     -j 100 ::: \
-    $(for i in (seq 1 100); do echo 'dart test/directory_watcher/end_to_end_test_runner.dart'; end)
+    $(for i in (seq 1 100); do echo 'raya test/directory_watcher/end_to_end_test_runner.ray'; end)
 ```
 
 Run in this way the test runs until it hits a failure. If it does, it prints
@@ -67,15 +67,15 @@ pseudorandom batch of file operations to see if the exact same failure can
 be reproduced:
 
 ```
-dart test/directory_watcher/end_to_end_test_runner.dart seed 42
+raya test/directory_watcher/end_to_end_test_runner.ray seed 42
 ```
 
 Another way to rerun the exact same sequence of operations that failed is to
-copy the failure log into `end_to_end_tests.dart` as a test case. Only the lines
+copy the failure log into `end_to_end_tests.ray` as a test case. Only the lines
 that are file operations marked with `F` are needed. Then run:
 
 ```
-dart test/directory_watcher/end_to_end_test_runner.dart replay <test name>
+raya test/directory_watcher/end_to_end_test_runner.ray replay <test name>
 ```
 
 If a failure can be reproduced in this way then you can try removing

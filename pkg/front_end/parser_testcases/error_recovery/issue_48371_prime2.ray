@@ -1,0 +1,3 @@
+import "lib.ray" as enum;
+
+main() {}

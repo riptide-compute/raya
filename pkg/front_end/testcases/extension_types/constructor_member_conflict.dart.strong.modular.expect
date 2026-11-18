@@ -2,27 +2,27 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extension_types/constructor_member_conflict.dart:6:3: Error: Final field 'it' is not initialized by this constructor.
+// pkg/front_end/testcases/extension_types/constructor_member_conflict.ray:6:3: Error: Final field 'it' is not initialized by this constructor.
 // Try to initialize the field using an initializing formal or a field initializer.
 //   ExtensionType.constructorAndMethod();
 //   ^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extension_types/constructor_member_conflict.dart:5:34: Context: 'it' is defined here.
+// pkg/front_end/testcases/extension_types/constructor_member_conflict.ray:5:34: Context: 'it' is defined here.
 // extension type ExtensionType(int it) {
 //                                  ^^
 //
-// pkg/front_end/testcases/extension_types/constructor_member_conflict.dart:17:3: Error: Final field 'it' is not initialized by this constructor.
+// pkg/front_end/testcases/extension_types/constructor_member_conflict.ray:17:3: Error: Final field 'it' is not initialized by this constructor.
 // Try to initialize the field using an initializing formal or a field initializer.
 //   ExtensionType.constructorAndGetter();
 //   ^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extension_types/constructor_member_conflict.dart:5:34: Context: 'it' is defined here.
+// pkg/front_end/testcases/extension_types/constructor_member_conflict.ray:5:34: Context: 'it' is defined here.
 // extension type ExtensionType(int it) {
 //                                  ^^
 //
-// pkg/front_end/testcases/extension_types/constructor_member_conflict.dart:28:3: Error: Final field 'it' is not initialized by this constructor.
+// pkg/front_end/testcases/extension_types/constructor_member_conflict.ray:28:3: Error: Final field 'it' is not initialized by this constructor.
 // Try to initialize the field using an initializing formal or a field initializer.
 //   ExtensionType.constructorAndSetter();
 //   ^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extension_types/constructor_member_conflict.dart:5:34: Context: 'it' is defined here.
+// pkg/front_end/testcases/extension_types/constructor_member_conflict.ray:5:34: Context: 'it' is defined here.
 // extension type ExtensionType(int it) {
 //                                  ^^
 //

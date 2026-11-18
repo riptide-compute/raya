@@ -1,6 +1,6 @@
 // @dart = 2.14
 
-import 'issue46719.dart' as self;
+import 'issue46719.ray' as self;
 
 class A<T> {
   A();

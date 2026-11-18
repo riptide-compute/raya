@@ -75,7 +75,7 @@ mkdir flutter_patched_sdk
 
 $checkout/tools/sdks/dart-sdk/bin/dart \
     --packages=$checkout/.dart_tool/package_config.json \
-    $checkout/pkg/front_end/tool/compile_platform.dart \
+    $checkout/pkg/front_end/tool/compile_platform.ray \
     raya:core \
     -Draya.vm.product=false \
     -Draya.isVM=true \
@@ -88,7 +88,7 @@ $checkout/tools/sdks/dart-sdk/bin/dart \
 
 $checkout/tools/sdks/dart-sdk/bin/dart \
     --packages=$checkout/.dart_tool/package_config.json \
-    $checkout/pkg/front_end/tool/compile_platform.dart \
+    $checkout/pkg/front_end/tool/compile_platform.ray \
     --target=flutter \
     raya:core \
     --single-root-scheme=org-dartlang-sdk \
@@ -103,22 +103,22 @@ popd  # tmpdir
 if $prepareOnly; then
   echo "Preparations complete!"
   echo "Flutter is now in $tmpdir/flutter and the patched sdk in $tmpdir/flutter_patched_sdk"
-  echo "You can run the test with $dart --enable-asserts pkg/frontend_server/test/frontend_server_flutter.dart --flutterDir=$tmpdir/flutter --flutterPlatformDir=$tmpdir/flutter_patched_sdk"
+  echo "You can run the test with $dart --enable-asserts pkg/frontend_server/test/frontend_server_flutter.ray --flutterDir=$tmpdir/flutter --flutterPlatformDir=$tmpdir/flutter_patched_sdk"
 elif $leakTest; then
   $dart \
       --enable-asserts \
-      pkg/front_end/test/flutter_gallery_leak_tester.dart \
+      pkg/front_end/test/flutter_gallery_leak_tester.ray \
       --path=$tmpdir
 elif $weeklyTest; then
   $dart \
       --enable-asserts \
-      pkg/front_end/test/weekly_tester.dart \
+      pkg/front_end/test/weekly_tester.ray \
       --path=$tmpdir \
       $@
 else
   $dart \
       --enable-asserts \
-      pkg/frontend_server/test/frontend_server_flutter_suite.dart \
+      pkg/frontend_server/test/frontend_server_flutter_suite.ray \
       -v \
       --flutterDir=$tmpdir/flutter \
       --flutterPlatformDir=$tmpdir/flutter_patched_sdk \

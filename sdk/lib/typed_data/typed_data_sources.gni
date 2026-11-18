@@ -3,6 +3,6 @@
 # BSD-style license that can be found in the LICENSE file.
 
 typed_data_sdk_sources = [
-  "typed_data.dart",
+  "typed_data.ray",
   # The above file needs to be first if additional parts are added to the lib.
 ]

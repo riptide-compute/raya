@@ -1,18 +1,18 @@
 Part 0
   ImportSet
-     - pkg/compiler/test/custom_split/data/diamond_or/main.dart prefix: step1
-     - pkg/compiler/test/custom_split/data/diamond_or/main.dart prefix: step2a
-     - pkg/compiler/test/custom_split/data/diamond_or/main.dart prefix: step2b
-     - pkg/compiler/test/custom_split/data/diamond_or/main.dart prefix: step3
+     - pkg/compiler/test/custom_split/data/diamond_or/main.ray prefix: step1
+     - pkg/compiler/test/custom_split/data/diamond_or/main.ray prefix: step2a
+     - pkg/compiler/test/custom_split/data/diamond_or/main.ray prefix: step2b
+     - pkg/compiler/test/custom_split/data/diamond_or/main.ray prefix: step3
   References
-     - pkg/compiler/test/custom_split/data/diamond_or/shared.dart::@methods::step12a
-     - pkg/compiler/test/custom_split/data/diamond_or/shared.dart::@methods::step12a3
-     - pkg/compiler/test/custom_split/data/diamond_or/shared.dart::@methods::step12ab
-     - pkg/compiler/test/custom_split/data/diamond_or/shared.dart::@methods::step12ab3
-     - pkg/compiler/test/custom_split/data/diamond_or/shared.dart::@methods::step12b
-     - pkg/compiler/test/custom_split/data/diamond_or/shared.dart::@methods::step12b3
-     - pkg/compiler/test/custom_split/data/diamond_or/shared.dart::@methods::step13
-     - pkg/compiler/test/custom_split/data/diamond_or/step1.dart::@methods::step
+     - pkg/compiler/test/custom_split/data/diamond_or/shared.ray::@methods::step12a
+     - pkg/compiler/test/custom_split/data/diamond_or/shared.ray::@methods::step12a3
+     - pkg/compiler/test/custom_split/data/diamond_or/shared.ray::@methods::step12ab
+     - pkg/compiler/test/custom_split/data/diamond_or/shared.ray::@methods::step12ab3
+     - pkg/compiler/test/custom_split/data/diamond_or/shared.ray::@methods::step12b
+     - pkg/compiler/test/custom_split/data/diamond_or/shared.ray::@methods::step12b3
+     - pkg/compiler/test/custom_split/data/diamond_or/shared.ray::@methods::step13
+     - pkg/compiler/test/custom_split/data/diamond_or/step1.ray::@methods::step
   Constants
      - StringConstant("12a")
      - StringConstant("12a3")
@@ -24,51 +24,51 @@ Part 0
 
 Part 1
   ImportSet
-     - pkg/compiler/test/custom_split/data/diamond_or/main.dart prefix: step2a
+     - pkg/compiler/test/custom_split/data/diamond_or/main.ray prefix: step2a
   References
-     - pkg/compiler/test/custom_split/data/diamond_or/step2a.dart::@methods::step
+     - pkg/compiler/test/custom_split/data/diamond_or/step2a.ray::@methods::step
   Constants
 
 Part 2
   ImportSet
-     - pkg/compiler/test/custom_split/data/diamond_or/main.dart prefix: step2b
+     - pkg/compiler/test/custom_split/data/diamond_or/main.ray prefix: step2b
   References
-     - pkg/compiler/test/custom_split/data/diamond_or/step2b.dart::@methods::step
+     - pkg/compiler/test/custom_split/data/diamond_or/step2b.ray::@methods::step
   Constants
 
 Part 3
   ImportSet
-     - pkg/compiler/test/custom_split/data/diamond_or/main.dart prefix: step3
+     - pkg/compiler/test/custom_split/data/diamond_or/main.ray prefix: step3
   References
-     - pkg/compiler/test/custom_split/data/diamond_or/step3.dart::@methods::step
+     - pkg/compiler/test/custom_split/data/diamond_or/step3.ray::@methods::step
   Constants
 
 Part 4
   ImportSet
-     - pkg/compiler/test/custom_split/data/diamond_or/main.dart prefix: step2a
-     - pkg/compiler/test/custom_split/data/diamond_or/main.dart prefix: step3
+     - pkg/compiler/test/custom_split/data/diamond_or/main.ray prefix: step2a
+     - pkg/compiler/test/custom_split/data/diamond_or/main.ray prefix: step3
   References
-     - pkg/compiler/test/custom_split/data/diamond_or/shared.dart::@methods::step2a3
+     - pkg/compiler/test/custom_split/data/diamond_or/shared.ray::@methods::step2a3
   Constants
      - StringConstant("2a3")
 
 Part 5
   ImportSet
-     - pkg/compiler/test/custom_split/data/diamond_or/main.dart prefix: step2a
-     - pkg/compiler/test/custom_split/data/diamond_or/main.dart prefix: step2b
-     - pkg/compiler/test/custom_split/data/diamond_or/main.dart prefix: step3
+     - pkg/compiler/test/custom_split/data/diamond_or/main.ray prefix: step2a
+     - pkg/compiler/test/custom_split/data/diamond_or/main.ray prefix: step2b
+     - pkg/compiler/test/custom_split/data/diamond_or/main.ray prefix: step3
   References
-     - pkg/compiler/test/custom_split/data/diamond_or/shared.dart::@methods::step2ab
-     - pkg/compiler/test/custom_split/data/diamond_or/shared.dart::@methods::step2ab3
+     - pkg/compiler/test/custom_split/data/diamond_or/shared.ray::@methods::step2ab
+     - pkg/compiler/test/custom_split/data/diamond_or/shared.ray::@methods::step2ab3
   Constants
      - StringConstant("2ab")
      - StringConstant("2ab3")
 
 Part 6
   ImportSet
-     - pkg/compiler/test/custom_split/data/diamond_or/main.dart prefix: step2b
-     - pkg/compiler/test/custom_split/data/diamond_or/main.dart prefix: step3
+     - pkg/compiler/test/custom_split/data/diamond_or/main.ray prefix: step2b
+     - pkg/compiler/test/custom_split/data/diamond_or/main.ray prefix: step3
   References
-     - pkg/compiler/test/custom_split/data/diamond_or/shared.dart::@methods::step2b3
+     - pkg/compiler/test/custom_split/data/diamond_or/shared.ray::@methods::step2b3
   Constants
      - StringConstant("2b3")

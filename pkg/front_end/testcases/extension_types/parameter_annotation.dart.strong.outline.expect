@@ -20,5 +20,5 @@ static extension-type-member synthetic method MyComponent|constructor#_#new#tear
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///parameter_annotation.dart:7:29 -> InstanceConstant(const Self{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///parameter_annotation.ray:7:29 -> InstanceConstant(const Self{})
 Extra constant evaluation: evaluated: 3, effectively constant: 1

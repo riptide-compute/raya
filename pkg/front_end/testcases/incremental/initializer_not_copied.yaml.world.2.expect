@@ -1,5 +1,5 @@
 main = main::main;
-library from "org-dartlang-test:///lib.dart" as lib {
+library from "org-dartlang-test:///lib.ray" as lib {
 
   abstract class C1 extends dart.core::Object {
     synthetic constructor •() → lib::C1
@@ -26,9 +26,9 @@ library from "org-dartlang-test:///lib.dart" as lib {
     abstract method m([covariant-by-declaration dart.core::String a = #C2]) → dynamic;
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///lib.dart";
+  import "org-dartlang-test:///lib.ray";
 
   class C extends lib::C3 implements lib::C4 {
     synthetic constructor •() → main::C

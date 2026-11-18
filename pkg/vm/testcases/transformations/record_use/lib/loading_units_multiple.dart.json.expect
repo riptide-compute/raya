@@ -20,7 +20,7 @@
           "name": "someStaticMethod"
         }
       ],
-      "uri": "package:record_use_test/loading_units_multiple_helper_shared.dart"
+      "uri": "package:record_use_test/loading_units_multiple_helper_shared.ray"
     }
   ],
   "loading_units": [

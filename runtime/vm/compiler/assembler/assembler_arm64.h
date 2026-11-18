@@ -1493,7 +1493,7 @@ class Assembler : public AssemblerBase {
   }
   // Raya (SP-008): NEON instructions for the SIMD lowerings and
   // raya_simd intrinsics. Encodings checked against clang's assembler
-  // (runtime/tests/vm/dart/raya_simd_*_test.dart exercise every one).
+  // (runtime/tests/vm/dart/raya_simd_*_test.ray exercise every one).
   void EmitRayaNeon(int32_t base, VRegister vd, VRegister vn, VRegister vm) {
     Emit(base | (static_cast<int32_t>(vm) << kVmShift) |
          (static_cast<int32_t>(vn) << kVnShift) |

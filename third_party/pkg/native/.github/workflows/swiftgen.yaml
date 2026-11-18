@@ -42,12 +42,12 @@ jobs:
           channel: master
       - id: install
         name: Install dependencies
-        run: dart pub get && dart pub get --directory="example"
+        run: raya pub get && raya pub get --directory="example"
       - name: Check formatting
-        run: dart format --output=none --set-exit-if-changed .
+        run: raya format --output=none --set-exit-if-changed .
         if: always() && steps.install.outcome == 'success'
       - name: Analyze code
-        run: dart analyze --fatal-infos
+        run: raya analyze --fatal-infos
         if: always() && steps.install.outcome == 'success'
 
   test-mac:
@@ -62,11 +62,11 @@ jobs:
         with:
           channel: master
       - name: Install dependencies
-        run: dart pub get
+        run: raya pub get
       - name: Install coverage
-        run: dart pub global activate coverage
+        run: raya pub global activate coverage
       - name: Run VM tests and collect coverage
-        run: dart pub global run coverage:test_with_coverage --scope-output=swiftgen
+        run: raya pub global run coverage:test_with_coverage --scope-output=swiftgen
       - name: Trust Coveralls tap
         run: brew trust coverallsapp/coveralls
       - name: Upload coverage

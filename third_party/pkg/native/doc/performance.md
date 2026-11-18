@@ -38,7 +38,7 @@ Linux.
 To run the [FfiCall benchmark] in JIT mode with `perf`:  
 
 ```
-$ perf record -g dart --generate-perf-events-symbols benchmarks/FfiCall/dart/FfiCall.dart && \
+$ perf record -g dart --generate-perf-events-symbols benchmarks/FfiCall/dart/FfiCall.ray && \
 perf report --hierarchy
 ```
 
@@ -51,7 +51,7 @@ yet](https://github.com/dart-lang/sdk/issues/54254). You need to use
 build the Dart SDK.
 
 ```
-$ pkg/vm/tool/precompiler2 benchmarks/FfiCall/dart/FfiCall.dart benchmarks/FfiCall/dart/FfiCall.dart.bin && \
+$ pkg/vm/tool/precompiler2 benchmarks/FfiCall/dart/FfiCall.ray benchmarks/FfiCall/dart/FfiCall.dart.bin && \
 perf record -g pkg/vm/tool/dart_precompiled_runtime2 --generate-perf-events-symbols benchmarks/FfiCall/dart/FfiCall.dart.bin && \
 perf report --hierarchy
 ```
@@ -113,7 +113,7 @@ There are some typical patterns to improve performance:
 [build hooks]: https://dart.dev/tools/hooks
 [building the Dart SDK]: https://github.com/dart-lang/sdk/blob/main/docs/Building.md
 [Dart DevTools]: https://dart.dev/tools/dart-devtools
-[FfiCall benchmark]: https://github.com/dart-lang/sdk/blob/main/benchmarks/FfiCall/dart/FfiCall.dart
+[FfiCall benchmark]: https://github.com/dart-lang/sdk/blob/main/benchmarks/FfiCall/dart/FfiCall.ray
 [Linux perf]: https://perfwiki.github.io/main/
 [Perfetto (heapprofd)]: https://perfetto.dev/
 [Visual Studio CPU Usage Profiler]: https://learn.microsoft.com/en-us/visualstudio/profiling/cpu-usage

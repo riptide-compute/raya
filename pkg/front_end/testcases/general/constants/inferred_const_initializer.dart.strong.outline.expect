@@ -2,12 +2,12 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/constants/inferred_const_initializer.dart:8:28: Error: Constant expression expected.
+// pkg/front_end/testcases/general/constants/inferred_const_initializer.ray:8:28: Error: Constant expression expected.
 // Try inserting 'const'.
 //   const Class1() : field = []; // Error
 //                            ^
 //
-// pkg/front_end/testcases/general/constants/inferred_const_initializer.dart:20:28: Error: Constant expression expected.
+// pkg/front_end/testcases/general/constants/inferred_const_initializer.ray:20:28: Error: Constant expression expected.
 // Try inserting 'const'.
 //   const Class3() : field = Class2(); // Error
 //                            ^^^^^^
@@ -42,7 +42,7 @@ class Class4 extends core::Object /*hasConstConstructor*/  {
 
 
 Extra constant evaluation status:
-Evaluated: ListLiteral @ org-dartlang-testcase:///inferred_const_initializer.dart:14:28 -> ListConstant(const <dynamic>[])
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///inferred_const_initializer.dart:20:28 -> InstanceConstant(const Class2{Class2.field: const <dynamic>[]})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///inferred_const_initializer.dart:26:34 -> InstanceConstant(const Class2{Class2.field: const <dynamic>[]})
+Evaluated: ListLiteral @ org-dartlang-testcase:///inferred_const_initializer.ray:14:28 -> ListConstant(const <dynamic>[])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///inferred_const_initializer.ray:20:28 -> InstanceConstant(const Class2{Class2.field: const <dynamic>[]})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///inferred_const_initializer.ray:26:34 -> InstanceConstant(const Class2{Class2.field: const <dynamic>[]})
 Extra constant evaluation: evaluated: 4, effectively constant: 3

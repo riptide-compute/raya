@@ -52,8 +52,8 @@ static method main() → dynamic {
 
 
 Extra constant evaluation status:
-Evaluated: VariableGet @ org-dartlang-testcase:///if_null_assignment_implicit_extension_property_test.dart:36:13 -> StringConstant("")
-Evaluated: VariableGet @ org-dartlang-testcase:///if_null_assignment_implicit_extension_property_test.dart:36:13 -> StringConstant("")
-Evaluated: VariableGet @ org-dartlang-testcase:///if_null_assignment_implicit_extension_property_test.dart:39:24 -> StringConstant("")
-Evaluated: VariableGet @ org-dartlang-testcase:///if_null_assignment_implicit_extension_property_test.dart:39:24 -> StringConstant("")
+Evaluated: VariableGet @ org-dartlang-testcase:///if_null_assignment_implicit_extension_property_test.ray:36:13 -> StringConstant("")
+Evaluated: VariableGet @ org-dartlang-testcase:///if_null_assignment_implicit_extension_property_test.ray:36:13 -> StringConstant("")
+Evaluated: VariableGet @ org-dartlang-testcase:///if_null_assignment_implicit_extension_property_test.ray:39:24 -> StringConstant("")
+Evaluated: VariableGet @ org-dartlang-testcase:///if_null_assignment_implicit_extension_property_test.ray:39:24 -> StringConstant("")
 Extra constant evaluation: evaluated: 36, effectively constant: 4

@@ -1,0 +1,23 @@
+// Copyright (c) 2020, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import 'assists_test.ray' as assists;
+import 'completion_test.ray' as completion;
+import 'document_symbols_test.ray' as symbols;
+import 'fixes_test.ray' as fixes;
+import 'rename_test.ray' as rename;
+import 'signature_help_test.ray' as signature;
+
+void main() {
+  defineReflectiveSuite(() {
+    assists.main();
+    completion.main();
+    symbols.main();
+    fixes.main();
+    rename.main();
+    signature.main();
+  });
+}

@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "main_lib.dart" as mai;
+import "main_lib.ray" as mai;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 class B extends mai::A {
   synthetic constructor •() → self::B
@@ -24,5 +24,5 @@ class A extends core::Object {
 
 
 Extra constant evaluation status:
-Evaluated: StaticGet @ org-dartlang-testcase:///main_lib.dart:6:4 -> InstanceConstant(const _Override{})
+Evaluated: StaticGet @ org-dartlang-testcase:///main_lib.ray:6:4 -> InstanceConstant(const _Override{})
 Extra constant evaluation: evaluated: 1, effectively constant: 1

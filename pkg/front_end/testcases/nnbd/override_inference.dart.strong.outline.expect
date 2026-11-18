@@ -2,136 +2,136 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/override_inference.dart:114:17: Error: Can't infer a type for 'x' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/nnbd/override_inference.ray:114:17: Error: Can't infer a type for 'x' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   void method1c(x); // error
 //                 ^
-// pkg/front_end/testcases/nnbd/override_inference.dart:10:8: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:10:8: Context: This is one of the overridden members.
 //   void method1c(int x);
 //        ^^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:62:8: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:62:8: Context: This is one of the overridden members.
 //   void method1c(String x);
 //        ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/override_inference.dart:115:3: Error: Can't infer a return type for 'method1d' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/nnbd/override_inference.ray:115:3: Error: Can't infer a return type for 'method1d' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   method1d(); // error
 //   ^^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:11:10: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:11:10: Context: This is one of the overridden members.
 //   String method1d();
 //          ^^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:63:7: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:63:7: Context: This is one of the overridden members.
 //   int method1d();
 //       ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/override_inference.dart:122:8: Error: Can't infer types for 'method5a' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/nnbd/override_inference.ray:122:8: Error: Can't infer types for 'method5a' as the overridden members don't have a combined signature.
 // Try adding explicit types.
 //   void method5a(x, y); // error
 //        ^^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:18:8: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:18:8: Context: This is one of the overridden members.
 //   void method5a(int x, num y);
 //        ^^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:70:8: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:70:8: Context: This is one of the overridden members.
 //   void method5a(num x, int y);
 //        ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/override_inference.dart:123:32: Error: Can't infer a type for 'z' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/nnbd/override_inference.ray:123:32: Error: Can't infer a type for 'z' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   void method5b(num x, num y, [z]); // error
 //                                ^
-// pkg/front_end/testcases/nnbd/override_inference.dart:19:8: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:19:8: Context: This is one of the overridden members.
 //   void method5b(int x, num y);
 //        ^^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:71:8: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:71:8: Context: This is one of the overridden members.
 //   void method5b(num x, int y);
 //        ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/override_inference.dart:130:7: Error: Can't infer a return type for 'getter1c' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/nnbd/override_inference.ray:130:7: Error: Can't infer a return type for 'getter1c' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   get getter1c; // error
 //       ^^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:26:14: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:26:14: Context: This is one of the overridden members.
 //   String get getter1c;
 //              ^^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:78:11: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:78:11: Context: This is one of the overridden members.
 //   int get getter1c;
 //           ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/override_inference.dart:136:12: Error: Can't infer a return type for 'setter1c' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/nnbd/override_inference.ray:136:12: Error: Can't infer a return type for 'setter1c' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   void set setter1c(x); // error
 //            ^^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:33:12: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:33:12: Context: This is one of the overridden members.
 //   void set setter1c(String x);
 //            ^^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:85:12: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:85:12: Context: This is one of the overridden members.
 //   void set setter1c(int x);
 //            ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/override_inference.dart:142:9: Error: Can't infer a type for 'field1c' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/nnbd/override_inference.ray:142:9: Error: Can't infer a type for 'field1c' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   final field1c = null; // error
 //         ^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:40:12: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:40:12: Context: This is one of the overridden members.
 //   int? get field1c;
 //            ^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:92:15: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:92:15: Context: This is one of the overridden members.
 //   double? get field1c;
 //               ^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/override_inference.dart:146:9: Error: Can't infer a type for 'field2c' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/nnbd/override_inference.ray:146:9: Error: Can't infer a type for 'field2c' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   final field2c = null; // error
 //         ^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:44:12: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:44:12: Context: This is one of the overridden members.
 //   void set field2c(int? value);
 //            ^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:96:12: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:96:12: Context: This is one of the overridden members.
 //   void set field2c(double? value);
 //            ^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/override_inference.dart:150:9: Error: Can't infer a type for 'field3c' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/nnbd/override_inference.ray:150:9: Error: Can't infer a type for 'field3c' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   final field3c = null; // error
 //         ^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:48:12: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:48:12: Context: This is one of the overridden members.
 //   int? get field3c;
 //            ^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:100:15: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:100:15: Context: This is one of the overridden members.
 //   double? get field3c;
 //               ^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:52:12: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:52:12: Context: This is one of the overridden members.
 //   void set field3c(Object? value);
 //            ^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:104:12: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:104:12: Context: This is one of the overridden members.
 //   void set field3c(Object? value);
 //            ^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/override_inference.dart:153:7: Error: Can't infer a type for 'field4b' as the overridden members don't have a combined signature.
+// pkg/front_end/testcases/nnbd/override_inference.ray:153:7: Error: Can't infer a type for 'field4b' as the overridden members don't have a combined signature.
 // Try adding an explicit type.
 //   var field4b = null; // error
 //       ^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:55:12: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:55:12: Context: This is one of the overridden members.
 //   num? get field4b;
 //            ^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:107:12: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:107:12: Context: This is one of the overridden members.
 //   num? get field4b;
 //            ^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:56:12: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:56:12: Context: This is one of the overridden members.
 //   void set field4b(Object? value);
 //            ^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:108:12: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:108:12: Context: This is one of the overridden members.
 //   void set field4b(Object? value);
 //            ^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/override_inference.dart:111:16: Error: Class 'C' inherits multiple members named 'field2c' with incompatible signatures.
+// pkg/front_end/testcases/nnbd/override_inference.ray:111:16: Error: Class 'C' inherits multiple members named 'field2c' with incompatible signatures.
 // Try adding a declaration of 'field2c' to 'C'.
 // abstract class C implements A<int>, B<num> {
 //                ^
-// pkg/front_end/testcases/nnbd/override_inference.dart:44:12: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:44:12: Context: This is one of the overridden members.
 //   void set field2c(int? value);
 //            ^^^^^^^
-// pkg/front_end/testcases/nnbd/override_inference.dart:96:12: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/override_inference.ray:96:12: Context: This is one of the overridden members.
 //   void set field2c(double? value);
 //            ^^^^^^^
 //

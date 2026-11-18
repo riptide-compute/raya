@@ -1,12 +1,12 @@
 main = main::main;
-library from "package:bar/bar.dart" as bar {
+library from "package:bar/bar.ray" as bar {
 
   static field dart.core::int y = 42;
 }
-library from "package:baz/main.dart" as main {
+library from "package:baz/main.ray" as main {
 
-  import "package:foo/foo.dart" as foo;
-  import "package:bar/bar.dart" as bar;
+  import "package:foo/foo.ray" as foo;
+  import "package:bar/bar.ray" as bar;
 
   static method main() → dynamic {
     dart.core::print(foo::x);
@@ -14,7 +14,7 @@ library from "package:baz/main.dart" as main {
     dart.core::print("done");
   }
 }
-library from "package:foo/foo.dart" as foo {
+library from "package:foo/foo.ray" as foo {
 
   static field dart.core::int x = 42;
 }

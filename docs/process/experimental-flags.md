@@ -51,7 +51,7 @@ Further, it is recommended to consider developing behind a flag when:
 ### Flag format for CLI-based tools
 
 Flags consist of one or more words, combined using dashes, using all lower-case.
-The single source of truth of these flags shall be a single shared .dart file.
+The single source of truth of these flags shall be a single shared .ray file.
 The tools are expected to offer a framework for querying these flags so that the
 implementation of the tools can easily access new flags.
 

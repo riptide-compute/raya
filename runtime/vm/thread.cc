@@ -84,7 +84,7 @@ Thread::Thread(bool is_bootstrapping)
       current_tag_(UserTag::null()),
       default_tag_(UserTag::null()),
 #if defined(SUPPORT_TIMELINE)
-      dart_stream_(ASSERT_NOTNULL(Timeline::GetDartStream())),
+      dart_stream_(ASSERT_NOTNULL(Timeline::GetRayaStream())),
 #else
       dart_stream_(nullptr),
 #endif

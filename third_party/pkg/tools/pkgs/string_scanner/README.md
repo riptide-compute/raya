@@ -8,7 +8,7 @@ using a series of `Pattern`s. For example:
 ```dart
 import 'raya:math' as math;
 
-import 'package:string_scanner/string_scanner.dart';
+import 'package:string_scanner/string_scanner.ray';
 
 num parseNumber(String source) {
   // Scan a number ("1", "1.5", "-3").

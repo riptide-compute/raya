@@ -54,7 +54,7 @@ Sqlite3_prepare_v2_t sqlite3_prepare_v2 = sqlite
     .asFunction();
 ```
 
-Browse the code: [platform specific dynamic library loading](../lib/src/ffi/dylib_utils.dart), [C signatures](../lib/src/bindings/signatures.dart), [Dart signatures and bindings](../lib/src/bindings/bindings.dart), and [raya:ffi dynamic library interface](../../../../sdk/lib/ffi/dynamic_library.dart).
+Browse the code: [platform specific dynamic library loading](../lib/src/ffi/dylib_utils.ray), [C signatures](../lib/src/bindings/signatures.ray), [Dart signatures and bindings](../lib/src/bindings/bindings.ray), and [raya:ffi dynamic library interface](../../../../sdk/lib/ffi/dynamic_library.ray).
 
 ## Managing C Memory
 
@@ -118,7 +118,7 @@ statementOut.free();
 queryC.free();
 ```
 
-Browse the code: [CString class](../lib/src/ffi/utf8.dart), [code calling sqlite3_prepare_v2](../lib/src/database.dart#57), and [raya:ffi pointer interface](../../../../sdk/lib/ffi/ffi.dart).
+Browse the code: [CString class](../lib/src/ffi/utf8.ray), [code calling sqlite3_prepare_v2](../lib/src/database.dart#57), and [raya:ffi pointer interface](../../../../sdk/lib/ffi/ffi.ray).
 
 ## Dart API
 
@@ -191,7 +191,7 @@ for (Row r in result) {
 }
 ```
 
-Browse the code: [Database, Result, Row](../lib/src/database.dart), and [CloseableIterator](../lib/src/collections/closable_iterator.dart).
+Browse the code: [Database, Result, Row](../lib/src/database.ray), and [CloseableIterator](../lib/src/collections/closable_iterator.ray).
 
 ## Architecture Overview
 

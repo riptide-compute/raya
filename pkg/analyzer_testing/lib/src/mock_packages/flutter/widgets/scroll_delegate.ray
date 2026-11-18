@@ -1,0 +1,17 @@
+import 'package:analyzer_testing/src/mock_packages/mock_library.ray';
+
+final widgetsScrollDelegateLibrary = MockLibraryUnit(
+  'lib/src/widgets/scroll_delegate.ray',
+  r'''
+import 'package:flutter/foundation.ray';
+import 'package:flutter/rendering.ray';
+import 'framework.ray';
+
+abstract class SliverChildDelegate {}
+
+class SliverChildListDelegate extends SliverChildDelegate {
+  final List<Widget> children;
+  const SliverChildListDelegate(this.children);
+}
+''',
+);

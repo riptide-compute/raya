@@ -1,5 +1,5 @@
 main = <No Member>;
-library from "org-dartlang-test:///lib.dart" as lib {
+library from "org-dartlang-test:///lib.ray" as lib {
 
   class A extends dart.core::Object {
     final field dart.core::int? a;
@@ -8,9 +8,9 @@ library from "org-dartlang-test:///lib.dart" as lib {
       ;
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///lib.dart";
+  import "org-dartlang-test:///lib.ray";
 
   abstract class B extends dart.core::Object /*isMixinDeclaration*/  {
   }

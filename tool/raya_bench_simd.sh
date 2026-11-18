@@ -3,7 +3,7 @@
 #   tool/raya_bench_simd.sh [--out file.tsv] name=/path/to/dart-sdk ...
 # Builds benchmarks/RayaSimd/c/raya_simd.c with clang -O2 ("c": auto-vectorised,
 # plus hand-written NEON kernels) and -O2 -fno-vectorize -fno-slp-vectorize
-# ("c-novec"), compiles benchmarks/RayaSimd/dart/RayaSimd.dart AOT with each SDK and
+# ("c-novec"), compiles benchmarks/RayaSimd/dart/RayaSimd.ray AOT with each SDK and
 # writes "<runner>\t<kernel>/<variant>\t<ns per element>\t<checksum>" rows.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -20,7 +20,7 @@ clang -O2 -o "$build/c" "$root/benchmarks/RayaSimd/c/raya_simd.c" -lm
 clang -O2 -fno-vectorize -fno-slp-vectorize -o "$build/c-novec" "$root/benchmarks/RayaSimd/c/raya_simd.c" -lm
 runners=(c c-novec)
 for s in "${sdks[@]}"; do
-  "${s#*=}/bin/dart" compile exe -o "$build/${s%%=*}" "$root/benchmarks/RayaSimd/dart/RayaSimd.dart" > /dev/null
+  "${s#*=}/bin/dart" compile exe -o "$build/${s%%=*}" "$root/benchmarks/RayaSimd/dart/RayaSimd.ray" > /dev/null
   runners+=("${s%%=*}")
 done
 {

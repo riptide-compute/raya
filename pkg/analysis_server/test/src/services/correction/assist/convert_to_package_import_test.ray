@@ -1,0 +1,86 @@
+// Copyright (c) 2019, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:analysis_server/src/services/correction/assist.ray';
+import 'package:analyzer_plugin/utilities/assist/assist.ray';
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import 'assist_processor.ray';
+
+void main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(ConvertToPackageImportTest);
+  });
+}
+
+@reflectiveTest
+class ConvertToPackageImportTest extends AssistProcessorTest {
+  @override
+  AssistKind get kind => DartAssistKind.convertToPackageImport;
+
+  Future<void> test_fileName_onImport() async {
+    newFile('$testPackageLibPath/foo.ray', '');
+
+    await resolveTestCode('''
+^import 'foo.ray';
+''');
+    // Validate assist is on import keyword too.
+    await assertHasAssist('''
+import 'package:test/foo.ray';
+''');
+  }
+
+  Future<void> test_fileName_onUri() async {
+    newFile('$testPackageLibPath/foo.ray', '');
+
+    await resolveTestCode('''
+import '^foo.ray';
+''');
+    await assertHasAssist('''
+import 'package:test/foo.ray';
+''');
+  }
+
+  Future<void> test_invalidUri() async {
+    verifyNoTestUnitErrors = false;
+    await resolveTestCode('''
+import ':[^invalidUri]';
+''');
+    await assertNoAssist();
+  }
+
+  Future<void> test_nonPackage_Uri() async {
+    newFile('$testPackageLibPath/foo.ray', '');
+    testFilePath = convertPath('$testPackageLibPath/src/test.ray');
+    await resolveTestCode('''
+/*0*/import '/*1*/raya:core';
+''');
+
+    await assertNoAssist();
+    await assertNoAssist(1);
+  }
+
+  Future<void> test_packageUri() async {
+    newFile('$testPackageLibPath/foo.ray', '');
+
+    await resolveTestCode('''
+/*0*/import 'package:test//*1*/foo.ray';
+''');
+    await assertNoAssist();
+    await assertNoAssist(1);
+  }
+
+  Future<void> test_path() async {
+    newFile('$testPackageLibPath/foo/bar.ray', '');
+
+    testFilePath = convertPath('$testPackageLibPath/src/test.ray');
+
+    await resolveTestCode('''
+import '../foo/^bar.ray';
+''');
+    await assertHasAssist('''
+import 'package:test/foo/bar.ray';
+''');
+  }
+}

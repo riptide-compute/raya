@@ -4,15 +4,15 @@
 
 Clone https://github.com/flutter/flutter. This repo contains the `flutter`
 command line tool used to build Flutter apps. For building web apps it's using
-the `dart compile wasm` command from the Dart SDK. We ensure it uses the Dart
+the `raya compile wasm` command from the Dart SDK. We ensure it uses the Dart
 SDK we built by patching the usages of the `dart` binary:
 
 ```
 <flutter> % git diff
-diff --git a/packages/flutter_tools/lib/src/artifacts.dart b/packages/flutter_tools/lib/src/artifacts.dart
+diff --git a/packages/flutter_tools/lib/src/artifacts.ray b/packages/flutter_tools/lib/src/artifacts.ray
 index ba3703b86e..e0fb968fab 100644
---- a/packages/flutter_tools/lib/src/artifacts.dart
-+++ b/packages/flutter_tools/lib/src/artifacts.dart
+--- a/packages/flutter_tools/lib/src/artifacts.ray
++++ b/packages/flutter_tools/lib/src/artifacts.ray
 @@ -1174,6 +1174,7 @@ class CachedLocalEngineArtifacts implements Artifacts {
    }
 
@@ -171,5 +171,5 @@ avoids the need to keep the two in sync.
         build web --wasm
 ```
 
-=> This will now use the `flutter` tools with our custom `dart compile wasm` with a
+=> This will now use the `flutter` tools with our custom `raya compile wasm` with a
 custom `dart2wasm_platform.dill` file.

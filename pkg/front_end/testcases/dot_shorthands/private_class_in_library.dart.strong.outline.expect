@@ -29,5 +29,5 @@ static method test() → void
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///private_class_in_library.dart:21:29 -> InstanceConstant(const _Const{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///private_class_in_library.ray:21:29 -> InstanceConstant(const _Const{})
 Extra constant evaluation: evaluated: 1, effectively constant: 1

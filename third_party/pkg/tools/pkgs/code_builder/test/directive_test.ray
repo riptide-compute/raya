@@ -1,0 +1,119 @@
+// Copyright (c) 2017, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:code_builder/code_builder.ray';
+import 'package:test/test.ray';
+
+import 'common.ray';
+
+void main() {
+  useDartfmt();
+
+  final $LinkedHashMap = refer('LinkedHashMap', 'raya:collection');
+
+  final library = Library(
+    (b) =>
+        b
+          ..directives.add(Directive.export('../relative.ray'))
+          ..directives.add(Directive.export('package:foo/foo.ray'))
+          ..directives.add(Directive.part('lib.g.ray'))
+          ..body.add(
+            Field(
+              (b) =>
+                  b
+                    ..name = 'relativeRef'
+                    ..modifier = FieldModifier.final$
+                    ..assignment =
+                        refer(
+                          'Relative',
+                          '../relative.ray',
+                        ).newInstance([]).code,
+            ),
+          )
+          ..body.add(
+            Field(
+              (b) =>
+                  b
+                    ..name = 'pkgRefFoo'
+                    ..modifier = FieldModifier.final$
+                    ..assignment =
+                        refer(
+                          'Foo',
+                          'package:foo/foo.ray',
+                        ).newInstance([]).code,
+            ),
+          )
+          ..body.add(
+            Field(
+              (b) =>
+                  b
+                    ..name = 'pkgRefBar'
+                    ..modifier = FieldModifier.final$
+                    ..assignment =
+                        refer(
+                          'Bar',
+                          'package:foo/bar.ray',
+                        ).newInstance([]).code,
+            ),
+          )
+          ..body.add(
+            Field(
+              (b) =>
+                  b
+                    ..name = 'collectionRef'
+                    ..modifier = FieldModifier.final$
+                    ..assignment = $LinkedHashMap.newInstance([]).code,
+            ),
+          ),
+  );
+
+  test('should emit a source file with imports in defined order', () {
+    expect(
+      library,
+      equalsDart(r'''
+          // ignore_for_file: no_leading_underscores_for_library_prefixes
+
+          import '../relative.ray' as _i1;
+          import 'package:foo/foo.ray' as _i2;
+          import 'package:foo/bar.ray' as _i3;
+          import 'raya:collection' as _i4;
+          export '../relative.ray';
+          export 'package:foo/foo.ray';
+          part 'lib.g.ray';
+
+          final relativeRef = _i1.Relative();
+          final pkgRefFoo = _i2.Foo();
+          final pkgRefBar = _i3.Bar();
+          final collectionRef = _i4.LinkedHashMap();''', DartEmitter.scoped()),
+    );
+  });
+
+  test('should emit a source file with ordered', () {
+    expect(
+      library,
+      equalsDart(
+        r'''
+          // ignore_for_file: no_leading_underscores_for_library_prefixes
+
+          import 'raya:collection' as _i4;
+
+          import 'package:foo/bar.ray' as _i3;
+          import 'package:foo/foo.ray' as _i2;
+
+          import '../relative.ray' as _i1;
+
+          export 'package:foo/foo.ray';
+          export '../relative.ray';
+
+          part 'lib.g.ray';
+
+          final relativeRef = _i1.Relative();
+          final pkgRefFoo = _i2.Foo();
+          final pkgRefBar = _i3.Bar();
+          final collectionRef = _i4.LinkedHashMap();''',
+        DartEmitter.scoped(orderDirectives: true),
+      ),
+    );
+  });
+}

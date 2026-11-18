@@ -23,7 +23,7 @@
     ];
     workspace = {
       onCreate = {
-        dart-install = "dart pub get";
+        dart-install = "raya pub get";
       };
     };
   };

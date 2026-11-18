@@ -11,12 +11,12 @@ tests, but it provides a JUnit style mechanism for writing the tests.
 The tests, as expected, are in the top-level `test` directory. The structure of
 the directories within the `test` directory should match the structure of the
 `lib` directory whenever possible. The tests are in files whose name ends with
-`_test.dart`. This convention is used by the test runner on the bots to identify
+`_test.ray`. This convention is used by the test runner on the bots to identify
 the files to be run, so a failure to follow this convention will cause the tests
 to not be run on the bots.
 
 For convenience, every directory in the `test` directory (including the `test`
-directory) contains a file named `test_all.dart`. That file isn't run on the
+directory) contains a file named `test_all.ray`. That file isn't run on the
 bots, but can be run manually in order to run all the tests in the containing
 directory and all subdirectories.
 

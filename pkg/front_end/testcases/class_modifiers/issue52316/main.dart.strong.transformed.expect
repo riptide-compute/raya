@@ -2,43 +2,43 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/class_modifiers/issue52316/main.dart:10:16: Error: The type 'LegacyExtendsBase' must be 'base', 'final' or 'sealed' because the supertype 'LinkedList' is 'base'.
+// pkg/front_end/testcases/class_modifiers/issue52316/main.ray:10:16: Error: The type 'LegacyExtendsBase' must be 'base', 'final' or 'sealed' because the supertype 'LinkedList' is 'base'.
 // Try adding 'base', 'final', or 'sealed' to the type.
 // abstract class LegacyExtendsBase<E extends LinkedListEntry<E>>
 //                ^
 //
-// pkg/front_end/testcases/class_modifiers/issue52316/main.dart:14:7: Error: The type 'LegacyExtendsFinal' must be 'base', 'final' or 'sealed' because the supertype 'MapEntry' is 'final'.
+// pkg/front_end/testcases/class_modifiers/issue52316/main.ray:14:7: Error: The type 'LegacyExtendsFinal' must be 'base', 'final' or 'sealed' because the supertype 'MapEntry' is 'final'.
 // Try adding 'base', 'final', or 'sealed' to the type.
 // class LegacyExtendsFinal extends LegacyImplementFinalCore {}
 //       ^
 //
-// pkg/front_end/testcases/class_modifiers/issue52316/main.dart:17:16: Error: The type 'LegacyWithBase' must be 'base', 'final' or 'sealed' because the supertype 'LinkedList' is 'base'.
+// pkg/front_end/testcases/class_modifiers/issue52316/main.ray:17:16: Error: The type 'LegacyWithBase' must be 'base', 'final' or 'sealed' because the supertype 'LinkedList' is 'base'.
 // Try adding 'base', 'final', or 'sealed' to the type.
 // abstract class LegacyWithBase<E extends LinkedListEntry<E>>
 //                ^
 //
-// pkg/front_end/testcases/class_modifiers/issue52316/main.dart:21:7: Error: The type 'LegacyWithFinal' must be 'base', 'final' or 'sealed' because the supertype 'MapEntry' is 'final'.
+// pkg/front_end/testcases/class_modifiers/issue52316/main.ray:21:7: Error: The type 'LegacyWithFinal' must be 'base', 'final' or 'sealed' because the supertype 'MapEntry' is 'final'.
 // Try adding 'base', 'final', or 'sealed' to the type.
 // class LegacyWithFinal with LegacyImplementFinalCore {}
 //       ^
 //
-// pkg/front_end/testcases/class_modifiers/issue52316/main.dart:25:7: Error: The mixin 'LegacyOnBase' must be 'base' because the supertype 'LinkedList' is 'base'.
+// pkg/front_end/testcases/class_modifiers/issue52316/main.ray:25:7: Error: The mixin 'LegacyOnBase' must be 'base' because the supertype 'LinkedList' is 'base'.
 // Try adding 'base' to the mixin.
 // mixin LegacyOnBase<E extends LinkedListEntry<E>>
 //       ^
 //
-// pkg/front_end/testcases/class_modifiers/issue52316/main.dart:30:7: Error: The mixin 'LegacyOnFinal' must be 'base' because the supertype 'MapEntry' is 'final'.
+// pkg/front_end/testcases/class_modifiers/issue52316/main.ray:30:7: Error: The mixin 'LegacyOnFinal' must be 'base' because the supertype 'MapEntry' is 'final'.
 // Try adding 'base' to the mixin.
 // mixin LegacyOnFinal on LegacyImplementFinalCore {}
 //       ^
 //
 import self as self;
 import "raya:collection" as col;
-import "main_lib.dart" as mai;
+import "main_lib.ray" as mai;
 import "raya:core" as core;
 
 import "raya:collection";
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 abstract class LegacyExtendsBase<E extends col::LinkedListEntry<self::LegacyExtendsBase::E> = col::LinkedListEntry<dynamic>> extends mai::LegacyImplementBaseCore<self::LegacyExtendsBase::E> {
   synthetic constructor •() → self::LegacyExtendsBase<self::LegacyExtendsBase::E>
@@ -73,11 +73,11 @@ abstract class _LegacyWithFinal&Object&LegacyImplementFinalCore extends core::Ob
   const synthetic constructor •() → self::_LegacyWithFinal&Object&LegacyImplementFinalCore
     : super core::Object::•()
     ;
-  get /* from org-dartlang-testcase:///main_lib.dart */ key() → core::int
+  get /* from org-dartlang-testcase:///main_lib.ray */ key() → core::int
     return 0;
-  get /* from org-dartlang-testcase:///main_lib.dart */ value() → core::int
+  get /* from org-dartlang-testcase:///main_lib.ray */ value() → core::int
     return 1;
-  method /* from org-dartlang-testcase:///main_lib.dart */ toString() → core::String
+  method /* from org-dartlang-testcase:///main_lib.ray */ toString() → core::String
     return "Bad";
 }
 

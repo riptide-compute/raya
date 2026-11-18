@@ -386,7 +386,7 @@ static bool ExtractInterfaceTypeArgs(Zone* zone,
   }
 }
 
-// for documentation see pkg/dart_internal/lib/extract_type_arguments.dart
+// for documentation see pkg/dart_internal/lib/extract_type_arguments.ray
 DEFINE_NATIVE_ENTRY(Internal_extractTypeArguments, 0, 2) {
   const Instance& instance =
       Instance::CheckedHandle(zone, arguments->NativeArgAt(0));

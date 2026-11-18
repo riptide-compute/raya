@@ -298,13 +298,13 @@ trace to find the place to insert the appropriate support.
                 self.extra_paths.add(
                     self.rebase(os.path.join(self.dart_subdir, '../lib')))
                 return self.parse_compile()
-            elif arg == '../../pkg/compiler/lib/src/dart2js.dart':
+            elif arg == '../../pkg/compiler/lib/src/dart2js.ray':
                 self.entry_points.add(self.rebase(arg))
                 return self.parse_dart2js()
             elif arg == 'obj/utils/compiler/dart2js.jit.dill':
                 self.extra_paths.add(self.rebase(arg))
                 return self.parse_dart2js()
-            elif arg == '../../pkg/dev_compiler/bin/dartdevc.dart':
+            elif arg == '../../pkg/dev_compiler/bin/dartdevc.ray':
                 self.entry_points.add(self.rebase(arg))
                 return self.parse_dartdevc()
             elif arg == 'obj/utils/ddc/dartdevc.jit.dill':
@@ -316,19 +316,19 @@ trace to find the place to insert the appropriate support.
             elif arg == 'obj/utils/analysis_server/analysis_server.jit.dill':
                 self.extra_paths.add(self.rebase(arg))
                 return self.parse_analysis_server()
-            elif arg == '../../pkg/front_end/tool/compile_platform.dart':
+            elif arg == '../../pkg/front_end/tool/compile_platform.ray':
                 self.entry_points.add(self.rebase(arg))
                 return self.parse_compile_platform()
-            elif arg == '../../utils/compiler/create_snapshot_entry.dart':
+            elif arg == '../../utils/compiler/create_snapshot_entry.ray':
                 self.entry_points.add(self.rebase(arg))
                 self.extra_paths.add('tools/make_version.py')
                 # This step is very cheap and python3 isn't in the docker image.
                 self.no_remote = True
                 return self.parse_create_snapshot_entry()
-            elif arg == '../../utils/bazel/kernel_worker.dart':
+            elif arg == '../../utils/bazel/kernel_worker.ray':
                 self.entry_points.add(self.rebase(arg))
                 return self.parse_kernel_worker()
-            elif arg == '../../pkg/vm/bin/gen_kernel.dart':
+            elif arg == '../../pkg/vm/bin/gen_kernel.ray':
                 self.entry_points.add(self.rebase(arg))
                 return self.parse_gen_kernel()
             elif arg == 'obj/utils/kernel-service/frontend_server.jit.dill':
@@ -361,7 +361,7 @@ trace to find the place to insert the appropriate support.
                     self.rebase(
                         os.path.join(self.dart_subdir, 'vm_platform.dill')))
                 return self.parse_kernel_service_snapshot()
-            elif arg == '../../pkg/dartpad_worker/tool/build_dart_sdk_tar.dart':
+            elif arg == '../../pkg/dartpad_worker/tool/build_dart_sdk_tar.ray':
                 self.entry_points.add(self.rebase(arg))
                 # This step is cheap, just bundle a few files into a tar
                 self.no_remote = True
@@ -415,7 +415,7 @@ trace to find the place to insert the appropriate support.
             ]:
                 pass
             else:
-                if arg.endswith('.dart'):
+                if arg.endswith('.ray'):
                     self.entry_points.add(self.rebase(arg))
                 elif arg.endswith('.wasm'):
                     output = self.rebase(arg)
@@ -514,7 +514,7 @@ trace to find the place to insert the appropriate support.
             ]:
                 pass
             elif not arg.startswith('-'):
-                if arg.endswith('.dart'):
+                if arg.endswith('.ray'):
                     self.entry_points.add(self.rebase(arg))
                 else:
                     self.extra_paths.add(self.rebase(arg))
@@ -549,14 +549,14 @@ trace to find the place to insert the appropriate support.
             elif self.get_option(['--train-using']):
                 self.extra_paths.add(self.rebase(self.optarg))
                 self.entry_points.add(
-                    self.rebase(os.path.join(self.optarg, 'compiler_api.dart')))
+                    self.rebase(os.path.join(self.optarg, 'compiler_api.ray')))
                 # These files aren't referenced from compiler_api.dart.
                 self.entry_points.add(
                     self.rebase(
-                        os.path.join(self.optarg, 'src/io/mapped_file.dart')))
+                        os.path.join(self.optarg, 'src/io/mapped_file.ray')))
                 self.entry_points.add(
                     self.rebase(
-                        'package:shell_arg_splitter/shell_arg_splitter.dart'))
+                        'package:shell_arg_splitter/shell_arg_splitter.ray'))
             else:
                 self.unsupported('analysis_server', arg)
 

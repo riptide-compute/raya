@@ -1,9 +1,9 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "main_lib.dart" as mai;
+import "main_lib.ray" as mai;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 extension type H<T extends core::Object? = dynamic>(mai::E<T%> e) implements mai::F<T%> /* erasure=mai::C<T%> */, mai::D<T%> {
   abstract extension-type-member representation-field get e() → mai::E<T%>;

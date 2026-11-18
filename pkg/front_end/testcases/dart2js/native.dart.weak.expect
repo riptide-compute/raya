@@ -204,7 +204,7 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///native.dart:
-- ExternalName. (from org-dartlang-sdk:///lib/internal/internal.dart)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
-- Native. (from org-dartlang-sdk:///lib/_internal/js_runtime/lib/annotations.dart)
+org-dartlang-testcase:///native.ray:
+- ExternalName. (from org-dartlang-sdk:///lib/internal/internal.ray)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)
+- Native. (from org-dartlang-sdk:///lib/_internal/js_runtime/lib/annotations.ray)

@@ -28,7 +28,7 @@ currently has four implementations that all pass the same set of
 ## Using
 
 ```dart
-import 'package:web_socket/web_socket.dart';
+import 'package:web_socket/web_socket.ray';
 
 void main() async {
   final socket =

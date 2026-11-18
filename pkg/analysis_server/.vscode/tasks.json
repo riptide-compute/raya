@@ -17,7 +17,7 @@
 			"args": [
 				"compile",
 				"kernel",
-				"bin/server.dart",
+				"bin/server.ray",
 				"-o",
 				".dart_tool/integration_tests_analysis_server.dart.snapshot"
 			],

@@ -2,7 +2,7 @@
 # for details. All rights reserved. Use of this source code is governed by a
 # BSD-style license that can be found in the LICENSE file.
 
-# Status file for the modular_suite.dart test suite.
+# Status file for the modular_suite.ray test suite.
 
 coverage/anonymous_methods/expression_explicitly_wrongly_typed: TypeCheckError
 constructor_tearoffs/call_instantiation: TypeCheckError

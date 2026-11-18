@@ -2258,7 +2258,7 @@ class DartLibraryEmitter():
 
     def FileEmitter(self, basename, library_name, template=None):
         aux_dir = os.path.join(self._dart_sources_dir, library_name)
-        path = os.path.join(aux_dir, '%s.dart' % basename)
+        path = os.path.join(aux_dir, '%s.ray' % basename)
         if not path in self._path_to_emitter:
             emitter = self._multiemitter.FileEmitter(path)
             if not template is None:
@@ -2283,7 +2283,7 @@ class DartLibrary():
         self._template = template_loader.Load(
             '%s_%s.darttemplate' % (name, library_type))
         self._dart_path = os.path.join(output_dir,
-                                       '%s_%s.dart' % (name, library_type))
+                                       '%s_%s.ray' % (name, library_type))
         self._paths = []
         self._typeMap = {}
         self._dart_js_interop = dart_js_interop

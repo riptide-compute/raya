@@ -21,11 +21,11 @@ packages that build on and extend `package:shelf`.
 
 ## Example
 
-See `example/example.dart`
+See `example/example.ray`
 
 ```dart
-import 'package:shelf/shelf.dart';
-import 'package:shelf/shelf_io.dart' as shelf_io;
+import 'package:shelf/shelf.ray';
+import 'package:shelf/shelf_io.ray' as shelf_io;
 
 void main() async {
   var handler =

@@ -1,7 +1,7 @@
 library;
 import self as self;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 static method test() → void
   ;
@@ -35,5 +35,5 @@ static const field self2::_Const constV = const self2::_Const::•();
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib.dart:21:29 -> InstanceConstant(const _Const{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib.ray:21:29 -> InstanceConstant(const _Const{})
 Extra constant evaluation: evaluated: 1, effectively constant: 1

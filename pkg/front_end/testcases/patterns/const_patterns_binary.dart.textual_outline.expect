@@ -1,4 +1,4 @@
-import 'const_patterns_binary.dart' as prefix;
+import 'const_patterns_binary.ray' as prefix;
 
 const value = 1;
 

@@ -7,7 +7,7 @@
 import monitored
 import subprocess
 
-OUTPUT_FILE = 'prototype_events.dart'
+OUTPUT_FILE = 'prototype_events.ray'
 
 _custom_events = set(['mouseWheel', 'transitionEnd', 'visibilityChange'])
 

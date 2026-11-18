@@ -6,14 +6,14 @@
 # This is done by initializing from dill and making no changes/invalidations.
 
 type: basic
-entry: a.dart
+entry: a.ray
 invalidate:
 sources:
-  a.dart: |
-    import 'b.dart' deferred as b;
+  a.ray: |
+    import 'b.ray' deferred as b;
 
     void main() {
       print(b.foo());
     }
-  b.dart: |
+  b.ray: |
     String foo() => "hello from foo in b";

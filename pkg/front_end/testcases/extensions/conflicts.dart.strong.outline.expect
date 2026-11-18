@@ -2,17 +2,17 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extensions/conflicts.dart:14:11: Error: 'DuplicateExtensionName' is already declared in this scope.
+// pkg/front_end/testcases/extensions/conflicts.ray:14:11: Error: 'DuplicateExtensionName' is already declared in this scope.
 // extension DuplicateExtensionName on Class2 {
 //           ^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extensions/conflicts.dart:9:11: Context: Previous declaration of 'DuplicateExtensionName'.
+// pkg/front_end/testcases/extensions/conflicts.ray:9:11: Context: Previous declaration of 'DuplicateExtensionName'.
 // extension DuplicateExtensionName on Class1 {
 //           ^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/conflicts.dart:21:3: Error: 'duplicateMethodName1' is already declared in this scope.
+// pkg/front_end/testcases/extensions/conflicts.ray:21:3: Error: 'duplicateMethodName1' is already declared in this scope.
 //   duplicateMethodName1() => 2;
 //   ^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/extensions/conflicts.dart:20:3: Context: Previous declaration of 'duplicateMethodName1'.
+// pkg/front_end/testcases/extensions/conflicts.ray:20:3: Context: Previous declaration of 'duplicateMethodName1'.
 //   duplicateMethodName1() => 1;
 //   ^^^^^^^^^^^^^^^^^^^^
 //

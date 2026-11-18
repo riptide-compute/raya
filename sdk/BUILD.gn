@@ -42,7 +42,7 @@ declare_args() {
 #
 # ..dart-sdk/
 # ....bin/
-# ......dart or dart.exe (executable)
+# ......ray or dart.exe (executable)
 # ......dartvm or dartvm.exe (executable)
 # ......dart.lib (import library for VM native extensions on Windows)
 # ......dartaotruntime or dartaotruntime.exe (executable)

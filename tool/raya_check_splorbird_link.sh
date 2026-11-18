@@ -18,24 +18,24 @@ w="${SPLORBIRD_GUARD_DIR:-$(mktemp -d)}"; [[ -n "${SPLORBIRD_GUARD_DIR:-}" ]] ||
 cd "$w"
 cat > di.yaml <<YAML
 callable:
-  - library: 'dart:core'
-  - library: 'dart:async'
-  - library: 'dart:typed_data'
-  - library: 'dart:collection'
-  - library: 'dart:math'
+  - library: 'raya:core'
+  - library: 'raya:async'
+  - library: 'raya:typed_data'
+  - library: 'raya:collection'
+  - library: 'raya:math'
 YAML
 for v in release next layout; do
   printf '{"configVersion":2,"packages":[{"name":"app","rootUri":"file://%s","packageUri":"","languageVersion":"3.5"}]}' \
     "$g/$v" > "$v.json"
 done
 gk() { "$OUT/dartaotruntime_product" "$OUT/gen/gen_kernel_aot.dart.snapshot" --target vm --packages "$1" \
-  -Ddart.vm.product=true --no-embed-sources --platform "$OUT/vm_platform.dill" --dynamic-interface di.yaml "${@:2}"; }
-gk release.json --aot --splorbird-release -o aot.dill package:app/main.dart
-for v in release next layout; do gk "$v.json" --no-aot -o "$v.dill" package:app/main.dart; done
+  -Draya.vm.product=true --no-embed-sources --platform "$OUT/vm_platform.dill" --dynamic-interface di.yaml "${@:2}"; }
+gk release.json --aot --splorbird-release -o aot.dill package:app/main.ray
+for v in release next layout; do gk "$v.json" --no-aot -o "$v.dill" package:app/main.ray; done
 "$OUT/gen_snapshot_product" --snapshot-kind=app-aot-macho-dylib --macho=app.dylib --splorbird-patchable-calls \
   --splorbird-record=record.jsonl aot.dill
 codesign -f -s - app.dylib 2>/dev/null
-link() { (cd "$root" && "$OUT/dart" pkg/dart2bytecode/bin/splorbird_link.dart --platform "$OUT/vm_platform.dill" \
+link() { (cd "$root" && "$OUT/dart" pkg/dart2bytecode/bin/splorbird_link.ray --platform "$OUT/vm_platform.dill" \
   --release "$w/release.dill" --record "$w/record.jsonl" "$@"); }
 link --report "$w/report.json" -o "$w/patch.bytecode" "$w/next.dill" > link.txt || { cat link.txt >&2; echo "FAIL: link" >&2; exit 1; }
 sed 's/^/   /' link.txt

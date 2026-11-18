@@ -24,7 +24,7 @@ class DartGeneratorTestCase(unittest.TestCase):
 
     def _FilePathForDartInterface(self, interface_name):
         return os.path.join(self._generator._output_dir, 'src', 'interface',
-                            '%s.dart' % interface_name)
+                            '%s.ray' % interface_name)
 
     def _InOutput(self, interface_name):
         return os.path.exists(self._FilePathForDartInterface(interface_name))

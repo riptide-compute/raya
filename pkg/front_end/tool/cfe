@@ -3,7 +3,7 @@
 # for details. All rights reserved. Use of this source code is governed by a
 # BSD-style license that can be found in the LICENSE file.
 
-# There is a cfe.dart script in the same directory as this script. Prefer
+# There is a cfe.ray script in the same directory as this script. Prefer
 # to use that since it is a Dart script and can be run in any environment.
 
 set -e
@@ -29,15 +29,15 @@ while [[ "$1" == -* ]]; do
 done
 
 case "${1//_/-}" in
-  abcompile) SCRIPT="${TOOL_DIR}/abcompile.dart";;
-  compile) SCRIPT="${TOOL_DIR}/compile.dart";;
-  compile-platform) SCRIPT="${TOOL_DIR}/compile_platform.dart";;
-  log) SCRIPT="${TOOL_DIR}/log_analyzer.dart";;
-  outline) SCRIPT="${TOOL_DIR}/outline.dart";;
-  parser) SCRIPT="${TOOL_DIR}/parser.dart";;
-  scanner) SCRIPT="${TOOL_DIR}/scanner.dart";;
+  abcompile) SCRIPT="${TOOL_DIR}/abcompile.ray";;
+  compile) SCRIPT="${TOOL_DIR}/compile.ray";;
+  compile-platform) SCRIPT="${TOOL_DIR}/compile_platform.ray";;
+  log) SCRIPT="${TOOL_DIR}/log_analyzer.ray";;
+  outline) SCRIPT="${TOOL_DIR}/outline.ray";;
+  parser) SCRIPT="${TOOL_DIR}/parser.ray";;
+  scanner) SCRIPT="${TOOL_DIR}/scanner.ray";;
   dump-ir)
-    SCRIPT="${KERNEL_BIN}/dump.dart"
+    SCRIPT="${KERNEL_BIN}/dump.ray"
     if [ "$#" = "2" ]; then
       # Write to stdout if no target is given.
       set -- "$@" /dev/fd/1
@@ -47,11 +47,11 @@ case "${1//_/-}" in
     fi
     ;;
   testing)
-    SCRIPT="${REPO_DIR}/pkg/testing/bin/testing.dart"
+    SCRIPT="${REPO_DIR}/pkg/testing/bin/testing.ray"
     set -- "$@" "--config=${REPO_DIR}/pkg/front_end/testing.json"
     ;;
-  generate-messages) SCRIPT="${TOOL_DIR}/generate_messages.dart";;
-  generate-experimental-flags) SCRIPT="${TOOL_DIR}/generate_experimental_flags.dart";;
+  generate-messages) SCRIPT="${TOOL_DIR}/generate_messages.ray";;
+  generate-experimental-flags) SCRIPT="${TOOL_DIR}/generate_experimental_flags.ray";;
   *)
     stop "'$1' isn't a valid subcommand."
     ;;

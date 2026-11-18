@@ -27,6 +27,6 @@ type_defaults: ["null"]
 method: "foo"
 static: true
 offset: 79 # on 'debugger'
-scriptUri: main.dart
+scriptUri: main.ray
 expression: |
   bar

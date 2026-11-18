@@ -1,0 +1,25 @@
+// Copyright (c) 2015, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'analysis_options_test.ray' as analysis_options;
+import 'driver_test.ray' as driver;
+import 'embedder_test.ray' as embedder;
+import 'errors_reported_once_test.ray' as errors_reported_once;
+import 'errors_upgrade_fails_cli_test.ray' as errors_upgrade_fails_cli;
+import 'options_test.ray' as options;
+import 'perf_report_test.ray' as perf_report;
+import 'reporter_test.ray' as reporter;
+import 'strong_mode_test.ray' as strong_mode;
+
+void main() {
+  analysis_options.main();
+  driver.main();
+  embedder.main();
+  errors_reported_once.main();
+  errors_upgrade_fails_cli.main();
+  options.main();
+  perf_report.main();
+  reporter.main();
+  strong_mode.main();
+}

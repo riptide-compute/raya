@@ -3,13 +3,13 @@
 # BSD-style license that can be found in the LICENSE file.
 
 # =================== GENERATING TEST BINDINGS ==================
-#    dart run ffigen --config test/native_objc_test/config.yaml
+#    raya run ffigen --config test/native_objc_test/config.yaml
 # ===============================================================
 
 name: NativeObjCLibrary
 description: 'Native Objective C test'
 language: objc
-output: 'native_objc_test_bindings.dart'
+output: 'native_objc_test_bindings.ray'
 exclude-all-by-default: true
 objc-interfaces:
   include:

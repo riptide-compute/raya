@@ -3,10 +3,10 @@
 # BSD-style license that can be found in the LICENSE file.
 
 math_sdk_sources = [
-  "math.dart",
+  "math.ray",
 
   # The above file needs to be first as it lists the parts below.
-  "point.dart",
-  "random.dart",
-  "rectangle.dart",
+  "point.ray",
+  "random.ray",
+  "rectangle.ray",
 ]

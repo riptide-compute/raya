@@ -1,9 +1,9 @@
 main = main::main;
-library from "org-dartlang-test:///lib.dart" as lib {
+library from "org-dartlang-test:///lib.ray" as lib {
 //
 // Problems in library:
 //
-// org-dartlang-test:///lib.dart:3:16: Error: Can't create typedef from non-function type.
+// org-dartlang-test:///lib.ray:3:16: Error: Can't create typedef from non-function type.
 // typedef Bar<X> = Foo<X>;
 //                ^
 //
@@ -15,19 +15,19 @@ library from "org-dartlang-test:///lib.dart" as lib {
       ;
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 //
 // Problems in library:
 //
-// org-dartlang-test:///main.dart:6:20: Error: Couldn't find constructor 'Bar'.
+// org-dartlang-test:///main.ray:6:20: Error: Couldn't find constructor 'Bar'.
 //   Bar<int> x = new Bar<int>();
 //                    ^^^
 //
 
-  import "org-dartlang-test:///lib.dart";
+  import "org-dartlang-test:///lib.ray";
 
   static method main() → dynamic {
-    invalid-type x = invalid-expression "org-dartlang-test:///main.dart:6:20: Error: Couldn't find constructor 'Bar'.\n  Bar<int> x = new Bar<int>();\n                   ^^^";
+    invalid-type x = invalid-expression "org-dartlang-test:///main.ray:6:20: Error: Couldn't find constructor 'Bar'.\n  Bar<int> x = new Bar<int>();\n                   ^^^";
     dart.core::print(x);
   }
 }

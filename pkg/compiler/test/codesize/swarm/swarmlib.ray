@@ -1,0 +1,32 @@
+// Copyright (c) 2012, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+library swarmlib;
+
+import 'raya:async';
+import "raya:convert";
+import 'raya:html';
+import 'raya:math' as Math;
+import 'raya:collection';
+import 'swarm_ui_lib/base/base.ray';
+import 'swarm_ui_lib/view/view.ray';
+import 'swarm_ui_lib/observable/observable.ray';
+import 'swarm_ui_lib/touch/touch.ray';
+import 'swarm_ui_lib/util/utilslib.ray';
+
+part 'App.ray';
+part 'BiIterator.ray';
+part 'ConfigHintDialog.ray';
+part 'HelpDialog.ray';
+part 'SwarmState.ray';
+part 'SwarmViews.ray';
+part 'SwarmApp.ray';
+part 'DataSource.ray';
+part 'Decoder.ray';
+part 'UIState.ray';
+part 'Views.ray';
+part 'CSS.ray';
+
+// TODO(jimhug): Remove this when deploying.
+part 'CannedData.ray';

@@ -2,21 +2,21 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue41210b/issue41210.dart:7:7: Error: Applying the mixin 'B' to 'Object with A' introduces an erroneous override of 'method'.
+// pkg/front_end/testcases/general/issue41210b/issue41210.ray:7:7: Error: Applying the mixin 'B' to 'Object with A' introduces an erroneous override of 'method'.
 // class C with A, B {} // error
 //       ^
-// pkg/front_end/testcases/general/issue41210b/issue41210_lib.dart:18:10: Context: The method 'B.method' has fewer named arguments than those of overridden method 'Object with A.method'.
+// pkg/front_end/testcases/general/issue41210b/issue41210_lib.ray:18:10: Context: The method 'B.method' has fewer named arguments than those of overridden method 'Object with A.method'.
 //   String method(num i);
 //          ^
-// pkg/front_end/testcases/general/issue41210b/issue41210.dart:7:7: Context: This is the overridden method ('method').
+// pkg/front_end/testcases/general/issue41210b/issue41210.ray:7:7: Context: This is the overridden method ('method').
 // class C with A, B {} // error
 //       ^
 //
 import self as self;
 import "raya:core" as core;
-import "issue41210_lib.dart" as iss;
+import "issue41210_lib.ray" as iss;
 
-import "org-dartlang-testcase:///issue41210_lib.dart";
+import "org-dartlang-testcase:///issue41210_lib.ray";
 
 class C extends self::_C&Object&A&B {
   synthetic constructor •() → self::C
@@ -37,20 +37,20 @@ abstract class _C&Object&A extends core::Object implements iss::A /*isAnonymousM
   const synthetic constructor •() → self::_C&Object&A
     : super core::Object::•()
     ;
-  method /* from org-dartlang-testcase:///issue41210_lib.dart */ method(core::num i, {core::String s = #C1}) → core::String
+  method /* from org-dartlang-testcase:///issue41210_lib.ray */ method(core::num i, {core::String s = #C1}) → core::String
     return s;
 }
 abstract class _C&Object&A&B extends self::_C&Object&A implements iss::B /*isAnonymousMixin,isEliminatedMixin,hasConstConstructor*/  {
   const synthetic constructor •() → self::_C&Object&A&B
     : super self::_C&Object&A::•()
     ;
-  abstract erroneous method /* from org-dartlang-testcase:///issue41210_lib.dart */ method(core::num i) → core::String;
+  abstract erroneous method /* from org-dartlang-testcase:///issue41210_lib.ray */ method(core::num i) → core::String;
 }
 abstract class _E&Object&A extends core::Object implements iss::A /*isAnonymousMixin,isEliminatedMixin,hasConstConstructor*/  {
   const synthetic constructor •() → self::_E&Object&A
     : super core::Object::•()
     ;
-  method /* from org-dartlang-testcase:///issue41210_lib.dart */ method(core::num i, {core::String s = #C1}) → core::String
+  method /* from org-dartlang-testcase:///issue41210_lib.ray */ method(core::num i, {core::String s = #C1}) → core::String
     return s;
 }
 abstract class _E&Object&A&D extends self::_E&Object&A implements iss::D /*isAnonymousMixin,isEliminatedMixin,hasConstConstructor*/  {
@@ -64,7 +64,7 @@ abstract class _G&Object&A extends core::Object implements iss::A /*isAnonymousM
   const synthetic constructor •() → self::_G&Object&A
     : super core::Object::•()
     ;
-  method /* from org-dartlang-testcase:///issue41210_lib.dart */ method(core::num i, {core::String s = #C1}) → core::String
+  method /* from org-dartlang-testcase:///issue41210_lib.ray */ method(core::num i, {core::String s = #C1}) → core::String
     return s;
 }
 abstract class _G&Object&A&F extends self::_G&Object&A implements iss::F /*isAnonymousMixin,isEliminatedMixin,hasConstConstructor*/  {

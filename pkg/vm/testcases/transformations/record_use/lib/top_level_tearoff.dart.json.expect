@@ -10,7 +10,7 @@
           "name": "topLevelFunction"
         }
       ],
-      "uri": "package:record_use_test/top_level_tearoff.dart"
+      "uri": "package:record_use_test/top_level_tearoff.ray"
     }
   ],
   "loading_units": [

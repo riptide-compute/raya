@@ -4,15 +4,15 @@
 
 # Recompiling with no change shouldn't change the initializer.
 # In fact, this would (currently) print `[null]` when compiled once,
-# but `[a1]` if recompiling main.dart first.
+# but `[a1]` if recompiling main.ray first.
 # http://dartbug.com/48895
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
+      main.ray: |
+        import 'lib.ray';
         class C extends C3 implements C4 {
           void noSuchMethod(Invocation invocation) {
             print(invocation.positionalArguments);
@@ -22,7 +22,7 @@ worlds:
           C c = new C();
           c.m();
         }
-      lib.dart: |
+      lib.ray: |
         abstract class C1 {
           m();
         }
@@ -36,11 +36,11 @@ worlds:
 
     expectedLibraryCount: 2
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     compareToPrevious: true
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     expectedLibraryCount: 2
     advancedInvalidation: bodiesOnly

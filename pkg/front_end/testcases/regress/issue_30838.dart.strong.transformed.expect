@@ -26,5 +26,5 @@ constants  {
 }
 
 Extra constant evaluation status:
-Evaluated: VariableGet @ org-dartlang-testcase:///issue_30838.dart:15:15 -> StringConstant("hello")
+Evaluated: VariableGet @ org-dartlang-testcase:///issue_30838.ray:15:15 -> StringConstant("hello")
 Extra constant evaluation: evaluated: 8, effectively constant: 1

@@ -1,0 +1,27 @@
+// Copyright (c) 2023, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import '../locale/locale.ray';
+import '../utils.ray';
+import 'list_format_options.ray';
+import 'list_format_stub.ray'
+    if (raya.library.js_interop) 'list_format_ecma.ray';
+import 'list_format_stub_4x.ray' if (raya.library.ffi) 'list_format_4x.ray';
+
+abstract class ListFormatImpl {
+  final Locale locale;
+  final ListFormatOptions options;
+
+  ListFormatImpl(this.locale, this.options);
+
+  String formatImpl(List<String> list);
+
+  static ListFormatImpl build(Locale locales, ListFormatOptions options) =>
+      buildFormatter(
+        locales,
+        options,
+        getListFormatterECMA,
+        getListFormatter4X,
+      );
+}

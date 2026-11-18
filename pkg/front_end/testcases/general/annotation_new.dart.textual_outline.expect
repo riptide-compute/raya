@@ -1,4 +1,4 @@
-import 'annotation_new.dart' as self;
+import 'annotation_new.ray' as self;
 
 const field = 1;
 

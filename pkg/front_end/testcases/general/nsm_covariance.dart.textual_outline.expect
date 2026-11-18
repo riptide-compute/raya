@@ -1,4 +1,4 @@
-import 'nsm_covariance_lib.dart';
+import 'nsm_covariance_lib.ray';
 
 abstract class D1 implements A<int>, B {}
 

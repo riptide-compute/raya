@@ -6,7 +6,7 @@
 
 type: newworld
 worlds:
-  - entry: app/main.dart
+  - entry: app/main.ray
     sources:
       app/.dart_tool/package_config.json: |
         {
@@ -19,24 +19,24 @@ worlds:
             }
           ]
         }
-      app/main.dart: |
-        import "package:flutter/lib1.dart";
+      app/main.ray: |
+        import "package:flutter/lib1.ray";
         class _Bar extends RestorableProperty {}
-      flutter/lib1.dart: |
-        import "lib2.dart";
+      flutter/lib1.ray: |
+        import "lib2.ray";
         abstract class RestorableProperty extends ChangeNotifier {
           bool _debugAssertNotDisposed() { return true; }
         }
-      flutter/lib2.dart: |
+      flutter/lib2.ray: |
         class ChangeNotifier {
           bool _debugAssertNotDisposed() { return true; }
         }
     expectedLibraryCount: 3
 
-  - entry: app/main.dart
+  - entry: app/main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - app/main.dart
+      - app/main.ray
     expectedLibraryCount: 3
     advancedInvalidation: bodiesOnly

@@ -12,7 +12,7 @@ How to run DartFuzz
 ===================
 To generate a single random Dart program, run
 
-    dart dartfuzz.dart [--help] [--seed SEED] [--[no-]fp] FILENAME
+    dart dartfuzz.ray [--help] [--seed SEED] [--[no-]fp] FILENAME
 
 where
 
@@ -28,14 +28,14 @@ where
 The tool provides a runnable main isolate. A typical single
 test run looks as:
 
-    dart dartfuzz.dart fuzz.dart
-    dart fuzz.dart
+    dart dartfuzz.ray fuzz.ray
+    dart fuzz.ray
 
 How to start DartFuzz testing
 =============================
 To start a fuzz testing session, run
 
-    dart dartfuzz_test.dart [--help]
+    dart dartfuzz_test.ray [--help]
                             [--isolates ISOLATES ]
                             [--repeat REPEAT]
                             [--time TIME]

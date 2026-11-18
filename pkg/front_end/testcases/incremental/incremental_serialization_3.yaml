@@ -10,34 +10,34 @@
 type: newworld
 incrementalSerialization: true
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
+      main.ray: |
         import "raya:core";
-        import "package:package1/lib1_a.dart";
+        import "package:package1/lib1_a.ray";
         main() {
           lib1();
         }
-      package1/lib1_a.dart: |
-        import "package:package3/lib3.dart" as lib3;
-        export "lib1_b.dart";
+      package1/lib1_a.ray: |
+        import "package:package3/lib3.ray" as lib3;
+        export "lib1_b.ray";
         lib1a() {
           lib3.lib3();
         }
-      package1/lib1_b.dart: |
-        import "package:package2/lib2.dart" as lib2;
+      package1/lib1_b.ray: |
+        import "package:package2/lib2.ray" as lib2;
         lib1() {
           return la(null);
         }
         la(lib2.Foo? f) {
           return 42;
         }
-      package2/lib2.dart: |
+      package2/lib2.ray: |
         int f = 42;
         class Foo {
           static int y = 42;
         }
-      package3/lib3.dart: |
+      package3/lib3.ray: |
         lib3() {
           print("lib3");
         }
@@ -61,35 +61,35 @@ worlds:
         }
     expectedLibraryCount: 5
     incrementalSerializationDoesWork: true
-  - entry: main.dart
+  - entry: main.ray
     expectInitializeFromDill: true
     sources:
-      main.dart: |
+      main.ray: |
         import "raya:core";
-        import "package:package1/lib1_a.dart";
+        import "package:package1/lib1_a.ray";
         main() {
           lib1();
         }
-      package1/lib1_a.dart: |
-        import "package:package3/lib3.dart" as lib3;
-        export "lib1_b.dart";
+      package1/lib1_a.ray: |
+        import "package:package3/lib3.ray" as lib3;
+        export "lib1_b.ray";
         lib1a() {
           lib3.lib3();
         }
-      package1/lib1_b.dart: |
-        import "package:package2/lib2.dart" as lib2;
+      package1/lib1_b.ray: |
+        import "package:package2/lib2.ray" as lib2;
         lib1() {
           return la(null);
         }
         la(lib2.Foo? f) {
           return 42;
         }
-      package2/lib2.dart: |
+      package2/lib2.ray: |
         int f = 42;
         class Foo {
           static int y = 42;
         }
-      package3/lib3.dart: |
+      package3/lib3.ray: |
         lib3() {
           print("lib3");
         }

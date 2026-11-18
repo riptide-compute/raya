@@ -58,7 +58,7 @@ The most basic node type is a reference node. A reference node is
 just a way to create a symbol which represents a deferred import.
 
 For example:
-**foo.dart:**
+**foo.ray:**
 
 ```dart
 import '...' deferred as baz;
@@ -90,7 +90,7 @@ transitive operation the real benefit comes from deep hierarchies.
 
 For example:
 
-**foo.dart:**
+**foo.ray:**
 
 ```dart
 import '...' deferred as step1;
@@ -187,7 +187,7 @@ lists.
 
 For example:
 
-**foo.dart:**
+**foo.ray:**
 
 ```dart
 import '...' deferred as step1a;
@@ -222,7 +222,7 @@ number of part files.
 
 For example:
 
-**foo.dart:**
+**foo.ray:**
 ```dart
 import '...' deferred as step1a;
 import '...' deferred as step1b;

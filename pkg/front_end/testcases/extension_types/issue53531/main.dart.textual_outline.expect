@@ -1,4 +1,4 @@
-import 'main_lib.dart';
+import 'main_lib.ray';
 
 typedef F<X> = E<X, X>;
 

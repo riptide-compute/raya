@@ -7,13 +7,13 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "lib1.dart";
-        import "lib1.dart" as l1;
-        import "lib2.dart";
-        import "lib2.dart" as l2;
+      main.ray: |
+        import "lib1.ray";
+        import "lib1.ray" as l1;
+        import "lib2.ray";
+        import "lib2.ray" as l2;
         class Class {}
         extension Extension on Class {
           void method() {}
@@ -24,10 +24,10 @@ worlds:
           a.method2();
           lib1();
         }
-      lib1.dart: |
-        export "main.dart";
-        import "main.dart";
-        import "main.dart" as m;
+      lib1.ray: |
+        export "main.ray";
+        import "main.ray";
+        import "main.ray" as m;
         extension Extension2 on Class {
           void method2() {}
         }
@@ -36,9 +36,9 @@ worlds:
           a.method();
           a.method2();
         }
-      lib2.dart: |
-        import "lib1.dart";
-        import "lib1.dart" as l1;
+      lib2.ray: |
+        import "lib1.ray";
+        import "lib1.ray" as l1;
         extension Extension3 on Class {
           void method3() {}
         }
@@ -48,17 +48,17 @@ worlds:
           a.method2();
         }
     expectedLibraryCount: 3
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import "lib1.dart";
-        import "lib1.dart" as l1;
-        import "lib2.dart";
-        import "lib2.dart" as l2;
+      main.ray: |
+        import "lib1.ray";
+        import "lib1.ray" as l1;
+        import "lib2.ray";
+        import "lib2.ray" as l2;
         class Class {}
         extension Extension on Class {
           void method() {}
@@ -72,15 +72,15 @@ worlds:
         }
     expectedLibraryCount: 3
     advancedInvalidation: bodiesOnly
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - lib2.dart
+      - lib2.ray
     sources:
-      lib2.dart: |
-        import "lib1.dart";
-        import "lib1.dart" as l1;
+      lib2.ray: |
+        import "lib1.ray";
+        import "lib1.ray" as l1;
         extension Extension3 on Class {
           void method3() {}
         }
@@ -92,16 +92,16 @@ worlds:
         }
     expectedLibraryCount: 3
     advancedInvalidation: bodiesOnly
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - lib1.dart
+      - lib1.ray
     sources:
-      lib1.dart: |
-        export "main.dart";
-        import "main.dart";
-        import "main.dart" as m;
+      lib1.ray: |
+        export "main.ray";
+        import "main.ray";
+        import "main.ray" as m;
         extension Extension2 on Class {
           void method2() {}
         }

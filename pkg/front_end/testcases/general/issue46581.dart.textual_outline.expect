@@ -1,4 +1,4 @@
-import 'issue46581_lib.dart';
+import 'issue46581_lib.ray';
 
 class TestClass extends MyClass with MyMixin {
   TestClass() : super.named();

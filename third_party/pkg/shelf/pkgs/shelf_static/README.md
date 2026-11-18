@@ -5,8 +5,8 @@
 
 ### Example
 ```dart
-import 'package:shelf/shelf_io.dart' as io;
-import 'package:shelf_static/shelf_static.dart';
+import 'package:shelf/shelf_io.ray' as io;
+import 'package:shelf_static/shelf_static.ray';
 
 void main() {
   var handler = createStaticHandler('example/files',

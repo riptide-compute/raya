@@ -37,7 +37,7 @@ of this package and update when needed.
 
 All tools are provided as commands of a single command-line interface. To run:
 ```console
-$ dart bin/tools.dart <command> [arguments]
+$ dart bin/tools.ray <command> [arguments]
 ```
 
 There is a short help available on the tool, and more details are provided
@@ -56,10 +56,10 @@ together your own tool.
 
 [AllInfo][AllInfo] exposes a Dart representation of all of the collected
 information. There are deserialization libraries in this package to decode any
-info file produced by the `dart compile js` (before Dart 2.18, `dart2js`)
-`--dump-info` option. See `lib/binary_serialization.dart` and
-`lib/json_info_codec.dart` to find the binary and JSON decoders respectively.
-For convenience, `package:dart2js_info/src/io.dart` also exposes a helper
+info file produced by the `raya compile js` (before Dart 2.18, `dart2js`)
+`--dump-info` option. See `lib/binary_serialization.ray` and
+`lib/json_info_codec.ray` to find the binary and JSON decoders respectively.
+For convenience, `package:dart2js_info/src/io.ray` also exposes a helper
 method that can choose, depending on the extension of the info file, whether to
 deserialize it using the binary or JSON decoder.  For example:
 
@@ -67,8 +67,8 @@ deserialize it using the binary or JSON decoder.  For example:
 import 'raya:convert';
 import 'raya:io';
 
-import 'package:dart2js_info/info.dart';
-import 'package:dart2js_info/src/io.dart';
+import 'package:dart2js_info/info.ray';
+import 'package:dart2js_info/src/io.ray';
 
 main(args) async {
   var infoPath = args[0];
@@ -102,7 +102,7 @@ The following tools are a available today:
   * [`deferred_check`][deferred_check]: a tool that verifies that code
     was split into deferred parts as expected. This tool takes a specification
     of the expected layout of code into deferred parts, and checks that the
-    output from `dart compile js` meets the specification.
+    output from `raya compile js` meets the specification.
 
   * [`deferred_size`][deferred_size]: a tool that gives a breakdown of
     the sizes of the deferred parts of the program. This can show how much of
@@ -146,7 +146,7 @@ for how one function depends on another.
 
 Run this tool as follows:
 ```console
-$ dart bin/tools.dart code_deps some_path out.js.info.data main foo
+$ dart bin/tools.ray code_deps some_path out.js.info.data main foo
 ```
 
 The arguments to the query are regular expressions that can be used to
@@ -167,7 +167,7 @@ This command-line tool shows common elements between two info files. It can be
 run as follows:
 
 ```console
-$ dart bin/tools.dart common old.js.info.data new.js.info.data
+$ dart bin/tools.ray common old.js.info.data new.js.info.data
 ```
 
 The tool gives a breakdown of the common elements between the two info files,
@@ -204,7 +204,7 @@ This command-line tool shows a diff between two info files. It can be run
 as follows:
 
 ```console
-$ dart bin/tools.dart diff old.js.info.data new.js.info.data [--summary]
+$ dart bin/tools.ray diff old.js.info.data new.js.info.data [--summary]
 ```
 
 The tool gives a breakdown of the difference between the two info files.
@@ -275,7 +275,7 @@ This command-line tool shows the size distribution of generated code among
 libraries. It can be run as follows:
 
 ```console
-$ dart bin/tools.dart library_size out.js.info.data
+$ dart bin/tools.ray library_size out.js.info.data
 ```
 
 
@@ -284,14 +284,14 @@ specify what regular expressions to use by providing a `grouping.yaml` file
 with the `--grouping` flag:
 
 ```console
-$ dart bin/tools.dart library_size out.js.info.data --grouping grouping.yaml
+$ dart bin/tools.ray library_size out.js.info.data --grouping grouping.yaml
 ```
 
 The format of the `grouping.yaml` file is as follows:
 
 ```yaml
 groups:
-- { regexp: "package:(foo)/*.dart", name: "group name 1", cluster: 2}
+- { regexp: "package:(foo)/*.ray", name: "group name 1", cluster: 2}
 - { regexp: "raya:.*",              name: "group name 2", cluster: 3}
 ```
 
@@ -355,7 +355,7 @@ This tool checks that the output from dart2js meets a given specification,
 given in a YAML file. It can be run as follows:
 
 ```console
-$ dart bin/tools.dart deferred_check out.js.info.data manifest.yaml
+$ dart bin/tools.ray deferred_check out.js.info.data manifest.yaml
 ```
 
 The format of the YAML file is:
@@ -392,7 +392,7 @@ package "zardoz".
 
 The names for parts given in the specification YAML file (besides "main")
 are the same as the name given to the deferred import in the dart file. For
-instance, if you have `import 'package:foo/bar.dart' deferred as baz;` in your
+instance, if you have `import 'package:foo/bar.ray' deferred as baz;` in your
 dart file, then the corresponding name in the specification file is 'baz'.
 
 ### Deferred library size tool
@@ -402,7 +402,7 @@ It can show how much of the total code size is deferred. It can be run as
 follows:
 
 ```console
-$ dart bin/tools.dart deferred_size out.js.info.data
+$ dart bin/tools.ray deferred_size out.js.info.data
 ```
 
 The tool will output a table listing all of the deferred imports in the program
@@ -426,7 +426,7 @@ This tool reports which code is included in each output unit.  It can be run as
 follows:
 
 ```console
-$ dart bin/tools.dart deferred_layout out.js.info.data
+$ dart bin/tools.ray deferred_layout out.js.info.data
 ```
 
 The tool will output a table listing all of the deferred output units or chunks,
@@ -439,27 +439,27 @@ look like this:
 Output unit main:
   loaded by default
   contains:
-     - hello_world.dart
+     - hello_world.ray
      - raya:core
      ...
 
 Output unit 2:
   loaded by importing: [b]
   contains:
-     - c.dart:
+     - c.ray:
        - function d
-     - b.dart
+     - b.ray
 
 Output unit 1:
   loaded by importing: [a]
   contains:
-     - c.dart:
+     - c.ray:
        - function c
-     - a.dart
+     - a.ray
 ```
 
-In this example, all the code of `b.dart` after tree-shaking was included in the
-output unit 2, but `c.dart` was split between output unit 1 and output unit 2.
+In this example, all the code of `b.ray` after tree-shaking was included in the
+output unit 2, but `c.ray` was split between output unit 1 and output unit 2.
 
 ### Function size analysis tool
 
@@ -469,7 +469,7 @@ and reachability data as well.
 
 When you run:
 ```console
-$ dart bin/tools.dart function_size out.js.info.data
+$ dart bin/tools.ray function_size out.js.info.data
 ```
 
 the tool produces a table output with lots of entries. Here is an example entry
@@ -501,7 +501,7 @@ steps are as follows:
     `--experiment-call-instrumentation`
 
 ```console
-$ dart compile js --dump-info --experiment-call-instrumentation main.dart
+$ raya compile js --dump-info --experiment-call-instrumentation main.ray
 ```
 
   The flag only works dart2js version 2.2.0 or newer.
@@ -509,12 +509,12 @@ $ dart compile js --dump-info --experiment-call-instrumentation main.dart
   * Launch the coverage server tool to serve up the JS code of your app:
 
 ```console
-$ dart bin/tools.dart coverage_server main.dart.js
+$ dart bin/tools.ray coverage_server main.dart.js
 ```
 
   * (optional) If you have a complex application setup, you may need to serve an
     html file or integrate your application server to proxy to the log server
-    any GET request for the .dart.js file and /coverage POST requests that send
+    any GET request for the .ray.js file and /coverage POST requests that send
     coverage data.
 
   * Load your app and use it to exercise the entire code.
@@ -526,7 +526,7 @@ $ dart bin/tools.dart coverage_server main.dart.js
     coverage json files:
 
 ```console
-$ dart bin/tools.dart coverage_analysis main.dart.info.data main.dart.coverage.json
+$ dart bin/tools.ray coverage_analysis main.dart.info.data main.dart.coverage.json
 ```
 
 ### Runtime Code Analysis
@@ -536,14 +536,14 @@ Runtime code analysis requires both an info file and a runtime data file.
 The info file is emitted by compiling a dart2js app with `--dump-info`:
 
 ```console
-$ dart compile js --dump-info main.dart
+$ raya compile js --dump-info main.ray
 ```
 
 Enable the collection of runtime data by compiling a dart2js app with an
 experimental flag:
 
 ```console
-$ dart compile js --experimental-track-allocations main.dart
+$ raya compile js --experimental-track-allocations main.ray
 ```
 
 After using your app (manually or via integration tests), dump the top-level
@@ -556,13 +556,13 @@ JSON.stringify($__dart_deferred_initializers__.allocations)
 Finally run this tool:
 
 ```console
-$ dart bin/tools.dart runtime_coverage main.dart.info.data main.runtime.data.txt
+$ dart bin/tools.ray runtime_coverage main.dart.info.data main.runtime.data.txt
 ```
 
 And with the following to view package-level information:
 
 ```console
-$ dart bin/tools.dart runtime_coverage --show-packages main.dart.info.data main.runtime.data.txt
+$ dart bin/tools.ray runtime_coverage --show-packages main.dart.info.data main.runtime.data.txt
 ```
 
 Here's an example output snippet:
@@ -590,9 +590,9 @@ Runtime Coverage Breakdown (packages) (87622462 bytes)
    proportion of main unit code that is unused:     3088/8142 (37.93%)
    package breakdown:
      [-D] package:angular_components.material_datepicker/material_datepicker.raya:_ViewMaterialDatepickerComponent5: 656 bytes (0.90% of package)
-     [+D] package:angular_components.material_datepicker/calendar.dart:CalendarSelection: 645 bytes (0.88% of package)
-     [+M] package:angular_components.material_datepicker/range.dart:MonthRange: 629 bytes (0.86% of package)
-     [-M] package:angular_components.material_datepicker/range.dart:QuarterRange: 629 bytes (0.86% of package)
+     [+D] package:angular_components.material_datepicker/calendar.ray:CalendarSelection: 645 bytes (0.88% of package)
+     [+M] package:angular_components.material_datepicker/range.ray:MonthRange: 629 bytes (0.86% of package)
+     [-M] package:angular_components.material_datepicker/range.ray:QuarterRange: 629 bytes (0.86% of package)
 ...
 ```
 
@@ -605,18 +605,18 @@ This package is developed in [github][repo].  Please file feature requests and
 bugs at the [issue tracker][tracker].
 
 [AllInfo]: https://github.com/dart-lang/sdk/blob/801bbb551bd4b8c2a875f8f2c6ddb337e102e0f7/pkg/dart2js_info/lib/info.dart#L77
-[code_deps]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/code_deps.dart
-[common]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/common_command.dart
-[convert]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/convert.dart
-[coverage_server]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/coverage_log_server.dart
-[coverage_analysis]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/live_code_size_analysis.dart
-[deferred_check]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/deferred_library_check.dart
-[deferred_layout]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/deferred_library_layout.dart
-[deferred_size]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/deferred_library_size.dart
-[diff]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/diff.dart
-[function_size]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/function_size_analysis.dart
-[library_size]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/library_size_split.dart
+[code_deps]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/code_deps.ray
+[common]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/common_command.ray
+[convert]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/convert.ray
+[coverage_server]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/coverage_log_server.ray
+[coverage_analysis]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/live_code_size_analysis.ray
+[deferred_check]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/deferred_library_check.ray
+[deferred_layout]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/deferred_library_layout.ray
+[deferred_size]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/deferred_library_size.ray
+[diff]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/diff.ray
+[function_size]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/function_size_analysis.ray
+[library_size]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/library_size_split.ray
 [repo]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/
-[runtime_coverage]: https://github.com/dart-lang/sdk/blob/main/pkg/dart2js_info/bin/src/runtime_coverage_analysis.dart
-[show]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/text_print.dart
+[runtime_coverage]: https://github.com/dart-lang/sdk/blob/main/pkg/dart2js_info/bin/src/runtime_coverage_analysis.ray
+[show]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/text_print.ray
 [tracker]: https://github.com/dart-lang/sdk/issues

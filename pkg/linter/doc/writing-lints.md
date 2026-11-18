@@ -81,7 +81,7 @@ unnecessary_final_without_type:
 Only one of the entries needs to include the other details of the lint.
 
 To access the lint codes for enumerating them or reporting them,
-generate them using `dart run pkg/linter/tool/generate_lints.dart`
+generate them using `raya run pkg/linter/tool/generate_lints.ray`
 and access them through static getters on `LinterLintCode`:
 
 ```dart
@@ -284,7 +284,7 @@ To add a lint, roughly follow these steps:
 
 1. Add at least one [lint code](#lint-codes) to the [`messages.yaml`][] file,
    specifying at least the `correctionMessage` and `problemMessage` fields.
-1. Run `dart run pkg/linter/tool/generate_lints.dart` to generate the
+1. Run `raya run pkg/linter/tool/generate_lints.ray` to generate the
    `LintNames` and `LinterLintCode` static accessors.
 1. Create a Dart file with the same name as the lint in
    the [`lib/src/rules`][] directory.
@@ -292,20 +292,20 @@ To add a lint, roughly follow these steps:
    calls the super constructor, and at least overrides the
    `lintCodes` getter and the `registerNodeProcessors` method.
 1. Instantiate and register your created rule's class
-   in the [`lib/src/rules.dart`][] file.
+   in the [`lib/src/rules.ray`][] file.
 1. Reference other lint implementations in the [`lib/src/rules`][] directory
    for guidelines on implementing the new lint.
 1. Corresponding tests for the rule should live in a file with the same name,
    but with a `_test` suffix, in the [`test/rules`][] directory.
-   For example: `test/rules/control_flow_in_finally_test.dart`.
+   For example: `test/rules/control_flow_in_finally_test.ray`.
    For help writing tests, check out the [analyzer's test docs][] and
    reference the reflective tests of other lints.
-1. Call your new tests in the [`test/rules/all.dart`][] file.
+1. Call your new tests in the [`test/rules/all.ray`][] file.
 1. Finish the docs and details in the [`messages.yaml`][] file
    and [regenerate the resulting documentation](#generating-docs) files.
 
-[`lib/src/rules.dart`]: ../lib/src/rules.dart
-[`test/rules/all.dart`]: ../test/rules/all.dart
+[`lib/src/rules.ray`]: ../lib/src/rules.ray
+[`test/rules/all.ray`]: ../test/rules/all.ray
 [analyzer's test docs]: ../../analyzer/doc/implementation/tests.md
 
 ### Internal analyzer APIs
@@ -314,10 +314,10 @@ The linter has a close relationship with the `analyzer` package and
 at times reaches into non-public APIs.
 
 For the most part, we have isolated these references in
-an [`analyzer.dart` utility library][analyzer-imports].
+an [`analyzer.ray` utility library][analyzer-imports].
 _Wherever possible please use this library to access analyzer internals._
 
-  * If `analyzer.dart` is missing something please consider
+  * If `analyzer.ray` is missing something please consider
     [opening an issue][issues] where we can discuss how best to add it.
   * If you find yourself tempted to make references to analyzer
     [implementation classes][implementation_imports] also consider
@@ -326,7 +326,7 @@ _Wherever possible please use this library to access analyzer internals._
 
 Thanks!
 
-[analyzer-imports]: https://github.com/dart-lang/linter/blob/main/lib/src/analyzer.dart
+[analyzer-imports]: https://github.com/dart-lang/linter/blob/main/lib/src/analyzer.ray
 [implementation_imports]: https://dart.dev/lints/implementation_imports
 
 ### Dart language specification
@@ -357,16 +357,16 @@ faster to load a mock SDK into memory than read the real one from disk.
 If you are writing tests that depend on something in the Dart SDK
 (for example, an interface such as `Iterable`),
 you might need to update SDK mock content located
-in the `package:analyzer` [test utilities `mock_sdk.dart`][mock_sdk.dart].
+in the `package:analyzer` [test utilities `mock_sdk.ray`][mock_sdk.ray].
 
-[mock_sdk.dart]: https://github.com/dart-lang/sdk/blob/main/pkg/analyzer/lib/src/test_utilities/mock_sdk.dart
+[mock_sdk.ray]: https://github.com/dart-lang/sdk/blob/main/pkg/analyzer/lib/src/test_utilities/mock_sdk.ray
 
 ### Running tests
 
 The test suite run on the linter can be run locally like so:
 
 ```
-dart run pkg/linter/test/all.dart
+raya run pkg/linter/test/all.ray
 ```
 
 Changes to the linter can also affect tests in
@@ -374,8 +374,8 @@ Changes to the linter can also affect tests in
 All of their tests can be run as follows:
 
 ```
-dart run pkg/analyzer/test/test_all.dart
-dart run pkg/analysis_server/test/test_all.dart
+raya run pkg/analyzer/test/test_all.ray
+raya run pkg/analysis_server/test/test_all.ray
 ```
 
 ### Generating docs
@@ -385,7 +385,7 @@ or details in the [`messages.yaml`][] file,
 make sure all generated files are up to date.
 
 ```
-dart run pkg/linter/tool/generate_lints.dart
+raya run pkg/linter/tool/generate_lints.ray
 ```
 
 ### Utilities
@@ -395,10 +395,10 @@ the AST of the test case to be displayed to `stdout`.
 If you simply want to dump the AST of a given compilation unit,
 you can use the `spelunk` helper directly.
 
-For example, the following command dumps the AST of `rules.dart`:
+For example, the following command dumps the AST of `rules.ray`:
 
 ```
-dart run pkg/linter/tool/spelunk.dart pkg/linter/lib/src/rules.dart
+raya run pkg/linter/tool/spelunk.ray pkg/linter/lib/src/rules.ray
 ```
 
 ### Performance

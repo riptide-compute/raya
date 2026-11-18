@@ -38,7 +38,7 @@ will be invoked. This method is responsible for returning a response that
 contains the available fixes.
 
 The easiest way to implement this method is by adding the classes `FixesMixin`
-and `DartFixesMixin` (from `package:analyzer_plugin/plugin/fix_mixin.dart`) to
+and `DartFixesMixin` (from `package:analyzer_plugin/plugin/fix_mixin.ray`) to
 the list of mixins for your subclass of `ServerPlugin`. This will leave you with
 one abstract method that you need to implement: `getFixContributors`. That
 method is responsible for returning a list of `FixContributor`s. It is the fix

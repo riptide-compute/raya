@@ -11,7 +11,7 @@ Play with it at
 ### Usage
 
 ```dart
-import 'package:markdown/markdown.dart';
+import 'package:markdown/markdown.ray';
 
 void main() {
   print(markdownToHtml('Hello *Markdown*'));
@@ -47,7 +47,7 @@ The currently supported block extension syntaxes are:
 For example:
 
 ```dart
-import 'package:markdown/markdown.dart';
+import 'package:markdown/markdown.ray';
 
 void main() {
   print(markdownToHtml('Hello <span class="green">Markdown</span>',
@@ -114,7 +114,7 @@ parameter. Currently, there are four pre-defined extension sets:
 You can create and use your own syntaxes.
 
 ```dart
-import 'package:markdown/markdown.dart';
+import 'package:markdown/markdown.ray';
 
 void main() {
   var syntaxes = [TextSyntax('nyan', sub: '~=[,,_,,]:3')];
@@ -140,7 +140,7 @@ compliance with [CommonMark].
 #### Updating CommonMark stats when changing the implementation
 
  1. Update the library and test code, making sure that tests still pass.
- 2. Run `dart run tool/stats.dart --update-files` to update the
+ 2. Run `raya run tool/stats.ray --update-files` to update the
     per-test results `tool/common_mark_stats.json` and the test summary
     `tool/common_mark_stats.txt`.
  3. Verify that more tests now pass – or at least, no more tests fail.

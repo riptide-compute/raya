@@ -17,5 +17,5 @@ static method main() → void
 
 
 Extra constant evaluation status:
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///issue47345.dart:11:32 -> IntConstant(2)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///issue47345.ray:11:32 -> IntConstant(2)
 Extra constant evaluation: evaluated: 1, effectively constant: 1

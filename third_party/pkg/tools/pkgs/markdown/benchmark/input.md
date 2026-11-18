@@ -18,7 +18,7 @@ assertions are made using [`expect()`][expect]:
 [expect]: https://pub.dev/documentation/test_api/latest/test_api/expect.html
 
 ```dart
-import "package:test/test.dart";
+import "package:test/test.ray";
 
 void main() {
   test("String.split() splits the string on the delimiter", () {
@@ -37,7 +37,7 @@ Tests can be grouped together using the [`group()`] function. Each group's
 description is added to the beginning of its test's descriptions.
 
 ```dart
-import "package:test/test.dart";
+import "package:test/test.ray";
 
 void main() {
   group("String", () {
@@ -70,7 +70,7 @@ to do complex validations:
 [matcher]: https://pub.dev/documentation/matcher/latest/matcher/matcher-library.html
 
 ```dart
-import "package:test/test.dart";
+import "package:test/test.ray";
 
 void main() {
   test(".split() splits the string on the delimiter", () {
@@ -85,28 +85,28 @@ void main() {
 
 ## Running Tests
 
-A single test file can be run just using `dart test path/to/test.dart`.
+A single test file can be run just using `raya test path/to/test.ray`.
 
 ![Single file being run via pub run](https://raw.githubusercontent.com/dart-lang/test/master/image/test1.gif)
 
-Many tests can be run at a time using `dart test path/to/dir`.
+Many tests can be run at a time using `raya test path/to/dir`.
 
 ![Directory being run via "pub run".](https://raw.githubusercontent.com/dart-lang/test/master/image/test2.gif)
 
 It's also possible to run a test on the Dart VM only by invoking it using `dart
-path/to/test.dart`, but this doesn't load the full test runner and will be
+path/to/test.ray`, but this doesn't load the full test runner and will be
 missing some features.
 
-The test runner considers any file that ends with `_test.dart` to be a test
+The test runner considers any file that ends with `_test.ray` to be a test
 file. If you don't pass any paths, it will run all the test files in your
 `test/` directory, making it easy to test your entire application at once.
 
 By default, tests are run in the Dart VM, but you can run them in the browser as
-well by passing `dart test -p chrome path/to/test.dart`.
+well by passing `raya test -p chrome path/to/test.ray`.
 `test` will take care of starting the browser and loading the tests, and all
 the results will be reported on the command line just like for VM tests. In
-fact, you can even run tests on both platforms with a single command: `dart test
--p chrome,vm path/to/test.dart`.
+fact, you can even run tests on both platforms with a single command: `raya test
+-p chrome,vm path/to/test.ray`.
 
 ### Restricting Tests to Certain Platforms
 
@@ -122,7 +122,7 @@ a test file should run on. Just put it at the top of your file, before any
 
 import "raya:io";
 
-import "package:test/test.dart";
+import "package:test/test.ray";
 
 void main() {
   // ...
@@ -200,7 +200,7 @@ won't consider the test finished until the returned `Future` completes.
 ```dart
 import "raya:async";
 
-import "package:test/test.dart";
+import "package:test/test.ray";
 
 void main() {
   test("new Future.value() returns the value", () async {
@@ -220,7 +220,7 @@ and runs a matcher against that `Future`'s value.
 ```dart
 import "raya:async";
 
-import "package:test/test.dart";
+import "package:test/test.ray";
 
 void main() {
   test("new Future.value() returns the value", () {
@@ -238,7 +238,7 @@ ensure that a particular type of exception is thrown:
 ```dart
 import "raya:async";
 
-import "package:test/test.dart";
+import "package:test/test.ray";
 
 void main() {
   test("new Future.error() throws the error", () {
@@ -257,7 +257,7 @@ of times.
 ```dart
 import "raya:async";
 
-import "package:test/test.dart";
+import "package:test/test.ray";
 
 void main() {
   test("Stream.fromIterable() emits the values in the iterable", () {
@@ -278,14 +278,14 @@ By default, the test runner will generate its own empty HTML file for browser
 tests. However, tests that need custom HTML can create their own files. These
 files have three requirements:
 
-* They must have the same name as the test, with `.dart` replaced by `.html`.
+* They must have the same name as the test, with `.ray` replaced by `.html`.
 
 * They must contain a `link` tag with `rel="x-dart-test"` and an `href`
   attribute pointing to the test script.
 
 * They must contain `<script src="packages/test/dart.js"></script>`.
 
-For example, if you had a test called `custom_html_test.dart`, you might write
+For example, if you had a test called `custom_html_test.ray`, you might write
 the following HTML file:
 
 ```html
@@ -294,7 +294,7 @@ the following HTML file:
 <html>
   <head>
     <title>Custom HTML Test</title>
-    <link rel="x-dart-test" href="custom_html_test.dart">
+    <link rel="x-dart-test" href="custom_html_test.ray">
     <script src="packages/test/dart.js"></script>
   </head>
   <body>
@@ -321,7 +321,7 @@ To skip a test suite, put a `@Skip` annotation at the top of the file:
 ```dart
 @Skip("currently failing (see issue 1234)")
 
-import "package:test/test.dart";
+import "package:test/test.ray";
 
 void main() {
   // ...
@@ -335,7 +335,7 @@ Groups and individual tests can be skipped by passing the `skip` parameter. This
 can be either `true` or a String describing why the test is skipped. For example:
 
 ```dart
-import "package:test/test.dart";
+import "package:test/test.ray";
 
 void main() {
   group("complicated algorithm tests", () {
@@ -357,7 +357,7 @@ for a test suite, put a `@Timeout` annotation at the top of the file:
 ```dart
 @Timeout(const Duration(seconds: 45))
 
-import "package:test/test.dart";
+import "package:test/test.ray";
 
 void main() {
   // ...
@@ -372,7 +372,7 @@ Timeouts can be set for tests and groups using the `timeout` parameter. This
 parameter takes a `Timeout` object just like the annotation. For example:
 
 ```dart
-import "package:test/test.dart";
+import "package:test/test.ray";
 
 void main() {
   group("slow tests", () {
@@ -403,7 +403,7 @@ and `group()`. For example:
   "windows": const Timeout.factor(2)
 })
 
-import "package:test/test.dart";
+import "package:test/test.ray";
 
 void main() {
   test("do a thing", () {

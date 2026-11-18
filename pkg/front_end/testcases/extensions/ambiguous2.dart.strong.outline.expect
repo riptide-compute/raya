@@ -1,8 +1,8 @@
 library;
 import self as self;
 
-import "org-dartlang-testcase:///ambiguous_lib1.dart";
-import "org-dartlang-testcase:///ambiguous_lib2.dart";
+import "org-dartlang-testcase:///ambiguous_lib1.ray";
+import "org-dartlang-testcase:///ambiguous_lib2.ray";
 
 static method test() → dynamic
   ;

@@ -20,7 +20,7 @@
           "name": "SomeClass"
         }
       ],
-      "uri": "package:record_use_test/optional_defaults_constructor_named.dart"
+      "uri": "package:record_use_test/optional_defaults_constructor_named.ray"
     },
     {
       "path": [
@@ -33,7 +33,7 @@
           "name": ""
         }
       ],
-      "uri": "package:record_use_test/optional_defaults_constructor_named.dart"
+      "uri": "package:record_use_test/optional_defaults_constructor_named.ray"
     }
   ],
   "loading_units": [

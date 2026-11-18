@@ -24,7 +24,7 @@ Copy the contents of the captured log to a file on your machine somewhere.
 ## Normalizing the log file
 
 In order to normalize the log file, you will use the script at
-`pkg/analysis_server/tool/log_player/normalize.dart`. This script requires
+`pkg/analysis_server/tool/log_player/normalize.ray`. This script requires
 the following arguments:
 
 - `-i <path>` The original log
@@ -40,7 +40,7 @@ For example, if you are running from the SDK root, and your original log file is
 at `log.json`, you could run the following:
 
 ```bash
-dart pkg/analysis_server/tool/log_player/normalize.dart \
+dart pkg/analysis_server/tool/log_player/normalize.ray \
   -i log.json
   -o pkg/analysis_server/tool/performance/scenarios/logs/my_awesome_scenario.log
   -p .dart_tool/package_config.json
@@ -55,7 +55,7 @@ scenarios), or by creating a git worktree for a local project (recommended
 for SDK scenarios).
 
 Scenarios are set up in
-`pkg/analysis_server/tool/performance/scenarios/run_saved_scenarios.dart`, find
+`pkg/analysis_server/tool/performance/scenarios/run_saved_scenarios.ray`, find
 the top level `scenarios` variable in that file, and add a scenario following
 the pattern established there by the existing ones, or see the following
 examples:
@@ -98,7 +98,7 @@ Scenario(
 ## Running scenarios
 
 To run scenarios, use the
-`pkg/analysis_server/tool/performance/scenarios/run_saved_scenarios.dart`
+`pkg/analysis_server/tool/performance/scenarios/run_saved_scenarios.ray`
 script.
 
 By default this will run all scenarios, but you can pass `-s <scenario-name>`

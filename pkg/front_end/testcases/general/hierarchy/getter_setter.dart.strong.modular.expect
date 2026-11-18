@@ -2,71 +2,71 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/getter_setter.dart:87:16: Error: Applying the mixin 'Mixin' to 'Super' introduces an erroneous override of 'extendedGetterMixedInField'.
+// pkg/front_end/testcases/general/hierarchy/getter_setter.ray:87:16: Error: Applying the mixin 'Mixin' to 'Super' introduces an erroneous override of 'extendedGetterMixedInField'.
 // abstract class Class extends Super
 //                ^^^^^
-// pkg/front_end/testcases/general/hierarchy/getter_setter.dart:28:7: Context: The return type of the method 'Mixin.extendedGetterMixedInField' is 'int', which does not match the return type, 'String', of the overridden method, 'Super.extendedGetterMixedInField'.
+// pkg/front_end/testcases/general/hierarchy/getter_setter.ray:28:7: Context: The return type of the method 'Mixin.extendedGetterMixedInField' is 'int', which does not match the return type, 'String', of the overridden method, 'Super.extendedGetterMixedInField'.
 // Change to a subtype of 'String'.
 //   int extendedGetterMixedInField = 0;
 //       ^
-// pkg/front_end/testcases/general/hierarchy/getter_setter.dart:7:14: Context: This is the overridden method ('extendedGetterMixedInField').
+// pkg/front_end/testcases/general/hierarchy/getter_setter.ray:7:14: Context: This is the overridden method ('extendedGetterMixedInField').
 //   String get extendedGetterMixedInField => '';
 //              ^
 //
-// pkg/front_end/testcases/general/hierarchy/getter_setter.dart:90:7: Error: The return type of the method 'Class.extendedGetterDeclaredField' is 'int', which does not match the return type, 'String', of the overridden method, 'Super.extendedGetterDeclaredField'.
+// pkg/front_end/testcases/general/hierarchy/getter_setter.ray:90:7: Error: The return type of the method 'Class.extendedGetterDeclaredField' is 'int', which does not match the return type, 'String', of the overridden method, 'Super.extendedGetterDeclaredField'.
 // Change to a subtype of 'String'.
 //   int extendedGetterDeclaredField = 0;
 //       ^
-// pkg/front_end/testcases/general/hierarchy/getter_setter.dart:6:14: Context: This is the overridden method ('extendedGetterDeclaredField').
+// pkg/front_end/testcases/general/hierarchy/getter_setter.ray:6:14: Context: This is the overridden method ('extendedGetterDeclaredField').
 //   String get extendedGetterDeclaredField => '';
 //              ^
 //
-// pkg/front_end/testcases/general/hierarchy/getter_setter.dart:96:7: Error: The return type of the method 'Class.mixedInGetterDeclaredField' is 'int', which does not match the return type, 'String', of the overridden method, 'Super with Mixin.mixedInGetterDeclaredField'.
+// pkg/front_end/testcases/general/hierarchy/getter_setter.ray:96:7: Error: The return type of the method 'Class.mixedInGetterDeclaredField' is 'int', which does not match the return type, 'String', of the overridden method, 'Super with Mixin.mixedInGetterDeclaredField'.
 // Change to a subtype of 'String'.
 //   int mixedInGetterDeclaredField = 0;
 //       ^
-// pkg/front_end/testcases/general/hierarchy/getter_setter.dart:87:16: Context: This is the overridden method ('mixedInGetterDeclaredField').
+// pkg/front_end/testcases/general/hierarchy/getter_setter.ray:87:16: Context: This is the overridden method ('mixedInGetterDeclaredField').
 // abstract class Class extends Super
 //                ^
 //
-// pkg/front_end/testcases/general/hierarchy/getter_setter.dart:102:7: Error: The return type of the method 'Class.implementedGetterDeclaredField' is 'int', which does not match the return type, 'String', of the overridden method, 'Interface1.implementedGetterDeclaredField'.
+// pkg/front_end/testcases/general/hierarchy/getter_setter.ray:102:7: Error: The return type of the method 'Class.implementedGetterDeclaredField' is 'int', which does not match the return type, 'String', of the overridden method, 'Interface1.implementedGetterDeclaredField'.
 // Change to a subtype of 'String'.
 //   int implementedGetterDeclaredField = 0;
 //       ^
-// pkg/front_end/testcases/general/hierarchy/getter_setter.dart:63:14: Context: This is the overridden method ('implementedGetterDeclaredField').
+// pkg/front_end/testcases/general/hierarchy/getter_setter.ray:63:14: Context: This is the overridden method ('implementedGetterDeclaredField').
 //   String get implementedGetterDeclaredField => '';
 //              ^
 //
-// pkg/front_end/testcases/general/hierarchy/getter_setter.dart:87:16: Error: Class 'Class' inherits multiple members named 'Mixin.mixedInGetterImplementedField' with incompatible signatures.
+// pkg/front_end/testcases/general/hierarchy/getter_setter.ray:87:16: Error: Class 'Class' inherits multiple members named 'Mixin.mixedInGetterImplementedField' with incompatible signatures.
 // Try adding a declaration of 'Mixin.mixedInGetterImplementedField' to 'Class'.
 // abstract class Class extends Super
 //                ^^^^^
-// pkg/front_end/testcases/general/hierarchy/getter_setter.dart:35:14: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/hierarchy/getter_setter.ray:35:14: Context: This is one of the overridden members.
 //   String get mixedInGetterImplementedField => '';
 //              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/getter_setter.dart:57:7: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/hierarchy/getter_setter.ray:57:7: Context: This is one of the overridden members.
 //   int mixedInGetterImplementedField = 0;
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/getter_setter.dart:87:16: Error: Class 'Class' inherits multiple members named 'extendedGetterImplementedField' with incompatible signatures.
+// pkg/front_end/testcases/general/hierarchy/getter_setter.ray:87:16: Error: Class 'Class' inherits multiple members named 'extendedGetterImplementedField' with incompatible signatures.
 // Try adding a declaration of 'extendedGetterImplementedField' to 'Class'.
 // abstract class Class extends Super
 //                ^^^^^
-// pkg/front_end/testcases/general/hierarchy/getter_setter.dart:8:14: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/hierarchy/getter_setter.ray:8:14: Context: This is one of the overridden members.
 //   String get extendedGetterImplementedField => '';
 //              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/getter_setter.dart:51:7: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/hierarchy/getter_setter.ray:51:7: Context: This is one of the overridden members.
 //   int extendedGetterImplementedField = 0;
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/getter_setter.dart:87:16: Error: Class 'Class' inherits multiple members named 'implementedGetterImplementedField' with incompatible signatures.
+// pkg/front_end/testcases/general/hierarchy/getter_setter.ray:87:16: Error: Class 'Class' inherits multiple members named 'implementedGetterImplementedField' with incompatible signatures.
 // Try adding a declaration of 'implementedGetterImplementedField' to 'Class'.
 // abstract class Class extends Super
 //                ^^^^^
-// pkg/front_end/testcases/general/hierarchy/getter_setter.dart:64:14: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/hierarchy/getter_setter.ray:64:14: Context: This is one of the overridden members.
 //   String get implementedGetterImplementedField => '';
 //              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/getter_setter.dart:80:7: Context: This is one of the overridden members.
+// pkg/front_end/testcases/general/hierarchy/getter_setter.ray:80:7: Context: This is one of the overridden members.
 //   int implementedGetterImplementedField = 0;
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //

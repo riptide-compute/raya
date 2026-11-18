@@ -2,282 +2,282 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:12:7: Error: 'Unresolved' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:12:7: Error: 'Unresolved' isn't a type.
 //   var Unresolved(:int field) = o;
 //       ^^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:13:9: Error: 'Unresolved' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:13:9: Error: 'Unresolved' isn't a type.
 //   final Unresolved(:o) = o;
 //         ^^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:12:32: Error: Local variable 'o' can't be referenced before it is declared.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:12:32: Error: Local variable 'o' can't be referenced before it is declared.
 //   var Unresolved(:int field) = o;
 //                                ^
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:13:21: Context: This is the declaration of the variable 'o'.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:13:21: Context: This is the declaration of the variable 'o'.
 //   final Unresolved(:o) = o;
 //                     ^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:13:26: Error: Local variable 'o' can't be referenced before it is declared.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:13:26: Error: Local variable 'o' can't be referenced before it is declared.
 //   final Unresolved(:o) = o;
 //                          ^
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:13:21: Context: This is the declaration of the variable 'o'.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:13:21: Context: This is the declaration of the variable 'o'.
 //   final Unresolved(:o) = o;
 //                     ^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:15:14: Error: 'Unresolved' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:15:14: Error: 'Unresolved' isn't a type.
 //   if (o case Unresolved(:var field)) {}
 //              ^^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:18:10: Error: 'Unresolved' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:18:10: Error: 'Unresolved' isn't a type.
 //     case Unresolved(:var field):
 //          ^^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:22:5: Error: 'Unresolved' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:22:5: Error: 'Unresolved' isn't a type.
 //     Unresolved(:var field) => "matched",
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:28:7: Error: 'NonType' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:28:7: Error: 'NonType' isn't a type.
 //   var NonType(:int field) = o;
 //       ^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:29:9: Error: 'NonType' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:29:9: Error: 'NonType' isn't a type.
 //   final NonType(:o) = o;
 //         ^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:28:29: Error: Local variable 'o' can't be referenced before it is declared.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:28:29: Error: Local variable 'o' can't be referenced before it is declared.
 //   var NonType(:int field) = o;
 //                             ^
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:29:18: Context: This is the declaration of the variable 'o'.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:29:18: Context: This is the declaration of the variable 'o'.
 //   final NonType(:o) = o;
 //                  ^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:29:23: Error: Local variable 'o' can't be referenced before it is declared.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:29:23: Error: Local variable 'o' can't be referenced before it is declared.
 //   final NonType(:o) = o;
 //                       ^
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:29:18: Context: This is the declaration of the variable 'o'.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:29:18: Context: This is the declaration of the variable 'o'.
 //   final NonType(:o) = o;
 //                  ^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:31:14: Error: 'NonType' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:31:14: Error: 'NonType' isn't a type.
 //   if (o case NonType(:var field)) {}
 //              ^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:34:10: Error: 'NonType' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:34:10: Error: 'NonType' isn't a type.
 //     case NonType(:var field):
 //          ^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:38:5: Error: 'NonType' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:38:5: Error: 'NonType' isn't a type.
 //     NonType(:var field) => "matched",
 //     ^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:44:7: Error: 'Extension' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:44:7: Error: 'Extension' isn't a type.
 //   var Extension(:int field) = o;
 //       ^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:45:9: Error: 'Extension' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:45:9: Error: 'Extension' isn't a type.
 //   final Extension(:o) = o;
 //         ^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:44:31: Error: Local variable 'o' can't be referenced before it is declared.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:44:31: Error: Local variable 'o' can't be referenced before it is declared.
 //   var Extension(:int field) = o;
 //                               ^
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:45:20: Context: This is the declaration of the variable 'o'.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:45:20: Context: This is the declaration of the variable 'o'.
 //   final Extension(:o) = o;
 //                    ^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:45:25: Error: Local variable 'o' can't be referenced before it is declared.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:45:25: Error: Local variable 'o' can't be referenced before it is declared.
 //   final Extension(:o) = o;
 //                         ^
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:45:20: Context: This is the declaration of the variable 'o'.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:45:20: Context: This is the declaration of the variable 'o'.
 //   final Extension(:o) = o;
 //                    ^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:47:14: Error: 'Extension' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:47:14: Error: 'Extension' isn't a type.
 //   if (o case Extension(:var field)) {}
 //              ^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:50:10: Error: 'Extension' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:50:10: Error: 'Extension' isn't a type.
 //     case Extension(:var field):
 //          ^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:54:5: Error: 'Extension' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:54:5: Error: 'Extension' isn't a type.
 //     Extension(:var field) => "matched",
 //     ^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:60:14: Error: 'Unresolved' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:60:14: Error: 'Unresolved' isn't a type.
 //   var prefix.Unresolved(:int field) = o;
 //              ^^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:61:16: Error: 'Unresolved' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:61:16: Error: 'Unresolved' isn't a type.
 //   final prefix.Unresolved(:o) = o;
 //                ^^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:60:39: Error: Local variable 'o' can't be referenced before it is declared.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:60:39: Error: Local variable 'o' can't be referenced before it is declared.
 //   var prefix.Unresolved(:int field) = o;
 //                                       ^
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:61:28: Context: This is the declaration of the variable 'o'.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:61:28: Context: This is the declaration of the variable 'o'.
 //   final prefix.Unresolved(:o) = o;
 //                            ^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:61:33: Error: Local variable 'o' can't be referenced before it is declared.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:61:33: Error: Local variable 'o' can't be referenced before it is declared.
 //   final prefix.Unresolved(:o) = o;
 //                                 ^
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:61:28: Context: This is the declaration of the variable 'o'.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:61:28: Context: This is the declaration of the variable 'o'.
 //   final prefix.Unresolved(:o) = o;
 //                            ^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:63:21: Error: 'Unresolved' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:63:21: Error: 'Unresolved' isn't a type.
 //   if (o case prefix.Unresolved(:var field)) {}
 //                     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:66:17: Error: 'Unresolved' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:66:17: Error: 'Unresolved' isn't a type.
 //     case prefix.Unresolved(:var field):
 //                 ^^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:70:12: Error: 'Unresolved' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:70:12: Error: 'Unresolved' isn't a type.
 //     prefix.Unresolved(:var field) => "matched",
 //            ^^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:76:14: Error: 'NonType' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:76:14: Error: 'NonType' isn't a type.
 //   var prefix.NonType(:int field) = o;
 //              ^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:77:16: Error: 'NonType' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:77:16: Error: 'NonType' isn't a type.
 //   final prefix.NonType(:o) = o;
 //                ^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:76:36: Error: Local variable 'o' can't be referenced before it is declared.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:76:36: Error: Local variable 'o' can't be referenced before it is declared.
 //   var prefix.NonType(:int field) = o;
 //                                    ^
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:77:25: Context: This is the declaration of the variable 'o'.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:77:25: Context: This is the declaration of the variable 'o'.
 //   final prefix.NonType(:o) = o;
 //                         ^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:77:30: Error: Local variable 'o' can't be referenced before it is declared.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:77:30: Error: Local variable 'o' can't be referenced before it is declared.
 //   final prefix.NonType(:o) = o;
 //                              ^
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:77:25: Context: This is the declaration of the variable 'o'.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:77:25: Context: This is the declaration of the variable 'o'.
 //   final prefix.NonType(:o) = o;
 //                         ^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:79:21: Error: 'NonType' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:79:21: Error: 'NonType' isn't a type.
 //   if (o case prefix.NonType(:var field)) {}
 //                     ^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:82:17: Error: 'NonType' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:82:17: Error: 'NonType' isn't a type.
 //     case prefix.NonType(:var field):
 //                 ^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:86:12: Error: 'NonType' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:86:12: Error: 'NonType' isn't a type.
 //     prefix.NonType(:var field) => "matched",
 //            ^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:92:14: Error: 'Extension' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:92:14: Error: 'Extension' isn't a type.
 //   var prefix.Extension(:int field) = o;
 //              ^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:93:16: Error: 'Extension' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:93:16: Error: 'Extension' isn't a type.
 //   final prefix.Extension(:o) = o;
 //                ^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:92:38: Error: Local variable 'o' can't be referenced before it is declared.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:92:38: Error: Local variable 'o' can't be referenced before it is declared.
 //   var prefix.Extension(:int field) = o;
 //                                      ^
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:93:27: Context: This is the declaration of the variable 'o'.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:93:27: Context: This is the declaration of the variable 'o'.
 //   final prefix.Extension(:o) = o;
 //                           ^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:93:32: Error: Local variable 'o' can't be referenced before it is declared.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:93:32: Error: Local variable 'o' can't be referenced before it is declared.
 //   final prefix.Extension(:o) = o;
 //                                ^
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:93:27: Context: This is the declaration of the variable 'o'.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:93:27: Context: This is the declaration of the variable 'o'.
 //   final prefix.Extension(:o) = o;
 //                           ^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:95:21: Error: 'Extension' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:95:21: Error: 'Extension' isn't a type.
 //   if (o case prefix.Extension(:var field)) {}
 //                     ^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:98:17: Error: 'Extension' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:98:17: Error: 'Extension' isn't a type.
 //     case prefix.Extension(:var field):
 //                 ^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:102:12: Error: 'Extension' isn't a type.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:102:12: Error: 'Extension' isn't a type.
 //     prefix.Extension(:var field) => "matched",
 //            ^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:108:7: Error: 'unresolved.Type' can't be used as a type because 'unresolved' doesn't refer to an import prefix.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:108:7: Error: 'unresolved.Type' can't be used as a type because 'unresolved' doesn't refer to an import prefix.
 //   var unresolved.Type(:int field) = o;
 //       ^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:109:9: Error: 'unresolved.Type' can't be used as a type because 'unresolved' doesn't refer to an import prefix.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:109:9: Error: 'unresolved.Type' can't be used as a type because 'unresolved' doesn't refer to an import prefix.
 //   final unresolved.Type(:o) = o;
 //         ^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:108:37: Error: Local variable 'o' can't be referenced before it is declared.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:108:37: Error: Local variable 'o' can't be referenced before it is declared.
 //   var unresolved.Type(:int field) = o;
 //                                     ^
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:109:26: Context: This is the declaration of the variable 'o'.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:109:26: Context: This is the declaration of the variable 'o'.
 //   final unresolved.Type(:o) = o;
 //                          ^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:109:31: Error: Local variable 'o' can't be referenced before it is declared.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:109:31: Error: Local variable 'o' can't be referenced before it is declared.
 //   final unresolved.Type(:o) = o;
 //                               ^
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:109:26: Context: This is the declaration of the variable 'o'.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:109:26: Context: This is the declaration of the variable 'o'.
 //   final unresolved.Type(:o) = o;
 //                          ^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:111:14: Error: 'unresolved.Type' can't be used as a type because 'unresolved' doesn't refer to an import prefix.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:111:14: Error: 'unresolved.Type' can't be used as a type because 'unresolved' doesn't refer to an import prefix.
 //   if (o case unresolved.Type(:var field)) {}
 //              ^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:114:10: Error: 'unresolved.Type' can't be used as a type because 'unresolved' doesn't refer to an import prefix.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:114:10: Error: 'unresolved.Type' can't be used as a type because 'unresolved' doesn't refer to an import prefix.
 //     case unresolved.Type(:var field):
 //          ^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:118:5: Error: 'unresolved.Type' can't be used as a type because 'unresolved' doesn't refer to an import prefix.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:118:5: Error: 'unresolved.Type' can't be used as a type because 'unresolved' doesn't refer to an import prefix.
 //     unresolved.Type(:var field) => "matched",
 //     ^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:124:7: Error: 'NonType.hashCode' can't be used as a type because 'NonType' doesn't refer to an import prefix.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:124:7: Error: 'NonType.hashCode' can't be used as a type because 'NonType' doesn't refer to an import prefix.
 //   var NonType.hashCode(:int field) = o;
 //       ^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:125:9: Error: 'NonType.hashCode' can't be used as a type because 'NonType' doesn't refer to an import prefix.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:125:9: Error: 'NonType.hashCode' can't be used as a type because 'NonType' doesn't refer to an import prefix.
 //   final NonType.hashCode(:o) = o;
 //         ^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:124:38: Error: Local variable 'o' can't be referenced before it is declared.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:124:38: Error: Local variable 'o' can't be referenced before it is declared.
 //   var NonType.hashCode(:int field) = o;
 //                                      ^
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:125:27: Context: This is the declaration of the variable 'o'.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:125:27: Context: This is the declaration of the variable 'o'.
 //   final NonType.hashCode(:o) = o;
 //                           ^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:125:32: Error: Local variable 'o' can't be referenced before it is declared.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:125:32: Error: Local variable 'o' can't be referenced before it is declared.
 //   final NonType.hashCode(:o) = o;
 //                                ^
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:125:27: Context: This is the declaration of the variable 'o'.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:125:27: Context: This is the declaration of the variable 'o'.
 //   final NonType.hashCode(:o) = o;
 //                           ^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:127:14: Error: 'NonType.hashCode' can't be used as a type because 'NonType' doesn't refer to an import prefix.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:127:14: Error: 'NonType.hashCode' can't be used as a type because 'NonType' doesn't refer to an import prefix.
 //   if (o case NonType.hashCode(:var field)) {}
 //              ^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:130:10: Error: 'NonType.hashCode' can't be used as a type because 'NonType' doesn't refer to an import prefix.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:130:10: Error: 'NonType.hashCode' can't be used as a type because 'NonType' doesn't refer to an import prefix.
 //     case NonType.hashCode(:var field):
 //          ^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/non_type_object_pattern.dart:134:5: Error: 'NonType.hashCode' can't be used as a type because 'NonType' doesn't refer to an import prefix.
+// pkg/front_end/testcases/patterns/non_type_object_pattern.ray:134:5: Error: 'NonType.hashCode' can't be used as a type because 'NonType' doesn't refer to an import prefix.
 //     NonType.hashCode(:var field) => "matched",
 //     ^^^^^^^^^^^^^^^^
 //
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///non_type_object_pattern.dart" as prefix;
+import "org-dartlang-testcase:///non_type_object_pattern.ray" as prefix;
 
 extension Extension on core::int {
 }

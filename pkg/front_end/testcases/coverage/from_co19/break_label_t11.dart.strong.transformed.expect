@@ -2,19 +2,19 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/coverage/from_co19/break_label_t11.dart:10:7: Error: A break statement can't be used outside of a loop or switch statement.
+// pkg/front_end/testcases/coverage/from_co19/break_label_t11.ray:10:7: Error: A break statement can't be used outside of a loop or switch statement.
 // Try removing the break statement.
 //       break; // Error
 //       ^^^^^
 //
-// pkg/front_end/testcases/coverage/from_co19/break_label_t11.dart:10:7: Error: Can't break to a target in a different function.
+// pkg/front_end/testcases/coverage/from_co19/break_label_t11.ray:10:7: Error: Can't break to a target in a different function.
 //       break; // Error
 //       ^^^^^
 //
 import self as self;
 
 static method foo() → void {
-  invalid-expression "pkg/front_end/testcases/coverage/from_co19/break_label_t11.dart:10:7: Error: Can't break to a target in a different function.
+  invalid-expression "pkg/front_end/testcases/coverage/from_co19/break_label_t11.ray:10:7: Error: Can't break to a target in a different function.
       break; // Error
       ^^^^^";
 }

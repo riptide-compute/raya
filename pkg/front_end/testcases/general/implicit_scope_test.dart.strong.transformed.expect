@@ -1,9 +1,9 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "package:expect/expect.dart" as exp;
+import "package:expect/expect.ray" as exp;
 
-import "package:expect/expect.dart";
+import "package:expect/expect.ray";
 
 class ImplicitScopeTest extends core::Object {
   synthetic constructor •() → self::ImplicitScopeTest
@@ -50,6 +50,6 @@ static method main() → dynamic {
 
 
 Extra constant evaluation status:
-Evaluated: EqualsCall @ org-dartlang-testcase:///implicit_scope_test.dart:12:18 -> BoolConstant(true)
-Evaluated: EqualsCall @ org-dartlang-testcase:///implicit_scope_test.dart:33:49 -> BoolConstant(false)
+Evaluated: EqualsCall @ org-dartlang-testcase:///implicit_scope_test.ray:12:18 -> BoolConstant(true)
+Evaluated: EqualsCall @ org-dartlang-testcase:///implicit_scope_test.ray:33:49 -> BoolConstant(false)
 Extra constant evaluation: evaluated: 28, effectively constant: 2

@@ -96,7 +96,7 @@ using TimelineProfileType = Profile;
   V(API, "raya:api", true)                                                     \
   V(Compiler, "raya:compiler", true)                                           \
   V(CompilerVerbose, "raya:compiler.verbose", true)                            \
-  V(Dart, "raya:dart", false)                                                  \
+  V(Raya, "raya:raya", false)                                                  \
   V(Debugger, "raya:debugger", true)                                           \
   V(Embedder, "raya:embedder", true)                                           \
   V(GC, "raya:gc", true)                                                       \

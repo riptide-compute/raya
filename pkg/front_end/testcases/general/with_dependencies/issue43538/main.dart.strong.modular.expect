@@ -1,9 +1,9 @@
 library;
 import self as self;
-import "const_lib.dart" as con;
+import "const_lib.ray" as con;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///const_lib.dart";
+import "org-dartlang-testcase:///const_lib.ray";
 
 static const field con::B crossModule = #C3;
 static method main() → dynamic {
@@ -23,8 +23,8 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///main.dart:
-- B. (from org-dartlang-testcase:///const_lib.dart:13:9)
-- _B&A&M. (from org-dartlang-testcase:///const_lib.dart:12:7)
-- A. (from org-dartlang-testcase:///const_lib.dart:6:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///main.ray:
+- B. (from org-dartlang-testcase:///const_lib.ray:13:9)
+- _B&A&M. (from org-dartlang-testcase:///const_lib.ray:12:7)
+- A. (from org-dartlang-testcase:///const_lib.ray:6:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

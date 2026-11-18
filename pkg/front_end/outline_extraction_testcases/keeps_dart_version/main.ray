@@ -1,0 +1,3 @@
+import "bar.ray";
+
+void foo(Bar bar) {}

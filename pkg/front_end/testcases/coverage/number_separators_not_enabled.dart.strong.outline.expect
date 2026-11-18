@@ -13,6 +13,6 @@ static method equals(dynamic a, dynamic b) → void
 
 
 Extra constant evaluation status:
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///number_separators_not_enabled.dart:12:49 -> IntConstant(-9223372036854775808)
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///number_separators_not_enabled.dart:13:55 -> IntConstant(9223372036854774784)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///number_separators_not_enabled.ray:12:49 -> IntConstant(-9223372036854775808)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///number_separators_not_enabled.ray:13:55 -> IntConstant(9223372036854774784)
 Extra constant evaluation: evaluated: 2, effectively constant: 2

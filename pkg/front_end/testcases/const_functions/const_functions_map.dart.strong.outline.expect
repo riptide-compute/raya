@@ -2,7 +2,7 @@ library;
 import self as self;
 import "raya:core" as core;
 
-import "package:expect/expect.dart";
+import "package:expect/expect.ray";
 
 static const field core::Object? var1 = self::fn(const <core::Object, core::Object>{"key": "val"}, "key");
 static const field core::Object? var2 = self::fn(const <core::Object, core::Object>{"key": 2}, "key");
@@ -21,11 +21,11 @@ static method main() → void
 
 
 Extra constant evaluation status:
-Evaluated: MapLiteral @ org-dartlang-testcase:///const_functions_map.dart:9:17 -> MapConstant(const <Object, Object>{"key": "val"})
-Evaluated: MapLiteral @ org-dartlang-testcase:///const_functions_map.dart:11:17 -> MapConstant(const <Object, Object>{"key": 2})
-Evaluated: MapLiteral @ org-dartlang-testcase:///const_functions_map.dart:13:17 -> MapConstant(const <Object, Object>{"key": 2})
-Evaluated: MapLiteral @ org-dartlang-testcase:///const_functions_map.dart:15:13 -> MapConstant(const <String, int>{"key1": 2, "key2": 3, "key3": 4})
-Evaluated: StaticGet @ org-dartlang-testcase:///const_functions_map.dart:16:17 -> MapConstant(const <String, int>{"key1": 2, "key2": 3, "key3": 4})
-Evaluated: StaticGet @ org-dartlang-testcase:///const_functions_map.dart:17:17 -> MapConstant(const <String, int>{"key1": 2, "key2": 3, "key3": 4})
-Evaluated: StaticGet @ org-dartlang-testcase:///const_functions_map.dart:18:17 -> MapConstant(const <String, int>{"key1": 2, "key2": 3, "key3": 4})
+Evaluated: MapLiteral @ org-dartlang-testcase:///const_functions_map.ray:9:17 -> MapConstant(const <Object, Object>{"key": "val"})
+Evaluated: MapLiteral @ org-dartlang-testcase:///const_functions_map.ray:11:17 -> MapConstant(const <Object, Object>{"key": 2})
+Evaluated: MapLiteral @ org-dartlang-testcase:///const_functions_map.ray:13:17 -> MapConstant(const <Object, Object>{"key": 2})
+Evaluated: MapLiteral @ org-dartlang-testcase:///const_functions_map.ray:15:13 -> MapConstant(const <String, int>{"key1": 2, "key2": 3, "key3": 4})
+Evaluated: StaticGet @ org-dartlang-testcase:///const_functions_map.ray:16:17 -> MapConstant(const <String, int>{"key1": 2, "key2": 3, "key3": 4})
+Evaluated: StaticGet @ org-dartlang-testcase:///const_functions_map.ray:17:17 -> MapConstant(const <String, int>{"key1": 2, "key2": 3, "key3": 4})
+Evaluated: StaticGet @ org-dartlang-testcase:///const_functions_map.ray:18:17 -> MapConstant(const <String, int>{"key1": 2, "key2": 3, "key3": 4})
 Extra constant evaluation: evaluated: 14, effectively constant: 7

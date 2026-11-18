@@ -1,8 +1,8 @@
 library;
 import self as self;
 
-import "org-dartlang-testcase:///show_hide_lib1.dart" show ShownExtension1;
-import "org-dartlang-testcase:///show_hide_lib2.dart" hide HiddenExtension2;
+import "org-dartlang-testcase:///show_hide_lib1.ray" show ShownExtension1;
+import "org-dartlang-testcase:///show_hide_lib2.ray" hide HiddenExtension2;
 
 static method test() → dynamic
   ;

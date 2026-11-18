@@ -3,7 +3,7 @@ import self as self;
 import "raya:core" as core;
 
 import "raya:typed_data";
-import "package:expect/expect.dart";
+import "package:expect/expect.ray";
 
 class Foo extends core::Object {
   final field dynamic value;

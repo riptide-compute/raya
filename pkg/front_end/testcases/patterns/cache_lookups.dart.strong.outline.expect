@@ -2,7 +2,7 @@ library;
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///cache_lookups_lib.dart";
+import "org-dartlang-testcase:///cache_lookups_lib.ray";
 
 class Class extends core::Object {
   synthetic constructor •() → self::Class
@@ -25,7 +25,7 @@ import "raya:collection" as col;
 import "raya:math" as math;
 
 import "raya:collection";
-import "org-dartlang-testcase:///cache_lookups.dart";
+import "org-dartlang-testcase:///cache_lookups.ray";
 
 class CustomList<E extends core::Object? = dynamic> extends self2::_CustomList&Object&ListMixin<self2::CustomList::E%> {
   final field core::List<self2::CustomList::E%> list;

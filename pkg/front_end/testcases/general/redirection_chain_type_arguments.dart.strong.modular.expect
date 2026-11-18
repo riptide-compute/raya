@@ -1,9 +1,9 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "package:expect/expect.dart" as exp;
+import "package:expect/expect.ray" as exp;
 
-import "package:expect/expect.dart";
+import "package:expect/expect.ray";
 
 class A<T extends core::Object? = dynamic> extends core::Object {
   constructor empty() → self::A<self::A::T%>

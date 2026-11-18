@@ -1,4 +1,4 @@
-package:analyzer/analysis_rule/analysis_rule.dart:
+package:analyzer/analysis_rule/analysis_rule.ray:
   AbstractAnalysisRule (class extends Object, sealed (immediate subtypes: AnalysisRule, MultiAnalysisRule)):
     canUseParsedResult (getter: bool)
     description (getter: String)
@@ -28,7 +28,7 @@ package:analyzer/analysis_rule/analysis_rule.dart:
   RemovedAnalysisRule (class extends MultiAnalysisRule, final):
     new (constructor: RemovedAnalysisRule Function({required String description, required String name, String? replacedBy, Version? since}))
     diagnosticCodes (getter: List<DiagnosticCode>)
-package:analyzer/analysis_rule/pubspec.dart:
+package:analyzer/analysis_rule/pubspec.ray:
   PubspecDependency (class extends Object, abstract):
     new (constructor: PubspecDependency Function())
     git (getter: PubspecGitRepo?)
@@ -84,7 +84,7 @@ package:analyzer/analysis_rule/pubspec.dart:
     visitPackageName (method: T? Function(PubspecEntry))
     visitPackageRepository (method: T? Function(PubspecEntry))
     visitPackageVersion (method: T? Function(PubspecEntry))
-package:analyzer/analysis_rule/rule_context.dart:
+package:analyzer/analysis_rule/rule_context.ray:
   RuleContext (class extends Object, abstract):
     new (constructor: RuleContext Function())
     allUnits (getter: List<RuleContextUnit>)
@@ -103,7 +103,7 @@ package:analyzer/analysis_rule/rule_context.dart:
     diagnosticReporter (getter: DiagnosticReporter)
     file (getter: File)
     unit (getter: CompilationUnit)
-package:analyzer/analysis_rule/rule_state.dart:
+package:analyzer/analysis_rule/rule_state.ray:
   dart2_12 (static getter: Version)
   dart3 (static getter: Version)
   dart3_3 (static getter: Version)
@@ -122,7 +122,7 @@ package:analyzer/analysis_rule/rule_state.dart:
     label (getter: String)
     replacedBy (getter: String?)
     since (getter: Version?)
-package:analyzer/analysis_rule/rule_visitor_registry.dart:
+package:analyzer/analysis_rule/rule_visitor_registry.ray:
   RuleVisitorRegistry (class extends Object, abstract):
     new (constructor: RuleVisitorRegistry Function())
     addAdjacentStrings (method: void Function(AbstractAnalysisRule, AstVisitor<dynamic>))
@@ -309,7 +309,7 @@ package:analyzer/analysis_rule/rule_visitor_registry.dart:
     addWithClause (method: void Function(AbstractAnalysisRule, AstVisitor<dynamic>))
     addYieldStatement (method: void Function(AbstractAnalysisRule, AstVisitor<dynamic>))
     afterLibrary (method: void Function(AbstractAnalysisRule, void Function()))
-package:analyzer/dart/analysis/analysis_context.dart:
+package:analyzer/dart/analysis/analysis_context.ray:
   AnalysisContext (class extends Object, abstract):
     new (constructor: AnalysisContext Function())
     contextRoot (getter: ContextRoot)
@@ -318,13 +318,13 @@ package:analyzer/dart/analysis/analysis_context.dart:
     applyPendingFileChanges (method: Future<List<String>> Function())
     changeFile (method: void Function(String))
     getAnalysisOptionsForFile (method: AnalysisOptions Function(File))
-package:analyzer/dart/analysis/analysis_context_collection.dart:
+package:analyzer/dart/analysis/analysis_context_collection.ray:
   AnalysisContextCollection (class extends Object, abstract):
     new (constructor: AnalysisContextCollection Function({required List<String> includedPaths, ResourceProvider? resourceProvider, String? sdkPath}))
     contexts (getter: List<AnalysisContext>)
     contextFor (method: AnalysisContext Function(String))
     dispose (method: Future<void> Function())
-package:analyzer/dart/analysis/analysis_options.dart:
+package:analyzer/dart/analysis/analysis_options.ray:
   AnalysisOptions (class extends Object, abstract):
     new (constructor: AnalysisOptions Function())
     chromeOsManifestChecks (getter: bool)
@@ -341,7 +341,7 @@ package:analyzer/dart/analysis/analysis_options.dart:
     strictRawTypes (getter: bool)
     warning (getter: bool)
     isLintEnabled (method: bool Function(String))
-package:analyzer/dart/analysis/code_style_options.dart:
+package:analyzer/dart/analysis/code_style_options.ray:
   CodeStyleOptions (class extends Object, abstract):
     new (constructor: CodeStyleOptions Function())
     addTrailingCommas (getter: bool)
@@ -362,7 +362,7 @@ package:analyzer/dart/analysis/code_style_options.dart:
     usePackageUris (getter: bool)
     useRelativeUris (getter: bool)
     preferredQuoteForUris (method: String Function(Iterable<NamespaceDirective>))
-package:analyzer/dart/analysis/context_root.dart:
+package:analyzer/dart/analysis/context_root.ray:
   ContextRoot (class extends Object, abstract):
     new (constructor: ContextRoot Function())
     excluded (getter: List<Resource>)
@@ -376,13 +376,13 @@ package:analyzer/dart/analysis/context_root.dart:
     workspace (getter: Workspace)
     analyzedFiles (method: Iterable<String> Function())
     isAnalyzed (method: bool Function(String))
-package:analyzer/dart/analysis/declared_variables.dart:
+package:analyzer/dart/analysis/declared_variables.ray:
   DeclaredVariables (class extends Object):
     new (constructor: DeclaredVariables Function())
     fromMap (constructor: DeclaredVariables Function(Map<String, String>))
     variableNames (getter: Iterable<String>)
     get (method: String? Function(String))
-package:analyzer/dart/analysis/features.dart:
+package:analyzer/dart/analysis/features.ray:
   Feature (class extends Object, abstract):
     anonymous_methods (static getter: ExperimentalFeature, experimental)
     augmentations (static getter: ExperimentalFeature)
@@ -439,7 +439,7 @@ package:analyzer/dart/analysis/features.dart:
     future (static getter: FeatureStatus)
     provisional (static getter: FeatureStatus)
     values (static getter: List<FeatureStatus>)
-package:analyzer/dart/analysis/formatter_options.dart:
+package:analyzer/dart/analysis/formatter_options.ray:
   FormatterOptions (class extends Object, final):
     new (constructor: FormatterOptions Function({int? pageWidth, TrailingCommas? trailingCommas}))
     pageWidth (getter: int?)
@@ -448,7 +448,7 @@ package:analyzer/dart/analysis/formatter_options.dart:
     automate (static getter: TrailingCommas)
     preserve (static getter: TrailingCommas)
     values (static getter: List<TrailingCommas>)
-package:analyzer/dart/analysis/results.dart:
+package:analyzer/dart/analysis/results.ray:
   AnalysisResult (class extends Object, abstract):
     new (constructor: AnalysisResult Function())
     session (getter: AnalysisSession)
@@ -544,7 +544,7 @@ package:analyzer/dart/analysis/results.dart:
   UriOfExternalLibraryResult (class extends Object implements InvalidResult, SomeParsedLibraryResult, SomeResolvedLibraryResult):
     new (constructor: UriOfExternalLibraryResult Function())
   AnalysisResultWithErrors (type alias for AnalysisResultWithDiagnostics, deprecated)
-package:analyzer/dart/analysis/session.dart:
+package:analyzer/dart/analysis/session.ray:
   AnalysisSession (class extends Object, abstract):
     new (constructor: AnalysisSession Function())
     analysisContext (getter: AnalysisContext)
@@ -564,16 +564,16 @@ package:analyzer/dart/analysis/session.dart:
     getUnitElement (method: Future<SomeUnitElementResult> Function(String))
   InconsistentAnalysisException (class extends AnalysisException):
     new (constructor: InconsistentAnalysisException Function())
-package:analyzer/dart/analysis/uri_converter.dart:
+package:analyzer/dart/analysis/uri_converter.ray:
   UriConverter (class extends Object, abstract):
     new (constructor: UriConverter Function())
     pathToUri (method: Uri? Function(String, {String? containingPath}))
     uriToPath (method: String? Function(Uri))
-package:analyzer/dart/analysis/utilities.dart:
+package:analyzer/dart/analysis/utilities.ray:
   parseFile (function: ParseStringResult Function({required FeatureSet featureSet, required String path, ResourceProvider? resourceProvider, bool throwIfDiagnostics}))
   parseString (function: ParseStringResult Function({required String content, FeatureSet? featureSet, String? path, bool throwIfDiagnostics}))
   resolveFile (function: Future<SomeResolvedUnitResult> Function({required String path, ResourceProvider? resourceProvider}))
-package:analyzer/dart/ast/ast.dart:
+package:analyzer/dart/ast/ast.ray:
   AdjacentStrings (class extends Object implements StringLiteral, abstract, final):
     strings (getter: NodeList<StringLiteral>)
   AnnotatedNode (class extends Object implements AstNode, abstract, final):
@@ -1797,7 +1797,7 @@ package:analyzer/dart/ast/ast.dart:
     semicolon (getter: Token)
     star (getter: Token?)
     yieldKeyword (getter: Token)
-package:analyzer/dart/ast/doc_comment.dart:
+package:analyzer/dart/ast/doc_comment.ray:
   BlockDocDirective (class extends Object implements DocDirective, final):
     new (constructor: BlockDocDirective Function(DocDirectiveTag, DocDirectiveTag?))
     closingTag (getter: DocDirectiveTag?)
@@ -1879,7 +1879,7 @@ package:analyzer/dart/ast/doc_comment.dart:
     new (constructor: SimpleDocDirective Function(DocDirectiveTag))
     tag (getter: DocDirectiveTag)
     type (getter: DocDirectiveType)
-package:analyzer/dart/ast/precedence.dart:
+package:analyzer/dart/ast/precedence.ray:
   PatternPrecedence (class extends Object):
     logicalAnd (static getter: PatternPrecedence)
     logicalOr (static getter: PatternPrecedence)
@@ -1918,14 +1918,14 @@ package:analyzer/dart/ast/precedence.dart:
     == (method: bool Function(Object))
     > (method: bool Function(Precedence))
     >= (method: bool Function(Precedence))
-package:analyzer/dart/ast/syntactic_entity.dart:
+package:analyzer/dart/ast/syntactic_entity.ray:
   SyntacticEntity (class extends Object, abstract):
     new (constructor: SyntacticEntity Function())
     end (getter: int)
     length (getter: int)
     offset (getter: int)
     sourceRange (getter: SourceRange)
-package:analyzer/dart/ast/token.dart:
+package:analyzer/dart/ast/token.ray:
   CommentToken (class extends StringToken):
     new (constructor: CommentToken Function(TokenType, String, int))
     parent (getter: SimpleToken?)
@@ -2173,7 +2173,7 @@ package:analyzer/dart/ast/token.dart:
     precedence (getter: int)
     stringValue (getter: String?)
     toString (method: String Function())
-package:analyzer/dart/ast/visitor.dart:
+package:analyzer/dart/ast/visitor.ray:
   BreadthFirstVisitor (class<R> extends GeneralizingAstVisitor<R>):
     new (constructor: BreadthFirstVisitor<R> Function())
     visitAllNodes (method: void Function(AstNode))
@@ -3329,7 +3329,7 @@ package:analyzer/dart/ast/visitor.dart:
     visitWildcardPattern (method: R? Function(WildcardPattern))
     visitWithClause (method: R? Function(WithClause))
     visitYieldStatement (method: R? Function(YieldStatement))
-package:analyzer/dart/constant/value.dart:
+package:analyzer/dart/constant/value.ray:
   ConstructorInvocation (class extends Object, abstract):
     new (constructor: ConstructorInvocation Function())
     constructor (getter: ConstructorElement)
@@ -3356,7 +3356,7 @@ package:analyzer/dart/constant/value.dart:
     toSymbolValue (method: String? Function())
     toTypeValue (method: DartType? Function())
     toTypeValueNotExtensionTypeErased (method: DartType? Function(), experimental)
-package:analyzer/dart/element/element.dart:
+package:analyzer/dart/element/element.ray:
   BindPatternVariableElement (class extends Object implements PatternVariableElement, abstract):
     new (constructor: BindPatternVariableElement Function())
     firstFragment (getter: BindPatternVariableFragment)
@@ -4200,13 +4200,13 @@ package:analyzer/dart/element/element.dart:
     element (getter: VariableElement)
     nextFragment (getter: VariableFragment?)
     previousFragment (getter: VariableFragment?)
-package:analyzer/dart/element/nullability_suffix.dart:
+package:analyzer/dart/element/nullability_suffix.ray:
   NullabilitySuffix (enum):
     none (static getter: NullabilitySuffix)
     question (static getter: NullabilitySuffix)
     star (static getter: NullabilitySuffix)
     values (static getter: List<NullabilitySuffix>)
-package:analyzer/dart/element/scope.dart:
+package:analyzer/dart/element/scope.ray:
   Scope (class extends Object, abstract):
     new (constructor: Scope Function())
     lookup (method: ScopeLookupResult Function(String))
@@ -4214,7 +4214,7 @@ package:analyzer/dart/element/scope.dart:
     new (constructor: ScopeLookupResult Function())
     getter (getter: Element?)
     setter (getter: Element?)
-package:analyzer/dart/element/type.dart:
+package:analyzer/dart/element/type.ray:
   DartType (class extends Object, abstract):
     new (constructor: DartType Function())
     alias (getter: InstantiatedTypeAliasElement?)
@@ -4311,7 +4311,7 @@ package:analyzer/dart/element/type.dart:
   VoidType (class extends Object implements DartType, abstract):
     new (constructor: VoidType Function())
     element (getter: Null)
-package:analyzer/dart/element/type_provider.dart:
+package:analyzer/dart/element/type_provider.ray:
   TypeProvider (class extends Object, abstract):
     new (constructor: TypeProvider Function())
     boolElement (getter: ClassElement)
@@ -4368,7 +4368,7 @@ package:analyzer/dart/element/type_provider.dart:
     mapType (method: InterfaceType Function(DartType, DartType))
     setType (method: InterfaceType Function(DartType))
     streamType (method: InterfaceType Function(DartType))
-package:analyzer/dart/element/type_system.dart:
+package:analyzer/dart/element/type_system.ray:
   TypeSystem (class extends Object, abstract):
     new (constructor: TypeSystem Function())
     flatten (method: DartType Function(DartType))
@@ -4386,7 +4386,7 @@ package:analyzer/dart/element/type_system.dart:
     leastUpperBound (method: DartType Function(DartType, DartType))
     promoteToNonNull (method: DartType Function(DartType))
     resolveToBound (method: DartType Function(DartType))
-package:analyzer/dart/element/type_visitor.dart:
+package:analyzer/dart/element/type_visitor.ray:
   TypeVisitor (class<R> extends Object, abstract):
     new (constructor: TypeVisitor<R> Function())
     visitDynamicType (method: R Function(DynamicType))
@@ -4429,7 +4429,7 @@ package:analyzer/dart/element/type_visitor.dart:
     visitRecordType (method: R Function(RecordType, A))
     visitTypeParameterType (method: R Function(TypeParameterType, A))
     visitVoidType (method: R Function(VoidType, A))
-package:analyzer/dart/element/visitor2.dart:
+package:analyzer/dart/element/visitor2.ray:
   GeneralizingElementVisitor2 (class<R> extends Object implements ElementVisitor2<R>):
     new (constructor: GeneralizingElementVisitor2<R> Function())
     visitClassElement (method: R? Function(ClassElement))
@@ -4539,9 +4539,9 @@ package:analyzer/dart/element/visitor2.dart:
     visitTopLevelVariableElement (method: R? Function(TopLevelVariableElement))
     visitTypeAliasElement (method: R? Function(TypeAliasElement))
     visitTypeParameterElement (method: R? Function(TypeParameterElement))
-package:analyzer/dart/sdk/build_sdk_summary.dart:
+package:analyzer/dart/sdk/build_sdk_summary.ray:
   buildSdkSummary (function: Future<Uint8List> Function({String? embedderYamlPath, required ResourceProvider resourceProvider, required String sdkPath}))
-package:analyzer/diagnostic/diagnostic.dart:
+package:analyzer/diagnostic/diagnostic.ray:
   Diagnostic (class extends Object):
     forValues (constructor: Diagnostic Function({List<DiagnosticMessage> contextMessages, String? correctionMessage, required DiagnosticCode diagnosticCode, required int length, required String message, required int offset, required Source source}))
     tmp (constructor: Diagnostic Function({List<Object?> arguments, List<DiagnosticMessage> contextMessages, required DiagnosticCode diagnosticCode, required int length, required int offset, required Source source}))
@@ -4571,7 +4571,7 @@ package:analyzer/diagnostic/diagnostic.dart:
     info (static getter: Severity)
     values (static getter: List<Severity>)
     warning (static getter: Severity)
-package:analyzer/error/error.dart:
+package:analyzer/error/error.ray:
   diagnosticCodeValues (static getter: List<DiagnosticCode>)
   errorCodeValues (static getter: List<DiagnosticCode>, deprecated)
   errorCodeByUniqueName (function: DiagnosticCode? Function(String))
@@ -4632,7 +4632,7 @@ package:analyzer/error/error.dart:
     url (getter: String?)
     == (method: bool Function(Object))
   AnalysisError (type alias for Diagnostic, deprecated)
-package:analyzer/error/listener.dart:
+package:analyzer/error/listener.ray:
   BooleanDiagnosticListener (class extends Object implements DiagnosticListener):
     new (constructor: BooleanDiagnosticListener Function())
     errorReported (getter: bool)
@@ -4660,7 +4660,7 @@ package:analyzer/error/listener.dart:
     diagnostics (getter: List<Diagnostic>)
     onDiagnostic (method: void Function(Diagnostic))
   ErrorReporter (type alias for DiagnosticReporter, deprecated)
-package:analyzer/exception/exception.dart:
+package:analyzer/exception/exception.ray:
   AnalysisException (class extends Object implements Exception):
     new (constructor: AnalysisException Function([String, CaughtException?]))
     cause (getter: CaughtException?)
@@ -4678,7 +4678,7 @@ package:analyzer/exception/exception.dart:
   SilentException (class extends CaughtException):
     new (constructor: SilentException Function(String, Object, StackTrace))
     wrapInMessage (constructor: SilentException Function(String, CaughtException))
-package:analyzer/file_system/file_system.dart:
+package:analyzer/file_system/file_system.ray:
   File (class extends Object implements Resource, abstract):
     new (constructor: File Function())
     lengthSync (getter: int)
@@ -4744,7 +4744,7 @@ package:analyzer/file_system/file_system.dart:
   FolderExtension (extension on Folder):
     withAncestors (getter: Iterable<Folder>)
     relativeIfContains (method: String? Function(String))
-package:analyzer/file_system/memory_file_system.dart:
+package:analyzer/file_system/memory_file_system.ray:
   MemoryResourceProvider (class extends Object implements ResourceProvider):
     new (constructor: MemoryResourceProvider Function({Context? context, Duration? delayWatcherInitialization}))
     delayWatcherInitialization (getter: Duration?)
@@ -4766,7 +4766,7 @@ package:analyzer/file_system/memory_file_system.dart:
     newFolder (method: Folder Function(String))
     newLink (method: void Function(String, String))
     writeOn (method: void Function(StringSink))
-package:analyzer/file_system/overlay_file_system.dart:
+package:analyzer/file_system/overlay_file_system.ray:
   OverlayResourceProvider (class extends Object implements ResourceProvider):
     new (constructor: OverlayResourceProvider Function(ResourceProvider))
     baseProvider (getter: ResourceProvider)
@@ -4779,7 +4779,7 @@ package:analyzer/file_system/overlay_file_system.dart:
     hasOverlay (method: bool Function(String))
     removeOverlay (method: bool Function(String))
     setOverlay (method: void Function(String, {required String content, required int modificationStamp}))
-package:analyzer/file_system/physical_file_system.dart:
+package:analyzer/file_system/physical_file_system.ray:
   PhysicalResourceProvider (class extends Object implements ResourceProvider):
     INSTANCE (static getter: PhysicalResourceProvider)
     new (constructor: PhysicalResourceProvider Function({String? stateLocation}))
@@ -4789,13 +4789,13 @@ package:analyzer/file_system/physical_file_system.dart:
     getLink (method: Link Function(String))
     getResource (method: Resource Function(String))
     getStateLocation (method: Folder? Function(String))
-package:analyzer/instrumentation/file_instrumentation.dart:
+package:analyzer/instrumentation/file_instrumentation.ray:
   FileInstrumentationLogger (class extends Object implements InstrumentationLogger):
     new (constructor: FileInstrumentationLogger Function(String))
     filePath (getter: String)
     log (method: void Function(String))
     shutdown (method: Future<dynamic> Function())
-package:analyzer/instrumentation/instrumentation.dart:
+package:analyzer/instrumentation/instrumentation.ray:
   InstrumentationLogAdapter (class extends Object implements InstrumentationService):
     TAG_ERROR (static getter: String)
     TAG_EXCEPTION (static getter: String)
@@ -4898,20 +4898,20 @@ package:analyzer/instrumentation/instrumentation.dart:
     pluginId (getter: String)
     version (getter: String?)
     addToFields (method: void Function(List<String>))
-package:analyzer/instrumentation/log_adapter.dart:
+package:analyzer/instrumentation/log_adapter.ray:
   InstrumentationLogAdapter (see above)
-package:analyzer/instrumentation/logger.dart:
+package:analyzer/instrumentation/logger.ray:
   InstrumentationLogger (see above)
-package:analyzer/instrumentation/multicast_service.dart:
+package:analyzer/instrumentation/multicast_service.ray:
   MulticastInstrumentationService (see above)
-package:analyzer/instrumentation/noop_service.dart:
+package:analyzer/instrumentation/noop_service.ray:
   NoopInstrumentationService (see above)
-package:analyzer/instrumentation/plugin_data.dart:
+package:analyzer/instrumentation/plugin_data.ray:
   PluginData (see above)
-package:analyzer/instrumentation/service.dart:
+package:analyzer/instrumentation/service.ray:
   InstrumentationService (see above)
   InstrumentationServiceAttachment (see above)
-package:analyzer/source/error_processor.dart:
+package:analyzer/source/error_processor.ray:
   severityMap (static getter: Map<String, DiagnosticSeverity>)
   ErrorConfig (class extends Object):
     new (constructor: ErrorConfig Function(YamlNode?))
@@ -4925,7 +4925,7 @@ package:analyzer/source/error_processor.dart:
     severity (getter: DiagnosticSeverity?)
     appliesTo (method: bool Function(Diagnostic))
     toString (method: String Function())
-package:analyzer/source/file_source.dart:
+package:analyzer/source/file_source.ray:
   FileSource (class extends Source):
     new (constructor: FileSource Function(File, [Uri?]))
     contents (getter: TimestampedData<String>)
@@ -4939,7 +4939,7 @@ package:analyzer/source/file_source.dart:
     == (method: bool Function(Object))
     exists (method: bool Function())
     toString (method: String Function())
-package:analyzer/source/line_info.dart:
+package:analyzer/source/line_info.ray:
   CharacterLocation (class extends Object):
     new (constructor: CharacterLocation Function(int, int))
     columnNumber (getter: int)
@@ -4957,7 +4957,7 @@ package:analyzer/source/line_info.dart:
     getOffsetOfLineAfter (method: int Function(int))
     lineNumberDifference (method: int Function(int, int))
     onSameLine (method: bool Function(int, int))
-package:analyzer/source/source.dart:
+package:analyzer/source/source.ray:
   Source (class extends Object, abstract):
     new (constructor: Source Function())
     contents (getter: TimestampedData<String>)
@@ -4967,7 +4967,7 @@ package:analyzer/source/source.dart:
     uri (getter: Uri)
     == (method: bool Function(Object))
     exists (method: bool Function())
-package:analyzer/source/source_range.dart:
+package:analyzer/source/source_range.ray:
   SourceRange (class extends Object):
     EMPTY (static getter: SourceRange)
     new (constructor: SourceRange Function(int, int))
@@ -4988,12 +4988,12 @@ package:analyzer/source/source_range.dart:
     intersects (method: bool Function(SourceRange?))
     startsIn (method: bool Function(SourceRange))
     toString (method: String Function())
-package:analyzer/source/timestamped_data.dart:
+package:analyzer/source/timestamped_data.ray:
   TimestampedData (class<E> extends Object):
     new (constructor: TimestampedData<E> Function(int, E))
     data (getter: E)
     modificationTime (getter: int)
-package:analyzer/src/dart/analysis/experiments_impl.dart:
+package:analyzer/src/dart/analysis/experiments_impl.ray:
   ExperimentalFeature (class extends Object implements Feature):
     new (constructor: ExperimentalFeature Function({List<String> channels, required String documentation, required String enableString, required Version? experimentalReleaseVersion, required int index, required bool isEnabledByDefault, required bool isExpired, required Version? releaseVersion}))
     channels (getter: List<String>)
@@ -5009,11 +5009,11 @@ package:analyzer/src/dart/analysis/experiments_impl.dart:
     status (getter: FeatureStatus)
     stringForValue (method: String Function(bool))
     toString (method: String Function())
-package:analyzer/src/dart/ast/ast.dart:
+package:analyzer/src/dart/ast/ast.ray:
   AttemptedConstantEvaluationResult (class extends Object, final):
     diagnostics (getter: List<Diagnostic>)
     value (getter: DartObject?)
-package:analyzer/src/dart/resolver/scope.dart:
+package:analyzer/src/dart/resolver/scope.ray:
   Namespace (class extends Object):
     EMPTY (static getter: Namespace)
     EMPTY= (static setter: Namespace)
@@ -5021,16 +5021,16 @@ package:analyzer/src/dart/resolver/scope.dart:
     definedNames2 (getter: Map<String, Element>)
     get2 (method: Element? Function(String))
     getPrefixed2 (method: Element? Function(String, String))
-package:analyzer/src/workspace/workspace.dart:
+package:analyzer/src/workspace/workspace.ray:
   Workspace (non-public)
-package:analyzer/utilities/extensions/element.dart:
+package:analyzer/utilities/extensions/element.ray:
   LibraryElement2Extension (extension on LibraryElement):
     exportedExtensions (getter: Iterable<ExtensionElement>)
-package:analyzer/utilities/extensions/uri.dart:
+package:analyzer/utilities/extensions/uri.ray:
   UriExtension (extension on Uri):
     isImplementation (getter: bool)
     isSamePackageAs (method: bool Function(Uri))
-package:analyzer/workspace/workspace.dart:
+package:analyzer/workspace/workspace.ray:
   WorkspacePackage (class extends Object, abstract):
     new (constructor: WorkspacePackage Function())
     canHavePublicApi (getter: bool)
@@ -5063,7 +5063,7 @@ raya:core:
   int (referenced)
 raya:typed_data:
   Uint8List (referenced)
-package:_fe_analyzer_shared/src/scanner/token.dart:
+package:_fe_analyzer_shared/src/scanner/token.ray:
   KeywordStyle (enum):
     builtIn (static getter: KeywordStyle)
     pseudo (static getter: KeywordStyle)
@@ -5112,13 +5112,13 @@ package:_fe_analyzer_shared/src/scanner/token.dart:
     isIdentifier (getter: bool)
     lexeme (getter: String)
     value (method: String Function())
-package:path/src/context.dart:
+package:path/src/context.ray:
   Context (referenced)
-package:pub_semver/src/version.dart:
+package:pub_semver/src/version.ray:
   Version (referenced)
-package:source_span/src/span.dart:
+package:source_span/src/span.ray:
   SourceSpan (referenced)
-package:watcher/src/watch_event.dart:
+package:watcher/src/watch_event.ray:
   WatchEvent (referenced)
-package:yaml/src/yaml_node.dart:
+package:yaml/src/yaml_node.ray:
   YamlNode (referenced)

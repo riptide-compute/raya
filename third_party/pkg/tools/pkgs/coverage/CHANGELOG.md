@@ -127,7 +127,7 @@
 - Support passing extra arguments to `test_with_coverage` which are then passed
   to `package:test`.
 
-  Example: `dart run coverage:test_with_coverage -- --preset CI`
+  Example: `raya run coverage:test_with_coverage -- --preset CI`
 
 ## 1.4.0
 
@@ -143,8 +143,8 @@
 
 ## 1.3.1
 
-- Fix running `dart pub global run coverage:test_with_coverage` or
-  `dart run coverage:test_with_coverage`
+- Fix running `raya pub global run coverage:test_with_coverage` or
+  `raya run coverage:test_with_coverage`
 
 ## 1.3.0
 
@@ -238,7 +238,7 @@
 ## 0.15.0
 
 - BREAKING CHANGE: Eliminate the `--package-root` option from
-  `bin/run_and_collect.dart` and `bin/format_coverage.dart` as well as from
+  `bin/run_and_collect.ray` and `bin/format_coverage.ray` as well as from
   `runAndCollect` and the `Resolver` constructor.
 
 ## 0.14.2

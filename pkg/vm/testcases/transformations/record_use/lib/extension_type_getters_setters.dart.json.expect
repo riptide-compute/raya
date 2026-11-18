@@ -27,7 +27,7 @@
           "name": "staticGetter"
         }
       ],
-      "uri": "package:record_use_test/extension_type_getters_setters.dart"
+      "uri": "package:record_use_test/extension_type_getters_setters.ray"
     },
     {
       "path": [
@@ -43,7 +43,7 @@
           "name": "instanceGetter"
         }
       ],
-      "uri": "package:record_use_test/extension_type_getters_setters.dart"
+      "uri": "package:record_use_test/extension_type_getters_setters.ray"
     },
     {
       "path": [
@@ -59,7 +59,7 @@
           "name": "instanceSetter"
         }
       ],
-      "uri": "package:record_use_test/extension_type_getters_setters.dart"
+      "uri": "package:record_use_test/extension_type_getters_setters.ray"
     },
     {
       "path": [
@@ -75,7 +75,7 @@
           "name": "staticSetter"
         }
       ],
-      "uri": "package:record_use_test/extension_type_getters_setters.dart"
+      "uri": "package:record_use_test/extension_type_getters_setters.ray"
     }
   ],
   "loading_units": [

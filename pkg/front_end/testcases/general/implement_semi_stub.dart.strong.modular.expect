@@ -2,129 +2,129 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/implement_semi_stub.dart:52:23: Error: The parameter 'a' of the method 'Class1.method1' has type 'double', which does not match the corresponding type, 'int', in the overridden method, 'Class.method1'.
+// pkg/front_end/testcases/general/implement_semi_stub.ray:52:23: Error: The parameter 'a' of the method 'Class1.method1' has type 'double', which does not match the corresponding type, 'int', in the overridden method, 'Class.method1'.
 // Change to a supertype of 'int', or, for a covariant parameter, a subtype.
 //   void method1(double a) {} // error
 //                       ^
-// pkg/front_end/testcases/general/implement_semi_stub.dart:39:8: Context: This is the overridden method ('method1').
+// pkg/front_end/testcases/general/implement_semi_stub.ray:39:8: Context: This is the overridden method ('method1').
 //   void method1(covariant int a);
 //        ^
 //
-// pkg/front_end/testcases/general/implement_semi_stub.dart:53:23: Error: The parameter 'b' of the method 'Class1.method2' has type 'double', which does not match the corresponding type, 'int', in the overridden method, 'Super.method2'.
+// pkg/front_end/testcases/general/implement_semi_stub.ray:53:23: Error: The parameter 'b' of the method 'Class1.method2' has type 'double', which does not match the corresponding type, 'int', in the overridden method, 'Super.method2'.
 // Change to a supertype of 'int', or, for a covariant parameter, a subtype.
 //   void method2(double b) {} // error
 //                       ^
-// pkg/front_end/testcases/general/implement_semi_stub.dart:7:8: Context: This is the overridden method ('method2').
+// pkg/front_end/testcases/general/implement_semi_stub.ray:7:8: Context: This is the overridden method ('method2').
 //   void method2(int b) {}
 //        ^
 //
-// pkg/front_end/testcases/general/implement_semi_stub.dart:54:23: Error: The parameter 'a' of the method 'Class1.method3' has type 'double', which does not match the corresponding type, 'int', in the overridden method, 'Class.method3'.
+// pkg/front_end/testcases/general/implement_semi_stub.ray:54:23: Error: The parameter 'a' of the method 'Class1.method3' has type 'double', which does not match the corresponding type, 'int', in the overridden method, 'Class.method3'.
 // Change to a supertype of 'int', or, for a covariant parameter, a subtype.
 //   void method3(double a, double b) {} // error
 //                       ^
-// pkg/front_end/testcases/general/implement_semi_stub.dart:41:8: Context: This is the overridden method ('method3').
+// pkg/front_end/testcases/general/implement_semi_stub.ray:41:8: Context: This is the overridden method ('method3').
 //   void method3(covariant int a, num b);
 //        ^
 //
-// pkg/front_end/testcases/general/implement_semi_stub.dart:54:33: Error: The parameter 'b' of the method 'Class1.method3' has type 'double', which does not match the corresponding type, 'int', in the overridden method, 'Super.method3'.
+// pkg/front_end/testcases/general/implement_semi_stub.ray:54:33: Error: The parameter 'b' of the method 'Class1.method3' has type 'double', which does not match the corresponding type, 'int', in the overridden method, 'Super.method3'.
 // Change to a supertype of 'int', or, for a covariant parameter, a subtype.
 //   void method3(double a, double b) {} // error
 //                                 ^
-// pkg/front_end/testcases/general/implement_semi_stub.dart:8:8: Context: This is the overridden method ('method3').
+// pkg/front_end/testcases/general/implement_semi_stub.ray:8:8: Context: This is the overridden method ('method3').
 //   void method3(num a, int b) {}
 //        ^
 //
-// pkg/front_end/testcases/general/implement_semi_stub.dart:55:33: Error: The parameter 'a' of the method 'Class1.method4' has type 'double', which does not match the corresponding type, 'num', in the overridden method, 'Super.method4'.
+// pkg/front_end/testcases/general/implement_semi_stub.ray:55:33: Error: The parameter 'a' of the method 'Class1.method4' has type 'double', which does not match the corresponding type, 'num', in the overridden method, 'Super.method4'.
 // Change to a supertype of 'num', or, for a covariant parameter, a subtype.
 //   void method4({required double a}) {} // error
 //                                 ^
-// pkg/front_end/testcases/general/implement_semi_stub.dart:9:8: Context: This is the overridden method ('method4').
+// pkg/front_end/testcases/general/implement_semi_stub.ray:9:8: Context: This is the overridden method ('method4').
 //   void method4({required num a}) {}
 //        ^
 //
-// pkg/front_end/testcases/general/implement_semi_stub.dart:56:33: Error: The parameter 'b' of the method 'Class1.method5' has type 'double', which does not match the corresponding type, 'int', in the overridden method, 'Super.method5'.
+// pkg/front_end/testcases/general/implement_semi_stub.ray:56:33: Error: The parameter 'b' of the method 'Class1.method5' has type 'double', which does not match the corresponding type, 'int', in the overridden method, 'Super.method5'.
 // Change to a supertype of 'int', or, for a covariant parameter, a subtype.
 //   void method5({required double b}) {} // error
 //                                 ^
-// pkg/front_end/testcases/general/implement_semi_stub.dart:10:8: Context: This is the overridden method ('method5').
+// pkg/front_end/testcases/general/implement_semi_stub.ray:10:8: Context: This is the overridden method ('method5').
 //   void method5({required int b}) {}
 //        ^
 //
-// pkg/front_end/testcases/general/implement_semi_stub.dart:58:23: Error: The parameter 'a' of the method 'Class1.method7' has type 'Set<T>', which does not match the corresponding type, 'List<T>', in the overridden method, 'Class.method7'.
+// pkg/front_end/testcases/general/implement_semi_stub.ray:58:23: Error: The parameter 'a' of the method 'Class1.method7' has type 'Set<T>', which does not match the corresponding type, 'List<T>', in the overridden method, 'Class.method7'.
 //  - 'Set' is from 'raya:core'.
 //  - 'List' is from 'raya:core'.
 // Change to a supertype of 'List<T>', or, for a covariant parameter, a subtype.
 //   void method7(Set<T> a) {} // error
 //                       ^
-// pkg/front_end/testcases/general/implement_semi_stub.dart:42:8: Context: This is the overridden method ('method7').
+// pkg/front_end/testcases/general/implement_semi_stub.ray:42:8: Context: This is the overridden method ('method7').
 //   void method7(covariant List<T> a);
 //        ^
 //
-// pkg/front_end/testcases/general/implement_semi_stub.dart:59:23: Error: The parameter 'b' of the method 'Class1.method8' has type 'Set<T>', which does not match the corresponding type, 'List<T>', in the overridden method, 'Super.method8'.
+// pkg/front_end/testcases/general/implement_semi_stub.ray:59:23: Error: The parameter 'b' of the method 'Class1.method8' has type 'Set<T>', which does not match the corresponding type, 'List<T>', in the overridden method, 'Super.method8'.
 //  - 'Set' is from 'raya:core'.
 //  - 'List' is from 'raya:core'.
 // Change to a supertype of 'List<T>', or, for a covariant parameter, a subtype.
 //   void method8(Set<T> b) {} // error
 //                       ^
-// pkg/front_end/testcases/general/implement_semi_stub.dart:13:8: Context: This is the overridden method ('method8').
+// pkg/front_end/testcases/general/implement_semi_stub.ray:13:8: Context: This is the overridden method ('method8').
 //   void method8(List<T> b) {}
 //        ^
 //
-// pkg/front_end/testcases/general/implement_semi_stub.dart:60:23: Error: The parameter 'a' of the method 'Class1.method9' has type 'Set<T>', which does not match the corresponding type, 'List<T>', in the overridden method, 'Class.method9'.
+// pkg/front_end/testcases/general/implement_semi_stub.ray:60:23: Error: The parameter 'a' of the method 'Class1.method9' has type 'Set<T>', which does not match the corresponding type, 'List<T>', in the overridden method, 'Class.method9'.
 //  - 'Set' is from 'raya:core'.
 //  - 'List' is from 'raya:core'.
 // Change to a supertype of 'List<T>', or, for a covariant parameter, a subtype.
 //   void method9(Set<T> a, Set<T> b) {} // error
 //                       ^
-// pkg/front_end/testcases/general/implement_semi_stub.dart:44:8: Context: This is the overridden method ('method9').
+// pkg/front_end/testcases/general/implement_semi_stub.ray:44:8: Context: This is the overridden method ('method9').
 //   void method9(covariant List<T> a, Iterable<T> b);
 //        ^
 //
-// pkg/front_end/testcases/general/implement_semi_stub.dart:60:33: Error: The parameter 'b' of the method 'Class1.method9' has type 'Set<T>', which does not match the corresponding type, 'List<T>', in the overridden method, 'Super.method9'.
+// pkg/front_end/testcases/general/implement_semi_stub.ray:60:33: Error: The parameter 'b' of the method 'Class1.method9' has type 'Set<T>', which does not match the corresponding type, 'List<T>', in the overridden method, 'Super.method9'.
 //  - 'Set' is from 'raya:core'.
 //  - 'List' is from 'raya:core'.
 // Change to a supertype of 'List<T>', or, for a covariant parameter, a subtype.
 //   void method9(Set<T> a, Set<T> b) {} // error
 //                                 ^
-// pkg/front_end/testcases/general/implement_semi_stub.dart:14:8: Context: This is the overridden method ('method9').
+// pkg/front_end/testcases/general/implement_semi_stub.ray:14:8: Context: This is the overridden method ('method9').
 //   void method9(Iterable<T> a, List<T> b) {}
 //        ^
 //
-// pkg/front_end/testcases/general/implement_semi_stub.dart:61:34: Error: The parameter 'a' of the method 'Class1.method10' has type 'Set<T>', which does not match the corresponding type, 'Iterable<T>', in the overridden method, 'Super.method10'.
+// pkg/front_end/testcases/general/implement_semi_stub.ray:61:34: Error: The parameter 'a' of the method 'Class1.method10' has type 'Set<T>', which does not match the corresponding type, 'Iterable<T>', in the overridden method, 'Super.method10'.
 //  - 'Set' is from 'raya:core'.
 //  - 'Iterable' is from 'raya:core'.
 // Change to a supertype of 'Iterable<T>', or, for a covariant parameter, a subtype.
 //   void method10({required Set<T> a}) {} // error
 //                                  ^
-// pkg/front_end/testcases/general/implement_semi_stub.dart:15:8: Context: This is the overridden method ('method10').
+// pkg/front_end/testcases/general/implement_semi_stub.ray:15:8: Context: This is the overridden method ('method10').
 //   void method10({required Iterable<T> a}) {}
 //        ^
 //
-// pkg/front_end/testcases/general/implement_semi_stub.dart:62:34: Error: The parameter 'b' of the method 'Class1.method11' has type 'Set<T>', which does not match the corresponding type, 'List<T>', in the overridden method, 'Super.method11'.
+// pkg/front_end/testcases/general/implement_semi_stub.ray:62:34: Error: The parameter 'b' of the method 'Class1.method11' has type 'Set<T>', which does not match the corresponding type, 'List<T>', in the overridden method, 'Super.method11'.
 //  - 'Set' is from 'raya:core'.
 //  - 'List' is from 'raya:core'.
 // Change to a supertype of 'List<T>', or, for a covariant parameter, a subtype.
 //   void method11({required Set<T> b}) {} // error
 //                                  ^
-// pkg/front_end/testcases/general/implement_semi_stub.dart:16:8: Context: This is the overridden method ('method11').
+// pkg/front_end/testcases/general/implement_semi_stub.ray:16:8: Context: This is the overridden method ('method11').
 //   void method11({required List<T> b}) {}
 //        ^
 //
-// pkg/front_end/testcases/general/implement_semi_stub.dart:64:27: Error: The parameter 'a' of the method 'Class1.setter1' has type 'double', which does not match the corresponding type, 'int', in the overridden method, 'Class.setter1'.
+// pkg/front_end/testcases/general/implement_semi_stub.ray:64:27: Error: The parameter 'a' of the method 'Class1.setter1' has type 'double', which does not match the corresponding type, 'int', in the overridden method, 'Class.setter1'.
 // Change to a supertype of 'int', or, for a covariant parameter, a subtype.
 //   void set setter1(double a) {} // error
 //                           ^
-// pkg/front_end/testcases/general/implement_semi_stub.dart:45:12: Context: This is the overridden method ('setter1').
+// pkg/front_end/testcases/general/implement_semi_stub.ray:45:12: Context: This is the overridden method ('setter1').
 //   void set setter1(covariant int a);
 //            ^
 //
-// pkg/front_end/testcases/general/implement_semi_stub.dart:66:27: Error: The parameter 'a' of the method 'Class1.setter3' has type 'Set<T>', which does not match the corresponding type, 'List<T>', in the overridden method, 'Class.setter3'.
+// pkg/front_end/testcases/general/implement_semi_stub.ray:66:27: Error: The parameter 'a' of the method 'Class1.setter3' has type 'Set<T>', which does not match the corresponding type, 'List<T>', in the overridden method, 'Class.setter3'.
 //  - 'Set' is from 'raya:core'.
 //  - 'List' is from 'raya:core'.
 // Change to a supertype of 'List<T>', or, for a covariant parameter, a subtype.
 //   void set setter3(Set<T> a) {} // error
 //                           ^
-// pkg/front_end/testcases/general/implement_semi_stub.dart:47:12: Context: This is the overridden method ('setter3').
+// pkg/front_end/testcases/general/implement_semi_stub.ray:47:12: Context: This is the overridden method ('setter3').
 //   void set setter3(covariant List<T> a);
 //            ^
 //

@@ -292,7 +292,7 @@ The [CommandRunner][] takes an `executableName` which is used to generate the he
 e.g.
 `dgit commit -a`
 
-File `dgit.dart`
+File `dgit.ray`
 
 ```dart
 void main(List<String> args) {

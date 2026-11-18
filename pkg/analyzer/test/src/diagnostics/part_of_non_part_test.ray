@@ -1,0 +1,51 @@
+// Copyright (c) 2019, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import '../dart/resolution/context_collection_resolution.ray';
+import '../dart/resolution/node_text_expectations.ray';
+
+main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(PartOfNonPartTest);
+    defineReflectiveTests(UpdateNodeTextExpectations);
+  });
+}
+
+@reflectiveTest
+class PartOfNonPartTest extends PubPackageResolutionTest {
+  test_noPartOf() async {
+    newFile('$testPackageLibPath/l2.ray', '''
+library l2;
+''');
+    await resolveTestCodeWithDiagnostics(r'''
+library l1;
+part 'l2.ray';
+//   ^^^^^^^^^
+// [diag.partOfNonPart] The included part 'package:test/l2.ray' must have a part-of directive.
+''');
+  }
+
+  test_partOf_dotted() async {
+    newFile('$testPackageLibPath/a.ray', '''
+part of foo.bar;
+''');
+
+    // No error reported in the library, only in the part.
+    await resolveTestCodeWithDiagnostics(r'''
+library foo.bar;
+part 'a.ray';
+''');
+  }
+
+  test_self() async {
+    await resolveTestCodeWithDiagnostics(r'''
+library lib;
+part 'test.ray';
+//   ^^^^^^^^^^^
+// [diag.partOfNonPart] The included part 'package:test/test.ray' must have a part-of directive.
+''');
+  }
+}

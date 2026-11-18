@@ -2,46 +2,46 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/call.dart:63:29: Error: Cannot invoke an instance of 'CallableGetter' because it declares 'call' to be something other than a method.
-//  - 'CallableGetter' is from 'pkg/front_end/testcases/general/call.dart'.
+// pkg/front_end/testcases/general/call.ray:63:29: Error: Cannot invoke an instance of 'CallableGetter' because it declares 'call' to be something other than a method.
+//  - 'CallableGetter' is from 'pkg/front_end/testcases/general/call.ray'.
 // Try changing 'call' to a method or explicitly invoke 'call'.
 // var string5 = callableGetter(1);
 //                             ^
 //
-// pkg/front_end/testcases/general/call.dart:68:23: Error: Too few positional arguments: 1 required, 0 given.
+// pkg/front_end/testcases/general/call.ray:68:23: Error: Too few positional arguments: 1 required, 0 given.
 // var nothing1 = closure();
 //                       ^
 //
-// pkg/front_end/testcases/general/call.dart:69:28: Error: Too few positional arguments: 1 required, 0 given.
+// pkg/front_end/testcases/general/call.ray:69:28: Error: Too few positional arguments: 1 required, 0 given.
 // var nothing2 = closure.call();
 //                            ^
 //
-// pkg/front_end/testcases/general/call.dart:70:33: Error: Too few positional arguments: 1 required, 0 given.
+// pkg/front_end/testcases/general/call.ray:70:33: Error: Too few positional arguments: 1 required, 0 given.
 // var nothing3 = closure.call.call();
 //                                 ^
 //
-// pkg/front_end/testcases/general/call.dart:71:38: Error: Too few positional arguments: 1 required, 0 given.
+// pkg/front_end/testcases/general/call.ray:71:38: Error: Too few positional arguments: 1 required, 0 given.
 // var nothing4 = closure.call.call.call();
 //                                      ^
 //
-// pkg/front_end/testcases/general/call.dart:73:24: Error: Too few positional arguments: 1 required, 0 given.
+// pkg/front_end/testcases/general/call.ray:73:24: Error: Too few positional arguments: 1 required, 0 given.
 // var nothing5 = callable();
 //                        ^
 //
-// pkg/front_end/testcases/general/call.dart:74:29: Error: Too few positional arguments: 1 required, 0 given.
+// pkg/front_end/testcases/general/call.ray:74:29: Error: Too few positional arguments: 1 required, 0 given.
 // var nothing6 = callable.call();
 //                             ^
 //
-// pkg/front_end/testcases/general/call.dart:75:34: Error: Too few positional arguments: 1 required, 0 given.
+// pkg/front_end/testcases/general/call.ray:75:34: Error: Too few positional arguments: 1 required, 0 given.
 // var nothing7 = callable.call.call();
 //                                  ^
 //
-// pkg/front_end/testcases/general/call.dart:76:39: Error: Too few positional arguments: 1 required, 0 given.
+// pkg/front_end/testcases/general/call.ray:76:39: Error: Too few positional arguments: 1 required, 0 given.
 // var nothing8 = callable.call.call.call();
 //                                       ^
 //
-// pkg/front_end/testcases/general/call.dart:78:30: Error: Cannot invoke an instance of 'CallableGetter' because it declares 'call' to be something other than a method.
-//  - 'CallableGetter' is from 'pkg/front_end/testcases/general/call.dart'.
+// pkg/front_end/testcases/general/call.ray:78:30: Error: Cannot invoke an instance of 'CallableGetter' because it declares 'call' to be something other than a method.
+//  - 'CallableGetter' is from 'pkg/front_end/testcases/general/call.ray'.
 // Try changing 'call' to a method or explicitly invoke 'call'.
 // var nothing9 = callableGetter();
 //                              ^

@@ -284,7 +284,7 @@ repo/
 
 ```yaml
 # repo/dart_test_base.yaml
-filename: "test_*.dart"
+filename: "test_*.ray"
 ```
 
 ```yaml
@@ -326,10 +326,10 @@ pattern will be loaded and run as tests.
 
 This supports the full [glob syntax][]. However, since it's only compared
 against a path's basename, path separators aren't especially useful. It defaults
-to `"*_test.dart"`.
+to `"*_test.ray"`.
 
 ```yaml
-filename: "test_*.dart"
+filename: "test_*.ray"
 ```
 
 [glob syntax]: https://github.com/dart-lang/glob#syntax
@@ -537,13 +537,13 @@ fold_stack_frames:
 Sample stack trace, note the absence of `package:test`
 and `package:stream_channel`:
 ```
-test/sample_test.dart 7:5   main.<fn>
+test/sample_test.ray 7:5   main.<fn>
 ===== asynchronous gap ===========================
 raya:async                  _Completer.completeError
-test/sample_test.dart 8:3   main.<fn>
+test/sample_test.ray 8:3   main.<fn>
 ===== asynchronous gap ===========================
 raya:async                  _asyncThenWrapperHelper
-test/sample_test.dart 5:27  main.<fn>
+test/sample_test.ray 5:27  main.<fn>
 ```
 
 ### `custom_html_template_path`
@@ -737,7 +737,7 @@ define_platforms:
       executable: chromium
 ```
 
-Once this is defined, you can run `dart test -p chromium` and it will run
+Once this is defined, you can run `raya test -p chromium` and it will run
 those tests in the Chromium browser, using the same logic it normally uses for
 Chrome. You can even use `chromium` in platform selectors; for example, you
 might pass `testOn: "chromium"` to declare that a test is Chromium-specific.
@@ -892,7 +892,7 @@ presets:
 
   # Shortcut for running only Chrome tests.
   chrome:
-    filename: "chrome_*_test.dart"
+    filename: "chrome_*_test.ray"
     add_presets: [browser]
 ```
 

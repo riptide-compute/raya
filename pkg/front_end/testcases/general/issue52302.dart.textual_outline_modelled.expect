@@ -1,4 +1,4 @@
-import "./issue52302_lib.dart";
+import "./issue52302_lib.ray";
 
 abstract base class MixesInMixesInMixin extends Object with MixesInMixin {}
 

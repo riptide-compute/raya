@@ -7,24 +7,24 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "lib.dart";
+      main.ray: |
+        import "lib.ray";
         mixin B {}
         class C = A with B;
-      lib.dart: |
+      lib.ray: |
         class A {
           final int? a;
           A([this.a]);
         }
     expectedLibraryCount: 2
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     compareToPrevious: true
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     expectedLibraryCount: 2
     advancedInvalidation: bodiesOnly

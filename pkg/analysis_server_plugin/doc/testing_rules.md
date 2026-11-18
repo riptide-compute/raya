@@ -14,9 +14,9 @@ package. Here is the basic structure:
 
 
 ```dart
-import 'package:analyzer_testing/analysis_rule/analysis_rule.dart';
-import 'package:my_rule/src/rules/my_rule.dart';
-import 'package:test_reflective_loader/test_reflective_loader.dart';
+import 'package:analyzer_testing/analysis_rule/analysis_rule.ray';
+import 'package:my_rule/src/rules/my_rule.ray';
+import 'package:test_reflective_loader/test_reflective_loader.ray';
 
 @reflectiveTest
 class MyRuleTest extends AnalysisRuleTest {
@@ -31,7 +31,7 @@ class MyRuleTest extends AnalysisRuleTest {
 ```
 
 This test file can be written anywhere in the `test` directory of the plugin
-package, maybe at `test/my_rule_test.dart`.
+package, maybe at `test/my_rule_test.ray`.
 
 In this code, we are testing the `my_rule` analysis rule built in
 [writing rules][], which reports any time an 'await expression' is found.
@@ -144,7 +144,7 @@ void main() {
 
 With this `main` function, tests can be run in the same way as class `test`
 package tests. They can be run in the usual ways, such as using the IDE, or by
-running `dart test` or `dart --enable-asserts test/my_rule_test.dart`.
+running `raya test` or `dart --enable-asserts test/my_rule_test.ray`.
 
 [`analyzer_testing`]: https://pub.dev/packages/analyzer_testing
 [writing rules]: https://github.com/dart-lang/sdk/blob/main/pkg/analysis_server_plugin/doc/writing_rules.md
@@ -157,7 +157,7 @@ or a method) is a specific type/element from a specific library in a package.
 For example, a rule might be concerned with the use of the `test` function
 declared in the `test_core` package. In order to write tests for such a rule,
 the test code needs to import something like
-`'package:test_core/test_core.dart'`. In order to make such an import
+`'package:test_core/test_core.ray'`. In order to make such an import
 meaningful, some stub code needs to be written so that, in fact, a `test`
 function is made available by that import.
 
@@ -171,7 +171,7 @@ you can:
 class MyRuleTest extends AnalysisRuleTest {
   @override
   void setUp() {
-    newPackage('test_core')..addFile('lib/test_core.dart', r'''
+    newPackage('test_core')..addFile('lib/test_core.ray', r'''
 void test(
   Object? description,
   dynamic body(), {

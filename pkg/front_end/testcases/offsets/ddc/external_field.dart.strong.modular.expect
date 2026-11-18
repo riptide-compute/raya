@@ -30,6 +30,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///external_field.dart:
-- JS. (from org-dartlang-sdk:///lib/js_interop/js_interop.dart)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
+org-dartlang-testcase:///external_field.ray:
+- JS. (from org-dartlang-sdk:///lib/js_interop/js_interop.ray)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)

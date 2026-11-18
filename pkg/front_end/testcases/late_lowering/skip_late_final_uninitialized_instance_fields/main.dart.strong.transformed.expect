@@ -138,8 +138,8 @@ static get initializedFinalTopLevelField() → core::int
 
 
 Extra constant evaluation status:
-Evaluated: VariableGet @ org-dartlang-testcase:///main.dart:30:25 -> IntConstant(0)
-Evaluated: VariableGet @ org-dartlang-testcase:///main.dart:35:18 -> IntConstant(0)
-Evaluated: VariableGet @ org-dartlang-testcase:///main.dart:18:18 -> IntConstant(0)
-Evaluated: VariableGet @ org-dartlang-testcase:///main.dart:24:16 -> IntConstant(0)
+Evaluated: VariableGet @ org-dartlang-testcase:///main.ray:30:25 -> IntConstant(0)
+Evaluated: VariableGet @ org-dartlang-testcase:///main.ray:35:18 -> IntConstant(0)
+Evaluated: VariableGet @ org-dartlang-testcase:///main.ray:18:18 -> IntConstant(0)
+Evaluated: VariableGet @ org-dartlang-testcase:///main.ray:24:16 -> IntConstant(0)
 Extra constant evaluation: evaluated: 223, effectively constant: 4

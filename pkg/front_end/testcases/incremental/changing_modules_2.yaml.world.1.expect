@@ -1,21 +1,21 @@
 main = main::main;
-library from "package:example/a.dart" as a {
+library from "package:example/a.ray" as a {
 
   static field dart.core::bool example = true;
   static method a() → dynamic {}
 }
-library from "package:foo/foo.dart" as foo {
+library from "package:foo/foo.ray" as foo {
 additionalExports = (a::a,
   a::example,
   a::example)
 
-  export "package:example/a.dart";
+  export "package:example/a.ray";
 
   static field dart.core::bool foo = true;
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "package:foo/foo.dart";
+  import "package:foo/foo.ray";
 
   static method main() → dynamic {
     dart.core::print("hello");

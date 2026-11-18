@@ -1,10 +1,10 @@
 Bytecode
-Dynamic Module Entry Point: DART_SDK/pkg/dart2bytecode/testcases/try_blocks.dart::main
-Library 'DART_SDK/pkg/dart2bytecode/testcases/try_blocks.dart'
+Dynamic Module Entry Point: DART_SDK/pkg/dart2bytecode/testcases/try_blocks.ray::main
+Library 'DART_SDK/pkg/dart2bytecode/testcases/try_blocks.ray'
     name '#lib'
-    script 'DART_SDK/pkg/dart2bytecode/testcases/try_blocks.dart'
+    script 'DART_SDK/pkg/dart2bytecode/testcases/try_blocks.ray'
 
-Class '', script = 'DART_SDK/pkg/dart2bytecode/testcases/try_blocks.dart'
+Class '', script = 'DART_SDK/pkg/dart2bytecode/testcases/try_blocks.ray'
 
 
 Function 'testTryCatch1', static, reflectable, debuggable
@@ -302,7 +302,7 @@ ConstantPool {
   [21] = AllocateClosure 1, num-elements: 1, flags: 0
   [22] = Reserved
 }
-Closure DART_SDK/pkg/dart2bytecode/testcases/try_blocks.dart::testTryCatch3::'foo' () -> void
+Closure DART_SDK/pkg/dart2bytecode/testcases/try_blocks.ray::testTryCatch3::'foo' () -> void
 ClosureCode {
   Entry                5
   Push                 FP[-5]
@@ -338,7 +338,7 @@ L1:
   ReturnTOS
 }
 
-Closure DART_SDK/pkg/dart2bytecode/testcases/try_blocks.dart::testTryCatch3::'bar' () -> void
+Closure DART_SDK/pkg/dart2bytecode/testcases/try_blocks.ray::testTryCatch3::'bar' () -> void
 ClosureCode {
   Entry                5
   Push                 FP[-5]
@@ -665,7 +665,7 @@ ConstantPool {
   [14] = ObjectRef 'finally 2'
   [15] = ObjectRef 'case 2'
 }
-Closure DART_SDK/pkg/dart2bytecode/testcases/try_blocks.dart::testTryFinally2::'foo' () -> void
+Closure DART_SDK/pkg/dart2bytecode/testcases/try_blocks.ray::testTryFinally2::'foo' () -> void
 ClosureCode {
   Entry                2
   Push                 FP[-5]
@@ -757,7 +757,7 @@ ConstantPool {
   [9] = DynamicCall 'implicit:call', ArgDesc num-args 1, num-type-args 0, names []
   [10] = Reserved
 }
-Closure DART_SDK/pkg/dart2bytecode/testcases/try_blocks.dart::testTryFinally3::'<anonymous closure>' () -> raya:core::int
+Closure DART_SDK/pkg/dart2bytecode/testcases/try_blocks.ray::testTryFinally3::'<anonymous closure>' () -> raya:core::int
 ClosureCode {
   Entry                6
   Push                 FP[-5]

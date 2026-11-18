@@ -2,97 +2,97 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/enhanced_enums/declared_index.dart:8:11: Error: An enum can't declare a non-abstract member named 'index'.
+// pkg/front_end/testcases/enhanced_enums/declared_index.ray:8:11: Error: An enum can't declare a non-abstract member named 'index'.
 //   int get index => 42; // Error.
 //           ^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_index.dart:14:14: Error: An enum can't declare a non-abstract member named 'index'.
+// pkg/front_end/testcases/enhanced_enums/declared_index.ray:14:14: Error: An enum can't declare a non-abstract member named 'index'.
 //   String get index => "foo"; // Error.
 //              ^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_index.dart:20:13: Error: An enum can't declare a non-abstract member named 'index'.
+// pkg/front_end/testcases/enhanced_enums/declared_index.ray:20:13: Error: An enum can't declare a non-abstract member named 'index'.
 //   final int index = 42; // Error.
 //             ^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_index.dart:26:16: Error: An enum can't declare a non-abstract member named 'index'.
+// pkg/front_end/testcases/enhanced_enums/declared_index.ray:26:16: Error: An enum can't declare a non-abstract member named 'index'.
 //   List<String> index() => []; // Error.
 //                ^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_index.dart:32:13: Error: An enum can't declare a non-abstract member named 'index'.
+// pkg/front_end/testcases/enhanced_enums/declared_index.ray:32:13: Error: An enum can't declare a non-abstract member named 'index'.
 //   Never get index => throw 42; // Error.
 //             ^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_index.dart:38:22: Error: An enum can't declare a non-abstract member named 'index'.
+// pkg/front_end/testcases/enhanced_enums/declared_index.ray:38:22: Error: An enum can't declare a non-abstract member named 'index'.
 //   final int foo = 0, index = 1, bar = 2; // Error.
 //                      ^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_index.dart:64:18: Error: An enum can't declare a non-abstract member named 'index'.
+// pkg/front_end/testcases/enhanced_enums/declared_index.ray:64:18: Error: An enum can't declare a non-abstract member named 'index'.
 //   static int get index => 42; // Error.
 //                  ^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_index.dart:26:16: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/enhanced_enums/declared_index.ray:26:16: Error: Can't declare a member that conflicts with an inherited one.
 //   List<String> index() => []; // Error.
 //                ^^^^^
-// sdk/lib/core/enum.dart:*: Context: This is the inherited member.
+// sdk/lib/core/enum.ray:*: Context: This is the inherited member.
 //   final int index;
 //             ^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_index.dart:64:18: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/enhanced_enums/declared_index.ray:64:18: Error: Can't declare a member that conflicts with an inherited one.
 //   static int get index => 42; // Error.
 //                  ^^^^^
-// sdk/lib/core/enum.dart:*: Context: This is the inherited member.
+// sdk/lib/core/enum.ray:*: Context: This is the inherited member.
 //   final int index;
 //             ^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_index.dart:70:19: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/enhanced_enums/declared_index.ray:70:19: Error: Can't declare a member that conflicts with an inherited one.
 //   static void set index(int value) {} // Error.
 //                   ^^^^^
-// sdk/lib/core/enum.dart:*: Context: This is the inherited member.
+// sdk/lib/core/enum.ray:*: Context: This is the inherited member.
 //   final int index;
 //             ^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_index.dart:74:3: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/enhanced_enums/declared_index.ray:74:3: Error: Can't declare a member that conflicts with an inherited one.
 //   index, // Error.
 //   ^^^^^
-// sdk/lib/core/enum.dart:*: Context: This is the inherited member.
+// sdk/lib/core/enum.ray:*: Context: This is the inherited member.
 //   final int index;
 //             ^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_index.dart:14:14: Error: The return type of the method 'E2.index' is 'String', which does not match the return type, 'int', of the overridden method, '_Enum.index'.
+// pkg/front_end/testcases/enhanced_enums/declared_index.ray:14:14: Error: The return type of the method 'E2.index' is 'String', which does not match the return type, 'int', of the overridden method, '_Enum.index'.
 // Change to a subtype of 'int'.
 //   String get index => "foo"; // Error.
 //              ^
-// sdk/lib/core/enum.dart:*: Context: This is the overridden method ('index').
+// sdk/lib/core/enum.ray:*: Context: This is the overridden method ('index').
 //   final int index;
 //             ^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_index.dart:58:14: Error: The return type of the method 'E9.index' is 'double', which does not match the return type, 'int', of the overridden method, '_Enum.index'.
+// pkg/front_end/testcases/enhanced_enums/declared_index.ray:58:14: Error: The return type of the method 'E9.index' is 'double', which does not match the return type, 'int', of the overridden method, '_Enum.index'.
 // Change to a subtype of 'int'.
 //   double get index; // Error.
 //              ^
-// sdk/lib/core/enum.dart:*: Context: This is the overridden method ('index').
+// sdk/lib/core/enum.ray:*: Context: This is the overridden method ('index').
 //   final int index;
 //             ^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_index.dart:55:6: Error: The implementation of 'index' in the non-abstract class 'E9' does not conform to its interface.
+// pkg/front_end/testcases/enhanced_enums/declared_index.ray:55:6: Error: The implementation of 'index' in the non-abstract class 'E9' does not conform to its interface.
 // enum E9 {
 //      ^^
-// sdk/lib/core/enum.dart:*: Context: The return type of the method '_Enum.index' is 'int', which does not match the return type, 'double', of the overridden method, 'E9.index'.
+// sdk/lib/core/enum.ray:*: Context: The return type of the method '_Enum.index' is 'int', which does not match the return type, 'double', of the overridden method, 'E9.index'.
 // Change to a subtype of 'double'.
 //   final int index;
 //             ^
-// pkg/front_end/testcases/enhanced_enums/declared_index.dart:58:14: Context: This is the overridden method ('index').
+// pkg/front_end/testcases/enhanced_enums/declared_index.ray:58:14: Context: This is the overridden method ('index').
 //   double get index; // Error.
 //              ^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_index.dart:87:6: Error: The implementation of 'index' in the non-abstract class 'E14' does not conform to its interface.
+// pkg/front_end/testcases/enhanced_enums/declared_index.ray:87:6: Error: The implementation of 'index' in the non-abstract class 'E14' does not conform to its interface.
 // enum E14 implements I14 { element } // Error.
 //      ^^^
-// sdk/lib/core/enum.dart:*: Context: The return type of the method '_Enum.index' is 'int', which does not match the return type, 'Never', of the overridden method, 'I14.index'.
+// sdk/lib/core/enum.ray:*: Context: The return type of the method '_Enum.index' is 'int', which does not match the return type, 'Never', of the overridden method, 'I14.index'.
 // Change to a subtype of 'Never'.
 //   final int index;
 //             ^
-// pkg/front_end/testcases/enhanced_enums/declared_index.dart:84:13: Context: This is the overridden method ('index').
+// pkg/front_end/testcases/enhanced_enums/declared_index.ray:84:13: Context: This is the overridden method ('index').
 //   Never get index;
 //             ^
 //
@@ -298,20 +298,20 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///declared_index.dart:
-- E1. (from org-dartlang-testcase:///declared_index.dart:5:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- E2. (from org-dartlang-testcase:///declared_index.dart:11:6)
-- E3. (from org-dartlang-testcase:///declared_index.dart:17:6)
-- E4. (from org-dartlang-testcase:///declared_index.dart:23:6)
-- E5. (from org-dartlang-testcase:///declared_index.dart:29:6)
-- E6. (from org-dartlang-testcase:///declared_index.dart:35:6)
-- E7. (from org-dartlang-testcase:///declared_index.dart:41:6)
-- E8. (from org-dartlang-testcase:///declared_index.dart:49:6)
-- E9. (from org-dartlang-testcase:///declared_index.dart:55:6)
-- E10. (from org-dartlang-testcase:///declared_index.dart:61:6)
-- E11. (from org-dartlang-testcase:///declared_index.dart:67:6)
-- E12. (from org-dartlang-testcase:///declared_index.dart:73:6)
-- E13. (from org-dartlang-testcase:///declared_index.dart:81:6)
-- E14. (from org-dartlang-testcase:///declared_index.dart:87:6)
+org-dartlang-testcase:///declared_index.ray:
+- E1. (from org-dartlang-testcase:///declared_index.ray:5:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- E2. (from org-dartlang-testcase:///declared_index.ray:11:6)
+- E3. (from org-dartlang-testcase:///declared_index.ray:17:6)
+- E4. (from org-dartlang-testcase:///declared_index.ray:23:6)
+- E5. (from org-dartlang-testcase:///declared_index.ray:29:6)
+- E6. (from org-dartlang-testcase:///declared_index.ray:35:6)
+- E7. (from org-dartlang-testcase:///declared_index.ray:41:6)
+- E8. (from org-dartlang-testcase:///declared_index.ray:49:6)
+- E9. (from org-dartlang-testcase:///declared_index.ray:55:6)
+- E10. (from org-dartlang-testcase:///declared_index.ray:61:6)
+- E11. (from org-dartlang-testcase:///declared_index.ray:67:6)
+- E12. (from org-dartlang-testcase:///declared_index.ray:73:6)
+- E13. (from org-dartlang-testcase:///declared_index.ray:81:6)
+- E14. (from org-dartlang-testcase:///declared_index.ray:87:6)

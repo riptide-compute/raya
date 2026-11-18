@@ -2,151 +2,151 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/mixin_super/main.dart:43:36: Error: The class doesn't have a concrete implementation of the super-invoked member 'method1'.
+// pkg/front_end/testcases/general/mixin_super/main.ray:43:36: Error: The class doesn't have a concrete implementation of the super-invoked member 'method1'.
 // class Class2b extends Class2a with Mixin1 /* Error */ {}
 //                                    ^
-// pkg/front_end/testcases/general/mixin_super/main.dart:17:11: Context: This is the super-access that doesn't have a concrete target.
+// pkg/front_end/testcases/general/mixin_super/main.ray:17:11: Context: This is the super-access that doesn't have a concrete target.
 //     super.method1();
 //           ^
 //
-// pkg/front_end/testcases/general/mixin_super/main.dart:43:36: Error: The class doesn't have a concrete implementation of the super-accessed member 'property1'.
+// pkg/front_end/testcases/general/mixin_super/main.ray:43:36: Error: The class doesn't have a concrete implementation of the super-accessed member 'property1'.
 // class Class2b extends Class2a with Mixin1 /* Error */ {}
 //                                    ^
-// pkg/front_end/testcases/general/mixin_super/main.dart:23:18: Context: This is the super-access that doesn't have a concrete target.
+// pkg/front_end/testcases/general/mixin_super/main.ray:23:18: Context: This is the super-access that doesn't have a concrete target.
 //     return super.property1;
 //                  ^
 //
-// pkg/front_end/testcases/general/mixin_super/main.dart:43:36: Error: The class doesn't have a concrete implementation of the super-accessed setter 'property1'.
+// pkg/front_end/testcases/general/mixin_super/main.ray:43:36: Error: The class doesn't have a concrete implementation of the super-accessed setter 'property1'.
 // class Class2b extends Class2a with Mixin1 /* Error */ {}
 //                                    ^
-// pkg/front_end/testcases/general/mixin_super/main.dart:27:11: Context: This is the super-access that doesn't have a concrete target.
+// pkg/front_end/testcases/general/mixin_super/main.ray:27:11: Context: This is the super-access that doesn't have a concrete target.
 //     super.property1 = value;
 //           ^
 //
-// pkg/front_end/testcases/general/mixin_super/main.dart:43:36: Error: The class doesn't have a concrete implementation of the super-accessed member 'field1'.
+// pkg/front_end/testcases/general/mixin_super/main.ray:43:36: Error: The class doesn't have a concrete implementation of the super-accessed member 'field1'.
 // class Class2b extends Class2a with Mixin1 /* Error */ {}
 //                                    ^
-// pkg/front_end/testcases/general/mixin_super/main.dart:9:33: Context: This is the super-access that doesn't have a concrete target.
+// pkg/front_end/testcases/general/mixin_super/main.ray:9:33: Context: This is the super-access that doesn't have a concrete target.
 //     return super.field1 = super.field1 + 1;
 //                                 ^
 //
-// pkg/front_end/testcases/general/mixin_super/main.dart:43:36: Error: The class doesn't have a concrete implementation of the super-accessed setter 'field1'.
+// pkg/front_end/testcases/general/mixin_super/main.ray:43:36: Error: The class doesn't have a concrete implementation of the super-accessed setter 'field1'.
 // class Class2b extends Class2a with Mixin1 /* Error */ {}
 //                                    ^
-// pkg/front_end/testcases/general/mixin_super/main.dart:9:18: Context: This is the super-access that doesn't have a concrete target.
+// pkg/front_end/testcases/general/mixin_super/main.ray:9:18: Context: This is the super-access that doesn't have a concrete target.
 //     return super.field1 = super.field1 + 1;
 //                  ^
 //
-// pkg/front_end/testcases/general/mixin_super/main.dart:47:36: Error: The class doesn't have a concrete implementation of the super-invoked member 'method1'.
+// pkg/front_end/testcases/general/mixin_super/main.ray:47:36: Error: The class doesn't have a concrete implementation of the super-invoked member 'method1'.
 // class Class3b extends Class3a with Mixin1 /* Error */ {}
 //                                    ^
-// pkg/front_end/testcases/general/mixin_super/main.dart:17:11: Context: This is the super-access that doesn't have a concrete target.
+// pkg/front_end/testcases/general/mixin_super/main.ray:17:11: Context: This is the super-access that doesn't have a concrete target.
 //     super.method1();
 //           ^
 //
-// pkg/front_end/testcases/general/mixin_super/main.dart:47:36: Error: The class doesn't have a concrete implementation of the super-accessed member 'property1'.
+// pkg/front_end/testcases/general/mixin_super/main.ray:47:36: Error: The class doesn't have a concrete implementation of the super-accessed member 'property1'.
 // class Class3b extends Class3a with Mixin1 /* Error */ {}
 //                                    ^
-// pkg/front_end/testcases/general/mixin_super/main.dart:23:18: Context: This is the super-access that doesn't have a concrete target.
+// pkg/front_end/testcases/general/mixin_super/main.ray:23:18: Context: This is the super-access that doesn't have a concrete target.
 //     return super.property1;
 //                  ^
 //
-// pkg/front_end/testcases/general/mixin_super/main.dart:47:36: Error: The class doesn't have a concrete implementation of the super-accessed setter 'property1'.
+// pkg/front_end/testcases/general/mixin_super/main.ray:47:36: Error: The class doesn't have a concrete implementation of the super-accessed setter 'property1'.
 // class Class3b extends Class3a with Mixin1 /* Error */ {}
 //                                    ^
-// pkg/front_end/testcases/general/mixin_super/main.dart:27:11: Context: This is the super-access that doesn't have a concrete target.
+// pkg/front_end/testcases/general/mixin_super/main.ray:27:11: Context: This is the super-access that doesn't have a concrete target.
 //     super.property1 = value;
 //           ^
 //
-// pkg/front_end/testcases/general/mixin_super/main.dart:47:36: Error: The class doesn't have a concrete implementation of the super-accessed member 'field1'.
+// pkg/front_end/testcases/general/mixin_super/main.ray:47:36: Error: The class doesn't have a concrete implementation of the super-accessed member 'field1'.
 // class Class3b extends Class3a with Mixin1 /* Error */ {}
 //                                    ^
-// pkg/front_end/testcases/general/mixin_super/main.dart:9:33: Context: This is the super-access that doesn't have a concrete target.
+// pkg/front_end/testcases/general/mixin_super/main.ray:9:33: Context: This is the super-access that doesn't have a concrete target.
 //     return super.field1 = super.field1 + 1;
 //                                 ^
 //
-// pkg/front_end/testcases/general/mixin_super/main.dart:47:36: Error: The class doesn't have a concrete implementation of the super-accessed setter 'field1'.
+// pkg/front_end/testcases/general/mixin_super/main.ray:47:36: Error: The class doesn't have a concrete implementation of the super-accessed setter 'field1'.
 // class Class3b extends Class3a with Mixin1 /* Error */ {}
 //                                    ^
-// pkg/front_end/testcases/general/mixin_super/main.dart:9:18: Context: This is the super-access that doesn't have a concrete target.
+// pkg/front_end/testcases/general/mixin_super/main.ray:9:18: Context: This is the super-access that doesn't have a concrete target.
 //     return super.field1 = super.field1 + 1;
 //                  ^
 //
-// pkg/front_end/testcases/general/mixin_super/main.dart:55:36: Error: The class doesn't have a concrete implementation of the super-invoked member 'method1'.
+// pkg/front_end/testcases/general/mixin_super/main.ray:55:36: Error: The class doesn't have a concrete implementation of the super-invoked member 'method1'.
 // class Class5b extends Class5a with Mixin2 /* Error */ {}
 //                                    ^
-// pkg/front_end/testcases/general/mixin_super/main_lib.dart:27:11: Context: This is the super-access that doesn't have a concrete target.
+// pkg/front_end/testcases/general/mixin_super/main_lib.ray:27:11: Context: This is the super-access that doesn't have a concrete target.
 //     super.method1();
 //           ^
 //
-// pkg/front_end/testcases/general/mixin_super/main.dart:55:36: Error: The class doesn't have a concrete implementation of the super-accessed member 'property1'.
+// pkg/front_end/testcases/general/mixin_super/main.ray:55:36: Error: The class doesn't have a concrete implementation of the super-accessed member 'property1'.
 // class Class5b extends Class5a with Mixin2 /* Error */ {}
 //                                    ^
-// pkg/front_end/testcases/general/mixin_super/main_lib.dart:33:18: Context: This is the super-access that doesn't have a concrete target.
+// pkg/front_end/testcases/general/mixin_super/main_lib.ray:33:18: Context: This is the super-access that doesn't have a concrete target.
 //     return super.property1;
 //                  ^
 //
-// pkg/front_end/testcases/general/mixin_super/main.dart:55:36: Error: The class doesn't have a concrete implementation of the super-accessed setter 'property1'.
+// pkg/front_end/testcases/general/mixin_super/main.ray:55:36: Error: The class doesn't have a concrete implementation of the super-accessed setter 'property1'.
 // class Class5b extends Class5a with Mixin2 /* Error */ {}
 //                                    ^
-// pkg/front_end/testcases/general/mixin_super/main_lib.dart:37:11: Context: This is the super-access that doesn't have a concrete target.
+// pkg/front_end/testcases/general/mixin_super/main_lib.ray:37:11: Context: This is the super-access that doesn't have a concrete target.
 //     super.property1 = value;
 //           ^
 //
-// pkg/front_end/testcases/general/mixin_super/main.dart:55:36: Error: The class doesn't have a concrete implementation of the super-accessed member 'field1'.
+// pkg/front_end/testcases/general/mixin_super/main.ray:55:36: Error: The class doesn't have a concrete implementation of the super-accessed member 'field1'.
 // class Class5b extends Class5a with Mixin2 /* Error */ {}
 //                                    ^
-// pkg/front_end/testcases/general/mixin_super/main_lib.dart:19:33: Context: This is the super-access that doesn't have a concrete target.
+// pkg/front_end/testcases/general/mixin_super/main_lib.ray:19:33: Context: This is the super-access that doesn't have a concrete target.
 //     return super.field1 = super.field1 + 1;
 //                                 ^
 //
-// pkg/front_end/testcases/general/mixin_super/main.dart:55:36: Error: The class doesn't have a concrete implementation of the super-accessed setter 'field1'.
+// pkg/front_end/testcases/general/mixin_super/main.ray:55:36: Error: The class doesn't have a concrete implementation of the super-accessed setter 'field1'.
 // class Class5b extends Class5a with Mixin2 /* Error */ {}
 //                                    ^
-// pkg/front_end/testcases/general/mixin_super/main_lib.dart:19:18: Context: This is the super-access that doesn't have a concrete target.
+// pkg/front_end/testcases/general/mixin_super/main_lib.ray:19:18: Context: This is the super-access that doesn't have a concrete target.
 //     return super.field1 = super.field1 + 1;
 //                  ^
 //
-// pkg/front_end/testcases/general/mixin_super/main.dart:59:36: Error: The class doesn't have a concrete implementation of the super-invoked member 'method1'.
+// pkg/front_end/testcases/general/mixin_super/main.ray:59:36: Error: The class doesn't have a concrete implementation of the super-invoked member 'method1'.
 // class Class6b extends Class6a with Mixin2 /* Error */ {}
 //                                    ^
-// pkg/front_end/testcases/general/mixin_super/main_lib.dart:27:11: Context: This is the super-access that doesn't have a concrete target.
+// pkg/front_end/testcases/general/mixin_super/main_lib.ray:27:11: Context: This is the super-access that doesn't have a concrete target.
 //     super.method1();
 //           ^
 //
-// pkg/front_end/testcases/general/mixin_super/main.dart:59:36: Error: The class doesn't have a concrete implementation of the super-accessed member 'property1'.
+// pkg/front_end/testcases/general/mixin_super/main.ray:59:36: Error: The class doesn't have a concrete implementation of the super-accessed member 'property1'.
 // class Class6b extends Class6a with Mixin2 /* Error */ {}
 //                                    ^
-// pkg/front_end/testcases/general/mixin_super/main_lib.dart:33:18: Context: This is the super-access that doesn't have a concrete target.
+// pkg/front_end/testcases/general/mixin_super/main_lib.ray:33:18: Context: This is the super-access that doesn't have a concrete target.
 //     return super.property1;
 //                  ^
 //
-// pkg/front_end/testcases/general/mixin_super/main.dart:59:36: Error: The class doesn't have a concrete implementation of the super-accessed setter 'property1'.
+// pkg/front_end/testcases/general/mixin_super/main.ray:59:36: Error: The class doesn't have a concrete implementation of the super-accessed setter 'property1'.
 // class Class6b extends Class6a with Mixin2 /* Error */ {}
 //                                    ^
-// pkg/front_end/testcases/general/mixin_super/main_lib.dart:37:11: Context: This is the super-access that doesn't have a concrete target.
+// pkg/front_end/testcases/general/mixin_super/main_lib.ray:37:11: Context: This is the super-access that doesn't have a concrete target.
 //     super.property1 = value;
 //           ^
 //
-// pkg/front_end/testcases/general/mixin_super/main.dart:59:36: Error: The class doesn't have a concrete implementation of the super-accessed member 'field1'.
+// pkg/front_end/testcases/general/mixin_super/main.ray:59:36: Error: The class doesn't have a concrete implementation of the super-accessed member 'field1'.
 // class Class6b extends Class6a with Mixin2 /* Error */ {}
 //                                    ^
-// pkg/front_end/testcases/general/mixin_super/main_lib.dart:19:33: Context: This is the super-access that doesn't have a concrete target.
+// pkg/front_end/testcases/general/mixin_super/main_lib.ray:19:33: Context: This is the super-access that doesn't have a concrete target.
 //     return super.field1 = super.field1 + 1;
 //                                 ^
 //
-// pkg/front_end/testcases/general/mixin_super/main.dart:59:36: Error: The class doesn't have a concrete implementation of the super-accessed setter 'field1'.
+// pkg/front_end/testcases/general/mixin_super/main.ray:59:36: Error: The class doesn't have a concrete implementation of the super-accessed setter 'field1'.
 // class Class6b extends Class6a with Mixin2 /* Error */ {}
 //                                    ^
-// pkg/front_end/testcases/general/mixin_super/main_lib.dart:19:18: Context: This is the super-access that doesn't have a concrete target.
+// pkg/front_end/testcases/general/mixin_super/main_lib.ray:19:18: Context: This is the super-access that doesn't have a concrete target.
 //     return super.field1 = super.field1 + 1;
 //                  ^
 //
 import self as self;
-import "main_lib.dart" as mai;
+import "main_lib.ray" as mai;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 abstract class Mixin1 extends self::_Mixin1&Super1&Super2 /*isMixinDeclaration*/  {
   late field core::int field1 = (() → core::int {
@@ -313,77 +313,77 @@ abstract class _Class3b&Class3a&Mixin1 extends self::Class3a implements self::Mi
 abstract class _Class4b&Class4a&Mixin2 extends self::Class4a implements mai::Mixin2 /*isAnonymousMixin,isEliminatedMixin*/  {
   late field core::int field1 = (() → core::int {
     return super.{mai::Super1::field1} = super.{mai::Super1::field1}.{core::num::+}(1){(core::num) → core::int};
-  })(){() → core::int}/* from org-dartlang-testcase:///main_lib.dart */;
+  })(){() → core::int}/* from org-dartlang-testcase:///main_lib.ray */;
   late field core::int field2 = (() → core::int {
     return 88;
-  })(){() → core::int}/* from org-dartlang-testcase:///main_lib.dart */;
+  })(){() → core::int}/* from org-dartlang-testcase:///main_lib.ray */;
   synthetic constructor •() → self::_Class4b&Class4a&Mixin2
     : super self::Class4a::•()
     ;
-  method /* from org-dartlang-testcase:///main_lib.dart */ method1() → void {
+  method /* from org-dartlang-testcase:///main_lib.ray */ method1() → void {
     super.{mai::Super1::method1}();
   }
-  method /* from org-dartlang-testcase:///main_lib.dart */ method2() → void {}
-  get /* from org-dartlang-testcase:///main_lib.dart */ property1() → core::int {
+  method /* from org-dartlang-testcase:///main_lib.ray */ method2() → void {}
+  get /* from org-dartlang-testcase:///main_lib.ray */ property1() → core::int {
     return super.{mai::Super1::property1};
   }
-  get /* from org-dartlang-testcase:///main_lib.dart */ property2() → core::int {
+  get /* from org-dartlang-testcase:///main_lib.ray */ property2() → core::int {
     return 42;
   }
-  set /* from org-dartlang-testcase:///main_lib.dart */ property1(core::int value) → void {
+  set /* from org-dartlang-testcase:///main_lib.ray */ property1(core::int value) → void {
     super.{mai::Super1::property1} = value;
   }
-  set /* from org-dartlang-testcase:///main_lib.dart */ property2(core::int value) → void {}
+  set /* from org-dartlang-testcase:///main_lib.ray */ property2(core::int value) → void {}
 }
 abstract class _Class5b&Class5a&Mixin2 extends self::Class5a implements mai::Mixin2 /*isAnonymousMixin,isEliminatedMixin*/  {
   late field core::int field1 = (() → core::int {
     return super.{mai::Super1::field1} = super.{mai::Super1::field1}.{core::num::+}(1){(core::num) → core::int};
-  })(){() → core::int}/* from org-dartlang-testcase:///main_lib.dart */;
+  })(){() → core::int}/* from org-dartlang-testcase:///main_lib.ray */;
   late field core::int field2 = (() → core::int {
     return 88;
-  })(){() → core::int}/* from org-dartlang-testcase:///main_lib.dart */;
+  })(){() → core::int}/* from org-dartlang-testcase:///main_lib.ray */;
   synthetic constructor •() → self::_Class5b&Class5a&Mixin2
     : super self::Class5a::•()
     ;
-  method /* from org-dartlang-testcase:///main_lib.dart */ method1() → void {
+  method /* from org-dartlang-testcase:///main_lib.ray */ method1() → void {
     super.{mai::Super1::method1}();
   }
-  method /* from org-dartlang-testcase:///main_lib.dart */ method2() → void {}
-  get /* from org-dartlang-testcase:///main_lib.dart */ property1() → core::int {
+  method /* from org-dartlang-testcase:///main_lib.ray */ method2() → void {}
+  get /* from org-dartlang-testcase:///main_lib.ray */ property1() → core::int {
     return super.{mai::Super1::property1};
   }
-  get /* from org-dartlang-testcase:///main_lib.dart */ property2() → core::int {
+  get /* from org-dartlang-testcase:///main_lib.ray */ property2() → core::int {
     return 42;
   }
-  set /* from org-dartlang-testcase:///main_lib.dart */ property1(core::int value) → void {
+  set /* from org-dartlang-testcase:///main_lib.ray */ property1(core::int value) → void {
     super.{mai::Super1::property1} = value;
   }
-  set /* from org-dartlang-testcase:///main_lib.dart */ property2(core::int value) → void {}
+  set /* from org-dartlang-testcase:///main_lib.ray */ property2(core::int value) → void {}
 }
 abstract class _Class6b&Class6a&Mixin2 extends self::Class6a implements mai::Mixin2 /*isAnonymousMixin,isEliminatedMixin*/  {
   late field core::int field1 = (() → core::int {
     return super.{mai::Super1::field1} = super.{mai::Super1::field1}.{core::num::+}(1){(core::num) → core::int};
-  })(){() → core::int}/* from org-dartlang-testcase:///main_lib.dart */;
+  })(){() → core::int}/* from org-dartlang-testcase:///main_lib.ray */;
   late field core::int field2 = (() → core::int {
     return 88;
-  })(){() → core::int}/* from org-dartlang-testcase:///main_lib.dart */;
+  })(){() → core::int}/* from org-dartlang-testcase:///main_lib.ray */;
   synthetic constructor •() → self::_Class6b&Class6a&Mixin2
     : super self::Class6a::•()
     ;
-  method /* from org-dartlang-testcase:///main_lib.dart */ method1() → void {
+  method /* from org-dartlang-testcase:///main_lib.ray */ method1() → void {
     super.{mai::Super1::method1}();
   }
-  method /* from org-dartlang-testcase:///main_lib.dart */ method2() → void {}
-  get /* from org-dartlang-testcase:///main_lib.dart */ property1() → core::int {
+  method /* from org-dartlang-testcase:///main_lib.ray */ method2() → void {}
+  get /* from org-dartlang-testcase:///main_lib.ray */ property1() → core::int {
     return super.{mai::Super1::property1};
   }
-  get /* from org-dartlang-testcase:///main_lib.dart */ property2() → core::int {
+  get /* from org-dartlang-testcase:///main_lib.ray */ property2() → core::int {
     return 42;
   }
-  set /* from org-dartlang-testcase:///main_lib.dart */ property1(core::int value) → void {
+  set /* from org-dartlang-testcase:///main_lib.ray */ property1(core::int value) → void {
     super.{mai::Super1::property1} = value;
   }
-  set /* from org-dartlang-testcase:///main_lib.dart */ property2(core::int value) → void {}
+  set /* from org-dartlang-testcase:///main_lib.ray */ property2(core::int value) → void {}
 }
 
 library;

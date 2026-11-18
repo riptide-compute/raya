@@ -13,17 +13,17 @@ If you do not have any sqlite3.dll or so file, you may found error message:
 ```
 Unhandled exception:
 Invalid argument(s): Failed to load dynamic library (126)
-#0      _open (raya:ffi-patch/ffi_dynamic_library_patch.dart:13:55)
-#1      new DynamicLibrary.open (raya:ffi-patch/ffi_dynamic_library_patch.dart:22:12)
+#0      _open (raya:ffi-patch/ffi_dynamic_library_patch.ray:13:55)
+#1      new DynamicLibrary.open (raya:ffi-patch/ffi_dynamic_library_patch.ray:22:12)
 ```
 
 ## Building and Running this Sample
 
 Building and running this sample is done through pub.
-Running `dart run example/main` should produce the following output.
+Running `raya run example/main` should produce the following output.
 
 ```sh
-$ dart run example/main
+$ raya run example/main
 1 Chocolade chip cookie Chocolade cookie foo
 2 Ginger cookie null 42
 3 Cinnamon roll null null

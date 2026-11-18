@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_setter.dart:5:7: Error: The non-abstract class 'ConcreteSuper' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_setter.ray:5:7: Error: The non-abstract class 'ConcreteSuper' is missing implementations for these members:
 //  - ConcreteSuper.declaredAbstractExtendsAbstractSetter=
 //  - ConcreteSuper.declaredConcreteExtendsAbstractSetter=
 //  - ConcreteSuper.extendedAbstractSetter=
@@ -13,17 +13,17 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ConcreteSuper {
 //       ^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_setter.dart:16:12: Context: 'ConcreteSuper.declaredAbstractExtendsAbstractSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_setter.ray:16:12: Context: 'ConcreteSuper.declaredAbstractExtendsAbstractSetter=' is defined here.
 //   void set declaredAbstractExtendsAbstractSetter(int value);
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_setter.dart:14:12: Context: 'ConcreteSuper.declaredConcreteExtendsAbstractSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_setter.ray:14:12: Context: 'ConcreteSuper.declaredConcreteExtendsAbstractSetter=' is defined here.
 //   void set declaredConcreteExtendsAbstractSetter(int value);
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_setter.dart:8:12: Context: 'ConcreteSuper.extendedAbstractSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_setter.ray:8:12: Context: 'ConcreteSuper.extendedAbstractSetter=' is defined here.
 //   void set extendedAbstractSetter(int value);
 //            ^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_setter.dart:19:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_setter.ray:19:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
 //  - ConcreteClass.declaredAbstractExtendsAbstractSetter=
 //  - ConcreteClass.declaredAbstractSetter=
 //  - ConcreteSuper.extendedAbstractSetter=
@@ -34,13 +34,13 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ConcreteClass extends ConcreteSuper {
 //       ^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_setter.dart:30:12: Context: 'ConcreteClass.declaredAbstractExtendsAbstractSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_setter.ray:30:12: Context: 'ConcreteClass.declaredAbstractExtendsAbstractSetter=' is defined here.
 //   void set declaredAbstractExtendsAbstractSetter(int value);
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_setter.dart:22:12: Context: 'ConcreteClass.declaredAbstractSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_setter.ray:22:12: Context: 'ConcreteClass.declaredAbstractSetter=' is defined here.
 //   void set declaredAbstractSetter(int value);
 //            ^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_extends_setter.dart:8:12: Context: 'ConcreteSuper.extendedAbstractSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_extends_setter.ray:8:12: Context: 'ConcreteSuper.extendedAbstractSetter=' is defined here.
 //   void set extendedAbstractSetter(int value);
 //            ^^^^^^^^^^^^^^^^^^^^^^
 //

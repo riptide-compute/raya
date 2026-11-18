@@ -11,25 +11,25 @@ type: newworld
 target: dartdevc
 modules:
   moduleA:
-    moduleA/x/lib.dart: |
+    moduleA/x/lib.ray: |
       void foo() { }
     moduleA/.packages: |
       moduleA:.
   moduleB:
-    moduleB/x/lib.dart: |
+    moduleB/x/lib.ray: |
       // Mind the double-slash! (on Windows this could probably also be a change
       // in case (e.g 'lib' vs 'Lib')).
-      import 'package:moduleA/x//lib.dart';
+      import 'package:moduleA/x//lib.ray';
       void bar() { }
     moduleB/.packages: |
       moduleA:../moduleA
       moduleB:.
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     fromComponent: true
     sources:
-      main.dart: |
-        import 'package:moduleB/x/lib.dart';
+      main.ray: |
+        import 'package:moduleB/x/lib.ray';
         main() {
           bar();
         }
@@ -41,10 +41,10 @@ worlds:
       - moduleB
     expectedLibraryCount: 3
     neededDillLibraries:
-      - package:module/x/lib.dart
+      - package:module/x/lib.ray
     expectedContent:
-      org-dartlang-test:///main.dart:
+      org-dartlang-test:///main.ray:
         - Procedure main
-      package:module/lib.dart:
+      package:module/lib.ray:
         - Procedure foo
     advancedInvalidation: modulesToLoad

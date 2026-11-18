@@ -2,198 +2,198 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extension_types/implements.dart:26:5: Error: The method 'methodB' isn't defined for the type 'A'.
+// pkg/front_end/testcases/extension_types/implements.ray:26:5: Error: The method 'methodB' isn't defined for the type 'A'.
 // Try correcting the name to the name of an existing method, or defining a method named 'methodB'.
 //   a.methodB(); // Error
 //     ^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:27:5: Error: The method 'methodC1' isn't defined for the type 'A'.
+// pkg/front_end/testcases/extension_types/implements.ray:27:5: Error: The method 'methodC1' isn't defined for the type 'A'.
 // Try correcting the name to the name of an existing method, or defining a method named 'methodC1'.
 //   a.methodC1(); // Error
 //     ^^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:28:5: Error: The method 'methodC2' isn't defined for the type 'A'.
+// pkg/front_end/testcases/extension_types/implements.ray:28:5: Error: The method 'methodC2' isn't defined for the type 'A'.
 // Try correcting the name to the name of an existing method, or defining a method named 'methodC2'.
 //   a.methodC2(); // Error
 //     ^^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:29:5: Error: The method 'methodD1' isn't defined for the type 'A'.
+// pkg/front_end/testcases/extension_types/implements.ray:29:5: Error: The method 'methodD1' isn't defined for the type 'A'.
 // Try correcting the name to the name of an existing method, or defining a method named 'methodD1'.
 //   a.methodD1(); // Error
 //     ^^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:31:6: Error: The method 'methodA' isn't defined for the type 'B<String>'.
+// pkg/front_end/testcases/extension_types/implements.ray:31:6: Error: The method 'methodA' isn't defined for the type 'B<String>'.
 // Try correcting the name to the name of an existing method, or defining a method named 'methodA'.
 //   b1.methodA(); // Error
 //      ^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:32:6: Error: The method 'methodC1' isn't defined for the type 'B<String>'.
+// pkg/front_end/testcases/extension_types/implements.ray:32:6: Error: The method 'methodC1' isn't defined for the type 'B<String>'.
 // Try correcting the name to the name of an existing method, or defining a method named 'methodC1'.
 //   b1.methodC1(); // Error
 //      ^^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:33:6: Error: The method 'methodC2' isn't defined for the type 'B<String>'.
+// pkg/front_end/testcases/extension_types/implements.ray:33:6: Error: The method 'methodC2' isn't defined for the type 'B<String>'.
 // Try correcting the name to the name of an existing method, or defining a method named 'methodC2'.
 //   b1.methodC2(); // Error
 //      ^^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:34:6: Error: The method 'methodD1' isn't defined for the type 'B<String>'.
+// pkg/front_end/testcases/extension_types/implements.ray:34:6: Error: The method 'methodD1' isn't defined for the type 'B<String>'.
 // Try correcting the name to the name of an existing method, or defining a method named 'methodD1'.
 //   b1.methodD1(); // Error
 //      ^^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:36:6: Error: The method 'methodA' isn't defined for the type 'B<num>'.
+// pkg/front_end/testcases/extension_types/implements.ray:36:6: Error: The method 'methodA' isn't defined for the type 'B<num>'.
 // Try correcting the name to the name of an existing method, or defining a method named 'methodA'.
 //   b2.methodA(); // Error
 //      ^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:37:6: Error: The method 'methodC1' isn't defined for the type 'B<num>'.
+// pkg/front_end/testcases/extension_types/implements.ray:37:6: Error: The method 'methodC1' isn't defined for the type 'B<num>'.
 // Try correcting the name to the name of an existing method, or defining a method named 'methodC1'.
 //   b2.methodC1(); // Error
 //      ^^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:38:6: Error: The method 'methodC2' isn't defined for the type 'B<num>'.
+// pkg/front_end/testcases/extension_types/implements.ray:38:6: Error: The method 'methodC2' isn't defined for the type 'B<num>'.
 // Try correcting the name to the name of an existing method, or defining a method named 'methodC2'.
 //   b2.methodC2(); // Error
 //      ^^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:39:6: Error: The method 'methodD1' isn't defined for the type 'B<num>'.
+// pkg/front_end/testcases/extension_types/implements.ray:39:6: Error: The method 'methodD1' isn't defined for the type 'B<num>'.
 // Try correcting the name to the name of an existing method, or defining a method named 'methodD1'.
 //   b2.methodD1(); // Error
 //      ^^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:41:6: Error: The method 'methodB' isn't defined for the type 'C1'.
+// pkg/front_end/testcases/extension_types/implements.ray:41:6: Error: The method 'methodB' isn't defined for the type 'C1'.
 // Try correcting the name to the name of an existing method, or defining a method named 'methodB'.
 //   c1.methodB(); // Error
 //      ^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:42:6: Error: The method 'methodC2' isn't defined for the type 'C1'.
+// pkg/front_end/testcases/extension_types/implements.ray:42:6: Error: The method 'methodC2' isn't defined for the type 'C1'.
 // Try correcting the name to the name of an existing method, or defining a method named 'methodC2'.
 //   c1.methodC2(); // Error
 //      ^^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:43:6: Error: The method 'methodD1' isn't defined for the type 'C1'.
+// pkg/front_end/testcases/extension_types/implements.ray:43:6: Error: The method 'methodD1' isn't defined for the type 'C1'.
 // Try correcting the name to the name of an existing method, or defining a method named 'methodD1'.
 //   c1.methodD1(); // Error
 //      ^^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:45:6: Error: The method 'methodC1' isn't defined for the type 'C2'.
+// pkg/front_end/testcases/extension_types/implements.ray:45:6: Error: The method 'methodC1' isn't defined for the type 'C2'.
 // Try correcting the name to the name of an existing method, or defining a method named 'methodC1'.
 //   c2.methodC1(); // Error
 //      ^^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:46:6: Error: The method 'methodD1' isn't defined for the type 'C2'.
+// pkg/front_end/testcases/extension_types/implements.ray:46:6: Error: The method 'methodD1' isn't defined for the type 'C2'.
 // Try correcting the name to the name of an existing method, or defining a method named 'methodD1'.
 //   c2.methodD1(); // Error
 //      ^^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:48:6: Error: The method 'methodB' isn't defined for the type 'D1'.
+// pkg/front_end/testcases/extension_types/implements.ray:48:6: Error: The method 'methodB' isn't defined for the type 'D1'.
 // Try correcting the name to the name of an existing method, or defining a method named 'methodB'.
 //   d1.methodB(); // Error
 //      ^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:49:6: Error: The method 'methodC2' isn't defined for the type 'D1'.
+// pkg/front_end/testcases/extension_types/implements.ray:49:6: Error: The method 'methodC2' isn't defined for the type 'D1'.
 // Try correcting the name to the name of an existing method, or defining a method named 'methodC2'.
 //   d1.methodC2(); // Error
 //      ^^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:51:7: Error: A value of type 'B<String>' can't be assigned to a variable of type 'A'.
+// pkg/front_end/testcases/extension_types/implements.ray:51:7: Error: A value of type 'B<String>' can't be assigned to a variable of type 'A'.
 //   a = b1; // Error
 //       ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:52:7: Error: A value of type 'B<num>' can't be assigned to a variable of type 'A'.
+// pkg/front_end/testcases/extension_types/implements.ray:52:7: Error: A value of type 'B<num>' can't be assigned to a variable of type 'A'.
 //   a = b2; // Error
 //       ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:54:8: Error: A value of type 'A' can't be assigned to a variable of type 'B<String>'.
+// pkg/front_end/testcases/extension_types/implements.ray:54:8: Error: A value of type 'A' can't be assigned to a variable of type 'B<String>'.
 //   b1 = a; // Error
 //        ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:55:8: Error: A value of type 'B<num>' can't be assigned to a variable of type 'B<String>'.
+// pkg/front_end/testcases/extension_types/implements.ray:55:8: Error: A value of type 'B<num>' can't be assigned to a variable of type 'B<String>'.
 //   b1 = b2; // Error
 //        ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:56:8: Error: A value of type 'C1' can't be assigned to a variable of type 'B<String>'.
+// pkg/front_end/testcases/extension_types/implements.ray:56:8: Error: A value of type 'C1' can't be assigned to a variable of type 'B<String>'.
 //   b1 = c1; // Error
 //        ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:57:8: Error: A value of type 'C2' can't be assigned to a variable of type 'B<String>'.
+// pkg/front_end/testcases/extension_types/implements.ray:57:8: Error: A value of type 'C2' can't be assigned to a variable of type 'B<String>'.
 //   b1 = c2; // Error
 //        ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:58:8: Error: A value of type 'D1' can't be assigned to a variable of type 'B<String>'.
+// pkg/front_end/testcases/extension_types/implements.ray:58:8: Error: A value of type 'D1' can't be assigned to a variable of type 'B<String>'.
 //   b1 = d1; // Error
 //        ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:60:8: Error: A value of type 'A' can't be assigned to a variable of type 'B<num>'.
+// pkg/front_end/testcases/extension_types/implements.ray:60:8: Error: A value of type 'A' can't be assigned to a variable of type 'B<num>'.
 //   b2 = a; // Error
 //        ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:61:8: Error: A value of type 'B<String>' can't be assigned to a variable of type 'B<num>'.
+// pkg/front_end/testcases/extension_types/implements.ray:61:8: Error: A value of type 'B<String>' can't be assigned to a variable of type 'B<num>'.
 //   b2 = b1; // Error
 //        ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:62:8: Error: A value of type 'C1' can't be assigned to a variable of type 'B<num>'.
+// pkg/front_end/testcases/extension_types/implements.ray:62:8: Error: A value of type 'C1' can't be assigned to a variable of type 'B<num>'.
 //   b2 = c1; // Error
 //        ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:63:8: Error: A value of type 'D1' can't be assigned to a variable of type 'B<num>'.
+// pkg/front_end/testcases/extension_types/implements.ray:63:8: Error: A value of type 'D1' can't be assigned to a variable of type 'B<num>'.
 //   b2 = d1; // Error
 //        ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:65:8: Error: A value of type 'A' can't be assigned to a variable of type 'C1'.
+// pkg/front_end/testcases/extension_types/implements.ray:65:8: Error: A value of type 'A' can't be assigned to a variable of type 'C1'.
 //   c1 = a; // Error
 //        ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:66:8: Error: A value of type 'B<String>' can't be assigned to a variable of type 'C1'.
+// pkg/front_end/testcases/extension_types/implements.ray:66:8: Error: A value of type 'B<String>' can't be assigned to a variable of type 'C1'.
 //   c1 = b1; // Error
 //        ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:67:8: Error: A value of type 'B<num>' can't be assigned to a variable of type 'C1'.
+// pkg/front_end/testcases/extension_types/implements.ray:67:8: Error: A value of type 'B<num>' can't be assigned to a variable of type 'C1'.
 //   c1 = b2; // Error
 //        ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:68:8: Error: A value of type 'C2' can't be assigned to a variable of type 'C1'.
+// pkg/front_end/testcases/extension_types/implements.ray:68:8: Error: A value of type 'C2' can't be assigned to a variable of type 'C1'.
 //   c1 = c2; // Error
 //        ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:70:8: Error: A value of type 'A' can't be assigned to a variable of type 'C2'.
+// pkg/front_end/testcases/extension_types/implements.ray:70:8: Error: A value of type 'A' can't be assigned to a variable of type 'C2'.
 //   c2 = a; // Error
 //        ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:71:8: Error: A value of type 'B<String>' can't be assigned to a variable of type 'C2'.
+// pkg/front_end/testcases/extension_types/implements.ray:71:8: Error: A value of type 'B<String>' can't be assigned to a variable of type 'C2'.
 //   c2 = b1; // Error
 //        ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:72:8: Error: A value of type 'B<num>' can't be assigned to a variable of type 'C2'.
+// pkg/front_end/testcases/extension_types/implements.ray:72:8: Error: A value of type 'B<num>' can't be assigned to a variable of type 'C2'.
 //   c2 = b2; // Error
 //        ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:73:8: Error: A value of type 'C1' can't be assigned to a variable of type 'C2'.
+// pkg/front_end/testcases/extension_types/implements.ray:73:8: Error: A value of type 'C1' can't be assigned to a variable of type 'C2'.
 //   c2 = c1; // Error
 //        ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:74:8: Error: A value of type 'D1' can't be assigned to a variable of type 'C2'.
+// pkg/front_end/testcases/extension_types/implements.ray:74:8: Error: A value of type 'D1' can't be assigned to a variable of type 'C2'.
 //   c2 = d1; // Error
 //        ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:76:8: Error: A value of type 'A' can't be assigned to a variable of type 'D1'.
+// pkg/front_end/testcases/extension_types/implements.ray:76:8: Error: A value of type 'A' can't be assigned to a variable of type 'D1'.
 //   d1 = a; // Error
 //        ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:77:8: Error: A value of type 'B<String>' can't be assigned to a variable of type 'D1'.
+// pkg/front_end/testcases/extension_types/implements.ray:77:8: Error: A value of type 'B<String>' can't be assigned to a variable of type 'D1'.
 //   d1 = b1; // Error
 //        ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:78:8: Error: A value of type 'B<num>' can't be assigned to a variable of type 'D1'.
+// pkg/front_end/testcases/extension_types/implements.ray:78:8: Error: A value of type 'B<num>' can't be assigned to a variable of type 'D1'.
 //   d1 = b2; // Error
 //        ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:79:8: Error: A value of type 'C1' can't be assigned to a variable of type 'D1'.
+// pkg/front_end/testcases/extension_types/implements.ray:79:8: Error: A value of type 'C1' can't be assigned to a variable of type 'D1'.
 //   d1 = c1; // Error
 //        ^
 //
-// pkg/front_end/testcases/extension_types/implements.dart:80:8: Error: A value of type 'C2' can't be assigned to a variable of type 'D1'.
+// pkg/front_end/testcases/extension_types/implements.ray:80:8: Error: A value of type 'C2' can't be assigned to a variable of type 'D1'.
 //   d1 = c2; // Error
 //        ^
 //
@@ -286,155 +286,155 @@ static extension-type-member method D1|methodD1(lowered final self::D1% /* erasu
 static extension-type-member method D1|get#methodD1(lowered final self::D1% /* erasure=core::int, declared=! */ #this) → () → core::int
   return () → core::int => self::D1|methodD1(#this);
 static method errors(self::A% /* erasure=core::int, declared=! */ a, self::B<core::String>% /* erasure=core::String, declared=! */ b1, self::B<core::num>% /* erasure=core::num, declared=! */ b2, self::C1% /* erasure=core::int, declared=! */ c1, self::C2% /* erasure=core::int, declared=! */ c2, self::D1% /* erasure=core::int, declared=! */ d1) → dynamic {
-  invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:26:5: Error: The method 'methodB' isn't defined for the type 'A'.
+  invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:26:5: Error: The method 'methodB' isn't defined for the type 'A'.
 Try correcting the name to the name of an existing method, or defining a method named 'methodB'.
   a.methodB(); // Error
     ^^^^^^^" in a{<unresolved>}.methodB();
-  invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:27:5: Error: The method 'methodC1' isn't defined for the type 'A'.
+  invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:27:5: Error: The method 'methodC1' isn't defined for the type 'A'.
 Try correcting the name to the name of an existing method, or defining a method named 'methodC1'.
   a.methodC1(); // Error
     ^^^^^^^^" in a{<unresolved>}.methodC1();
-  invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:28:5: Error: The method 'methodC2' isn't defined for the type 'A'.
+  invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:28:5: Error: The method 'methodC2' isn't defined for the type 'A'.
 Try correcting the name to the name of an existing method, or defining a method named 'methodC2'.
   a.methodC2(); // Error
     ^^^^^^^^" in a{<unresolved>}.methodC2();
-  invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:29:5: Error: The method 'methodD1' isn't defined for the type 'A'.
+  invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:29:5: Error: The method 'methodD1' isn't defined for the type 'A'.
 Try correcting the name to the name of an existing method, or defining a method named 'methodD1'.
   a.methodD1(); // Error
     ^^^^^^^^" in a{<unresolved>}.methodD1();
-  invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:31:6: Error: The method 'methodA' isn't defined for the type 'B<String>'.
+  invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:31:6: Error: The method 'methodA' isn't defined for the type 'B<String>'.
 Try correcting the name to the name of an existing method, or defining a method named 'methodA'.
   b1.methodA(); // Error
      ^^^^^^^" in b1{<unresolved>}.methodA();
-  invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:32:6: Error: The method 'methodC1' isn't defined for the type 'B<String>'.
+  invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:32:6: Error: The method 'methodC1' isn't defined for the type 'B<String>'.
 Try correcting the name to the name of an existing method, or defining a method named 'methodC1'.
   b1.methodC1(); // Error
      ^^^^^^^^" in b1{<unresolved>}.methodC1();
-  invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:33:6: Error: The method 'methodC2' isn't defined for the type 'B<String>'.
+  invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:33:6: Error: The method 'methodC2' isn't defined for the type 'B<String>'.
 Try correcting the name to the name of an existing method, or defining a method named 'methodC2'.
   b1.methodC2(); // Error
      ^^^^^^^^" in b1{<unresolved>}.methodC2();
-  invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:34:6: Error: The method 'methodD1' isn't defined for the type 'B<String>'.
+  invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:34:6: Error: The method 'methodD1' isn't defined for the type 'B<String>'.
 Try correcting the name to the name of an existing method, or defining a method named 'methodD1'.
   b1.methodD1(); // Error
      ^^^^^^^^" in b1{<unresolved>}.methodD1();
-  invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:36:6: Error: The method 'methodA' isn't defined for the type 'B<num>'.
+  invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:36:6: Error: The method 'methodA' isn't defined for the type 'B<num>'.
 Try correcting the name to the name of an existing method, or defining a method named 'methodA'.
   b2.methodA(); // Error
      ^^^^^^^" in b2{<unresolved>}.methodA();
-  invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:37:6: Error: The method 'methodC1' isn't defined for the type 'B<num>'.
+  invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:37:6: Error: The method 'methodC1' isn't defined for the type 'B<num>'.
 Try correcting the name to the name of an existing method, or defining a method named 'methodC1'.
   b2.methodC1(); // Error
      ^^^^^^^^" in b2{<unresolved>}.methodC1();
-  invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:38:6: Error: The method 'methodC2' isn't defined for the type 'B<num>'.
+  invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:38:6: Error: The method 'methodC2' isn't defined for the type 'B<num>'.
 Try correcting the name to the name of an existing method, or defining a method named 'methodC2'.
   b2.methodC2(); // Error
      ^^^^^^^^" in b2{<unresolved>}.methodC2();
-  invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:39:6: Error: The method 'methodD1' isn't defined for the type 'B<num>'.
+  invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:39:6: Error: The method 'methodD1' isn't defined for the type 'B<num>'.
 Try correcting the name to the name of an existing method, or defining a method named 'methodD1'.
   b2.methodD1(); // Error
      ^^^^^^^^" in b2{<unresolved>}.methodD1();
-  invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:41:6: Error: The method 'methodB' isn't defined for the type 'C1'.
+  invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:41:6: Error: The method 'methodB' isn't defined for the type 'C1'.
 Try correcting the name to the name of an existing method, or defining a method named 'methodB'.
   c1.methodB(); // Error
      ^^^^^^^" in c1{<unresolved>}.methodB();
-  invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:42:6: Error: The method 'methodC2' isn't defined for the type 'C1'.
+  invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:42:6: Error: The method 'methodC2' isn't defined for the type 'C1'.
 Try correcting the name to the name of an existing method, or defining a method named 'methodC2'.
   c1.methodC2(); // Error
      ^^^^^^^^" in c1{<unresolved>}.methodC2();
-  invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:43:6: Error: The method 'methodD1' isn't defined for the type 'C1'.
+  invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:43:6: Error: The method 'methodD1' isn't defined for the type 'C1'.
 Try correcting the name to the name of an existing method, or defining a method named 'methodD1'.
   c1.methodD1(); // Error
      ^^^^^^^^" in c1{<unresolved>}.methodD1();
-  invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:45:6: Error: The method 'methodC1' isn't defined for the type 'C2'.
+  invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:45:6: Error: The method 'methodC1' isn't defined for the type 'C2'.
 Try correcting the name to the name of an existing method, or defining a method named 'methodC1'.
   c2.methodC1(); // Error
      ^^^^^^^^" in c2{<unresolved>}.methodC1();
-  invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:46:6: Error: The method 'methodD1' isn't defined for the type 'C2'.
+  invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:46:6: Error: The method 'methodD1' isn't defined for the type 'C2'.
 Try correcting the name to the name of an existing method, or defining a method named 'methodD1'.
   c2.methodD1(); // Error
      ^^^^^^^^" in c2{<unresolved>}.methodD1();
-  invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:48:6: Error: The method 'methodB' isn't defined for the type 'D1'.
+  invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:48:6: Error: The method 'methodB' isn't defined for the type 'D1'.
 Try correcting the name to the name of an existing method, or defining a method named 'methodB'.
   d1.methodB(); // Error
      ^^^^^^^" in d1{<unresolved>}.methodB();
-  invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:49:6: Error: The method 'methodC2' isn't defined for the type 'D1'.
+  invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:49:6: Error: The method 'methodC2' isn't defined for the type 'D1'.
 Try correcting the name to the name of an existing method, or defining a method named 'methodC2'.
   d1.methodC2(); // Error
      ^^^^^^^^" in d1{<unresolved>}.methodC2();
-  a = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:51:7: Error: A value of type 'B<String>' can't be assigned to a variable of type 'A'.
+  a = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:51:7: Error: A value of type 'B<String>' can't be assigned to a variable of type 'A'.
   a = b1; // Error
       ^" in b1 as{TypeError} self::A% /* erasure=core::int, declared=! */;
-  a = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:52:7: Error: A value of type 'B<num>' can't be assigned to a variable of type 'A'.
+  a = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:52:7: Error: A value of type 'B<num>' can't be assigned to a variable of type 'A'.
   a = b2; // Error
       ^" in b2 as{TypeError} self::A% /* erasure=core::int, declared=! */;
-  b1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:54:8: Error: A value of type 'A' can't be assigned to a variable of type 'B<String>'.
+  b1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:54:8: Error: A value of type 'A' can't be assigned to a variable of type 'B<String>'.
   b1 = a; // Error
        ^" in a as{TypeError} self::B<core::String>% /* erasure=core::String, declared=! */;
-  b1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:55:8: Error: A value of type 'B<num>' can't be assigned to a variable of type 'B<String>'.
+  b1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:55:8: Error: A value of type 'B<num>' can't be assigned to a variable of type 'B<String>'.
   b1 = b2; // Error
        ^" in b2 as{TypeError} self::B<core::String>% /* erasure=core::String, declared=! */;
-  b1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:56:8: Error: A value of type 'C1' can't be assigned to a variable of type 'B<String>'.
+  b1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:56:8: Error: A value of type 'C1' can't be assigned to a variable of type 'B<String>'.
   b1 = c1; // Error
        ^" in c1 as{TypeError} self::B<core::String>% /* erasure=core::String, declared=! */;
-  b1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:57:8: Error: A value of type 'C2' can't be assigned to a variable of type 'B<String>'.
+  b1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:57:8: Error: A value of type 'C2' can't be assigned to a variable of type 'B<String>'.
   b1 = c2; // Error
        ^" in c2 as{TypeError} self::B<core::String>% /* erasure=core::String, declared=! */;
-  b1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:58:8: Error: A value of type 'D1' can't be assigned to a variable of type 'B<String>'.
+  b1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:58:8: Error: A value of type 'D1' can't be assigned to a variable of type 'B<String>'.
   b1 = d1; // Error
        ^" in d1 as{TypeError} self::B<core::String>% /* erasure=core::String, declared=! */;
-  b2 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:60:8: Error: A value of type 'A' can't be assigned to a variable of type 'B<num>'.
+  b2 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:60:8: Error: A value of type 'A' can't be assigned to a variable of type 'B<num>'.
   b2 = a; // Error
        ^" in a as{TypeError} self::B<core::num>% /* erasure=core::num, declared=! */;
-  b2 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:61:8: Error: A value of type 'B<String>' can't be assigned to a variable of type 'B<num>'.
+  b2 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:61:8: Error: A value of type 'B<String>' can't be assigned to a variable of type 'B<num>'.
   b2 = b1; // Error
        ^" in b1 as{TypeError} self::B<core::num>% /* erasure=core::num, declared=! */;
-  b2 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:62:8: Error: A value of type 'C1' can't be assigned to a variable of type 'B<num>'.
+  b2 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:62:8: Error: A value of type 'C1' can't be assigned to a variable of type 'B<num>'.
   b2 = c1; // Error
        ^" in c1 as{TypeError} self::B<core::num>% /* erasure=core::num, declared=! */;
-  b2 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:63:8: Error: A value of type 'D1' can't be assigned to a variable of type 'B<num>'.
+  b2 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:63:8: Error: A value of type 'D1' can't be assigned to a variable of type 'B<num>'.
   b2 = d1; // Error
        ^" in d1 as{TypeError} self::B<core::num>% /* erasure=core::num, declared=! */;
-  c1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:65:8: Error: A value of type 'A' can't be assigned to a variable of type 'C1'.
+  c1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:65:8: Error: A value of type 'A' can't be assigned to a variable of type 'C1'.
   c1 = a; // Error
        ^" in a as{TypeError} self::C1% /* erasure=core::int, declared=! */;
-  c1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:66:8: Error: A value of type 'B<String>' can't be assigned to a variable of type 'C1'.
+  c1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:66:8: Error: A value of type 'B<String>' can't be assigned to a variable of type 'C1'.
   c1 = b1; // Error
        ^" in b1 as{TypeError} self::C1% /* erasure=core::int, declared=! */;
-  c1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:67:8: Error: A value of type 'B<num>' can't be assigned to a variable of type 'C1'.
+  c1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:67:8: Error: A value of type 'B<num>' can't be assigned to a variable of type 'C1'.
   c1 = b2; // Error
        ^" in b2 as{TypeError} self::C1% /* erasure=core::int, declared=! */;
-  c1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:68:8: Error: A value of type 'C2' can't be assigned to a variable of type 'C1'.
+  c1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:68:8: Error: A value of type 'C2' can't be assigned to a variable of type 'C1'.
   c1 = c2; // Error
        ^" in c2 as{TypeError} self::C1% /* erasure=core::int, declared=! */;
-  c2 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:70:8: Error: A value of type 'A' can't be assigned to a variable of type 'C2'.
+  c2 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:70:8: Error: A value of type 'A' can't be assigned to a variable of type 'C2'.
   c2 = a; // Error
        ^" in a as{TypeError} self::C2% /* erasure=core::int, declared=! */;
-  c2 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:71:8: Error: A value of type 'B<String>' can't be assigned to a variable of type 'C2'.
+  c2 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:71:8: Error: A value of type 'B<String>' can't be assigned to a variable of type 'C2'.
   c2 = b1; // Error
        ^" in b1 as{TypeError} self::C2% /* erasure=core::int, declared=! */;
-  c2 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:72:8: Error: A value of type 'B<num>' can't be assigned to a variable of type 'C2'.
+  c2 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:72:8: Error: A value of type 'B<num>' can't be assigned to a variable of type 'C2'.
   c2 = b2; // Error
        ^" in b2 as{TypeError} self::C2% /* erasure=core::int, declared=! */;
-  c2 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:73:8: Error: A value of type 'C1' can't be assigned to a variable of type 'C2'.
+  c2 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:73:8: Error: A value of type 'C1' can't be assigned to a variable of type 'C2'.
   c2 = c1; // Error
        ^" in c1 as{TypeError} self::C2% /* erasure=core::int, declared=! */;
-  c2 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:74:8: Error: A value of type 'D1' can't be assigned to a variable of type 'C2'.
+  c2 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:74:8: Error: A value of type 'D1' can't be assigned to a variable of type 'C2'.
   c2 = d1; // Error
        ^" in d1 as{TypeError} self::C2% /* erasure=core::int, declared=! */;
-  d1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:76:8: Error: A value of type 'A' can't be assigned to a variable of type 'D1'.
+  d1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:76:8: Error: A value of type 'A' can't be assigned to a variable of type 'D1'.
   d1 = a; // Error
        ^" in a as{TypeError} self::D1% /* erasure=core::int, declared=! */;
-  d1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:77:8: Error: A value of type 'B<String>' can't be assigned to a variable of type 'D1'.
+  d1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:77:8: Error: A value of type 'B<String>' can't be assigned to a variable of type 'D1'.
   d1 = b1; // Error
        ^" in b1 as{TypeError} self::D1% /* erasure=core::int, declared=! */;
-  d1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:78:8: Error: A value of type 'B<num>' can't be assigned to a variable of type 'D1'.
+  d1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:78:8: Error: A value of type 'B<num>' can't be assigned to a variable of type 'D1'.
   d1 = b2; // Error
        ^" in b2 as{TypeError} self::D1% /* erasure=core::int, declared=! */;
-  d1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:79:8: Error: A value of type 'C1' can't be assigned to a variable of type 'D1'.
+  d1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:79:8: Error: A value of type 'C1' can't be assigned to a variable of type 'D1'.
   d1 = c1; // Error
        ^" in c1 as{TypeError} self::D1% /* erasure=core::int, declared=! */;
-  d1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.dart:80:8: Error: A value of type 'C2' can't be assigned to a variable of type 'D1'.
+  d1 = invalid-expression "pkg/front_end/testcases/extension_types/implements.ray:80:8: Error: A value of type 'C2' can't be assigned to a variable of type 'D1'.
   d1 = c2; // Error
        ^" in c2 as{TypeError} self::D1% /* erasure=core::int, declared=! */;
 }

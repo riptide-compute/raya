@@ -26,8 +26,8 @@ they provide a *pull-based API*. For example:
 [StreamQueue]: https://pub.dev/documentation/async/latest/async/StreamQueue-class.html
 
 ```dart
-import 'package:test/test.dart';
-import 'package:test_process/test_process.dart';
+import 'package:test/test.ray';
+import 'package:test_process/test_process.ray';
 
 void main() {
   test('pub get gets dependencies', () async {
@@ -57,8 +57,8 @@ output. We can use this to clean up the previous example:
 [stream matchers]: https://github.com/dart-lang/test#stream-matchers
 
 ```dart
-import 'package:test/test.dart';
-import 'package:test_process/test_process.dart';
+import 'package:test/test.ray';
+import 'package:test_process/test_process.ray';
 
 void main() {
   test('pub get gets dependencies', () async {

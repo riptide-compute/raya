@@ -11,7 +11,7 @@ The following compiler optimizations can influence the recorded API usage:
     from the compiled output. If an API is only used in code that is
     tree-shaken, the API usage will not be recorded. The compilers have
     different levels of sophistication in their tree-shaking algorithms. For
-    example, `dart compile exe` might tree-shake a call, while `dart2js` might
+    example, `raya compile exe` might tree-shake a call, while `dart2js` might
     not.
 *   **Constant propagation and inlining:** Constant propagation and inlining of
     other code might lead to record-use annotated API calls receiving more

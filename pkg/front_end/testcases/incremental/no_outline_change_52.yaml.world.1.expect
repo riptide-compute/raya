@@ -1,7 +1,7 @@
 main = <No Member>;
-library from "org-dartlang-test:///lib.dart" as lib {
+library from "org-dartlang-test:///lib.ray" as lib {
 
-  import "org-dartlang-test:///main.dart";
+  import "org-dartlang-test:///main.ray";
 
   class Bar extends lib::_Bar&Object&Foo {
     synthetic constructor •() → lib::Bar
@@ -15,17 +15,17 @@ library from "org-dartlang-test:///lib.dart" as lib {
     const synthetic constructor •() → lib::_Bar&Object&Foo
       : super dart.core::Object::•()
       ;
-    method /* from org-dartlang-test:///part.dart */ method() → dynamic {
+    method /* from org-dartlang-test:///part.ray */ method() → dynamic {
       dart.core::print("A");
     }
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///lib.dart";
+  import "org-dartlang-test:///lib.ray";
 
-  part part.dart;
-  abstract class Foo extends dart.core::Object /*isMixinDeclaration*/  { // from org-dartlang-test:///part.dart
+  part part.ray;
+  abstract class Foo extends dart.core::Object /*isMixinDeclaration*/  { // from org-dartlang-test:///part.ray
     method method() → dynamic {
       dart.core::print("A");
     }

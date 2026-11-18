@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/switch_nullable_enum.dart:9:5: Error: A non-null value must be returned since the return type 'int' doesn't allow null.
+// pkg/front_end/testcases/nnbd/switch_nullable_enum.ray:9:5: Error: A non-null value must be returned since the return type 'int' doesn't allow null.
 // int method1(Enum? e) {
 //     ^
 //
@@ -28,7 +28,7 @@ static method method1(self::Enum? e) → core::int {
         return 0;
       }
   }
-  return invalid-expression "pkg/front_end/testcases/nnbd/switch_nullable_enum.dart:9:5: Error: A non-null value must be returned since the return type 'int' doesn't allow null.
+  return invalid-expression "pkg/front_end/testcases/nnbd/switch_nullable_enum.ray:9:5: Error: A non-null value must be returned since the return type 'int' doesn't allow null.
 int method1(Enum? e) {
     ^" in null;
 }
@@ -111,7 +111,7 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///switch_nullable_enum.dart:
-- Enum. (from org-dartlang-testcase:///switch_nullable_enum.dart:7:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///switch_nullable_enum.ray:
+- Enum. (from org-dartlang-testcase:///switch_nullable_enum.ray:7:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

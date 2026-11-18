@@ -22,16 +22,16 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
+      main.ray: |
+        import 'lib.ray';
         class A extends B with C, D {
             A(E parameter) : super.named(parameter);
         }
         mixin C { }
         mixin D { }
-      lib.dart: |
+      lib.ray: |
         class E {}
         abstract class B {
           final E _field;
@@ -39,10 +39,10 @@ worlds:
         }
     expectedLibraryCount: 2
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     expectedLibraryCount: 2
     advancedInvalidation: bodiesOnly

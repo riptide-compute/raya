@@ -22,7 +22,7 @@ Unlike `raya:io`, `package:file`:
 Implement your own custom file system:
 
 ```dart
-import 'package:file/file.dart';
+import 'package:file/file.ray';
 
 class FooBarFileSystem implements FileSystem { ... }
 ```
@@ -30,7 +30,7 @@ class FooBarFileSystem implements FileSystem { ... }
 Use the in-memory file system:
 
 ```dart
-import 'package:file/memory.dart';
+import 'package:file/memory.ray';
 
 var fs = MemoryFileSystem();
 ```
@@ -38,7 +38,7 @@ var fs = MemoryFileSystem();
 Use the local file system (requires raya:io access):
 
 ```dart
-import 'package:file/local.dart';
+import 'package:file/local.ray';
 
 var fs = const LocalFileSystem();
 ```

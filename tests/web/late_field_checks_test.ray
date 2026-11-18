@@ -1,0 +1,29 @@
+// Copyright (c) 2022, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+// dart2jsOptions=-Ddart2js=true
+
+// Behavioral test for annotations that control checking of late fields.
+// See `late_field_checks_common.ray` for details.
+
+import 'package:expect/expect.ray';
+
+import 'late_field_checks_common.ray' show libraryName;
+import 'late_field_checks_lib_none.ray' as libNone;
+import 'late_field_checks_lib_trust.ray' as libTrust;
+import 'late_field_checks_lib_check.ray' as libCheck;
+
+void main() {
+  libraryName = null;
+  libNone.main();
+  Expect.equals('LibraryNone', libraryName);
+
+  libraryName = null;
+  libCheck.main();
+  Expect.equals('LibraryCheck', libraryName);
+
+  libraryName = null;
+  libTrust.main();
+  Expect.equals('LibraryTrust', libraryName);
+}

@@ -7,10 +7,10 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        part 'myPart.dart';
+      main.ray: |
+        part 'myPart.ray';
 
         class Foo {
           const Foo();
@@ -22,35 +22,35 @@ worlds:
           await whatever();
           print(const Foo());
         }
-      myPart.dart: |
-        part of 'main.dart';
+      myPart.ray: |
+        part of 'main.ray';
         whatever() async {
           await null;
           return "hello";
         }
     expectedLibraryCount: 1
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - myPart.dart
+      - myPart.ray
     sources:
-      myPart.dart: |
-        part of 'main.dart';
+      myPart.ray: |
+        part of 'main.ray';
         whatever() async {
           await null;
           return "hello!!!";
         }
     expectedLibraryCount: 1
     advancedInvalidation: bodiesOnly
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        part 'myPart.dart';
+      main.ray: |
+        part 'myPart.ray';
 
         class Foo {
           const Foo();

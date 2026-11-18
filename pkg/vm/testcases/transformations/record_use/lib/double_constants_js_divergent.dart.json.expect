@@ -37,7 +37,7 @@
           "name": "someStaticMethod"
         }
       ],
-      "uri": "package:record_use_test/double_constants_js_divergent.dart"
+      "uri": "package:record_use_test/double_constants_js_divergent.ray"
     }
   ],
   "loading_units": [

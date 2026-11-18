@@ -1,5 +1,5 @@
 main = <No Member>;
-library from "package:flutter/src/widgets/framework.dart" as fra {
+library from "package:flutter/src/widgets/framework.ray" as fra {
 
   abstract class Bar extends dart.core::Object {
     synthetic constructor •() → fra::Bar
@@ -14,9 +14,9 @@ library from "package:flutter/src/widgets/framework.dart" as fra {
       ;
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "package:flutter/src/widgets/framework.dart";
+  import "package:flutter/src/widgets/framework.ray";
 
   class Foo extends fra::Widget {
     synthetic constructor •({dart.developer::CreationLocation? $creationLocationd_0dea112b090073317d4 = #C2}) → main::Foo
@@ -30,7 +30,7 @@ constants  {
   #C1 = "track-creation-locations"
   #C2 = null
   #C3 = dart.core::pragma {name:#C1, options:#C2}
-  #C4 = "org-dartlang-test:///main.dart"
+  #C4 = "org-dartlang-test:///main.ray"
   #C5 = 3.0
   #C6 = 7.0
   #C7 = "Foo"
@@ -39,11 +39,11 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-test:///main.dart:
-- CreationLocation._ (from org-dartlang-sdk:///lib/developer/creation_tracking.dart)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
+org-dartlang-test:///main.ray:
+- CreationLocation._ (from org-dartlang-sdk:///lib/developer/creation_tracking.ray)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)
 
-org-dartlang-test:///flutter/lib/src/widgets/framework.dart:
-- pragma._ (from org-dartlang-sdk:///lib/core/annotations.dart)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
+org-dartlang-test:///flutter/lib/src/widgets/framework.ray:
+- pragma._ (from org-dartlang-sdk:///lib/core/annotations.ray)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)
 

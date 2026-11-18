@@ -9,11 +9,11 @@
 type: newworld
 target: dartdevc
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'lib1.dart';
-        import 'lib2.dart';
+      main.ray: |
+        import 'lib1.ray';
+        import 'lib2.ray';
 
         main() {
           StaticJSClass foo = topLevelMethod();
@@ -41,8 +41,8 @@ worlds:
             super.instanceSetter = (StaticJSClass s) {};
           }
         }
-      lib1.dart: |
-        import 'lib2.dart';
+      lib1.ray: |
+        import 'lib2.ray';
 
         StaticJSClass topLevelMethod() => new StaticJSClass();
         StaticJSClass get topLevelGetter => new StaticJSClass();
@@ -57,11 +57,11 @@ worlds:
           static StaticJSClass get staticGetter => new StaticJSClass();
           static void set staticSetter(void Function(StaticJSClass) f) {}
         }
-      lib2.dart: |
+      lib2.ray: |
         @JS()
         library static_interop;
 
-        import 'package:js/js.dart';
+        import 'package:js/js.ray';
 
         @JS()
         external void eval(String code);
@@ -78,7 +78,7 @@ worlds:
         void setUp() {
           eval('''function JSClass() {}''');
         }
-      js/lib/js.dart: |
+      js/lib/js.ray: |
         export 'raya:_js_annotations' show JS, staticInterop;
       .dart_tool/package_config.json: |
         {
@@ -93,15 +93,15 @@ worlds:
         }
     expectedLibraryCount: 4
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'lib1.dart';
-        import 'lib2.dart';
+      main.ray: |
+        import 'lib1.ray';
+        import 'lib2.ray';
 
         main() {
           StaticJSClass foo = topLevelMethod();

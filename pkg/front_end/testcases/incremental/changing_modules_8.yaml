@@ -9,21 +9,21 @@
 type: newworld
 modules:
   module:
-    module/lib1.dart: |
-      import 'lib2.dart';
+    module/lib1.ray: |
+      import 'lib2.ray';
 
       abstract class XSet {
         factory XSet.identity() = XLinkedHashSet.identity;
       }
-    module/lib2.dart: |
-      import 'lib1.dart';
-      import 'lib3.dart';
+    module/lib2.ray: |
+      import 'lib1.ray';
+      import 'lib3.ray';
 
       class XLinkedHashSet implements XSet {
         factory XLinkedHashSet.identity() = XIdentityHashSet;
       }
-    module/lib3.dart: |
-      import 'lib2.dart';
+    module/lib3.ray: |
+      import 'lib2.ray';
 
       class XIdentityHashSet implements XLinkedHashSet {
         XIdentityHashSet();
@@ -39,11 +39,11 @@ modules:
         ]
       }
 worlds:
-  - entry: compileme.dart
+  - entry: compileme.ray
     fromComponent: true
     sources:
-      compileme.dart: |
-        import 'package:module/lib1.dart';
+      compileme.ray: |
+        import 'package:module/lib1.ray';
 
         main() {
           XSet history = new XSet.identity();
@@ -62,16 +62,16 @@ worlds:
       - module
     expectedLibraryCount: 4
     neededDillLibraries:
-      - package:module/lib1.dart
-      - package:module/lib2.dart
-      - package:module/lib3.dart
+      - package:module/lib1.ray
+      - package:module/lib2.ray
+      - package:module/lib3.ray
     expectedContent:
-      org-dartlang-test:///compileme.dart:
+      org-dartlang-test:///compileme.ray:
         - Procedure main
-      package:module/lib1.dart:
+      package:module/lib1.ray:
         - Class XSet
-      package:module/lib2.dart:
+      package:module/lib2.ray:
         - Class XLinkedHashSet
-      package:module/lib3.dart:
+      package:module/lib3.ray:
         - Class XIdentityHashSet
     advancedInvalidation: modulesToLoad

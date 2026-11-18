@@ -8,18 +8,18 @@
 type: newworld
 worlds:
   - entry:
-      - a.dart
-      - b.dart
+      - a.ray
+      - b.ray
     sources:
-      a.dart: |
+      a.ray: |
         a() {
           print("hello a");
         }
-      b.dart: |
+      b.ray: |
         b() {
           print("hello b");
         }
-      c.dart: |
+      c.ray: |
         b() {
           print("hello c (I'm not included!)");
         }

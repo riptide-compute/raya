@@ -1,12 +1,12 @@
 ---
 trigger: glob
 description: Ensure standard Dart license header on newly created Dart files.
-globs: *.dart
+globs: *.ray
 ---
 
 # License Header Rule
 
-Whenever you create a new Dart (`.dart`) file in this repository, you MUST include the standard Dart project license header at the very top (line 1).
+Whenever you create a new Dart (`.ray`) file in this repository, you MUST include the standard Dart project license header at the very top (line 1).
 
 Replace `<CURRENT_YEAR>` with the actual current year (e.g., 2026).
 

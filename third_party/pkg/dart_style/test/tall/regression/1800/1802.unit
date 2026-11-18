@@ -26,7 +26,7 @@ base mixin DartAnalyzerSupport
       additionalProperties: false,
     ),
     annotations: ToolAnnotations(title: 'Project search', readOnlyHint: true),
-  )..categories = [FeatureCategory.dart, FeatureCategory.flutter, FeatureCategory.lsp];
+  )..categories = [FeatureCategory.ray, FeatureCategory.flutter, FeatureCategory.lsp];
 }
 <<< 3.7
 base mixin DartAnalyzerSupport
@@ -58,7 +58,7 @@ base mixin DartAnalyzerSupport
       annotations: ToolAnnotations(title: 'Project search', readOnlyHint: true),
     )
     ..categories = [
-      FeatureCategory.dart,
+      FeatureCategory.ray,
       FeatureCategory.flutter,
       FeatureCategory.lsp,
     ];
@@ -91,7 +91,7 @@ base mixin DartAnalyzerSupport
       additionalProperties: false,
     ),
     annotations: ToolAnnotations(title: 'Project search', readOnlyHint: true),
-  )..categories = [FeatureCategory.dart, FeatureCategory.flutter, FeatureCategory.lsp];
+  )..categories = [FeatureCategory.ray, FeatureCategory.flutter, FeatureCategory.lsp];
 }
 <<< 3.13
 base mixin DartAnalyzerSupport
@@ -127,7 +127,7 @@ base mixin DartAnalyzerSupport
           ),
         )
         ..categories = [
-          FeatureCategory.dart,
+          FeatureCategory.ray,
           FeatureCategory.flutter,
           FeatureCategory.lsp,
         ];

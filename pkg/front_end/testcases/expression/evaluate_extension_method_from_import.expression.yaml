@@ -2,11 +2,11 @@
 # for details. All rights reserved. Use of this source code is governed by a
 # BSD-style license that can be found in the LICENSE file.
 
-entry_point: a1.dart
+entry_point: a1.ray
 sources:
-  a1.dart: |
-    import 'a2.dart' as ext;
-    import 'a3.dart';
+  a1.ray: |
+    import 'a2.ray' as ext;
+    import 'a3.ray';
 
     void stopHere() {
       final i = 0;
@@ -18,11 +18,11 @@ sources:
     extension E1 on int {
       int f1() => this;
     }
-  a2.dart: |
+  a2.ray: |
     extension E2 on int {
       int f2() => this;
     }
-  a3.dart: |
+  a3.ray: |
     extension E3 on int {
       int f3() => this;
     }

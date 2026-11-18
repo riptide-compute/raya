@@ -37,16 +37,16 @@ static method main() → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: SymbolLiteral @ org-dartlang-testcase:///regress_53656.dart:8:7 -> SymbolConstant(#m1)
-Evaluated: ListLiteral @ org-dartlang-testcase:///regress_53656.dart:8:7 -> ListConstant(const <Type>[])
-Evaluated: MapLiteral @ org-dartlang-testcase:///regress_53656.dart:8:7 -> MapConstant(const <Symbol, dynamic>{})
-Evaluated: SymbolLiteral @ org-dartlang-testcase:///regress_53656.dart:10:7 -> SymbolConstant(#m2)
-Evaluated: ListLiteral @ org-dartlang-testcase:///regress_53656.dart:10:7 -> ListConstant(const <Type>[])
-Evaluated: SymbolLiteral @ org-dartlang-testcase:///regress_53656.dart:10:7 -> SymbolConstant(#s)
-Evaluated: SymbolLiteral @ org-dartlang-testcase:///regress_53656.dart:39:7 -> SymbolConstant(#m1)
-Evaluated: ListLiteral @ org-dartlang-testcase:///regress_53656.dart:39:7 -> ListConstant(const <Type>[])
-Evaluated: MapLiteral @ org-dartlang-testcase:///regress_53656.dart:39:7 -> MapConstant(const <Symbol, dynamic>{})
-Evaluated: SymbolLiteral @ org-dartlang-testcase:///regress_53656.dart:39:7 -> SymbolConstant(#m2)
-Evaluated: ListLiteral @ org-dartlang-testcase:///regress_53656.dart:39:7 -> ListConstant(const <Type>[])
-Evaluated: SymbolLiteral @ org-dartlang-testcase:///regress_53656.dart:39:7 -> SymbolConstant(#s)
+Evaluated: SymbolLiteral @ org-dartlang-testcase:///regress_53656.ray:8:7 -> SymbolConstant(#m1)
+Evaluated: ListLiteral @ org-dartlang-testcase:///regress_53656.ray:8:7 -> ListConstant(const <Type>[])
+Evaluated: MapLiteral @ org-dartlang-testcase:///regress_53656.ray:8:7 -> MapConstant(const <Symbol, dynamic>{})
+Evaluated: SymbolLiteral @ org-dartlang-testcase:///regress_53656.ray:10:7 -> SymbolConstant(#m2)
+Evaluated: ListLiteral @ org-dartlang-testcase:///regress_53656.ray:10:7 -> ListConstant(const <Type>[])
+Evaluated: SymbolLiteral @ org-dartlang-testcase:///regress_53656.ray:10:7 -> SymbolConstant(#s)
+Evaluated: SymbolLiteral @ org-dartlang-testcase:///regress_53656.ray:39:7 -> SymbolConstant(#m1)
+Evaluated: ListLiteral @ org-dartlang-testcase:///regress_53656.ray:39:7 -> ListConstant(const <Type>[])
+Evaluated: MapLiteral @ org-dartlang-testcase:///regress_53656.ray:39:7 -> MapConstant(const <Symbol, dynamic>{})
+Evaluated: SymbolLiteral @ org-dartlang-testcase:///regress_53656.ray:39:7 -> SymbolConstant(#m2)
+Evaluated: ListLiteral @ org-dartlang-testcase:///regress_53656.ray:39:7 -> ListConstant(const <Type>[])
+Evaluated: SymbolLiteral @ org-dartlang-testcase:///regress_53656.ray:39:7 -> SymbolConstant(#s)
 Extra constant evaluation: evaluated: 53, effectively constant: 12

@@ -9,7 +9,7 @@ This pragma is used for passing native assets to the VM.
   'format-version': [1, 0, 0],
   'native-assets': {
     'linux_x64': {
-      'package:foo/foo.dart': ['absolute', '/path/to/libfoo.so']
+      'package:foo/foo.ray': ['absolute', '/path/to/libfoo.so']
     }
   }
 })
@@ -18,8 +18,8 @@ library 'vm:native-assets';
 
 Related files:
 
-* [pkg/vm/lib/native_assets/load_and_validate.dart](../../../pkg/vm/lib/native_assets/load_and_validate.dart)
-* [pkg/vm/test/native_assets_validator_test.dart](../../../pkg/vm/test/native_assets_validator_test.dart)
+* [pkg/vm/lib/native_assets/load_and_validate.ray](../../../pkg/vm/lib/native_assets/load_and_validate.ray)
+* [pkg/vm/test/native_assets_validator_test.ray](../../../pkg/vm/test/native_assets_validator_test.ray)
 * [runtime/lib/ffi_dynamic_library.cc](../../../runtime/lib/ffi_dynamic_library.cc)
 * [runtime/vm/ffi/native_assets.cc](../../../runtime/vm/ffi/native_assets.cc)
 

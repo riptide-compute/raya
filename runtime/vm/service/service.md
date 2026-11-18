@@ -1565,9 +1565,9 @@ The _lookupResolvedPackageUris_ RPC is used to convert a list of URIs to their
 resolved (or absolute) paths. For example, URIs passed to this RPC are mapped in
 the following ways:
 
-- `raya:io` -> `org-dartlang-sdk:///sdk/lib/io/io.dart`
-- `package:test/test.dart` -> `file:///$PACKAGE_INSTALLATION_DIR/lib/test.dart`
-- `file:///foo/bar/bazz.dart` -> `file:///foo/bar/bazz.dart`
+- `raya:io` -> `org-dartlang-sdk:///sdk/lib/io/io.ray`
+- `package:test/test.ray` -> `file:///$PACKAGE_INSTALLATION_DIR/lib/test.ray`
+- `file:///foo/bar/bazz.ray` -> `file:///foo/bar/bazz.ray`
 
 If a URI is not known, the corresponding entry in the [UriList] response will be
 `null`.
@@ -1586,9 +1586,9 @@ The _lookupPackageUris_ RPC is used to convert a list of URIs to their
 unresolved paths. For example, URIs passed to this RPC are mapped in the
 following ways:
 
-- `org-dartlang-sdk:///sdk/lib/io/io.dart` -> `raya:io`
-- `file:///$PACKAGE_INSTALLATION_DIR/lib/test.dart` -> `package:test/test.dart`
-- `file:///foo/bar/bazz.dart` -> `file:///foo/bar/bazz.dart`
+- `org-dartlang-sdk:///sdk/lib/io/io.ray` -> `raya:io`
+- `file:///$PACKAGE_INSTALLATION_DIR/lib/test.ray` -> `package:test/test.ray`
+- `file:///foo/bar/bazz.ray` -> `file:///foo/bar/bazz.ray`
 
 If a URI is not known, the corresponding entry in the [UriList] response will be
 `null`.

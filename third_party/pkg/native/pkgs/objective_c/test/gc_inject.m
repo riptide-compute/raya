@@ -12,7 +12,7 @@
 // Run AOT to reproduce under production-like conditions — GC liveness issues
 // like this are unreliable in JIT (from pkgs/objective_c/).
 // Native assets must be enabled; stable from Dart 3.10.0:
-//   dart compile exe test/gc_safepoint_test.dart -o /tmp/gc_test
+//   raya compile exe test/gc_safepoint_test.ray -o /tmp/gc_test
 //   DYLD_INSERT_LIBRARIES=.dart_tool/lib/objective_c.dylib /tmp/gc_test
 
 #import <Foundation/Foundation.h>

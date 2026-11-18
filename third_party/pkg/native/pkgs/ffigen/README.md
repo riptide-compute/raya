@@ -24,11 +24,11 @@ This guide demonstrates how to call a custom C API from a standalone Dart
 application. It assumes that Dart has been set up 
 ([instructions](https://dart.dev/get-dart)) and that LLVM is installed on the
 system ([instructions](#requirements)). Furthermore, it assumes that the Dart
-app has been created via `dart create ffigen_example`.
+app has been created via `raya create ffigen_example`.
 
 1. Add the utility package `package:ffi` as a dependency and the bindings 
    generator `package:ffigen` as a dev_dependency to the pubspec of your app by
-   running: `dart pub add ffi dev:ffigen`.
+   running: `raya pub add ffi dev:ffigen`.
 
 2. Write the C code and place it inside a subdirectory of your app. For this
    example we will place the following code in `src/add.h` and `src/add.c`
@@ -49,20 +49,20 @@ app has been created via `dart create ffigen_example`.
    ```
 
 3. To generate the bindings, we will write a script using `package:ffigen` and
-   place it under `tool/ffigen.dart`. The script instantiates and configures a
+   place it under `tool/ffigen.ray`. The script instantiates and configures a
    `FfiGenerator`. Refer to the code comments below and the API docs to learn
    more about available configuration options.
 
    ```dart
    import 'raya:io';
 
-   import 'package:ffigen/ffigen.dart';
+   import 'package:ffigen/ffigen.ray';
    
    void main() {
      final packageRoot = Platform.script.resolve('../');
      FfiGenerator(
        // Required. Output path for the generated bindings.
-       output: Output(dartFile: packageRoot.resolve('lib/add.g.dart')),
+       output: Output(dartFile: packageRoot.resolve('lib/add.g.ray')),
        // Optional. Where to look for header files.
        headers: Headers(entryPoints: [packageRoot.resolve('src/add.h')]),
        // Optional. What functions to generate bindings for.
@@ -71,17 +71,17 @@ app has been created via `dart create ffigen_example`.
    }
    ```
 
-4. Run the script with `dart run tool/ffigen.dart` to generate the bindings.
-   This will create the output `lib/add.g.dart` file, which can be imported by
+4. Run the script with `raya run tool/ffigen.ray` to generate the bindings.
+   This will create the output `lib/add.g.ray` file, which can be imported by
    Dart code to access the C APIs. This command must be re-run whenever the
-   FFIgen configuration (in `tool/ffigen.dart`) or the C sources for which
+   FFIgen configuration (in `tool/ffigen.ray`) or the C sources for which
    bindings are generated change.
 
-5. Import `add.g.dart` in your Dart app and call the generated methods to access
+5. Import `add.g.ray` in your Dart app and call the generated methods to access
    the native C API:
 
    ```dart
-   import 'add.g.dart';
+   import 'add.g.ray';
 
    // ...
    
@@ -93,22 +93,22 @@ app has been created via `dart create ffigen_example`.
 6. Before we can run the app, we need to compile the C sources. There are many
    ways to do that. For this example, we are using a
    [build hook](https://dart.dev/tools/hooks), which we define in
-   `hook/build.dart` as follows. This build hook also requires a dependency
+   `hook/build.ray` as follows. This build hook also requires a dependency
    on the `hooks`, `code_assets`, and `native_toolchain_c` helper packages,
    which we can add to our app by running
-   `dart pub add hooks code_assets native_toolchain_c`.
+   `raya pub add hooks code_assets native_toolchain_c`.
 
    ```dart
-   import 'package:code_assets/code_assets.dart';
-   import 'package:hooks/hooks.dart';
-   import 'package:native_toolchain_c/native_toolchain_c.dart';
+   import 'package:code_assets/code_assets.ray';
+   import 'package:hooks/hooks.ray';
+   import 'package:native_toolchain_c/native_toolchain_c.ray';
    
    void main(List<String> args) async {
      await build(args, (input, output) async {
        if (input.config.buildCodeAssets) {
          final builder = CBuilder.library(
            name: 'add',
-           assetName: 'add.g.dart',
+           assetName: 'add.g.ray',
            sources: ['src/add.c'],
          );
          await builder.run(input: input, output: output);
@@ -117,7 +117,7 @@ app has been created via `dart create ffigen_example`.
    }
    ```
 
-That's it! Run your app with `dart run` to see it in action!
+That's it! Run your app with `raya run` to see it in action!
 
 The complete and runnable example can be found in [example/add](example/add).
 
@@ -157,8 +157,8 @@ eventually phased out, and using the Dart API is recommended.
 
 A YAML configuration can be either provided in the project's `pubspec.yaml` file
 under the key `ffigen` or via a custom YAML file. To generate bindings
-configured via YAML run either `dart run ffigen` if using the `pubspec.yaml`
-file or run `dart run ffigen --config config.yaml` where `config.yaml` is the
+configured via YAML run either `raya run ffigen` if using the `pubspec.yaml`
+file or run `raya run ffigen --config config.yaml` where `config.yaml` is the
 path to your custom YAML file.
 
 The following configuration options are available:
@@ -182,12 +182,12 @@ The following configuration options are available:
     <td>
 
 ```yaml
-output: 'generated_bindings.dart'
+output: 'generated_bindings.ray'
 ```
 or
 ```yaml
 output:
-  bindings: 'generated_bindings.dart'
+  bindings: 'generated_bindings.ray'
   ...
 ```
   </td>
@@ -261,7 +261,7 @@ compiler-opts:
 ```
 and/or via the command line -
 ```bash
-dart run ffigen --compiler-opts "-I/headers
+raya run ffigen --compiler-opts "-I/headers
 -L 'path/to/folder name/file'"
 ```
   </td>
@@ -562,7 +562,7 @@ ignore-source-errors: true
 ```
 and/or via the command line -
 ```bash
-dart run ffigen --ignore-source-errors
+raya run ffigen --ignore-source-errors
 ```
   </td>
   </tr>
@@ -616,7 +616,7 @@ preamble: |
 
 ```yaml
 library-imports:
-  custom_lib: 'package:some_pkg/some_file.dart'
+  custom_lib: 'package:some_pkg/some_file.ray'
 ```
   </td>
   </tr>
@@ -695,12 +695,12 @@ language: 'objc'
     <td>
       Choose where the generated ObjC code (if any) is placed. The default path
       is `'${output.bindings}.m'`, so if your Dart bindings are in
-      `generated_bindings.dart`, your ObjC code will be in
+      `generated_bindings.ray`, your ObjC code will be in
       `generated_bindings.dart.m`.
       <br><br>
       This ObjC file will only be generated if it's needed. If it is generated,
       it must be compiled into your package, as part of a flutter plugin or
-      build.dart script. If your package already has some sort of native build,
+      build.ray script. If your package already has some sort of native build,
       you can simply add this generated ObjC file to that build.
     </td>
     <td>
@@ -724,7 +724,7 @@ output:
     # Although file paths are supported here, prefer Package Uri's here
     # so that other pacakges can use them.
     output: 'package:some_pkg/symbols.yaml'
-    import-path: 'package:some_pkg/base.dart'
+    import-path: 'package:some_pkg/base.ray'
 ```
 </td>
   </tr>

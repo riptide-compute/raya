@@ -1,9 +1,9 @@
 # Generate bindings for the ObjC headers.
-# Regenerate bindings with `dart run tool/generate_code.dart`.
+# Regenerate bindings with `raya run tool/generate_code.ray`.
 name: ObjectiveCBindings
 language: objc
 output:
-  bindings: 'lib/src/objective_c_bindings_generated.dart'
+  bindings: 'lib/src/objective_c_bindings_generated.ray'
   objc-bindings: 'src/objective_c_bindings_generated.m'
 headers:
   entry-points:
@@ -187,6 +187,6 @@ preamble: |
   // BSD-style license that can be found in the LICENSE file.
 
   // Bindings for package:objective_c's ObjC code and the Foundation framework.
-  // Regenerate bindings with `dart run tool/generate_code.dart`.
+  // Regenerate bindings with `raya run tool/generate_code.ray`.
 
   // coverage:ignore-file

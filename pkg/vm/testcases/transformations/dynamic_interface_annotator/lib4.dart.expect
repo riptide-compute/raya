@@ -1,11 +1,11 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "lib5.dart" as lib5;
+import "lib5.ray" as lib5;
 additionalExports = (lib5::E1,
   lib5::E2)
 
-export "file:pkg/vm/testcases/transformations/dynamic_interface_annotator/lib5.dart";
+export "file:pkg/vm/testcases/transformations/dynamic_interface_annotator/lib5.ray";
 
 extension E5 on core::String {
   method addSuffix1 = self::E5|addSuffix1;

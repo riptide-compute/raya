@@ -2,21 +2,21 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/issue42603.dart:18:17: Error: Operator '==' should have exactly one parameter.
+// pkg/front_end/testcases/nnbd/issue42603.ray:18:17: Error: Operator '==' should have exactly one parameter.
 //   bool operator ==() => true;
 //                 ^^
 //
-// pkg/front_end/testcases/nnbd/issue42603.dart:18:17: Error: The method 'E.==' has fewer positional arguments than those of overridden method 'Object.=='.
+// pkg/front_end/testcases/nnbd/issue42603.ray:18:17: Error: The method 'E.==' has fewer positional arguments than those of overridden method 'Object.=='.
 //   bool operator ==() => true;
 //                 ^
-// sdk/lib/_internal/vm/lib/object_patch.dart:*: Context: This is the overridden method ('==').
+// sdk/lib/_internal/vm/lib/object_patch.ray:*: Context: This is the overridden method ('==').
 //   external bool operator ==(Object other);
 //                          ^
 //
-// pkg/front_end/testcases/nnbd/issue42603.dart:22:17: Error: The method 'F.==' has more required arguments than those of overridden method 'E.=='.
+// pkg/front_end/testcases/nnbd/issue42603.ray:22:17: Error: The method 'F.==' has more required arguments than those of overridden method 'E.=='.
 //   bool operator ==(Object? other) => super == other;
 //                 ^
-// pkg/front_end/testcases/nnbd/issue42603.dart:18:17: Context: This is the overridden method ('==').
+// pkg/front_end/testcases/nnbd/issue42603.ray:18:17: Context: This is the overridden method ('==').
 //   bool operator ==() => true;
 //                 ^
 //

@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/patterns/invalid.dart:5:8: Error: Type 'Unresolved' not found.
+// pkg/front_end/testcases/patterns/invalid.ray:5:8: Error: Type 'Unresolved' not found.
 // method(Unresolved o) {
 //        ^^^^^^^^^^
 //
-// pkg/front_end/testcases/patterns/invalid.dart:5:8: Error: 'Unresolved' isn't a type.
+// pkg/front_end/testcases/patterns/invalid.ray:5:8: Error: 'Unresolved' isn't a type.
 // method(Unresolved o) {
 //        ^^^^^^^^^^
 //
@@ -42,5 +42,5 @@ constants  {
 }
 
 Extra constant evaluation status:
-Evaluated: IsExpression @ org-dartlang-testcase:///invalid.dart:10:12 -> BoolConstant(true)
+Evaluated: IsExpression @ org-dartlang-testcase:///invalid.ray:10:12 -> BoolConstant(true)
 Extra constant evaluation: evaluated: 103, effectively constant: 1

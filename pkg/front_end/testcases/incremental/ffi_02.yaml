@@ -7,10 +7,10 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
+      main.ray: |
+        import 'lib.ray';
 
         late Coordinate coordinate;
 
@@ -20,7 +20,7 @@ worlds:
           print(coordinate.y);
           print(coordinate.next);
         }
-      lib.dart: |
+      lib.ray: |
         import 'raya:ffi';
 
         final class Coordinate extends Struct {
@@ -38,5 +38,5 @@ worlds:
         }
     expectedLibraryCount: 2
     expressionCompilation:
-      uri: main.dart
+      uri: main.ray
       expression: print(coordinate.x)

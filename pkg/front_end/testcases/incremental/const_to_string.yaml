@@ -7,33 +7,33 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     experiments: const-functions
     sources:
-      main.dart: |
-        import "a.dart";
-        import "b.dart";
+      main.ray: |
+        import "a.ray";
+        import "b.ray";
         const String s1 = const A().toString();
         const String s2 = const B<List<int>>().toString();
         main() {
           print(s1);
           print(s2);
         }
-      a.dart: |
+      a.ray: |
         class A {
           const A();
         }
-      b.dart: |
+      b.ray: |
         class B<E> {
           const B();
         }
     expectedLibraryCount: 3
 
-  - entry: main.dart
+  - entry: main.ray
     experiments: const-functions
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     expectedLibraryCount: 3
     advancedInvalidation: bodiesOnly

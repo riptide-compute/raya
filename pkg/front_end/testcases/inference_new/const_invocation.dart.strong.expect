@@ -47,6 +47,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///const_invocation.dart:
-- Bar. (from org-dartlang-testcase:///const_invocation.dart:22:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///const_invocation.ray:
+- Bar. (from org-dartlang-testcase:///const_invocation.ray:22:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

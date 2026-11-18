@@ -2427,7 +2427,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ------------------
 
 Files: debugAdapterProtocol.json
-Files: lib/protocol_generated.dart
+Files: lib/protocol_generated.ray
 
 MIT License
 

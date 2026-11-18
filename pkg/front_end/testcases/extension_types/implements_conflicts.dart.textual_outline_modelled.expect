@@ -1,4 +1,4 @@
-import 'implements_conflicts_lib.dart';
+import 'implements_conflicts_lib.ray';
 
 extension type ExtensionType10a(ClassJK i)
     implements ExtensionTypeJ, ExtensionTypeK {}

@@ -8,8 +8,8 @@
 1. Add an alias to your `.bashrc`/`.zshrc` for Flutter Tools:
 
 ```
-alias flutter_tools_debug='/YOUR_PATH/flutter/bin/dart --observe /YOUR_PATH/flutter/packages/flutter_tools/bin/flutter_tools.dart'
-alias flutter_tools='/YOUR_PATH/flutter/bin/dart /YOUR_PATH/flutter/packages/flutter_tools/bin/flutter_tools.dart'
+alias flutter_tools_debug='/YOUR_PATH/flutter/bin/dart --observe /YOUR_PATH/flutter/packages/flutter_tools/bin/flutter_tools.ray'
+alias flutter_tools='/YOUR_PATH/flutter/bin/dart /YOUR_PATH/flutter/packages/flutter_tools/bin/flutter_tools.ray'
 ```
 
 > **Explanation:**
@@ -17,7 +17,7 @@ alias flutter_tools='/YOUR_PATH/flutter/bin/dart /YOUR_PATH/flutter/packages/flu
 > - `/PATH_TO_YOUR_FLUTTER_REPO/bin/dart`: This is the path to the Dart SDK that
 >   Flutter Tools uses
 > - `--observe`: This flag specifies we want a Dart DevTools URL for debugging.
-> - `/PATH_TO_YOUR_FLUTTER_REPO/packages/flutter_tools/bin/flutter_tools.dart`:
+> - `/PATH_TO_YOUR_FLUTTER_REPO/packages/flutter_tools/bin/flutter_tools.ray`:
 >   This is the path to Flutter Tools itself
 >
 > _More details can be found at the Flutter Tools
@@ -59,7 +59,7 @@ Note: `flutter_tools_debug` can be a bit of a pain, because the app starts pause
 ...
 The Dart VM service is listening on http://127.0.0.1:8181/ajXIPMLq6iI=/
 The Dart DevTools debugger and profiler is available at: http://127.0.0.1:8181/ajXIPMLq6iI=/devtools/#/?uri=ws%3A%2F%2F127.0.0.1%3A8181%2FajXIPMLq6iI%3D%2Fws   <== THIS ONE!
-Launching lib/main.dart on Chrome in debug mode...
+Launching lib/main.ray on Chrome in debug mode...
 ...
 ```
 
@@ -79,7 +79,7 @@ the example app and connect to DWDS.
 - If DWDS / Webdev was just released, then you will need to update the version
   in the `CHANGELOG`, and the `pubspec.yaml` file as well (eg,
   https://github.com/dart-lang/webdev/pull/1462)
-- For any directories you’ve touched, run `dart run tool/build.dart` to
+- For any directories you’ve touched, run `raya run tool/build.ray` to
   check in any file that should be built. This will make sure the integration
   tests are run against the built files.
 
@@ -91,12 +91,12 @@ DWDS is rolled automatically into g3 along with the Dart SDK. For more informati
 
 ## Step 1: Publish DWDS to pub
 
-- From the `/tool` directory in the mono-repo root, run: `dart run release.dart -p dwds`
+- From the `/tool` directory in the mono-repo root, run: `raya run release.ray -p dwds`
 - Submit a PR with those changes (example PR: https://github.com/dart-lang/webdev/pull/1456)
 - Once the PR is submitted, go to https://github.com/dart-lang/webdev/releases and create a new
   release, eg https://github.com/dart-lang/webdev/releases/tag/dwds-v12.0.0. This should trigger
   the auto-publisher. Verify that the package is published.
-- From the `/tool` directory in the mono-repo root, run: `dart run release.dart --reset -p dwds -v <<new version tag>>` where the new version tag is the next minor version postfixed with `-wip` ([example PR](https://github.com/dart-lang/webdev/pull/2267/files))
+- From the `/tool` directory in the mono-repo root, run: `raya run release.ray --reset -p dwds -v <<new version tag>>` where the new version tag is the next minor version postfixed with `-wip` ([example PR](https://github.com/dart-lang/webdev/pull/2267/files))
 - Submit a PR with those changes.
 
 > _Note: To have the right permissions for publishing, you need to be invited to
@@ -122,7 +122,7 @@ you need to:
    eg: https://github.com/dart-lang/webdev/pull/1463.
 1. From each of the subdirectories (`/dwds`, `/frontend_server_client`,
    and `/webdev`) update dependencies with
-   `dart pub upgrade`
+   `raya pub upgrade`
 1. Make sure to update the `CHANGELOG` to include the new version number
 1. Submit your PR. At this point, you technically will be able to submit the PR
    that was blocked, but the point of the test is to make sure that DWDS and

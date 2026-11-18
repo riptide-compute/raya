@@ -2,32 +2,32 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/dartdevc/conditional_import.dart:22:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
+// pkg/front_end/testcases/dartdevc/conditional_import.ray:22:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
 //  - 'HttpRequest' is from 'raya:html'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named 'certificate'.
 //   request.certificate; // error (from raya:io)
 //           ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/dartdevc/conditional_import.dart:29:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
+// pkg/front_end/testcases/dartdevc/conditional_import.ray:29:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
 //  - 'HttpRequest' is from 'raya:html'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named 'certificate'.
 //   request.certificate; // error (from raya:io)
 //           ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/dartdevc/conditional_import.dart:36:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
-//  - 'HttpRequest' is from 'pkg/front_end/testcases/dartdevc/conditional_import.dart'.
+// pkg/front_end/testcases/dartdevc/conditional_import.ray:36:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
+//  - 'HttpRequest' is from 'pkg/front_end/testcases/dartdevc/conditional_import.ray'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named 'certificate'.
 //   request.certificate; // error
 //           ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/dartdevc/conditional_import.dart:37:11: Error: The getter 'response' isn't defined for the type 'HttpRequest'.
-//  - 'HttpRequest' is from 'pkg/front_end/testcases/dartdevc/conditional_import.dart'.
+// pkg/front_end/testcases/dartdevc/conditional_import.ray:37:11: Error: The getter 'response' isn't defined for the type 'HttpRequest'.
+//  - 'HttpRequest' is from 'pkg/front_end/testcases/dartdevc/conditional_import.ray'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named 'response'.
 //   request.response; // error
 //           ^^^^^^^^
 //
-// pkg/front_end/testcases/dartdevc/conditional_import.dart:38:11: Error: The getter 'readyState' isn't defined for the type 'HttpRequest'.
-//  - 'HttpRequest' is from 'pkg/front_end/testcases/dartdevc/conditional_import.dart'.
+// pkg/front_end/testcases/dartdevc/conditional_import.ray:38:11: Error: The getter 'readyState' isn't defined for the type 'HttpRequest'.
+//  - 'HttpRequest' is from 'pkg/front_end/testcases/dartdevc/conditional_import.ray'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named 'readyState'.
 //   request.readyState; // error
 //           ^^^^^^^^^^
@@ -38,7 +38,7 @@ import "raya:html" as html;
 
 import "raya:html" as a;
 import "raya:html" as b;
-import "org-dartlang-testcase:///conditional_import.dart" as c;
+import "org-dartlang-testcase:///conditional_import.ray" as c;
 
 class HttpRequest extends core::Object {
   synthetic constructor •() → self::HttpRequest
@@ -48,7 +48,7 @@ class HttpRequest extends core::Object {
     return new self::HttpRequest::•();
 }
 static method testA(html::HttpRequest request) → dynamic {
-  invalid-expression "pkg/front_end/testcases/dartdevc/conditional_import.dart:22:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
+  invalid-expression "pkg/front_end/testcases/dartdevc/conditional_import.ray:22:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
  - 'HttpRequest' is from 'raya:html'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'certificate'.
   request.certificate; // error (from raya:io)
@@ -58,7 +58,7 @@ Try correcting the name to the name of an existing getter, or defining a getter 
   request.{core::Object::hashCode}{core::int};
 }
 static method testB(html::HttpRequest request) → dynamic {
-  invalid-expression "pkg/front_end/testcases/dartdevc/conditional_import.dart:29:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
+  invalid-expression "pkg/front_end/testcases/dartdevc/conditional_import.ray:29:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
  - 'HttpRequest' is from 'raya:html'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'certificate'.
   request.certificate; // error (from raya:io)
@@ -68,18 +68,18 @@ Try correcting the name to the name of an existing getter, or defining a getter 
   request.{core::Object::hashCode}{core::int};
 }
 static method testC(self::HttpRequest request) → dynamic {
-  invalid-expression "pkg/front_end/testcases/dartdevc/conditional_import.dart:36:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
- - 'HttpRequest' is from 'pkg/front_end/testcases/dartdevc/conditional_import.dart'.
+  invalid-expression "pkg/front_end/testcases/dartdevc/conditional_import.ray:36:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
+ - 'HttpRequest' is from 'pkg/front_end/testcases/dartdevc/conditional_import.ray'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'certificate'.
   request.certificate; // error
           ^^^^^^^^^^^" in request{<unresolved>}.certificate;
-  invalid-expression "pkg/front_end/testcases/dartdevc/conditional_import.dart:37:11: Error: The getter 'response' isn't defined for the type 'HttpRequest'.
- - 'HttpRequest' is from 'pkg/front_end/testcases/dartdevc/conditional_import.dart'.
+  invalid-expression "pkg/front_end/testcases/dartdevc/conditional_import.ray:37:11: Error: The getter 'response' isn't defined for the type 'HttpRequest'.
+ - 'HttpRequest' is from 'pkg/front_end/testcases/dartdevc/conditional_import.ray'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'response'.
   request.response; // error
           ^^^^^^^^" in request{<unresolved>}.response;
-  invalid-expression "pkg/front_end/testcases/dartdevc/conditional_import.dart:38:11: Error: The getter 'readyState' isn't defined for the type 'HttpRequest'.
- - 'HttpRequest' is from 'pkg/front_end/testcases/dartdevc/conditional_import.dart'.
+  invalid-expression "pkg/front_end/testcases/dartdevc/conditional_import.ray:38:11: Error: The getter 'readyState' isn't defined for the type 'HttpRequest'.
+ - 'HttpRequest' is from 'pkg/front_end/testcases/dartdevc/conditional_import.ray'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'readyState'.
   request.readyState; // error
           ^^^^^^^^^^" in request{<unresolved>}.readyState;

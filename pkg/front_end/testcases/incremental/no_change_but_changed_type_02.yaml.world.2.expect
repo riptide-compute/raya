@@ -1,5 +1,5 @@
 main = <No Member>;
-library from "org-dartlang-test:///lib.dart" as lib {
+library from "org-dartlang-test:///lib.ray" as lib {
 
   abstract class A extends dart.core::Object {
     field dart.core::int? _#A#x = null;
@@ -12,9 +12,9 @@ library from "org-dartlang-test:///lib.dart" as lib {
       this.{lib::A::_#A#x} = x#param;
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///lib.dart";
+  import "org-dartlang-test:///lib.ray";
 
   class B extends dart.core::Object implements lib::A {
     field dart.core::int x = 3;

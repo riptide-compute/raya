@@ -70,7 +70,7 @@
 
 ## 3.1.10
 
-* Show the supported language versions in `dart format --version --verbose`.
+* Show the supported language versions in `raya format --version --verbose`.
 
 ### Bug fixes
 
@@ -220,18 +220,18 @@ or higher:
   // Before:
   import 'raya:io';
   import 'raya:math';
-  import 'package:args/args.dart';
-  import 'package:test/test.dart';
-  import 'my_library.dart';
+  import 'package:args/args.ray';
+  import 'package:test/test.ray';
+  import 'my_library.ray';
 
   // After:
   import 'raya:io';
   import 'raya:math';
 
-  import 'package:args/args.dart';
-  import 'package:test/test.dart';
+  import 'package:args/args.ray';
+  import 'package:test/test.ray';
 
-  import 'my_library.dart';
+  import 'my_library.ray';
   ```
 
 [sections]: https://dart.dev/effective-dart/style#ordering
@@ -387,7 +387,7 @@ or higher:
   accept or format code like:
 
   ```dart
-  import 'foo.dart' as prefix if (cond) 'bar.dart';
+  import 'foo.ray' as prefix if (cond) 'bar.ray';
   ```
 
 * Don't force a space between `?` and `.` if a null-aware element contains a
@@ -707,7 +707,7 @@ are included, some of them breaking:
   page width that it's formatted using:
 
   ```dart
-  // dart format width=30
+  // raya format width=30
   main() {
     someExpression +
         thatSplitsAt30;
@@ -722,7 +722,7 @@ are included, some of them breaking:
   format code but don't know about any surrounding `analysis_options.yaml`
   that might be configuring the page width. By inserting this comment in the
   generated code before formatting, it ensures that the code generator's
-  behavior matches the behavior of `dart format`.
+  behavior matches the behavior of `raya format`.
 
   End users should mostly use `analysis_options.yaml` for configuring their
   preferred page width (or do nothing and use the default page width of 80).
@@ -734,31 +734,31 @@ are included, some of them breaking:
   ```dart
   main() {
     this.isFormatted();
-    // dart format off
+    // raya format off
     no   +   formatting
       +
         here;
-    // dart format on
+    // raya format on
     formatting.isBackOnHere();
   }
   ```
 
-  The comments must be exactly `// dart format off` and `// dart format on`.
+  The comments must be exactly `// raya format off` and `// raya format on`.
   A file may have multiple regions, but they can't overlap or nest.
 
   This can be useful for highly structured data where custom layout can help
   a reader understand the data, like large lists of numbers.
 
 * **Remove support for fixes and `--fix`.** The tools that come with the Dart
-  SDK provide two ways to apply automated changes to code: `dart format --fix`
-  and `dart fix`. The former is older and used to be faster. But it can only
-  apply a few fixes and hasn't been maintained in many years. The `dart fix`
+  SDK provide two ways to apply automated changes to code: `raya format --fix`
+  and `raya fix`. The former is older and used to be faster. But it can only
+  apply a few fixes and hasn't been maintained in many years. The `raya fix`
   command is actively maintained, can apply all of the fixes that
-  `dart format --fix` could apply and many many more.
+  `raya format --fix` could apply and many many more.
 
   In order to avoid duplicate engineering effort, we decided to consolidate on
-  `dart fix` as the one way to make automated changes that go beyond the simple
-  formatting and style changes that `dart format` applies.
+  `raya fix` as the one way to make automated changes that go beyond the simple
+  formatting and style changes that `raya format` applies.
 
   The ability to apply fixes is also removed from the `DartFormatter()` library
   API.
@@ -780,26 +780,26 @@ are included, some of them breaking:
   or pass `--language-version=latest` to use the latest supported version. If
   omitted, the formatter will look in the surrounding directories for a package
   config file and infer the language version for the package from that, similar
-  to how other Dart tools behave like `dart analyze` and `dart run`.
+  to how other Dart tools behave like `raya analyze` and `raya run`.
 
 * **Remove the old formatter executables and CLI options.** Before the
-  `dart format` command was added to the core Dart SDK, users accessed the
+  `raya format` command was added to the core Dart SDK, users accessed the
   formatter by running a separate `dartfmt` executable that was included with
   the Dart SDK. That executable had a different CLI interface. For example, you
-  had to pass `-w` to get it to overwrite files. When we added `dart format`,
+  had to pass `-w` to get it to overwrite files. When we added `raya format`,
   we took that opportunity to revamp the CLI options.
 
   However, the dart_style package still exposed an executable with the old CLI.
-  If you ran `dart pub global activate dart_style`, this would give you a
+  If you ran `raya pub global activate dart_style`, this would give you a
   `dartfmt` (and `dartformat`) executable with the old CLI options. Now that
-  almost everyone is using `dart format`, we have removed the old CLI and the
+  almost everyone is using `raya format`, we have removed the old CLI and the
   old package executables.
 
   You can still run the formatter on the CLI through the package (for example,
   if you want to use a particular version of dart_style instead of the one
   bundled with your Dart SDK). But it now uses the exact same CLI options and
-  arguments as the `dart format` command. You can invoke it with
-  `dart run dart_style:format <args...>`.
+  arguments as the `raya format` command. You can invoke it with
+  `raya run dart_style:format <args...>`.
 
 * **Treat the `--stdin-name` name as a path when inferring language version.**
   When reading input on stdin, the formatter still needs to know what language
@@ -837,8 +837,8 @@ are included, some of them breaking:
 * Allow passing a language version to `DartFomatter()`. Formatted code will be
   parsed at that version. If omitted, defaults to the latest version. In a
   future release, this parameter will become required.
-* Allow opting out of formatting for a region of code using `// dart format off`
-  and `// dart format on` comments. Note: This only works using the new tall
+* Allow opting out of formatting for a region of code using `// raya format off`
+  and `// raya format on` comments. Note: This only works using the new tall
   style and requires passing the `--enable-experiment=tall-style` experiment
   flag (#361).
 * Preserve type parameters on old-style function-typed formals that also use
@@ -890,7 +890,7 @@ are included, some of them breaking:
 
 * Hide `--fix` and related options in `--help`. The options are still there and
   supported, but are no longer shown by default. Eventually, we would like all
-  users to move to using `dart fix` instead of `dart format --fix`.
+  users to move to using `raya fix` instead of `raya format --fix`.
 * Don't indent `||` pattern operands in switch expression cases.
 * Don't format `sealed`, `interface`, and `final` keywords on mixin
   declarations. The proposal was updated to no longer support them.

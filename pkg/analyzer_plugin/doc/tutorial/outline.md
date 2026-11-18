@@ -15,7 +15,7 @@ be invoked. This method is responsible for sending the notification.
 
 The easiest way to add support for this notification is by adding the classes
 `OutlineMixin` and `DartOutlineMixin` (from
-`package:analyzer_plugin/plugin/outline_mixin.dart`) to the list of mixins
+`package:analyzer_plugin/plugin/outline_mixin.ray`) to the list of mixins
 for your subclass of `ServerPlugin`. This will leave you with one abstract
 method that you need to implement: `getOutlineContributors`. That method is
 responsible for returning a list of `OutlineContributor`s. It is the outline

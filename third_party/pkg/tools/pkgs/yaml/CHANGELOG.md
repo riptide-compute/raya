@@ -159,7 +159,7 @@
 
 * Fix broken type arguments that caused breakage on dart2js.
 
-* Fix an analyzer warning in `yaml_node_wrapper.dart`.
+* Fix an analyzer warning in `yaml_node_wrapper.ray`.
 
 ## 1.1.0
 

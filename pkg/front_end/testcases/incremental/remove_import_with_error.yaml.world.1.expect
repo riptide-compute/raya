@@ -1,10 +1,10 @@
 main = mai::main;
-library bLibrary from "org-dartlang-test:///b.dart" as bLi {
+library bLibrary from "org-dartlang-test:///b.ray" as bLi {
 //
 // Problems in library:
 //
-// org-dartlang-test:///b.dart:14:7: Error: 'C' can't implement both 'I<int>' and 'I<String>'
-//  - 'I' is from 'org-dartlang-test:///b.dart'.
+// org-dartlang-test:///b.ray:14:7: Error: 'C' can't implement both 'I<int>' and 'I<String>'
+//  - 'I' is from 'org-dartlang-test:///b.ray'.
 // class C extends A implements B {}
 //       ^
 //
@@ -30,13 +30,13 @@ library bLibrary from "org-dartlang-test:///b.dart" as bLi {
       ;
   }
   static method foo() → dynamic {
-    dart.core::print("hello from b.dart foo!");
+    dart.core::print("hello from b.ray foo!");
     dart.core::print(new bLi::C::•());
   }
 }
-library mainLibrary from "org-dartlang-test:///main.dart" as mai {
+library mainLibrary from "org-dartlang-test:///main.ray" as mai {
 
-  import "org-dartlang-test:///b.dart" as b;
+  import "org-dartlang-test:///b.ray" as b;
 
   static method main() → dynamic {
     bLi::foo();

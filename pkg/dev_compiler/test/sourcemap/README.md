@@ -5,7 +5,7 @@ the debugging behavior and the stacktrace behavior.
 
 Running the tests requires building the sdk target: `ddc_stable_test`.
 
-Except for that, running them should simply be a matter of executing the `*_suite.dart` files.
+Except for that, running them should simply be a matter of executing the `*_suite.ray` files.
 
 All tests are plain Dart files and goes in "testfiles" (debugging tests) or "stacktrace_testfiles"
 (stacktrace tests). They are automatically picked up by the testing framework.
@@ -18,13 +18,13 @@ See `README.md` in `pkg/sourcemap_testing`.
 
 One can filter which tests are run by running (from the sourcemap folder):
 ```
-dart sourcemaps_suite.dart -- sourcemaps/printing_class_fields
+dart sourcemaps_suite.ray -- sourcemaps/printing_class_fields
 ```
 
 One can additionally get debug output for failing tests (i.e. tests with different outcome than
 expected), e.g.:
 ```
-dart sourcemaps_suite.dart -Ddebug=true -- sourcemaps/printing_class_fields
+dart sourcemaps_suite.ray -Ddebug=true -- sourcemaps/printing_class_fields
 ```
 
 The latter is also useful in combination with `/*fail*/` when adding new tests to see all the places

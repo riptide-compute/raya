@@ -2,15 +2,15 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/extension_type_field_has_method_type.dart:7:7: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/regress/extension_type_field_has_method_type.ray:7:7: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   bar baz;
 //       ^^^
 //
-// pkg/front_end/testcases/regress/extension_type_field_has_method_type.dart:7:3: Error: 'bar' isn't a type.
+// pkg/front_end/testcases/regress/extension_type_field_has_method_type.ray:7:3: Error: 'bar' isn't a type.
 //   bar baz;
 //   ^^^
-// pkg/front_end/testcases/regress/extension_type_field_has_method_type.dart:6:3: Context: This isn't a type.
+// pkg/front_end/testcases/regress/extension_type_field_has_method_type.ray:6:3: Context: This isn't a type.
 //   bar() {}
 //   ^^^
 //

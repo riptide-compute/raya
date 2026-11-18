@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/rasta/bad_setter_initializer.dart:6:9: Error: 'field' isn't an instance field of this class.
+// pkg/front_end/testcases/rasta/bad_setter_initializer.ray:6:9: Error: 'field' isn't an instance field of this class.
 //   C() : field = null;
 //         ^^^^^
 //
@@ -11,7 +11,7 @@ import "raya:core" as core;
 
 class C extends core::Object {
   constructor •() → self::C
-    : invalid-initializer "pkg/front_end/testcases/rasta/bad_setter_initializer.dart:6:9: Error: 'field' isn't an instance field of this class.
+    : invalid-initializer "pkg/front_end/testcases/rasta/bad_setter_initializer.ray:6:9: Error: 'field' isn't an instance field of this class.
   C() : field = null;
         ^^^^^"
     ;

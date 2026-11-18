@@ -1,10 +1,10 @@
 Bytecode
-Dynamic Module Entry Point: DART_SDK/pkg/dart2bytecode/testcases/optional_params.dart::main
-Library 'DART_SDK/pkg/dart2bytecode/testcases/optional_params.dart'
+Dynamic Module Entry Point: DART_SDK/pkg/dart2bytecode/testcases/optional_params.ray::main
+Library 'DART_SDK/pkg/dart2bytecode/testcases/optional_params.ray'
     name '#lib'
-    script 'DART_SDK/pkg/dart2bytecode/testcases/optional_params.dart'
+    script 'DART_SDK/pkg/dart2bytecode/testcases/optional_params.ray'
 
-Class '', script = 'DART_SDK/pkg/dart2bytecode/testcases/optional_params.dart'
+Class '', script = 'DART_SDK/pkg/dart2bytecode/testcases/optional_params.ray'
 
 
 Function 'foo1', static, has-optional-positional-params, reflectable, debuggable
@@ -183,7 +183,7 @@ ConstantPool {
 
 Function 'foo3', static, has-optional-named-params, reflectable, debuggable
     type-params <'P' extends raya:core::Object? (default dynamic), 'Q' extends raya:core::Object? (default dynamic)>
-    parameters [dynamic 'z', dynamic 'y', raya:core::bool 'a', raya:core::Map < DART_SDK/pkg/dart2bytecode/testcases/optional_params.dart::foo3::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/optional_params.dart::foo3::TypeParam/1 > 'b'] (required: 2)
+    parameters [dynamic 'z', dynamic 'y', raya:core::bool 'a', raya:core::Map < DART_SDK/pkg/dart2bytecode/testcases/optional_params.ray::foo3::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/optional_params.ray::foo3::TypeParam/1 > 'b'] (required: 2)
     parameter-flags [0, 1]
     return-type void
 
@@ -215,7 +215,7 @@ ConstantPool {
   [1] = ObjectRef const false
   [2] = ObjectRef 'b'
   [3] = ObjectRef null
-  [4] = Type DART_SDK/pkg/dart2bytecode/testcases/optional_params.dart::foo3::TypeParam/0
+  [4] = Type DART_SDK/pkg/dart2bytecode/testcases/optional_params.ray::foo3::TypeParam/0
   [5] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [6] = Reserved
 }
@@ -243,11 +243,11 @@ Bytecode {
 ConstantPool {
   [0] = ObjectRef 'fixed_x'
   [1] = ObjectRef 'concrete_a'
-  [2] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/optional_params.dart::foo1', ArgDesc num-args 2, num-type-args 0, names []
+  [2] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/optional_params.ray::foo1', ArgDesc num-args 2, num-type-args 0, names []
   [3] = Reserved
   [4] = ObjectRef 'fixed_y'
   [5] = ObjectRef 'fixed_z'
-  [6] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/optional_params.dart::foo2', ArgDesc num-args 3, num-type-args 0, names ['a']
+  [6] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/optional_params.ray::foo2', ArgDesc num-args 3, num-type-args 0, names ['a']
   [7] = Reserved
 }
 

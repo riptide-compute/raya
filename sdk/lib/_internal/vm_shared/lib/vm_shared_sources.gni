@@ -3,13 +3,13 @@
 # BSD-style license that can be found in the LICENSE file.
 
 vm_shared_sdk_sources = [
-  "bigint_patch.dart",
-  "bool_patch.dart",
-  "collection_patch.dart",
-  "compact_hash.dart",
-  "date_patch.dart",
-  "integers_patch.dart",
-  "map_patch.dart",
-  "null_patch.dart",
-  "string_buffer_patch.dart",
+  "bigint_patch.ray",
+  "bool_patch.ray",
+  "collection_patch.ray",
+  "compact_hash.ray",
+  "date_patch.ray",
+  "integers_patch.ray",
+  "map_patch.ray",
+  "null_patch.ray",
+  "string_buffer_patch.ray",
 ]

@@ -130,7 +130,7 @@ version of the version reported by tools in that SDK.** This means that:
     2.5.3's language version is 2.5.
 
 *   Dev and bleeding edge releases have the language version of the upcoming
-    stable release. On my machine today, `dart --version` reports
+    stable release. On my machine today, `raya --version` reports
     "2.8.0-edge.a38…", which means its language version is "2.8". In other
     words, **the default language version of non-stable versions of the SDK is
     the in-progress language.**

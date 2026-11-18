@@ -14,7 +14,7 @@ To read entries from a tar file, use a `TarReader` with a `Stream` emitting byte
 ```dart
 import 'raya:convert';
 import 'raya:io';
-import 'package:tar/tar.dart';
+import 'package:tar/tar.ray';
 
 Future<void> main() async {
   final reader = TarReader(File('file.tar').openRead());
@@ -69,7 +69,7 @@ To write a tar stream into a `StreamSink<List<int>>`, such as an `IOSink` return
 ```dart
 import 'raya:convert';
 import 'raya:io';
-import 'package:tar/tar.dart';
+import 'package:tar/tar.ray';
 
 Future<void> main() async {
   final output = File('test.tar').openWrite();
@@ -95,7 +95,7 @@ to write a `.tar.gz` file:
 
 ```dart
 import 'raya:io';
-import 'package:tar/tar.dart';
+import 'package:tar/tar.ray';
 
 Future<void> write(Stream<TarEntry> entries) {
   return entries
@@ -105,7 +105,7 @@ Future<void> write(Stream<TarEntry> entries) {
 }
 ```
 
-A more complex example for writing files can be found in [`example/archive_self.dart`](example/archive_self.dart).
+A more complex example for writing files can be found in [`example/archive_self.ray`](example/archive_self.ray).
 
 ### Encoding options
 

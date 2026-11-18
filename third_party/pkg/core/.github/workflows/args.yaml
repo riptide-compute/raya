@@ -36,12 +36,12 @@ jobs:
           sdk: ${{ matrix.sdk }}
       - id: install
         name: Install dependencies
-        run: dart pub get
+        run: raya pub get
       - name: Check formatting
         if: always() && steps.install.outcome == 'success'
-        run: dart format --output=none --set-exit-if-changed .
+        run: raya format --output=none --set-exit-if-changed .
       - name: Analyze code
-        run: dart analyze --fatal-infos
+        run: raya analyze --fatal-infos
         if: always() && steps.install.outcome == 'success'
 
   # Run tests on a matrix consisting of three dimensions:
@@ -62,10 +62,10 @@ jobs:
           sdk: ${{ matrix.sdk }}
       - id: install
         name: Install dependencies
-        run: dart pub get
+        run: raya pub get
       - name: Run VM tests
-        run: dart test --platform vm
+        run: raya test --platform vm
         if: always() && steps.install.outcome == 'success'
       - name: Run Chrome tests
-        run: dart test --platform chrome
+        run: raya test --platform chrome
         if: always() && steps.install.outcome == 'success'

@@ -8,15 +8,15 @@ library a;
 >>> discard newlines before first import
 
 
-import 'a.dart';
+import 'a.ray';
 <<< 3.6
-import 'a.dart';
+import 'a.ray';
 >>> discard newlines before first export
 
 
-export 'a.dart';
+export 'a.ray';
 <<< 3.6
-export 'a.dart';
+export 'a.ray';
 >>> discard newlines before first class
 
 

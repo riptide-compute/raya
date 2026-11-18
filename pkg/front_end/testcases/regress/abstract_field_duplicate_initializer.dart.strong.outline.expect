@@ -2,10 +2,10 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/abstract_field_duplicate_initializer.dart:7:22: Error: Duplicated parameter name 'foo'.
+// pkg/front_end/testcases/regress/abstract_field_duplicate_initializer.ray:7:22: Error: Duplicated parameter name 'foo'.
 //   Foo(this.foo, this.foo) {}
 //                      ^^^
-// pkg/front_end/testcases/regress/abstract_field_duplicate_initializer.dart:7:12: Context: Other parameter named 'foo'.
+// pkg/front_end/testcases/regress/abstract_field_duplicate_initializer.ray:7:12: Context: Other parameter named 'foo'.
 //   Foo(this.foo, this.foo) {}
 //            ^^^
 //

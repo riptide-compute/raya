@@ -3,10 +3,10 @@ library name;
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart" as self;
-export "org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart";
+import "org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray" as self;
+export "org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray";
 
-part redirecting_factory_invocation_metadata_lib.dart;
+part redirecting_factory_invocation_metadata_lib.ray;
 @/*original=self::Const::•*/ const self::Const::internal()
 typedef Typedef1<@/*original=self::Const::•*/ const self::Const::internal() unrelated T extends core::Object? = dynamic> = <T extends core::Object? = dynamic>(self::Class<dynamic>, [self::Class<dynamic>]) → dynamic;
 @/*original=self::Const::•*/ const self::Const::internal()
@@ -69,33 +69,33 @@ static method main() → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:5:2 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:74:2 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:75:19 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:80:2 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:81:19 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:86:2 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:87:24 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:89:2 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:90:24 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:17:2 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:46:14 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:56:4 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:59:4 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:60:12 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:68:4 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:69:12 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:47:4 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:92:2 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:93:22 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:32:2 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:33:10 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:41:2 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:42:10 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:103:4 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:104:12 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:112:4 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:113:12 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:23:2 -> InstanceConstant(const Const{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.dart:94:4 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:5:2 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:74:2 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:75:19 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:80:2 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:81:19 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:86:2 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:87:24 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:89:2 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:90:24 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:17:2 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:46:14 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:56:4 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:59:4 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:60:12 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:68:4 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:69:12 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:47:4 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:92:2 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:93:22 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:32:2 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:33:10 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:41:2 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:42:10 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:103:4 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:104:12 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:112:4 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:113:12 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:23:2 -> InstanceConstant(const Const{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///redirecting_factory_invocation_metadata.ray:94:4 -> InstanceConstant(const Const{})
 Extra constant evaluation: evaluated: 40, effectively constant: 29

@@ -4,14 +4,14 @@ build/
 pubspec.lock
 doc/
 
-# `dart compile exe` outputs
+# `raya compile exe` outputs
 *.exe
 
-# `dart compile js` outputs
+# `raya compile js` outputs
 *.js
 *.js.deps
 *.js.map
 
-# `dart compile wasm` outputs
+# `raya compile wasm` outputs
 *.wasm
 *.mjs

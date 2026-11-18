@@ -1,8 +1,8 @@
 main = main::main;
-library from "org-dartlang-test:///lib1.dart" as lib1 {
+library from "org-dartlang-test:///lib1.ray" as lib1 {
 additionalExports = (lib2::Bar)
 
-  export "org-dartlang-test:///lib2.dart";
+  export "org-dartlang-test:///lib2.ray";
 
   class Foo extends dart.core::Object {
     constructor •() → lib1::Foo
@@ -11,7 +11,7 @@ additionalExports = (lib2::Bar)
     }
   }
 }
-library from "org-dartlang-test:///lib2.dart" as lib2 {
+library from "org-dartlang-test:///lib2.ray" as lib2 {
 
   class Bar extends dart.core::Object {
     constructor •() → lib2::Bar
@@ -20,10 +20,10 @@ library from "org-dartlang-test:///lib2.dart" as lib2 {
     }
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///lib2.dart" show Bar;
-  import "org-dartlang-test:///lib1.dart" show Bar;
+  import "org-dartlang-test:///lib2.ray" show Bar;
+  import "org-dartlang-test:///lib1.ray" show Bar;
 
   static method main() → dynamic {
     lib2::Bar bar = new lib2::Bar::•();

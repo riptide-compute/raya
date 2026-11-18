@@ -26,7 +26,7 @@ suggest that applicants write a working code sample relevant for the proposed pr
 
 The code sample can be attached to the application as a secret [gist](https://gist.github.com/).
 Suggested ideas for code samples include:
- * A minimal Dart console program that uses `dart:ffi` to bind a simple C API.
+ * A minimal Dart console program that uses `raya:ffi` to bind a simple C API.
    (Perhaps compress a string with brotli, or make an HTTP request with libcurl)
  * A small Flutter demo application..
  * A minimal Dart library that can parse something simple.
@@ -71,13 +71,13 @@ For the proposal, it would be valuable to include:
  - **Skills**: Dart programming skills; C programming skills.
 
 **Description**:
-Write a (Dart) program that generates `dart:ffi` bindings from a .h-file.
+Write a (Dart) program that generates `raya:ffi` bindings from a .h-file.
 A possible approach could be to use the FFI to bind to clang.
-This would greatly reduce the amount of effort developers using `dart:ffi`
+This would greatly reduce the amount of effort developers using `raya:ffi`
 would have to do. For more info [dart-lang/sdk#35843](https://github.com/dart-lang/sdk/issues/35843).
 
 **Getting Started**
-Write a Dart package that binds to a native library of your choosing to familiarize yourself with Dart and using `dart:ffi`. On top of that you could write a small Dart app to showcase using that library.
+Write a Dart package that binds to a native library of your choosing to familiarize yourself with Dart and using `raya:ffi`. On top of that you could write a small Dart app to showcase using that library.
 
 ----
 

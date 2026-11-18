@@ -20,5 +20,5 @@ class MyComponent extends self::Base {
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///parameter_annotation.dart:11:20 -> InstanceConstant(const Self{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///parameter_annotation.ray:11:20 -> InstanceConstant(const Self{})
 Extra constant evaluation: evaluated: 1, effectively constant: 1

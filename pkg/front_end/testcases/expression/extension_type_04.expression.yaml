@@ -24,6 +24,6 @@ type_defaults: []
 method: "Foo.printFoo"
 static: true
 offset: 123 # At the start of the 'print("This foos value is '$value'");' line.
-scriptUri: main.dart
+scriptUri: main.ray
 expression: |
   this.value

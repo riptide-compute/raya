@@ -24,7 +24,7 @@
           "name": "someStaticGetter"
         }
       ],
-      "uri": "package:record_use_test/static_getters_setters.dart"
+      "uri": "package:record_use_test/static_getters_setters.ray"
     },
     {
       "path": [
@@ -40,7 +40,7 @@
           "name": "someStaticSetter"
         }
       ],
-      "uri": "package:record_use_test/static_getters_setters.dart"
+      "uri": "package:record_use_test/static_getters_setters.ray"
     },
     {
       "path": [
@@ -52,7 +52,7 @@
           "name": "someTopLevelGetter"
         }
       ],
-      "uri": "package:record_use_test/static_getters_setters.dart"
+      "uri": "package:record_use_test/static_getters_setters.ray"
     },
     {
       "path": [
@@ -64,7 +64,7 @@
           "name": "someTopLevelSetter"
         }
       ],
-      "uri": "package:record_use_test/static_getters_setters.dart"
+      "uri": "package:record_use_test/static_getters_setters.ray"
     }
   ],
   "loading_units": [

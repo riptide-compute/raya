@@ -2,43 +2,43 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/constants/potentially_constant_type.dart:36:19: Error: Constant expression expected.
+// pkg/front_end/testcases/general/constants/potentially_constant_type.ray:36:19: Error: Constant expression expected.
 // Try inserting 'const'.
 //       field5 = <T>[],
 //                   ^
 //
-// pkg/front_end/testcases/general/constants/potentially_constant_type.dart:36:17: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/constants/potentially_constant_type.ray:36:17: Error: Type variables can't be used as constants.
 //       field5 = <T>[],
 //                 ^
 //
-// pkg/front_end/testcases/general/constants/potentially_constant_type.dart:37:19: Error: Constant expression expected.
+// pkg/front_end/testcases/general/constants/potentially_constant_type.ray:37:19: Error: Constant expression expected.
 // Try inserting 'const'.
 //       field6 = <T>{},
 //                   ^
 //
-// pkg/front_end/testcases/general/constants/potentially_constant_type.dart:37:17: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/constants/potentially_constant_type.ray:37:17: Error: Type variables can't be used as constants.
 //       field6 = <T>{},
 //                 ^
 //
-// pkg/front_end/testcases/general/constants/potentially_constant_type.dart:38:22: Error: Constant expression expected.
+// pkg/front_end/testcases/general/constants/potentially_constant_type.ray:38:22: Error: Constant expression expected.
 // Try inserting 'const'.
 //       field7 = <T, T>{},
 //                      ^
 //
-// pkg/front_end/testcases/general/constants/potentially_constant_type.dart:38:17: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/constants/potentially_constant_type.ray:38:17: Error: Type variables can't be used as constants.
 //       field7 = <T, T>{},
 //                 ^
 //
-// pkg/front_end/testcases/general/constants/potentially_constant_type.dart:38:20: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/constants/potentially_constant_type.ray:38:20: Error: Type variables can't be used as constants.
 //       field7 = <T, T>{},
 //                    ^
 //
-// pkg/front_end/testcases/general/constants/potentially_constant_type.dart:46:27: Error: Constant expression expected.
+// pkg/front_end/testcases/general/constants/potentially_constant_type.ray:46:27: Error: Constant expression expected.
 // Try inserting 'const'.
 //       field15 = <Class<T>>[],
 //                           ^
 //
-// pkg/front_end/testcases/general/constants/potentially_constant_type.dart:46:24: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/constants/potentially_constant_type.ray:46:24: Error: Type variables can't be used as constants.
 //       field15 = <Class<T>>[],
 //                        ^
 //
@@ -46,7 +46,7 @@ import self as self;
 import "raya:core" as core;
 import "raya:collection" as col;
 
-import "org-dartlang-testcase:///potentially_constant_type_lib1.dart";
+import "org-dartlang-testcase:///potentially_constant_type_lib1.ray";
 
 typedef F<X extends core::Object? = dynamic, unrelated Y extends core::Object? = dynamic> = self::Class<X%>;
 typedef G<unrelated X extends core::Object? = dynamic> = self::Class<core::int>;
@@ -88,47 +88,47 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/constants/potentially_constant_type_lib1.dart:23:18: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/constants/potentially_constant_type_lib1.ray:23:18: Error: Type variables can't be used as constants.
 //       : field1 = T,
 //                  ^
 //
-// pkg/front_end/testcases/general/constants/potentially_constant_type_lib1.dart:24:21: Error: Constant expression expected.
+// pkg/front_end/testcases/general/constants/potentially_constant_type_lib1.ray:24:21: Error: Constant expression expected.
 // Try inserting 'const'.
 //         field5 = <T>[],
 //                     ^
 //
-// pkg/front_end/testcases/general/constants/potentially_constant_type_lib1.dart:24:19: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/constants/potentially_constant_type_lib1.ray:24:19: Error: Type variables can't be used as constants.
 //         field5 = <T>[],
 //                   ^
 //
-// pkg/front_end/testcases/general/constants/potentially_constant_type_lib1.dart:25:21: Error: Constant expression expected.
+// pkg/front_end/testcases/general/constants/potentially_constant_type_lib1.ray:25:21: Error: Constant expression expected.
 // Try inserting 'const'.
 //         field6 = <T>{},
 //                     ^
 //
-// pkg/front_end/testcases/general/constants/potentially_constant_type_lib1.dart:25:19: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/constants/potentially_constant_type_lib1.ray:25:19: Error: Type variables can't be used as constants.
 //         field6 = <T>{},
 //                   ^
 //
-// pkg/front_end/testcases/general/constants/potentially_constant_type_lib1.dart:26:24: Error: Constant expression expected.
+// pkg/front_end/testcases/general/constants/potentially_constant_type_lib1.ray:26:24: Error: Constant expression expected.
 // Try inserting 'const'.
 //         field7 = <T, T>{},
 //                        ^
 //
-// pkg/front_end/testcases/general/constants/potentially_constant_type_lib1.dart:26:19: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/constants/potentially_constant_type_lib1.ray:26:19: Error: Type variables can't be used as constants.
 //         field7 = <T, T>{},
 //                   ^
 //
-// pkg/front_end/testcases/general/constants/potentially_constant_type_lib1.dart:26:22: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/constants/potentially_constant_type_lib1.ray:26:22: Error: Type variables can't be used as constants.
 //         field7 = <T, T>{},
 //                      ^
 //
-// pkg/front_end/testcases/general/constants/potentially_constant_type_lib1.dart:31:29: Error: Constant expression expected.
+// pkg/front_end/testcases/general/constants/potentially_constant_type_lib1.ray:31:29: Error: Constant expression expected.
 // Try inserting 'const'.
 //         field15 = <Class<T>>[];
 //                             ^
 //
-// pkg/front_end/testcases/general/constants/potentially_constant_type_lib1.dart:31:26: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/constants/potentially_constant_type_lib1.ray:31:26: Error: Type variables can't be used as constants.
 //         field15 = <Class<T>>[];
 //                          ^
 //
@@ -161,11 +161,11 @@ static method main() → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: StaticTearOff @ org-dartlang-testcase:///potentially_constant_type.dart:34:16 -> StaticTearOffConstant(id)
-Evaluated: StaticTearOff @ org-dartlang-testcase:///potentially_constant_type.dart:35:17 -> StaticTearOffConstant(id)
-Evaluated: ConstructorTearOff @ org-dartlang-testcase:///potentially_constant_type.dart:43:17 -> ConstructorTearOffConstant(Class.)
-Evaluated: ConstructorTearOff @ org-dartlang-testcase:///potentially_constant_type.dart:44:17 -> ConstructorTearOffConstant(Class.)
-Evaluated: StaticTearOff @ org-dartlang-testcase:///potentially_constant_type.dart:45:17 -> StaticTearOffConstant(id)
-Evaluated: Instantiation @ org-dartlang-testcase:///potentially_constant_type.dart:47:17 -> InstantiationConstant(Class.<int>)
-Evaluated: TypeLiteral @ org-dartlang-testcase:///potentially_constant_type_lib1.dart:23:18 -> TypeLiteralConstant(<invalid>)
+Evaluated: StaticTearOff @ org-dartlang-testcase:///potentially_constant_type.ray:34:16 -> StaticTearOffConstant(id)
+Evaluated: StaticTearOff @ org-dartlang-testcase:///potentially_constant_type.ray:35:17 -> StaticTearOffConstant(id)
+Evaluated: ConstructorTearOff @ org-dartlang-testcase:///potentially_constant_type.ray:43:17 -> ConstructorTearOffConstant(Class.)
+Evaluated: ConstructorTearOff @ org-dartlang-testcase:///potentially_constant_type.ray:44:17 -> ConstructorTearOffConstant(Class.)
+Evaluated: StaticTearOff @ org-dartlang-testcase:///potentially_constant_type.ray:45:17 -> StaticTearOffConstant(id)
+Evaluated: Instantiation @ org-dartlang-testcase:///potentially_constant_type.ray:47:17 -> InstantiationConstant(Class.<int>)
+Evaluated: TypeLiteral @ org-dartlang-testcase:///potentially_constant_type_lib1.ray:23:18 -> TypeLiteralConstant(<invalid>)
 Extra constant evaluation: evaluated: 46, effectively constant: 7

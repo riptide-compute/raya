@@ -61,8 +61,8 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///members.dart:
-- E. (from org-dartlang-testcase:///members.dart:14:9)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- E2. (from org-dartlang-testcase:///members.dart:32:9)
+org-dartlang-testcase:///members.ray:
+- E. (from org-dartlang-testcase:///members.ray:14:9)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- E2. (from org-dartlang-testcase:///members.ray:32:9)

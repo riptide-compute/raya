@@ -1,10 +1,10 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "foo_lib.dart" as foo;
-import "bar_lib.dart" as bar;
+import "foo_lib.ray" as foo;
+import "bar_lib.ray" as bar;
 
-import "org-dartlang-testcase:///foo_lib.dart";
+import "org-dartlang-testcase:///foo_lib.ray";
 
 static const field core::Set<foo::Foo> foo = const <foo::Foo>{/*original=foo::Foo::bar*/ const bar::Bar::•<dynamic>()};
 static method main() → dynamic
@@ -13,11 +13,11 @@ static method main() → dynamic
 library;
 import self as foo;
 import "raya:core" as core;
-import "bar_lib.dart" as bar;
+import "bar_lib.ray" as bar;
 additionalExports = (bar::Bar)
 
-import "org-dartlang-testcase:///bar_lib.dart";
-export "org-dartlang-testcase:///bar_lib.dart";
+import "org-dartlang-testcase:///bar_lib.ray";
+export "org-dartlang-testcase:///bar_lib.ray";
 
 abstract class Foo extends core::Object /*hasConstConstructor*/  {
   const constructor •() → foo::Foo
@@ -30,9 +30,9 @@ abstract class Foo extends core::Object /*hasConstConstructor*/  {
 library;
 import self as bar;
 import "raya:core" as core;
-import "foo_lib.dart" as foo;
+import "foo_lib.ray" as foo;
 
-import "org-dartlang-testcase:///foo_lib.dart";
+import "org-dartlang-testcase:///foo_lib.ray";
 
 class Bar<T extends core::Object? = dynamic> extends foo::Foo /*hasConstConstructor*/  {
   const constructor •() → bar::Bar<bar::Bar::T%>
@@ -42,5 +42,5 @@ class Bar<T extends core::Object? = dynamic> extends foo::Foo /*hasConstConstruc
 
 
 Extra constant evaluation status:
-Evaluated: SetLiteral @ org-dartlang-testcase:///main.dart:7:27 -> SetConstant(const <Foo>{const Bar<dynamic>{}})
+Evaluated: SetLiteral @ org-dartlang-testcase:///main.ray:7:27 -> SetConstant(const <Foo>{const Bar<dynamic>{}})
 Extra constant evaluation: evaluated: 2, effectively constant: 1

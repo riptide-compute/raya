@@ -2,8 +2,8 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/nullable_access.dart:23:18: Error: Property 'nonNullableField' cannot be accessed on 'Class?' because it is potentially null.
-//  - 'Class' is from 'pkg/front_end/testcases/nnbd/nullable_access.dart'.
+// pkg/front_end/testcases/nnbd/nullable_access.ray:23:18: Error: Property 'nonNullableField' cannot be accessed on 'Class?' because it is potentially null.
+//  - 'Class' is from 'pkg/front_end/testcases/nnbd/nullable_access.ray'.
 // Try accessing using ?. instead.
 //   throws(() => c.nonNullableField);
 //                  ^^^^^^^^^^^^^^^^
@@ -33,8 +33,8 @@ class A extends core::Object /*hasConstConstructor*/  {
 }
 static method main() → dynamic {
   self::Class? c;
-  self::throws(() → void => invalid-expression "pkg/front_end/testcases/nnbd/nullable_access.dart:23:18: Error: Property 'nonNullableField' cannot be accessed on 'Class?' because it is potentially null.
- - 'Class' is from 'pkg/front_end/testcases/nnbd/nullable_access.dart'.
+  self::throws(() → void => invalid-expression "pkg/front_end/testcases/nnbd/nullable_access.ray:23:18: Error: Property 'nonNullableField' cannot be accessed on 'Class?' because it is potentially null.
+ - 'Class' is from 'pkg/front_end/testcases/nnbd/nullable_access.ray'.
 Try accessing using ?. instead.
   throws(() => c.nonNullableField);
                  ^^^^^^^^^^^^^^^^" in c.{self::Class::nonNullableField}{<nullable>}.{self::A});
@@ -61,6 +61,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///nullable_access.dart:
-- A. (from org-dartlang-testcase:///nullable_access.dart:16:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///nullable_access.ray:
+- A. (from org-dartlang-testcase:///nullable_access.ray:16:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

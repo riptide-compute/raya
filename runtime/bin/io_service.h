@@ -17,7 +17,7 @@
 namespace dart {
 namespace bin {
 
-// This list must be kept in sync with the list in sdk/lib/io/io_service.dart
+// This list must be kept in sync with the list in sdk/lib/io/io_service.ray
 #define IO_SERVICE_REQUEST_LIST(V)                                             \
   V(File, Exists, 0)                                                           \
   V(File, Create, 1)                                                           \

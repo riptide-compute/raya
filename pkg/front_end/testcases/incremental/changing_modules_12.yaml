@@ -8,17 +8,17 @@
 type: newworld
 modules:
   module:
-    module/a.dart: |
-      import 'package:module/b.dart';
+    module/a.ray: |
+      import 'package:module/b.ray';
       class A { }
-    module/b.dart: |
-      export 'package:module/a.dart';
+    module/b.ray: |
+      export 'package:module/a.ray';
       class B { }
-    module/c.dart: |
-      export 'package:module/d.dart';
+    module/c.ray: |
+      export 'package:module/d.ray';
       class C { }
-    module/d.dart: |
-      import 'package:module/c.dart';
+    module/d.ray: |
+      import 'package:module/c.ray';
       class D { }
     module/.dart_tool/package_config.json: |
       {
@@ -31,10 +31,10 @@ modules:
         ]
       }
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     fromComponent: true
     sources:
-      main.dart: |
+      main.ray: |
         class Foo {}
       .dart_tool/package_config.json: |
         {
@@ -52,6 +52,6 @@ worlds:
     # We don't import the module, and thus don't use it.
     neededDillLibraries: []
     expectedContent:
-      org-dartlang-test:///main.dart:
+      org-dartlang-test:///main.ray:
         - Class Foo
     advancedInvalidation: modulesToLoad

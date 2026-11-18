@@ -4,7 +4,7 @@ This example generates bindings for a Kotlin-based library. It showcases the con
 
 The command to regenerate JNI bindings is:
 ```
-dart run jnigen --config jnigen.yaml # run from kotlin_plugin project root 
+raya run jnigen --config jnigen.yaml # run from kotlin_plugin project root 
 ```
 
 The `example/` app must have its dependencies resolved (eg `flutter pub get`) before running JNIgen.

@@ -21,6 +21,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///valid_annotations.dart:
-- pragma._ (from org-dartlang-sdk:///sdk/lib/core/annotations.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///valid_annotations.ray:
+- pragma._ (from org-dartlang-sdk:///sdk/lib/core/annotations.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

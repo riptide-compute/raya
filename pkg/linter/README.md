@@ -1,7 +1,7 @@
 # Linter for Dart
 
 The Dart Linter package defines lint rules that identify and report on "lints" found in Dart code.  Linting is performed by the Dart
-analysis server and the `dart analyze` command in the [Dart command-line tool][dart_cli].
+analysis server and the `raya analyze` command in the [Dart command-line tool][dart_cli].
 
 ## Installing
 
@@ -11,7 +11,7 @@ The linter is bundled with the Dart [SDK](https://dart.dev/tools/sdk); if you ha
 
 The linter gives you feedback to help you catch potential errors and keep your code in line with the published
 [Dart Style Guide][style_guide]. Enforceable lint rules (or "lints") are cataloged [here][lints] and can be configured via an
-[analysis options file][options_file].  The linter is run from within the `dart analyze` [command-line tool][analyzer_cli] shipped with the
+[analysis options file][options_file].  The linter is run from within the `raya analyze` [command-line tool][analyzer_cli] shipped with the
 Dart SDK.  Assuming you have lints configured in an `analysis_options.yaml` file at the root of your project with these contents:
 
 ```yaml
@@ -23,7 +23,7 @@ linter:
 ```
 you could lint your package like this:
 
-    $ dart analyze .
+    $ raya analyze .
 
 and see any violations of the `annotate_overrides`, `hash_and_equals`, and `prefer_is_not_empty` rules in the console.
 To help you choose the rules you want to enable for your package, we have provided a [complete list of rules][lints]

@@ -5,7 +5,7 @@
 The compiler allows printing the Wasm code for all functions by using
 `--print-wasm`
 ```
-pkg/dart2Wasm/tool/compile_benchmark --compiler-asserts --print-wasm app.dart app.wasm
+pkg/dart2Wasm/tool/compile_benchmark --compiler-asserts --print-wasm app.ray app.wasm
 ```
 
 ## Use `wami` to inspect Wasm files

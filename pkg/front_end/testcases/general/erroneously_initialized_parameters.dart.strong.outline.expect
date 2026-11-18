@@ -2,86 +2,86 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:11:33: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:11:33: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
 //   A.optionalPositional([int x = ""]) {}
 //                                 ^
 //
-// pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:12:28: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:12:28: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
 //   A.optionalNamed({int x = ""}) {}
 //                            ^
 //
-// pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:16:39: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:16:39: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
 //   void fooOptionalPositional([int x = ""]) {}
 //                                       ^
 //
-// pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:17:34: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:17:34: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
 //   void fooOptionalNamed({int x = ""}) {}
 //                                  ^
 //
-// pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:39:42: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:39:42: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
 //   void foobarOptionalPositional([int x = ""]) {}
 //                                          ^
 //
-// pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:40:37: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:40:37: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
 //   void foobarOptionalNamed({int x = ""}) {}
 //                                     ^
 //
-// pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:7:41: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
+// pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:7:41: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
 // Try adding either an explicit non-'null' default value or the 'required' modifier.
 // topLevelOptionalPositionalImplicit([int x]) {}
 //                                         ^
 //
-// pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:8:36: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
+// pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:8:36: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
 // Try adding either an explicit non-'null' default value or the 'required' modifier.
 // topLevelOptionalNamedImplicit({int x}) {}
 //                                    ^
 //
-// pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:18:43: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
+// pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:18:43: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
 // Try adding either an explicit non-'null' default value or the 'required' modifier.
 //   void fooOptionalPositionalImplicit([int x]) {}
 //                                           ^
 //
-// pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:19:38: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
+// pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:19:38: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
 // Try adding either an explicit non-'null' default value or the 'required' modifier.
 //   void fooOptionalNamedImplicit({int x}) {}
 //                                      ^
 //
-// pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:13:37: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
+// pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:13:37: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
 // Try adding either an explicit non-'null' default value or the 'required' modifier.
 //   A.optionalPositionalImplicit([int x]) {}
 //                                     ^
 //
-// pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:14:32: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
+// pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:14:32: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
 // Try adding either an explicit non-'null' default value or the 'required' modifier.
 //   A.optionalNamedImplicit({int x}) {}
 //                                ^
 //
-// pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:25:43: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
+// pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:25:43: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
 // Try adding either an explicit non-'null' default value or the 'required' modifier.
 //   void barOptionalPositionalImplicit([int x]) {}
 //                                           ^
 //
-// pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:26:38: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
+// pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:26:38: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
 // Try adding either an explicit non-'null' default value or the 'required' modifier.
 //   void barOptionalNamedImplicit({int x}) {}
 //                                      ^
 //
-// pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:32:43: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
+// pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:32:43: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
 // Try adding either an explicit non-'null' default value or the 'required' modifier.
 //   void bazOptionalPositionalImplicit([int x]) {}
 //                                           ^
 //
-// pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:33:38: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
+// pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:33:38: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
 // Try adding either an explicit non-'null' default value or the 'required' modifier.
 //   void bazOptionalNamedImplicit({int x}) {}
 //                                      ^
 //
-// pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:41:46: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
+// pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:41:46: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
 // Try adding either an explicit non-'null' default value or the 'required' modifier.
 //   void foobarOptionalPositionalImplicit([int x]) {}
 //                                              ^
 //
-// pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:42:41: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
+// pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:42:41: Error: The parameter 'x' can't have a value of 'null' because of its type 'int', but the implicit default value is 'null'.
 // Try adding either an explicit non-'null' default value or the 'required' modifier.
 //   void foobarOptionalNamedImplicit({int x}) {}
 //                                         ^
@@ -90,11 +90,11 @@ import self as self;
 import "raya:core" as core;
 
 class A extends core::Object {
-  constructor optionalPositional([erroneously-initialized core::int x = invalid-expression "pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:11:33: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+  constructor optionalPositional([erroneously-initialized core::int x = invalid-expression "pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:11:33: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
   A.optionalPositional([int x = \"\"]) {}
                                 ^" in "" as{TypeError} core::int]) → self::A
     ;
-  constructor optionalNamed({erroneously-initialized core::int x = invalid-expression "pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:12:28: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+  constructor optionalNamed({erroneously-initialized core::int x = invalid-expression "pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:12:28: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
   A.optionalNamed({int x = \"\"}) {}
                            ^" in "" as{TypeError} core::int}) → self::A
     ;
@@ -102,11 +102,11 @@ class A extends core::Object {
     ;
   constructor optionalNamedImplicit({erroneously-initialized core::int x = null}) → self::A
     ;
-  method fooOptionalPositional([erroneously-initialized core::int x = invalid-expression "pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:16:39: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+  method fooOptionalPositional([erroneously-initialized core::int x = invalid-expression "pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:16:39: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
   void fooOptionalPositional([int x = \"\"]) {}
                                       ^" in "" as{TypeError} core::int]) → void
     ;
-  method fooOptionalNamed({erroneously-initialized core::int x = invalid-expression "pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:17:34: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+  method fooOptionalNamed({erroneously-initialized core::int x = invalid-expression "pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:17:34: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
   void fooOptionalNamed({int x = \"\"}) {}
                                  ^" in "" as{TypeError} core::int}) → void
     ;
@@ -123,11 +123,11 @@ class EN extends core::_Enum /*isEnum*/  {
     ;
   method core::_enumToString() → core::String
     return "EN.${this.{core::_Enum::_name}{core::String}}";
-  method foobarOptionalPositional([erroneously-initialized core::int x = invalid-expression "pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:39:42: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+  method foobarOptionalPositional([erroneously-initialized core::int x = invalid-expression "pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:39:42: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
   void foobarOptionalPositional([int x = \"\"]) {}
                                          ^" in "" as{TypeError} core::int]) → void
     ;
-  method foobarOptionalNamed({erroneously-initialized core::int x = invalid-expression "pkg/front_end/testcases/general/erroneously_initialized_parameters.dart:40:37: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+  method foobarOptionalNamed({erroneously-initialized core::int x = invalid-expression "pkg/front_end/testcases/general/erroneously_initialized_parameters.ray:40:37: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
   void foobarOptionalNamed({int x = \"\"}) {}
                                     ^" in "" as{TypeError} core::int}) → void
     ;
@@ -206,6 +206,6 @@ static extension-type-member method ET|get#bazOptionalNamedImplicit(lowered fina
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///erroneously_initialized_parameters.dart:37:3 -> InstanceConstant(const EN{_Enum.index: 0, _Enum._name: "element"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///erroneously_initialized_parameters.dart:36:6 -> ListConstant(const <EN>[const EN{_Enum.index: 0, _Enum._name: "element"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///erroneously_initialized_parameters.ray:37:3 -> InstanceConstant(const EN{_Enum.index: 0, _Enum._name: "element"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///erroneously_initialized_parameters.ray:36:6 -> ListConstant(const <EN>[const EN{_Enum.index: 0, _Enum._name: "element"}])
 Extra constant evaluation: evaluated: 41, effectively constant: 2

@@ -1,1 +1,1 @@
-export 'hello.dart' show main;
+export 'hello.ray' show main;

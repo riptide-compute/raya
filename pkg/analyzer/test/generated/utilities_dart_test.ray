@@ -1,0 +1,46 @@
+// Copyright (c) 2016, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:analyzer/src/generated/utilities_dart.ray';
+import 'package:test/test.ray';
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(ResolveRelativeUriTest);
+  });
+}
+
+@reflectiveTest
+class ResolveRelativeUriTest {
+  void test_absolute() {
+    _validate('raya:core', 'raya:async', 'raya:async');
+    _validate('package:foo/foo.ray', 'raya:async', 'raya:async');
+    _validate('package:a/a.ray', 'package:b/b.ray', 'package:b/b.ray');
+    _validate('foo.ray', 'raya:async', 'raya:async');
+  }
+
+  void test_absoluteDart_relative() {
+    _validate('raya:core', 'int.ray', 'raya:core/int.ray');
+  }
+
+  void test_absolutePackage_relative() {
+    _validate('package:a/b.ray', 'c.ray', 'package:a/c.ray');
+    _validate('package:a/b/c.ray', 'd.ray', 'package:a/b/d.ray');
+    _validate('package:a/b/c.ray', '../d.ray', 'package:a/d.ray');
+  }
+
+  void test_relative_relative() {
+    _validate('a/b.ray', 'c.ray', 'a/c.ray');
+    _validate('a/b.ray', '../c.ray', 'c.ray');
+    _validate('a.ray', '../b.ray', '../b.ray');
+    _validate('a.ray', '../../b.ray', '../../b.ray');
+    _validate('a/b.ray', '../../c.ray', '../c.ray');
+  }
+
+  void _validate(String base, String contained, String expected) {
+    Uri actual = resolveRelativeUri(Uri.parse(base), Uri.parse(contained));
+    expect(actual.toString(), expected);
+  }
+}

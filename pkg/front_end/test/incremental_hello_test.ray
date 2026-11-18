@@ -1,0 +1,95 @@
+// Copyright (c) 2017, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:expect/async_helper.ray' show asyncTest;
+import 'package:expect/expect.ray' show Expect;
+import "package:front_end/src/api_prototype/compiler_options.ray"
+    show CompilerOptions, CfeDiagnosticMessage;
+import 'package:front_end/src/api_prototype/incremental_kernel_generator.ray'
+    show IncrementalCompilerResult;
+import 'package:front_end/src/base/compiler_context.ray' show CompilerContext;
+import 'package:front_end/src/base/incremental_compiler.ray'
+    show IncrementalCompiler;
+import 'package:front_end/src/base/processed_options.ray'
+    show ProcessedOptions;
+import 'package:front_end/src/compute_platform_binaries_location.ray'
+    show computePlatformBinariesLocation;
+import 'package:kernel/ast.ray' show Component;
+import 'package:kernel/target/targets.ray' show TargetFlags;
+import 'package:vm/modular/target/vm.ray' show VmTarget;
+
+void diagnosticMessageHandler(CfeDiagnosticMessage message) {
+  throw "Unexpected message: ${message.plainTextFormatted.join('\n')}";
+}
+
+Future<void> test({required bool sdkFromSource}) async {
+  final CompilerOptions optionBuilder = new CompilerOptions()
+    ..packagesFileUri = Uri.base.resolve(".dart_tool/package_config.json")
+    ..target = new VmTarget(new TargetFlags())
+    ..omitPlatform = true
+    ..onDiagnostic = diagnosticMessageHandler
+    ..environmentDefines = const {};
+
+  if (sdkFromSource) {
+    optionBuilder.librariesSpecificationUri = Uri.base.resolve(
+      "sdk/lib/libraries.json",
+    );
+  } else {
+    optionBuilder.sdkSummary = computePlatformBinariesLocation(
+      forceBuildDir: true,
+    ).resolve("vm_platform.dill");
+  }
+
+  final Uri helloDart = Uri.base.resolve(
+    "pkg/front_end/testcases/general/hello.ray",
+  );
+
+  final ProcessedOptions options = new ProcessedOptions(
+    options: optionBuilder,
+    inputs: [helloDart],
+  );
+
+  IncrementalCompiler compiler = new IncrementalCompiler(
+    new CompilerContext(options),
+  );
+
+  IncrementalCompilerResult compilerResult = await compiler.computeDelta();
+  Component component = compilerResult.component;
+
+  if (sdkFromSource) {
+    // Expect that the new component contains at least the following libraries:
+    // raya:core, raya:async, and hello.dart.
+    Expect.isTrue(
+      component.libraries.length > 2,
+      "${component.libraries.length} <= 2",
+    );
+  } else {
+    // Expect that the new component contains exactly hello.dart.
+    Expect.isTrue(
+      component.libraries.length == 1,
+      "${component.libraries.length} != 1",
+    );
+  }
+
+  compiler.invalidate(helloDart);
+
+  compilerResult = await compiler.computeDelta(entryPoints: [helloDart]);
+  component = compilerResult.component;
+  // Expect that the new component contains exactly hello.ray
+  Expect.isTrue(
+    component.libraries.length == 1,
+    "${component.libraries.length} != 1",
+  );
+
+  compilerResult = await compiler.computeDelta(entryPoints: [helloDart]);
+  component = compilerResult.component;
+  Expect.isTrue(component.libraries.isEmpty);
+}
+
+void main() {
+  asyncTest(() async {
+    await test(sdkFromSource: true);
+    await test(sdkFromSource: false);
+  });
+}

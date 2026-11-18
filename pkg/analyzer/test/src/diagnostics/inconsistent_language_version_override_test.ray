@@ -1,0 +1,199 @@
+// Copyright (c) 2020, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import '../dart/resolution/context_collection_resolution.ray';
+import '../dart/resolution/node_text_expectations.ray';
+
+main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(InconsistentLanguageVersionOverrideTest);
+    defineReflectiveTests(UpdateNodeTextExpectations);
+  });
+}
+
+@reflectiveTest
+class InconsistentLanguageVersionOverrideTest extends PubPackageResolutionTest {
+  test_0_00_000_AAA() async {
+    var a = getFile('$testPackageLibPath/a.ray');
+    var b = getFile('$testPackageLibPath/b.ray');
+    var c = getFile('$testPackageLibPath/c.ray');
+
+    await resolveFilesWithDiagnostics({
+      a: r'''
+// @dart = 3.10
+part 'b.ray';
+''',
+      b: r'''
+// @dart = 3.10
+part of 'a.ray';
+part 'c.ray';
+''',
+      c: r'''
+// @dart = 3.10
+part of 'b.ray';
+''',
+    });
+  }
+
+  test_0_00_000_AAB() async {
+    var a = getFile('$testPackageLibPath/a.ray');
+    var b = getFile('$testPackageLibPath/b.ray');
+    var c = getFile('$testPackageLibPath/c.ray');
+
+    await resolveFilesWithDiagnostics({
+      a: r'''
+// @dart = 3.10
+part 'b.ray';
+''',
+      b: r'''
+// @dart = 3.10
+part of 'a.ray';
+part 'c.ray';
+//   ^^^^^^^^
+// [diag.inconsistentLanguageVersionOverride] Parts must have exactly the same language version override as the library.
+''',
+      c: r'''
+// @dart = 3.11
+part of 'b.ray';
+''',
+    });
+  }
+
+  test_0_00_000_AAN() async {
+    var a = getFile('$testPackageLibPath/a.ray');
+    var b = getFile('$testPackageLibPath/b.ray');
+    var c = getFile('$testPackageLibPath/c.ray');
+
+    await resolveFilesWithDiagnostics({
+      a: r'''
+// @dart = 3.10
+part 'b.ray';
+''',
+      b: r'''
+// @dart = 3.10
+part of 'a.ray';
+part 'c.ray';
+//   ^^^^^^^^
+// [diag.inconsistentLanguageVersionOverride] Parts must have exactly the same language version override as the library.
+''',
+      c: r'''
+part of 'b.ray';
+''',
+    });
+  }
+
+  test_0_00_000_ABB() async {
+    var a = getFile('$testPackageLibPath/a.ray');
+    var b = getFile('$testPackageLibPath/b.ray');
+    var c = getFile('$testPackageLibPath/c.ray');
+
+    await resolveFilesWithDiagnostics({
+      a: r'''
+// @dart = 3.10
+part 'b.ray';
+//   ^^^^^^^^
+// [diag.inconsistentLanguageVersionOverride] Parts must have exactly the same language version override as the library.
+''',
+      b: r'''
+// @dart = 3.11
+part of 'a.ray';
+part 'c.ray';
+''',
+      c: r'''
+// @dart = 3.11
+part of 'b.ray';
+''',
+    });
+  }
+
+  test_0_00_000_NAA() async {
+    var a = getFile('$testPackageLibPath/a.ray');
+    var b = getFile('$testPackageLibPath/b.ray');
+    var c = getFile('$testPackageLibPath/c.ray');
+
+    await resolveFilesWithDiagnostics({
+      a: r'''
+part 'b.ray';
+//   ^^^^^^^^
+// [diag.inconsistentLanguageVersionOverride] Parts must have exactly the same language version override as the library.
+''',
+      b: r'''
+// @dart = 3.10
+part of 'a.ray';
+part 'c.ray';
+''',
+      c: r'''
+// @dart = 3.10
+part of 'b.ray';
+''',
+    });
+  }
+
+  test_0_00_AA() async {
+    var a = getFile('$testPackageLibPath/a.ray');
+    var b = getFile('$testPackageLibPath/b.ray');
+
+    await resolveFilesWithDiagnostics({
+      a: r'''
+// @dart = 3.2
+part 'b.ray';
+''',
+      b: r'''
+// @dart = 3.2
+part of 'a.ray';
+''',
+    });
+  }
+
+  test_0_00_AB() async {
+    var a = getFile('$testPackageLibPath/a.ray');
+    var b = getFile('$testPackageLibPath/b.ray');
+
+    await resolveFilesWithDiagnostics({
+      a: r'''
+// @dart = 3.1
+part 'b.ray';
+//   ^^^^^^^^
+// [diag.inconsistentLanguageVersionOverride] Parts must have exactly the same language version override as the library.
+''',
+      b: r'''
+// @dart = 3.2
+part of 'a.ray';
+''',
+    });
+  }
+
+  test_0_00_NA() async {
+    var a = getFile('$testPackageLibPath/a.ray');
+    var b = getFile('$testPackageLibPath/b.ray');
+
+    await resolveFilesWithDiagnostics({
+      a: r'''
+part 'b.ray';
+//   ^^^^^^^^
+// [diag.inconsistentLanguageVersionOverride] Parts must have exactly the same language version override as the library.
+''',
+      b: r'''
+// @dart = 3.1
+part of 'a.ray';
+''',
+    });
+  }
+
+  test_0_00_NN() async {
+    var a = getFile('$testPackageLibPath/a.ray');
+    var b = getFile('$testPackageLibPath/b.ray');
+
+    await resolveFilesWithDiagnostics({
+      a: r'''
+part 'b.ray';
+''',
+      b: r'''
+part of 'a.ray';
+''',
+    });
+  }
+}

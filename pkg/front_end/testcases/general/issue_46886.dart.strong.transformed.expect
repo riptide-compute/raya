@@ -2,56 +2,56 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue_46886.dart:8:16: Error: The 'triple-shift' language feature is disabled for this library.
+// pkg/front_end/testcases/general/issue_46886.ray:8:16: Error: The 'triple-shift' language feature is disabled for this library.
 // Try removing the `@dart=` annotation or setting the language version to 2.14 or higher.
 //   Foo operator >>>(_) => this;
 //                ^^^
-// pkg/front_end/testcases/general/issue_46886.dart:5:1: Context: This is the annotation that opts out this library from the 'triple-shift' language feature.
+// pkg/front_end/testcases/general/issue_46886.ray:5:1: Context: This is the annotation that opts out this library from the 'triple-shift' language feature.
 // // @dart=2.13
 // ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/issue_46886.dart:20:7: Error: The 'triple-shift' language feature is disabled for this library.
+// pkg/front_end/testcases/general/issue_46886.ray:20:7: Error: The 'triple-shift' language feature is disabled for this library.
 // Try removing the `@dart=` annotation or setting the language version to 2.14 or higher.
 //   foo >>> 42;
 //       ^^^
-// pkg/front_end/testcases/general/issue_46886.dart:5:1: Context: This is the annotation that opts out this library from the 'triple-shift' language feature.
+// pkg/front_end/testcases/general/issue_46886.ray:5:1: Context: This is the annotation that opts out this library from the 'triple-shift' language feature.
 // // @dart=2.13
 // ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/issue_46886.dart:21:13: Error: The 'triple-shift' language feature is disabled for this library.
+// pkg/front_end/testcases/general/issue_46886.ray:21:13: Error: The 'triple-shift' language feature is disabled for this library.
 // Try removing the `@dart=` annotation or setting the language version to 2.14 or higher.
 //   print(foo >>> 42);
 //             ^^^
-// pkg/front_end/testcases/general/issue_46886.dart:5:1: Context: This is the annotation that opts out this library from the 'triple-shift' language feature.
+// pkg/front_end/testcases/general/issue_46886.ray:5:1: Context: This is the annotation that opts out this library from the 'triple-shift' language feature.
 // // @dart=2.13
 // ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/issue_46886.dart:22:13: Error: The 'triple-shift' language feature is disabled for this library.
+// pkg/front_end/testcases/general/issue_46886.ray:22:13: Error: The 'triple-shift' language feature is disabled for this library.
 // Try removing the `@dart=` annotation or setting the language version to 2.14 or higher.
 //   print(foo >>>= 42);
 //             ^^^^
-// pkg/front_end/testcases/general/issue_46886.dart:5:1: Context: This is the annotation that opts out this library from the 'triple-shift' language feature.
+// pkg/front_end/testcases/general/issue_46886.ray:5:1: Context: This is the annotation that opts out this library from the 'triple-shift' language feature.
 // // @dart=2.13
 // ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/issue_46886.dart:23:12: Error: The 'triple-shift' language feature is disabled for this library.
+// pkg/front_end/testcases/general/issue_46886.ray:23:12: Error: The 'triple-shift' language feature is disabled for this library.
 // Try removing the `@dart=` annotation or setting the language version to 2.14 or higher.
 //   if ((foo >>>= 42) == foo) {
 //            ^^^^
-// pkg/front_end/testcases/general/issue_46886.dart:5:1: Context: This is the annotation that opts out this library from the 'triple-shift' language feature.
+// pkg/front_end/testcases/general/issue_46886.ray:5:1: Context: This is the annotation that opts out this library from the 'triple-shift' language feature.
 // // @dart=2.13
 // ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/issue_46886.dart:28:13: Error: Expected an identifier, but got ')'.
+// pkg/front_end/testcases/general/issue_46886.ray:28:13: Error: Expected an identifier, but got ')'.
 // Try inserting an identifier before ')'.
 //   print(#>>>);
 //             ^
 //
-// pkg/front_end/testcases/general/issue_46886.dart:30:14: Error: The 'triple-shift' language feature is disabled for this library.
+// pkg/front_end/testcases/general/issue_46886.ray:30:14: Error: The 'triple-shift' language feature is disabled for this library.
 // Try removing the `@dart=` annotation or setting the language version to 2.14 or higher.
 //   var x = 10 >>> 2;
 //              ^^^
-// pkg/front_end/testcases/general/issue_46886.dart:5:1: Context: This is the annotation that opts out this library from the 'triple-shift' language feature.
+// pkg/front_end/testcases/general/issue_46886.ray:5:1: Context: This is the annotation that opts out this library from the 'triple-shift' language feature.
 // // @dart=2.13
 // ^^^^^^^^^^^^^
 //
@@ -90,7 +90,7 @@ static method main() → dynamic {
     core::print("same");
   }
   core::print(self::_extension#0|>(#C1, 2));
-  core::print(self::_extension#0|>(#C1, invalid-expression "pkg/front_end/testcases/general/issue_46886.dart:28:13: Error: This couldn't be parsed.
+  core::print(self::_extension#0|>(#C1, invalid-expression "pkg/front_end/testcases/general/issue_46886.ray:28:13: Error: This couldn't be parsed.
   print(#>>>);
             ^"));
   core::int x = 10.{core::int::>>>}(2){(core::int) → core::int};
@@ -102,5 +102,5 @@ constants  {
 }
 
 Extra constant evaluation status:
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///issue_46886.dart:30:14 -> IntConstant(2)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///issue_46886.ray:30:14 -> IntConstant(2)
 Extra constant evaluation: evaluated: 29, effectively constant: 1

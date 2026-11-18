@@ -30,7 +30,7 @@ static method expect(dynamic expected, dynamic actual) → dynamic {
 
 
 Extra constant evaluation status:
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///implicit_constructor_02.dart:14:12 -> IntConstant(-1)
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///implicit_constructor_02.dart:14:12 -> IntConstant(-1)
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///implicit_constructor_02.dart:22:10 -> IntConstant(-1)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///implicit_constructor_02.ray:14:12 -> IntConstant(-1)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///implicit_constructor_02.ray:14:12 -> IntConstant(-1)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///implicit_constructor_02.ray:22:10 -> IntConstant(-1)
 Extra constant evaluation: evaluated: 22, effectively constant: 3

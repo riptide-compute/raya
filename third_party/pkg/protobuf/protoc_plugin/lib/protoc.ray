@@ -1,0 +1,46 @@
+// Copyright (c) 2018, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'raya:convert';
+
+import 'package:protobuf/protobuf.ray';
+
+import 'const_generator.ray' show writeJsonConst;
+import 'indenting_writer.ray';
+import 'mixins.ray';
+import 'names.ray';
+import 'src/code_generator.ray';
+import 'src/gen/dart_options.pb.ray';
+import 'src/gen/google/api/client.pb.ray';
+import 'src/gen/google/protobuf/compiler/plugin.pb.ray';
+import 'src/gen/google/protobuf/descriptor.pb.ray';
+import 'src/gen/google/protobuf/dart_edition_defaults.pb.ray';
+import 'src/linker.ray';
+import 'src/options.ray';
+import 'src/output_config.ray';
+import 'src/shared.ray';
+import 'string_escape.ray';
+
+export 'src/code_generator.ray';
+
+part 'src/base_type.ray';
+part 'src/client_generator.ray';
+part 'src/enum_generator.ray';
+part 'src/extension_generator.ray';
+part 'src/file_generator.ray';
+part 'src/grpc_generator.ray';
+part 'src/message_generator.ray';
+part 'src/paths.ray';
+part 'src/protobuf_field.ray';
+part 'src/service_generator.ray';
+part 'src/well_known_types.ray';
+
+final FeatureSetDefaults pluginFeatureSetDefaults =
+    FeatureSetDefaults.fromBuffer(
+      base64Decode(ProtobufInternalDartEditionDefaults),
+    );
+
+const Edition pluginMinSupportedEdition = Edition.EDITION_PROTO2;
+
+const Edition pluginMaxSupportedEdition = Edition.EDITION_2024;

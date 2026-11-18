@@ -50,12 +50,12 @@ class Test extends core::Object /*hasConstConstructor*/  {
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue55152_5.dart:21:35 -> InstanceConstant(const A{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///issue55152_5.dart:22:35 -> InstanceConstant(const B{})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue55152_5.dart:23:35 -> InstanceConstant(const A{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///issue55152_5.dart:24:35 -> InstanceConstant(const A{})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue55152_5.dart:25:35 -> InstanceConstant(const A{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///issue55152_5.dart:26:35 -> InstanceConstant(const B{})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue55152_5.dart:27:35 -> InstanceConstant(const A{})
-Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///issue55152_5.dart:28:35 -> InstanceConstant(const A{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue55152_5.ray:21:35 -> InstanceConstant(const A{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///issue55152_5.ray:22:35 -> InstanceConstant(const B{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue55152_5.ray:23:35 -> InstanceConstant(const A{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///issue55152_5.ray:24:35 -> InstanceConstant(const A{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue55152_5.ray:25:35 -> InstanceConstant(const A{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///issue55152_5.ray:26:35 -> InstanceConstant(const B{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue55152_5.ray:27:35 -> InstanceConstant(const A{})
+Evaluated: RedirectingFactoryInvocation @ org-dartlang-testcase:///issue55152_5.ray:28:35 -> InstanceConstant(const A{})
 Extra constant evaluation: evaluated: 10, effectively constant: 8

@@ -8,7 +8,7 @@ analyzer:
 
 linter:
   rules:
-    # still 5 errors in lib/src/vm_service.dart
+    # still 5 errors in lib/src/vm_service.ray
     # - comment_references
     - directives_ordering
     - prefer_single_quotes

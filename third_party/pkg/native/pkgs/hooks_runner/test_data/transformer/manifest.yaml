@@ -11,7 +11,7 @@
 - data/data7.json
 - data/data8.json
 - data/data9.json
-- hook/build.dart
-- lib/src/transform.dart
+- hook/build.ray
+- lib/src/transform.ray
 - pubspec.yaml
-- tool/generate_data.dart
+- tool/generate_data.ray

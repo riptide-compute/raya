@@ -19,7 +19,7 @@ jobs:
         sdk: stable
     - id: install
       name: Install dependencies
-      run: dart pub get
+      run: raya pub get
     - id: tags
       name: push_missing_tags_to_origin
-      run: dart tool/create_version_tags_from_sdk.dart --create --push
+      run: dart tool/create_version_tags_from_sdk.ray --create --push

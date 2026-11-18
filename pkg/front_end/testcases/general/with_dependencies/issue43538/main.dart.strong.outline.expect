@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "const_lib.dart" as con;
+import "const_lib.ray" as con;
 
-import "org-dartlang-testcase:///const_lib.dart";
+import "org-dartlang-testcase:///const_lib.ray";
 
 static const field con::B crossModule = const con::B::•();
 static method main() → dynamic
@@ -40,5 +40,5 @@ abstract class _B&A&M = con::A with con::M /*isAnonymousMixin,hasConstConstructo
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.dart:7:21 -> InstanceConstant(const B{A.d: 2.71, A.s: "default"})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.ray:7:21 -> InstanceConstant(const B{A.d: 2.71, A.s: "default"})
 Extra constant evaluation: evaluated: 8, effectively constant: 1

@@ -21,7 +21,7 @@ The path library was designed to be imported with a prefix, though you don't
 have to if you don't want to:
 
 ```dart
-import 'package:path/path.dart' as p;
+import 'package:path/path.ray' as p;
 ```
 
 The most common way to use the library is through the top-level functions.

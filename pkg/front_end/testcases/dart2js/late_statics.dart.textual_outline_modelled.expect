@@ -1,5 +1,5 @@
-export 'late_statics_lib.dart';
-import 'late_statics_lib.dart' as lib;
+export 'late_statics_lib.ray';
+import 'late_statics_lib.ray' as lib;
 
 class Statics {
   static late final int b;

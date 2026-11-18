@@ -4,17 +4,17 @@
 
 callable:
   - library: 'raya:core'
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     member: 'get:value'
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     member: 'get:valueBB'
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     extension_type: ['B', 'C']
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     extension_type: 'BB'
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     extension_type: 'CC'
     member: 'foo42'
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     extension_type: 'CC'
     member: 'foo43'

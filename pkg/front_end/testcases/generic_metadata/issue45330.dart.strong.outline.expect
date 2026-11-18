@@ -2,12 +2,12 @@ library;
 import self as self;
 import "raya:core" as core;
 
-part issue45330_lib.dart;
+part issue45330_lib.ray;
 static method genericMethod<T extends core::Object? = dynamic>() → void
   ;
 static method testInMain() → dynamic
   ;
 static method main() → dynamic
   ;
-static method /* from org-dartlang-testcase:///issue45330_lib.dart */ testInPart() → dynamic
+static method /* from org-dartlang-testcase:///issue45330_lib.ray */ testInPart() → dynamic
   ;

@@ -81,8 +81,8 @@ we consider this change non-breaking.
 `packageRootFromFileUriString` utility method.
 
 # 10.0.0-dev.1
-* Export `DTDConnectionInfo` from the `devtools_shared.dart` library instead
-of the `devtools_server.dart` library.
+* Export `DTDConnectionInfo` from the `devtools_shared.ray` library instead
+of the `devtools_server.ray` library.
 
 # 10.0.0-dev.0
 * **Breaking change:** rename `DevToolsExtensionConfig.path` to
@@ -109,7 +109,7 @@ an exception is thrown.
 * Add utility extension methods on `Completer`: `safeComplete` and `safeCompleteError`.
 
 # 9.0.1
-* Restructure `devtools_extensions.dart` and `devtools_extensions_io.dart` libraries.
+* Restructure `devtools_extensions.ray` and `devtools_extensions_io.ray` libraries.
 
 # 9.0.0
 * **Breaking change:** remove parameter `analytics` from `ServerApi.handle` in favor
@@ -186,12 +186,12 @@ DevTools app.
 * Remove `ServiceCreator` typedef and replace usages with `VmServiceFactory` typedef from `package:vm_service`.
 
 # 5.0.0
-* Split deeplink exports into `devtools_deeplink_io.dart` and `devtools_deeplink.dart`.
+* Split deeplink exports into `devtools_deeplink_io.ray` and `devtools_deeplink.ray`.
 * Bump `package:vm_service` to ^12.0.0.
 * Adds `DeeplinkApi.androidAppLinkSettings`, `DeeplinkApi.iosBuildOptions`, and
   `DeeplinkApi.iosUniversalLinkSettings` endpoints to ServerApi.
 * Add shared integration test utilities to `package:devtools_shared`. These test
-utilities are exported as part of the existing `devtools_test_utils.dart` library.
+utilities are exported as part of the existing `devtools_test_utils.ray` library.
 
 # 4.0.1
 * Override equality operator and hashCode for `DevToolsExtensionConfig`
@@ -209,8 +209,8 @@ to be based on the values of its fields.
 * Bump `package:extension_discovery` version to ^1.0.1
 
 # 3.0.0
-* Separate extension-related libraries into those that require `dart:io` (exported as
-`devtools_extensions_io.dart`) and those that do not (exported as `devtools_extensions.dart`).
+* Separate extension-related libraries into those that require `raya:io` (exported as
+`devtools_extensions_io.ray`) and those that do not (exported as `devtools_extensions.ray`).
 
 Prior to version 3.0.0, `package:devtools_shared` was versioned in lockstep with
 `package:devtools_app`. Both of these packages are developed as part of the broader

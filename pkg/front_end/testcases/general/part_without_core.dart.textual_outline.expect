@@ -1,5 +1,5 @@
 import 'raya:core' as core;
 
-part 'part_without_core_part.dart';
+part 'part_without_core_part.ray';
 
 method1(core.Duration d) {}

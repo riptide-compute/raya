@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/concrete_implements_final_field.dart:5:7: Error: The non-abstract class 'Interface' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/concrete_implements_final_field.ray:5:7: Error: The non-abstract class 'Interface' is missing implementations for these members:
 //  - Interface.declaredAbstractImplementsAbstractField
 //  - Interface.declaredConcreteImplementsAbstractField
 //  - Interface.implementedAbstractField
@@ -13,17 +13,17 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class Interface {
 //       ^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_implements_final_field.dart:16:22: Context: 'Interface.declaredAbstractImplementsAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_implements_final_field.ray:16:22: Context: 'Interface.declaredAbstractImplementsAbstractField' is defined here.
 //   abstract final int declaredAbstractImplementsAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_implements_final_field.dart:14:22: Context: 'Interface.declaredConcreteImplementsAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_implements_final_field.ray:14:22: Context: 'Interface.declaredConcreteImplementsAbstractField' is defined here.
 //   abstract final int declaredConcreteImplementsAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_implements_final_field.dart:8:22: Context: 'Interface.implementedAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_implements_final_field.ray:8:22: Context: 'Interface.implementedAbstractField' is defined here.
 //   abstract final int implementedAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/concrete_implements_final_field.dart:19:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/concrete_implements_final_field.ray:19:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
 //  - ConcreteClass.declaredAbstractField
 //  - ConcreteClass.declaredAbstractImplementsAbstractField
 //  - ConcreteClass.declaredAbstractImplementsConcreteField
@@ -36,19 +36,19 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ConcreteClass implements Interface {
 //       ^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_implements_final_field.dart:22:22: Context: 'ConcreteClass.declaredAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_implements_final_field.ray:22:22: Context: 'ConcreteClass.declaredAbstractField' is defined here.
 //   abstract final int declaredAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_implements_final_field.dart:30:22: Context: 'ConcreteClass.declaredAbstractImplementsAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_implements_final_field.ray:30:22: Context: 'ConcreteClass.declaredAbstractImplementsAbstractField' is defined here.
 //   abstract final int declaredAbstractImplementsAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_implements_final_field.dart:26:22: Context: 'ConcreteClass.declaredAbstractImplementsConcreteField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_implements_final_field.ray:26:22: Context: 'ConcreteClass.declaredAbstractImplementsConcreteField' is defined here.
 //   abstract final int declaredAbstractImplementsConcreteField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_implements_final_field.dart:8:22: Context: 'Interface.implementedAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_implements_final_field.ray:8:22: Context: 'Interface.implementedAbstractField' is defined here.
 //   abstract final int implementedAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/concrete_implements_final_field.dart:6:13: Context: 'Interface.implementedConcreteField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/concrete_implements_final_field.ray:6:13: Context: 'Interface.implementedConcreteField' is defined here.
 //   final int implementedConcreteField = 0;
 //             ^^^^^^^^^^^^^^^^^^^^^^^^
 //

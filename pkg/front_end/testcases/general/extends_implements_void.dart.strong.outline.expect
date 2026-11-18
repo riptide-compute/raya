@@ -2,82 +2,82 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/extends_implements_void.dart:5:17: Error: Type 'void' can't be used here.
+// pkg/front_end/testcases/general/extends_implements_void.ray:5:17: Error: Type 'void' can't be used here.
 // Try removing 'void' keyword or replace it with 'var', 'final', or a type.
 // class A extends void {}
 //                 ^^^^
 //
-// pkg/front_end/testcases/general/extends_implements_void.dart:7:20: Error: Type 'void' can't be used here.
+// pkg/front_end/testcases/general/extends_implements_void.ray:7:20: Error: Type 'void' can't be used here.
 // Try removing 'void' keyword or replace it with 'var', 'final', or a type.
 // class B implements void {}
 //                    ^^^^
 //
-// pkg/front_end/testcases/general/extends_implements_void.dart:9:7: Error: Can't mix 'void' in because it's nullable.
+// pkg/front_end/testcases/general/extends_implements_void.ray:9:7: Error: Can't mix 'void' in because it's nullable.
 // Try removing the question mark.
 // class C with void {}
 //       ^
 //
-// pkg/front_end/testcases/general/extends_implements_void.dart:11:39: Error: Type 'void' can't be used here.
+// pkg/front_end/testcases/general/extends_implements_void.ray:11:39: Error: Type 'void' can't be used here.
 // Try removing 'void' keyword or replace it with 'var', 'final', or a type.
 // extension type D(Object o) implements void {}
 //                                       ^^^^
 //
-// pkg/front_end/testcases/general/extends_implements_void.dart:13:20: Error: Type 'void' can't be used here.
+// pkg/front_end/testcases/general/extends_implements_void.ray:13:20: Error: Type 'void' can't be used here.
 // Try removing 'void' keyword or replace it with 'var', 'final', or a type.
 // mixin E implements void {}
 //                    ^^^^
 //
-// pkg/front_end/testcases/general/extends_implements_void.dart:15:12: Error: Type 'void' can't be used here.
+// pkg/front_end/testcases/general/extends_implements_void.ray:15:12: Error: Type 'void' can't be used here.
 // Try removing 'void' keyword or replace it with 'var', 'final', or a type.
 // mixin F on void {}
 //            ^^^^
 //
-// pkg/front_end/testcases/general/extends_implements_void.dart:19:19: Error: Type 'void' can't be used here.
+// pkg/front_end/testcases/general/extends_implements_void.ray:19:19: Error: Type 'void' can't be used here.
 // Try removing 'void' keyword or replace it with 'var', 'final', or a type.
 // enum H implements void { h }
 //                   ^^^^
 //
-// pkg/front_end/testcases/general/extends_implements_void.dart:5:17: Error: Type 'void' not found.
+// pkg/front_end/testcases/general/extends_implements_void.ray:5:17: Error: Type 'void' not found.
 // class A extends void {}
 //                 ^^^^
 //
-// pkg/front_end/testcases/general/extends_implements_void.dart:7:20: Error: Type 'void' not found.
+// pkg/front_end/testcases/general/extends_implements_void.ray:7:20: Error: Type 'void' not found.
 // class B implements void {}
 //                    ^^^^
 //
-// pkg/front_end/testcases/general/extends_implements_void.dart:11:39: Error: Type 'void' not found.
+// pkg/front_end/testcases/general/extends_implements_void.ray:11:39: Error: Type 'void' not found.
 // extension type D(Object o) implements void {}
 //                                       ^^^^
 //
-// pkg/front_end/testcases/general/extends_implements_void.dart:13:20: Error: Type 'void' not found.
+// pkg/front_end/testcases/general/extends_implements_void.ray:13:20: Error: Type 'void' not found.
 // mixin E implements void {}
 //                    ^^^^
 //
-// pkg/front_end/testcases/general/extends_implements_void.dart:15:12: Error: Type 'void' not found.
+// pkg/front_end/testcases/general/extends_implements_void.ray:15:12: Error: Type 'void' not found.
 // mixin F on void {}
 //            ^^^^
 //
-// pkg/front_end/testcases/general/extends_implements_void.dart:19:19: Error: Type 'void' not found.
+// pkg/front_end/testcases/general/extends_implements_void.ray:19:19: Error: Type 'void' not found.
 // enum H implements void { h }
 //                   ^^^^
 //
-// pkg/front_end/testcases/general/extends_implements_void.dart:9:7: Error: The type 'void' can't be mixed in.
+// pkg/front_end/testcases/general/extends_implements_void.ray:9:7: Error: The type 'void' can't be mixed in.
 // class C with void {}
 //       ^
 //
-// pkg/front_end/testcases/general/extends_implements_void.dart:17:6: Error: The type 'void' can't be mixed in.
+// pkg/front_end/testcases/general/extends_implements_void.ray:17:6: Error: The type 'void' can't be mixed in.
 // enum G with void { g }
 //      ^
 //
-// pkg/front_end/testcases/general/extends_implements_void.dart:11:39: Error: The type 'void' can't be implemented by an extension type.
+// pkg/front_end/testcases/general/extends_implements_void.ray:11:39: Error: The type 'void' can't be implemented by an extension type.
 // extension type D(Object o) implements void {}
 //                                       ^
 //
-// pkg/front_end/testcases/general/extends_implements_void.dart:9:14: Error: The type 'void' can't be used as supertype.
+// pkg/front_end/testcases/general/extends_implements_void.ray:9:14: Error: The type 'void' can't be used as supertype.
 // class C with void {}
 //              ^
 //
-// pkg/front_end/testcases/general/extends_implements_void.dart:17:13: Error: The type 'void' can't be used as supertype.
+// pkg/front_end/testcases/general/extends_implements_void.ray:17:13: Error: The type 'void' can't be used as supertype.
 // enum G with void { g }
 //             ^
 //
@@ -140,8 +140,8 @@ static extension-type-member synthetic method D|constructor#_#new#tearOff(core::
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///extends_implements_void.dart:17:20 -> InstanceConstant(const G{_Enum.index: 0, _Enum._name: "g"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///extends_implements_void.dart:17:6 -> ListConstant(const <G>[const G{_Enum.index: 0, _Enum._name: "g"}])
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///extends_implements_void.dart:19:26 -> InstanceConstant(const H{_Enum.index: 0, _Enum._name: "h"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///extends_implements_void.dart:19:6 -> ListConstant(const <H>[const H{_Enum.index: 0, _Enum._name: "h"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///extends_implements_void.ray:17:20 -> InstanceConstant(const G{_Enum.index: 0, _Enum._name: "g"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///extends_implements_void.ray:17:6 -> ListConstant(const <G>[const G{_Enum.index: 0, _Enum._name: "g"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///extends_implements_void.ray:19:26 -> InstanceConstant(const H{_Enum.index: 0, _Enum._name: "h"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///extends_implements_void.ray:19:6 -> ListConstant(const <H>[const H{_Enum.index: 0, _Enum._name: "h"}])
 Extra constant evaluation: evaluated: 18, effectively constant: 4

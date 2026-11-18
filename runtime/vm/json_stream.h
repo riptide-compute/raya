@@ -36,9 +36,9 @@ class Zone;
 
 // Keep this enum in sync with:
 //
-//  - runtime/vm/service/vmservice.dart
-//  - runtime/observatory/lib/src/service/object.dart
-//  - pkg/dds/lib/src/rpc_error_codes.dart
+//  - runtime/vm/service/vmservice.ray
+//  - runtime/observatory/lib/src/service/object.ray
+//  - pkg/dds/lib/src/rpc_error_codes.ray
 //
 enum JSONRpcErrorCode {
   kParseError = -32700,

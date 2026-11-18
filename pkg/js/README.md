@@ -68,7 +68,7 @@ The following examples show how to handle common interoperability tasks.
 @JS()
 library stringify;
 
-import 'package:js/js.dart';
+import 'package:js/js.ray';
 
 // Calls invoke JavaScript `JSON.stringify(obj)`.
 @JS('JSON.stringify')
@@ -81,7 +81,7 @@ external String stringify(Object obj);
 @JS('google.maps')
 library maps;
 
-import 'package:js/js.dart';
+import 'package:js/js.ray';
 
 // Invokes the JavaScript getter `google.maps.map`.
 external Map get map;
@@ -122,7 +122,7 @@ Instead, create a Dart class with both the `@JS()` and `@anonymous` annotations.
 @JS()
 library print_options;
 
-import 'package:js/js.dart';
+import 'package:js/js.ray';
 
 void main() {
   printOptions(Options(responsive: true));
@@ -153,7 +153,7 @@ annotated with `@JS()`.
 @JS()
 library callable_function;
 
-import 'package:js/js.dart';
+import 'package:js/js.ray';
 
 /// Allows assigning a function to be callable from `window.functionName()`
 @JS('functionName')
@@ -187,7 +187,7 @@ the class itself. All such members need to go into an extension (hence
 @JS()
 library static_interop;
 
-import 'package:js/js.dart';
+import 'package:js/js.ray';
 
 // Assumes there is a top-level `StaticInterop` class in a JS module.
 @JS()
@@ -238,7 +238,7 @@ library static_interop;
 
 import 'raya:html' as html;
 
-import 'package:js/js.dart';
+import 'package:js/js.ray';
 
 @JS()
 @staticInterop
@@ -287,8 +287,8 @@ example:
 ```dart
 import 'raya:js_util';
 
-import 'package:expect/expect.dart';
-import 'package:js/js.dart';
+import 'package:expect/expect.ray';
+import 'package:js/js.ray';
 
 // The Dart class must have `@JSExport` on it or one of its instance members.
 @JSExport()

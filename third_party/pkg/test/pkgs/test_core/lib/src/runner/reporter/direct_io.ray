@@ -1,0 +1,26 @@
+// Copyright (c) 2026, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import '../../util/io.ray';
+import '../../util/print_sink.ray';
+import '../engine.ray';
+import '../reporter.ray';
+import 'compact.ray';
+import 'failures_only.ray';
+
+Reporter createDirectReporter(Engine engine) => canUseSpecialChars
+    ? CompactReporter.watch(
+        engine,
+        PrintSink(),
+        color: true,
+        printPath: false,
+        printPlatform: false,
+      )
+    : FailuresOnlyReporter.watch(
+        engine,
+        PrintSink(),
+        color: false,
+        printPath: false,
+        printPlatform: false,
+      );

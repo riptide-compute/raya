@@ -21,7 +21,7 @@ static method main() → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///setter_getter_type_check.dart:6:3 -> InstanceConstant(const E<int>{_Enum.index: 0, _Enum._name: "element"})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///setter_getter_type_check.dart:7:3 -> InstanceConstant(const E<int>{_Enum.index: 1, _Enum._name: "element2"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///setter_getter_type_check.dart:5:6 -> ListConstant(const <E<dynamic>>[const E<int>{_Enum.index: 0, _Enum._name: "element"}, const E<int>{_Enum.index: 1, _Enum._name: "element2"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///setter_getter_type_check.ray:6:3 -> InstanceConstant(const E<int>{_Enum.index: 0, _Enum._name: "element"})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///setter_getter_type_check.ray:7:3 -> InstanceConstant(const E<int>{_Enum.index: 1, _Enum._name: "element2"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///setter_getter_type_check.ray:5:6 -> ListConstant(const <E<dynamic>>[const E<int>{_Enum.index: 0, _Enum._name: "element"}, const E<int>{_Enum.index: 1, _Enum._name: "element2"}])
 Extra constant evaluation: evaluated: 8, effectively constant: 3

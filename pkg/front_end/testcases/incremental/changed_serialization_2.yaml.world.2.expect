@@ -1,5 +1,5 @@
 main = <No Member>;
-library from "org-dartlang-test:///lib.dart" as lib {
+library from "org-dartlang-test:///lib.ray" as lib {
 
   class A extends dart.core::Object /*hasConstConstructor*/  {
     const constructor •() → lib::A
@@ -17,9 +17,9 @@ library from "org-dartlang-test:///lib.dart" as lib {
       ;
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///lib.dart";
+  import "org-dartlang-test:///lib.ray";
 
 }
 constants  {
@@ -28,7 +28,7 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-test:///lib.dart:
-- A. (from org-dartlang-test:///lib.dart:2:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-test:///lib.ray:
+- A. (from org-dartlang-test:///lib.ray:2:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
 

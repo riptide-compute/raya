@@ -1,20 +1,20 @@
 Part 0
   ImportSet
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart prefix: D1
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart prefix: D1_3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray prefix: D1
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray prefix: D1_3
   References
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart::@methods::d1
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray::@methods::d1
   Constants
      - StringConstant("d1")
 
 Part 1
   ImportSet
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart prefix: D2
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart prefix: D2_3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray prefix: D2
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray prefix: D2_3
   References
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart::@methods::d2
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart::@methods::usedByMain
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart::@methods::usedByMainD2
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray::@methods::d2
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray::@methods::usedByMain
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray::@methods::usedByMainD2
   Constants
      - StringConstant("d2")
      - StringConstant("usedByMain")
@@ -22,16 +22,16 @@ Part 1
 
 Part 2
   ImportSet
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart prefix: D1_3
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart prefix: D2
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart prefix: D2_3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray prefix: D1_3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray prefix: D2
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray prefix: D2_3
   References
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart::@methods::usedByMainD1
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart::@methods::usedByMainD1D2
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart::@methods::usedByMainD1D2D3
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart::@methods::usedByMainD1D3
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart::@methods::usedByMainD2D3
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart::@methods::usedByMainD3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray::@methods::usedByMainD1
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray::@methods::usedByMainD1D2
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray::@methods::usedByMainD1D2D3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray::@methods::usedByMainD1D3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray::@methods::usedByMainD2D3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray::@methods::usedByMainD3
   Constants
      - StringConstant("usedByMainD1")
      - StringConstant("usedByMainD1D2")
@@ -42,15 +42,15 @@ Part 2
 
 Part 3
   ImportSet
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart prefix: D1_3
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart prefix: D2_3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray prefix: D1_3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray prefix: D2_3
   References
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart::@methods::d3
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart::@methods::usedByD1D2
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart::@methods::usedByD1D2D3
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart::@methods::usedByD1D3
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart::@methods::usedByD2D3
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart::@methods::usedByD3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray::@methods::d3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray::@methods::usedByD1D2
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray::@methods::usedByD1D2D3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray::@methods::usedByD1D3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray::@methods::usedByD2D3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray::@methods::usedByD3
   Constants
      - StringConstant("d3")
      - StringConstant("usedByD1D2")
@@ -61,16 +61,16 @@ Part 3
 
 Part 4
   ImportSet
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart prefix: D1_3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray prefix: D1_3
   References
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart::@methods::usedByD1
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray::@methods::usedByD1
   Constants
      - StringConstant("usedByD1")
 
 Part 5
   ImportSet
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart prefix: D2_3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray prefix: D2_3
   References
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.dart::@methods::usedByD2
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/diamond.ray::@methods::usedByD2
   Constants
      - StringConstant("usedByD2")

@@ -2,10 +2,10 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/primary_constructors/class_primary_declaring_parameters.dart:13:15: Error: Constructor is marked 'const' so all fields must be final.
+// pkg/front_end/testcases/primary_constructors/class_primary_declaring_parameters.ray:13:15: Error: Constructor is marked 'const' so all fields must be final.
 // class const C5(var int a) {} // Error
 //               ^
-// pkg/front_end/testcases/primary_constructors/class_primary_declaring_parameters.dart:13:24: Context: Field isn't final, but constructor is 'const'.
+// pkg/front_end/testcases/primary_constructors/class_primary_declaring_parameters.ray:13:24: Context: Field isn't final, but constructor is 'const'.
 // class const C5(var int a) {} // Error
 //                        ^
 //
@@ -143,9 +143,9 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///class_primary_declaring_parameters.dart:
-- C4. (from org-dartlang-testcase:///class_primary_declaring_parameters.dart:11:15)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- C6. (from org-dartlang-testcase:///class_primary_declaring_parameters.dart:15:15)
-- C10. (from org-dartlang-testcase:///class_primary_declaring_parameters.dart:23:16)
-- C11. (from org-dartlang-testcase:///class_primary_declaring_parameters.dart:25:16)
+org-dartlang-testcase:///class_primary_declaring_parameters.ray:
+- C4. (from org-dartlang-testcase:///class_primary_declaring_parameters.ray:11:15)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- C6. (from org-dartlang-testcase:///class_primary_declaring_parameters.ray:15:15)
+- C10. (from org-dartlang-testcase:///class_primary_declaring_parameters.ray:23:16)
+- C11. (from org-dartlang-testcase:///class_primary_declaring_parameters.ray:25:16)

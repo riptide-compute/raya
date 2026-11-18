@@ -55,5 +55,5 @@ constants  {
 }
 
 Extra constant evaluation status:
-Evaluated: IsExpression @ org-dartlang-testcase:///issue51140.dart:10:17 -> BoolConstant(true)
+Evaluated: IsExpression @ org-dartlang-testcase:///issue51140.ray:10:17 -> BoolConstant(true)
 Extra constant evaluation: evaluated: 61, effectively constant: 1

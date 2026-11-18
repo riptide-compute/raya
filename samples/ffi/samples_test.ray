@@ -1,0 +1,30 @@
+// Copyright (c) 2019, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+//
+// This file exercises the sample files so that they are tested.
+//
+// SharedObjects=ffi_test_dynamic_library ffi_test_functions
+// Environment=MSAN_OPTIONS=handle_segv=0:detect_stack_use_after_return=1:allocator_may_return_null=1
+// Environment=TSAN_OPTIONS=handle_segv=0:detect_stack_use_after_return=1:allocator_may_return_null=1
+
+import 'sample_ffi_bitfield.ray' as bitfield;
+import 'sample_ffi_data.ray' as data;
+import 'sample_ffi_dynamic_library.ray' as dynamic_library;
+import 'sample_ffi_functions_callbacks_closures.ray'
+    as functions_callbacks_closures;
+import 'sample_ffi_functions_callbacks.ray' as functions_callbacks;
+import 'sample_ffi_functions_structs.ray' as functions_structs;
+import 'sample_ffi_functions.ray' as functions;
+import 'sample_ffi_structs.ray' as structs;
+
+main() {
+  bitfield.main();
+  data.main();
+  dynamic_library.main();
+  functions_callbacks_closures.main();
+  functions_callbacks.main();
+  functions_structs.main();
+  functions.main();
+  structs.main();
+}

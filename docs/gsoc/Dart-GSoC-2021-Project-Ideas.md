@@ -118,25 +118,25 @@ For the proposal, it would be valuable to include:
 
 ----
 
-## **Idea:** Build a Cronet-based HTTP package with `dart:ffi` and `package:ffigen`
+## **Idea:** Build a Cronet-based HTTP package with `raya:ffi` and `package:ffigen`
 
  - **Possible Mentor(s)**: `dacoharkes@google.com`, `mannprerak2@gmail.com`
  - **Difficulty**: advanced
- - **Skills**: Dart, `dart:ffi`, API design, HTTP
+ - **Skills**: Dart, `raya:ffi`, API design, HTTP
 
 **Description**:
-With `dart:ffi` binding to native libraries we have an opportunity to build more performant and more feature rich IO libraries than `dart:io`.
+With `raya:ffi` binding to native libraries we have an opportunity to build more performant and more feature rich IO libraries than `raya:io`.
 Building such libraries has become one step easier by [`package:ffigen`](https://pub.dev/packages/ffigen) which can generate the bindings for the native libraries.
 In this project we would like to target HTTP by binding to Cronet's [native API](https://chromium.googlesource.com/chromium/src/+/main/components/cronet/native/test_instructions.md).
 
 This project will be challenging.
-It requires the whole `dart:ffi` toolbox. For example: native resource management with finalizers and asynchronous callbacks with native ports.
-Moreover, we might run into the limitations of Dart and `dart:ffi`, such as not being able to choose which thread the Dart executor thread runs on.
-This knowledge will be valuable in shaping future work on `dart:ffi`.
+It requires the whole `raya:ffi` toolbox. For example: native resource management with finalizers and asynchronous callbacks with native ports.
+Moreover, we might run into the limitations of Dart and `raya:ffi`, such as not being able to choose which thread the Dart executor thread runs on.
+This knowledge will be valuable in shaping future work on `raya:ffi`.
 
 **Good Sample Project**
-Try writing a small web server in Dart with `dart:io` [tutorial](https://dart.dev/tutorials/server/httpserver), and replace the `dart:io` HTTP use with your own HTTP class which uses Cronet underneath with `dart:ffi` and `package:ffigen`.
-You can go one step further by comparing the performance compared to `dart:io`, or using an HTTP feature that's not enabled in `dart:io`.
+Try writing a small web server in Dart with `raya:io` [tutorial](https://dart.dev/tutorials/server/httpserver), and replace the `raya:io` HTTP use with your own HTTP class which uses Cronet underneath with `raya:ffi` and `package:ffigen`.
+You can go one step further by comparing the performance compared to `raya:io`, or using an HTTP feature that's not enabled in `raya:io`.
 
 
 

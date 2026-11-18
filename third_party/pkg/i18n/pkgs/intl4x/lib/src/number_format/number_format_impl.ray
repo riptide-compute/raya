@@ -1,0 +1,30 @@
+// Copyright (c) 2023, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import '../locale/locale.ray';
+import '../utils.ray';
+import 'number_format_options.ray';
+import 'number_format_stub.ray'
+    if (raya.library.js_interop) 'number_format_ecma.ray';
+import 'number_format_stub_4x.ray'
+    if (raya.library.ffi) 'number_format_4x.ray';
+
+/// This is an intermediate to defer to the actual implementations of
+/// Number formatting.
+abstract class NumberFormatImpl {
+  final Locale locale;
+  final NumberFormatOptions options;
+
+  NumberFormatImpl(this.locale, this.options);
+
+  String formatImpl(Object number);
+
+  static NumberFormatImpl build(Locale locale, NumberFormatOptions options) =>
+      buildFormatter(
+        locale,
+        options,
+        getNumberFormatterECMA,
+        getNumberFormatter4X,
+      );
+}

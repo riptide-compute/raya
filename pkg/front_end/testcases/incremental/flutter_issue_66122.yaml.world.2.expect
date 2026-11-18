@@ -1,12 +1,12 @@
 main = <No Member>;
-library from "org-dartlang-test:///after_layout.dart" as aft {
+library from "org-dartlang-test:///after_layout.ray" as aft {
 
-  import "package:flutter/framework.dart";
+  import "package:flutter/framework.ray";
 
   abstract class AfterLayoutMixin<T extends fra::StatefulWidget> extends fra::State<aft::AfterLayoutMixin::T> /*isMixinDeclaration*/  {
   }
 }
-library from "package:flutter/framework.dart" as fra {
+library from "package:flutter/framework.ray" as fra {
 
   abstract class Diagnosticable extends dart.core::Object /*isMixinDeclaration*/  {
     method toString() → dart.core::String {
@@ -59,10 +59,10 @@ library from "package:flutter/framework.dart" as fra {
     fra::state.{fra::State::_widget} = null;
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "package:flutter/framework.dart";
-  import "org-dartlang-test:///after_layout.dart";
+  import "package:flutter/framework.ray";
+  import "org-dartlang-test:///after_layout.ray";
 
   class _HotReloadIssueState extends main::__HotReloadIssueState&State&AfterLayoutMixin {
     synthetic constructor •() → main::_HotReloadIssueState

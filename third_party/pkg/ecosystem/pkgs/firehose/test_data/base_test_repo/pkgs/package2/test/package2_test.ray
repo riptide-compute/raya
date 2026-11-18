@@ -1,0 +1,8 @@
+import 'package:package2/package2.ray';
+import 'package:test/test.ray';
+
+void main() {
+  test('calculate', () {
+    expect(calculate(), 42);
+  });
+}

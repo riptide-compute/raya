@@ -11,7 +11,7 @@ type: newworld
 target: dartdevc
 modules:
   moduleC:
-    moduleC/lib.dart: |
+    moduleC/lib.ray: |
       const constC = true;
     moduleC/.dart_tool/package_config.json: |
       {
@@ -24,8 +24,8 @@ modules:
         ]
       }
   moduleB:
-    moduleB/lib.dart: |
-      import "package:moduleC/lib.dart";
+    moduleB/lib.ray: |
+      import "package:moduleC/lib.ray";
       const constB = false || constC;
     moduleB/.dart_tool/package_config.json: |
       {
@@ -42,11 +42,11 @@ modules:
         ]
       }
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     fromComponent: true
     sources:
-      main.dart: |
-        import 'package:moduleB/lib.dart';
+      main.ray: |
+        import 'package:moduleB/lib.ray';
         const constA = true && constB;
       .dart_tool/package_config.json: |
         {
@@ -70,13 +70,13 @@ worlds:
       # Because the modules are complied as outlines they haven't had constants
       # evaluated. As this is fully compiled it does evaluate constants and thus
       # goes into both B and C.
-      - package:moduleB/lib.dart
-      - package:moduleC/lib.dart
+      - package:moduleB/lib.ray
+      - package:moduleC/lib.ray
     expectedContent:
-      org-dartlang-test:///main.dart:
+      org-dartlang-test:///main.ray:
         - Field constA
-      package:moduleB/lib.dart:
+      package:moduleB/lib.ray:
         - Field constB
-      package:moduleC/lib.dart:
+      package:moduleC/lib.ray:
         - Field constC
     advancedInvalidation: modulesToLoad

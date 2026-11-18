@@ -1,6 +1,6 @@
-import 'part_not_part_of_same_named_library_lib2.dart';
+import 'part_not_part_of_same_named_library_lib2.ray';
 
 @override
-part 'part_not_part_of_same_named_library_lib1.dart';
+part 'part_not_part_of_same_named_library_lib1.ray';
 
 main() {}

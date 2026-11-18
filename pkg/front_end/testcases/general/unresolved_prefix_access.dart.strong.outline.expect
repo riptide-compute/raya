@@ -1,7 +1,7 @@
 library;
 import self as self;
 
-import "org-dartlang-testcase:///unresolved_prefix_access.dart" as prefix;
+import "org-dartlang-testcase:///unresolved_prefix_access.ray" as prefix;
 
 static method test() → dynamic
   ;

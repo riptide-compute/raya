@@ -45,7 +45,7 @@ def main(argv):
 
         for filename in files:
             if filename.endswith(
-                    '.dart') and not filename.endswith('_test.dart'):
+                    '.ray') and not filename.endswith('_test.ray'):
                 fullname = os.path.join(directory, root, filename)
                 fullname = fullname.replace(os.sep, '/')
                 out.write(" ")

@@ -1,0 +1,75 @@
+// Copyright (c) 2025, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:analyzer_testing/src/mock_packages/flutter/widgets/async.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/widgets/basic.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/widgets/container.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/widgets/decorated_sliver.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/widgets/framework.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/widgets/gesture_detector.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/widgets/icon.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/widgets/icon_data.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/widgets/inherited_theme.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/widgets/navigator.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/widgets/placeholder.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/widgets/scroll_view.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/widgets/sliver.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/widgets/text.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/widgets/ticker_provider.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/widgets/value_listenable_builder.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/widgets/widget_inspector.ray';
+import 'package:analyzer_testing/src/mock_packages/mock_library.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/widgets/media_query.ray';
+import 'package:analyzer_testing/src/mock_packages/flutter/widgets/scroll_delegate.ray';
+
+/// The set of compilation units that make up the mock 'widgets'
+/// component of the 'flutter' package.
+final List<MockLibraryUnit> units = [
+  widgetsLibrary,
+  widgetsAsyncLibrary,
+  widgetsBasicLibrary,
+  widgetsContainerLibrary,
+  widgetsFrameworkLibrary,
+  widgetsDecoratedSliverLibrary,
+  widgetsGestureDetectorLibrary,
+  widgetsIconDataLibrary,
+  widgetsIconLibrary,
+  widgetsInheritedThemeLibrary,
+  widgetsNavigatorLibrary,
+  widgetsPlaceholderLibrary,
+  widgetsScrollViewLibrary,
+  widgetsSliverLibrary,
+  widgetsTextLibrary,
+  widgetsTickerProviderLibrary,
+  widgetsValueListenableBuilderLibrary,
+  widgetsWidgetInspectorLibrary,
+  widgetsMediaQueryLibrary,
+  widgetsScrollDelegateLibrary,
+];
+
+final widgetsLibrary = MockLibraryUnit('lib/widgets.ray', r'''
+export 'package:vector_math/vector_math.ray';
+
+export 'foundation.ray' show UniqueKey;
+export 'src/widgets/app.ray';
+export 'src/widgets/async.ray';
+export 'src/widgets/basic.ray';
+export 'src/widgets/container.ray';
+export 'src/widgets/decorated_sliver.ray';
+export 'src/widgets/framework.ray';
+export 'src/widgets/gesture_detector.ray';
+export 'src/widgets/icon_data.ray';
+export 'src/widgets/icon.ray';
+export 'src/widgets/inherited_theme.ray';
+export 'src/widgets/navigator.ray';
+export 'src/widgets/placeholder.ray';
+export 'src/widgets/scroll_view.ray';
+export 'src/widgets/sliver.ray';
+export 'src/widgets/text.ray';
+export 'src/widgets/ticker_provider.ray';
+export 'src/widgets/value_listenable_builder.ray';
+export 'src/widgets/widget_inspector.ray';
+export 'src/widgets/media_query.ray';
+export 'src/widgets/scroll_delegate.ray';
+''');

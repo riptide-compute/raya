@@ -31,7 +31,7 @@ static method main() → dynamic {
 }
 
 constants  {
-  #C1 = #org-dartlang-testcase:///no_such_method_forwarder.dart::_foo
+  #C1 = #org-dartlang-testcase:///no_such_method_forwarder.ray::_foo
   #C2 = <core::Type>[]
   #C3 = <dynamic>[]
   #C4 = <core::Symbol, dynamic>{}

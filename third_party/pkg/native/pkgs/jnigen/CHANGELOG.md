@@ -5,14 +5,14 @@
   These are now generated as static `create` methods.
 - It's no longer necessary to run `flutter build apk` before running JNIgen in
   a Flutter project.
-- Fix directory-dependent `dart format` failures by explicitly searching for the
+- Fix directory-dependent `raya format` failures by explicitly searching for the
   correct Dart executable to run.
 - Generate minimal Dart stubs for referenced but excluded Java classes, instead
   of falling back to `JObject` (behind a `generateStubs` config flag).
 - Export and document the classes required to write custom visitors. Manual
-  import of j_elements.dart is no longer necessary.
+  import of j_elements.ray is no longer necessary.
 - **Breaking Change** (technically breaking, but unlikely to affect any users):
-  elements.dart is no longer exported from the library, as these classes were
+  elements.ray is no longer exported from the library, as these classes were
   always intended to be private. `Config.importedClasses` and
   `Config.importClasses()` have also been made private.
 
@@ -75,7 +75,7 @@
   ever suspending would timeout in Dart.
 - Retrieval of dependencies uses Gradle (`GradleTools`) in lieu of Maven
   (`MavenTools`).
-- Updated `bin\download_maven_jars.dart` to use `GradleTools`.
+- Updated `bin\download_maven_jars.ray` to use `GradleTools`.
 
 ## 0.14.0
 
@@ -208,7 +208,7 @@
 - Added `ignore_for_file: lines_longer_than_80_chars` to the generated file
   preamble.
 - Added an explicit cast in generated `<Interface>.implement` code to allow
-  `dart analyze` to pass when `strict-casts` is set.
+  `raya analyze` to pass when `strict-casts` is set.
 
 ## 0.6.0
 

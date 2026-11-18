@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue48919.dart:6:16: Error: Can't use a function type as supertype.
+// pkg/front_end/testcases/general/issue48919.ray:6:16: Error: Can't use a function type as supertype.
 // class A = void Function() with M;
 //                ^
 //

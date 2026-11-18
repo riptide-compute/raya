@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/coverage/literal_list_two_type_arguments.dart:7:21: Error: List literal requires exactly one type argument.
+// pkg/front_end/testcases/coverage/literal_list_two_type_arguments.ray:7:21: Error: List literal requires exactly one type argument.
 //   var y = <int, int>[1, 2, 3]; // Error
 //                     ^^^^^^^^^
 //

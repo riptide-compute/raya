@@ -5,7 +5,7 @@ class C {
         'dart',
         [
           '--packages=.dart_tool/package_config.json',
-          p.join('..', 'build_runner', 'bin', 'build_runner.dart'),
+          p.join('..', 'build_runner', 'bin', 'build_runner.ray'),
           'serve',
           '--verbose',
           if (buildArgs != null) ...buildArgs,
@@ -18,7 +18,7 @@ class C {
   Future<void> startServer({bool? ensureCleanBuild, List<String>? buildArgs}) =>
       _startServer('dart', [
         '--packages=.dart_tool/package_config.json',
-        p.join('..', 'build_runner', 'bin', 'build_runner.dart'),
+        p.join('..', 'build_runner', 'bin', 'build_runner.ray'),
         'serve',
         '--verbose',
         if (buildArgs != null) ...buildArgs,

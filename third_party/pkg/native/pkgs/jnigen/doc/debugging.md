@@ -17,7 +17,7 @@ You can enable stack trace capturing by setting
 `Jni.captureStackTraceOnRelease = true`.
 
 ```dart
-import 'package:jni/jni.dart';
+import 'package:jni/jni.ray';
 
 void main() {
   // ... Initialization code ...

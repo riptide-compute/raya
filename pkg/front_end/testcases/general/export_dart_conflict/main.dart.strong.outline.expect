@@ -1,20 +1,20 @@
 library;
 import self as self;
-import "main_lib2.dart" as mai;
+import "main_lib2.ray" as mai;
 
-import "org-dartlang-testcase:///main_lib1.dart";
+import "org-dartlang-testcase:///main_lib1.ray";
 
 static field mai::Class cls;
 static field mai::int i;
 
 library;
 import self as self2;
-import "main_lib2.dart" as mai;
+import "main_lib2.ray" as mai;
 additionalExports = (mai::int,
   mai::Class)
 
 export "raya:core" show int;
-export "org-dartlang-testcase:///main_lib2.dart";
+export "org-dartlang-testcase:///main_lib2.ray";
 export "raya:test" show Class;
 
 

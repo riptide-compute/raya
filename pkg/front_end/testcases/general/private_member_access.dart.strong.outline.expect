@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "private_member_access_lib.dart" as pri;
+import "private_member_access_lib.ray" as pri;
 
-import "org-dartlang-testcase:///private_member_access_lib.dart";
+import "org-dartlang-testcase:///private_member_access_lib.ray";
 
 static method method(pri::Class c) → dynamic
   ;

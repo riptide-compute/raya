@@ -1,7 +1,7 @@
 # Generate bindings for the C headers.
-# Regenerate bindings with `dart run tool/generate_code.dart`.
+# Regenerate bindings with `raya run tool/generate_code.ray`.
 name: CBindings
-output: 'lib/src/c_bindings_generated.dart'
+output: 'lib/src/c_bindings_generated.ray'
 headers:
   entry-points:
     - 'src/include/dart_api_dl.h'
@@ -46,6 +46,6 @@ preamble: |
   // BSD-style license that can be found in the LICENSE file.
 
   // Bindings for `src/objective_c.h` etc.
-  // Regenerate bindings with `dart run tool/generate_code.dart`.
+  // Regenerate bindings with `raya run tool/generate_code.ray`.
 
   // coverage:ignore-file

@@ -1,16 +1,16 @@
-org-dartlang-testcase:///main.dart:
-import "test12.dart";
+org-dartlang-testcase:///main.ray:
+import "test12.ray";
 void test12part1usage(Test12Part1 x) {}
 void secondtest12part1usage(SecondTest12 x) {}
 
 
 
 
-org-dartlang-testcase:///test12.dart:
-import "test13.dart";
-import "test14.dart";
-part 'test12_part1.dart';
-part 'test12_part2.dart';
+org-dartlang-testcase:///test12.ray:
+import "test13.ray";
+import "test14.ray";
+part 'test12_part1.ray';
+part 'test12_part2.ray';
 class Test12 {}
 class SecondTest12 {
   void foo(SecondTest12Part1 x) {}
@@ -19,8 +19,8 @@ class SecondTest12 {
 
 
 
-org-dartlang-testcase:///test12_part1.dart:
-part of "test12.dart";
+org-dartlang-testcase:///test12_part1.ray:
+part of "test12.ray";
 class Test12Part1 {
   void foo(Test12 x) {}
   void bar(Test12Part2 x) {}
@@ -31,17 +31,17 @@ class SecondTest12Part1 {}
 
 
 
-org-dartlang-testcase:///test12_part2.dart:
-part of "test12.dart";
+org-dartlang-testcase:///test12_part2.ray:
+part of "test12.ray";
 class Test12Part2 {}
 
 
 
 
-org-dartlang-testcase:///test13.dart:
+org-dartlang-testcase:///test13.ray:
 class Test13 {}
 
 
 
 
-org-dartlang-testcase:///test14.dart:
+org-dartlang-testcase:///test14.ray:

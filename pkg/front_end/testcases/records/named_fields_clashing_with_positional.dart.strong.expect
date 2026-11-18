@@ -2,19 +2,19 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/records/named_fields_clashing_with_positional.dart:8:15: Error: Record field names can't be a dollar sign followed by an integer when integer is the index of a positional field.
+// pkg/front_end/testcases/records/named_fields_clashing_with_positional.ray:8:15: Error: Record field names can't be a dollar sign followed by an integer when integer is the index of a positional field.
 // (int, {String $1}) test4() => throw 0; // Error.
 //               ^^
 //
-// pkg/front_end/testcases/records/named_fields_clashing_with_positional.dart:16:28: Error: Record field names can't be a dollar sign followed by an integer when integer is the index of a positional field.
+// pkg/front_end/testcases/records/named_fields_clashing_with_positional.ray:16:28: Error: Record field names can't be a dollar sign followed by an integer when integer is the index of a positional field.
 // (int, double, num, {String $3}) test12() => throw 0; // Error.
 //                            ^^
 //
-// pkg/front_end/testcases/records/named_fields_clashing_with_positional.dart:5:16: Error: Record field names can't be a dollar sign followed by an integer when integer is the index of a positional field.
+// pkg/front_end/testcases/records/named_fields_clashing_with_positional.ray:5:16: Error: Record field names can't be a dollar sign followed by an integer when integer is the index of a positional field.
 // test1() => (0, $1: 0); // Error.
 //                ^^
 //
-// pkg/front_end/testcases/records/named_fields_clashing_with_positional.dart:15:26: Error: Record field names can't be a dollar sign followed by an integer when integer is the index of a positional field.
+// pkg/front_end/testcases/records/named_fields_clashing_with_positional.ray:15:26: Error: Record field names can't be a dollar sign followed by an integer when integer is the index of a positional field.
 // test11() => (10, 11, 12, $3: 13); // Error.
 //                          ^^
 //

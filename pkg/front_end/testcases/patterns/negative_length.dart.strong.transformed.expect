@@ -29,13 +29,13 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
     : super core::Object::•()
     ;
   @#C3
-  get /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ iterator() → core::Iterator<self::_NegativeLengthList&Object&ListMixin::E%>
+  get /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ iterator() → core::Iterator<self::_NegativeLengthList&Object&ListMixin::E%>
     return new _in::ListIterator::•<self::_NegativeLengthList&Object&ListMixin::E%>(this);
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ elementAt(core::int index) → self::_NegativeLengthList&Object&ListMixin::E%
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ elementAt(core::int index) → self::_NegativeLengthList&Object&ListMixin::E%
     return this.{core::List::[]}(index){(core::int) → self::_NegativeLengthList&Object&ListMixin::E%};
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ followedBy(covariant-by-class core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%> other) → core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%>
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ followedBy(covariant-by-class core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%> other) → core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%>
     return _in::FollowedByIterable::firstEfficient<self::_NegativeLengthList&Object&ListMixin::E%>(this, other);
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ forEach((self::_NegativeLengthList&Object&ListMixin::E%) → void action) → void {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ forEach((self::_NegativeLengthList&Object&ListMixin::E%) → void action) → void {
     core::int length = this.{core::List::length}{core::int};
     for (core::int i = 0; i.{core::num::<}(length){(core::num) → core::bool}; i = i.{core::num::+}(1){(core::num) → core::int}) {
       action(this.{core::List::[]}(i){(core::int) → self::_NegativeLengthList&Object&ListMixin::E%}){(self::_NegativeLengthList&Object&ListMixin::E%) → void};
@@ -45,38 +45,38 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
     }
   }
   @#C3
-  get /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ isEmpty() → core::bool
+  get /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ isEmpty() → core::bool
     return this.{core::List::length}{core::int} =={core::num::==}{(core::Object) → core::bool} 0;
-  get /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ isNotEmpty() → core::bool
+  get /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ isNotEmpty() → core::bool
     return !this.{col::ListBase::isEmpty}{core::bool};
-  get /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ first() → self::_NegativeLengthList&Object&ListMixin::E% {
+  get /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ first() → self::_NegativeLengthList&Object&ListMixin::E% {
     if(this.{core::List::length}{core::int} =={core::num::==}{(core::Object) → core::bool} 0)
       throw _in::IterableElementError::noElement();
     return this.{core::List::[]}(0){(core::int) → self::_NegativeLengthList&Object&ListMixin::E%};
   }
-  set /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ first(covariant-by-class self::_NegativeLengthList&Object&ListMixin::E% value) → void {
+  set /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ first(covariant-by-class self::_NegativeLengthList&Object&ListMixin::E% value) → void {
     if(this.{core::List::length}{core::int} =={core::num::==}{(core::Object) → core::bool} 0)
       throw _in::IterableElementError::noElement();
     this.{core::List::[]=}(0, value){(core::int, self::_NegativeLengthList&Object&ListMixin::E%) → void};
   }
-  get /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ last() → self::_NegativeLengthList&Object&ListMixin::E% {
+  get /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ last() → self::_NegativeLengthList&Object&ListMixin::E% {
     if(this.{core::List::length}{core::int} =={core::num::==}{(core::Object) → core::bool} 0)
       throw _in::IterableElementError::noElement();
     return this.{core::List::[]}(this.{core::List::length}{core::int}.{core::num::-}(1){(core::num) → core::int}){(core::int) → self::_NegativeLengthList&Object&ListMixin::E%};
   }
-  set /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ last(covariant-by-class self::_NegativeLengthList&Object&ListMixin::E% value) → void {
+  set /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ last(covariant-by-class self::_NegativeLengthList&Object&ListMixin::E% value) → void {
     if(this.{core::List::length}{core::int} =={core::num::==}{(core::Object) → core::bool} 0)
       throw _in::IterableElementError::noElement();
     this.{core::List::[]=}(this.{core::List::length}{core::int}.{core::num::-}(1){(core::num) → core::int}, value){(core::int, self::_NegativeLengthList&Object&ListMixin::E%) → void};
   }
-  get /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ single() → self::_NegativeLengthList&Object&ListMixin::E% {
+  get /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ single() → self::_NegativeLengthList&Object&ListMixin::E% {
     if(this.{core::List::length}{core::int} =={core::num::==}{(core::Object) → core::bool} 0)
       throw _in::IterableElementError::noElement();
     if(this.{core::List::length}{core::int}.{core::num::>}(1){(core::num) → core::bool})
       throw _in::IterableElementError::tooMany();
     return this.{core::List::[]}(0){(core::int) → self::_NegativeLengthList&Object&ListMixin::E%};
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ contains(core::Object? element) → core::bool {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ contains(core::Object? element) → core::bool {
     core::int length = this.{core::List::length}{core::int};
     for (core::int i = 0; i.{core::num::<}(length){(core::num) → core::bool}; i = i.{core::num::+}(1){(core::num) → core::int}) {
       if(this.{core::List::[]}(i){(core::int) → self::_NegativeLengthList&Object&ListMixin::E%} =={core::Object::==}{(core::Object) → core::bool} element)
@@ -87,7 +87,7 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
     }
     return false;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ every((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test) → core::bool {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ every((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test) → core::bool {
     core::int length = this.{core::List::length}{core::int};
     for (core::int i = 0; i.{core::num::<}(length){(core::num) → core::bool}; i = i.{core::num::+}(1){(core::num) → core::int}) {
       if(!test(this.{core::List::[]}(i){(core::int) → self::_NegativeLengthList&Object&ListMixin::E%}){(self::_NegativeLengthList&Object&ListMixin::E%) → core::bool})
@@ -98,7 +98,7 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
     }
     return true;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ any((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test) → core::bool {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ any((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test) → core::bool {
     core::int length = this.{core::List::length}{core::int};
     for (core::int i = 0; i.{core::num::<}(length){(core::num) → core::bool}; i = i.{core::num::+}(1){(core::num) → core::int}) {
       if(test(this.{core::List::[]}(i){(core::int) → self::_NegativeLengthList&Object&ListMixin::E%}){(self::_NegativeLengthList&Object&ListMixin::E%) → core::bool})
@@ -109,7 +109,7 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
     }
     return false;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ firstWhere((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test, {covariant-by-class () →? self::_NegativeLengthList&Object&ListMixin::E% orElse = #C2}) → self::_NegativeLengthList&Object&ListMixin::E% {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ firstWhere((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test, {covariant-by-class () →? self::_NegativeLengthList&Object&ListMixin::E% orElse = #C2}) → self::_NegativeLengthList&Object&ListMixin::E% {
     core::int length = this.{core::List::length}{core::int};
     for (core::int i = 0; i.{core::num::<}(length){(core::num) → core::bool}; i = i.{core::num::+}(1){(core::num) → core::int}) {
       self::_NegativeLengthList&Object&ListMixin::E% element = this.{core::List::[]}(i){(core::int) → self::_NegativeLengthList&Object&ListMixin::E%};
@@ -123,7 +123,7 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
       return orElse{() → self::_NegativeLengthList&Object&ListMixin::E%}(){() → self::_NegativeLengthList&Object&ListMixin::E%};
     throw _in::IterableElementError::noElement();
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ lastWhere((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test, {covariant-by-class () →? self::_NegativeLengthList&Object&ListMixin::E% orElse = #C2}) → self::_NegativeLengthList&Object&ListMixin::E% {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ lastWhere((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test, {covariant-by-class () →? self::_NegativeLengthList&Object&ListMixin::E% orElse = #C2}) → self::_NegativeLengthList&Object&ListMixin::E% {
     core::int length = this.{core::List::length}{core::int};
     for (core::int i = length.{core::num::-}(1){(core::num) → core::int}; i.{core::num::>=}(0){(core::num) → core::bool}; i = i.{core::num::-}(1){(core::num) → core::int}) {
       self::_NegativeLengthList&Object&ListMixin::E% element = this.{core::List::[]}(i){(core::int) → self::_NegativeLengthList&Object&ListMixin::E%};
@@ -137,7 +137,7 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
       return orElse{() → self::_NegativeLengthList&Object&ListMixin::E%}(){() → self::_NegativeLengthList&Object&ListMixin::E%};
     throw _in::IterableElementError::noElement();
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ singleWhere((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test, {covariant-by-class () →? self::_NegativeLengthList&Object&ListMixin::E% orElse = #C2}) → self::_NegativeLengthList&Object&ListMixin::E% {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ singleWhere((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test, {covariant-by-class () →? self::_NegativeLengthList&Object&ListMixin::E% orElse = #C2}) → self::_NegativeLengthList&Object&ListMixin::E% {
     core::int length = this.{core::List::length}{core::int};
     late self::_NegativeLengthList&Object&ListMixin::E% match;
     core::bool matchFound = false;
@@ -160,7 +160,7 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
       return orElse{() → self::_NegativeLengthList&Object&ListMixin::E%}(){() → self::_NegativeLengthList&Object&ListMixin::E%};
     throw _in::IterableElementError::noElement();
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ join([core::String separator = #C4]) → core::String {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ join([core::String separator = #C4]) → core::String {
     if(this.{core::List::length}{core::int} =={core::num::==}{(core::Object) → core::bool} 0)
       return "";
     core::StringBuffer buffer = let final core::StringBuffer #t1 = new core::StringBuffer::•() in block {
@@ -168,15 +168,15 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
     } =>#t1;
     return buffer.{core::StringBuffer::toString}(){() → core::String};
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ where((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test) → core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%>
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ where((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test) → core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%>
     return new _in::WhereIterable::•<self::_NegativeLengthList&Object&ListMixin::E%>(this, test);
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ whereType<T extends core::Object? = dynamic>() → core::Iterable<self::_NegativeLengthList&Object&ListMixin::whereType::T%>
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ whereType<T extends core::Object? = dynamic>() → core::Iterable<self::_NegativeLengthList&Object&ListMixin::whereType::T%>
     return new _in::WhereTypeIterable::•<self::_NegativeLengthList&Object&ListMixin::whereType::T%>(this);
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ map<T extends core::Object? = dynamic>((self::_NegativeLengthList&Object&ListMixin::E%) → self::_NegativeLengthList&Object&ListMixin::map::T% f) → core::Iterable<self::_NegativeLengthList&Object&ListMixin::map::T%>
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ map<T extends core::Object? = dynamic>((self::_NegativeLengthList&Object&ListMixin::E%) → self::_NegativeLengthList&Object&ListMixin::map::T% f) → core::Iterable<self::_NegativeLengthList&Object&ListMixin::map::T%>
     return new _in::MappedListIterable::•<self::_NegativeLengthList&Object&ListMixin::E%, self::_NegativeLengthList&Object&ListMixin::map::T%>(this, f);
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ expand<T extends core::Object? = dynamic>((self::_NegativeLengthList&Object&ListMixin::E%) → core::Iterable<self::_NegativeLengthList&Object&ListMixin::expand::T%> f) → core::Iterable<self::_NegativeLengthList&Object&ListMixin::expand::T%>
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ expand<T extends core::Object? = dynamic>((self::_NegativeLengthList&Object&ListMixin::E%) → core::Iterable<self::_NegativeLengthList&Object&ListMixin::expand::T%> f) → core::Iterable<self::_NegativeLengthList&Object&ListMixin::expand::T%>
     return new _in::ExpandIterable::•<self::_NegativeLengthList&Object&ListMixin::E%, self::_NegativeLengthList&Object&ListMixin::expand::T%>(this, f);
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ reduce(covariant-by-class (self::_NegativeLengthList&Object&ListMixin::E%, self::_NegativeLengthList&Object&ListMixin::E%) → self::_NegativeLengthList&Object&ListMixin::E% combine) → self::_NegativeLengthList&Object&ListMixin::E% {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ reduce(covariant-by-class (self::_NegativeLengthList&Object&ListMixin::E%, self::_NegativeLengthList&Object&ListMixin::E%) → self::_NegativeLengthList&Object&ListMixin::E% combine) → self::_NegativeLengthList&Object&ListMixin::E% {
     core::int length = this.{core::List::length}{core::int};
     if(length =={core::num::==}{(core::Object) → core::bool} 0)
       throw _in::IterableElementError::noElement();
@@ -189,7 +189,7 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
     }
     return value;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ fold<T extends core::Object? = dynamic>(self::_NegativeLengthList&Object&ListMixin::fold::T% initialValue, (self::_NegativeLengthList&Object&ListMixin::fold::T%, self::_NegativeLengthList&Object&ListMixin::E%) → self::_NegativeLengthList&Object&ListMixin::fold::T% combine) → self::_NegativeLengthList&Object&ListMixin::fold::T% {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ fold<T extends core::Object? = dynamic>(self::_NegativeLengthList&Object&ListMixin::fold::T% initialValue, (self::_NegativeLengthList&Object&ListMixin::fold::T%, self::_NegativeLengthList&Object&ListMixin::E%) → self::_NegativeLengthList&Object&ListMixin::fold::T% combine) → self::_NegativeLengthList&Object&ListMixin::fold::T% {
     self::_NegativeLengthList&Object&ListMixin::fold::T% value = initialValue;
     core::int length = this.{core::List::length}{core::int};
     for (core::int i = 0; i.{core::num::<}(length){(core::num) → core::bool}; i = i.{core::num::+}(1){(core::num) → core::int}) {
@@ -200,17 +200,17 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
     }
     return value;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ skip(core::int count) → core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%>
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ skip(core::int count) → core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%>
     return new _in::SubListIterable::•<self::_NegativeLengthList&Object&ListMixin::E%>(this, count, null);
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ skipWhile((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test) → core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%> {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ skipWhile((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test) → core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%> {
     return new _in::SkipWhileIterable::•<self::_NegativeLengthList&Object&ListMixin::E%>(this, test);
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ take(core::int count) → core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%>
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ take(core::int count) → core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%>
     return new _in::SubListIterable::•<self::_NegativeLengthList&Object&ListMixin::E%>(this, 0, _in::checkNotNullable<core::int>(count, "count"));
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ takeWhile((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test) → core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%> {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ takeWhile((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test) → core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%> {
     return new _in::TakeWhileIterable::•<self::_NegativeLengthList&Object&ListMixin::E%>(this, test);
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ toList({core::bool growable = #C5}) → core::List<self::_NegativeLengthList&Object&ListMixin::E%> {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ toList({core::bool growable = #C5}) → core::List<self::_NegativeLengthList&Object&ListMixin::E%> {
     if(this.{col::ListBase::isEmpty}{core::bool})
       return core::List::empty<self::_NegativeLengthList&Object&ListMixin::E%>(growable: growable);
     self::_NegativeLengthList&Object&ListMixin::E% first = this.{core::List::[]}(0){(core::int) → self::_NegativeLengthList&Object&ListMixin::E%};
@@ -220,17 +220,17 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
     }
     return result;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ toSet() → core::Set<self::_NegativeLengthList&Object&ListMixin::E%> {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ toSet() → core::Set<self::_NegativeLengthList&Object&ListMixin::E%> {
     core::Set<self::_NegativeLengthList&Object&ListMixin::E%> result = new _co::_Set::•<self::_NegativeLengthList&Object&ListMixin::E%>();
     for (core::int i = 0; i.{core::num::<}(this.{core::List::length}{core::int}){(core::num) → core::bool}; i = i.{core::num::+}(1){(core::num) → core::int}) {
       result.{core::Set::add}(this.{core::List::[]}(i){(core::int) → self::_NegativeLengthList&Object&ListMixin::E%}){(self::_NegativeLengthList&Object&ListMixin::E%) → core::bool};
     }
     return result;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ add(covariant-by-class self::_NegativeLengthList&Object&ListMixin::E% element) → void {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ add(covariant-by-class self::_NegativeLengthList&Object&ListMixin::E% element) → void {
     this.{core::List::[]=}(let final core::int #t2 = this.{core::List::length}{core::int} in let final void #t3 = this.{core::List::length} = #t2.{core::num::+}(1){(core::num) → core::int} in #t2, element){(core::int, self::_NegativeLengthList&Object&ListMixin::E%) → void};
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ addAll(covariant-by-class core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%> iterable) → void {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ addAll(covariant-by-class core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%> iterable) → void {
     core::int i = this.{core::List::length}{core::int};
     {
       synthesized core::Iterator<self::_NegativeLengthList&Object&ListMixin::E%> :sync-for-iterator = iterable.{core::Iterable::iterator}{core::Iterator<self::_NegativeLengthList&Object&ListMixin::E%>};
@@ -244,7 +244,7 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
       }
     }
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ remove(core::Object? element) → core::bool {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ remove(core::Object? element) → core::bool {
     for (core::int i = 0; i.{core::num::<}(this.{core::List::length}{core::int}){(core::num) → core::bool}; i = i.{core::num::+}(1){(core::num) → core::int}) {
       if(this.{core::List::[]}(i){(core::int) → self::_NegativeLengthList&Object&ListMixin::E%} =={core::Object::==}{(core::Object) → core::bool} element) {
         this.{col::ListBase::_closeGap}(i, i.{core::num::+}(1){(core::num) → core::int}){(core::int, core::int) → void};
@@ -253,7 +253,7 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
     }
     return false;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ col::_closeGap(core::int start, core::int end) → void {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ col::_closeGap(core::int start, core::int end) → void {
     core::int length = this.{core::List::length}{core::int};
     assert(0.{core::num::<=}(start){(core::num) → core::bool});
     assert(start.{core::num::<}(end){(core::num) → core::bool});
@@ -264,13 +264,13 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
     }
     this.{core::List::length} = length.{core::num::-}(size){(core::num) → core::int};
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ removeWhere((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test) → void {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ removeWhere((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test) → void {
     this.{col::ListBase::_filter}(test, false){((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool, core::bool) → void};
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ retainWhere((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test) → void {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ retainWhere((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test) → void {
     this.{col::ListBase::_filter}(test, true){((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool, core::bool) → void};
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ col::_filter((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test, core::bool retainMatching) → void {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ col::_filter((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test, core::bool retainMatching) → void {
     core::List<self::_NegativeLengthList&Object&ListMixin::E%> retained = core::_GrowableList::•<self::_NegativeLengthList&Object&ListMixin::E%>(0);
     core::int length = this.{core::List::length}{core::int};
     for (core::int i = 0; i.{core::num::<}(length){(core::num) → core::bool}; i = i.{core::num::+}(1){(core::num) → core::int}) {
@@ -287,12 +287,12 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
       this.{core::List::length} = retained.{core::List::length}{core::int};
     }
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ clear() → void {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ clear() → void {
     this.{core::List::length} = 0;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ cast<R extends core::Object? = dynamic>() → core::List<self::_NegativeLengthList&Object&ListMixin::cast::R%>
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ cast<R extends core::Object? = dynamic>() → core::List<self::_NegativeLengthList&Object&ListMixin::cast::R%>
     return core::List::castFrom<self::_NegativeLengthList&Object&ListMixin::E%, self::_NegativeLengthList&Object&ListMixin::cast::R%>(this);
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ removeLast() → self::_NegativeLengthList&Object&ListMixin::E% {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ removeLast() → self::_NegativeLengthList&Object&ListMixin::E% {
     if(this.{core::List::length}{core::int} =={core::num::==}{(core::Object) → core::bool} 0) {
       throw _in::IterableElementError::noElement();
     }
@@ -300,10 +300,10 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
     this.{core::List::length} = this.{core::List::length}{core::int}.{core::num::-}(1){(core::num) → core::int};
     return result;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ sort([(self::_NegativeLengthList&Object&ListMixin::E%, self::_NegativeLengthList&Object&ListMixin::E%) →? core::int compare = #C2]) → void {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ sort([(self::_NegativeLengthList&Object&ListMixin::E%, self::_NegativeLengthList&Object&ListMixin::E%) →? core::int compare = #C2]) → void {
     _in::Sort::sort<self::_NegativeLengthList&Object&ListMixin::E%>(this, let final (self::_NegativeLengthList&Object&ListMixin::E%, self::_NegativeLengthList&Object&ListMixin::E%) →? core::int #t4 = compare in #t4 == null ?{(self::_NegativeLengthList&Object&ListMixin::E%, self::_NegativeLengthList&Object&ListMixin::E%) → core::int} #C6 : #t4{(self::_NegativeLengthList&Object&ListMixin::E%, self::_NegativeLengthList&Object&ListMixin::E%) → core::int});
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ shuffle([math::Random? random = #C2]) → void {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ shuffle([math::Random? random = #C2]) → void {
     random == null ?{math::Random?} random = math::Random::•() : null;
     core::int length = this.{core::List::length}{core::int};
     while (length.{core::num::>}(1){(core::num) → core::bool}) {
@@ -314,38 +314,38 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
       this.{core::List::[]=}(pos, tmp){(core::int, self::_NegativeLengthList&Object&ListMixin::E%) → void};
     }
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ asMap() → core::Map<core::int, self::_NegativeLengthList&Object&ListMixin::E%> {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ asMap() → core::Map<core::int, self::_NegativeLengthList&Object&ListMixin::E%> {
     return new _in::ListMapView::•<self::_NegativeLengthList&Object&ListMixin::E%>(this);
   }
-  operator /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ +(covariant-by-class core::List<self::_NegativeLengthList&Object&ListMixin::E%> other) → core::List<self::_NegativeLengthList&Object&ListMixin::E%>
+  operator /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ +(covariant-by-class core::List<self::_NegativeLengthList&Object&ListMixin::E%> other) → core::List<self::_NegativeLengthList&Object&ListMixin::E%>
     return block {
       final core::List<self::_NegativeLengthList&Object&ListMixin::E%> #t5 = core::List::of<self::_NegativeLengthList&Object&ListMixin::E%>(this);
       #t5.{core::List::addAll}{Invariant}(other){(core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%>) → void};
     } =>#t5;
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ sublist(core::int start, [core::int? end = #C2]) → core::List<self::_NegativeLengthList&Object&ListMixin::E%> {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ sublist(core::int start, [core::int? end = #C2]) → core::List<self::_NegativeLengthList&Object&ListMixin::E%> {
     core::int listLength = this.{core::List::length}{core::int};
     end == null ?{core::int?} end = listLength : null;
     core::RangeError::checkValidRange(start, end{core::int}, listLength);
     return core::List::of<self::_NegativeLengthList&Object&ListMixin::E%>(this.{col::ListBase::getRange}(start, end{core::int}){(core::int, core::int) → core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%>});
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ getRange(core::int start, core::int end) → core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%> {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ getRange(core::int start, core::int end) → core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%> {
     core::RangeError::checkValidRange(start, end, this.{core::List::length}{core::int});
     return new _in::SubListIterable::•<self::_NegativeLengthList&Object&ListMixin::E%>(this, start, end);
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ removeRange(core::int start, core::int end) → void {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ removeRange(core::int start, core::int end) → void {
     core::RangeError::checkValidRange(start, end, this.{core::List::length}{core::int});
     if(end.{core::num::>}(start){(core::num) → core::bool}) {
       this.{col::ListBase::_closeGap}(start, end){(core::int, core::int) → void};
     }
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ fillRange(core::int start, core::int end, [covariant-by-class self::_NegativeLengthList&Object&ListMixin::E? fill = #C2]) → void {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ fillRange(core::int start, core::int end, [covariant-by-class self::_NegativeLengthList&Object&ListMixin::E? fill = #C2]) → void {
     self::_NegativeLengthList&Object&ListMixin::E% value = let self::_NegativeLengthList&Object&ListMixin::E? #t6 = fill in #t6 == null ?{self::_NegativeLengthList&Object&ListMixin::E%} let self::_NegativeLengthList&Object&ListMixin::E? #t7 = #t6 in #t7 == null ?{self::_NegativeLengthList&Object&ListMixin::E%} #t7 as self::_NegativeLengthList&Object&ListMixin::E% : #t7{self::_NegativeLengthList&Object&ListMixin::E%} : #t6{self::_NegativeLengthList&Object&ListMixin::E%};
     core::RangeError::checkValidRange(start, end, this.{core::List::length}{core::int});
     for (core::int i = start; i.{core::num::<}(end){(core::num) → core::bool}; i = i.{core::num::+}(1){(core::num) → core::int}) {
       this.{core::List::[]=}(i, value){(core::int, self::_NegativeLengthList&Object&ListMixin::E%) → void};
     }
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ setRange(core::int start, core::int end, covariant-by-class core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%> iterable, [core::int skipCount = #C7]) → void {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ setRange(core::int start, core::int end, covariant-by-class core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%> iterable, [core::int skipCount = #C7]) → void {
     core::RangeError::checkValidRange(start, end, this.{core::List::length}{core::int});
     core::int length = end.{core::num::-}(start){(core::num) → core::int};
     if(length =={core::num::==}{(core::Object) → core::bool} 0)
@@ -375,7 +375,7 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
       }
     }
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ replaceRange(core::int start, core::int end, covariant-by-class core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%> newContents) → void {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ replaceRange(core::int start, core::int end, covariant-by-class core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%> newContents) → void {
     core::RangeError::checkValidRange(start, end, this.{core::List::length}{core::int});
     if(start =={core::num::==}{(core::Object) → core::bool} this.{core::List::length}{core::int}) {
       this.{col::ListBase::addAll}(newContents){(core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%>) → void};
@@ -425,7 +425,7 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
         this.{col::ListBase::setRange}(start, insertEnd, newContents){(core::int, core::int, core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%>, [core::int]) → void};
       }
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ indexOf(covariant-by-class core::Object? element, [core::int start = #C7]) → core::int {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ indexOf(covariant-by-class core::Object? element, [core::int start = #C7]) → core::int {
     if(start.{core::num::<}(0){(core::num) → core::bool})
       start = 0;
     for (core::int i = start; i.{core::num::<}(this.{core::List::length}{core::int}){(core::num) → core::bool}; i = i.{core::num::+}(1){(core::num) → core::int}) {
@@ -434,7 +434,7 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
     }
     return 1.{core::int::unary-}(){() → core::int};
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ indexWhere((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test, [core::int start = #C7]) → core::int {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ indexWhere((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test, [core::int start = #C7]) → core::int {
     if(start.{core::num::<}(0){(core::num) → core::bool})
       start = 0;
     for (core::int i = start; i.{core::num::<}(this.{core::List::length}{core::int}){(core::num) → core::bool}; i = i.{core::num::+}(1){(core::num) → core::int}) {
@@ -443,7 +443,7 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
     }
     return 1.{core::int::unary-}(){() → core::int};
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ lastIndexOf(covariant-by-class core::Object? element, [core::int? start = #C2]) → core::int {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ lastIndexOf(covariant-by-class core::Object? element, [core::int? start = #C2]) → core::int {
     if(start == null || start{core::int}.{core::num::>=}(this.{core::List::length}{core::int}){(core::num) → core::bool})
       start = this.{core::List::length}{core::int}.{core::num::-}(1){(core::num) → core::int};
     for (core::int i = start{core::int}; i.{core::num::>=}(0){(core::num) → core::bool}; i = i.{core::num::-}(1){(core::num) → core::int}) {
@@ -452,7 +452,7 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
     }
     return 1.{core::int::unary-}(){() → core::int};
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ lastIndexWhere((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test, [core::int? start = #C2]) → core::int {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ lastIndexWhere((self::_NegativeLengthList&Object&ListMixin::E%) → core::bool test, [core::int? start = #C2]) → core::int {
     if(start == null || start{core::int}.{core::num::>=}(this.{core::List::length}{core::int}){(core::num) → core::bool})
       start = this.{core::List::length}{core::int}.{core::num::-}(1){(core::num) → core::int};
     for (core::int i = start{core::int}; i.{core::num::>=}(0){(core::num) → core::bool}; i = i.{core::num::-}(1){(core::num) → core::int}) {
@@ -461,7 +461,7 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
     }
     return 1.{core::int::unary-}(){() → core::int};
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ insert(core::int index, covariant-by-class self::_NegativeLengthList&Object&ListMixin::E% element) → void {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ insert(core::int index, covariant-by-class self::_NegativeLengthList&Object&ListMixin::E% element) → void {
     _in::checkNotNullable<core::int>(index, "index");
     core::int length = this.{core::List::length}{core::int};
     core::RangeError::checkValueInInterval(index, 0, length, "index");
@@ -471,12 +471,12 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
       this.{core::List::[]=}(index, element){(core::int, self::_NegativeLengthList&Object&ListMixin::E%) → void};
     }
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ removeAt(core::int index) → self::_NegativeLengthList&Object&ListMixin::E% {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ removeAt(core::int index) → self::_NegativeLengthList&Object&ListMixin::E% {
     self::_NegativeLengthList&Object&ListMixin::E% result = this.{core::List::[]}(index){(core::int) → self::_NegativeLengthList&Object&ListMixin::E%};
     this.{col::ListBase::_closeGap}(index, index.{core::num::+}(1){(core::num) → core::int}){(core::int, core::int) → void};
     return result;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ insertAll(core::int index, covariant-by-class core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%> iterable) → void {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ insertAll(core::int index, covariant-by-class core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%> iterable) → void {
     core::RangeError::checkValueInInterval(index, 0, this.{core::List::length}{core::int}, "index");
     if(index =={core::num::==}{(core::Object) → core::bool} this.{core::List::length}{core::int}) {
       this.{col::ListBase::addAll}(iterable){(core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%>) → void};
@@ -503,7 +503,7 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
     }
     this.{col::ListBase::setAll}(index, iterable){(core::int, core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%>) → void};
   }
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ setAll(core::int index, covariant-by-class core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%> iterable) → void {
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ setAll(core::int index, covariant-by-class core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%> iterable) → void {
     if(iterable is core::List<dynamic>) {
       this.{col::ListBase::setRange}(index, index.{core::num::+}(iterable.{core::Iterable::length}{core::int}){(core::num) → core::int}, iterable){(core::int, core::int, core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%>, [core::int]) → void};
     }
@@ -519,9 +519,9 @@ abstract class _NegativeLengthList&Object&ListMixin<E extends core::Object? = dy
       }
     }
   }
-  get /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ reversed() → core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%>
+  get /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ reversed() → core::Iterable<self::_NegativeLengthList&Object&ListMixin::E%>
     return new _in::ReversedListIterable::•<self::_NegativeLengthList&Object&ListMixin::E%>(this);
-  method /* from org-dartlang-sdk:///sdk/lib/collection/list.dart */ toString() → core::String
+  method /* from org-dartlang-sdk:///sdk/lib/collection/list.ray */ toString() → core::String
     return col::ListBase::listToString(this);
 }
 static method switchList(core::List<core::int> list) → core::int
@@ -581,9 +581,9 @@ constants  {
 }
 
 Extra constant evaluation status:
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///negative_length.dart:12:41 -> IntConstant(-1)
-Evaluated: InstanceInvocation @ org-dartlang-sdk:///sdk/lib/collection/list.dart:454:12 -> IntConstant(-1)
-Evaluated: InstanceInvocation @ org-dartlang-sdk:///sdk/lib/collection/list.dart:462:12 -> IntConstant(-1)
-Evaluated: InstanceInvocation @ org-dartlang-sdk:///sdk/lib/collection/list.dart:471:12 -> IntConstant(-1)
-Evaluated: InstanceInvocation @ org-dartlang-sdk:///sdk/lib/collection/list.dart:480:12 -> IntConstant(-1)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///negative_length.ray:12:41 -> IntConstant(-1)
+Evaluated: InstanceInvocation @ org-dartlang-sdk:///sdk/lib/collection/list.ray:454:12 -> IntConstant(-1)
+Evaluated: InstanceInvocation @ org-dartlang-sdk:///sdk/lib/collection/list.ray:462:12 -> IntConstant(-1)
+Evaluated: InstanceInvocation @ org-dartlang-sdk:///sdk/lib/collection/list.ray:471:12 -> IntConstant(-1)
+Evaluated: InstanceInvocation @ org-dartlang-sdk:///sdk/lib/collection/list.ray:480:12 -> IntConstant(-1)
 Extra constant evaluation: evaluated: 1121, effectively constant: 5

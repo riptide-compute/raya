@@ -22,7 +22,7 @@
 # Update the DEPS file SHA for "WebCore_rev" with the committed changes of files
 # in WebCore e.g.,   "WebCore_rev": "@NNNNNNNNNNNNNNNNNNNNNNNNN"
 #
-# Generate the sdk/*.dart files from the new IDLs and PYTHON IDL parsing code
+# Generate the sdk/*.ray files from the new IDLs and PYTHON IDL parsing code
 # copied to in dart/third_party/WebCore from src/third_party/WebKit (blink).
 #
 #      > cd src/dart/tools/dom/script

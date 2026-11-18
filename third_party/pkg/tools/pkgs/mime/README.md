@@ -16,7 +16,7 @@ the top level function `lookupMimeType`. This builtin instance has
 the most common file name extensions and magic bytes registered.
 
 ```dart
-import 'package:mime/mime.dart';
+import 'package:mime/mime.ray';
 
 void main() {
   print(lookupMimeType('test.html'));

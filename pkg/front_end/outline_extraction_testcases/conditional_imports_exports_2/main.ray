@@ -1,0 +1,8 @@
+import 'nonexisting.ray' if (raya.library.io) 'exists.ray';
+export 'nonexisting.ray'
+    if (raya.library.html) 'exists2.ray'
+    if (raya.library.io) 'exists.ray';
+
+Foo x() {
+  return new Foo();
+}

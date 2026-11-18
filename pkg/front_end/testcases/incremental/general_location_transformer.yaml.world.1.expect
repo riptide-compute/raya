@@ -1,7 +1,7 @@
 main = main::main;
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///widget.dart";
+  import "org-dartlang-test:///widget.ray";
 
   class MyWidget extends wid::Widget /*hasConstConstructor*/  {
     final field wid::Widget? child;
@@ -17,7 +17,7 @@ library from "org-dartlang-test:///main.dart" as main {
     const main::MyWidget w3 = #C16;
   }
 }
-library from "org-dartlang-test:///widget.dart" as wid {
+library from "org-dartlang-test:///widget.ray" as wid {
 
   @#C18
   abstract class Widget extends dart.core::Object implements dart.developer::_HasCreationLocation /*hasConstConstructor*/  {
@@ -41,7 +41,7 @@ library from "org-dartlang-test:///widget.dart" as wid {
 }
 constants  {
   #C1 = null
-  #C2 = "org-dartlang-test:///main.dart"
+  #C2 = "org-dartlang-test:///main.ray"
   #C3 = 4.0
   #C4 = 9.0
   #C5 = "MyWidget"
@@ -58,7 +58,7 @@ constants  {
   #C16 = main::MyWidget {child:#C1, _location:#C15}
   #C17 = "track-creation-locations"
   #C18 = dart.core::pragma {name:#C17, options:#C1}
-  #C19 = "org-dartlang-test:///widget.dart"
+  #C19 = "org-dartlang-test:///widget.ray"
   #C20 = 7.0
   #C21 = dart.developer::CreationLocation {file:#C19, line:#C20, column:#C4, name:#C12}
   #C22 = 8.0
@@ -67,14 +67,14 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-test:///main.dart:
-- CreationLocation._ (from org-dartlang-sdk:///lib/developer/creation_tracking.dart)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
-- MyWidget. (from org-dartlang-test:///main.dart:4:9)
-- Widget. (from org-dartlang-test:///widget.dart:3:9)
+org-dartlang-test:///main.ray:
+- CreationLocation._ (from org-dartlang-sdk:///lib/developer/creation_tracking.ray)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)
+- MyWidget. (from org-dartlang-test:///main.ray:4:9)
+- Widget. (from org-dartlang-test:///widget.ray:3:9)
 
-org-dartlang-test:///widget.dart:
-- pragma._ (from org-dartlang-sdk:///lib/core/annotations.dart)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
-- CreationLocation._ (from org-dartlang-sdk:///lib/developer/creation_tracking.dart)
+org-dartlang-test:///widget.ray:
+- pragma._ (from org-dartlang-sdk:///lib/core/annotations.ray)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)
+- CreationLocation._ (from org-dartlang-sdk:///lib/developer/creation_tracking.ray)
 

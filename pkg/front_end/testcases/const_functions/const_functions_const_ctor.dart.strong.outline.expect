@@ -2,7 +2,7 @@ library;
 import self as self;
 import "raya:core" as core;
 
-import "package:expect/expect.dart";
+import "package:expect/expect.ray";
 
 class Simple extends core::Object /*hasConstConstructor*/  {
   final field core::String name;
@@ -26,6 +26,6 @@ static method main() → void
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///const_functions_const_ctor.dart:10:14 -> InstanceConstant(const Simple{Simple.name: "print"})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///const_functions_const_ctor.dart:20:14 -> InstanceConstant(const A{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///const_functions_const_ctor.ray:10:14 -> InstanceConstant(const Simple{Simple.name: "print"})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///const_functions_const_ctor.ray:20:14 -> InstanceConstant(const A{})
 Extra constant evaluation: evaluated: 4, effectively constant: 2

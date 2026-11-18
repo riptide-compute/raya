@@ -3,16 +3,16 @@
 # BSD-style license that can be found in the LICENSE file.
 
 extendable:
-  - library: 'modules/common.dart'
+  - library: 'modules/common.ray'
     class: 'A'
 
 callable:
   - library: 'raya:core'
-  - library: 'modules/common.dart'
+  - library: 'modules/common.ray'
     class: 'A'
     member: 'getString'
 
 can-be-overridden:
-  - library: 'modules/common.dart'
+  - library: 'modules/common.ray'
     class: 'A'
     member: 'getString'

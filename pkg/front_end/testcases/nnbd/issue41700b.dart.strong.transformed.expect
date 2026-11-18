@@ -2,19 +2,19 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/issue41700b.dart:8:12: Error: A value of type 'Null' can't be assigned to a variable of type 'Null'.
-//  - 'Null' is from 'pkg/front_end/testcases/nnbd/issue41700b.dart'.
+// pkg/front_end/testcases/nnbd/issue41700b.ray:8:12: Error: A value of type 'Null' can't be assigned to a variable of type 'Null'.
+//  - 'Null' is from 'pkg/front_end/testcases/nnbd/issue41700b.ray'.
 //   Null x = null;
 //            ^
 //
-// pkg/front_end/testcases/nnbd/issue41700b.dart:9:5: Error: The method 'foo' isn't defined for the type 'Null'.
-//  - 'Null' is from 'pkg/front_end/testcases/nnbd/issue41700b.dart'.
+// pkg/front_end/testcases/nnbd/issue41700b.ray:9:5: Error: The method 'foo' isn't defined for the type 'Null'.
+//  - 'Null' is from 'pkg/front_end/testcases/nnbd/issue41700b.ray'.
 // Try correcting the name to the name of an existing method, or defining a method named 'foo'.
 //   x.foo();
 //     ^^^
 //
-// pkg/front_end/testcases/nnbd/issue41700b.dart:11:5: Error: The method 'foo' isn't defined for the type 'Null?'.
-//  - 'Null' is from 'pkg/front_end/testcases/nnbd/issue41700b.dart'.
+// pkg/front_end/testcases/nnbd/issue41700b.ray:11:5: Error: The method 'foo' isn't defined for the type 'Null?'.
+//  - 'Null' is from 'pkg/front_end/testcases/nnbd/issue41700b.ray'.
 // Try correcting the name to the name of an existing method, or defining a method named 'foo'.
 //   y.foo();
 //     ^^^
@@ -28,18 +28,18 @@ class Null extends core::Object {
     ;
 }
 static method test() → dynamic {
-  self::Null x = invalid-expression "pkg/front_end/testcases/nnbd/issue41700b.dart:8:12: Error: A value of type 'Null' can't be assigned to a variable of type 'Null'.
- - 'Null' is from 'pkg/front_end/testcases/nnbd/issue41700b.dart'.
+  self::Null x = invalid-expression "pkg/front_end/testcases/nnbd/issue41700b.ray:8:12: Error: A value of type 'Null' can't be assigned to a variable of type 'Null'.
+ - 'Null' is from 'pkg/front_end/testcases/nnbd/issue41700b.ray'.
   Null x = null;
            ^" in let Null #t1 = null in #t1 == null ?{self::Null} #t1 as{TypeError} self::Null : #t1{self::Null};
-  invalid-expression "pkg/front_end/testcases/nnbd/issue41700b.dart:9:5: Error: The method 'foo' isn't defined for the type 'Null'.
- - 'Null' is from 'pkg/front_end/testcases/nnbd/issue41700b.dart'.
+  invalid-expression "pkg/front_end/testcases/nnbd/issue41700b.ray:9:5: Error: The method 'foo' isn't defined for the type 'Null'.
+ - 'Null' is from 'pkg/front_end/testcases/nnbd/issue41700b.ray'.
 Try correcting the name to the name of an existing method, or defining a method named 'foo'.
   x.foo();
     ^^^" in x{<unresolved>}.foo();
   has-declared-initializer self::Null? y = null;
-  invalid-expression "pkg/front_end/testcases/nnbd/issue41700b.dart:11:5: Error: The method 'foo' isn't defined for the type 'Null?'.
- - 'Null' is from 'pkg/front_end/testcases/nnbd/issue41700b.dart'.
+  invalid-expression "pkg/front_end/testcases/nnbd/issue41700b.ray:11:5: Error: The method 'foo' isn't defined for the type 'Null?'.
+ - 'Null' is from 'pkg/front_end/testcases/nnbd/issue41700b.ray'.
 Try correcting the name to the name of an existing method, or defining a method named 'foo'.
   y.foo();
     ^^^" in y{<unresolved>}.foo();

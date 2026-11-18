@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/argument_mismatch.dart:8:6: Error: Too many positional arguments: 0 allowed, but 1 found.
+// pkg/front_end/testcases/general/argument_mismatch.ray:8:6: Error: Too many positional arguments: 0 allowed, but 1 found.
 // Try removing the extra positional arguments.
 //   foo(null);
 //      ^
-// pkg/front_end/testcases/general/argument_mismatch.dart:5:1: Context: Found this candidate, but the arguments don't match.
+// pkg/front_end/testcases/general/argument_mismatch.ray:5:1: Context: Found this candidate, but the arguments don't match.
 // foo() {}
 // ^^^
 //
@@ -14,7 +14,7 @@ import self as self;
 
 static method foo() → dynamic {}
 static method test() → dynamic {
-  invalid-expression "pkg/front_end/testcases/general/argument_mismatch.dart:8:6: Error: Too many positional arguments: 0 allowed, but 1 found.
+  invalid-expression "pkg/front_end/testcases/general/argument_mismatch.ray:8:6: Error: Too many positional arguments: 0 allowed, but 1 found.
 Try removing the extra positional arguments.
   foo(null);
      ^";

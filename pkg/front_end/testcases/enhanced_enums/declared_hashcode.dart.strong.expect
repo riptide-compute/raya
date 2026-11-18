@@ -2,97 +2,97 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/enhanced_enums/declared_hashcode.dart:8:11: Error: An enum can't declare a non-abstract member named 'hashCode'.
+// pkg/front_end/testcases/enhanced_enums/declared_hashcode.ray:8:11: Error: An enum can't declare a non-abstract member named 'hashCode'.
 //   int get hashCode => 42; // Error.
 //           ^^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_hashcode.dart:14:14: Error: An enum can't declare a non-abstract member named 'hashCode'.
+// pkg/front_end/testcases/enhanced_enums/declared_hashcode.ray:14:14: Error: An enum can't declare a non-abstract member named 'hashCode'.
 //   String get hashCode => "foo"; // Error.
 //              ^^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_hashcode.dart:20:13: Error: An enum can't declare a non-abstract member named 'hashCode'.
+// pkg/front_end/testcases/enhanced_enums/declared_hashcode.ray:20:13: Error: An enum can't declare a non-abstract member named 'hashCode'.
 //   final int hashCode = 42; // Error.
 //             ^^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_hashcode.dart:26:16: Error: An enum can't declare a non-abstract member named 'hashCode'.
+// pkg/front_end/testcases/enhanced_enums/declared_hashcode.ray:26:16: Error: An enum can't declare a non-abstract member named 'hashCode'.
 //   List<String> hashCode() => []; // Error.
 //                ^^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_hashcode.dart:32:13: Error: An enum can't declare a non-abstract member named 'hashCode'.
+// pkg/front_end/testcases/enhanced_enums/declared_hashcode.ray:32:13: Error: An enum can't declare a non-abstract member named 'hashCode'.
 //   Never get hashCode => throw 42; // Error.
 //             ^^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_hashcode.dart:38:22: Error: An enum can't declare a non-abstract member named 'hashCode'.
+// pkg/front_end/testcases/enhanced_enums/declared_hashcode.ray:38:22: Error: An enum can't declare a non-abstract member named 'hashCode'.
 //   final int foo = 0, hashCode = 1, bar = 2; // Error.
 //                      ^^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_hashcode.dart:64:18: Error: An enum can't declare a non-abstract member named 'hashCode'.
+// pkg/front_end/testcases/enhanced_enums/declared_hashcode.ray:64:18: Error: An enum can't declare a non-abstract member named 'hashCode'.
 //   static int get hashCode => 42; // Error.
 //                  ^^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_hashcode.dart:26:16: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/enhanced_enums/declared_hashcode.ray:26:16: Error: Can't declare a member that conflicts with an inherited one.
 //   List<String> hashCode() => []; // Error.
 //                ^^^^^^^^
-// sdk/lib/_internal/vm/lib/object_patch.dart:*: Context: This is the inherited member.
+// sdk/lib/_internal/vm/lib/object_patch.ray:*: Context: This is the inherited member.
 //   int get hashCode => _getHash(this);
 //           ^^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_hashcode.dart:64:18: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/enhanced_enums/declared_hashcode.ray:64:18: Error: Can't declare a member that conflicts with an inherited one.
 //   static int get hashCode => 42; // Error.
 //                  ^^^^^^^^
-// sdk/lib/_internal/vm/lib/object_patch.dart:*: Context: This is the inherited member.
+// sdk/lib/_internal/vm/lib/object_patch.ray:*: Context: This is the inherited member.
 //   int get hashCode => _getHash(this);
 //           ^^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_hashcode.dart:70:19: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/enhanced_enums/declared_hashcode.ray:70:19: Error: Can't declare a member that conflicts with an inherited one.
 //   static void set hashCode(int value) {} // Error.
 //                   ^^^^^^^^
-// sdk/lib/_internal/vm/lib/object_patch.dart:*: Context: This is the inherited member.
+// sdk/lib/_internal/vm/lib/object_patch.ray:*: Context: This is the inherited member.
 //   int get hashCode => _getHash(this);
 //           ^^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_hashcode.dart:74:3: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/enhanced_enums/declared_hashcode.ray:74:3: Error: Can't declare a member that conflicts with an inherited one.
 //   hashCode, // Error.
 //   ^^^^^^^^
-// sdk/lib/_internal/vm/lib/object_patch.dart:*: Context: This is the inherited member.
+// sdk/lib/_internal/vm/lib/object_patch.ray:*: Context: This is the inherited member.
 //   int get hashCode => _getHash(this);
 //           ^^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_hashcode.dart:14:14: Error: The return type of the method 'E2.hashCode' is 'String', which does not match the return type, 'int', of the overridden method, 'Object.hashCode'.
+// pkg/front_end/testcases/enhanced_enums/declared_hashcode.ray:14:14: Error: The return type of the method 'E2.hashCode' is 'String', which does not match the return type, 'int', of the overridden method, 'Object.hashCode'.
 // Change to a subtype of 'int'.
 //   String get hashCode => "foo"; // Error.
 //              ^
-// sdk/lib/_internal/vm/lib/object_patch.dart:*: Context: This is the overridden method ('hashCode').
+// sdk/lib/_internal/vm/lib/object_patch.ray:*: Context: This is the overridden method ('hashCode').
 //   int get hashCode => _getHash(this);
 //           ^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_hashcode.dart:58:14: Error: The return type of the method 'E9.hashCode' is 'double', which does not match the return type, 'int', of the overridden method, 'Object.hashCode'.
+// pkg/front_end/testcases/enhanced_enums/declared_hashcode.ray:58:14: Error: The return type of the method 'E9.hashCode' is 'double', which does not match the return type, 'int', of the overridden method, 'Object.hashCode'.
 // Change to a subtype of 'int'.
 //   double get hashCode; // Error.
 //              ^
-// sdk/lib/_internal/vm/lib/object_patch.dart:*: Context: This is the overridden method ('hashCode').
+// sdk/lib/_internal/vm/lib/object_patch.ray:*: Context: This is the overridden method ('hashCode').
 //   int get hashCode => _getHash(this);
 //           ^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_hashcode.dart:55:6: Error: The implementation of 'hashCode' in the non-abstract class 'E9' does not conform to its interface.
+// pkg/front_end/testcases/enhanced_enums/declared_hashcode.ray:55:6: Error: The implementation of 'hashCode' in the non-abstract class 'E9' does not conform to its interface.
 // enum E9 {
 //      ^^
-// sdk/lib/_internal/vm/lib/object_patch.dart:*: Context: The return type of the method 'Object.hashCode' is 'int', which does not match the return type, 'double', of the overridden method, 'E9.hashCode'.
+// sdk/lib/_internal/vm/lib/object_patch.ray:*: Context: The return type of the method 'Object.hashCode' is 'int', which does not match the return type, 'double', of the overridden method, 'E9.hashCode'.
 // Change to a subtype of 'double'.
 //   int get hashCode => _getHash(this);
 //           ^
-// pkg/front_end/testcases/enhanced_enums/declared_hashcode.dart:58:14: Context: This is the overridden method ('hashCode').
+// pkg/front_end/testcases/enhanced_enums/declared_hashcode.ray:58:14: Context: This is the overridden method ('hashCode').
 //   double get hashCode; // Error.
 //              ^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_hashcode.dart:87:6: Error: The implementation of 'hashCode' in the non-abstract class 'E14' does not conform to its interface.
+// pkg/front_end/testcases/enhanced_enums/declared_hashcode.ray:87:6: Error: The implementation of 'hashCode' in the non-abstract class 'E14' does not conform to its interface.
 // enum E14 implements I14 { element } // Error.
 //      ^^^
-// sdk/lib/_internal/vm/lib/object_patch.dart:*: Context: The return type of the method 'Object.hashCode' is 'int', which does not match the return type, 'Never', of the overridden method, 'I14.hashCode'.
+// sdk/lib/_internal/vm/lib/object_patch.ray:*: Context: The return type of the method 'Object.hashCode' is 'int', which does not match the return type, 'Never', of the overridden method, 'I14.hashCode'.
 // Change to a subtype of 'Never'.
 //   int get hashCode => _getHash(this);
 //           ^
-// pkg/front_end/testcases/enhanced_enums/declared_hashcode.dart:84:13: Context: This is the overridden method ('hashCode').
+// pkg/front_end/testcases/enhanced_enums/declared_hashcode.ray:84:13: Context: This is the overridden method ('hashCode').
 //   Never get hashCode;
 //             ^
 //
@@ -298,20 +298,20 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///declared_hashcode.dart:
-- E1. (from org-dartlang-testcase:///declared_hashcode.dart:5:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- E2. (from org-dartlang-testcase:///declared_hashcode.dart:11:6)
-- E3. (from org-dartlang-testcase:///declared_hashcode.dart:17:6)
-- E4. (from org-dartlang-testcase:///declared_hashcode.dart:23:6)
-- E5. (from org-dartlang-testcase:///declared_hashcode.dart:29:6)
-- E6. (from org-dartlang-testcase:///declared_hashcode.dart:35:6)
-- E7. (from org-dartlang-testcase:///declared_hashcode.dart:41:6)
-- E8. (from org-dartlang-testcase:///declared_hashcode.dart:49:6)
-- E9. (from org-dartlang-testcase:///declared_hashcode.dart:55:6)
-- E10. (from org-dartlang-testcase:///declared_hashcode.dart:61:6)
-- E11. (from org-dartlang-testcase:///declared_hashcode.dart:67:6)
-- E12. (from org-dartlang-testcase:///declared_hashcode.dart:73:6)
-- E13. (from org-dartlang-testcase:///declared_hashcode.dart:81:6)
-- E14. (from org-dartlang-testcase:///declared_hashcode.dart:87:6)
+org-dartlang-testcase:///declared_hashcode.ray:
+- E1. (from org-dartlang-testcase:///declared_hashcode.ray:5:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- E2. (from org-dartlang-testcase:///declared_hashcode.ray:11:6)
+- E3. (from org-dartlang-testcase:///declared_hashcode.ray:17:6)
+- E4. (from org-dartlang-testcase:///declared_hashcode.ray:23:6)
+- E5. (from org-dartlang-testcase:///declared_hashcode.ray:29:6)
+- E6. (from org-dartlang-testcase:///declared_hashcode.ray:35:6)
+- E7. (from org-dartlang-testcase:///declared_hashcode.ray:41:6)
+- E8. (from org-dartlang-testcase:///declared_hashcode.ray:49:6)
+- E9. (from org-dartlang-testcase:///declared_hashcode.ray:55:6)
+- E10. (from org-dartlang-testcase:///declared_hashcode.ray:61:6)
+- E11. (from org-dartlang-testcase:///declared_hashcode.ray:67:6)
+- E12. (from org-dartlang-testcase:///declared_hashcode.ray:73:6)
+- E13. (from org-dartlang-testcase:///declared_hashcode.ray:81:6)
+- E14. (from org-dartlang-testcase:///declared_hashcode.ray:87:6)

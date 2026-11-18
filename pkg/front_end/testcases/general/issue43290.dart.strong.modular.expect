@@ -2,28 +2,28 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue43290.dart:15:25: Error: Not a constant expression.
+// pkg/front_end/testcases/general/issue43290.ray:15:25: Error: Not a constant expression.
 //     const Class(length: length);
 //                         ^^^^^^
 //
-// pkg/front_end/testcases/general/issue43290.dart:23:15: Error: Not a constant expression.
+// pkg/front_end/testcases/general/issue43290.ray:23:15: Error: Not a constant expression.
 //     const a = length;
 //               ^^^^^^
 //
-// pkg/front_end/testcases/general/issue43290.dart:11:11: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/issue43290.ray:11:11: Error: Constant evaluation error:
 //     const Class(length: this.length);
 //           ^
-// pkg/front_end/testcases/general/issue43290.dart:11:30: Context: Not a constant expression.
+// pkg/front_end/testcases/general/issue43290.ray:11:30: Context: Not a constant expression.
 //     const Class(length: this.length);
 //                              ^
 //
-// pkg/front_end/testcases/general/issue43290.dart:19:20: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/issue43290.ray:19:20: Error: Constant evaluation error:
 //     const a = this.length;
 //                    ^
-// pkg/front_end/testcases/general/issue43290.dart:19:20: Context: Not a constant expression.
+// pkg/front_end/testcases/general/issue43290.ray:19:20: Context: Not a constant expression.
 //     const a = this.length;
 //                    ^
-// pkg/front_end/testcases/general/issue43290.dart:19:11: Context: While analyzing:
+// pkg/front_end/testcases/general/issue43290.ray:19:11: Context: While analyzing:
 //     const a = this.length;
 //           ^
 //
@@ -39,7 +39,7 @@ class Class extends core::Object /*hasConstConstructor*/  {
     invalid-expression "Not a constant expression.";
   }
   method method1b() → dynamic {
-    invalid-expression "pkg/front_end/testcases/general/issue43290.dart:15:25: Error: Not a constant expression.
+    invalid-expression "pkg/front_end/testcases/general/issue43290.ray:15:25: Error: Not a constant expression.
     const Class(length: length);
                         ^^^^^^";
   }
@@ -47,7 +47,7 @@ class Class extends core::Object /*hasConstConstructor*/  {
     const core::int a = invalid-expression "Not a constant expression.";
   }
   method method2b() → dynamic {
-    const invalid-type a = invalid-expression "pkg/front_end/testcases/general/issue43290.dart:23:15: Error: Not a constant expression.
+    const invalid-type a = invalid-expression "pkg/front_end/testcases/general/issue43290.ray:23:15: Error: Not a constant expression.
     const a = length;
               ^^^^^^";
   }

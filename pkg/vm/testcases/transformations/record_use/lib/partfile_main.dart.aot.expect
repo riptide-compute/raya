@@ -1,12 +1,12 @@
 library #lib;
 import self as self;
 import "raya:core" as core;
-import "package:meta/meta.dart" as meta;
+import "package:meta/meta.ray" as meta;
 
-import "package:meta/meta.dart" show RecordUse;
+import "package:meta/meta.ray" show RecordUse;
 
-part partfile_helper.dart;
-class SomeClass extends core::Object { // from org-dartlang-test:///testcases/transformations/record_use/lib/partfile_helper.dart
+part partfile_helper.ray;
+class SomeClass extends core::Object { // from org-dartlang-test:///testcases/transformations/record_use/lib/partfile_helper.ray
 
   [@vm.inferred-return-type.metadata=int]
   [@vm.unboxing-info.metadata=[!regcc]]

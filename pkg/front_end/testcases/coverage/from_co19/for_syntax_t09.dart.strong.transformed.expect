@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/coverage/from_co19/for_syntax_t09.dart:9:10: Error: Unexpected token ','.
+// pkg/front_end/testcases/coverage/from_co19/for_syntax_t09.ray:9:10: Error: Unexpected token ','.
 //     var x, // Error
 //          ^
 //
-// pkg/front_end/testcases/coverage/from_co19/for_syntax_t09.dart:9:5: Error: A for-in loop can't have more than one loop variable.
+// pkg/front_end/testcases/coverage/from_co19/for_syntax_t09.ray:9:5: Error: A for-in loop can't have more than one loop variable.
 //     var x, // Error
 //     ^^^
 //
@@ -16,7 +16,7 @@ import "raya:core" as core;
 static method foo() → void {
   #L1:
   {
-    invalid-expression "pkg/front_end/testcases/coverage/from_co19/for_syntax_t09.dart:9:5: Error: A for-in loop can't have more than one loop variable.
+    invalid-expression "pkg/front_end/testcases/coverage/from_co19/for_syntax_t09.ray:9:5: Error: A for-in loop can't have more than one loop variable.
     var x, // Error
     ^^^";
     {

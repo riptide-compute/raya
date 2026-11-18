@@ -1,9 +1,9 @@
 library private;
 import self as self;
 import "raya:core" as core;
-import "private_module.dart" as pri;
+import "private_module.ray" as pri;
 
-import "org-dartlang-testcase:///private_module.dart" show Fisk;
+import "org-dartlang-testcase:///private_module.ray" show Fisk;
 
 abstract class Foo extends core::Object {
   synthetic constructor •() → self::Foo
@@ -43,7 +43,7 @@ abstract class Fisk extends core::Object {
 static method main() → dynamic {}
 
 constants  {
-  #C1 = #org-dartlang-testcase:///private.dart::_hest
+  #C1 = #org-dartlang-testcase:///private.ray::_hest
   #C2 = <core::Type>[]
   #C3 = <dynamic>[]
   #C4 = <core::Symbol, dynamic>{}

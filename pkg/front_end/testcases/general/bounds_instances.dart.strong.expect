@@ -2,170 +2,170 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/bounds_instances.dart:17:7: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
+// pkg/front_end/testcases/general/bounds_instances.ray:17:7: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   new F<dynamic>(); // Error
 //       ^
-// pkg/front_end/testcases/general/bounds_instances.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_instances.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class1;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_instances.dart:18:7: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
+// pkg/front_end/testcases/general/bounds_instances.ray:18:7: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   new F<Class>(); // Error
 //       ^
-// pkg/front_end/testcases/general/bounds_instances.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_instances.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class1;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_instances.dart:19:7: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
+// pkg/front_end/testcases/general/bounds_instances.ray:19:7: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   new F<Class<dynamic>>(); // Error
 //       ^
-// pkg/front_end/testcases/general/bounds_instances.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_instances.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class1;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_instances.dart:22:7: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+// pkg/front_end/testcases/general/bounds_instances.ray:22:7: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
 //  - 'Object' is from 'raya:core'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   new F<Object>(); // Error
 //       ^
-// pkg/front_end/testcases/general/bounds_instances.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_instances.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class1;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_instances.dart:23:7: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
+// pkg/front_end/testcases/general/bounds_instances.ray:23:7: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   new F<int>(); // Error
 //       ^
-// pkg/front_end/testcases/general/bounds_instances.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_instances.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class1;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_instances.dart:25:7: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
+// pkg/front_end/testcases/general/bounds_instances.ray:25:7: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   new G<dynamic>(); // Error
 //       ^
-// pkg/front_end/testcases/general/bounds_instances.dart:11:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_instances.ray:11:9: Context: This is the type variable whose bound isn't conformed to.
 // class G<X extends Class<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/bounds_instances.dart:26:7: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
+// pkg/front_end/testcases/general/bounds_instances.ray:26:7: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   new G<Class>(); // Error
 //       ^
-// pkg/front_end/testcases/general/bounds_instances.dart:11:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_instances.ray:11:9: Context: This is the type variable whose bound isn't conformed to.
 // class G<X extends Class<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/bounds_instances.dart:27:7: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
+// pkg/front_end/testcases/general/bounds_instances.ray:27:7: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   new G<Class<dynamic>>(); // Error
 //       ^
-// pkg/front_end/testcases/general/bounds_instances.dart:11:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_instances.ray:11:9: Context: This is the type variable whose bound isn't conformed to.
 // class G<X extends Class<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/bounds_instances.dart:30:7: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+// pkg/front_end/testcases/general/bounds_instances.ray:30:7: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
 //  - 'Object' is from 'raya:core'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   new G<Object>(); // Error
 //       ^
-// pkg/front_end/testcases/general/bounds_instances.dart:11:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_instances.ray:11:9: Context: This is the type variable whose bound isn't conformed to.
 // class G<X extends Class<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/bounds_instances.dart:31:7: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
+// pkg/front_end/testcases/general/bounds_instances.ray:31:7: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   new G<int>(); // Error
 //       ^
-// pkg/front_end/testcases/general/bounds_instances.dart:11:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_instances.ray:11:9: Context: This is the type variable whose bound isn't conformed to.
 // class G<X extends Class<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/bounds_instances.dart:16:7: Error: Inferred type argument 'Class<Object?>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
+// pkg/front_end/testcases/general/bounds_instances.ray:16:7: Error: Inferred type argument 'Class<Object?>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
 //  - 'Object' is from 'raya:core'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 //   new F(); // Error
 //       ^
-// pkg/front_end/testcases/general/bounds_instances.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_instances.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class1;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_instances.dart:24:7: Error: Inferred type argument 'Class<Object?>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
+// pkg/front_end/testcases/general/bounds_instances.ray:24:7: Error: Inferred type argument 'Class<Object?>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
 //  - 'Object' is from 'raya:core'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 //   new G(); // Error
 //       ^
-// pkg/front_end/testcases/general/bounds_instances.dart:11:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_instances.ray:11:9: Context: This is the type variable whose bound isn't conformed to.
 // class G<X extends Class<X>> {}
 //         ^
 //
-// pkg/front_end/testcases/general/bounds_instances.dart:42:3: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G<X> Function<X extends Class<X>>()'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
-//  - 'G' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
+// pkg/front_end/testcases/general/bounds_instances.ray:42:3: Error: Type argument 'dynamic' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G<X> Function<X extends Class<X>>()'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
+//  - 'G' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   G<dynamic>.new; // Error
 //   ^
 //
-// pkg/front_end/testcases/general/bounds_instances.dart:43:3: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G<X> Function<X extends Class<X>>()'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
-//  - 'G' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
+// pkg/front_end/testcases/general/bounds_instances.ray:43:3: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G<X> Function<X extends Class<X>>()'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
+//  - 'G' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   G<Class>.new; // Error
 //   ^
 //
-// pkg/front_end/testcases/general/bounds_instances.dart:44:3: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G<X> Function<X extends Class<X>>()'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
-//  - 'G' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
+// pkg/front_end/testcases/general/bounds_instances.ray:44:3: Error: Type argument 'Class<dynamic>' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G<X> Function<X extends Class<X>>()'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
+//  - 'G' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   G<Class<dynamic>>.new; // Error
 //   ^
 //
-// pkg/front_end/testcases/general/bounds_instances.dart:47:3: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G<X> Function<X extends Class<X>>()'.
+// pkg/front_end/testcases/general/bounds_instances.ray:47:3: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G<X> Function<X extends Class<X>>()'.
 //  - 'Object' is from 'raya:core'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
-//  - 'G' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
+//  - 'G' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   G<Object>.new; // Error
 //   ^
 //
-// pkg/front_end/testcases/general/bounds_instances.dart:48:3: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G<X> Function<X extends Class<X>>()'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
-//  - 'G' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
+// pkg/front_end/testcases/general/bounds_instances.ray:48:3: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G<X> Function<X extends Class<X>>()'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
+//  - 'G' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   G<int>.new; // Error
 //   ^
 //
-// pkg/front_end/testcases/general/bounds_instances.dart:39:3: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+// pkg/front_end/testcases/general/bounds_instances.ray:39:3: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
 //  - 'Object' is from 'raya:core'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   F<Object>.new; // Error
 //   ^
-// pkg/front_end/testcases/general/bounds_instances.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_instances.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class1;
 //           ^
 //
-// pkg/front_end/testcases/general/bounds_instances.dart:40:3: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.dart'.
+// pkg/front_end/testcases/general/bounds_instances.ray:40:3: Error: Type argument 'int' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/bounds_instances.ray'.
 // Try changing type arguments so that they conform to the bounds.
 //   F<int>.new; // Error
 //   ^
-// pkg/front_end/testcases/general/bounds_instances.dart:9:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_instances.ray:9:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef F<X extends Class<X>> = Class1;
 //           ^
 //

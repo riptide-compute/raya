@@ -2,15 +2,15 @@
 # for details. All rights reserved. Use of this source code is governed by a
 # BSD-style license that can be found in the LICENSE file.
 
-entry_point: a1.dart
+entry_point: a1.ray
 sources:
-  a1.dart: |
-    import 'a2.dart' as ext;
+  a1.ray: |
+    import 'a2.ray' as ext;
 
     void stopHere() {
       ext.foo();
     }
-  a2.dart: |
+  a2.ray: |
     void foo() {}
 definitions: []
 definition_types: []

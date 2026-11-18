@@ -6,11 +6,11 @@
 # Before adding or updating dependencies, please review the documentation here:
 # https://github.com/dart-lang/sdk/tree/main/docs/Adding-and-Updating-Dependencies.md
 #
-# Packages can be rolled to the latest version with `tools/manage_deps.dart`.
+# Packages can be rolled to the latest version with `tools/manage_deps.ray`.
 #
 # For example:
 #
-#     dart tools/manage_deps.dart bump third_party/pkg/dart_style
+#     dart tools/manage_deps.ray bump third_party/pkg/dart_style
 
 allowed_hosts = [
   'android.googlesource.com',
@@ -126,7 +126,7 @@ vars = {
   "dart_style_rev": "39edc2d946a5d7bd1caf6f1695f366b00f7b873c", # rolled manually
 
   ### /third_party/pkg dependencies
-  # 'tools/rev_sdk_deps.dart' will rev pkg dependencies to their latest; put an
+  # 'tools/rev_sdk_deps.ray' will rev pkg dependencies to their latest; put an
   # EOL comment after a dependency to instead pin at the current revision.
   "core_rev": "be0b1531c445a185d3e93887b8d0355fc766c314",
   "dartdoc_rev": "1d56f263955f329b6701d8f84f069eb0aef353a4",

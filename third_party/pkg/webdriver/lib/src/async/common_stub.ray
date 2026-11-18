@@ -1,0 +1,6 @@
+import '../../sync_core.ray' as sync_core;
+import 'web_driver.ray';
+
+/// Returns a [sync_core.WebDriver] with the same URI + session ID.
+sync_core.WebDriver createSyncWebDriver(WebDriver driver) =>
+    throw 'Not implemented';

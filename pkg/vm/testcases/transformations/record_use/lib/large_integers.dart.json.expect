@@ -64,7 +64,7 @@
           "name": "someStaticMethod"
         }
       ],
-      "uri": "package:record_use_test/large_integers.dart"
+      "uri": "package:record_use_test/large_integers.ray"
     }
   ],
   "loading_units": [

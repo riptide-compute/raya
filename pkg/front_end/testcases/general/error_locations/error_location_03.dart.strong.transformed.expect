@@ -1,11 +1,11 @@
 library;
 import self as self;
-import "error_location_03_lib1.dart" as err;
+import "error_location_03_lib1.ray" as err;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///error_location_03_lib1.dart";
-import "org-dartlang-testcase:///error_location_03_lib2.dart";
-import "org-dartlang-testcase:///error_location_03_lib3.dart";
+import "org-dartlang-testcase:///error_location_03_lib1.ray";
+import "org-dartlang-testcase:///error_location_03_lib2.ray";
+import "org-dartlang-testcase:///error_location_03_lib3.ray";
 
 static method main() → dynamic {
   err::foo();
@@ -30,20 +30,20 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/error_locations/error_location_03_lib2.dart:7:24: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/error_locations/error_location_03_lib2.ray:7:24: Error: Constant evaluation error:
 // const fooField = const Foo(0);
 //                        ^
-// pkg/front_end/testcases/general/error_locations/error_location_03_lib1.dart:6:31: Context: This assertion failed.
+// pkg/front_end/testcases/general/error_locations/error_location_03_lib1.ray:6:31: Context: This assertion failed.
 //   const Foo(int i) : assert(i > 0);
 //                               ^
-// pkg/front_end/testcases/general/error_locations/error_location_03_lib2.dart:7:7: Context: While analyzing:
+// pkg/front_end/testcases/general/error_locations/error_location_03_lib2.ray:7:7: Context: While analyzing:
 // const fooField = const Foo(0);
 //       ^
 //
 import self as self2;
-import "error_location_03_lib1.dart" as err;
+import "error_location_03_lib1.ray" as err;
 
-import "org-dartlang-testcase:///error_location_03_lib1.dart";
+import "org-dartlang-testcase:///error_location_03_lib1.ray";
 
 static const field err::Foo fooField = invalid-expression "This assertion failed.";
 
@@ -51,28 +51,28 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/error_locations/error_location_03_lib3.dart:7:25: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/error_locations/error_location_03_lib3.ray:7:25: Error: Constant evaluation error:
 // const fooField2 = const Foo(0);
 //                         ^
-// pkg/front_end/testcases/general/error_locations/error_location_03_lib1.dart:6:31: Context: This assertion failed.
+// pkg/front_end/testcases/general/error_locations/error_location_03_lib1.ray:6:31: Context: This assertion failed.
 //   const Foo(int i) : assert(i > 0);
 //                               ^
-// pkg/front_end/testcases/general/error_locations/error_location_03_lib3.dart:7:7: Context: While analyzing:
+// pkg/front_end/testcases/general/error_locations/error_location_03_lib3.ray:7:7: Context: While analyzing:
 // const fooField2 = const Foo(0);
 //       ^
 //
 import self as self3;
-import "error_location_03_lib1.dart" as err;
+import "error_location_03_lib1.ray" as err;
 
-import "org-dartlang-testcase:///error_location_03_lib1.dart";
+import "org-dartlang-testcase:///error_location_03_lib1.ray";
 
 static const field err::Foo fooField2 = invalid-expression "This assertion failed.";
 
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///error_location_03_lib2.dart:
-- Foo. (from org-dartlang-testcase:///error_location_03_lib1.dart:6:9)
+org-dartlang-testcase:///error_location_03_lib2.ray:
+- Foo. (from org-dartlang-testcase:///error_location_03_lib1.ray:6:9)
 
-org-dartlang-testcase:///error_location_03_lib3.dart:
-- Foo. (from org-dartlang-testcase:///error_location_03_lib1.dart:6:9)
+org-dartlang-testcase:///error_location_03_lib3.ray:
+- Foo. (from org-dartlang-testcase:///error_location_03_lib1.ray:6:9)

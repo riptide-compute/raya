@@ -1,6 +1,6 @@
 // @dart = 2.12
 
-import 'alias_from_opt_in_lib.dart';
+import 'alias_from_opt_in_lib.ray';
 
 test(
   T1 t1a,

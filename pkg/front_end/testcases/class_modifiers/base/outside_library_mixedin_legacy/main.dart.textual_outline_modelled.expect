@@ -1,6 +1,6 @@
 // @dart = 2.19
 
-import 'main_lib.dart';
+import 'main_lib.ray';
 
 abstract class AbstractWithAbstractBaseMixinClass with AbstractBaseMixinClass {}
 

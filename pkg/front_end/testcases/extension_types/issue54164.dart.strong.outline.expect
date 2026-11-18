@@ -1,9 +1,9 @@
 library;
 import self as self;
-import "issue54164_lib.dart" as iss;
+import "issue54164_lib.ray" as iss;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///issue54164_lib.dart" as a;
+import "org-dartlang-testcase:///issue54164_lib.ray" as a;
 
 class B<A extends iss::A> extends core::Object {
   synthetic constructor •() → self::B<self::B::A>

@@ -19,17 +19,17 @@ class Bound extends core::Object {
   synthetic constructor •() → self2::Bound
     ;
 }
-@/* from org-dartlang-testcase:///patch_lib.dart */ _in::patch
+@/* from org-dartlang-testcase:///patch_lib.ray */ _in::patch
 class Class<T extends self2::Bound> extends core::Object {
   synthetic constructor •() → self2::Class<self2::Class::T>
     ;
   @_in::patch
-  method /* from org-dartlang-testcase:///patch_lib.dart */ method<T extends self2::Bound>() → void
+  method /* from org-dartlang-testcase:///patch_lib.ray */ method<T extends self2::Bound>() → void
     ;
 }
 
 
 Extra constant evaluation status:
-Evaluated: FileUriExpression @ org-dartlang-testcase:///patch_lib.dart:8:1 -> InstanceConstant(const _Patch{})
-Evaluated: StaticGet @ org-dartlang-testcase:///patch_lib.dart:10:4 -> InstanceConstant(const _Patch{})
+Evaluated: FileUriExpression @ org-dartlang-testcase:///patch_lib.ray:8:1 -> InstanceConstant(const _Patch{})
+Evaluated: StaticGet @ org-dartlang-testcase:///patch_lib.ray:10:4 -> InstanceConstant(const _Patch{})
 Extra constant evaluation: evaluated: 2, effectively constant: 2

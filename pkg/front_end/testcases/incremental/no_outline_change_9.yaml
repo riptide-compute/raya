@@ -7,36 +7,36 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "lib.dart";
+      main.ray: |
+        import "lib.ray";
 
         main() {
           libMethod();
           libPartMethod();
         }
-      lib.dart: |
-        part "libpart.dart";
+      lib.ray: |
+        part "libpart.ray";
 
         libMethod() {
           print("libMethod");
         }
-      libpart.dart: |
-        part of "lib.dart";
+      libpart.ray: |
+        part of "lib.ray";
 
         libPartMethod() {
           print("libPartMethod");
         }
     expectedLibraryCount: 2
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - lib.dart
+      - lib.ray
     sources:
-      lib.dart: |
-        part "libpart.dart";
+      lib.ray: |
+        part "libpart.ray";
 
         libMethod() {
           print("libMethod!");

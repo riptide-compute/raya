@@ -2,158 +2,158 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:5:1: Error: Can't have modifier 'abstract' here.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:5:1: Error: Can't have modifier 'abstract' here.
 // Try removing 'abstract'.
 // abstract int topLevelField;
 // ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:7:1: Error: Can't have modifier 'abstract' here.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:7:1: Error: Can't have modifier 'abstract' here.
 // Try removing 'abstract'.
 // abstract final int finalTopLevelField = 0;
 // ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:9:1: Error: Can't have modifier 'abstract' here.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:9:1: Error: Can't have modifier 'abstract' here.
 // Try removing 'abstract'.
 // abstract const int constField = 0;
 // ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:20:3: Error: Static fields can't be declared 'abstract'.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:20:3: Error: Static fields can't be declared 'abstract'.
 // Try removing the 'abstract' or 'static' keyword.
 //   abstract static int staticField;
 //   ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:22:3: Error: Static fields can't be declared 'abstract'.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:22:3: Error: Static fields can't be declared 'abstract'.
 // Try removing the 'abstract' or 'static' keyword.
 //   abstract static final int finalStaticField;
 //   ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:24:3: Error: Abstract fields cannot be late.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:24:3: Error: Abstract fields cannot be late.
 // Try removing the 'abstract' or 'late' keyword.
 //   abstract late int lateInstanceField;
 //   ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:26:12: Error: Fields can't be declared both 'abstract' and 'external'.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:26:12: Error: Fields can't be declared both 'abstract' and 'external'.
 // Try removing the 'abstract' or 'external' keyword.
 //   external abstract int externalInstanceField1;
 //            ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:28:12: Error: Fields can't be declared both 'abstract' and 'external'.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:28:12: Error: Fields can't be declared both 'abstract' and 'external'.
 // Try removing the 'abstract' or 'external' keyword.
 //   external abstract final int externalFinalInstanceField1;
 //            ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:30:12: Error: Fields can't be declared both 'abstract' and 'external'.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:30:12: Error: Fields can't be declared both 'abstract' and 'external'.
 // Try removing the 'abstract' or 'external' keyword.
 //   external abstract covariant num externalCovariantInstanceField1;
 //            ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:32:3: Error: Fields can't be declared both 'abstract' and 'external'.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:32:3: Error: Fields can't be declared both 'abstract' and 'external'.
 // Try removing the 'abstract' or 'external' keyword.
 //   abstract external int externalInstanceField2;
 //   ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:34:3: Error: Fields can't be declared both 'abstract' and 'external'.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:34:3: Error: Fields can't be declared both 'abstract' and 'external'.
 // Try removing the 'abstract' or 'external' keyword.
 //   abstract external final int externalFinalInstanceField2;
 //   ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:36:3: Error: Fields can't be declared both 'abstract' and 'external'.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:36:3: Error: Fields can't be declared both 'abstract' and 'external'.
 // Try removing the 'abstract' or 'external' keyword.
 //   abstract external covariant num externalCovariantInstanceField2;
 //   ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:38:12: Error: Fields can't be declared both 'abstract' and 'external'.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:38:12: Error: Fields can't be declared both 'abstract' and 'external'.
 // Try removing the 'abstract' or 'external' keyword.
 //   external abstract late int externalLateInstanceField;
 //            ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:38:12: Error: Abstract fields cannot be late.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:38:12: Error: Abstract fields cannot be late.
 // Try removing the 'abstract' or 'late' keyword.
 //   external abstract late int externalLateInstanceField;
 //            ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:42:3: Error: Static fields can't be declared 'abstract'.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:42:3: Error: Static fields can't be declared 'abstract'.
 // Try removing the 'abstract' or 'static' keyword.
 //   abstract static int staticField;
 //   ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:44:3: Error: Static fields can't be declared 'abstract'.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:44:3: Error: Static fields can't be declared 'abstract'.
 // Try removing the 'abstract' or 'static' keyword.
 //   abstract static final int finalStaticField;
 //   ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:46:12: Error: Fields can't be declared both 'abstract' and 'external'.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:46:12: Error: Fields can't be declared both 'abstract' and 'external'.
 // Try removing the 'abstract' or 'external' keyword.
 //   external abstract int externalInstanceField;
 //            ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:48:12: Error: Fields can't be declared both 'abstract' and 'external'.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:48:12: Error: Fields can't be declared both 'abstract' and 'external'.
 // Try removing the 'abstract' or 'external' keyword.
 //   external abstract final int externalFinalInstanceField;
 //            ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:50:12: Error: Fields can't be declared both 'abstract' and 'external'.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:50:12: Error: Fields can't be declared both 'abstract' and 'external'.
 // Try removing the 'abstract' or 'external' keyword.
 //   external abstract covariant num externalCovariantInstanceField;
 //            ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:55:16: Error: Extension fields can't be declared 'abstract'.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:55:16: Error: Extension fields can't be declared 'abstract'.
 // Try removing the 'abstract' keyword.
 //   abstract int extensionInstanceField;
 //                ^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:55:16: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:55:16: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   abstract int extensionInstanceField;
 //                ^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:56:22: Error: Extension fields can't be declared 'abstract'.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:56:22: Error: Extension fields can't be declared 'abstract'.
 // Try removing the 'abstract' keyword.
 //   abstract final int finalExtensionInstanceField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:56:22: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:56:22: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   abstract final int finalExtensionInstanceField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:57:23: Error: Extension fields can't be declared 'abstract'.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:57:23: Error: Extension fields can't be declared 'abstract'.
 // Try removing the 'abstract' keyword.
 //   abstract static int extensionStaticField = 0;
 //                       ^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:57:3: Error: Static fields can't be declared 'abstract'.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:57:3: Error: Static fields can't be declared 'abstract'.
 // Try removing the 'abstract' or 'static' keyword.
 //   abstract static int extensionStaticField = 0;
 //   ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:58:29: Error: Extension fields can't be declared 'abstract'.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:58:29: Error: Extension fields can't be declared 'abstract'.
 // Try removing the 'abstract' keyword.
 //   abstract static final int finalExtensionStaticField = 0;
 //                             ^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:58:3: Error: Static fields can't be declared 'abstract'.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:58:3: Error: Static fields can't be declared 'abstract'.
 // Try removing the 'abstract' or 'static' keyword.
 //   abstract static final int finalExtensionStaticField = 0;
 //   ^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:5:14: Error: Field 'topLevelField' should be initialized because its type 'int' doesn't allow null.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:5:14: Error: Field 'topLevelField' should be initialized because its type 'int' doesn't allow null.
 // abstract int topLevelField;
 //              ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:20:23: Error: Field 'staticField' should be initialized because its type 'int' doesn't allow null.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:20:23: Error: Field 'staticField' should be initialized because its type 'int' doesn't allow null.
 //   abstract static int staticField;
 //                       ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:22:29: Error: Field 'finalStaticField' should be initialized because its type 'int' doesn't allow null.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:22:29: Error: Field 'finalStaticField' should be initialized because its type 'int' doesn't allow null.
 //   abstract static final int finalStaticField;
 //                             ^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:42:23: Error: Field 'staticField' should be initialized because its type 'int' doesn't allow null.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:42:23: Error: Field 'staticField' should be initialized because its type 'int' doesn't allow null.
 //   abstract static int staticField;
 //                       ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/abstract_field_errors.dart:44:29: Error: Field 'finalStaticField' should be initialized because its type 'int' doesn't allow null.
+// pkg/front_end/testcases/nnbd/abstract_field_errors.ray:44:29: Error: Field 'finalStaticField' should be initialized because its type 'int' doesn't allow null.
 //   abstract static final int finalStaticField;
 //                             ^^^^^^^^^^^^^^^^
 //

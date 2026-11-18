@@ -2,7 +2,7 @@ library test;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/inference/dynamic_methods.dart:14:33: Error: 'hashCode' isn't a function or method and can't be invoked.
+// pkg/front_end/testcases/inference/dynamic_methods.ray:14:33: Error: 'hashCode' isn't a function or method and can't be invoked.
 //   var call_hashCode = d.hashCode();
 //                                 ^^^^...
 //
@@ -19,7 +19,7 @@ class Foo extends core::Object {
 static method test() → dynamic {
   dynamic d = new self::Foo::•();
   core::int get_hashCode = d.{core::Object::hashCode}{<object>}.{core::int};
-  dynamic call_hashCode = invalid-expression "pkg/front_end/testcases/inference/dynamic_methods.dart:14:33: Error: 'hashCode' isn't a function or method and can't be invoked.
+  dynamic call_hashCode = invalid-expression "pkg/front_end/testcases/inference/dynamic_methods.ray:14:33: Error: 'hashCode' isn't a function or method and can't be invoked.
   var call_hashCode = d.hashCode();
                                 ^^^^..." in d.{core::Object::hashCode}{<object>}.{core::int}{<unresolved>}.call();
   core::String call_toString = d.{core::Object::toString}{<object>}.(){() → core::String};

@@ -2,12 +2,12 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/primary_constructors/mixin_class_constructor.dart:14:3: Error: Classes with primary constructors can't have non-redirecting generative constructors.
+// pkg/front_end/testcases/primary_constructors/mixin_class_constructor.ray:14:3: Error: Classes with primary constructors can't have non-redirecting generative constructors.
 // Try making the constructor redirect to the primary constructor, or remove the primary constructor.
 //   Class4.named(); // Error
 //   ^
 //
-// pkg/front_end/testcases/primary_constructors/mixin_class_constructor.dart:18:3: Error: Classes with primary constructors can't have non-redirecting generative constructors.
+// pkg/front_end/testcases/primary_constructors/mixin_class_constructor.ray:18:3: Error: Classes with primary constructors can't have non-redirecting generative constructors.
 // Try making the constructor redirect to the primary constructor, or remove the primary constructor.
 //   Class5(); // Error
 //   ^

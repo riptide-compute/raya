@@ -58,7 +58,7 @@ function unregisterDevToolsServiceWorker() {
 
 // This query parameter must match the String value specified by
 // `DevToolsQueryParameters.compilerKey`. See
-// devtools/packages/devtools_app/lib/src/shared/query_parameters.dart
+// devtools/packages/devtools_app/lib/src/shared/query_parameters.ray
 const compilerQueryParameterKey = 'compiler';
 
 // Returns the value for the given search param.

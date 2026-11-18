@@ -1,0 +1,8 @@
+import "test5.ray";
+export "test5.ray";
+
+class Qux3<E> {
+  Qux4? foo() {}
+}
+
+class Qux4<E> {}

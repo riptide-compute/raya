@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/dart2js/abstract_tear_off.dart:15:9: Error: Constructors on abstract classes can't be torn off.
+// pkg/front_end/testcases/dart2js/abstract_tear_off.ray:15:9: Error: Constructors on abstract classes can't be torn off.
 //   Class.new; // Error
 //         ^^^
 //
-// pkg/front_end/testcases/dart2js/abstract_tear_off.dart:17:5: Error: Constructors on abstract classes can't be torn off.
+// pkg/front_end/testcases/dart2js/abstract_tear_off.ray:17:5: Error: Constructors on abstract classes can't be torn off.
 //   F.new; // Error
 //     ^^^
 //
@@ -31,11 +31,11 @@ class ClassImpl extends core::Object implements self::Class {
     return new self::ClassImpl::•();
 }
 static method test() → dynamic {
-  invalid-expression "pkg/front_end/testcases/dart2js/abstract_tear_off.dart:15:9: Error: Constructors on abstract classes can't be torn off.
+  invalid-expression "pkg/front_end/testcases/dart2js/abstract_tear_off.ray:15:9: Error: Constructors on abstract classes can't be torn off.
   Class.new; // Error
         ^^^";
   #C1;
-  invalid-expression "pkg/front_end/testcases/dart2js/abstract_tear_off.dart:17:5: Error: Constructors on abstract classes can't be torn off.
+  invalid-expression "pkg/front_end/testcases/dart2js/abstract_tear_off.ray:17:5: Error: Constructors on abstract classes can't be torn off.
   F.new; // Error
     ^^^";
   #C2;

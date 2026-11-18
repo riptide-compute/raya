@@ -1,0 +1,19 @@
+// Copyright (c) 2014, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import 'analysis/test_all.ray' as analysis;
+import 'ast/test_all.ray' as ast;
+import 'element/test_all.ray' as element;
+import 'sdk/test_all.ray' as sdk;
+
+main() {
+  defineReflectiveSuite(() {
+    analysis.main();
+    ast.main();
+    element.main();
+    sdk.main();
+  }, name: 'dart');
+}

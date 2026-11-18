@@ -2,10 +2,10 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/getter_setter_error/pre_feature/declared_index.dart:10:12: Error: The type 'int' of the inherited field '_Enum.index' is not a subtype of the type 'String' of the setter 'E.index'.
+// pkg/front_end/testcases/getter_setter_error/pre_feature/declared_index.ray:10:12: Error: The type 'int' of the inherited field '_Enum.index' is not a subtype of the type 'String' of the setter 'E.index'.
 //   void set index(String value) {} // Error.
 //            ^^^^^
-// sdk/lib/core/enum.dart:*: Context: This is the declaration of the field '_Enum.index'.
+// sdk/lib/core/enum.ray:*: Context: This is the declaration of the field '_Enum.index'.
 //   final int index;
 //             ^^^^^
 //
@@ -26,6 +26,6 @@ class E extends core::_Enum /*isEnum*/  {
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///declared_index.dart:8:3 -> InstanceConstant(const E{_Enum.index: 0, _Enum._name: "element"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///declared_index.dart:7:6 -> ListConstant(const <E>[const E{_Enum.index: 0, _Enum._name: "element"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///declared_index.ray:8:3 -> InstanceConstant(const E{_Enum.index: 0, _Enum._name: "element"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///declared_index.ray:7:6 -> ListConstant(const <E>[const E{_Enum.index: 0, _Enum._name: "element"}])
 Extra constant evaluation: evaluated: 7, effectively constant: 2

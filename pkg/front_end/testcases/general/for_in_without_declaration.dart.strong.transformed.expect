@@ -2,54 +2,54 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/for_in_without_declaration.dart:32:10: Error: Expected an identifier, but got 'super'.
+// pkg/front_end/testcases/general/for_in_without_declaration.ray:32:10: Error: Expected an identifier, but got 'super'.
 // Try inserting an identifier before 'super'.
 //     for (super.superInstanceField in []) {}
 //          ^^^^^
 //
-// pkg/front_end/testcases/general/for_in_without_declaration.dart:33:10: Error: Expected an identifier, but got 'super'.
+// pkg/front_end/testcases/general/for_in_without_declaration.ray:33:10: Error: Expected an identifier, but got 'super'.
 // Try inserting an identifier before 'super'.
 //     for (super.untypedSuperInstanceField in []) {}
 //          ^^^^^
 //
-// pkg/front_end/testcases/general/for_in_without_declaration.dart:35:11: Error: Unexpected token '.'.
+// pkg/front_end/testcases/general/for_in_without_declaration.ray:35:11: Error: Unexpected token '.'.
 //     for (c.instanceField in []) {}
 //           ^
 //
-// pkg/front_end/testcases/general/for_in_without_declaration.dart:36:11: Error: Unexpected token '.'.
+// pkg/front_end/testcases/general/for_in_without_declaration.ray:36:11: Error: Unexpected token '.'.
 //     for (c.untypedSuperInstanceField in []) {}
 //           ^
 //
-// pkg/front_end/testcases/general/for_in_without_declaration.dart:38:20: Error: Unexpected token '.'.
+// pkg/front_end/testcases/general/for_in_without_declaration.ray:38:20: Error: Unexpected token '.'.
 //     for (unresolved.foo in []) {}
 //                    ^
 //
-// pkg/front_end/testcases/general/for_in_without_declaration.dart:39:11: Error: Unexpected token '.'.
+// pkg/front_end/testcases/general/for_in_without_declaration.ray:39:11: Error: Unexpected token '.'.
 //     for (c.unresolved in []) {}
 //           ^
 //
-// pkg/front_end/testcases/general/for_in_without_declaration.dart:40:14: Error: Unexpected token '('.
+// pkg/front_end/testcases/general/for_in_without_declaration.ray:40:14: Error: Unexpected token '('.
 //     for (main() in []) {}
 //              ^
 //
-// pkg/front_end/testcases/general/for_in_without_declaration.dart:40:10: Error: Can't assign to this, so it can't be used in a for-in loop.
+// pkg/front_end/testcases/general/for_in_without_declaration.ray:40:10: Error: Can't assign to this, so it can't be used in a for-in loop.
 //     for (main() in []) {}
 //          ^^^^
 //
-// pkg/front_end/testcases/general/for_in_without_declaration.dart:41:15: Error: Unexpected token ','.
+// pkg/front_end/testcases/general/for_in_without_declaration.ray:41:15: Error: Unexpected token ','.
 //     for (var x, y in <int>[]) {
 //               ^
 //
-// pkg/front_end/testcases/general/for_in_without_declaration.dart:41:10: Error: A for-in loop can't have more than one loop variable.
+// pkg/front_end/testcases/general/for_in_without_declaration.ray:41:10: Error: A for-in loop can't have more than one loop variable.
 //     for (var x, y in <int>[]) {
 //          ^^^
 //
-// pkg/front_end/testcases/general/for_in_without_declaration.dart:46:10: Error: Can't assign to the const variable 'constant'.
+// pkg/front_end/testcases/general/for_in_without_declaration.ray:46:10: Error: Can't assign to the const variable 'constant'.
 //     for (constant in []) {}
 //          ^^^^^^^^
 //
-// pkg/front_end/testcases/general/for_in_without_declaration.dart:37:10: Error: The setter 'unresolved' isn't defined for the type 'C'.
-//  - 'C' is from 'pkg/front_end/testcases/general/for_in_without_declaration.dart'.
+// pkg/front_end/testcases/general/for_in_without_declaration.ray:37:10: Error: The setter 'unresolved' isn't defined for the type 'C'.
+//  - 'C' is from 'pkg/front_end/testcases/general/for_in_without_declaration.ray'.
 // Try correcting the name to the name of an existing setter, or defining a setter or field named 'unresolved'.
 //     for (unresolved in []) {}
 //          ^^^^^^^^^^
@@ -152,7 +152,7 @@ class C extends self::Super {
       for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
         final dynamic #t9 = :sync-for-iterator.{core::Iterator::current}{dynamic};
         {
-          invalid-expression "pkg/front_end/testcases/general/for_in_without_declaration.dart:32:16: Error: The element in a for-in loop must be an identifier or a local variable declaration.
+          invalid-expression "pkg/front_end/testcases/general/for_in_without_declaration.ray:32:16: Error: The element in a for-in loop must be an identifier or a local variable declaration.
 Try using an existing variable or a variable declaration.
     for (super.superInstanceField in []) {}
                ^";
@@ -164,7 +164,7 @@ Try using an existing variable or a variable declaration.
       for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
         final dynamic #t10 = :sync-for-iterator.{core::Iterator::current}{dynamic};
         {
-          invalid-expression "pkg/front_end/testcases/general/for_in_without_declaration.dart:33:16: Error: The element in a for-in loop must be an identifier or a local variable declaration.
+          invalid-expression "pkg/front_end/testcases/general/for_in_without_declaration.ray:33:16: Error: The element in a for-in loop must be an identifier or a local variable declaration.
 Try using an existing variable or a variable declaration.
     for (super.untypedSuperInstanceField in []) {}
                ^";
@@ -177,7 +177,7 @@ Try using an existing variable or a variable declaration.
       for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
         final dynamic #t11 = :sync-for-iterator.{core::Iterator::current}{dynamic};
         {
-          invalid-expression "pkg/front_end/testcases/general/for_in_without_declaration.dart:35:12: Error: The element in a for-in loop must be an identifier or a local variable declaration.
+          invalid-expression "pkg/front_end/testcases/general/for_in_without_declaration.ray:35:12: Error: The element in a for-in loop must be an identifier or a local variable declaration.
 Try using an existing variable or a variable declaration.
     for (c.instanceField in []) {}
            ^";
@@ -189,7 +189,7 @@ Try using an existing variable or a variable declaration.
       for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
         final dynamic #t12 = :sync-for-iterator.{core::Iterator::current}{dynamic};
         {
-          invalid-expression "pkg/front_end/testcases/general/for_in_without_declaration.dart:36:12: Error: The element in a for-in loop must be an identifier or a local variable declaration.
+          invalid-expression "pkg/front_end/testcases/general/for_in_without_declaration.ray:36:12: Error: The element in a for-in loop must be an identifier or a local variable declaration.
 Try using an existing variable or a variable declaration.
     for (c.untypedSuperInstanceField in []) {}
            ^";
@@ -201,8 +201,8 @@ Try using an existing variable or a variable declaration.
       for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
         final dynamic #t13 = :sync-for-iterator.{core::Iterator::current}{dynamic};
         {
-          invalid-expression "pkg/front_end/testcases/general/for_in_without_declaration.dart:37:10: Error: The setter 'unresolved' isn't defined for the type 'C'.
- - 'C' is from 'pkg/front_end/testcases/general/for_in_without_declaration.dart'.
+          invalid-expression "pkg/front_end/testcases/general/for_in_without_declaration.ray:37:10: Error: The setter 'unresolved' isn't defined for the type 'C'.
+ - 'C' is from 'pkg/front_end/testcases/general/for_in_without_declaration.ray'.
 Try correcting the name to the name of an existing setter, or defining a setter or field named 'unresolved'.
     for (unresolved in []) {}
          ^^^^^^^^^^" in this.{<unresolved>}unresolved = #t13;
@@ -214,7 +214,7 @@ Try correcting the name to the name of an existing setter, or defining a setter 
       for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
         final dynamic #t14 = :sync-for-iterator.{core::Iterator::current}{dynamic};
         {
-          invalid-expression "pkg/front_end/testcases/general/for_in_without_declaration.dart:38:21: Error: The element in a for-in loop must be an identifier or a local variable declaration.
+          invalid-expression "pkg/front_end/testcases/general/for_in_without_declaration.ray:38:21: Error: The element in a for-in loop must be an identifier or a local variable declaration.
 Try using an existing variable or a variable declaration.
     for (unresolved.foo in []) {}
                     ^";
@@ -226,7 +226,7 @@ Try using an existing variable or a variable declaration.
       for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
         final dynamic #t15 = :sync-for-iterator.{core::Iterator::current}{dynamic};
         {
-          invalid-expression "pkg/front_end/testcases/general/for_in_without_declaration.dart:39:12: Error: The element in a for-in loop must be an identifier or a local variable declaration.
+          invalid-expression "pkg/front_end/testcases/general/for_in_without_declaration.ray:39:12: Error: The element in a for-in loop must be an identifier or a local variable declaration.
 Try using an existing variable or a variable declaration.
     for (c.unresolved in []) {}
            ^";
@@ -234,7 +234,7 @@ Try using an existing variable or a variable declaration.
       }
     }
     {
-      invalid-expression "pkg/front_end/testcases/general/for_in_without_declaration.dart:40:10: Error: Can't assign to this, so it can't be used in a for-in loop.
+      invalid-expression "pkg/front_end/testcases/general/for_in_without_declaration.ray:40:10: Error: Can't assign to this, so it can't be used in a for-in loop.
     for (main() in []) {}
          ^^^^";
       {
@@ -248,7 +248,7 @@ Try using an existing variable or a variable declaration.
       }
     }
     {
-      invalid-expression "pkg/front_end/testcases/general/for_in_without_declaration.dart:41:10: Error: A for-in loop can't have more than one loop variable.
+      invalid-expression "pkg/front_end/testcases/general/for_in_without_declaration.ray:41:10: Error: A for-in loop can't have more than one loop variable.
     for (var x, y in <int>[]) {
          ^^^";
       {
@@ -270,7 +270,7 @@ Try using an existing variable or a variable declaration.
       for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
         final dynamic #t18 = :sync-for-iterator.{core::Iterator::current}{dynamic};
         {
-          invalid-expression "pkg/front_end/testcases/general/for_in_without_declaration.dart:46:10: Error: Can't assign to the const variable 'constant'.
+          invalid-expression "pkg/front_end/testcases/general/for_in_without_declaration.ray:46:10: Error: Can't assign to the const variable 'constant'.
     for (constant in []) {}
          ^^^^^^^^";
         }

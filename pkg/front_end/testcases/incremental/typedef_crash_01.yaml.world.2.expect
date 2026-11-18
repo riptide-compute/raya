@@ -1,11 +1,11 @@
 main = main::main;
-library from "org-dartlang-test:///lib.dart" as lib {
+library from "org-dartlang-test:///lib.ray" as lib {
 
   typedef F<unrelated T extends dart.core::Object? = dynamic> = () → dynamic;
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///lib.dart";
+  import "org-dartlang-test:///lib.ray";
 
   typedef G<unrelated T extends dart.core::Object? = dynamic> = (() → dynamic) → dynamic;
   static method main() → dynamic {

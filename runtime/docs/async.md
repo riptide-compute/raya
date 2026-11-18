@@ -45,7 +45,7 @@ suspensions of the same function.
 For the declaration of SuspendState see [object.h](https://github.com/dart-lang/sdk/blob/main/runtime/vm/object.h#:~:text=class%20SuspendState),
 UntaggedSuspendState is declared in [raw_object.h](https://github.com/dart-lang/sdk/blob/main/runtime/vm/raw_object.h#:~:text=class%20UntaggedSuspendState).
 
-There is also a corresponding Dart class `_SuspendState`, declared in [async_patch.dart](https://github.com/dart-lang/sdk/blob/main/sdk/lib/_internal/vm/lib/async_patch.dart#:~:text=class%20_SuspendState).
+There is also a corresponding Dart class `_SuspendState`, declared in [async_patch.ray](https://github.com/dart-lang/sdk/blob/main/sdk/lib/_internal/vm/lib/async_patch.dart#:~:text=class%20_SuspendState).
 It contains Dart methods which are used to customize implementation for a particular kind of
 suspendable function.
 
@@ -227,7 +227,7 @@ When compiling suspendable functions, the following IL instructions are used:
 
 ## Async functions
 
-See [async_patch.dart](https://github.com/dart-lang/sdk/blob/main/sdk/lib/_internal/vm/lib/async_patch.dart) for the corresponding Dart source code.
+See [async_patch.ray](https://github.com/dart-lang/sdk/blob/main/sdk/lib/_internal/vm/lib/async_patch.ray) for the corresponding Dart source code.
 
 Async functions use the following customized stubs:
 
@@ -327,7 +327,7 @@ Awaited Future is completed
 
 ## Async* functions
 
-See [async_patch.dart](https://github.com/dart-lang/sdk/blob/main/sdk/lib/_internal/vm/lib/async_patch.dart)
+See [async_patch.ray](https://github.com/dart-lang/sdk/blob/main/sdk/lib/_internal/vm/lib/async_patch.ray)
 for the corresponding Dart source code.
 
 Async* functions use the following customized stubs:
@@ -440,7 +440,7 @@ Micro-task to run async* body
 
 ## Sync* functions
 
-See [async_patch.dart](https://github.com/dart-lang/sdk/blob/main/sdk/lib/_internal/vm/lib/async_patch.dart)
+See [async_patch.ray](https://github.com/dart-lang/sdk/blob/main/sdk/lib/_internal/vm/lib/async_patch.ray)
 for the corresponding Dart source code.
 
 Sync* functions use the following customized stubs:

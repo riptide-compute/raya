@@ -68,9 +68,9 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///issue55152_2.dart:
-- B. (from org-dartlang-testcase:///issue55152_2.dart:16:9)
-- A. (from org-dartlang-testcase:///issue55152_2.dart:6:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- A.named (from org-dartlang-testcase:///issue55152_2.dart:9:9)
-- A.named2 (from org-dartlang-testcase:///issue55152_2.dart:10:9)
+org-dartlang-testcase:///issue55152_2.ray:
+- B. (from org-dartlang-testcase:///issue55152_2.ray:16:9)
+- A. (from org-dartlang-testcase:///issue55152_2.ray:6:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- A.named (from org-dartlang-testcase:///issue55152_2.ray:9:9)
+- A.named2 (from org-dartlang-testcase:///issue55152_2.ray:10:9)

@@ -2,48 +2,48 @@
 ### didn't split and we split at `.` instead.
 >>> (indent 2)
   bool isSdkDir(String dirname) =>
-      new File(path.join(dirname, 'lib', '_internal', 'libraries.dart'))
+      new File(path.join(dirname, 'lib', '_internal', 'libraries.ray'))
       .existsSync();
 <<< 3.7
   bool isSdkDir(String dirname) =>
       new File(
-        path.join(dirname, 'lib', '_internal', 'libraries.dart'),
+        path.join(dirname, 'lib', '_internal', 'libraries.ray'),
       ).existsSync();
 <<< 3.8
   bool isSdkDir(String dirname) => new File(
-    path.join(dirname, 'lib', '_internal', 'libraries.dart'),
+    path.join(dirname, 'lib', '_internal', 'libraries.ray'),
   ).existsSync();
 <<< 3.13
   bool isSdkDir(String dirname) =>
-      new File(path.join(dirname, 'lib', '_internal', 'libraries.dart'))
+      new File(path.join(dirname, 'lib', '_internal', 'libraries.ray'))
           .existsSync();
 >>> (indent 6)
       bool isSdkDir(String dirname) =>
-          new File(path.join(dirname, 'lib', '_internal', 'libraries.dart'))
+          new File(path.join(dirname, 'lib', '_internal', 'libraries.ray'))
           .existsSync();
 <<< 3.7
       bool isSdkDir(String dirname) =>
           new File(
-            path.join(dirname, 'lib', '_internal', 'libraries.dart'),
+            path.join(dirname, 'lib', '_internal', 'libraries.ray'),
           ).existsSync();
 <<< 3.8
       bool isSdkDir(String dirname) => new File(
-        path.join(dirname, 'lib', '_internal', 'libraries.dart'),
+        path.join(dirname, 'lib', '_internal', 'libraries.ray'),
       ).existsSync();
 <<< 3.13
       bool isSdkDir(String dirname) =>
-          new File(path.join(dirname, 'lib', '_internal', 'libraries.dart'))
+          new File(path.join(dirname, 'lib', '_internal', 'libraries.ray'))
               .existsSync();
 >>> (indent 12)
             bool isSdkDir(String dirname) =>
-                new File(path.join(dirname, 'lib', '_internal', 'libraries.dart'))
+                new File(path.join(dirname, 'lib', '_internal', 'libraries.ray'))
                 .existsSync();
 <<< 3.7
             bool isSdkDir(String dirname) =>
                 new File(
-                  path.join(dirname, 'lib', '_internal', 'libraries.dart'),
+                  path.join(dirname, 'lib', '_internal', 'libraries.ray'),
                 ).existsSync();
 <<< 3.8
             bool isSdkDir(String dirname) => new File(
-              path.join(dirname, 'lib', '_internal', 'libraries.dart'),
+              path.join(dirname, 'lib', '_internal', 'libraries.ray'),
             ).existsSync();

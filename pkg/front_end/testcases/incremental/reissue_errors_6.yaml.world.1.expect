@@ -1,9 +1,9 @@
 main = <No Member>;
-library from "org-dartlang-test:///lib.dart" as lib {
+library from "org-dartlang-test:///lib.ray" as lib {
 //
 // Problems in library:
 //
-// org-dartlang-test:///lib.dart:3:21: Error: Type 'Foo' not found.
+// org-dartlang-test:///lib.ray:3:21: Error: Type 'Foo' not found.
 // class Bar<X extends Foo<Never>> {}
 //                     ^^^
 //
@@ -14,9 +14,9 @@ library from "org-dartlang-test:///lib.dart" as lib {
       ;
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///lib.dart";
+  import "org-dartlang-test:///lib.ray";
 
   class Foo<X extends lib::Bar<invalid-type>> extends dart.core::Object {
     synthetic constructor •() → main::Foo<main::Foo::X>

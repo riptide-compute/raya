@@ -28,7 +28,7 @@
 
 * Add analysis server protocol consts and classes
 * Overhaul the Server class
-* Add an example showing analysis of *.dart files in a directory
+* Add an example showing analysis of *.ray files in a directory
 * Update the required SDK
 
 # 1.0.1

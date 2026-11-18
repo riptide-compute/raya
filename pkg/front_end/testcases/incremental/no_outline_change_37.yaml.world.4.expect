@@ -1,5 +1,5 @@
 main = <No Member>;
-library from "org-dartlang-test:///file1.dart" as fil {
+library from "org-dartlang-test:///file1.ray" as fil {
 
   class D extends dart.core::Object {
     field fil::D? parent = null;
@@ -8,9 +8,9 @@ library from "org-dartlang-test:///file1.dart" as fil {
       ;
   }
 }
-library from "org-dartlang-test:///file2.dart" as fil2 {
+library from "org-dartlang-test:///file2.ray" as fil2 {
 
-  import "org-dartlang-test:///file1.dart";
+  import "org-dartlang-test:///file1.ray";
 
   abstract class C extends dart.core::Object implements fil::D {
     synthetic constructor •() → fil2::C
@@ -24,9 +24,9 @@ library from "org-dartlang-test:///file2.dart" as fil2 {
       ;
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///file2.dart";
+  import "org-dartlang-test:///file2.ray";
 
   class A extends fil2::B implements fil2::C {
     synthetic constructor •() → main::A

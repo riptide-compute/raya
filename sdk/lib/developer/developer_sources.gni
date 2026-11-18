@@ -3,12 +3,12 @@
 # BSD-style license that can be found in the LICENSE file.
 
 developer_sdk_sources = [
-  "developer.dart",
+  "developer.ray",
 
   # The above file needs to be first if additional parts are added to the lib.
-  "creation_tracking.dart",
-  "extension.dart",
-  "profiler.dart",
-  "service.dart",
-  "timeline.dart",
+  "creation_tracking.ray",
+  "extension.ray",
+  "profiler.ray",
+  "service.ray",
+  "timeline.ray",
 ]

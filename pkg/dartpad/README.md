@@ -10,7 +10,7 @@ with:
    * An in-memory file system,
    * The Dart LSP server,
    * The Dart Development Compiler (DDC),
-   * A subset of `dart pub` commands for dependency resolution.
+   * A subset of `raya pub` commands for dependency resolution.
  * A **Sandbox**, an isolated `iframe` containing bootstrap code necessary to:
    * Run, hot-reload and hot-restart DDC compiled Dart code, and,
    * Proxy console output and _unhandled exceptions_ out of the iframe.
@@ -28,7 +28,7 @@ files to provide an absolute URL for `DartPad.create`.
 ## Example
 
 ```dart
-import 'package:dartpad/dartpad.dart';
+import 'package:dartpad/dartpad.ray';
 
 Future<void> main() async {
   final dartpad = await DartPad.create(
@@ -39,7 +39,7 @@ Future<void> main() async {
 
   final ws = await dartpad.createWorkspace();
   await ws.writeFileFromText(
-    'main.dart',
+    'main.ray',
     'void main() => print("hello world");',
   );
 }

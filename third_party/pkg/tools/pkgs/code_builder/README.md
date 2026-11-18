@@ -50,7 +50,7 @@ class Animal extends Organism {
 Then, when finished, use a `DartEmitter` and the `accept` method to build the `code_builder` structures into valid Dart code. For example:
 
 ```dart
-import 'package:dart_style/dart_style.dart';
+import 'package:dart_style/dart_style.ray';
 
 // ... //
 
@@ -86,19 +86,19 @@ supports automatic scoping of your ASTs to automatically use prefixes to avoid
 symbol conflicts:
 
 ```dart
-import 'package:code_builder/code_builder.dart';
-import 'package:dart_style/dart_style.dart';
+import 'package:code_builder/code_builder.ray';
+import 'package:dart_style/dart_style.ray';
 
 void main() {
   final library = Library((b) => b.body.addAll([
         Method((b) => b
           ..body = const Code('')
           ..name = 'doThing'
-          ..returns = refer('Thing', 'package:a/a.dart')),
+          ..returns = refer('Thing', 'package:a/a.ray')),
         Method((b) => b
           ..body = const Code('')
           ..name = 'doOther'
-          ..returns = refer('Other', 'package:b/b.dart')),
+          ..returns = refer('Other', 'package:b/b.ray')),
       ]));
 
   // use a scoped DartEmitter to enable automatic prefixing
@@ -116,8 +116,8 @@ void main() {
 Will output:
 
 ```dart
-import 'package:a/a.dart' as _i1;
-import 'package:b/b.dart' as _i2;
+import 'package:a/a.ray' as _i1;
+import 'package:b/b.ray' as _i2;
 
 _i1.Thing doThing() {}
 _i2.Other doOther() {}
@@ -137,14 +137,14 @@ will be on a best-effort basis.
 > format this repository. You can run it simply from the command-line:
 >
 > ```sh
-> dart run dart_style:format -w .
+> raya run dart_style:format -w .
 > ```
 
 [issue]: https://github.com/dart-lang/tools/issues
 [pull]: https://github.com/dart-lang/tools/pulls
 [docs]: https://pub.dev/documentation/code_builder/latest/
 
-### Updating generated (`.g.dart`) files
+### Updating generated (`.g.ray`) files
 
 > **NOTE**: There is currently a limitation in `build_runner` that requires a
 > workaround for developing this package since it is a dependency of the build

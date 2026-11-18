@@ -14,8 +14,8 @@ For certain web clients it may be preferable or required to communicate with DDS
 ## SSE and package:vm_service example
 
 ```dart
-import 'package:sse/sse.dart';
-import 'package:vm_service/vm_service.dart';
+import 'package:sse/sse.ray';
+import 'package:vm_service/vm_service.ray';
 
 void main() {
   // Establish connection with DDS using SSE.

@@ -2,14 +2,14 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue44733.dart:21:3: Error: Type 'F' not found.
+// pkg/front_end/testcases/general/issue44733.ray:21:3: Error: Type 'F' not found.
 //   F get y => super.y as F;
 //   ^
 //
-// pkg/front_end/testcases/general/issue44733.dart:5:16: Error: 'A' doesn't implement 'D' so it can't be used with 'C'.
-//  - 'A' is from 'pkg/front_end/testcases/general/issue44733.dart'.
-//  - 'D' is from 'pkg/front_end/testcases/general/issue44733.dart'.
-//  - 'C' is from 'pkg/front_end/testcases/general/issue44733.dart'.
+// pkg/front_end/testcases/general/issue44733.ray:5:16: Error: 'A' doesn't implement 'D' so it can't be used with 'C'.
+//  - 'A' is from 'pkg/front_end/testcases/general/issue44733.ray'.
+//  - 'D' is from 'pkg/front_end/testcases/general/issue44733.ray'.
+//  - 'C' is from 'pkg/front_end/testcases/general/issue44733.ray'.
 // abstract class B extends A with C {}
 //                ^
 //

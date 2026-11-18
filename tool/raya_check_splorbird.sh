@@ -18,14 +18,14 @@ cat > .dart_tool/package_config.json <<JSON
 {"configVersion":2,"packages":[{"name":"dynamic_modules","rootUri":"file://$root/pkg/dynamic_modules","packageUri":"lib/","languageVersion":"3.5"}]}
 JSON
 gk=("$OUT/dartaotruntime_product" "$OUT/gen/gen_kernel_aot.dart.snapshot" --target vm --packages .dart_tool/package_config.json
-    -Ddart.vm.product=true --no-embed-sources --platform "$OUT/vm_platform.dill" --dynamic-interface dynamic_interface.yaml)
-"${gk[@]}" --aot -o aot.dill guard.dart
-"${gk[@]}" --no-aot -o jit.dill guard.dart
+    -Draya.vm.product=true --no-embed-sources --platform "$OUT/vm_platform.dill" --dynamic-interface dynamic_interface.yaml)
+"${gk[@]}" --aot -o aot.dill guard.ray
+"${gk[@]}" --no-aot -o jit.dill guard.ray
 "$OUT/gen_snapshot_product" --snapshot-kind=app-aot-macho-dylib --macho=guard.dylib --splorbird-patchable-calls aot.dill
 codesign -f -s - guard.dylib 2>/dev/null
 "$OUT/dartaotruntime_product" "$OUT/gen/dart2bytecode.dart.snapshot" --platform "$OUT/vm_platform.dill" --target vm \
-  --packages .dart_tool/package_config.json -Ddart.vm.product=true --import-dill jit.dill \
-  --validate dynamic_interface.yaml -o patch.bytecode guard_patch.dart
+  --packages .dart_tool/package_config.json -Draya.vm.product=true --import-dill jit.dill \
+  --validate dynamic_interface.yaml -o patch.bytecode guard_patch.ray
 "$OUT/dartaotruntime_product" guard.dylib > release.txt
 "$OUT/dartaotruntime_product" guard.dylib patch=patch.bytecode > patched.txt
 diff -u release.expected release.txt
@@ -34,7 +34,7 @@ echo "OK: Splorbird guard, release and patched outputs as expected ($(wc -c < pa
 cd "$root"
 # JIT: the suite's AOT mode maps ELF snapshots executable, which macOS kills unless they are signed.
 mkdir -p "$w/dynmod"
-"$OUT/dart" pkg/dynamic_modules/test/runner/main.dart -r jit -n raya-dynmod-jit --output-directory "$w/dynmod" \
+"$OUT/dart" pkg/dynamic_modules/test/runner/main.ray -r jit -n raya-dynmod-jit --output-directory "$w/dynmod" \
   > "$w/dynmod.log" 2>&1 || { tail -40 "$w/dynmod.log" >&2; echo "FAIL: dynamic modules suite (jit)" >&2; exit 1; }
 ! grep -q 'Status\.' "$w/dynmod.log" || ! grep 'Status\.' "$w/dynmod.log" | grep -qv 'Status.pass' \
   || { grep 'Status\.' "$w/dynmod.log" | grep -v 'Status.pass' >&2; echo "FAIL: dynamic modules suite (jit)" >&2; exit 1; }

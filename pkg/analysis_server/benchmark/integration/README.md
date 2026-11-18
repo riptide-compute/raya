@@ -4,15 +4,15 @@ There are two entry points for running benchmarks:
 * **main.dart** - a general Dart application for running performance benchmarks
 * **local_runner.dart** - an example Dart application
 which sets up the local environment
-and then calls main.dart to run performance benchmarks
+and then calls main.ray to run performance benchmarks
 
-## local_runner.dart
+## local_runner.ray
 
 This Dart application is one example for running performance benchmarks.
 When run, this application 1) extracts a branch from a git repository
 into a temporary directory, and 2) creates a symlink to the out or xcodebuild
 directory for proper package-root package resolution.
-Once setup is complete, this applications calls main.dart
+Once setup is complete, this applications calls main.ray
 
 The required command line arguments are
 * **gitDir** = a path to the git repository containing the initial target source
@@ -27,7 +27,7 @@ When specifying additional arguments, any occurrences of @tmpSrcDir@
 will be replaced with the absolute path of the temporary directory
 into which the source was extracted.
 
-## main.dart
+## main.ray
 
 This Dart application reads an instrumentation or local log file produced by
 analysis server, "replays" that interaction with the analysis server,

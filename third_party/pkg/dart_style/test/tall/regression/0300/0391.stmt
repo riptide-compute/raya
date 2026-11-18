@@ -14,7 +14,7 @@ final ArgParser argParser = StrongModeOptions.addArguments(new ArgParser()
       help: 'Package root to resolve "package:" imports',
       defaultsTo: 'packages/')
   ..addOption('url-mapping',
-      help: '--url-mapping=libraryUri,/path/to/library.dart uses library.dart\n'
+      help: '--url-mapping=libraryUri,/path/to/library.ray uses library.ray\n'
       'as the source for an import of of "libraryUri".',
       allowMultiple: true,
       splitCommas: false)
@@ -83,7 +83,7 @@ final ArgParser argParser = StrongModeOptions.addArguments(
     ..addOption(
       'url-mapping',
       help:
-          '--url-mapping=libraryUri,/path/to/library.dart uses library.dart\n'
+          '--url-mapping=libraryUri,/path/to/library.ray uses library.ray\n'
           'as the source for an import of of "libraryUri".',
       allowMultiple: true,
       splitCommas: false,

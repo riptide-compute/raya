@@ -13,7 +13,7 @@
           "name": "MyClass"
         }
       ],
-      "uri": "package:record_use_test/instance_not_annotation.dart"
+      "uri": "package:record_use_test/instance_not_annotation.ray"
     }
   ],
   "loading_units": [

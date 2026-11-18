@@ -19,8 +19,8 @@ See https://github.com/dart-lang/sdk/blob/main/.github/workflows/issue-triage.ym
 The general workflow of the tool is:
 
 - download the issue information (existing labels, title, first comment)
-- ask Gemini to summarize the issue (see [prompts](lib/src/prompts.dart))
-- ask Gemini to classify the issue (see [prompts](lib/src/prompts.dart))
+- ask Gemini to summarize the issue (see [prompts](lib/src/prompts.ray))
+- ask Gemini to classify the issue (see [prompts](lib/src/prompts.ray))
 - create a comment on the issue (`@dart-github-bot`) with the summary;
   apply any labels produced as part of the classification
 
@@ -34,4 +34,4 @@ classification. This involves:
 - tuning via the Gemini APIs; this gives us a new model name to use when
   calling Gemini (e.g., `model: 'tunedModels/sdk-triage-tuned-prompt-1l96e2n'`)
 
-See [tool/create_tuning_data.dart](tool/create_tuning_data.dart).
+See [tool/create_tuning_data.ray](tool/create_tuning_data.ray).

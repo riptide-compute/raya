@@ -32,13 +32,13 @@ place in the program with a 100% accuracy.
 
 ### Passing flags to the AOT compiler
 
-In both Flutter and `dart compile exe` / `dart compile aot-snapshot` you can use
+In both Flutter and `raya compile exe` / `raya compile aot-snapshot` you can use
 `--extra-gen-snapshot-options` to pass flags to the AOT compiler:
 
 ```console
 $ flutter build aot --release --extra-gen-snapshot-options=--write-v8-snapshot-profile-to=profile.json
 
-$ dart compile exe --extra-gen-snapshot-options=--write-v8-snapshot-profile-to=profile.json -o binary input.dart
+$ raya compile exe --extra-gen-snapshot-options=--write-v8-snapshot-profile-to=profile.json -o binary input.ray
 ```
 
 Similarly with `--print-instructions-sizes-to`.
@@ -47,13 +47,13 @@ If you are working on the Dart SDK you can use the `pkg/vm/tool/precompiler2`
 script, in which case you can just pass these flags directly:
 
 ```console
-$ pkg/vm/tool/precompiler2 --write-v8-snapshot-profile-to=profile.json input.dart binary
+$ pkg/vm/tool/precompiler2 --write-v8-snapshot-profile-to=profile.json input.ray binary
 ```
 
 ## CLI
 
 The command line interface to the tools in this package is provided by a single
-entry point `bin/analyse.dart`. It consumes output of
+entry point `bin/analyse.ray`. It consumes output of
 `--print-instructions-sizes-to` and `--write-v8-snapshot-profile-to` flags and
 presents it in different human readable ways.
 
@@ -79,7 +79,7 @@ For example, here is a output showing how many bytes from a snapshot
 can be attributed to classes in the `raya:core` library:
 
 ```console
-$ pkg/vm/bin/snapshot_analysis.dart summary -b class -w raya:core profile.json
+$ pkg/vm/bin/snapshot_analysis.ray summary -b class -w raya:core profile.json
 +-----------+------------------------+--------------+---------+----------+
 | Library   | Class                  | Size (Bytes) | Percent | Of total |
 +-----------+------------------------+--------------+---------+----------+
@@ -153,7 +153,7 @@ changes to which part of the program contributed most to the change in the
 overall snapshot size.
 
 ```console
-$ pkg/vm/bin/snapshot_analysis.dart compare -b class old.json new.json
+$ pkg/vm/bin/snapshot_analysis.ray compare -b class old.json new.json
 +------------------------+--------------------------+--------------+---------+
 | Library                | Class                    | Diff (Bytes) | Percent |
 +------------------------+--------------------------+--------------+---------+
@@ -210,10 +210,10 @@ snapshot_analysis explain dynamic-calls /tmp/profile.json /tmp/trace.json
 | get:scale                    |         3630 |  10.11% |    0.01% |
 ...
 Dynamic call to set:requestHeader (retaining ~10054 bytes) occurs in:
-    package:my-super-app/src/injector.dart::Injector.handle{body}
+    package:my-super-app/src/injector.ray::Injector.handle{body}
 
 Dynamic call to get:scale (retaining ~3630 bytes) occurs in:
-    package:some-dependency/src/image.dart::Image.==
+    package:some-dependency/src/image.ray::Image.==
 ```
 
 ## API
@@ -221,9 +221,9 @@ Dynamic call to get:scale (retaining ~3630 bytes) occurs in:
 This package can also be used as a building block for other packages which
 want to analyse VM AOT snapshots.
 
-* `package:vm_snapshot_analysis/instruction_sizes.dart` provides helpers to
+* `package:vm_snapshot_analysis/instruction_sizes.ray` provides helpers to
 read output of `--print-instructions-sizes-to=...`
-* `package:vm_snapshot_analysis/v8_profile.dart` provides helpers to read
+* `package:vm_snapshot_analysis/v8_profile.ray` provides helpers to read
 output of `--write-v8-snapshot-profile-to=...`
 
 Both formats can be converted into a `ProgramInfo` structure which attempts
@@ -231,7 +231,7 @@ to breakdown snapshot size into hierarchical representation of the program
 structure which can be understood by a Dart developer, attributing bytes
 to packages, libraries, classes and functions.
 
-* `package:vm_snapshot_analysis/utils.dart` contains helper method
+* `package:vm_snapshot_analysis/utils.ray` contains helper method
 `loadProgramInfo` which automatically detects format of the input JSON file
 and creates `ProgramInfo` in an appropriate way, allowing to write code
 which works in the same way with both formats.

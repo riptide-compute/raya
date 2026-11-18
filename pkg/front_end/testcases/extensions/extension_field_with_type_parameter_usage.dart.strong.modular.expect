@@ -2,42 +2,42 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extensions/extension_field_with_type_parameter_usage.dart:6:5: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/extensions/extension_field_with_type_parameter_usage.ray:6:5: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   U field1 = null;
 //     ^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_field_with_type_parameter_usage.dart:7:8: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/extensions/extension_field_with_type_parameter_usage.ray:7:8: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   int? field2 = () {
 //        ^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_field_with_type_parameter_usage.dart:11:12: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/extensions/extension_field_with_type_parameter_usage.ray:11:12: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   List<U>? field3 = null;
 //            ^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_field_with_type_parameter_usage.dart:12:18: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/extensions/extension_field_with_type_parameter_usage.ray:12:18: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   U Function(U)? field4 = null;
 //                  ^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_field_with_type_parameter_usage.dart:13:30: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/extensions/extension_field_with_type_parameter_usage.ray:13:30: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   List<U> Function(List<U>)? field5 = null;
 //                              ^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_field_with_type_parameter_usage.dart:14:8: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/extensions/extension_field_with_type_parameter_usage.ray:14:8: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   int? field6 = <E>() {
 //        ^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_field_with_type_parameter_usage.dart:18:8: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/extensions/extension_field_with_type_parameter_usage.ray:18:8: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   int? field7 = <E>() {
 //        ^^^^^^
 //
-// pkg/front_end/testcases/extensions/extension_field_with_type_parameter_usage.dart:22:8: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/extensions/extension_field_with_type_parameter_usage.ray:22:8: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   Type field8 = U;
 //        ^^^^^^

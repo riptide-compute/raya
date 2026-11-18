@@ -119,13 +119,13 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///simple_mixins.dart:
-- E1. (from org-dartlang-testcase:///simple_mixins.dart:19:6)
-- _E1&_Enum&M1. (from org-dartlang-testcase:///simple_mixins.dart:19:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- E2. (from org-dartlang-testcase:///simple_mixins.dart:21:6)
-- _E2&_Enum&M1&M2. (from org-dartlang-testcase:///simple_mixins.dart:21:6)
-- _E2&_Enum&M1. (from org-dartlang-testcase:///simple_mixins.dart:21:6)
-- E3. (from org-dartlang-testcase:///simple_mixins.dart:23:6)
-- _E3&_Enum&M3. (from org-dartlang-testcase:///simple_mixins.dart:23:6)
+org-dartlang-testcase:///simple_mixins.ray:
+- E1. (from org-dartlang-testcase:///simple_mixins.ray:19:6)
+- _E1&_Enum&M1. (from org-dartlang-testcase:///simple_mixins.ray:19:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- E2. (from org-dartlang-testcase:///simple_mixins.ray:21:6)
+- _E2&_Enum&M1&M2. (from org-dartlang-testcase:///simple_mixins.ray:21:6)
+- _E2&_Enum&M1. (from org-dartlang-testcase:///simple_mixins.ray:21:6)
+- E3. (from org-dartlang-testcase:///simple_mixins.ray:23:6)
+- _E3&_Enum&M3. (from org-dartlang-testcase:///simple_mixins.ray:23:6)

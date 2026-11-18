@@ -1,10 +1,10 @@
-import 'main_lib1.dart' as exported;
+import 'main_lib1.ray' as exported;
 
 import 'raya:core' as imported;
 
-import 'main_lib2.dart' as imported;
+import 'main_lib2.ray' as imported;
 
-import 'main_lib3.dart' as imported;
+import 'main_lib3.ray' as imported;
 
 testImported() {}
 

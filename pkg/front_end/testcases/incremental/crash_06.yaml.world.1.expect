@@ -2,19 +2,19 @@ main = <No Member>;
 //
 // Problems in component:
 //
-// org-dartlang-test:///structs.dart:6:14: Error: Field 'zz' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Dart fields.
+// org-dartlang-test:///structs.ray:6:14: Error: Field 'zz' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Dart fields.
 //   external Z zz;
 //              ^
 //
-library from "org-dartlang-test:///structs.dart" as str {
+library from "org-dartlang-test:///structs.ray" as str {
 //
 // Problems in library:
 //
-// org-dartlang-test:///structs.dart:6:12: Error: 'Z' isn't a type.
+// org-dartlang-test:///structs.ray:6:12: Error: 'Z' isn't a type.
 //   external Z zz;
 //            ^
 //
-// org-dartlang-test:///structs.dart:6:12: Error: Type 'Z' not found.
+// org-dartlang-test:///structs.ray:6:12: Error: Type 'Z' not found.
 //   external Z zz;
 //            ^
 //

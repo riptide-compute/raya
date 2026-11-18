@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/primary_constructors/representation_field_modifier.dart:7:28: Error: Representation fields can't have modifiers.
+// pkg/front_end/testcases/primary_constructors/representation_field_modifier.ray:7:28: Error: Representation fields can't have modifiers.
 // extension type ET2(var int i) {} // Error
 //                            ^
 //
-// pkg/front_end/testcases/primary_constructors/representation_field_modifier.dart:13:24: Error: Representation fields can't have modifiers.
+// pkg/front_end/testcases/primary_constructors/representation_field_modifier.ray:13:24: Error: Representation fields can't have modifiers.
 // extension type ET5(var i) {} // Error
 //                        ^
 //

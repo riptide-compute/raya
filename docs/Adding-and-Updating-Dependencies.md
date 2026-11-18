@@ -41,10 +41,10 @@ We also have two tools in the SDK that can help you roll deps:
 
 ## Rolling a specific dependency
 
-To roll a specific dependency, you can use the `tools/manage_deps.dart` script. From the SDK top level directory, run:
+To roll a specific dependency, you can use the `tools/manage_deps.ray` script. From the SDK top level directory, run:
 
 ```
-dart tools/manage_deps.dart bump third_party/pkg/package_config
+dart tools/manage_deps.ray bump third_party/pkg/package_config
 ```
 
 That will update the DEPS file to the latest commit for the `package_config` dep and optionally create a CL for that change.
@@ -54,7 +54,7 @@ That will update the DEPS file to the latest commit for the `package_config` dep
 In order to roll all Dart packages referenced in the DEPS file to their latest versions, run:
 
 ```
-dart tools/rev_sdk_deps.dart
+dart tools/rev_sdk_deps.ray
 ```
 
 That will modify the DEPS file in-place, updating all the Dart packages deps to their latest versions. You can then create a CL of the changes via the normal contribution process.

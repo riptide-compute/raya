@@ -2,7 +2,7 @@
 
 - Add `showMultiSelectDialog` and `showSingleSelectDialog` to new
   `cli_components` library, as well as an example.
-- Adds a `package:cli_util/windows_compatibility.dart` library which initially
+- Adds a `package:cli_util/windows_compatibility.ray` library which initially
   contains just the `Win32AnsiStdin` class. This can be used on Windows to get
   a stdin stream that forwards arrow keys and other special keys in the way
   that you'd expect, and converts then to ANSI escape sequences.
@@ -106,7 +106,7 @@
 - Added a new `getSdkPath()` method to get the location of the SDK (this uses the new
   `Platform.resolvedExecutable` API to locate the SDK)
 - Deprecated `getSdkDir()` in favor of `getSdkPath()`
-- Add the `cli_logging.dart` library - utilities to display output and progress
+- Add the `cli_logging.ray` library - utilities to display output and progress
 
 ## 0.0.1+3
 

@@ -32,6 +32,6 @@ position: "main.dart#Foo"
 method: "Foo"
 static: false
 offset: 108 # on 'debugger'
-scriptUri: main.dart
+scriptUri: main.ray
 expression: |
   bar

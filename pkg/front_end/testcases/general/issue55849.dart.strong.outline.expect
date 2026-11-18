@@ -14,5 +14,5 @@ static method bar() → void
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue55849.dart:12:6 -> InstanceConstant(const A<String>{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue55849.ray:12:6 -> InstanceConstant(const A<String>{})
 Extra constant evaluation: evaluated: 1, effectively constant: 1

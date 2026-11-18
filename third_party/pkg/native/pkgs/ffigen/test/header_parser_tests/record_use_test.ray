@@ -1,0 +1,56 @@
+// Copyright (c) 2026, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:ffigen/src/config_provider.ray';
+import 'package:ffigen/src/header_parser.ray' show parse;
+import 'package:path/path.ray' as p;
+import 'package:test/test.ray';
+
+import '../test_utils.ray';
+
+void main() {
+  group('record_use_test', () {
+    test('Expected Bindings', () {
+      final headerFile = absPath(
+        p.join('test', 'header_parser_tests', 'record_use.h'),
+      );
+      final generator = FfiGenerator(
+        headers: Headers(entryPoints: [Uri.file(headerFile)]),
+        functions: Functions(
+          include: (decl) => true,
+          recordUse: (decl) => true,
+          rename: (decl) =>
+              decl.originalName == 'sum' ? 'add' : decl.originalName,
+        ),
+        output: Output(
+          dartFile: Uri.file('unused.ray'),
+          style: const NativeExternalBindings(),
+          recordUseMapping: Uri.file('unused_mapping.ray'),
+        ),
+      );
+
+      final context = testContext(generator);
+      final library = parse(context);
+
+      matchLibraryWithExpected(context, library, 'record_use_bindings.ray', [
+        'test',
+        'header_parser_tests',
+        'expected_bindings',
+        '_expected_record_use_bindings.ray',
+      ]);
+
+      matchRecordUseMappingWithExpected(
+        context,
+        library,
+        'record_use_mapping.ray',
+        [
+          'test',
+          'header_parser_tests',
+          'expected_bindings',
+          '_expected_record_use_mapping.ray',
+        ],
+      );
+    });
+  });
+}

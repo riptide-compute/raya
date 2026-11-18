@@ -2,15 +2,15 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/enhanced_enums/enum_as_supertype.dart:6:32: Error: The class 'Enum' can't be extended outside of its library because it's an interface class.
+// pkg/front_end/testcases/enhanced_enums/enum_as_supertype.ray:6:32: Error: The class 'Enum' can't be extended outside of its library because it's an interface class.
 // abstract mixin class A extends Enum {
 //                                ^
 //
-// pkg/front_end/testcases/enhanced_enums/enum_as_supertype.dart:6:32: Error: The class 'A' can't be used as a mixin because it extends a class other than 'Object'.
+// pkg/front_end/testcases/enhanced_enums/enum_as_supertype.ray:6:32: Error: The class 'A' can't be used as a mixin because it extends a class other than 'Object'.
 // abstract mixin class A extends Enum {
 //                                ^
 //
-// pkg/front_end/testcases/enhanced_enums/enum_as_supertype.dart:10:14: Error: The class 'A' can't be used as a mixin because it extends a class other than 'Object'.
+// pkg/front_end/testcases/enhanced_enums/enum_as_supertype.ray:10:14: Error: The class 'A' can't be used as a mixin because it extends a class other than 'Object'.
 // enum EA with A { element } // Error.
 //              ^
 //
@@ -129,14 +129,14 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///enum_as_supertype.dart:
-- EA. (from org-dartlang-testcase:///enum_as_supertype.dart:10:6)
-- _EA&_Enum&A. (from org-dartlang-testcase:///enum_as_supertype.dart:10:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- EB. (from org-dartlang-testcase:///enum_as_supertype.dart:17:6)
-- _EB&_Enum&B. (from org-dartlang-testcase:///enum_as_supertype.dart:17:6)
-- EM. (from org-dartlang-testcase:///enum_as_supertype.dart:24:6)
-- _EM&_Enum&M. (from org-dartlang-testcase:///enum_as_supertype.dart:24:6)
-- EN. (from org-dartlang-testcase:///enum_as_supertype.dart:31:6)
-- _EN&_Enum&N. (from org-dartlang-testcase:///enum_as_supertype.dart:31:6)
+org-dartlang-testcase:///enum_as_supertype.ray:
+- EA. (from org-dartlang-testcase:///enum_as_supertype.ray:10:6)
+- _EA&_Enum&A. (from org-dartlang-testcase:///enum_as_supertype.ray:10:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- EB. (from org-dartlang-testcase:///enum_as_supertype.ray:17:6)
+- _EB&_Enum&B. (from org-dartlang-testcase:///enum_as_supertype.ray:17:6)
+- EM. (from org-dartlang-testcase:///enum_as_supertype.ray:24:6)
+- _EM&_Enum&M. (from org-dartlang-testcase:///enum_as_supertype.ray:24:6)
+- EN. (from org-dartlang-testcase:///enum_as_supertype.ray:31:6)
+- _EN&_Enum&N. (from org-dartlang-testcase:///enum_as_supertype.ray:31:6)
