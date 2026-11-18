@@ -7,10 +7,10 @@ is not accepted.
 
 Base: Dart `3.13.7` (`416e33b0`). Owner of the fork: SplitClub engine team.
 
-Raya was called Splart until 2026-11-15; the patch ids (SP-001 ...) are kept and
+Raya was called Raya until 2026-11-15; the patch ids (SP-001 ...) are kept and
 are called Raya patches. The tags `raya-3.13.7-1` ... `-6` (built as
-`splart-3.13.7-N`) hold this file as `SPLART_PATCHES.md` and the tools as
-`tool/splart_*`. Next release: `raya-0.01` (monorepo `docs/engine/raya.md`,
+`raya-3.13.7-N`) hold this file as `RAYA_PATCHES.md` and the tools as
+`tool/raya_*`. Next release: `raya-0.01` (monorepo `docs/engine/raya.md`,
 "Versions").
 
 | Id | Patch | Purpose | Owner | Files | Guarding test | Status |
