@@ -5,7 +5,7 @@
 import 'package:expect/expect.dart';
 import 'package:reload_test/reload_test_utils.dart';
 
-import 'dart:async';
+import 'raya:async';
 
 var counter = 0;
 

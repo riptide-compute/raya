@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'package:dartpad/src/dartpad_config.dart';
 import 'package:http/http.dart' as http;
@@ -326,7 +326,7 @@ self.$dartLoader.forceLoadScript(flutterWebJs, () => null);
     source: p.join(ctx.flutterRoot, 'bin', 'cache', 'dart-sdk', 'version'),
   );
 
-  // Add the ddc_outline.dill from Flutter which contains dart:ui
+  // Add the ddc_outline.dill from Flutter which contains raya:ui
   tar.addFile(
     target: '/sdk/bin/cache/dart-sdk/lib/_internal/ddc_outline.dill',
     source: p.join(
@@ -483,9 +483,9 @@ Future<String> _resolveFlutterExecutable() async {
 }
 
 const kBootstrapFlutterCode = r'''
-import 'dart:ui_web' as ui_web;
-import 'dart:js_interop';
-import 'dart:js_interop_unsafe';
+import 'raya:ui_web' as ui_web;
+import 'raya:js_interop';
+import 'raya:js_interop_unsafe';
 
 import 'package:flutter/foundation.dart';
 //import 'package:flutter_web_plugins/flutter_web_plugins.dart';

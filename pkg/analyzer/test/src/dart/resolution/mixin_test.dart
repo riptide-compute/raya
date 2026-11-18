@@ -142,7 +142,7 @@ mixin M {
 MethodDeclaration
   returnType: NamedType
     name: int
-    element: dart:core::@class::int
+    element: raya:core::@class::int
     type: int
   propertyKeyword: get
   name: foo
@@ -338,7 +338,7 @@ MethodDeclaration
     parameter: RegularFormalParameter
       type: NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
       name: _
       declaredFragment: <testLibraryFragment> _@29

@@ -22,7 +22,7 @@ mixin HideClauseTestCases on AbstractCompletionDriverTest {
   Future<void> test_afterComma_beforeSemicolon() async {
     allowedIdentifiers = {'pi'};
     await computeSuggestions('''
-import "dart:math" hide pi, ^;
+import "raya:math" hide pi, ^;
 ''');
     // The purpose of this test is to ensure that `pi` is not suggested.
     assertResponse(r'''
@@ -108,27 +108,27 @@ import "^"
 suggestions
   dart:
     kind: import
-  dart:async
+  raya:async
     kind: import
-  dart:collection
+  raya:collection
     kind: import
-  dart:convert
+  raya:convert
     kind: import
-  dart:ffi
+  raya:ffi
     kind: import
-  dart:html
+  raya:html
     kind: import
-  dart:io
+  raya:io
     kind: import
-  dart:isolate
+  raya:isolate
     kind: import
-  dart:js
+  raya:js
     kind: import
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:math
+  raya:math
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:
     kind: import
@@ -136,7 +136,7 @@ suggestions
     kind: import
   package:test/test.dart
     kind: import
-  dart:core
+  raya:core
     kind: import
 ''');
   }
@@ -337,7 +337,7 @@ class ShowClauseTest extends AbstractCompletionDriverTest
 mixin ShowClauseTestCases on AbstractCompletionDriverTest {
   Future<void> test_afterComma_beforeSemicolon() async {
     await computeSuggestions('''
-import "dart:math" show pi, ^;
+import "raya:math" show pi, ^;
 ''');
     // The purpose of this test is to ensure that `pi` is not suggested.
     assertResponse(r'''
@@ -395,7 +395,7 @@ suggestions
   Future<void> test_afterShow_beforeSemicolon_math() async {
     allowedIdentifiers = {'pi'};
     await computeSuggestions('''
-import "dart:math" show ^;
+import "raya:math" show ^;
 ''');
     assertResponse(r'''
 suggestions

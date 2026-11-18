@@ -42,7 +42,7 @@ FunctionExpression
                 element: #E0 T
                 type: T
             rightBracket: >
-          element: dart:core::@class::List
+          element: raya:core::@class::List
           type: List<T>
         declaredFragment: <testLibraryFragment> T@14
           defaultType: List<dynamic>
@@ -79,7 +79,7 @@ FunctionExpression
         extendsKeyword: extends
         bound: NamedType
           name: num
-          element: dart:core::@class::num
+          element: raya:core::@class::num
           type: num
         declaredFragment: <testLibraryFragment> T@14
           defaultType: num
@@ -113,7 +113,7 @@ FormalParameterList
   parameter: RegularFormalParameter
     type: NamedType
       name: int
-      element: dart:core::@class::int
+      element: raya:core::@class::int
       type: int
     name: x
     defaultClause: FormalParameterDefaultClause

@@ -1397,7 +1397,7 @@ void DebuggerStackTrace::AddActivation(ActivationFrame* frame) {
 
 void DebuggerStackTrace::AddAsyncSuspension() {
   // We might start asynchronous unwinding in one of the internal
-  // dart:async functions which would make synchronous part of the
+  // raya:async functions which would make synchronous part of the
   // stack empty. This would not happen normally but might happen
   // with stress flags.
   if (trace_.is_empty() ||

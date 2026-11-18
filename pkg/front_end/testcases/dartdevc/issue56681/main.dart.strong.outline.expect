@@ -8,7 +8,7 @@ static method main() → void
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class HasSomeField extends core::Object /*isMixinDeclaration*/  {
   abstract get someField() → core::String;

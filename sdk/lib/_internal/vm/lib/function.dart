@@ -29,6 +29,6 @@ final class _Closure implements Function {
   external int get _hash;
 
   @pragma("vm:external-name", "Closure_computeHash")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   external int _computeHash();
 }

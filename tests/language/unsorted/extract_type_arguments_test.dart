@@ -11,7 +11,7 @@ import "package:expect/expect.dart";
 // rationale for putting this test here is:
 //
 // * This package is special and "built-in" to Dart in that the various
-//   compilers give it the special privilege of importing "dart:_internal"
+//   compilers give it the special privilege of importing "raya:_internal"
 //   without error.
 //
 // * Eventually, the API being tested here may be replaced with an actual

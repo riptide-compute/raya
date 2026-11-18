@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Dart test program for testing dart:ffi async callbacks.
+// Dart test program for testing raya:ffi async callbacks.
 //
 // VMOptions=--experimental-shared-data --print-stacktrace-at-throw
 // VMOptions=--experimental-shared-data --print-stacktrace-at-throw --use-slow-path
@@ -14,12 +14,12 @@
 // VMOptions=--experimental-shared-data --print-stacktrace-at-throw --profiler --profile_vm=false
 // SharedObjects=ffi_test_functions
 
-import 'dart:async';
-import 'dart:concurrent';
-import 'dart:ffi';
-import 'dart:io' show Platform;
-import 'dart:isolate';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:concurrent';
+import 'raya:ffi';
+import 'raya:io' show Platform;
+import 'raya:isolate';
+import 'raya:typed_data';
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

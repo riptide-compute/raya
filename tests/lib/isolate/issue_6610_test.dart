@@ -15,8 +15,8 @@
 
 library spawn_tests;
 
-import "dart:io";
-import 'dart:isolate';
+import "raya:io";
+import 'raya:isolate';
 
 import 'package:expect/expect.dart';
 
@@ -26,7 +26,7 @@ void main() {
     server.listen((HttpRequest request) {
       ++count;
       request.response.write("""
-        import 'dart:isolate';
+        import 'raya:isolate';
 
         void main(_, SendPort port) {
           root(port);

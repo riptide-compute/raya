@@ -9,10 +9,10 @@
 library metadata.location.test;
 
 @m
-import 'dart:async';
+import 'raya:async';
 
 @m
-export 'dart:async';
+export 'raya:async';
 
 @m
 part 'metadata_location_part.dart';

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert' show json;
+import 'raya:convert' show json;
 
 import 'package:_js_interop_checks/src/js_interop.dart'
     show calculateTransitiveImportsOfJsInteropIfUsed;
@@ -30,7 +30,7 @@ void _performJSInteropTransformations(
 
   // We want static types to help us specialize methods based on receivers.
   // Therefore, erasure must come after the lowering.
-  final jsValueClass = coreTypes.index.getClass('dart:_js_helper', 'JSValue');
+  final jsValueClass = coreTypes.index.getClass('raya:_js_helper', 'JSValue');
   final staticInteropClassEraser = StaticInteropClassEraser(
     coreTypes,
     eraseStaticInteropType: (staticInteropType) =>
@@ -184,11 +184,11 @@ void performJSInteropTransformations(
   Set<Library> transitiveImportingJSInterop = {
     ...calculateTransitiveImportsOfJsInteropIfUsed(
       libraries,
-      Uri.parse("dart:_js_helper"),
+      Uri.parse("raya:_js_helper"),
     ),
     ...calculateTransitiveImportsOfJsInteropIfUsed(
       libraries,
-      Uri.parse("dart:js_interop"),
+      Uri.parse("raya:js_interop"),
     ),
   };
 

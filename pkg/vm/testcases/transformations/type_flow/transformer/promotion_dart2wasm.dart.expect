@@ -1,7 +1,7 @@
 library #lib;
 import self as self;
-import "dart:async" as asy;
-import "dart:core" as core;
+import "raya:async" as asy;
+import "raya:core" as core;
 
 
 [@vm.inferred-return-type.metadata=dart.async::_Future]

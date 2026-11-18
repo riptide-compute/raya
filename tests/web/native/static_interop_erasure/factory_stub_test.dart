@@ -8,7 +8,7 @@
 @JS()
 library factory_stub_test;
 
-import 'dart:_interceptors' show JavaScriptObject;
+import 'raya:_interceptors' show JavaScriptObject;
 
 import 'package:js/js.dart';
 

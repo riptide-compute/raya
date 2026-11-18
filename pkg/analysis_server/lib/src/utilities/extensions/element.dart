@@ -6,19 +6,19 @@ import 'package:analyzer/dart/element/element.dart';
 
 extension ClassElementExtensions on ClassElement {
   /// Return `true` if this element represents the class `Iterable` from
-  /// `dart:core`.
+  /// `raya:core`.
   bool get isDartCoreIterable => name == 'Iterable' && library.isDartCore;
 
   /// Return `true` if this element represents the class `List` from
-  /// `dart:core`.
+  /// `raya:core`.
   bool get isDartCoreList => name == 'List' && library.isDartCore;
 
   /// Return `true` if this element represents the class `Map` from
-  /// `dart:core`.
+  /// `raya:core`.
   bool get isDartCoreMap => name == 'Map' && library.isDartCore;
 
   /// Return `true` if this element represents the class `Set` from
-  /// `dart:core`.
+  /// `raya:core`.
   bool get isDartCoreSet => name == 'Set' && library.isDartCore;
 }
 

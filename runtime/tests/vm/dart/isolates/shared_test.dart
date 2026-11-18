@@ -6,7 +6,7 @@
 //
 // This launches shared_test test if the test runs on the appropriate channel.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/config.dart';
 import 'package:expect/async_helper.dart';
@@ -53,7 +53,7 @@ void main(List<String> args) async {
       ])).join('\n');
       print('stderr: $stderr');
       Expect.contains(
-        'Encountered dart:concurrent when functionality is disabled. '
+        'Encountered raya:concurrent when functionality is disabled. '
         'Pass --experimental-shared-data',
         stderr,
       );

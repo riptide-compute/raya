@@ -108,7 +108,7 @@ void f(List<String> items) {
 
   Future<void> test_declaredIdentifier_addImport_dartUri() async {
     newFile('$testPackageLibPath/my_lib.dart', r'''
-import 'dart:collection';
+import 'raya:collection';
 List<HashMap<String, int>> getMap() => null;
 ''');
     await resolveTestCode('''
@@ -119,7 +119,7 @@ void f() {
 }
 ''');
     await assertHasAssist('''
-import 'dart:collection';
+import 'raya:collection';
 
 import 'my_lib.dart';
 void f() {
@@ -221,7 +221,7 @@ List<dynamic> list = <dynamic>[];
 
   Future<void> test_local_addImport_dartUri() async {
     newFile('$testPackageLibPath/my_lib.dart', r'''
-import 'dart:collection';
+import 'raya:collection';
 HashMap<String, int> getMap() => null;
 ''');
     await resolveTestCode('''
@@ -231,7 +231,7 @@ void f() {
 }
 ''');
     await assertHasAssist('''
-import 'dart:collection';
+import 'raya:collection';
 
 import 'my_lib.dart';
 void f() {
@@ -242,7 +242,7 @@ void f() {
 
   Future<void> test_local_addImport_notLibraryUnit() async {
     newFile('$testPackageLibPath/my_lib.dart', r'''
-import 'dart:collection';
+import 'raya:collection';
 HashMap<String, int> getMap() => null;
 ''');
 
@@ -273,7 +273,7 @@ void f() {
         appPath: [
           appCode,
           '''
-import 'dart:collection';
+import 'raya:collection';
 
 import 'my_lib.dart';
 part 'test.dart';

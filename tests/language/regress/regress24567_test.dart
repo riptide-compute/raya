@@ -4,7 +4,7 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 class Random {}
 

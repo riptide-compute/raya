@@ -6,9 +6,9 @@
 
 import "package:expect/expect.dart";
 
-import "dart:async";
-import "dart:convert";
-import "dart:io";
+import "raya:async";
+import "raya:convert";
+import "raya:io";
 import "../child_dart.dart";
 
 /// Execute "stdout_stderr_test_script.dart" with `command` as an argument and

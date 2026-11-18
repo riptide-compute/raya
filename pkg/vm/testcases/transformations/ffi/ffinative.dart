@@ -8,8 +8,8 @@
 
 // @dart=2.14
 
-import 'dart:ffi';
-import 'dart:nativewrappers';
+import 'raya:ffi';
+import 'raya:nativewrappers';
 
 @Native()
 external void returnVoid();

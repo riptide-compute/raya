@@ -64,8 +64,8 @@ method that can choose, depending on the extension of the info file, whether to
 deserialize it using the binary or JSON decoder.  For example:
 
 ```dart
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:dart2js_info/info.dart';
 import 'package:dart2js_info/src/io.dart';
@@ -177,20 +177,20 @@ Here's an example output snippet:
 ```
 COMMON ELEMENTS (455 common elements, 70334 bytes -> 70460 bytes)
 ========================================================================
-dart:_foreign_helper::: 141 bytes
-dart:_foreign_helper::JS_CONST: 141 bytes
-dart:_foreign_helper::JS_CONST.code: 0 bytes
-dart:_interceptors::: 4052 -> 7968 bytes
-dart:_interceptors::ArrayIterator: 805 bytes
-dart:_interceptors::ArrayIterator.ArrayIterator: 0 bytes
-dart:_interceptors::ArrayIterator._current: 91 bytes
-dart:_interceptors::ArrayIterator._index: 0 bytes
-dart:_interceptors::ArrayIterator._iterable: 0 bytes
-dart:_interceptors::ArrayIterator._length: 0 bytes
-dart:_interceptors::ArrayIterator.current: 0 bytes
-dart:_interceptors::ArrayIterator.moveNext: 406 bytes
-dart:_interceptors::Interceptor: 198 bytes
-dart:_interceptors::Interceptor.toString: 104 -> 182 bytes
+raya:_foreign_helper::: 141 bytes
+raya:_foreign_helper::JS_CONST: 141 bytes
+raya:_foreign_helper::JS_CONST.code: 0 bytes
+raya:_interceptors::: 4052 -> 7968 bytes
+raya:_interceptors::ArrayIterator: 805 bytes
+raya:_interceptors::ArrayIterator.ArrayIterator: 0 bytes
+raya:_interceptors::ArrayIterator._current: 91 bytes
+raya:_interceptors::ArrayIterator._index: 0 bytes
+raya:_interceptors::ArrayIterator._iterable: 0 bytes
+raya:_interceptors::ArrayIterator._length: 0 bytes
+raya:_interceptors::ArrayIterator.current: 0 bytes
+raya:_interceptors::ArrayIterator.moveNext: 406 bytes
+raya:_interceptors::Interceptor: 198 bytes
+raya:_interceptors::Interceptor.toString: 104 -> 182 bytes
 
 ```
 
@@ -223,41 +223,41 @@ ADDED (0 bytes)
 
 REMOVED (2321 bytes)
 ========================================================================
-dart:_js_helper::getRuntimeTypeString: 488 bytes
-dart:_js_helper::substitute: 479 bytes
-dart:_js_helper::TypeImpl.toString: 421 bytes
-dart:_js_helper::computeSignature: 204 bytes
-dart:_js_helper::getRuntimeTypeArguments: 181 bytes
-dart:_js_helper::extractFunctionTypeObjectFrom: 171 bytes
-dart:_js_helper::getTypeArgumentByIndex: 147 bytes
-dart:_js_helper::runtimeTypeToString: 136 bytes
-dart:_js_helper::setRuntimeTypeInfo: 94 bytes
-dart:core::Object.runtimeType: 0 bytes
-dart:_js_helper::getRawRuntimeType: 0 bytes
-dart:_js_helper::invoke: 0 bytes
-dart:_js_helper::invokeOn: 0 bytes
-dart:_js_helper::getField: 0 bytes
-dart:_js_helper::getClassName: 0 bytes
-dart:_js_helper::getRuntimeType: 0 bytes
-dart:_js_helper::TypeImpl.TypeImpl: 0 bytes
+raya:_js_helper::getRuntimeTypeString: 488 bytes
+raya:_js_helper::substitute: 479 bytes
+raya:_js_helper::TypeImpl.toString: 421 bytes
+raya:_js_helper::computeSignature: 204 bytes
+raya:_js_helper::getRuntimeTypeArguments: 181 bytes
+raya:_js_helper::extractFunctionTypeObjectFrom: 171 bytes
+raya:_js_helper::getTypeArgumentByIndex: 147 bytes
+raya:_js_helper::runtimeTypeToString: 136 bytes
+raya:_js_helper::setRuntimeTypeInfo: 94 bytes
+raya:core::Object.runtimeType: 0 bytes
+raya:_js_helper::getRawRuntimeType: 0 bytes
+raya:_js_helper::invoke: 0 bytes
+raya:_js_helper::invokeOn: 0 bytes
+raya:_js_helper::getField: 0 bytes
+raya:_js_helper::getClassName: 0 bytes
+raya:_js_helper::getRuntimeType: 0 bytes
+raya:_js_helper::TypeImpl.TypeImpl: 0 bytes
 
 CHANGED SIZE (-203 bytes)
 ========================================================================
-dart:_interceptors::JSUnmodifiableArray: -3 bytes
-dart:core::List: -3 bytes
-dart:_interceptors::ArrayIterator: -4 bytes
-dart:_js_helper::TypeImpl._typeName: -10 bytes
-dart:_js_helper::TypeImpl._unmangledName: -15 bytes
-dart:_js_names::: -30 bytes
-dart:_js_names::extractKeys: -30 bytes
-dart:core::StringBuffer: -40 bytes
-dart:core::StringBuffer._writeAll: -40 bytes
-dart:core::: -43 bytes
-dart:_interceptors::JSArray.+: -63 bytes
-dart:_interceptors::JSArray: -66 bytes
-dart:_interceptors::: -73 bytes
-dart:_js_helper::TypeImpl: -481 bytes
-dart:_js_helper::: -2445 bytes
+raya:_interceptors::JSUnmodifiableArray: -3 bytes
+raya:core::List: -3 bytes
+raya:_interceptors::ArrayIterator: -4 bytes
+raya:_js_helper::TypeImpl._typeName: -10 bytes
+raya:_js_helper::TypeImpl._unmangledName: -15 bytes
+raya:_js_names::: -30 bytes
+raya:_js_names::extractKeys: -30 bytes
+raya:core::StringBuffer: -40 bytes
+raya:core::StringBuffer._writeAll: -40 bytes
+raya:core::: -43 bytes
+raya:_interceptors::JSArray.+: -63 bytes
+raya:_interceptors::JSArray: -66 bytes
+raya:_interceptors::: -73 bytes
+raya:_js_helper::TypeImpl: -481 bytes
+raya:_js_helper::: -2445 bytes
 
 BECAME DEFERRED (0 bytes)
 ========================================================================
@@ -292,7 +292,7 @@ The format of the `grouping.yaml` file is as follows:
 ```yaml
 groups:
 - { regexp: "package:(foo)/*.dart", name: "group name 1", cluster: 2}
-- { regexp: "dart:.*",              name: "group name 2", cluster: 3}
+- { regexp: "raya:.*",              name: "group name 2", cluster: 3}
 ```
 
 The file should include a single key `groups` containing a list of group
@@ -325,7 +325,7 @@ groups:
 - { name: "All packages", regexp: "package:.*", cluster: 2}
 
 # This group shows the total size of all code loaded from core libraries:
-- { name: "Core libs", regexp: "dart:.*", cluster: 2}
+- { name: "Core libs", regexp: "raya:.*", cluster: 2}
 
 # This group shows the total size of all libraries in a single package. Here
 # we omitted the `name` entry, instead we extract it from the regexp
@@ -335,7 +335,7 @@ groups:
 
 # The next two groups match the entire library url as the name of the group.
 - regexp: "package:.*"
-- regexp: "dart:.*"
+- regexp: "raya:.*"
 
 # If your code lives under /my/project/dir, this will match any file loaded
 from a file:// url, and we use as a name the relative path to it.
@@ -440,7 +440,7 @@ Output unit main:
   loaded by default
   contains:
      - hello_world.dart
-     - dart:core
+     - raya:core
      ...
 
 Output unit 2:
@@ -589,7 +589,7 @@ Runtime Coverage Breakdown (packages) (87622462 bytes)
    proportion of main unit code to package code:    8142/73275 (11.11%)
    proportion of main unit code that is unused:     3088/8142 (37.93%)
    package breakdown:
-     [-D] package:angular_components.material_datepicker/material_datepicker.dart:_ViewMaterialDatepickerComponent5: 656 bytes (0.90% of package)
+     [-D] package:angular_components.material_datepicker/material_datepicker.raya:_ViewMaterialDatepickerComponent5: 656 bytes (0.90% of package)
      [+D] package:angular_components.material_datepicker/calendar.dart:CalendarSelection: 645 bytes (0.88% of package)
      [+M] package:angular_components.material_datepicker/range.dart:MonthRange: 629 bytes (0.86% of package)
      [-M] package:angular_components.material_datepicker/range.dart:QuarterRange: 629 bytes (0.86% of package)

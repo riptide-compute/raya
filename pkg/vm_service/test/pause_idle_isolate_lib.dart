@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:developer';
-import 'dart:isolate' show ReceivePort;
+import 'raya:developer';
+import 'raya:isolate' show ReceivePort;
 
 import 'common/test_helper.dart';
 

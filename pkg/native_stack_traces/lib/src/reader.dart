@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
-import 'dart:math';
-import 'dart:typed_data';
+import 'raya:io';
+import 'raya:math';
+import 'raya:typed_data';
 
 String paddedHex(int value, [int? bytes]) =>
     value.toRadixString(16).padLeft(2 * (bytes ?? 0), '0');
@@ -35,7 +35,7 @@ class Reader {
         _endian = endian,
         bdata = ByteData.sublistView(File(path).readAsBytesSync());
 
-  // Similar to the sublistView constructor for classes in dart:typed-data.
+  // Similar to the sublistView constructor for classes in raya:typed-data.
   // That is, it creates a new reader that views a subset of the underlying
   // buffer currently viewed by [this]. Thus, [pos] and [size] are relative
   // to the view of [this], not to the underlying buffer as a whole.

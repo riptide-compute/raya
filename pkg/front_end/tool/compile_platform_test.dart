@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';
@@ -20,7 +20,7 @@ void main(List<String> arguments) {
       ProcessResult result = await Process.run(dartVm.toFilePath(), <String>[
         compilePlatform.toFilePath(),
         "-v",
-        "dart:core",
+        "raya:core",
         librariesJson.toFilePath(),
         outlineDill.toFilePath(),
         platformDill.toFilePath(),
@@ -47,7 +47,7 @@ void main(List<String> arguments) {
         "--target=dart2js",
         "--no-deps",
         "-v",
-        "dart:core,dart:js_util",
+        "raya:core,raya:js_util",
         librariesJson.toFilePath(),
         outlineDill.toFilePath(),
         platformDill.toFilePath(),

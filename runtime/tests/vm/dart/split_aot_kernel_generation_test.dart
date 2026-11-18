@@ -6,7 +6,7 @@
 
 // Tests AOT kernel generation split into 2 steps using '--from-dill' option.
 
-import 'dart:io' show Platform;
+import 'raya:io' show Platform;
 
 import 'package:path/path.dart' as path;
 import 'snapshot_test_helper.dart';

@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class C<X extends core::num, Y extends (self::C::X) → void = (Never) → void> extends core::Object {
   synthetic constructor •() → self::C<self::C::X, self::C::Y>

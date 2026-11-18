@@ -18,7 +18,7 @@ main() {
 class MustBeASubtypeTest extends PubPackageResolutionTest {
   test_fromFunction_firstArgument() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 typedef T = Int8 Function(Int8);
 String f(int i) => i.toString();
 void g() {
@@ -31,7 +31,7 @@ void g() {
 
   test_fromFunction_secondArgument() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 typedef T = Int8 Function(Int8);
 int f(int i) => i * 2;
 void g() {
@@ -44,7 +44,7 @@ void g() {
 
   test_fromFunction_valid_oneArgument() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 typedef T = Void Function(Int8);
 void f(int i) {}
 void g() {
@@ -55,7 +55,7 @@ void g() {
 
   test_fromFunction_valid_twoArguments() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 typedef T = Int8 Function(Int8);
 int f(int i) => i * 2;
 void g() {
@@ -66,7 +66,7 @@ void g() {
 
   test_fromFunction_valid_voidReturnPermissive() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 typedef T = Void Function(Int8);
 int f(int i) => i * 2;
 void g() {
@@ -77,7 +77,7 @@ void g() {
 
   test_lookupFunction_F() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 typedef T = Int8 Function(Int8);
 class C<F extends int Function(int)> {
   void f(DynamicLibrary lib, NativeFunction x) {

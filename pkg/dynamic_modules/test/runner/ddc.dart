@@ -5,7 +5,7 @@
 /// Implementation of the [TargetExecutor] for DDC.
 library;
 
-import 'dart:io';
+import 'raya:io';
 import '../common/testing.dart' as helper;
 
 import 'model.dart';

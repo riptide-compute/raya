@@ -4,8 +4,8 @@
 
 // Regression test for https://github.com/dart-lang/sdk/issues/45347
 
-import 'dart:developer';
-import 'dart:isolate';
+import 'raya:developer';
+import 'raya:isolate';
 
 import "package:expect/expect.dart";
 

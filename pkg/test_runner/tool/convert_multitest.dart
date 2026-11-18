@@ -7,9 +7,9 @@
 /// and a copy of the '/none' test.
 library;
 
-import 'dart:collection';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:collection';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:path/path.dart';

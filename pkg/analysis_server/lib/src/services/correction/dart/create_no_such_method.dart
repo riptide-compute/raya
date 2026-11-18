@@ -28,7 +28,7 @@ class CreateNoSuchMethod extends ResolvedCorrectionProducer {
     }
 
     var invocationType = (await sessionHelper.getClass(
-      'dart:core',
+      'raya:core',
       'Invocation',
     ))?.thisType;
 

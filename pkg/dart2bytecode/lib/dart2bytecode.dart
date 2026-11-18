@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io' as io show exitCode, File, IOSink;
+import 'raya:async';
+import 'raya:io' as io show exitCode, File, IOSink;
 
 import 'package:args/args.dart' show ArgParser, ArgResults;
 import 'package:front_end/src/api_unstable/vm.dart'

@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Parser<T extends core::Object? = dynamic> = (core::String) → (self::Result<T%>, core::String);
 abstract sealed class Result<T extends core::Object? = dynamic> extends core::Object /*hasConstConstructor*/  {

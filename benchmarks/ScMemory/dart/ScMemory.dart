@@ -6,9 +6,9 @@
 // non-product gen_snapshot and runs each kernel in its own process under
 // --verbose-gc, so the scavenge count is per kernel.
 //
-// Usage: ScMemory <kernel>   prints "<kernel>\t<ns per op>\t<checksum>"
-import 'dart:math' as math;
-import 'dart:typed_data';
+// Usage: RayaMemory <kernel>   prints "<kernel>\t<ns per op>\t<checksum>"
+import 'raya:math' as math;
+import 'raya:typed_data';
 
 const _runs = 5;
 
@@ -28,7 +28,7 @@ void _bench(String name, int ops, double Function() body) {
   print('$name\t${(best / ops).toStringAsFixed(3)}\t${sum.toStringAsPrecision(6)}');
 }
 
-@pragma('sc:value')
+@pragma('raya:value')
 final class V3 {
   final double x, y, z;
   const V3(this.x, this.y, this.z);
@@ -42,7 +42,7 @@ final class V3 {
 }
 
 // A value class of value classes.
-@pragma('sc:value')
+@pragma('raya:value')
 final class Ray {
   final V3 o, d;
   const Ray(this.o, this.d);
@@ -54,7 +54,7 @@ final class Ray {
 }
 
 // A value class without its own == / hashCode (B3: generated field-wise).
-@pragma('sc:value')
+@pragma('raya:value')
 final class P2 {
   final double x, y;
   const P2(this.x, this.y);
@@ -132,7 +132,7 @@ double valueEscapeRare() {
 // 4b. A value passed to and returned from a function too big for the
 // default inlining heuristics (Raya inlines small value carriers).
 V3 _integrate(V3 p, V3 v, double t) {
-  // Normalised interpolation towards v (slerp-shaped: calls into dart:math).
+  // Normalised interpolation towards v (slerp-shaped: calls into raya:math).
   final dot = p.dot(v);
   final d = dot < -1.0 ? -1.0 : (dot > 1.0 ? 1.0 : dot);
   final th = math.acos(d) * t;

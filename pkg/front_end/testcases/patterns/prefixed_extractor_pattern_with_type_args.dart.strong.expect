@@ -1,9 +1,9 @@
 library;
 import self as self;
-import "dart:async" as asy;
-import "dart:core" as core;
+import "raya:async" as asy;
+import "raya:core" as core;
 
-import "dart:async" as async;
+import "raya:async" as async;
 
 static method test(dynamic x) → dynamic {
   #L1:

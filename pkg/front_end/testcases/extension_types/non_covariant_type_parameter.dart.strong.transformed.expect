@@ -43,7 +43,7 @@ library;
 //           ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Contravariant<contravariant T extends core::Object? = dynamic> = (T%) → void;
 typedef Invariant<invariant T extends core::Object? = dynamic> = <S extends T% = dynamic>() → void;

@@ -8,7 +8,7 @@
 
 // This test is not compatible with dart2js: Int64List is not supported.
 
-import "dart:typed_data";
+import "raya:typed_data";
 
 import 'package:expect/expect.dart';
 

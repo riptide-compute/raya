@@ -23,10 +23,10 @@ library test;
 //                      ^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:math" as math;
+import "raya:core" as core;
+import "raya:math" as math;
 
-import "dart:math";
+import "raya:math";
 
 static method printInt(core::int x) → void
   return core::print(x);

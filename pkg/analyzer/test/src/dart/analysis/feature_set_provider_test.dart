@@ -346,14 +346,14 @@ class FeatureSetProviderTest with ResourceProviderMixin {
       );
 
       var core_featureSet = _getSdkFeatureSet(
-        'dart:core',
+        'raya:core',
         contextFeatures: latestLanguageVersionFeatures,
         nonPackageFeatureSet: latestLanguageVersionFeatures,
       );
       expect(core_featureSet.isEnabled(feature_a), isTrue);
 
       var math_featureSet = _getSdkFeatureSet(
-        'dart:math',
+        'raya:math',
         contextFeatures: latestLanguageVersionFeatures,
         nonPackageFeatureSet: latestLanguageVersionFeatures,
       );
@@ -400,14 +400,14 @@ class FeatureSetProviderTest with ResourceProviderMixin {
       );
 
       var core_featureSet = _getSdkFeatureSet(
-        'dart:core',
+        'raya:core',
         contextFeatures: latestLanguageVersionFeatures,
         nonPackageFeatureSet: latestLanguageVersionFeatures,
       );
       expect(core_featureSet.isEnabled(feature_a), isFalse);
 
       var math_featureSet = _getSdkFeatureSet(
-        'dart:math',
+        'raya:math',
         contextFeatures: latestLanguageVersionFeatures,
         nonPackageFeatureSet: latestLanguageVersionFeatures,
       );
@@ -423,7 +423,7 @@ class FeatureSetProviderTest with ResourceProviderMixin {
     );
 
     var featureSet = _getSdkFeatureSet(
-      'dart:math',
+      'raya:math',
       contextFeatures: latestLanguageVersionFeatures,
       nonPackageFeatureSet: latestLanguageVersionFeatures,
     );

@@ -8,7 +8,7 @@
 @JS()
 library use_erased_type_members_test;
 
-import 'dart:_interceptors' show JavaScriptObject;
+import 'raya:_interceptors' show JavaScriptObject;
 
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package
 import 'package:js/js.dart';

@@ -12,8 +12,8 @@
 // Cq-Include-Trybots: dart/try:vm-kernel-linux-debug-x64,...
 // ```
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 // TODO(dacoharkes): Be able to use test full paths instead of test names.
 // TODO(dacoharkes): Be able to use different filters.

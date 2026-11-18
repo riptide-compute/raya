@@ -4,8 +4,8 @@
 
 import "package:expect/expect.dart";
 
-import "dart:convert";
-import "dart:typed_data";
+import "raya:convert";
+import "raya:typed_data";
 
 main() {
   testMediaType();

@@ -3,9 +3,9 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // Test that you can use top-level and interop class members without a library
-// declaration, using `dart:js_interop`'s `@JS`.
+// declaration, using `raya:js_interop`'s `@JS`.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 @JS()
 external JSNumber topLevelField;

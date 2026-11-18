@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:analyzer_utilities/html_dom.dart' as dom;
 import 'package:analyzer_utilities/tools.dart';
@@ -382,7 +382,7 @@ class CodegenProtocolVisitor extends DartCodegenVisitor with CodeGenerator {
   }
 
   void emitImports() {
-    writeln("import 'dart:convert' hide JsonDecoder;");
+    writeln("import 'raya:convert' hide JsonDecoder;");
     writeln();
     writeln("import 'package:$packageName/protocol/protocol.dart';");
     writeln(

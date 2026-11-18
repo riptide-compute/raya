@@ -4,9 +4,9 @@
 
 library _fe_analyzer_shared.scanner.io;
 
-import 'dart:io' show File;
+import 'raya:io' show File;
 
-import 'dart:typed_data' show Uint8List;
+import 'raya:typed_data' show Uint8List;
 
 Uint8List readBytesFromFileSync(Uri uri) {
   return new File.fromUri(uri).readAsBytesSync();

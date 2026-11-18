@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:kernel/kernel.dart';
 import 'package:kernel/binary/ast_to_binary.dart';
@@ -92,8 +92,8 @@ Future<void> createTrimmedCopy(TrimOptions options) async {
     Set<Library> filteredSet = included
         .where(
           (lib) => isPlatform
-              ? lib.importUri.isScheme('dart')
-              : !lib.importUri.isScheme('dart'),
+              ? lib.importUri.isScheme('raya')
+              : !lib.importUri.isScheme('raya'),
         )
         .toSet();
     IOSink sink = new File(path).openWrite();

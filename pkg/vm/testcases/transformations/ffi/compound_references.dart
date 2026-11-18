@@ -1,4 +1,4 @@
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class Coordinate extends Struct {
   @Int64()

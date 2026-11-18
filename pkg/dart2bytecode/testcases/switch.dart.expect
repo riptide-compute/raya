@@ -8,8 +8,8 @@ Class '', script = 'DART_SDK/pkg/dart2bytecode/testcases/switch.dart'
 
 
 Function 'foo1', static, reflectable, debuggable
-    parameters [dart:core::int 'x'] (required: 1)
-    return-type dart:core::int
+    parameters [raya:core::int 'x'] (required: 1)
+    return-type raya:core::int
 
 Bytecode {
   Entry                2
@@ -49,14 +49,14 @@ L4:
   ReturnTOS
 }
 ConstantPool {
-  [0] = InterfaceCall 'dart:core::Object::==', ArgDesc num-args 2, num-type-args 0, names []
+  [0] = InterfaceCall 'raya:core::Object::==', ArgDesc num-args 2, num-type-args 0, names []
   [1] = Reserved
 }
 
 
 Function 'foo2', static, reflectable, debuggable
-    parameters [dart:core::int 'x'] (required: 1)
-    return-type dart:core::int
+    parameters [raya:core::int 'x'] (required: 1)
+    return-type raya:core::int
 
 Bytecode {
   Entry                2
@@ -106,14 +106,14 @@ L4:
   ReturnTOS
 }
 ConstantPool {
-  [0] = InterfaceCall 'dart:core::Object::==', ArgDesc num-args 2, num-type-args 0, names []
+  [0] = InterfaceCall 'raya:core::Object::==', ArgDesc num-args 2, num-type-args 0, names []
   [1] = Reserved
 }
 
 
 Function 'foo3', static, reflectable, debuggable
-    parameters [dart:core::int 'x'] (required: 1)
-    return-type dart:core::int
+    parameters [raya:core::int 'x'] (required: 1)
+    return-type raya:core::int
 
 Bytecode {
   Entry                2
@@ -163,7 +163,7 @@ L3:
   ReturnTOS
 }
 ConstantPool {
-  [0] = InterfaceCall 'dart:core::Object::==', ArgDesc num-args 2, num-type-args 0, names []
+  [0] = InterfaceCall 'raya:core::Object::==', ArgDesc num-args 2, num-type-args 0, names []
   [1] = Reserved
 }
 

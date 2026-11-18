@@ -11,7 +11,7 @@
 // TODO(sigmund): move this into a shared place, like quiver?
 library;
 
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 abstract class Graph<N> {
   Iterable<N> get nodes;

@@ -32,7 +32,7 @@
 @Deprecated('Use expect.dart and async_helper.dart directly')
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import '../async_helper.dart';
 import '../expect.dart';

@@ -40,7 +40,7 @@ final class Bar extends Foo {}
     var a = getFile('$testPackageLibPath/a.dart');
     await resolveFileWithDiagnostics(a, r'''
 // @dart=2.19
-import 'dart:core';
+import 'raya:core';
 class A implements MapEntry<int, int> {
   int get key => 0;
   int get value => 1;

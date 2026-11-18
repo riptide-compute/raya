@@ -127,16 +127,16 @@ class A {
     addTestFile('''
 library lib;
 
-export 'dart:bbb';
-import 'dart:bbb';
+export 'raya:bbb';
+import 'raya:bbb';
 export 'package:bbb/bbb.dart';
 import 'bbb/bbb.dart';
-export 'dart:aaa';
+export 'raya:aaa';
 export 'package:aaa/aaa.dart';
 import 'package:bbb/bbb.dart';
 export 'aaa/aaa.dart';
 export 'bbb/bbb.dart';
-import 'dart:aaa';
+import 'raya:aaa';
 import 'package:aaa/aaa.dart';
 import 'aaa/aaa.dart';
 part 'bbb/bbb.dart';
@@ -148,8 +148,8 @@ void f() {
     return _assertSorted(r'''
 library lib;
 
-import 'dart:aaa';
-import 'dart:bbb';
+import 'raya:aaa';
+import 'raya:bbb';
 
 import 'package:aaa/aaa.dart';
 import 'package:bbb/bbb.dart';
@@ -157,8 +157,8 @@ import 'package:bbb/bbb.dart';
 import 'aaa/aaa.dart';
 import 'bbb/bbb.dart';
 
-export 'dart:aaa';
-export 'dart:bbb';
+export 'raya:aaa';
+export 'raya:bbb';
 
 export 'package:aaa/aaa.dart';
 export 'package:bbb/bbb.dart';
@@ -178,13 +178,13 @@ void f() {
     addTestFile('''
 library lib;
 
-export 'dart:bbb';
+export 'raya:bbb';
 @MyAnnotation(1)
 @MyAnnotation(2)
-import 'dart:bbb';
+import 'raya:bbb';
 @MyAnnotation(3)
-export 'dart:aaa';
-import 'dart:aaa';
+export 'raya:aaa';
+import 'raya:aaa';
 
 class MyAnnotation {
   const MyAnnotation(_);
@@ -193,14 +193,14 @@ class MyAnnotation {
     return _assertSorted(r'''
 library lib;
 
-import 'dart:aaa';
+import 'raya:aaa';
 @MyAnnotation(1)
 @MyAnnotation(2)
-import 'dart:bbb';
+import 'raya:bbb';
 
 @MyAnnotation(3)
-export 'dart:aaa';
-export 'dart:bbb';
+export 'raya:aaa';
+export 'raya:bbb';
 
 class MyAnnotation {
   const MyAnnotation(_);

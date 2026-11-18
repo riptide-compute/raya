@@ -13,7 +13,7 @@ library;
 //     ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method method1(core::int i) → dynamic {
   const dynamic d = #C1;

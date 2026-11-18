@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:developer';
+import 'raya:developer';
 
 import 'package:path/path.dart' as path;
 
@@ -10,7 +10,7 @@ import 'heap_snapshot_test.dart';
 import 'use_flag_test_helper.dart';
 
 main() async {
-  if (const bool.fromEnvironment('dart.vm.product')) return;
+  if (const bool.fromEnvironment('raya.vm.product')) return;
   if (isSimulator) return; // Takes too long on simulators.
 
   await withTempDir('heap_snapshot_test', (String dir) async {

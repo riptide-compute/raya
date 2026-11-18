@@ -55,7 +55,7 @@ mixin LibraryMemberImportedWithPrefixTestCases on AbstractCompletionDriverTest {
   Future<void> test_afterCascade() async {
     allowedIdentifiers = {'min'};
     await computeSuggestions('''
-import "dart:math" as math;
+import "raya:math" as math;
 void f() {
   math..^
 }
@@ -68,7 +68,7 @@ suggestions
   Future<void> test_afterCascade_partial() async {
     allowedIdentifiers = {'abs'};
     await computeSuggestions('''
-import "dart:math" as math;
+import "raya:math" as math;
 void f() {
   math..^a
 }
@@ -113,7 +113,7 @@ suggestions
   Future<void> test_beforeRightBrace_async() async {
     allowedIdentifiers = {'Future', 'loadLibrary'};
     await computeSuggestions('''
-import "dart:async" as bar;
+import "raya:async" as bar;
 foo() {
   bar.^
 }
@@ -140,7 +140,7 @@ suggestions
   Future<void> test_beforeRightBrace_deferred() async {
     allowedIdentifiers = {'Future', 'loadLibrary'};
     await computeSuggestions('''
-import "dart:async" deferred as bar;
+import "raya:async" deferred as bar;
 foo() {
   bar.^
 }
@@ -167,7 +167,7 @@ suggestions
   Future<void> test_beforeRightBrace_deferred_inPart() async {
     allowedIdentifiers = {'Future', 'loadLibrary'};
     newFile('$testPackageLibPath/a.dart', '''
-import "dart:async" deferred as bar;
+import "raya:async" deferred as bar;
 part "test.dart";
 ''');
     await computeSuggestions('''
@@ -370,7 +370,7 @@ suggestions
   Future<void> test_beforeStatement() async {
     allowedIdentifiers = {'Future', 'loadLibrary'};
     await computeSuggestions('''
-import "dart:async" as bar;
+import "raya:async" as bar;
 foo() {
   bar.^
   print("f");
@@ -396,7 +396,7 @@ suggestions
   Future<void> test_betweenPeriodsInCascade() async {
     allowedIdentifiers = {'min'};
     await computeSuggestions('''
-import "dart:math" as math;
+import "raya:math" as math;
 void f() {
   math.^.
 }
@@ -411,7 +411,7 @@ suggestions
   Future<void> test_betweenPeriodsInCascade_partial() async {
     allowedIdentifiers = {'min'};
     await computeSuggestions('''
-import "dart:math" as math;
+import "raya:math" as math;
 void f() {
   math.^.a
 }
@@ -443,7 +443,7 @@ suggestions
   Future<void> test_inInstanceCreation_partial() async {
     allowedIdentifiers = {'Future', 'loadLibrary', 'Future.delayed'};
     await computeSuggestions('''
-import "dart:async" as bar;
+import "raya:async" as bar;
 foo() {
   new bar.F^
   print("f");

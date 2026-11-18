@@ -7,7 +7,7 @@ import 'package:analyzer_testing/src/mock_packages/mock_library.dart';
 final paintingTextStyleLibrary = MockLibraryUnit(
   'lib/src/painting/text_style.dart',
   r'''
-import 'dart:ui' as ui;
+import 'raya:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 

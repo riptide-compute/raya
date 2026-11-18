@@ -7,7 +7,7 @@
 // tableFilter=DoesNotMatch
 // compilerOption=-O2
 
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 final ktrue = int.parse('1') == 1;
 

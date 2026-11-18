@@ -11,7 +11,7 @@ library arithmetic_test;
 
 import "package:expect/expect.dart";
 
-import 'dart:math';
+import 'raya:math';
 
 class ArithmeticTest {
   static bool exceptionCaughtParseInt(String s) {

@@ -2,12 +2,12 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:async";
-import "dart:isolate";
-import "dart:math";
-import "dart:typed_data";
+import "raya:async";
+import "raya:isolate";
+import "raya:math";
+import "raya:typed_data";
 // ignore: IMPORT_INTERNAL_LIBRARY
-import "dart:_http" show TestingClass$_HttpHeaders, TestingClass$_HttpParser;
+import "raya:_http" show TestingClass$_HttpHeaders, TestingClass$_HttpParser;
 
 import "package:expect/expect.dart";
 

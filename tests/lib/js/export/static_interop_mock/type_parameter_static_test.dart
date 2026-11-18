@@ -5,7 +5,7 @@
 // Test that `createStaticInteropMock` correctly instantiates to bounds for type
 // parameters.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'package:js/js_util.dart';
 

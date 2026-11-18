@@ -16,9 +16,9 @@ heapsnapshot.
 Note: enabled for debug and release Dart build modes, but not for product mode.
 
 It's possible to programmatically dump a heapsnapshot to a file by using a
-`dart:developer` API:
+`raya:developer` API:
 ```
-import 'dart:developer';
+import 'raya:developer';
 
 foo() {
   ...

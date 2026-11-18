@@ -6,7 +6,7 @@
 // `FutureOr<T>` can not be used as superclass, mixin, nor can it be
 // implemented (as interface).
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/expect.dart';
 

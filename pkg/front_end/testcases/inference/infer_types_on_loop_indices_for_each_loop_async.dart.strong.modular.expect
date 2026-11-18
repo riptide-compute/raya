@@ -22,17 +22,17 @@ library test;
 //                     ^
 //
 // pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop_async.dart:65:56: Error: The type 'Map<String, Foo>' used in the 'for' loop must implement 'Stream<dynamic>'.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //  - 'Foo' is from 'pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop_async.dart'.
-//  - 'Stream' is from 'dart:async'.
+//  - 'Stream' is from 'raya:async'.
 //   await for (var x in /*error:FOR_IN_OF_INVALID_TYPE*/ map) {
 //                                                        ^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:async" as asy;
+import "raya:core" as core;
+import "raya:async" as asy;
 
-import "dart:async";
+import "raya:async";
 
 class Foo extends core::Object {
   field core::int bar = 42;
@@ -105,9 +105,9 @@ Try changing the type of the variable.
   }
   core::Map<core::String, self::Foo> map = <core::String, self::Foo>{};
   await for (dynamic x in invalid-expression "pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop_async.dart:65:56: Error: The type 'Map<String, Foo>' used in the 'for' loop must implement 'Stream<dynamic>'.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
  - 'Foo' is from 'pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop_async.dart'.
- - 'Stream' is from 'dart:async'.
+ - 'Stream' is from 'raya:async'.
   await for (var x in /*error:FOR_IN_OF_INVALID_TYPE*/ map) {
                                                        ^" in map as{TypeError} asy::Stream<dynamic>) {
     core::String y = x as{TypeError,ForDynamic} core::String;

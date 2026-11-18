@@ -7,13 +7,13 @@ worlds:
   - entry: main.dart
     sources:
       main.dart: |
-        import 'dart:ffi';
+        import 'raya:ffi';
         import 'lib.dart';
         final class X extends Struct {
           external COMObject xx;
         }
       lib.dart: |
-        import 'dart:ffi';
+        import 'raya:ffi';
 
         final class COMObject extends Struct {
           external Pointer<IntPtr> lpVtbl;

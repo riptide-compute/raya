@@ -1,4 +1,4 @@
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 @JS()
 external JSAny? eval(String script);

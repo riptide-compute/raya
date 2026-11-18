@@ -10,7 +10,7 @@
 
 // This test check that awaiter stack unwinding can produce useful and readable
 // stack traces when unwinding through various built-in [Stream] methods.
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/expect.dart';
 import 'harness.dart' as harness;

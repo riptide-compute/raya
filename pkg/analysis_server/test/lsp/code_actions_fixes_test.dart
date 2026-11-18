@@ -101,7 +101,7 @@ bar
     // Produces a server fix for removing unused import with a default
     // priority of 50.
     var code = TestCode.parse('''
-[!import!] 'dart:convert';
+[!import!] 'raya:convert';
 ''');
 
     // Provide two plugin results that should sort either side of the server fix.

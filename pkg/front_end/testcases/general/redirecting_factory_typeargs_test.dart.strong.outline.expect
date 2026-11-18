@@ -1,6 +1,6 @@
 library redirecting_factory_constructors.typeargs_test;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class X extends core::Object {
   synthetic constructor •() → self::X

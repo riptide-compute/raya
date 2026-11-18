@@ -23,7 +23,7 @@ library;
 //                 ^^^^^^^^
 //
 // pkg/front_end/testcases/extensions/conflict_with_object.dart:27:14: Error: A value of type 'dynamic Function(Invocation)' can't be assigned to a variable of type 'int'.
-//  - 'Invocation' is from 'dart:core'.
+//  - 'Invocation' is from 'raya:core'.
 //   value = "".noSuchMethod;
 //              ^
 //
@@ -33,12 +33,12 @@ library;
 //      ^^^^^^^^
 //
 // pkg/front_end/testcases/extensions/conflict_with_object.dart:29:14: Error: A value of type 'Type' can't be assigned to a variable of type 'int'.
-//  - 'Type' is from 'dart:core'.
+//  - 'Type' is from 'raya:core'.
 //   value = "".runtimeType;
 //              ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension Extension on core::String {
   get noSuchMethod = self::Extension|get#noSuchMethod;
@@ -73,7 +73,7 @@ static method main() → dynamic {
 static method errors() → dynamic {
   core::int value;
   value = invalid-expression "pkg/front_end/testcases/extensions/conflict_with_object.dart:27:14: Error: A value of type 'dynamic Function(Invocation)' can't be assigned to a variable of type 'int'.
- - 'Invocation' is from 'dart:core'.
+ - 'Invocation' is from 'raya:core'.
   value = \"\".noSuchMethod;
              ^" in "".{core::Object::noSuchMethod}{(core::Invocation) → dynamic} as{TypeError} core::int;
   invalid-expression "pkg/front_end/testcases/extensions/conflict_with_object.dart:28:6: Error: The setter 'hashCode' isn't defined for the type 'String'.
@@ -81,7 +81,7 @@ Try correcting the name to the name of an existing setter, or defining a setter 
   \"\".hashCode = 42;
      ^^^^^^^^" in "".{<unresolved>}hashCode = 42;
   value = invalid-expression "pkg/front_end/testcases/extensions/conflict_with_object.dart:29:14: Error: A value of type 'Type' can't be assigned to a variable of type 'int'.
- - 'Type' is from 'dart:core'.
+ - 'Type' is from 'raya:core'.
   value = \"\".runtimeType;
              ^" in "".{core::Object::runtimeType}{core::Type} as{TypeError} core::int;
 }

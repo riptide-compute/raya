@@ -4,7 +4,7 @@
 
 // VMOptions=--old_gen_heap_size=20
 
-import "dart:_internal" show intern;
+import "raya:_internal" show intern;
 
 @pragma("vm:never-inline")
 use(x) => x;

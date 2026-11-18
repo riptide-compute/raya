@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // Regression test case for http://dartbug.com/21079
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import "package:expect/expect.dart";
 

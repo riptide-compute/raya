@@ -6,7 +6,7 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 import 'package:vector_math/vector_math_64.dart';

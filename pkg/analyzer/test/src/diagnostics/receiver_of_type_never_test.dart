@@ -47,10 +47,10 @@ BinaryExpression
     operator: +
     rightOperand: IntegerLiteral
       literal: 2
-      correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+      correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
       staticType: int
     correspondingParameter: <null>
-    element: dart:core::@class::num::@method::+
+    element: raya:core::@class::num::@method::+
     staticInvokeType: num Function(num)
     staticType: int
   element: <null>
@@ -85,10 +85,10 @@ BinaryExpression
     operator: +
     rightOperand: IntegerLiteral
       literal: 2
-      correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+      correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
       staticType: int
     correspondingParameter: <null>
-    element: dart:core::@class::num::@method::+
+    element: raya:core::@class::num::@method::+
     staticInvokeType: num Function(num)
     staticType: int
   element: <null>
@@ -125,9 +125,9 @@ BinaryExpression
       operator: +
       rightOperand: IntegerLiteral
         literal: 2
-        correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+        correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
         staticType: int
-      element: dart:core::@class::num::@method::+
+      element: raya:core::@class::num::@method::+
       staticInvokeType: num Function(num)
       staticType: int
     rightParenthesis: )
@@ -161,13 +161,13 @@ BinaryExpression
     operator: +
     rightOperand: IntegerLiteral
       literal: 2
-      correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+      correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
       staticType: int
-    correspondingParameter: dart:core::@class::Object::@method::==::@formalParameter::other
-    element: dart:core::@class::num::@method::+
+    correspondingParameter: raya:core::@class::Object::@method::==::@formalParameter::other
+    element: raya:core::@class::num::@method::+
     staticInvokeType: num Function(num)
     staticType: int
-  element: dart:core::@class::Object::@method::==
+  element: raya:core::@class::Object::@method::==
   staticInvokeType: bool Function(Object)
   staticType: bool
 ''');
@@ -199,9 +199,9 @@ BinaryExpression
       operator: +
       rightOperand: IntegerLiteral
         literal: 2
-        correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+        correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
         staticType: int
-      element: dart:core::@class::num::@method::+
+      element: raya:core::@class::num::@method::+
       staticInvokeType: num Function(num)
       staticType: int
     rightParenthesis: )
@@ -246,9 +246,9 @@ BinaryExpression
       operator: +
       rightOperand: IntegerLiteral
         literal: 2
-        correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+        correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
         staticType: int
-      element: dart:core::@class::num::@method::+
+      element: raya:core::@class::num::@method::+
       staticInvokeType: num Function(num)
       staticType: int
     rightParenthesis: )
@@ -364,10 +364,10 @@ AssignmentExpression
     operator: +
     rightOperand: IntegerLiteral
       literal: 2
-      correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+      correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
       staticType: int
     correspondingParameter: <null>
-    element: dart:core::@class::num::@method::+
+    element: raya:core::@class::num::@method::+
     staticInvokeType: num Function(num)
     staticType: int
   readElement: <null>
@@ -414,10 +414,10 @@ AssignmentExpression
     operator: +
     rightOperand: IntegerLiteral
       literal: 2
-      correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+      correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
       staticType: int
     correspondingParameter: <null>
-    element: dart:core::@class::num::@method::+
+    element: raya:core::@class::num::@method::+
     staticInvokeType: num Function(num)
     staticType: int
   readElement: <null>
@@ -489,10 +489,10 @@ AssignmentExpression
     operator: +
     rightOperand: IntegerLiteral
       literal: 2
-      correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+      correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
       staticType: int
     correspondingParameter: <null>
-    element: dart:core::@class::num::@method::+
+    element: raya:core::@class::num::@method::+
     staticInvokeType: num Function(num)
     staticType: int
   readElement: <null>
@@ -537,10 +537,10 @@ AssignmentExpression
     operator: +
     rightOperand: IntegerLiteral
       literal: 2
-      correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+      correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
       staticType: int
     correspondingParameter: <null>
-    element: dart:core::@class::num::@method::+
+    element: raya:core::@class::num::@method::+
     staticInvokeType: num Function(num)
     staticType: int
   readElement: <null>
@@ -593,10 +593,10 @@ MethodInvocation
         operator: +
         rightOperand: IntegerLiteral
           literal: 2
-          correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+          correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
           staticType: int
         correspondingParameter: <null>
-        element: dart:core::@class::num::@method::+
+        element: raya:core::@class::num::@method::+
         staticInvokeType: num Function(num)
         staticType: int
     rightParenthesis: )
@@ -638,10 +638,10 @@ MethodInvocation
         operator: +
         rightOperand: IntegerLiteral
           literal: 2
-          correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+          correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
           staticType: int
         correspondingParameter: <null>
-        element: dart:core::@class::num::@method::+
+        element: raya:core::@class::num::@method::+
         staticInvokeType: num Function(num)
         staticType: int
     rightParenthesis: )
@@ -669,7 +669,7 @@ MethodInvocation
   operator: .
   methodName: SimpleIdentifier
     token: toString
-    element: dart:core::@class::Object::@method::toString
+    element: raya:core::@class::Object::@method::toString
     staticType: String Function()
   argumentList: ArgumentList
     leftParenthesis: (
@@ -681,10 +681,10 @@ MethodInvocation
         operator: +
         rightOperand: IntegerLiteral
           literal: 2
-          correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+          correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
           staticType: int
         correspondingParameter: <null>
-        element: dart:core::@class::num::@method::+
+        element: raya:core::@class::num::@method::+
         staticInvokeType: num Function(num)
         staticType: int
     rightParenthesis: )
@@ -879,9 +879,9 @@ PrefixedIdentifier
   period: .
   identifier: SimpleIdentifier
     token: hashCode
-    element: dart:core::@class::Object::@getter::hashCode
+    element: raya:core::@class::Object::@getter::hashCode
     staticType: Never
-  element: dart:core::@class::Object::@getter::hashCode
+  element: raya:core::@class::Object::@getter::hashCode
   staticType: Never
 ''');
   }
@@ -943,9 +943,9 @@ PrefixedIdentifier
   period: .
   identifier: SimpleIdentifier
     token: toString
-    element: dart:core::@class::Object::@method::toString
+    element: raya:core::@class::Object::@method::toString
     staticType: Never
-  element: dart:core::@class::Object::@method::toString
+  element: raya:core::@class::Object::@method::toString
   staticType: Never
 ''');
   }
@@ -1031,9 +1031,9 @@ PrefixedIdentifier
   period: .
   identifier: SimpleIdentifier
     token: hashCode
-    element: dart:core::@class::Object::@getter::hashCode
+    element: raya:core::@class::Object::@getter::hashCode
     staticType: int
-  element: dart:core::@class::Object::@getter::hashCode
+  element: raya:core::@class::Object::@getter::hashCode
   staticType: int
 ''');
   }
@@ -1055,9 +1055,9 @@ PrefixedIdentifier
   period: .
   identifier: SimpleIdentifier
     token: toString
-    element: dart:core::@class::Object::@method::toString
+    element: raya:core::@class::Object::@method::toString
     staticType: String Function()
-  element: dart:core::@class::Object::@method::toString
+  element: raya:core::@class::Object::@method::toString
   staticType: String Function()
 ''');
   }
@@ -1086,7 +1086,7 @@ PropertyAccess
   operator: .
   propertyName: SimpleIdentifier
     token: toString
-    element: dart:core::@class::Object::@method::toString
+    element: raya:core::@class::Object::@method::toString
     staticType: String Function()
   staticType: String Function()
 ''');
@@ -1116,7 +1116,7 @@ PropertyAccess
   operator: .
   propertyName: SimpleIdentifier
     token: hashCode
-    element: dart:core::@class::Object::@getter::hashCode
+    element: raya:core::@class::Object::@getter::hashCode
     staticType: int
   staticType: int
 ''');

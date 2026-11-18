@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:_js_interop_checks/src/transformations/static_interop_class_eraser.dart'
     show eraseStaticInteropTypesForJSCompilers;
@@ -20,7 +20,7 @@ import 'kernel_helpers.dart';
 import 'type_environment.dart';
 
 /// Generates type recipe `String`s that can be used to produce Rti objects
-/// in the dart:_rti library.
+/// in the raya:_rti library.
 ///
 /// This class is intended to be instantiated once and reused by the
 /// `ProgramCompiler`. It provides the API to interact with the DartType visitor
@@ -119,11 +119,11 @@ class TypeRecipeGenerator {
   Map<String, Object> get liveInterfaceTypeRules {
     // All non-static JavaScript interop classes should be mutual subtypes with
     // 'LegacyJavaScriptObject`. To achieve this the rules are manually
-    // added here. There is special redirecting rule logic in the dart:_rti
+    // added here. There is special redirecting rule logic in the raya:_rti
     // library for interop types because otherwise they would duplicate
     // a lot of supertype information.
     var legacyJavaScriptObjectRecipe = interfaceTypeRecipe(
-      _coreTypes.index.getClass('dart:_interceptors', 'LegacyJavaScriptObject'),
+      _coreTypes.index.getClass('raya:_interceptors', 'LegacyJavaScriptObject'),
     );
     var rules = <String, Object>{
       for (var recipe in visitedJsInteropTypeRecipes)
@@ -216,7 +216,7 @@ class TypeRecipeGenerator {
       if (recipes.isNotEmpty)
         interfaceTypeRecipe(
           _coreTypes.index.getClass(
-            'dart:_interceptors',
+            'raya:_interceptors',
             'LegacyJavaScriptObject',
           ),
         ):
@@ -256,7 +256,7 @@ class TypeRecipeGenerator {
 
 /// A visitor to generate type recipe strings from a [DartType].
 ///
-/// The recipes are used by the 'dart:_rti' library while running the compiled
+/// The recipes are used by the 'raya:_rti' library while running the compiled
 /// application.
 ///
 /// This visitor should be considered an implementation detail of
@@ -611,7 +611,7 @@ class _TypeRecipeVisitor extends DartTypeVisitor<String>
   /// "Live" types here refer to the interface types that could potentially flow
   /// into a type operation; meaning the type of the value appearing on the LHS
   /// and the type appearing on the RHS. Those operations require a type rule
-  /// gets encoded for use at runtime by the dart:_rti library.
+  /// gets encoded for use at runtime by the raya:_rti library.
   ///
   /// All interface types are automatically marked as "live" when a type recipe
   /// is generated for them. Manually adding a "live" type allows a way to
@@ -669,7 +669,7 @@ class GeneratedRecipe {
   /// A type recipe that can be used to evaluate a type at runtime in the
   /// [requiredEnvironment].
   ///
-  /// For use with the dart:_rti library.
+  /// For use with the raya:_rti library.
   final String recipe;
 
   /// The environment required to properly evaluate [recipe] within.

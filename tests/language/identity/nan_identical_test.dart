@@ -4,7 +4,7 @@
 // Test a new statement by itself.
 // VMOptions=--optimization-counter-threshold=4 --no-use-osr
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import "package:expect/expect.dart";
 import 'package:expect/variations.dart' as v;

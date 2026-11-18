@@ -33,7 +33,7 @@ FutureOr f;
     var fix = result.fixes.first;
     expect(fix.error.code, 'undefined_class');
 
-    // expect a suggestion to add the dart:async import
+    // expect a suggestion to add the raya:async import
     expect(fix.fixes, isNotEmpty);
 
     var change = fix.fixes.firstWhere(
@@ -46,7 +46,7 @@ FutureOr f;
   Future<void> test_no_fixes() async {
     var pathname = sourcePath('test.dart');
     var text = r'''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr f;
 ''';

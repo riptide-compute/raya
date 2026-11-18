@@ -2,14 +2,14 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_internal' show patch, unsafeCast;
-import 'dart:_js_helper' as js_helper;
-import 'dart:_js_helper' hide JS;
-import 'dart:_js_types' as js_types;
-import 'dart:_string';
-import 'dart:_wasm';
-import 'dart:collection';
-import 'dart:typed_data';
+import 'raya:_internal' show patch, unsafeCast;
+import 'raya:_js_helper' as js_helper;
+import 'raya:_js_helper' hide JS;
+import 'raya:_js_types' as js_types;
+import 'raya:_string';
+import 'raya:_wasm';
+import 'raya:collection';
+import 'raya:typed_data';
 
 @patch
 js_types.JSObjectType _createObjectLiteral() =>

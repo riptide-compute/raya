@@ -949,7 +949,7 @@ class TestHarness {
   void setupComponent() {
     target = new NoneTarget(new TargetFlags());
     component = new Component();
-    Uri dartCoreUri = Uri.parse('dart:core');
+    Uri dartCoreUri = Uri.parse('raya:core');
     stubLibrary = new Library(dartCoreUri, fileUri: dartCoreUri);
     component.libraries.add(stubLibrary..parent = component);
     stubLibrary.name = 'dart.core';

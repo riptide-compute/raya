@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class DynamicClass<T extends dynamic, S extends self::DynamicClass::T% = dynamic> extends core::Object {
   covariant-by-class field self::DynamicClass::T% field1;

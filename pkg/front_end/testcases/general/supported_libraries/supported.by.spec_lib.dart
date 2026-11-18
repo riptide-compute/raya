@@ -4,6 +4,6 @@
 
 library dart.supported.by.spec;
 
-export 'dart:_supported.by.target';
+export 'raya:_supported.by.target';
 
 void supportedBySpec() {}

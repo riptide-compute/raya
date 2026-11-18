@@ -37,13 +37,13 @@ void f(Object x) {
 
   Future<void> test_constType_matchObject_withImportPrefix() async {
     await resolveTestCode('''
-import 'dart:math' as math;
+import 'raya:math' as math;
 void f(Object x) {
   if (x case math.Random) {}
 }
 ''');
     await assertHasFix('''
-import 'dart:math' as math;
+import 'raya:math' as math;
 void f(Object x) {
   if (x case math.Random _) {}
 }

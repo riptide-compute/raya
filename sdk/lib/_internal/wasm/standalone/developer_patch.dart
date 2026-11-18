@@ -2,12 +2,12 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_embedder' as embedder;
-import 'dart:_internal' show patch;
-import 'dart:_string' show embedderStringFromDartString;
-import 'dart:_wasm';
-import 'dart:async' show Zone;
-import 'dart:isolate';
+import 'raya:_embedder' as embedder;
+import 'raya:_internal' show patch;
+import 'raya:_string' show embedderStringFromDartString;
+import 'raya:_wasm';
+import 'raya:async' show Zone;
+import 'raya:isolate';
 
 @patch
 bool debugger({bool when = true, String? message}) {

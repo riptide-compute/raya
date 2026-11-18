@@ -1,12 +1,12 @@
 library;
 import self as self;
-import "dart:core" as core;
-import "dart:collection" as col;
-import "dart:_internal" as _in;
-import "dart:_compact_hash" as _co;
-import "dart:math" as math;
+import "raya:core" as core;
+import "raya:collection" as col;
+import "raya:_internal" as _in;
+import "raya:_compact_hash" as _co;
+import "raya:math" as math;
 
-import "dart:collection";
+import "raya:collection";
 
 class NegativeLengthList<E extends core::Object? = dynamic> extends self::_NegativeLengthList&Object&ListMixin<self::NegativeLengthList::E%> {
   final field core::List<self::NegativeLengthList::E%> _list;

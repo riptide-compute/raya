@@ -7,7 +7,7 @@
 // Every import is now in one program under its own prefix, and the badly
 // encoded one is checked by compiling a program that imports it.
 
-import 'dart:io';
+import 'raya:io';
 
 // foo() => 42;
 import 'data:application/dart;charset=utf-8,foo%28%29%20%3D%3E%2042%3B'

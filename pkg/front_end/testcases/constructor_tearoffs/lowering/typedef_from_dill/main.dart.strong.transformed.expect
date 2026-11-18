@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "main_lib.dart" as mai;
 
 import "org-dartlang-testcase:///main_lib.dart";
@@ -79,7 +79,7 @@ static synthetic method /* from org-dartlang-testcase:///main_lib.dart */ _#H#na
 
 library;
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef F<unrelated X extends core::Object? = dynamic, Y extends core::Object? = dynamic> = mai::A<Y%>;
 typedef G<unrelated X extends core::Object? = dynamic, Y extends core::Object? = dynamic> = mai::A<Y%>;

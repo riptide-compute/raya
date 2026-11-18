@@ -7,7 +7,7 @@
 //   dart dartfuzz.dart --seed 361710682 --no-fp --no-ffi --flat
 // @dart=2.14
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 int foo3_Extension2() {
   try {

@@ -169,7 +169,7 @@ static Dart_NativeFunction bm_uda_lookup(Dart_Handle name,
 BENCHMARK(UseDartApi) {
   const int kNumIterations = 1000000;
   const char* kScriptChars = R"(
-import 'dart:nativewrappers';
+import 'raya:nativewrappers';
 
 base class Class extends NativeFieldWrapperClass1 {
   @pragma("vm:external-name", "init")
@@ -238,7 +238,7 @@ BENCHMARK(KernelServiceCompileAll) {
   Dart_Handle result =
       Dart_LoadScriptFromKernel(kernel_buffer, kernel_buffer_size);
   EXPECT_VALID(result);
-  Dart_Handle service_lib = Dart_LookupLibrary(NewString("dart:vmservice_io"));
+  Dart_Handle service_lib = Dart_LookupLibrary(NewString("raya:vmservice_io"));
   ASSERT(!Dart_IsError(service_lib));
   Dart_SetNativeResolver(service_lib, NativeResolver, nullptr);
   result = Dart_FinalizeLoading(false);
@@ -357,19 +357,19 @@ BENCHMARK(FrameLookup) {
 
 BENCHMARK_SIZE(CoreSnapshotSize) {
   const char* kScriptChars =
-      "import 'dart:async';\n"
-      "import 'dart:core';\n"
-      "import 'dart:collection';\n"
-      "import 'dart:_internal';\n"
-      "import 'dart:math';\n"
-      "import 'dart:isolate';\n"
-      "import 'dart:mirrors';\n"
-      "import 'dart:typed_data';\n"
+      "import 'raya:async';\n"
+      "import 'raya:core';\n"
+      "import 'raya:collection';\n"
+      "import 'raya:_internal';\n"
+      "import 'raya:math';\n"
+      "import 'raya:isolate';\n"
+      "import 'raya:mirrors';\n"
+      "import 'raya:typed_data';\n"
       "\n";
 
   // Start an Isolate, load a script and create a full snapshot.
   // Need to load the script into the dart: core library due to
-  // the import of dart:_internal.
+  // the import of raya:_internal.
   TestCase::LoadCoreTestScript(kScriptChars, nullptr);
 
   TransitionNativeToVM transition(thread);
@@ -390,21 +390,21 @@ BENCHMARK_SIZE(CoreSnapshotSize) {
 
 BENCHMARK_SIZE(StandaloneSnapshotSize) {
   const char* kScriptChars =
-      "import 'dart:async';\n"
-      "import 'dart:core';\n"
-      "import 'dart:collection';\n"
-      "import 'dart:convert';\n"
-      "import 'dart:math';\n"
-      "import 'dart:isolate';\n"
-      "import 'dart:mirrors';\n"
-      "import 'dart:typed_data';\n"
-      "import 'dart:io';\n"
-      "import 'dart:cli';\n"
+      "import 'raya:async';\n"
+      "import 'raya:core';\n"
+      "import 'raya:collection';\n"
+      "import 'raya:convert';\n"
+      "import 'raya:math';\n"
+      "import 'raya:isolate';\n"
+      "import 'raya:mirrors';\n"
+      "import 'raya:typed_data';\n"
+      "import 'raya:io';\n"
+      "import 'raya:cli';\n"
       "\n";
 
   // Start an Isolate, load a script and create a full snapshot.
   // Need to load the script into the dart: core library due to
-  // the import of dart:_internal.
+  // the import of raya:_internal.
   TestCase::LoadCoreTestScript(kScriptChars, nullptr);
 
   TransitionNativeToVM transition(thread);
@@ -425,7 +425,7 @@ BENCHMARK_SIZE(StandaloneSnapshotSize) {
 
 BENCHMARK(CreateMirrorSystem) {
   const char* kScriptChars =
-      "import 'dart:mirrors';\n"
+      "import 'raya:mirrors';\n"
       "\n"
       "@pragma('vm:entry-point', 'call')\n"
       "void benchmark() {\n"
@@ -445,7 +445,7 @@ BENCHMARK(CreateMirrorSystem) {
 
 BENCHMARK(EnterExitIsolate) {
   const char* kScriptChars =
-      "import 'dart:core';\n"
+      "import 'raya:core';\n"
       "\n";
   const intptr_t kLoopCount = 1000000;
   TestCase::LoadTestScript(kScriptChars, nullptr);

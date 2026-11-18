@@ -8,7 +8,7 @@
 // 2. Without an explicitly passed package_config.json, walking up the file
 //    tree.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'helpers.dart';
 

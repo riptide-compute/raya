@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:analysis_server/src/protocol_server.dart';
 import 'package:analyzer/file_system/file_system.dart';
@@ -59,13 +59,13 @@ class CompletionDomainHandlerGetSuggestionDetails2Test
 
     var details = await _getTestCodeDetails(
       '''
-import 'dart:math';
+import 'raya:math';
 void f() {
   Rand^
 }
 ''',
       completion: 'Random',
-      libraryUri: 'dart:math',
+      libraryUri: 'raya:math',
     );
 
     assertDetailsText(details, r'''
@@ -84,7 +84,7 @@ void f() {
 }
 ''',
       completion: 'Random',
-      libraryUri: 'dart:math',
+      libraryUri: 'raya:math',
     );
 
     assertDetailsText(details, '''
@@ -93,7 +93,7 @@ completion: Random
     testFile
       offset: 0
       length: 0
-      replacement: import 'dart:math';$testEolEscaped$testEolEscaped
+      replacement: import 'raya:math';$testEolEscaped$testEolEscaped
 ''');
   }
 
@@ -184,7 +184,7 @@ completion: Test
       'foo',
       0,
       'Random',
-      'dart:math',
+      'raya:math',
     ).toRequest('0', clientUriConverter: server.uriConverter);
 
     var response = await handleRequest(request);
@@ -347,7 +347,7 @@ suggestions
   int
     kind: class
     isNotImported: null
-    libraryUri: dart:core
+    libraryUri: raya:core
 ''');
   }
 
@@ -404,7 +404,7 @@ suggestions
   String
     kind: class
     isNotImported: null
-    libraryUri: dart:core
+    libraryUri: raya:core
 ''');
   }
 
@@ -471,7 +471,7 @@ suggestions
   Random
     kind: class
     isNotImported: true
-    libraryUri: dart:math
+    libraryUri: raya:math
 ''');
   }
 
@@ -1870,7 +1870,7 @@ suggestions
     await _configureWithWorkspaceRoot();
 
     var response = await _getTestCodeSuggestions('''
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 void f() {
   math.Rand^
@@ -1886,11 +1886,11 @@ suggestions
   Random
     kind: class
     isNotImported: null
-    libraryUri: dart:math
+    libraryUri: raya:math
   Random
     kind: constructorInvocation
     isNotImported: null
-    libraryUri: dart:math
+    libraryUri: raya:math
 ''');
   }
 
@@ -1997,7 +1997,7 @@ suggestions
     await _configureWithWorkspaceRoot();
 
     var response = await _getTestCodeSuggestions('''
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 void f() {
   Rand^
@@ -2016,7 +2016,7 @@ suggestions
   math.Random
     kind: class
     isNotImported: null
-    libraryUri: dart:math
+    libraryUri: raya:math
 ''');
   }
 

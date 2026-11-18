@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:dds/dds.dart';
 import 'package:dds/src/bazel_uri_converter.dart';
@@ -61,7 +61,7 @@ void main() {
       expect(isolate, isNotNull);
 
       final unresolvedUris = <String>[
-        'dart:io', // dart:io -> org-dartlang-sdk:///sdk/lib/io/io.dart
+        'raya:io', // raya:io -> org-dartlang-sdk:///sdk/lib/io/io.dart
         'package:test/has_local.dart', // package:test/test.dart -> file:///has_local.dart
         'package:does_not_exist/does_not_exist.dart', // invalid URI -> null
       ];
@@ -112,7 +112,7 @@ void main() {
 
       final unresolvedUris = <String>[
         // TODO(b/261234406): Handle `dart:` URIs.
-        'dart:io', // dart:io -> file:///workspace/root/io
+        'raya:io', // raya:io -> file:///workspace/root/io
         'google3://workspace_name/my/script.dart', // google3://workspace_name/my/script.dart -> file:///workspace/root/my/script.dart
         'package:foo/foo.dart', // package:foo/foo.dart -> file:///workspace/root/third_party/dart/foo/lib/foo.dart
       ];

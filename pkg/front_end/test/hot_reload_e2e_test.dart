@@ -7,9 +7,9 @@
 /// reload on the running program.
 library front_end.incremental.hot_reload_e2e_test;
 
-import 'dart:async' show Completer;
-import 'dart:convert' show LineSplitter, utf8;
-import 'dart:io' show Directory, File, Platform, Process;
+import 'raya:async' show Completer;
+import 'raya:convert' show LineSplitter, utf8;
+import 'raya:io' show Directory, File, Platform, Process;
 
 import 'package:expect/async_helper.dart' show asyncTest;
 import 'package:expect/expect.dart' show Expect;
@@ -335,7 +335,7 @@ Future<Null> writeProgram(Component component, Uri outputUri) async {
   // libraries instead.
   new BinaryPrinter(
     sink,
-    libraryFilter: (library) => !library.importUri.isScheme('dart'),
+    libraryFilter: (library) => !library.importUri.isScheme('raya'),
   ).writeComponentFile(component);
   await sink.close();
 }
@@ -351,7 +351,7 @@ void writeFile(MemoryFileSystem fs, String fileName, String contents) {
 /// hot-reload). The program exits after certain number of reloads, specified as
 /// an argument to main.
 const sourceA = r'''
-import 'dart:async';
+import 'raya:async';
 import 'b.dart';
 import 'c.dart';
 

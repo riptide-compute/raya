@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:analysis_server/protocol/protocol.dart';
 import 'package:analysis_server/protocol/protocol_constants.dart';
@@ -669,7 +669,7 @@ void foo() {}
     // Note, we use `core` just to have some prefix.
     // The actual check is no crash on unresolved `prefix`.
     await assertOccurrences(kind: ElementKind.PREFIX, '''
-import 'dart:core' as /*[0*/core/*0]*/;
+import 'raya:core' as /*[0*/core/*0]*/;
 void f(prefix.A? _, /*[1*/core.int/*1]*/ _) {}
 ''');
   }
@@ -677,7 +677,7 @@ void f(prefix.A? _, /*[1*/core.int/*1]*/ _) {}
   Future<void> test_prefix_wildcard() async {
     // Ensure no crash.
     await assertOccurrences(kind: ElementKind.PREFIX, '''
-import 'dart:io' as /*[0*/_/*0]*/;
+import 'raya:io' as /*[0*/_/*0]*/;
 ''');
   }
 

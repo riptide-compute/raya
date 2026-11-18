@@ -156,12 +156,12 @@ Future<void> test() => Future.value(null);
 
   Future<void> test_futureOr() async {
     await resolveTestCode('''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<void> test() async {}
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<void> test() {}
 ''');
@@ -169,14 +169,14 @@ FutureOr<void> test() {}
 
   Future<void> test_method() async {
     await resolveTestCode('''
-import 'dart:async';
+import 'raya:async';
 
 class A {
   FutureOr<void> test() async {}
 }
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 class A {
   FutureOr<void> test() {}

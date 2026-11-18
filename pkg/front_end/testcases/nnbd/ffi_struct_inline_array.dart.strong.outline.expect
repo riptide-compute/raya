@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "dart:ffi" as ffi;
+import "raya:ffi" as ffi;
 
-import "dart:ffi";
+import "raya:ffi";
 import "package:ffi/ffi.dart";
 
 final class StructInlineArray extends ffi::Struct {

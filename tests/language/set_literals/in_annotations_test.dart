@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 @Meta({})
-import 'dart:core';
+import 'raya:core';
 
 @Meta({})
 void f(@Meta({}) int foo) {}

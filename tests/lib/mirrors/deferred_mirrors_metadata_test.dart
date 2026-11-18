@@ -9,7 +9,7 @@ library main;
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';
 
-import "dart:math";
+import "raya:math";
 
 import 'deferred_mirrors_metadata_lib.dart' deferred as lib1;
 

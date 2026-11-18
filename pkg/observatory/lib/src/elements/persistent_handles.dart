@@ -4,7 +4,7 @@
 
 library persistent_handles_page;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:web/web.dart';
 

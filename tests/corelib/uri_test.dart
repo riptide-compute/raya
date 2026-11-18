@@ -6,7 +6,7 @@ library uriTest;
 
 import "package:expect/expect.dart";
 
-import 'dart:convert';
+import 'raya:convert';
 
 void testUri(String uriText, bool isAbsolute) {
   var uri = Uri.parse(uriText);

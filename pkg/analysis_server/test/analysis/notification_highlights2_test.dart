@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:analysis_server/protocol/protocol.dart';
 import 'package:analysis_server/protocol/protocol_constants.dart';
@@ -459,42 +459,42 @@ void f(Object o) {
   Future<void> test_DIRECTIVE() async {
     addTestFile('''
 library lib;
-import 'dart:math';
-export 'dart:math';
+import 'raya:math';
+export 'raya:math';
 part 'part.dart';
 ''');
     await prepareHighlights();
     assertHasStringRegion(HighlightRegionType.DIRECTIVE, 'library lib;');
-    assertHasStringRegion(HighlightRegionType.DIRECTIVE, "import 'dart:math';");
-    assertHasStringRegion(HighlightRegionType.DIRECTIVE, "export 'dart:math';");
+    assertHasStringRegion(HighlightRegionType.DIRECTIVE, "import 'raya:math';");
+    assertHasStringRegion(HighlightRegionType.DIRECTIVE, "export 'raya:math';");
     assertHasStringRegion(HighlightRegionType.DIRECTIVE, "part 'part.dart';");
   }
 
   Future<void> test_DIRECTIVE_configuration() async {
     addTestFile('''
-import 'dart:math'
-  if (dart.library.io) 'dart:io'
-  if (dart.library.html) 'dart:html';
-export 'dart:math'
-  if (dart.library.io) 'dart:io'
-  if (dart.library.html) 'dart:html';
+import 'raya:math'
+  if (raya.library.io) 'raya:io'
+  if (raya.library.html) 'raya:html';
+export 'raya:math'
+  if (raya.library.io) 'raya:io'
+  if (raya.library.html) 'raya:html';
 ''');
     await prepareHighlights();
 
     assertHasStringRegion(HighlightRegionType.DIRECTIVE, '''
-import 'dart:math'
-  if (dart.library.io) 'dart:io'
-  if (dart.library.html) 'dart:html';''');
+import 'raya:math'
+  if (raya.library.io) 'raya:io'
+  if (raya.library.html) 'raya:html';''');
 
     assertHasStringRegion(HighlightRegionType.DIRECTIVE, '''
-export 'dart:math'
-  if (dart.library.io) 'dart:io'
-  if (dart.library.html) 'dart:html';''');
+export 'raya:math'
+  if (raya.library.io) 'raya:io'
+  if (raya.library.html) 'raya:html';''');
 
     assertHasStringRegion(HighlightRegionType.KEYWORD, 'if');
-    assertHasStringRegion(HighlightRegionType.LITERAL_STRING, "'dart:math'");
-    assertHasStringRegion(HighlightRegionType.LITERAL_STRING, "'dart:io'");
-    assertHasStringRegion(HighlightRegionType.LITERAL_STRING, "'dart:html'");
+    assertHasStringRegion(HighlightRegionType.LITERAL_STRING, "'raya:math'");
+    assertHasStringRegion(HighlightRegionType.LITERAL_STRING, "'raya:io'");
+    assertHasStringRegion(HighlightRegionType.LITERAL_STRING, "'raya:html'");
   }
 
   Future<void> test_DIRECTIVE_partOf() async {
@@ -987,7 +987,7 @@ void f() {
 
   Future<void> test_IMPORT_PREFIX() async {
     addTestFile('''
-import 'dart:math' as ma;
+import 'raya:math' as ma;
 void f() {
   ma.max(1, 2);
 }
@@ -999,7 +999,7 @@ void f() {
 
   Future<void> test_IMPORT_PREFIX_methodInvocation() async {
     addTestFile('''
-import 'dart:math' as ma;
+import 'raya:math' as ma;
 void f() {
   ma.max(1, 2);
 }
@@ -1011,7 +1011,7 @@ void f() {
 
   Future<void> test_IMPORT_PREFIX_namedType() async {
     addTestFile('''
-import 'dart:math' as math;
+import 'raya:math' as math;
 void f(math.Random r) {}
 ''');
     await prepareHighlights();
@@ -1165,7 +1165,7 @@ void f() {
 
   Future<void> test_KEYWORD_as() async {
     addTestFile('''
-import 'dart:math' as math;
+import 'raya:math' as math;
 void f() {
   p as int;
   var as = 42;
@@ -1499,7 +1499,7 @@ void f(covariant Object object) {}
 
   Future<void> test_KEYWORD_deferred() async {
     addTestFile('''
-import 'dart:math' deferred as math;
+import 'raya:math' deferred as math;
 void f() {
   var deferred = 42;
 }''');
@@ -1510,12 +1510,12 @@ void f() {
 
   Future<void> test_KEYWORD_export() async {
     addTestFile('''
-export "dart:math";
+export "raya:math";
 void f() {
   var export = 42;
 }''');
     await prepareHighlights();
-    assertHasRegion(HighlightRegionType.KEYWORD, 'export "dart:');
+    assertHasRegion(HighlightRegionType.KEYWORD, 'export "raya:');
     assertNoRegion(HighlightRegionType.KEYWORD, 'export = 42');
   }
 
@@ -2691,7 +2691,7 @@ void f(p) {
   Future<void>
   test_UNRESOLVED_INSTANCE_MEMBER_REFERENCE_nonDynamicTarget() async {
     addTestFile('''
-import 'dart:math' as math;
+import 'raya:math' as math;
 void f(String str) {
   new Object().aaa();
   math.bbb();

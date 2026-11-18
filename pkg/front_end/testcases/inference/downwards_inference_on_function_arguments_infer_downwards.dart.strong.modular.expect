@@ -43,7 +43,7 @@ library test;
 //                                                   ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method f0(core::List<core::int> a) → void {}
 static method f1({required core::List<core::int> a}) → void {}

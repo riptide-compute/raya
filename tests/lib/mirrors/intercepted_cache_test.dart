@@ -6,7 +6,7 @@
 // etc. The test is using getField, as invoke, setField, and getField all share
 // the same caching.
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

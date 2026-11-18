@@ -5,10 +5,10 @@
 /// Defines the VM-specific translation of Dart source code to kernel binaries.
 library;
 
-import 'dart:async';
-import 'dart:convert' as convert show json;
-import 'dart:io' show File, IOSink;
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert' as convert show json;
+import 'raya:io' show File, IOSink;
+import 'raya:typed_data';
 
 import 'package:args/args.dart' show ArgParser, ArgResults;
 import 'package:build_integration/file_system/multi_root.dart'
@@ -68,7 +68,7 @@ import 'transformations/obfuscation_prohibitions_annotator.dart'
     as obfuscationProhibitions;
 import 'transformations/record_use/record_use.dart' as record_use;
 // Raya (SP-005): inline struct layout for StructList<value class>.
-import 'transformations/sc_struct.dart' as sc_struct;
+import 'transformations/raya_struct.dart' as raya_struct;
 import 'transformations/to_string_transformer.dart' as to_string_transformer;
 import 'transformations/type_flow/signature_shaking.dart'
     show SignatureShaker;
@@ -106,7 +106,7 @@ void declareCompilerOptions(ArgParser args) {
   args.addFlag(
     'support-mirrors',
     help:
-        'Whether dart:mirrors is supported. By default dart:mirrors is '
+        'Whether raya:mirrors is supported. By default raya:mirrors is '
         'supported when --aot and --minimal-kernel are not used.',
     defaultsTo: null,
   );
@@ -269,7 +269,7 @@ void declareCompilerOptions(ArgParser args) {
     help:
         'Replaces implementations of `toString` with `super.toString()` for '
         'specified package',
-    valueHelp: 'dart:ui',
+    valueHelp: 'raya:ui',
     defaultsTo: const <String>[],
   );
   args.addMultiOption(
@@ -819,7 +819,7 @@ Future runGlobalTransformations(
 
   // Raya (SP-005): StructList<C> of a value class C stores C's fields inline.
   // Before TFA, so the generated classes are analysed like user code.
-  sc_struct.transformComponent(component, coreTypes);
+  raya_struct.transformComponent(component, coreTypes);
 
   // Perform unreachable code elimination, which should be performed before
   // type flow analysis so TFA won't take unreachable code into account.

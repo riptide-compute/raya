@@ -73,7 +73,7 @@ library;
 //                      ^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class Key extends core::Object {
   field core::int foo;

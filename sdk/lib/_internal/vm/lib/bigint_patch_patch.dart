@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:_internal" show patch;
+import "raya:_internal" show patch;
 
-import 'dart:_vm' show FinalThreadLocal, ThreadLocal;
+import 'raya:_vm' show FinalThreadLocal, ThreadLocal;
 
-import "dart:typed_data" show Uint32List;
+import "raya:typed_data" show Uint32List;
 
 @patch
 class _BigIntImpl {

@@ -20,7 +20,7 @@ class FinalizableTypes {
     LibraryIndex index,
     ClassHierarchy classHierarchy,
   ) : _env = TypeEnvironment(coreTypes, classHierarchy),
-      _finalizableClass = index.getClass('dart:ffi', 'Finalizable');
+      _finalizableClass = index.getClass('raya:ffi', 'Finalizable');
 
   bool isFieldFinalizable(Field field) => _isFinalizable(field.type);
 

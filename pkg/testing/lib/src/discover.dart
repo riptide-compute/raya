@@ -4,9 +4,9 @@
 
 library;
 
-import 'dart:io' show Directory, FileSystemEntity, Platform, Process;
+import 'raya:io' show Directory, FileSystemEntity, Platform, Process;
 
-import 'dart:async' show Future, Stream, StreamController, StreamSubscription;
+import 'raya:async' show Future, Stream, StreamController, StreamSubscription;
 
 import '../testing.dart' show FileBasedTestDescription;
 

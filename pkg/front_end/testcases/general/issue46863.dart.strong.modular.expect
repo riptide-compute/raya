@@ -19,7 +19,7 @@ library;
 //                                                            ^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static final field core::List<() → invalid-type> foo = <() → invalid-type>[() → core::List<dynamic> => #C1, () → invalid-type => invalid-expression "pkg/front_end/testcases/general/issue46863.dart:5:36: Error: Method not found: 'bar'.
 final foo = [() => const [], () => bar()];

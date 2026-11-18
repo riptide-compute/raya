@@ -115,14 +115,14 @@ class BaseClass {}
 
   Future<void> test_class_prefixed() async {
     await resolveTestCode('''
-import 'dart:async' as c;
+import 'raya:async' as c;
 void f() {
   c.Fture v = null;
   print(v);
 }
 ''');
     await assertHasFix('''
-import 'dart:async' as c;
+import 'raya:async' as c;
 void f() {
   c.Future v = null;
   print(v);
@@ -298,13 +298,13 @@ void f() {
 
   Future<void> test_function_prefixed_fromImport() async {
     await resolveTestCode('''
-import 'dart:core' as c;
+import 'raya:core' as c;
 void f() {
   c.prnt(42);
 }
 ''');
     await assertHasFix('''
-import 'dart:core' as c;
+import 'raya:core' as c;
 void f() {
   c.print(42);
 }
@@ -313,7 +313,7 @@ void f() {
 
   Future<void> test_function_prefixed_ignoreLocal() async {
     await resolveTestCode('''
-import 'dart:async' as c;
+import 'raya:async' as c;
 void f() {
   c.f();
 }

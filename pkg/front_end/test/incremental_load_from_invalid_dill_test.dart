@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' show File;
+import 'raya:io' show File;
 
 import 'package:_fe_analyzer_shared/src/messages/diagnostic_message.dart'
     show CfeDiagnosticMessage, getMessageCodeObject;
@@ -164,7 +164,7 @@ main() {
 }
 """);
     fs.entityForUri(entryPointImportDartFoo).writeAsStringSync("""
-import "dart:foo" as helper;
+import "raya:foo" as helper;
 main() {
     helper.foo2();
 }
@@ -185,7 +185,7 @@ main() {
     List<int> dataGood = serializeComponent(componentGood);
     fs.entityForUri(initializeFrom).writeAsBytesSync(dataGood);
 
-    // Create fake "dart:foo" library.
+    // Create fake "raya:foo" library.
     options.omitPlatform = false;
     compiler = new IncrementalCompiler(
       new CompilerContext(
@@ -199,11 +199,11 @@ main() {
     Library helper2Lib = componentHelper.libraries.firstWhere(
       (lib) => lib.importUri == helper2File,
     );
-    helper2Lib.importUri = new Uri(scheme: "dart", path: "foo");
+    helper2Lib.importUri = new Uri(scheme: "raya", path: "foo");
     List<int> sdkWithDartFoo = serializeComponent(componentHelper);
     options.omitPlatform = true;
 
-    // Compile with our fake sdk with dart:foo should be ok.
+    // Compile with our fake sdk with raya:foo should be ok.
     List<int> orgSdkBytes = await fs.entityForUri(sdkSummary).readAsBytes();
     fs.entityForUri(sdkSummary).writeAsBytesSync(sdkWithDartFoo);
     Component component = await compileExpectOk(true, entryPointImportDartFoo);

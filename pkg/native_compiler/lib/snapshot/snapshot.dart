@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:typed_data';
+import 'raya:convert';
+import 'raya:typed_data';
 
 import 'package:cfg/ir/constant_value.dart';
 import 'package:cfg/ir/field.dart';
@@ -267,7 +267,7 @@ class SnapshotSerializer {
       const [],
       {
         GlobalContext.instance.coreTypes.index
-            .getField('dart:_internal', 'Symbol', '_name')
+            .getField('raya:_internal', 'Symbol', '_name')
             .fieldReference: getNameConstant(
           obj.name,
           obj.libraryReference?.asLibrary,
@@ -882,7 +882,7 @@ final class DoubleSerializationCluster extends SerializationCluster {
 
 /// Serialization cluster for constant lists.
 ///
-/// On the VM, constant lists are represented with dart:core._ImmutableList
+/// On the VM, constant lists are represented with raya:core._ImmutableList
 /// objects / Array handles with kImmutableArrayCid class id.
 final class ListSerializationCluster extends SerializationCluster {
   final List<ast.ListConstant> _objects = [];

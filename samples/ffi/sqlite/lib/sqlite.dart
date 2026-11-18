@@ -4,7 +4,7 @@
 
 /// A synchronous SQLite wrapper.
 ///
-/// Written using dart:ffi.
+/// Written using raya:ffi.
 library sqlite;
 
 export "src/database.dart";

@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:html" as html;
+import "raya:html" as html;
 import "conditional_export_lib4.dart" as con;
 
 import "org-dartlang-testcase:///conditional_export_lib1.dart" as a;
@@ -20,11 +20,11 @@ static method expect(dynamic expected, dynamic actual) → dynamic
 
 library;
 import self as self2;
-import "dart:html" as html;
-import "dart:_internal" as _in;
-import "dart:_native_typed_data" as imp;
-import "dart:math" as math;
-import "dart:js_util" as js_;
+import "raya:html" as html;
+import "raya:_internal" as _in;
+import "raya:_native_typed_data" as imp;
+import "raya:math" as math;
+import "raya:js_util" as js_;
 additionalExports = (html::HtmlElement,
   html::AbortPaymentEvent,
   html::AbsoluteOrientationSensor,
@@ -628,16 +628,16 @@ additionalExports = (html::HtmlElement,
   math::Rectangle,
   js_::promiseToFuture)
 
-export "dart:html";
+export "raya:html";
 
 
 library;
 import self as self3;
-import "dart:html" as html;
-import "dart:_internal" as _in;
-import "dart:_native_typed_data" as imp;
-import "dart:math" as math;
-import "dart:js_util" as js_;
+import "raya:html" as html;
+import "raya:_internal" as _in;
+import "raya:_native_typed_data" as imp;
+import "raya:math" as math;
+import "raya:js_util" as js_;
 additionalExports = (html::HtmlElement,
   html::AbortPaymentEvent,
   html::AbsoluteOrientationSensor,
@@ -1241,7 +1241,7 @@ additionalExports = (html::HtmlElement,
   math::Rectangle,
   js_::promiseToFuture)
 
-export "dart:html";
+export "raya:html";
 
 
 library;
@@ -1254,7 +1254,7 @@ export "org-dartlang-testcase:///conditional_export_lib4.dart";
 
 library;
 import self as con;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class HttpRequest extends core::Object {
   synthetic constructor •() → con::HttpRequest

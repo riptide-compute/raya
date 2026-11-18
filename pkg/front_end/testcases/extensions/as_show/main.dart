@@ -6,9 +6,9 @@ import 'main_lib.dart' as lib1;
 import 'main_lib.dart' show Extension1;
 
 // ignore: uri_does_not_exist
-import 'dart:test' as lib2;
+import 'raya:test' as lib2;
 // ignore: uri_does_not_exist
-import 'dart:test' show Extension2;
+import 'raya:test' show Extension2;
 
 main() {
   0.method1();

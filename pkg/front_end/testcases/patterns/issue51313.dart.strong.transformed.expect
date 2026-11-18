@@ -3,13 +3,13 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/patterns/issue51313.dart:8:11: Error: A value of type 'Map<Object, num?>' can't be assigned to a variable of type 'int'.
-//  - 'Map' is from 'dart:core'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
+//  - 'Object' is from 'raya:core'.
 //   int i = map; // Error
 //           ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method test() → void {
   hoisted has-declared-initializer core::num? v1;
@@ -27,8 +27,8 @@ static method test() → void {
   }
   core::print(map.{core::Object::runtimeType}{core::Type});
   core::int i = invalid-expression "pkg/front_end/testcases/patterns/issue51313.dart:8:11: Error: A value of type 'Map<Object, num?>' can't be assigned to a variable of type 'int'.
- - 'Map' is from 'dart:core'.
- - 'Object' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
+ - 'Object' is from 'raya:core'.
   int i = map; // Error
           ^" in map as{TypeError} core::int;
 }

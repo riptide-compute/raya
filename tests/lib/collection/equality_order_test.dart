@@ -5,11 +5,11 @@
 // Checks that collections that rely on object equality
 // uses the equality of the stored value, not the new/lookup value.
 
-import 'dart:collection';
+import 'raya:collection';
 
 import "package:expect/expect.dart";
 
-import 'dart:collection';
+import 'raya:collection';
 
 var counters = Expando<Counters>();
 

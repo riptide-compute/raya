@@ -14,9 +14,9 @@
 #include "vm/compiler/backend/linearscan.h"
 #include "vm/compiler/backend/range_analysis.h"
 #include "vm/compiler/backend/redundancy_elimination.h"
-#include "vm/compiler/backend/sc_checks.h"
-#include "vm/compiler/backend/sc_simd.h"  // Raya (SP-008)
-#include "vm/compiler/backend/sc_value.h"
+#include "vm/compiler/backend/raya_checks.h"
+#include "vm/compiler/backend/raya_simd.h"  // Raya (SP-008)
+#include "vm/compiler/backend/raya_value.h"
 #include "vm/compiler/backend/type_propagator.h"
 #include "vm/compiler/call_specializer.h"
 #include "vm/compiler/compiler_timings.h"
@@ -309,8 +309,8 @@ FlowGraph* CompilerPass::RunPipeline(PipelineMode mode,
   INVOKE_PASS(IfConvert);
   INVOKE_PASS(Canonicalize);
   INVOKE_PASS(ConstantPropagation);
-  // Raya (SP-002): split phis of @pragma('sc:value') instances.
-  INVOKE_PASS_AOT(ScValuePhiSplitting);
+  // Raya (SP-002): split phis of @pragma('raya:value') instances.
+  INVOKE_PASS_AOT(RayaValuePhiSplitting);
   INVOKE_PASS(OptimisticallySpecializeSmiPhis);
   INVOKE_PASS(TypePropagation);
   // The extra call specialization pass in AOT is able to specialize more
@@ -332,14 +332,14 @@ FlowGraph* CompilerPass::RunPipeline(PipelineMode mode,
   INVOKE_PASS(TryCatchOptimization);
   INVOKE_PASS(EliminateEnvironments);
   // Raya (SP-006): loop versioning and check combining for bounds checks.
-  INVOKE_PASS_AOT(ScChecks);
+  INVOKE_PASS_AOT(RayaChecks);
   INVOKE_PASS(EliminateDeadPhis);
   // Currently DCE assumes that EliminateEnvironments has already been run,
   // so it should not be lifted earlier than that pass.
   INVOKE_PASS(DCE);
   // Raya (SP-008): shuffle fusion and (AOT) loop vectorisation, on unboxed
   // values, after LICM and range analysis.
-  INVOKE_PASS(ScSimd);
+  INVOKE_PASS(RayaSimd);
   INVOKE_PASS(Canonicalize);
   INVOKE_PASS_AOT(DelayAllocations);
   // Repeat branches optimization after DCE, as it could make more
@@ -412,17 +412,17 @@ COMPILER_PASS(Canonicalize, {
 });
 
 // Raya (SP-008).
-COMPILER_PASS(ScSimd, { ScSimd::Optimize(flow_graph); });
+COMPILER_PASS(RayaSimd, { RayaSimd::Optimize(flow_graph); });
 
 // Raya (SP-002).
-COMPILER_PASS(ScValuePhiSplitting, {
-  if (ScValuePhiSplitting::Optimize(flow_graph)) {
+COMPILER_PASS(RayaValuePhiSplitting, {
+  if (RayaValuePhiSplitting::Optimize(flow_graph)) {
     flow_graph->Canonicalize();
   }
 });
 
 // Raya (SP-006).
-COMPILER_PASS(ScChecks, { ScChecks::Optimize(flow_graph); });
+COMPILER_PASS(RayaChecks, { RayaChecks::Optimize(flow_graph); });
 
 COMPILER_PASS(BranchSimplify, { BranchSimplifier::Simplify(flow_graph); });
 

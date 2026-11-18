@@ -27,8 +27,8 @@ part 'test.dart';
     await resolveTestCode('''
 part of 'a.dart';
 
-import 'dart:io';
-import 'dart:async';
+import 'raya:io';
+import 'raya:async';
 
 Future? a;
 ''');
@@ -36,8 +36,8 @@ Future? a;
     await assertOrganize('''
 part of 'a.dart';
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 Future? a;
 ''');
@@ -45,15 +45,15 @@ Future? a;
 
   Future<void> test_single_file() async {
     await parseTestCode('''
-import 'dart:io';
-import 'dart:async';
+import 'raya:io';
+import 'raya:async';
 
 Future? a;
 ''');
 
     await assertOrganize('''
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 Future? a;
 ''');
@@ -65,8 +65,8 @@ part of 'test.dart';
 ''');
 
     await parseTestCode('''
-import 'dart:io';
-import 'dart:async';
+import 'raya:io';
+import 'raya:async';
 
 part 'a.dart';
 
@@ -74,8 +74,8 @@ Future? a;
 ''');
 
     await assertOrganize('''
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 part 'a.dart';
 
@@ -106,16 +106,16 @@ class OrganizeImportsDirectivesOrderingTest extends FixProcessorLintTest {
   Future<void> test_organizeImports() async {
     await resolveTestCode('''
 //ignore_for_file: unused_import
-import 'dart:io';
+import 'raya:io';
 
-import 'dart:async';
+import 'raya:async';
 
 void f(Stream<String> args) { }
 ''');
     await assertHasFix('''
 //ignore_for_file: unused_import
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 void f(Stream<String> args) { }
 ''');
@@ -124,18 +124,18 @@ void f(Stream<String> args) { }
   Future<void> test_organizeImports_wildcards() async {
     await resolveTestCode('''
 //ignore_for_file: unused_import
-import 'dart:io' as _;
-import 'dart:math' as math;
+import 'raya:io' as _;
+import 'raya:math' as math;
 
-import 'dart:async';
+import 'raya:async';
 
 void f(Stream<String> args) { }
 ''');
     await assertHasFix('''
 //ignore_for_file: unused_import
-import 'dart:async';
-import 'dart:io' as _;
-import 'dart:math' as math;
+import 'raya:async';
+import 'raya:io' as _;
+import 'raya:math' as math;
 
 void f(Stream<String> args) { }
 ''');
@@ -154,7 +154,7 @@ class B {
 ''');
 
     await resolveTestCode('''
-import 'dart:async';
+import 'raya:async';
 import 'a/b.dart';
 import 'a.dart';
 
@@ -164,7 +164,7 @@ void f(Stream<String> args) {
 }
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 import 'a.dart';
 import 'a/b.dart';
@@ -194,7 +194,7 @@ class C {
 ''');
 
     await resolveTestCode('''
-import 'dart:async';
+import 'raya:async';
 import 'a/b.dart';
 import 'a.dart'
   show A;
@@ -207,7 +207,7 @@ void f(Stream<String> args) {
 }
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 import 'a.dart'
   show A;
@@ -224,12 +224,12 @@ void f(Stream<String> args) {
 
   Future<void> test_removeNameFromCombinator_first() async {
     await resolveTestCode('''
-import 'dart:math' show max, Random;
+import 'raya:math' show max, Random;
 
 void foo(Random r) {}
 ''');
     await assertHasFix('''
-import 'dart:math' show Random;
+import 'raya:math' show Random;
 
 void foo(Random r) {}
 ''');
@@ -237,12 +237,12 @@ void foo(Random r) {}
 
   Future<void> test_removeNameFromCombinator_last() async {
     await resolveTestCode('''
-import 'dart:math' show Random, max;
+import 'raya:math' show Random, max;
 
 void foo(Random r) {}
 ''');
     await assertHasFix('''
-import 'dart:math' show Random;
+import 'raya:math' show Random;
 
 void foo(Random r) {}
 ''');
@@ -250,12 +250,12 @@ void foo(Random r) {}
 
   Future<void> test_removeNameFromCombinator_multiple() async {
     await resolveTestCode('''
-import 'dart:math' show max, min, Random;
+import 'raya:math' show max, min, Random;
 
 void foo(Random r) {}
 ''');
     await assertHasFix('''
-import 'dart:math' show Random;
+import 'raya:math' show Random;
 
 void foo(Random r) {}
 ''', filter: _firstUnusedShownNameErrorFilter);

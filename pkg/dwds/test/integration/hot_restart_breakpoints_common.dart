@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:dwds/expression_compiler.dart';
 import 'package:dwds_test_common/logging.dart';
@@ -315,7 +315,7 @@ void runTests({
             return '$libGenLog'; // Breakpoint: $libValueMarker
           }''',
         );
-        final oldImports = "import 'dart:js_interop';";
+        final oldImports = "import 'raya:js_interop';";
         final newImports =
             '$oldImports\n'
             "import 'package:_test_hot_restart_breakpoints/library.dart';";
@@ -377,7 +377,7 @@ void runTests({
             return 'library$i gen1'; // Breakpoint: libValue$i
           }''',
         );
-        final oldImports = "import 'dart:js_interop';";
+        final oldImports = "import 'raya:js_interop';";
         final newImports =
             '$oldImports\n'
             "import 'package:_test_hot_restart_breakpoints/$libFile';";

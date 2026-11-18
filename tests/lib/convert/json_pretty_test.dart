@@ -7,7 +7,7 @@
 
 library json_pretty_test;
 
-import 'dart:convert';
+import 'raya:convert';
 
 import "package:expect/expect.dart";
 

@@ -12,27 +12,27 @@ library;
 //                            ^
 //
 // pkg/front_end/testcases/general/spread_collection_inference.dart:72:15: Error: A value of type 'List<int>' can't be assigned to a variable of type 'int'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 //   int lhs30 = [...spread];
 //               ^
 //
 // pkg/front_end/testcases/general/spread_collection_inference.dart:74:15: Error: A value of type 'Set<int>' can't be assigned to a variable of type 'int'.
-//  - 'Set' is from 'dart:core'.
+//  - 'Set' is from 'raya:core'.
 //   int set30 = {...spread, 42};
 //               ^
 //
 // pkg/front_end/testcases/general/spread_collection_inference.dart:76:24: Error: A value of type 'Set<int>' can't be assigned to a variable of type 'int'.
-//  - 'Set' is from 'dart:core'.
+//  - 'Set' is from 'raya:core'.
 //   int set30ambiguous = {...spread};
 //                        ^
 //
 // pkg/front_end/testcases/general/spread_collection_inference.dart:78:15: Error: A value of type 'Map<String, int>' can't be assigned to a variable of type 'int'.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //   int map30 = {...mapSpread, "baz": 42};
 //               ^
 //
 // pkg/front_end/testcases/general/spread_collection_inference.dart:80:24: Error: A value of type 'Map<String, int>' can't be assigned to a variable of type 'int'.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //   int map30ambiguous = {...mapSpread};
 //                        ^
 //
@@ -109,8 +109,8 @@ library;
 //                                        ^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:collection" as col;
+import "raya:core" as core;
+import "raya:collection" as col;
 
 static method bar<K extends core::Object? = dynamic, V extends core::Object? = dynamic>() → core::Map<self::bar::K%, self::bar::V%>
   return throw "";
@@ -195,33 +195,33 @@ Try providing type arguments for the literal explicitly to disambiguate it.
   dynamic map24ambiguous = {...spread, ...mapSpread};
                            ^";
   core::int lhs30 = invalid-expression "pkg/front_end/testcases/general/spread_collection_inference.dart:72:15: Error: A value of type 'List<int>' can't be assigned to a variable of type 'int'.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
   int lhs30 = [...spread];
               ^" in ( block {
     final core::List<core::int> #t21 = core::List::of<core::int>(spread);
   } =>#t21) as{TypeError} core::int;
   core::int set30 = invalid-expression "pkg/front_end/testcases/general/spread_collection_inference.dart:74:15: Error: A value of type 'Set<int>' can't be assigned to a variable of type 'int'.
- - 'Set' is from 'dart:core'.
+ - 'Set' is from 'raya:core'.
   int set30 = {...spread, 42};
               ^" in ( block {
     final core::Set<core::int> #t22 = col::LinkedHashSet::of<core::int>(spread);
     #t22.{core::Set::add}{Invariant}(42){(core::int) → core::bool};
   } =>#t22) as{TypeError} core::int;
   core::int set30ambiguous = invalid-expression "pkg/front_end/testcases/general/spread_collection_inference.dart:76:24: Error: A value of type 'Set<int>' can't be assigned to a variable of type 'int'.
- - 'Set' is from 'dart:core'.
+ - 'Set' is from 'raya:core'.
   int set30ambiguous = {...spread};
                        ^" in ( block {
     final core::Set<core::int> #t23 = col::LinkedHashSet::of<core::int>(spread);
   } =>#t23) as{TypeError} core::int;
   core::int map30 = invalid-expression "pkg/front_end/testcases/general/spread_collection_inference.dart:78:15: Error: A value of type 'Map<String, int>' can't be assigned to a variable of type 'int'.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
   int map30 = {...mapSpread, \"baz\": 42};
               ^" in ( block {
     final core::Map<core::String, core::int> #t24 = col::LinkedHashMap::of<core::String, core::int>(mapSpread);
     #t24.{core::Map::[]=}{Invariant}("baz", 42){(core::String, core::int) → void};
   } =>#t24) as{TypeError} core::int;
   core::int map30ambiguous = invalid-expression "pkg/front_end/testcases/general/spread_collection_inference.dart:80:24: Error: A value of type 'Map<String, int>' can't be assigned to a variable of type 'int'.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
   int map30ambiguous = {...mapSpread};
                        ^" in ( block {
     final core::Map<core::String, core::int> #t25 = col::LinkedHashMap::of<core::String, core::int>(mapSpread);

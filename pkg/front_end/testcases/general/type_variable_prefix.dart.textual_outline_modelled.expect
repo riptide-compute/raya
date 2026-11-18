@@ -1,4 +1,4 @@
-import "dart:core" as T;
+import "raya:core" as T;
 
 class C<T> {
   T.String method() => "Hello, World!";

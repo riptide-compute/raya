@@ -4,7 +4,7 @@
 //
 // VMOptions=--verbose_debug
 
-import 'dart:developer';
+import 'raya:developer';
 
 import 'common/test_helper.dart';
 

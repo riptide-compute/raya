@@ -22,17 +22,17 @@ ConstantPool {
 }
 
 
-Field '_stdinFD', type = dart:core::int, reflectable, static, is-late, has-initializer
+Field '_stdinFD', type = raya:core::int, reflectable, static, is-late, has-initializer
     value = const 0
 
-Field '_stdoutFD', type = dart:core::int, reflectable, static, is-late, has-initializer
+Field '_stdoutFD', type = raya:core::int, reflectable, static, is-late, has-initializer
     value = const 1
 
-Field '_stderrFD', type = dart:core::int, reflectable, static, is-late, has-initializer
+Field '_stderrFD', type = raya:core::int, reflectable, static, is-late, has-initializer
     value = const 2
 
 Function '_printString', static, reflectable, debuggable, external
-    parameters [dart:core::String 's'] (required: 1)
+    parameters [raya:core::String 's'] (required: 1)
     return-type void
 
 Function '_print', static, reflectable, debuggable
@@ -50,7 +50,7 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = InterfaceCall 'dart:core::Object::toString', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = InterfaceCall 'raya:core::Object::toString', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
   [2] = DirectCall 'DART_SDK/pkg/dart2bytecode/testcases/bootstrapping.dart::_printString', ArgDesc num-args 1, num-type-args 0, names []
   [3] = Reserved
@@ -90,7 +90,7 @@ ConstantPool {
 
 
 Function '_setStdioFDs', static, reflectable, debuggable
-    parameters [dart:core::int 'stdin', dart:core::int 'stdout', dart:core::int 'stderr'] (required: 3)
+    parameters [raya:core::int 'stdin', raya:core::int 'stdout', raya:core::int 'stderr'] (required: 3)
     return-type void
 
 Bytecode {
@@ -126,7 +126,7 @@ ConstantPool {
 }
 
 Class '_ScheduleImmediate', script = 'DART_SDK/pkg/dart2bytecode/testcases/bootstrapping.dart'
-    extends dart:core::Object
+    extends raya:core::Object
 
 Field '_closure', type = FunctionType (FunctionType () -> void)? -> void, reflectable, static, is-late, has-initializer
     value = null
@@ -145,12 +145,12 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
 Class '_NamespaceImpl', script = 'DART_SDK/pkg/dart2bytecode/testcases/bootstrapping.dart'
-    extends dart:core::Object
+    extends raya:core::Object
     implements [DART_SDK/pkg/dart2bytecode/testcases/bootstrapping.dart::_Namespace]
 
 Field '_cachedNamespace', type = DART_SDK/pkg/dart2bytecode/testcases/bootstrapping.dart::_NamespaceImpl?, reflectable, static, is-late, has-initializer
@@ -170,7 +170,7 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
@@ -181,11 +181,11 @@ Function '_create', static, reflectable, debuggable, external
 
 Function '_getPointer', static, reflectable, debuggable, external
     parameters [DART_SDK/pkg/dart2bytecode/testcases/bootstrapping.dart::_NamespaceImpl 'namespace'] (required: 1)
-    return-type dart:core::int
+    return-type raya:core::int
 
 Function '_getDefault', static, reflectable, debuggable, external
     parameters [] (required: 0)
-    return-type dart:core::int
+    return-type raya:core::int
 
 Function '_setupNamespace', static, reflectable, debuggable
     parameters [dynamic 'namespace'] (required: 1)
@@ -251,7 +251,7 @@ ConstantPool {
 
 Function 'get:_namespacePointer', getter, static, reflectable, debuggable
     parameters [] (required: 0)
-    return-type dart:core::int
+    return-type raya:core::int
 
 Bytecode {
   Entry                0
@@ -268,7 +268,7 @@ ConstantPool {
 }
 
 Class '_Namespace', script = 'DART_SDK/pkg/dart2bytecode/testcases/bootstrapping.dart'
-    extends dart:core::Object
+    extends raya:core::Object
 
 
 Function '', constructor, reflectable
@@ -285,7 +285,7 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
@@ -327,7 +327,7 @@ ConstantPool {
 
 Function 'get:_namespacePointer', getter, static, reflectable, debuggable
     parameters [] (required: 0)
-    return-type dart:core::int
+    return-type raya:core::int
 
 Bytecode {
   Entry                0
@@ -341,7 +341,7 @@ ConstantPool {
 }
 
 Class 'Stdin', script = 'DART_SDK/pkg/dart2bytecode/testcases/bootstrapping.dart'
-    extends dart:core::Object
+    extends raya:core::Object
 
 
 Function '', constructor, reflectable
@@ -358,12 +358,12 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
 Class '_StdIOUtils', script = 'DART_SDK/pkg/dart2bytecode/testcases/bootstrapping.dart'
-    extends dart:core::Object
+    extends raya:core::Object
 
 
 Function '', constructor, reflectable
@@ -380,16 +380,16 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
 
 Function '_getStdioInputStream', static, reflectable, debuggable, external
-    parameters [dart:core::int 'fd'] (required: 1)
+    parameters [raya:core::int 'fd'] (required: 1)
     return-type DART_SDK/pkg/dart2bytecode/testcases/bootstrapping.dart::Stdin
 Class 'Timer', script = 'DART_SDK/pkg/dart2bytecode/testcases/bootstrapping.dart'
-    extends dart:core::Object
+    extends raya:core::Object
 
 
 Function '', constructor, reflectable
@@ -406,12 +406,12 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
 Class 'SendPort', script = 'DART_SDK/pkg/dart2bytecode/testcases/bootstrapping.dart'
-    extends dart:core::Object
+    extends raya:core::Object
 
 
 Function '', constructor, reflectable
@@ -428,38 +428,38 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
 Class 'VMLibraryHooks', script = 'DART_SDK/pkg/dart2bytecode/testcases/bootstrapping.dart'
-    extends dart:core::Object
+    extends raya:core::Object
 
-Field 'timerFactory', type = FunctionType (dart:core::int, FunctionType (DART_SDK/pkg/dart2bytecode/testcases/bootstrapping.dart::Timer) -> void, dart:core::bool)? -> DART_SDK/pkg/dart2bytecode/testcases/bootstrapping.dart::Timer, reflectable, static, is-late, has-initializer
+Field 'timerFactory', type = FunctionType (raya:core::int, FunctionType (DART_SDK/pkg/dart2bytecode/testcases/bootstrapping.dart::Timer) -> void, raya:core::bool)? -> DART_SDK/pkg/dart2bytecode/testcases/bootstrapping.dart::Timer, reflectable, static, is-late, has-initializer
     value = null
 
-Field 'eventHandlerSendData', type = FunctionType (dart:core::Object?, DART_SDK/pkg/dart2bytecode/testcases/bootstrapping.dart::SendPort, dart:core::int) -> void, getter = 'get:eventHandlerSendData', reflectable, static, is-late
+Field 'eventHandlerSendData', type = FunctionType (raya:core::Object?, DART_SDK/pkg/dart2bytecode/testcases/bootstrapping.dart::SendPort, raya:core::int) -> void, getter = 'get:eventHandlerSendData', reflectable, static, is-late
     value = null
 
-Field 'timerMillisecondClock', type = FunctionType () -> dart:core::int, getter = 'get:timerMillisecondClock', reflectable, static, is-late
+Field 'timerMillisecondClock', type = FunctionType () -> raya:core::int, getter = 'get:timerMillisecondClock', reflectable, static, is-late
     value = null
 
-Field 'packageRootString', type = dart:core::String?, reflectable, static, is-late, has-initializer
+Field 'packageRootString', type = raya:core::String?, reflectable, static, is-late, has-initializer
     value = null
 
-Field 'packageConfigString', type = dart:core::String?, reflectable, static, is-late, has-initializer
+Field 'packageConfigString', type = raya:core::String?, reflectable, static, is-late, has-initializer
     value = null
 
-Field 'packageConfigUriSync', type = FunctionType ()? -> dart:core::Uri?, reflectable, static, is-late, has-initializer
+Field 'packageConfigUriSync', type = FunctionType ()? -> raya:core::Uri?, reflectable, static, is-late, has-initializer
     value = null
 
-Field 'resolvePackageUriSync', type = FunctionType (dart:core::Uri)? -> dart:core::Uri?, reflectable, static, is-late, has-initializer
+Field 'resolvePackageUriSync', type = FunctionType (raya:core::Uri)? -> raya:core::Uri?, reflectable, static, is-late, has-initializer
     value = null
 
-Field '_computeScriptUri', type = FunctionType ()? -> dart:core::Uri, reflectable, static, is-late, has-initializer
+Field '_computeScriptUri', type = FunctionType ()? -> raya:core::Uri, reflectable, static, is-late, has-initializer
     value = null
 
-Field '_cachedScript', type = dart:core::Uri?, reflectable, static, is-late, has-initializer
+Field '_cachedScript', type = raya:core::Uri?, reflectable, static, is-late, has-initializer
     value = null
 
 Function '', constructor, reflectable
@@ -476,13 +476,13 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = DirectCall 'dart:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
+  [0] = DirectCall 'raya:core::Object:: (constructor)', ArgDesc num-args 1, num-type-args 0, names []
   [1] = Reserved
 }
 
 
 Function 'set:platformScript', setter, static, reflectable, debuggable
-    parameters [dart:core::Object? 'f'] (required: 1)
+    parameters [raya:core::Object? 'f'] (required: 1)
     return-type void
 
 Bytecode {
@@ -501,7 +501,7 @@ Bytecode {
   ReturnTOS
 }
 ConstantPool {
-  [0] = Type FunctionType ()? -> dart:core::Uri
+  [0] = Type FunctionType ()? -> raya:core::Uri
   [1] = ObjectRef ' in type cast'
   [2] = SubtypeTestCache
   [3] = StaticField DART_SDK/pkg/dart2bytecode/testcases/bootstrapping.dart::VMLibraryHooks::_computeScriptUri (field)
@@ -511,7 +511,7 @@ ConstantPool {
 
 Function 'get:platformScript', getter, static, reflectable, debuggable
     parameters [] (required: 0)
-    return-type dart:core::Uri?
+    return-type raya:core::Uri?
 
 Bytecode {
   Entry                5

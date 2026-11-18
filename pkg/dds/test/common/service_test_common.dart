@@ -4,9 +4,9 @@
 
 // NOTE: this file was originally copied from package:vm_service.
 
-import 'dart:async';
-import 'dart:developer';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:developer';
+import 'raya:typed_data';
 
 import 'package:path/path.dart';
 import 'package:test/test.dart';
@@ -162,7 +162,7 @@ Future<void> markDartColonLibrariesDebuggable(
   final requests = <Future>[];
   for (final libRef in isolate.libraries!) {
     final lib = await service.getObject(isolateId, libRef.id!) as Library;
-    if (lib.uri!.startsWith('dart:') && !lib.uri!.startsWith('dart:_')) {
+    if (lib.uri!.startsWith('raya:') && !lib.uri!.startsWith('raya:_')) {
       requests.add(service.setLibraryDebuggable(isolateId, lib.id!, true));
     }
   }

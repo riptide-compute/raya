@@ -4,7 +4,7 @@
 
 // This test is derived from `runtime/tests/vm/dart/awaiter_stacks/utils.dart`.
 
-import 'dart:async';
+import 'raya:async';
 
 Future<void> throwSync() {
   throw '';

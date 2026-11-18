@@ -4,7 +4,7 @@
 
 // Test that different representations of the same string are all equal.
 
-import "dart:convert";
+import "raya:convert";
 
 import "package:expect/expect.dart";
 

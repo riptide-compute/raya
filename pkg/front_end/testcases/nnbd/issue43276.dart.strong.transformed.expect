@@ -13,7 +13,7 @@ library;
 //                       ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class C extends core::Object {
   constructor gen({erroneously-initialized core::int i = #C1}) → self::C

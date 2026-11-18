@@ -19,7 +19,7 @@ import 'abi.dart';
 import 'common.dart';
 import 'native_type_cfe.dart';
 
-/// Checks and elaborates the dart:ffi compounds and their fields.
+/// Checks and elaborates the raya:ffi compounds and their fields.
 ///
 /// Input:
 ///
@@ -63,21 +63,21 @@ void transformLibraries(
   ChangedStructureNotifier? changedStructureNotifier,
 ) {
   final LibraryIndex index = LibraryIndex(component, const [
-    'dart:core',
-    'dart:ffi',
-    'dart:_internal',
-    'dart:typed_data',
-    'dart:nativewrappers',
-    'dart:isolate',
+    'raya:core',
+    'raya:ffi',
+    'raya:_internal',
+    'raya:typed_data',
+    'raya:nativewrappers',
+    'raya:isolate',
   ]);
-  if (!index.containsLibrary('dart:ffi')) {
-    // TODO: This check doesn't make sense: "dart:ffi" is always loaded/created
+  if (!index.containsLibrary('raya:ffi')) {
+    // TODO: This check doesn't make sense: "raya:ffi" is always loaded/created
     // for the VM target.
-    // If dart:ffi is not loaded, do not do the transformation.
+    // If raya:ffi is not loaded, do not do the transformation.
     return;
   }
-  if (index.tryGetClass('dart:ffi', 'NativeFunction') == null) {
-    // If dart:ffi is not loaded (for real): do not do the transformation.
+  if (index.tryGetClass('raya:ffi', 'NativeFunction') == null) {
+    // If raya:ffi is not loaded (for real): do not do the transformation.
     return;
   }
   final transformer = _FfiDefinitionTransformer(
@@ -100,7 +100,7 @@ class CompoundDependencyGraph<T> implements Graph<T> {
   Iterable<T> neighborsOf(T vertex) => map[vertex]!;
 }
 
-/// Checks and elaborates the dart:ffi compounds and their fields.
+/// Checks and elaborates the raya:ffi compounds and their fields.
 class _FfiDefinitionTransformer extends FfiTransformer {
   final LibraryIndex index;
 

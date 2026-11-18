@@ -4,8 +4,8 @@
 
 // VMOptions=--trace_shutdown
 
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:io';
+import 'raya:isolate';
 
 const String packageConfig = "foobar:///no/such/file/";
 const String errorString = "IsolateSpawnException: Unable to spawn isolate:";

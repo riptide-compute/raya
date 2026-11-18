@@ -6,7 +6,7 @@
 // compilerOption=--no-minify
 // compilerOption=--enable-experimental-wasm-interop
 
-import 'dart:_wasm';
+import 'raya:_wasm';
 
 @pragma('wasm:import', 'foo.mem')
 @pragma('wasm:memory-type', MemoryType(limits: Limits(1)))

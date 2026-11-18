@@ -3236,7 +3236,7 @@ import 'package:test/all.dart';
     expect(edits, hasLength(1));
     expect(
       edits[0].replacement,
-      equalsIgnoringWhitespace("import 'dart:async';"),
+      equalsIgnoringWhitespace("import 'raya:async';"),
     );
     expect(cache[futureOrElement], futureOrElement.library);
   }
@@ -3341,8 +3341,8 @@ import 'package:test/all.dart';
       builder.importLibrary(Uri.parse('../a.dart'));
       builder.importLibrary(Uri.parse('package:foo/x.dart'));
       builder.importLibrary(Uri.parse('package:foo/a.dart'));
-      builder.importLibrary(Uri.parse('dart:x'));
-      builder.importLibrary(Uri.parse('dart:a'));
+      builder.importLibrary(Uri.parse('raya:x'));
+      builder.importLibrary(Uri.parse('raya:a'));
     });
 
     var edits = getEdits(builder);
@@ -3350,8 +3350,8 @@ import 'package:test/all.dart';
     expect(
       edits[0].replacement,
       equalsIgnoringWhitespace('''
-import 'dart:a';
-import 'dart:x';
+import 'raya:a';
+import 'raya:x';
 import 'package:foo/a.dart';
 import 'package:foo/x.dart';
 import '../a.dart';
@@ -3504,17 +3504,17 @@ class C {
 
     var builder = await newBuilder();
     await builder.addDartFileEdit(path, (builder) {
-      builder.importLibrary(Uri.parse('dart:math'));
+      builder.importLibrary(Uri.parse('raya:math'));
     });
     builder.commit();
 
     await builder.addDartFileEdit(path, (builder) {
-      builder.importLibrary(Uri.parse('dart:io'));
+      builder.importLibrary(Uri.parse('raya:io'));
     });
     builder.revert();
 
     var change = builder.sourceChange;
-    expect(change.edits[0].edits[0].replacement, 'import \'dart:math\';\n');
+    expect(change.edits[0].edits[0].replacement, 'import \'raya:math\';\n');
   }
 }
 
@@ -3576,7 +3576,7 @@ class ImportLibraryElementTest extends AbstractContextTest
     _createOther();
     await _assertImportLibraryElement(
       initialCode: '''
-import 'dart:aaa';
+import 'raya:aaa';
 import 'other.dart' hide B, C show A, D;
 
 class A {}
@@ -3584,7 +3584,7 @@ class A {}
       uriString: 'package:test/other.dart',
       showName: 'B',
       expectedCode: '''
-import 'dart:aaa';
+import 'raya:aaa';
 import 'other.dart' hide C show A, B, D;
 
 class A {}
@@ -3596,7 +3596,7 @@ class A {}
     _createOther();
     await _assertImportLibraryElement(
       initialCode: '''
-import 'dart:aaa';
+import 'raya:aaa';
 import 'other.dart' hide A, B;
 
 class A {}
@@ -3604,7 +3604,7 @@ class A {}
       uriString: 'package:test/other.dart',
       showName: 'B',
       expectedCode: '''
-import 'dart:aaa';
+import 'raya:aaa';
 import 'other.dart' hide A;
 
 class A {}
@@ -3616,7 +3616,7 @@ class A {}
     _createOther();
     await _assertImportLibraryElement(
       initialCode: '''
-import 'dart:aaa';
+import 'raya:aaa';
 import 'other.dart' hide B;
 
 class A {}
@@ -3624,7 +3624,7 @@ class A {}
       uriString: 'package:test/other.dart',
       showName: 'B',
       expectedCode: '''
-import 'dart:aaa';
+import 'raya:aaa';
 import 'other.dart';
 
 class A {}
@@ -3636,7 +3636,7 @@ class A {}
     _createOther();
     await _assertImportLibraryElement(
       initialCode: '''
-import 'dart:aaa';
+import 'raya:aaa';
 import 'other.dart' hide B hide A, D;
 
 class A {}
@@ -3644,7 +3644,7 @@ class A {}
       uriString: 'package:test/other.dart',
       showName: 'B',
       expectedCode: '''
-import 'dart:aaa';
+import 'raya:aaa';
 import 'other.dart' hide A, D;
 
 class A {}
@@ -3656,7 +3656,7 @@ class A {}
     _createOther();
     await _assertImportLibraryElement(
       initialCode: '''
-import 'dart:aaa';
+import 'raya:aaa';
 import 'other.dart' show B show A, D;
 
 class A {}
@@ -3664,7 +3664,7 @@ class A {}
       uriString: 'package:test/other.dart',
       showName: 'B',
       expectedCode: '''
-import 'dart:aaa';
+import 'raya:aaa';
 import 'other.dart' show B show A, B, D;
 
 class A {}
@@ -3676,14 +3676,14 @@ class A {}
     _createOther();
     await _assertImportLibraryElement(
       initialCode: '''
-import 'dart:aaa';
+import 'raya:aaa';
 
 class A {}
 ''',
       uriString: 'package:test/other.dart',
       showName: 'B',
       expectedCode: '''
-import 'dart:aaa';
+import 'raya:aaa';
 
 import 'package:test/other.dart';
 
@@ -3696,7 +3696,7 @@ class A {}
     _createOther();
     await _assertImportLibraryElement(
       initialCode: '''
-import 'dart:aaa';
+import 'raya:aaa';
 
 import 'package:test/other.dart' as b;
 
@@ -3705,7 +3705,7 @@ class A {}
       uriString: 'package:test/other.dart',
       showName: 'B',
       expectedCode: '''
-import 'dart:aaa';
+import 'raya:aaa';
 
 import 'package:test/other.dart' as b;
 
@@ -3718,7 +3718,7 @@ class A {}
     _createOther();
     await _assertImportLibraryElement(
       initialCode: '''
-import 'dart:aaa';
+import 'raya:aaa';
 import 'other.dart' show A;
 
 class A {}
@@ -3726,7 +3726,7 @@ class A {}
       uriString: 'package:test/other.dart',
       showName: 'B',
       expectedCode: '''
-import 'dart:aaa';
+import 'raya:aaa';
 import 'other.dart' show A, B;
 
 class A {}
@@ -3778,14 +3778,14 @@ class ImportLibraryTest extends AbstractContextTest
   Future<void> test_dart_afterDart_last() async {
     await _assertImportLibrary(
       initialCode: '''
-import 'dart:aaa';
+import 'raya:aaa';
 
 class A {}
 ''',
-      uriList: ['dart:bbb'],
+      uriList: ['raya:bbb'],
       expectedCode: '''
-import 'dart:aaa';
-import 'dart:bbb';
+import 'raya:aaa';
+import 'raya:bbb';
 
 class A {}
 ''',
@@ -3795,14 +3795,14 @@ class A {}
   Future<void> test_dart_beforeDart() async {
     await _assertImportLibrary(
       initialCode: '''
-import 'dart:aaa';
-import 'dart:ccc';
+import 'raya:aaa';
+import 'raya:ccc';
 ''',
-      uriList: ['dart:bbb'],
+      uriList: ['raya:bbb'],
       expectedCode: '''
-import 'dart:aaa';
-import 'dart:bbb';
-import 'dart:ccc';
+import 'raya:aaa';
+import 'raya:bbb';
+import 'raya:ccc';
 ''',
     );
   }
@@ -3810,12 +3810,12 @@ import 'dart:ccc';
   Future<void> test_dart_beforeDart_first() async {
     await _assertImportLibrary(
       initialCode: '''
-import 'dart:bbb';
+import 'raya:bbb';
 ''',
-      uriList: ['dart:aaa'],
+      uriList: ['raya:aaa'],
       expectedCode: '''
-import 'dart:aaa';
-import 'dart:bbb';
+import 'raya:aaa';
+import 'raya:bbb';
 ''',
     );
   }
@@ -3823,13 +3823,13 @@ import 'dart:bbb';
   Future<void> test_dart_beforeExport() async {
     await _assertImportLibrary(
       initialCode: '''
-export 'dart:aaa';
+export 'raya:aaa';
 ''',
-      uriList: ['dart:bbb'],
+      uriList: ['raya:bbb'],
       expectedCode: '''
-import 'dart:bbb';
+import 'raya:bbb';
 
-export 'dart:aaa';
+export 'raya:aaa';
 ''',
     );
   }
@@ -3839,9 +3839,9 @@ export 'dart:aaa';
       initialCode: '''
 import 'package:foo/foo.dart';
 ''',
-      uriList: ['dart:async'],
+      uriList: ['raya:async'],
       expectedCode: '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:foo/foo.dart';
 ''',
@@ -3852,9 +3852,9 @@ import 'package:foo/foo.dart';
     await _assertImportLibrary(
       initialCode: '''
 ''',
-      uriList: ['dart:aaa'],
+      uriList: ['raya:aaa'],
       expectedCode: '''
-import 'dart:aaa';
+import 'raya:aaa';
 ''',
     );
   }
@@ -3862,12 +3862,12 @@ import 'dart:aaa';
   Future<void> test_directive_adjacent_strings() async {
     await _assertImportLibrary(
       initialCode: '''
-import 'dart:' "async";
+import 'raya:' "async";
 ''',
-      uriList: ['dart:aaa'],
+      uriList: ['raya:aaa'],
       expectedCode: '''
-import 'dart:aaa';
-import 'dart:' "async";
+import 'raya:aaa';
+import 'raya:' "async";
 ''',
     );
   }
@@ -3875,16 +3875,16 @@ import 'dart:' "async";
   Future<void> test_directive_common_double_quote() async {
     await _assertImportLibrary(
       initialCode: '''
-import "dart:async";
-import "dart:math";
-import 'dart:bbb';
+import "raya:async";
+import "raya:math";
+import 'raya:bbb';
 ''',
-      uriList: ['dart:aaa'],
+      uriList: ['raya:aaa'],
       expectedCode: '''
-import "dart:aaa";
-import "dart:async";
-import "dart:math";
-import 'dart:bbb';
+import "raya:aaa";
+import "raya:async";
+import "raya:math";
+import 'raya:bbb';
 ''',
     );
   }
@@ -3892,14 +3892,14 @@ import 'dart:bbb';
   Future<void> test_directive_common_single_quote() async {
     await _assertImportLibrary(
       initialCode: '''
-import "dart:math";
-import 'dart:bbb';
+import "raya:math";
+import 'raya:bbb';
 ''',
-      uriList: ['dart:aaa'],
+      uriList: ['raya:aaa'],
       expectedCode: '''
-import 'dart:aaa';
-import "dart:math";
-import 'dart:bbb';
+import 'raya:aaa';
+import "raya:math";
+import 'raya:bbb';
 ''',
     );
   }
@@ -3907,12 +3907,12 @@ import 'dart:bbb';
   Future<void> test_directive_double_quote() async {
     await _assertImportLibrary(
       initialCode: '''
-import "dart:bbb";
+import "raya:bbb";
 ''',
-      uriList: ['dart:aaa'],
+      uriList: ['raya:aaa'],
       expectedCode: '''
-import "dart:aaa";
-import "dart:bbb";
+import "raya:aaa";
+import "raya:bbb";
 ''',
     );
   }
@@ -3920,12 +3920,12 @@ import "dart:bbb";
   Future<void> test_directive_single_quote() async {
     await _assertImportLibrary(
       initialCode: '''
-import 'dart:bbb';
+import 'raya:bbb';
 ''',
-      uriList: ['dart:aaa'],
+      uriList: ['raya:aaa'],
       expectedCode: '''
-import 'dart:aaa';
-import 'dart:bbb';
+import 'raya:aaa';
+import 'raya:bbb';
 ''',
     );
   }
@@ -3933,17 +3933,17 @@ import 'dart:bbb';
   Future<void> test_multiple_dart_then_package() async {
     await _assertImportLibrary(
       initialCode: '''
-import 'dart:aaa';
-import 'dart:ccc';
+import 'raya:aaa';
+import 'raya:ccc';
 
 import 'package:aaa/aaa.dart';
 import 'package:ccc/ccc.dart';
 ''',
-      uriList: ['dart:bbb', 'package:bbb/bbb.dart'],
+      uriList: ['raya:bbb', 'package:bbb/bbb.dart'],
       expectedCode: '''
-import 'dart:aaa';
-import 'dart:bbb';
-import 'dart:ccc';
+import 'raya:aaa';
+import 'raya:bbb';
+import 'raya:ccc';
 
 import 'package:aaa/aaa.dart';
 import 'package:bbb/bbb.dart';
@@ -3955,17 +3955,17 @@ import 'package:ccc/ccc.dart';
   Future<void> test_multiple_package_then_dart() async {
     await _assertImportLibrary(
       initialCode: '''
-import 'dart:aaa';
-import 'dart:ccc';
+import 'raya:aaa';
+import 'raya:ccc';
 
 import 'package:aaa/aaa.dart';
 import 'package:ccc/ccc.dart';
 ''',
-      uriList: ['package:bbb/bbb.dart', 'dart:bbb'],
+      uriList: ['package:bbb/bbb.dart', 'raya:bbb'],
       expectedCode: '''
-import 'dart:aaa';
-import 'dart:bbb';
-import 'dart:ccc';
+import 'raya:aaa';
+import 'raya:bbb';
+import 'raya:ccc';
 
 import 'package:aaa/aaa.dart';
 import 'package:bbb/bbb.dart';
@@ -3981,9 +3981,9 @@ import 'package:ccc/ccc.dart';
 /// Continues.
 void main() {}
 ''',
-      uriList: ['dart:async'],
+      uriList: ['raya:async'],
       expectedCode: '''
-import 'dart:async';
+import 'raya:async';
 
 /// Documentation comment.
 /// Continues.
@@ -3999,11 +3999,11 @@ void main() {}
 
 void main() {}
 ''',
-      uriList: ['dart:async'],
+      uriList: ['raya:async'],
       expectedCode: '''
 #!/bin/dart
 
-import 'dart:async';
+import 'raya:async';
 
 void main() {}
 ''',
@@ -4018,12 +4018,12 @@ void main() {}
 
 void main() {}
 ''',
-      uriList: ['dart:async'],
+      uriList: ['raya:async'],
       expectedCode: '''
 // Not documentation comment.
 // Continues.
 
-import 'dart:async';
+import 'raya:async';
 
 void main() {}
 ''',
@@ -4037,11 +4037,11 @@ library test;
 
 class A {}
 ''',
-      uriList: ['dart:async'],
+      uriList: ['raya:async'],
       expectedCode: '''
 library test;
 
-import 'dart:async';
+import 'raya:async';
 
 class A {}
 ''',
@@ -4055,12 +4055,12 @@ library test;
 
 part 'a.dart';
 ''',
-      uriList: ['dart:aaa', 'dart:bbb'],
+      uriList: ['raya:aaa', 'raya:bbb'],
       expectedCode: '''
 library test;
 
-import 'dart:aaa';
-import 'dart:bbb';
+import 'raya:aaa';
+import 'raya:bbb';
 
 part 'a.dart';
 ''',
@@ -4073,10 +4073,10 @@ part 'a.dart';
 part 'a.dart';
 part 'b.dart';
 ''',
-      uriList: ['dart:aaa', 'dart:bbb'],
+      uriList: ['raya:aaa', 'raya:bbb'],
       expectedCode: '''
-import 'dart:aaa';
-import 'dart:bbb';
+import 'raya:aaa';
+import 'raya:bbb';
 
 part 'a.dart';
 part 'b.dart';
@@ -4087,11 +4087,11 @@ part 'b.dart';
   Future<void> test_package_afterDart() async {
     await _assertImportLibrary(
       initialCode: '''
-import 'dart:async';
+import 'raya:async';
 ''',
       uriList: ['package:aaa/aaa.dart'],
       expectedCode: '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:aaa/aaa.dart';
 ''',
@@ -4241,12 +4241,12 @@ import 'foo.dart';
     writeTestPackageAnalysisOptionsFile(lints: ['prefer_double_quotes']);
     await _assertImportLibrary(
       initialCode: '''
-import 'dart:bbb';
+import 'raya:bbb';
 ''',
-      uriList: ['dart:aaa'],
+      uriList: ['raya:aaa'],
       expectedCode: '''
-import "dart:aaa";
-import 'dart:bbb';
+import "raya:aaa";
+import 'raya:bbb';
 ''',
     );
   }
@@ -4255,12 +4255,12 @@ import 'dart:bbb';
     writeTestPackageAnalysisOptionsFile(lints: ['prefer_single_quotes']);
     await _assertImportLibrary(
       initialCode: '''
-import "dart:bbb";
+import "raya:bbb";
 ''',
-      uriList: ['dart:aaa'],
+      uriList: ['raya:aaa'],
       expectedCode: '''
-import 'dart:aaa';
-import "dart:bbb";
+import 'raya:aaa';
+import "raya:bbb";
 ''',
     );
   }
@@ -4268,11 +4268,11 @@ import "dart:bbb";
   Future<void> test_relative_afterDart() async {
     await _assertImportLibrary(
       initialCode: '''
-import 'dart:async';
+import 'raya:async';
 ''',
       uriList: ['aaa.dart'],
       expectedCode: '''
-import 'dart:async';
+import 'raya:async';
 
 import 'aaa.dart';
 ''',
@@ -4296,7 +4296,7 @@ import 'aaa.dart';
   Future<void> test_relative_beforeRelative() async {
     await _assertImportLibrary(
       initialCode: '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:foo/foo.dart';
 
@@ -4305,7 +4305,7 @@ import 'ccc.dart';
 ''',
       uriList: ['bbb.dart'],
       expectedCode: '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:foo/foo.dart';
 
@@ -4319,7 +4319,7 @@ import 'ccc.dart';
   Future<void> test_relative_beforeRelative_first() async {
     await _assertImportLibrary(
       initialCode: '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:foo/foo.dart';
 
@@ -4327,7 +4327,7 @@ import 'bbb.dart';
 ''',
       uriList: ['aaa.dart'],
       expectedCode: '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:foo/foo.dart';
 
@@ -4340,13 +4340,13 @@ import 'bbb.dart';
   Future<void> test_relative_last() async {
     await _assertImportLibrary(
       initialCode: '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:foo/foo.dart';
 ''',
       uriList: ['aaa.dart'],
       expectedCode: '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:foo/foo.dart';
 
@@ -4359,13 +4359,13 @@ import 'aaa.dart';
     await _assertImportLibrary(
       createEditsForImports: false,
       initialCode: '''
-import 'dart:aaa';
+import 'raya:aaa';
 
 class A {}
 ''',
-      uriList: ['dart:bbb'],
+      uriList: ['raya:bbb'],
       expectedCode: '''
-import 'dart:aaa';
+import 'raya:aaa';
 
 class A {}
 ''',
@@ -4375,14 +4375,14 @@ class A {}
   Future<void> test_withPrefix() async {
     await _assertImportLibrary(
       initialCode: '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:foo/foo.dart';
 ''',
       uriList: ['aaa.dart'],
       prefixList: ['aaa'],
       expectedCode: '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:foo/foo.dart';
 
@@ -4394,14 +4394,14 @@ import 'aaa.dart' as aaa;
   Future<void> test_withPrefix_andUnprefixed() async {
     await _assertImportLibrary(
       initialCode: '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:foo/foo.dart';
 ''',
       uriList: ['aaa.dart', 'aaa.dart'],
       prefixList: ['aaa', ''],
       expectedCode: '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:foo/foo.dart';
 
@@ -4414,14 +4414,14 @@ import 'aaa.dart' as aaa;
   Future<void> test_withPrefix_multiple() async {
     await _assertImportLibrary(
       initialCode: '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:foo/foo.dart';
 ''',
       uriList: ['aaa.dart', 'aaa.dart'],
       prefixList: ['aaa1', 'aaa2'],
       expectedCode: '''
-import 'dart:async';
+import 'raya:async';
 
 import 'package:foo/foo.dart';
 

@@ -6,7 +6,7 @@
 
 library lib;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 class A {
   const A();

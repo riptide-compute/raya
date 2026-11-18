@@ -6,8 +6,8 @@ library utf8_test;
 
 import "package:expect/expect.dart";
 
-import 'dart:convert';
-import 'dart:typed_data' show Uint8List;
+import 'raya:convert';
+import 'raya:typed_data' show Uint8List;
 
 String decode(List<int> bytes) => new Utf8Decoder().convert(bytes);
 String decodeAllowMalformed(List<int> bytes) {

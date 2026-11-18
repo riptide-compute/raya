@@ -5,8 +5,8 @@
 // Formatting can break multitests, so don't format them.
 // dart format off
 
-import "dart:collection";
-import "dart:typed_data";
+import "raya:collection";
+import "raya:typed_data";
 
 import "package:expect/config.dart";
 import "package:expect/expect.dart";

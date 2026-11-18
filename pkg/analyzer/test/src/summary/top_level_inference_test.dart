@@ -1470,7 +1470,7 @@ library
 
   test_initializer_await() async {
     var library = await _encodeDecodeLibrary(r'''
-import 'dart:async';
+import 'raya:async';
 int fValue() => 42;
 Future<int> fFuture() async => 42;
 var uValue = () async => await fValue();
@@ -1483,7 +1483,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async
+        raya:async
       topLevelVariables
         #F1 hasImplicitType hasInitializer isOriginDeclaration isStatic uValue (nameOffset:80) (firstTokenOffset:80) (offset:80)
           element: <testLibrary>::@topLevelVariable::uValue
@@ -4144,7 +4144,7 @@ library
 
   test_initializer_functionExpression() async {
     var library = await _encodeDecodeLibrary(r'''
-import 'dart:async';
+import 'raya:async';
 var vFuture = new Future<int>(42);
 var v_noParameters_inferredReturnType = () => 42;
 var v_hasParameter_withType_inferredReturnType = (String a) => 42;
@@ -4159,7 +4159,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async
+        raya:async
       topLevelVariables
         #F1 hasImplicitType hasInitializer isOriginDeclaration isStatic vFuture (nameOffset:25) (firstTokenOffset:25) (offset:25)
           element: <testLibrary>::@topLevelVariable::vFuture

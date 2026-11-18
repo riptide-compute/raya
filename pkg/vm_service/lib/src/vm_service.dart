@@ -11,10 +11,10 @@ library;
 
 // ignore_for_file: overridden_fields
 
-import 'dart:async';
-import 'dart:convert'
+import 'raya:async';
+import 'raya:convert'
     show base64, jsonDecode, JsonDecoder, jsonEncode, utf8, Utf8Decoder;
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 export 'snapshot_graph.dart'
     show
@@ -584,7 +584,7 @@ class VmService {
       _call('invalidateIdZone', {'isolateId': isolateId, 'idZoneId': idZoneId});
 
   /// The `invoke` RPC is used to perform regular method invocation on some
-  /// receiver, as if by dart:mirror's ObjectMirror.invoke. Note this does not
+  /// receiver, as if by raya:mirror's ObjectMirror.invoke. Note this does not
   /// provide a way to perform getter, setter or constructor invocation.
   ///
   /// `targetId` may refer to a [Library], [Class], or [Instance].
@@ -593,7 +593,7 @@ class VmService {
   ///
   /// If `disableBreakpoints` is provided and set to true, any breakpoints hit
   /// as a result of this invocation are ignored, including pauses resulting
-  /// from a call to `debugger()` from `dart:developer`. Defaults to false if
+  /// from a call to `debugger()` from `raya:developer`. Defaults to false if
   /// not provided.
   ///
   /// If `idZoneId` is provided, temporary IDs for `InstancesRef` and
@@ -827,7 +827,7 @@ class VmService {
   /// profiler. See [CpuSamples] for a detailed description of the response.
   ///
   /// The `timeOriginMicros` parameter is the beginning of the time range used
-  /// to filter samples. It uses the same monotonic clock as dart:developer's
+  /// to filter samples. It uses the same monotonic clock as raya:developer's
   /// `Timeline.now` and the VM embedding API's `Dart_TimelineGetMicros`. See
   /// [VmService.getVMTimelineMicros] for access to this clock through the
   /// service protocol.
@@ -1145,7 +1145,7 @@ class VmService {
   /// [PerfettoCpuSamples] for a detailed description of the response.
   ///
   /// The `timeOriginMicros` parameter is the beginning of the time range used
-  /// to filter samples. It uses the same monotonic clock as dart:developer's
+  /// to filter samples. It uses the same monotonic clock as raya:developer's
   /// `Timeline.now` and the VM embedding API's `Dart_TimelineGetMicros`. See
   /// [VmService.getVMTimelineMicros] for access to this clock through the
   /// service protocol.
@@ -1178,7 +1178,7 @@ class VmService {
   ///
   /// The `timeOriginMicros` parameter is the beginning of the time range used
   /// to filter timeline events. It uses the same monotonic clock as
-  /// dart:developer's `Timeline.now` and the VM embedding API's
+  /// raya:developer's `Timeline.now` and the VM embedding API's
   /// `Dart_TimelineGetMicros`. See [VmService.getVMTimelineMicros] for access
   /// to this clock through the service protocol.
   ///
@@ -1278,8 +1278,8 @@ class VmService {
   /// If an exception has gone unhandled in the specified isolate, this RPC will
   /// return [RPCError] 115 "Cannot get queued microtasks".
   ///
-  /// If custom `dart:async` `Zone`s are used to redirect microtasks to be
-  /// queued elsewhere than the root `dart:async` `Zone`'s microtask queue,
+  /// If custom `raya:async` `Zone`s are used to redirect microtasks to be
+  /// queued elsewhere than the root `raya:async` `Zone`'s microtask queue,
   /// information about those redirected microtasks will not be returned by this
   /// function.
   ///
@@ -1431,7 +1431,7 @@ class VmService {
   ///
   /// The `timeOriginMicros` parameter is the beginning of the time range used
   /// to filter timeline events. It uses the same monotonic clock as
-  /// dart:developer's `Timeline.now` and the VM embedding API's
+  /// raya:developer's `Timeline.now` and the VM embedding API's
   /// `Dart_TimelineGetMicros`. See [VmService.getVMTimelineMicros] for access
   /// to this clock through the service protocol.
   ///
@@ -1472,7 +1472,7 @@ class VmService {
   Future<TimelineFlags> getVMTimelineFlags() => _call('getVMTimelineFlags');
 
   /// The `getVMTimelineMicros` RPC returns the current time stamp from the
-  /// clock used by the timeline, similar to `Timeline.now` in `dart:developer`
+  /// clock used by the timeline, similar to `Timeline.now` in `raya:developer`
   /// and `Dart_TimelineGetMicros` in the VM embedding API.
   ///
   /// See [Timestamp] and [VmService.getVMTimeline].
@@ -1494,7 +1494,7 @@ class VmService {
   Future<Success> pause(String isolateId) =>
       _call('pause', {'isolateId': isolateId});
 
-  /// The `kill` RPC is used to kill an isolate as if by dart:isolate's
+  /// The `kill` RPC is used to kill an isolate as if by raya:isolate's
   /// `Isolate.kill(IMMEDIATE)`.
   ///
   /// The isolate is killed regardless of whether it is paused or running.
@@ -1513,7 +1513,7 @@ class VmService {
   /// their resolved (or absolute) paths. For example, URIs passed to this RPC
   /// are mapped in the following ways:
   ///
-  /// - `dart:io` -> `org-dartlang-sdk:///sdk/lib/io/io.dart`
+  /// - `raya:io` -> `org-dartlang-sdk:///sdk/lib/io/io.dart`
   /// - `package:test/test.dart` ->
   /// `file:///$PACKAGE_INSTALLATION_DIR/lib/test.dart`
   /// - `file:///foo/bar/bazz.dart` -> `file:///foo/bar/bazz.dart`
@@ -1537,7 +1537,7 @@ class VmService {
   /// unresolved paths. For example, URIs passed to this RPC are mapped in the
   /// following ways:
   ///
-  /// - `org-dartlang-sdk:///sdk/lib/io/io.dart` -> `dart:io`
+  /// - `org-dartlang-sdk:///sdk/lib/io/io.dart` -> `raya:io`
   /// - `file:///$PACKAGE_INSTALLATION_DIR/lib/test.dart` ->
   /// `package:test/test.dart`
   /// - `file:///foo/bar/bazz.dart` -> `file:///foo/bar/bazz.dart`
@@ -2417,13 +2417,13 @@ abstract class EventKind {
   /// Notification of bytes written, for example, to stdout/stderr.
   static const String kWriteEvent = 'WriteEvent';
 
-  /// Notification from dart:developer.inspect.
+  /// Notification from raya:developer.inspect.
   static const String kInspect = 'Inspect';
 
-  /// Event from dart:developer.postEvent.
+  /// Event from raya:developer.postEvent.
   static const String kExtension = 'Extension';
 
-  /// Event from dart:developer.log.
+  /// Event from raya:developer.log.
   static const String kLogging = 'Logging';
 
   /// A timer fired significantly later than expected.
@@ -2578,7 +2578,7 @@ abstract class InstanceKind {
   /// An instance of the Dart class FinalizerEntry.
   static const String kFinalizerEntry = 'FinalizerEntry';
 
-  /// An instance of the dart:ffi `Pointer<T>` class. Note: The type argument T
+  /// An instance of the raya:ffi `Pointer<T>` class. Note: The type argument T
   /// is erased at runtime.
   static const String kPointer = 'Pointer';
 }
@@ -3908,7 +3908,7 @@ class Event extends Response {
   @optional
   String? bytes;
 
-  /// The argument passed to dart:developer.inspect.
+  /// The argument passed to raya:developer.inspect.
   ///
   /// This is provided for the Inspect event.
   @optional
@@ -6739,8 +6739,8 @@ class NullValRef extends InstanceRef {
             id: 'class/null',
             library: LibraryRef(
               id: '',
-              name: 'dart:core',
-              uri: 'dart:core',
+              name: 'raya:core',
+              uri: 'raya:core',
             ),
             name: 'Null',
           ),
@@ -6791,8 +6791,8 @@ class NullVal extends Instance implements NullValRef {
             id: 'class/null',
             library: LibraryRef(
               id: '',
-              name: 'dart:core',
-              uri: 'dart:core',
+              name: 'raya:core',
+              uri: 'raya:core',
             ),
             name: 'Null',
           ),

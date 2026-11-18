@@ -8,7 +8,7 @@
 // used in unreachable LoadField(Array.length) due to polymorphic inlining.
 // Regression test for https://github.com/dart-lang/sdk/issues/43679.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 import 'package:expect/expect.dart';
 
 main() {

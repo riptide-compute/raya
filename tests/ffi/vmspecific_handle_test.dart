@@ -6,7 +6,7 @@
 // VMOptions=
 // VMOptions=--use_slow_path
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:expect/expect.dart';
 

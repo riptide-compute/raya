@@ -385,7 +385,7 @@ void myMethod() {
 
   Future<void> test_prefixedConstConstructor() async {
     var content = """
-import 'dart:async' as a;
+import 'raya:async' as a;
 void myMethod() {
   return /*[0*/new Wrapper(
     /*[1*/const a.Future(
@@ -401,7 +401,7 @@ void myMethod() {
 
   Future<void> test_prefixedConstNamedConstructor() async {
     var content = """
-import 'dart:async' as a;
+import 'raya:async' as a;
 void myMethod() {
   return /*[0*/new Wrapper(
     /*[1*/const a.Future.delayed(
@@ -417,7 +417,7 @@ void myMethod() {
 
   Future<void> test_prefixedNewConstructor() async {
     var content = """
-import 'dart:async' as a;
+import 'raya:async' as a;
 void myMethod() {
   return /*[0*/new Wrapper(
     /*[1*/new a.Future(
@@ -433,7 +433,7 @@ void myMethod() {
 
   Future<void> test_prefixedNewNamedConstructor() async {
     var content = """
-import 'dart:async' as a;
+import 'raya:async' as a;
 void myMethod() {
   return /*[0*/new Wrapper(
     /*[1*/new a.Future.delayed(

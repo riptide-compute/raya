@@ -136,7 +136,7 @@ library;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension Extension<T extends core::Object? = dynamic> on core::int {
   get duplicateInstanceGetter = self::Extension|get#duplicateInstanceGetter;

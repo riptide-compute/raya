@@ -5,7 +5,7 @@
 // Check slow path for PotentialUnboxedStore.
 // VMOptions=--optimization_counter_threshold=-1
 
-import "dart:typed_data";
+import "raya:typed_data";
 
 main() {
   for (int i = 0; i < 1000000; i++) {

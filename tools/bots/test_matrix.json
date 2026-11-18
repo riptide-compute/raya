@@ -3196,18 +3196,18 @@
           "script": "${build_root}/dart-sdk/bin/dart",
           "arguments": [
             "tools/verify_docs/bin/verify_docs.dart",
-            "dart:_http",
-            "dart:_internal",
-            "dart:_wasm",
-            "dart:cli",
-            "dart:convert",
-            "dart:developer",
-            "dart:ffi",
-            "dart:isolate",
-            "dart:js",
-            "dart:js_util",
-            "dart:math",
-            "dart:mirrors"
+            "raya:_http",
+            "raya:_internal",
+            "raya:_wasm",
+            "raya:cli",
+            "raya:convert",
+            "raya:developer",
+            "raya:ffi",
+            "raya:isolate",
+            "raya:js",
+            "raya:js_util",
+            "raya:math",
+            "raya:mirrors"
           ]
         },
         {

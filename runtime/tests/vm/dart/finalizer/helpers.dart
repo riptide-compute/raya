@@ -3,8 +3,8 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // ignore: import_internal_library, unused_import
-import 'dart:_internal';
-import 'dart:async';
+import 'raya:_internal';
+import 'raya:async';
 
 /// A user-defined class of which objects can be identified with a field value.
 class Nonce {
@@ -27,7 +27,7 @@ void makeObjectWithFinalizer<T>(
 }
 
 /// Triggers garbage collection.
-// Defined in `dart:_internal`.
+// Defined in `raya:_internal`.
 // ignore: undefined_identifier
 void triggerGc() => VMInternalsForTesting.collectAllGarbage();
 

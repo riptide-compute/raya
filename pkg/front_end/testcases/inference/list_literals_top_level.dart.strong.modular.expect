@@ -15,12 +15,12 @@ library test;
 //                                                 ^
 //
 // pkg/front_end/testcases/inference/list_literals_top_level.dart:19:42: Error: A value of type 'List<num>' can't be assigned to a variable of type 'List<int>'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 //   List<int> y = /*info:ASSIGNMENT_CAST*/ x2;
 //                                          ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static field core::List<core::int> x1 = <core::int>[1, 2, 3];
 static field core::List<core::num> x2 = <core::num>[1, 2.0, 3];
@@ -40,7 +40,7 @@ static method test2() → dynamic {
                                                 ^" in "hi" as{TypeError} core::num){(core::num) → void};
   self::x2.{core::List::add}(4.0){(core::num) → void};
   core::List<core::int> y = invalid-expression "pkg/front_end/testcases/inference/list_literals_top_level.dart:19:42: Error: A value of type 'List<num>' can't be assigned to a variable of type 'List<int>'.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
   List<int> y = /*info:ASSIGNMENT_CAST*/ x2;
                                          ^" in self::x2 as{TypeError} core::List<core::int>;
 }

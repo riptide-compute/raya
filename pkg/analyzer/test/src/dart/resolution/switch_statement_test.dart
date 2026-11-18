@@ -302,7 +302,7 @@ SwitchStatement
         pattern: DeclaredVariablePattern
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           name: a
           declaredFragment: isPublic a@48
@@ -319,9 +319,9 @@ SwitchStatement
             operator: <
             rightOperand: IntegerLiteral
               literal: 0
-              correspondingParameter: dart:core::@class::num::@method::<::@formalParameter::other
+              correspondingParameter: raya:core::@class::num::@method::<::@formalParameter::other
               staticType: int
-            element: dart:core::@class::num::@method::<
+            element: raya:core::@class::num::@method::<
             staticInvokeType: bool Function(num)
             staticType: bool
       colon: :
@@ -331,7 +331,7 @@ SwitchStatement
         pattern: DeclaredVariablePattern
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           name: a
           declaredFragment: isPublic a@75
@@ -348,9 +348,9 @@ SwitchStatement
             operator: >
             rightOperand: IntegerLiteral
               literal: 0
-              correspondingParameter: dart:core::@class::num::@method::>::@formalParameter::other
+              correspondingParameter: raya:core::@class::num::@method::>::@formalParameter::other
               staticType: int
-            element: dart:core::@class::num::@method::>
+            element: raya:core::@class::num::@method::>
             staticInvokeType: bool Function(num)
             staticType: bool
       colon: :
@@ -395,7 +395,7 @@ SwitchStatement
           keyword: final
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           name: a
           declaredFragment: isFinal isPublic a@54
@@ -412,9 +412,9 @@ SwitchStatement
             operator: <
             rightOperand: IntegerLiteral
               literal: 0
-              correspondingParameter: dart:core::@class::num::@method::<::@formalParameter::other
+              correspondingParameter: raya:core::@class::num::@method::<::@formalParameter::other
               staticType: int
-            element: dart:core::@class::num::@method::<
+            element: raya:core::@class::num::@method::<
             staticInvokeType: bool Function(num)
             staticType: bool
       colon: :
@@ -425,7 +425,7 @@ SwitchStatement
           keyword: final
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           name: a
           declaredFragment: isFinal isPublic a@87
@@ -442,9 +442,9 @@ SwitchStatement
             operator: >
             rightOperand: IntegerLiteral
               literal: 0
-              correspondingParameter: dart:core::@class::num::@method::>::@formalParameter::other
+              correspondingParameter: raya:core::@class::num::@method::>::@formalParameter::other
               staticType: int
-            element: dart:core::@class::num::@method::>
+            element: raya:core::@class::num::@method::>
             staticInvokeType: bool Function(num)
             staticType: bool
       colon: :
@@ -489,7 +489,7 @@ SwitchStatement
           leftOperand: DeclaredVariablePattern
             type: NamedType
               name: int
-              element: dart:core::@class::int
+              element: raya:core::@class::int
               type: int
             name: a
             declaredFragment: isPublic a@48
@@ -503,7 +503,7 @@ SwitchStatement
               DeclaredVariablePattern
                 type: NamedType
                   name: int
-                  element: dart:core::@class::int
+                  element: raya:core::@class::int
                   type: int
                 name: a
                 declaredFragment: isPublic a@58
@@ -524,9 +524,9 @@ SwitchStatement
             operator: <
             rightOperand: IntegerLiteral
               literal: 0
-              correspondingParameter: dart:core::@class::num::@method::<::@formalParameter::other
+              correspondingParameter: raya:core::@class::num::@method::<::@formalParameter::other
               staticType: int
-            element: dart:core::@class::num::@method::<
+            element: raya:core::@class::num::@method::<
             staticInvokeType: bool Function(num)
             staticType: bool
       colon: :
@@ -537,7 +537,7 @@ SwitchStatement
           leftOperand: DeclaredVariablePattern
             type: NamedType
               name: int
-              element: dart:core::@class::int
+              element: raya:core::@class::int
               type: int
             name: a
             declaredFragment: isPublic a@86
@@ -551,7 +551,7 @@ SwitchStatement
               DeclaredVariablePattern
                 type: NamedType
                   name: int
-                  element: dart:core::@class::int
+                  element: raya:core::@class::int
                   type: int
                 name: a
                 declaredFragment: isPublic a@96
@@ -572,9 +572,9 @@ SwitchStatement
             operator: >
             rightOperand: IntegerLiteral
               literal: 0
-              correspondingParameter: dart:core::@class::num::@method::>::@formalParameter::other
+              correspondingParameter: raya:core::@class::num::@method::>::@formalParameter::other
               staticType: int
-            element: dart:core::@class::num::@method::>
+            element: raya:core::@class::num::@method::>
             staticInvokeType: bool Function(num)
             staticType: bool
       colon: :
@@ -621,7 +621,7 @@ SwitchStatement
           keyword: final
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           name: a
           declaredFragment: isFinal isPublic a@54
@@ -638,9 +638,9 @@ SwitchStatement
             operator: <
             rightOperand: IntegerLiteral
               literal: 0
-              correspondingParameter: dart:core::@class::num::@method::<::@formalParameter::other
+              correspondingParameter: raya:core::@class::num::@method::<::@formalParameter::other
               staticType: int
-            element: dart:core::@class::num::@method::<
+            element: raya:core::@class::num::@method::<
             staticInvokeType: bool Function(num)
             staticType: bool
       colon: :
@@ -650,7 +650,7 @@ SwitchStatement
         pattern: DeclaredVariablePattern
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           name: a
           declaredFragment: isPublic a@81
@@ -667,9 +667,9 @@ SwitchStatement
             operator: >
             rightOperand: IntegerLiteral
               literal: 0
-              correspondingParameter: dart:core::@class::num::@method::>::@formalParameter::other
+              correspondingParameter: raya:core::@class::num::@method::>::@formalParameter::other
               staticType: int
-            element: dart:core::@class::num::@method::>
+            element: raya:core::@class::num::@method::>
             staticInvokeType: bool Function(num)
             staticType: bool
       colon: :
@@ -716,7 +716,7 @@ SwitchStatement
           keyword: final
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           name: a
           declaredFragment: isFinal isPublic a@54
@@ -733,9 +733,9 @@ SwitchStatement
             operator: <
             rightOperand: IntegerLiteral
               literal: 0
-              correspondingParameter: dart:core::@class::num::@method::<::@formalParameter::other
+              correspondingParameter: raya:core::@class::num::@method::<::@formalParameter::other
               staticType: int
-            element: dart:core::@class::num::@method::<
+            element: raya:core::@class::num::@method::<
             staticInvokeType: bool Function(num)
             staticType: bool
       colon: :
@@ -745,7 +745,7 @@ SwitchStatement
         pattern: DeclaredVariablePattern
           type: NamedType
             name: num
-            element: dart:core::@class::num
+            element: raya:core::@class::num
             type: num
           name: a
           declaredFragment: isPublic a@81
@@ -762,9 +762,9 @@ SwitchStatement
             operator: >
             rightOperand: IntegerLiteral
               literal: 0
-              correspondingParameter: dart:core::@class::num::@method::>::@formalParameter::other
+              correspondingParameter: raya:core::@class::num::@method::>::@formalParameter::other
               staticType: int
-            element: dart:core::@class::num::@method::>
+            element: raya:core::@class::num::@method::>
             staticInvokeType: bool Function(num)
             staticType: bool
       colon: :
@@ -810,7 +810,7 @@ SwitchStatement
         pattern: DeclaredVariablePattern
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           name: a
           declaredFragment: isPublic a@48
@@ -827,9 +827,9 @@ SwitchStatement
             operator: <
             rightOperand: IntegerLiteral
               literal: 0
-              correspondingParameter: dart:core::@class::num::@method::<::@formalParameter::other
+              correspondingParameter: raya:core::@class::num::@method::<::@formalParameter::other
               staticType: int
-            element: dart:core::@class::num::@method::<
+            element: raya:core::@class::num::@method::<
             staticInvokeType: bool Function(num)
             staticType: bool
       colon: :
@@ -839,7 +839,7 @@ SwitchStatement
         pattern: DeclaredVariablePattern
           type: NamedType
             name: num
-            element: dart:core::@class::num
+            element: raya:core::@class::num
             type: num
           name: a
           declaredFragment: isPublic a@75
@@ -856,9 +856,9 @@ SwitchStatement
             operator: >
             rightOperand: IntegerLiteral
               literal: 0
-              correspondingParameter: dart:core::@class::num::@method::>::@formalParameter::other
+              correspondingParameter: raya:core::@class::num::@method::>::@formalParameter::other
               staticType: int
-            element: dart:core::@class::num::@method::>
+            element: raya:core::@class::num::@method::>
             staticInvokeType: bool Function(num)
             staticType: bool
       colon: :
@@ -913,7 +913,7 @@ SwitchStatement
         pattern: DeclaredVariablePattern
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           name: a
           declaredFragment: isPublic a@60
@@ -930,9 +930,9 @@ SwitchStatement
             operator: >
             rightOperand: IntegerLiteral
               literal: 0
-              correspondingParameter: dart:core::@class::num::@method::>::@formalParameter::other
+              correspondingParameter: raya:core::@class::num::@method::>::@formalParameter::other
               staticType: int
-            element: dart:core::@class::num::@method::>
+            element: raya:core::@class::num::@method::>
             staticInvokeType: bool Function(num)
             staticType: bool
       colon: :
@@ -978,7 +978,7 @@ SwitchStatement
         pattern: DeclaredVariablePattern
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           name: a
           declaredFragment: isPublic a@48
@@ -995,9 +995,9 @@ SwitchStatement
             operator: >
             rightOperand: IntegerLiteral
               literal: 0
-              correspondingParameter: dart:core::@class::num::@method::>::@formalParameter::other
+              correspondingParameter: raya:core::@class::num::@method::>::@formalParameter::other
               staticType: int
-            element: dart:core::@class::num::@method::>
+            element: raya:core::@class::num::@method::>
             staticInvokeType: bool Function(num)
             staticType: bool
       colon: :
@@ -1052,7 +1052,7 @@ SwitchStatement
         pattern: DeclaredVariablePattern
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           name: a
           declaredFragment: isPublic a@48
@@ -1069,9 +1069,9 @@ SwitchStatement
             operator: >
             rightOperand: IntegerLiteral
               literal: 0
-              correspondingParameter: dart:core::@class::num::@method::>::@formalParameter::other
+              correspondingParameter: raya:core::@class::num::@method::>::@formalParameter::other
               staticType: int
-            element: dart:core::@class::num::@method::>
+            element: raya:core::@class::num::@method::>
             staticInvokeType: bool Function(num)
             staticType: bool
       colon: :
@@ -1194,7 +1194,7 @@ SwitchStatement
         pattern: DeclaredVariablePattern
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           name: a
           declaredFragment: isPublic a@61
@@ -1211,9 +1211,9 @@ SwitchStatement
             operator: >
             rightOperand: IntegerLiteral
               literal: 0
-              correspondingParameter: dart:core::@class::num::@method::>::@formalParameter::other
+              correspondingParameter: raya:core::@class::num::@method::>::@formalParameter::other
               staticType: int
-            element: dart:core::@class::num::@method::>
+            element: raya:core::@class::num::@method::>
             staticInvokeType: bool Function(num)
             staticType: bool
       colon: :
@@ -1266,7 +1266,7 @@ SwitchStatement
         pattern: DeclaredVariablePattern
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           name: a
           declaredFragment: isPublic a@48
@@ -1280,7 +1280,7 @@ SwitchStatement
         pattern: DeclaredVariablePattern
           type: NamedType
             name: double
-            element: dart:core::@class::double
+            element: raya:core::@class::double
             type: double
           name: b
           declaredFragment: isPublic b@67
@@ -1294,7 +1294,7 @@ SwitchStatement
         pattern: DeclaredVariablePattern
           type: NamedType
             name: String
-            element: dart:core::@class::String
+            element: raya:core::@class::String
             type: String
           name: c
           declaredFragment: isPublic c@86
@@ -1358,7 +1358,7 @@ SwitchStatement
             arguments
               NamedType
                 name: int
-                element: dart:core::@class::int
+                element: raya:core::@class::int
                 type: int
             rightBracket: >
           leftBracket: [
@@ -1432,7 +1432,7 @@ SwitchStatement
             DeclaredVariablePattern
               type: NamedType
                 name: int
-                element: dart:core::@class::int
+                element: raya:core::@class::int
                 type: int
               name: a
               declaredFragment: isPublic a@62
@@ -1445,7 +1445,7 @@ SwitchStatement
                 token: a
                 element: a@62
                 staticType: int
-              element: dart:core::@class::Object::@method::==
+              element: raya:core::@class::Object::@method::==
               matchedValueType: Object?
           rightBracket: ]
           matchedValueType: Object?
@@ -1460,9 +1460,9 @@ SwitchStatement
             operator: >
             rightOperand: IntegerLiteral
               literal: 0
-              correspondingParameter: dart:core::@class::num::@method::>::@formalParameter::other
+              correspondingParameter: raya:core::@class::num::@method::>::@formalParameter::other
               staticType: int
-            element: dart:core::@class::num::@method::>
+            element: raya:core::@class::num::@method::>
             staticInvokeType: bool Function(num)
             staticType: bool
       colon: :
@@ -1505,7 +1505,7 @@ SwitchStatement
         pattern: DeclaredVariablePattern
           type: NamedType
             name: int
-            element: dart:core::@class::int
+            element: raya:core::@class::int
             type: int
           name: a
           declaredFragment: isPublic a@48
@@ -1522,9 +1522,9 @@ SwitchStatement
             operator: >
             rightOperand: IntegerLiteral
               literal: 0
-              correspondingParameter: dart:core::@class::num::@method::>::@formalParameter::other
+              correspondingParameter: raya:core::@class::num::@method::>::@formalParameter::other
               staticType: int
-            element: dart:core::@class::num::@method::>
+            element: raya:core::@class::num::@method::>
             staticInvokeType: bool Function(num)
             staticType: bool
       colon: :

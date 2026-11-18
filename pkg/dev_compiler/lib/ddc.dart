@@ -7,11 +7,11 @@
 /// a single JS module.
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:developer' show Service, debugger;
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:developer' show Service, debugger;
+import 'raya:io';
+import 'raya:isolate';
 import 'package:bazel_worker/bazel_worker.dart';
 import 'package:kernel/ast.dart' show clearDummyTreeNodesParentPointer;
 import 'package:shell_arg_splitter/shell_arg_splitter.dart';

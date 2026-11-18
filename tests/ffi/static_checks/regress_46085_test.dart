@@ -4,7 +4,7 @@
 
 // dart format off
 
-import "dart:ffi";
+import "raya:ffi";
 
 final class MyStruct extends Struct {
   external Pointer<Int8> notEmpty;

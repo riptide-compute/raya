@@ -5,7 +5,7 @@
 // VMOptions=--gc_at_throw --force_evacuation
 
 import 'package:expect/expect.dart';
-import 'dart:async';
+import 'raya:async';
 
 controlFlow() {
   for (final FutureOr<T> Function<T>(T) func in <dynamic>[id, future]) {

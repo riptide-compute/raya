@@ -23,7 +23,7 @@ library;
 //                                       ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef TA = self::A;
 typedef TE = self::E% /* erasure=core::Object?, declared=! */;

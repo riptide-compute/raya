@@ -22,7 +22,7 @@ class AnalysisNavigationTest extends AbstractAnalysisServerIntegrationTest {
     var text1 = r'''
 library foo;
 
-import 'dart:async';
+import 'raya:async';
 part 'test2.dart';
 
 class Class<TypeParameter> {
@@ -59,7 +59,7 @@ part of foo;
       AnalysisService.NAVIGATION: [pathname1],
     });
 
-    // There should be a single error, due to the fact that 'dart:async' is not
+    // There should be a single error, due to the fact that 'raya:async' is not
     // used.
     await analysisFinished;
     expect(currentAnalysisErrors[pathname1], hasLength(1));
@@ -132,7 +132,7 @@ part of foo;
       ElementKind.TYPE_ALIAS,
     );
     checkLocal('field)', 'field = (', ElementKind.FIELD);
-    checkRemote("'dart:async'", r'async\.dart$', ElementKind.LIBRARY);
+    checkRemote("'raya:async'", r'async\.dart$', ElementKind.LIBRARY);
     checkLocal(
       'localVariable.field',
       'localVariable =',

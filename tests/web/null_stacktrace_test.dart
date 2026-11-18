@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 /// Regression test: stack trace could be null when using async-await.
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/expect.dart';
 

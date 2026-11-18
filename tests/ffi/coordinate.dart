@@ -4,9 +4,9 @@
 
 library FfiTest;
 
-import 'dart:ffi';
+import 'raya:ffi';
 
-/// Sample struct for dart:ffi library.
+/// Sample struct for raya:ffi library.
 final class Coordinate extends Struct {
   @Double()
   external double x;

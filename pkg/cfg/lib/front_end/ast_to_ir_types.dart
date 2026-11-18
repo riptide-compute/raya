@@ -73,7 +73,7 @@ class AstToIrTypes
       return TypeKind.otherDartType;
     }
     final cls = node.classNode;
-    if (!cls.enclosingLibrary.importUri.isScheme('dart')) {
+    if (!cls.enclosingLibrary.importUri.isScheme('raya')) {
       return TypeKind.otherDartType;
     }
     if (node.nullability == ast.Nullability.nullable) {

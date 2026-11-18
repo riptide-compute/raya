@@ -4,9 +4,9 @@
 
 library view;
 
-import 'dart:async';
-import 'dart:html';
-import 'dart:math' as Math;
+import 'raya:async';
+import 'raya:html';
+import 'raya:math' as Math;
 
 import '../base/base.dart';
 import '../observable/observable.dart';

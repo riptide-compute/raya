@@ -269,7 +269,7 @@ mixin class R {}
 
   test_interfaceType2_matchedFinal_requiredFutureOrIt() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 final class A {}
 
@@ -281,7 +281,7 @@ void f(A x) {
 
   test_interfaceType2_matchedFinal_requiredFutureOrOther() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 final class A {}
 class B {}
@@ -309,7 +309,7 @@ class R {}
 
   test_interfaceType2_matchedFutureFinal_requiredFutureOrIt() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 final class A {}
 
@@ -321,7 +321,7 @@ void f(Future<A> x) {
 
   test_interfaceType2_matchedFutureOrFinal_requiredFutureIt() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 final class A {}
 
@@ -333,7 +333,7 @@ void f(FutureOr<A> x) {
 
   test_interfaceType2_matchedFutureOrFinal_requiredFutureOrIt() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 final class A {}
 
@@ -345,7 +345,7 @@ void f(FutureOr<A> x) {
 
   test_interfaceType2_matchedFutureOrFinal_requiredIt() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 final class A {}
 
@@ -359,7 +359,7 @@ void f(FutureOr<A> x) {
   /// `B` and `Future<A>`.
   test_interfaceType2_matchedFutureOrFinal_requiredOther() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 final class A {}
 class B {}
@@ -861,7 +861,7 @@ enum E<T> { v1<int>(), v2<double>() }
 
   test_matchedFutureOrRecord_requiredFutureRecord_match() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void f(FutureOr<(int,)> x) {
   if (x case Future<(int,)> _) {}
@@ -871,7 +871,7 @@ void f(FutureOr<(int,)> x) {
 
   test_matchedFutureOrRecord_requiredFutureRecord_notMatch() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void f(FutureOr<(int,)> x) {
   if (x case Future<(String,)> _) {}
@@ -883,7 +883,7 @@ void f(FutureOr<(int,)> x) {
 
   test_matchedFutureOrRecord_requiredRecord_match() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void f(FutureOr<(int,)> x) {
   if (x case (int,) _) {}
@@ -893,7 +893,7 @@ void f(FutureOr<(int,)> x) {
 
   test_matchedFutureOrRecord_requiredRecord_notMatch() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void f(FutureOr<(int,)> x) {
   if (x case (String,) _) {}
@@ -905,7 +905,7 @@ void f(FutureOr<(int,)> x) {
 
   test_matchedFutureRecord_requiredFutureOrRecord_match() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void f(Future<(int,)> x) {
   if (x case FutureOr<(int,)> _) {}
@@ -915,7 +915,7 @@ void f(Future<(int,)> x) {
 
   test_matchedFutureRecord_requiredFutureOrRecord_notMatch() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void f(Future<(int,)> x) {
   if (x case FutureOr<(String,)> _) {}
@@ -961,7 +961,7 @@ void f(Null x) {
 
   test_matchedRecord_requiredFutureOrRecord_match() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void f((int,) x) {
   if (x case FutureOr<(int,)> _) {}
@@ -971,7 +971,7 @@ void f((int,) x) {
 
   test_matchedRecord_requiredFutureOrRecord_notMatch() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void f((int,) x) {
   if (x case FutureOr<(String,)> _) {}

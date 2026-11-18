@@ -44,7 +44,7 @@ library;
 //       ^^^^^^^
 //
 import self as self3;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Never extends core::Object {
   synthetic constructor •() → self3::Never
@@ -64,7 +64,7 @@ library;
 //       ^^^^^^^
 //
 import self as self4;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Never extends core::Object {
   synthetic constructor •() → self4::Never

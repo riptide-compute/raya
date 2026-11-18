@@ -2,13 +2,13 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Patch file for dart:convert library.
+// Patch file for raya:convert library.
 
-import 'dart:_js_helper' show argumentErrorValue;
-import 'dart:_foreign_helper' show JS;
-import 'dart:_interceptors' show JSExtendableArray;
-import 'dart:_internal' show MappedIterable, ListIterable, patch;
-import 'dart:collection' show LinkedHashMap, MapBase;
+import 'raya:_js_helper' show argumentErrorValue;
+import 'raya:_foreign_helper' show JS;
+import 'raya:_interceptors' show JSExtendableArray;
+import 'raya:_internal' show MappedIterable, ListIterable, patch;
+import 'raya:collection' show LinkedHashMap, MapBase;
 
 /// Parses [json] and builds the corresponding parsed JSON value.
 ///

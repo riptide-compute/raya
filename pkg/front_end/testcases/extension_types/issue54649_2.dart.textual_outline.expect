@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 
 extension type E1(Future<int> it) {}
 

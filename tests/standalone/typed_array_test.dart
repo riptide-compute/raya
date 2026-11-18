@@ -11,8 +11,8 @@ library TypedArray;
 import 'package:expect/async_helper.dart';
 import "package:expect/expect.dart";
 
-import 'dart:isolate';
-import 'dart:typed_data';
+import 'raya:isolate';
+import 'raya:typed_data';
 
 void main() {
   test(int8_receiver);

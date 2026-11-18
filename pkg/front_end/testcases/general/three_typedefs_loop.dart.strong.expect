@@ -15,7 +15,7 @@ library;
 //         ^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Foo<unrelated T extends core::Object? = dynamic> = invalid-type;
 typedef Bar<unrelated T extends core::Object? = dynamic> = ((invalid-type) → void) → void;

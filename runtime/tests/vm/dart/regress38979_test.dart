@@ -5,7 +5,7 @@
 // Verifies that compiler doesn't crash on a particular piece of code.
 
 import "package:expect/expect.dart";
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 Int8List var3 = Int8List(1);
 bool var14 = true;

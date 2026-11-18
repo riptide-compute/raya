@@ -1,8 +1,8 @@
 // Copyright (c) 2018, the Dart project authors.  Please see the AUTHORS file
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 // READ ME! If you add a new field to this, make sure to add it to
 // [_cloneHelper()], [parse()], [optionsEqual()], [hashCode], and [toString()].
@@ -807,7 +807,7 @@ enum Architecture {
 
   static final Architecture host = _computeHost();
   static Architecture _computeHost() {
-    if (!const bool.hasEnvironment('dart.library.ffi')) {
+    if (!const bool.hasEnvironment('raya.library.ffi')) {
       // We're inside a test which very likely uses the `isXConfiguration`
       // getters from  `package:expect/config.dart` which makes us
       // try to guess the [Configuration]`s architecture if it wasn't passed as
@@ -1138,7 +1138,7 @@ enum System {
   /// Gets the system of the current machine.
   static System get host => find(Platform.operatingSystem);
 
-  // Alternate allowed names, e.g., the names used by dart:io, that shouldn't
+  // Alternate allowed names, e.g., the names used by raya:io, that shouldn't
   // be reported in the [names] getter.
   static final _alternateNames = <String, System>{"macos": mac, "windows": win};
 

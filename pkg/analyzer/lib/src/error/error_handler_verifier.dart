@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// @docImport 'dart:async';
+/// @docImport 'raya:async';
 library;
 
 import 'package:analyzer/dart/ast/visitor.dart';
@@ -119,7 +119,7 @@ class ErrorHandlerVerifier {
         );
         return;
       }
-      // [callbackType] might be dart:core's Function, or something not
+      // [callbackType] might be raya:core's Function, or something not
       // assignable to Function, in which case an error is reported elsewhere.
     }
 
@@ -145,7 +145,7 @@ class ErrorHandlerVerifier {
         );
         return;
       }
-      // [callbackType] might be dart:core's Function, or something not
+      // [callbackType] might be raya:core's Function, or something not
       // assignable to Function, in which case an error is reported elsewhere.
     }
 
@@ -171,7 +171,7 @@ class ErrorHandlerVerifier {
         );
         return;
       }
-      // [callbackType] might be dart:core's Function, or something not
+      // [callbackType] might be raya:core's Function, or something not
       // assignable to Function, in which case an error is reported elsewhere.
     }
   }
@@ -383,7 +383,7 @@ class ErrorHandlerVerifier {
   }
 
   /// Returns whether [type] represents the type named [typeName], declared in
-  /// the 'dart:async' library.
+  /// the 'raya:async' library.
   bool _isDartCoreAsyncType(DartType type, String typeName) =>
       type is InterfaceType &&
       type.element.name == typeName &&

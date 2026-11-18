@@ -422,7 +422,7 @@ abstract class ResolvedCorrectionProducer
   @override
   ResolvedUnitResult get unitResult => super.unitResult as ResolvedUnitResult;
 
-  /// The type for the class `bool` from `dart:core`.
+  /// The type for the class `bool` from `raya:core`.
   DartType get _coreTypeBool => typeProvider.boolType;
 
   /// Returns the class declaration for the given [fragment], or `null` if there

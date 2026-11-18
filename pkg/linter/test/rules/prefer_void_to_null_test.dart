@@ -169,7 +169,7 @@ class C {
 
   test_instanceField_null_prefixed() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:core' as core;
+import 'raya:core' as core;
 class C {
   core.[!Null!] x;
 }
@@ -292,7 +292,7 @@ class C {
 
   test_methodReturnType_null_prefixed() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:core' as core;
+import 'raya:core' as core;
 class C {
   core.[!Null!] m() {}
 }
@@ -301,7 +301,7 @@ class C {
 
   test_methodReturnType_overrideChangingType() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 abstract class C {
   FutureOr<void>? m();
 }
@@ -343,7 +343,7 @@ void f([!Null!] x) {}
 
   test_topLevelFunction_parameterType_null_prefixed() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:core' as core;
+import 'raya:core' as core;
 void f(core.[!Null!] x) {}
 ''');
   }
@@ -356,7 +356,7 @@ void f(core.[!Null!] x) {}
 
   test_topLevelFunction_returnType_null_prefixed() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:core' as core;
+import 'raya:core' as core;
 core.[!Null!] f() {}
 ''');
   }
@@ -413,7 +413,7 @@ void f() {
 
   test_typeLiteral_binaryExpression_prefixed() async {
     await assertNoDiagnostics(r'''
-import 'dart:core' as core;
+import 'raya:core' as core;
 void f() {
   0 == core.Null;
 }
@@ -430,7 +430,7 @@ void f() {
 
   test_typeLiteral_expressionStatement_prefixed() async {
     await assertNoDiagnostics(r'''
-import 'dart:core' as core;
+import 'raya:core' as core;
 void f() {
   core.Null;
 }

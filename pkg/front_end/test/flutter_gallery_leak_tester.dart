@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-import 'dart:math';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:math';
 
 import 'vm_service_for_leak_detection.dart' show createNewLeakFinder;
 import "vm_service_heap_helper.dart" as helper;
@@ -117,8 +117,8 @@ Future<void> main(List<String> args) async {
     "$rootPath/flutter_server_tmp.dill",
     "--packages",
     packageConfig.path,
-    "-Ddart.vm.profile=false",
-    "-Ddart.vm.product=false",
+    "-Draya.vm.profile=false",
+    "-Draya.vm.product=false",
     "--enable-asserts",
     "--track-widget-creation",
     "--initialize-from-dill",

@@ -8,7 +8,7 @@
 // Test compile-time errors for illegal variable declarations if the name
 // has been referenced before the variable is declared.
 
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 use(value) => value;
 

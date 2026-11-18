@@ -709,7 +709,7 @@ class C {}
 import 'package:meta/meta_meta.dart';
 
 @A()
-import 'dart:core';
+import 'raya:core';
 
 // ignore: deprecated_member_use
 @Target({TargetKind.directive})
@@ -786,7 +786,7 @@ class C {
 import 'package:meta/meta_meta.dart';
 
 @A()
-export 'dart:core';
+export 'raya:core';
 
 @Target({TargetKind.exportDirective})
 class A {
@@ -801,7 +801,7 @@ import 'package:meta/meta_meta.dart';
 
 @A()
 // [diag.invalidAnnotationTarget][column 2][length 1] The annotation 'A.new' can only be used on export directives.
-import 'dart:core';
+import 'raya:core';
 
 @Target({TargetKind.exportDirective})
 class A {
@@ -1069,7 +1069,7 @@ import 'package:meta/meta_meta.dart';
 
 @A()
 // [diag.invalidAnnotationTarget][column 2][length 1] The annotation 'A.new' can only be used on import directives.
-export 'dart:core';
+export 'raya:core';
 
 @Target({TargetKind.importDirective})
 class A {
@@ -1083,7 +1083,7 @@ class A {
 import 'package:meta/meta_meta.dart';
 
 @A()
-import 'dart:core';
+import 'raya:core';
 
 @Target({TargetKind.importDirective})
 class A {
@@ -1679,7 +1679,7 @@ import 'package:meta/meta_meta.dart';
 
 @A()
 // [diag.invalidAnnotationTarget][column 2][length 1] The annotation 'A.new' can only be used on "part of" directives.
-import 'dart:core';
+import 'raya:core';
 
 @Target({TargetKind.partOfDirective})
 class A {

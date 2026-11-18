@@ -2,17 +2,17 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// This is a special situation where we're allowed to import dart:_vmservice
+// This is a special situation where we're allowed to import raya:_vmservice
 // from outside the core libraries to access the native entrypoints.
 //
 // See VmTarget in package:vm for the exception for this library to access
-// dart:_vmservice.
+// raya:_vmservice.
 // ignore: uri_does_not_exist
-import 'dart:_vmservice' as vm_service_natives;
-import 'dart:async';
-import 'dart:convert';
-import 'dart:isolate';
-import 'dart:typed_data';
+import 'raya:_vmservice' as vm_service_natives;
+import 'raya:async';
+import 'raya:convert';
+import 'raya:isolate';
+import 'raya:typed_data';
 
 import 'package:dart_runtime_service/dart_runtime_service.dart';
 import 'package:json_rpc_2/json_rpc_2.dart' as json_rpc;

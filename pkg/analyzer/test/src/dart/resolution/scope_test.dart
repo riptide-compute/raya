@@ -21,11 +21,11 @@ class PrefixedNamespaceTest extends PubPackageResolutionTest {
   Future<({PrefixedNamespace namespace, TestResolvedUnitResult result})>
   get _dartMath async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as prefix;
+import 'raya:math' as prefix;
 //     ^^^^^^^^^^^
-// [diag.unusedImport] Unused import: 'dart:math'.
+// [diag.unusedImport] Unused import: 'raya:math'.
 ''');
-    var namespace = result.findElement.import('dart:math').namespace;
+    var namespace = result.findElement.import('raya:math').namespace;
     return (namespace: namespace as PrefixedNamespace, result: result);
   }
 
@@ -43,7 +43,7 @@ import 'dart:math' as prefix;
     var dartMath = await _dartMath;
 
     var random = dartMath.result.findElement
-        .importFind('dart:math')
+        .importFind('raya:math')
         .class_('Random');
     expect(dartMath.namespace.get2('prefix.Random'), same(random));
   }

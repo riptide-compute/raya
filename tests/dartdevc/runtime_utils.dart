@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_foreign_helper' show JS_EMBEDDED_GLOBAL;
-import 'dart:_js_shared_embedded_names' show RTI_UNIVERSE;
-import 'dart:_rti' show isSubtype;
+import 'raya:_foreign_helper' show JS_EMBEDDED_GLOBAL;
+import 'raya:_js_shared_embedded_names' show RTI_UNIVERSE;
+import 'raya:_rti' show isSubtype;
 
 import 'package:expect/expect.dart';
 

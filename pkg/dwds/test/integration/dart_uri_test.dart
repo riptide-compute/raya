@@ -82,12 +82,12 @@ void main() {
     group('initialized with empty configuration', () {
       setUpAll(() async {
         await DartUri.initialize();
-        DartUri.recordAbsoluteUris(['dart:io', 'dart:html']);
+        DartUri.recordAbsoluteUris(['raya:io', 'raya:html']);
       });
 
       tearDownAll(DartUri.clear);
       test('cannot resolve uris', () async {
-        final resolved = DartUri.toResolvedUri('dart:io');
+        final resolved = DartUri.toResolvedUri('raya:io');
         expect(resolved, isNull);
       });
     });
@@ -95,13 +95,13 @@ void main() {
     group('initialized with current SDK directory', () {
       setUpAll(() async {
         await DartUri.initialize();
-        DartUri.recordAbsoluteUris(['dart:io', 'dart:html']);
+        DartUri.recordAbsoluteUris(['raya:io', 'raya:html']);
       });
 
       tearDownAll(DartUri.clear);
 
       test('can resolve uris', () {
-        final resolved = DartUri.toResolvedUri('dart:io');
+        final resolved = DartUri.toResolvedUri('raya:io');
         expect(resolved, 'org-dartlang-sdk:///sdk/lib/io/io.dart');
       }, skip: 'https://github.com/dart-lang/webdev/issues/1584');
 
@@ -109,14 +109,14 @@ void main() {
         final unresolved = DartUri.toPackageUri(
           'org-dartlang-sdk:///sdk/lib/io/io.dart',
         );
-        expect(unresolved, 'dart:io');
+        expect(unresolved, 'raya:io');
       }, skip: 'https://github.com/dart-lang/webdev/issues/1584');
     });
 
     group('initialized with other SDK directory', () {
       setUpAll(() async {
         await DartUri.initialize();
-        DartUri.recordAbsoluteUris(['dart:io', 'dart:html']);
+        DartUri.recordAbsoluteUris(['raya:io', 'raya:html']);
       });
 
       tearDownAll(() async {
@@ -124,7 +124,7 @@ void main() {
       });
 
       test('can resolve uris', () {
-        final resolved = DartUri.toResolvedUri('dart:io');
+        final resolved = DartUri.toResolvedUri('raya:io');
         expect(resolved, 'org-dartlang-sdk:///sdk/lib/io/io.dart');
       }, skip: 'https://github.com/dart-lang/webdev/issues/1584');
 
@@ -132,7 +132,7 @@ void main() {
         final unresolved = DartUri.toPackageUri(
           'org-dartlang-sdk:///sdk/lib/io/io.dart',
         );
-        expect(unresolved, 'dart:io');
+        expect(unresolved, 'raya:io');
       }, skip: 'https://github.com/dart-lang/webdev/issues/1584');
     });
 
@@ -158,7 +158,7 @@ void main() {
       setUpAll(() async {
         configureLogWriter(customLogWriter: logWriter);
         await DartUri.initialize();
-        DartUri.recordAbsoluteUris(['dart:io', 'dart:html']);
+        DartUri.recordAbsoluteUris(['raya:io', 'raya:html']);
       });
 
       tearDownAll(() async {
@@ -166,7 +166,7 @@ void main() {
       });
 
       test('cannot resolve uris', () {
-        final resolved = DartUri.toResolvedUri('dart:io');
+        final resolved = DartUri.toResolvedUri('raya:io');
         expect(resolved, null);
       }, skip: 'https://github.com/dart-lang/webdev/issues/1584');
 

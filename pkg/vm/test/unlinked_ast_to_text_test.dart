@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:expect/expect.dart';
@@ -60,7 +60,7 @@ main() async {
     final sink = File(unlinkedDillFile).openWrite();
     final printer = BinaryPrinter(
       sink,
-      libraryFilter: (lib) => !lib.importUri.isScheme('dart'),
+      libraryFilter: (lib) => !lib.importUri.isScheme('raya'),
     );
     printer.writeComponentFile(component);
     await sink.close();
@@ -70,7 +70,7 @@ main() async {
     final unlinkedComponent = loadComponentFromBinary(unlinkedDillFile);
     final coreLibraryCount = unlinkedComponent.libraries
         .where(
-          (lib) => lib.importUri.isScheme('dart') && lib.members.isNotEmpty,
+          (lib) => lib.importUri.isScheme('raya') && lib.members.isNotEmpty,
         )
         .length;
     Expect.equals(0, coreLibraryCount);

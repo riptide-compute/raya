@@ -22,14 +22,14 @@ library test;
 //               ^
 //
 // pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.dart:59:50: Error: The type 'Map<String, Foo>' used in the 'for' loop must implement 'Iterable<dynamic>'.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //  - 'Foo' is from 'pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.dart'.
-//  - 'Iterable' is from 'dart:core'.
+//  - 'Iterable' is from 'raya:core'.
 //   for (var x in /*error:FOR_IN_OF_INVALID_TYPE*/ map) {
 //                                                  ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Foo extends core::Object {
   field core::int bar = 42;
@@ -98,9 +98,9 @@ Try changing the type of the variable.
   }
   core::Map<core::String, self::Foo> map = <core::String, self::Foo>{};
   for (dynamic x in invalid-expression "pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.dart:59:50: Error: The type 'Map<String, Foo>' used in the 'for' loop must implement 'Iterable<dynamic>'.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
  - 'Foo' is from 'pkg/front_end/testcases/inference/infer_types_on_loop_indices_for_each_loop.dart'.
- - 'Iterable' is from 'dart:core'.
+ - 'Iterable' is from 'raya:core'.
   for (var x in /*error:FOR_IN_OF_INVALID_TYPE*/ map) {
                                                  ^" in map as{TypeError} core::Iterable<dynamic>) {
     core::String y = x as{TypeError,ForDynamic} core::String;

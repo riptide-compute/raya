@@ -85,7 +85,7 @@ library
 
   test_futureOr() async {
     var library = await buildLibrary(r'''
-import "dart:async";
+import "raya:async";
 
 FutureOr<int> x;
 ''');
@@ -96,7 +96,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async
+        raya:async
       topLevelVariables
         #F1 isOriginDeclaration isStatic x (nameOffset:36) (firstTokenOffset:36) (offset:36)
           element: <testLibrary>::@topLevelVariable::x
@@ -144,7 +144,7 @@ library
 
   test_futureOr_const() async {
     var library = await buildLibrary(r'''
-import "dart:async";
+import "raya:async";
 
 const x = FutureOr;
 ''');
@@ -155,7 +155,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async
+        raya:async
       topLevelVariables
         #F1 hasImplicitType hasInitializer isConst isOriginDeclaration isStatic x (nameOffset:28) (firstTokenOffset:28) (offset:28)
           element: <testLibrary>::@topLevelVariable::x
@@ -163,7 +163,7 @@ library
             TypeLiteral
               type: NamedType
                 name: FutureOr @32
-                element: dart:async::@class::FutureOr
+                element: raya:async::@class::FutureOr
                 type: FutureOr<dynamic>
               staticType: Type
           inducedGetter: #F2
@@ -196,7 +196,7 @@ library
 
   test_futureOr_inferred() async {
     var library = await buildLibrary(r'''
-import "dart:async";
+import "raya:async";
 
 FutureOr<int> f() => null;
 var x = f();
@@ -209,7 +209,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async
+        raya:async
       topLevelVariables
         #F1 hasImplicitType hasInitializer isOriginDeclaration isStatic x (nameOffset:53) (firstTokenOffset:53) (offset:53)
           element: <testLibrary>::@topLevelVariable::x
@@ -580,7 +580,7 @@ library
 
   test_initializer_executable_with_return_type_from_closure_await_future3_int() async {
     var library = await buildLibrary(r'''
-import 'dart:async';
+import 'raya:async';
 
 var v = (Future<Future<Future<int>>> f) async => await f;
 ''');
@@ -592,7 +592,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async
+        raya:async
       topLevelVariables
         #F1 hasImplicitType hasInitializer isOriginDeclaration isStatic v (nameOffset:26) (firstTokenOffset:26) (offset:26)
           element: <testLibrary>::@topLevelVariable::v
@@ -637,7 +637,7 @@ library
 
   test_initializer_executable_with_return_type_from_closure_await_future_int() async {
     var library = await buildLibrary(r'''
-import 'dart:async';
+import 'raya:async';
 
 var v = (Future<int> f) async => await f;
 ''');
@@ -648,7 +648,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async
+        raya:async
       topLevelVariables
         #F1 hasImplicitType hasInitializer isOriginDeclaration isStatic v (nameOffset:26) (firstTokenOffset:26) (offset:26)
           element: <testLibrary>::@topLevelVariable::v
@@ -693,7 +693,7 @@ library
 
   test_initializer_executable_with_return_type_from_closure_await_future_noArg() async {
     var library = await buildLibrary(r'''
-import 'dart:async';
+import 'raya:async';
 
 var v = (Future f) async => await f;
 ''');
@@ -704,7 +704,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async
+        raya:async
       topLevelVariables
         #F1 hasImplicitType hasInitializer isOriginDeclaration isStatic v (nameOffset:26) (firstTokenOffset:26) (offset:26)
           element: <testLibrary>::@topLevelVariable::v
@@ -1763,7 +1763,7 @@ library
 
   test_invalid_importPrefix_asTypeArgument() async {
     var library = await buildLibrary(r'''
-import 'dart:async' as ppp;
+import 'raya:async' as ppp;
 
 class C {
   List<ppp> v;
@@ -1776,7 +1776,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async as ppp (nameOffset:23) (firstTokenOffset:<null>) (offset:23)
+        raya:async as ppp (nameOffset:23) (firstTokenOffset:<null>) (offset:23)
       prefixes
         <testLibraryFragment>::@prefix::ppp
           fragments: @23
@@ -3108,7 +3108,7 @@ library
 
   test_type_unresolved_prefixed() async {
     var library = await buildLibrary(r'''
-import "dart:core" as core;
+import "raya:core" as core;
 
 core.C c;
 ''');
@@ -3119,7 +3119,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:core as core (nameOffset:22) (firstTokenOffset:<null>) (offset:22)
+        raya:core as core (nameOffset:22) (firstTokenOffset:<null>) (offset:22)
       prefixes
         <testLibraryFragment>::@prefix::core
           fragments: @22

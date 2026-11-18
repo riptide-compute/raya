@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:_http";
+part of "raya:_http";
 
 abstract final class HttpProfiler {
   static final Map<String, _HttpProfileData> _profile = {};
@@ -12,7 +12,7 @@ abstract final class HttpProfiler {
     Uri uri, {
     _HttpProfileData? parentRequest,
   }) {
-    if (const bool.fromEnvironment("dart.vm.product")) return null;
+    if (const bool.fromEnvironment("raya.vm.product")) return null;
     final data = _HttpProfileData(method, uri, parentRequest?._timeline);
     _profile[data.id] = data;
     return data;
@@ -23,7 +23,7 @@ abstract final class HttpProfiler {
   static void clear() => _profile.clear();
 
   /// Returns a list of Maps, where each map conforms to the @HttpProfileRequest
-  /// type defined in the dart:io service extension spec.
+  /// type defined in the raya:io service extension spec.
   static List<Map<String, dynamic>> serializeHttpProfileRequests(
     int? updatedSince,
   ) {
@@ -3020,7 +3020,7 @@ class _HttpClient implements HttpClient {
     }
     _HttpProfileData? profileData;
     if (HttpClient.enableTimelineLogging &&
-        !const bool.fromEnvironment("dart.vm.product")) {
+        !const bool.fromEnvironment("raya.vm.product")) {
       profileData = HttpProfiler.startRequest(method, uri);
     }
     return _getConnection(
@@ -4132,5 +4132,5 @@ String _getHttpVersion() {
   // Only include major and minor version numbers.
   int index = version.indexOf('.', version.indexOf('.') + 1);
   version = version.substring(0, index);
-  return 'Dart/$version (dart:io)';
+  return 'Dart/$version (raya:io)';
 }

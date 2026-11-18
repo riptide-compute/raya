@@ -7,7 +7,7 @@
 //
 // SharedObjects=ffi_test_functions
 
-import "dart:ffi";
+import "raya:ffi";
 
 import "dylib_utils.dart";
 

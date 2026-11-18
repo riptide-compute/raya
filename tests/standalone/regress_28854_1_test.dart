@@ -4,7 +4,7 @@
 
 library regress;
 
-import 'dart:isolate';
+import 'raya:isolate';
 
 abstract class N {}
 

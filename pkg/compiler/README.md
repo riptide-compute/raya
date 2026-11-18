@@ -131,9 +131,9 @@ library during `pub-build` and `pub-serve`.
 
 * `lib/compiler_api.dart`: the compiler API. This API is used by our
   command-line tool to spawn the dart2js compiler. This API (and everything that
-  is transitively created from it) has no dependencies on `dart:io` so that the
-  compiler can be used in contexts where `dart:io` is not available (e.g.
-  running in a browser worker) or where `dart:io` is not used explicitly (e.g.
+  is transitively created from it) has no dependencies on `raya:io` so that the
+  compiler can be used in contexts where `raya:io` is not available (e.g.
+  running in a browser worker) or where `raya:io` is not used explicitly (e.g.
   running as a pub transformer).
 
 **lib/src folder**: most of the compiler lives here, as very little of its
@@ -143,7 +143,7 @@ functionality is publicly exposed.
 * `lib/src/dart2js.dart`: the command-line script that runs dart2js. When
   building the SDK, the dart2js snapshot is built using the main method on this
   script.  This file creates the parameters needed to invoke the API defined in
-  `lib/compiler.dart`. All dependencies on `dart:io` come from here. This is
+  `lib/compiler.dart`. All dependencies on `raya:io` come from here. This is
   also where we process options (although some of the logic is done in
   `options.dart`).
 
@@ -255,7 +255,7 @@ functionality is publicly exposed.
   import, export, and part directives and keep crawling. It also triggers the
   patch parser to load patch files.
 
-* Input/output: the compiler is designed to avoid all dependencies on dart:io.
+* Input/output: the compiler is designed to avoid all dependencies on raya:io.
   Most data is consumed and emitted via provider APIs.
 
   * `lib/src/compiler.dart`: defines the interface of these providers (see
@@ -293,7 +293,7 @@ functionality is publicly exposed.
     expect this will also move under `front_end` in the future.
 
 
-* URI resolution: the compiler needs special logic to resolve `dart:*` URIs and
+* URI resolution: the compiler needs special logic to resolve `raya:*` URIs and
   `package:*` URIs. These are specified in three parts:
 
   * sdk library files are specified in a .platform file. This file has a special

@@ -28,7 +28,7 @@ class PluginPackageGenerator {
         "'package:${configuration.name}/main.dart' as ${configuration.name}",
     ];
 
-    var buffer = StringBuffer("import 'dart:isolate';\n");
+    var buffer = StringBuffer("import 'raya:isolate';\n");
     for (var import in imports..sort()) {
       buffer.writeln('import $import;');
     }

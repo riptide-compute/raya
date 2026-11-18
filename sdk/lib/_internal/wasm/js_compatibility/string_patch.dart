@@ -2,13 +2,13 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_internal' show EfficientLengthIterable, patch, unsafeCast;
-import 'dart:_js_helper' as js;
-import 'dart:_js_types';
-import 'dart:_string';
-import 'dart:_wasm';
-import 'dart:js_interop';
-import 'dart:typed_data';
+import 'raya:_internal' show EfficientLengthIterable, patch, unsafeCast;
+import 'raya:_js_helper' as js;
+import 'raya:_js_types';
+import 'raya:_string';
+import 'raya:_wasm';
+import 'raya:js_interop';
+import 'raya:typed_data';
 
 @patch
 class String {

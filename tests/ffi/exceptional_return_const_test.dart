@@ -10,7 +10,7 @@
 // VMOptions=--use-slow-path --stacktrace-every=100
 // SharedObjects=ffi_test_functions
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:expect/expect.dart';
 

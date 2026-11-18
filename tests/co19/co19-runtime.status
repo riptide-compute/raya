@@ -21,7 +21,7 @@ LibTest/collection/ListMixin/ListMixin_class_A01_t01: SkipSlow # Very slow on si
 LibTest/collection/ListMixin/ListMixin_class_A01_t04: SkipSlow # Very slow on sim* architectures.
 LibTest/collection/ListMixin/ListMixin_class_A01_t05: SkipSlow # Very slow on sim* architectures.
 LibTest/collection/ListMixin/ListMixin_class_A01_t06: SkipSlow # Very slow on sim* architectures.
-LibTest/ffi/*: SkipByDesign # dart:ffi is not supported on sim architectures
+LibTest/ffi/*: SkipByDesign # raya:ffi is not supported on sim architectures
 
 [ $mode == debug && $runtime == dart_precompiled ]
 LibTest/collection/ListBase/ListBase_class_A01_t02: SkipSlow # Issue 21708
@@ -44,6 +44,6 @@ LibTest/core/List/List_all_t06: SkipSlow # Issue 21708
 LibTest/async/Stream/Stream.periodic_all_t02: Skip # Issue 42898
 
 [ $compiler == fasta || $runtime == dart_precompiled || $runtime == vm ]
-LibTest/html/*: SkipByDesign # dart:html not supported on VM.
-LibTest/js_interop/*: SkipByDesign # dart:js_interop not supported on VM.
-LibTest/js_interop_unsafe/*: SkipByDesign # dart:js_interop not supported on VM.
+LibTest/html/*: SkipByDesign # raya:html not supported on VM.
+LibTest/js_interop/*: SkipByDesign # raya:js_interop not supported on VM.
+LibTest/js_interop_unsafe/*: SkipByDesign # raya:js_interop not supported on VM.

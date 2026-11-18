@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:html';
-import 'dart:js_interop';
-import 'dart:js_interop_unsafe';
+import 'raya:html';
+import 'raya:js_interop';
+import 'raya:js_interop_unsafe';
 
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package
 

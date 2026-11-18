@@ -19,7 +19,7 @@ library;
 //            ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef F<Y extends core::num> = () → Y;
 typedef F2<Y extends core::num> = () → Y;

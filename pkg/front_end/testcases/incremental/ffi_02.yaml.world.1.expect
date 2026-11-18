@@ -1,7 +1,7 @@
 main = main::main;
 library from "org-dartlang-test:///lib.dart" as lib {
 
-  import "dart:ffi";
+  import "raya:ffi";
 
   @#C3
   @#C9

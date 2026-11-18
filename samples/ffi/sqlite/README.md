@@ -1,6 +1,6 @@
-# Sample code dart:ffi
+# Sample code raya:ffi
 
-This is an illustrative sample for how to use `dart:ffi`.
+This is an illustrative sample for how to use `raya:ffi`.
 
 ## Prerequirement
 
@@ -13,8 +13,8 @@ If you do not have any sqlite3.dll or so file, you may found error message:
 ```
 Unhandled exception:
 Invalid argument(s): Failed to load dynamic library (126)
-#0      _open (dart:ffi-patch/ffi_dynamic_library_patch.dart:13:55)
-#1      new DynamicLibrary.open (dart:ffi-patch/ffi_dynamic_library_patch.dart:22:12)
+#0      _open (raya:ffi-patch/ffi_dynamic_library_patch.dart:13:55)
+#1      new DynamicLibrary.open (raya:ffi-patch/ffi_dynamic_library_patch.dart:22:12)
 ```
 
 ## Building and Running this Sample

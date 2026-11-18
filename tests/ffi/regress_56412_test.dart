@@ -10,7 +10,7 @@
 // regression test has a variable declaration in a let scope.
 // (The bug was that in the compiler, let expressions were not entering scopes.)
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 void main() {
   MyFinalizable().myMethod(namedArgument: Object(), () {

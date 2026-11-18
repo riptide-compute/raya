@@ -2,27 +2,27 @@ main = #lib::main;
  [@vm.loading-units.metadata=LoadingUnitsMetadata(
 LoadingUnit(id=1, parent=0,
   #lib
-  dart:_http
-  dart:core
-  dart:cli
-  dart:io
-  dart:nativewrappers
-  dart:_builtin
-  dart:_vmservice
-  dart:vmservice_io
-  dart:_vm
-  dart:typed_data
-  dart:mirrors
-  dart:math
-  dart:isolate
-  dart:_internal
-  dart:ffi
-  dart:developer
-  dart:convert
-  dart:concurrent
-  dart:_compact_hash
-  dart:collection
-  dart:async
+  raya:_http
+  raya:core
+  raya:cli
+  raya:io
+  raya:nativewrappers
+  raya:_builtin
+  raya:_vmservice
+  raya:vmservice_io
+  raya:_vm
+  raya:typed_data
+  raya:mirrors
+  raya:math
+  raya:isolate
+  raya:_internal
+  raya:ffi
+  raya:developer
+  raya:convert
+  raya:concurrent
+  raya:_compact_hash
+  raya:collection
+  raya:async
   #pkg/vm/testcases/transformations/deferred_loading/c.dart
   #pkg/vm/testcases/transformations/deferred_loading/b.dart
   #pkg/vm/testcases/transformations/deferred_loading/a.dart

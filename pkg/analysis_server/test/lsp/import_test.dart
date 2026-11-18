@@ -93,7 +93,7 @@ void foo() {}
   Future<void> test_constant() async {
     await _verifyGoToImports(
       TestCode.parse('''
-[!import 'dart:math';!]
+[!import 'raya:math';!]
 
 void foo() {
   print(p^i);
@@ -105,7 +105,7 @@ void foo() {
   Future<void> test_constant_alias() async {
     await _verifyGoToImports(
       TestCode.parse('''
-[!import 'dart:math' as math;!]
+[!import 'raya:math' as math;!]
 
 void foo() {
   print(math.p^i);
@@ -215,7 +215,7 @@ void f(int i) {
   Future<void> test_function() async {
     await _verifyGoToImports(
       TestCode.parse('''
-[!import 'dart:math';!]
+[!import 'raya:math';!]
 
 void foo() {
   ma^x(1, 2);
@@ -227,7 +227,7 @@ void foo() {
   Future<void> test_function_alias() async {
     await _verifyGoToImports(
       TestCode.parse('''
-[!import 'dart:math' as math;!]
+[!import 'raya:math' as math;!]
 
 void foo() {
   math.ma^x(1, 2);
@@ -238,11 +238,11 @@ void foo() {
 
   Future<void> test_import_double() async {
     newFile(join(projectFolderPath, 'lib', 'other.dart'), '''
-export 'dart:math';
+export 'raya:math';
 ''');
     await _verifyGoToImports(
       TestCode.parse('''
-/*[0*/import 'dart:math';/*0]*/
+/*[0*/import 'raya:math';/*0]*/
 /*[1*/import 'other.dart';/*1]*/
 
 Rando^m? r;
@@ -287,11 +287,11 @@ import 'a1.dart' hide A;
 
   Future<void> test_import_double_same_different_alias() async {
     newFile(join(projectFolderPath, 'lib', 'other.dart'), '''
-export 'dart:math';
+export 'raya:math';
 ''');
     await _verifyGoToImports(
       TestCode.parse('''
-import 'dart:math' as math;
+import 'raya:math' as math;
 [!import 'other.dart' as other;!]
 
 other.Rando^m? r;
@@ -301,11 +301,11 @@ other.Rando^m? r;
 
   Future<void> test_import_double_same_different_alias_prefix() async {
     newFile(join(projectFolderPath, 'lib', 'other.dart'), '''
-export 'dart:math';
+export 'raya:math';
 ''');
     await _verifyGoToImports(
       TestCode.parse('''
-import 'dart:math' as math;
+import 'raya:math' as math;
 [!import 'other.dart' as other;!]
 
 other.Ran^dom? r;
@@ -351,7 +351,7 @@ a.A^? r;
   }
 
   Future<void> test_import_multiLevelParts() async {
-    // Create a tree of files that all import 'dart:math' and ensure we find
+    // Create a tree of files that all import 'raya:math' and ensure we find
     // only the import from the parent (not a grandparent, sibling, or child).
     //
     //
@@ -363,26 +363,26 @@ a.A^? r;
     //             - level3_other  has import
 
     createFile('root.dart', '''
-import 'dart:math';
+import 'raya:math';
 part 'level1_other.dart';
 part 'level1.dart';
 ''');
 
     createFile('level1_other.dart', '''
 part of 'root.dart';
-import 'dart:math';
+import 'raya:math';
 ''');
 
     var level1 = createFile('level1.dart', '''
 part of 'root.dart';
-[!import 'dart:math';!]
+[!import 'raya:math';!]
 part 'level2_other.dart';
 part 'level2.dart';
 ''');
 
     createFile('level2_other.dart', '''
 part of 'level1.dart';
-import 'dart:math';
+import 'raya:math';
 ''');
 
     var level2 = createFile('level2.dart', '''
@@ -394,7 +394,7 @@ Rando^m? r;
 
     createFile('level3_other.dart', '''
 part of 'level2.dart';
-import 'dart:math';
+import 'raya:math';
 ''');
 
     await _verifyGoToImports(
@@ -408,7 +408,7 @@ import 'dart:math';
 
   Future<void> test_import_multiLevelParts_findsInGrandParent() async {
     var root = createFile('root.dart', '''
-[!import 'dart:math';!]
+[!import 'raya:math';!]
 part 'level1.dart';
 ''');
 
@@ -436,7 +436,7 @@ part 'level1.dart';
 
     var level1 = createFile('level1.dart', '''
 part of 'root.dart';
-[!import 'dart:math';!]
+[!import 'raya:math';!]
 part 'level2.dart';
 ''');
 
@@ -464,7 +464,7 @@ part 'level2.dart';
 
     var level2 = createFile('level2.dart', '''
 part of 'level1.dart';
-[!import 'dart:math';!]
+[!import 'raya:math';!]
 Rando^m? r;''');
 
     await _verifyGoToImports(
@@ -478,11 +478,11 @@ Rando^m? r;''');
   Future<void> test_import_multiple() async {
     await _verifyGoToImports(
       TestCode.parse('''
-import 'dart:async' as import1;
-import 'dart:async' as import2;
-/*[0*/import 'dart:async';/*0]*/
-/*[1*/import 'dart:core';/*1]*/
-import 'dart:math';
+import 'raya:async' as import1;
+import 'raya:async' as import2;
+/*[0*/import 'raya:async';/*0]*/
+/*[1*/import 'raya:core';/*1]*/
+import 'raya:math';
 
 Futur^e<void>? f;
 '''),
@@ -492,7 +492,7 @@ Futur^e<void>? f;
   Future<void> test_import_part() async {
     var otherFileUri = toUri(join(projectFolderPath, 'lib', 'other.dart'));
     var main = TestCode.parse('''
-[!import 'dart:math';!]
+[!import 'raya:math';!]
 
 part '$otherFileUri';
 ''');
@@ -511,7 +511,7 @@ Rando^m? r;
   Future<void> test_import_single() async {
     await _verifyGoToImports(
       TestCode.parse('''
-[!import 'dart:math';!]
+[!import 'raya:math';!]
 
 Rando^m? r;
 '''),
@@ -521,7 +521,7 @@ Rando^m? r;
   Future<void> test_import_single_aliased() async {
     await _verifyGoToImports(
       TestCode.parse('''
-[!import 'dart:math' as math;!]
+[!import 'raya:math' as math;!]
 
 math.Rando^m? r;
 '''),
@@ -530,7 +530,7 @@ math.Rando^m? r;
 
   Future<void> test_import_single_exported() async {
     newFile(join(projectFolderPath, 'lib', 'other.dart'), '''
-export 'dart:math';
+export 'raya:math';
 ''');
     await _verifyGoToImports(
       TestCode.parse('''
@@ -544,7 +544,7 @@ Rando^m? r;
   Future<void> test_local_no_result() async {
     await _verifyGoToImports(
       TestCode.parse('''
-import 'dart:math';
+import 'raya:math';
 
 Random? r;
 L^ocalClass? l;

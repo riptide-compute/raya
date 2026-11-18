@@ -1,7 +1,7 @@
 main = <No Member>;
 library from "org-dartlang-test:///main.dart" as main {
 
-  import "dart:collection" show ListMixin;
+  import "raya:collection" show ListMixin;
 
   class WithListMixin extends main::_WithListMixin&Object&ListMixin {
     field dart.core::int length = 2;

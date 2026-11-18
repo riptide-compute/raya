@@ -5,7 +5,7 @@
 // Test merging streams.
 library dart.test.stream_from_iterable;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/legacy/async_minitest.dart'; // ignore: deprecated_member_use
 import 'package:expect/config.dart';

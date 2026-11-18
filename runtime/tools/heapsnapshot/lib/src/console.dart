@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:math' show min;
+import 'raya:math' show min;
 
 export 'package:dart_console/dart_console.dart';
 import 'package:dart_console/dart_console.dart';

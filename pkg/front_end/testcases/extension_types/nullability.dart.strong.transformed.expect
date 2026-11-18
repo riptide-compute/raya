@@ -63,32 +63,32 @@ library;
 //      ^^^^^
 //
 // pkg/front_end/testcases/extension_types/nullability.dart:24:26: Error: A value of type 'E1<num?>' can't be assigned to a variable of type 'Object'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   Object x1numNullable = e1numNullableNNN; // Error.
 //                          ^
 //
 // pkg/front_end/testcases/extension_types/nullability.dart:25:21: Error: A value of type 'E1<double>' can't be assigned to a variable of type 'Object'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   Object x1double = e1doubleNNN; // Error.
 //                     ^
 //
 // pkg/front_end/testcases/extension_types/nullability.dart:26:15: Error: A value of type 'E2' can't be assigned to a variable of type 'Object'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   Object x2 = e2NNN; // Error.
 //               ^
 //
 // pkg/front_end/testcases/extension_types/nullability.dart:27:15: Error: A value of type 'E3' can't be assigned to a variable of type 'Object'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   Object x3 = e3NNN; // Error.
 //               ^
 //
 // pkg/front_end/testcases/extension_types/nullability.dart:28:15: Error: A value of type 'E4' can't be assigned to a variable of type 'Object'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   Object x4 = e4NNN; // Error.
 //               ^
 //
 // pkg/front_end/testcases/extension_types/nullability.dart:29:15: Error: A value of type 'E5' can't be assigned to a variable of type 'Object'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //   Object x5 = e5NNN; // Error.
 //               ^
 //
@@ -141,7 +141,7 @@ library;
 //      ^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class A extends core::Object {
   field self::E1<core::num?>% /* erasure=core::num?, declared=! */ e1numNullableA = null;
@@ -217,27 +217,27 @@ static extension-type-member synthetic method E5|constructor#_#new#tearOff(self:
   return self::E5|constructor#(foo);
 static method testNotNonNullable(self::E1<core::num?>% /* erasure=core::num?, declared=! */ e1numNullableNNN, self::E1<core::double>% /* erasure=core::double, declared=! */ e1doubleNNN, self::E2% /* erasure=core::Object?, declared=! */ e2NNN, self::E3% /* erasure=core::String?, declared=! */ e3NNN, self::E4% /* erasure=core::int, declared=! */ e4NNN, self::E5% /* erasure=core::Object?, declared=! */ e5NNN) → dynamic {
   core::Object x1numNullable = invalid-expression "pkg/front_end/testcases/extension_types/nullability.dart:24:26: Error: A value of type 'E1<num?>' can't be assigned to a variable of type 'Object'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   Object x1numNullable = e1numNullableNNN; // Error.
                          ^" in let self::E1<core::num?>% /* erasure=core::num?, declared=! */ #t1 = e1numNullableNNN in #t1 == null ?{core::Object} #t1 as{TypeError} core::Object : #t1{core::Object};
   core::Object x1double = invalid-expression "pkg/front_end/testcases/extension_types/nullability.dart:25:21: Error: A value of type 'E1<double>' can't be assigned to a variable of type 'Object'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   Object x1double = e1doubleNNN; // Error.
                     ^" in let self::E1<core::double>% /* erasure=core::double, declared=! */ #t2 = e1doubleNNN in #t2 == null ?{core::Object} #t2 as{TypeError} core::Object : #t2{core::Object};
   core::Object x2 = invalid-expression "pkg/front_end/testcases/extension_types/nullability.dart:26:15: Error: A value of type 'E2' can't be assigned to a variable of type 'Object'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   Object x2 = e2NNN; // Error.
               ^" in let self::E2% /* erasure=core::Object?, declared=! */ #t3 = e2NNN in #t3 == null ?{core::Object} #t3 as{TypeError} core::Object : #t3{core::Object};
   core::Object x3 = invalid-expression "pkg/front_end/testcases/extension_types/nullability.dart:27:15: Error: A value of type 'E3' can't be assigned to a variable of type 'Object'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   Object x3 = e3NNN; // Error.
               ^" in let self::E3% /* erasure=core::String?, declared=! */ #t4 = e3NNN in #t4 == null ?{core::Object} #t4 as{TypeError} core::Object : #t4{core::Object};
   core::Object x4 = invalid-expression "pkg/front_end/testcases/extension_types/nullability.dart:28:15: Error: A value of type 'E4' can't be assigned to a variable of type 'Object'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   Object x4 = e4NNN; // Error.
               ^" in let self::E4% /* erasure=core::int, declared=! */ #t5 = e4NNN in #t5 == null ?{core::Object} #t5 as{TypeError} core::Object : #t5{core::Object};
   core::Object x5 = invalid-expression "pkg/front_end/testcases/extension_types/nullability.dart:29:15: Error: A value of type 'E5' can't be assigned to a variable of type 'Object'.
- - 'Object' is from 'dart:core'.
+ - 'Object' is from 'raya:core'.
   Object x5 = e5NNN; // Error.
               ^" in let self::E5% /* erasure=core::Object?, declared=! */ #t6 = e5NNN in #t6 == null ?{core::Object} #t6 as{TypeError} core::Object : #t6{core::Object};
 }

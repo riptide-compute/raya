@@ -4,7 +4,7 @@
 
 // Regression test for https://github.com/flutter/flutter/issues/79441.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 // FFI signature
 typedef _dart_memset = void Function(Pointer<Uint8>, int, int);

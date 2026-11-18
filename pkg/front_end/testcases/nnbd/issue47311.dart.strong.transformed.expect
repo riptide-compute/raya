@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
-import "dart:async";
+import "raya:async";
 
 typedef Baz<invariant T extends core::Object? = dynamic> = (T%) → T%;
 class Foo1<T extends core::Object? = dynamic> extends core::Object {

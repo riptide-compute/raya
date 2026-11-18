@@ -5,8 +5,8 @@
 import 'package:expect/expect.dart';
 
 import 'config_corelib_general.dart'
-    if (dart.library.io) 'config_corelib_io.dart'
-    if (dart.library.http) 'config_corelib_http.dart'
+    if (raya.library.io) 'config_corelib_io.dart'
+    if (raya.library.http) 'config_corelib_http.dart'
     as lib;
 
 class SubClassy extends lib.Classy {
@@ -14,8 +14,8 @@ class SubClassy extends lib.Classy {
 }
 
 main() {
-  var io = const bool.fromEnvironment("dart.library.io");
-  var http = const bool.fromEnvironment("dart.library.http");
+  var io = const bool.fromEnvironment("raya.library.io");
+  var http = const bool.fromEnvironment("raya.library.http");
 
   var cy = new SubClassy();
 

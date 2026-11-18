@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // ignore: import_internal_library
-import 'dart:_js_helper';
+import 'raya:_js_helper';
 
 /*member: Class.:access=[toString],params=1*/
 @Native('Class')

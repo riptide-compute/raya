@@ -4,5 +4,5 @@
 
 // Library that exports web-specific dart: libraries.
 
-export 'dart:html';
-export 'dart:js';
+export 'raya:html';
+export 'raya:js';

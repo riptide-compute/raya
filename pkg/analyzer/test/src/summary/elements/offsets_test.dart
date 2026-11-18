@@ -254,7 +254,7 @@ library
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
     isMixinApplication isSimplyBounded class HasDocComment
       reference: <testLibrary>::@class::HasDocComment
       firstFragment: #F7
@@ -273,7 +273,7 @@ library
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
     isMixinApplication isSimplyBounded class HasAnnotation
       reference: <testLibrary>::@class::HasAnnotation
       firstFragment: #F9
@@ -291,7 +291,7 @@ library
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
     isMixinApplication isSimplyBounded class AnnotationThenComment
       reference: <testLibrary>::@class::AnnotationThenComment
       firstFragment: #F11
@@ -310,7 +310,7 @@ library
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
     isMixinApplication isSimplyBounded class CommentThenAnnotation
       reference: <testLibrary>::@class::CommentThenAnnotation
       firstFragment: #F13
@@ -329,7 +329,7 @@ library
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
     isMixinApplication isSimplyBounded class CommentAroundAnnotation
       reference: <testLibrary>::@class::CommentAroundAnnotation
       firstFragment: #F15
@@ -348,7 +348,7 @@ library
               argumentList: ArgumentList
                 leftParenthesis: ( @0
                 rightParenthesis: ) @0
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
 ''');
   }
 
@@ -421,12 +421,12 @@ library
                   atSign: @ @92
                   name: SimpleIdentifier
                     token: Object @93
-                    element: dart:core::@class::Object
+                    element: raya:core::@class::Object
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @99
                     rightParenthesis: ) @100
-                  element: dart:core::@class::Object::@constructor::new
+                  element: raya:core::@class::Object::@constructor::new
               codeOffset: 92
               codeLength: 32
               typeName: C
@@ -440,12 +440,12 @@ library
                   atSign: @ @128
                   name: SimpleIdentifier
                     token: Object @129
-                    element: dart:core::@class::Object
+                    element: raya:core::@class::Object
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @135
                     rightParenthesis: ) @136
-                  element: dart:core::@class::Object::@constructor::new
+                  element: raya:core::@class::Object::@constructor::new
               codeOffset: 128
               codeLength: 74
               typeName: C
@@ -459,12 +459,12 @@ library
                   atSign: @ @240
                   name: SimpleIdentifier
                     token: Object @241
-                    element: dart:core::@class::Object
+                    element: raya:core::@class::Object
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @247
                     rightParenthesis: ) @248
-                  element: dart:core::@class::Object::@constructor::new
+                  element: raya:core::@class::Object::@constructor::new
               codeOffset: 206
               codeLength: 74
               typeName: C
@@ -478,12 +478,12 @@ library
                   atSign: @ @301
                   name: SimpleIdentifier
                     token: Object @302
-                    element: dart:core::@class::Object
+                    element: raya:core::@class::Object
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @308
                     rightParenthesis: ) @309
-                  element: dart:core::@class::Object::@constructor::new
+                  element: raya:core::@class::Object::@constructor::new
               codeOffset: 301
               codeLength: 59
               typeName: C
@@ -512,12 +512,12 @@ library
               atSign: @ @92
               name: SimpleIdentifier
                 token: Object @93
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @99
                 rightParenthesis: ) @100
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
         isOriginDeclaration annotationThenComment
           reference: <testLibrary>::@class::C::@constructor::annotationThenComment
           firstFragment: #F6
@@ -527,12 +527,12 @@ library
               atSign: @ @128
               name: SimpleIdentifier
                 token: Object @129
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @135
                 rightParenthesis: ) @136
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
         isOriginDeclaration commentThenAnnotation
           reference: <testLibrary>::@class::C::@constructor::commentThenAnnotation
           firstFragment: #F7
@@ -542,12 +542,12 @@ library
               atSign: @ @240
               name: SimpleIdentifier
                 token: Object @241
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @247
                 rightParenthesis: ) @248
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
         isOriginDeclaration commentAroundAnnotation
           reference: <testLibrary>::@class::C::@constructor::commentAroundAnnotation
           firstFragment: #F8
@@ -557,12 +557,12 @@ library
               atSign: @ @301
               name: SimpleIdentifier
                 token: Object @302
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @308
                 rightParenthesis: ) @309
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
 ''');
   }
 
@@ -638,12 +638,12 @@ library
                   atSign: @ @145
                   name: SimpleIdentifier
                     token: Object @146
-                    element: dart:core::@class::Object
+                    element: raya:core::@class::Object
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @152
                     rightParenthesis: ) @153
-                  element: dart:core::@class::Object::@constructor::new
+                  element: raya:core::@class::Object::@constructor::new
               codeOffset: 145
               codeLength: 49
               factoryKeywordOffset: 157
@@ -658,12 +658,12 @@ library
                   atSign: @ @198
                   name: SimpleIdentifier
                     token: Object @199
-                    element: dart:core::@class::Object
+                    element: raya:core::@class::Object
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @205
                     rightParenthesis: ) @206
-                  element: dart:core::@class::Object::@constructor::new
+                  element: raya:core::@class::Object::@constructor::new
               codeOffset: 198
               codeLength: 91
               factoryKeywordOffset: 244
@@ -678,12 +678,12 @@ library
                   atSign: @ @327
                   name: SimpleIdentifier
                     token: Object @328
-                    element: dart:core::@class::Object
+                    element: raya:core::@class::Object
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @334
                     rightParenthesis: ) @335
-                  element: dart:core::@class::Object::@constructor::new
+                  element: raya:core::@class::Object::@constructor::new
               codeOffset: 293
               codeLength: 91
               factoryKeywordOffset: 339
@@ -698,12 +698,12 @@ library
                   atSign: @ @405
                   name: SimpleIdentifier
                     token: Object @406
-                    element: dart:core::@class::Object
+                    element: raya:core::@class::Object
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @412
                     rightParenthesis: ) @413
-                  element: dart:core::@class::Object::@constructor::new
+                  element: raya:core::@class::Object::@constructor::new
               codeOffset: 405
               codeLength: 76
               factoryKeywordOffset: 434
@@ -733,12 +733,12 @@ library
               atSign: @ @145
               name: SimpleIdentifier
                 token: Object @146
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @152
                 rightParenthesis: ) @153
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
         isFactory isOriginDeclaration annotationThenComment
           reference: <testLibrary>::@class::C::@constructor::annotationThenComment
           firstFragment: #F6
@@ -748,12 +748,12 @@ library
               atSign: @ @198
               name: SimpleIdentifier
                 token: Object @199
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @205
                 rightParenthesis: ) @206
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
         isFactory isOriginDeclaration commentThenAnnotation
           reference: <testLibrary>::@class::C::@constructor::commentThenAnnotation
           firstFragment: #F7
@@ -763,12 +763,12 @@ library
               atSign: @ @327
               name: SimpleIdentifier
                 token: Object @328
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @334
                 rightParenthesis: ) @335
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
         isFactory isOriginDeclaration commentAroundAnnotation
           reference: <testLibrary>::@class::C::@constructor::commentAroundAnnotation
           firstFragment: #F8
@@ -778,12 +778,12 @@ library
               atSign: @ @405
               name: SimpleIdentifier
                 token: Object @406
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @412
                 rightParenthesis: ) @413
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
 ''');
   }
 
@@ -1148,12 +1148,12 @@ library
                   atSign: @ @84
                   name: SimpleIdentifier
                     token: Object @85
-                    element: dart:core::@class::Object
+                    element: raya:core::@class::Object
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @91
                     rightParenthesis: ) @92
-                  element: dart:core::@class::Object::@constructor::new
+                  element: raya:core::@class::Object::@constructor::new
               inducedGetter: #F9
               inducedSetter: #F10
             #F11 isOriginDeclaration hasAnnotation2 (nameOffset:115) (firstTokenOffset:115) (offset:115)
@@ -1163,12 +1163,12 @@ library
                   atSign: @ @84
                   name: SimpleIdentifier
                     token: Object @85
-                    element: dart:core::@class::Object
+                    element: raya:core::@class::Object
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @91
                     rightParenthesis: ) @92
-                  element: dart:core::@class::Object::@constructor::new
+                  element: raya:core::@class::Object::@constructor::new
               inducedGetter: #F12
               inducedSetter: #F13
             #F14 isOriginDeclaration annotationThenComment (nameOffset:184) (firstTokenOffset:184) (offset:184)
@@ -1179,12 +1179,12 @@ library
                   atSign: @ @134
                   name: SimpleIdentifier
                     token: Object @135
-                    element: dart:core::@class::Object
+                    element: raya:core::@class::Object
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @141
                     rightParenthesis: ) @142
-                  element: dart:core::@class::Object::@constructor::new
+                  element: raya:core::@class::Object::@constructor::new
               inducedGetter: #F15
               inducedSetter: #F16
             #F17 isOriginDeclaration annotationThenComment2 (nameOffset:207) (firstTokenOffset:207) (offset:207)
@@ -1195,12 +1195,12 @@ library
                   atSign: @ @134
                   name: SimpleIdentifier
                     token: Object @135
-                    element: dart:core::@class::Object
+                    element: raya:core::@class::Object
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @141
                     rightParenthesis: ) @142
-                  element: dart:core::@class::Object::@constructor::new
+                  element: raya:core::@class::Object::@constructor::new
               inducedGetter: #F18
               inducedSetter: #F19
             #F20 isOriginDeclaration commentThenAnnotation (nameOffset:284) (firstTokenOffset:284) (offset:284)
@@ -1211,12 +1211,12 @@ library
                   atSign: @ @268
                   name: SimpleIdentifier
                     token: Object @269
-                    element: dart:core::@class::Object
+                    element: raya:core::@class::Object
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @275
                     rightParenthesis: ) @276
-                  element: dart:core::@class::Object::@constructor::new
+                  element: raya:core::@class::Object::@constructor::new
               inducedGetter: #F21
               inducedSetter: #F22
             #F23 isOriginDeclaration commentThenAnnotation2 (nameOffset:307) (firstTokenOffset:307) (offset:307)
@@ -1227,12 +1227,12 @@ library
                   atSign: @ @268
                   name: SimpleIdentifier
                     token: Object @269
-                    element: dart:core::@class::Object
+                    element: raya:core::@class::Object
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @275
                     rightParenthesis: ) @276
-                  element: dart:core::@class::Object::@constructor::new
+                  element: raya:core::@class::Object::@constructor::new
               inducedGetter: #F24
               inducedSetter: #F25
             #F26 isOriginDeclaration commentAroundAnnotation (nameOffset:384) (firstTokenOffset:384) (offset:384)
@@ -1243,12 +1243,12 @@ library
                   atSign: @ @351
                   name: SimpleIdentifier
                     token: Object @352
-                    element: dart:core::@class::Object
+                    element: raya:core::@class::Object
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @358
                     rightParenthesis: ) @359
-                  element: dart:core::@class::Object::@constructor::new
+                  element: raya:core::@class::Object::@constructor::new
               inducedGetter: #F27
               inducedSetter: #F28
             #F29 isOriginDeclaration commentAroundAnnotation2 (nameOffset:409) (firstTokenOffset:409) (offset:409)
@@ -1259,12 +1259,12 @@ library
                   atSign: @ @351
                   name: SimpleIdentifier
                     token: Object @352
-                    element: dart:core::@class::Object
+                    element: raya:core::@class::Object
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @358
                     rightParenthesis: ) @359
-                  element: dart:core::@class::Object::@constructor::new
+                  element: raya:core::@class::Object::@constructor::new
               inducedGetter: #F30
               inducedSetter: #F31
           constructors
@@ -1390,12 +1390,12 @@ library
               atSign: @ @84
               name: SimpleIdentifier
                 token: Object @85
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @91
                 rightParenthesis: ) @92
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
           type: int
           getter: <testLibrary>::@class::C::@getter::hasAnnotation
           setter: <testLibrary>::@class::C::@setter::hasAnnotation
@@ -1407,12 +1407,12 @@ library
               atSign: @ @84
               name: SimpleIdentifier
                 token: Object @85
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @91
                 rightParenthesis: ) @92
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
           type: int
           getter: <testLibrary>::@class::C::@getter::hasAnnotation2
           setter: <testLibrary>::@class::C::@setter::hasAnnotation2
@@ -1425,12 +1425,12 @@ library
               atSign: @ @134
               name: SimpleIdentifier
                 token: Object @135
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @141
                 rightParenthesis: ) @142
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
           type: int
           getter: <testLibrary>::@class::C::@getter::annotationThenComment
           setter: <testLibrary>::@class::C::@setter::annotationThenComment
@@ -1443,12 +1443,12 @@ library
               atSign: @ @134
               name: SimpleIdentifier
                 token: Object @135
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @141
                 rightParenthesis: ) @142
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
           type: int
           getter: <testLibrary>::@class::C::@getter::annotationThenComment2
           setter: <testLibrary>::@class::C::@setter::annotationThenComment2
@@ -1461,12 +1461,12 @@ library
               atSign: @ @268
               name: SimpleIdentifier
                 token: Object @269
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @275
                 rightParenthesis: ) @276
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
           type: int
           getter: <testLibrary>::@class::C::@getter::commentThenAnnotation
           setter: <testLibrary>::@class::C::@setter::commentThenAnnotation
@@ -1479,12 +1479,12 @@ library
               atSign: @ @268
               name: SimpleIdentifier
                 token: Object @269
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @275
                 rightParenthesis: ) @276
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
           type: int
           getter: <testLibrary>::@class::C::@getter::commentThenAnnotation2
           setter: <testLibrary>::@class::C::@setter::commentThenAnnotation2
@@ -1497,12 +1497,12 @@ library
               atSign: @ @351
               name: SimpleIdentifier
                 token: Object @352
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @358
                 rightParenthesis: ) @359
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
           type: int
           getter: <testLibrary>::@class::C::@getter::commentAroundAnnotation
           setter: <testLibrary>::@class::C::@setter::commentAroundAnnotation
@@ -1515,12 +1515,12 @@ library
               atSign: @ @351
               name: SimpleIdentifier
                 token: Object @352
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @358
                 rightParenthesis: ) @359
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
           type: int
           getter: <testLibrary>::@class::C::@getter::commentAroundAnnotation2
           setter: <testLibrary>::@class::C::@setter::commentAroundAnnotation2
@@ -1719,12 +1719,12 @@ library
               atSign: @ @70
               name: SimpleIdentifier
                 token: Object @71
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @77
                 rightParenthesis: ) @78
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
         #F4 isComplete isOriginDeclaration isStatic annotationThenComment (nameOffset:150) (firstTokenOffset:105) (offset:150)
           element: <testLibrary>::@function::annotationThenComment
           documentationComment: /// Comment 1.\n/// Comment 2.
@@ -1733,12 +1733,12 @@ library
               atSign: @ @105
               name: SimpleIdentifier
                 token: Object @106
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @112
                 rightParenthesis: ) @113
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
         #F5 isComplete isOriginDeclaration isStatic commentThenAnnotation (nameOffset:223) (firstTokenOffset:178) (offset:223)
           element: <testLibrary>::@function::commentThenAnnotation
           documentationComment: /// Comment 1.\n/// Comment 2.
@@ -1747,12 +1747,12 @@ library
               atSign: @ @208
               name: SimpleIdentifier
                 token: Object @209
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @215
                 rightParenthesis: ) @216
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
         #F6 isComplete isOriginDeclaration isStatic commentAroundAnnotation (nameOffset:296) (firstTokenOffset:266) (offset:296)
           element: <testLibrary>::@function::commentAroundAnnotation
           documentationComment: /// Comment 2.
@@ -1761,12 +1761,12 @@ library
               atSign: @ @266
               name: SimpleIdentifier
                 token: Object @267
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @273
                 rightParenthesis: ) @274
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
   functions
     isOriginDeclaration isStatic raw
       reference: <testLibrary>::@function::raw
@@ -1785,12 +1785,12 @@ library
           atSign: @ @70
           name: SimpleIdentifier
             token: Object @71
-            element: dart:core::@class::Object
+            element: raya:core::@class::Object
             staticType: null
           arguments: ArgumentList
             leftParenthesis: ( @77
             rightParenthesis: ) @78
-          element: dart:core::@class::Object::@constructor::new
+          element: raya:core::@class::Object::@constructor::new
       returnType: void
     isOriginDeclaration isStatic annotationThenComment
       reference: <testLibrary>::@function::annotationThenComment
@@ -1801,12 +1801,12 @@ library
           atSign: @ @105
           name: SimpleIdentifier
             token: Object @106
-            element: dart:core::@class::Object
+            element: raya:core::@class::Object
             staticType: null
           arguments: ArgumentList
             leftParenthesis: ( @112
             rightParenthesis: ) @113
-          element: dart:core::@class::Object::@constructor::new
+          element: raya:core::@class::Object::@constructor::new
       returnType: void
     isOriginDeclaration isStatic commentThenAnnotation
       reference: <testLibrary>::@function::commentThenAnnotation
@@ -1817,12 +1817,12 @@ library
           atSign: @ @208
           name: SimpleIdentifier
             token: Object @209
-            element: dart:core::@class::Object
+            element: raya:core::@class::Object
             staticType: null
           arguments: ArgumentList
             leftParenthesis: ( @215
             rightParenthesis: ) @216
-          element: dart:core::@class::Object::@constructor::new
+          element: raya:core::@class::Object::@constructor::new
       returnType: void
     isOriginDeclaration isStatic commentAroundAnnotation
       reference: <testLibrary>::@function::commentAroundAnnotation
@@ -1833,12 +1833,12 @@ library
           atSign: @ @266
           name: SimpleIdentifier
             token: Object @267
-            element: dart:core::@class::Object
+            element: raya:core::@class::Object
             staticType: null
           arguments: ArgumentList
             leftParenthesis: ( @273
             rightParenthesis: ) @274
-          element: dart:core::@class::Object::@constructor::new
+          element: raya:core::@class::Object::@constructor::new
       returnType: void
 ''');
   }
@@ -1902,12 +1902,12 @@ library
                   atSign: @ @90
                   name: SimpleIdentifier
                     token: Object @91
-                    element: dart:core::@class::Object
+                    element: raya:core::@class::Object
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @97
                     rightParenthesis: ) @98
-                  element: dart:core::@class::Object::@constructor::new
+                  element: raya:core::@class::Object::@constructor::new
               codeOffset: 90
               codeLength: 35
             #F6 isComplete isOriginDeclaration annotationThenComment (nameOffset:180) (firstTokenOffset:129) (offset:180)
@@ -1918,12 +1918,12 @@ library
                   atSign: @ @129
                   name: SimpleIdentifier
                     token: Object @130
-                    element: dart:core::@class::Object
+                    element: raya:core::@class::Object
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @136
                     rightParenthesis: ) @137
-                  element: dart:core::@class::Object::@constructor::new
+                  element: raya:core::@class::Object::@constructor::new
               codeOffset: 129
               codeLength: 77
             #F7 isComplete isOriginDeclaration commentThenAnnotation (nameOffset:261) (firstTokenOffset:210) (offset:261)
@@ -1934,12 +1934,12 @@ library
                   atSign: @ @244
                   name: SimpleIdentifier
                     token: Object @245
-                    element: dart:core::@class::Object
+                    element: raya:core::@class::Object
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @251
                     rightParenthesis: ) @252
-                  element: dart:core::@class::Object::@constructor::new
+                  element: raya:core::@class::Object::@constructor::new
               codeOffset: 210
               codeLength: 77
             #F8 isComplete isOriginDeclaration commentAroundAnnotation (nameOffset:342) (firstTokenOffset:308) (offset:342)
@@ -1950,12 +1950,12 @@ library
                   atSign: @ @308
                   name: SimpleIdentifier
                     token: Object @309
-                    element: dart:core::@class::Object
+                    element: raya:core::@class::Object
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @315
                     rightParenthesis: ) @316
-                  element: dart:core::@class::Object::@constructor::new
+                  element: raya:core::@class::Object::@constructor::new
               codeOffset: 308
               codeLength: 62
   classes
@@ -1984,12 +1984,12 @@ library
               atSign: @ @90
               name: SimpleIdentifier
                 token: Object @91
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @97
                 rightParenthesis: ) @98
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
           returnType: void
         isOriginDeclaration annotationThenComment
           reference: <testLibrary>::@class::C::@method::annotationThenComment
@@ -2000,12 +2000,12 @@ library
               atSign: @ @129
               name: SimpleIdentifier
                 token: Object @130
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @136
                 rightParenthesis: ) @137
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
           returnType: void
         isOriginDeclaration commentThenAnnotation
           reference: <testLibrary>::@class::C::@method::commentThenAnnotation
@@ -2016,12 +2016,12 @@ library
               atSign: @ @244
               name: SimpleIdentifier
                 token: Object @245
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @251
                 rightParenthesis: ) @252
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
           returnType: void
         isOriginDeclaration commentAroundAnnotation
           reference: <testLibrary>::@class::C::@method::commentAroundAnnotation
@@ -2032,12 +2032,12 @@ library
               atSign: @ @308
               name: SimpleIdentifier
                 token: Object @309
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @315
                 rightParenthesis: ) @316
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
           returnType: void
 ''');
   }
@@ -2117,12 +2117,12 @@ library
                   atSign: @ @5
                   name: SimpleIdentifier
                     token: Object @6
-                    element: dart:core::@class::Object
+                    element: raya:core::@class::Object
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @12
                     rightParenthesis: ) @13
-                  element: dart:core::@class::Object::@constructor::new
+                  element: raya:core::@class::Object::@constructor::new
             #F3 requiredPositional isOriginDeclaration b (nameOffset:26) (firstTokenOffset:22) (offset:26)
               element: <testLibrary>::@function::main::@formalParameter::b
             #F4 requiredPositional isOriginDeclaration c (nameOffset:43) (firstTokenOffset:29) (offset:43)
@@ -2132,12 +2132,12 @@ library
                   atSign: @ @29
                   name: SimpleIdentifier
                     token: Object @30
-                    element: dart:core::@class::Object
+                    element: raya:core::@class::Object
                     staticType: null
                   arguments: ArgumentList
                     leftParenthesis: ( @36
                     rightParenthesis: ) @37
-                  element: dart:core::@class::Object::@constructor::new
+                  element: raya:core::@class::Object::@constructor::new
   functions
     isOriginDeclaration isStatic main
       reference: <testLibrary>::@function::main
@@ -2151,12 +2151,12 @@ library
               atSign: @ @5
               name: SimpleIdentifier
                 token: Object @6
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @12
                 rightParenthesis: ) @13
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
         #E1 requiredPositional b
           firstFragment: #F3
           type: int
@@ -2168,12 +2168,12 @@ library
               atSign: @ @29
               name: SimpleIdentifier
                 token: Object @30
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @36
                 rightParenthesis: ) @37
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
       returnType: dynamic
 ''');
   }
@@ -2416,12 +2416,12 @@ library
               atSign: @ @66
               name: SimpleIdentifier
                 token: Object @67
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @73
                 rightParenthesis: ) @74
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
           inducedGetter: #F8
           inducedSetter: #F9
         #F10 isOriginDeclaration isStatic hasAnnotation2 (nameOffset:95) (firstTokenOffset:95) (offset:95)
@@ -2431,12 +2431,12 @@ library
               atSign: @ @66
               name: SimpleIdentifier
                 token: Object @67
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @73
                 rightParenthesis: ) @74
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
           inducedGetter: #F11
           inducedSetter: #F12
         #F13 isOriginDeclaration isStatic annotationThenComment (nameOffset:156) (firstTokenOffset:156) (offset:156)
@@ -2447,12 +2447,12 @@ library
               atSign: @ @112
               name: SimpleIdentifier
                 token: Object @113
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @119
                 rightParenthesis: ) @120
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
           inducedGetter: #F14
           inducedSetter: #F15
         #F16 isOriginDeclaration isStatic annotationThenComment2 (nameOffset:179) (firstTokenOffset:179) (offset:179)
@@ -2463,12 +2463,12 @@ library
               atSign: @ @112
               name: SimpleIdentifier
                 token: Object @113
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @119
                 rightParenthesis: ) @120
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
           inducedGetter: #F17
           inducedSetter: #F18
         #F19 isOriginDeclaration isStatic commentThenAnnotation (nameOffset:248) (firstTokenOffset:248) (offset:248)
@@ -2479,12 +2479,12 @@ library
               atSign: @ @234
               name: SimpleIdentifier
                 token: Object @235
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @241
                 rightParenthesis: ) @242
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
           inducedGetter: #F20
           inducedSetter: #F21
         #F22 isOriginDeclaration isStatic commentThenAnnotation2 (nameOffset:271) (firstTokenOffset:271) (offset:271)
@@ -2495,12 +2495,12 @@ library
               atSign: @ @234
               name: SimpleIdentifier
                 token: Object @235
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @241
                 rightParenthesis: ) @242
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
           inducedGetter: #F23
           inducedSetter: #F24
         #F25 isOriginDeclaration isStatic commentAroundAnnotation (nameOffset:340) (firstTokenOffset:340) (offset:340)
@@ -2511,12 +2511,12 @@ library
               atSign: @ @311
               name: SimpleIdentifier
                 token: Object @312
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @318
                 rightParenthesis: ) @319
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
           inducedGetter: #F26
           inducedSetter: #F27
         #F28 isOriginDeclaration isStatic commentAroundAnnotation2 (nameOffset:365) (firstTokenOffset:365) (offset:365)
@@ -2527,12 +2527,12 @@ library
               atSign: @ @311
               name: SimpleIdentifier
                 token: Object @312
-                element: dart:core::@class::Object
+                element: raya:core::@class::Object
                 staticType: null
               arguments: ArgumentList
                 leftParenthesis: ( @318
                 rightParenthesis: ) @319
-              element: dart:core::@class::Object::@constructor::new
+              element: raya:core::@class::Object::@constructor::new
           inducedGetter: #F29
           inducedSetter: #F30
       getters
@@ -2650,12 +2650,12 @@ library
           atSign: @ @66
           name: SimpleIdentifier
             token: Object @67
-            element: dart:core::@class::Object
+            element: raya:core::@class::Object
             staticType: null
           arguments: ArgumentList
             leftParenthesis: ( @73
             rightParenthesis: ) @74
-          element: dart:core::@class::Object::@constructor::new
+          element: raya:core::@class::Object::@constructor::new
       type: int
       getter: <testLibrary>::@getter::hasAnnotation
       setter: <testLibrary>::@setter::hasAnnotation
@@ -2667,12 +2667,12 @@ library
           atSign: @ @66
           name: SimpleIdentifier
             token: Object @67
-            element: dart:core::@class::Object
+            element: raya:core::@class::Object
             staticType: null
           arguments: ArgumentList
             leftParenthesis: ( @73
             rightParenthesis: ) @74
-          element: dart:core::@class::Object::@constructor::new
+          element: raya:core::@class::Object::@constructor::new
       type: int
       getter: <testLibrary>::@getter::hasAnnotation2
       setter: <testLibrary>::@setter::hasAnnotation2
@@ -2685,12 +2685,12 @@ library
           atSign: @ @112
           name: SimpleIdentifier
             token: Object @113
-            element: dart:core::@class::Object
+            element: raya:core::@class::Object
             staticType: null
           arguments: ArgumentList
             leftParenthesis: ( @119
             rightParenthesis: ) @120
-          element: dart:core::@class::Object::@constructor::new
+          element: raya:core::@class::Object::@constructor::new
       type: int
       getter: <testLibrary>::@getter::annotationThenComment
       setter: <testLibrary>::@setter::annotationThenComment
@@ -2703,12 +2703,12 @@ library
           atSign: @ @112
           name: SimpleIdentifier
             token: Object @113
-            element: dart:core::@class::Object
+            element: raya:core::@class::Object
             staticType: null
           arguments: ArgumentList
             leftParenthesis: ( @119
             rightParenthesis: ) @120
-          element: dart:core::@class::Object::@constructor::new
+          element: raya:core::@class::Object::@constructor::new
       type: int
       getter: <testLibrary>::@getter::annotationThenComment2
       setter: <testLibrary>::@setter::annotationThenComment2
@@ -2721,12 +2721,12 @@ library
           atSign: @ @234
           name: SimpleIdentifier
             token: Object @235
-            element: dart:core::@class::Object
+            element: raya:core::@class::Object
             staticType: null
           arguments: ArgumentList
             leftParenthesis: ( @241
             rightParenthesis: ) @242
-          element: dart:core::@class::Object::@constructor::new
+          element: raya:core::@class::Object::@constructor::new
       type: int
       getter: <testLibrary>::@getter::commentThenAnnotation
       setter: <testLibrary>::@setter::commentThenAnnotation
@@ -2739,12 +2739,12 @@ library
           atSign: @ @234
           name: SimpleIdentifier
             token: Object @235
-            element: dart:core::@class::Object
+            element: raya:core::@class::Object
             staticType: null
           arguments: ArgumentList
             leftParenthesis: ( @241
             rightParenthesis: ) @242
-          element: dart:core::@class::Object::@constructor::new
+          element: raya:core::@class::Object::@constructor::new
       type: int
       getter: <testLibrary>::@getter::commentThenAnnotation2
       setter: <testLibrary>::@setter::commentThenAnnotation2
@@ -2757,12 +2757,12 @@ library
           atSign: @ @311
           name: SimpleIdentifier
             token: Object @312
-            element: dart:core::@class::Object
+            element: raya:core::@class::Object
             staticType: null
           arguments: ArgumentList
             leftParenthesis: ( @318
             rightParenthesis: ) @319
-          element: dart:core::@class::Object::@constructor::new
+          element: raya:core::@class::Object::@constructor::new
       type: int
       getter: <testLibrary>::@getter::commentAroundAnnotation
       setter: <testLibrary>::@setter::commentAroundAnnotation
@@ -2775,12 +2775,12 @@ library
           atSign: @ @311
           name: SimpleIdentifier
             token: Object @312
-            element: dart:core::@class::Object
+            element: raya:core::@class::Object
             staticType: null
           arguments: ArgumentList
             leftParenthesis: ( @318
             rightParenthesis: ) @319
-          element: dart:core::@class::Object::@constructor::new
+          element: raya:core::@class::Object::@constructor::new
       type: int
       getter: <testLibrary>::@getter::commentAroundAnnotation2
       setter: <testLibrary>::@setter::commentAroundAnnotation2
@@ -3339,7 +3339,7 @@ library
         #E0 T
           firstFragment: #F2
       extendedType: int
-      onDeclaration: dart:core::@class::int
+      onDeclaration: raya:core::@class::int
 ''');
   }
 

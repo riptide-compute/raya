@@ -16,7 +16,7 @@ main() {
 class InvalidExceptionValueTest extends PubPackageResolutionTest {
   test_missing() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 typedef T = Void Function(Int8);
 void f(int i) {}
 void g() {

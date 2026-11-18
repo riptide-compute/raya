@@ -43,8 +43,8 @@ library;
 //                        ^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:collection" as col;
+import "raya:core" as core;
+import "raya:collection" as col;
 
 import "org-dartlang-testcase:///potentially_constant_type_lib1.dart";
 
@@ -133,8 +133,8 @@ library;
 //                          ^
 //
 import self as self2;
-import "dart:core" as core;
-import "dart:collection" as col;
+import "raya:core" as core;
+import "raya:collection" as col;
 
 class Class<T extends core::Object? = dynamic> extends core::Object /*hasConstConstructor*/  {
   final field dynamic field1;

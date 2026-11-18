@@ -31,9 +31,9 @@ library;
 //   ^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
-import "dart:async";
+import "raya:async";
 
 static field <T extends core::Object? = dynamic>(T%) → Null fieldDirect;
 static field <T extends core::Object? = dynamic>(core::bool, T%) → Null fieldConditional;

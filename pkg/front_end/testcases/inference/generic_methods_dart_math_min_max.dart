@@ -4,7 +4,7 @@
 
 library test;
 
-import 'dart:math';
+import 'raya:math';
 
 void printInt(int x) => print(x);
 void printDouble(double x) => print(x);

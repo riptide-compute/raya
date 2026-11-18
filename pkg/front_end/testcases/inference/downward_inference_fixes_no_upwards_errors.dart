@@ -4,7 +4,7 @@
 
 library test;
 
-import 'dart:math';
+import 'raya:math';
 
 // T max<T extends num>(T x, T y);
 f(num x, dynamic y) {

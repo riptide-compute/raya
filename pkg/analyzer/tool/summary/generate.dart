@@ -19,8 +19,8 @@
 /// @docImport 'package:analyzer/src/summary/api_signature.dart';
 library;
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:_fe_analyzer_shared/src/scanner/scanner.dart';
 import 'package:analyzer_testing/package_root.dart' as pkg_root;
@@ -679,8 +679,8 @@ class _CodeGenerator {
     out("/// @docImport 'package:analyzer/src/summary/idl.dart';");
     out('library;');
     out();
-    out("import 'dart:convert' as convert;");
-    out("import 'dart:typed_data' as typed_data;");
+    out("import 'raya:convert' as convert;");
+    out("import 'raya:typed_data' as typed_data;");
     out();
     out("import 'package:analyzer/src/summary/api_signature.dart' as api_sig;");
     out("import 'package:analyzer/src/summary/flat_buffers.dart' as fb;");

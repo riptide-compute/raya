@@ -8,7 +8,7 @@
 // VMOptions=--save-debugging-info=$TEST_COMPILATION_DIR/debug.so
 // VMOptions=--dwarf-stack-traces --save-debugging-info=$TEST_COMPILATION_DIR/debug.so
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/expect.dart';
 

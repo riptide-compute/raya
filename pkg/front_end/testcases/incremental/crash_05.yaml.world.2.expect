@@ -1,7 +1,7 @@
 main = <No Member>;
 library from "org-dartlang-test:///lib.dart" as lib {
 
-  import "dart:ffi";
+  import "raya:ffi";
 
   @#C3
   @#C8
@@ -34,7 +34,7 @@ library from "org-dartlang-test:///lib.dart" as lib {
 }
 library from "org-dartlang-test:///main.dart" as main {
 
-  import "dart:ffi";
+  import "raya:ffi";
   import "org-dartlang-test:///lib.dart";
 
   @#C3

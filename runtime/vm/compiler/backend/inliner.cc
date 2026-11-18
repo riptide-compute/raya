@@ -2596,37 +2596,37 @@ bool FlowGraphInliner::FunctionHasAlwaysConsiderInliningPragma(
                              /*multiple=*/false, &options);
 }
 
-// Raya (SP-002): members of @pragma('sc:value') classes are always inlined,
-// so their allocations become visible to ScValuePhiSplitting and sinking.
-static bool IsScValueMember(const Function& function) {
+// Raya (SP-002): members of @pragma('raya:value') classes are always inlined,
+// so their allocations become visible to RayaValuePhiSplitting and sinking.
+static bool IsRayaValueMember(const Function& function) {
   if (function.IsStaticFunction() && !function.IsFactory()) return false;
   const Class& owner = Class::Handle(function.Owner());
-  return !owner.IsNull() && owner.is_sc_value_class();
+  return !owner.IsNull() && owner.is_raya_value_class();
 }
 
 DEFINE_FLAG(bool,
-            sc_value_inline_carriers,
+            raya_value_inline_carriers,
             true,
             "Always inline small functions that take or return a "
-            "@pragma('sc:value') instance (AOT).");
+            "@pragma('raya:value') instance (AOT).");
 DEFINE_FLAG(int,
-            sc_value_carrier_max_source,
+            raya_value_carrier_max_source,
             1500,
-            "Source size limit (characters) for --sc-value-inline-carriers.");
+            "Source size limit (characters) for --raya-value-inline-carriers.");
 
-static bool IsScValueType(const AbstractType& type) {
+static bool IsRayaValueType(const AbstractType& type) {
   if (!type.IsType() || type.IsNullable()) return false;
   const Class& cls = Class::Handle(type.type_class());
-  return !cls.IsNull() && cls.is_sc_value_class();
+  return !cls.IsNull() && cls.is_raya_value_class();
 }
 
 // Raya (SP-002): a small function that takes or returns a value is inlined,
 // so the value doesn't have to be allocated to cross the call: once inlined,
-// ScValuePhiSplitting and AllocationSinking remove it. AOT only, regular
+// RayaValuePhiSplitting and AllocationSinking remove it. AOT only, regular
 // functions and methods with source (not closures, not recursive ones, which
 // the inliner's depth limit stops anyway).
-static bool IsScValueCarrier(const Function& function) {
-  if (!FLAG_sc_value_inline_carriers ||
+static bool IsRayaValueCarrier(const Function& function) {
+  if (!FLAG_raya_value_inline_carriers ||
       !CompilerState::Current().is_aot() ||
       function.kind() != UntaggedFunction::kRegularFunction ||
       !function.token_pos().IsReal() || !function.end_token_pos().IsReal()) {
@@ -2634,26 +2634,26 @@ static bool IsScValueCarrier(const Function& function) {
   }
   const intptr_t size =
       function.end_token_pos().Pos() - function.token_pos().Pos();
-  if (size > FLAG_sc_value_carrier_max_source) return false;
+  if (size > FLAG_raya_value_carrier_max_source) return false;
   AbstractType& type = AbstractType::Handle(function.result_type());
-  if (IsScValueType(type)) return true;
+  if (IsRayaValueType(type)) return true;
   for (intptr_t i = function.NumImplicitParameters();
        i < function.NumParameters(); i++) {
     type = function.ParameterTypeAt(i);
-    if (IsScValueType(type)) return true;
+    if (IsRayaValueType(type)) return true;
   }
   return false;
 }
 
 bool FlowGraphInliner::AlwaysInline(const Function& function) {
-  if (IsScValueMember(function)) {
+  if (IsRayaValueMember(function)) {
     TRACE_INLINING(
-        THR_Print("sc:value member %s\n", function.ToCString()));
+        THR_Print("raya:value member %s\n", function.ToCString()));
     return true;
   }
-  if (IsScValueCarrier(function)) {
+  if (IsRayaValueCarrier(function)) {
     TRACE_INLINING(
-        THR_Print("sc:value carrier %s\n", function.ToCString()));
+        THR_Print("raya:value carrier %s\n", function.ToCString()));
     return true;
   }
   if (FunctionHasPreferInlinePragma(function)) {

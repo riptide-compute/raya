@@ -8,7 +8,7 @@
 // Simple test program for sync* generator functions.
 
 import "package:expect/expect.dart";
-import "dart:async";
+import "raya:async";
 
 var sync = "topLevelSync";
 var async = "topLevelAsync";

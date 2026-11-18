@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:convert" show json, utf8;
-import "dart:io" show File, gzip;
+import "raya:convert" show json, utf8;
+import "raya:io" show File, gzip;
 
 import "package:front_end/src/api_prototype/compiler_options.dart"
     show CompilerOptions;
@@ -53,7 +53,7 @@ SubtypesBenchmark parseBenchMark(String source) {
   List<dynamic> classes = data["classes"];
 
   // Ensure the classes required by the subtyping algorithm implementation are
-  // in 'dart:core'.
+  // in 'raya:core'.
   List<String> coreClassesForSubtyping = [
     "class Object;",
     "class Function extends Object;",
@@ -64,7 +64,7 @@ SubtypesBenchmark parseBenchMark(String source) {
   }
   classes.addAll(coreClassesForSubtyping);
 
-  Uri uri = Uri.parse("dart:core");
+  Uri uri = Uri.parse("raya:core");
   TypeParserEnvironment environment = new TypeParserEnvironment(uri, uri);
   Library library = parseLibrary(
     uri,

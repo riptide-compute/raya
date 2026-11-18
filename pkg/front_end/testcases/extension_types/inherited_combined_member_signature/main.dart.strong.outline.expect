@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "main_lib.dart" as mai;
 
 import "org-dartlang-testcase:///main_lib.dart";
@@ -18,7 +18,7 @@ static extension-type-member synthetic method H|constructor#_#new#tearOff<T exte
 
 library;
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class A<T extends core::Object? = dynamic> extends core::Object {
   synthetic constructor •() → mai::A<mai::A::T%>

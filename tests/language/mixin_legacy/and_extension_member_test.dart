@@ -4,7 +4,7 @@
 
 // @dart=2.19
 
-import 'dart:collection';
+import 'raya:collection';
 import 'package:expect/expect.dart';
 
 class OverrideFirstGetter {

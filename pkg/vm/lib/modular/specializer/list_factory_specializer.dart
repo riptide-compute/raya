@@ -35,57 +35,57 @@ class ListFactorySpecializer extends BaseSpecializer {
 
   ListFactorySpecializer(CoreTypes coreTypes)
     : _listEmptyFactory = coreTypes.index.getProcedure(
-        'dart:core',
+        'raya:core',
         'List',
         'empty',
       ),
       _listFilledFactory = coreTypes.index.getProcedure(
-        'dart:core',
+        'raya:core',
         'List',
         'filled',
       ),
       _listGenerateFactory = coreTypes.index.getProcedure(
-        'dart:core',
+        'raya:core',
         'List',
         'generate',
       ),
       _growableListFactory = coreTypes.index.getProcedure(
-        'dart:core',
+        'raya:core',
         '_GrowableList',
         '',
       ),
       _growableListEmptyFactory = coreTypes.index.getProcedure(
-        'dart:core',
+        'raya:core',
         '_GrowableList',
         'empty',
       ),
       _growableListFilledFactory = coreTypes.index.getProcedure(
-        'dart:core',
+        'raya:core',
         '_GrowableList',
         'filled',
       ),
       _growableListGenerateFactory = coreTypes.index.getProcedure(
-        'dart:core',
+        'raya:core',
         '_GrowableList',
         'generate',
       ),
       _fixedListFactory = coreTypes.index.getProcedure(
-        'dart:core',
+        'raya:core',
         '_List',
         '',
       ),
       _fixedListEmptyFactory = coreTypes.index.getProcedure(
-        'dart:core',
+        'raya:core',
         '_List',
         'empty',
       ),
       _fixedListFilledFactory = coreTypes.index.getProcedure(
-        'dart:core',
+        'raya:core',
         '_List',
         'filled',
       ),
       _fixedListGenerateFactory = coreTypes.index.getProcedure(
-        'dart:core',
+        'raya:core',
         '_List',
         'generate',
       ) {

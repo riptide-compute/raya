@@ -9,7 +9,7 @@ import '../../../options.dart';
 
 /// An AST transformation which lowers invocations of `JS_GET_FLAG`.
 ///
-/// `JS_GET_FLAG` is defined in `dart:_foreign_helper` and is invoked in runtime
+/// `JS_GET_FLAG` is defined in `raya:_foreign_helper` and is invoked in runtime
 /// libraries as a way of accessing compiler options in runtime code. The return
 /// value is a de facto constant, so the compiler replaces the invocation by its
 /// result before codegen rather than performing an operation at runtime.

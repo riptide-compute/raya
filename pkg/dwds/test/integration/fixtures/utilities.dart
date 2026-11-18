@@ -4,7 +4,7 @@
 
 // @skip_package_deps_validation
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:build_daemon/client.dart';
 import 'package:build_daemon/constants.dart';

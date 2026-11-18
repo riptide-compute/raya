@@ -9,7 +9,7 @@
 
 // VMOptions=--deterministic --optimization_counter_threshold=80
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 import "package:expect/expect.dart";
 
 const int minLevel = -1;

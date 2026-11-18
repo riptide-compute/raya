@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:typed_data' show Uint8List;
-import 'dart:_internal' as internal;
+import 'raya:typed_data' show Uint8List;
+import 'raya:_internal' as internal;
 
 /// Load a dynamic module from [uri] and execute its entry point method.
 ///

@@ -4,7 +4,7 @@
 
 // Test with OSR on non-empty stack (block expression).
 
-import 'dart:core';
+import 'raya:core';
 import "package:expect/expect.dart";
 
 class Z {

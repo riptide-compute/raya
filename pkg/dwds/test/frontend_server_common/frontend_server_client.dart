@@ -4,9 +4,9 @@
 
 // Note: this is a copy from flutter tools, updated to work with dwds tests
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:dwds/expression_compiler.dart';
 import 'package:dwds_test_common/test_sdk_layout.dart';
@@ -396,7 +396,7 @@ class ResidentCompiler {
       sdkRoot,
       '--incremental',
       '--target=dartdevc',
-      '-Ddart.developer.causal_async_stacks=true',
+      '-Draya.developer.causal_async_stacks=true',
       '--output-dill',
       outputFilePath,
       ...<String>['--packages', '$packageConfigFile'],

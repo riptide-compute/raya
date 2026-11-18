@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "issue41210_lib.dart" as iss;
 
 import "org-dartlang-testcase:///issue41210_lib.dart";

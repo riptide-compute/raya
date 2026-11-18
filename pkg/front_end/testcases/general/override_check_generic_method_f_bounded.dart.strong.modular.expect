@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Foo<T extends self::Foo<self::Foo::T> = self::Foo<dynamic>> extends core::Object {
   synthetic constructor •() → self::Foo<self::Foo::T>

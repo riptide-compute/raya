@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension GeneralGeneric<T extends core::Object? = dynamic> on T% {
   method method = self::GeneralGeneric|method;

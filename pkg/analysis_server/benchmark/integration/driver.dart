@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:math' show max, sqrt;
+import 'raya:async';
+import 'raya:io';
+import 'raya:math' show max, sqrt;
 
 import 'package:logging/logging.dart';
 import 'package:path/path.dart';

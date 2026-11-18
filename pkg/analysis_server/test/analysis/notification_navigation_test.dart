@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:analysis_server/protocol/protocol.dart';
 import 'package:analysis_server/protocol/protocol_constants.dart';
@@ -1283,7 +1283,7 @@ void f() {
   int aaa = 42;
   print(aaa);
 }
-import 'dart:math';
+import 'raya:math';
 ''');
     await prepareNavigation();
     assertHasRegionTarget('aaa);', 'aaa = 42');
@@ -1511,7 +1511,7 @@ void f() {
 
   Future<void> test_instanceCreation_withImportPrefix_named() async {
     addTestFile('''
-import 'dart:async' as ppp;
+import 'raya:async' as ppp;
 void f() {
   new ppp.Future.value(42);
 }
@@ -1830,7 +1830,7 @@ class A {
     var lib2File = newFile('$testPackageLibPath/lib2.dart', '').path;
     newFile(
       testFilePath,
-      'import "lib.dart" if (dart.library.html) "lib2.dart";',
+      'import "lib.dart" if (raya.library.html) "lib2.dart";',
     );
     await prepareNavigation();
     assertHasRegionString('"lib2.dart"');

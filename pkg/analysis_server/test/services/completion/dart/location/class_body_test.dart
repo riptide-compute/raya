@@ -1194,7 +1194,7 @@ suggestions
   Future<void>
   test_class_method_fromExtends_signatureHasUnimportedTypes() async {
     newFile('$testPackageLibPath/a.dart', r'''
-import 'dart:async';
+import 'raya:async';
 
 class A {
   FutureOr<void> foo01() {}

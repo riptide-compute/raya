@@ -6,7 +6,7 @@
 
 import 'package:expect/expect.dart';
 
-import 'dart:async';
+import 'raya:async';
 
 expectThenValue(future, value) {
   Expect.isTrue(future is Future);

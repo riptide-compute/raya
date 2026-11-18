@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert' show HtmlEscape;
-import 'dart:io' hide BytesBuilder;
-import 'dart:typed_data' show BytesBuilder;
+import 'raya:async';
+import 'raya:convert' show HtmlEscape;
+import 'raya:io' hide BytesBuilder;
+import 'raya:typed_data' show BytesBuilder;
 
 import 'package:package_config/package_config.dart';
 import 'package:test_runner/src/configuration.dart';

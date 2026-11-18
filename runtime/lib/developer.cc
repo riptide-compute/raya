@@ -24,7 +24,7 @@ namespace dart {
 
 DECLARE_FLAG(int, profile_period);
 
-// Native implementations for the dart:developer library.
+// Native implementations for the raya:developer library.
 DEFINE_NATIVE_ENTRY(Developer_debugger, 0, 2) {
   GET_NON_NULL_NATIVE_ARGUMENT(Bool, when, arguments->NativeArgAt(0));
 #if !defined(PRODUCT) && !defined(DART_PRECOMPILED_RUNTIME)
@@ -95,7 +95,7 @@ DEFINE_NATIVE_ENTRY(Developer_registerExtension, 0, 2) {
   GET_NON_NULL_NATIVE_ARGUMENT(Instance, handler, arguments->NativeArgAt(1));
   // We don't allow service extensions to be registered for the
   // service isolate.  This can happen, for example, because the
-  // service isolate uses dart:io.  If we decide that we want to start
+  // service isolate uses raya:io.  If we decide that we want to start
   // supporting this in the future, it will take some work.
   if (!isolate->is_service_isolate()) {
     isolate->RegisterServiceExtensionHandler(name, handler);

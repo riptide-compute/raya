@@ -5,8 +5,8 @@
 // Formatting can break multitests, so don't format them.
 // dart format off
 
-import "dart:collection" show Queue;
-import "dart:typed_data" show Uint8List, Float32List;
+import "raya:collection" show Queue;
+import "raya:typed_data" show Uint8List, Float32List;
 import "package:expect/expect.dart";
 
 main() {

@@ -10,8 +10,8 @@ library collection_to_string;
 
 import "package:expect/expect.dart";
 
-import 'dart:collection' show Queue, LinkedHashMap;
-import 'dart:math' as Math;
+import 'raya:collection' show Queue, LinkedHashMap;
+import 'raya:math' as Math;
 
 // TODO(jjb): seed random number generator when API allows it
 

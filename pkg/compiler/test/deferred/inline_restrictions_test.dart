@@ -73,7 +73,7 @@ void main() {
 // main also are inlined (assuming normal heuristics).
 const Map<String, String> MEMORY_SOURCE_FILES = const {
   "main.dart": """
-import "dart:async";
+import "raya:async";
 
 import 'lib1.dart' deferred as lib1;
 import 'lib2.dart' deferred as lib2;

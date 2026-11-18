@@ -8,7 +8,7 @@
 
 import 'package:expect/expect.dart';
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 class A {
   static bool _defaultCheck([dynamic e]) => true;

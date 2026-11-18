@@ -3,7 +3,7 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/general/bounds_as_is.dart:19:16: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_as_is.dart'.
 // Try changing type arguments so that they conform to the bounds.
 // t7a(o) => o as F<Object>; // Error
@@ -22,7 +22,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/bounds_as_is.dart:27:16: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_as_is.dart'.
 // Try changing type arguments so that they conform to the bounds.
 // s7a(o) => o as G<Object>; // Error
@@ -41,7 +41,7 @@ library;
 //         ^
 //
 // pkg/front_end/testcases/general/bounds_as_is.dart:36:16: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_as_is.dart'.
 // Try changing type arguments so that they conform to the bounds.
 // t7b(o) => o is F<Object>; // Error
@@ -60,7 +60,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/bounds_as_is.dart:44:16: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_as_is.dart'.
 // Try changing type arguments so that they conform to the bounds.
 // s7b(o) => o is G<Object>; // Error
@@ -79,7 +79,7 @@ library;
 //         ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef F<X extends self::Class<X> = self::Class<dynamic>> = X;
 class Class<T extends core::Object? = dynamic> extends core::Object {

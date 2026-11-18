@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 //
-// Dart test program for testing dart:ffi extra checks
+// Dart test program for testing raya:ffi extra checks
 //
 // SharedObjects=ffi_test_dynamic_library ffi_test_functions
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import "package:ffi/ffi.dart";
 
@@ -297,7 +297,7 @@ void testFromFunctionGeneric() {
     result = Pointer.fromFunction(f);
     //                            ^
     // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
-    // [cfe] fromFunction expects a static function as parameter. dart:ffi only supports calling static Dart functions from native code. Closures and tear-offs are not supported because they can capture context.
+    // [cfe] fromFunction expects a static function as parameter. raya:ffi only supports calling static Dart functions from native code. Closures and tear-offs are not supported because they can capture context.
     return result;
   }
 
@@ -341,7 +341,7 @@ void testFromFunctionClosure() {
   //          ^^^^^^^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.MISSING_EXCEPTION_VALUE
   //                       ^
-  // [cfe] fromFunction expects a static function as parameter. dart:ffi only supports calling static Dart functions from native code. Closures and tear-offs are not supported because they can capture context.
+  // [cfe] fromFunction expects a static function as parameter. raya:ffi only supports calling static Dart functions from native code. Closures and tear-offs are not supported because they can capture context.
 }
 
 class X {
@@ -355,7 +355,7 @@ void testFromFunctionTearOff() {
   //          ^^^^^^^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.MISSING_EXCEPTION_VALUE
   //                       ^
-  // [cfe] fromFunction expects a static function as parameter. dart:ffi only supports calling static Dart functions from native code. Closures and tear-offs are not supported because they can capture context.
+  // [cfe] fromFunction expects a static function as parameter. raya:ffi only supports calling static Dart functions from native code. Closures and tear-offs are not supported because they can capture context.
 }
 
 void testFromFunctionAbstract() {
@@ -595,7 +595,7 @@ final class TestStruct extends Struct {
   //       ^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.MISSING_ANNOTATION_ON_STRUCT_FIELD
   //              ^
-  // [cfe] Field 'y' requires exactly one annotation to declare its native type, which cannot be Void. dart:ffi Structs and Unions cannot have regular Dart fields.
+  // [cfe] Field 'y' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Dart fields.
 }
 
 // Cannot extend structs.
@@ -617,7 +617,7 @@ final class TestStruct4 extends Struct {
   // [analyzer] COMPILE_TIME_ERROR.EXTRA_ANNOTATION_ON_STRUCT_FIELD
   external double z;
   //              ^
-  // [cfe] Field 'z' requires exactly one annotation to declare its native type, which cannot be Void. dart:ffi Structs and Unions cannot have regular Dart fields.
+  // [cfe] Field 'z' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Dart fields.
 }
 
 // error on annotation not matching up
@@ -642,7 +642,7 @@ final class TestStruct6 extends Struct {
   // [cfe] The class 'Void' is abstract and can't be instantiated.
   external double z;
   //              ^
-  // [cfe] Field 'z' requires exactly one annotation to declare its native type, which cannot be Void. dart:ffi Structs and Unions cannot have regular Dart fields.
+  // [cfe] Field 'z' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Dart fields.
 
   external Pointer notEmpty;
 }
@@ -660,7 +660,7 @@ final class TestStruct7 extends Struct {
   //       ^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.MISSING_ANNOTATION_ON_STRUCT_FIELD
   //              ^
-  // [cfe] Field 'z' requires exactly one annotation to declare its native type, which cannot be Void. dart:ffi Structs and Unions cannot have regular Dart fields.
+  // [cfe] Field 'z' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Dart fields.
 
   external Pointer notEmpty;
 }
@@ -672,7 +672,7 @@ final class TestStruct8 extends Struct {
   //     ^
   // [analyzer] COMPILE_TIME_ERROR.FIELD_MUST_BE_EXTERNAL_IN_STRUCT
   // [cfe] Deeply immutable classes must only have final non-late instance fields.
-  // [cfe] Field 'z' is a dart:ffi Pointer to a struct field and therefore cannot be initialized before constructor execution.
+  // [cfe] Field 'z' is a raya:ffi Pointer to a struct field and therefore cannot be initialized before constructor execution.
 
   external Pointer notEmpty;
 }
@@ -684,13 +684,13 @@ final class TestStruct9 extends Struct {
   //     ^
   // [analyzer] COMPILE_TIME_ERROR.FIELD_MUST_BE_EXTERNAL_IN_STRUCT
   // [cfe] Deeply immutable classes must only have final non-late instance fields.
-  // [cfe] Field 'z' is a dart:ffi Pointer to a struct field and therefore cannot be initialized before constructor execution.
+  // [cfe] Field 'z' is a raya:ffi Pointer to a struct field and therefore cannot be initialized before constructor execution.
 
   external Pointer notEmpty;
 
   TestStruct9() : z = 0.0 {}
   //              ^
-  // [cfe] Field 'z' is a dart:ffi Pointer to a struct field and therefore cannot be initialized before constructor execution.
+  // [cfe] Field 'z' is a raya:ffi Pointer to a struct field and therefore cannot be initialized before constructor execution.
 }
 
 // Struct classes may not be generic.
@@ -939,7 +939,7 @@ final class TestStruct1001 extends Struct {
   //       ^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.INVALID_FIELD_TYPE_IN_STRUCT
   //              ^
-  // [cfe] Field 'handle' requires exactly one annotation to declare its native type, which cannot be Void. dart:ffi Structs and Unions cannot have regular Dart fields.
+  // [cfe] Field 'handle' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Dart fields.
 
   external Pointer notEmpty;
 }
@@ -954,7 +954,7 @@ final class TestStruct1002 extends Struct {
   //       ^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.INVALID_FIELD_TYPE_IN_STRUCT
   //              ^
-  // [cfe] Field 'handle' requires exactly one annotation to declare its native type, which cannot be Void. dart:ffi Structs and Unions cannot have regular Dart fields.
+  // [cfe] Field 'handle' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Dart fields.
 
   external Pointer notEmpty;
 }

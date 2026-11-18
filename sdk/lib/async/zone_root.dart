@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // Root-zone and its implementation of zone features.
-part of 'dart:async';
+part of 'raya:async';
 
 const _Zone _rootZone = _RootZone();
 

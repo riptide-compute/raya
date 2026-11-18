@@ -6,7 +6,7 @@
 @Timeout(Duration(minutes: 2))
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:dwds/src/services/expression_evaluator.dart';
 import 'package:dwds_test_common/logging.dart';

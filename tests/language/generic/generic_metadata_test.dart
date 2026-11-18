@@ -8,10 +8,10 @@
 library generic_metadata_test;
 
 @A<int>(0)
-import "dart:core";
+import "raya:core";
 
 @A<int>(0)
-export "dart:core";
+export "raya:core";
 
 // The annotation to use.
 class A<T> {

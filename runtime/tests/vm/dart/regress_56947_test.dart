@@ -7,7 +7,7 @@
 //   dart dartfuzz.dart --seed 466727405 --no-fp --no-ffi --flat
 // @dart=2.14
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 Int16List var11 = Int16List(33);
 List<bool> var79 = <bool>[true, false];

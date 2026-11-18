@@ -7,7 +7,7 @@ library type.argument.factory.crash.test;
 
 import "package:expect/expect.dart";
 
-import 'dart:collection' show LinkedHashMap;
+import 'raya:collection' show LinkedHashMap;
 
 void main() {
   // This constructor call causes a crash in dart2js.

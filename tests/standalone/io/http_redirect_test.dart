@@ -5,9 +5,9 @@
 
 import "package:expect/expect.dart";
 
-import "dart:async";
-import "dart:io";
-import "dart:_http" show TestingClass$_HttpClient;
+import "raya:async";
+import "raya:io";
+import "raya:_http" show TestingClass$_HttpClient;
 
 Future<HttpServer> setupServer({Uri? targetServer}) {
   final completer = new Completer<HttpServer>();
@@ -493,7 +493,7 @@ void testAutoRedirectWithHeaders() {
 }
 
 void testShouldCopyHeadersOnRedirect() {
-  // Raya (SP-017): through the testing alias instead of dart:mirrors, so the
+  // Raya (SP-017): through the testing alias instead of raya:mirrors, so the
   // test runs in AOT too.
   shouldCopyHeaderOnRedirect(
     String headerKey,

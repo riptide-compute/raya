@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:developer';
-import 'dart:io';
+import 'raya:async';
+import 'raya:developer';
+import 'raya:io';
 // ignore: library_prefixes
-import 'dart:isolate' as I;
+import 'raya:isolate' as I;
 
 import 'package:path/path.dart' as path;
 

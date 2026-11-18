@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 /// A throttling algorithm. This models the throttling after a bucket with
 /// water dripping into it at the rate of 1 drop per replenish duration. If the

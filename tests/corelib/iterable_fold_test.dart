@@ -4,8 +4,8 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:collection';
-import 'dart:typed_data';
+import 'raya:collection';
+import 'raya:typed_data';
 
 class MyList extends ListBase {
   List list;

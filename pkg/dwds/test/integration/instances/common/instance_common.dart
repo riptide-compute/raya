@@ -153,7 +153,7 @@ void runTests({
         expect(ref.kind, InstanceKind.kNull);
         final classRef = ref.classRef!;
         expect(classRef.name, 'Null');
-        expect(classRef.id, 'classes|dart:core|Null');
+        expect(classRef.id, 'classes|raya:core|Null');
         expect(inspector.isDisplayableObject(ref), isTrue);
       });
 
@@ -167,7 +167,7 @@ void runTests({
         expect(ref.kind, InstanceKind.kDouble);
         final classRef = ref.classRef!;
         expect(classRef.name, 'Double');
-        expect(classRef.id, 'classes|dart:core|Double');
+        expect(classRef.id, 'classes|raya:core|Double');
         expect(inspector.isDisplayableObject(ref), isTrue);
       });
 
@@ -238,7 +238,7 @@ void runTests({
         expect(ref!.kind, InstanceKind.kPlainInstance);
         final classRef = ref.classRef!;
         expect(classRef.name, '_ControllerStream<int>');
-        expect(classRef.id, 'classes|dart:async|_ControllerStream<int>');
+        expect(classRef.id, 'classes|raya:async|_ControllerStream<int>');
         expect(inspector.isDisplayableObject(ref), isTrue);
       });
 

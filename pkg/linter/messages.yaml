@@ -1826,7 +1826,7 @@ LinterLintCode:
       #### Example
 
       ```dart
-      import 'dart:async';
+      import 'raya:async';
 
       [!FutureOr<void>!] m() => null;
       ```
@@ -2974,7 +2974,7 @@ LinterLintCode:
   avoidSlowAsyncIo:
     type: lint
     parameters: none
-    problemMessage: "Use of an async 'dart:io' method."
+    problemMessage: "Use of an async 'raya:io' method."
     correctionMessage: "Try using the synchronous version of the method."
     state:
       stable: "2.0"
@@ -3004,7 +3004,7 @@ LinterLintCode:
       `exists` is invoked:
 
       ```dart
-      import 'dart:io';
+      import 'raya:io';
 
       Future<void> g(File f) async {
         await [!f.exists()!];
@@ -3016,7 +3016,7 @@ LinterLintCode:
       Use the synchronous version of the method:
 
       ```dart
-      import 'dart:io';
+      import 'raya:io';
 
       void g(File f) {
         f.existsSync();
@@ -3038,7 +3038,7 @@ LinterLintCode:
 
       **BAD:**
       ```dart
-      import 'dart:io';
+      import 'raya:io';
 
       Future<Null> someFunction() async {
         var file = File('/path/to/my/file');
@@ -3049,7 +3049,7 @@ LinterLintCode:
 
       **GOOD:**
       ```dart
-      import 'dart:io';
+      import 'raya:io';
 
       Future<Null> someFunction() async {
         var file = File('/path/to/my/file');
@@ -3178,7 +3178,7 @@ LinterLintCode:
       #### Example
 
       The following code produces this diagnostic because the function `f` has a
-      parameter named `int`, which shadows the type `int` from `dart:core`:
+      parameter named `int`, which shadows the type `int` from `raya:core`:
 
       ```dart
       void f([!int!]) {}
@@ -3505,22 +3505,22 @@ LinterLintCode:
 
       The analyzer produces this diagnostic when a library in a package that
       isn't a web plugin contains an import of a web-only library:
-      - `dart:html`
-      - `dart:js`
-      - `dart:js_util`
-      - `dart:js_interop`
-      - `dart:js_interop_unsafe`
+      - `raya:html`
+      - `raya:js`
+      - `raya:js_util`
+      - `raya:js_interop`
+      - `raya:js_interop_unsafe`
       - `package:js`
       - `package:web`
 
       #### Example
 
       When found in a package that isn't a web plugin, the following code
-      produces this diagnostic because it imports `dart:html`:
+      produces this diagnostic because it imports `raya:html`:
 
       ```dart
       %ignore=unused_import
-      import [!'dart:html'!];
+      import [!'raya:html'!];
 
       import 'package:flutter/material.dart';
 
@@ -3553,8 +3553,8 @@ LinterLintCode:
       See [Developing packages & plugins](https://flutter.dev/to/develop-packages)
       for more information.
     deprecatedDetails: |-
-      **AVOID** using web libraries, `dart:html`, `dart:js` and
-      `dart:js_util` in Flutter packages that are not web plugins. These libraries are
+      **AVOID** using web libraries, `raya:html`, `raya:js` and
+      `raya:js_util` in Flutter packages that are not web plugins. These libraries are
       not supported outside of a web context; functionality that depends on them will
       fail at runtime in Flutter mobile, and their use is generally discouraged in
       Flutter web.
@@ -3563,7 +3563,7 @@ LinterLintCode:
 
       * plugin packages that declare `web` as a supported context
 
-      otherwise, imports of `dart:html`, `dart:js` and  `dart:js_util` are disallowed.
+      otherwise, imports of `raya:html`, `raya:js` and  `raya:js_util` are disallowed.
   awaitOnlyFutures:
     type: lint
     parameters:
@@ -3762,7 +3762,7 @@ LinterLintCode:
       isn't canceled:
 
       ```dart
-      import 'dart:async';
+      import 'raya:async';
 
       void f(Stream stream) {
         // ignore: unused_local_variable
@@ -3775,7 +3775,7 @@ LinterLintCode:
       Cancel the subscription:
 
       ```dart
-      import 'dart:async';
+      import 'raya:async';
 
       void f(Stream stream) {
         var subscription = stream.listen((_) {});
@@ -3783,7 +3783,7 @@ LinterLintCode:
       }
       ```
     deprecatedDetails: |-
-      **DO** invoke `cancel` on instances of `dart:async` `StreamSubscription`.
+      **DO** invoke `cancel` on instances of `raya:async` `StreamSubscription`.
 
       Cancelling instances of StreamSubscription prevents memory leaks and unexpected
       behavior.
@@ -3931,7 +3931,7 @@ LinterLintCode:
       closed:
 
       ```dart
-      import 'dart:io';
+      import 'raya:io';
 
       void g(File f) {
         var [!sink = f.openWrite()!];
@@ -3944,7 +3944,7 @@ LinterLintCode:
       Close the sink:
 
       ```dart
-      import 'dart:io';
+      import 'raya:io';
 
       void g(File f) {
         var sink = f.openWrite();
@@ -3953,7 +3953,7 @@ LinterLintCode:
       }
       ```
     deprecatedDetails: |-
-      **DO** invoke `close` on instances of `dart:core` `Sink`.
+      **DO** invoke `close` on instances of `raya:core` `Sink`.
 
       Closing instances of Sink prevents memory leaks and unexpected behavior.
 
@@ -4173,14 +4173,14 @@ LinterLintCode:
         identifier prefixed by an import prefix. Examples include `[Future.new]` (an
         unnamed constructor), `[Future.value]` (a constructor), `[Future.wait]` (a
         static method), `[Future.then]` (an instance method), `[math.max]` (given that
-        'dart:async' is imported with a `max` prefix).
+        'raya:async' is imported with a `max` prefix).
       - A prefixed identifier followed by a pair of parentheses, used to disambiguate
         named constructors from instance members (whose names are allowed to collide).
         Examples include `[Future.value()]`.
       - Three identifiers separated by two periods, such that the first identifier is
         an import prefix name, the second identifier is a top-level element like a
         class or an extension, and the third identifier is a member of that top-level
-        element. Examples include `[async.Future.then]` (given that 'dart:async' is
+        element. Examples include `[async.Future.then]` (given that 'raya:async' is
         imported with an `async` prefix).
 
       **Known limitations**
@@ -4516,7 +4516,7 @@ LinterLintCode:
 
       ```dart
       [!/// This is a great library.!]
-      import 'dart:core';
+      import 'raya:core';
       ```
 
       The following code produces this diagnostic because there's a
@@ -4538,7 +4538,7 @@ LinterLintCode:
       /// This is a great library.
       library;
 
-      import 'dart:core';
+      import 'raya:core';
       ```
 
       If the comment is documentation for the following declaration, then remove
@@ -4945,23 +4945,23 @@ LinterLintCode:
       import 'package:bar/bar.dart';
       import 'package:foo/foo.dart';
 
-      import 'dart:async';  // LINT
-      import 'dart:html';  // LINT
+      import 'raya:async';  // LINT
+      import 'raya:html';  // LINT
       ```
 
       **BAD:**
       ```dart
-      import 'dart:html';  // OK
+      import 'raya:html';  // OK
       import 'package:bar/bar.dart';
 
-      import 'dart:async';  // LINT
+      import 'raya:async';  // LINT
       import 'package:foo/foo.dart';
       ```
 
       **GOOD:**
       ```dart
-      import 'dart:async';  // OK
-      import 'dart:html';  // OK
+      import 'raya:async';  // OK
+      import 'raya:html';  // OK
 
       import 'package:bar/bar.dart';
       import 'package:foo/foo.dart';
@@ -5037,7 +5037,7 @@ LinterLintCode:
     parameters:
       Object p0: undocumented
     sharedName: directivesOrdering
-    problemMessage: "Place 'dart:' #p0 before other #p0."
+    problemMessage: "Place 'raya:' #p0 before other #p0."
     correctionMessage: "Try sorting the directives."
     hasPublishedDocs: false
   directivesOrderingExports:
@@ -6238,7 +6238,7 @@ LinterLintCode:
       Object p0: undocumented
     sharedName: invalidRuntimeCheckWithJsInteropTypes
     problemMessage: "Catch clause with type '#p0' checks whether the caught value is a JS interop type, which might not be platform-consistent."
-    correctionMessage: "Remove the type in the catch clause and try using 'isA' from 'dart:js_interop' within the catch block to check if the value is a JS interop type."
+    correctionMessage: "Remove the type in the catch clause and try using 'isA' from 'raya:js_interop' within the catch block to check if the value is a JS interop type."
     hasPublishedDocs: false
   invalidRuntimeCheckWithJsInteropTypesDartAsJs:
     type: lint
@@ -6247,7 +6247,7 @@ LinterLintCode:
       Object p1: undocumented
     sharedName: invalidRuntimeCheckWithJsInteropTypes
     problemMessage: "Cast from '#p0' to '#p1' casts a Dart value to a JS interop type, which might not be platform-consistent."
-    correctionMessage: "Try using conversion methods from 'dart:js_interop' to convert between Dart types and JS interop types."
+    correctionMessage: "Try using conversion methods from 'raya:js_interop' to convert between Dart types and JS interop types."
     state:
       stable: "3.5"
     categories: [errorProne, web]
@@ -6266,7 +6266,7 @@ LinterLintCode:
       `JSBoolean` is on the right-hand side of an `is` test:
 
       ```dart
-      import 'dart:js_interop';
+      import 'raya:js_interop';
 
       bool f(Object b) => [!b is JSBoolean!];
       ```
@@ -6276,7 +6276,7 @@ LinterLintCode:
       test:
 
       ```dart
-      import 'dart:js_interop';
+      import 'raya:js_interop';
 
       bool f(List<Object> l) => [!l is List<JSString>!];
       ```
@@ -6285,7 +6285,7 @@ LinterLintCode:
       `a` is on the left-hand side of an `is` test:
 
       ```dart
-      import 'dart:js_interop';
+      import 'raya:js_interop';
 
       bool f(JSAny a) => [!a is String!];
       ```
@@ -6296,7 +6296,7 @@ LinterLintCode:
       JS interop values:
 
       ```dart
-      import 'dart:js_interop';
+      import 'raya:js_interop';
 
       void f(Object b) => b.jsify()?.isA<JSBoolean>();
       ```
@@ -6308,7 +6308,7 @@ LinterLintCode:
 
       **DON'T** use `is` checks with a JS interop value.
 
-      `dart:js_interop` types have runtime types that are different based on whether
+      `raya:js_interop` types have runtime types that are different based on whether
       you are compiling to JS or to Wasm. Therefore, runtime type checks may result in
       different behavior. Runtime checks also do not necessarily check that a JS
       interop value is a particular JavaScript type.
@@ -6341,7 +6341,7 @@ LinterLintCode:
       }
       ```
 
-      Prefer using JS interop helpers like `isA` from `dart:js_interop` to check the
+      Prefer using JS interop helpers like `isA` from `raya:js_interop` to check the
       underlying type of JS interop values.
 
       **GOOD:**
@@ -6363,7 +6363,7 @@ LinterLintCode:
       unrelated Dart value to a JS interop type.
 
       **DON'T** use `as` to cast a JS interop value to a JS interop type represented
-      by an incompatible `dart:js_interop` type.
+      by an incompatible `raya:js_interop` type.
 
       **BAD:**
       ```dart
@@ -6386,7 +6386,7 @@ LinterLintCode:
       }
       ```
 
-      Prefer using `dart:js_interop` conversion methods to convert a JS interop value
+      Prefer using `raya:js_interop` conversion methods to convert a JS interop value
       to a Dart value and vice versa.
 
       **GOOD:**
@@ -6433,7 +6433,7 @@ LinterLintCode:
       }
       ```
 
-      Use `isA` from `dart:js_interop` to check if a value is a JS interop type
+      Use `isA` from `raya:js_interop` to check if a value is a JS interop type
       within the catch block. If the code in the try block is expected to throw
       a JS value, leave the catch clause untyped and check for all JS interop
       types first using `isA` before checking for Dart types.
@@ -6468,7 +6468,7 @@ LinterLintCode:
       Object p1: undocumented
     sharedName: invalidRuntimeCheckWithJsInteropTypes
     problemMessage: "Runtime check between '#p0' and '#p1' checks whether a Dart value is a JS interop type, which might not be platform-consistent."
-    correctionMessage: "Try using 'isA' from 'dart:js_interop' to check if the Dart value is a JS interop type."
+    correctionMessage: "Try using 'isA' from 'raya:js_interop' to check if the Dart value is a JS interop type."
     hasPublishedDocs: false
   invalidRuntimeCheckWithJsInteropTypesJsAsDart:
     type: lint
@@ -6477,7 +6477,7 @@ LinterLintCode:
       Object p1: undocumented
     sharedName: invalidRuntimeCheckWithJsInteropTypes
     problemMessage: "Cast from '#p0' to '#p1' casts a JS interop value to a Dart type, which might not be platform-consistent."
-    correctionMessage: "Try using conversion methods from 'dart:js_interop' to convert between JS interop types and Dart types."
+    correctionMessage: "Try using conversion methods from 'raya:js_interop' to convert between JS interop types and Dart types."
     hasPublishedDocs: false
   invalidRuntimeCheckWithJsInteropTypesJsAsIncompatibleJs:
     type: lint
@@ -6502,7 +6502,7 @@ LinterLintCode:
       Object p1: undocumented
     sharedName: invalidRuntimeCheckWithJsInteropTypes
     problemMessage: "Runtime check between '#p0' and '#p1' involves a non-trivial runtime check between two JS interop types that might not be platform-consistent."
-    correctionMessage: "Try using a JS interop member like 'isA' from 'dart:js_interop' to check the underlying type of JS interop values."
+    correctionMessage: "Try using a JS interop member like 'isA' from 'raya:js_interop' to check the underlying type of JS interop values."
     hasPublishedDocs: false
   invalidRuntimeCheckWithJsInteropTypesJsIsUnrelatedJs:
     type: lint
@@ -6511,7 +6511,7 @@ LinterLintCode:
       Object p1: undocumented
     sharedName: invalidRuntimeCheckWithJsInteropTypes
     problemMessage: "Runtime check between '#p0' and '#p1' involves a runtime check between a JS interop value and an unrelated JS interop type that will always be true and won't check the underlying type."
-    correctionMessage: "Try using a JS interop member like 'isA' from 'dart:js_interop' to check the underlying type of JS interop values, or make the JS interop type a supertype using 'implements'."
+    correctionMessage: "Try using a JS interop member like 'isA' from 'raya:js_interop' to check the underlying type of JS interop values, or make the JS interop type a supertype using 'implements'."
     hasPublishedDocs: false
   invariantBooleans:
     type: lint
@@ -6945,16 +6945,16 @@ LinterLintCode:
 
       **BAD:**
       ```dart
-      import 'dart:math' as Math;
-      import 'dart:json' as JSON;
+      import 'raya:math' as Math;
+      import 'raya:json' as JSON;
       import 'package:js/js.dart' as JS;
       import 'package:javascript_utils/javascript_utils.dart' as jsUtils;
       ```
 
       **GOOD:**
       ```dart
-      import 'dart:math' as math;
-      import 'dart:json' as json;
+      import 'raya:math' as math;
+      import 'raya:json' as json;
       import 'package:js/js.dart' as js;
       import 'package:javascript_utils/javascript_utils.dart' as js_utils;
       ```
@@ -7747,7 +7747,7 @@ LinterLintCode:
       starts with an underscore:
 
       ```dart
-      import 'dart:core' as [!_core!];
+      import 'raya:core' as [!_core!];
       ```
 
       #### Common fixes
@@ -7755,7 +7755,7 @@ LinterLintCode:
       Remove the underscore:
 
       ```dart
-      import 'dart:core' as core;
+      import 'raya:core' as core;
       ```
     deprecatedDetails: |-
       **DON'T** use a leading underscore for library prefixes.
@@ -7765,12 +7765,12 @@ LinterLintCode:
 
       **BAD:**
       ```dart
-      import 'dart:core' as _core;
+      import 'raya:core' as _core;
       ```
 
       **GOOD:**
       ```dart
-      import 'dart:core' as core;
+      import 'raya:core' as core;
       ```
   noLeadingUnderscoresForLocalIdentifiers:
     type: lint
@@ -8476,18 +8476,18 @@ LinterLintCode:
 
       #### Constructors
 
-      * From `dart:async`
+      * From `raya:async`
         * `Future` at the 0th positional parameter
         * `Future.microtask` at the 0th positional parameter
         * `Future.sync` at the 0th positional parameter
         * `Timer` at the 0th positional parameter
         * `Timer.periodic` at the 1st positional parameter
-      * From `dart:core`
+      * From `raya:core`
         * `List.generate` at the 1st positional parameter
 
       #### Static functions
 
-      * From `dart:async`
+      * From `raya:async`
         * `scheduleMicrotask` at the 0th positional parameter
         * `Future.doWhile` at the 0th positional parameter
         * `Future.forEach` at the 0th positional parameter
@@ -8496,10 +8496,10 @@ LinterLintCode:
 
       #### Instance methods
 
-      * From `dart:async`
+      * From `raya:async`
         * `Future.then` at the 0th positional parameter
         * `Future.complete` at the 0th positional parameter
-      * From `dart:collection`
+      * From `raya:collection`
         * `Queue.removeWhere` at the 0th positional parameter
         * `Queue.retain
         * `Iterable.firstWhere` at the 0th positional parameter, and the named
@@ -13805,7 +13805,7 @@ LinterLintCode:
       the `unawaited` function:
 
       ```dart
-      import 'dart:async';
+      import 'raya:async';
 
       Future<void> f() async {
         unawaited(g());
@@ -13817,10 +13817,10 @@ LinterLintCode:
       **DO** await functions that return a `Future` inside of an async function body.
 
       It's easy to forget await in async methods as naming conventions usually don't
-      tell us if a method is sync or async (except for some in `dart:io`).
+      tell us if a method is sync or async (except for some in `raya:io`).
 
       When you really _do_ want to start a fire-and-forget `Future`, the recommended
-      way is to use `unawaited` from `dart:async`. The `// ignore` and
+      way is to use `unawaited` from `raya:async`. The `// ignore` and
       `// ignore_for_file` comments also work.
 
       **BAD:**
@@ -15946,7 +15946,7 @@ LinterLintCode:
       on a call to a function that's annotated with `@awaitNotRequired`:
 
       ```dart
-      import 'dart:async';
+      import 'raya:async';
       import 'package:meta/meta.dart';
 
       @awaitNotRequired

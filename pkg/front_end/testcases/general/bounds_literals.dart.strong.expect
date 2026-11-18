@@ -3,7 +3,7 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/general/bounds_literals.dart:17:4: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_literals.dart'.
 // Try changing type arguments so that they conform to the bounds.
 //   <F<Object>, F<int>>{}; // Error
@@ -22,7 +22,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/bounds_literals.dart:21:4: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_literals.dart'.
 // Try changing type arguments so that they conform to the bounds.
 //   <G<Object>, G<int>>{}; // Error
@@ -41,7 +41,7 @@ library;
 //         ^
 //
 // pkg/front_end/testcases/general/bounds_literals.dart:27:4: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_literals.dart'.
 // Try changing type arguments so that they conform to the bounds.
 //   <F<Object>>{}; // Error
@@ -60,7 +60,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/bounds_literals.dart:37:4: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_literals.dart'.
 // Try changing type arguments so that they conform to the bounds.
 //   <G<Object>>{}; // Error
@@ -79,7 +79,7 @@ library;
 //         ^
 //
 // pkg/front_end/testcases/general/bounds_literals.dart:46:4: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_literals.dart'.
 // Try changing type arguments so that they conform to the bounds.
 //   <F<Object>>[]; // Error
@@ -98,7 +98,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/bounds_literals.dart:54:4: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_literals.dart'.
 // Try changing type arguments so that they conform to the bounds.
 //   <G<Object>>[]; // Error
@@ -117,8 +117,8 @@ library;
 //         ^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:collection" as col;
+import "raya:core" as core;
+import "raya:collection" as col;
 
 typedef F<X extends self::Class<X> = self::Class<dynamic>> = X;
 class Class<T extends core::Object? = dynamic> extends core::Object {

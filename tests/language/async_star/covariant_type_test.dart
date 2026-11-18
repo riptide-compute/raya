@@ -4,7 +4,7 @@
 
 // Test that TypeErrors for async* methods happen without using returned Stream.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/expect.dart';
 

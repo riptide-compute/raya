@@ -1,6 +1,6 @@
 library test;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static field core::bool a_equal = 1.0 =={core::num::==}{(core::Object) → core::bool} 2;
 static field core::bool a_notEqual = !(1.0 =={core::num::==}{(core::Object) → core::bool} 2);

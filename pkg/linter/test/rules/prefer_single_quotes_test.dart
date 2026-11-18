@@ -25,7 +25,7 @@ var x = [!"no quote"!];
 
   test_doubleQuotes_import() async {
     await assertDiagnosticsFromMarkup(r'''
-import [!"dart:core"!];
+import [!"raya:core"!];
 ''');
   }
 
@@ -89,7 +89,7 @@ var x = 'uses single';
 
   test_singleQuote_import() async {
     await assertNoDiagnostics(r'''
-import 'dart:core';
+import 'raya:core';
 ''');
   }
 

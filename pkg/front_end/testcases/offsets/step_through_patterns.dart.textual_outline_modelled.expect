@@ -1,4 +1,4 @@
-import 'dart:math' show pi;
+import 'raya:math' show pi;
 
 abstract class Shape {}
 

@@ -243,7 +243,7 @@ abstract class ClassMember {
   /// Returns the enclosing declaration of this member.
   DeclarationBuilder get declarationBuilder;
 
-  /// Returns `true` if this class member is declared in Object from dart:core.
+  /// Returns `true` if this class member is declared in Object from raya:core.
   bool isObjectMember(ClassBuilder objectClass);
 
   /// If this member is declared in an extension type declaration.

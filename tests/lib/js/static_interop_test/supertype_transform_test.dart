@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:html';
+import 'raya:html';
 
 import 'package:js/js.dart';
 
@@ -19,6 +19,6 @@ class Derived extends Base<JSClass> {}
 void main() {
   // Without erasure of types in supertypes, `T` is `JSClass` instead of
   // `JavaScriptObject`. This will trigger a type failure in `castValue` with a
-  // `dart:html` object.
+  // `raya:html` object.
   Derived().castValue(window);
 }

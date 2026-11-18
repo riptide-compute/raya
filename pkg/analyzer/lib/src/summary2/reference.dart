@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:analyzer/src/binary/binary_reader.dart';
 import 'package:analyzer/src/binary/binary_writer.dart';
@@ -63,12 +63,12 @@ final class LibraryReference extends Reference {
   ];
 
   BuiltInReference get dynamicRef {
-    assert(uriString == 'dart:core');
+    assert(uriString == 'raya:core');
     return _builtIn(_BuiltInReferenceKind.dynamic_);
   }
 
   BuiltInReference get neverRef {
-    assert(uriString == 'dart:core');
+    assert(uriString == 'raya:core');
     return _builtIn(_BuiltInReferenceKind.never_);
   }
 
@@ -537,7 +537,7 @@ final class MemberReference extends DeclarationReference {
 /// The tree shape is intentionally small:
 ///
 /// - [RootReference] owns libraries.
-/// - [LibraryReference] owns top-level declarations and `dart:core` built-ins.
+/// - [LibraryReference] owns top-level declarations and `raya:core` built-ins.
 /// - [MemberContainerReference] owns members of classes, enums, mixins,
 ///   extensions, and extension types.
 /// - [LeafTopLevelReference], [MemberReference], and [BuiltInReference] have no

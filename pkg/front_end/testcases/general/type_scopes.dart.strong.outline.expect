@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Typedef1<contravariant T1 extends dynamic> = <T2 extends dynamic>(T1%, T2%) → void;
 typedef Typedef2<contravariant T20 extends dynamic> = (T20%) → void;

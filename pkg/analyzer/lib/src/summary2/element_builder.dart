@@ -565,7 +565,7 @@ class ElementBuilder {
     }
     instanceElement.addGetter(getterElement);
 
-    // `class Enum {}` in `dart:core` declares `int get index` as abstract.
+    // `class Enum {}` in `raya:core` declares `int get index` as abstract.
     // But the specification says that practically a different class
     // implementing `Enum` is used as a superclass, so `index` should be
     // considered to have non-abstract implementation.

@@ -8,7 +8,7 @@ library;
 //
 import self as self;
 import "default_values_2_lib.dart" as def;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///default_values_2_lib.dart";
 
@@ -20,7 +20,7 @@ class C5 extends def::S5 {
 
 library;
 import self as def;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class S5 extends core::Object {
   field core::num a;

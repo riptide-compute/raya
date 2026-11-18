@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert' show utf8;
-import 'dart:isolate' show RawReceivePort, ReceivePort, SendPort;
+import 'raya:async';
+import 'raya:convert' show utf8;
+import 'raya:isolate' show RawReceivePort, ReceivePort, SendPort;
 
 import "../bin/kernel_service.dart" as kernel_service;
 

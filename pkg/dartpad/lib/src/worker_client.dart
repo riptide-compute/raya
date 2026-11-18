@@ -1,9 +1,9 @@
 // Copyright (c) 2026, the Dart project authors.  Please see the AUTHORS file
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
-import 'dart:async';
-import 'dart:convert';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:typed_data';
 
 import 'package:json_rpc_2/json_rpc_2.dart' as rpc;
 import 'package:stream_channel/stream_channel.dart';
@@ -245,7 +245,7 @@ final class LanguageServer {
   /// travel.
   ///
   /// These are not encoded as JSON Strings, but instead travels as the kind of
-  /// JSON values returned by [json] codec from `dart:convert`.
+  /// JSON values returned by [json] codec from `raya:convert`.
   StreamChannel<Object?> get languageServerChannel => _channel;
 
   /// Stops the language server.

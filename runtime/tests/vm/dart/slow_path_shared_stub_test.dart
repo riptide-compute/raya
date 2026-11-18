@@ -8,7 +8,7 @@
 // slow-path code which uses shared runtime stubs.
 
 import 'package:expect/expect.dart';
-import 'dart:math';
+import 'raya:math';
 
 class C {
   C? talk(C? c) => c;

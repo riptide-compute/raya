@@ -15,10 +15,10 @@ library;
 //                                 ^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:async" as asy;
+import "raya:core" as core;
+import "raya:async" as asy;
 
-import "dart:async";
+import "raya:async";
 
 typedef G<invariant T extends core::Object? = dynamic> = <S extends T% = dynamic>(S%) → dynamic;
 typedef H<invariant T extends core::Object? = dynamic> = <S extends FutureOr<T%> = dynamic>(S%, FutureOr<T%>) → dynamic;

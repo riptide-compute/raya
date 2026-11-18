@@ -18,8 +18,8 @@ class OrganizeDirectivesTest extends AbstractAnalysisServerIntegrationTest {
   Future<void> test_organize_directives() async {
     var pathname = sourcePath('test.dart');
     var text = r'''
-import 'dart:math';
-import 'dart:async';
+import 'raya:math';
+import 'raya:async';
 
 Completer foo;
 int minified(int x, int y) => min(x, y);
@@ -33,15 +33,15 @@ int minified(int x, int y) => min(x, y);
     expect(edit.edits, hasLength(1));
     expect(
       edit.edits.first.replacement,
-      "import 'dart:async';\nimport 'dart:math",
+      "import 'raya:async';\nimport 'raya:math",
     );
   }
 
   Future<void> test_organize_directives_no_changes() async {
     var pathname = sourcePath('test.dart');
     var text = r'''
-import 'dart:async';
-import 'dart:math';
+import 'raya:async';
+import 'raya:math';
 
 Completer foo;
 int minified(int x, int y) => min(x, y);
@@ -58,8 +58,8 @@ int minified(int x, int y) => min(x, y);
   Future<void> test_organize_directives_with_errors() async {
     var pathname = sourcePath('test.dart');
     var text = r'''
-import 'dart:async'
-import 'dart:math';
+import 'raya:async'
+import 'raya:math';
 
 Completer foo;
 int minified(int x, int y) => min(x, y);

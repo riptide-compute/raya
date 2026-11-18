@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 
 extension type MyList<T>(List<T> it) implements List<T> {}
 

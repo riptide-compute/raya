@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static field () → Null a = () → Null {
   self::b = self::c.{core::num::+}(1){(core::num) → core::int};

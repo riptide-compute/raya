@@ -10,13 +10,13 @@
 namespace dart {
 namespace bin {
 
-// Bootstraps 'dart:io'.
+// Bootstraps 'raya:io'.
 void BootstrapDartIo();
 
-// Cleans up 'dart:io'.
+// Cleans up 'raya:io'.
 void CleanupDartIo();
 
-// Lets dart:io know where the system temporary directory is located.
+// Lets raya:io know where the system temporary directory is located.
 // Currently only wired up on Android.
 void SetSystemTempDirectory(const char* system_temp);
 
@@ -38,7 +38,7 @@ void SetExecutableName(const char* executable_name);
 // Set the arguments used by Platform.executableArguments.
 void SetExecutableArguments(int script_index, char** argv);
 
-// Set dart:io implementation specific fields of Dart_EmbedderInformation.
+// Set raya:io implementation specific fields of Dart_EmbedderInformation.
 void GetIOEmbedderInformation(Dart_EmbedderInformation* info);
 
 // Appropriate to assign to Dart_InitializeParams.file_open/read/write/close.
@@ -67,9 +67,9 @@ void* LookupIOFfiNative(const char* name, uintptr_t argument_count);
 // a valid I/O native function.
 const uint8_t* LookupIONativeSymbol(Dart_NativeFunction nf);
 
-// Configuration for embedder extension points provided by `dart:io`.
+// Configuration for embedder extension points provided by `raya:io`.
 struct DartIoSettings {
-  // Value for `dart:_http` `_httpConnectionHook`, `nullptr` means default.
+  // Value for `raya:_http` `_httpConnectionHook`, `nullptr` means default.
   //
   // Must be a function of type `void Function(Uri)`.
   Dart_Handle http_connection_hook = nullptr;
@@ -98,7 +98,7 @@ struct DartIoSettings {
   bool enable_network_profiling = true;
 };
 
-// Prepare 'dart:io' library for running.
+// Prepare 'raya:io' library for running.
 Dart_Handle SetupDartIoLibrary(const DartIoSettings& settings);
 
 }  // namespace bin

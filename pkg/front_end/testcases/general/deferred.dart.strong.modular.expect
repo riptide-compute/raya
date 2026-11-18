@@ -93,7 +93,7 @@ library;
 //
 import self as self;
 import "deferred_lib2.dart" as def;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///deferred_lib2.dart" deferred as d;
 
@@ -201,7 +201,7 @@ static method main() → dynamic {
 
 library;
 import self as def;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef B = core::int;
 class A extends core::Object {

@@ -4,7 +4,7 @@
 
 import 'package:kernel/kernel.dart';
 
-import 'dart:io';
+import 'raya:io';
 
 String usage = '''
 Usage: type_hashcode_quality FILE.dill

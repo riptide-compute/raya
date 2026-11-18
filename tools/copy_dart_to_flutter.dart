@@ -20,9 +20,9 @@
 // export LOCAL_DART_SDK='/Users/me/path/to/dart-sdk/sdk'
 // export LOCAL_FLUTTER_SDK='/Users/me/path/to/flutter'
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:path/path.dart' as path;

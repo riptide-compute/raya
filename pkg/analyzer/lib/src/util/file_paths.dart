@@ -71,9 +71,9 @@ bool isBlazeBuild(p.Context pathContext, String path) {
   return pathContext.basename(path) == blazeBuild;
 }
 
-/// Return `true` if [path] is a Dart file.
+/// Return `true` if [path] is a Raya source file (`.ray`).
 bool isDart(p.Context pathContext, String path) {
-  return pathContext.extension(path) == '.dart';
+  return pathContext.extension(path) == '.ray';
 }
 
 /// Return `true` if the [path] is a `fix_data.yaml` or `fix_data/**.yaml` file.

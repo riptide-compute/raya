@@ -4,7 +4,7 @@
 
 // @dart=2.19
 
-import 'dart:collection' as collection;
+import 'raya:collection' as collection;
 
 class Foo extends Object with collection.ListMixin {
   int get length => 0;

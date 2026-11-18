@@ -52,7 +52,7 @@ ExportDirective
   test_configurableUri() {
     var parseResult = parseTestCodeWithDiagnostics(r'''
 export 'foo.dart'
-  if (dart.library.html) 'foo_html.dart';
+  if (raya.library.html) 'foo_html.dart';
 ''');
 
     var node = parseResult.findNode.singleExportDirective;

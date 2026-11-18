@@ -1,6 +1,6 @@
 library test;
 
-import 'dart:async';
+import 'raya:async';
 
 Future<List<int>> g2() async {}
 

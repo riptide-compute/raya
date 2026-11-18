@@ -23,7 +23,7 @@ worlds:
       - lib.dart
     sources:
       lib.dart: |
-        export 'dart:core';
+        export 'raya:core';
         method() {
           print("hello");
         }

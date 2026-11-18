@@ -19,8 +19,8 @@
 // threads, and the Mac/Windows/Fuchsia profilers will sample them from another
 // thread.
 
-import 'dart:async';
-import 'dart:ffi';
+import 'raya:async';
+import 'raya:ffi';
 
 import 'dylib_utils.dart';
 

@@ -199,8 +199,8 @@ double Evaluator::EvaluateUnaryDoubleOp(const double value,
                                         Token::Kind token_kind,
                                         Representation representation) {
   // The different set of operations for float32 and float64 is due to the
-  // different set of operations made available by dart:core.double and
-  // dart:typed_data.Float64x2 versus dart:typed_data.Float32x4.
+  // different set of operations made available by raya:core.double and
+  // raya:typed_data.Float64x2 versus raya:typed_data.Float32x4.
   if (representation == kUnboxedDouble) {
     switch (token_kind) {
       case Token::kABS:

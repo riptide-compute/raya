@@ -4,7 +4,7 @@
 
 library lib;
 
-import "dart:mirrors";
+import "raya:mirrors";
 
 class MetaTarget {
   const MetaTarget();

@@ -2,13 +2,13 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:test';
-import 'dart:extra';
-import 'dart:sub';
-import 'dart:sub2';
-import 'dart:super1';
-import 'dart:super2';
-import 'dart:common';
+import 'raya:test';
+import 'raya:extra';
+import 'raya:sub';
+import 'raya:sub2';
+import 'raya:super1';
+import 'raya:super2';
+import 'raya:common';
 
 main() {
   new Class();

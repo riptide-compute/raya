@@ -6,7 +6,7 @@
 // VMOptions=--optimization-counter-threshold=10 --no-background-compilation
 
 import "package:expect/expect.dart";
-import "dart:typed_data";
+import "raya:typed_data";
 
 class A {
   var x, y;

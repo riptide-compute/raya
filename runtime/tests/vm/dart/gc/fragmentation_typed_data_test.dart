@@ -17,8 +17,8 @@
 // VMOptions=--scavenger_tasks=2
 // VMOptions=--dontneed_on_sweep
 
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:io';
+import 'raya:typed_data';
 
 main() {
   // We have less memory available on the Android testing devices, and if we

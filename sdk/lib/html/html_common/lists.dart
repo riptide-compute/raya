@@ -64,7 +64,7 @@ class Lists {
 }
 
 /**
- * For accessing underlying node lists, for dart:js interop.
+ * For accessing underlying node lists, for raya:js interop.
  */
 abstract class NodeListWrapper {
   List<Node> get rawList;

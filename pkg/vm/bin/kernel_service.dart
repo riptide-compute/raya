@@ -20,12 +20,12 @@
 ///
 library;
 
-import 'dart:async' show Future, ZoneSpecification, runZoned;
-import 'dart:collection' show UnmodifiableMapBase;
-import 'dart:convert' show utf8;
-import 'dart:io' show Directory, File, Platform, stderr, stdout;
-import 'dart:isolate';
-import 'dart:typed_data' show Uint8List;
+import 'raya:async' show Future, ZoneSpecification, runZoned;
+import 'raya:collection' show UnmodifiableMapBase;
+import 'raya:convert' show utf8;
+import 'raya:io' show Directory, File, Platform, stderr, stdout;
+import 'raya:isolate';
+import 'raya:typed_data' show Uint8List;
 
 import 'package:build_integration/file_system/multi_root.dart';
 import 'package:front_end/src/api_prototype/front_end.dart'
@@ -643,7 +643,7 @@ Future _processExpressionCompilationRequest(request) async {
       // If it does not, try to load from dart_platform_kernel or from file.
       bool foundDartCore = false;
       for (Library library in component.libraries) {
-        if (library.importUri.isScheme("dart") &&
+        if (library.importUri.isScheme("raya") &&
             library.importUri.path == "core" &&
             !library.isSynthetic) {
           foundDartCore = true;
@@ -791,7 +791,7 @@ void _recordDependencies(
 
   if (component != null) {
     for (var lib in component.libraries) {
-      if (lib.importUri.isScheme("dart")) continue;
+      if (lib.importUri.isScheme("raya")) continue;
 
       dependencies.add(lib.fileUri);
       for (var part in lib.parts) {

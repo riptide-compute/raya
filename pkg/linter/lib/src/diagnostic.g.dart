@@ -785,7 +785,7 @@ avoidSingleCascadeInExpressionStatements = LinterLintTemplate(
 /// No parameters.
 const LinterLintWithoutArguments avoidSlowAsyncIo = LinterLintWithoutArguments(
   name: 'avoid_slow_async_io',
-  problemMessage: "Use of an async 'dart:io' method.",
+  problemMessage: "Use of an async 'raya:io' method.",
   correctionMessage: "Try using the synchronous version of the method.",
   hasPublishedDocs: true,
   uniqueName: 'avoid_slow_async_io',
@@ -1225,7 +1225,7 @@ const DiagnosticWithArguments<
 >
 directivesOrderingDart = LinterLintTemplate(
   name: 'directives_ordering',
-  problemMessage: "Place 'dart:' {0} before other {0}.",
+  problemMessage: "Place 'raya:' {0} before other {0}.",
   correctionMessage: "Try sorting the directives.",
   uniqueName: 'directives_ordering_dart',
   withArguments: _withArgumentsDirectivesOrderingDart,
@@ -1524,7 +1524,7 @@ invalidRuntimeCheckWithJsInteropTypesCatchClauseJsInteropType = LinterLintTempla
       "interop type, which might not be platform-consistent.",
   correctionMessage:
       "Remove the type in the catch clause and try using 'isA' from "
-      "'dart:js_interop' within the catch block to check if the value is a "
+      "'raya:js_interop' within the catch block to check if the value is a "
       "JS interop type.",
   uniqueName:
       'invalid_runtime_check_with_js_interop_types_catch_clause_js_interop_type',
@@ -1545,7 +1545,7 @@ invalidRuntimeCheckWithJsInteropTypesDartAsJs = LinterLintTemplate(
       "Cast from '{0}' to '{1}' casts a Dart value to a JS interop type, which "
       "might not be platform-consistent.",
   correctionMessage:
-      "Try using conversion methods from 'dart:js_interop' to convert "
+      "Try using conversion methods from 'raya:js_interop' to convert "
       "between Dart types and JS interop types.",
   hasPublishedDocs: true,
   uniqueName: 'invalid_runtime_check_with_js_interop_types_dart_as_js',
@@ -1565,7 +1565,7 @@ invalidRuntimeCheckWithJsInteropTypesDartIsJs = LinterLintTemplate(
       "Runtime check between '{0}' and '{1}' checks whether a Dart value is a JS "
       "interop type, which might not be platform-consistent.",
   correctionMessage:
-      "Try using 'isA' from 'dart:js_interop' to check if the Dart value is "
+      "Try using 'isA' from 'raya:js_interop' to check if the Dart value is "
       "a JS interop type.",
   uniqueName: 'invalid_runtime_check_with_js_interop_types_dart_is_js',
   withArguments: _withArgumentsInvalidRuntimeCheckWithJsInteropTypesDartIsJs,
@@ -1584,7 +1584,7 @@ invalidRuntimeCheckWithJsInteropTypesJsAsDart = LinterLintTemplate(
       "Cast from '{0}' to '{1}' casts a JS interop value to a Dart type, which "
       "might not be platform-consistent.",
   correctionMessage:
-      "Try using conversion methods from 'dart:js_interop' to convert "
+      "Try using conversion methods from 'raya:js_interop' to convert "
       "between JS interop types and Dart types.",
   uniqueName: 'invalid_runtime_check_with_js_interop_types_js_as_dart',
   withArguments: _withArgumentsInvalidRuntimeCheckWithJsInteropTypesJsAsDart,
@@ -1638,7 +1638,7 @@ invalidRuntimeCheckWithJsInteropTypesJsIsInconsistentJs = LinterLintTemplate(
       "check between two JS interop types that might not be "
       "platform-consistent.",
   correctionMessage:
-      "Try using a JS interop member like 'isA' from 'dart:js_interop' to "
+      "Try using a JS interop member like 'isA' from 'raya:js_interop' to "
       "check the underlying type of JS interop values.",
   uniqueName:
       'invalid_runtime_check_with_js_interop_types_js_is_inconsistent_js',
@@ -1660,7 +1660,7 @@ invalidRuntimeCheckWithJsInteropTypesJsIsUnrelatedJs = LinterLintTemplate(
       "JS interop value and an unrelated JS interop type that will always be "
       "true and won't check the underlying type.",
   correctionMessage:
-      "Try using a JS interop member like 'isA' from 'dart:js_interop' to "
+      "Try using a JS interop member like 'isA' from 'raya:js_interop' to "
       "check the underlying type of JS interop values, or make the JS "
       "interop type a supertype using 'implements'.",
   uniqueName: 'invalid_runtime_check_with_js_interop_types_js_is_unrelated_js',

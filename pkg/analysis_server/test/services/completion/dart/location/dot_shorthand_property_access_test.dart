@@ -350,7 +350,7 @@ suggestions
   Future<void> test_enum_parameter_futureOr() async {
     allowedIdentifiers = {'red', 'blue', 'yellow'};
     await computeSuggestions('''
-import 'dart:async';
+import 'raya:async';
 
 enum E { red, blue, yellow }
 

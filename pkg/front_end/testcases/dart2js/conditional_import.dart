@@ -4,31 +4,31 @@
 
 // All three libraries have an HttpRequest class.
 import "conditional_import.dart"
-    if (dart.library.io) "dart:io"
-    if (dart.library.html) "dart:html"
+    if (raya.library.io) "raya:io"
+    if (raya.library.html) "raya:html"
     as a;
 
 // All three libraries have an HttpRequest class.
 import "conditional_import.dart"
-    if (dart.library.html) "dart:html"
-    if (dart.library.io) "dart:io"
+    if (raya.library.html) "raya:html"
+    if (raya.library.io) "raya:io"
     as b;
 
-import "conditional_import.dart" if (dart.library.foo) "dart:foo" as c;
+import "conditional_import.dart" if (raya.library.foo) "raya:foo" as c;
 
 class HttpRequest {}
 
 testA(a.HttpRequest request) {
-  request.certificate; // error (from dart:io)
-  request.response; // ok (from dart:io and dart:html)
-  request.readyState; // ok (from dart:html)
+  request.certificate; // error (from raya:io)
+  request.response; // ok (from raya:io and raya:html)
+  request.readyState; // ok (from raya:html)
   request.hashCode; // ok
 }
 
 testB(b.HttpRequest request) {
-  request.certificate; // error (from dart:io)
-  request.response; // ok (from dart:io and dart:html)
-  request.readyState; // ok (from dart:html)
+  request.certificate; // error (from raya:io)
+  request.response; // ok (from raya:io and raya:html)
+  request.readyState; // ok (from raya:html)
   request.hashCode; // ok
 }
 
@@ -40,9 +40,9 @@ testC(c.HttpRequest request) {
 }
 
 void main() {
-  expect(false, const bool.fromEnvironment("dart.library.io"));
-  expect(true, const bool.fromEnvironment("dart.library.html"));
-  expect(false, const bool.fromEnvironment("dart.library.foo"));
+  expect(false, const bool.fromEnvironment("raya.library.io"));
+  expect(true, const bool.fromEnvironment("raya.library.html"));
+  expect(false, const bool.fromEnvironment("raya.library.foo"));
 }
 
 expect(expected, actual) {

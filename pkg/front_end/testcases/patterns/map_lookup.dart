@@ -4,7 +4,7 @@
 
 // Derived from co19/LanguageFeatures/Patterns/invocation_keys_A08_t01.dart
 
-import "dart:collection";
+import "raya:collection";
 
 bool get hasUnsoundNullSafety => const <Null>[] is List<Object>;
 

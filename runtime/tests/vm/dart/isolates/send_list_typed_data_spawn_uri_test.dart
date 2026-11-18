@@ -7,10 +7,10 @@
 
 // VMOptions=--pointer_cage=false
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:isolate';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:typed_data';
 
 import 'package:expect/async_helper.dart';
 

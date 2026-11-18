@@ -11719,7 +11719,7 @@ const DiagnosticWithoutArguments multipleWithClauses =
     );
 
 /// Parameters:
-/// Type type: the type that should be a valid dart:ffi native type.
+/// Type type: the type that should be a valid raya:ffi native type.
 /// String functionName: the name of the function whose invocation depends on
 ///                      this relationship
 const DiagnosticWithArguments<
@@ -11731,10 +11731,10 @@ const DiagnosticWithArguments<
 mustBeANativeFunctionType = DiagnosticWithArguments(
   name: 'must_be_a_native_function_type',
   problemMessage:
-      "The type '{0}' given to '{1}' must be a valid 'dart:ffi' native function "
+      "The type '{0}' given to '{1}' must be a valid 'raya:ffi' native function "
       "type.",
   correctionMessage:
-      "Try changing the type to only use members for 'dart:ffi'.",
+      "Try changing the type to only use members for 'raya:ffi'.",
   hasPublishedDocs: true,
   type: DiagnosticType.COMPILE_TIME_ERROR,
   uniqueName: 'must_be_a_native_function_type',
@@ -12904,7 +12904,7 @@ const DiagnosticWithoutArguments nonIdentifierLibraryName =
     );
 
 /// Parameters:
-/// Type type: the type that should be a valid dart:ffi native type.
+/// Type type: the type that should be a valid raya:ffi native type.
 const DiagnosticWithArguments<
   LocatableDiagnostic Function({required DartType type})
 >
@@ -17995,7 +17995,7 @@ useOfNativeExtension = DiagnosticWithoutArgumentsImpl(
   name: 'use_of_native_extension',
   problemMessage:
       "Dart native extensions are deprecated and aren't available in Dart 2.15.",
-  correctionMessage: "Try using dart:ffi for C interop.",
+  correctionMessage: "Try using raya:ffi for C interop.",
   hasPublishedDocs: true,
   type: DiagnosticType.COMPILE_TIME_ERROR,
   uniqueName: 'use_of_native_extension',

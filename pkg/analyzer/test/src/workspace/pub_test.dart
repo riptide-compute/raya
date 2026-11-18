@@ -115,7 +115,7 @@ class PackageBuildFileUriResolverTest with ResourceProviderMixin {
   }
 
   void test_resolveAbsolute_notFileUri_dartUri() {
-    var uri = Uri.parse('dart:core');
+    var uri = Uri.parse('raya:core');
     var source = resolver.resolveAbsolute(uri);
     expect(source, isNull);
   }
@@ -174,7 +174,7 @@ class PackageBuildPackageUriResolverTest with ResourceProviderMixin {
 
   void test_resolveAbsolute_null_notPackage() {
     _addResources(['/workspace/.dart_tool/build/generated']);
-    var source = resolver.resolveAbsolute(Uri.parse('dart:async'));
+    var source = resolver.resolveAbsolute(Uri.parse('raya:async'));
     expect(source, isNull);
   }
 

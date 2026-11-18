@@ -43,12 +43,12 @@ void test() {}
 
   Future<void> test_futureOr() async {
     await resolveTestCode('''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<void> test()^ async {}
 ''');
     await assertHasAssist('''
-import 'dart:async';
+import 'raya:async';
 
 void test() {}
 ''');
@@ -56,12 +56,12 @@ void test() {}
 
   Future<void> test_futureOr_futureOr() async {
     await resolveTestCode('''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<int> test() async ^=> test();
 ''');
     await assertHasAssist('''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<int> test() => test();
 ''');
@@ -69,14 +69,14 @@ FutureOr<int> test() => test();
 
   Future<void> test_method() async {
     await resolveTestCode('''
-import 'dart:async';
+import 'raya:async';
 
 class A {
   FutureOr<void> t^est() async {}
 }
 ''');
     await assertHasAssist('''
-import 'dart:async';
+import 'raya:async';
 
 class A {
   void test() {}

@@ -1,7 +1,7 @@
 // Copyright (c) 2024, the Dart project authors.  Please see the AUTHORS file
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 // This test checks that AOT compiler tries to keep loop blocks together and
 // sinks cold code to the end of the function.

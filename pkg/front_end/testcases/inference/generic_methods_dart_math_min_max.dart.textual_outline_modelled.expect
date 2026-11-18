@@ -1,6 +1,6 @@
 library test;
 
-import 'dart:math';
+import 'raya:math';
 
 f() {}
 

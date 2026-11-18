@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 // Based on (as in mostly a copy from) the _IntervalListBuilder in
 // package:kernel/class_hierarchy.dart.

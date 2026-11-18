@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
-import 'dart:math';
+import 'raya:io';
+import 'raya:math';
 
 import 'package:code_assets/code_assets.dart';
 import 'package:dart2native/dart2native_macho.dart' show pipeStream;
@@ -355,8 +355,8 @@ void defineCompileTests() {
     () async {
       final p = project(
         mainSrc: '''
-          import "dart:developer";
-          import "dart:isolate";
+          import "raya:developer";
+          import "raya:isolate";
           void main() {
               final id = Service.getIsolateId(Isolate.current)?? "NA";
           }
@@ -430,7 +430,7 @@ void defineCompileTests() {
     test('Compile and run aot snapshot - $sanitizer', () async {
       final p = project(
         mainSrc:
-            'void main() { print(const String.fromEnvironment("dart.vm.$sanitizer")); }',
+            'void main() { print(const String.fromEnvironment("raya.vm.$sanitizer")); }',
       );
       final inFile = path.canonicalize(
         path.join(p.dirPath, p.relativeFilePath),
@@ -633,7 +633,7 @@ void main() {
   test('Compile and run exe with DART_VM_OPTIONS', () async {
     final p = project(
       mainSrc: '''
-    import 'dart:math';
+    import 'raya:math';
     void main() {
       print(Random().nextInt(1000));
     }''',
@@ -685,7 +685,7 @@ void main() {
     () async {
       final p = project(
         mainSrc: '''
-        import 'dart:io';
+        import 'raya:io';
 
         void main() {
           print(Platform.executableArguments);

@@ -9,7 +9,7 @@
 // than `dart compile aot-snapshot`, because the test bots do not build the
 // full SDK (gen_kernel_aot.dart.snapshot).
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 import 'package:path/path.dart' as path;

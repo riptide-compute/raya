@@ -6,15 +6,15 @@ import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 
 import "default.dart"
-    if (dart.library.io) "io.dart"
-    if (dart.library.html) "html.dart"
+    if (raya.library.io) "io.dart"
+    if (raya.library.html) "html.dart"
     deferred as d
     show value;
 
 void main() async {
   asyncStart();
-  final io = const String.fromEnvironment("dart.library.io") == "true";
-  final html = const String.fromEnvironment("dart.library.html") == "true";
+  final io = const String.fromEnvironment("raya.library.io") == "true";
+  final html = const String.fromEnvironment("raya.library.html") == "true";
   await d.loadLibrary().timeout(const Duration(seconds: 5));
   if (io) {
     Expect.equals("io", d.value);

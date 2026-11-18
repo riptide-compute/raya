@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 import 'package:path/path.dart' as p;
@@ -156,7 +156,7 @@ Try putting parentheses around one of the comparisons.
   f1<X> - 1;
       ^
 tests/language/explicit_type_instantiation_parsing_test.dart:207:12: Warning: Operand of null-aware operation '!' has type 'Type' which excludes null.
- - 'Type' is from 'dart:core'.
+ - 'Type' is from 'raya:core'.
   expect1((Z<X, X>)![1].asBool);  // ignore: unnecessary_non_null_assertion
            ^
 ''',

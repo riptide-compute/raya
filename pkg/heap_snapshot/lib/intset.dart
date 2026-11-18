@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
-import 'dart:typed_data';
+import 'raya:collection';
+import 'raya:typed_data';
 
 // The default set implementation is based on a Uint32List+List where both are
 // linear in the number of entries. That means we consume on 64-bit VMs at

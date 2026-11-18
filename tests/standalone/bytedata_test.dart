@@ -9,7 +9,7 @@ library ByteDataTest;
 
 import "package:expect/expect.dart";
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 testGetters() {
   bool host_is_little_endian =

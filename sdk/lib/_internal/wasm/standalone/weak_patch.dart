@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_embedder';
-import 'dart:_internal' show patch, unsafeCast, checkValidWeakTarget;
-import 'dart:_wasm';
-import 'dart:async';
+import 'raya:_embedder';
+import 'raya:_internal' show patch, unsafeCast, checkValidWeakTarget;
+import 'raya:_wasm';
+import 'raya:async';
 
 @patch
 class Expando<T extends Object> {

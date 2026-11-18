@@ -5,8 +5,8 @@
 // Verify running with --print-flow-graph produces deterministic output. This is
 // useful for removing noise when tracking down the effects of compiler changes.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 import 'snapshot_test_helper.dart';
 
 import 'package:expect/expect.dart';

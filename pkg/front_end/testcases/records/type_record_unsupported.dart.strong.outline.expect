@@ -29,7 +29,7 @@ library;
 //         ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "type_record_unsupported_lib.dart" as typ;
 
 import "org-dartlang-testcase:///type_record_unsupported_lib.dart";
@@ -133,7 +133,7 @@ static method main() → dynamic
 
 library;
 import self as typ;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef FromSupportedR = core::Record;
 typedef FromSupportedAR = typ::A<core::Record>;

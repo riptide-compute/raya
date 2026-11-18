@@ -4,7 +4,7 @@
 
 library test.library_imports_prefixed_show_hide;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

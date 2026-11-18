@@ -4,8 +4,8 @@
 
 import "native_testing.dart";
 
-import 'dart:_js_helper' show setNativeSubclassDispatchRecord;
-import 'dart:_interceptors' show findInterceptorForType;
+import 'raya:_js_helper' show setNativeSubclassDispatchRecord;
+import 'raya:_interceptors' show findInterceptorForType;
 
 // Test that subclasses of native classes can be defined by setting the dispatch
 // record.

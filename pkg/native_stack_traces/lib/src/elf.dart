@@ -4,7 +4,7 @@
 
 // ignore_for_file: constant_identifier_names
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'constants.dart' as constants;
 import 'dwarf_container.dart';

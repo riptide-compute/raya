@@ -1,4 +1,4 @@
-export 'dart:core' show print;
-import 'dart:developer' show UserTag;
+export 'raya:core' show print;
+import 'raya:developer' show UserTag;
 
 main() {}

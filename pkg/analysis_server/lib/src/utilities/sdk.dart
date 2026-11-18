@@ -8,7 +8,7 @@
 /// These are copied from the dartdev package's 'lib/src/sdk.dart'.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:analyzer/src/util/platform_info.dart';
 import 'package:path/path.dart' as path;

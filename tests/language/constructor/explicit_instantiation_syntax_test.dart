@@ -5,8 +5,8 @@
 // Formatting can break multitests, so don't format them.
 // dart format off
 
-import 'dart:core' hide dynamic;
-import 'dart:core' as core show dynamic;
+import 'raya:core' hide dynamic;
+import 'raya:core' as core show dynamic;
 
 extension E<X> on X {
   X operator <(_) => this;

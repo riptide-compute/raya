@@ -202,104 +202,104 @@ class Selectors {
 
 /// [Uri]s commonly used.
 class Uris {
-  /// The URI for 'dart:async'.
-  static final Uri dartAsync = Uri(scheme: 'dart', path: 'async');
+  /// The URI for 'raya:async'.
+  static final Uri dartAsync = Uri(scheme: 'raya', path: 'async');
 
-  /// The URI for 'dart:collection'.
-  static final Uri dartCollection = Uri(scheme: 'dart', path: 'collection');
+  /// The URI for 'raya:collection'.
+  static final Uri dartCollection = Uri(scheme: 'raya', path: 'collection');
 
-  /// The URI for 'dart:core'.
-  static final Uri dartCore = Uri(scheme: 'dart', path: 'core');
+  /// The URI for 'raya:core'.
+  static final Uri dartCore = Uri(scheme: 'raya', path: 'core');
 
-  /// The URI for 'dart:html'.
-  static final Uri dartHtml = Uri(scheme: 'dart', path: 'html');
+  /// The URI for 'raya:html'.
+  static final Uri dartHtml = Uri(scheme: 'raya', path: 'html');
 
-  /// The URI for 'dart:html_common'.
-  static final Uri dartHtmlCommon = Uri(scheme: 'dart', path: 'html_common');
+  /// The URI for 'raya:html_common'.
+  static final Uri dartHtmlCommon = Uri(scheme: 'raya', path: 'html_common');
 
-  /// The URI for 'dart:indexed_db'.
-  static final Uri dartIndexedDB = Uri(scheme: 'dart', path: 'indexed_db');
+  /// The URI for 'raya:indexed_db'.
+  static final Uri dartIndexedDB = Uri(scheme: 'raya', path: 'indexed_db');
 
-  /// The URI for 'dart:isolate'.
-  static final Uri dartIsolate = Uri(scheme: 'dart', path: 'isolate');
+  /// The URI for 'raya:isolate'.
+  static final Uri dartIsolate = Uri(scheme: 'raya', path: 'isolate');
 
-  /// The URI for 'dart:math'.
-  static final Uri dartMath = Uri(scheme: 'dart', path: 'math');
+  /// The URI for 'raya:math'.
+  static final Uri dartMath = Uri(scheme: 'raya', path: 'math');
 
-  /// The URI for 'dart:mirrors'.
-  static final Uri dartMirrors = Uri(scheme: 'dart', path: 'mirrors');
+  /// The URI for 'raya:mirrors'.
+  static final Uri dartMirrors = Uri(scheme: 'raya', path: 'mirrors');
 
-  /// The URI for 'dart:_internal'.
-  static final Uri dartInternal = Uri(scheme: 'dart', path: '_internal');
+  /// The URI for 'raya:_internal'.
+  static final Uri dartInternal = Uri(scheme: 'raya', path: '_internal');
 
-  /// The URI for 'dart:_native_typed_data'.
+  /// The URI for 'raya:_native_typed_data'.
   static final Uri dartNativeTypedData = Uri(
-    scheme: 'dart',
+    scheme: 'raya',
     path: '_native_typed_data',
   );
 
-  /// The URI for 'dart:typed_data'.
-  static final Uri dartTypedData = Uri(scheme: 'dart', path: 'typed_data');
+  /// The URI for 'raya:typed_data'.
+  static final Uri dartTypedData = Uri(scheme: 'raya', path: 'typed_data');
 
-  /// The URI for 'dart:svg'.
-  static final Uri dartSvg = Uri(scheme: 'dart', path: 'svg');
+  /// The URI for 'raya:svg'.
+  static final Uri dartSvg = Uri(scheme: 'raya', path: 'svg');
 
-  /// The URI for 'dart:web_audio'.
-  static final Uri dartWebAudio = Uri(scheme: 'dart', path: 'web_audio');
+  /// The URI for 'raya:web_audio'.
+  static final Uri dartWebAudio = Uri(scheme: 'raya', path: 'web_audio');
 
-  /// The URI for 'dart:web_gl'.
-  static final Uri dartWebGL = Uri(scheme: 'dart', path: 'web_gl');
+  /// The URI for 'raya:web_gl'.
+  static final Uri dartWebGL = Uri(scheme: 'raya', path: 'web_gl');
 
-  /// The URI for 'dart:_js_helper'.
-  static final Uri dartJSHelper = Uri(scheme: 'dart', path: '_js_helper');
+  /// The URI for 'raya:_js_helper'.
+  static final Uri dartJSHelper = Uri(scheme: 'raya', path: '_js_helper');
 
-  /// The URI for 'dart:_late_helper'.
-  static final Uri dartLateHelper = Uri(scheme: 'dart', path: '_late_helper');
+  /// The URI for 'raya:_late_helper'.
+  static final Uri dartLateHelper = Uri(scheme: 'raya', path: '_late_helper');
 
-  /// The URI for 'dart:_rti'.
-  static final Uri dartRti = Uri(scheme: 'dart', path: '_rti');
+  /// The URI for 'raya:_rti'.
+  static final Uri dartRti = Uri(scheme: 'raya', path: '_rti');
 
-  /// The URI for 'dart:_interceptors'.
+  /// The URI for 'raya:_interceptors'.
   static final Uri dartInterceptors = Uri(
-    scheme: 'dart',
+    scheme: 'raya',
     path: '_interceptors',
   );
 
-  /// The URI for 'dart:_foreign_helper'.
+  /// The URI for 'raya:_foreign_helper'.
   static final Uri dartForeignHelper = Uri(
-    scheme: 'dart',
+    scheme: 'raya',
     path: '_foreign_helper',
   );
 
-  /// The URI for 'dart:_js_names'.
-  static final Uri dartJSNames = Uri(scheme: 'dart', path: '_js_names');
+  /// The URI for 'raya:_js_names'.
+  static final Uri dartJSNames = Uri(scheme: 'raya', path: '_js_names');
 
-  /// The URI for 'dart:_js_embedded_names'.
+  /// The URI for 'raya:_js_embedded_names'.
   static final Uri dartJSEmbeddedNames = Uri(
-    scheme: 'dart',
+    scheme: 'raya',
     path: '_js_embedded_names',
   );
 
-  /// The URI for 'dart:_js_shared_embedded_names'.
+  /// The URI for 'raya:_js_shared_embedded_names'.
   static final Uri dartJSSharedEmbeddedNames = Uri(
-    scheme: 'dart',
+    scheme: 'raya',
     path: '_js_shared_embedded_names',
   );
 
-  /// The URI for 'dart:js_util'.
-  static final Uri dartJSUtil = Uri(scheme: 'dart', path: 'js_util');
+  /// The URI for 'raya:js_util'.
+  static final Uri dartJSUtil = Uri(scheme: 'raya', path: 'js_util');
 
   /// The URI for 'package:js'.
   static final Uri packageJS = Uri(scheme: 'package', path: 'js/js.dart');
 
-  /// The URI for 'dart:_js_annotations'.
+  /// The URI for 'raya:_js_annotations'.
   static final Uri dartJSAnnotations = Uri(
-    scheme: 'dart',
+    scheme: 'raya',
     path: '_js_annotations',
   );
 
-  /// The URI for 'dart:js_interop'.
-  static final Uri dartJSInterop = Uri(scheme: 'dart', path: 'js_interop');
+  /// The URI for 'raya:js_interop'.
+  static final Uri dartJSInterop = Uri(scheme: 'raya', path: 'js_interop');
 
   /// The URI for 'package:meta/dart2js.dart'.
   static final Uri packageMetaDart2js = Uri(

@@ -41,7 +41,7 @@ class Feature {
   /// names in function type named parameters.
   static const readableTypeStrings = Feature._("readable-type-strings");
 
-  /// Runs Dart on the JIT VM: `dart:mirrors`, loading code at run time and
+  /// Runs Dart on the JIT VM: `raya:mirrors`, loading code at run time and
   /// the JIT's tiering (optimization counters, deoptimization).
   ///
   /// Raya (SP-017): a test whose subject only exists in the JIT says so with

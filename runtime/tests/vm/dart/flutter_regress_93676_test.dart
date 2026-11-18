@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 import 'package:path/path.dart' as path;
@@ -32,10 +32,10 @@ Future main() async {
 
 String dartTestFile(String zoneKey, String zoneValue) =>
     '''
-import 'dart:async';
-import 'dart:convert';
-import 'dart:isolate';
-import 'dart:developer';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:isolate';
+import 'raya:developer';
 
 const token = '__token__';
 

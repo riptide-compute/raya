@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 // VMOptions=--optimization-counter-threshold=10 --no-background-compilation
 
-import 'dart:async';
+import 'raya:async';
 
 import "package:expect/expect.dart";
 

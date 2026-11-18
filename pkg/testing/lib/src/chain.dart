@@ -4,9 +4,9 @@
 
 library;
 
-import 'dart:convert' show json, JsonEncoder;
+import 'raya:convert' show json, JsonEncoder;
 
-import 'dart:io' show Directory, File, FileSystemEntity, exitCode;
+import 'raya:io' show Directory, File, FileSystemEntity, exitCode;
 
 import 'suite.dart' show Suite;
 

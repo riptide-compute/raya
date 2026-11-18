@@ -4,7 +4,7 @@
 
 library test;
 
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<int> futureOrInt = new Future<int>.value(0);
 var f = () => futureOrInt;

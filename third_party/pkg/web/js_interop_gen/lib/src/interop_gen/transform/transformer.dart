@@ -1,0 +1,2524 @@
+// Copyright (c) 2025, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'raya:js_interop';
+
+import 'package:collection/collection.dart';
+import 'package:meta/meta.dart';
+
+import '../../ast/base.dart';
+import '../../ast/builtin.dart';
+import '../../ast/declarations.dart';
+import '../../ast/documentation.dart';
+import '../../ast/helpers.dart';
+import '../../ast/merger.dart';
+import '../../ast/types.dart';
+import '../../banned_names.dart';
+import '../../js/annotations.dart';
+import '../../js/typescript.dart' as ts;
+import '../../js/typescript.types.dart';
+import '../hasher.dart';
+import '../namer.dart';
+import '../transform.dart';
+import 'dependency_walker.dart';
+import 'export_reference.dart';
+import 'namespace_flattener.dart';
+import 'type_resolver.dart';
+import 'utils.dart';
+
+/// A class for transforming nodes in a given [file]
+///
+/// It references a [ProgramMap] in order to keep track of dependencies across
+/// files in the project
+// TODO(nikeokoronkwo): Add support for dynamic imports.
+// TODO: Add support for import = require() and export =
+class Transformer {
+  /// A set of already resolved TS Nodes
+  final Set<TSNode> nodes = {};
+
+  /// A cache of already transformed TS Nodes to their declarations
+  final Map<TSNode, List<Declaration>> transformedCache = {};
+
+  /// A map of declarations
+  final NodeMap<Declaration> nodeMap = NodeMap();
+
+  /// A map of types
+  final TypeMap typeMap = TypeMap();
+
+  /// The program map
+  final ProgramMap programMap;
+
+  /// The type checker for the given program
+  ts.TSTypeChecker get typeChecker => programMap.typeChecker;
+
+  /// A set of declarations to export updated during transformation
+  final Set<ExportReference> exportSet;
+
+  /// A set of declarations to filter for
+  List<String> get filterDeclSet => programMap.filterDeclSet;
+
+  /// The declarations as globs
+  List<RegExp> get filterDeclSetPatterns => filterDeclSet.map((decl) {
+    final escapedDecl = RegExp.escape(decl);
+    if (escapedDecl == decl) return RegExp('^$decl\$');
+    return RegExp(decl);
+  }).toList();
+
+  /// namer, for giving elements unique names
+  final UniqueNamer namer;
+
+  final ts.TSSourceFile? _sourceFile;
+  final String? _fileName;
+
+  /// Get the current file handled by this transformer
+  String get file => (_sourceFile?.fileName ?? _fileName)!;
+
+  bool get generateAll => programMap.generateAll;
+
+  bool get errorIfUnsupported => programMap.strictUnsupported;
+
+  Transformer(
+    this.programMap,
+    this._sourceFile, {
+    Set<String> exportSet = const {},
+    String? file,
+  }) : exportSet = exportSet.map((e) => ExportReference(e, as: e)).toSet(),
+       namer = UniqueNamer(),
+       _fileName = file,
+       assert(_sourceFile != null || file != null, 'Source file must be known');
+
+  Documentation? parseAndTransformDocumentation(TSNamedDeclaration node) =>
+      _parseAndTransformDocumentation(node);
+
+  EnumDeclaration transformEnum(
+    TSEnumDeclaration enumeration, {
+    UniqueNamer? namer,
+  }) => _transformEnum(enumeration, namer: namer);
+
+  // TODO(nikeokoronkwo): Handle default exports
+  /// Transforms a TypeScript AST Node [TSNode] into a Dart representable [Node]
+  void transform(TSNode node) {
+    if (nodes.contains(node)) return;
+
+    final decls = transformAndReturn(node);
+
+    nodeMap.addAll({for (final d in decls) d.id.toString(): d});
+
+    nodes.add(node);
+  }
+
+  List<Declaration> transformAndReturn(
+    TSNode node, {
+    Set<ExportReference>? exportSet,
+    UniqueNamer? namer,
+    NamespaceDeclaration? parent,
+  }) {
+    if (transformedCache.containsKey(node)) {
+      return transformedCache[node]!;
+    }
+    final result = _transformAndReturnInternal(
+      node,
+      exportSet: exportSet,
+      namer: namer,
+      parent: parent,
+    );
+    transformedCache[node] = result;
+    return result;
+  }
+
+  List<Declaration> _transformAndReturnInternal(
+    TSNode node, {
+    Set<ExportReference>? exportSet,
+    UniqueNamer? namer,
+    NamespaceDeclaration? parent,
+  }) {
+    switch (node.kind) {
+      case TSSyntaxKind.ImportDeclaration || TSSyntaxKind.ImportSpecifier:
+        // We do not parse import declarations by default
+        // so that generated code only makes use of declarations we need.
+        return [];
+      case TSSyntaxKind.ExportSpecifier:
+        _parseExportSpecifier(node as TSExportSpecifier, exportSet: exportSet);
+        return [];
+      case TSSyntaxKind.ExportDeclaration:
+        _parseExportDeclaration(
+          node as TSExportDeclaration,
+          exportSet: exportSet,
+        );
+        return [];
+      case TSSyntaxKind.VariableStatement:
+        return _transformVariable(node as TSVariableStatement, namer: namer);
+      case TSSyntaxKind.VariableDeclaration:
+        return [
+          _transformVariableDecl(node as TSVariableDeclaration, namer: namer),
+        ];
+      case TSSyntaxKind.FunctionDeclaration:
+        return [
+          _transformFunction(node as TSFunctionDeclaration, namer: namer),
+        ];
+      case TSSyntaxKind.EnumDeclaration:
+        return [_transformEnum(node as TSEnumDeclaration, namer: namer)];
+      case TSSyntaxKind.TypeAliasDeclaration:
+        return [
+          _transformTypeAlias(node as TSTypeAliasDeclaration, namer: namer),
+        ];
+      case TSSyntaxKind.ClassDeclaration || TSSyntaxKind.InterfaceDeclaration:
+        return [
+          _transformClassOrInterface(node as TSObjectDeclaration, namer: namer),
+        ];
+      case TSSyntaxKind.ImportEqualsDeclaration
+          when (node as TSImportEqualsDeclaration).moduleReference.kind !=
+              TSSyntaxKind.ExternalModuleReference:
+        return [_transformImportEqualsDeclarationAsTypeAlias(node)];
+      case TSSyntaxKind.ModuleDeclaration
+          when (node as TSModuleDeclaration).name.kind ==
+                  TSSyntaxKind.Identifier &&
+              (node.name as TSIdentifier).text != 'global':
+        return [_transformNamespace(node, namer: namer, parent: parent)];
+      case TSSyntaxKind.ModuleDeclaration:
+        return _transformModuleDeclarationStatements(
+          node as TSModuleDeclaration,
+          namer: namer,
+          parent: parent,
+        );
+      default:
+        if (errorIfUnsupported) {
+          throw Exception('Unsupported Declaration Kind: ${node.kind}');
+        } else {
+          print('WARN: Unsupported Declaration Kind: ${node.kind}');
+          return [];
+        }
+    }
+  }
+
+  void _parseExportSpecifier(
+    TSExportSpecifier specifier, {
+    Set<ExportReference>? exportSet,
+  }) {
+    final actualNameNode = specifier.propertyName ?? specifier.name;
+    final dartName = specifier.name;
+
+    var actualName = actualNameNode.text;
+    final symbol = typeChecker.getSymbolAtLocation(actualNameNode);
+    if (symbol != null && symbol.isAlias) {
+      try {
+        final aliasedSymbol = typeChecker.getAliasedSymbol(symbol);
+        actualName = aliasedSymbol.name;
+      } catch (e) {
+        print('WARN: Could not resolve aliased symbol "${symbol.name}": $e');
+      }
+    }
+
+    final decl = nodeMap.findByName(actualName);
+
+    // This just guarantees the declaration is transformed before adding the
+    // export reference
+    if (decl.isEmpty) _getTypeFromDeclaration(actualNameNode, []);
+
+    (exportSet ?? this.exportSet).add(
+      ExportReference(actualName, as: dartName.text),
+    );
+  }
+
+  /// Parses an export declaration and converts it into an [ExportReference]
+  /// to be handled when returning results
+  void _parseExportDeclaration(
+    TSExportDeclaration export, {
+    Set<ExportReference>? exportSet,
+  }) {
+    // TODO(nikeokoronkwo): Support namespace exports
+    if (export.exportClause?.kind == TSSyntaxKind.NamedExports) {
+      // named exports
+      final exports = (export.exportClause as TSNamedExports).elements.toDart;
+
+      for (final exp in exports) {
+        // The exported name to use
+        final dartName = exp.name.text;
+
+        // the name of the declaration in TS (name)
+        var actualName = (exp.propertyName ?? exp.name).text;
+        final symbol = typeChecker.getSymbolAtLocation(
+          exp.propertyName ?? exp.name,
+        );
+        if (symbol != null && symbol.isAlias) {
+          try {
+            final aliasedSymbol = typeChecker.getAliasedSymbol(symbol);
+            actualName = aliasedSymbol.name;
+          } catch (e) {
+            print(
+              'WARN: Could not resolve aliased symbol "${symbol.name}": $e',
+            );
+          }
+        }
+
+        (exportSet ?? this.exportSet).add(
+          ExportReference(actualName, as: dartName),
+        );
+      }
+    }
+  }
+
+  // TODO(): Support `import = require` declarations, https://github.com/dart-lang/web/issues/438
+  TypeAliasDeclaration _transformImportEqualsDeclarationAsTypeAlias(
+    TSImportEqualsDeclaration typealias, {
+    UniqueNamer? namer,
+  }) {
+    namer ??= this.namer;
+    final name = typealias.name.text;
+
+    // get modifiers
+    final modifiers = typealias.modifiers?.toDart ?? [];
+    final isExported = modifiers.any((m) {
+      return m.kind == TSSyntaxKind.ExportKeyword;
+    });
+
+    // As Identifier or Qualified Name
+    final type = typealias.moduleReference;
+
+    namer.markUsed(name, 'typealias');
+
+    return TypeAliasDeclaration(
+      name: name,
+      type: _getTypeFromDeclaration(type, null),
+      exported: isExported,
+      documentation: _parseAndTransformDocumentation(typealias),
+    );
+  }
+
+  /// Transforms a TS Namespace (identified as a [TSModuleDeclaration] with
+  /// an identifier name that isn't "global") into a Dart Namespace
+  /// Representation.
+  NamespaceDeclaration _transformNamespace(
+    TSModuleDeclaration namespace, {
+    UniqueNamer? namer,
+    NamespaceDeclaration? parent,
+  }) {
+    return NamespaceFlattener(
+      this,
+    ).transformNamespace(namespace, namer: namer, parent: parent);
+  }
+
+  List<Declaration> _transformModuleDeclarationStatements(
+    TSModuleDeclaration namespace, {
+    UniqueNamer? namer,
+    NamespaceDeclaration? parent,
+  }) {
+    if (namespace.name.kind == TSSyntaxKind.StringLiteral) {
+      programMap.fileToModuleAnnotation[file] =
+          (namespace.name as TSStringLiteral).text;
+    }
+    final decls = <Declaration>[];
+    final body = namespace.body;
+    if (body != null && body.kind == TSSyntaxKind.ModuleBlock) {
+      for (final statement in (body as TSModuleBlock).statements.toDart) {
+        decls.addAll(
+          transformAndReturn(statement, namer: namer, parent: parent),
+        );
+      }
+    }
+    return decls;
+  }
+
+  /// Transforms a TS Class or Interface declaration into a node representing
+  /// a class or interface respectively.
+  TypeDeclaration _transformClassOrInterface(
+    TSObjectDeclaration typeDecl, {
+    UniqueNamer? namer,
+  }) {
+    namer ??= this.namer;
+
+    final name = typeDecl.name.text;
+
+    final modifiers = typeDecl.modifiers?.toDart;
+
+    ({bool isExported, bool isAbstract}) parseModifiers(List<TSNode>? mods) {
+      var exported = false;
+      var abstract = false;
+      for (final mod in mods ?? <TSNode>[]) {
+        if (mod.kind == TSSyntaxKind.ExportKeyword) {
+          exported = true;
+        } else if (mod.kind == TSSyntaxKind.AbstractKeyword) {
+          abstract = true;
+        }
+      }
+      return (isExported: exported, isAbstract: abstract);
+    }
+
+    final (:isExported, :isAbstract) = parseModifiers(modifiers);
+
+    final heritageClauses = typeDecl.heritageClauses?.toDart ?? [];
+
+    final extendees = <Type>[];
+    final implementees = <Type>[];
+
+    for (final clause in heritageClauses) {
+      if (clause.token == TSSyntaxKind.ExtendsKeyword) {
+        // extends
+        extendees.addAll(
+          clause.types.toDart.map(_transformTypeExpressionWithTypeArguments),
+        );
+      } else {
+        implementees.addAll(
+          clause.types.toDart.map(_transformTypeExpressionWithTypeArguments),
+        );
+      }
+    }
+
+    final isInterface = typeDecl.kind == TSSyntaxKind.InterfaceDeclaration;
+
+    final (:id, name: dartName) = namer.makeUnique(
+      name,
+      isInterface ? 'interface' : 'class',
+    );
+    final typeParams = typeDecl.typeParameters?.toDart;
+
+    final outputType = isInterface
+        ? InterfaceDeclaration(
+            name: name,
+            dartName: dartName,
+            id: id,
+            exported: isExported,
+            typeParameters:
+                typeParams?.map(_transformTypeParamDeclaration).toSet() ?? {},
+            extendedTypes: extendees,
+            methods: [],
+            properties: [],
+            operators: [],
+            constructors: [],
+            documentation: _parseAndTransformDocumentation(typeDecl),
+          )
+        : ClassDeclaration(
+            name: name,
+            dartName: dartName,
+            typeParameters:
+                typeParams?.map(_transformTypeParamDeclaration).toSet() ?? {},
+            extendedType: extendees.firstOrNull,
+            implementedTypes: implementees,
+            exported: isExported,
+            abstract: isAbstract,
+            constructors: [],
+            methods: [],
+            properties: [],
+            operators: [],
+            documentation: _parseAndTransformDocumentation(typeDecl),
+          );
+    nodeMap.add(outputType);
+
+    final typeNamer = ScopedUniqueNamer({'get', 'set'});
+
+    for (final member in typeDecl.members.toDart) {
+      switch (member.kind) {
+        case TSSyntaxKind.PropertySignature || TSSyntaxKind.PropertyDeclaration:
+          final prop = _transformProperty(
+            member as TSPropertyEntity,
+            parentNamer: typeNamer,
+            parent: outputType,
+          );
+          if (prop != null) outputType.properties.add(prop);
+          break;
+        // TODO: Support methods with computed and string property names
+        //  (e.g) [Symbol.iterator], "foo-bar"
+        case TSSyntaxKind.MethodSignature || TSSyntaxKind.MethodDeclaration
+            when (member as TSMethodEntity).name.kind ==
+                TSSyntaxKind.Identifier:
+          final method = _transformMethod(
+            member,
+            parentNamer: typeNamer,
+            parent: outputType,
+          );
+          outputType.methods.add(method);
+          break;
+        case TSSyntaxKind.IndexSignature:
+          final (opGet, opSetOrNull) = _transformIndexer(
+            member as TSIndexSignatureDeclaration,
+            parent: outputType,
+          );
+          outputType.operators.add(opGet);
+          if (opSetOrNull case final opSet?) {
+            outputType.operators.add(opSet);
+          }
+          break;
+        case TSSyntaxKind.CallSignature:
+          final callSignature = _transformCallSignature(
+            member as TSCallSignatureDeclaration,
+            parentNamer: typeNamer,
+            parent: outputType,
+          );
+          outputType.methods.add(callSignature);
+          break;
+        case TSSyntaxKind.ConstructSignature:
+          final constructor = _transformConstructor(
+            member as TSConstructSignatureDeclaration,
+            parentNamer: typeNamer,
+          );
+          constructor.parent = outputType;
+          outputType.constructors.add(constructor);
+          break;
+        case TSSyntaxKind.Constructor:
+          final constructor = _transformConstructor(
+            member as TSConstructorDeclaration,
+            parentNamer: typeNamer,
+          );
+          constructor.parent = outputType;
+          outputType.constructors.add(constructor);
+          break;
+        case TSSyntaxKind.GetAccessor:
+          final getter = _transformGetter(
+            member as TSGetAccessorDeclaration,
+            parentNamer: typeNamer,
+            parent: outputType,
+          );
+          outputType.methods.add(getter);
+          break;
+        case TSSyntaxKind.SetAccessor:
+          final setter = _transformSetter(
+            member as TSSetAccessorDeclaration,
+            parentNamer: typeNamer,
+            parent: outputType,
+          );
+          outputType.methods.add(setter);
+          break;
+        default:
+          // skipping
+          break;
+      }
+    }
+
+    return outputType;
+  }
+
+  PropertyDeclaration? _transformProperty(
+    TSPropertyEntity property, {
+    required UniqueNamer parentNamer,
+    TypeDeclaration? parent,
+  }) {
+    final nameNode = property.name;
+    // we support identifying properties via identifiers or string literals.
+    // Computed properties (e.g. `[Symbol.iterator]`) and numeric headers
+    // (e.g. `123`) are not supported across many backends effectively.
+    if (nameNode.kind != TSSyntaxKind.Identifier &&
+        nameNode.kind != TSSyntaxKind.StringLiteral) {
+      return null;
+    }
+
+    final name = nameNode.kind == TSSyntaxKind.Identifier
+        ? (nameNode as TSIdentifier).text
+        : (nameNode as TSLiteralExpression).text;
+    final nameForDart = nameNode.kind == TSSyntaxKind.StringLiteral
+        ? dartRename(toCamelCase(name))
+        : name;
+
+    final (:id, name: dartName) = parentNamer.makeUnique(nameForDart, 'var');
+
+    final (:isStatic, :isReadonly, :scope) = parseModifiers(property.modifiers);
+
+    ReferredType? propType;
+    if (property.type case final type? when ts.isTypeReferenceNode(type)) {
+      // check if
+      final referredType = type as TSTypeReferenceNode;
+      final referredTypeName = parseQualifiedName(referredType.typeName);
+      if (referredTypeName.asName == parent?.name) {
+        propType = parent?.asReferredType(
+          type.typeArguments?.toDart
+              .map((t) => _transformType(t, typeArg: true))
+              .toList(),
+        );
+      }
+    } else if (property.type case final type? when ts.isThisTypeNode(type)) {
+      propType = parent?.asReferredType(
+        parent.typeParameters.map((t) => GenericType(name: t.name)),
+      );
+    }
+
+    final propertyDeclaration = PropertyDeclaration(
+      name: name,
+      dartName: dartName,
+      id: id,
+      scope: scope,
+      type:
+          propType ??
+          (property.type == null
+              ? BuiltinType.anyType
+              : _transformType(property.type!)),
+      static: isStatic,
+      readonly: isReadonly,
+      isNullable: property.questionToken != null,
+      documentation: _parseAndTransformDocumentation(property),
+    );
+
+    if (parent != null) propertyDeclaration.parent = parent;
+    return propertyDeclaration;
+  }
+
+  MethodDeclaration _transformMethod(
+    TSMethodEntity method, {
+    required UniqueNamer parentNamer,
+    TypeDeclaration? parent,
+  }) {
+    final name = method.name.text;
+    // TODO(nikeokoronkwo): Let's make the unique name types enums
+    //  or extension types to track the type more easily
+    final (:id, name: dartName) = parentNamer.makeUnique(name, 'fun');
+
+    final params = method.parameters.toDart;
+
+    final typeParams = method.typeParameters?.toDart;
+
+    final (:isStatic, isReadonly: _, :scope) = parseModifiers(method.modifiers);
+
+    ReferredType? methodType;
+    if (method.type case final type? when ts.isTypeReferenceNode(type)) {
+      // check if
+      final referredType = type as TSTypeReferenceNode;
+      final referredTypeName = parseQualifiedName(referredType.typeName);
+      if (referredTypeName.asName == parent?.name) {
+        methodType = parent?.asReferredType(
+          type.typeArguments?.toDart
+              .map((t) => _transformType(t, typeArg: true))
+              .toList(),
+        );
+      }
+    } else if (method.type case final type? when ts.isThisTypeNode(type)) {
+      methodType = parent?.asReferredType(
+        parent.typeParameters.map((t) => GenericType(name: t.name)),
+      );
+    }
+
+    final methodDeclaration = MethodDeclaration(
+      name: name,
+      dartName: dartName,
+      id: id,
+      scope: scope,
+      static: isStatic,
+      parameters: params.mapIndexed((index, t) {
+        ReferredType? paramType;
+        final paramRawType = t.type;
+        if (paramRawType case final ty? when ts.isTypeReferenceNode(ty)) {
+          final referredType = ty as TSTypeReferenceNode;
+          final referredTypeName = parseQualifiedName(referredType.typeName);
+          if (referredTypeName.asName == parent?.name) {
+            paramType = parent?.asReferredType(
+              ty.typeArguments?.toDart
+                  .map((t) => _transformType(t, typeArg: true))
+                  .toList(),
+            );
+          }
+        } else if (paramRawType case final ty? when ts.isThisTypeNode(ty)) {
+          paramType = parent?.asReferredType(
+            parent.typeParameters.map((t) => GenericType(name: t.name)),
+          );
+        }
+        return _transformParameter(t, type: paramType, index: index);
+      }).toList(),
+      typeParameters:
+          typeParams?.map(_transformTypeParamDeclaration).toList() ?? [],
+      returnType:
+          methodType ??
+          (method.type != null
+              ? _transformType(method.type!)
+              : BuiltinType.anyType),
+      isNullable:
+          (method.kind == TSSyntaxKind.MethodSignature) &&
+          (method as TSMethodSignature).questionToken != null,
+      documentation: _parseAndTransformDocumentation(method),
+    );
+
+    if (parent != null) methodDeclaration.parent = parent;
+    return methodDeclaration;
+  }
+
+  // TODO: This does not properly work with all kinds of construct signatures
+  //  especially those that redirect, have generics, etc.
+  //  We should update constructor call to make some other name (or make it
+  //  private and use a static method if possible) if it contains generics,
+  //  and to be factory if redirecting constructor
+  ConstructorDeclaration _transformConstructor(
+    TSConstructorEntity constructor, {
+    required UniqueNamer parentNamer,
+  }) {
+    final name = constructor.name?.text.trim();
+    final (:id, name: dartName) = parentNamer.makeUnique(
+      name ?? '',
+      'constructor',
+    );
+
+    final params = constructor.parameters.toDart;
+
+    final (isStatic: _, isReadonly: _, :scope) =
+        (constructor.isA<TSConstructorDeclaration>() ||
+            constructor.kind == TSSyntaxKind.Constructor)
+        ? parseModifiers((constructor as TSConstructorDeclaration).modifiers)
+        : (isStatic: false, isReadonly: false, scope: DeclScope.public);
+
+    return ConstructorDeclaration(
+      id: id,
+      dartName: dartName.trim().isEmpty ? null : dartName.trim(),
+      name: name,
+      parameters: params
+          .mapIndexed((index, p) => _transformParameter(p, index: index))
+          .toList(),
+      scope: scope,
+      documentation: _parseAndTransformDocumentation(constructor),
+    );
+  }
+
+  MethodDeclaration _transformCallSignature(
+    TSCallSignatureDeclaration callSignature, {
+    required UniqueNamer parentNamer,
+    TypeDeclaration? parent,
+  }) {
+    final (:id, name: dartName) = parentNamer.makeUnique('call', 'fun');
+
+    final params = callSignature.parameters.toDart;
+
+    final typeParams = callSignature.typeParameters?.toDart;
+
+    ReferredType? methodType;
+    if (callSignature.type case final type? when ts.isTypeReferenceNode(type)) {
+      // check if
+      final referredType = type as TSTypeReferenceNode;
+      final referredTypeName = parseQualifiedName(referredType.typeName);
+      if (referredTypeName.asName == parent?.name) {
+        methodType = parent?.asReferredType(
+          type.typeArguments?.toDart
+              .map((t) => _transformType(t, typeArg: true))
+              .toList(),
+        );
+      }
+    } else if (callSignature.type case final type?
+        when ts.isThisTypeNode(type)) {
+      methodType = parent?.asReferredType(
+        parent.typeParameters.map((t) => GenericType(name: t.name)),
+      );
+    }
+
+    final methodDeclaration = MethodDeclaration(
+      name: 'call',
+      dartName: dartName,
+      id: id,
+      parameters: params
+          .mapIndexed((index, p) => _transformParameter(p, index: index))
+          .toList(),
+      typeParameters:
+          typeParams?.map(_transformTypeParamDeclaration).toList() ?? [],
+      returnType:
+          methodType ??
+          (callSignature.type != null
+              ? _transformType(callSignature.type!)
+              : BuiltinType.anyType),
+      documentation: _parseAndTransformDocumentation(callSignature),
+    );
+
+    if (parent != null) methodDeclaration.parent = parent;
+    return methodDeclaration;
+  }
+
+  // TODO: Handling overloading of indexers
+  (OperatorDeclaration, OperatorDeclaration?) _transformIndexer(
+    TSIndexSignatureDeclaration indexSignature, {
+    TypeDeclaration? parent,
+  }) {
+    final params = indexSignature.parameters.toDart;
+
+    final typeParams = indexSignature.typeParameters?.toDart;
+
+    final (:isStatic, :isReadonly, :scope) = parseModifiers(
+      indexSignature.modifiers,
+    );
+
+    ReferredType? indexerType;
+    if (indexSignature.type case final type when ts.isTypeReferenceNode(type)) {
+      // check if
+      final referredType = type as TSTypeReferenceNode;
+      final referredTypeName = parseQualifiedName(referredType.typeName);
+      if (referredTypeName.asName == parent?.name) {
+        indexerType = parent?.asReferredType(
+          type.typeArguments?.toDart
+              .map((t) => _transformType(t, typeArg: true))
+              .toList(),
+        );
+      }
+    } else if (indexSignature.type case final type
+        when ts.isThisTypeNode(type)) {
+      indexerType = parent?.asReferredType(
+        parent.typeParameters.map((t) => GenericType(name: t.name)),
+      );
+    }
+
+    final doc = _parseAndTransformDocumentation(indexSignature);
+    final transformedParameters = params
+        .mapIndexed((index, p) => _transformParameter(p, index: index))
+        .toList();
+    final type = indexerType ?? _transformType(indexSignature.type);
+    final transformedTypeParams =
+        typeParams?.map(_transformTypeParamDeclaration).toList() ?? [];
+
+    final getOperatorDeclaration = OperatorDeclaration(
+      kind: OperatorKind.squareBracket,
+      parameters: transformedParameters,
+      returnType: type,
+      scope: scope,
+      typeParameters: transformedTypeParams,
+      static: isStatic,
+      documentation: doc,
+    );
+    final setOperatorDeclaration = isReadonly
+        ? OperatorDeclaration(
+            kind: OperatorKind.squareBracketSet,
+            parameters: [
+              ...transformedParameters,
+              ParameterDeclaration(name: 'newValue', type: type),
+            ],
+            returnType: BuiltinType.$voidType,
+            scope: scope,
+            typeParameters: transformedTypeParams,
+            static: isStatic,
+            documentation: doc,
+          )
+        : null;
+
+    if (parent != null) {
+      getOperatorDeclaration.parent = parent;
+      setOperatorDeclaration?.parent = parent;
+    }
+    return (getOperatorDeclaration, setOperatorDeclaration);
+  }
+
+  MethodDeclaration _transformGetter(
+    TSGetAccessorDeclaration getter, {
+    required UniqueNamer parentNamer,
+    TypeDeclaration? parent,
+  }) {
+    final name = getter.name.text;
+    final (:id, name: dartName) = parentNamer.makeUnique(name, 'get');
+
+    final params = getter.parameters.toDart;
+
+    final typeParams = getter.typeParameters?.toDart;
+
+    final (isStatic: _, isReadonly: _, :scope) = parseModifiers(
+      getter.modifiers,
+    );
+
+    ReferredType? methodType;
+    if (getter.type case final type? when ts.isTypeReferenceNode(type)) {
+      // check if
+      final referredType = type as TSTypeReferenceNode;
+      final referredTypeName = parseQualifiedName(referredType.typeName);
+      if (referredTypeName.asName == parent?.name) {
+        methodType = parent?.asReferredType(
+          type.typeArguments?.toDart
+              .map((t) => _transformType(t, typeArg: true))
+              .toList(),
+        );
+      }
+    } else if (getter.type case final type? when ts.isThisTypeNode(type)) {
+      methodType = parent?.asReferredType(
+        parent.typeParameters.map((t) => GenericType(name: t.name)),
+      );
+    }
+
+    final methodDeclaration = MethodDeclaration(
+      name: name,
+      dartName: dartName,
+      id: id,
+      kind: MethodKind.getter,
+      scope: scope,
+      parameters: params
+          .mapIndexed((index, p) => _transformParameter(p, index: index))
+          .toList(),
+      typeParameters:
+          typeParams?.map(_transformTypeParamDeclaration).toList() ?? [],
+      returnType:
+          methodType ??
+          (getter.type != null
+              ? _transformType(getter.type!)
+              : BuiltinType.anyType),
+      documentation: _parseAndTransformDocumentation(getter),
+    );
+
+    if (parent != null) methodDeclaration.parent = parent;
+    return methodDeclaration;
+  }
+
+  MethodDeclaration _transformSetter(
+    TSSetAccessorDeclaration setter, {
+    required UniqueNamer parentNamer,
+    TypeDeclaration? parent,
+  }) {
+    final name = setter.name.text;
+    final (:id, name: dartName) = parentNamer.makeUnique(name, 'set');
+
+    final params = setter.parameters.toDart;
+
+    final typeParams = setter.typeParameters?.toDart;
+
+    final (isStatic: _, isReadonly: _, :scope) = parseModifiers(
+      setter.modifiers,
+    );
+
+    final methodDeclaration = MethodDeclaration(
+      name: name,
+      dartName: dartName,
+      kind: MethodKind.setter,
+      id: id,
+      parameters: params.mapIndexed((index, t) {
+        ReferredType? paramType;
+        final paramRawType = t.type;
+        if (paramRawType case final ty? when ts.isTypeReferenceNode(ty)) {
+          final referredType = ty as TSTypeReferenceNode;
+          final referredTypeName = parseQualifiedName(referredType.typeName);
+          if (referredTypeName.asName == parent?.name) {
+            paramType = parent?.asReferredType(
+              ty.typeArguments?.toDart
+                  .map((t) => _transformType(t, typeArg: true))
+                  .toList(),
+            );
+          }
+        } else if (paramRawType case final ty? when ts.isThisTypeNode(ty)) {
+          paramType = parent?.asReferredType(
+            parent.typeParameters.map((t) => GenericType(name: t.name)),
+          );
+        }
+        return _transformParameter(t, type: paramType, index: index);
+      }).toList(),
+      scope: scope,
+      typeParameters:
+          typeParams?.map(_transformTypeParamDeclaration).toList() ?? [],
+      returnType: setter.type != null
+          ? _transformType(setter.type!)
+          : BuiltinType.anyType,
+      documentation: _parseAndTransformDocumentation(setter),
+    );
+
+    if (parent != null) methodDeclaration.parent = parent;
+    return methodDeclaration;
+  }
+
+  FunctionDeclaration _transformFunction(
+    TSFunctionDeclaration function, {
+    UniqueNamer? namer,
+  }) {
+    namer ??= this.namer;
+    final name = function.name.text;
+
+    final modifiers = function.modifiers?.toDart ?? [];
+    final isExported = modifiers.any((m) {
+      return m.kind == TSSyntaxKind.ExportKeyword;
+    });
+
+    final params = function.parameters.toDart;
+
+    final typeParams = function.typeParameters?.toDart;
+
+    final (id: id, name: uniqueName) = namer.makeUnique(name, 'fun');
+
+    return FunctionDeclaration(
+      name: name,
+      id: id,
+      dartName: uniqueName,
+      exported: isExported,
+      parameters: params
+          .mapIndexed((index, p) => _transformParameter(p, index: index))
+          .toList(),
+      typeParameters:
+          typeParams?.map(_transformTypeParamDeclaration).toList() ?? [],
+      returnType: function.type != null
+          ? _transformType(function.type!)
+          : BuiltinType.anyType,
+      documentation: _parseAndTransformDocumentation(function),
+    );
+  }
+
+  List<VariableDeclaration> _transformVariable(
+    TSVariableStatement variable, {
+    UniqueNamer? namer,
+  }) {
+    // get the modifier of the declaration
+    final modifiers = variable.modifiers?.toDart ?? [];
+    final isExported = modifiers.any((m) {
+      return m.kind == TSSyntaxKind.ExportKeyword;
+    });
+
+    var modifier = VariableModifier.$var;
+
+    if ((variable.declarationList.flags & TSNodeFlags.Const) != 0) {
+      modifier = VariableModifier.$const;
+    } else if ((variable.declarationList.flags & TSNodeFlags.Let) != 0) {
+      modifier = VariableModifier.let;
+    }
+
+    return variable.declarationList.declarations.toDart.map((d) {
+      return _transformVariableDecl(
+        d,
+        modifier: modifier,
+        isExported: isExported,
+        namer: namer,
+      );
+    }).toList();
+  }
+
+  VariableDeclaration _transformVariableDecl(
+    TSVariableDeclaration d, {
+    VariableModifier? modifier,
+    bool? isExported,
+    UniqueNamer? namer,
+  }) {
+    namer ??= this.namer;
+    final statement = d.parent.parent;
+    isExported ??= statement.modifiers?.toDart.any((m) {
+      return m.kind == TSSyntaxKind.ExportKeyword;
+    });
+    modifier ??= switch (statement.declarationList.flags) {
+      final TSNodeFlags f when f & TSNodeFlags.Const != 0 =>
+        VariableModifier.$const,
+      final TSNodeFlags f when f & TSNodeFlags.Let != 0 => VariableModifier.let,
+      _ => VariableModifier.$var,
+    };
+
+    namer.markUsed(d.name.text, 'var');
+    return VariableDeclaration(
+      name: d.name.text,
+      type: d.type == null ? BuiltinType.anyType : _transformType(d.type!),
+      modifier: modifier,
+      exported: isExported ?? false,
+      documentation: _parseAndTransformDocumentation(d),
+    );
+  }
+
+  EnumDeclaration _transformEnum(
+    TSEnumDeclaration enumeration, {
+    UniqueNamer? namer,
+  }) {
+    namer ??= this.namer;
+    final modifiers = enumeration.modifiers?.toDart;
+    final isExported =
+        modifiers?.any((m) {
+          return m.kind == TSSyntaxKind.ExportKeyword;
+        }) ??
+        false;
+
+    // get the name
+    final name = enumeration.name.text;
+
+    // get the members and the rep type
+    final enumMembers = enumeration.members.toDart;
+
+    final members = <EnumMember>[];
+    PrimitiveType? enumRepType;
+
+    for (final member in enumMembers) {
+      final memName = member.name.text;
+      final dartMemName = UniqueNamer.makeNonConflicting(memName);
+      final memInitializer = member.initializer;
+
+      // check the type of the initializer
+      if (memInitializer != null) {
+        switch (memInitializer.kind) {
+          case TSSyntaxKind.NumericLiteral:
+            // parse numeric literal
+            final value = num.parse((memInitializer as TSNumericLiteral).text);
+            final primitiveType = value is int
+                ? PrimitiveType.int
+                : PrimitiveType.double;
+            members.add(
+              EnumMember(
+                memName,
+                value,
+                type: BuiltinType.primitiveType(primitiveType),
+                parent: name,
+                dartName: dartMemName,
+                documentation: _parseAndTransformDocumentation(member),
+              ),
+            );
+            if (enumRepType == null &&
+                !(primitiveType == PrimitiveType.int &&
+                    enumRepType == PrimitiveType.double)) {
+              enumRepType = primitiveType;
+            } else if (enumRepType != primitiveType) {
+              enumRepType = PrimitiveType.any;
+            }
+            break;
+          case TSSyntaxKind.StringLiteral:
+            // parse string literal
+            final value = (memInitializer as TSStringLiteral).text;
+            const primitiveType = PrimitiveType.string;
+            members.add(
+              EnumMember(
+                memName,
+                value,
+                type: BuiltinType.primitiveType(primitiveType),
+                parent: name,
+                dartName: dartMemName,
+                documentation: _parseAndTransformDocumentation(member),
+              ),
+            );
+            if (enumRepType == null) {
+              enumRepType = primitiveType;
+            } else if (enumRepType != primitiveType) {
+              enumRepType = PrimitiveType.any;
+            }
+            break;
+          default:
+            // unsupported
+            break;
+        }
+      } else {
+        // get the type
+        members.add(
+          EnumMember(
+            memName,
+            null,
+            parent: name,
+            dartName: dartMemName,
+            documentation: _parseAndTransformDocumentation(member),
+          ),
+        );
+      }
+    }
+
+    namer.markUsed(name, 'enum');
+
+    return EnumDeclaration(
+      name: name,
+      baseType: BuiltinType.primitiveType(enumRepType ?? PrimitiveType.num),
+      members: members,
+      exported: isExported,
+      documentation: _parseAndTransformDocumentation(enumeration),
+    );
+  }
+
+  TypeAliasDeclaration _transformTypeAlias(
+    TSTypeAliasDeclaration typealias, {
+    UniqueNamer? namer,
+  }) {
+    namer ??= this.namer;
+    final name = typealias.name.text;
+
+    final modifiers = typealias.modifiers?.toDart;
+    final isExported =
+        modifiers?.any((m) {
+          return m.kind == TSSyntaxKind.ExportKeyword;
+        }) ??
+        false;
+
+    final typeParams = typealias.typeParameters?.toDart;
+
+    final type = typealias.type;
+
+    namer.markUsed(name, 'typealias');
+
+    return TypeAliasDeclaration(
+      name: name,
+      type: _transformType(type),
+      typeParameters:
+          typeParams?.map(_transformTypeParamDeclaration).toList() ?? [],
+      exported: isExported,
+      documentation: _parseAndTransformDocumentation(typealias),
+    );
+  }
+
+  ParameterDeclaration _transformParameter(
+    TSParameterDeclaration parameter, {
+    Type? type,
+    int? index,
+  }) {
+    type ??= parameter.type != null
+        ? _transformType(parameter.type!, parameter: true)
+        : BuiltinType.anyType;
+    final isOptional = parameter.questionToken != null;
+    final isVariadic = parameter.dotDotDotToken != null;
+
+    // what kind of parameter is this
+    switch (parameter.name.kind) {
+      case TSSyntaxKind.Identifier:
+        return ParameterDeclaration(
+          name: (parameter.name as TSIdentifier).text,
+          type: type,
+          variadic: isVariadic,
+          optional: isOptional,
+        );
+      case TSSyntaxKind.ObjectBindingPattern ||
+          TSSyntaxKind.ArrayBindingPattern:
+        Iterable<TSDeclaration> expandBindingPatterns(
+          @UnionOf([
+            TSIdentifier,
+            TSObjectBindingPattern,
+            TSArrayBindingPattern,
+          ])
+          TSNode name,
+        ) {
+          switch (name.kind) {
+            case TSSyntaxKind.Identifier:
+              return [name as TSIdentifier];
+            case TSSyntaxKind.ObjectBindingPattern ||
+                TSSyntaxKind.ArrayBindingPattern:
+              return (name as TSBindingPattern).elements.toDart
+                  .map(
+                    (e) => e.name == null
+                        ? <TSDeclaration>[]
+                        : expandBindingPatterns(e.name!),
+                  )
+                  .flattenedToList;
+            default:
+              return [];
+          }
+        }
+        final name = parameter.name as TSBindingPattern;
+        // just return the object
+        final elements = expandBindingPatterns(name);
+        final elementText = name.getText();
+        final documentation = isVariadic
+            ? null
+            : Documentation(docs: 'Parameter is of the form: $elementText');
+
+        final rearWord =
+            parameter.name.kind == TSSyntaxKind.ObjectBindingPattern
+            ? 'obj'
+            : 'arr';
+
+        if (elements.isEmpty) {
+          return ParameterDeclaration(
+            name: 'unknown$rearWord',
+            type: type,
+            variadic: isVariadic,
+            optional: isOptional,
+            documentation: documentation,
+          );
+        } else if (elements.singleOrNull case final singleEl?) {
+          final singleElName = singleEl.kind == TSSyntaxKind.Identifier
+              ? (singleEl as TSIdentifier).text
+              : (singleEl as TSNamedDeclaration).name?.text ?? 'unknown';
+          return ParameterDeclaration(
+            name: '$singleElName$rearWord',
+            type: type,
+            variadic: isVariadic,
+            optional: isOptional,
+            documentation: documentation,
+          );
+        } else {
+          final hash = AnonymousHasher.hashTuple(
+            elements
+                .map(
+                  (e) => e.kind == TSSyntaxKind.Identifier
+                      ? (e as TSIdentifier).text
+                      : (e as TSNamedDeclaration).name?.text ?? '',
+                )
+                .toList(),
+          );
+          return ParameterDeclaration(
+            name: '$rearWord${hash.substring(0, 3)}',
+            type: type,
+            variadic: isVariadic,
+            optional: isOptional,
+            documentation: documentation,
+          );
+        }
+      default:
+        final elementText = parameter.name.getText();
+        final documentation = isVariadic
+            ? null
+            : Documentation(docs: 'Parameter is of the form: $elementText');
+        return ParameterDeclaration(
+          name: 'unknown${index ?? ""}',
+          type: type,
+          variadic: isVariadic,
+          optional: isOptional,
+          documentation: documentation,
+        );
+    }
+  }
+
+  GenericType _transformTypeParamDeclaration(
+    TSTypeParameterDeclaration typeParam,
+  ) {
+    final constraint = typeParam.constraint == null
+        ? BuiltinType.anyType
+        : _transformType(typeParam.constraint!, typeArg: true);
+    final defaultType = typeParam.default$ == null
+        ? null
+        : _transformType(typeParam.default$!, typeArg: true);
+    return GenericType(
+      name: typeParam.name.text,
+      constraint: getJSTypeAlternative(constraint),
+      defaultType: defaultType == null
+          ? null
+          : getJSTypeAlternative(defaultType),
+    );
+  }
+
+  /// Parses a TypeScript AST Type Node [TSTypeNode] into a [Type] Node
+  /// used to represent a type
+  ///
+  /// [parameter] represents whether the [TSTypeNode] is being passed in
+  /// the context of a parameter, which is mainly used to differentiate between
+  /// using [num] and [double] in the context of a [JSNumber]
+  ///
+  /// [typeArg] represents whether the [TSTypeNode] is being passed in the
+  /// context of a type argument, as Dart core types are not allowed in
+  /// type arguments
+  ///
+  /// [isNullable] means that the given type is nullable, usually when it is
+  /// unionized with `undefined` or `null`
+  // TODO(nikeokoronkwo): Add support for constructor and function types,
+  //  https://github.com/dart-lang/web/issues/410
+  //  https://github.com/dart-lang/web/issues/422
+
+  Type _transformType(
+    TSTypeNode type, {
+    bool parameter = false,
+    bool typeArg = false,
+    bool? isNullable,
+  }) {
+    LiteralType literalFromNum(num value) => LiteralType(
+      isNullable: isNullable ?? false,
+      kind: value is int ? LiteralKind.int : LiteralKind.double,
+      value: value,
+    );
+
+    LiteralType literalFromString(String value) => LiteralType(
+      isNullable: isNullable ?? false,
+      kind: LiteralKind.string,
+      value: value,
+    );
+
+    LiteralType literalFromBool(bool value) => LiteralType(
+      isNullable: isNullable ?? false,
+      kind: value ? LiteralKind.$true : LiteralKind.$false,
+      value: value,
+    );
+
+    LiteralType literalFromNull() {
+      // Null literals usually come through the syntax path.
+      // This fallback handling is for completeness
+      // and safety in resolved paths.
+      return LiteralType(
+        isNullable: isNullable ?? false,
+        kind: LiteralKind.$null,
+        value: null,
+      );
+    }
+
+    switch (type.kind) {
+      case TSSyntaxKind.ParenthesizedType:
+        return _transformType(
+          (type as TSParenthesizedTypeNode).type,
+          parameter: parameter,
+          typeArg: typeArg,
+          isNullable: isNullable,
+        );
+      case TSSyntaxKind.TypeReference:
+        final refType = type as TSTypeReferenceNode;
+
+        return _getTypeFromTypeNode(
+          refType,
+          typeArg: typeArg,
+          isNullable: isNullable ?? false,
+        );
+      case TSSyntaxKind.TypePredicate:
+        // in the future, we can be smarter about this
+        // but for now, we just have this as a boolean
+        return BuiltinType.primitiveType(
+          PrimitiveType.boolean,
+          isNullable: isNullable,
+        );
+      case TSSyntaxKind.ConditionalType:
+        final conditionalType = type as TSConditionalTypeNode;
+        final trueType = _transformType(conditionalType.trueType);
+        final falseType = _transformType(conditionalType.falseType);
+
+        final types = [
+          trueType,
+          falseType,
+        ].sorted((a, b) => a.id.toString().compareTo(b.id.toString()));
+
+        final expectedID = ID(type: 'type', name: types.join('|'));
+
+        if (typeMap.containsKey(expectedID.toString())) {
+          return (typeMap[expectedID.toString()] as UnionType)
+            ..isNullable = (isNullable ?? false);
+        }
+
+        final trueTypeName = trueType is NamedType
+            ? trueType.name
+            : trueType.dartName ?? trueType.id.name;
+
+        final falseTypeName = falseType is NamedType
+            ? falseType.name
+            : falseType.dartName ?? falseType.id.name;
+        final conditionalName = '${trueTypeName}Or$falseTypeName';
+
+        final un = UnionType(types: types, name: conditionalName);
+        final unType = typeMap.putIfAbsent(expectedID.toString(), () {
+          namer.markUsed(conditionalName);
+          return un;
+        });
+
+        return unType..isNullable = (isNullable ?? false);
+      case TSSyntaxKind.TypeLiteral:
+        // type literal
+        final typeLiteralNode = type as TSTypeLiteralNode;
+
+        // lists
+        final properties = <PropertyDeclaration>[];
+        final methods = <MethodDeclaration>[];
+        final constructors = <ConstructorDeclaration>[];
+        final operators = <OperatorDeclaration>[];
+
+        final typeNamer = ScopedUniqueNamer({'get', 'set'});
+
+        // mark the default constructor as used
+        typeNamer.markUsed('', 'constructor');
+        typeNamer.markUsed('unnamed', 'constructor');
+
+        // transform decls
+        for (final member in typeLiteralNode.members.toDart) {
+          switch (member.kind) {
+            case TSSyntaxKind.PropertySignature:
+              final prop = _transformProperty(
+                member as TSPropertySignature,
+                parentNamer: typeNamer,
+              );
+              if (prop != null) properties.add(prop);
+            case TSSyntaxKind.MethodSignature:
+              final method = _transformMethod(
+                member as TSMethodSignature,
+                parentNamer: typeNamer,
+              );
+              methods.add(method);
+            case TSSyntaxKind.IndexSignature:
+              final (opGet, opSetOrNull) = _transformIndexer(
+                member as TSIndexSignatureDeclaration,
+              );
+              operators.add(opGet);
+              if (opSetOrNull case final opSet?) {
+                operators.add(opSet);
+              }
+            case TSSyntaxKind.CallSignature:
+              final callSignature = _transformCallSignature(
+                member as TSCallSignatureDeclaration,
+                parentNamer: typeNamer,
+              );
+              methods.add(callSignature);
+            case TSSyntaxKind.ConstructSignature:
+              final constructor = _transformConstructor(
+                member as TSConstructSignatureDeclaration,
+                parentNamer: typeNamer,
+              );
+              constructors.add(constructor);
+            case TSSyntaxKind.GetAccessor:
+              final getter = _transformGetter(
+                member as TSGetAccessorDeclaration,
+                parentNamer: typeNamer,
+              );
+              methods.add(getter);
+              break;
+            case TSSyntaxKind.SetAccessor:
+              final setter = _transformSetter(
+                member as TSSetAccessorDeclaration,
+                parentNamer: typeNamer,
+              );
+              methods.add(setter);
+              break;
+            default:
+              break;
+          }
+        }
+
+        final hashObject = [
+          ...properties.map((p) => (p.name, p.type.id.name)),
+          ...methods.map((p) => (p.name, p.returnType.id.name)),
+          ...constructors.map(
+            (p) => (
+              p.name ?? 'new',
+              p.parameters.map((a) => a.type.id.name).join(','),
+            ),
+          ),
+          ...operators.map((p) => (p.name, p.returnType.id.name)),
+        ];
+        // get a name
+        final name = 'AnonymousType_${AnonymousHasher.hashObject(hashObject)}';
+
+        // get an expected id
+        final expectedId = ID(type: 'type', name: name);
+        if (typeMap.containsKey(expectedId.toString())) {
+          return typeMap[expectedId.toString()] as ObjectLiteralType;
+        }
+
+        final anonymousTypeObject = ObjectLiteralType(
+          name: name,
+          id: expectedId,
+          properties: properties,
+          methods: methods,
+          operators: operators,
+          constructors: constructors,
+        );
+
+        final anonymousType =
+            typeMap.putIfAbsent(expectedId.toString(), () {
+                  namer.markUsed(name);
+                  return anonymousTypeObject;
+                })
+                as ObjectLiteralType;
+
+        return anonymousType..isNullable = isNullable ?? false;
+      case TSSyntaxKind.ConstructorType || TSSyntaxKind.FunctionType:
+        final funType = type as TSFunctionOrConstructorTypeNodeBase;
+
+        final parameters = funType.parameters.toDart
+            .mapIndexed((index, p) => _transformParameter(p, index: index))
+            .toList();
+
+        final typeParameters =
+            funType.typeParameters?.toDart
+                .map(_transformTypeParamDeclaration)
+                .toList() ??
+            [];
+
+        final returnType = _transformType(funType.type);
+
+        final isConstructor = type.kind == TSSyntaxKind.ConstructorType;
+
+        final suffix = AnonymousHasher.hashFun(
+          parameters.map((a) => (a.name, a.type.id.name)).toList(),
+          returnType.id.name,
+          isConstructor,
+        );
+        final name =
+            '_Anonymous${isConstructor ? 'Constructor' : 'Function'}_$suffix';
+
+        final expectedId = ID(type: 'type', name: name);
+        if (typeMap.containsKey(expectedId.toString())) {
+          return typeMap[expectedId.toString()] as ClosureType;
+        }
+
+        final closureTypeObject = isConstructor
+            ? ConstructorType(
+                name: name,
+                id: expectedId,
+                returnType: returnType,
+                parameters: parameters,
+                typeParameters: typeParameters,
+              )
+            : FunctionType(
+                name: name,
+                id: expectedId,
+                returnType: returnType,
+                parameters: parameters,
+                typeParameters: typeParameters,
+              );
+
+        final closureType =
+            typeMap.putIfAbsent(expectedId.toString(), () {
+                  namer.markUsed(name);
+                  return closureTypeObject;
+                })
+                as ClosureType;
+
+        return closureType..isNullable = isNullable ?? false;
+      case TSSyntaxKind.UnionType:
+        final unionType = type as TSUnionTypeNode;
+        final unionTypes = unionType.types.toDart;
+        final nonNullableUnionTypes = unionTypes
+            .where(
+              (t) =>
+                  t.kind != TSSyntaxKind.UndefinedKeyword &&
+                  !(t.kind == TSSyntaxKind.LiteralType &&
+                      (t as TSLiteralTypeNode).literal.kind ==
+                          TSSyntaxKind.NullKeyword),
+            )
+            .toList();
+        final shouldBeNullable =
+            nonNullableUnionTypes.length != unionTypes.length;
+
+        if (nonNullableUnionTypes.singleOrNull case final singleTypeNode?) {
+          return _transformType(
+            singleTypeNode,
+            typeArg: typeArg,
+            parameter: parameter,
+            isNullable: shouldBeNullable || (isNullable ?? false),
+          );
+        }
+
+        final types = nonNullableUnionTypes
+            .map<Type>(
+              (t) => _transformType(t, typeArg: typeArg, parameter: parameter),
+            )
+            .toList();
+
+        if (types.isEmpty) {
+          return BuiltinType.primitiveType(
+            PrimitiveType.never,
+            isNullable: shouldBeNullable || (isNullable ?? false),
+          );
+        }
+
+        var isHomogenous = true;
+        final nonNullLiteralTypes = <LiteralType>[];
+        var onlyContainsBooleanTypes = true;
+        LiteralType? firstNonNullablePrimitiveType;
+
+        for (final type in types) {
+          if (type is LiteralType) {
+            firstNonNullablePrimitiveType ??= type;
+            onlyContainsBooleanTypes &=
+                (type.kind == LiteralKind.$true) ||
+                (type.kind == LiteralKind.$false);
+            if (type.kind.primitive !=
+                firstNonNullablePrimitiveType.kind.primitive) {
+              isHomogenous = false;
+            }
+            nonNullLiteralTypes.add(type);
+          } else {
+            isHomogenous = false;
+          }
+        }
+
+        if (isHomogenous &&
+            nonNullLiteralTypes.isNotEmpty &&
+            onlyContainsBooleanTypes) {
+          return BuiltinType.primitiveType(
+            PrimitiveType.boolean,
+            isNullable: shouldBeNullable,
+          );
+        }
+
+        final idMap = isHomogenous
+            ? nonNullLiteralTypes.map((t) => t.value.toString())
+            : types.map((t) => t.id.name);
+
+        final expectedId = ID(type: 'type', name: idMap.join('|'));
+
+        if (typeMap.containsKey(expectedId.toString())) {
+          return (typeMap[expectedId.toString()] as UnionType)
+            ..isNullable = (isNullable ?? false);
+        }
+
+        final name =
+            'AnonymousUnion_${AnonymousHasher.hashUnion(idMap.toList())}';
+
+        final un = isHomogenous
+            ? HomogenousEnumType(types: nonNullLiteralTypes, name: name)
+            : UnionType(types: types, name: name);
+
+        final unType = typeMap.putIfAbsent(expectedId.toString(), () {
+          namer.markUsed(name);
+          return un;
+        });
+        return unType..isNullable = shouldBeNullable;
+
+      case TSSyntaxKind.IntersectionType:
+        final intersectionType = type as TSIntersectionTypeNode;
+        final intersectionTypes = intersectionType.types.toDart;
+        final nonNullableIntersectionTypes = intersectionTypes
+            .where(
+              (t) =>
+                  t.kind != TSSyntaxKind.UndefinedKeyword &&
+                  !(t.kind == TSSyntaxKind.LiteralType &&
+                      (t as TSLiteralTypeNode).literal.kind ==
+                          TSSyntaxKind.NullKeyword),
+            )
+            .toList();
+        final shouldBeNullable =
+            nonNullableIntersectionTypes.length != intersectionTypes.length;
+
+        if (shouldBeNullable) {
+          return BuiltinType.primitiveType(
+            PrimitiveType.never,
+            isNullable: isNullable,
+          );
+        }
+
+        if (nonNullableIntersectionTypes.singleOrNull
+            case final singleTypeNode?) {
+          return _transformType(
+            singleTypeNode,
+            typeArg: typeArg,
+            parameter: parameter,
+            isNullable: isNullable,
+          );
+        }
+
+        final types = nonNullableIntersectionTypes
+            .map<Type>(
+              (t) => _transformType(t, typeArg: typeArg, parameter: parameter),
+            )
+            .toList();
+
+        final idMap = types.map((t) => t.id.name);
+        final expectedId = ID(type: 'type', name: idMap.join('&'));
+        if (typeMap.containsKey(expectedId.toString())) {
+          return (typeMap[expectedId.toString()] as IntersectionType)
+            ..isNullable = (isNullable ?? false);
+        }
+
+        final intersectionHash = AnonymousHasher.hashUnion(idMap.toList());
+        final name = 'AnonymousIntersection_$intersectionHash';
+
+        final un = IntersectionType(types: types, name: name);
+
+        final unType = typeMap.putIfAbsent(expectedId.toString(), () {
+          namer.markUsed(name);
+          return un;
+        });
+
+        return unType..isNullable = isNullable ?? shouldBeNullable;
+      case TSSyntaxKind.TupleType:
+        // tuple type is array
+        final tupleType = type as TSTupleTypeNode;
+        // TODO: Handle named tuple params (`[x: number, y: number]`)
+        final types = tupleType.elements.toDart
+            .map<Type>((t) => _transformType(t, typeArg: true))
+            .toList();
+
+        // we will work based on the length of the types
+        final typeLength = types.length;
+
+        // check if a tuple of a certain length already exists
+        // generate if not
+        final (tupleUrl, tupleDeclaration) = programMap.getCommonType(
+          'JSTuple$typeLength',
+          ifAbsent: ('_tuples.dart', TupleDeclaration(count: typeLength)),
+        )!;
+
+        return tupleDeclaration.asReferredType(
+          types,
+          isNullable ?? false,
+          tupleUrl,
+        );
+
+      case TSSyntaxKind.LiteralType:
+        final literalType = type as TSLiteralTypeNode;
+        final literal = literalType.literal;
+
+        // Try to handle simple literals first
+        switch (literal.kind) {
+          case TSSyntaxKind.NumericLiteral:
+            return literalFromNum(num.parse(literal.text));
+          case TSSyntaxKind.StringLiteral:
+            return literalFromString(literal.text);
+          case TSSyntaxKind.TrueKeyword:
+            return literalFromBool(true);
+          case TSSyntaxKind.FalseKeyword:
+            return literalFromBool(false);
+          case TSSyntaxKind.NullKeyword:
+            return literalFromNull();
+          default:
+            final resolvedType = typeChecker.getTypeFromTypeNode(literalType);
+
+            if (resolvedType != null) {
+              if (resolvedType.isNumberLiteral()) {
+                return literalFromNum(
+                  (resolvedType as TSNumberLiteralType).value,
+                );
+              } else if (resolvedType.isStringLiteral()) {
+                return literalFromString(
+                  (resolvedType as TSStringLiteralType).value,
+                );
+              } else if ((resolvedType.flags & TSTypeFlags.BooleanLiteral) !=
+                  0) {
+                // BooleanLiteralType may not expose its value;
+                // fall back to the type string
+                // to infer true/false.
+                final typeStr = typeChecker.typeToString(resolvedType);
+                if (typeStr == 'true' || typeStr == 'false') {
+                  return literalFromBool(typeStr == 'true');
+                }
+              }
+
+              // Fallback to underlying type if not a literal
+              final underlyingTypeNode = typeChecker.typeToTypeNode(
+                resolvedType,
+              );
+              if (underlyingTypeNode != null) {
+                return _transformType(
+                  underlyingTypeNode,
+                  //Avoid recursion if the underlying type is the same literal.
+                  //typeToTypeNode usually returns a keyword type for primitives
+                );
+              }
+            }
+
+            return BuiltinType.primitiveType(
+              PrimitiveType.any,
+              isNullable: isNullable,
+            );
+        }
+      case TSSyntaxKind.TypeQuery:
+        final typeQuery = type as TSTypeQueryNode;
+
+        final exprName = typeQuery.exprName;
+        final typeArguments = typeQuery.typeArguments?.toDart;
+
+        final getTypeFromDeclaration = _getTypeFromDeclaration(
+          exprName,
+          typeArguments,
+          typeArg: typeArg,
+          isNotTypableDeclaration: true,
+          isNullable: isNullable ?? false,
+        );
+
+        switch (getTypeFromDeclaration) {
+          case ReferredType(declaration: final referredDecl)
+              when referredDecl is EnumDeclaration:
+            // check for type in type map
+            final enumName = 'TypeOf_${referredDecl.name}';
+            final enumID = ID(type: 'type', name: enumName);
+
+            // enum is actually an object
+            return typeMap.putIfAbsent(enumID.toString(), () {
+              return EnumObjectType(
+                referredDecl,
+                isNullable: isNullable ?? false,
+              );
+            });
+          default:
+            return getTypeFromDeclaration;
+        }
+      case TSSyntaxKind.TypeOperator
+          when (type as TSTypeOperatorNode).operator ==
+              TSSyntaxKind.ReadonlyKeyword:
+        final transformedType = _transformType(
+          type.type,
+          parameter: parameter,
+          typeArg: typeArg,
+          isNullable: isNullable,
+        );
+        switch (transformedType) {
+          // turn tuple to readonly tuple
+          case final TupleType tuple:
+            // make readonly
+            final (tupleUrl, tupleDeclaration) = programMap.getCommonType(
+              'JSReadonlyTuple${tuple.types.length}',
+              ifAbsent: (
+                '_tuples.dart',
+                TupleDeclaration(count: tuple.types.length, readonly: true),
+              ),
+            )!;
+
+            return tupleDeclaration.asReferredType(
+              tuple.types,
+              isNullable ?? false,
+              tupleUrl,
+            );
+          // TODO: mapped types
+          // by default just return
+          default:
+            return transformedType;
+        }
+      case TSSyntaxKind.TypeOperator
+          when (type as TSTypeOperatorNode).operator ==
+              TSSyntaxKind.KeyOfKeyword:
+        (List<String>, Type?) extractKeysOrReturnType(Type targetType) {
+          switch (targetType) {
+            case ObjectLiteralType(properties: final objectProps):
+              return (objectProps.map((o) => o.name).toList(), null);
+            case EnumObjectType(enumeration: final enumeration):
+              return (enumeration.members.map((e) => e.name).toList(), null);
+            case ReferredType(declaration: final referredDecl)
+                when referredDecl is InterfaceDeclaration:
+              return (
+                referredDecl.properties.map((o) => o.name).toList(),
+                null,
+              );
+            case ReferredDeclarationType(type: final referredToType):
+              return extractKeysOrReturnType(referredToType);
+            default:
+              return (
+                [],
+                BuiltinType.primitiveType(
+                  PrimitiveType.string,
+                  isNullable: isNullable,
+                ),
+              );
+          }
+        }
+
+        final transformedType = _transformType(
+          type.type,
+          parameter: parameter,
+          typeArg: typeArg,
+          isNullable: isNullable,
+        );
+
+        // keyof
+        final (keys, returnTypeOrNull) = extractKeysOrReturnType(
+          transformedType,
+        );
+
+        if (returnTypeOrNull != null) return returnTypeOrNull;
+
+        if (keys.isEmpty) {
+          return BuiltinType.primitiveType(
+            PrimitiveType.never,
+            isNullable: isNullable,
+          );
+        }
+
+        final typeName = transformedType is NamedType
+            ? (transformedType.dartName ?? transformedType.name)
+            : transformedType.id.name;
+        return HomogenousEnumType(
+          types: keys
+              .map((k) => LiteralType(kind: LiteralKind.string, value: k))
+              .toList(),
+          name: 'KeyOf_$typeName',
+        );
+      case TSSyntaxKind.TypeOperator
+          when (type as TSTypeOperatorNode).operator ==
+              TSSyntaxKind.UniqueKeyword:
+        // Dart does not support unique symbols
+
+        return _transformType(
+          type.type,
+          parameter: parameter,
+          typeArg: typeArg,
+          isNullable: isNullable,
+        );
+      case TSSyntaxKind.IndexedAccessType:
+        final accessNode = type as TSIndexedAccessType;
+
+        // Analyze Object Type for Local vs Remote
+        final objectType = _transformType(accessNode.objectType);
+        final isLocalType =
+            (objectType is ReferredType && objectType.url == null) ||
+            objectType is ObjectLiteralType;
+
+        final indexType = _transformType(accessNode.indexType);
+
+        Set<String> collectKeys(Type t) {
+          final keys = <String>{};
+          if (t is LiteralType) {
+            if (t.kind == LiteralKind.string) {
+              keys.add(t.value as String);
+            } else if (t.kind == LiteralKind.int ||
+                t.kind == LiteralKind.double) {
+              keys.add(t.value.toString());
+            }
+          } else if (t is HomogenousEnumType) {
+            for (final sub in t.types) {
+              keys.addAll(collectKeys(sub));
+            }
+          } else if (t is UnionType) {
+            for (final sub in t.types) {
+              keys.addAll(collectKeys(sub));
+            }
+          }
+          return keys;
+        }
+
+        final keys = collectKeys(indexType);
+
+        // Handle symbol-based keys via typeof Symbol.*
+        if (accessNode.indexType.kind == TSSyntaxKind.TypeQuery) {
+          final query = accessNode.indexType as TSTypeQueryNode;
+          final text = query.exprName.getText();
+          if (text.startsWith('Symbol.')) {
+            keys.add(text);
+          }
+        }
+
+        List<Type> lookup(Type obj, String key) {
+          final matchingTypes = <Type>[];
+          final candidates = <PropertyDeclaration>[];
+          if (obj is ObjectLiteralType) {
+            candidates.addAll(obj.properties);
+          } else if (obj is ReferredType &&
+              obj.declaration is InterfaceDeclaration) {
+            final decl = obj.declaration as InterfaceDeclaration;
+            candidates.addAll(decl.properties);
+          }
+
+          for (final prop in candidates) {
+            if (prop.name == key) {
+              matchingTypes.add(prop.type);
+            }
+          }
+          return matchingTypes;
+        }
+
+        List<Type> filterResults(List<Type> results, String key) {
+          // Filter: For Local Types, allow only Primitives unless the key is
+          // numeric (e.g. array/tuple access) or a Symbol (well-defined unique key).
+          if (!isLocalType || results.isEmpty) {
+            return results;
+          }
+
+          final isNumeric = double.tryParse(key) != null;
+          final isSymbol = key.startsWith('Symbol.');
+
+          if (isNumeric || isSymbol) {
+            return results;
+          }
+
+          const allowed = {
+            'String',
+            'num',
+            'double',
+            'bool',
+            'void',
+            'int',
+            'JSAny',
+          };
+          return results.where((t) {
+            if (t is LiteralType && t.kind == LiteralKind.$null) {
+              return true;
+            }
+            if (t is BuiltinType) return allowed.contains(t.name);
+            return false;
+          }).toList();
+        }
+
+        final matchingTypes = keys
+            .expand((key) => filterResults(lookup(objectType, key), key))
+            .toList();
+
+        if (matchingTypes.isNotEmpty) {
+          if (matchingTypes.length == 1) {
+            return matchingTypes.first..isNullable = (isNullable ?? false);
+          }
+
+          final seenIds = <String>{};
+          final types = matchingTypes
+              .where((t) => seenIds.add(t.id.toString()))
+              .toList();
+
+          if (types.length == 1) {
+            return types.first..isNullable = (isNullable ?? false);
+          }
+
+          final idMap = types.map((t) => t.id.name).join('|');
+          final expectedId = ID(type: 'type', name: idMap);
+          if (typeMap.containsKey(expectedId.toString())) {
+            return (typeMap[expectedId.toString()] as UnionType)
+              ..isNullable = (isNullable ?? false);
+          }
+
+          final typeNames = types.map((t) => t.id.name).toList();
+          final unionHash = AnonymousHasher.hashUnion(typeNames);
+          final un = UnionType(types: types, name: 'AnonymousUnion_$unionHash');
+          final unType = typeMap.putIfAbsent(expectedId.toString(), () {
+            namer.markUsed(un.declarationName);
+            return un;
+          });
+          return unType..isNullable = (isNullable ?? false);
+        }
+
+        // Strict Unsupported Behavior
+        if (errorIfUnsupported) {
+          throw UnsupportedError(
+            'IndexedAccessType resolution failed in strict mode.',
+          );
+        }
+
+        return BuiltinType.primitiveType(PrimitiveType.any, isNullable: false);
+      case TSSyntaxKind.ArrayType:
+        return BuiltinType.primitiveType(
+          PrimitiveType.array,
+          typeParams: [
+            getJSTypeAlternative(
+              _transformType((type as TSArrayTypeNode).elementType),
+            ),
+          ],
+          isNullable: isNullable,
+        );
+      default:
+        // check for primitive type via its kind
+        final primitiveType = switch (type.kind) {
+          TSSyntaxKind.ArrayType => PrimitiveType.array,
+          TSSyntaxKind.StringKeyword => PrimitiveType.string,
+          TSSyntaxKind.AnyKeyword => PrimitiveType.any,
+          TSSyntaxKind.ObjectKeyword => PrimitiveType.object,
+          TSSyntaxKind.NumberKeyword =>
+            (parameter ? PrimitiveType.num : PrimitiveType.double),
+          TSSyntaxKind.UndefinedKeyword => PrimitiveType.undefined,
+          TSSyntaxKind.UnknownKeyword => PrimitiveType.unknown,
+          TSSyntaxKind.BooleanKeyword => PrimitiveType.boolean,
+          TSSyntaxKind.VoidKeyword => PrimitiveType.$void,
+          TSSyntaxKind.BigIntKeyword => PrimitiveType.bigint,
+          TSSyntaxKind.SymbolKeyword => PrimitiveType.symbol,
+          TSSyntaxKind.NeverKeyword => PrimitiveType.never,
+          _ => null,
+        };
+
+        if (primitiveType != null) {
+          return BuiltinType.primitiveType(
+            primitiveType,
+            shouldEmitJsType: typeArg ? true : null,
+            isNullable: primitiveType == PrimitiveType.any ? true : isNullable,
+          );
+        } else if (errorIfUnsupported) {
+          throw UnsupportedError(
+            'The given type with kind ${type.kind} is not supported yet',
+          );
+        } else {
+          print(
+            'WARN: The given type with kind ${type.kind} is '
+            'not supported yet',
+          );
+          return BuiltinType.primitiveType(
+            PrimitiveType.any,
+            isNullable: isNullable,
+          );
+        }
+    }
+  }
+
+  Type _transformTypeExpressionWithTypeArguments(
+    TSExpressionWithTypeArguments type,
+  ) {
+    if (type.expression.kind == TSSyntaxKind.Identifier) {
+      final identifier = type.expression as TSIdentifier;
+
+      final getTypeFromDeclaration = _getTypeFromDeclaration(
+        identifier,
+        type.typeArguments?.toDart,
+      );
+
+      return getTypeFromDeclaration;
+    } else if (type.expression.kind == TSSyntaxKind.PropertyAccessExpression) {
+      final symbol = typeChecker.getSymbolAtLocation(type.expression);
+      final tsType = typeChecker.getTypeFromTypeNode(type);
+      return typeResolver.getTypeFromSymbol(
+        symbol,
+        tsType,
+        type.typeArguments?.toDart,
+        false,
+        false,
+        false,
+      );
+    } else {
+      throw UnimplementedError(
+        "The given type expression's expression of kind "
+        '${type.expression.kind} is not supported yet',
+      );
+    }
+  }
+
+  late final TypeResolver typeResolver = TypeResolver(this);
+
+  Type _getTypeFromTypeNode(
+    TSTypeReferenceNode node, {
+    List<TSTypeNode>? typeArguments,
+    bool typeArg = false,
+    bool isNotTypableDeclaration = false,
+    bool isNullable = false,
+  }) => typeResolver.getTypeFromTypeNode(
+    node,
+    typeArguments: typeArguments,
+    typeArg: typeArg,
+    isNotTypableDeclaration: isNotTypableDeclaration,
+    isNullable: isNullable,
+  );
+
+  Type _getTypeFromDeclaration(
+    TSNode typeName,
+    List<TSTypeNode>? typeArguments, {
+    bool typeArg = false,
+    bool isNotTypableDeclaration = false,
+    bool isNullable = false,
+  }) => typeResolver.getTypeFromDeclaration(
+    typeName,
+    typeArguments,
+    typeArg: typeArg,
+    isNotTypableDeclaration: isNotTypableDeclaration,
+    isNullable: isNullable,
+  );
+
+  @internal
+  Type transformType(
+    TSTypeNode type, {
+    bool typeArg = false,
+    bool parameter = false,
+    bool? isNullable,
+  }) => _transformType(
+    type,
+    typeArg: typeArg,
+    parameter: parameter,
+    isNullable: isNullable,
+  );
+
+  /// Extracts associated documentation (JSDoc) from a [TSNode] and transforms
+  /// the JSDoc into associated Dart documentation for the given [node]
+  Documentation? _parseAndTransformDocumentation(TSNamedDeclaration node) {
+    // get symbol
+    final symbol = typeChecker.getSymbolAtLocation(node.name ?? node);
+    final jsDocTags = symbol?.getJsDocTags();
+    final doc = symbol?.getDocumentationComment(typeChecker);
+
+    // transform documentation
+    if (doc == null && jsDocTags == null) {
+      return null;
+    } else {
+      return _transformDocumentation(
+        doc?.toDart ?? [],
+        jsDocTags?.toDart ?? [],
+      );
+    }
+  }
+
+  Documentation _transformDocumentation(
+    List<TSSymbolDisplayPart> topLevelDocParts,
+    List<JSDocTagInfo> jsDocTags,
+  ) {
+    final docBuffer = StringBuffer();
+    final annotations = <Annotation>[];
+
+    for (final doc in topLevelDocParts) {
+      final docString = _parseSymbolDisplayPart(doc);
+      docBuffer.write(docString);
+    }
+
+    docBuffer.writeln();
+
+    // parse annotations
+    for (final tag in jsDocTags) {
+      switch (tag.name) {
+        case 'deprecated':
+          final tagBuffer = StringBuffer();
+          for (final part in tag.text?.toDart ?? <TSSymbolDisplayPart>[]) {
+            tagBuffer.write(_parseSymbolDisplayPart(part));
+          }
+          annotations.add(
+            Annotation(
+              kind: AnnotationKind.deprecated,
+              arguments: [
+                if (tag.text?.toDart.isNotEmpty ?? false)
+                  (tagBuffer.toString(), name: null),
+              ],
+            ),
+          );
+          break;
+        case 'experimental':
+          annotations.add(const Annotation(kind: AnnotationKind.experimental));
+          if (tag.text?.toDart case final expText? when expText.isNotEmpty) {
+            final tagBuffer = StringBuffer();
+            for (final part in expText) {
+              tagBuffer.write(_parseSymbolDisplayPart(part));
+            }
+            docBuffer.writeln('**EXPERIMENTAL**: ${tagBuffer.toString()}');
+          }
+          break;
+        case 'param':
+          final tags = tag.text?.toDart ?? [];
+          if (tags.isEmpty) continue;
+
+          final parameterName = tags
+              .where((t) => t.kind == 'parameterName')
+              .firstOrNull;
+          final parameterDesc = tags
+              .where((t) => t.kind == 'text')
+              .fold('', (prev, combine) => '$prev ${combine.text}');
+
+          if (parameterName != null) {
+            docBuffer.writeln('- [${parameterName.text}]: $parameterDesc');
+          }
+          break;
+        case 'returns':
+          final tagBuffer = StringBuffer();
+          for (final part in tag.text?.toDart ?? <TSSymbolDisplayPart>[]) {
+            tagBuffer.write(_parseSymbolDisplayPart(part));
+          }
+          if (tagBuffer.length != 0) {
+            docBuffer.writeln('\nReturns ${tagBuffer.toString()}');
+          }
+          break;
+        case 'example':
+          final tagBuffer = StringBuffer();
+          for (final part in tag.text?.toDart ?? <TSSymbolDisplayPart>[]) {
+            tagBuffer.write(_parseSymbolDisplayPart(part));
+          }
+          docBuffer.writeAll([
+            '\nExample:',
+            '```ts',
+            tagBuffer.toString(),
+            '```',
+          ], '\n');
+        case 'template':
+          final tags = tag.text?.toDart ?? [];
+          if (tags.isEmpty) continue;
+
+          final typeName = tags
+              .where((t) => t.kind == 'typeParameterName')
+              .firstOrNull;
+
+          if (typeName == null) continue;
+
+          final tagBuffer = StringBuffer();
+          for (final part in tag.text?.toDart ?? <TSSymbolDisplayPart>[]) {
+            if (part.kind != 'typeParameterName') {
+              tagBuffer.write(_parseSymbolDisplayPart(part));
+            }
+          }
+          docBuffer.writeln(
+            'Type Name [${typeName.text}]: ${tagBuffer.toString()}',
+          );
+        default:
+          continue;
+      }
+    }
+
+    return Documentation(docs: docBuffer.toString(), annotations: annotations);
+  }
+
+  String _parseSymbolDisplayPart(TSSymbolDisplayPart part) {
+    // what if decl is not already parsed?
+    if (part.kind == 'linkName') {
+      final decls = nodeMap.findByName(part.text);
+      if (decls.isNotEmpty) {
+        final firstNode = decls.first;
+        return firstNode.dartName ?? firstNode.name;
+      } else {
+        return part.text;
+      }
+    }
+    return switch (part.kind) {
+      'text' => part.text,
+      'link' => '',
+      _ => part.text,
+    };
+  }
+
+  /// Filters out the declarations generated from the [transform] function and
+  /// returns the declarations needed based on:
+  ///
+  /// - Whether they are exported (contains the `export` keyword, or is in an
+  ///   export declaration captured by [exportSet])
+  /// - Whether they are denoted to be included in configuration
+  ///   ([filterDeclSet])
+  ///
+  /// The function also goes through declaration dependencies and filters those
+  /// in too
+  ///
+  /// Returns a [NodeMap] containing a map of the declared nodes and IDs.
+  NodeMap processAndReturn() {
+    final filteredDeclarations = NodeMap<Declaration>();
+    for (final ExportReference(name: exportName, as: exportDartName)
+        in exportSet) {
+      if (filterDeclSet.isEmpty ||
+          filterDeclSetPatterns.any(
+            (p) => p.hasMatch(exportName) || p.hasMatch(exportDartName),
+          )) {
+        final nodes = nodeMap.findByName(exportName);
+        for (final exportedNode in nodes) {
+          if (exportedNode case final ExportableDeclaration decl) {
+            if (exportName == exportDartName) {
+              filteredDeclarations.add(
+                decl
+                  ..name = exportDartName
+                  ..dartName =
+                      decl.dartName ??
+                      UniqueNamer.makeNonConflicting(exportName),
+              );
+            } else if (decl is TypeDeclaration ||
+                decl is TypeAliasDeclaration ||
+                decl is EnumDeclaration) {
+              final namedDecl = decl as NamedDeclaration;
+              final allExportsForThisName = exportSet
+                  .where((e) => e.name == exportName)
+                  .toList();
+
+              if (allExportsForThisName.length == 1) {
+                // Only a single renamed symbol was exported.
+                // Revert to the previous behavior: rename in-place!
+                filteredDeclarations.add(
+                  decl
+                    ..name = exportDartName
+                    ..dartName =
+                        decl.dartName ??
+                        UniqueNamer.makeNonConflicting(exportName),
+                );
+              } else {
+                // Multiple exports for the same symbol.
+                // Re-export as a type alias!
+                final aliasTypeParams = namedDecl.typeParameters
+                    .map(
+                      (t) => GenericType(
+                        name: t.name,
+                        constraint: t.constraint,
+                        defaultType: t.defaultType,
+                      ),
+                    )
+                    .toList();
+                final targetType = namedDecl.asReferredType(
+                  namedDecl.typeParameters
+                      .map((t) => GenericType(name: t.name))
+                      .toList(),
+                );
+                final alias = TypeAliasDeclaration(
+                  name: exportDartName,
+                  exported: true,
+                  type: targetType,
+                  typeParameters: aliasTypeParams,
+                  documentation: decl is DocumentedDeclaration
+                      ? (decl as DocumentedDeclaration).documentation
+                      : null,
+                );
+                filteredDeclarations.add(alias);
+
+                // Also preserve the original declaration under its original
+                // name
+                filteredDeclarations.add(
+                  decl
+                    ..name = exportName
+                    ..dartName =
+                        decl.dartName ??
+                        UniqueNamer.makeNonConflicting(exportName),
+                );
+              }
+            } else {
+              // Value declaration (variable, function, etc.)
+              final allExportsForThisName = exportSet
+                  .where((e) => e.name == exportName)
+                  .toList();
+
+              // For value declarations, we want both the Dart name and the JS
+              // name to be the exported name (exportDartName).
+              // If the exported name conflicts with a Dart keyword,
+              // UniqueNamer will make it non-conflicting.
+              final dartName = UniqueNamer.makeNonConflicting(exportDartName);
+              final jsName = exportDartName;
+
+              if (allExportsForThisName.length == 1) {
+                // Only a single renamed/exported symbol. Mutate in-place.
+                filteredDeclarations.add(
+                  decl
+                    ..name = jsName
+                    ..dartName = dartName == jsName ? null : dartName,
+                );
+              } else {
+                // Multiple exports for the same symbol.
+                // Clone the declaration with the new name!
+                if (decl is VariableDeclaration) {
+                  filteredDeclarations.add(
+                    VariableDeclaration(
+                      name: jsName,
+                      type: decl.type,
+                      modifier: decl.modifier,
+                      exported: decl.exported,
+                      documentation: decl.documentation,
+                    )..dartName = dartName == jsName ? null : dartName,
+                  );
+                } else if (decl is FunctionDeclaration) {
+                  filteredDeclarations.add(
+                    FunctionDeclaration(
+                      name: jsName,
+                      id: ID(type: 'func', name: dartName),
+                      dartName: dartName == jsName ? null : dartName,
+                      parameters: decl.parameters,
+                      typeParameters: decl.typeParameters,
+                      exported: decl.exported,
+                      returnType: decl.returnType,
+                      documentation: decl.documentation,
+                    ),
+                  );
+                } else if (decl is NamespaceDeclaration) {
+                  filteredDeclarations.add(
+                    decl.clone(
+                      name: jsName,
+                      dartName: dartName == jsName ? null : dartName,
+                    ),
+                  );
+                } else {
+                  // Fallback: mutate in-place.
+                  filteredDeclarations.add(
+                    decl
+                      ..name = jsName
+                      ..dartName = dartName == jsName ? null : dartName,
+                  );
+                }
+              }
+            }
+          } else {
+            continue;
+          }
+        }
+      }
+    }
+
+    // filter out for export declarations
+    nodeMap.forEach((id, node) {
+      // get decls with `export` keyword
+      switch (node) {
+        case final ExportableDeclaration e:
+          if ((e.exported || generateAll) &&
+              (filterDeclSet.isEmpty ||
+                  filterDeclSetPatterns.any(
+                    (pattern) => pattern.hasMatch(e.name),
+                  ))) {
+            filteredDeclarations.add(e);
+          }
+          break;
+        case Declaration():
+          break;
+      }
+    });
+
+    if (filteredDeclarations.isEmpty) return filteredDeclarations;
+
+    final otherDecls = filteredDeclarations.entries
+        .map((e) => _extractDependencies(e.value))
+        .reduce((value, element) => value..addAll(element));
+
+    final completedDecls = NodeMap({...filteredDeclarations, ...otherDecls});
+
+    final declGroups = groupBy(completedDecls.values, (decl) {
+      if (decl is TypeAliasDeclaration) {
+        return 'typealias:${decl.id.name}';
+      }
+      return decl.id.name;
+    });
+
+    final outputDeclSet = NodeMap();
+
+    for (final declSet in declGroups.values) {
+      final nodes = <Node>[];
+      final declarations = <Declaration>[];
+
+      for (final d in declSet) {
+        if (d is Declaration) {
+          declarations.add(d);
+        } else {
+          nodes.add(d);
+        }
+      }
+
+      final (mergedDeclSet, :additionals) = mergeDeclarations(declarations);
+      final emitted = [...mergedDeclSet, ...additionals];
+
+      Declaration? findMatchingEmitted(Declaration original) {
+        var match = emitted.firstWhereOrNull(
+          (e) => e.runtimeType == original.runtimeType,
+        );
+        if (match != null) return match;
+        match = emitted.firstWhereOrNull((e) => e is CompositeDeclaration);
+        if (match != null) return match;
+        return emitted.firstOrNull;
+      }
+
+      for (final original in declarations) {
+        final match = findMatchingEmitted(original);
+        if (match != null) {
+          programMap.declarationToEmittedName[original] =
+              match is NestableDeclaration
+              ? match.completedDartName
+              : (match.dartName ?? match.name);
+        }
+      }
+
+      outputDeclSet.addAll({
+        for (final d in [...mergedDeclSet, ...additionals, ...nodes])
+          d.id.toString(): d,
+      });
+    }
+
+    return NodeMap(outputDeclSet);
+  }
+
+  /// Given an already filtered declaration [decl],
+  /// filter out dependencies of [decl] recursively
+  /// and return them as a declaration map
+  NodeMap _extractDependencies(Node? decl, [NodeMap? context]) =>
+      DependencyWalker.extractDependencies(decl, context);
+}

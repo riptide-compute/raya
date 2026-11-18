@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method exhaustiveWildcard((core::int, core::String, {required named: core::bool}) r) → dynamic
   ;

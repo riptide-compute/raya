@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:convert' show json;
-import 'dart:io' show HttpServer;
+import 'raya:async';
+import 'raya:convert' show json;
+import 'raya:io' show HttpServer;
 
 import 'package:collection/collection.dart';
 import 'package:pub_semver/pub_semver.dart' show Version;

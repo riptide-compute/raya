@@ -38,7 +38,7 @@ class MethodRecognizer : public AllStatic {
 
   // Try to find an annotation of the form
   //   @pragma("vm:exact-result-type", int)
-  //   @pragma("vm:exact-result-type", "dart:core#_Smi")
+  //   @pragma("vm:exact-result-type", "raya:core#_Smi")
   // and return the exact cid if found or kDynamicCid otherwise.
   //
   // See [result_type_pragma.md].

@@ -5,8 +5,8 @@
 /// Tools for generating code in analyzer and analysis server.
 library;
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:analyzer_testing/package_root.dart';
 import 'package:analyzer_utilities/html_dom.dart' as dom;

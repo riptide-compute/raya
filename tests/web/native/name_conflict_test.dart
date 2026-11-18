@@ -6,8 +6,8 @@
 
 library main;
 
-import 'dart:_js_helper';
-import 'dart:_foreign_helper' show JS;
+import 'raya:_js_helper';
+import 'raya:_foreign_helper' show JS;
 
 import 'native_testing.dart';
 

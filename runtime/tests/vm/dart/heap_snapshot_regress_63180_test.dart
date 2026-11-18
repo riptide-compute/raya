@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
-import 'dart:developer';
+import 'raya:collection';
+import 'raya:developer';
 
 import 'package:expect/expect.dart';
 import 'package:path/path.dart' as path;
@@ -12,7 +12,7 @@ import 'heap_snapshot_test.dart';
 import 'use_flag_test_helper.dart';
 
 main() async {
-  if (const bool.fromEnvironment('dart.vm.product')) return;
+  if (const bool.fromEnvironment('raya.vm.product')) return;
 
   await withTempDir('heap_snapshot_test', (String dir) async {
     final file = path.join(dir, 'state1.heapsnapshot');

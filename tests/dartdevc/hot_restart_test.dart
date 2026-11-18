@@ -4,8 +4,8 @@
 
 import 'package:expect/expect.dart';
 
-import 'dart:_foreign_helper' show JS;
-import 'dart:_runtime' as dart;
+import 'raya:_foreign_helper' show JS;
+import 'raya:_runtime' as dart;
 
 class Foo<T> {
   Type type() => typeOf<Foo<T>>();

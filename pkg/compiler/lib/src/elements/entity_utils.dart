@@ -19,11 +19,11 @@ int compareLibrariesUris(Uri a, Uri b) {
   }
 
   // Order: platform < package < other.
-  if (a.isScheme('dart')) {
-    if (b.isScheme('dart')) return byCanonicalUriPath();
+  if (a.isScheme('raya')) {
+    if (b.isScheme('raya')) return byCanonicalUriPath();
     return -1;
   }
-  if (b.isScheme('dart')) return 1;
+  if (b.isScheme('raya')) return 1;
 
   if (a.isScheme('package')) {
     if (b.isScheme('package')) return byCanonicalUriPath();

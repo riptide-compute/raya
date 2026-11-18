@@ -12,7 +12,7 @@
 // This benchmark compares performance of `int` passing for integers that fit
 // into 31 bits and those that don't.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 
@@ -101,7 +101,7 @@ external JSArray dartifyJSArray();
 @JS()
 external JSArray? dartifyNullableJSArray();
 
-// `dart:typed_data` types are all boxed the same way, so no need to test each
+// `raya:typed_data` types are all boxed the same way, so no need to test each
 // one of them separately.
 @JS()
 external JSUint8Array dartifyJSUint8Array();

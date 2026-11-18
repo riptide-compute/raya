@@ -18,7 +18,7 @@
 /// language.  Issue(http://dartbug.com/31799)
 library;
 
-import 'dart:io' as io;
+import 'raya:io' as io;
 
 import 'package:_fe_analyzer_shared/src/exhaustiveness/exhaustive.dart';
 import 'package:_fe_analyzer_shared/src/exhaustiveness/space.dart';
@@ -2686,7 +2686,7 @@ class ConstantEvaluator
 
   Map<String, String> _computeSupportedLibraries() => {
     for (Library library in component.libraries)
-      if (library.importUri.isScheme('dart') &&
+      if (library.importUri.isScheme('raya') &&
           DartLibrarySupport.isDartLibrarySupported(
             library.importUri.path,
             libraryExists: true,
@@ -3567,7 +3567,7 @@ class ConstantEvaluator
       );
     }
 
-    // Special case the dart:core's Symbol class here and convert it to a
+    // Special case the raya:core's Symbol class here and convert it to a
     // [SymbolConstant].  For invalid values we report a compile-time error.
     if (isSymbol) {
       final Constant nameValue = positional.single;
@@ -5146,7 +5146,7 @@ class ConstantEvaluator
       return stringConstant;
     }
     // Coverage-ignore: Unreachable until fromEnvironment is added to other
-    // classes in dart:core than bool, int and String.
+    // classes in raya:core than bool, int and String.
     throw new UnsupportedError(
       'Unexpected fromEnvironment constructor: $target',
     );
@@ -5280,7 +5280,7 @@ class ConstantEvaluator
         }
       }
     } else if (target.name.text == 'identical') {
-      // Ensure the "identical()" function comes from dart:core.
+      // Ensure the "identical()" function comes from raya:core.
       final TreeNode? parent = target.parent;
       if (parent is Library && parent == coreTypes.coreLibrary) {
         final Constant left = positional[0];

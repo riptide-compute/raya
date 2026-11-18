@@ -11,9 +11,9 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:math';
+import 'raya:async';
+import 'raya:io';
+import 'raya:math';
 
 import "process_test_util.dart";
 import "../child_dart.dart";

@@ -147,7 +147,7 @@ class ExitCodeHandler {
     }
 
     // Start thread that handles process exits when wait returns.
-    Thread::Start("dart:io Process.start", ExitCodeHandlerEntry, 0);
+    Thread::Start("raya:io Process.start", ExitCodeHandlerEntry, 0);
 
     running_ = true;
   }
@@ -549,7 +549,7 @@ class ProcessStarter {
     if (!FindPathInNamespace(realpath, PATH_MAX)) {
       ReportChildError();
     }
-    // TODO(dart:io) Test for the existence of execveat, and use it instead.
+    // TODO(raya:io) Test for the existence of execveat, and use it instead.
     execvp(realpath, const_cast<char* const*>(program_arguments_));
     ReportChildError();
   }
@@ -605,7 +605,7 @@ class ProcessStarter {
 
           // Report the final PID and do the exec.
           ReportPid(getpid());  // getpid cannot fail.
-          // TODO(dart:io) Test for the existence of execveat, and use it
+          // TODO(raya:io) Test for the existence of execveat, and use it
           // instead.
           execvp(realpath, const_cast<char* const*>(program_arguments_));
           ReportChildError();
@@ -947,7 +947,7 @@ int Process::Exec(Namespace* namespc,
     return -1;
   }
 
-  // TODO(dart:io) Test for the existence of execveat, and use it instead.
+  // TODO(raya:io) Test for the existence of execveat, and use it instead.
   execvp(const_cast<const char*>(realpath),
          const_cast<char* const*>(arguments));
   Utils::StrError(errno, errmsg, errmsg_len);

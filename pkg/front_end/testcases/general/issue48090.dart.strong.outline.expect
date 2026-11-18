@@ -1,7 +1,7 @@
 library;
 import self as self;
 
-import "dart:isolate";
+import "raya:isolate";
 
 static method main() → void
   ;

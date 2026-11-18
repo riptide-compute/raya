@@ -10,7 +10,7 @@ worlds:
   - entry: main.dart
     sources:
       main.dart: |
-        import "dart:core";
+        import "raya:core";
         import "package:package2/lib2.dart";
         import "package:package2/lib3.dart";
         main() {

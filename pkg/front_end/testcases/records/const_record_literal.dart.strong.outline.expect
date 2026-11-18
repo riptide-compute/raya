@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static const field dynamic a = const (1, 2);
 static const field dynamic b1 = const ({a: 1, b: 2});

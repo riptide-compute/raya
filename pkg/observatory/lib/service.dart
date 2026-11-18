@@ -4,10 +4,10 @@
 
 library service;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:math' as math;
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:math' as math;
+import 'raya:typed_data';
 
 import 'package:logging/logging.dart';
 

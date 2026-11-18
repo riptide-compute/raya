@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef E<invariant T extends core::Object? = dynamic> = (T%) → T%;
 extension Ext<T extends core::Object? = dynamic> on T% {

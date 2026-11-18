@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static final field core::bool isLegacySubtyping1a = #C1 is core::List<core::int>;
 static const field core::bool isLegacySubtyping1b = #C2;

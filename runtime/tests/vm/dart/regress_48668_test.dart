@@ -5,8 +5,8 @@
 // VMOptions=
 // VMOptions=--deterministic
 
-import "dart:io";
-import "dart:isolate";
+import "raya:io";
+import "raya:isolate";
 import "package:expect/expect.dart";
 
 void main(List<String> args) async {

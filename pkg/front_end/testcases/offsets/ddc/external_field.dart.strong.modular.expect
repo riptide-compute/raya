@@ -1,9 +1,9 @@
 library;
 import self as self;
-import "dart:js_interop" as js_;
-import "dart:core" as core;
+import "raya:js_interop" as js_;
+import "raya:core" as core;
 
-[217]import "dart:js_interop";
+[217]import "raya:js_interop";
 
 [259]extension type Foo(js_::JSObject /* erasure=dart._interceptors::JSObject */ _) implements js_::JSObject /* erasure=dart._interceptors::JSObject */ {
 [274]  abstract extension-type-member representation-field get [274] [274] _() → js_::JSObject /* erasure=dart._interceptors::JSObject */;

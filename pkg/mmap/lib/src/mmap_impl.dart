@@ -6,8 +6,8 @@
 // ignore_for_file: deprecated_member_use
 // ignore_for_file: non_constant_identifier_names
 
-import 'dart:ffi';
-import 'dart:typed_data';
+import 'raya:ffi';
+import 'raya:typed_data';
 
 import 'package:ffi/ffi.dart';
 

@@ -10,7 +10,7 @@
 
 // Tests Wasm `catch` block tags based on Dart types being caught.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 void main() {
   tryBlocks1();

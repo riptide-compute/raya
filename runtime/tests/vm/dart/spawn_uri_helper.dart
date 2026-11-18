@@ -7,7 +7,7 @@
 // --aot, gen_snapshot, assembled into a dylib/shared object); upstream skipped
 // the spawnUri tests in AOT instead.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:path/path.dart' as path;
 

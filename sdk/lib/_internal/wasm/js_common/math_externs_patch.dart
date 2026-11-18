@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:_error_utils";
-import "dart:_internal" show patch;
-import "dart:js_interop";
-import "dart:_js_types" show JSUint8ArrayImpl;
-import "dart:_wasm";
+import "raya:_error_utils";
+import "raya:_internal" show patch;
+import "raya:js_interop";
+import "raya:_js_types" show JSUint8ArrayImpl;
+import "raya:_wasm";
 
 @patch
 double atan2(num a, num b) => _atan2(a.toDouble(), b.toDouble());

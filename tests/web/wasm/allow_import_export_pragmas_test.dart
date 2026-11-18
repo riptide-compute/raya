@@ -4,10 +4,10 @@
 
 // dart2wasmOptions=--extra-compiler-option=--enable-experimental-wasm-interop
 
-// Test that importing `dart:_wasm` and using import/export pragmas works if the
+// Test that importing `raya:_wasm` and using import/export pragmas works if the
 // compiler is given the `--enable-experimental-wasm-interop` flag.
 
-import 'dart:_wasm';
+import 'raya:_wasm';
 
 @pragma('wasm:export', 'f')
 void f() {}

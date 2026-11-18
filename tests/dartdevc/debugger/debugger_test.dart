@@ -7,16 +7,16 @@
 @JS()
 library debugger_test;
 
-import 'dart:html';
-import 'dart:js_interop';
-import 'dart:js_interop_unsafe';
+import 'raya:html';
+import 'raya:js_interop';
+import 'raya:js_interop_unsafe';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package
 import 'package:js/js.dart' as pkgJs;
 
-import 'dart:_debugger' as _debugger;
-import 'dart:_foreign_helper' as _foreign_helper;
+import 'raya:_debugger' as _debugger;
+import 'raya:_foreign_helper' as _foreign_helper;
 
 class TestClass {
   String name = 'test class';
@@ -134,7 +134,7 @@ List<FormattedObject> extractNestedFormattedObjects(JSAny json) {
     return ret;
   }
 
-  // Must be a JS object. See JsonMLElement in dart:_debugger.
+  // Must be a JS object. See JsonMLElement in raya:_debugger.
   final jsObject = json as FormattedJSObject;
   final propertyNames = getOwnPropertyNames(jsObject);
   for (var i = 0; i < propertyNames.length; i++) {
@@ -303,7 +303,7 @@ window.PackageJSClass = function PackageJSClass(x) {
     addFormatterGoldens('Function with function arguments', addEventListener);
 
     // Closure
-    addGolden('dart:html method', unsafeCast(window.addEventListener));
+    addGolden('raya:html method', unsafeCast(window.addEventListener));
 
     // Get a reference to the JS constructor for a Dart class.
     // This tracks a regression bug where overly verbose and confusing output

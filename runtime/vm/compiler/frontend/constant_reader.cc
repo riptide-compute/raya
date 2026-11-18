@@ -39,7 +39,7 @@ bool ConstantReader::IsPragmaInstanceConstant(
     }
     index = H.CanonicalNameParent(index);
     if (H.IsRoot(index) ||
-        !H.StringEquals(H.CanonicalNameString(index), "dart:core")) {
+        !H.StringEquals(H.CanonicalNameString(index), "raya:core")) {
       return false;
     }
     const intptr_t num_type_args = reader.ReadUInt();

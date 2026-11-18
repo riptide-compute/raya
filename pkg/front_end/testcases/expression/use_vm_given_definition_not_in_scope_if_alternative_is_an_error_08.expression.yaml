@@ -7,7 +7,7 @@
 # If something is in scope though, we use that.
 
 sources: |
-  import "dart:developer";
+  import "raya:developer";
 
   extension on String  {
     void foo() {
@@ -26,7 +26,7 @@ sources: |
 
 # Lets pretend the VM claims to have something called 'bar' too.
 definitions: ["#this", "bar"]
-definition_types: ["dart:core", "_OneByteString", "1", "0", "null"]
+definition_types: ["raya:core", "_OneByteString", "1", "0", "null"]
 type_definitions: []
 type_bounds: []
 type_defaults: []

@@ -5,7 +5,7 @@
 /// The directory and file structure for `dart install` on the host machine.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:dart_data_home/dart_data_home.dart';
 import 'package:dartdev/src/utils.dart';

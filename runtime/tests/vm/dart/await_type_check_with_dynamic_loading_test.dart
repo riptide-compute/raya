@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // Requirements=jit
-// Raya (SP-017): dart:mirrors and loading a library at run time exist only
+// Raya (SP-017): raya:mirrors and loading a library at run time exist only
 // in the JIT; see Feature.jit in pkg/test_runner.
 
 // Verifies that optimized code is correctly deoptimized
@@ -12,8 +12,8 @@
 
 // VMOptions=--optimization-counter-threshold=100 --deterministic
 
-import 'dart:async';
-import 'dart:mirrors';
+import 'raya:async';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

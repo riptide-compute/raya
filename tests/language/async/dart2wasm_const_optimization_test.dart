@@ -6,7 +6,7 @@
 // calling these functions still creates a microtask, and awaiting them yields
 // to the scheduler.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/expect.dart';
 

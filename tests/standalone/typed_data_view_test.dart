@@ -9,7 +9,7 @@ library TypedDataTest;
 
 import "package:expect/expect.dart";
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 validate(List list, num expected) {
   for (int i = 0; i < list.length; i++) {

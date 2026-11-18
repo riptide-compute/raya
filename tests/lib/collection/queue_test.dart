@@ -6,7 +6,7 @@ library queue.test;
 
 import "package:expect/expect.dart";
 
-import 'dart:collection';
+import 'raya:collection';
 
 abstract class QueueTest {
   Queue newQueue();

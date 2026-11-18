@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_dynamic_calls
 
-import 'dart:convert';
-import 'dart:io' as io;
+import 'raya:convert';
+import 'raya:io' as io;
 
 import 'package:args/command_runner.dart';
 import 'package:dart2js_info/info.dart';

@@ -17,7 +17,7 @@ namespace dart {
 ISOLATE_UNIT_TEST_CASE(ReachabilityFence_Simple) {
   // clang-format off
   const char* kScript = R"(
-      import 'dart:_internal' show reachabilityFence;
+      import 'raya:_internal' show reachabilityFence;
 
       int someGlobal = 0;
 
@@ -74,7 +74,7 @@ ISOLATE_UNIT_TEST_CASE(ReachabilityFence_Simple) {
 ISOLATE_UNIT_TEST_CASE(ReachabilityFence_Loop) {
   // clang-format off
   const char* kScript = R"(
-      import 'dart:_internal' show reachabilityFence;
+      import 'raya:_internal' show reachabilityFence;
 
       int someGlobal = 0;
 
@@ -138,7 +138,7 @@ ISOLATE_UNIT_TEST_CASE(ReachabilityFence_Loop) {
 ISOLATE_UNIT_TEST_CASE(ReachabilityFence_NoCanonicalize) {
   // clang-format off
   const char* kScript = R"(
-      import 'dart:_internal' show reachabilityFence;
+      import 'raya:_internal' show reachabilityFence;
 
       int someGlobal = 0;
 

@@ -4,7 +4,7 @@
 
 library dart.core;
 
-import 'dart:async';
+import 'raya:async';
 
 class Object {
   bool operator ==(other) => identical(this, other);

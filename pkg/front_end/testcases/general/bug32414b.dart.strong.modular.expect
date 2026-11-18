@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method test() → void {
   core::List<dynamic> l = <dynamic>[1, "hello"];

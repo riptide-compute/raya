@@ -8,7 +8,7 @@ library stream_controller_test;
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 
-import 'dart:async';
+import 'raya:async';
 
 import 'event_helper.dart';
 

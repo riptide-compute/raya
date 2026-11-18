@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Raya (memory lane): time and scavenges per kernel of benchmarks/ScMemory.
+# Raya (memory lane): time and scavenges per kernel of benchmarks/RayaMemory.
 #
 # Usage: tool/raya_bench_memory.sh [out-dir] [kernel|all] [-- extra gen_snapshot flags]
 #   out-dir defaults to xcodebuild/ReleaseARM64. Compiles the benchmark AOT
@@ -12,7 +12,7 @@
 #   gen_kernel and build (e.g. raya/main, for the before numbers).
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"; cd "$root"
-src="$root/benchmarks/ScMemory/dart/ScMemory.dart"
+src="$root/benchmarks/RayaMemory/dart/RayaMemory.dart"
 cd "${RAYA_BENCH_SDK:-$root}"
 out="${1:-xcodebuild/ReleaseARM64}"; shift || true
 only="${1:-all}"; shift || true

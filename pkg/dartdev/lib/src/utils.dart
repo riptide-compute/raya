@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:isolate';
-import 'dart:math' as math;
+import 'raya:async';
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:math' as math;
 
 import 'package:args/args.dart';
 import 'package:path/path.dart' as p;
@@ -157,8 +157,15 @@ extension FileSystemEntityExtension on FileSystemEntity {
 
   String get basenameWithoutExtension => p.basenameWithoutExtension(path);
 
-  bool get isDartFile => this is File && p.extension(path) == '.dart';
+  bool get isDartFile => this is File && isRayaSource(path);
 }
+
+/// Raya source files end in `.ray`.
+bool isRayaSource(String path) => p.extension(path) == '.ray';
+
+/// [path] without its `.ray` extension.
+String withoutRayaSourceExtension(String path) =>
+    isRayaSource(path) ? p.withoutExtension(path) : path;
 
 /// Wraps [text] to the given [width], if provided.
 String wrapText(String text, {int? width}) {

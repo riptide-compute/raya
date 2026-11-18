@@ -919,7 +919,7 @@ class C implements List {}
 ''');
 
     var coreLibResult =
-        await driver.getLibraryByUri('dart:core') as LibraryElementResult;
+        await driver.getLibraryByUri('raya:core') as LibraryElementResult;
     var listElement = coreLibResult.element.getClass('List')!;
 
     var results = await driver.search.directSubtypeReferences(listElement);
@@ -2091,18 +2091,18 @@ void f() {}
 
   test_searchReferences_ClassElement_reference_definedInSdk() async {
     var result = await resolveTestCode('''
-import 'dart:math';
+import 'raya:math';
 Random v1;
 Random v2;
 ''');
 
-    var element = result.findElement.importFind('dart:math').class_('Random');
+    var element = result.findElement.importFind('raya:math').class_('Random');
     await assertElementReferencesText(element, r'''
 <testLibraryFragment> v1@27
   20 2:1 |Random| REFERENCE
 <testLibraryFragment> v2@38
   31 3:1 |Random| REFERENCE
-dart:math new@null
+raya:math new@null
   406 20:20 |Random| REFERENCE
 ''');
   }
@@ -5031,8 +5031,8 @@ void useGetter() {
 
   test_searchReferences_ImportElement_noPrefix() async {
     var result = await resolveTestCode('''
-import 'dart:math' show max, pi, Random hide min;
-export 'dart:math' show max, pi, Random hide min;
+import 'raya:math' show max, pi, Random hide min;
+export 'raya:math' show max, pi, Random hide min;
 main() {
   pi;
   new Random();
@@ -5040,7 +5040,7 @@ main() {
 }
 Random bar() => null;
 ''');
-    var element = result.findElement.import('dart:math', mustBeUnique: false);
+    var element = result.findElement.import('raya:math', mustBeUnique: false);
     await assertLibraryImportReferencesText(element, r'''
 #F0
   111 4:3 ||
@@ -5062,8 +5062,8 @@ Random bar() => null;
     fileForContextSelection = testFile;
 
     var result = await resolveFileCode(aaaFilePath, '''
-import 'dart:math' show max, pi, Random hide min;
-export 'dart:math' show max, pi, Random hide min;
+import 'raya:math' show max, pi, Random hide min;
+export 'raya:math' show max, pi, Random hide min;
 main() {
   pi;
   new Random();
@@ -5072,7 +5072,7 @@ main() {
 Random bar() => null;
 ''');
 
-    var element = result.findElement.import('dart:math');
+    var element = result.findElement.import('raya:math');
     await assertLibraryImportReferencesText(element, r'''
 #F0
   111 4:3 ||
@@ -5084,8 +5084,8 @@ Random bar() => null;
 
   test_searchReferences_ImportElement_withPrefix() async {
     var result = await resolveTestCode('''
-import 'dart:math' as math show max, pi, Random hide min;
-export 'dart:math' show max, pi, Random hide min;
+import 'raya:math' as math show max, pi, Random hide min;
+export 'raya:math' show max, pi, Random hide min;
 main() {
   math.pi;
   new math.Random();
@@ -5093,7 +5093,7 @@ main() {
 }
 math.Random bar() => null;
 ''');
-    var element = result.findElement.import('dart:math', mustBeUnique: false);
+    var element = result.findElement.import('raya:math', mustBeUnique: false);
     await assertLibraryImportReferencesText(element, r'''
 #F0
   119 4:3 |math.|
@@ -5105,22 +5105,22 @@ math.Random bar() => null;
 
   test_searchReferences_ImportElement_withPrefix_forMultipleImports() async {
     var result = await resolveTestCode('''
-import 'dart:async' as p;
-import 'dart:math' as p;
+import 'raya:async' as p;
+import 'raya:math' as p;
 main() {
   p.Random r;
   p.Future f;
 }
 ''');
     {
-      var element = result.findElement.import('dart:async');
+      var element = result.findElement.import('raya:async');
       await assertLibraryImportReferencesText(element, r'''
 #F0
   76 5:3 |p.|
 ''');
     }
     {
-      var element = result.findElement.import('dart:math');
+      var element = result.findElement.import('raya:math');
       await assertLibraryImportReferencesText(element, r'''
 #F0
   62 4:3 |p.|
@@ -6428,7 +6428,7 @@ ppp.Future c;
     newFile('$testPackageLibPath/my_part.dart', partCode);
     var result = await resolveTestCode('''
 library my_lib;
-import 'dart:async' as ppp;
+import 'raya:async' as ppp;
 part 'my_part.dart';
 main() {
   ppp.Future a;
@@ -6486,7 +6486,7 @@ ppp.Future c;
     newFile(partPath, partCode);
     var result = await resolveFileCode(libPath, '''
 library my_lib;
-import 'dart:async' as ppp;
+import 'raya:async' as ppp;
 part 'my_part.dart';
 main() {
   ppp.Future a;
@@ -6890,13 +6890,13 @@ void f() {
 
   test_searchReferences_TopLevelFunctionElement_loadLibrary() async {
     var result = await resolveTestCode('''
-import 'dart:math' deferred as math;
+import 'raya:math' deferred as math;
 
 void f() {
   math.loadLibrary();
 }
 ''');
-    var mathLib = result.findElement.import('dart:math').importedLibrary!;
+    var mathLib = result.findElement.import('raya:math').importedLibrary!;
     var element = mathLib.loadLibraryFunction;
     await assertElementReferencesText(element, r'''
 <testLibraryFragment> f@43

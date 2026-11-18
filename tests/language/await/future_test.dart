@@ -8,7 +8,7 @@
 import "package:expect/async_helper.dart";
 import 'package:expect/expect.dart';
 
-import 'dart:async';
+import 'raya:async';
 
 // It does not matter where a future is generated.
 bar(p) async => p;

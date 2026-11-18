@@ -5,7 +5,7 @@
 // VMOptions=--intrinsify
 // VMOptions=--no-intrinsify
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 Float32x4 f32 = Float32x4.splat(-0.40150792030288873);
 Float64x2 f64 = Float64x2.splat(-0.40150792030288873);

@@ -17,7 +17,7 @@ void main() => testDartIntegration('hotReload', (ctx) async {
   await ctx.ws.pub(command: 'get', args: ['--offline']);
 
   await ctx.ws.writeFileFromText('bin/main.dart', '''
-    import 'dart:async';
+    import 'raya:async';
 
     void sayHello() => print('Hello 1!');
 
@@ -42,7 +42,7 @@ void main() => testDartIntegration('hotReload', (ctx) async {
   await ctx.checkConsole((m) => m.contains('Hello 1!'));
 
   await ctx.ws.writeFileFromText('bin/main.dart', '''
-    import 'dart:async';
+    import 'raya:async';
 
     void sayHello() => print('Hello 2!');
 

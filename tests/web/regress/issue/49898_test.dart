@@ -8,7 +8,7 @@
 /// provided as regular sources (the source of the regression is statically
 /// detectable).
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 void main() {
   final a = A(ByteData(10)..setUint16(0, 42));

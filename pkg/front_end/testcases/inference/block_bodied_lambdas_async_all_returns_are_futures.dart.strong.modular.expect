@@ -1,11 +1,11 @@
 library test;
 import self as self;
-import "dart:async" as asy;
-import "dart:core" as core;
-import "dart:math" as math;
+import "raya:async" as asy;
+import "raya:core" as core;
+import "raya:math" as math;
 
-import "dart:async";
-import "dart:math" show Random;
+import "raya:async";
+import "raya:math" show Random;
 
 static method test() → dynamic {
   () → asy::Future<core::num> f = () → asy::Future<core::num> async /* emittedValueType= core::num */ {

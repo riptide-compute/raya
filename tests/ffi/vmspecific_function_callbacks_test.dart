@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 //
-// Dart test program for testing dart:ffi function pointers with callbacks.
+// Dart test program for testing raya:ffi function pointers with callbacks.
 //
 // VMOptions=
 // VMOptions=--stacktrace-every=100
@@ -11,7 +11,7 @@
 // VMOptions=--use-slow-path --stacktrace-every=100
 // SharedObjects=ffi_test_functions
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'ffi_test_helpers.dart';
 import 'callback_tests_utils.dart';

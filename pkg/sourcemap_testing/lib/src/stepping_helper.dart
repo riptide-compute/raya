@@ -1,6 +1,6 @@
-import 'dart:convert' show jsonDecode;
-import 'dart:ffi' show Abi;
-import 'dart:io';
+import 'raya:convert' show jsonDecode;
+import 'raya:ffi' show Abi;
+import 'raya:io';
 
 import 'package:_fe_analyzer_shared/src/testing/annotated_code_helper.dart';
 import 'package:dart2js_tools/src/util.dart';
@@ -129,10 +129,10 @@ void checkD8Steps(
     int stopNum = int.parse(text.substring(text.indexOf(':') + 1));
     if (expectedStops.length < stopNum) expectedStops.length = stopNum;
     if (text.startsWith('sl:')) {
-      expectedStops[stopNum - 1] = 'test.dart:${annotation.lineNo}:';
+      expectedStops[stopNum - 1] = 'test.raya:${annotation.lineNo}:';
     } else {
       expectedStops[stopNum - 1] =
-          'test.dart:${annotation.lineNo}:${annotation.columnNo}:';
+          'test.raya:${annotation.lineNo}:${annotation.columnNo}:';
     }
   }
 
@@ -146,9 +146,9 @@ void checkD8Steps(
     int stopNum1 = int.parse(split[1]);
     int stopNum2 = int.parse(split[2]);
     if (noBreaksStart.length <= stopNum1) noBreaksStart.length = stopNum1 + 1;
-    (noBreaksStart[stopNum1] ??= []).add('test.dart:${annotation.lineNo}:');
+    (noBreaksStart[stopNum1] ??= []).add('test.raya:${annotation.lineNo}:');
     if (noBreaksEnd.length <= stopNum2) noBreaksEnd.length = stopNum2 + 1;
-    (noBreaksEnd[stopNum2] ??= []).add('test.dart:${annotation.lineNo}:');
+    (noBreaksEnd[stopNum2] ??= []).add('test.raya:${annotation.lineNo}:');
   }
 
   _checkRecordedStops(

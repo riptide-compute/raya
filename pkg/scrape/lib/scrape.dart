@@ -4,8 +4,8 @@
 
 // ignore_for_file: implementation_imports
 
-import 'dart:io';
-import 'dart:math' as math;
+import 'raya:io';
+import 'raya:math' as math;
 
 import 'package:analyzer/dart/analysis/features.dart';
 import 'package:analyzer/dart/ast/ast.dart';

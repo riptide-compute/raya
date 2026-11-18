@@ -6,7 +6,7 @@
 
 library;
 
-import 'dart:collection' show MapBase, IterableBase;
+import 'raya:collection' show MapBase, IterableBase;
 
 class Maplet<K, V> extends MapBase<K, V> {
   static const _MapletMarker _marker = _MapletMarker();

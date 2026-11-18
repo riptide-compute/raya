@@ -11,9 +11,9 @@ library;
 //         ^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
-import "dart:core" as core;
+import "raya:core" as core;
 
 part part_without_core_part.dart;
 static method method1(core::Duration d) → dynamic {}

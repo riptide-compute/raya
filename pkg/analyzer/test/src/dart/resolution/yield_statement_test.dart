@@ -21,9 +21,9 @@ class YieldStatementResolutionTest extends PubPackageResolutionTest {
     super.setUp();
 
     newFile('$testPackageLibPath/my_stream.dart', r'''
-import 'dart:async';
+import 'raya:async';
 
-export 'dart:async';
+export 'raya:async';
 
 class MyStream<T> implements Stream<T> {
   @override
@@ -90,7 +90,7 @@ Iterable<List<int>> f2() sync* {
 
   test_downInference_function_unionFreeReturnType_asyncStar() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<Stream<List<int>>?> f() async* {
   yield [];
@@ -107,7 +107,7 @@ ListLiteral
 
   test_downInference_function_unionFreeReturnType_syncStar() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<Iterable<List<int>>?> f() sync* {
   yield [];

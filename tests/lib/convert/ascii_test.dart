@@ -4,7 +4,7 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:convert';
+import 'raya:convert';
 
 var asciiStrings = [
   "pure ascii",

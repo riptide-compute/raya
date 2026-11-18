@@ -2,7 +2,7 @@
 @#C2
 library test;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 @#C1
 @#C2

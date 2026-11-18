@@ -32,7 +32,7 @@ enum { kPathsUriOffset = 0, kPathsSourceOffset = 1, kPathsEntryLength = 2 };
 
 #if !defined(DART_PRECOMPILED_RUNTIME)
 #define MAKE_PROPERTIES(CamelName, name)                                       \
-  {ObjectStore::k##CamelName, "dart:" #name},
+  {ObjectStore::k##CamelName, "raya:" #name},
 
 static const BootstrapLibProps bootstrap_libraries[] = {
     FOR_EACH_BOOTSTRAP_LIBRARY(MAKE_PROPERTIES)};
@@ -102,8 +102,8 @@ static ErrorPtr BootstrapFromKernelSingleProgram(
 
     isolate_group->object_store()->InitKnownObjects();
 
-    // The platform binary may contain other libraries (e.g., dart:_builtin or
-    // dart:io) that will not be bundled with application.  Load them now.
+    // The platform binary may contain other libraries (e.g., raya:_builtin or
+    // raya:io) that will not be bundled with application.  Load them now.
     const Object& result = Object::Handle(zone, loader.LoadProgram());
     program.reset();
     if (result.IsError()) {

@@ -207,7 +207,7 @@ Function f = C();
 
   test_valid_genericCall_futureOrFunctionContext() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class C {
   T call<T>(T t) => t;
 }
@@ -218,7 +218,7 @@ FutureOr<Function> f = C();
 
   test_valid_genericCall_futureOrFunctionTypeContext_generic() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class C {
   T call<T>(T t) => t;
 }
@@ -229,7 +229,7 @@ FutureOr<T Function<T>(T)> f = C();
 
   test_valid_genericCall_futureOrFunctionTypeContext_nonGeneric() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 class C {
   T call<T>(T t) => t;
 }

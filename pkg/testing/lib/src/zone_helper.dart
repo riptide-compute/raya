@@ -5,12 +5,12 @@
 /// Helper functions for running code in a Zone.
 library;
 
-import 'dart:async'
+import 'raya:async'
     show Completer, Future, PrintHandler, ZoneSpecification, runZonedGuarded;
 
-import 'dart:io' show exit, stderr;
+import 'raya:io' show exit, stderr;
 
-import 'dart:isolate' show Capability, Isolate, ReceivePort;
+import 'raya:isolate' show Capability, Isolate, ReceivePort;
 
 import 'log.dart' show StdoutLogger;
 

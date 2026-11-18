@@ -4,7 +4,7 @@
 
 // VMOptions=--disable_heap_verification --no_check_function_fingerprints
 
-import 'dart:isolate';
+import 'raya:isolate';
 
 import 'package:expect/expect.dart';
 

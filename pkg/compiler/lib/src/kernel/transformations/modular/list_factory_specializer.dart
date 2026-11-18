@@ -26,22 +26,22 @@ class ListFactorySpecializer extends BaseSpecializer {
 
   ListFactorySpecializer(this.coreTypes, this.hierarchy)
     : _listGenerateFactory = coreTypes.index.getProcedure(
-        'dart:core',
+        'raya:core',
         'List',
         'generate',
       ),
       _arrayAllocateFixedFactory = coreTypes.index.getProcedure(
-        'dart:_interceptors',
+        'raya:_interceptors',
         'JSArray',
         'allocateFixed',
       ),
       _arrayAllocateGrowableFactory = coreTypes.index.getProcedure(
-        'dart:_interceptors',
+        'raya:_interceptors',
         'JSArray',
         'allocateGrowable',
       ),
-      _jsArrayClass = coreTypes.index.getClass('dart:_interceptors', 'JSArray'),
-      _intClass = coreTypes.index.getClass('dart:core', 'int') {
+      _jsArrayClass = coreTypes.index.getClass('raya:_interceptors', 'JSArray'),
+      _intClass = coreTypes.index.getClass('raya:core', 'int') {
     assert(_listGenerateFactory.isFactory);
     assert(_arrayAllocateGrowableFactory.isFactory);
     assert(_arrayAllocateFixedFactory.isFactory);

@@ -3,15 +3,15 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/dart2js/conditional_export.dart:10:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
-//  - 'HttpRequest' is from 'dart:html'.
+//  - 'HttpRequest' is from 'raya:html'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named 'certificate'.
-//   request.certificate; // Error (from dart:io)
+//   request.certificate; // Error (from raya:io)
 //           ^^^^^^^^^^^
 //
 // pkg/front_end/testcases/dart2js/conditional_export.dart:17:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
-//  - 'HttpRequest' is from 'dart:html'.
+//  - 'HttpRequest' is from 'raya:html'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named 'certificate'.
-//   request.certificate; // Error (from dart:io)
+//   request.certificate; // Error (from raya:io)
 //           ^^^^^^^^^^^
 //
 // pkg/front_end/testcases/dart2js/conditional_export.dart:24:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
@@ -33,9 +33,9 @@ library;
 //           ^^^^^^^^^^
 //
 import self as self;
-import "dart:html" as html;
-import "dart:core" as core;
-import "dart:_interceptors" as _in;
+import "raya:html" as html;
+import "raya:core" as core;
+import "raya:_interceptors" as _in;
 import "conditional_export_lib4.dart" as con;
 
 import "org-dartlang-testcase:///conditional_export_lib1.dart" as a;
@@ -44,9 +44,9 @@ import "org-dartlang-testcase:///conditional_export_lib3.dart" as c;
 
 static method testA(html::HttpRequest request) → dynamic {
   invalid-expression "pkg/front_end/testcases/dart2js/conditional_export.dart:10:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
- - 'HttpRequest' is from 'dart:html'.
+ - 'HttpRequest' is from 'raya:html'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'certificate'.
-  request.certificate; // Error (from dart:io)
+  request.certificate; // Error (from raya:io)
           ^^^^^^^^^^^" in request{<unresolved>}.certificate;
   request.{html::HttpRequest::response}{dynamic};
   request.{html::HttpRequest::readyState}{core::int};
@@ -54,9 +54,9 @@ Try correcting the name to the name of an existing getter, or defining a getter 
 }
 static method testB(html::HttpRequest request) → dynamic {
   invalid-expression "pkg/front_end/testcases/dart2js/conditional_export.dart:17:11: Error: The getter 'certificate' isn't defined for the type 'HttpRequest'.
- - 'HttpRequest' is from 'dart:html'.
+ - 'HttpRequest' is from 'raya:html'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'certificate'.
-  request.certificate; // Error (from dart:io)
+  request.certificate; // Error (from raya:io)
           ^^^^^^^^^^^" in request{<unresolved>}.certificate;
   request.{html::HttpRequest::response}{dynamic};
   request.{html::HttpRequest::readyState}{core::int};
@@ -92,11 +92,11 @@ static method expect(dynamic expected, dynamic actual) → dynamic {
 
 library;
 import self as self2;
-import "dart:html" as html;
-import "dart:_internal" as _in2;
-import "dart:_native_typed_data" as imp;
-import "dart:math" as math;
-import "dart:js_util" as js_;
+import "raya:html" as html;
+import "raya:_internal" as _in2;
+import "raya:_native_typed_data" as imp;
+import "raya:math" as math;
+import "raya:js_util" as js_;
 additionalExports = (html::HtmlElement,
   html::AbortPaymentEvent,
   html::AbsoluteOrientationSensor,
@@ -700,16 +700,16 @@ additionalExports = (html::HtmlElement,
   math::Rectangle,
   js_::promiseToFuture)
 
-export "dart:html";
+export "raya:html";
 
 
 library;
 import self as self3;
-import "dart:html" as html;
-import "dart:_internal" as _in2;
-import "dart:_native_typed_data" as imp;
-import "dart:math" as math;
-import "dart:js_util" as js_;
+import "raya:html" as html;
+import "raya:_internal" as _in2;
+import "raya:_native_typed_data" as imp;
+import "raya:math" as math;
+import "raya:js_util" as js_;
 additionalExports = (html::HtmlElement,
   html::AbortPaymentEvent,
   html::AbsoluteOrientationSensor,
@@ -1313,7 +1313,7 @@ additionalExports = (html::HtmlElement,
   math::Rectangle,
   js_::promiseToFuture)
 
-export "dart:html";
+export "raya:html";
 
 
 library;
@@ -1326,7 +1326,7 @@ export "org-dartlang-testcase:///conditional_export_lib4.dart";
 
 library;
 import self as con;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class HttpRequest extends core::Object {
   synthetic constructor •() → con::HttpRequest
@@ -1337,11 +1337,11 @@ class HttpRequest extends core::Object {
 }
 
 constants  {
-  #C1 = "dart.library.io"
+  #C1 = "raya.library.io"
   #C2 = eval /* from org-dartlang-testcase:///conditional_export.dart */ const core::bool::fromEnvironment(#C1)
-  #C3 = "dart.library.html"
+  #C3 = "raya.library.html"
   #C4 = eval /* from org-dartlang-testcase:///conditional_export.dart */ const core::bool::fromEnvironment(#C3)
-  #C5 = "dart.library.foo"
+  #C5 = "raya.library.foo"
   #C6 = eval /* from org-dartlang-testcase:///conditional_export.dart */ const core::bool::fromEnvironment(#C5)
 }
 

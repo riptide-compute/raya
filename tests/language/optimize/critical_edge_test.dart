@@ -62,5 +62,5 @@ String parse(String uri) {
 }
 
 main() {
-  Expect.equals("good", parse("dart:_foreign_helper"));
+  Expect.equals("good", parse("raya:_foreign_helper"));
 }

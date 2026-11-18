@@ -2,7 +2,7 @@
 # for details. All rights reserved. Use of this source code is governed by a
 # BSD-style license that can be found in the LICENSE file.
 
-# This file contains vm-specific sources for various 'dart:' libraries.
+# This file contains vm-specific sources for various 'raya:' libraries.
 
 vm_internal_sdk_sources = [
   "array.dart",

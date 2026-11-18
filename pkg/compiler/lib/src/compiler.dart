@@ -4,9 +4,9 @@
 
 library;
 
-import 'dart:async' show Future;
-import 'dart:convert' show jsonEncode;
-import 'dart:typed_data';
+import 'raya:async' show Future;
+import 'raya:convert' show jsonEncode;
+import 'raya:typed_data';
 
 import 'package:compiler/src/universe/use.dart' show StaticUse;
 // ignore: implementation_imports

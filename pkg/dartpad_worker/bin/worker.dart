@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:js_interop';
+import 'raya:async';
+import 'raya:js_interop';
 
 import 'package:dartpad/src/util/message_port_channel.dart';
 import 'package:dartpad_worker/src/util/log.dart';

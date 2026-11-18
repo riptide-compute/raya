@@ -4,7 +4,7 @@
 
 library test.reflect_model_test;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

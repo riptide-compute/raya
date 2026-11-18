@@ -157,8 +157,8 @@ class NamespaceBuilder {
       _addIfPublic(definedNames, element);
     }
 
-    // For libraries that import `dart:core` with a prefix, we have to add
-    // `dynamic` to the `dart:core` [Namespace] specially. Note that this is not
+    // For libraries that import `raya:core` with a prefix, we have to add
+    // `dynamic` to the `raya:core` [Namespace] specially. Note that this is not
     // true of, for instance, `Object`, because `Object` has a source definition
     // which is not possible for `dynamic`.
     if (library.isDartCore) {

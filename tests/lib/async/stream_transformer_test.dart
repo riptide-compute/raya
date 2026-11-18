@@ -4,7 +4,7 @@
 
 import 'package:expect/expect.dart';
 
-import 'dart:async';
+import 'raya:async';
 
 _defaultData(x) {}
 _defaultError(e, [st]) {}

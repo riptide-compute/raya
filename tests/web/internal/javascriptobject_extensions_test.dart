@@ -12,16 +12,16 @@ import 'package:js/js_util.dart';
 import 'package:expect/expect.dart' show hasUnsoundNullSafety;
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package
 
-import 'dart:html' show Window;
-import 'dart:_interceptors'
+import 'raya:html' show Window;
+import 'raya:_interceptors'
     show
         LegacyJavaScriptObject,
         JavaScriptObject,
         UnknownJavaScriptObject,
         JSObject;
 
-const isDDC = const bool.fromEnvironment('dart.library._ddc_only');
-const isDart2JS = const bool.fromEnvironment('dart.library._dart2js_only');
+const isDDC = const bool.fromEnvironment('raya.library._ddc_only');
+const isDart2JS = const bool.fromEnvironment('raya.library._dart2js_only');
 
 @JS()
 external void eval(String code);

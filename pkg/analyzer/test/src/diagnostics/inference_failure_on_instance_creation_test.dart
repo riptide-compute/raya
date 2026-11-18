@@ -26,7 +26,7 @@ class InferenceFailureOnInstanceCreationTest extends PubPackageResolutionTest {
 
   test_constructorNames_named() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 void f() {
   HashMap.from({1: 1, 2: 2, 3: 3});
 //^^^^^^^^^^^^
@@ -37,7 +37,7 @@ void f() {
 
   test_constructorNames_named_importPrefix() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:collection' as c;
+import 'raya:collection' as c;
 void f() {
   c.HashMap.from({1: 1, 2: 2, 3: 3});
 //^^^^^^^^^^^^^^
@@ -48,7 +48,7 @@ void f() {
 
   test_constructorNames_unnamed() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 void f() {
   HashMap();
 //^^^^^^^
@@ -59,7 +59,7 @@ void f() {
 
   test_constructorNames_unnamed_importPrefix() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:collection' as c;
+import 'raya:collection' as c;
 void f() {
   c.HashMap();
 //^^^^^^^^^
@@ -70,7 +70,7 @@ void f() {
 
   test_explicitTypeArgument() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 void f() {
   HashMap<int, int>();
 }
@@ -137,7 +137,7 @@ void f() {}
 
   test_missingTypeArgument_downwardInference() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 HashMap<int, int> f() {
   return HashMap();
 }
@@ -148,7 +148,7 @@ HashMap<int, int> f() {
     // `typedef A = HashMap;` means `typedef A = HashMap<dynamic, dynamic>;`.
     // So, there is no inference failure on `new A();`.
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 typedef A = HashMap;
 void f() {
   A();
@@ -158,7 +158,7 @@ void f() {
 
   test_missingTypeArgument_noInference() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 void f() {
   HashMap();
 //^^^^^^^
@@ -181,7 +181,7 @@ void f() {
 
   test_missingTypeArgument_noInference_topLevel() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 var m = HashMap();
 //      ^^^^^^^
 // [diag.inferenceFailureOnInstanceCreation] The type argument(s) of the constructor 'HashMap' can't be inferred.
@@ -190,7 +190,7 @@ var m = HashMap();
 
   test_missingTypeArgument_upwardInference() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:collection';
+import 'raya:collection';
 void f() {
   HashMap.of({1: 1, 2: 2, 3: 3});
 }

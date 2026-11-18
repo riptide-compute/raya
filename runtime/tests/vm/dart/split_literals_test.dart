@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:convert";
-import "dart:io";
+import "raya:convert";
+import "raya:io";
 
 import "package:expect/expect.dart";
 import "package:path/path.dart" as path;
@@ -35,7 +35,7 @@ main(List<String> args) async {
     for (var unit in manifest['loadingUnits']) {
       var uris = <String>[];
       for (var uri in unit['libraries']) {
-        if (uri.startsWith("dart:")) continue;
+        if (uri.startsWith("raya:")) continue;
         uris.add(Uri.parse(uri).pathSegments.last);
       }
       uris.sort();

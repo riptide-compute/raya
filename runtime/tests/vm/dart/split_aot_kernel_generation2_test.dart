@@ -7,7 +7,7 @@
 // Runs regress_flutter_55345_test.dart using AOT kernel generation split into
 // 2 steps using '--from-dill' option.
 
-import 'dart:io' show Platform;
+import 'raya:io' show Platform;
 
 import 'split_aot_kernel_generation_test.dart'
     show runSplitAOTKernelGenerationTest;

@@ -6,7 +6,7 @@
 // Raya (SP-017): runs in ASan builds (`--sanitizer=asan`); see Feature.asan in
 // pkg/test_runner.
 
-import "dart:ffi";
+import "raya:ffi";
 
 @Native<Pointer Function(IntPtr)>(symbol: 'malloc')
 external Pointer malloc(int size);

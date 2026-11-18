@@ -8,7 +8,7 @@ export "org-dartlang-testcase:///hello.dart" show main;
 
 library;
 import self as hel;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method main() → dynamic {
   core::print("Hello, World!");

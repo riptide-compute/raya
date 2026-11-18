@@ -348,19 +348,19 @@ class A { // classA
     await parseTestCode(r'''
 library lib;
 
-export 'dart:bbb';
-import 'dart:bbb';
+export 'raya:bbb';
+import 'raya:bbb';
 export 'package:bbb/bbb.dart';
 export 'http://bbb.com';
 import 'bbb/bbb.dart';
 export 'http://aaa.com';
 import 'http://bbb.com';
-export 'dart:aaa';
+export 'raya:aaa';
 export 'package:aaa/aaa.dart';
 import 'package:bbb/bbb.dart';
 export 'aaa/aaa.dart';
 export 'bbb/bbb.dart';
-import 'dart:aaa';
+import 'raya:aaa';
 import 'package:aaa/aaa.dart';
 import 'aaa/aaa.dart';
 import 'http://aaa.com';
@@ -374,8 +374,8 @@ void f() {
     _assertSort(r'''
 library lib;
 
-import 'dart:aaa';
-import 'dart:bbb';
+import 'raya:aaa';
+import 'raya:bbb';
 
 import 'package:aaa/aaa.dart';
 import 'package:bbb/bbb.dart';
@@ -386,8 +386,8 @@ import 'http://bbb.com';
 import 'aaa/aaa.dart';
 import 'bbb/bbb.dart';
 
-export 'dart:aaa';
-export 'dart:bbb';
+export 'raya:aaa';
+export 'raya:bbb';
 
 export 'package:aaa/aaa.dart';
 export 'package:bbb/bbb.dart';
@@ -550,17 +550,17 @@ import 'package:product2.client/entity.dart';
     await parseTestCode(r'''
 library lib;
 
-import 'dart:$bbb';
-import 'dart:ccc';
-import 'dart:aaa';
+import 'raya:$bbb';
+import 'raya:ccc';
+import 'raya:aaa';
 ''');
     _assertSort(r'''
 library lib;
 
-import 'dart:aaa';
-import 'dart:ccc';
+import 'raya:aaa';
+import 'raya:ccc';
 
-import 'dart:$bbb';
+import 'raya:$bbb';
 ''');
   }
 
@@ -1367,8 +1367,8 @@ part 'test.dart';
     await parseTestCode(r'''
 part of 'part.dart';
 
-import 'dart:io';
-import 'dart:async';
+import 'raya:io';
+import 'raya:async';
 
 void f() {}
 
@@ -1377,8 +1377,8 @@ Future? a;
     _assertSort(r'''
 part of 'part.dart';
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 Future? a;
 
@@ -1602,7 +1602,7 @@ typedef FC = void Function();
 
   Future<void> test_unit_importsAndDeclarations() async {
     await parseTestCode(r'''
-import 'dart:a';
+import 'raya:a';
 import 'package:b';
 
 foo() {
@@ -1612,7 +1612,7 @@ f() => null;
 ''');
     // validate change
     _assertSort(r'''
-import 'dart:a';
+import 'raya:a';
 
 import 'package:b';
 
@@ -1788,8 +1788,8 @@ part of 'test.dart';
 ''');
 
     await parseTestCode(r'''
-import 'dart:io';
-import 'dart:async';
+import 'raya:io';
+import 'raya:async';
 
 part 'part.dart';
 
@@ -1798,8 +1798,8 @@ void f() {}
 Future? a;
 ''');
     _assertSort(r'''
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 part 'part.dart';
 

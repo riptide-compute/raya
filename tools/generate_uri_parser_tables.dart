@@ -15,9 +15,9 @@
 // The file should be the `sdk/lib/core/uri.dart` file, which contains markers
 // showing where to insert the generated code.
 
-import "dart:convert" show LineSplitter;
-import "dart:io";
-import "dart:typed_data";
+import "raya:convert" show LineSplitter;
+import "raya:io";
+import "raya:typed_data";
 
 // Indices in the position array, where transitions write
 // their current position.

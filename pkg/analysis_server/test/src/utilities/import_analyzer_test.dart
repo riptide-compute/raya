@@ -239,7 +239,7 @@ class ImportAnalyzerReferenceInclusionTest extends ImportAnalyzerTest {
   Future<void> test_movingReferencesImported() async {
     await analyze(
       '''
-import 'dart:io';
+import 'raya:io';
 
 [!
 class C {
@@ -286,7 +286,7 @@ class C extends A {}
   Future<void> test_stayingReferencesImported() async {
     await analyze(
       '''
-import 'dart:io';
+import 'raya:io';
 
 class A {
   File? file;
@@ -953,11 +953,11 @@ class ImportAnalyzerReferencePrefixTest extends ImportAnalyzerTest {
   Future<void> test_class_movingDeclaration() async {
     await analyze(
       '''
-import 'dart:io';
-import 'dart:io' as a;
-import 'dart:io' as b;
-import 'dart:io' as c;
-import 'dart:io' as d;
+import 'raya:io';
+import 'raya:io' as a;
+import 'raya:io' as b;
+import 'raya:io' as c;
+import 'raya:io' as d;
 [!
 File? f1;
 a.File? f2;

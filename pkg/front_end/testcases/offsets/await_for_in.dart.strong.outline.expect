@@ -1,7 +1,7 @@
 library;
 import self as self;
-import "dart:async" as asy;
-import "dart:core" as core;
+import "raya:async" as asy;
+import "raya:core" as core;
 
 [229]static method [236] [270] method0() → asy::Stream<core::int> async* 
 [-1]  ;

@@ -38,7 +38,7 @@ environment:
 ''');
     await assertNoDiagnostics(r'''
 // ignore: unused_import
-import 'dart:html';
+import 'raya:html';
 ''');
   }
 
@@ -64,14 +64,14 @@ flutter:
 ''');
     await assertDiagnosticsFromMarkup(r'''
 // ignore: unused_import
-[!import 'dart:html';!]
+[!import 'raya:html';!]
 ''');
   }
 
   test_noPubspec() async {
     await assertNoDiagnostics(r'''
 // ignore: unused_import
-import 'dart:html';
+import 'raya:html';
 ''');
   }
 
@@ -101,7 +101,7 @@ flutter:
     // from the previous version of this test.
     await assertDiagnosticsFromMarkup(r'''
 // ignore: unused_import
-[!import 'dart:html';!]
+[!import 'raya:html';!]
 ''');
   }
 
@@ -131,7 +131,7 @@ flutter:
 ''');
     await assertNoDiagnostics(r'''
 // ignore: unused_import
-import 'dart:html';
+import 'raya:html';
 ''');
   }
 }

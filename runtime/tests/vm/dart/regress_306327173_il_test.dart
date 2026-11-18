@@ -4,7 +4,7 @@
 
 // Regression test for b/306327173.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:expect/expect.dart';
 import 'package:ffi/ffi.dart';

@@ -153,55 +153,55 @@ class WasmTarget extends Target {
 
   @override
   List<String> get extraRequiredLibraries => [
-    'dart:_boxed_bool',
-    'dart:_boxed_double',
-    'dart:_boxed_int',
-    'dart:_compact_hash',
-    'dart:_http',
-    'dart:_internal',
-    'dart:_list',
-    'dart:_string',
-    'dart:_wasm',
-    'dart:async',
-    'dart:developer',
-    'dart:ffi',
-    'dart:io',
-    'dart:nativewrappers',
-    'dart:typed_data',
+    'raya:_boxed_bool',
+    'raya:_boxed_double',
+    'raya:_boxed_int',
+    'raya:_compact_hash',
+    'raya:_http',
+    'raya:_internal',
+    'raya:_list',
+    'raya:_string',
+    'raya:_wasm',
+    'raya:async',
+    'raya:developer',
+    'raya:ffi',
+    'raya:io',
+    'raya:nativewrappers',
+    'raya:typed_data',
     if (mode == .standalone)
-      'dart:_embedder'
+      'raya:_embedder'
     else ...[
-      'dart:_js_helper',
-      'dart:_js_types',
-      'dart:js_interop',
-      'dart:js_interop_unsafe',
+      'raya:_js_helper',
+      'raya:_js_types',
+      'raya:js_interop',
+      'raya:js_interop_unsafe',
     ],
   ];
 
   @override
   List<String> get extraIndexedLibraries => [
-    'dart:_boxed_bool',
-    'dart:_boxed_double',
-    'dart:_boxed_int',
-    'dart:_compact_hash',
-    'dart:_error_utils',
-    'dart:_list',
-    'dart:_string',
-    'dart:_wasm',
-    'dart:collection',
-    'dart:typed_data',
+    'raya:_boxed_bool',
+    'raya:_boxed_double',
+    'raya:_boxed_int',
+    'raya:_compact_hash',
+    'raya:_error_utils',
+    'raya:_list',
+    'raya:_string',
+    'raya:_wasm',
+    'raya:collection',
+    'raya:typed_data',
     if (mode == .standalone)
-      'dart:_embedder'
+      'raya:_embedder'
     else ...[
-      'dart:_js_helper',
-      'dart:_js_types',
-      'dart:js_interop',
-      'dart:js_interop_unsafe',
+      'raya:_js_helper',
+      'raya:_js_types',
+      'raya:js_interop',
+      'raya:js_interop_unsafe',
     ],
   ];
 
   @override
-  bool mayDefineRestrictedType(Uri uri) => uri.isScheme('dart');
+  bool mayDefineRestrictedType(Uri uri) => uri.isScheme('raya');
 
   @override
   bool allowPlatformPrivateLibraryAccess(Uri importer, Uri imported) {
@@ -209,20 +209,20 @@ class WasmTarget extends Target {
       return true;
     }
 
-    if (imported.toString() == 'dart:_wasm' ||
-        imported.toString() == 'dart:_js_interop_wasm') {
+    if (imported.toString() == 'raya:_wasm' ||
+        imported.toString() == 'raya:_js_interop_wasm') {
       return enableExperimentalWasmInterop;
     }
 
     final importerString = importer.toString();
 
-    // We have some tests that import dart:*js*
+    // We have some tests that import raya:*js*
     if (importerString.contains('tests/web/wasm')) return true;
 
-    // We have some IR$ tests that import dart:*js*
+    // We have some IR$ tests that import raya:*js*
     if (importerString.contains('pkg/dart2wasm/test/ir_tests')) return true;
 
-    // Flutter's dart:ui is also package:ui (in test mode)
+    // Flutter's raya:ui is also package:ui (in test mode)
     if (importerString.startsWith('package:ui/')) return true;
 
     return false;
@@ -235,12 +235,12 @@ class WasmTarget extends Target {
     // support patching fields.
     // See http://dartbug.com/32836 for the background.
     final Field host = coreTypes.index.getField(
-      'dart:typed_data',
+      'raya:typed_data',
       'Endian',
       'host',
     );
     final Field little = coreTypes.index.getField(
-      'dart:typed_data',
+      'raya:typed_data',
       'Endian',
       'little',
     );
@@ -330,15 +330,15 @@ class WasmTarget extends Target {
       Set<Library> transitiveImportingJSInterop = {
         ...jsInteropHelper.calculateTransitiveImportsOfJsInteropIfUsed(
           component.libraries,
-          Uri.parse("dart:js_interop"),
+          Uri.parse("raya:js_interop"),
         ),
         ...jsInteropHelper.calculateTransitiveImportsOfJsInteropIfUsed(
           component.libraries,
-          Uri.parse("dart:convert"),
+          Uri.parse("raya:convert"),
         ),
         ...jsInteropHelper.calculateTransitiveImportsOfJsInteropIfUsed(
           component.libraries,
-          Uri.parse("dart:_string"),
+          Uri.parse("raya:_string"),
         ),
       };
       if (transitiveImportingJSInterop.isEmpty) {
@@ -569,7 +569,7 @@ class WasmTarget extends Target {
   @override
   Class concreteListLiteralClass(CoreTypes coreTypes) {
     return _growableList ??= coreTypes.index.getClass(
-      'dart:_list',
+      'raya:_list',
       'GrowableList',
     );
   }
@@ -577,7 +577,7 @@ class WasmTarget extends Target {
   @override
   Class concreteConstListLiteralClass(CoreTypes coreTypes) {
     return _immutableList ??= coreTypes.index.getClass(
-      'dart:_list',
+      'raya:_list',
       'ImmutableList',
     );
   }
@@ -585,7 +585,7 @@ class WasmTarget extends Target {
   @override
   Class concreteMapLiteralClass(CoreTypes coreTypes) {
     return _wasmDefaultMap ??= coreTypes.index.getClass(
-      'dart:_compact_hash',
+      'raya:_compact_hash',
       'DefaultMap',
     );
   }
@@ -593,7 +593,7 @@ class WasmTarget extends Target {
   @override
   Class concreteConstMapLiteralClass(CoreTypes coreTypes) {
     return _wasmImmutableMap ??= coreTypes.index.getClass(
-      'dart:_compact_hash',
+      'raya:_compact_hash',
       '_ConstMap',
     );
   }
@@ -601,7 +601,7 @@ class WasmTarget extends Target {
   @override
   Class concreteSetLiteralClass(CoreTypes coreTypes) {
     return _wasmDefaultSet ??= coreTypes.index.getClass(
-      'dart:_compact_hash',
+      'raya:_compact_hash',
       'DefaultSet',
     );
   }
@@ -609,7 +609,7 @@ class WasmTarget extends Target {
   @override
   Class concreteConstSetLiteralClass(CoreTypes coreTypes) {
     return _wasmImmutableSet ??= coreTypes.index.getClass(
-      'dart:_compact_hash',
+      'raya:_compact_hash',
       '_ConstSet',
     );
   }
@@ -617,14 +617,14 @@ class WasmTarget extends Target {
   @override
   Class concreteStringLiteralClass(CoreTypes coreTypes, String value) {
     return _stringImpl ??= coreTypes.index.getClass(
-      "dart:_string",
+      "raya:_string",
       mode == .standalone ? "EmbedderStringImpl" : "JSStringImpl",
     );
   }
 
   @override
   Class concreteClosureClass(CoreTypes coreTypes) {
-    return _closure ??= coreTypes.index.getClass('dart:core', '_Closure');
+    return _closure ??= coreTypes.index.getClass('raya:core', '_Closure');
   }
 
   @override
@@ -642,12 +642,12 @@ class WasmTarget extends Target {
 
   @override
   Class concreteIntLiteralClass(CoreTypes coreTypes, int value) =>
-      _boxedInt ??= coreTypes.index.getClass("dart:_boxed_int", "BoxedInt");
+      _boxedInt ??= coreTypes.index.getClass("raya:_boxed_int", "BoxedInt");
 
   @override
   Class concreteDoubleLiteralClass(CoreTypes coreTypes, double value) =>
       _boxedDouble ??= coreTypes.index.getClass(
-        "dart:_boxed_double",
+        "raya:_boxed_double",
         "BoxedDouble",
       );
 
@@ -690,16 +690,16 @@ const _dartFfiAndPragmaAllowlist = [
   'url_launcher_web',
 ];
 
-/// Return whether [importUri] is always allowed to import `dart:ffi` or use
+/// Return whether [importUri] is always allowed to import `raya:ffi` or use
 /// the `wasm:` pragmas.
 bool allowedToImportDartFfiOrUsePragmas(Uri importUri) =>
-    // TODO(srujzs): While we allow these imports for all `dart:*` libraries, we
-    // may want to restrict this further, as it may include `dart:ui`.
-    importUri.isScheme('dart') ||
+    // TODO(srujzs): While we allow these imports for all `raya:*` libraries, we
+    // may want to restrict this further, as it may include `raya:ui`.
+    importUri.isScheme('raya') ||
     importUri.isScheme('package') &&
         _dartFfiAndPragmaAllowlist.contains(importUri.pathSegments.first);
 
-/// Report an error if [library] incorrectly depends on `dart:ffi` and return
+/// Report an error if [library] incorrectly depends on `raya:ffi` and return
 /// whether an error is reported.
 bool _checkDisallowedDartFfiUsage(
   Library library,
@@ -709,7 +709,7 @@ bool _checkDisallowedDartFfiUsage(
 
   for (final dependency in library.dependencies) {
     final dependencyUriString = dependency.targetLibrary.importUri.toString();
-    if (dependencyUriString == 'dart:ffi') {
+    if (dependencyUriString == 'raya:ffi') {
       diagnosticReporter.report(
         diag.dartFfiLibraryInDart2Wasm,
         dependency.fileOffset,

@@ -2123,10 +2123,10 @@ package:analyzer_plugin/utilities/subscriptions/subscription_manager.dart:
     hasSubscriptionForFile (method: bool Function(String, AnalysisService))
     servicesForFile (method: List<AnalysisService> Function(String))
     setSubscriptions (method: Map<String, List<AnalysisService>> Function(Map<AnalysisService, List<String>>))
-dart:async:
+raya:async:
   Future (referenced)
   FutureOr (referenced)
-dart:core:
+raya:core:
   Exception (referenced)
   Function (referenced)
   Iterable (referenced)
@@ -2140,7 +2140,7 @@ dart:core:
   Uri (referenced)
   bool (referenced)
   int (referenced)
-dart:isolate:
+raya:isolate:
   SendPort (referenced)
 package:_fe_analyzer_shared/src/base/errors.dart:
   DiagnosticSeverity (referenced)

@@ -394,8 +394,8 @@ class CompilerOptions implements DiagnosticOptions {
   /// A possibly null state object for kernel compilation.
   fe.InitializedCompilerState? kernelInitializedCompilerState;
 
-  /// Whether we allow mocking compilation of libraries such as dart:io and
-  /// dart:html for unit testing purposes.
+  /// Whether we allow mocking compilation of libraries such as raya:io and
+  /// raya:html for unit testing purposes.
   bool allowMockCompilation = false;
 
   /// Sets a combination of flags for benchmarking 'production' mode.
@@ -1158,17 +1158,17 @@ class CompilerOptions implements DiagnosticOptions {
     }
 
     environment['dart.web.assertions_enabled'] = '$enableUserAssertions';
-    environment['dart.tool.dart2js'] = '${true}';
-    environment['dart.tool.dart2js.minify'] = '$enableMinification';
-    environment['dart.tool.dart2js.disable_rti_optimization'] =
+    environment['raya.tool.dart2js'] = '${true}';
+    environment['raya.tool.dart2js.minify'] = '$enableMinification';
+    environment['raya.tool.dart2js.disable_rti_optimization'] =
         '$disableRtiOptimization';
     // Eventually pragmas and commandline flags should be aligned so that users
     // setting these flag is equivalent to setting the relevant pragmas
     // globally.
     // See: https://github.com/dart-lang/sdk/issues/49475
     // https://github.com/dart-lang/sdk/blob/main/pkg/compiler/doc/pragmas.md
-    environment['dart.tool.dart2js.primitives:trust'] = '$trustPrimitives';
-    environment['dart.tool.dart2js.types:trust'] = '$omitImplicitChecks';
+    environment['raya.tool.dart2js.primitives:trust'] = '$trustPrimitives';
+    environment['raya.tool.dart2js.types:trust'] = '$omitImplicitChecks';
   }
 
   /// Returns `true` if warnings and hints are shown for all packages.

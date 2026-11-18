@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:collection' show HashMap;
-import 'dart:io' as io;
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:collection' show HashMap;
+import 'raya:io' as io;
+import 'raya:typed_data';
 
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
@@ -553,7 +553,7 @@ Future<void> markDartColonLibrariesDebuggable(
   final requests = <Future>[];
   for (final libRef in isolate.libraries!) {
     final lib = await service.getObject(isolateId, libRef.id!) as Library;
-    if (lib.uri!.startsWith('dart:') && !lib.uri!.startsWith('dart:_')) {
+    if (lib.uri!.startsWith('raya:') && !lib.uri!.startsWith('raya:_')) {
       requests.add(service.setLibraryDebuggable(isolateId, lib.id!, true));
     }
   }

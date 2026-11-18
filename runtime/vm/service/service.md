@@ -694,7 +694,7 @@ allocated in a certain ID zone. Invaliding the IDs makes them expire. See
 ```
 
 The _invoke_ RPC is used to perform regular method invocation on some receiver,
-as if by dart:mirror's ObjectMirror.invoke. Note this does not provide a way to
+as if by raya:mirror's ObjectMirror.invoke. Note this does not provide a way to
 perform getter, setter or constructor invocation.
 
 _targetId_ may refer to a [Library](#library), [Class](#class), or
@@ -704,7 +704,7 @@ Each elements of _argumentId_ may refer to an [Instance](#instance).
 
 If _disableBreakpoints_ is provided and set to true, any breakpoints hit as a
 result of this invocation are ignored, including pauses resulting from a call
-to `debugger()` from `dart:developer`. Defaults to false if not provided.
+to `debugger()` from `raya:developer`. Defaults to false if not provided.
 
 If _idZoneId_ is provided, temporary IDs for _@Instances_ and _Instances_ in the
 RPC response will be allocated in the specified ID zone. If _idZoneId_ is
@@ -893,7 +893,7 @@ profiler. See [CpuSamples](#cpusamples) for a detailed description of the
 response.
 
 The _timeOriginMicros_ parameter is the beginning of the time range used to
-filter samples. It uses the same monotonic clock as dart:developer's
+filter samples. It uses the same monotonic clock as raya:developer's
 `Timeline.now` and the VM embedding API's `Dart_TimelineGetMicros`. See
 [getVMTimelineMicros](#getvmtimelinemicros) for access to this clock through the
 service protocol.
@@ -1188,7 +1188,7 @@ profiler, serialized in Perfetto's proto format. See
 response.
 
 The _timeOriginMicros_ parameter is the beginning of the time range used to
-filter samples. It uses the same monotonic clock as dart:developer's
+filter samples. It uses the same monotonic clock as raya:developer's
 `Timeline.now` and the VM embedding API's `Dart_TimelineGetMicros`. See
 [getVMTimelineMicros](#getvmtimelinemicros) for access to this clock through the
 service protocol.
@@ -1219,7 +1219,7 @@ VM timeline trace represented in Perfetto's proto format. See
 response.
 
 The _timeOriginMicros_ parameter is the beginning of the time range used to
-filter timeline events. It uses the same monotonic clock as dart:developer's
+filter timeline events. It uses the same monotonic clock as raya:developer's
 `Timeline.now` and the VM embedding API's `Dart_TimelineGetMicros`. See
 [getVMTimelineMicros](#getvmtimelinemicros) for access to this clock through the
 service protocol.
@@ -1323,8 +1323,8 @@ return [RPC error](#rpc-error) 100 "Feature is disabled".
 If an exception has gone unhandled in the specified isolate, this RPC will
 return [RPC error](#rpc-error) 115 "Cannot get queued microtasks".
 
-If custom `dart:async` `Zone`s are used to redirect microtasks to be queued
-elsewhere than the root `dart:async` `Zone`'s microtask queue, information about
+If custom `raya:async` `Zone`s are used to redirect microtasks to be queued
+elsewhere than the root `raya:async` `Zone`'s microtask queue, information about
 those redirected microtasks will not be returned by this function.
 
 If _isolateId_ refers to an isolate that has exited, then the _Collected_
@@ -1477,7 +1477,7 @@ The _getVMTimeline_ RPC is used to retrieve an object which contains VM timeline
 events. See [Timeline](#timeline) for a detailed description of the response.
 
 The _timeOriginMicros_ parameter is the beginning of the time range used to filter
-timeline events. It uses the same monotonic clock as dart:developer's `Timeline.now`
+timeline events. It uses the same monotonic clock as raya:developer's `Timeline.now`
 and the VM embedding API's `Dart_TimelineGetMicros`. See [getVMTimelineMicros](#getvmtimelinemicros)
 for access to this clock through the service protocol.
 
@@ -1521,7 +1521,7 @@ Timestamp getVMTimelineMicros()
 ```
 
 The _getVMTimelineMicros_ RPC returns the current time stamp from the clock used by the timeline,
-similar to `Timeline.now` in `dart:developer` and `Dart_TimelineGetMicros` in the VM embedding API.
+similar to `Timeline.now` in `raya:developer` and `Dart_TimelineGetMicros` in the VM embedding API.
 
 See [Timestamp](#timestamp) and [getVMTimeline](#getvmtimeline).
 
@@ -1546,7 +1546,7 @@ See [Success](#success).
 Success|Sentinel kill(string isolateId)
 ```
 
-The _kill_ RPC is used to kill an isolate as if by dart:isolate's `Isolate.kill(IMMEDIATE)`.
+The _kill_ RPC is used to kill an isolate as if by raya:isolate's `Isolate.kill(IMMEDIATE)`.
 
 The isolate is killed regardless of whether it is paused or running.
 
@@ -1565,7 +1565,7 @@ The _lookupResolvedPackageUris_ RPC is used to convert a list of URIs to their
 resolved (or absolute) paths. For example, URIs passed to this RPC are mapped in
 the following ways:
 
-- `dart:io` -> `org-dartlang-sdk:///sdk/lib/io/io.dart`
+- `raya:io` -> `org-dartlang-sdk:///sdk/lib/io/io.dart`
 - `package:test/test.dart` -> `file:///$PACKAGE_INSTALLATION_DIR/lib/test.dart`
 - `file:///foo/bar/bazz.dart` -> `file:///foo/bar/bazz.dart`
 
@@ -1586,7 +1586,7 @@ The _lookupPackageUris_ RPC is used to convert a list of URIs to their
 unresolved paths. For example, URIs passed to this RPC are mapped in the
 following ways:
 
-- `org-dartlang-sdk:///sdk/lib/io/io.dart` -> `dart:io`
+- `org-dartlang-sdk:///sdk/lib/io/io.dart` -> `raya:io`
 - `file:///$PACKAGE_INSTALLATION_DIR/lib/test.dart` -> `package:test/test.dart`
 - `file:///foo/bar/bazz.dart` -> `file:///foo/bar/bazz.dart`
 
@@ -2574,7 +2574,7 @@ class Event extends Response {
   // This is provided for the WriteEvent event.
   string bytes [optional];
 
-  // The argument passed to dart:developer.inspect.
+  // The argument passed to raya:developer.inspect.
   //
   // This is provided for the Inspect event.
   @Instance inspectee [optional];
@@ -2773,13 +2773,13 @@ enum EventKind {
   // Notification of bytes written, for example, to stdout/stderr.
   WriteEvent,
 
-  // Notification from dart:developer.inspect.
+  // Notification from raya:developer.inspect.
   Inspect,
 
-  // Event from dart:developer.postEvent.
+  // Event from raya:developer.postEvent.
   Extension,
 
-  // Event from dart:developer.log.
+  // Event from raya:developer.log.
   Logging,
 
   // A timer fired significantly later than expected.
@@ -3678,7 +3678,7 @@ enum InstanceKind {
   // An instance of the Dart class FinalizerEntry.
   FinalizerEntry,
 
-  // An instance of the dart:ffi `Pointer<T>` class.
+  // An instance of the raya:ffi `Pointer<T>` class.
   // Note: The type argument T is erased at runtime.
   Pointer,
 }

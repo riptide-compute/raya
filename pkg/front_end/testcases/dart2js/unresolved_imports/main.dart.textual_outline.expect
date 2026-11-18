@@ -1,12 +1,12 @@
-import 'dart:html';
+import 'raya:html';
 
-import 'dart:js';
+import 'raya:js';
 
-import 'dart:io';
+import 'raya:io';
 
-import 'dart:isolate';
+import 'raya:isolate';
 
-import 'dart:ui';
+import 'raya:ui';
 
 import 'non_existing_file';
 

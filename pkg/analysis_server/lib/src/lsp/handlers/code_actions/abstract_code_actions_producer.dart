@@ -5,7 +5,7 @@
 /// @docImport 'package:analysis_server/src/lsp/handlers/commands/apply_code_action.dart';
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:analysis_server/lsp_protocol/protocol.dart';
 import 'package:analysis_server/src/analysis_server.dart';

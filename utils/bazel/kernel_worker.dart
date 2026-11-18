@@ -9,9 +9,9 @@
 /// within bazel as is. Other tools (like pub-build and package-build) also
 /// use this persistent worker via the same protocol.
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'package:bazel_worker/bazel_worker.dart';
 import 'package:front_end/src/api_unstable/bazel_worker.dart' as fe;

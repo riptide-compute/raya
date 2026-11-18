@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:io' show File, Directory, Process, ProcessResult;
-import 'dart:typed_data';
+import 'raya:convert';
+import 'raya:io' show File, Directory, Process, ProcessResult;
+import 'raya:typed_data';
 
 import 'package:build_integration/file_system/multi_root.dart'
     show MultiRootFileSystemEntity, MultiRootFileSystem;

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:vm_service/vm_service.dart';
 
@@ -14,7 +14,7 @@ final scriptCache = <String, Script>{};
 Future<void> validateLocation(SourceLocation? location, Object object) async {
   if (location == null) return;
   if (location.tokenPos! < 0) return;
-  if (location.script!.uri == 'dart:_internal-patch/class_id_fasta.dart') {
+  if (location.script!.uri == 'raya:_internal-patch/class_id_fasta.dart') {
     // Injected fields from this script cannot be reloaded.
     return;
   }

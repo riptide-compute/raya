@@ -5,7 +5,7 @@
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';
 
-import 'dart:async';
+import 'raya:async';
 
 void main() {
   Expect.identical(Zone.root, Zone.current); // Sanity check.

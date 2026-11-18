@@ -6,9 +6,9 @@
 
 // This is somewhat brittle and we should extend this test framework to be
 // able to deal with multiple .dill files.
-import 'dart:developer' show UserTag;
+import 'raya:developer' show UserTag;
 
-export 'dart:core' show print;
+export 'raya:core' show print;
 
 main() {
   print(UserTag);

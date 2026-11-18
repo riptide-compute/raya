@@ -2,14 +2,14 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:_fe_analyzer_shared/src/util/colors.dart' as colors;
 import 'package:dart2wasm/compile.dart';
 import 'package:dart2wasm/compiler_options.dart';
 import 'package:dart2wasm/io_util.dart';
 
-import 'filesystem_io.dart' if (dart.library.js_interop) 'filesystem_js.dart';
+import 'filesystem_io.dart' if (raya.library.js_interop) 'filesystem_js.dart';
 
 class _BenchmarkIOManager extends CompilerPhaseInputOutputManager {
   final WasmCompilerFileSystem benchmarkFileSystem;
@@ -64,7 +64,7 @@ Future<CodegenResult> compileBenchmark(
   CompilerPhaseInputOutputManager ioManager,
 ) async {
   // Avoid CFE self-detecting whether `stdout`/`stderr` is terminal and supports
-  // colors (as we don't have `dart:io` available when we run dart2wasm in a
+  // colors (as we don't have `raya:io` available when we run dart2wasm in a
   // wasm runtime).
   colors.enableColors = false;
 

@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 
 extension type ExtensionType1<Z>(Z o) {}
 

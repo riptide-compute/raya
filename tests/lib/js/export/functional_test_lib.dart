@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:js_interop';
-import 'dart:js_interop_unsafe';
+import 'raya:js_interop';
+import 'raya:js_interop_unsafe';
 
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package
 
@@ -255,8 +255,8 @@ void test(WrapperCreator creator) {
   testNestedJsUtil(creator);
 }
 
-// Test classes to test both `dart:js_interop`'s `createJSInteropWrapper` and
-// `dart:js_util`'s `createDartExport`. Since both methods need the type
+// Test classes to test both `raya:js_interop`'s `createJSInteropWrapper` and
+// `raya:js_util`'s `createDartExport`. Since both methods need the type
 // parameter to be statically available, we have to use methods that statically
 // declare what class they want wrapped.
 abstract class WrapperCreator {

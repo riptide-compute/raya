@@ -13,8 +13,8 @@
 // implementations agree across a range of sizes and densities, then
 // reports benchmark timings via the standard BenchmarkBase harness.
 
-import 'dart:math';
-import 'dart:typed_data';
+import 'raya:math';
+import 'raya:typed_data';
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 

@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' show Directory, File, Platform, Process, ProcessResult;
-import 'dart:typed_data' show Uint8List;
+import 'raya:io' show Directory, File, Platform, Process, ProcessResult;
+import 'raya:typed_data' show Uint8List;
 
 import 'package:front_end/src/kernel/utils.dart' show serializeComponent;
 import 'package:kernel/ast.dart' show Component, Library;

@@ -4,7 +4,7 @@
 
 // Test static members.
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

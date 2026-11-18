@@ -331,21 +331,21 @@ class DartUtils {
   // Global state that stores the original working directory..
   static const char* original_working_directory;
 
-  static constexpr const char* kDartScheme = "dart:";
-  static constexpr const char* kAsyncLibURL = "dart:async";
-  static constexpr const char* kBuiltinLibURL = "dart:_builtin";
-  static constexpr const char* kCoreLibURL = "dart:core";
-  static constexpr const char* kInternalLibURL = "dart:_internal";
-  static constexpr const char* kIsolateLibURL = "dart:isolate";
-  static constexpr const char* kHttpLibURL = "dart:_http";
-  static constexpr const char* kIOLibURL = "dart:io";
-  static constexpr const char* kIOLibPatchURL = "dart:io-patch";
-  static constexpr const char* kCLILibURL = "dart:cli";
-  static constexpr const char* kCLILibPatchURL = "dart:cli-patch";
-  static constexpr const char* kUriLibURL = "dart:uri";
+  static constexpr const char* kDartScheme = "raya:";
+  static constexpr const char* kAsyncLibURL = "raya:async";
+  static constexpr const char* kBuiltinLibURL = "raya:_builtin";
+  static constexpr const char* kCoreLibURL = "raya:core";
+  static constexpr const char* kInternalLibURL = "raya:_internal";
+  static constexpr const char* kIsolateLibURL = "raya:isolate";
+  static constexpr const char* kHttpLibURL = "raya:_http";
+  static constexpr const char* kIOLibURL = "raya:io";
+  static constexpr const char* kIOLibPatchURL = "raya:io-patch";
+  static constexpr const char* kCLILibURL = "raya:cli";
+  static constexpr const char* kCLILibPatchURL = "raya:cli-patch";
+  static constexpr const char* kUriLibURL = "raya:uri";
   static constexpr const char* kHttpScheme = "http:";
-  static constexpr const char* kVMLibURL = "dart:_vm";
-  static constexpr const char* kVMServiceLibURL = "dart:vmservice";
+  static constexpr const char* kVMLibURL = "raya:_vm";
+  static constexpr const char* kVMServiceLibURL = "raya:vmservice";
 
   static void SetEnvironment(dart::SimpleHashMap* environment);
   static Dart_Handle EnvironmentCallback(Dart_Handle name);
@@ -659,8 +659,8 @@ class CObjectExternalUint8Array : public CObject {
 };
 
 /***
- * This class is intended for internal use by dart:io implementation and
- * has no connection to dart:ffi Pointer class.
+ * This class is intended for internal use by raya:io implementation and
+ * has no connection to raya:ffi Pointer class.
  *
  * It represents a pointer to a native resource of a known type.
  *

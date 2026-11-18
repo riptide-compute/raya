@@ -9,7 +9,7 @@ library topLib;
 import 'library_metatarget_test_lib.dart';
 import 'library_metatarget_test_annotations_lib.dart';
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 void main() {
   print(new A());

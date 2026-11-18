@@ -4,8 +4,8 @@
 //
 // Process test program to errors during startup of the process.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import "package:expect/expect.dart";
 

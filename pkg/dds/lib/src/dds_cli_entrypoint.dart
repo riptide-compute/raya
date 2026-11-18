@@ -4,8 +4,8 @@
 
 // TODO(bkonyi): move this file to lib/dds_cli_entrypoint.dart once package:dds
 // is no longer shipped via pub.
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:path/path.dart' as path;
 

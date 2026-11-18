@@ -7,10 +7,10 @@ library test;
 //            ^
 //
 import self as self;
-import "dart:async" as asy;
-import "dart:core" as core;
+import "raya:async" as asy;
+import "raya:core" as core;
 
-import "dart:async";
+import "raya:async";
 
 static method test() → dynamic {
   () → asy::Stream<core::num> f = () → asy::Stream<core::num> async* /* emittedValueType= core::num */ {

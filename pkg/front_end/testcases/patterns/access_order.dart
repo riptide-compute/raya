@@ -4,7 +4,7 @@
 
 // Derived from co19/src/LanguageFeatures/Patterns/invocation_keys_A04_t03.dart
 
-import 'dart:collection';
+import 'raya:collection';
 
 class MyList<E> with ListMixin<E> {
   final List<E> list;

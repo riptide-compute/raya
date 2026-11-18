@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:convert";
-import "dart:io";
+import "raya:convert";
+import "raya:io";
 import "package:kernel/kernel.dart";
 
 Future<void> main(List<String> args) async {
@@ -15,7 +15,7 @@ Future<void> main(List<String> args) async {
   // Parse .dill and extract component.
   var dill = args[0];
   var component = loadComponentFromBinary(dill);
-  var visitor = MetricsVisitor(["dart:html"]);
+  var visitor = MetricsVisitor(["raya:html"]);
 
   // Visit component.
   component.accept(visitor);

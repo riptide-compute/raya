@@ -18,7 +18,7 @@ library test.qualified.main;
 //         ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "qualified_2_lib.dart" as lib;
 
 import "org-dartlang-testcase:///qualified_2_lib.dart" as lib;
@@ -71,7 +71,7 @@ static method main() → dynamic {
 
 library test.qualified.lib;
 import self as lib;
-import "dart:core" as core;
+import "raya:core" as core;
 import "qualified_2.dart" as self;
 
 import "org-dartlang-testcase:///qualified_2.dart" as main;

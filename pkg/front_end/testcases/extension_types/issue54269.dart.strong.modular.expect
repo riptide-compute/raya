@@ -10,7 +10,7 @@ library;
 //         ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef F<X extends core::Object? = dynamic> = X%;
 extension type E(invalid-type it) {

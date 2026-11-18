@@ -5,7 +5,7 @@
 import 'package:analyzer_testing/src/mock_packages/mock_library.dart';
 
 final widgetsBasicLibrary = MockLibraryUnit('lib/src/widgets/app.dart', r'''
-export 'dart:ui' show Locale;
+export 'raya:ui' show Locale;
 
 typedef LocaleListResolutionCallback =
     Locale? Function(List<Locale>? locales, Iterable<Locale> supportedLocales);

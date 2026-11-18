@@ -10,7 +10,7 @@ library;
 //       ^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Bar extends core::Object {
   synthetic constructor •() → self::Bar

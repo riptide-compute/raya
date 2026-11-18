@@ -4,9 +4,9 @@
 
 // Helper methods and definitions used in the use_dwarf_stack_traces_flag tests.
 
-import "dart:async";
-import "dart:convert";
-import "dart:io";
+import "raya:async";
+import "raya:convert";
+import "raya:io";
 
 import 'package:native_stack_traces/native_stack_traces.dart';
 import 'package:path/path.dart' as path;
@@ -182,7 +182,7 @@ Future<void> runTests<T>(
 
   await withTempDir(tempPrefix, (String tempDir) async {
     // We have to use the program in its original location so it can use
-    // the dart:_internal library (as opposed to adding it as an OtherResources
+    // the raya:_internal library (as opposed to adding it as an OtherResources
     // option to the test).
     final scriptDill = path.join(tempDir, 'flag_program.dill');
 

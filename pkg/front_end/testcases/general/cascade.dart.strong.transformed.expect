@@ -3,7 +3,7 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/general/cascade.dart:27:11: Error: A value of type 'List<int>' can't be assigned to a variable of type 'int'.
-//  - 'List' is from 'dart:core'.
+//  - 'List' is from 'raya:core'.
 //           [1],
 //           ^
 //
@@ -23,7 +23,7 @@ library;
 //               ^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method main() → dynamic {
   core::List<core::int> list = let final core::List<core::int> #t1 = core::_GrowableList::_literal1<core::int>(1) in block {
@@ -45,7 +45,7 @@ static method main() → dynamic {
   } =>#t3;
   core::print(list);
   list = let final core::List<core::int> #t4 = core::_GrowableList::_literal1<core::int>(invalid-expression "pkg/front_end/testcases/general/cascade.dart:27:11: Error: A value of type 'List<int>' can't be assigned to a variable of type 'int'.
- - 'List' is from 'dart:core'.
+ - 'List' is from 'raya:core'.
           [1],
           ^" in core::_GrowableList::_literal1<core::int>(1) as{TypeError} core::int) in block {
     invalid-expression "pkg/front_end/testcases/general/cascade.dart:29:17: Error: The getter 'last' isn't defined for the type 'int'.

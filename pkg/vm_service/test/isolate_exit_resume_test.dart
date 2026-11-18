@@ -5,7 +5,7 @@
 // Ensure that compute isolate can exit if paused on exit
 // BUG=https://github.com/dart-lang/sdk/issues/51164
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 import 'package:vm_service/vm_service.dart';

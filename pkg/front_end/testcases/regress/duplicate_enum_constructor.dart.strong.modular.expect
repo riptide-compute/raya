@@ -10,7 +10,7 @@ library;
 //         ^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Foo extends core::_Enum /*isEnum*/  {
   enum-element static const field self::Foo a = invalid-expression "pkg/front_end/testcases/regress/duplicate_enum_constructor.dart:6:3: Error: Can't use 'Foo' because it is declared more than once.

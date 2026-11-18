@@ -246,24 +246,6 @@ _sdk_libraries = [
   "web_sql",
 ]
 
-# This rule copies dartdoc templates to
-# bin/resources/dartdoc/templates
-copy_tree("copy_dartdoc_templates") {
-  visibility = [ ":*" ]
-  source = "../third_party/pkg/dartdoc/lib/templates"
-  dest = "$root_out_dir/$dart_sdk_output/bin/resources/dartdoc/templates"
-  exclude = "{}"
-}
-
-# This rule copies dartdoc resources to
-# bin/resources/dartdoc/resources
-copy_tree("copy_dartdoc_resources") {
-  visibility = [ ":*" ]
-  source = "../third_party/pkg/dartdoc/lib/resources"
-  dest = "$root_out_dir/$dart_sdk_output/bin/resources/dartdoc/resources"
-  exclude = "{}"
-}
-
 if (defined(build_devtools_from_sources) && build_devtools_from_sources) {
   # This action compiles the devtools app from sources.
   action("build_devtools") {
@@ -535,15 +517,6 @@ group("copy_sdk_snapshots") {
   }
 }
 
-# This is the main rule for copying the files that dartdoc needs.
-group("copy_dartdoc_files") {
-  visibility = [ ":*" ]
-  public_deps = [
-    ":copy_dartdoc_resources",
-    ":copy_dartdoc_templates",
-  ]
-}
-
 # This rule copies dill files to lib/_internal.
 copy("copy_vm_platform") {
   visibility = [ ":*" ]
@@ -792,7 +765,6 @@ group("create_most_sdk") {
     ":copy_api_readme",
     ":copy_dart",
     ":copy_dart2js_platform",
-    ":copy_dartdoc_files",
     ":copy_dartvm",
     ":copy_dev_compiler_sdk",
     ":copy_headers",

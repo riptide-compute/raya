@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:args/args.dart' as args;
 import 'package:front_end/src/api_unstable/vm.dart' show resolveInputUri;
@@ -58,11 +58,11 @@ final List<Option> options = [
   ),
   Flag("js-compatibility", (o, value) {
     o.translatorOptions.jsCompatibility = value;
-    o.environment['dart.wasm.js_compatibility'] = 'true';
+    o.environment['raya.wasm.js_compatibility'] = 'true';
   }, defaultsTo: _d.translatorOptions.jsCompatibility),
   Flag("standalone", (o, value) {
     o.translatorOptions.standalone = value;
-    o.environment['dart.wasm.standalone'] = 'true';
+    o.environment['raya.wasm.standalone'] = 'true';
   }, defaultsTo: _d.translatorOptions.standalone),
   Flag(
     "enable-asserts",

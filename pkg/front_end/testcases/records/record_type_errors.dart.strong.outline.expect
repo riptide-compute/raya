@@ -63,7 +63,7 @@ library;
 //                                   ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static field () emptyType;
 static field (core::int) singleType;

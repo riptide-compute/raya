@@ -59,7 +59,7 @@ Set<Set<String>> a = {{}};
 
   test_context_noTypeArgs_noElements_futureOr() async {
     var result = await resolveTestCode('''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<Set<int>> f() {
   return {};

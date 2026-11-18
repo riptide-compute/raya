@@ -6,7 +6,7 @@
 @JS()
 library js_function_getter_trust_types_test;
 
-import 'dart:html';
+import 'raya:html';
 
 import 'package:js/js.dart';
 

@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:isolate' show Isolate, ReceivePort, SendPort;
+import 'raya:convert';
+import 'raya:isolate' show Isolate, ReceivePort, SendPort;
 
 import 'package:testing/src/log.dart' show Logger;
 import 'package:testing/src/suite.dart';

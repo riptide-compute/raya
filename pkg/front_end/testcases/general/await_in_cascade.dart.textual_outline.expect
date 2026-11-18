@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 
 class C {
   Future<List<int>> m() async => []..add(await _m());

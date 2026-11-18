@@ -4,10 +4,10 @@
 //
 // Dart test program for testing file I/O.
 
-import 'dart:async';
-import 'dart:collection';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:collection';
+import 'raya:convert';
+import 'raya:io';
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

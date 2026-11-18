@@ -8,7 +8,7 @@
 // error was its outcome and only a status-file entry made it count; it now
 // runs the VM with the option and checks the error.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 

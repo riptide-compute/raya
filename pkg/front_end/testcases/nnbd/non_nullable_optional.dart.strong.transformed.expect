@@ -23,7 +23,7 @@ library;
 //              ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 part non_nullable_optional_part.dart;
 static method main() → dynamic {}

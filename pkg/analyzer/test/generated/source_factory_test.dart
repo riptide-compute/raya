@@ -61,7 +61,7 @@ class SourceFactoryTest with ResourceProviderMixin {
     SourceFactory factory = SourceFactory([resolver]);
     String sourcePath = convertPath('/does/not/exist.dart');
     Source sourceSource = FileSource(getFile(sourcePath));
-    factory.resolveUri(sourceSource, "dart:core");
+    factory.resolveUri(sourceSource, "raya:core");
     expect(resolver.invoked, isTrue);
   }
 

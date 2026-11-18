@@ -4,19 +4,19 @@ library;
 //
 // pkg/front_end/testcases/primary_constructors/extension_type_default.dart:9:37: Error: The implemented interface 'A' must be a supertype of the representation type 'Object?' of extension type 'ET1'.
 //  - 'A' is from 'pkg/front_end/testcases/primary_constructors/extension_type_default.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // Try changing the interface type to a supertype of 'Object?' or the representation type to a subtype of 'A'.
 // extension type ET1(name) implements A {}
 //                                     ^
 //
 // pkg/front_end/testcases/primary_constructors/extension_type_default.dart:15:37: Error: The representation type 'Object?' of extension type 'ET3' must be either a subtype of the representation type 'int?' of the implemented extension type 'ET2' or a subtype of 'ET2' itself.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // Try changing the representation type to a subtype of 'int?'.
 // extension type ET3(name) implements ET2 {}
 //                                     ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class A extends core::Object {
   synthetic constructor •() → self::A

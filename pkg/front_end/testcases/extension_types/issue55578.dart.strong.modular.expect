@@ -1,9 +1,9 @@
 library;
 import self as self;
-import "dart:async" as asy;
-import "dart:core" as core;
+import "raya:async" as asy;
+import "raya:core" as core;
 
-import "dart:async";
+import "raya:async";
 
 extension type E(asy::Future<core::String> it) implements asy::Future<core::String> {
   abstract extension-type-member representation-field get it() → asy::Future<core::String>;

@@ -4,9 +4,9 @@
 //
 // Utility script to generate some output on stdout and stderr.
 
-import "dart:async";
-import "dart:io";
-import "dart:math";
+import "raya:async";
+import "raya:io";
+import "raya:math";
 
 main(List<String> arguments) {
   var blockCount = int.parse(arguments[0]);

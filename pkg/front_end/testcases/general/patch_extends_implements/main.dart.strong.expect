@@ -7,47 +7,47 @@ library;
 //       ^^^^^^^
 //
 // pkg/front_end/testcases/general/patch_extends_implements/main.dart:11:24: Error: A value of type 'Class2b' can't be assigned to a variable of type 'SuperClass'.
-//  - 'Class2b' is from 'dart:test'.
-//  - 'SuperClass' is from 'dart:test'.
+//  - 'Class2b' is from 'raya:test'.
+//  - 'SuperClass' is from 'raya:test'.
 //   SuperClass c2b = new Class2b();
 //                        ^
 //
 // pkg/front_end/testcases/general/patch_extends_implements/main.dart:13:23: Error: A value of type 'Class3b' can't be assigned to a variable of type 'Interface'.
-//  - 'Class3b' is from 'dart:test'.
-//  - 'Interface' is from 'dart:test'.
+//  - 'Class3b' is from 'raya:test'.
+//  - 'Interface' is from 'raya:test'.
 //   Interface c3b = new Class3b();
 //                       ^
 //
 // pkg/front_end/testcases/general/patch_extends_implements/main.dart:15:19: Error: A value of type 'Class4b' can't be assigned to a variable of type 'Mixin'.
-//  - 'Class4b' is from 'dart:test'.
-//  - 'Mixin' is from 'dart:test'.
+//  - 'Class4b' is from 'raya:test'.
+//  - 'Mixin' is from 'raya:test'.
 //   Mixin c4b = new Class4b();
 //                   ^
 //
 import self as self;
-import "dart:test" as test;
+import "raya:test" as test;
 
-import "dart:test";
+import "raya:test";
 
 static method test() → dynamic {
   invalid-expression "The class 'Class1a' is abstract and can't be instantiated.";
   new test::Class1b::•();
   test::SuperClass c2a = new test::Class2a::•();
   test::SuperClass c2b = invalid-expression "pkg/front_end/testcases/general/patch_extends_implements/main.dart:11:24: Error: A value of type 'Class2b' can't be assigned to a variable of type 'SuperClass'.
- - 'Class2b' is from 'dart:test'.
- - 'SuperClass' is from 'dart:test'.
+ - 'Class2b' is from 'raya:test'.
+ - 'SuperClass' is from 'raya:test'.
   SuperClass c2b = new Class2b();
                        ^" in new test::Class2b::•() as{TypeError} test::SuperClass;
   test::Interface c3a = new test::Class3a::•();
   test::Interface c3b = invalid-expression "pkg/front_end/testcases/general/patch_extends_implements/main.dart:13:23: Error: A value of type 'Class3b' can't be assigned to a variable of type 'Interface'.
- - 'Class3b' is from 'dart:test'.
- - 'Interface' is from 'dart:test'.
+ - 'Class3b' is from 'raya:test'.
+ - 'Interface' is from 'raya:test'.
   Interface c3b = new Class3b();
                       ^" in new test::Class3b::•() as{TypeError} test::Interface;
   test::Mixin c4a = new test::Class4a::•();
   test::Mixin c4b = invalid-expression "pkg/front_end/testcases/general/patch_extends_implements/main.dart:15:19: Error: A value of type 'Class4b' can't be assigned to a variable of type 'Mixin'.
- - 'Class4b' is from 'dart:test'.
- - 'Mixin' is from 'dart:test'.
+ - 'Class4b' is from 'raya:test'.
+ - 'Mixin' is from 'raya:test'.
   Mixin c4b = new Class4b();
                   ^" in new test::Class4b::•() as{TypeError} test::Mixin;
 }
@@ -57,34 +57,34 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/general/patch_extends_implements/patch_lib.dart:44:23: Error: The constructor function type 'Class5bImpl Function()' isn't a subtype of 'Class5b Function()'.
-//  - 'Class5bImpl' is from 'dart:test'.
-//  - 'Class5b' is from 'dart:test'.
+//  - 'Class5bImpl' is from 'raya:test'.
+//  - 'Class5b' is from 'raya:test'.
 //   factory Class5b() = Class5bImpl;
 //                       ^
 //
 // pkg/front_end/testcases/general/patch_extends_implements/patch_lib.dart:53:23: Error: The constructor function type 'Class5cImpl Function()' isn't a subtype of 'Class5c Function()'.
-//  - 'Class5cImpl' is from 'dart:test'.
-//  - 'Class5c' is from 'dart:test'.
+//  - 'Class5cImpl' is from 'raya:test'.
+//  - 'Class5c' is from 'raya:test'.
 //   factory Class5c() = Class5cImpl;
 //                       ^
 //
 // pkg/front_end/testcases/general/patch_extends_implements/patch_lib.dart:62:41: Error: The constructor function type '_Class6aImpl<T> Function(void Function(T))' isn't a subtype of 'Class6a<T> Function(void Function(T))'.
-//  - '_Class6aImpl' is from 'dart:test'.
-//  - 'Class6a' is from 'dart:test'.
+//  - '_Class6aImpl' is from 'raya:test'.
+//  - 'Class6a' is from 'raya:test'.
 //   factory Class6a(void Function(T) f) = _Class6aImpl<T>;
 //                                         ^
 //
 // pkg/front_end/testcases/general/patch_extends_implements/patch_lib.dart:82:41: Error: The constructor function type '_Class6cImpl<T> Function(void Function(T))' isn't a subtype of 'Class6c<T> Function(void Function(T))'.
-//  - '_Class6cImpl' is from 'dart:test'.
-//  - 'Class6c' is from 'dart:test'.
+//  - '_Class6cImpl' is from 'raya:test'.
+//  - 'Class6c' is from 'raya:test'.
 //   factory Class6c(void Function(T) f) = _Class6cImpl<T>;
 //                                         ^
 //
 import self as test;
-import "dart:core" as core;
-import "dart:_internal" as _in;
+import "raya:core" as core;
+import "raya:_internal" as _in;
 
-import "dart:_internal";
+import "raya:_internal";
 
 abstract class Interface extends core::Object {
   synthetic constructor •() → test::Interface
@@ -163,8 +163,8 @@ class Class5b extends core::Object {
   @#C1
   static factory /* from org-dartlang-testcase:///patch_lib.dart */ •() → test::Class5b
     return invalid-expression "pkg/front_end/testcases/general/patch_extends_implements/patch_lib.dart:44:23: Error: The constructor function type 'Class5bImpl Function()' isn't a subtype of 'Class5b Function()'.
- - 'Class5bImpl' is from 'dart:test'.
- - 'Class5b' is from 'dart:test'.
+ - 'Class5bImpl' is from 'raya:test'.
+ - 'Class5b' is from 'raya:test'.
   factory Class5b() = Class5bImpl;
                       ^";
 }
@@ -179,8 +179,8 @@ class Class5c extends core::Object {
   @#C1
   static factory /* from org-dartlang-testcase:///patch_lib.dart */ •() → test::Class5c
     return invalid-expression "pkg/front_end/testcases/general/patch_extends_implements/patch_lib.dart:53:23: Error: The constructor function type 'Class5cImpl Function()' isn't a subtype of 'Class5c Function()'.
- - 'Class5cImpl' is from 'dart:test'.
- - 'Class5c' is from 'dart:test'.
+ - 'Class5cImpl' is from 'raya:test'.
+ - 'Class5c' is from 'raya:test'.
   factory Class5c() = Class5cImpl;
                       ^";
 }
@@ -195,8 +195,8 @@ class Class6a<T extends core::Object? = dynamic> extends core::Object {
   @#C1
   static factory /* from org-dartlang-testcase:///patch_lib.dart */ •<T extends core::Object? = dynamic>((test::Class6a::•::T%) → void f) → test::Class6a<test::Class6a::•::T%>
     return invalid-expression "pkg/front_end/testcases/general/patch_extends_implements/patch_lib.dart:62:41: Error: The constructor function type '_Class6aImpl<T> Function(void Function(T))' isn't a subtype of 'Class6a<T> Function(void Function(T))'.
- - '_Class6aImpl' is from 'dart:test'.
- - 'Class6a' is from 'dart:test'.
+ - '_Class6aImpl' is from 'raya:test'.
+ - 'Class6a' is from 'raya:test'.
   factory Class6a(void Function(T) f) = _Class6aImpl<T>;
                                         ^";
 }
@@ -211,8 +211,8 @@ class Class6c<T extends core::Object? = dynamic> extends core::Object {
   @#C1
   static factory /* from org-dartlang-testcase:///patch_lib.dart */ •<T extends core::Object? = dynamic>((test::Class6c::•::T%) → void f) → test::Class6c<test::Class6c::•::T%>
     return invalid-expression "pkg/front_end/testcases/general/patch_extends_implements/patch_lib.dart:82:41: Error: The constructor function type '_Class6cImpl<T> Function(void Function(T))' isn't a subtype of 'Class6c<T> Function(void Function(T))'.
- - '_Class6cImpl' is from 'dart:test'.
- - 'Class6c' is from 'dart:test'.
+ - '_Class6cImpl' is from 'raya:test'.
+ - 'Class6c' is from 'raya:test'.
   factory Class6c(void Function(T) f) = _Class6cImpl<T>;
                                         ^";
 }

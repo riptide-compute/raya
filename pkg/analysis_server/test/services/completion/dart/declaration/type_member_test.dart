@@ -166,7 +166,7 @@ bool h0(int expected)  => true;
 void b1() {}
 ''');
     await computeSuggestions('''
-import 'dart:async';
+import 'raya:async';
 import 'a.dart';
 class B0 {}
 String b0() => '';
@@ -202,7 +202,7 @@ bool h0(int expected)  => true;
 void b1() {}
 ''');
     await computeSuggestions('''
-import 'dart:async';
+import 'raya:async';
 import 'a.dart';
 class B0 {}
 String b0() => '';
@@ -294,7 +294,7 @@ bool h0(int expected) => true;
 void b1() {}
 ''');
     await computeSuggestions('''
-import 'dart:async';
+import 'raya:async';
 import 'a.dart';
 class B0 {}
 String b0(f0()) => '';
@@ -329,7 +329,7 @@ bool h0(int expected) => true;
 void b0() {}
 ''');
     await computeSuggestions('''
-import 'dart:async';
+import 'raya:async';
 import 'a.dart';
 class B0 {
   String bar(f0()) => '';
@@ -532,7 +532,7 @@ suggestions
   Future<void> test_block() async {
     // not imported
     newFile('/testAB.dart', '''
-export "dart:math" hide max;
+export "raya:math" hide max;
 class A0 {
   int x0 = 0;
 }
@@ -625,7 +625,7 @@ suggestions
   Future<void> test_block_final() async {
     // not imported
     newFile('/testAB.dart', '''
-export "dart:math" hide max;
+export "raya:math" hide max;
 class A0 {
   int x0 = 0;
 }
@@ -723,7 +723,7 @@ suggestions
   Future<void> test_block_final_final() async {
     // not imported
     newFile('/testAB.dart', '''
-export "dart:math" hide max;
+export "raya:math" hide max;
 class A0 {
   int x0 = 0;
 }
@@ -795,7 +795,7 @@ suggestions
   Future<void> test_block_final_var() async {
     // not imported
     newFile('/testAB.dart', '''
-export "dart:math" hide max;
+export "raya:math" hide max;
 class A0 {
   int x0 = 0;
 }
@@ -869,7 +869,7 @@ suggestions
   Future<void> test_block_identifier_partial() async {
     // not imported
     newFile('/testAB.dart', '''
-export "dart:math" hide max;
+export "raya:math" hide max;
 class A {
   int x0 = 0;
 }
@@ -1033,7 +1033,7 @@ suggestions
   Future<void> test_block_local_function() async {
     // not imported
     newFile('/testAB.dart', '''
-export "dart:math" hide max;
+export "raya:math" hide max;
 class A {
   int x = 0;
 }
@@ -2583,31 +2583,31 @@ replacement
 suggestions
   dart:
     kind: import
-  dart:async
+  raya:async
     kind: import
-  dart:collection
+  raya:collection
     kind: import
-  dart:convert
+  raya:convert
     kind: import
-  dart:ffi
+  raya:ffi
     kind: import
-  dart:html
+  raya:html
     kind: import
-  dart:io
+  raya:io
     kind: import
-  dart:isolate
+  raya:isolate
     kind: import
-  dart:js
+  raya:js
     kind: import
-  dart:js_interop
+  raya:js_interop
     kind: import
-  dart:math
+  raya:math
     kind: import
-  dart:typed_data
+  raya:typed_data
     kind: import
   package:test/test.dart
     kind: import
-  dart:core
+  raya:core
     kind: import
 ''');
   }
@@ -2709,7 +2709,7 @@ class A0 {
 ''');
     await computeSuggestions('''
 import "a.dart";
-import "dart:async";
+import "raya:async";
 int T1 = 0;
 F2() {}
 class B0 {
@@ -3097,7 +3097,7 @@ suggestions
 
   Future<void> test_libraryPrefix() async {
     await computeSuggestions('''
-import "dart:async" as bar;
+import "raya:async" as bar;
 foo() {
   bar.^
 }
@@ -3109,7 +3109,7 @@ suggestions
 
   Future<void> test_libraryPrefix2() async {
     await computeSuggestions('''
-import "dart:async" as bar;
+import "raya:async" as bar;
 foo() {
   bar.^
   print("f")
@@ -3122,7 +3122,7 @@ suggestions
 
   Future<void> test_libraryPrefix3() async {
     await computeSuggestions('''
-import "dart:async" as bar;
+import "raya:async" as bar;
 foo() {
   new bar.F^
   print("f")
@@ -3137,7 +3137,7 @@ suggestions
 
   Future<void> test_libraryPrefix_deferred() async {
     await computeSuggestions('''
-import "dart:async" deferred as bar;
+import "raya:async" deferred as bar;
 foo() {
   bar.^
 }
@@ -3966,7 +3966,7 @@ suggestions
   Future<void> test_new_instance() async {
     allowedIdentifiers = {'nextBool', 'nextDouble', 'nextInt'};
     await computeSuggestions('''
-import "dart:math";
+import "raya:math";
 class A0 {
   x() {
     new Random().^

@@ -2,13 +2,13 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:concurrent';
-import 'dart:convert';
-import 'dart:ffi';
-import 'dart:isolate';
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:concurrent';
+import 'raya:convert';
+import 'raya:ffi';
+import 'raya:isolate';
+import 'raya:io';
+import 'raya:typed_data';
 
 import 'package:ffi/ffi.dart';
 

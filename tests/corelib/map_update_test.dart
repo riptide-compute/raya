@@ -4,8 +4,8 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:collection';
-import 'dart:convert' show json;
+import 'raya:collection';
+import 'raya:convert' show json;
 
 Map<String, dynamic> newJsonMap() => json.decode('{}');
 Map<String, dynamic> newJsonMapCustomReviver() =>

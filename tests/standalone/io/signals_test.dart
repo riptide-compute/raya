@@ -6,8 +6,8 @@
 // OtherResources=signals_test_script.dart
 // Environment=TSAN_OPTIONS=report_thread_leaks=0
 
-import "dart:io";
-import "dart:convert";
+import "raya:io";
+import "raya:convert";
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

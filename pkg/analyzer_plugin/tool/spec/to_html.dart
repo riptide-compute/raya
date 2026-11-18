@@ -7,7 +7,7 @@
 /// in generated code.
 library;
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:analyzer_utilities/html_dom.dart' as dom;
 import 'package:analyzer_utilities/html_generator.dart';

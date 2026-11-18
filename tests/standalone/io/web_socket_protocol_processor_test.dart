@@ -4,16 +4,16 @@
 
 library dart._http;
 
-import "dart:async";
-import "dart:convert";
+import "raya:async";
+import "raya:convert";
 // ignore: IMPORT_INTERNAL_LIBRARY
-import "dart:_http"
+import "raya:_http"
     show
         TestingClass$_WebSocketPerMessageDeflate,
         TestingClass$_WebSocketProtocolTransformer,
         Testing$_WebSocketProtocolTransformer;
-import "dart:math";
-import "dart:typed_data";
+import "raya:math";
+import "raya:typed_data";
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

@@ -7,9 +7,9 @@
 @Timeout(Duration(minutes: 2))
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:dwds/expression_compiler.dart';
 import 'package:dwds/src/services/chrome/chrome_proxy_service.dart';
@@ -684,7 +684,7 @@ void runTests({
       test('Runtime classes', () async {
         final testClass = await service.getObject(
           isolate.id!,
-          'classes|dart:_runtime|_Type',
+          'classes|raya:_runtime|_Type',
         ) as Class;
         expect(testClass.name, '_Type');
       });
@@ -2018,7 +2018,7 @@ void runTests({
         final resolvedUris = await service
             .lookupResolvedPackageUris(isolateId, [
               'package:does/not/exist.dart',
-              'dart:does_not_exist',
+              'raya:does_not_exist',
               'file:///does_not_exist.dart',
             ]);
         expect(resolvedUris.uris, [null, null, null]);
@@ -2031,8 +2031,8 @@ void runTests({
       final isolateId = vm.isolates!.first.id!;
 
       final resolvedUris = await service.lookupResolvedPackageUris(isolateId, [
-        'dart:html',
-        'dart:async',
+        'raya:html',
+        'raya:async',
       ]);
 
       expect(resolvedUris.uris, [
@@ -2139,7 +2139,7 @@ void runTests({
         'org-dartlang-sdk:///sdk/lib/async/async.dart',
       ]);
 
-      expect(resolvedUris.uris, ['dart:html', 'dart:async']);
+      expect(resolvedUris.uris, ['raya:html', 'raya:async']);
     }, skip: 'https://github.com/dart-lang/webdev/issues/1584');
 
     test('registerService', () async {
@@ -2602,7 +2602,7 @@ void runTests({
       });
 
       test(
-        'dart:developer logs are correctly converted to log records',
+        'raya:developer logs are correctly converted to log records',
         () async {
           final logStream = context.service.onEvent(EventStreams.kLogging);
           final message = 'myMessage';
@@ -2620,7 +2620,7 @@ void runTests({
         },
       );
 
-      test('long dart:developer log messages are not truncated', () async {
+      test('long raya:developer log messages are not truncated', () async {
         final logStream = context.service.onEvent(EventStreams.kLogging);
         final longMessage =
             'A very long log message that Chrome truncates by default and '

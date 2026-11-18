@@ -11,7 +11,7 @@ library;
 //                 ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Typedef1 = (dynamic, {b: dynamic}) → void;
 class SuperClass extends core::Object {

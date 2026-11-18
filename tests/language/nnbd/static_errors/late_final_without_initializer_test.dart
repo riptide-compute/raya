@@ -6,7 +6,7 @@
 // an initializer if that variable is declared as `late`.
 import 'package:expect/expect.dart';
 
-import 'dart:core';
+import 'raya:core';
 
 main() {
   late final a;

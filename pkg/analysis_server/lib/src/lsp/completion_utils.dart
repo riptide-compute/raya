@@ -501,7 +501,7 @@ lsp.CompletionItemKind? _candidateToCompletionItemKind(
       case RecordLiteralNamedFieldSuggestion():
         return const [lsp.CompletionItemKind.Variable];
       case UriSuggestion():
-        if (!label.startsWith('dart:')) {
+        if (!label.startsWith('raya:')) {
           return label.endsWith('.dart')
               ? const [
                   lsp.CompletionItemKind.File,

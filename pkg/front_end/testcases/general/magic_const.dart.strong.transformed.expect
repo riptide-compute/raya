@@ -27,7 +27,7 @@ library;
 //                                          ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Constant extends core::Object /*hasConstConstructor*/  {
   const constructor •() → self::Constant

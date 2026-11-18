@@ -5,7 +5,7 @@
 /// This library contains support for runtime type information.
 library rti;
 
-import 'dart:_foreign_helper'
+import 'raya:_foreign_helper'
     show
         getInterceptor,
         getJSArrayInteropRti,
@@ -17,16 +17,16 @@ import 'dart:_foreign_helper'
         JS_STRING_CONCAT,
         RAW_DART_FUNCTION_REF,
         TYPE_REF;
-import 'dart:_interceptors'
+import 'raya:_interceptors'
     show JavaScriptFunction, JSArray, JSNull, JSUnmodifiableArray, JSObject;
-import 'dart:_js_helper'
+import 'raya:_js_helper'
     as records
     show createRecordTypePredicate, getRtiForRecord;
-import 'dart:_js_helper' as helper show TrustedGetRuntimeType;
-import 'dart:_js_names'
+import 'raya:_js_helper' as helper show TrustedGetRuntimeType;
+import 'raya:_js_names'
     show getSpecializedTestTag, unmangleGlobalNameIfPreservedAnyways;
-import 'dart:_js_shared_embedded_names';
-import 'dart:_recipe_syntax';
+import 'raya:_js_shared_embedded_names';
+import 'raya:_recipe_syntax';
 
 /// Called from generated code.
 @pragma('dart2js:prefer-inline')
@@ -1445,8 +1445,8 @@ bool _isJSObject(Object? object) {
       // `Closure`.
       //
       // Some Dart objects implement a subtype of JSObject, e.g. a Mock that
-      // implements Window from `dart:html`. This test would be unnecessary of
-      // the only form of js_interop was `dart:js_interop`.
+      // implements Window from `raya:html`. This test would be unnecessary of
+      // the only form of js_interop was `raya:js_interop`.
       var tag = Rti._getSpecializedTestResource(testRti);
       return JS('bool', '!!#[#]', object, tag);
     }

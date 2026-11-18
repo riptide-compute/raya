@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static field (core::int) → core::int implicitInstantiation = #C2;
 static field (core::int) → core::int explicitInstantiation = #C2;

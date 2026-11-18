@@ -3,12 +3,12 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/general/issue31767.dart:7:14: Error: Field 'sb' should be initialized because its type 'StringBuffer' doesn't allow null.
-//  - 'StringBuffer' is from 'dart:core'.
+//  - 'StringBuffer' is from 'raya:core'.
 // StringBuffer sb;
 //              ^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "issue31767_lib.dart" as iss;
 
 import "org-dartlang-testcase:///issue31767_lib.dart";
@@ -50,7 +50,7 @@ static method expect(dynamic expected, dynamic actual) → dynamic
 
 library;
 import self as iss;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///issue31767.dart";
 

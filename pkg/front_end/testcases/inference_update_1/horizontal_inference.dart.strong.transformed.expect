@@ -1,7 +1,7 @@
 library;
 import self as self;
-import "dart:core" as core;
-import "dart:_compact_hash" as _co;
+import "raya:core" as core;
+import "raya:_compact_hash" as _co;
 
 static method testLaterUnnamedParameter(<T extends core::Object? = dynamic>(T%, (T%) → void) → void f) → dynamic {
   f<core::int>(0, (core::int x) → void {

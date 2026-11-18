@@ -9,7 +9,7 @@
 // compilerOption=--enable-deferred-loading
 // compilerOption=--no-minify
 
-import 'dart:_wasm';
+import 'raya:_wasm';
 
 import '' deferred as D;
 

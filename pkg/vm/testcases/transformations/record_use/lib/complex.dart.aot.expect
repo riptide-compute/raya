@@ -1,11 +1,11 @@
 library #lib;
 import self as self;
-import "dart:core" as core;
-import "dart:async" as asy;
+import "raya:core" as core;
+import "raya:async" as asy;
 import "package:meta/meta.dart" as meta;
-import "dart:collection" as col;
+import "raya:collection" as col;
 
-import "dart:async";
+import "raya:async";
 import "package:meta/meta.dart" show RecordUse;
 
 class OtherClass extends core::Object {

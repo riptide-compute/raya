@@ -4,8 +4,8 @@
 
 library http_launch_main;
 
-import 'dart:isolate';
-import 'dart:io';
+import 'raya:isolate';
+import 'raya:io';
 
 main(List<String> arguments) {
   int port = int.parse(arguments[0]);

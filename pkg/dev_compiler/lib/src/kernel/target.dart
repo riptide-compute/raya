@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:_fe_analyzer_shared/src/messages/codes.dart'
     show Message, LocatedMessage;
@@ -56,76 +56,76 @@ class DevCompilerTarget extends Target {
 
   @override
   List<String> get extraRequiredLibraries => [
-    'dart:_ddc_only',
-    'dart:_runtime',
-    'dart:_async_status_codes',
-    'dart:_js_shared_embedded_names',
-    'dart:_recipe_syntax',
-    'dart:_rti',
-    'dart:_debugger',
-    'dart:_foreign_helper',
-    'dart:_interceptors',
-    'dart:_internal',
-    'dart:_isolate_helper',
-    'dart:_js_annotations',
-    'dart:_js_helper',
-    'dart:_js_names',
-    'dart:_js_primitives',
-    'dart:_js_types',
-    'dart:_metadata',
-    'dart:_native_typed_data',
-    'dart:async',
-    'dart:collection',
-    'dart:convert',
-    'dart:developer',
-    if (flags.includeUnsupportedPlatformLibraryStubs) 'dart:ffi',
-    'dart:io',
-    'dart:isolate',
-    'dart:js',
-    'dart:js_interop',
-    'dart:js_interop_unsafe',
-    'dart:js_util',
-    'dart:math',
-    'dart:typed_data',
-    'dart:indexed_db',
-    'dart:html',
-    'dart:html_common',
-    'dart:svg',
-    'dart:web_audio',
-    'dart:web_gl',
+    'raya:_ddc_only',
+    'raya:_runtime',
+    'raya:_async_status_codes',
+    'raya:_js_shared_embedded_names',
+    'raya:_recipe_syntax',
+    'raya:_rti',
+    'raya:_debugger',
+    'raya:_foreign_helper',
+    'raya:_interceptors',
+    'raya:_internal',
+    'raya:_isolate_helper',
+    'raya:_js_annotations',
+    'raya:_js_helper',
+    'raya:_js_names',
+    'raya:_js_primitives',
+    'raya:_js_types',
+    'raya:_metadata',
+    'raya:_native_typed_data',
+    'raya:async',
+    'raya:collection',
+    'raya:convert',
+    'raya:developer',
+    if (flags.includeUnsupportedPlatformLibraryStubs) 'raya:ffi',
+    'raya:io',
+    'raya:isolate',
+    'raya:js',
+    'raya:js_interop',
+    'raya:js_interop_unsafe',
+    'raya:js_util',
+    'raya:math',
+    'raya:typed_data',
+    'raya:indexed_db',
+    'raya:html',
+    'raya:html_common',
+    'raya:svg',
+    'raya:web_audio',
+    'raya:web_gl',
   ];
 
   @override
-  List<String> get extraRequiredLibrariesPlatform => const ['dart:ffi'];
+  List<String> get extraRequiredLibrariesPlatform => const ['raya:ffi'];
 
   // The libraries required to be indexed via CoreTypes.
   @override
   List<String> get extraIndexedLibraries => const [
-    'dart:async',
-    'dart:collection',
-    'dart:html',
-    'dart:indexed_db',
-    'dart:js',
-    'dart:js_util',
-    'dart:js_interop',
-    'dart:js_interop_unsafe',
-    'dart:math',
-    'dart:svg',
-    'dart:typed_data',
-    'dart:web_audio',
-    'dart:web_gl',
-    'dart:_foreign_helper',
-    'dart:_interceptors',
-    'dart:_js_helper',
-    'dart:_js_types',
-    'dart:_native_typed_data',
-    'dart:_runtime',
-    'dart:_rti',
+    'raya:async',
+    'raya:collection',
+    'raya:html',
+    'raya:indexed_db',
+    'raya:js',
+    'raya:js_util',
+    'raya:js_interop',
+    'raya:js_interop_unsafe',
+    'raya:math',
+    'raya:svg',
+    'raya:typed_data',
+    'raya:web_audio',
+    'raya:web_gl',
+    'raya:_foreign_helper',
+    'raya:_interceptors',
+    'raya:_js_helper',
+    'raya:_js_types',
+    'raya:_native_typed_data',
+    'raya:_runtime',
+    'raya:_rti',
   ];
 
   @override
   bool mayDefineRestrictedType(Uri uri) =>
-      uri.isScheme('dart') &&
+      uri.isScheme('raya') &&
       (uri.path == 'core' ||
           uri.path == 'typed_data' ||
           uri.path == '_interceptors' ||
@@ -136,7 +136,7 @@ class DevCompilerTarget extends Target {
   /// Returns [true] if [uri] represents a test script has been whitelisted to
   /// import private platform libraries.
   ///
-  /// Unit tests for the dart:_runtime library have imports like this. It is
+  /// Unit tests for the raya:_runtime library have imports like this. It is
   /// only allowed from a specific SDK test directory or through the modular
   /// test framework.
   bool _allowedTestLibrary(Uri uri) {
@@ -149,7 +149,7 @@ class DevCompilerTarget extends Target {
     return allowedNativeTest(uri);
   }
 
-  bool _allowedDartLibrary(Uri uri) => uri.isScheme('dart');
+  bool _allowedDartLibrary(Uri uri) => uri.isScheme('raya');
 
   @override
   bool enableNative(Uri uri) =>
@@ -299,7 +299,7 @@ class DevCompilerTarget extends Target {
       // like it would for user code. Our code generator expects all redirecting
       // factories to be resolved to the real constructor.
       var ctor = coreTypes.index
-          .getClass('dart:core', '_Invocation')
+          .getClass('raya:core', '_Invocation')
           .constructors
           .firstWhere((c) => c.name.text == name);
       return ConstructorInvocation(ctor, Arguments(positional));
@@ -350,7 +350,7 @@ class DevCompilerTarget extends Target {
 }
 
 class DevCompilerDartLibrarySupport extends CustomizedDartLibrarySupport {
-  // This is required so that `dart.library._ddc_only` can be used as an import
+  // This is required so that `raya.library._ddc_only` can be used as an import
   // condition. Libraries with leading underscores are otherwise considered
   // unsupported regardless of the library specification.
   const DevCompilerDartLibrarySupport() : super(supported: const {'_ddc_only'});

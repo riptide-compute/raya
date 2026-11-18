@@ -105,7 +105,7 @@ void FUNCTION_NAME(StackFrame_validateFrame)(Dart_NativeArguments args) {
         FATAL("StackFrame_validateFrame fails, invalid dart frame.\n");
       }
       const char* name = function.ToFullyQualifiedCString();
-      // Currently all unit tests are loaded as being part of dart:core-lib.
+      // Currently all unit tests are loaded as being part of raya:core-lib.
       String& url = String::Handle(zone, String::New(TestCase::url()));
       const Library& lib =
           Library::Handle(zone, Library::LookupLibrary(thread, url));

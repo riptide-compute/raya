@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 
 class A {
   bar<T2 extends FutureOr<S2>, S2 extends FutureOr<Object>>(T2 t, S2 s) {}

@@ -80,7 +80,7 @@ NamedType
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: <testLibrary>::@class::A
@@ -90,7 +90,7 @@ NamedType
 
   test_dynamic_explicitCore() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:core';
+import 'raya:core';
 
 dynamic a;
 ''');
@@ -106,7 +106,7 @@ NamedType
 
   test_dynamic_explicitCore_withPrefix() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:core' as myCore;
+import 'raya:core' as myCore;
 
 myCore.dynamic a;
 ''');
@@ -126,7 +126,7 @@ NamedType
 
   test_dynamic_explicitCore_withPrefix_referenceWithout() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:core' as myCore;
+import 'raya:core' as myCore;
 
 dynamic a;
 // [diag.undefinedClass][column 1][length 7] Undefined class 'dynamic'.
@@ -171,7 +171,7 @@ NamedType
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: <testLibrary>::@class::A
@@ -197,7 +197,7 @@ NamedType
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: <testLibrary>::@class::A
@@ -223,11 +223,11 @@ NamedType
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
       NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
     rightBracket: >
   element: <testLibrary>::@class::A
@@ -253,7 +253,7 @@ NamedType
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: #E0 T
@@ -306,7 +306,7 @@ NamedType
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: <testLibrary>::@extensionType::A
@@ -385,7 +385,7 @@ NamedType
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: <testLibrary>::@typeAlias::F
@@ -398,7 +398,7 @@ NamedType
 
   test_importPrefix_genericClass() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async' as async;
+import 'raya:async' as async;
 
 void f(async.Future<int> a) {}
 ''');
@@ -416,17 +416,17 @@ NamedType
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
-  element: dart:async::@class::Future
+  element: raya:async::@class::Future
   type: Future<int>
 ''');
   }
 
   test_importPrefix_unresolved() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 void f(math.Unresolved<int> a) {}
 //     ^^^^^^^^^^^^^^^
@@ -446,7 +446,7 @@ NamedType
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: <null>
@@ -456,7 +456,7 @@ NamedType
 
   test_instanceCreation_explicitNew_prefix_unresolvedClass() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 main() {
   new math.A();
@@ -516,7 +516,7 @@ NamedType
 
   test_invalid_deferredImportPrefix_identifier() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:async' deferred as async;
+import 'raya:async' deferred as async;
 
 void f() {
   async.Future<int> v;
@@ -540,17 +540,17 @@ NamedType
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
-  element: dart:async::@class::Future
+  element: raya:async::@class::Future
   type: Future<int>
 ''');
   }
 
   test_invalid_importPrefix() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as prefix;
+import 'raya:math' as prefix;
 //                    ^^^^^^
 // [context 1] The declaration of 'prefix' is here.
 
@@ -570,7 +570,7 @@ NamedType
 
   test_invalid_importPrefix_withTypeArguments() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as prefix;
+import 'raya:math' as prefix;
 //                    ^^^^^^
 // [context 1] The declaration of 'prefix' is here.
 
@@ -588,7 +588,7 @@ NamedType
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: <testLibraryFragment>::@prefix::prefix
@@ -611,7 +611,7 @@ NamedType
   importPrefix: ImportPrefixReference
     name: int
     period: .
-    element: dart:core::@class::int
+    element: raya:core::@class::int
   name: double
   element: <null>
   type: InvalidType
@@ -633,7 +633,7 @@ NamedType
   importPrefix: ImportPrefixReference
     name: int
     period: .
-    element: dart:core::@class::int
+    element: raya:core::@class::int
   name: double
   element: <null>
   type: InvalidType
@@ -680,7 +680,7 @@ NamedType
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: <testLibrary>::@function::T
@@ -708,7 +708,7 @@ NamedType
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: <null>
@@ -779,7 +779,7 @@ NamedType
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: <testLibrary>::@typeAlias::X
@@ -827,7 +827,7 @@ NamedType
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: <testLibrary>::@typeAlias::X
@@ -850,7 +850,7 @@ NamedType
     arguments
       NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
     rightBracket: >
   element: <testLibrary>::@typeAlias::X
@@ -870,7 +870,7 @@ NamedType
       NamedType
         name: String
         question: ?
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String?
     rightBracket: >
   element: <testLibrary>::@typeAlias::X
@@ -896,7 +896,7 @@ NamedType
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: <testLibrary>::@typeAlias::X
@@ -916,7 +916,7 @@ NamedType
       NamedType
         name: int
         question: ?
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int?
     rightBracket: >
   element: <testLibrary>::@typeAlias::X
@@ -996,7 +996,7 @@ NamedType
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: <testLibrary>::@typeAlias::X
@@ -1022,7 +1022,7 @@ NamedType
     arguments
       NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
     rightBracket: >
   element: <testLibrary>::@typeAlias::X
@@ -1065,7 +1065,7 @@ NamedType
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: <null>
@@ -1093,7 +1093,7 @@ NamedType
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: <null>

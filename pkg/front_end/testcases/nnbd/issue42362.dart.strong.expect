@@ -99,7 +99,7 @@ library;
 //                                       ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class A extends core::Object {
   final field core::int i;

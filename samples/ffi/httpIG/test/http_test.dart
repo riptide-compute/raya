@@ -5,7 +5,7 @@
 // VMOptions=--experimental-shared-data
 // SharedObjects=fake_httpIG
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 

@@ -1,7 +1,7 @@
 library;
 import self as self;
 
-import "dart:test";
+import "raya:test";
 
 static method test() → dynamic
   ;
@@ -11,34 +11,34 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/general/patch_extends_implements/patch_lib.dart:44:23: Error: The constructor function type 'Class5bImpl Function()' isn't a subtype of 'Class5b Function()'.
-//  - 'Class5bImpl' is from 'dart:test'.
-//  - 'Class5b' is from 'dart:test'.
+//  - 'Class5bImpl' is from 'raya:test'.
+//  - 'Class5b' is from 'raya:test'.
 //   factory Class5b() = Class5bImpl;
 //                       ^
 //
 // pkg/front_end/testcases/general/patch_extends_implements/patch_lib.dart:53:23: Error: The constructor function type 'Class5cImpl Function()' isn't a subtype of 'Class5c Function()'.
-//  - 'Class5cImpl' is from 'dart:test'.
-//  - 'Class5c' is from 'dart:test'.
+//  - 'Class5cImpl' is from 'raya:test'.
+//  - 'Class5c' is from 'raya:test'.
 //   factory Class5c() = Class5cImpl;
 //                       ^
 //
 // pkg/front_end/testcases/general/patch_extends_implements/patch_lib.dart:62:41: Error: The constructor function type '_Class6aImpl<T> Function(void Function(T))' isn't a subtype of 'Class6a<T> Function(void Function(T))'.
-//  - '_Class6aImpl' is from 'dart:test'.
-//  - 'Class6a' is from 'dart:test'.
+//  - '_Class6aImpl' is from 'raya:test'.
+//  - 'Class6a' is from 'raya:test'.
 //   factory Class6a(void Function(T) f) = _Class6aImpl<T>;
 //                                         ^
 //
 // pkg/front_end/testcases/general/patch_extends_implements/patch_lib.dart:82:41: Error: The constructor function type '_Class6cImpl<T> Function(void Function(T))' isn't a subtype of 'Class6c<T> Function(void Function(T))'.
-//  - '_Class6cImpl' is from 'dart:test'.
-//  - 'Class6c' is from 'dart:test'.
+//  - '_Class6cImpl' is from 'raya:test'.
+//  - 'Class6c' is from 'raya:test'.
 //   factory Class6c(void Function(T) f) = _Class6cImpl<T>;
 //                                         ^
 //
 import self as self2;
-import "dart:core" as core;
-import "dart:_internal" as _in;
+import "raya:core" as core;
+import "raya:_internal" as _in;
 
-import "dart:_internal";
+import "raya:_internal";
 
 abstract class Interface extends core::Object {
   synthetic constructor •() → self2::Interface
@@ -106,8 +106,8 @@ class Class5b extends core::Object {
   @_in::patch
   static factory /* from org-dartlang-testcase:///patch_lib.dart */ •() → self2::Class5b
     return invalid-expression "pkg/front_end/testcases/general/patch_extends_implements/patch_lib.dart:44:23: Error: The constructor function type 'Class5bImpl Function()' isn't a subtype of 'Class5b Function()'.
- - 'Class5bImpl' is from 'dart:test'.
- - 'Class5b' is from 'dart:test'.
+ - 'Class5bImpl' is from 'raya:test'.
+ - 'Class5b' is from 'raya:test'.
   factory Class5b() = Class5bImpl;
                       ^";
 }
@@ -121,8 +121,8 @@ class Class5c extends core::Object {
   @_in::patch
   static factory /* from org-dartlang-testcase:///patch_lib.dart */ •() → self2::Class5c
     return invalid-expression "pkg/front_end/testcases/general/patch_extends_implements/patch_lib.dart:53:23: Error: The constructor function type 'Class5cImpl Function()' isn't a subtype of 'Class5c Function()'.
- - 'Class5cImpl' is from 'dart:test'.
- - 'Class5c' is from 'dart:test'.
+ - 'Class5cImpl' is from 'raya:test'.
+ - 'Class5c' is from 'raya:test'.
   factory Class5c() = Class5cImpl;
                       ^";
 }
@@ -136,8 +136,8 @@ class Class6a<T extends core::Object? = dynamic> extends core::Object {
   @_in::patch
   static factory /* from org-dartlang-testcase:///patch_lib.dart */ •<T extends core::Object? = dynamic>((self2::Class6a::•::T%) → void f) → self2::Class6a<self2::Class6a::•::T%>
     return invalid-expression "pkg/front_end/testcases/general/patch_extends_implements/patch_lib.dart:62:41: Error: The constructor function type '_Class6aImpl<T> Function(void Function(T))' isn't a subtype of 'Class6a<T> Function(void Function(T))'.
- - '_Class6aImpl' is from 'dart:test'.
- - 'Class6a' is from 'dart:test'.
+ - '_Class6aImpl' is from 'raya:test'.
+ - 'Class6a' is from 'raya:test'.
   factory Class6a(void Function(T) f) = _Class6aImpl<T>;
                                         ^";
 }
@@ -152,8 +152,8 @@ class Class6c<T extends core::Object? = dynamic> extends core::Object {
   @_in::patch
   static factory /* from org-dartlang-testcase:///patch_lib.dart */ •<T extends core::Object? = dynamic>((self2::Class6c::•::T%) → void f) → self2::Class6c<self2::Class6c::•::T%>
     return invalid-expression "pkg/front_end/testcases/general/patch_extends_implements/patch_lib.dart:82:41: Error: The constructor function type '_Class6cImpl<T> Function(void Function(T))' isn't a subtype of 'Class6c<T> Function(void Function(T))'.
- - '_Class6cImpl' is from 'dart:test'.
- - 'Class6c' is from 'dart:test'.
+ - '_Class6cImpl' is from 'raya:test'.
+ - 'Class6c' is from 'raya:test'.
   factory Class6c(void Function(T) f) = _Class6cImpl<T>;
                                         ^";
 }

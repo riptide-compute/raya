@@ -57,7 +57,7 @@ class SourceInformationClearer extends BaseVisitorVoid {
 
 /// Returns an expression that creates the initial Rti Universe.
 ///
-/// This needs to be kept in sync with `_Universe.create` in `dart:_rti`.
+/// This needs to be kept in sync with `_Universe.create` in `raya:_rti`.
 Expression createRtiUniverse() {
   Property initField(String name, String value) =>
       Property(js.string(name), js(value));

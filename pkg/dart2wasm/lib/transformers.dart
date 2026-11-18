@@ -83,51 +83,51 @@ class _WasmTransformer extends Transformer {
   /// [Throw.forErrorHandling].
   late final Map<Reference, Procedure> _errorHandlingFunctions = {
     coreTypes.index
-        .getConstructor('dart:_internal', 'LateError', 'fieldADI')
+        .getConstructor('raya:_internal', 'LateError', 'fieldADI')
         .reference: coreTypes.index.getTopLevelProcedure(
-      'dart:_error_utils',
+      'raya:_error_utils',
       '_throwLateErrorFieldADI',
     ),
     coreTypes.index
-        .getConstructor('dart:_internal', 'LateError', 'localADI')
+        .getConstructor('raya:_internal', 'LateError', 'localADI')
         .reference: coreTypes.index.getTopLevelProcedure(
-      'dart:_error_utils',
+      'raya:_error_utils',
       '_throwLateErrorLocalADI',
     ),
     coreTypes.index
-        .getConstructor('dart:_internal', 'LateError', 'fieldNI')
+        .getConstructor('raya:_internal', 'LateError', 'fieldNI')
         .reference: coreTypes.index.getTopLevelProcedure(
-      'dart:_error_utils',
+      'raya:_error_utils',
       '_throwLateErrorFieldNI',
     ),
     coreTypes.index
-        .getConstructor('dart:_internal', 'LateError', 'localNI')
+        .getConstructor('raya:_internal', 'LateError', 'localNI')
         .reference: coreTypes.index.getTopLevelProcedure(
-      'dart:_error_utils',
+      'raya:_error_utils',
       '_throwLateErrorLocalNI',
     ),
     coreTypes.index
-        .getConstructor('dart:_internal', 'LateError', 'fieldAI')
+        .getConstructor('raya:_internal', 'LateError', 'fieldAI')
         .reference: coreTypes.index.getTopLevelProcedure(
-      'dart:_error_utils',
+      'raya:_error_utils',
       '_throwLateErrorFieldAI',
     ),
     coreTypes.index
-        .getConstructor('dart:_internal', 'LateError', 'localAI')
+        .getConstructor('raya:_internal', 'LateError', 'localAI')
         .reference: coreTypes.index.getTopLevelProcedure(
-      'dart:_error_utils',
+      'raya:_error_utils',
       '_throwLateErrorLocalAI',
     ),
     coreTypes.index
-        .getProcedure('dart:core', 'NoSuchMethodError', 'withInvocation')
+        .getProcedure('raya:core', 'NoSuchMethodError', 'withInvocation')
         .reference: coreTypes.index.getTopLevelProcedure(
-      'dart:_error_utils',
+      'raya:_error_utils',
       '_throwNoSuchMethodErrorWithInvocation',
     ),
     coreTypes.index
-        .getConstructor('dart:_internal', 'ReachabilityError', '')
+        .getConstructor('raya:_internal', 'ReachabilityError', '')
         .reference: coreTypes.index.getTopLevelProcedure(
-      'dart:_error_utils',
+      'raya:_error_utils',
       '_throwReachabilityError',
     ),
   };
@@ -135,92 +135,92 @@ class _WasmTransformer extends Transformer {
   _WasmTransformer(CoreTypes coreTypes, ClassHierarchy hierarchy)
     : env = TypeEnvironment(coreTypes, hierarchy),
       _nonNullableTypeType = coreTypes.index
-          .getClass('dart:core', '_Type')
+          .getClass('raya:core', '_Type')
           .getThisType(coreTypes, Nullability.nonNullable),
-      _coreLibrary = coreTypes.index.getLibrary('dart:core'),
-      _completerClass = coreTypes.index.getClass('dart:async', 'Completer'),
+      _coreLibrary = coreTypes.index.getLibrary('raya:core'),
+      _completerClass = coreTypes.index.getClass('raya:async', 'Completer'),
       _streamControllerClass = coreTypes.index.getClass(
-        'dart:async',
+        'raya:async',
         'StreamController',
       ),
-      _wasmArrayClass = coreTypes.index.getClass('dart:_wasm', 'WasmArray'),
-      _wasmBaseClass = coreTypes.index.getClass('dart:_wasm', '_WasmBase'),
+      _wasmArrayClass = coreTypes.index.getClass('raya:_wasm', 'WasmArray'),
+      _wasmBaseClass = coreTypes.index.getClass('raya:_wasm', '_WasmBase'),
       _completerComplete = coreTypes.index.getProcedure(
-        'dart:async',
+        'raya:async',
         'Completer',
         'complete',
       ),
       _completerCompleteError = coreTypes.index.getProcedure(
-        'dart:async',
+        'raya:async',
         'Completer',
         'completeError',
       ),
       _completerConstructor = coreTypes.index.getProcedure(
-        'dart:async',
+        'raya:async',
         'Completer',
         '',
       ),
       _completerSyncConstructor = coreTypes.index.getProcedure(
-        'dart:async',
+        'raya:async',
         'Completer',
         'sync',
       ),
       _completerGetFuture = coreTypes.index.getProcedure(
-        'dart:async',
+        'raya:async',
         'Completer',
         'get:future',
       ),
       _streamControllerAdd = coreTypes.index.getProcedure(
-        'dart:async',
+        'raya:async',
         'StreamController',
         'add',
       ),
       _streamControllerAddError = coreTypes.index.getProcedure(
-        'dart:async',
+        'raya:async',
         'StreamController',
         'addError',
       ),
       _streamControllerAddStream = coreTypes.index.getProcedure(
-        'dart:async',
+        'raya:async',
         'StreamController',
         'addStream',
       ),
       _streamControllerClose = coreTypes.index.getProcedure(
-        'dart:async',
+        'raya:async',
         'StreamController',
         'close',
       ),
       _streamControllerConstructor = coreTypes.index.getProcedure(
-        'dart:async',
+        'raya:async',
         'StreamController',
         '',
       ),
       _streamControllerGetHasListener = coreTypes.index.getProcedure(
-        'dart:async',
+        'raya:async',
         'StreamController',
         'get:hasListener',
       ),
       _streamControllerGetIsPaused = coreTypes.index.getProcedure(
-        'dart:async',
+        'raya:async',
         'StreamController',
         'get:isPaused',
       ),
       _streamControllerGetStream = coreTypes.index.getProcedure(
-        'dart:async',
+        'raya:async',
         'StreamController',
         'get:stream',
       ),
       _streamControllerSetOnListen = coreTypes.index.getProcedure(
-        'dart:async',
+        'raya:async',
         'StreamController',
         'set:onListen',
       ),
       _trySetStackTraceForwarder = coreTypes.index.getTopLevelProcedure(
-        'dart:async',
+        'raya:async',
         '_trySetStackTrace',
       ),
       _trySetStackTrace = coreTypes.index.getProcedure(
-        'dart:core',
+        'raya:core',
         'Error',
         '_trySetStackTrace',
       ),
@@ -882,7 +882,7 @@ class _WasmTransformer extends Transformer {
     //   scheduleMicrotask(_body);
     // };
     final scheduleMicrotaskProcedure = coreTypes.index.getTopLevelProcedure(
-      'dart:async',
+      'raya:async',
       'scheduleMicrotask',
     );
 
@@ -1132,7 +1132,7 @@ class _WasmTransformer extends Transformer {
   TreeNode visitStaticInvocation(StaticInvocation node) {
     node.transformChildren(this);
 
-    // Forward calls in `dart:async` to private `dart:core` method.
+    // Forward calls in `raya:async` to private `raya:core` method.
     if (node.target == _trySetStackTraceForwarder) {
       node.target = _trySetStackTrace;
     }
@@ -1221,40 +1221,40 @@ class PushPopWasmArrayTransformer {
   final Member _wasmArrayLength;
 
   PushPopWasmArrayTransformer(this._coreTypes)
-    : _intAdd = _coreTypes.index.getProcedure('dart:core', 'num', '+'),
-      _intSubtract = _coreTypes.index.getProcedure('dart:core', 'num', '-'),
+    : _intAdd = _coreTypes.index.getProcedure('raya:core', 'num', '+'),
+      _intSubtract = _coreTypes.index.getProcedure('raya:core', 'num', '-'),
       _intType = _coreTypes.intNonNullableRawType,
       _popWasmArray = _coreTypes.index.getTopLevelProcedure(
-        'dart:_internal',
+        'raya:_internal',
         'popWasmArray',
       ),
       _pushWasmArray = _coreTypes.index.getTopLevelProcedure(
-        'dart:_internal',
+        'raya:_internal',
         'pushWasmArray',
       ),
-      _wasmArrayClass = _coreTypes.index.getClass('dart:_wasm', 'WasmArray'),
+      _wasmArrayClass = _coreTypes.index.getClass('raya:_wasm', 'WasmArray'),
       _wasmArrayCopy = _coreTypes.index.getProcedure(
-        'dart:_wasm',
+        'raya:_wasm',
         'WasmArrayExt',
         'copy',
       ),
       _wasmArrayElementGet = _coreTypes.index.getProcedure(
-        'dart:_wasm',
+        'raya:_wasm',
         'WasmArrayExt',
         '[]',
       ),
       _wasmArrayElementSet = _coreTypes.index.getProcedure(
-        'dart:_wasm',
+        'raya:_wasm',
         'WasmArrayExt',
         '[]=',
       ),
       _wasmArrayFactory = _coreTypes.index.getProcedure(
-        'dart:_wasm',
+        'raya:_wasm',
         'WasmArray',
         '',
       ),
       _wasmArrayLength = _coreTypes.index.getProcedure(
-        'dart:_wasm',
+        'raya:_wasm',
         'WasmArrayRef',
         'get:length',
       );

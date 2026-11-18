@@ -618,7 +618,7 @@ library
 
   test_formalParameters_rn__rn() async {
     var library = await buildLibrary(r'''
-import 'dart:core' as core;
+import 'raya:core' as core;
 void foo({core.int}) {}
 augment void foo({core.int}) {}
 ''');
@@ -630,7 +630,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:core as core (nameOffset:22) (firstTokenOffset:<null>) (offset:22)
+        raya:core as core (nameOffset:22) (firstTokenOffset:<null>) (offset:22)
       prefixes
         <testLibraryFragment>::@prefix::core
           fragments: @22
@@ -1784,7 +1784,7 @@ library
 
   test_function_async() async {
     var library = await buildLibrary(r'''
-import 'dart:async';
+import 'raya:async';
 
 Future f() async {}
 ''');
@@ -1795,7 +1795,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async
+        raya:async
       functions
         #F1 isAsynchronous isComplete isOriginDeclaration isStatic f (nameOffset:29) (firstTokenOffset:22) (offset:29)
           element: <testLibrary>::@function::f
@@ -1809,7 +1809,7 @@ library
 
   test_function_asyncStar() async {
     var library = await buildLibrary(r'''
-import 'dart:async';
+import 'raya:async';
 
 Stream f() async* {}
 ''');
@@ -1820,7 +1820,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async
+        raya:async
       functions
         #F1 isAsynchronous isComplete isGenerator isOriginDeclaration isStatic f (nameOffset:29) (firstTokenOffset:22) (offset:29)
           element: <testLibrary>::@function::f

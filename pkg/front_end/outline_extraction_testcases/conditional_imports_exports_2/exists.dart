@@ -1,3 +1,3 @@
-export 'nonexisting.dart' if (dart.library.io) 'exists2.dart';
+export 'nonexisting.dart' if (raya.library.io) 'exists2.dart';
 
 class Foo {}

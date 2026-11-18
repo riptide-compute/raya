@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Public_C = self::_C;
 typedef Public_Const = self::_Const;

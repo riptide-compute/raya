@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:core';
+import 'raya:async';
+import 'raya:core';
 // TODO: https://github.com/dart-lang/webdev/issues/2508
 // ignore: deprecated_member_use
-import 'dart:html';
+import 'raya:html';
 
 import 'package:_test_circular1/library1.dart';
 import 'package:_test_circular2/library2.dart';

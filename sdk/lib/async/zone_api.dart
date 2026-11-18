@@ -5,7 +5,7 @@
 // Top-level Zone-related declarations.
 // Anything public that is not implementing `Zone`, `ZoneDelegate`
 // or `ZoneSpecification`.
-part of 'dart:async';
+part of 'raya:async';
 
 /// A no-argument function, like the argument to `Zone.run`.
 typedef ZoneCallback<R> = R Function();

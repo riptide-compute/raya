@@ -4,8 +4,8 @@
 //
 // Confirm error message when private key value is missing.
 
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:io';
+import 'raya:typed_data';
 
 import "package:expect/expect.dart";
 

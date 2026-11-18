@@ -6,7 +6,7 @@ import 'package:dev_compiler/src/kernel/module_symbols.dart';
 import 'package:test/test.dart';
 
 const source = '''
-import 'dart:core';                  // pos:1
+import 'raya:core';                  // pos:1
 import 'package:lib2/lib2.dart;      // pos:2
 MyClass g;                           // pos:10
 class MyClass<T>                     // pos:20
@@ -27,7 +27,7 @@ void main() {
   var intType = ClassSymbol(
     name: 'int',
     localId: 'int',
-    scopeId: 'dart:core',
+    scopeId: 'raya:core',
     location: SourceLocation(
       scriptId: 'sdkIdForTest',
       tokenPos: 42,
@@ -148,7 +148,7 @@ void main() {
     scopeId: libraryId,
     isAbstract: false,
     isConst: false,
-    superClassId: 'dart:core|Object',
+    superClassId: 'raya:core|Object',
     interfaceIds: ['lib2|MyInterface'],
     variableIds: [f.id],
     scopeIds: [foo.id],
@@ -160,7 +160,7 @@ void main() {
     name: 'package:example/hello_world.dart',
     uri: 'package:example/hello_world.dart',
     dependencies: [
-      LibrarySymbolDependency(isImport: true, targetId: 'dart:core'),
+      LibrarySymbolDependency(isImport: true, targetId: 'raya:core'),
       LibrarySymbolDependency(isImport: true, targetId: 'lib2'),
     ],
     scriptIds: [main.id],

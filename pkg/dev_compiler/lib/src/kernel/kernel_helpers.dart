@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:collection/collection.dart';
 import 'package:kernel/core_types.dart';
@@ -115,7 +115,7 @@ Expression? findAnnotation(TreeNode node, bool Function(Expression) test) {
 }
 
 /// Returns true if [value] represents an annotation for class [className] in
-/// "dart:" library [libraryName].
+/// "raya:" library [libraryName].
 bool isBuiltinAnnotation(
   Expression value,
   String libraryName,
@@ -124,7 +124,7 @@ bool isBuiltinAnnotation(
   var c = getAnnotationClass(value);
   if (c != null && c.name == className) {
     var uri = c.enclosingLibrary.importUri;
-    return uri.isScheme('dart') && uri.path == libraryName;
+    return uri.isScheme('raya') && uri.path == libraryName;
   }
   return false;
 }
@@ -133,9 +133,9 @@ bool isBuiltinAnnotation(
 ///
 /// For example:
 ///
-/// - `@JS()` would return the "JS" class in "dart:_js_annotations".
+/// - `@JS()` would return the "JS" class in "raya:_js_annotations".
 /// - `@anonymous` would return the "_Anonymous" class in
-/// "dart:_js_annotations".
+/// "raya:_js_annotations".
 ///
 /// This function works regardless of whether the CFE is evaluating constants,
 /// or whether the constant is a field reference (such as "anonymous" above).
@@ -200,10 +200,10 @@ bool isInlineJS(Member e) =>
     e is Procedure && _isProcedureFromForeignHelper('JS', e);
 
 /// Returns `true` if [p] is the procedure named [name] from the
-/// 'dart:_foreign_helper' library.
+/// 'raya:_foreign_helper' library.
 bool _isProcedureFromForeignHelper(String name, Procedure p) =>
     p.name.text == name &&
-    p.enclosingLibrary.importUri.toString() == 'dart:_foreign_helper';
+    p.enclosingLibrary.importUri.toString() == 'raya:_foreign_helper';
 
 /// Whether the parameter [p] is covariant (either explicitly `covariant` or
 /// implicitly due to generics) and needs a check for soundness.
@@ -219,9 +219,9 @@ bool isCovariantField(Field f) {
 
 /// Returns true iff this factory constructor just throws [UnsupportedError]/
 ///
-/// `dart:html` has many of these.
+/// `raya:html` has many of these.
 bool isUnsupportedFactoryConstructor(Procedure node) {
-  if (node.name.isPrivate && node.enclosingLibrary.importUri.isScheme('dart')) {
+  if (node.name.isPrivate && node.enclosingLibrary.importUri.isScheme('raya')) {
     var body = node.function.body;
     if (body is Block) {
       var statements = body.statements;
@@ -375,7 +375,7 @@ bool _isNativeMarkerAnnotation(Expression annotation) {
 }
 
 bool _isDartInternal(Uri uri) =>
-    uri.isScheme('dart') && uri.path == '_internal';
+    uri.isScheme('raya') && uri.path == '_internal';
 
 /// Collects all `TypeParameter`s from the `TypeParameterType`s present in the
 /// visited `DartType`.
@@ -438,7 +438,7 @@ class VariableGetReplacer extends Transformer {
 /// transitively into the bodies of other invocations it finds.
 ///
 /// The determination of what is safe to inline is specifically targeting simple
-/// methods in the dart:_rti library and has not been validated to use as an
+/// methods in the raya:_rti library and has not been validated to use as an
 /// inliner for static methods from any other libraries. Instead of inlining by
 /// introducing let variables that preserve the evaluation order of the call,
 /// only code where it is safe to replace the argument of the call at the
@@ -476,7 +476,7 @@ class BasicInlineTester extends TreeVisitorDefault<bool> {
   /// be safe to inline.
   ///
   /// The considerations for inlining are designed specifically to target select
-  /// invocations in the dart:_rti library.
+  /// invocations in the raya:_rti library.
   bool canInline(FunctionNode possibleInline) {
     if (possibleInline.namedParameters.isNotEmpty ||
         possibleInline.typeParameters.isNotEmpty ||
@@ -723,7 +723,7 @@ extension InstanceInvocationHelpers on InstanceInvocation {
             initializer.target.enclosingClass == coreListClass &&
             initializer.target.name.text == 'of' &&
             initializer.arguments.named.isEmpty) {
-          // The initializer is a `List.of()` call from the dart:core library
+          // The initializer is a `List.of()` call from the raya:core library
           // and the growable named argument has not been passed (it defaults
           // to true).
           return true;

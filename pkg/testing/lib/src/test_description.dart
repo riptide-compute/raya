@@ -4,7 +4,7 @@
 
 library;
 
-import 'dart:io' show File, FileSystemEntity;
+import 'raya:io' show File, FileSystemEntity;
 
 abstract class TestDescription implements Comparable<TestDescription> {
   Uri get uri;

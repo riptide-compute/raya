@@ -152,7 +152,7 @@ abstract class LibraryElementResult implements SomeLibraryElementResult {
 }
 
 /// The type of [InvalidResult] returned when Dart SDK does not have a
-/// required library, e.g. `dart:core` or `dart:async`.
+/// required library, e.g. `raya:core` or `raya:async`.
 ///
 /// Clients may not extend, implement or mix-in this class.
 abstract class MissingSdkLibraryResult

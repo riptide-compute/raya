@@ -18,7 +18,7 @@ library;
 //                     ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method test1(core::List<core::int> v) → core::String {
   #L1:

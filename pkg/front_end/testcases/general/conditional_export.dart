@@ -7,16 +7,16 @@ import 'conditional_export_lib2.dart' as b;
 import 'conditional_export_lib3.dart' as c;
 
 testA(a.HttpRequest request) {
-  request.certificate; // Ok (from dart:io)
-  request.response; // Ok (from dart:io and dart:html)
-  request.readyState; // Error (from dart:html)
+  request.certificate; // Ok (from raya:io)
+  request.response; // Ok (from raya:io and raya:html)
+  request.readyState; // Error (from raya:html)
   request.hashCode; // Ok
 }
 
 testB(b.HttpRequest request) {
-  request.certificate; // Ok (from dart:io)
-  request.response; // Ok (from dart:io and dart:html)
-  request.readyState; // Error (from dart:html)
+  request.certificate; // Ok (from raya:io)
+  request.response; // Ok (from raya:io and raya:html)
+  request.readyState; // Error (from raya:html)
   request.hashCode; // Ok
 }
 
@@ -28,9 +28,9 @@ testC(c.HttpRequest request) {
 }
 
 void main() {
-  expect(true, const bool.fromEnvironment("dart.library.io"));
-  expect(false, const bool.fromEnvironment("dart.library.html"));
-  expect(false, const bool.fromEnvironment("dart.library.foo"));
+  expect(true, const bool.fromEnvironment("raya.library.io"));
+  expect(false, const bool.fromEnvironment("raya.library.html"));
+  expect(false, const bool.fromEnvironment("raya.library.foo"));
 }
 
 expect(expected, actual) {

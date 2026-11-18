@@ -39,17 +39,17 @@ library test;
 //                                             ^
 //
 // pkg/front_end/testcases/inference/downwards_inference_on_map_literals.dart:59:76: Error: A value of type 'Map<num, dynamic>' can't be assigned to a variable of type 'Map<int, String>'.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //     Map<int, String> l0 = /*error:INVALID_CAST_LITERAL_MAP*/ <num, dynamic>{};
 //                                                                            ^
 //
 // pkg/front_end/testcases/inference/downwards_inference_on_map_literals.dart:60:76: Error: A value of type 'Map<num, dynamic>' can't be assigned to a variable of type 'Map<int, String>'.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //     Map<int, String> l1 = /*error:INVALID_CAST_LITERAL_MAP*/ <num, dynamic>{
 //                                                                            ^
 //
 // pkg/front_end/testcases/inference/downwards_inference_on_map_literals.dart:63:76: Error: A value of type 'Map<num, dynamic>' can't be assigned to a variable of type 'Map<int, String>'.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 //     Map<int, String> l3 = /*error:INVALID_CAST_LITERAL_MAP*/ <num, dynamic>{
 //                                                                            ^
 //
@@ -70,7 +70,7 @@ library test;
 //                                                                                       ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method foo([core::Map<core::int, core::String> m1 = #C3, core::Map<core::int, core::String> m2 = invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_map_literals.dart:11:77: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
     /*error:MAP_KEY_TYPE_NOT_ASSIGNABLE,error:MAP_KEY_TYPE_NOT_ASSIGNABLE*/ \"hello\":
@@ -122,15 +122,15 @@ static method test() → void {
   }
   {
     core::Map<core::int, core::String> l0 = invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_map_literals.dart:59:76: Error: A value of type 'Map<num, dynamic>' can't be assigned to a variable of type 'Map<int, String>'.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
     Map<int, String> l0 = /*error:INVALID_CAST_LITERAL_MAP*/ <num, dynamic>{};
                                                                            ^" in <core::num, dynamic>{} as{TypeError} core::Map<core::int, core::String>;
     core::Map<core::int, core::String> l1 = invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_map_literals.dart:60:76: Error: A value of type 'Map<num, dynamic>' can't be assigned to a variable of type 'Map<int, String>'.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
     Map<int, String> l1 = /*error:INVALID_CAST_LITERAL_MAP*/ <num, dynamic>{
                                                                            ^" in <core::num, dynamic>{3: "hello"} as{TypeError} core::Map<core::int, core::String>;
     core::Map<core::int, core::String> l3 = invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_map_literals.dart:63:76: Error: A value of type 'Map<num, dynamic>' can't be assigned to a variable of type 'Map<int, String>'.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
     Map<int, String> l3 = /*error:INVALID_CAST_LITERAL_MAP*/ <num, dynamic>{
                                                                            ^" in <core::num, dynamic>{3: 3} as{TypeError} core::Map<core::int, core::String>;
   }

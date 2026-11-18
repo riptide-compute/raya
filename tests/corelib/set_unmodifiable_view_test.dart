@@ -4,7 +4,7 @@
 
 import "package:expect/expect.dart";
 
-import "dart:collection";
+import "raya:collection";
 
 main() {
   testIterableApi();

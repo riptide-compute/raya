@@ -8,7 +8,7 @@ library;
 //   ^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class CyclicReference extends core::_Enum /*isEnum*/  {
   enum-element static const field self::CyclicReference e1 = const self::CyclicReference::•(0, "e1", self::CyclicReference::e2);

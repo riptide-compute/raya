@@ -18,7 +18,7 @@ library from "org-dartlang-test:///main.dart" as main {
 }
 library from "org-dartlang-test:///widget.dart" as wid {
 
-  import "dart:developer";
+  import "raya:developer";
 
   @/*original=dart.core::pragma::•*/ const dart.core::pragma::_("track-creation-locations")
   abstract class Widget extends dart.core::Object implements dart.developer::_HasCreationLocation /*hasConstConstructor*/  {

@@ -5,7 +5,7 @@
 /// Implementation of the [TargetExecutor] for the Dart AOT runtime.
 library;
 
-import 'dart:io';
+import 'raya:io';
 import 'package:front_end/src/util/trim.dart';
 import 'package:kernel/target/targets.dart';
 import 'package:vm/modular/target/vm.dart';
@@ -80,8 +80,8 @@ class VmExecutor implements TargetExecutor {
       'vm',
       '--packages',
       '${repoRoot.toFilePath()}/.dart_tool/package_config.json',
-      '-Ddart.vm.profile=false',
-      '-Ddart.vm.product=true',
+      '-Draya.vm.profile=false',
+      '-Draya.vm.product=true',
       '-Ddynamic.modules.test.mode=${mode.name}',
       if (isAot) '--aot' else '--no-aot',
       '--no-embed-sources',
@@ -190,8 +190,8 @@ class VmExecutor implements TargetExecutor {
       'vm',
       '--packages',
       '${repoRoot.toFilePath()}/.dart_tool/package_config.json',
-      '-Ddart.vm.profile=false',
-      '-Ddart.vm.product=true',
+      '-Draya.vm.profile=false',
+      '-Draya.vm.product=true',
       '-Ddynamic.modules.test.mode=${mode.name}',
       '--import-dill',
       '${test.main}_no_aot_trimmed.dill',

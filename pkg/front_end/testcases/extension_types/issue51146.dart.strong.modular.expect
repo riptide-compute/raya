@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension type I<X extends core::Object? = dynamic, Y extends core::Object? = dynamic>(X% value) {
   abstract extension-type-member representation-field get value() → X%;

@@ -13,7 +13,7 @@ library test;
 //       ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class B extends core::Object {
   covariant-by-declaration field core::num x = 0;

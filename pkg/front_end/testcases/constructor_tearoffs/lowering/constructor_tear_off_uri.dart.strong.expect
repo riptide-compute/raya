@@ -8,7 +8,7 @@ library;
 //                           ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 part constructor_tear_off_uri_part.dart;
 class Class extends core::Object { // from org-dartlang-testcase:///constructor_tear_off_uri_part.dart

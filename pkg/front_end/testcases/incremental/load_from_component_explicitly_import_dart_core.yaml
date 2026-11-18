@@ -23,7 +23,7 @@ worlds:
           useString("hello");
         }
       b.dart: |
-        import "dart:core";
+        import "raya:core";
 
         void useString(String s) {
           print("Hello from useString: $s");
@@ -45,7 +45,7 @@ worlds:
           useString("hello");
         }
       b.dart: |
-        import "dart:core";
+        import "raya:core";
 
         void useString(String s) {
           print("Hello from useString: $s");

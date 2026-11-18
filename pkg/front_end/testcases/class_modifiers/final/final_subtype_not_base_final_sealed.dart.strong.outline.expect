@@ -38,7 +38,7 @@ library;
 //       ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 final class FinalClass extends core::Object {
   synthetic constructor •() → self::FinalClass

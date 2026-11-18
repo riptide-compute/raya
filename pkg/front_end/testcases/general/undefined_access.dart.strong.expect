@@ -23,7 +23,7 @@ library;
 //     ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method method((core::int) r) → dynamic {
   invalid-expression "pkg/front_end/testcases/general/undefined_access.dart:6:5: Error: The getter 'getter' isn't defined for the type '(int)'.

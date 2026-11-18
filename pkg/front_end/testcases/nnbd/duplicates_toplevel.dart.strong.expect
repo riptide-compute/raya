@@ -105,7 +105,7 @@ library;
 //                  ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static field core::int topLevelField = 1;
 static field core::int topLevelFieldAndSetter1 = 1;

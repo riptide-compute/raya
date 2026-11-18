@@ -3,9 +3,9 @@
 // BSD-style license that can be found in the LICENSE file.
 //
 // Utility script to check that arguments are correctly passed from
-// one dart process to another using the dart:io process interface.
-import "dart:io";
-import "dart:math";
+// one dart process to another using the raya:io process interface.
+import "raya:io";
+import "raya:math";
 
 class Expect {
   static void isTrue(x) {

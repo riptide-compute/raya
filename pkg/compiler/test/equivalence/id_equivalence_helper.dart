@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 import 'package:_fe_analyzer_shared/src/testing/id_testing.dart';
 import 'package:compiler/src/common.dart';
@@ -299,7 +299,7 @@ Future<CompiledData<T>?> computeData<T>(
 
   bool excludeLibrary(LibraryEntity library) {
     return forUserLibrariesOnly &&
-        (library.canonicalUri.isScheme('dart') ||
+        (library.canonicalUri.isScheme('raya') ||
             library.canonicalUri.isScheme('package'));
   }
 
@@ -340,14 +340,14 @@ Future<CompiledData<T>?> computeData<T>(
 
   List<LibraryEntity> globalLibraries = <LibraryEntity>[
     commonElements.coreLibrary,
-    elementEnvironment.lookupLibrary(Uri.parse('dart:collection'))!,
+    elementEnvironment.lookupLibrary(Uri.parse('raya:collection'))!,
     commonElements.interceptorsLibrary!,
     commonElements.jsHelperLibrary!,
     commonElements.asyncLibrary!,
   ];
 
   LibraryEntity? htmlLibrary = elementEnvironment.lookupLibrary(
-    Uri.parse('dart:html'),
+    Uri.parse('raya:html'),
     required: false,
   );
   if (htmlLibrary != null) {

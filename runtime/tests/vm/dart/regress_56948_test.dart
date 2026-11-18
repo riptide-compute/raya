@@ -7,8 +7,8 @@
 //   dart dartfuzz.dart --seed 2618914219 --no-fp --no-ffi --flat
 // @dart=2.14
 
-import 'dart:typed_data';
-import 'dart:io';
+import 'raya:typed_data';
+import 'raya:io';
 
 @pragma("vm:never-inline")
 foo() {

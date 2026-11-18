@@ -5,10 +5,10 @@
 // Tests that type checks work properly for Legacy JS Objects across generic
 // boundaries.
 
-import 'dart:html';
-import "dart:js" as js;
-import 'dart:js_interop';
-import 'dart:js_interop_unsafe';
+import 'raya:html';
+import "raya:js" as js;
+import 'raya:js_interop';
+import 'raya:js_interop_unsafe';
 
 import 'package:js/js.dart' as pkgJs;
 

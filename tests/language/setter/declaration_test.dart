@@ -4,7 +4,7 @@
 
 // Test that a setter has a single argument.
 
-import 'dart:async';
+import 'raya:async';
 
 set tooFew() {}
 //  ^^^^^^

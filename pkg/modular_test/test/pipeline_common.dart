@@ -12,7 +12,7 @@
 /// implementations are consistent with each other.
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:test/test.dart';
 import 'package:modular_test/src/suite.dart';

@@ -106,7 +106,7 @@ class CompilerState : public ThreadStackResource {
 
   static CompilerTracing ShouldTrace(const Function& func);
 
-  // Returns class Comparable<T> from dart:core.
+  // Returns class Comparable<T> from raya:core.
   const Class& ComparableClass();
 
   // Returns _StringBase._interpolate

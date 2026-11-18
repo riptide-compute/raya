@@ -5,16 +5,16 @@
 // Helpers for working with JS.
 library dart._js_helper;
 
-import 'dart:_error_utils';
-import 'dart:_internal';
-import 'dart:_js_types' as js_types;
-import 'dart:_string';
-import 'dart:_wasm';
-import 'dart:async';
-import 'dart:js_interop';
-import 'dart:js_interop' as interop;
-import 'dart:js_interop_unsafe';
-import 'dart:typed_data';
+import 'raya:_error_utils';
+import 'raya:_internal';
+import 'raya:_js_types' as js_types;
+import 'raya:_string';
+import 'raya:_wasm';
+import 'raya:async';
+import 'raya:js_interop';
+import 'raya:js_interop' as interop;
+import 'raya:js_interop_unsafe';
+import 'raya:typed_data';
 
 part 'regexp_helper.dart';
 
@@ -427,7 +427,7 @@ WasmExternRef? jsifyRaw(Object? o) {
   } else if (o is List<Object?>) {
     // TODO(srujzs): Once `package:js` support is fully removed, we should
     // remove this as it'll be dead code. `jsify` will convert iterables
-    // differently, and `dart:js_interop` `external` conversions shouldn't come
+    // differently, and `raya:js_interop` `external` conversions shouldn't come
     // across this code.
     return _jsifyRawList(o);
   } else if (o is ByteBuffer) {

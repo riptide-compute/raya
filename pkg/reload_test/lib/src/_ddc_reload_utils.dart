@@ -7,8 +7,8 @@
 // The structure here reflects interfaces defined in DDC's
 // `ddc_module_loader.js`.
 
-import 'dart:convert';
-import 'dart:js_interop';
+import 'raya:convert';
+import 'raya:js_interop';
 
 import '../hot_reload_receipt.dart';
 

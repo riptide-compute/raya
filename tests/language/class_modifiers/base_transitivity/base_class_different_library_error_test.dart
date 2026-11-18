@@ -4,7 +4,7 @@
 
 /// Test the invalid uses of a base class defined in a different library
 
-import 'dart:collection';
+import 'raya:collection';
 
 import "shared_library_definitions.dart" show SimpleClass, BaseClass;
 import 'shared_library_definitions_legacy.dart' show LegacyImplementBaseCore;

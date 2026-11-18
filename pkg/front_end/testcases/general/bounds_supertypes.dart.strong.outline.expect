@@ -39,7 +39,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/bounds_supertypes.dart:25:25: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
 // Try changing type arguments so that they conform to the bounds.
 // class ExtendsT7 extends F<Object> {} // Error
@@ -94,7 +94,7 @@ library;
 //               ^
 //
 // pkg/front_end/testcases/general/bounds_supertypes.dart:41:25: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
 // Try changing type arguments so that they conform to the bounds.
 // class ExtendsS7 extends G<Object> {} // Error
@@ -149,7 +149,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/bounds_supertypes.dart:57:31: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
 // Try changing type arguments so that they conform to the bounds.
 // class ImplementsT7 implements F<Object> {} // Error
@@ -204,7 +204,7 @@ library;
 //               ^
 //
 // pkg/front_end/testcases/general/bounds_supertypes.dart:73:31: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
 // Try changing type arguments so that they conform to the bounds.
 // class ImplementsS7 implements G<Object> {} // Error
@@ -259,7 +259,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/bounds_supertypes.dart:121:34: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumImplementsT7 implements F<Object> /* Error */ { a }
@@ -314,7 +314,7 @@ library;
 //               ^
 //
 // pkg/front_end/testcases/general/bounds_supertypes.dart:137:34: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumImplementsS7 implements G<Object> /* Error */ { a }
@@ -369,7 +369,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/bounds_supertypes.dart:185:20: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
 // Try changing type arguments so that they conform to the bounds.
 // mixin MixinOnT7 on F<Object> {} // Error
@@ -424,7 +424,7 @@ library;
 //               ^
 //
 // pkg/front_end/testcases/general/bounds_supertypes.dart:201:20: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
 // Try changing type arguments so that they conform to the bounds.
 // mixin MixinOnS7 on G<Object> {} // Error
@@ -443,7 +443,7 @@ library;
 //               ^
 //
 // pkg/front_end/testcases/general/bounds_supertypes.dart:217:28: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
 // Try changing type arguments so that they conform to the bounds.
 // extension ExtensionOnT7 on F<Object> {} // Error
@@ -462,7 +462,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/bounds_supertypes.dart:233:28: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
 // Try changing type arguments so that they conform to the bounds.
 // extension ExtensionOnS7 on G<Object> {} // Error
@@ -517,7 +517,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/bounds_supertypes.dart:89:19: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
 // Try changing type arguments so that they conform to the bounds.
 // class WithT7 with F<Object> {} // Error
@@ -572,7 +572,7 @@ library;
 //           ^
 //
 // pkg/front_end/testcases/general/bounds_supertypes.dart:153:22: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'F'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumWithT7 with F<Object> /* Error */ { a }
@@ -627,7 +627,7 @@ library;
 //               ^
 //
 // pkg/front_end/testcases/general/bounds_supertypes.dart:105:19: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
 // Try changing type arguments so that they conform to the bounds.
 // class WithS7 with G<Object> {} // Error
@@ -682,7 +682,7 @@ library;
 //               ^
 //
 // pkg/front_end/testcases/general/bounds_supertypes.dart:169:22: Error: Type argument 'Object' doesn't conform to the bound 'Class<X>' of the type variable 'X' on 'G'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 //  - 'Class' is from 'pkg/front_end/testcases/general/bounds_supertypes.dart'.
 // Try changing type arguments so that they conform to the bounds.
 // enum EnumWithS7 with G<Object> /* Error */ { a }
@@ -701,7 +701,7 @@ library;
 //               ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef F<X extends self::Class<X> = self::Class<dynamic>> = self::Class<X>;
 mixin class Class<T extends core::Object? = dynamic> extends core::Object {

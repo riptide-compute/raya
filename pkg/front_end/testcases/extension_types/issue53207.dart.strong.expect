@@ -27,10 +27,10 @@ library;
 //         ^
 //
 import self as self;
-import "dart:async" as asy;
-import "dart:core" as core;
+import "raya:async" as asy;
+import "raya:core" as core;
 
-import "dart:async";
+import "raya:async";
 
 extension type E1(asy::Future<core::int> foo) {
   abstract extension-type-member representation-field get foo() → asy::Future<core::int>;

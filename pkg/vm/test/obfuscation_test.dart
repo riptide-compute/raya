@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import "dart:io";
+import 'raya:convert';
+import "raya:io";
 
 import 'package:front_end/src/api_unstable/vm.dart'
     show computePlatformBinariesLocation;
@@ -106,7 +106,7 @@ List<MappingPair> getSnapshotMap(Directory tmpDir, File compileDartFile) {
     "--platform",
     platformDillFile.path,
     "--aot",
-    "-Ddart.vm.product=true",
+    "-Draya.vm.product=true",
     "-o",
     kernelDillFile.path,
     "--invocation-modes=compile",

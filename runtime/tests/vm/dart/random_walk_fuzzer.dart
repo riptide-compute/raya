@@ -8,15 +8,15 @@
 // Repeatedly choose one as a receiver, construct a message it is likely to
 // understand, send the message, and add the result.
 //
-// Intentionally not run on the build bots because through dart:io it could
+// Intentionally not run on the build bots because through raya:io it could
 // trash their setups.
 
 library fuzzer;
 
-import 'dart:io';
-import 'dart:math';
-import 'dart:mirrors';
-import 'dart:typed_data';
+import 'raya:io';
+import 'raya:math';
+import 'raya:mirrors';
+import 'raya:typed_data';
 
 var excludeList = [
   'dart.io.exit',

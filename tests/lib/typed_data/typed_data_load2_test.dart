@@ -5,7 +5,7 @@
 // Test that the compiler's load elimination phase sees interfering writes to
 // the array's buffer.
 
-import "dart:typed_data";
+import "raya:typed_data";
 
 import 'package:expect/expect.dart';
 

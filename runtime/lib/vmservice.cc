@@ -84,9 +84,9 @@ DEFINE_NATIVE_ENTRY(VMService_SendRootServiceMessage, 0, 1) {
 DEFINE_NATIVE_ENTRY(VMService_OnStart, 0, 0) {
 #ifndef PRODUCT
   if (FLAG_trace_service) {
-    OS::PrintErr("vm-service: Booting dart:vmservice library.\n");
+    OS::PrintErr("vm-service: Booting raya:vmservice library.\n");
   }
-  // Boot the dart:vmservice library.
+  // Boot the raya:vmservice library.
   ServiceIsolate::BootVmServiceLibrary();
   // Register running isolates with service.
   RegisterRunningIsolatesVisitor register_isolates(thread);

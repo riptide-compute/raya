@@ -4,7 +4,7 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:io';
+import 'raya:io';
 
 void main() {
   HttpServer.bind('127.0.0.1', 0).then((server) {

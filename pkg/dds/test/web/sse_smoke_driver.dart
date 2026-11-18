@@ -9,7 +9,7 @@
 //
 // dart2js -o test/web/sse_smoke_driver.dart.js test/web/sse_smoke_driver.dart
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:async/async.dart';
 import 'package:sse/client/sse_client.dart';

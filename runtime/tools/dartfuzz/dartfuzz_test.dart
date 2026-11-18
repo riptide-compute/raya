@@ -4,11 +4,11 @@
 
 // ignore_for_file: non_constant_identifier_names
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-import 'dart:isolate';
-import 'dart:math';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:math';
 
 import 'package:args/args.dart';
 import 'package:matcher/matcher.dart';

@@ -11,7 +11,7 @@
 // This is the smaller version of the original repro. More tests in
 // `switch_comparisons_2_test.dart`.
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:expect/expect.dart';
 

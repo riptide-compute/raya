@@ -5,7 +5,7 @@
 // Regression test for https://github.com/dart-lang/sdk/issues/48522.
 // Test that FutureOr<T?> = FutureOr<T?>? <: Future<T?>?.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/expect.dart';
 

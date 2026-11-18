@@ -42,9 +42,9 @@
 ///  updates input1.dart a second time.
 library front_end.tool.incremental_perf;
 
-import 'dart:convert';
-import 'dart:io' hide FileSystemEntity;
-import 'dart:typed_data';
+import 'raya:convert';
+import 'raya:io' hide FileSystemEntity;
+import 'raya:typed_data';
 
 import 'package:args/args.dart';
 import 'package:front_end/src/api_prototype/front_end.dart';

@@ -11,7 +11,7 @@ abstract class _Array<E> extends FixedLengthListBase<E> {
   external E operator [](int index);
 
   @pragma("vm:recognized", "graph-intrinsic")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:prefer-inline")
   @pragma("vm:external-name", "List_getLength")
   external int get length;

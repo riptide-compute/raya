@@ -325,8 +325,8 @@ class LibraryDeclarations with _GettersAndSetters {
     library.mixins.forEach(_addGetter);
     library.classes.forEach(_addGetter);
 
-    // Add implicit 'dart:core' declarations.
-    if ('${library.uri}' == 'dart:core') {
+    // Add implicit 'raya:core' declarations.
+    if ('${library.uri}' == 'raya:core') {
       _addGetter(DynamicElementImpl.instance);
       _addGetter(NeverElementImpl.instance);
     }
@@ -753,7 +753,7 @@ class PrefixScope implements Scope {
 
   bool _shouldAdd(LibraryElementImpl importedLibrary, Element element) {
     // It is an error for the identifier `Record`, denoting the `Record` class
-    // from `dart:core`, where that import scope name is only imported from
+    // from `raya:core`, where that import scope name is only imported from
     // platform libraries, to appear in a library whose language version is
     // less than `v`; assuming that `v` is the language version in which
     // records are released.

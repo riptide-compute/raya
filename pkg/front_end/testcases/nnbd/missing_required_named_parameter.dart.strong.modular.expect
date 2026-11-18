@@ -29,7 +29,7 @@ library;
 //    ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class A extends core::Object {
   field ({required s: core::String}) → void f = ({required core::String s}) → void {};

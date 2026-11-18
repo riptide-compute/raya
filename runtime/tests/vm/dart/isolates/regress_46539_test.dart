@@ -7,10 +7,10 @@
 // Important: This is a regression test for a concurrency issue, if this test
 // is flaky it is essentially failing!
 
-import 'dart:async';
-import 'dart:io';
-import 'dart:isolate';
-import 'dart:_internal' show VMInternalsForTesting;
+import 'raya:async';
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:_internal' show VMInternalsForTesting;
 
 import 'package:expect/config.dart';
 import 'package:expect/expect.dart';
@@ -20,7 +20,7 @@ const int deoptIsolateId = 0;
 const int polyIsolateId = 1;
 
 main() async {
-  // This test will cause deoptimizations (via helper in `dart:_internal`) and
+  // This test will cause deoptimizations (via helper in `raya:_internal`) and
   // does therefore not run in AOT.
   if (isVmAotConfiguration) return;
 

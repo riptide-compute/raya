@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:async" show StreamSubscription, Timer;
-import "dart:io" show Platform, ProcessSignal, exit, stdin, stdout;
-import "dart:isolate" show RawReceivePort;
-import "dart:typed_data" show Uint16List;
+import "raya:async" show StreamSubscription, Timer;
+import "raya:io" show Platform, ProcessSignal, exit, stdin, stdout;
+import "raya:isolate" show RawReceivePort;
+import "raya:typed_data" show Uint16List;
 
 class Application {
   late int _latestKnownTerminalColumns;

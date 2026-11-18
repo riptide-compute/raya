@@ -7,7 +7,7 @@
 /// info.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 typedef Renamer = String Function(String);
 
@@ -876,7 +876,7 @@ extension BindingExtension on String {
 
 final dynamic match = Matchers();
 
-/// This file should not depend on dart:mirrors because it is imported into
+/// This file should not depend on raya:mirrors because it is imported into
 /// tests, which are compiled in AOT mode. So instead we let compare_il driver
 /// set this field.
 late String Function(Symbol) getName;

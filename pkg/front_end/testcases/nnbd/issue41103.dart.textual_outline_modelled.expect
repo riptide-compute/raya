@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 
 final t = StreamTransformer.fromHandlers(
   handleData: (data, sink) => Future.microtask(() => sink.add(data)),

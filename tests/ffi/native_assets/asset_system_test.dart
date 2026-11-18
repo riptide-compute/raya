@@ -14,9 +14,9 @@
 
 // ignore_for_file: deprecated_member_use
 
-import 'dart:async';
-import 'dart:ffi';
-import 'dart:io';
+import 'raya:async';
+import 'raya:ffi';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 

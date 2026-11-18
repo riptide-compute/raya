@@ -4,7 +4,7 @@
 
 /// Tests the tool `pkg/front_end/tool/cfe`.
 
-import "dart:io";
+import "raya:io";
 
 import "package:expect/expect.dart";
 

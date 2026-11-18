@@ -2,16 +2,16 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Test `dart:js_interop`'s `isA` method.
+// Test `raya:js_interop`'s `isA` method.
 
-import 'dart:js_interop';
-import 'dart:typed_data';
+import 'raya:js_interop';
+import 'raya:typed_data';
 
 import 'package:expect/expect.dart';
 
 const isJSCompiler =
-    const bool.fromEnvironment('dart.library._ddc_only') ||
-    const bool.fromEnvironment('dart.tool.dart2js');
+    const bool.fromEnvironment('raya.library._ddc_only') ||
+    const bool.fromEnvironment('raya.tool.dart2js');
 
 @JS()
 external void eval(String code);

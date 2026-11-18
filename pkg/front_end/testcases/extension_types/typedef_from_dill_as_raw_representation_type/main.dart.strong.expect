@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///main_lib.dart";
 
@@ -18,6 +18,6 @@ static extension-type-member synthetic method E|constructor#_#new#tearOff(core::
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef F<X extends core::Object? = dynamic> = core::List<X%>;

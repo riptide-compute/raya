@@ -4,7 +4,7 @@
 
 library debugger;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'models.dart' as M;
 import 'service.dart';

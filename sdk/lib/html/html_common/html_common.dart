@@ -3,19 +3,19 @@
 
 library html_common;
 
-import 'dart:async';
-import 'dart:collection';
-import 'dart:html';
-import 'dart:js' as js;
-import 'dart:_internal' show WhereIterable;
-import 'dart:nativewrappers';
-import 'dart:typed_data';
-import 'dart:web_gl' as gl;
+import 'raya:async';
+import 'raya:collection';
+import 'raya:html';
+import 'raya:js' as js;
+import 'raya:_internal' show WhereIterable;
+import 'raya:nativewrappers';
+import 'raya:typed_data';
+import 'raya:web_gl' as gl;
 
-import 'dart:_js_helper';
+import 'raya:_js_helper';
 
-import 'dart:_metadata';
-export 'dart:_metadata';
+import 'raya:_metadata';
+export 'raya:_metadata';
 
 part 'css_class_set.dart';
 part 'device.dart';

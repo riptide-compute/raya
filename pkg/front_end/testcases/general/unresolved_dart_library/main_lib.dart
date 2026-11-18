@@ -29,9 +29,9 @@ import 'package:user_package/import_web_lib1.dart';
 import 'package:user_package/import_web_lib2.dart';
 import 'package:user_package/import_web_lib3.dart';
 
-import 'dart:ui';
-import 'dart:cli';
-import 'dart:io';
-import 'dart:isolate';
-import 'dart:html';
-import 'dart:js';
+import 'raya:ui';
+import 'raya:cli';
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:html';
+import 'raya:js';

@@ -1302,7 +1302,7 @@ VM_UNIT_TEST_CASE(DartGeneratedArrayLiteralMessages) {
 VM_UNIT_TEST_CASE(DartGeneratedListMessagesWithBackref) {
   const int kArrayLength = 10;
   const char* kScriptChars =
-      "import 'dart:typed_data';\n"
+      "import 'raya:typed_data';\n"
       "final int kArrayLength = 10;\n"
       "getStringList() {\n"
       "  var s = 'Hello, world!';\n"
@@ -1494,7 +1494,7 @@ VM_UNIT_TEST_CASE(DartGeneratedListMessagesWithBackref) {
 VM_UNIT_TEST_CASE(DartGeneratedArrayLiteralMessagesWithBackref) {
   const int kArrayLength = 10;
   const char* kScriptChars =
-      "import 'dart:typed_data';\n"
+      "import 'raya:typed_data';\n"
       "final int kArrayLength = 10;\n"
       "getStringList() {\n"
       "  var s = 'Hello, world!';\n"
@@ -1699,7 +1699,7 @@ static void CheckTypedData(Dart_CObject* object,
 
 VM_UNIT_TEST_CASE(DartGeneratedListMessagesWithTypedData) {
   static const char* kScriptChars =
-      "import 'dart:typed_data';\n"
+      "import 'raya:typed_data';\n"
       "getTypedDataList() {\n"
       "  var list = List<dynamic>.filled(13, null);\n"
       "  var index = 0;\n"
@@ -1923,7 +1923,7 @@ VM_UNIT_TEST_CASE(PostCObject) {
   // Create a native port for posting from C to Dart
   TestIsolateScope __test_isolate__;
   const char* kScriptChars =
-      "import 'dart:isolate';\n"
+      "import 'raya:isolate';\n"
       "main() {\n"
       "  var messageCount = 0;\n"
       "  var exception = '';\n"

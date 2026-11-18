@@ -3,4 +3,4 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // ignore: export_internal_library
-export 'dart:_internal' show IsolateGroup;
+export 'raya:_internal' show IsolateGroup;

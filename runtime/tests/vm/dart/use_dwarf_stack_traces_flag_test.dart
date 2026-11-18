@@ -6,8 +6,8 @@
 // compile-time will be used at runtime (irrespective if other values were
 // passed to the runtime).
 
-import "dart:async";
-import "dart:io";
+import "raya:async";
+import "raya:io";
 
 import 'package:native_stack_traces/native_stack_traces.dart';
 import 'package:native_stack_traces/src/macho.dart'

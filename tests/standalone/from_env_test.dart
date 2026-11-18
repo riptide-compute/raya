@@ -69,78 +69,78 @@ main() {
   Expect.isTrue(bool.fromEnvironment("noEntry", defaultValue: true));
 
   // General platform library entry, const.
-  Expect.isTrue(const bool.hasEnvironment("dart.library.core"));
+  Expect.isTrue(const bool.hasEnvironment("raya.library.core"));
   Expect.equals(
     "true",
-    const String.fromEnvironment("dart.library.core", defaultValue: "nonce"),
+    const String.fromEnvironment("raya.library.core", defaultValue: "nonce"),
   );
   Expect.isTrue(
-    const bool.fromEnvironment("dart.library.core", defaultValue: false),
+    const bool.fromEnvironment("raya.library.core", defaultValue: false),
   );
   // General platform library entry, runtime.
-  Expect.isTrue(bool.hasEnvironment("dart.library.core"));
+  Expect.isTrue(bool.hasEnvironment("raya.library.core"));
   Expect.equals(
     "true",
-    String.fromEnvironment("dart.library.core", defaultValue: "nonce"),
+    String.fromEnvironment("raya.library.core", defaultValue: "nonce"),
   );
-  Expect.isTrue(bool.fromEnvironment("dart.library.core", defaultValue: false));
+  Expect.isTrue(bool.fromEnvironment("raya.library.core", defaultValue: false));
 
   // Standalone VM-specific library, const.
-  Expect.isTrue(const bool.hasEnvironment("dart.library.io"));
+  Expect.isTrue(const bool.hasEnvironment("raya.library.io"));
   Expect.equals(
     "true",
-    const String.fromEnvironment("dart.library.io", defaultValue: "nonce"),
+    const String.fromEnvironment("raya.library.io", defaultValue: "nonce"),
   );
   Expect.isTrue(
-    const bool.fromEnvironment("dart.library.io", defaultValue: false),
+    const bool.fromEnvironment("raya.library.io", defaultValue: false),
   );
   // Standalone VM-specific library, runtime.
-  Expect.isTrue(bool.hasEnvironment("dart.library.io"));
+  Expect.isTrue(bool.hasEnvironment("raya.library.io"));
   Expect.equals(
     "true",
-    String.fromEnvironment("dart.library.io", defaultValue: "nonce"),
+    String.fromEnvironment("raya.library.io", defaultValue: "nonce"),
   );
-  Expect.isTrue(bool.fromEnvironment("dart.library.io", defaultValue: false));
+  Expect.isTrue(bool.fromEnvironment("raya.library.io", defaultValue: false));
 
   // Web-specific library, not available here, const.
-  Expect.isFalse(const bool.hasEnvironment("dart.library.html"));
-  Expect.equals("", const String.fromEnvironment("dart.library.html"));
+  Expect.isFalse(const bool.hasEnvironment("raya.library.html"));
+  Expect.equals("", const String.fromEnvironment("raya.library.html"));
   Expect.equals(
     "nonce",
-    const String.fromEnvironment("dart.library.html", defaultValue: "nonce"),
+    const String.fromEnvironment("raya.library.html", defaultValue: "nonce"),
   );
-  Expect.isFalse(const bool.fromEnvironment("dart.library.html"));
+  Expect.isFalse(const bool.fromEnvironment("raya.library.html"));
   Expect.isTrue(
-    const bool.fromEnvironment("dart.library.html", defaultValue: true),
+    const bool.fromEnvironment("raya.library.html", defaultValue: true),
   );
   // Web-specific library, not available here, runtime.
-  Expect.isFalse(bool.hasEnvironment("dart.library.html"));
-  Expect.equals("", String.fromEnvironment("dart.library.html"));
+  Expect.isFalse(bool.hasEnvironment("raya.library.html"));
+  Expect.equals("", String.fromEnvironment("raya.library.html"));
   Expect.equals(
     "nonce",
-    String.fromEnvironment("dart.library.html", defaultValue: "nonce"),
+    String.fromEnvironment("raya.library.html", defaultValue: "nonce"),
   );
-  Expect.isFalse(bool.fromEnvironment("dart.library.html"));
-  Expect.isTrue(bool.fromEnvironment("dart.library.html", defaultValue: true));
+  Expect.isFalse(bool.fromEnvironment("raya.library.html"));
+  Expect.isTrue(bool.fromEnvironment("raya.library.html", defaultValue: true));
 
   // Non-existing library, const.
-  Expect.isFalse(const bool.hasEnvironment("dart.library.not"));
-  Expect.equals("", const String.fromEnvironment("dart.library.not"));
+  Expect.isFalse(const bool.hasEnvironment("raya.library.not"));
+  Expect.equals("", const String.fromEnvironment("raya.library.not"));
   Expect.equals(
     "nonce",
-    const String.fromEnvironment("dart.library.not", defaultValue: "nonce"),
+    const String.fromEnvironment("raya.library.not", defaultValue: "nonce"),
   );
-  Expect.isFalse(const bool.fromEnvironment("dart.library.not"));
+  Expect.isFalse(const bool.fromEnvironment("raya.library.not"));
   Expect.isTrue(
-    const bool.fromEnvironment("dart.library.not", defaultValue: true),
+    const bool.fromEnvironment("raya.library.not", defaultValue: true),
   );
   // Non-existing library, runtime.
-  Expect.isFalse(bool.hasEnvironment("dart.library.not"));
-  Expect.equals("", String.fromEnvironment("dart.library.not"));
+  Expect.isFalse(bool.hasEnvironment("raya.library.not"));
+  Expect.equals("", String.fromEnvironment("raya.library.not"));
   Expect.equals(
     "nonce",
-    String.fromEnvironment("dart.library.not", defaultValue: "nonce"),
+    String.fromEnvironment("raya.library.not", defaultValue: "nonce"),
   );
-  Expect.isFalse(bool.fromEnvironment("dart.library.not"));
-  Expect.isTrue(bool.fromEnvironment("dart.library.not", defaultValue: true));
+  Expect.isFalse(bool.fromEnvironment("raya.library.not"));
+  Expect.isTrue(bool.fromEnvironment("raya.library.not", defaultValue: true));
 }

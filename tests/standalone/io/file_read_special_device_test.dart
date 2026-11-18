@@ -7,7 +7,7 @@
 import 'package:expect/expect.dart';
 import 'package:path/path.dart';
 
-import 'dart:io';
+import 'raya:io';
 import '../child_dart.dart';
 
 void openAndWriteScript(String script) {

@@ -18,9 +18,9 @@ main() {
 class UriDoesNotExistInDocImportTest extends PubPackageResolutionTest {
   test_libraryDocImport_cannotResolve_dart() async {
     await resolveTestCodeWithDiagnostics(r'''
-/// @docImport 'dart:foo';
+/// @docImport 'raya:foo';
 //             ^^^^^^^^^^
-// [diag.uriDoesNotExistInDocImport] Target of URI doesn't exist: 'dart:foo'.
+// [diag.uriDoesNotExistInDocImport] Target of URI doesn't exist: 'raya:foo'.
 library;
 ''');
   }
@@ -36,7 +36,7 @@ library;
 
   test_libraryDocImport_canResolve_dart() async {
     await resolveTestCodeWithDiagnostics(r'''
-/// @docImport 'dart:math';
+/// @docImport 'raya:math';
 library;
 ''');
   }

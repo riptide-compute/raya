@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef B1<T extends core::Object? = dynamic> = self::A1<T%>;
 typedef B2<T extends core::num> = self::A2<T>;

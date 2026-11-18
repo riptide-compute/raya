@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///issue_34403_lib.dart" as p;
 
@@ -18,7 +18,7 @@ static method main() → dynamic
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class E<T extends core::Object? = dynamic> extends core::Object {
   constructor bar() → self2::E<self2::E::T%>

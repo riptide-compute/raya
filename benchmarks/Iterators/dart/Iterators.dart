@@ -103,7 +103,7 @@
 ///
 library iterators_benchmark;
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 

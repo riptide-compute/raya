@@ -5,7 +5,7 @@
 @Timeout(Duration(minutes: 2))
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:async/src/stream_queue.dart';
 import 'package:dwds/data/extension_request.dart';

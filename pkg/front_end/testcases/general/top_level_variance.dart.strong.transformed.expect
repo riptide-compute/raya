@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef F<invariant X extends core::Object? = dynamic> = <Y extends X% = dynamic>() → void;
 typedef Fcov<X extends core::Object? = dynamic> = () → X%;

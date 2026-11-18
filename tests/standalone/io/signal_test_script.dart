@@ -4,8 +4,8 @@
 
 // Environment=TSAN_OPTIONS=report_thread_leaks=0
 
-import "dart:io";
-import "dart:async";
+import "raya:io";
+import "raya:async";
 
 void main(args) {
   // This process should die if it never receives a signal.

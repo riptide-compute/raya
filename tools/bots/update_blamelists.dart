@@ -6,7 +6,7 @@
 // of active, non-approved failures which include the commit of the current
 // bisection build.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:test_runner/bot_results.dart';

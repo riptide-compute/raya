@@ -29,7 +29,7 @@ class MoveDocCommentToLibraryDirectiveTest extends FixProcessorLintTest {
 // Comment 2.
 
 /// Doc comment.
-import 'dart:async';
+import 'raya:async';
 
 void f(Completer c) {}
 ''');
@@ -41,7 +41,7 @@ void f(Completer c) {}
 /// Doc comment.
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 void f(Completer c) {}
 ''');
@@ -55,7 +55,7 @@ void f(Completer c) {}
 
 @deprecated
 /// Doc comment.
-import 'dart:async';
+import 'raya:async';
 
 void f(Completer c) {}
 ''');
@@ -71,7 +71,7 @@ library;
 
 
 @deprecated
-import 'dart:async';
+import 'raya:async';
 
 void f(Completer c) {}
 ''');
@@ -126,14 +126,14 @@ class C {}
   Future<void> test_docCommentIsFirst_aboveDirective() async {
     await resolveTestCode('''
 /// Doc comment.
-import 'dart:async';
+import 'raya:async';
 
 void f(Completer c) {}
 ''');
     await assertHasFix('''
 /// Doc comment.
 library;
-import 'dart:async';
+import 'raya:async';
 
 void f(Completer c) {}
 ''');

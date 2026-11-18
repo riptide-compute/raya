@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' show Directory, File, FileSystemEntity;
+import 'raya:io' show Directory, File, FileSystemEntity;
 
 import 'package:_fe_analyzer_shared/src/messages/severity.dart'
     show CfeSeverity;
@@ -350,12 +350,12 @@ class ProblemFinder extends RecursiveVisitor {
     uriToSource = node.uriToSource;
     LibraryIndex platformIndex = new LibraryIndex.coreLibraries(node);
     stackTraceCurrent = platformIndex
-        .getProcedure("dart:core", "StackTrace", "get:current")
+        .getProcedure("raya:core", "StackTrace", "get:current")
         .reference;
     identicalReference = platformIndex
-        .getTopLevelMember("dart:core", "identical")
+        .getTopLevelMember("raya:core", "identical")
         .reference;
-    intReference = platformIndex.getClass("dart:core", "int").reference;
+    intReference = platformIndex.getClass("raya:core", "int").reference;
 
     CoreTypes coreTypes = new CoreTypes(node);
     TypeEnvironment types = TypeEnvironment(

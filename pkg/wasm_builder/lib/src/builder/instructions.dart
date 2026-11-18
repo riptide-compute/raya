@@ -4,7 +4,7 @@
 
 // ignore_for_file: non_constant_identifier_names
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import '../../source_map.dart';
 import '../ir/ir.dart' as ir;

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 // For ClientName response type.
 import 'package:dds_service_extensions/dds_service_extensions.dart';
@@ -211,7 +211,7 @@ final class DartRuntimeServiceRpcs {
   /// Registers a service extension that is handled by this client.
   ///
   /// Client-based service extensions (not to be confused with service
-  /// extensions registered via `dart:developer`'s `registerServiceExtension`)
+  /// extensions registered via `raya:developer`'s `registerServiceExtension`)
   /// are invoked by calling methods of the form `<namespace>.<service>`, where
   /// `namespace` is a unique identifier associated with the [Client] providing
   /// the service.

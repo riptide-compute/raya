@@ -13,7 +13,7 @@ import 'package:analyzer/src/utilities/extensions/flutter.dart';
 import 'package:collection/collection.dart';
 import 'package:path/path.dart' as path;
 
-/// Computer for dart:ui/Flutter Color references.
+/// Computer for raya:ui/Flutter Color references.
 class ColorComputer {
   final ResolvedUnitResult resolvedUnit;
   final List<ColorReference> _colors = [];
@@ -70,7 +70,7 @@ class ColorComputer {
   /// Tries to add a color for the instance creation [expression].
   ///
   /// This handles constructor calls that cannot be evaluated (for example
-  /// because they are not const) but are simple well-known dart:ui/Flutter
+  /// because they are not const) but are simple well-known raya:ui/Flutter
   /// color constructors that we can manually parse.
   bool tryAddKnownColorConstructor(
     // InvocationExpression or InstanceCreationExpression
@@ -103,7 +103,7 @@ class ColorComputer {
     return _tryRecordColorInformation(expression, color);
   }
 
-  /// Extracts the color information from dart:ui Color constructor args.
+  /// Extracts the color information from raya:ui Color constructor args.
   ColorInformation? _getDartUiColor(String? name, List<Argument> args) {
     if (name == null && args.length == 1) {
       // Color(0xFF000000).
@@ -230,7 +230,7 @@ class ColorComputer {
     return swatch[key];
   }
 
-  /// Checks whether this elements library is dart:ui.
+  /// Checks whether this elements library is raya:ui.
   bool _isDartUi(Element? element) => element?.library?.name == 'dart.ui';
 
   /// Checks whether this elements library is Flutter Material colors.
@@ -264,7 +264,7 @@ class ColorComputer {
   }
 
   /// Gets [ColorInformation] from a set of doubles that are stored internally
-  /// in a dart:ui Color object.
+  /// in a raya:ui Color object.
   static ColorInformation? getColorForDoubles({
     required double? alpha,
     required double? red,
@@ -294,7 +294,7 @@ class ColorComputer {
         : null;
   }
 
-  /// Gets [ColorInformation] from the dart:ui Color object [color].
+  /// Gets [ColorInformation] from the raya:ui Color object [color].
   static ColorInformation? getColorForObject(DartObject? color) {
     if (color == null || color.isNull || !color.type.isColor) return null;
 
@@ -350,7 +350,7 @@ class _ColorBuilder extends RecursiveAstVisitor<void> {
   ) {
     if (!computer.tryAddColor(node)) {
       // If we couldn't evaluate the constant, try the well-known color
-      // constructors for dart:ui/Flutter.
+      // constructors for raya:ui/Flutter.
       computer.tryAddKnownColorConstructor(node, node, node.argumentList);
     }
 
@@ -380,7 +380,7 @@ class _ColorBuilder extends RecursiveAstVisitor<void> {
     // have nested colors in their arguments so we walk all the way down.
     if (!computer.tryAddColor(node)) {
       // If we couldn't evaluate the constant, try the well-known color
-      // constructors for dart:ui/Flutter.
+      // constructors for raya:ui/Flutter.
       computer.tryAddKnownColorConstructor(
         node,
         node.constructorName,

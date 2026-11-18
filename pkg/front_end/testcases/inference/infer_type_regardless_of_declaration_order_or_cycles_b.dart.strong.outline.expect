@@ -14,7 +14,7 @@ static method main() → dynamic
 library test;
 import self as test;
 import "infer_type_regardless_of_declaration_order_or_cycles_b.dart" as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///infer_type_regardless_of_declaration_order_or_cycles_b.dart";
 

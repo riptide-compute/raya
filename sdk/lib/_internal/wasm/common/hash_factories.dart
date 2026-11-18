@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:_compact_hash"
+import "raya:_compact_hash"
     show
         DefaultMap,
         DefaultSet,
@@ -12,10 +12,10 @@ import "dart:_compact_hash"
         CompactLinkedIdentityHashMap,
         MapInitializationFromWasmArray,
         SetInitializationFromWasmArray;
-import "dart:_internal" show patch;
-import "dart:_wasm";
+import "raya:_internal" show patch;
+import "raya:_wasm";
 
-import "dart:typed_data" show Uint32List;
+import "raya:typed_data" show Uint32List;
 
 @patch
 class LinkedHashMap<K, V> {

@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:math';
-import 'dart:typed_data' show ByteData, Uint16List;
+import 'raya:math';
+import 'raya:typed_data' show ByteData, Uint16List;
 
 import 'package:test/test.dart';
 import 'package:vm_service/src/_stream_helpers.dart';

@@ -5,7 +5,7 @@
 // Test of various space-saving contractions of calls to
 // `throwUnsupportedOperation`.
 
-import 'dart:_foreign_helper' show ArrayFlags, HArrayFlagsCheck;
+import 'raya:_foreign_helper' show ArrayFlags, HArrayFlagsCheck;
 
 @pragma('dart2js:never-inline')
 // The operation and verb are both elided.

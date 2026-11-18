@@ -1,4 +1,4 @@
-import 'dart:ffi';
+import 'raya:ffi';
 
 @Native()
 external Pointer<Char> aString;

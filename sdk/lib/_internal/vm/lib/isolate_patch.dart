@@ -2,13 +2,13 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:_internal" show ClassID, VMLibraryHooks, patch;
+import "raya:_internal" show ClassID, VMLibraryHooks, patch;
 
-import "dart:async"
+import "raya:async"
     show Completer, Future, Stream, StreamController, StreamSubscription, Timer;
-import "dart:collection" show HashMap;
-import 'dart:developer' show postEvent;
-import "dart:typed_data" show ByteBuffer, TypedData, Uint8List;
+import "raya:collection" show HashMap;
+import 'raya:developer' show postEvent;
+import "raya:typed_data" show ByteBuffer, TypedData, Uint8List;
 
 /// These are the additional parts of this patch library:
 part "timer_impl.dart";

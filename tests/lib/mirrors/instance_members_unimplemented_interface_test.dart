@@ -4,7 +4,7 @@
 
 library test.instance_members_unimplemented_interface;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'package:expect/expect.dart';
 

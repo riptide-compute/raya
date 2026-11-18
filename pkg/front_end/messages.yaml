@@ -492,7 +492,7 @@ constEvalNotListOrSetInSpread:
   parameters: none
   problemMessage: "Only lists and sets can be used in spreads in constant lists and sets."
   script: |
-    import 'dart:collection';
+    import 'raya:collection';
     class CustomIterable extends IterableBase<String> {
       const CustomIterable();
       Iterator<String> get iterator => <String>[].iterator;
@@ -949,7 +949,7 @@ implementsFutureOr:
   parameters: none
   problemMessage: "The type 'FutureOr' can't be used in an 'implements' clause."
   script: |
-    import 'dart:async';
+    import 'raya:async';
     class Foo implements FutureOr<String> {}
 
 extendsNever:
@@ -3054,7 +3054,7 @@ platformPrivateLibraryAccess:
   parameters: none
   problemMessage: "Can't access platform private library."
   script: |
-    import "dart:_internal";
+    import "raya:_internal";
 
 typedefNotFunction:
   parameters: none
@@ -3871,14 +3871,14 @@ couldNotParseUri:
     String details: Detailed error message.
   problemMessage: "Couldn't parse URI '#uri':\n  #details."
   script: |
-    import ' dart:async';
+    import ' raya:async';
   exampleAllowOtherCodes: true
 
 expectedUri:
   parameters: none
   problemMessage: "Expected a URI."
   script: |
-    import ' dart:async';
+    import ' raya:async';
   exampleAllowOtherCodes: true
 
 interpolationInUri:
@@ -3949,7 +3949,7 @@ patchInjectionFailed:
     Name name: The public name that couldn't be injected.
     Uri uri: The URI that the public name couldn't be injected into.
   problemMessage: "Can't inject public '#name' into '#uri'."
-  correctionMessage: "Make '#name' private, or make sure injected library has \"dart\" scheme and is private (e.g. \"dart:_internal\")."
+  correctionMessage: "Make '#name' private, or make sure injected library has \"dart\" scheme and is private (e.g. \"raya:_internal\")."
 
 invalidUseOfNullAwareAccess:
   parameters: none
@@ -4396,7 +4396,7 @@ cantUsePrefixAsExpression:
   parameters: none
   problemMessage: "A prefix can't be used as an expression."
   script: |
-    import "dart:core" as prefix;
+    import "raya:core" as prefix;
 
     main() {
       for (prefix in []) {}
@@ -4407,7 +4407,7 @@ cantUsePrefixWithNullAware:
   problemMessage: "A prefix can't be used with null-aware operators."
   correctionMessage: "Try replacing '?.' with '.'"
   script: |
-    import "dart:core" as prefix;
+    import "raya:core" as prefix;
 
     main() {
       prefix?.Object;
@@ -4433,7 +4433,7 @@ cantUseDeferredPrefixAsConstant:
     Try moving the constant from the deferred library, or removing 'deferred'
     from the import.
   script: |
-    import "dart:convert" deferred as prefix;
+    import "raya:convert" deferred as prefix;
 
     main() {
       const prefix.JsonCodec();
@@ -4476,7 +4476,7 @@ returnWithoutExpressionSync:
   parameters: none
   problemMessage: "A value must be explicitly returned from a non-void function."
   script: |
-    import "dart:async";
+    import "raya:async";
     FutureOr<Object?> foo() { return; }
 
 returnWithoutExpressionAsync:
@@ -4557,7 +4557,7 @@ unavailableDartLibrary:
     Uri uri: The URI of the library that is not available.
   problemMessage: "Dart library '#uri' is not available on this platform."
   script: |
-    import "dart:non_existing_library";
+    import "raya:non_existing_library";
 
 unsupportedPlatformDartLibraryImport:
   parameters:
@@ -4854,38 +4854,38 @@ instanceAndSynthesizedStaticConflict:
     }
 
 ffiAbiSpecificIntegerInvalid:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "Classes extending 'AbiSpecificInteger' must have exactly one const constructor, no other members, and no type arguments."
   external: test/ffi_test.dart
 
 ffiAbiSpecificIntegerMappingInvalid:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "Classes extending 'AbiSpecificInteger' must have exactly one 'AbiSpecificIntegerMapping' annotation specifying the mapping from ABI to a NativeType integer with a fixed size."
   external: test/ffi_test.dart
 
 ffiAddressPosition:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "The '.address' expression can only be used as argument to a leaf native external call."
   external: test/ffi_test.dart
 
 ffiAddressReceiver:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "The receiver of '.address' must be a concrete 'TypedData', a concrete 'TypedData' '[]', an 'Array', an 'Array' '[]', a Struct field, or a Union field."
   correctionMessage: "Change the receiver of '.address' to one of the allowed kinds."
   external: test/ffi_test.dart
 
 ffiCreateOfStructOrUnion:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "Subclasses of 'Struct' and 'Union' are backed by native memory, and can't be instantiated by a generative constructor. Try allocating it via allocation, or load from a 'Pointer'."
   external: test/ffi_test.dart
 
 ffiTypeMismatch:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     Type actualType: The erroneous type.
     Type expectedType: The expected type.
@@ -4894,7 +4894,7 @@ ffiTypeMismatch:
   external: test/ffi_test.dart
 
 ffiEmptyStruct:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     String superclass: The superclass name.
     Name name: The name of the problematic struct.
@@ -4902,35 +4902,35 @@ ffiEmptyStruct:
   external: test/ffi_test.dart
 
 ffiTypeInvalid:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     Type type: The invalid type.
   problemMessage: "Expected type '#type' to be a valid and instantiated subtype of 'NativeType'."
   external: test/ffi_test.dart
 
 ffiFieldNull:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     Name fieldName: The name of the erroneous field.
   problemMessage: "Field '#fieldName' cannot be nullable or have type 'Null', it must be `int`, `double`, `Pointer`, or a subtype of `Struct` or `Union`."
   external: test/ffi_test.dart
 
 ffiFieldAnnotation:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     Name fieldName: The name of the erroneous field.
-  problemMessage: "Field '#fieldName' requires exactly one annotation to declare its native type, which cannot be Void. dart:ffi Structs and Unions cannot have regular Dart fields."
+  problemMessage: "Field '#fieldName' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Dart fields."
   external: test/ffi_test.dart
 
 ffiFieldNoAnnotation:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     Name fieldName: The name of the erroneous field.
   problemMessage: "Field '#fieldName' requires no annotation to declare its native type, it is a Pointer which is represented by the same type in Dart and native code."
   external: test/ffi_test.dart
 
 ffiFieldCyclic:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     String superclass: The superclass name.
     Name name: The name of the problematic struct.
@@ -4941,70 +4941,70 @@ ffiFieldCyclic:
   external: test/ffi_test.dart
 
 ffiNotStatic:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     Name name: The name of the problematic element.
-  problemMessage: "#name expects a static function as parameter. dart:ffi only supports calling static Dart functions from native code. Closures and tear-offs are not supported because they can capture context."
+  problemMessage: "#name expects a static function as parameter. raya:ffi only supports calling static Dart functions from native code. Closures and tear-offs are not supported because they can capture context."
   external: test/ffi_test.dart
 
 ffiExpressionEvaluationNotSupported:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     String operation: The unsupported operation name.
   problemMessage: "Operation '#operation' is not supported in expression evaluation."
   external: test/ffi_test.dart
 
 ffiFieldInitializer:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     Name fieldName: The name of the problematic field.
-  problemMessage: "Field '#fieldName' is a dart:ffi Pointer to a struct field and therefore cannot be initialized before constructor execution."
+  problemMessage: "Field '#fieldName' is a raya:ffi Pointer to a struct field and therefore cannot be initialized before constructor execution."
   correctionMessage: "Mark the field as external to avoid having to initialize it."
   external: test/ffi_test.dart
 
 ffiExtendsOrImplementsSealedClass:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     Name sealedClassName: The name of the class that cannot be extended or implemented.
   problemMessage: "Class '#sealedClassName' cannot be extended or implemented."
   external: test/ffi_test.dart
 
 ffiPackedAnnotation:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     Name name: The name of the problematic struct.
   problemMessage: "Struct '#name' must have at most one 'Packed' annotation."
   external: test/ffi_test.dart
 
 ffiPackedAnnotationAlignment:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "Only packing to 1, 2, 4, 8, and 16 bytes is supported."
   external: test/ffi_test.dart
 
 ffiSizeAnnotation:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     Name fieldName: The name of the problematic field.
   problemMessage: "Field '#fieldName' must have exactly one 'Array' annotation."
   external: test/ffi_test.dart
 
 ffiSizeAnnotationDimensions:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     Name fieldName: The name of the problematic field.
   problemMessage: "Field '#fieldName' must have an 'Array' annotation that matches the dimensions."
   external: test/ffi_test.dart
 
 ffiVariableLengthArrayNotLast:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "Variable length 'Array's must only occur as the last field of Structs."
   correctionMessage: "Try adjusting the arguments in the 'Array' annotation."
   external: test/ffi_test.dart
 
 ffiStructGeneric:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     String superclass: The superclass name.
     Name name: The name of the problematic struct.
@@ -5012,7 +5012,7 @@ ffiStructGeneric:
   external: test/ffi_test.dart
 
 ffiCompoundImplementsFinalizable:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     String superclass: The superclass name.
     Name name: The name of the problematic struct.
@@ -5021,7 +5021,7 @@ ffiCompoundImplementsFinalizable:
   external: test/ffi_test.dart
 
 ffiDartTypeMismatch:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     Type actualType: The actual return type.
     Type expectedType: The expected return type.
@@ -5029,107 +5029,107 @@ ffiDartTypeMismatch:
   external: test/ffi_test.dart
 
 ffiDeeplyImmutableClassesMustBeFinalOrSealed:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: 'Deeply immutable classes must be final or sealed.'
   correctionMessage: 'Try marking this class as final or sealed.'
   external: test/ffi_test.dart
 
 ffiDeeplyImmutableFieldsMustBeDeeplyImmutable:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "Deeply immutable classes must only have deeply immutable instance fields. Deeply immutable types include 'int', 'double', 'bool', 'String', 'Pointer', 'Float32x4', 'Float64x2', 'Int32x4', function types and classes annotated with `@pragma('vm:deeply-immutable')`."
   correctionMessage: 'Try changing the type of this field to a deeply immutable type or mark the type of this field as deeply immutable.'
   external: test/ffi_test.dart
 
 ffiDeeplyImmutableFieldsModifiers:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: 'Deeply immutable classes must only have final non-late instance fields.'
   correctionMessage: "Add the 'final' modifier to this field, and remove 'late' modifier from this field."
   external: test/ffi_test.dart
 
 ffiVmSharedFieldsModifiers:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: 'Shared fields must be final non-late.'
   correctionMessage: "Add the 'final' modifier to this field, and remove 'late' modifier from this field."
   external: test/ffi_test.dart
 
 ffiDeeplyImmutableSubtypesMustBeDeeplyImmutable:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: 'Subtypes of deeply immutable classes must be deeply immutable.'
   correctionMessage: "Try marking this class deeply immutable by adding `@pragma('vm:deeply-immutable')`."
   external: test/ffi_test.dart
 
 ffiDeeplyImmutableSupertypeMustBeDeeplyImmutable:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: 'The super type of deeply immutable classes must be deeply immutable.'
   correctionMessage: "Try marking the super class deeply immutable by adding `@pragma('vm:deeply-immutable')`."
   external: test/ffi_test.dart
 
 ffiDefaultAssetDuplicate:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "There may be at most one @DefaultAsset annotation on a library."
   external: test/ffi_test.dart
 
 ffiExpectedExceptionalReturn:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     Type returnType: The return type of the native callback.
   problemMessage: "Expected an exceptional return value for a native callback returning '#returnType'."
   external: test/ffi_test.dart
 
 ffiExpectedNoExceptionalReturn:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     Type returnType: The return type of the native callback.
   problemMessage: "Exceptional return value cannot be provided for a native callback returning '#returnType'."
   external: test/ffi_test.dart
 
 ffiExpectedConstant:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "Exceptional return value must be a constant."
   external: test/ffi_test.dart
 
 ffiExceptionalReturnNull:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "Exceptional return value must not be null."
   external: test/ffi_test.dart
 
 ffiNativeCallableListenerReturnVoid:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     Type returnType: The return type of the function passed to `NativeCallable.listener`.
   problemMessage: "The return type of the function passed to NativeCallable.listener must be void rather than '#returnType'."
   external: test/ffi_test.dart
 
 ffiExpectedConstantArg:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     Name name: The name of the non-constant argument.
   problemMessage: "Argument '#name' must be a constant."
   external: test/ffi_test.dart
 
 ffiLeafCallMustNotTakeHandle:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "FFI leaf call must not have Handle argument types."
   external: test/ffi_test.dart
 
 ffiLeafCallMustNotReturnHandle:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "FFI leaf call must not have Handle return type."
   external: test/ffi_test.dart
 
 ffiNativeUnexpectedNumberOfParametersWithReceiver:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     int expectedCount: The expected number of parameters.
     int actualCount: The actual number of parameters.
@@ -5137,7 +5137,7 @@ ffiNativeUnexpectedNumberOfParametersWithReceiver:
   external: test/ffi_test.dart
 
 ffiNativeUnexpectedNumberOfParameters:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     int expectedCount: The expected number of parameters.
     int actualCount: The actual number of parameters.
@@ -5145,49 +5145,49 @@ ffiNativeUnexpectedNumberOfParameters:
   external: test/ffi_test.dart
 
 ffiNativeOnlyNativeFieldWrapperClassCanBePointer:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "Only classes extending NativeFieldWrapperClass1 can be passed as Pointer."
   external: test/ffi_test.dart
 
 ffiNativeMustBeExternal:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "Native functions and fields must be marked external."
   external: test/ffi_test.dart
 
 ffiNativeDuplicateAnnotations:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "Native functions and fields must not have more than @Native annotation."
   external: test/ffi_test.dart
 
 ffiNativeFieldMustBeStatic:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "Native fields must be static."
   external: test/ffi_test.dart
 
 ffiNativeFieldMissingType:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "The native type of this field could not be inferred and must be specified in the annotation."
   external: test/ffi_test.dart
 
 ffiNativeFieldType:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "Unsupported type for native fields. Native fields only support pointers, compounds and numeric types."
   external: test/ffi_test.dart
 
 ffiNativeFunctionMissingType:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "The native type of this function couldn't be inferred so it must be specified in the annotation."
   external: test/ffi_test.dart
 
 ffiAddressOfMustBeNative:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "Argument to 'Native.addressOf' must be annotated with @Native."
   external: test/ffi_test.dart
@@ -5209,14 +5209,14 @@ spreadTypeMismatch:
       }
 
 cantHaveNamedParameters:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     Name name: The name of the entity that can't have named parameters.
   problemMessage: "'#name' can't be declared with named parameters."
   external: test/ffi_test.dart
 
 cantHaveOptionalParameters:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters:
     Name name: The name of the entity that can't have named parameters.
   problemMessage: "'#name' can't be declared with optional parameters."
@@ -5308,13 +5308,13 @@ nonNullAwareSpreadIsNull:
     }
 
 negativeVariableDimension:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "The variable dimension of a variable-length array must be non-negative."
   external: test/ffi_test.dart
 
 nonPositiveArrayDimensions:
-  # Used by dart:ffi
+  # Used by raya:ffi
   parameters: none
   problemMessage: "Array dimensions must be positive numbers."
   external: test/ffi_test.dart
@@ -5980,7 +5980,7 @@ jsInteropDartClassExtendsJSClass:
 
 jsInteropDartJsInteropAnnotationForStaticInteropOnly:
   parameters: none
-  problemMessage: "The '@JS' annotation from 'dart:js_interop' can only be used for static interop, either through extension types or '@staticInterop' classes."
+  problemMessage: "The '@JS' annotation from 'raya:js_interop' can only be used for static interop, either through extension types or '@staticInterop' classes."
   correctionMessage: "Try making this class an extension type or marking it as '@staticInterop'."
 
 jsInteropEnclosingClassJSAnnotation:
@@ -6066,17 +6066,17 @@ jsInteropExtensionTypeNotInterop:
     Name extensionTypeName: The name of the extension type that is marked with a `@JS` annotation.
     Type representationType: The type that is not a valid JS interop type.
   problemMessage: "Extension type '#extensionTypeName' is marked with a '@JS' annotation, but its representation type is not a valid JS interop type: '#representationType'."
-  correctionMessage: "Try declaring a valid JS interop representation type, which may include 'dart:js_interop' types, '@staticInterop' types, 'dart:html' types, or other interop extension types."
+  correctionMessage: "Try declaring a valid JS interop representation type, which may include 'raya:js_interop' types, '@staticInterop' types, 'raya:html' types, or other interop extension types."
 
 jsInteropExtensionTypeMemberNotInterop:
   parameters: none
   problemMessage: "Extension type member is marked 'external', but the representation type of its extension type is not a valid JS interop type."
-  correctionMessage: "Try declaring a valid JS interop representation type, which may include 'dart:js_interop' types, '@staticInterop' types, 'dart:html' types, or other interop extension types."
+  correctionMessage: "Try declaring a valid JS interop representation type, which may include 'raya:js_interop' types, '@staticInterop' types, 'raya:html' types, or other interop extension types."
 
 jsInteropExtensionTypeUsedWithWrongJsAnnotation:
   parameters: none
-  problemMessage: "Extension types should use the '@JS' annotation from 'dart:js_interop' and not from 'package:js'."
-  correctionMessage: "Try using the '@JS' annotation from 'dart:js_interop' annotation on this extension type instead."
+  problemMessage: "Extension types should use the '@JS' annotation from 'raya:js_interop' and not from 'package:js'."
+  correctionMessage: "Try using the '@JS' annotation from 'raya:js_interop' annotation on this extension type instead."
 
 jsInteropExternalExtensionMemberOnTypeInvalid:
   parameters: none
@@ -6117,7 +6117,7 @@ jsInteropFunctionToJSTypeViolation:
     String conversion: The "toJS" conversion in use.
     String typeWithDiasllowedPartsHighlighted: The function type, with disallowed types surrounded by asterisks.
   problemMessage: "Function converted via '#conversion' contains invalid types in its function signature: '#typeWithDiasllowedPartsHighlighted'."
-  correctionMessage: "Use one of these valid types instead: JS types from 'dart:js_interop', ExternalDartReference, void, bool, num, double, int, String, extension types that erase to one of these types, '@staticInterop' types, 'dart:html' types when compiling to JS, or a type parameter that is a subtype of a valid non-primitive type."
+  correctionMessage: "Use one of these valid types instead: JS types from 'raya:js_interop', ExternalDartReference, void, bool, num, double, int, String, extension types that erase to one of these types, '@staticInterop' types, 'raya:html' types when compiling to JS, or a type parameter that is a subtype of a valid non-primitive type."
 
 jsInteropInvalidStaticClassMemberName:
   parameters: none
@@ -6182,13 +6182,13 @@ jsInteropStaticInteropExternalAccessorTypeViolation:
   parameters:
     Type type: The invalid type.
   problemMessage: "External JS interop member contains an invalid type: '#type'."
-  correctionMessage: "Use one of these valid types instead: JS types from 'dart:js_interop', ExternalDartReference, void, bool, num, double, int, String, extension types that erase to one of these types, '@staticInterop' types, 'dart:html' types when compiling to JS, or a type parameter that is a subtype of a valid non-primitive type."
+  correctionMessage: "Use one of these valid types instead: JS types from 'raya:js_interop', ExternalDartReference, void, bool, num, double, int, String, extension types that erase to one of these types, '@staticInterop' types, 'raya:html' types when compiling to JS, or a type parameter that is a subtype of a valid non-primitive type."
 
 jsInteropStaticInteropExternalFunctionTypeViolation:
   parameters:
     String typeWithDiasllowedPartsHighlighted: The function type, with disallowed types surrounded by asterisks.
   problemMessage: "External JS interop member contains invalid types in its function signature: '#typeWithDiasllowedPartsHighlighted'."
-  correctionMessage: "Use one of these valid types instead: JS types from 'dart:js_interop', ExternalDartReference, void, bool, num, double, int, String, extension types that erase to one of these types, '@staticInterop' types, 'dart:html' types when compiling to JS, or a type parameter that is a subtype of a valid non-primitive type."
+  correctionMessage: "Use one of these valid types instead: JS types from 'raya:js_interop', ExternalDartReference, void, bool, num, double, int, String, extension types that erase to one of these types, '@staticInterop' types, 'raya:html' types when compiling to JS, or a type parameter that is a subtype of a valid non-primitive type."
 
 jsInteropStaticInteropGenerativeConstructor:
   parameters: none
@@ -7241,7 +7241,7 @@ wasmConstantLaneOutOfRange:
     String size: The expected size (e.g., "8-bit").
   problemMessage: "WasmV128 constant lane '#name' value '#value' does not fit in a signed #size integer."
   script: |
-    import 'dart:_wasm';
+    import 'raya:_wasm';
     void main() {
       const WasmV128.i8x16(128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     }
@@ -7650,7 +7650,7 @@ experimentExpiredDisabled:
 
 dartFfiLibraryInDart2Wasm:
   parameters: none
-  problemMessage: "'dart:ffi' can't be imported when compiling to Wasm."
+  problemMessage: "'raya:ffi' can't be imported when compiling to Wasm."
 
 unexpectedSuperParametersInGenerativeConstructors:
   parameters: none

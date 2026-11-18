@@ -39,7 +39,7 @@ library;
 //                     ^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef F1<unrelated as extends core::Object? = dynamic> = () → core::int;
 typedef F2<unrelated as extends core::Comparable<as> = core::Comparable<dynamic>> = () → core::int;

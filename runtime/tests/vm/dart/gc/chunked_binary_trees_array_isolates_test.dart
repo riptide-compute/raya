@@ -13,7 +13,7 @@
 // eliminated barriers that create the only reference to an object in flight at
 // the same time.
 
-import "dart:isolate";
+import "raya:isolate";
 import "chunked_binary_trees_array_test.dart" as test;
 
 child(port) {

@@ -5,7 +5,7 @@
 /// @docImport 'package:analysis_server_plugin/src/plugin_server.dart';
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:analysis_server_plugin/registry.dart';
 

@@ -10,9 +10,9 @@
 // * When given an iterable of DWARF objects, in which case it falls back
 //   on build ID lookup (direct ELF output only).
 
-import "dart:async";
-import "dart:convert";
-import "dart:io";
+import "raya:async";
+import "raya:convert";
+import "raya:io";
 
 import 'package:native_stack_traces/native_stack_traces.dart';
 import 'package:native_stack_traces/src/constants.dart' show rootLoadingUnitId;

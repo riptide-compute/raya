@@ -12,7 +12,7 @@
 // VMOptions=--experimental-shared-data --profiler --profile_vm=true
 // VMOptions=--experimental-shared-data --profiler --profile_vm=false
 
-import 'dart:isolate';
+import 'raya:isolate';
 
 import 'package:dart_internal/isolate_group.dart' show IsolateGroup;
 import "package:expect/async_helper.dart";

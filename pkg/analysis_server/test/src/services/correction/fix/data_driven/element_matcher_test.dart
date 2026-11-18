@@ -401,7 +401,7 @@ void f() {
 
   Future<void> test_matcherHasMoreComponents_differentUris() async {
     var matcher = ElementMatcher(
-      importedUris: [Uri.parse('dart:core')],
+      importedUris: [Uri.parse('raya:core')],
       components: ['A'],
       kinds: [],
     );
@@ -693,7 +693,7 @@ class ElementMatcherImportsTest extends AbstractElementMatcherTest {
     await resolveTestCode('''
 String s = '';
 ''');
-    _assertMatcher('s', expectedUris: ['dart:core']);
+    _assertMatcher('s', expectedUris: ['raya:core']);
   }
 
   Future<void> test_imports_package() async {
@@ -711,7 +711,7 @@ String s = '';
 ''');
     _assertMatcher(
       's',
-      expectedUris: ['dart:core', 'package:other/other.dart'],
+      expectedUris: ['raya:core', 'package:other/other.dart'],
     );
   }
 
@@ -722,15 +722,15 @@ import 'a.dart';
 
 String s = '';
 ''');
-    _assertMatcher('s', expectedUris: ['dart:core', 'package:test/a.dart']);
+    _assertMatcher('s', expectedUris: ['raya:core', 'package:test/a.dart']);
   }
 
   Future<void> test_imports_sdkLibraries() async {
     await resolveTestCode('''
-import 'dart:math';
+import 'raya:math';
 
 int f(int x, int y) => max(x, y);
 ''');
-    _assertMatcher('f', expectedUris: ['dart:core', 'dart:math']);
+    _assertMatcher('f', expectedUris: ['raya:core', 'raya:math']);
   }
 }

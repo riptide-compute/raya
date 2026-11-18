@@ -126,7 +126,7 @@ IfElement
           DeclaredVariablePattern
             type: NamedType
               name: int
-              element: dart:core::@class::int
+              element: raya:core::@class::int
               type: int
             name: a
             declaredFragment: isPublic a@56
@@ -139,7 +139,7 @@ IfElement
               token: a
               element: a@56
               staticType: int
-            element: dart:core::@class::Object::@method::==
+            element: raya:core::@class::Object::@method::==
             matchedValueType: Object?
         rightBracket: ]
         matchedValueType: Object
@@ -154,9 +154,9 @@ IfElement
           operator: >
           rightOperand: IntegerLiteral
             literal: 0
-            correspondingParameter: dart:core::@class::num::@method::>::@formalParameter::other
+            correspondingParameter: raya:core::@class::num::@method::>::@formalParameter::other
             staticType: int
-          element: dart:core::@class::num::@method::>
+          element: raya:core::@class::num::@method::>
           staticInvokeType: bool Function(num)
           staticType: bool
   rightParenthesis: )
@@ -201,7 +201,7 @@ IfElement
       pattern: DeclaredVariablePattern
         type: NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
         name: a
         declaredFragment: isPublic a@42
@@ -218,9 +218,9 @@ IfElement
           operator: >
           rightOperand: IntegerLiteral
             literal: 0
-            correspondingParameter: dart:core::@class::num::@method::>::@formalParameter::other
+            correspondingParameter: raya:core::@class::num::@method::>::@formalParameter::other
             staticType: int
-          element: dart:core::@class::num::@method::>
+          element: raya:core::@class::num::@method::>
           staticInvokeType: bool Function(num)
           staticType: bool
   rightParenthesis: )

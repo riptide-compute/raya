@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Public_E = self::_E% /* erasure=core::int, declared=! */;
 typedef Public_EConst = self::_EConst% /* erasure=core::int, declared=! */;

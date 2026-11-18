@@ -33,7 +33,7 @@ library;
 //                ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "main_lib.dart" as mai;
 
 import "org-dartlang-testcase:///main_lib.dart";
@@ -101,7 +101,7 @@ abstract final class _AbstractWithBaseMixin&Object&BaseMixin = core::Object with
 
 library;
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 base mixin class BaseMixinClass extends core::Object {
   synthetic constructor •() → mai::BaseMixinClass

@@ -27,25 +27,25 @@ class NoLeadingUnderscoresForLibraryPrefixesTest extends LintRuleTest {
 
   test_leadingUnderscore() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async' as [!_async!];
+import 'raya:async' as [!_async!];
 ''');
   }
 
   test_snakeCase() async {
     await assertNoDiagnostics(r'''
-import 'dart:async' as dart_async;
+import 'raya:async' as dart_async;
 ''');
   }
 
   test_underscores() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async' as [!__!];
+import 'raya:async' as [!__!];
 ''');
   }
 
   test_wildcard() async {
     await assertNoDiagnostics(r'''
-import 'dart:async' as _;
+import 'raya:async' as _;
 ''');
   }
 }

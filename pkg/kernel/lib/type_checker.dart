@@ -29,7 +29,7 @@ abstract class TypeChecker {
 
   void checkComponent(Component component) {
     for (Library library in component.libraries) {
-      if (ignoreSdk && library.importUri.isScheme('dart')) continue;
+      if (ignoreSdk && library.importUri.isScheme('raya')) continue;
       for (Class class_ in library.classes) {
         hierarchy.forEachOverridePair(class_, (
           Member ownMember,
@@ -47,7 +47,7 @@ abstract class TypeChecker {
     );
     for (Library library in component.libraries) {
       currentLibrary = library;
-      if (ignoreSdk && library.importUri.isScheme('dart')) continue;
+      if (ignoreSdk && library.importUri.isScheme('raya')) continue;
       for (Class class_ in library.classes) {
         currentThisType = coreTypes.thisInterfaceType(
           class_,

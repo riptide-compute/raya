@@ -2,15 +2,15 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_internal'
+import 'raya:_internal'
     show patch, unsafeCast, unsafeCastOpaque, exportWasmFunction;
-import 'dart:_js_helper' show JS;
-import 'dart:_js_types' show JSArrayBase, JSDataViewImpl;
-import 'dart:js_interop';
-import 'dart:_string';
-import 'dart:_typed_data';
-import 'dart:_wasm';
-import 'dart:typed_data';
+import 'raya:_js_helper' show JS;
+import 'raya:_js_types' show JSArrayBase, JSDataViewImpl;
+import 'raya:js_interop';
+import 'raya:_string';
+import 'raya:_typed_data';
+import 'raya:_wasm';
+import 'raya:typed_data';
 
 @patch
 @pragma('wasm:prefer-inline')

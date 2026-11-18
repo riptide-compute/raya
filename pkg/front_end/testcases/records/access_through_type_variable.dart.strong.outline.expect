@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method method1a<T extends (core::int, core::String)>(self::method1a::T t) → dynamic
   ;

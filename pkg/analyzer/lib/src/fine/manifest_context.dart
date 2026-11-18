@@ -96,7 +96,7 @@ class EncodeContext {
 /// The description of an element referenced by a result library.
 ///
 /// For example, if we encode `int get foo`, we want to know that the return
-/// type of this getter references `int` from `dart:core`. How exactly we
+/// type of this getter references `int` from `raya:core`. How exactly we
 /// arrived to this type is not important (for the manifest, but not for
 /// requirements); it could be `final int foo = 0;` or `final foo = 0;`.
 ///

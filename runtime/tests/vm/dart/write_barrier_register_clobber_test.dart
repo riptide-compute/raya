@@ -5,7 +5,7 @@
 // This test attempts to verify that write barrier slow path does not
 // clobber any live values.
 
-import 'dart:_internal' show VMInternalsForTesting;
+import 'raya:_internal' show VMInternalsForTesting;
 
 import 'package:expect/expect.dart';
 

@@ -4,9 +4,9 @@
 
 // Test that validates that transferables are faster than regular typed data.
 
-import 'dart:async';
-import 'dart:isolate';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:isolate';
+import 'raya:typed_data';
 
 import "package:expect/expect.dart";
 

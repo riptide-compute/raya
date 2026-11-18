@@ -23,14 +23,14 @@ class SdkVersionSinceTest extends PubPackageResolutionTest {
 
   test_class_constructor_formalParameter_declaring() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A({@Since('2.15') int? foo});
 ''');
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f() {
   A(foo: 0);
@@ -42,7 +42,7 @@ void f() {
 
   test_class_constructor_formalParameter_default() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A {
   void A({@Since('2.15') int foo = 1});
@@ -51,7 +51,7 @@ class A {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f() {
   A(foo: 0);
@@ -63,7 +63,7 @@ void f() {
 
   test_class_constructor_formalParameter_optionalNamed() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A {
   A({@Since('2.15') int? foo});
@@ -72,7 +72,7 @@ class A {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f() {
   A(foo: 0);
@@ -84,7 +84,7 @@ void f() {
 
   test_class_constructor_formalParameter_optionalPositional() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A {
   A([@Since('2.15') int? foo]);
@@ -93,7 +93,7 @@ class A {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f() {
   A(42);
@@ -105,7 +105,7 @@ void f() {
 
   test_class_constructor_named_instanceCreation() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A<T> {
   @Since('2.15')
@@ -115,7 +115,7 @@ class A<T> {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f() {
   A<int>.named();
@@ -127,7 +127,7 @@ void f() {
 
   test_class_constructor_named_tearOff() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A<T> {
   @Since('2.15')
@@ -137,7 +137,7 @@ class A<T> {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f() {
   A<int>.named;
@@ -149,7 +149,7 @@ void f() {
 
   test_class_constructor_primary_instanceCreation() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A() {
   @Since('2.15')
@@ -159,7 +159,7 @@ class A() {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f() {
   A();
@@ -171,7 +171,7 @@ void f() {
 
   test_class_constructor_unnamed_instanceCreation() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A<T> {
   @Since('2.15')
@@ -181,7 +181,7 @@ class A<T> {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f() {
   A<int>();
@@ -193,14 +193,14 @@ void f() {
 
   test_class_field_originPrimaryConstructor() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A({@Since('2.15') final int foo = 0});
 ''');
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {
   a.foo;
@@ -212,7 +212,7 @@ void f(A a) {
 
   test_class_field_read() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A {
   @Since('2.15')
@@ -222,7 +222,7 @@ class A {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {
   (a).foo;
@@ -237,7 +237,7 @@ void f(A a) {
 
   test_class_field_readWrite() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A {
   @Since('2.15')
@@ -247,7 +247,7 @@ class A {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {
   (a).foo += 0;
@@ -262,7 +262,7 @@ void f(A a) {
 
   test_class_field_write() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A {
   @Since('2.15')
@@ -272,7 +272,7 @@ class A {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {
   (a).foo = 0;
@@ -287,7 +287,7 @@ void f(A a) {
 
   test_class_getter() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A {
   @Since('2.15')
@@ -297,7 +297,7 @@ class A {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {
   (a).foo;
@@ -312,7 +312,7 @@ void f(A a) {
 
   test_class_getterSetter_readWrite_both() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A {
   @Since('2.15')
@@ -324,7 +324,7 @@ class A {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {
   a.foo += 0;
@@ -336,7 +336,7 @@ void f(A a) {
 
   test_class_getterSetter_readWrite_getter() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A {
   @Since('2.15')
@@ -347,7 +347,7 @@ class A {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {
   a.foo += 0;
@@ -359,7 +359,7 @@ void f(A a) {
 
   test_class_getterSetter_readWrite_setter() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A {
   int get foo => 0;
@@ -370,7 +370,7 @@ class A {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {
   a.foo += 0;
@@ -382,7 +382,7 @@ void f(A a) {
 
   test_class_indexRead() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A {
   @Since('2.15')
@@ -392,7 +392,7 @@ class A {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {
   a[0];
@@ -404,7 +404,7 @@ void f(A a) {
 
   test_class_indexWrite() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A {
   @Since('2.15')
@@ -414,7 +414,7 @@ class A {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {
   a[0] = 0;
@@ -426,7 +426,7 @@ void f(A a) {
 
   test_class_instanceCreation_prefixed() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 @Since('2.15')
 class A<T> {}
@@ -434,7 +434,7 @@ class A<T> {}
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo' as foo;
+import 'raya:foo' as foo;
 
 void f() {
   foo.A<int>();
@@ -446,7 +446,7 @@ void f() {
 
   test_class_instanceCreation_unprefixed() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 @Since('2.15')
 class A<T> {}
@@ -454,7 +454,7 @@ class A<T> {}
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f() {
   A<int>();
@@ -466,7 +466,7 @@ void f() {
 
   test_class_method_call_functionExpressionInvocation() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A {
   @Since('2.15')
@@ -476,7 +476,7 @@ class A {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {
   a();
@@ -488,7 +488,7 @@ void f(A a) {
 
   test_class_method_formalParameter_optionalNamed() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 void foo(
   int a, {
@@ -499,7 +499,7 @@ void foo(
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f() {
   foo(0, bar: 1);
@@ -511,7 +511,7 @@ void f() {
 
   test_class_method_formalParameter_optionalPositional() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 void foo(
   int a, [
@@ -522,7 +522,7 @@ void foo(
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f() {
   foo(0, 42);
@@ -534,7 +534,7 @@ void f() {
 
   test_class_method_methodInvocation() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A {
   @Since('2.15')
@@ -544,7 +544,7 @@ class A {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {
   a.foo();
@@ -556,7 +556,7 @@ void f(A a) {
 
   test_class_method_methodTearOff_prefixedIdentifier() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A {
   @Since('2.15')
@@ -566,7 +566,7 @@ class A {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {
   a.foo;
@@ -585,16 +585,16 @@ PrefixedIdentifier
   period: .
   identifier: SimpleIdentifier
     token: foo
-    element: dart:foo::@class::A::@method::foo
+    element: raya:foo::@class::A::@method::foo
     staticType: void Function()
-  element: dart:foo::@class::A::@method::foo
+  element: raya:foo::@class::A::@method::foo
   staticType: void Function()
 ''');
   }
 
   test_class_method_methodTearOff_propertyAccess() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A {
   @Since('2.15')
@@ -604,7 +604,7 @@ class A {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {
   (a).foo;
@@ -627,7 +627,7 @@ PropertyAccess
   operator: .
   propertyName: SimpleIdentifier
     token: foo
-    element: dart:foo::@class::A::@method::foo
+    element: raya:foo::@class::A::@method::foo
     staticType: void Function()
   staticType: void Function()
 ''');
@@ -635,7 +635,7 @@ PropertyAccess
 
   test_class_setter() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 class A {
   @Since('2.15')
@@ -645,7 +645,7 @@ class A {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {
   (a).foo = 0;
@@ -660,7 +660,7 @@ void f(A a) {
 
   test_class_typeAnnotation_prefixed() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 @Since('2.15')
 class A<T> {}
@@ -668,7 +668,7 @@ class A<T> {}
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo' as foo;
+import 'raya:foo' as foo;
 
 void f(foo.A<int> a) {}
 //         ^
@@ -678,7 +678,7 @@ void f(foo.A<int> a) {}
 
   test_class_typeAnnotation_unprefixed() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 @Since('2.15')
 class A<T> {}
@@ -686,7 +686,7 @@ class A<T> {}
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A<int> a) {}
 //     ^
@@ -696,7 +696,7 @@ void f(A<int> a) {}
 
   test_constraints_exact_equal() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 @Since('2.15')
 class A {}
@@ -704,7 +704,7 @@ class A {}
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '2.15.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {}
 ''');
@@ -712,7 +712,7 @@ void f(A a) {}
 
   test_constraints_exact_greater() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 @Since('2.15')
 class A {}
@@ -720,7 +720,7 @@ class A {}
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '2.16.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {}
 ''');
@@ -728,7 +728,7 @@ void f(A a) {}
 
   test_constraints_exact_less() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 @Since('2.15')
 class A {}
@@ -736,7 +736,7 @@ class A {}
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {}
 //     ^
@@ -746,7 +746,7 @@ void f(A a) {}
 
   test_constraints_greater_equal() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 @Since('2.15')
 class A {}
@@ -754,7 +754,7 @@ class A {}
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>2.15.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {}
 ''');
@@ -762,7 +762,7 @@ void f(A a) {}
 
   test_constraints_greaterOrEq_equal() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 @Since('2.15')
 class A {}
@@ -770,7 +770,7 @@ class A {}
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.15.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {}
 ''');
@@ -778,7 +778,7 @@ void f(A a) {}
 
   test_constraints_greaterOrEq_equal_preRelease() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 @Since('2.15')
 class A {}
@@ -788,7 +788,7 @@ class A {}
       pubspecYamlContent(sdkVersion: '>=2.15.0-pre'),
     );
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {}
 ''');
@@ -796,7 +796,7 @@ void f(A a) {}
 
   test_constraints_greaterOrEq_greater() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 @Since('2.15')
 class A {}
@@ -804,7 +804,7 @@ class A {}
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.16.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {}
 ''');
@@ -812,7 +812,7 @@ void f(A a) {}
 
   test_constraints_greaterOrEq_less() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 @Since('2.15')
 class A {}
@@ -820,7 +820,7 @@ class A {}
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(A a) {}
 //     ^
@@ -830,7 +830,7 @@ void f(A a) {}
 
   test_enum_constant() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 enum E {
   v1,
@@ -841,7 +841,7 @@ enum E {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f() {
   E.v2;
@@ -894,7 +894,7 @@ void f() {
 
   test_enum_typeAnnotation() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 @Since('2.15')
 enum E {
@@ -904,7 +904,7 @@ enum E {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(E a) {}
 //     ^
@@ -914,7 +914,7 @@ void f(E a) {}
 
   test_extension_getter() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 extension E on int {
   @Since('2.15')
@@ -924,7 +924,7 @@ extension E on int {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f() {
   0.foo;
@@ -936,7 +936,7 @@ void f() {
 
   test_extension_itself_extensionOverride_methodInvocation() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 @Since('2.15')
 extension E on int {
@@ -946,7 +946,7 @@ extension E on int {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f() {
   E(0).foo();
@@ -958,7 +958,7 @@ void f() {
 
   test_extension_itself_methodInvocation() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 @Since('2.15')
 extension E on int {
@@ -968,7 +968,7 @@ extension E on int {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f() {
   0.foo();
@@ -980,7 +980,7 @@ void f() {
 
   test_extension_method_methodInvocation() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 extension E on int {
   @Since('2.15')
@@ -990,7 +990,7 @@ extension E on int {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f() {
   0.foo();
@@ -1002,7 +1002,7 @@ void f() {
 
   test_extension_setter() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 extension E on int {
   @Since('2.15')
@@ -1012,7 +1012,7 @@ extension E on int {
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f() {
   0.foo = 1;
@@ -1024,7 +1024,7 @@ void f() {
 
   test_functionTypeAlias() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 @Since('2.15')
 typedef void X(int _);
@@ -1032,7 +1032,7 @@ typedef void X(int _);
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(X a) {}
 //     ^
@@ -1042,7 +1042,7 @@ void f(X a) {}
 
   test_genericTypeAlias() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 @Since('2.15')
 typedef X = List<int>;
@@ -1050,7 +1050,7 @@ typedef X = List<int>;
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(X a) {}
 //     ^
@@ -1060,7 +1060,7 @@ void f(X a) {}
 
   test_mixin_typeAnnotation() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 @Since('2.15')
 mixin M<T> {}
@@ -1068,7 +1068,7 @@ mixin M<T> {}
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f(M<int> a) {}
 //     ^
@@ -1078,7 +1078,7 @@ void f(M<int> a) {}
 
   test_topLevelFunction_prefixed() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 @Since('2.15')
 void bar() {}
@@ -1086,7 +1086,7 @@ void bar() {}
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo' as foo;
+import 'raya:foo' as foo;
 
 void f() {
   foo.bar();
@@ -1098,7 +1098,7 @@ void f() {
 
   test_topLevelFunction_unprefixed() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 @Since('2.15')
 void foo() {}
@@ -1106,7 +1106,7 @@ void foo() {}
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f() {
   foo();
@@ -1118,7 +1118,7 @@ void f() {
 
   test_topLevelVariable_prefixed() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 @Since('2.15')
 const v = 0;
@@ -1126,7 +1126,7 @@ const v = 0;
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo' as foo;
+import 'raya:foo' as foo;
 
 void f() {
   foo.v;
@@ -1138,7 +1138,7 @@ void f() {
 
   test_topLevelVariable_unprefixed() async {
     _addDartFooLibrary(r'''
-import 'dart:_internal';
+import 'raya:_internal';
 
 @Since('2.15')
 const v = 0;
@@ -1146,7 +1146,7 @@ const v = 0;
 
     writeTestPackagePubspecYamlFile(pubspecYamlContent(sdkVersion: '>=2.14.0'));
     await resolveTestCodeWithDiagnostics('''
-import 'dart:foo';
+import 'raya:foo';
 
 void f() {
   v;

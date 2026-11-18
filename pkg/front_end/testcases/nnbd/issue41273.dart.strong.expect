@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method test(Never x) → void {
   Never n1 = x{Never}.toString();

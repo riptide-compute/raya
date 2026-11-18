@@ -4,7 +4,7 @@
 
 library error_exit_at_spawnuri;
 
-import "dart:isolate";
+import "raya:isolate";
 
 import 'error_exit_at_spawning_shared.dart';
 

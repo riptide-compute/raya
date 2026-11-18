@@ -530,7 +530,7 @@ class C(var int x) {
 
   Future<void> test_type_imported() async {
     await resolveTestCode('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 
 class C(core.int x) {
   final core.int x;
@@ -539,7 +539,7 @@ class C(core.int x) {
 }
 ''');
     await assertHasFix('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 
 class C(final core.int x) {
 }

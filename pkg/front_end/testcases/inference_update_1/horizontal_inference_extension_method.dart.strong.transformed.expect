@@ -1,7 +1,7 @@
 library;
 import self as self;
-import "dart:core" as core;
-import "dart:_compact_hash" as _co;
+import "raya:core" as core;
+import "raya:_compact_hash" as _co;
 
 extension /* unnamed */ _extension#0 on core::int {
   method _laterUnnamedParameter = self::_extension#0|_laterUnnamedParameter;

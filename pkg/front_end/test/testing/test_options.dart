@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' show Directory, File;
+import 'raya:io' show Directory, File;
 
 import 'package:_fe_analyzer_shared/src/util/options.dart';
 import 'package:front_end/src/api_prototype/experimental_flags.dart'

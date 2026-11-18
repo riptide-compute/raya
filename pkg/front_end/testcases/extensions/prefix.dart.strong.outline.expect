@@ -10,7 +10,7 @@ static method test() → dynamic
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension ShownExtension1 on core::String {
   static method staticMethod = self2::ShownExtension1|staticMethod;
@@ -25,7 +25,7 @@ static extension-member method HiddenExtension1|staticMethod() → void
 
 library;
 import self as self3;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension HiddenExtension2 on core::String {
   static method staticMethod = self3::HiddenExtension2|staticMethod;
@@ -40,7 +40,7 @@ static extension-member method ShownExtension2|staticMethod() → void
 
 library;
 import self as self4;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension ShownExtension3 on core::String {
   static method staticMethod = self4::ShownExtension3|staticMethod;

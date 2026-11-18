@@ -56,7 +56,7 @@ DeclaredVariablePattern
   keyword: final
   type: NamedType
     name: int
-    element: dart:core::@class::int
+    element: raya:core::@class::int
     type: int
   name: y
   declaredFragment: isFinal isPublic y@46
@@ -157,7 +157,7 @@ void f() {
 ObjectPattern
   type: NamedType
     name: int
-    element: dart:core::@class::int
+    element: raya:core::@class::int
     type: int
   leftParenthesis: (
   fields
@@ -171,7 +171,7 @@ ObjectPattern
           element: hasImplicitType isFinal isPublic
             type: int
         matchedValueType: int
-      element: dart:core::@class::int::@getter::sign
+      element: raya:core::@class::int::@getter::sign
   rightParenthesis: )
   matchedValueType: int
 ''');
@@ -240,7 +240,7 @@ void f(x) {
 DeclaredVariablePattern
   type: NamedType
     name: int
-    element: dart:core::@class::int
+    element: raya:core::@class::int
     type: int
   name: y
   declaredFragment: isPublic y@40
@@ -380,7 +380,7 @@ CastPattern
   asToken: as
   type: NamedType
     name: int
-    element: dart:core::@class::int
+    element: raya:core::@class::int
     type: int
   matchedValueType: num
 ''');

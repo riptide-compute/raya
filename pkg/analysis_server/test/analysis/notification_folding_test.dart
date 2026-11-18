@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:analysis_server/protocol/protocol_constants.dart';
 import 'package:analysis_server/src/protocol_server.dart';
@@ -21,8 +21,8 @@ void main() {
 @reflectiveTest
 class AnalysisNotificationFoldingTest extends PubPackageAnalysisServerTest {
   final sampleCode = TestCode.parseNormalized('''
-import[! 'dart:async';
-import 'dart:core';!]
+import[! 'raya:async';
+import 'raya:core';!]
 
 main async() {}
 ''');

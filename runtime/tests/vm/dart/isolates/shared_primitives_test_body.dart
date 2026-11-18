@@ -2,12 +2,12 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 //
-// This exercises Mutex and ConditionVariable from dart:concurrent library.
+// This exercises Mutex and ConditionVariable from raya:concurrent library.
 
-import 'dart:concurrent';
-import 'dart:ffi';
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:concurrent';
+import 'raya:ffi';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'package:ffi/ffi.dart';
 import 'package:test/test.dart';

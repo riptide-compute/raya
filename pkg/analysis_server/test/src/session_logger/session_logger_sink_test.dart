@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' as io;
+import 'raya:io' as io;
 
 import 'package:analysis_server/src/session_logger/log_normalizer.dart';
 import 'package:analysis_server/src/session_logger/session_logger_sink.dart';
@@ -21,7 +21,7 @@ void main() {
 }
 
 /// Test the [SessionLoggerFileSink], an implementation of [SessionLoggerSink]
-/// that writes to the physical disk via `dart:io`. It doesn't use the
+/// that writes to the physical disk via `raya:io`. It doesn't use the
 /// analyzer file abstraction, as it uses `openWrite()` and `IOSink` which are
 /// not implemented in the abstraction.
 @reflectiveTest

@@ -5,7 +5,7 @@
 // Formatting can break multitests, so don't format them.
 // dart format off
 
-import 'dart:math';
+import 'raya:math';
 import 'package:expect/expect.dart';
 
 Type getType<T>() => T;

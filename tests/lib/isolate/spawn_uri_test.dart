@@ -5,7 +5,7 @@
 // Example of spawning an isolate from a URI
 library spawn_tests;
 
-import 'dart:isolate';
+import 'raya:isolate';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';

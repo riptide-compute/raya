@@ -6,8 +6,8 @@
 // closed for read (the other end has closed for write) does not send
 // an additional READ_CLOSED event.
 
-import "dart:async";
-import "dart:io";
+import "raya:async";
+import "raya:io";
 
 import "package:expect/expect.dart";
 import "package:expect/async_helper.dart";

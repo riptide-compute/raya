@@ -4,7 +4,7 @@
 //
 // OtherResources=regress_54516_test.sh
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 

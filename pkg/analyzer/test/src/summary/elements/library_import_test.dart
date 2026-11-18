@@ -19,7 +19,7 @@ main() {
 
 abstract class LibraryImportElementTest extends ElementsBaseTest {
   test_import_configurations_useDefault() async {
-    declaredVariables = {'dart.library.io': 'false'};
+    declaredVariables = {'raya.library.io': 'false'};
     newFile('$testPackageLibPath/foo.dart', r'''
 class A {}
 ''');
@@ -31,8 +31,8 @@ class A {}
 ''');
     var library = await buildLibrary(r'''
 import 'foo.dart'
-    if (dart.library.io) 'foo_io.dart'
-    if (dart.library.html) 'foo_html.dart';
+    if (raya.library.io) 'foo_io.dart'
+    if (raya.library.html) 'foo_html.dart';
 
 class B extends A {}
 ''');
@@ -71,8 +71,8 @@ library
 
   test_import_configurations_useFirst() async {
     declaredVariables = {
-      'dart.library.io': 'true',
-      'dart.library.html': 'true',
+      'raya.library.io': 'true',
+      'raya.library.html': 'true',
     };
     newFile('$testPackageLibPath/foo.dart', r'''
 class A {}
@@ -85,8 +85,8 @@ class A {}
 ''');
     var library = await buildLibrary(r'''
 import 'foo.dart'
-    if (dart.library.io) 'foo_io.dart'
-    if (dart.library.html) 'foo_html.dart';
+    if (raya.library.io) 'foo_io.dart'
+    if (raya.library.html) 'foo_html.dart';
 
 class B extends A {}
 ''');
@@ -125,8 +125,8 @@ library
 
   test_import_configurations_useFirst_eqTrue() async {
     declaredVariables = {
-      'dart.library.io': 'true',
-      'dart.library.html': 'true',
+      'raya.library.io': 'true',
+      'raya.library.html': 'true',
     };
     newFile('$testPackageLibPath/foo.dart', r'''
 class A {}
@@ -139,8 +139,8 @@ class A {}
 ''');
     var library = await buildLibrary(r'''
 import 'foo.dart'
-    if (dart.library.io == 'true') 'foo_io.dart'
-    if (dart.library.html == 'true') 'foo_html.dart';
+    if (raya.library.io == 'true') 'foo_io.dart'
+    if (raya.library.html == 'true') 'foo_html.dart';
 
 class B extends A {}
 ''');
@@ -179,8 +179,8 @@ library
 
   test_import_configurations_useSecond() async {
     declaredVariables = {
-      'dart.library.io': 'false',
-      'dart.library.html': 'true',
+      'raya.library.io': 'false',
+      'raya.library.html': 'true',
     };
     newFile('$testPackageLibPath/foo.dart', r'''
 class A {}
@@ -193,8 +193,8 @@ class A {}
 ''');
     var library = await buildLibrary(r'''
 import 'foo.dart'
-    if (dart.library.io) 'foo_io.dart'
-    if (dart.library.html) 'foo_html.dart';
+    if (raya.library.io) 'foo_io.dart'
+    if (raya.library.html) 'foo_html.dart';
 
 class B extends A {}
 ''');
@@ -233,8 +233,8 @@ library
 
   test_import_configurations_useSecond_eqTrue() async {
     declaredVariables = {
-      'dart.library.io': 'false',
-      'dart.library.html': 'true',
+      'raya.library.io': 'false',
+      'raya.library.html': 'true',
     };
     newFile('$testPackageLibPath/foo.dart', r'''
 class A {}
@@ -247,8 +247,8 @@ class A {}
 ''');
     var library = await buildLibrary(r'''
 import 'foo.dart'
-    if (dart.library.io == 'true') 'foo_io.dart'
-    if (dart.library.html == 'true') 'foo_html.dart';
+    if (raya.library.io == 'true') 'foo_io.dart'
+    if (raya.library.html == 'true') 'foo_html.dart';
 
 class B extends A {}
 ''');
@@ -287,8 +287,8 @@ library
 
   test_import_dartCore_explicit() async {
     var library = await buildLibrary(r'''
-import 'dart:core';
-import 'dart:math';
+import 'raya:core';
+import 'raya:math';
 ''');
     checkElementText(library, r'''
 library
@@ -297,14 +297,14 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:core
-        dart:math
+        raya:core
+        raya:math
 ''');
   }
 
   test_import_dartCore_implicit() async {
     var library = await buildLibrary(r'''
-import 'dart:math';
+import 'raya:math';
 ''');
     checkElementText(library, r'''
 library
@@ -313,7 +313,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:math
+        raya:math
 ''');
   }
 
@@ -340,12 +340,12 @@ library
 
   test_import_export() async {
     var library = await buildLibrary(r'''
-import 'dart:async' as i1;
-export 'dart:math';
-import 'dart:async' as i2;
-export 'dart:math';
-import 'dart:async' as i3;
-export 'dart:math';
+import 'raya:async' as i1;
+export 'raya:math';
+import 'raya:async' as i2;
+export 'raya:math';
+import 'raya:async' as i3;
+export 'raya:math';
 ''');
     checkElementText(library, r'''
 library
@@ -354,9 +354,9 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async as i1 (nameOffset:23) (firstTokenOffset:<null>) (offset:23)
-        dart:async as i2 (nameOffset:70) (firstTokenOffset:<null>) (offset:70)
-        dart:async as i3 (nameOffset:117) (firstTokenOffset:<null>) (offset:117)
+        raya:async as i1 (nameOffset:23) (firstTokenOffset:<null>) (offset:23)
+        raya:async as i2 (nameOffset:70) (firstTokenOffset:<null>) (offset:70)
+        raya:async as i3 (nameOffset:117) (firstTokenOffset:<null>) (offset:117)
       prefixes
         <testLibraryFragment>::@prefix::i1
           fragments: @23
@@ -365,15 +365,15 @@ library
         <testLibraryFragment>::@prefix::i3
           fragments: @117
       libraryExports
-        dart:math
-        dart:math
-        dart:math
+        raya:math
+        raya:math
+        raya:math
 ''');
   }
 
   test_import_hide() async {
     var library = await buildLibrary(r'''
-import 'dart:async' hide Stream, Completer;
+import 'raya:async' hide Stream, Completer;
 
 Future f;
 ''');
@@ -384,7 +384,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async
+        raya:async
           combinators
             hide: Stream, Completer
       topLevelVariables
@@ -431,7 +431,7 @@ library
 
   test_import_hide_offsetEnd() async {
     var library = await buildLibrary(r'''
-import "dart:math" hide e, pi;
+import "raya:math" hide e, pi;
 ''');
     var import = library.firstFragment.libraryImports[0];
     var combinator = import.combinators[0] as HideElementCombinator;
@@ -473,7 +473,7 @@ library
 
   test_import_multiple_combinators() async {
     var library = await buildLibrary(r'''
-import "dart:async" hide Stream show Future;
+import "raya:async" hide Stream show Future;
 
 Future f;
 ''');
@@ -484,7 +484,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async
+        raya:async
           combinators
             hide: Stream
             show: Future
@@ -599,7 +599,7 @@ library
 
   test_import_prefixed_missingName() async {
     var library = await buildLibrary(r'''
-import 'dart:math' as;
+import 'raya:math' as;
 ''');
 
     checkElementText(library, r'''
@@ -609,7 +609,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:math as <null-name> (nameOffset:<null>) (firstTokenOffset:<null>) (offset:0)
+        raya:math as <null-name> (nameOffset:<null>) (firstTokenOffset:<null>) (offset:0)
       prefixes
         <testLibraryFragment>::@prefix::#0
           fragments: @null
@@ -673,7 +673,7 @@ library
 
   test_import_show() async {
     var library = await buildLibrary(r'''
-import "dart:async" show Future, Stream;
+import "raya:async" show Future, Stream;
 
 Future f;
 Stream s;
@@ -685,7 +685,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async
+        raya:async
           combinators
             show: Future, Stream
       topLevelVariables
@@ -808,7 +808,7 @@ library
 
   test_import_show_offsetEnd() async {
     var library = await buildLibrary(r'''
-import "dart:math" show e, pi;
+import "raya:math" show e, pi;
 ''');
     var import = library.firstFragment.libraryImports[0];
     var combinator = import.combinators[0] as ShowElementCombinator;
@@ -943,9 +943,9 @@ library
 
   test_library_imports_prefix_importedLibraries() async {
     var library = await buildLibrary(r'''
-import 'dart:async' as p1;
-import 'dart:collection' as p2;
-import 'dart:math' as p1;
+import 'raya:async' as p1;
+import 'raya:collection' as p2;
+import 'raya:math' as p1;
 ''');
     var p1 = library.firstFragment.prefixes.singleWhere(
       (prefix) => prefix.name == 'p1',
@@ -967,7 +967,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:core synthetic
+        raya:core synthetic
 ''');
   }
 
@@ -1051,9 +1051,9 @@ library
 
   test_library_prefixes() async {
     var library = await buildLibrary(r'''
-import 'dart:async' as p1;
-import 'dart:collection' as p2;
-import 'dart:math' as p1;
+import 'raya:async' as p1;
+import 'raya:collection' as p2;
+import 'raya:math' as p1;
 ''');
 
     checkElementText(library, r'''
@@ -1063,9 +1063,9 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:async as p1 (nameOffset:23) (firstTokenOffset:<null>) (offset:23)
-        dart:collection as p2 (nameOffset:55) (firstTokenOffset:<null>) (offset:55)
-        dart:math as p1 (nameOffset:81) (firstTokenOffset:<null>) (offset:81)
+        raya:async as p1 (nameOffset:23) (firstTokenOffset:<null>) (offset:23)
+        raya:collection as p2 (nameOffset:55) (firstTokenOffset:<null>) (offset:55)
+        raya:math as p1 (nameOffset:81) (firstTokenOffset:<null>) (offset:81)
       prefixes
         <testLibraryFragment>::@prefix::p1
           fragments: @23 @81
@@ -1077,7 +1077,7 @@ library
   test_metadata_importDirective() async {
     var library = await buildLibrary(r'''
 @a
-import "dart:math";
+import "raya:math";
 
 const a = 0;
 ''');
@@ -1096,7 +1096,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:math
+        raya:math
           metadata
             Annotation
               atSign: @ @0
@@ -1138,7 +1138,7 @@ library
   test_metadata_importDirective_hasShow() async {
     var library = await buildLibrary(r'''
 @a
-import "dart:math" show Random;
+import "raya:math" show Random;
 
 const a = 0;
 ''');
@@ -1157,7 +1157,7 @@ library
     #F0 <testLibraryFragment>
       element: <testLibrary>
       libraryImports
-        dart:math
+        raya:math
           metadata
             Annotation
               atSign: @ @0

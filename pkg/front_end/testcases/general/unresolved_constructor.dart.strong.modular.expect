@@ -99,7 +99,7 @@ library;
 //                    ^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "unresolved_constructor_lib.dart" as unr;
 
 import "org-dartlang-testcase:///unresolved_constructor.dart" as lib;
@@ -213,7 +213,7 @@ static method test() → dynamic {
 
 library;
 import self as unr;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Private extends core::Object /*hasConstConstructor*/  {
   const constructor _named() → unr::Private

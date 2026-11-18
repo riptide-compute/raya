@@ -6,7 +6,7 @@
 /// analysis.
 library vm.transformations.type_flow.utils;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:collection/collection.dart' show IterableExtension;
 import 'package:kernel/ast.dart';

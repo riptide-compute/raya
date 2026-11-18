@@ -883,7 +883,7 @@ static Dart_NativeFunction JustPropagateError_lookup(Dart_Handle name,
 
 TEST_CASE(DartAPI_EnsureUnwindErrorHandled_WhenKilled) {
   const char* kScriptChars = R"(
-import 'dart:isolate';
+import 'raya:isolate';
 
 exitRightNow() {
   Isolate.current.kill(priority: Isolate.immediate);
@@ -913,7 +913,7 @@ void Func1() {
 
 TEST_CASE(DartAPI_EnsureUnwindErrorHandled_WhenSendAndExit) {
   const char* kScriptChars = R"(
-import 'dart:isolate';
+import 'raya:isolate';
 
 sendAndExitNow() {
   final receivePort = ReceivePort();
@@ -1196,8 +1196,8 @@ TEST_CASE(DartAPI_IdentityEquals) {
   Dart_Handle abc = NewString("abc");
   Dart_Handle abc_again = NewString("abc");
   Dart_Handle xyz = NewString("xyz");
-  Dart_Handle dart_core = NewString("dart:core");
-  Dart_Handle dart_mirrors = NewString("dart:mirrors");
+  Dart_Handle dart_core = NewString("raya:core");
+  Dart_Handle dart_mirrors = NewString("raya:mirrors");
 
   // Same objects.
   EXPECT(Dart_IdentityEquals(five, five));
@@ -1297,7 +1297,7 @@ TEST_CASE(DartAPI_InstanceGetType) {
   EXPECT_ERROR(error_type, "MyError");
 
   // Get the handle from a non-instance handle.
-  Dart_Handle dart_core = NewString("dart:core");
+  Dart_Handle dart_core = NewString("raya:core");
   Dart_Handle obj = Dart_LookupLibrary(dart_core);
   Dart_Handle type_type = Dart_InstanceGetType(obj);
   EXPECT_ERROR(type_type,
@@ -1548,7 +1548,7 @@ TEST_CASE(DartAPI_GetStaticMethodClosure) {
 }
 
 TEST_CASE(DartAPI_ClassLibrary) {
-  Dart_Handle lib = Dart_LookupLibrary(NewString("dart:core"));
+  Dart_Handle lib = Dart_LookupLibrary(NewString("raya:core"));
   EXPECT_VALID(lib);
   Dart_Handle type = Dart_GetNonNullableType(lib, NewString("int"), 0, nullptr);
   EXPECT_VALID(type);
@@ -1557,7 +1557,7 @@ TEST_CASE(DartAPI_ClassLibrary) {
   Dart_Handle lib_url = Dart_LibraryUrl(result);
   const char* str = nullptr;
   Dart_StringToCString(lib_url, &str);
-  EXPECT_STREQ("dart:core", str);
+  EXPECT_STREQ("raya:core", str);
 }
 
 TEST_CASE(DartAPI_BooleanValues) {
@@ -2254,7 +2254,7 @@ String testMain(Map<String, Object?> mp) {
   // Create a test library and Load up a test script in it.
   Dart_Handle lib = TestCase::LoadTestScript(kScriptChars, nullptr);
 
-  Dart_Handle core_lib = Dart_LookupLibrary(NewString("dart:core"));
+  Dart_Handle core_lib = Dart_LookupLibrary(NewString("raya:core"));
   EXPECT_VALID(core_lib);
 
   Dart_Handle key_type =
@@ -2347,7 +2347,7 @@ String testMain(Map<String, Object?> mp) {
 
 TEST_CASE(DartAPI_IsFuture) {
   const char* kScriptChars =
-      "import 'dart:async';"
+      "import 'raya:async';"
       "@pragma('vm:entry-point', 'call')"
       "Future testMain() {"
       "  return new Completer().future;"
@@ -2375,7 +2375,7 @@ TEST_CASE(DartAPI_TypedDataViewListGetAsBytes) {
   const int kSize = 1000;
 
   const char* kScriptChars =
-      "import 'dart:typed_data';\n"
+      "import 'raya:typed_data';\n"
       "@pragma('vm:entry-point', 'call')\n"
       "List testMain(int size) {\n"
       "  var a = new Int8List(size);\n"
@@ -2408,7 +2408,7 @@ TEST_CASE(DartAPI_TypedDataViewListIsTypedData) {
   const int kSize = 1000;
 
   const char* kScriptChars =
-      "import 'dart:typed_data';\n"
+      "import 'raya:typed_data';\n"
       "@pragma('vm:entry-point', 'call')\n"
       "List testMain(int size) {\n"
       "  var a = new Int8List(size);\n"
@@ -2432,7 +2432,7 @@ TEST_CASE(DartAPI_UnmodifiableTypedDataViewListIsTypedData) {
   const int kSize = 1000;
 
   const char* kScriptChars =
-      "import 'dart:typed_data';\n"
+      "import 'raya:typed_data';\n"
       "@pragma('vm:entry-point', 'call')\n"
       "List testMain(int size) {\n"
       "  var a = new Int8List(size);\n"
@@ -2589,7 +2589,7 @@ static Dart_NativeFunction ByteDataNativeResolver(Dart_Handle name,
 
 TEST_CASE(DartAPI_ByteDataAccess) {
   const char* kScriptChars = R"(
-import 'dart:typed_data';
+import 'raya:typed_data';
 class Expect {
   static equals(a, b) {
     if (a != b) {
@@ -2654,7 +2654,7 @@ TEST_CASE(DartAPI_ExternalByteDataAccess) {
   // TODO(asiva): Once we have getInt16LE and getInt16BE support use the
   // appropriate getter instead of the host endian format used now.
   const char* kScriptChars = R"(
-import 'dart:typed_data';
+import 'raya:typed_data';
 class Expect {
   static equals(a, b) {
     if (a != b) {
@@ -2795,7 +2795,7 @@ TEST_CASE(DartAPI_OptimizedExternalByteDataAccess) {
   TransitionVMToNative transition2(thread);
 
   const char* kScriptChars = R"(
-import 'dart:typed_data';
+import 'raya:typed_data';
 class Expect {
   static equals(a, b) {
     if (a != b) {
@@ -2966,7 +2966,7 @@ class BackgroundGCTask : public ThreadPool::Task {
 
 static void TestTypedDataDirectAccess1() {
   const char* kScriptChars =
-      "import 'dart:typed_data';\n"
+      "import 'raya:typed_data';\n"
       "class Expect {\n"
       "  static equals(a, b) {\n"
       "    if (a != b) {\n"
@@ -3035,7 +3035,7 @@ TEST_CASE(DartAPI_TypedDataDirectAccess1Verified) {
 
 static void TestTypedDataViewDirectAccess() {
   const char* kScriptChars =
-      "import 'dart:typed_data';\n"
+      "import 'raya:typed_data';\n"
       "class Expect {\n"
       "  static equals(a, b) {\n"
       "    if (a != b) {\n"
@@ -3083,7 +3083,7 @@ TEST_CASE(DartAPI_TypedDataViewDirectAccessVerified) {
 
 static void TestUnmodifiableTypedDataViewDirectAccess() {
   const char* kScriptChars =
-      "import 'dart:typed_data';\n"
+      "import 'raya:typed_data';\n"
       "List main() {"
       "  var list = new Int8List(100);"
       "  for (var i = 0; i < 100; i++) {"
@@ -3136,7 +3136,7 @@ TEST_CASE(DartAPI_UnmodifiableTypedDataViewDirectAccessVerified) {
 
 static void TestByteDataDirectAccess() {
   const char* kScriptChars =
-      "import 'dart:typed_data';\n"
+      "import 'raya:typed_data';\n"
       "class Expect {\n"
       "  static equals(a, b) {\n"
       "    if (a != b) {\n"
@@ -3363,7 +3363,7 @@ testBytes(data) {
 
 TEST_CASE(DartAPI_UnmodifiableTypedData_PassByReference) {
   const char* kScriptChars = R"(
-import 'dart:isolate';
+import 'raya:isolate';
 @pragma('vm:entry-point', 'call')
 test(original) {
   var port = new RawReceivePort();
@@ -3629,7 +3629,7 @@ static void CheckFloat32x4Data(Dart_Handle obj) {
 
 TEST_CASE(DartAPI_Float32x4List) {
   const char* kScriptChars =
-      "import 'dart:typed_data';\n"
+      "import 'raya:typed_data';\n"
       "@pragma('vm:entry-point', 'call')\n"
       "Float32x4List float32x4() {\n"
       "  return new Float32x4List(10);\n"
@@ -4109,7 +4109,7 @@ TEST_CASE(DartAPI_WeakPersistentHandleErrors) {
   EXPECT_EQ(ref2, static_cast<void*>(nullptr));
 
   // Pointer object.
-  Dart_Handle ffi_lib = Dart_LookupLibrary(NewString("dart:ffi"));
+  Dart_Handle ffi_lib = Dart_LookupLibrary(NewString("raya:ffi"));
   Dart_Handle pointer_type =
       Dart_GetNonNullableType(ffi_lib, NewString("Pointer"), 0, nullptr);
   Dart_Handle obj3 = Dart_Allocate(pointer_type);
@@ -4120,7 +4120,7 @@ TEST_CASE(DartAPI_WeakPersistentHandleErrors) {
 
   // Subtype of Struct or Union object.
   const char* kScriptChars = R"(
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class MyStruct extends Struct {
         external Pointer notEmpty;
@@ -4170,7 +4170,7 @@ TEST_CASE(DartAPI_FinalizableHandleErrors) {
   EXPECT_EQ(ref2, static_cast<void*>(nullptr));
 
   // Pointer object.
-  Dart_Handle ffi_lib = Dart_LookupLibrary(NewString("dart:ffi"));
+  Dart_Handle ffi_lib = Dart_LookupLibrary(NewString("raya:ffi"));
   Dart_Handle pointer_type =
       Dart_GetNonNullableType(ffi_lib, NewString("Pointer"), 0, nullptr);
   Dart_Handle obj3 = Dart_Allocate(pointer_type);
@@ -4181,7 +4181,7 @@ TEST_CASE(DartAPI_FinalizableHandleErrors) {
 
   // Subtype of Struct or Union object.
   const char* kScriptChars = R"(
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class MyStruct extends Struct {
         external Pointer notEmpty;
@@ -4839,8 +4839,8 @@ static void* SecretKeeperFfiNativeResolver(const char* name, uintptr_t argn) {
 
 TEST_CASE(DartAPI_NativeFieldAccess) {
   const char* kScriptChars = R"(
-    import 'dart:ffi';
-    import 'dart:nativewrappers';
+    import 'raya:ffi';
+    import 'raya:nativewrappers';
     base class SecretKeeper extends NativeFieldWrapperClass1 {
       SecretKeeper(int secret) { _keepSecret(secret); }
       @pragma("vm:external-name", "SecretKeeper_KeepSecret")
@@ -4873,8 +4873,8 @@ TEST_CASE(DartAPI_NativeFieldAccess) {
 // _getNativeField(..)) will result in a Dart exception (and not crash).
 TEST_CASE(DartAPI_NativeFieldAccess_Throws) {
   const char* kScriptChars = R"(
-    import 'dart:ffi';
-    import 'dart:nativewrappers';
+    import 'raya:ffi';
+    import 'raya:nativewrappers';
     base class ForgetfulSecretKeeper extends NativeFieldWrapperClass1 {
       ForgetfulSecretKeeper(int secret) { /* Forget to init. native field. */ }
     }
@@ -5403,7 +5403,7 @@ TEST_CASE(DartAPI_TypeGetParameterizedTypes) {
       "Type getListType() { return List; }\n";
 
   SetFlagScope<bool> sfs(&FLAG_verify_entry_points, false);
-  Dart_Handle corelib = Dart_LookupLibrary(NewString("dart:core"));
+  Dart_Handle corelib = Dart_LookupLibrary(NewString("raya:core"));
   EXPECT_VALID(corelib);
 
   Dart_Handle lib = TestCase::LoadTestScript(kScriptChars, nullptr);
@@ -5872,7 +5872,7 @@ TEST_CASE(DartAPI_InjectNativeFields2) {
 TEST_CASE(DartAPI_InjectNativeFields3) {
   // clang-format off
   const char* kScriptChars =
-                  "import 'dart:nativewrappers';"
+                  "import 'raya:nativewrappers';"
                   "final class NativeFields "
                   "extends NativeFieldWrapperClass2 {\n"
                   "  NativeFields(int i, int j) : fld1 = i, fld2 = j {}\n"
@@ -5944,7 +5944,7 @@ TEST_CASE(DartAPI_InjectNativeFields4) {
   // We expect the test script to fail finalization with the error below:
   EXPECT(Dart_IsError(result));
   Dart_Handle expected_error = DartUtils::NewError(
-      "'dart:test-lib': Error: line 1 pos 36: "
+      "'raya:test-lib': Error: line 1 pos 36: "
       "class 'NativeFields' is trying to extend a native fields class, "
       "but library '%s' has no native resolvers",
       TestCase::url());
@@ -6012,7 +6012,7 @@ static Dart_NativeFunction TestNativeFieldsAccess_lookup(Dart_Handle name,
 TEST_CASE(DartAPI_TestNativeFieldsAccess) {
   // clang-format off
   const char* kScriptChars = R"(
-          import 'dart:nativewrappers';
+          import 'raya:nativewrappers';
           base class NativeFields extends NativeFieldWrapperClass2 {
             NativeFields(int i, int j) : fld1 = i, fld2 = j {}
             int fld1;
@@ -6051,7 +6051,7 @@ TEST_CASE(DartAPI_TestNativeFieldsAccess) {
 
 TEST_CASE(DartAPI_InjectNativeFieldsSuperClass) {
   const char* kScriptChars =
-      "import 'dart:nativewrappers';"
+      "import 'raya:nativewrappers';"
       "base class NativeFieldsSuper extends NativeFieldWrapperClass1 {\n"
       "  NativeFieldsSuper() : fld1 = 42 {}\n"
       "  int fld1;\n"
@@ -6158,7 +6158,7 @@ static void TestNativeFields(Dart_Handle retobj) {
 TEST_CASE(DartAPI_ImplicitNativeFieldAccess) {
   // clang-format off
   const char* kScriptChars =
-                  "import 'dart:nativewrappers';"
+                  "import 'raya:nativewrappers';"
                   "final class NativeFields extends "
                   "NativeFieldWrapperClass4 {\n"
                   "  NativeFields(int i, int j) : fld1 = i, fld2 = j {}\n"
@@ -6188,7 +6188,7 @@ TEST_CASE(DartAPI_ImplicitNativeFieldAccess) {
 TEST_CASE(DartAPI_NegativeNativeFieldAccess) {
   // clang-format off
   const char* kScriptChars =
-                  "import 'dart:nativewrappers';\n"
+                  "import 'raya:nativewrappers';\n"
                   "class NativeFields {\n"
                   "  NativeFields(int i, int j) : fld1 = i, fld2 = j {}\n"
                   "  int fld1;\n"
@@ -6813,7 +6813,7 @@ TEST_CASE(DartAPI_NewListOfType) {
       Dart_NewListOfType(Dart_True(), 1),
       "Dart_NewListOfType expects argument 'element_type' to be of type Type.");
 
-  Dart_Handle dart_core = Dart_LookupLibrary(NewString("dart:core"));
+  Dart_Handle dart_core = Dart_LookupLibrary(NewString("raya:core"));
   EXPECT_VALID(dart_core);
 
   Dart_Handle string_type =
@@ -6913,7 +6913,7 @@ TEST_CASE(DartAPI_NewListOfTypeFilled) {
   EXPECT_VALID(Dart_NewListOfTypeFilled(zxhandle_type, Dart_Null(), 0));
 
   // Test creation of a non nullable list of strings.
-  Dart_Handle corelib = Dart_LookupLibrary(NewString("dart:core"));
+  Dart_Handle corelib = Dart_LookupLibrary(NewString("raya:core"));
   EXPECT_VALID(corelib);
   Dart_Handle string_type =
       Dart_GetNonNullableType(corelib, NewString("String"), 0, nullptr);
@@ -7430,7 +7430,7 @@ TEST_CASE(DartAPI_InvokeNoSuchMethod) {
       "  void noSuchMethod(Invocation invocation) {\n"
       // This relies on the Symbol.toString() method returning a String of the
       // form 'Symbol("name")'. This is to avoid having to import
-      // dart:_internal just to get access to the name of the symbol.
+      // raya:_internal just to get access to the name of the symbol.
       "    var name = invocation.memberName.toString();\n"
       "    name = name.split('\"')[1];\n"
       "    if (name == 'fld') {\n"
@@ -7456,7 +7456,7 @@ TEST_CASE(DartAPI_InvokeNoSuchMethod) {
   Dart_Handle result;
   Dart_Handle instance;
   // Create a test library and Load up a test script in it.
-  // The test library must have a dart: url so it can import dart:_internal.
+  // The test library must have a dart: url so it can import raya:_internal.
   Dart_Handle lib = TestCase::LoadTestScript(kScriptChars, nullptr);
   Dart_Handle type =
       Dart_GetNonNullableType(lib, NewString("TestClass"), 0, nullptr);
@@ -7742,7 +7742,7 @@ static Dart_NativeFunction native_args_lookup(Dart_Handle name,
 
 TEST_CASE(DartAPI_GetNativeArguments) {
   const char* kScriptChars = R"(
-import 'dart:nativewrappers';
+import 'raya:nativewrappers';
 base class MyObject extends NativeFieldWrapperClass2 {
   @pragma("vm:external-name", "NativeArgument_Create")
   external static MyObject createObject();
@@ -8070,7 +8070,7 @@ TEST_CASE(DartAPI_RootLibrary) {
   EXPECT_VALID(Dart_StringToCString(lib_uri, &uri_cstr));
   EXPECT_STREQ(TestCase::url(), uri_cstr);
 
-  Dart_Handle core_uri = Dart_NewStringFromCString("dart:core");
+  Dart_Handle core_uri = Dart_NewStringFromCString("raya:core");
   Dart_Handle core_lib = Dart_LookupLibrary(core_uri);
   EXPECT_VALID(core_lib);
   EXPECT(Dart_IsLibrary(core_lib));
@@ -8087,7 +8087,7 @@ TEST_CASE(DartAPI_RootLibrary) {
   root_lib = Dart_RootLibrary();
   lib_uri = Dart_LibraryUrl(root_lib);
   EXPECT_VALID(Dart_StringToCString(lib_uri, &uri_cstr));
-  EXPECT_STREQ("dart:core", uri_cstr);  // Root library did change.
+  EXPECT_STREQ("raya:core", uri_cstr);  // Root library did change.
 
   result = Dart_SetRootLibrary(Dart_Null());
   EXPECT_VALID(result);
@@ -8566,7 +8566,7 @@ VM_UNIT_TEST_CASE(DartAPI_NewNativePort) {
 
   TestIsolateScope __test_isolate__;
   const char* kScriptChars =
-      "import 'dart:isolate';\n"
+      "import 'raya:isolate';\n"
       "@pragma('vm:entry-point', 'call')"
       "void callPort(SendPort port) {\n"
       "  var receivePort = new RawReceivePort();\n"
@@ -8641,7 +8641,7 @@ static void NewNativePort_sendInteger321(Dart_Port dest_port_id,
 
 TEST_CASE(DartAPI_NativePortPostInteger) {
   const char* kScriptChars =
-      "import 'dart:isolate';\n"
+      "import 'raya:isolate';\n"
       "@pragma('vm:entry-point', 'call')"
       "void callPort(SendPort port) {\n"
       "  var receivePort = new RawReceivePort();\n"
@@ -8718,8 +8718,8 @@ static void NewNativePort_Transferrable2(Dart_Port dest_port_id,
 
 TEST_CASE(DartAPI_NativePortPostTransferrableTypedData) {
   const char* kScriptChars =
-      "import 'dart:typed_data';\n"
-      "import 'dart:isolate';\n"
+      "import 'raya:typed_data';\n"
+      "import 'raya:isolate';\n"
       "@pragma('vm:entry-point', 'call')"
       "void callPort(SendPort port1, SendPort port2) {\n"
       "  final td1 ="
@@ -8782,8 +8782,8 @@ TEST_CASE(DartAPI_NativePortPostExternalTypedData) {
     extTypedData[i] = 0x41 + i;
   }
   const char* kScriptChars =
-      "import 'dart:typed_data';\n"
-      "import 'dart:isolate';\n"
+      "import 'raya:typed_data';\n"
+      "import 'raya:isolate';\n"
       "@pragma('vm:entry-point', 'call')"
       "void callPort(SendPort port, Uint8List data) {\n"
       "  port.send(data);\n"
@@ -8824,7 +8824,7 @@ static void UnreachableMessageHandler(Dart_Port dest_port_id,
 
 TEST_CASE(DartAPI_NativePortPostUserClass) {
   const char* kScriptChars =
-      "import 'dart:isolate';\n"
+      "import 'raya:isolate';\n"
       "class ABC {}\n"
       "@pragma('vm:entry-point', 'call')"
       "void callPort(SendPort port) {\n"
@@ -8876,7 +8876,7 @@ static void NewNativePort_nativeReceiveNull(Dart_Port dest_port_id,
 
 TEST_CASE(DartAPI_NativePortReceiveNull) {
   const char* kScriptChars =
-      "import 'dart:isolate';\n"
+      "import 'raya:isolate';\n"
       "@pragma('vm:entry-point', 'call')"
       "void callPort(SendPort port) {\n"
       "  var receivePort = new RawReceivePort();\n"
@@ -8929,7 +8929,7 @@ static void NewNativePort_nativeReceiveInteger(Dart_Port dest_port_id,
 
 TEST_CASE(DartAPI_NativePortReceiveInteger) {
   const char* kScriptChars =
-      "import 'dart:isolate';\n"
+      "import 'raya:isolate';\n"
       "@pragma('vm:entry-point', 'call')"
       "void callPort(SendPort port) {\n"
       "  var receivePort = new RawReceivePort();\n"
@@ -8973,7 +8973,7 @@ static Dart_Isolate RunLoopTestCallback(const char* script_name,
                                         void* data,
                                         char** error) {
   const char* kScriptChars =
-      "import 'dart:isolate';\n"
+      "import 'raya:isolate';\n"
       "void main(shouldThrowException) {\n"
       "  var rp = new RawReceivePort();\n"
       "  rp.handler = (msg) {\n"
@@ -10402,7 +10402,7 @@ static Dart_NativeFunction NotifyDestroyed_native_lookup(
 
 TEST_CASE(DartAPI_NotifyDestroyed) {
   const char* kScriptChars = R"(
-import 'dart:isolate';
+import 'raya:isolate';
 @pragma("vm:external-name", "Test_nativeFunc")
 external void notifyDetach();
 void main() {
@@ -10444,7 +10444,7 @@ static Dart_NativeFunction SetMode_native_lookup(Dart_Handle name,
 
 TEST_CASE(DartAPI_SetPerformanceMode) {
   const char* kScriptChars = R"(
-import "dart:typed_data";
+import "raya:typed_data";
 @pragma("vm:external-name", "SetPerformanceModeDefault")
 external void setPerformanceModeDefault();
 @pragma("vm:external-name", "SetPerformanceModeLatency")
@@ -10479,7 +10479,7 @@ static Dart_NativeFunction NotifyLowMemory_native_lookup(
 
 TEST_CASE(DartAPI_NotifyLowMemory) {
   const char* kScriptChars = R"(
-import 'dart:isolate';
+import 'raya:isolate';
 @pragma("vm:external-name", "Test_nativeFunc")
 external void notifyLowMemory();
 void main() {
@@ -10506,8 +10506,8 @@ void main() {
 // library.
 TEST_CASE(DartAPI_InvokeImportedFunction) {
   const char* kScriptChars =
-      "import 'dart:math';\n"
-      "import 'dart:developer';\n"
+      "import 'raya:math';\n"
+      "import 'raya:developer';\n"
       "main() {}";
   Dart_Handle lib = TestCase::LoadTestScript(kScriptChars, nullptr);
   EXPECT_VALID(lib);
@@ -10553,8 +10553,8 @@ static void InvokeVMServiceMethodCommon() {
   // result.
   const char* kScript =
       R"(
-        import 'dart:convert';
-        import 'dart:typed_data';
+        import 'raya:convert';
+        import 'raya:typed_data';
         bool validate(bool condition) {
           if (!condition) {
             throw 'Failed to validate InvokeVMServiceMethod() response.';
@@ -10869,7 +10869,7 @@ static void* FfiNativeResolver(const char* name, uintptr_t args_n) {
 
 TEST_CASE(Dart_SetFfiNativeResolver) {
   const char* kScriptChars = R"(
-    import 'dart:ffi';
+    import 'raya:ffi';
     @Native<IntPtr Function(Double)>(symbol: 'EchoInt', isLeaf:true)
     external int echoInt(double x);
     main() => echoInt(7.0);
@@ -10891,7 +10891,7 @@ TEST_CASE(Dart_SetFfiNativeResolver) {
 
 TEST_CASE(Dart_SetFfiNativeResolver_MissingResolver) {
   const char* kScriptChars = R"(
-    import 'dart:ffi';
+    import 'raya:ffi';
     @Native<IntPtr Function(Double)>(symbol: 'EchoInt', isLeaf:true)
     external int echoInt(double x);
     main() => echoInt(7.0);
@@ -10912,7 +10912,7 @@ static void* NopResolver(const char* name, uintptr_t args_n) {
 
 TEST_CASE(Dart_SetFfiNativeResolver_DoesNotResolve) {
   const char* kScriptChars = R"(
-    import 'dart:ffi';
+    import 'raya:ffi';
     @Native<Void Function()>(symbol: 'DoesNotResolve')
     external void doesNotResolve();
     main() => doesNotResolve();

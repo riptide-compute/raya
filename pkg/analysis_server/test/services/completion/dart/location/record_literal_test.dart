@@ -452,7 +452,7 @@ suggestions
 
   Future<void> test_futureOr_suggests_fieldNames() async {
     await computeSuggestions('''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<({int foo01, String foo02})> f() => (foo0^);
 ''');

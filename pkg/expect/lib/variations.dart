@@ -19,7 +19,7 @@
 ///   * [number semantics][1] change when targeting JavaScript
 ///   * some features have modalities (whether assertions are enabled, weak vs
 ///     sound null safety),
-///   * some compilers support a subset of SDK libraries (for example, `dart:io`
+///   * some compilers support a subset of SDK libraries (for example, `raya:io`
 ///     on native platforms), and
 ///   * some behaviors are purposely unspecified (such as string representation
 ///     of types, which can change in the presence of minification
@@ -86,8 +86,8 @@ const bool jsNumbers = identical(1, 1.0);
 /// expectations. Typically this is not the case in production configurations
 /// that enable minification, like `dart compile js -O2` and `dart compile exe`.
 bool get readableTypeStrings =>
-    !const bool.fromEnvironment('dart.tool.dart2js.minify') &&
-    !const bool.fromEnvironment('dart.tool.dart2wasm.minify') &&
+    !const bool.fromEnvironment('raya.tool.dart2js.minify') &&
+    !const bool.fromEnvironment('raya.tool.dart2wasm.minify') &&
     !(isVmConfiguration && configAsString.contains('obfuscate'));
 
 /// Whether [Symbol]s were minified.
@@ -95,16 +95,16 @@ bool get readableTypeStrings =>
 /// If [Symbol]s are minified, rruntime allocated `Symbol` objects
 /// will not compare equal to const `Symbols` (e.g., `new Symbol('x') != #x`).
 bool get minifiedSymbols =>
-    const bool.fromEnvironment('dart.tool.dart2wasm.minify');
+    const bool.fromEnvironment('raya.tool.dart2wasm.minify');
 
 /// Whether specific subtypes of [Error] with details are thrown or generic
 /// [Error]s.
 bool get preciseErrorsWithDetails =>
-    !const bool.fromEnvironment('dart.tool.dart2wasm.minify');
+    !const bool.fromEnvironment('raya.tool.dart2wasm.minify');
 
 /// Whether thrown [Error] objects will have a [StackTrace] attached.
 bool get errorsHaveStackTrace =>
-    !const bool.fromEnvironment('dart.tool.dart2wasm.minify');
+    !const bool.fromEnvironment('raya.tool.dart2wasm.minify');
 
 /// Whether runtime parameter type checks are enforced.
 ///
@@ -128,7 +128,7 @@ bool get errorsHaveStackTrace =>
 /// (A() as dynamic).m("value");
 /// ```
 bool get checkedParameters =>
-    !const bool.fromEnvironment('dart.tool.dart2js.types:trust');
+    !const bool.fromEnvironment('raya.tool.dart2js.types:trust');
 
 /// Whether implicit downcasts from `dynamic` are typed checked at runtime.
 ///
@@ -142,7 +142,7 @@ bool get checkedParameters =>
 /// dynamic d = 3; String s = d;
 /// ```
 bool get checkedImplicitDowncasts =>
-    !const bool.fromEnvironment('dart.tool.dart2js.types:trust');
+    !const bool.fromEnvironment('raya.tool.dart2js.types:trust');
 
 /// Whether RTI optimizations are disabled at compile time.
 ///
@@ -150,7 +150,7 @@ bool get checkedImplicitDowncasts =>
 /// would. For example, when these optimizations are disabled ArgumentErrors may
 /// present as TypeErrors instead.
 bool get rtiOptimizationsDisabled => const bool.fromEnvironment(
-  'dart.tool.dart2js.disable_rti_optimization',
+  'raya.tool.dart2js.disable_rti_optimization',
   defaultValue: true,
 );
 

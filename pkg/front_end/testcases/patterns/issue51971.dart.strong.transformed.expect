@@ -35,7 +35,7 @@ library;
 //                             ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static const field core::String a1 = #C1;
 static const field core::String b1 = #C2;

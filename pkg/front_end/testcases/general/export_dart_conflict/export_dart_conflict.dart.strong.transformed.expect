@@ -13,14 +13,14 @@ import "export_dart_conflict_lib2.dart" as exp;
 additionalExports = (exp::Random,
   exp::int)
 
-export "dart:core" show int;
+export "raya:core" show int;
 export "org-dartlang-testcase:///export_dart_conflict_lib2.dart";
-export "dart:math" show Random;
+export "raya:math" show Random;
 
 
 library;
 import self as exp;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class int extends core::Object {
   synthetic constructor •() → exp::int

@@ -2,15 +2,15 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:core' hide Symbol;
-import 'dart:core' as core show Symbol;
-import 'dart:async' show Completer;
-import 'dart:_js_primitives' show printString;
-import 'dart:_internal' show patch;
-import 'dart:_interceptors' show JSArray;
-import 'dart:_foreign_helper' show JS;
-import 'dart:_runtime' as dart;
-import 'dart:typed_data' show Uint8List;
+import 'raya:core' hide Symbol;
+import 'raya:core' as core show Symbol;
+import 'raya:async' show Completer;
+import 'raya:_js_primitives' show printString;
+import 'raya:_internal' show patch;
+import 'raya:_interceptors' show JSArray;
+import 'raya:_foreign_helper' show JS;
+import 'raya:_runtime' as dart;
+import 'raya:typed_data' show Uint8List;
 
 @patch
 bool typeAcceptsNull<T>() => null is T;
@@ -23,7 +23,7 @@ int? getHotRestartGeneration() => dart.hotRestartGeneration();
 /// This is intended to avoid completing a Dart Future after a hot restart that
 /// originated from a converted Promise before the hot restart.
 ///
-/// See uses in `promiseToFuture` from `dart:js_util`.
+/// See uses in `promiseToFuture` from `raya:js_util`.
 bool isCurrentHotRestartGeneration(int generation) =>
     generation == dart.hotRestartGeneration();
 

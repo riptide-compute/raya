@@ -12,7 +12,7 @@
 /// Convenience methods for running integration tests.
 library;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:analyzer_plugin/protocol/protocol_common.dart';
 import 'package:analyzer_plugin/protocol/protocol_generated.dart';

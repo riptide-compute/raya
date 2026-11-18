@@ -8,8 +8,8 @@
 
 library package_isolate_test;
 
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';

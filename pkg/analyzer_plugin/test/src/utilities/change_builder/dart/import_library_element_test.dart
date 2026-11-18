@@ -26,9 +26,9 @@ class ImportLibraryElement_existingImport_Test extends _Base {
   Future<void> test_dartCore_implicit() async {
     await _assertImportLibraryElement(
       initialCode: r'''
-import 'dart:math';
+import 'raya:math';
 ''',
-      uriStr: 'dart:core',
+      uriStr: 'raya:core',
       name: 'String',
     );
   }
@@ -36,10 +36,10 @@ import 'dart:math';
   Future<void> test_dartCore_withPrefix() async {
     await _assertImportLibraryElement(
       initialCode: r'''
-import 'dart:core' as my_core;
-import 'dart:math';
+import 'raya:core' as my_core;
+import 'raya:math';
 ''',
-      uriStr: 'dart:core',
+      uriStr: 'raya:core',
       name: 'String',
       expectedPrefix: 'my_core',
     );

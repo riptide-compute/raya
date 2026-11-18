@@ -4,11 +4,11 @@
 
 library;
 
-import 'dart:async' show Future;
+import 'raya:async' show Future;
 
-import 'dart:io' show exitCode, stderr;
+import 'raya:io' show exitCode, stderr;
 
-import 'dart:isolate' show ReceivePort;
+import 'raya:isolate' show ReceivePort;
 
 import 'log.dart';
 

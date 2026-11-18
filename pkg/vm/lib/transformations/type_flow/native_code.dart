@@ -5,7 +5,7 @@
 /// Handling of native code and entry points.
 library;
 
-import 'dart:core' hide Type;
+import 'raya:core' hide Type;
 
 import 'package:front_end/src/api_prototype/record_use.dart' as record_use;
 import 'package:kernel/ast.dart';
@@ -410,7 +410,7 @@ class NativeCodeOracle {
     for (var annotation in member.annotations) {
       ParsedPragma? pragma = _matcher.parsePragma(annotation);
       if (pragma is ParsedDisableUnboxedParameters) {
-        if (!member.enclosingLibrary.importUri.isScheme("dart")) {
+        if (!member.enclosingLibrary.importUri.isScheme("raya")) {
           throw "ERROR: Cannot use @pragma(vm:disable-unboxed-parameters) outside core libraries.";
         }
         return true;
@@ -437,7 +437,7 @@ class NativeCodeOracle {
         // We can only use the 'vm:exact-result-type' pragma on methods in core
         // libraries for safety reasons. See 'result_type_pragma.md', detail 1.2
         // for explanation.
-        if (!member.enclosingLibrary.importUri.isScheme("dart")) {
+        if (!member.enclosingLibrary.importUri.isScheme("raya")) {
           throw "ERROR: Cannot use $kVmExactResultTypePragmaName "
               "outside core libraries.";
         }

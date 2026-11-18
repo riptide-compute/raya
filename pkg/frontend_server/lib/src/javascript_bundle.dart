@@ -4,9 +4,9 @@
 
 // ignore_for_file: implementation_imports
 
-import 'dart:convert';
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:typed_data';
 
 import 'package:args/args.dart';
 import 'package:dev_compiler/dev_compiler.dart';
@@ -262,7 +262,7 @@ class IncrementalJavaScriptBundler {
 
     for (Library library in _currentComponent.libraries) {
       if (_loadedLibraries.contains(library) ||
-          library.importUri.isScheme('dart')) {
+          library.importUri.isScheme('raya')) {
         continue;
       }
 

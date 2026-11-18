@@ -6,7 +6,7 @@
 
 library slow_consumer3_test;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';

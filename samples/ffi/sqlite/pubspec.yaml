@@ -1,7 +1,7 @@
 name: sqlite3
 version: 0.0.1
 description: >-
-  Sqlite3 wrapper. Demo for dart:ffi.
+  Sqlite3 wrapper. Demo for raya:ffi.
 environment:
   sdk: ^3.0.0
 dependencies:

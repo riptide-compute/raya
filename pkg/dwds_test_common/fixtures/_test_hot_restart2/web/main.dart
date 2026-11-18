@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:core';
-import 'dart:js_interop';
+import 'raya:core';
+import 'raya:js_interop';
 
 import 'package:_test_hot_restart1/library1.dart';
 import 'package:_test_hot_restart2/library2.dart';

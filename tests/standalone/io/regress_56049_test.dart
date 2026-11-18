@@ -7,7 +7,7 @@
 // temporary file and then replaces the destination) uses correct location
 // for temporary file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 import 'package:path/path.dart' as p;

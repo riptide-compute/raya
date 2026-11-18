@@ -4,6 +4,6 @@
 
 library function_apply_mirrors_lib;
 
-import "dart:mirrors";
+import "raya:mirrors";
 
 bar() => reflect(499).reflectee;

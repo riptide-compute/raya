@@ -27,9 +27,9 @@ class EmbedderSdkTest with ResourceProviderMixin {
     newFolder(foxLibPath);
     newFile('/home/.pub-cache/fox/lib/_embedder.yaml', r'''
 embedded_libs:
-  "dart:deep": "deep/directory/file.dart"
-  "dart:core" : "core/core.dart"
-  "dart:fox": "slippy.dart"
+  "raya:deep": "deep/directory/file.dart"
+  "raya:core" : "core/core.dart"
+  "raya:fox": "slippy.dart"
 ''');
   }
 
@@ -80,9 +80,9 @@ embedded_libs:
       expect(source.fullName, getFile(posixPath).path);
     }
 
-    expectSource('$foxLibPath/slippy.dart', 'dart:fox');
-    expectSource('$foxLibPath/deep/directory/file.dart', 'dart:deep');
-    expectSource('$foxLibPath/deep/directory/part.dart', 'dart:deep/part.dart');
+    expectSource('$foxLibPath/slippy.dart', 'raya:fox');
+    expectSource('$foxLibPath/deep/directory/file.dart', 'raya:deep');
+    expectSource('$foxLibPath/deep/directory/part.dart', 'raya:deep/part.dart');
   }
 
   void test_getSdkLibrary() {
@@ -95,10 +95,10 @@ embedded_libs:
       languageVersion: Version.parse('2.10.0'),
     );
 
-    var lib = sdk.getSdkLibrary('dart:fox')!;
+    var lib = sdk.getSdkLibrary('raya:fox')!;
     expect(lib, isNotNull);
     expect(lib.path, getFile('$foxLibPath/slippy.dart').path);
-    expect(lib.shortName, 'dart:fox');
+    expect(lib.shortName, 'raya:fox');
   }
 
   void test_mapDartUri() {
@@ -118,10 +118,10 @@ embedded_libs:
       expect(source.fullName, getFile(posixPath).path);
     }
 
-    expectSource('dart:core', '$foxLibPath/core/core.dart');
-    expectSource('dart:fox', '$foxLibPath/slippy.dart');
-    expectSource('dart:deep', '$foxLibPath/deep/directory/file.dart');
-    expectSource('dart:deep/part.dart', '$foxLibPath/deep/directory/part.dart');
+    expectSource('raya:core', '$foxLibPath/core/core.dart');
+    expectSource('raya:fox', '$foxLibPath/slippy.dart');
+    expectSource('raya:deep', '$foxLibPath/deep/directory/file.dart');
+    expectSource('raya:deep/part.dart', '$foxLibPath/deep/directory/part.dart');
   }
 }
 
@@ -143,7 +143,7 @@ class FolderBasedDartSdkTest with ResourceProviderMixin {
       sdk.libraryDirectory.getFolder("core").getFile("core.dart").toUri(),
     )!;
     expect(source, isNotNull);
-    expect(source.uri.toString(), "dart:core");
+    expect(source.uri.toString(), "raya:core");
   }
 
   void test_fromFile_library_firstExact() {
@@ -153,7 +153,7 @@ class FolderBasedDartSdkTest with ResourceProviderMixin {
     File file = dirDartium.getFile("html_dart2js.dart");
     var source = sdk.fromFileUri(file.toUri())!;
     expect(source, isNotNull);
-    expect(source.uri.toString(), "dart:html");
+    expect(source.uri.toString(), "raya:html");
   }
 
   void test_fromFile_library_html_common_dart2js() {
@@ -163,7 +163,7 @@ class FolderBasedDartSdkTest with ResourceProviderMixin {
     File file = dirCommon.getFile("html_common_dart2js.dart");
     var source = sdk.fromFileUri(file.toUri())!;
     expect(source, isNotNull);
-    expect(source.uri.toString(), "dart:html_common");
+    expect(source.uri.toString(), "raya:html_common");
   }
 
   void test_fromFile_part() {
@@ -172,7 +172,7 @@ class FolderBasedDartSdkTest with ResourceProviderMixin {
       sdk.libraryDirectory.getFolder("core").getFile("num.dart").toUri(),
     )!;
     expect(source, isNotNull);
-    expect(source.uri.toString(), "dart:core/num.dart");
+    expect(source.uri.toString(), "raya:core/num.dart");
   }
 
   void test_getDirectory() {
@@ -206,8 +206,8 @@ class FolderBasedDartSdkTest with ResourceProviderMixin {
   /// when the file is the library file.
   void test_mapDartUri_partFormatForLibrary() {
     FolderBasedDartSdk sdk = _createDartSdk();
-    var normalSource = sdk.mapDartUri('dart:core')!;
-    var partSource = sdk.mapDartUri('dart:core/core.dart')!;
+    var normalSource = sdk.mapDartUri('raya:core')!;
+    var partSource = sdk.mapDartUri('raya:core/core.dart')!;
     expect(partSource, normalSource);
   }
 
@@ -317,16 +317,16 @@ final Map<String, LibraryInfo> LIBRARIES = const <String, LibraryInfo> {
     );
     expect(libraryMap, isNotNull);
     expect(libraryMap.size(), 2);
-    var first = libraryMap.getLibrary("dart:first")!;
+    var first = libraryMap.getLibrary("raya:first")!;
     expect(first, isNotNull);
     expect(first.path, "first/first.dart");
-    expect(first.shortName, "dart:first");
+    expect(first.shortName, "raya:first");
     expect(first.isDocumented, true);
     expect(first.isImplementation, false);
-    var second = libraryMap.getLibrary("dart:second")!;
+    var second = libraryMap.getLibrary("raya:second")!;
     expect(second, isNotNull);
     expect(second.path, "second/second.dart");
-    expect(second.shortName, "dart:second");
+    expect(second.shortName, "raya:second");
     expect(second.isDocumented, false);
     expect(second.isImplementation, true);
   }

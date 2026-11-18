@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert' show JsonEncoder, LineSplitter, jsonDecode, utf8;
-import 'dart:io'
+import 'raya:convert' show JsonEncoder, LineSplitter, jsonDecode, utf8;
+import 'raya:io'
     show File, Platform, ProcessSignal, exit, exitCode, stderr, stdin, stdout;
 
 import 'package:_fe_analyzer_shared/src/util/relativize.dart'
@@ -446,7 +446,7 @@ Future<Uri> _emitComponent(
     );
     userCode.setMainMethodAndMode(component.mainMethodName, true);
     for (Library library in component.libraries) {
-      if (!library.importUri.isScheme("dart")) {
+      if (!library.importUri.isScheme("raya")) {
         userCode.libraries.add(library);
       }
     }

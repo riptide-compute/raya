@@ -5,7 +5,7 @@
 // Testing that HttpClient throws an exception if a connection is opened after
 // the client is closed. https://github.com/dart-lang/sdk/issues/31492
 
-import "dart:io";
+import "raya:io";
 
 import "package:expect/expect.dart";
 

@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "no_such_method_private_setter_lib.dart" as no_;
 
 import "org-dartlang-testcase:///no_such_method_private_setter_lib.dart";
@@ -27,7 +27,7 @@ library;
 //       ^^
 //
 import self as no_;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Bar extends core::Object {
   field core::int _x = null;

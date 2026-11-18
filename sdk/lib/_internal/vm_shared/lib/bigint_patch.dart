@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:_internal" show patch, unsafeCast;
+import "raya:_internal" show patch, unsafeCast;
 
-import "dart:typed_data" show Endian, Uint8List, Uint32List;
+import "raya:typed_data" show Endian, Uint8List, Uint32List;
 
 /*
  * Copyright (c) 2003-2005  Tom Wu
@@ -153,7 +153,7 @@ final class _BigIntImpl implements BigInt {
   /// so it should be used only inside methods which are replaced by
   /// intrinsification.
   static final bool _isIntrinsified = bool.fromEnvironment(
-    'dart.vm.not.a.compile.time.constant',
+    'raya.vm.not.a.compile.time.constant',
   );
 
   // Result cache for last _divRem call.
@@ -1207,7 +1207,7 @@ final class _BigIntImpl implements BigInt {
   /// Note: This function may be intrinsified. Intrinsics on 64-bit platforms
   /// process digit pairs at even indices and returns 2.
   @pragma("vm:recognized", "asm-intrinsic")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:never-inline")
   static int _mulAdd(
     Uint32List xDigits,
@@ -1262,7 +1262,7 @@ final class _BigIntImpl implements BigInt {
   /// Note: This function may be intrinsified. Intrinsics on 64-bit platforms
   /// process digit pairs at even indices and returns 2.
   @pragma("vm:recognized", "asm-intrinsic")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:never-inline")
   static int _sqrAdd(
     Uint32List xDigits,
@@ -1402,7 +1402,7 @@ final class _BigIntImpl implements BigInt {
   /// args[_divisorLowTopDigit.._divisorTopDigit]`.
   /// Returns 2.
   @pragma("vm:recognized", "asm-intrinsic")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:never-inline")
   static int _estimateQuotientDigit(Uint32List args, Uint32List digits, int i) {
     // Verify that digit pairs are accessible for 64-bit processing.
@@ -2833,7 +2833,7 @@ class _BigIntMontgomeryReduction implements _BigIntReduction {
   //     args[_rhoDigit.._rhoHighDigit] * digits[i..i+1] mod _digitBase^2.
   //   Returns 2.
   @pragma("vm:recognized", "asm-intrinsic")
-  @pragma("vm:exact-result-type", "dart:core#_Smi")
+  @pragma("vm:exact-result-type", "raya:core#_Smi")
   @pragma("vm:never-inline")
   static int _mulMod(Uint32List args, Uint32List digits, int i) {
     var rhol = args[_rhoDigit] & _BigIntImpl._halfDigitMask;

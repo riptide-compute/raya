@@ -1,6 +1,6 @@
 NOTICE: Stream was rewritten by parser!
 
-import 'dart:io';
+import 'raya:io';
 
 void main(List<String> args) async {
 final proc = await Process.start('', []);
@@ -10,7 +10,7 @@ proc.stdout.
 }
 
 
-import[KeywordToken] 'dart:io'[StringToken];[SimpleToken]
+import[KeywordToken] 'raya:io'[StringToken];[SimpleToken]
 
 void[KeywordToken] main[StringToken]([BeginToken]List[StringToken]<[BeginToken]String[StringToken]>[SimpleToken] args[StringToken])[SimpleToken] async[KeywordToken] {[BeginToken]
 final[KeywordToken] proc[StringToken] =[SimpleToken] await[KeywordToken] Process[StringToken].[SimpleToken]start[StringToken]([BeginToken]''[StringToken],[SimpleToken] [[BeginToken]][SimpleToken])[SimpleToken];[SimpleToken]

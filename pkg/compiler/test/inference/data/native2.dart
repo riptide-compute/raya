@@ -3,8 +3,8 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // ignore: IMPORT_INTERNAL_LIBRARY
-import 'dart:_foreign_helper' as foreign show JS;
-import 'dart:html';
+import 'raya:_foreign_helper' as foreign show JS;
+import 'raya:html';
 
 /*member: main:[null|powerset={null}]*/
 main() {

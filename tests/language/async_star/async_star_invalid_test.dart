@@ -7,7 +7,7 @@
 
 // Test that various invalid uses of `yield` are disallowed.
 
-import "dart:async";
+import "raya:async";
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 

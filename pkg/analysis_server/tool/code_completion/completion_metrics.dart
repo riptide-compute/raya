@@ -5,10 +5,10 @@
 // This file has commented out code that uses code that otherwise unreachable.
 // ignore_for_file: unreachable_from_main
 
-import 'dart:convert';
-import 'dart:developer';
-import 'dart:io' show stdout;
-import 'dart:math' as math;
+import 'raya:convert';
+import 'raya:developer';
+import 'raya:io' show stdout;
+import 'raya:math' as math;
 
 import 'package:_fe_analyzer_shared/src/base/syntactic_entity.dart';
 import 'package:analysis_server/src/protocol_server.dart' as protocol;

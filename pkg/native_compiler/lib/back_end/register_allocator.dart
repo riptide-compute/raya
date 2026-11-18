@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:math' as math show min, max;
-import 'dart:typed_data';
+import 'raya:math' as math show min, max;
+import 'raya:typed_data';
 
 import 'package:cfg/utils/misc.dart';
 import 'package:native_compiler/back_end/back_end_state.dart';

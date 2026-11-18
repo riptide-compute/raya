@@ -1,6 +1,6 @@
-import 'dart:async';
-import 'dart:convert' show utf8;
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:convert' show utf8;
+import 'raya:typed_data';
 
 final class StdoutRecorder {
   final _sink = _ByteSink();

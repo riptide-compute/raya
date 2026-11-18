@@ -4,9 +4,9 @@
 
 library TransferableTest;
 
-import 'dart:async';
-import 'dart:html';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:html';
+import 'raya:typed_data';
 
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package
 

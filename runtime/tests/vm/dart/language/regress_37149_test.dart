@@ -6,7 +6,7 @@
 // visited in the tree shaker.
 // Regression test for https://github.com/dart-lang/sdk/issues/37149.
 
-import 'dart:async' show FutureOr;
+import 'raya:async' show FutureOr;
 
 typedef ComputeCallback<Q, R> = FutureOr<R> Function(Q message);
 typedef _ComputeImpl =

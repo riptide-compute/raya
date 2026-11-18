@@ -1,6 +1,6 @@
 library test;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef F<V extends core::Object? = dynamic> = () → V%;
 class C<T extends core::Object? = dynamic> extends self::D<self::C::T%> {

@@ -5,7 +5,7 @@
 /// Code for reading an HTML API description.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:analyzer_utilities/html_dom.dart' as dom;
 import 'package:analyzer_utilities/html_generator.dart';

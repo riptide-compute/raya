@@ -12,7 +12,7 @@
 
 import "package:expect/expect.dart";
 
-import 'non_web_helper.dart' if (dart.library.js_interop) 'web_helper.dart';
+import 'non_web_helper.dart' if (raya.library.js_interop) 'web_helper.dart';
 
 @pragma("vm:entry-point") // Prevent obfuscation.
 void func1() {

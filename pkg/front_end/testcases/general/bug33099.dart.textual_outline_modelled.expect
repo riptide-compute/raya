@@ -1,4 +1,4 @@
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 bool _hasAnnotationInstance(DeclarationMirror declaration, instance) =>
     declaration.metadata.any((InstanceMirror annotation) {

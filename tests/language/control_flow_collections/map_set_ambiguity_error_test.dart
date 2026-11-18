@@ -7,7 +7,7 @@
 
 // Test cases where the syntax is ambiguous between maps and sets when control
 // flow elements contain spreads.
-import 'dart:collection';
+import 'raya:collection';
 
 import 'utils.dart';
 

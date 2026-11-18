@@ -5,8 +5,8 @@
 // TODO(https://github.com/dart-lang/sdk/issues/48161): investigate whether or
 // not machine mode is still relevant.
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:devtools_shared/devtools_server.dart';
 import 'package:devtools_shared/devtools_shared.dart';

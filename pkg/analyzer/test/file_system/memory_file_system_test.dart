@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:analyzer/file_system/file_system.dart';
 import 'package:analyzer/file_system/memory_file_system.dart';
@@ -197,10 +197,10 @@ class MemoryFileSourceExistingTest extends BaseTest {
       exists: false,
       filePath: convertPath('/sdk/lib/core/core.dart'),
     );
-    Source source = FileSource(file, Uri.parse('dart:core'));
+    Source source = FileSource(file, Uri.parse('raya:core'));
 
     Uri resolved = resolveRelativeUri(source.uri, Uri.parse('int.dart'));
-    expect(resolved.toString(), 'dart:core/int.dart');
+    expect(resolved.toString(), 'raya:core/int.dart');
   }
 
   test_shortName() {

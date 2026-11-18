@@ -6,7 +6,7 @@
 /// parsed.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:status_file/canonical_status_file.dart';
 

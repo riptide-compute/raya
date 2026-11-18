@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' as io;
-import 'dart:isolate';
+import 'raya:io' as io;
+import 'raya:isolate';
 
 import 'package:dart_data_home/dart_data_home.dart';
 import 'package:path/path.dart' as p;

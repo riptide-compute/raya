@@ -10,7 +10,7 @@ static method throws(() → void f) → dynamic
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension E on core::int {
   static impl field field = self2::_#E|field;

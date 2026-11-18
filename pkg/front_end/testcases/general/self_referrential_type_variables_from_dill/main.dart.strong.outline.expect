@@ -9,7 +9,7 @@ library;
 //
 import self as self;
 import "main_lib.dart" as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///main_lib.dart";
 
@@ -20,7 +20,7 @@ class B<X extends mai::A<core::Map<core::Map<dynamic, dynamic>, core::Map<dynami
 
 library;
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class A<X extends core::Map<mai::A::Y, mai::A::Y> = core::Map<core::Map<dynamic, dynamic>, core::Map<dynamic, dynamic>>, Y extends core::Map<mai::A::Y, mai::A::Y> = core::Map<dynamic, dynamic>> extends core::Object {
   synthetic constructor •() → mai::A<mai::A::X, mai::A::Y>

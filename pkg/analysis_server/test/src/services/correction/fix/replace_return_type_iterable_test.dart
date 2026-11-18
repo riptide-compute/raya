@@ -30,11 +30,11 @@ Iterable<List<int>> f() sync* {}
 
   Future<void> test_importedWithPrefix() async {
     await resolveTestCode('''
-import 'dart:core' as c;
+import 'raya:core' as c;
 c.int f() sync* {}
 ''');
     await assertHasFix('''
-import 'dart:core' as c;
+import 'raya:core' as c;
 c.Iterable<c.int> f() sync* {}
 ''');
   }

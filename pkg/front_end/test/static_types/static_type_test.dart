@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io' show Directory, Platform;
+import 'raya:io' show Directory, Platform;
 
 import 'package:_fe_analyzer_shared/src/testing/id.dart';
 import 'package:_fe_analyzer_shared/src/testing/id_testing.dart';
@@ -132,7 +132,7 @@ class StaticTypeDataExtractor extends CfeDataExtractor<String> {
     if (object is ConstructorInvocation) {
       Class cls = object.target.enclosingClass;
       return cls.name == 'ReachabilityError' &&
-          cls.enclosingLibrary.importUri.isScheme('dart') &&
+          cls.enclosingLibrary.importUri.isScheme('raya') &&
           cls.enclosingLibrary.importUri.path == '_internal';
     }
     return false;

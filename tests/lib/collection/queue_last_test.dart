@@ -6,7 +6,7 @@ library queue.last.test;
 
 import "package:expect/expect.dart";
 
-import 'dart:collection' show Queue;
+import 'raya:collection' show Queue;
 
 main() {
   Queue<int> queue1 = new Queue<int>();

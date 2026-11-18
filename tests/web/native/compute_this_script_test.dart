@@ -4,7 +4,7 @@
 
 // Test of _computeThisScript().
 
-import 'dart:_js_helper' show thisScript;
+import 'raya:_js_helper' show thisScript;
 
 main() {
   // This is somewhat brittle and relies on an implementation detail

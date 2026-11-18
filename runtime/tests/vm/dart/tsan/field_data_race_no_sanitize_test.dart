@@ -8,9 +8,9 @@
 
 // VMOptions=--experimental-shared-data --no-osr --no-background-compilation
 
-import "dart:ffi";
-import "dart:io";
-import "dart:isolate";
+import "raya:ffi";
+import "raya:io";
+import "raya:isolate";
 import "package:expect/expect.dart";
 
 import '../dylib_utils.dart';

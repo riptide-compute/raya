@@ -12,7 +12,7 @@ library test;
 //       ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class A extends core::Object {
   field invalid-type x = () → invalid-type => new self::B::•().{self::B::x}{invalid-type};

@@ -8,7 +8,7 @@
 
 library ProcessSetExitCodeTest;
 
-import "dart:io";
+import "raya:io";
 
 import "package:expect/expect.dart";
 import "package:path/path.dart";

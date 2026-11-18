@@ -6,8 +6,8 @@ library map_test;
 
 import "package:expect/expect.dart";
 
-import 'dart:collection';
-import 'dart:convert' show json;
+import 'raya:collection';
+import 'raya:convert' show json;
 
 Map<String, dynamic> newJsonMap() => json.decode('{}');
 Map<String, dynamic> newJsonMapCustomReviver() =>
@@ -58,7 +58,7 @@ void main() {
 
   // NaN maps need to have nullable value types because the forEach method
   // cannot look up the value and therefore might find `null` instead of the
-  // actual value. See MapMixin.forEach in dart:collection/maps.dart
+  // actual value. See MapMixin.forEach in raya:collection/maps.dart
   testNaNKeys(new Map());
   testNaNKeys(new Map<num, String?>());
   testNaNKeys(new HashMap());

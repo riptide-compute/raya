@@ -65,7 +65,7 @@ static method test() → void {
 
 library;
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Public_E = mai::_E% /* erasure=core::int, declared=! */;
 typedef Public_EConst = mai::_EConst% /* erasure=core::int, declared=! */;

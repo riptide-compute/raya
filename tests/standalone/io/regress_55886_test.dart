@@ -6,9 +6,9 @@
 // should cancel subscription to the stream which is being added if
 // [HttpResponse] itself is being closed.
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';

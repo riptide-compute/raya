@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:async";
-import "dart:convert";
-import "dart:io";
-import "dart:io" as io;
-import "dart:math";
+import "raya:async";
+import "raya:convert";
+import "raya:io";
+import "raya:io" as io;
+import "raya:math";
 
 final buildDirs = [
   "out/ReleaseX64",

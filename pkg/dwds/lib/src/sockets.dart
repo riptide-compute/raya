@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:typed_data';
 
 import 'package:logging/logging.dart';
 import 'package:sse/client/sse_client.dart';

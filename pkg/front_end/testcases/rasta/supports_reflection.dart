@@ -3,5 +3,5 @@
 // BSD-style license that can be found in the LICENSE file.
 
 main() {
-  print(const bool.fromEnvironment("dart.library.mirrors"));
+  print(const bool.fromEnvironment("raya.library.mirrors"));
 }

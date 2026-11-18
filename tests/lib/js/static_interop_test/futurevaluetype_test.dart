@@ -5,7 +5,7 @@
 // Test that `FunctionNode`'s `futureValueType`s are correctly transformed.
 // See https://github.com/dart-lang/sdk/issues/48835 for more details.
 
-import 'dart:html';
+import 'raya:html';
 
 import 'package:expect/async_helper.dart';
 import 'package:js/js.dart';

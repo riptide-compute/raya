@@ -1,6 +1,6 @@
 library #lib;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class _SplayTreeNode<Node extends self::_SplayTreeNode<self::_SplayTreeNode::Node> = self::_SplayTreeNode<dynamic>> extends core::Object {
 

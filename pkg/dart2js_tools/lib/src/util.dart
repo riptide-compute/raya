@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'raya:io';
 import 'package:source_maps/parser.dart';
 import 'package:source_span/source_span.dart';
 import 'dart2js_mapping.dart';

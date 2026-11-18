@@ -788,7 +788,7 @@ Never n = throw '';
   test_prefixFragment() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
 // ignore: unused_import
-import 'dart:async' as a;
+import 'raya:async' as a;
 ''');
     var importDirective = result.findNode.import('as a');
     checkOffset<PrefixFragment>(
@@ -801,9 +801,9 @@ import 'dart:async' as a;
   test_prefixFragment_inMultipleImports() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
 // ignore: unused_import
-import 'dart:async' as a; // first
+import 'raya:async' as a; // first
 // ignore: unused_import
-import 'dart:math' as a; // second
+import 'raya:math' as a; // second
 ''');
     var firstImportDirective = result.findNode.import('as a; // first');
     checkOffset<PrefixFragment>(
@@ -816,7 +816,7 @@ import 'dart:math' as a; // second
   test_prefixFragment_missingName() async {
     var result = await resolveTestCodeWithDiagnostics(r'''
 // ignore: unused_import
-import 'dart:async' as;
+import 'raya:async' as;
 //                    ^
 // [diag.missingIdentifier] Expected an identifier.
 ''');

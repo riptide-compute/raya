@@ -5,9 +5,9 @@
 // VMOptions=--no-enable-fast-object-copy
 // VMOptions=--enable-fast-object-copy
 
-import "dart:io" show ServerSocket;
-import "dart:isolate";
-import "dart:typed_data" show ByteData;
+import "raya:io" show ServerSocket;
+import "raya:isolate";
+import "raya:typed_data" show ByteData;
 
 import "package:expect/expect.dart";
 

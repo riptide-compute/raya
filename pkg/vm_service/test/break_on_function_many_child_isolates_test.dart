@@ -6,8 +6,8 @@
 // Tests breakpoint pausing and resuming with many isolates running and pausing
 // simultaneously.
 
-import 'dart:async';
-import 'dart:collection';
+import 'raya:async';
+import 'raya:collection';
 
 import 'package:test/test.dart';
 import 'package:vm_service/vm_service.dart';

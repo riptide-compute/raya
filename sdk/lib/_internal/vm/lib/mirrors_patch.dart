@@ -3,17 +3,17 @@
 // BSD-style license that can be found in the LICENSE file.
 
 /// Note: the VM concatenates all patch files into a single patch file. This
-/// file is the first patch in "dart:_internal" which contains all the imports
+/// file is the first patch in "raya:_internal" which contains all the imports
 /// used by patches of that library. We plan to change this when we have a
 /// shared front end and simply use parts.
 
-import "dart:_internal" as internal;
+import "raya:_internal" as internal;
 
-import "dart:_internal" show patch;
+import "raya:_internal" show patch;
 
-import "dart:async" show Future;
+import "raya:async" show Future;
 
-import "dart:collection" show UnmodifiableListView, UnmodifiableMapView;
+import "raya:collection" show UnmodifiableListView, UnmodifiableMapView;
 
 /// These are the additional parts of this patch library:
 part "mirrors_impl.dart";

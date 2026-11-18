@@ -68,7 +68,7 @@ final fileOperationRegistrationOptions = FileOperationRegistrationOptions(
     FileOperationFilter(
       scheme: 'file',
       pattern: FileOperationPattern(
-        glob: '**/*.dart',
+        glob: '**/*.ray',
         matches: FileOperationPatternKind.file,
       ),
     ),

@@ -14,7 +14,7 @@ library;
 //               ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef T<X extends self::A> = X;
 class A extends core::Object {

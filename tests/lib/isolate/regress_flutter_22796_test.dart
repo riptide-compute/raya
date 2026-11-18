@@ -6,9 +6,9 @@
 // This is a regression test for
 // https://github.com/flutter/flutter/issues/22796.
 
-import 'dart:io';
-import 'dart:isolate';
-import 'dart:typed_data';
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:typed_data';
 
 import "package:expect/expect.dart";
 

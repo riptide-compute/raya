@@ -60,17 +60,17 @@ class AnalyzerStatePrinter {
   String _stringOfLibraryCycle(LibraryCycle cycle) {
     if (configuration.omitSdkFiles) {
       var isSdkLibrary = cycle.libraries.any((library) {
-        return library.file.uri.isScheme('dart');
+        return library.file.uri.isScheme('raya');
       });
       if (isSdkLibrary) {
-        if (cycle.libraries.any((e) => e.file.uriStr == 'dart:core')) {
-          return 'dart:core';
+        if (cycle.libraries.any((e) => e.file.uriStr == 'raya:core')) {
+          return 'raya:core';
         } else if (cycle.libraries.any(
-          (e) => e.file.uriStr == 'dart:collection',
+          (e) => e.file.uriStr == 'raya:collection',
         )) {
-          return 'dart:collection';
-        } else if (cycle.libraries.any((e) => e.file.uriStr == 'dart:io')) {
-          return 'dart:io';
+          return 'raya:collection';
+        } else if (cycle.libraries.any((e) => e.file.uriStr == 'raya:io')) {
+          return 'raya:io';
         } else {
           throw UnimplementedError('$cycle');
         }
@@ -261,7 +261,7 @@ class AnalyzerStatePrinter {
     fileSystemState.discoverReferencedFiles();
 
     // Sort, mostly by path.
-    // But sort SDK libraries to the end, with `dart:core` first.
+    // But sort SDK libraries to the end, with `raya:core` first.
     var fileDataList = testData.files.values.toList();
     fileDataList.sort((first, second) {
       var firstPath = first.file.path;
@@ -269,16 +269,16 @@ class AnalyzerStatePrinter {
       if (configuration.omitSdkFiles) {
         var firstUri = first.uri;
         var secondUri = second.uri;
-        var firstIsSdk = firstUri.isScheme('dart');
-        var secondIsSdk = secondUri.isScheme('dart');
+        var firstIsSdk = firstUri.isScheme('raya');
+        var secondIsSdk = secondUri.isScheme('raya');
         if (firstIsSdk && !secondIsSdk) {
           return 1;
         } else if (!firstIsSdk && secondIsSdk) {
           return -1;
         } else if (firstIsSdk && secondIsSdk) {
-          if ('$firstUri' == 'dart:core') {
+          if ('$firstUri' == 'raya:core') {
             return -1;
-          } else if ('$secondUri' == 'dart:core') {
+          } else if ('$secondUri' == 'raya:core') {
             return 1;
           }
         }
@@ -304,7 +304,7 @@ class AnalyzerStatePrinter {
     sink.writelnWithIndent('files');
     sink.withIndent(() {
       for (var fileData in fileDataList) {
-        if (configuration.omitSdkFiles && fileData.uri.isScheme('dart')) {
+        if (configuration.omitSdkFiles && fileData.uri.isScheme('raya')) {
           continue;
         }
         var file = fileData.file;
@@ -376,7 +376,7 @@ class AnalyzerStatePrinter {
       var cyclesToPrint = <_LibraryCycleToPrint>[];
       for (var entry in testData.libraryCycles.entries) {
         if (configuration.omitSdkFiles &&
-            entry.key.any((e) => e.uri.isScheme('dart'))) {
+            entry.key.any((e) => e.uri.isScheme('raya'))) {
           continue;
         }
         cyclesToPrint.add(
@@ -485,7 +485,7 @@ class AnalyzerStatePrinter {
             sink.write('notLibrary ${idProvider.fileState(file)}');
           }
 
-          if (configuration.omitSdkFiles && file.uri.isScheme('dart')) {
+          if (configuration.omitSdkFiles && file.uri.isScheme('raya')) {
             sink.write(' ${file.uri}');
           }
         });
@@ -538,7 +538,7 @@ class AnalyzerStatePrinter {
             sink.write('notLibrary ${idProvider.fileState(file)}');
           }
 
-          if (configuration.omitSdkFiles && file.uri.isScheme('dart')) {
+          if (configuration.omitSdkFiles && file.uri.isScheme('raya')) {
             sink.write(' ${file.uri}');
           }
 
@@ -661,7 +661,7 @@ class AnalyzerStatePrinter {
   void _writeUriList(String name, Iterable<Uri> uriIterable) {
     var uriStrList = <String>[];
     for (var uri in uriIterable) {
-      if (configuration.omitSdkFiles && uri.isScheme('dart')) {
+      if (configuration.omitSdkFiles && uri.isScheme('raya')) {
         continue;
       }
       uriStrList.add('$uri');

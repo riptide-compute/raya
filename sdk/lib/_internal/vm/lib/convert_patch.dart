@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:_compact_hash" show createMapFromKeyValueListUnsafe;
+import "raya:_compact_hash" show createMapFromKeyValueListUnsafe;
 
-import "dart:_internal"
+import "raya:_internal"
     show
         allocateOneByteString,
         allocateTwoByteString,
@@ -17,7 +17,7 @@ import "dart:_internal"
         writeIntoTwoByteString,
         createOneByteStringFromCharacters;
 
-import "dart:typed_data" show Uint8List, Uint16List;
+import "raya:typed_data" show Uint8List, Uint16List;
 
 /// This patch library has no additional parts.
 

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:async/async.dart';
 import 'package:dwds/src/config/tool_configuration.dart';
@@ -212,7 +212,7 @@ abstract class AppInspector {
   Iterable<String> _userLibraryUris(Iterable<LibraryRef> libraries) {
     return libraries
         .map((library) => library.uri ?? '')
-        .where((uri) => uri.isNotEmpty && !uri.startsWith('dart:'));
+        .where((uri) => uri.isNotEmpty && !uri.startsWith('raya:'));
   }
 
   /// Look up the script by id in an isolate.

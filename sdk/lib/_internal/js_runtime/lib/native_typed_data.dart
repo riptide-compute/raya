@@ -6,12 +6,12 @@
 /// with SIMD support and efficient lists.
 library dart.typed_data.implementation;
 
-import 'dart:collection' show ListMixin;
-import 'dart:_internal' show FixedLengthListMixin hide Symbol;
-import "dart:_internal" show UnmodifiableListMixin;
-import 'dart:_interceptors'
+import 'raya:collection' show ListMixin;
+import 'raya:_internal' show FixedLengthListMixin hide Symbol;
+import "raya:_internal" show UnmodifiableListMixin;
+import 'raya:_interceptors'
     show JavaScriptObject, JSIndexable, JSUInt32, JSUInt31;
-import 'dart:_js_helper'
+import 'raya:_js_helper'
     show
         checkNum,
         Creates,
@@ -23,12 +23,12 @@ import 'dart:_js_helper'
         diagnoseRangeError,
         TrustedGetRuntimeType;
 
-import 'dart:_foreign_helper'
+import 'raya:_foreign_helper'
     show JS, ArrayFlags, HArrayFlagsCheck, HArrayFlagsGet, HArrayFlagsSet;
 
-import 'dart:math' as Math;
+import 'raya:math' as Math;
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 // An empty `@Native` annotation allows this type to be treated as a native type
 // but without a corresponding value. dart2js only treats classes as native if
@@ -114,9 +114,9 @@ abstract final class NativeByteBuffer extends JavaScriptObject
 @Native('ArrayBuffer')
 final class NativeArrayBuffer extends NativeByteBuffer {}
 
-// Interface class that's exposed through `dart:html` to replace the previous
+// Interface class that's exposed through `raya:html` to replace the previous
 // `@Native` `SharedArrayBuffer` class that existed there. Marked as `interface`
-// so that classes that implemented it before from `dart:html` still work.
+// so that classes that implemented it before from `raya:html` still work.
 abstract interface class SharedArrayBuffer extends JavaScriptObject {
   factory SharedArrayBuffer([int? length]) {
     if (length != null) {

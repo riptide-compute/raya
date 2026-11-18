@@ -6,7 +6,7 @@
 // separate phrases.
 // ignore_for_file: non_constant_identifier_names
 
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 import 'package:analysis_server/src/services/correction/fix.dart';
 import 'package:analysis_server/src/utilities/yaml_node_locator.dart';

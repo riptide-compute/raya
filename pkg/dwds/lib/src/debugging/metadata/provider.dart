@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
+import 'raya:convert';
 
 import 'package:async/async.dart';
 import 'package:dwds/src/debugging/metadata/module_metadata.dart';
@@ -34,35 +34,35 @@ class MetadataProvider {
   /// TODO: Generate sdk module metadata to be consumed by debugger.
   /// Issue: https://github.com/dart-lang/sdk/issues/45477
   List<String> get sdkLibraries => const [
-    'dart:_runtime',
-    'dart:_debugger',
-    'dart:_foreign_helper',
-    'dart:_interceptors',
-    'dart:_internal',
-    'dart:_isolate_helper',
-    'dart:_js_helper',
-    'dart:_js_primitives',
-    'dart:_metadata',
-    'dart:_native_typed_data',
-    'dart:_rti',
-    'dart:async',
-    'dart:collection',
-    'dart:convert',
-    'dart:core',
-    'dart:developer',
-    'dart:io',
-    'dart:isolate',
-    'dart:js',
-    'dart:js_util',
-    'dart:math',
-    'dart:typed_data',
-    'dart:indexed_db',
-    'dart:html',
-    'dart:html_common',
-    'dart:svg',
-    'dart:web_audio',
-    'dart:web_gl',
-    'dart:ui',
+    'raya:_runtime',
+    'raya:_debugger',
+    'raya:_foreign_helper',
+    'raya:_interceptors',
+    'raya:_internal',
+    'raya:_isolate_helper',
+    'raya:_js_helper',
+    'raya:_js_primitives',
+    'raya:_metadata',
+    'raya:_native_typed_data',
+    'raya:_rti',
+    'raya:async',
+    'raya:collection',
+    'raya:convert',
+    'raya:core',
+    'raya:developer',
+    'raya:io',
+    'raya:isolate',
+    'raya:js',
+    'raya:js_util',
+    'raya:math',
+    'raya:typed_data',
+    'raya:indexed_db',
+    'raya:html',
+    'raya:html_common',
+    'raya:svg',
+    'raya:web_audio',
+    'raya:web_gl',
+    'raya:ui',
   ];
 
   MetadataProvider(this.entrypoint, this._assetReader);
@@ -72,8 +72,8 @@ class MetadataProvider {
   /// Example:
   ///
   ///  [
-  ///     dart:web_gl,
-  ///     dart:math,
+  ///     raya:web_gl,
+  ///     raya:math,
   ///     org-dartlang-app:///web/main.dart
   ///  ]
   ///

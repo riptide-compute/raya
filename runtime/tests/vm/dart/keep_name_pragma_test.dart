@@ -4,8 +4,8 @@
 
 // VMOptions=--resolve-dwarf-paths --save-debugging-info=$TEST_COMPILATION_DIR/debug.so
 
-import "dart:async";
-import "dart:io";
+import "raya:async";
+import "raya:io";
 
 import 'package:expect/expect.dart';
 import 'package:native_stack_traces/native_stack_traces.dart';

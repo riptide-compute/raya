@@ -13,7 +13,7 @@ library;
 //       ^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension type foo(core::int _x) {
   abstract extension-type-member representation-field get _x() → core::int;

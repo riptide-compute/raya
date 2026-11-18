@@ -1,7 +1,7 @@
 library;
 import self as self;
 
-import "dart:test";
+import "raya:test";
 
 static method main() → dynamic
   ;
@@ -10,10 +10,10 @@ static method test() → dynamic
 
 library;
 import self as self2;
-import "dart:core" as core;
-import "dart:_internal" as _in;
+import "raya:core" as core;
+import "raya:_internal" as _in;
 
-import "dart:_internal";
+import "raya:_internal";
 
 class Bound extends core::Object {
   synthetic constructor •() → self2::Bound

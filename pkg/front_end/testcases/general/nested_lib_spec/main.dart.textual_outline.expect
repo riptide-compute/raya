@@ -1,15 +1,15 @@
-import 'dart:test';
+import 'raya:test';
 
-import 'dart:extra';
+import 'raya:extra';
 
-import 'dart:sub';
+import 'raya:sub';
 
-import 'dart:sub2';
+import 'raya:sub2';
 
-import 'dart:super1';
+import 'raya:super1';
 
-import 'dart:super2';
+import 'raya:super2';
 
-import 'dart:common';
+import 'raya:common';
 
 main() {}

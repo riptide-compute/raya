@@ -10,7 +10,7 @@
 @symbol
 library test.typedef_metadata_test;
 
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 import 'metadata_test.dart';
 

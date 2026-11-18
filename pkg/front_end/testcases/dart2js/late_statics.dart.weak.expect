@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "late_statics_lib.dart" as lat;
 additionalExports = (lat::a,
   lat::a,
@@ -73,7 +73,7 @@ static method testInitializedFinalTopLevelField() → void {
 
 library;
 import self as lat;
-import "dart:core" as core;
+import "raya:core" as core;
 
 late static field core::int a;
 late static final [setter] field core::int b;

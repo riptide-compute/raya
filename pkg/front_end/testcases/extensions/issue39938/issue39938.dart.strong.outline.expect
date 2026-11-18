@@ -10,7 +10,7 @@ static method expect(dynamic expected, dynamic actual) → dynamic
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension Extension on core::bool {
   operator + = self2::Extension|+;

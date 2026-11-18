@@ -7,7 +7,7 @@
 /// and which symbols decreased in size.
 library;
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:args/command_runner.dart';
 

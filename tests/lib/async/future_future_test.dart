@@ -8,7 +8,7 @@
 // This essentially checks that `FutureOr<X>` is treated correctly depending
 // on what `X` is.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/async_helper.dart';
 import "package:expect/expect.dart";

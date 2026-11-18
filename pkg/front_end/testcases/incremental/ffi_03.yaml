@@ -9,7 +9,7 @@ worlds:
   - entry: main.dart
     sources:
       main.dart: |
-        import 'dart:ffi';
+        import 'raya:ffi';
         import 'lib.dart';
         import 'lib2.dart';
         class Foo implements Bar {
@@ -73,7 +73,7 @@ worlds:
       - lib2.dart
     sources:
       main.dart: |
-        import 'dart:ffi';
+        import 'raya:ffi';
         import 'lib.dart';
         import 'lib2.dart';
         class Foo implements Bar {

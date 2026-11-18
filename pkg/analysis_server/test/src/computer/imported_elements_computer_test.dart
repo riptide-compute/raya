@@ -53,7 +53,7 @@ class ImportedElementsComputerTest extends AbstractContextTest {
 
   Future<void> test_dartAsync_noPrefix() async {
     var content = '''
-import 'dart:async';
+import 'raya:async';
 printer() {
   [!Future<String> f = null;!]
   print(await f);
@@ -68,7 +68,7 @@ printer() {
 
   Future<void> test_dartAsync_prefix() async {
     var content = '''
-import 'dart:async' as a;
+import 'raya:async' as a;
 printer() {
   [!a.Future<String> f = null;!]
   print(await f);
@@ -96,7 +96,7 @@ blankLine() {
 
   Future<void> test_dartCore_prefix() async {
     var content = '''
-import 'dart:core' as core;
+import 'raya:core' as core;
 blankLine() {
   [!core.String s = '';!]
   print(s);
@@ -110,7 +110,7 @@ blankLine() {
 
   Future<void> test_dartMath_noPrefix() async {
     var content = '''
-import 'dart:math';
+import 'raya:math';
 bool randomBool() {
   Random r = [!new Random();!]
   return r.nextBool();
@@ -124,7 +124,7 @@ bool randomBool() {
 
   Future<void> test_import_simple() async {
     var content = '''
-[!import 'dart:math';!]
+[!import 'raya:math';!]
 bool randomBool() {
   Random r = new Random();
   return r.nextBool();
@@ -136,7 +136,7 @@ bool randomBool() {
 
   Future<void> test_import_simple_show() async {
     var content = '''
-[!import 'dart:math' show Random;!]
+[!import 'raya:math' show Random;!]
 bool randomBool() {
   Random r = new Random();
   return r.nextBool();
@@ -148,7 +148,7 @@ bool randomBool() {
 
   Future<void> test_multiple() async {
     var content = '''
-import 'dart:math';
+import 'raya:math';
 
 [!
 void f() {
@@ -454,7 +454,7 @@ blankLine() {
   Future<void> test_wholeFile_withImports() async {
     var content = '''
 [!
-import 'dart:math';
+import 'raya:math';
 bool randomBool() {
   Random r = new Random();
   return r.nextBool();

@@ -6,10 +6,10 @@
 // valid ones are those that <: `JavaScriptObject` and users can reference,
 // which end up only being the types in the SDK web libraries.
 
-import 'dart:html';
-import 'dart:js_interop';
-import 'dart:svg';
-import 'dart:typed_data';
+import 'raya:html';
+import 'raya:js_interop';
+import 'raya:svg';
+import 'raya:typed_data';
 
 @JS()
 external void documentTest(Document _);

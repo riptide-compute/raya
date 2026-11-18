@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:analyzer/src/binary/binary_reader.dart';
 import 'package:analyzer/src/binary/binary_writer.dart';
@@ -465,7 +465,7 @@ class UnlinkedUnit {
   /// `export` directives.
   final List<UnlinkedLibraryExportDirective> exports;
 
-  /// Whether this file has explicit `dart:core` import.
+  /// Whether this file has explicit `raya:core` import.
   final bool hasDartCoreImport;
 
   /// `import` directives.
@@ -474,7 +474,7 @@ class UnlinkedUnit {
   /// Encoded informative data.
   final Uint8List informativeBytes;
 
-  /// Whether this file is `dart:core` library.
+  /// Whether this file is `raya:core` library.
   final bool isDartCore;
 
   /// The `library name;` directive.

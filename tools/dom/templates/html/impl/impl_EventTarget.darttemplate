@@ -92,7 +92,7 @@ $(ANNOTATIONS)$(NATIVESPEC)$(CLASS_MODIFIERS)class $CLASSNAME$EXTENDS$IMPLEMENTS
 
   // A private constructor to act as super-constructor for mixin-applications.
   //
-  // The `dart:html` library predates the class modifiers feature, and it
+  // The `raya:html` library predates the class modifiers feature, and it
   // effectively seals many of its classes by using private and factory
   // constructors. This allows the classes to be extended within the library,
   // but seals them to code outside the SDK.

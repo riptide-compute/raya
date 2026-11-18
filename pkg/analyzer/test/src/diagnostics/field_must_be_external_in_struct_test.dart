@@ -16,7 +16,7 @@ main() {
 class FieldMustBeExternalInStructTest extends PubPackageResolutionTest {
   test_struct() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class A extends Struct {
   @Int16()
@@ -29,7 +29,7 @@ final class A extends Struct {
 
   test_union() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class A extends Union {
   @Int16()

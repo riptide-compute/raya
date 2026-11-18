@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_foreign_helper' show JS;
-import 'dart:_internal' show patch;
-import 'dart:_js_helper' show checkInt, Primitives;
+import 'raya:_foreign_helper' show JS;
+import 'raya:_internal' show patch;
+import 'raya:_js_helper' show checkInt, Primitives;
 
 // Patch for DateTime implementation.
 @patch

@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:ffi';
-import 'dart:io' show Platform;
+import 'raya:ffi';
+import 'raya:io' show Platform;
 
 import 'package:ffi/ffi.dart';
 

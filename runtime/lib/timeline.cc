@@ -13,7 +13,7 @@
 
 namespace dart {
 
-// Native implementations for the dart:developer library.
+// Native implementations for the raya:developer library.
 
 DEFINE_NATIVE_ENTRY(Timeline_getNextTaskId, 0, 0) {
 #if !defined(SUPPORT_TIMELINE)

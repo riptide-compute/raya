@@ -11,7 +11,7 @@ library;
 //         ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method fn(wildcard dynamic _#wc0#formal, wildcard dynamic _#wc1#formal) → void {
   core::print(invalid-expression "pkg/front_end/testcases/wildcard_variables/top_level_function_no_collision.dart:6:9: Error: Undefined name '_'.

@@ -4,7 +4,7 @@
 
 // Regression test for issue 35341.
 
-import "dart:async";
+import "raya:async";
 
 @pragma('dart2js:disableFinal')
 void main() {

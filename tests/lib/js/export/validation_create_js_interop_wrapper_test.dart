@@ -4,7 +4,7 @@
 
 // Tests uses of `@JSExport` and `createJSInteropWrapper`.
 
-import 'dart:js_interop';
+import 'raya:js_interop';
 
 import 'validation_lib.dart';
 

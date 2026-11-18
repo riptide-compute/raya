@@ -56,7 +56,7 @@ library;
 //                    ^
 //
 // pkg/front_end/testcases/constructor_tearoffs/callable_instantiation.dart:72:20: Error: The static type of the explicit instantiation operand must be a generic function type but is 'Function'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 // Try changing the operand or remove the type arguments.
 // var topLevel13 = f3<int>; // error
 //                    ^
@@ -130,15 +130,15 @@ library;
 //     ^
 //
 // pkg/front_end/testcases/constructor_tearoffs/callable_instantiation.dart:43:5: Error: The static type of the explicit instantiation operand must be a generic function type but is 'Function'.
-//  - 'Function' is from 'dart:core'.
+//  - 'Function' is from 'raya:core'.
 // Try changing the operand or remove the type arguments.
 //   f3<int>; // error
 //     ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
-import "dart:async";
+import "raya:async";
 
 class Class extends core::Object {
   synthetic constructor •() → self::Class
@@ -230,7 +230,7 @@ Try changing the operand or remove the type arguments.
 var topLevel12 = f2<int>; // error
                    ^";
 static field invalid-type topLevel13 = invalid-expression "pkg/front_end/testcases/constructor_tearoffs/callable_instantiation.dart:72:20: Error: The static type of the explicit instantiation operand must be a generic function type but is 'Function'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
 Try changing the operand or remove the type arguments.
 var topLevel13 = f3<int>; // error
                    ^";
@@ -297,7 +297,7 @@ Try changing the operand or remove the type arguments.
   f2<int>; // error
     ^";
   invalid-expression "pkg/front_end/testcases/constructor_tearoffs/callable_instantiation.dart:43:5: Error: The static type of the explicit instantiation operand must be a generic function type but is 'Function'.
- - 'Function' is from 'dart:core'.
+ - 'Function' is from 'raya:core'.
 Try changing the operand or remove the type arguments.
   f3<int>; // error
     ^";

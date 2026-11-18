@@ -22,7 +22,7 @@ namespace dart {
 ISOLATE_UNIT_TEST_CASE(IRTest_TypedDataAOT_Inlining) {
   const char* kScript =
       R"(
-      import 'dart:typed_data';
+      import 'raya:typed_data';
 
       foo(Uint8List list, int from) {
         if (from >= list.length) {
@@ -74,7 +74,7 @@ ISOLATE_UNIT_TEST_CASE(IRTest_TypedDataAOT_Inlining) {
 ISOLATE_UNIT_TEST_CASE(IRTest_TypedDataAOT_FunctionalGetSet) {
   const char* kTemplate =
       R"(
-      import 'dart:typed_data';
+      import 'raya:typed_data';
 
       void reverse%s(%s list) {
         final length = list.length;
@@ -176,7 +176,7 @@ ISOLATE_UNIT_TEST_CASE(IRTest_TypedDataAOT_FunctionalGetSet) {
 ISOLATE_UNIT_TEST_CASE(IRTest_TypedDataAOT_FunctionalIndexError) {
   const char* kTemplate =
       R"(
-      import 'dart:typed_data';
+      import 'raya:typed_data';
       void set%s(%s list, int index, %s value) {
         list[index] = value;
       }

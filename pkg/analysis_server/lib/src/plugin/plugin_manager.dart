@@ -6,9 +6,9 @@
 /// @docImport 'package:analysis_server/src/plugin/plugin_watcher.dart';
 library;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io' show ProcessResult;
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io' show ProcessResult;
 
 import 'package:analysis_server/src/analytics/percentile_calculator.dart';
 import 'package:analysis_server/src/plugin/notification_manager.dart';

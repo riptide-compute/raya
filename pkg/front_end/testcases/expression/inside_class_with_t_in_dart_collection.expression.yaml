@@ -4,6 +4,6 @@
 
 sources: |
   main() {}
-position: "dart:collection#LinkedList"
+position: "raya:collection#LinkedList"
 expression: |
   first

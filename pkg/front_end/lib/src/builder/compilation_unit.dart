@@ -37,14 +37,14 @@ sealed class CompilationUnit {
   /// Returns the import uri for the compilation unit.
   ///
   /// This is the canonical uri for the compilation unit, for instance
-  /// 'dart:core'.
+  /// 'raya:core'.
   Uri get importUri;
 
   Uri get fileUri;
 
   bool get isSynthetic;
 
-  /// If false, the library is not supported through the 'dart.library.*' value
+  /// If false, the library is not supported through the 'raya.library.*' value
   /// used in conditional imports and `bool.fromEnvironment` constants.
   bool get conditionalImportSupported;
 

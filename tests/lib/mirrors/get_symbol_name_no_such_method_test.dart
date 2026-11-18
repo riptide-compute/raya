@@ -5,7 +5,7 @@
 /// Test that MirrorSystem.getName works correctly on symbols returned from
 /// Invocation.memberName.  This is especially relevant when minifying.
 
-import 'dart:mirrors' show MirrorSystem;
+import 'raya:mirrors' show MirrorSystem;
 
 class Foo {
   String noSuchMethod(Invocation invocation) {

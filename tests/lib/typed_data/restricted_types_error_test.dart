@@ -7,7 +7,7 @@
 // should be left at 2.19.
 // @dart=2.19
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 abstract class CEByteBuffer extends ByteBuffer {}
 //             ^

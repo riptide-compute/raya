@@ -1,7 +1,7 @@
 library;
 import self as self;
 
-import "dart:test";
+import "raya:test";
 
 static method main() → dynamic
   ;
@@ -47,12 +47,12 @@ library;
 // ^
 //
 import self as self2;
-import "dart:_internal" as _in;
-import "dart:core" as core;
+import "raya:_internal" as _in;
+import "raya:core" as core;
 
 import "org-dartlang-malformed-uri:?%3Aa";
 export "org-dartlang-malformed-uri:?%3Ab";
-import "dart:_internal";
+import "raya:_internal";
 import "org-dartlang-malformed-uri:?%3Ac";
 export "org-dartlang-malformed-uri:?%3Ad";
 

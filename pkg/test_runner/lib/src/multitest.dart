@@ -68,7 +68,7 @@
 /// ```
 library;
 
-import "dart:io";
+import "raya:io";
 
 import "path.dart";
 import "test_file.dart";
@@ -300,7 +300,7 @@ Set<String> _findAllRelativeImports(Path topLibrary) {
     r'^(?:@.*\s+)?' // Allow for a meta-data annotation.
     r'(?:import|part)\s+'
     r'''["']'''
-    r'(?!dart:|dart-ext:|data:|package:|/)' // Look-ahead: not in package.
+    r'(?!raya:|dart-ext:|data:|package:|/)' // Look-ahead: not in package.
     r'([^]*?)' // The path to the imported file.
     r'''["']''',
   );

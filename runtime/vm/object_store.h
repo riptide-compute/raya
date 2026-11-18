@@ -37,10 +37,10 @@ class ObjectPointerVisitor;
 // RW - needs getter and setter
 // ARW_RELAXED - needs getter and setter with relaxed atomic access
 // ARW_AR - needs getter and setter with acq/rel atomic access
-// LAZY_CORE - needs lazy init getter for a "dart:core" member
-// LAZY_ASYNC - needs lazy init getter for a "dart:async" member
-// LAZY_ISOLATE - needs lazy init getter for a "dart:isolate" member
-// LAZY_INTERNAL - needs lazy init getter for a "dart:_internal" member
+// LAZY_CORE - needs lazy init getter for a "raya:core" member
+// LAZY_ASYNC - needs lazy init getter for a "raya:async" member
+// LAZY_ISOLATE - needs lazy init getter for a "raya:isolate" member
+// LAZY_INTERNAL - needs lazy init getter for a "raya:_internal" member
 #define OBJECT_STORE_FIELD_LIST(R_, RW, ARW_RELAXED, ARW_AR, LAZY_CORE,        \
                                 LAZY_ASYNC, LAZY_ISOLATE, LAZY_INTERNAL,       \
                                 LAZY_FFI)                                      \

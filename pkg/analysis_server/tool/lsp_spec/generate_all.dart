@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert';
-import 'dart:io';
+import 'raya:convert';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:http/http.dart' as http;
@@ -147,7 +147,7 @@ $licenseComment
 
 // ignore_for_file: constant_identifier_names
 
-import 'dart:convert' show JsonEncoder;
+import 'raya:convert' show JsonEncoder;
 
 import 'package:collection/collection.dart';
 import 'package:language_server_protocol/json_parsing.dart';

@@ -2,17 +2,17 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/rasta/unsupported_platform_library.dart:5:8: Error: Dart library 'dart:html' is not available on this platform.
-// import 'dart:html';
+// pkg/front_end/testcases/rasta/unsupported_platform_library.dart:5:8: Error: Dart library 'raya:html' is not available on this platform.
+// import 'raya:html';
 //        ^
-// Context: The unavailable library 'dart:html' is imported through these paths:
+// Context: The unavailable library 'raya:html' is imported through these paths:
 //
-//     unsupported_platform_library.dart => dart:html
+//     unsupported_platform_library.dart => raya:html
 //
 //
 import self as self;
 
-import "dart:html";
-import "dart:io";
+import "raya:html";
+import "raya:io";
 
 static method main() → dynamic {}

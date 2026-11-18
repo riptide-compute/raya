@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///typedef_from_dill_lib.dart";
 
@@ -11,6 +11,6 @@ static method main() → void {
 
 library;
 import self as self2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef Foo = <R extends core::Object? = dynamic>(() → R%) → R%;

@@ -39,7 +39,7 @@ Category? parseCategory(String name) {
   }
 }
 
-/// Mapping of "dart:" library name (e.g. "core") to information about that
+/// Mapping of "raya:" library name (e.g. "core") to information about that
 /// library.
 const Map<String, LibraryInfo> libraries = const {
   'async': const LibraryInfo(
@@ -344,7 +344,7 @@ const Map<String, LibraryInfo> libraries = const {
   ),
 };
 
-/// Information about a "dart:" library.
+/// Information about a "raya:" library.
 class LibraryInfo {
   /// Path to the library's *.dart file relative to this file.
   final String path;

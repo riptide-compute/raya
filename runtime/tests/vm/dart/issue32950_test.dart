@@ -1,5 +1,5 @@
-import 'dart:isolate';
-import 'dart:io';
+import 'raya:isolate';
+import 'raya:io';
 
 import 'package:path/path.dart' as p;
 

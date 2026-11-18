@@ -9,7 +9,7 @@
 // result in incorrect IL.
 
 import "package:expect/expect.dart";
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 class Foo {
   bar() {

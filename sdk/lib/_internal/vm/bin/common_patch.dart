@@ -3,13 +3,13 @@
 // BSD-style license that can be found in the LICENSE file.
 
 /// Note: the VM concatenates all patch files into a single patch file. This
-/// file is the first patch in "dart:io" which contains all the imports used by
+/// file is the first patch in "raya:io" which contains all the imports used by
 /// patches of that library. We plan to change this when we have a shared front
 /// end and simply use parts.
 
-import "dart:_internal" show VMLibraryHooks, patch, ClassID;
+import "raya:_internal" show VMLibraryHooks, patch, ClassID;
 
-import "dart:async"
+import "raya:async"
     show
         Completer,
         Future,
@@ -22,21 +22,21 @@ import "dart:async"
         Zone,
         scheduleMicrotask;
 
-import "dart:collection" show HashMap, Queue;
+import "raya:collection" show HashMap, Queue;
 
-import "dart:convert" show Encoding, utf8;
+import "raya:convert" show Encoding, utf8;
 
-import "dart:developer" show registerExtension;
+import "raya:developer" show registerExtension;
 
-import "dart:isolate" show RawReceivePort, ReceivePort, SendPort;
+import "raya:isolate" show RawReceivePort, ReceivePort, SendPort;
 
-import "dart:ffi" as ffi;
+import "raya:ffi" as ffi;
 
-import "dart:math" show min;
+import "raya:math" show min;
 
-import "dart:nativewrappers" show NativeFieldWrapperClass1;
+import "raya:nativewrappers" show NativeFieldWrapperClass1;
 
-import "dart:typed_data" show Uint8List, BytesBuilder;
+import "raya:typed_data" show Uint8List, BytesBuilder;
 
 /// These are the additional parts of this patch library:
 part "directory_patch.dart";

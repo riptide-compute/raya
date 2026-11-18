@@ -7,7 +7,7 @@ library;
 //                                                   ^
 //
 // pkg/front_end/testcases/general/constants/const_collections.dart:25:51: Error: Unexpected type 'Map<String, String>' of a spread.  Expected 'dynamic' or an Iterable.
-//  - 'Map' is from 'dart:core'.
+//  - 'Map' is from 'raya:core'.
 // const List<String> barWithMapSpread = [...foo, ...quux];
 //                                                   ^
 //
@@ -37,9 +37,9 @@ library;
 //                                              ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
-import "dart:collection";
+import "raya:collection";
 
 class ConstIterable extends core::Iterable<core::int> /*hasConstConstructor*/  {
   const constructor •() → self::ConstIterable
@@ -141,7 +141,7 @@ const List<String> barWithIntSpread = [...foo, ...fortyTwo];
                                                   ^"];
 static const field core::List<core::String> barWithIntDynamicSpread = self::foo + self::fortyTwoAsDynamic as{TypeError,ForDynamic} core::Iterable<dynamic>;
 static const field core::List<core::String> barWithMapSpread = self::foo + const <core::String>[invalid-expression "pkg/front_end/testcases/general/constants/const_collections.dart:25:51: Error: Unexpected type 'Map<String, String>' of a spread.  Expected 'dynamic' or an Iterable.
- - 'Map' is from 'dart:core'.
+ - 'Map' is from 'raya:core'.
 const List<String> barWithMapSpread = [...foo, ...quux];
                                                   ^"];
 static const field core::List<core::String> barWithCustomIterableSpread1 = self::bar + const self::CustomIterable::•();

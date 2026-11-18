@@ -5,6 +5,6 @@
 import 'package:expect/expect.dart';
 
 void main() async {
-  const bool isDart2Wasm = bool.fromEnvironment('dart.tool.dart2wasm');
+  const bool isDart2Wasm = bool.fromEnvironment('raya.tool.dart2wasm');
   Expect.isTrue(isDart2Wasm);
 }

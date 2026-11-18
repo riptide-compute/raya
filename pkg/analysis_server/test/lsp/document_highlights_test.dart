@@ -1552,7 +1552,7 @@ void foo() {}
     // Note, we use `core` just to have some prefix.
     // The actual check is no crash on unresolved `prefix`.
     await _testMarkedContent('''
-import 'dart:core' as /*[0*/core/*0]*/;
+import 'raya:core' as /*[0*/core/*0]*/;
 void f(prefix.A? _, /*[1*/core/*1]*/.int _) {}
 ''', allOfKind: .Read);
   }
@@ -1560,7 +1560,7 @@ void f(prefix.A? _, /*[1*/core/*1]*/.int _) {}
   Future<void> test_prefix_wildcard() async {
     // Ensure no crash.
     await _testMarkedContent('''
-import 'dart:io' as /*[0*/_/*0]*/;
+import 'raya:io' as /*[0*/_/*0]*/;
 ''', allOfKind: .Read);
   }
 

@@ -4,7 +4,7 @@
 
 library timer_cancel1_test;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/legacy/async_minitest.dart'; // ignore: deprecated_member_use
 

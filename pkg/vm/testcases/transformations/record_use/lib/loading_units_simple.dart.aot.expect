@@ -1,6 +1,6 @@
 library #lib;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "package:meta/meta.dart" as meta;
 import "package:record_use_test/loading_units_simple_helper.dart" as loa;
 

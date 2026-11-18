@@ -4,7 +4,7 @@
 
 // Test compile time error for factories with parameterized types.
 
-import "dart:collection";
+import "raya:collection";
 
 abstract class A<T> {
   factory A.create() = AFactory<T>.create;

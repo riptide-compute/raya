@@ -4,7 +4,7 @@ library test;
 //
 // pkg/front_end/testcases/inference/constructors_inference_f_bounded.dart:18:65: Error: Inferred type argument 'Cloneable<Object?>' doesn't conform to the bound 'Cloneable<T>' of the type variable 'T' on 'Pair'.
 //  - 'Cloneable' is from 'pkg/front_end/testcases/inference/constructors_inference_f_bounded.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 //   final x = new /*error:COULD_NOT_INFER,error:COULD_NOT_INFER*/ Pair._();
 //                                                                 ^
@@ -14,7 +14,7 @@ library test;
 //
 // pkg/front_end/testcases/inference/constructors_inference_f_bounded.dart:18:65: Error: Inferred type argument 'Cloneable<Object?>' doesn't conform to the bound 'Cloneable<U>' of the type variable 'U' on 'Pair'.
 //  - 'Cloneable' is from 'pkg/front_end/testcases/inference/constructors_inference_f_bounded.dart'.
-//  - 'Object' is from 'dart:core'.
+//  - 'Object' is from 'raya:core'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 //   final x = new /*error:COULD_NOT_INFER,error:COULD_NOT_INFER*/ Pair._();
 //                                                                 ^
@@ -23,7 +23,7 @@ library test;
 //                                    ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Cloneable<T extends core::Object? = dynamic> extends core::Object {
   synthetic constructor •() → self::Cloneable<self::Cloneable::T%>

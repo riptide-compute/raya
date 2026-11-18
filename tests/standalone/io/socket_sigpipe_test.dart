@@ -6,10 +6,10 @@
 //
 // OtherResources=socket_sigpipe_test_server.dart
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:ffi';
-import 'dart:io';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:ffi';
+import 'raya:io';
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

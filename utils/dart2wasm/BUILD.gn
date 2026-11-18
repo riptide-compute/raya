@@ -56,7 +56,7 @@ compile_platform("dart2wasm_platform") {
 
   args = [
     "--target=dart2wasm",
-    "dart:core",
+    "raya:core",
   ]
 }
 
@@ -72,8 +72,8 @@ compile_platform("dart2wasm_js_compatibility_platform") {
 
   args = [
     "--target=dart2wasm_js_compatibility",
-    "-Ddart.wasm.js_compatibility=true",
-    "dart:core",
+    "-Draya.wasm.js_compatibility=true",
+    "raya:core",
   ]
 }
 
@@ -89,7 +89,7 @@ compile_platform("dart2wasm_standalone_platform") {
 
   args = [
     "--target=dart2wasm_standalone",
-    "dart:core",
+    "raya:core",
   ]
 }
 

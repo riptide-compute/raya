@@ -14,7 +14,7 @@ library;
 //                     ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class B<T extends core::Object? = dynamic> extends self::C<self::B::T%> {
   constructor •() → self::B<self::B::T%>

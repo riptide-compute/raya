@@ -6,8 +6,8 @@
 // `Isolate.spawn` with an explicitly passed package_config.json path and
 // passing the helper as data uri rather than a path to the source file.
 
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'helpers.dart';
 

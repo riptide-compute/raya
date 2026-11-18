@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "main_lib.dart" as mai;
 
 import "org-dartlang-testcase:///main_lib.dart";
@@ -141,7 +141,7 @@ static method main() → void {
 
 library;
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class C extends core::_Enum /*isEnum*/  {
   enum-element static const field mai::C a = #C12;

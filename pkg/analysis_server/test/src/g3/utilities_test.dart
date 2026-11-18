@@ -48,15 +48,15 @@ var x
   group('organize imports', () {
     test('pass', () {
       var contents = '''
-import 'dart:io';
-import 'dart:async';
+import 'raya:io';
+import 'raya:async';
 
 Future a;
 ''';
 
       var sortedContents = '''
-import 'dart:async';
-import 'dart:io';
+import 'raya:async';
+import 'raya:io';
 
 Future a;
 ''';
@@ -68,8 +68,8 @@ Future a;
 
     test('fail', () {
       var contents = '''
-import 'dart:io'
-import 'dart:async';
+import 'raya:io'
+import 'raya:async';
 
 Future a;
 ''';
@@ -84,8 +84,8 @@ Future a;
 
 // ignore_for_file: unused_imports
 
-import 'dart:io';
-import 'dart:async' as async;
+import 'raya:io';
+import 'raya:async' as async;
 
 Future a;
 ''';
@@ -96,8 +96,8 @@ Future a;
 
 // ignore_for_file: unused_imports
 
-import 'dart:async' as async;
-import 'dart:io';
+import 'raya:async' as async;
+import 'raya:io';
 
 Future a;
 ''';
@@ -109,16 +109,16 @@ Future a;
 
     test('remove duplicates', () {
       var contents = '''
-import 'dart:io';
-import 'dart:io';
-import 'dart:async' as async;
+import 'raya:io';
+import 'raya:io';
+import 'raya:async' as async;
 
 Future a;
 ''';
 
       var sortedContents = '''
-import 'dart:async' as async;
-import 'dart:io';
+import 'raya:async' as async;
+import 'raya:io';
 
 Future a;
 ''';
@@ -130,7 +130,7 @@ Future a;
 
     test('with prefix', () {
       var contents = '''
-import 'dart:io';
+import 'raya:io';
 import 'package:a.b/c.dart';
 import 'package:a.b/c.dart' deferred as a;
 
@@ -138,7 +138,7 @@ Future a;
 ''';
 
       var sortedContents = '''
-import 'dart:io';
+import 'raya:io';
 
 import 'package:a.b/c.dart' deferred as a;
 import 'package:a.b/c.dart';
@@ -153,7 +153,7 @@ Future a;
 
     test('with prefix unchanged', () {
       var contents = '''
-import 'dart:io';
+import 'raya:io';
 import 'package:a.b/c.dart' deferred as a;
 import 'package:a.b/c.dart';
 
@@ -161,7 +161,7 @@ Future a;
 ''';
 
       var sortedContents = '''
-import 'dart:io';
+import 'raya:io';
 
 import 'package:a.b/c.dart' deferred as a;
 import 'package:a.b/c.dart';
@@ -176,7 +176,7 @@ Future a;
 
     test('with 2 line directive', () {
       var contents = '''
-import 'dart:io';
+import 'raya:io';
 import 'package:a.b/c.dart' as a;
 import 'package:a.b/c.dart' 
   hide Hello;
@@ -185,7 +185,7 @@ Future a;
 ''';
 
       var sortedContents = '''
-import 'dart:io';
+import 'raya:io';
 
 import 'package:a.b/c.dart' 
   hide Hello;

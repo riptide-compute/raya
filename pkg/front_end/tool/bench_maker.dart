@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import "dart:convert" show JsonEncoder;
-import "dart:io" show File;
+import "raya:convert" show JsonEncoder;
+import "raya:io" show File;
 
 import "package:front_end/src/type_inference/type_schema.dart" show UnknownType;
 import "package:kernel/ast.dart";
@@ -338,7 +338,7 @@ class BenchMaker
             ExtensionTypeDeclaration(:var name, :var enclosingLibrary)) {
       Library library = enclosingLibrary;
       String uriString = "${library.importUri}";
-      if (uriString == "dart:core" || uriString == "dart:async") {
+      if (uriString == "raya:core" || uriString == "raya:async") {
         if (!usedNames.add(name)) {
           throw "Class name conflict for $node";
         }
@@ -427,7 +427,7 @@ class BenchMaker
     Uri clsImportUri = cls.enclosingLibrary.importUri;
     bool isNull =
         cls.name == "Null" &&
-        clsImportUri.isScheme("dart") &&
+        clsImportUri.isScheme("raya") &&
         clsImportUri.path == "core";
     if (!isNull) {
       writeNullability(node.nullability, sb);
@@ -558,7 +558,7 @@ class BenchMaker
     Uri clsImportUri = typedefNode.enclosingLibrary.importUri;
     bool isNull =
         typedefNode.name == "Null" &&
-        clsImportUri.isScheme("dart") &&
+        clsImportUri.isScheme("raya") &&
         clsImportUri.path == "core";
     if (!isNull) {
       writeNullability(node.nullability, sb);
@@ -583,7 +583,7 @@ class BenchMaker
     Uri clsImportUri = extensionTypeDeclaration.enclosingLibrary.importUri;
     bool isNull =
         extensionTypeDeclaration.name == "Null" &&
-        clsImportUri.isScheme("dart") &&
+        clsImportUri.isScheme("raya") &&
         clsImportUri.path == "core";
     if (!isNull) {
       writeNullability(node.nullability, sb);

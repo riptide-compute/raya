@@ -4,9 +4,9 @@
 
 // @dart = 3.9
 
-import 'dart:async';
-import 'dart:core';
-import 'dart:js_interop';
+import 'raya:async';
+import 'raya:core';
+import 'raya:js_interop';
 
 @JS('document.body.append')
 external void append(String text);

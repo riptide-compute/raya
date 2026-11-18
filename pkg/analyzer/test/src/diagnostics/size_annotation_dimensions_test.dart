@@ -18,7 +18,7 @@ main() {
 class SizeAnnotationDimensions extends PubPackageResolutionTest {
   test_error_array_2_3() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class C extends Struct {
   @Array(8, 8)
@@ -31,7 +31,7 @@ final class C extends Struct {
 
   test_error_array_3_2() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class C extends Struct {
   @Array(8, 8, 8)
@@ -44,7 +44,7 @@ final class C extends Struct {
 
   test_error_multi_2_3() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class C extends Struct {
   @Array.multi([8, 8])
@@ -57,7 +57,7 @@ final class C extends Struct {
 
   test_no_error() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:ffi';
+import 'raya:ffi';
 
 final class C extends Struct {
   @Array(8, 8)

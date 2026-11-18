@@ -7,7 +7,7 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:math';
+import 'raya:math';
 
 void main() {
   var n = (2 * 0x100000000) ~/ 3;

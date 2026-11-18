@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:collection' show LinkedHashMap;
+import 'raya:collection' show LinkedHashMap;
 
 import 'package:collection/collection.dart';
 import 'package:front_end/src/api_prototype/external_effect.dart'
@@ -2046,7 +2046,7 @@ abstract class AstCodeGenerator
         targets.staticDispatchRanges;
 
     // NOTE: Keep this in sync with
-    // `dynamic_dispatchers.dart:generateNoSuchMethodCall`.
+    // `dynamic_dispatchers.raya:generateNoSuchMethodCall`.
     final bool noTarget = targetRanges.isEmpty;
     final bool directCall =
         targetRanges.length == 1 && staticDispatchRanges.length == 1;

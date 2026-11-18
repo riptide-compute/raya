@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:analysis_server/lsp_protocol/protocol.dart';
 import 'package:analysis_server/src/legacy_analysis_server.dart';
@@ -1174,8 +1174,8 @@ library foo;
 import 'package:flutter/material.dart';
 export 'package:flutter/widgets.dart';
 import '../file.dart'
-  if (dart.library.io) 'file_io.dart'
-  if (dart.library.html) 'file_html.dart';
+  if (raya.library.io) 'file_io.dart'
+  if (raya.library.html) 'file_html.dart';
 ''';
 
     var expected = [
@@ -2049,25 +2049,25 @@ bool test6 = false;
     // coming before the DIRECTIVE, which resulted in the DIRECTIVE overwriting
     // it.
     var content = '''
-import 'dart:async';
-import 'dart:async';
-import 'dart:async';
-import 'dart:async';
-import 'dart:async';
-import 'dart:async';
-import 'dart:async';
-import 'dart:async';
-import 'dart:async';
-import 'dart:async';
-import 'dart:async';
-import 'dart:async';
-import 'dart:async';
+import 'raya:async';
+import 'raya:async';
+import 'raya:async';
+import 'raya:async';
+import 'raya:async';
+import 'raya:async';
+import 'raya:async';
+import 'raya:async';
+import 'raya:async';
+import 'raya:async';
+import 'raya:async';
+import 'raya:async';
+import 'raya:async';
 ''';
 
     var expected = [
       for (var i = 0; i < 13; i++) ...[
         _Token('import', SemanticTokenTypes.keyword),
-        _Token("'dart:async'", SemanticTokenTypes.string),
+        _Token("'raya:async'", SemanticTokenTypes.string),
       ],
     ];
 

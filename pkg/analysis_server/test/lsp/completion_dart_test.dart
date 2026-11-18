@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:analysis_server/lsp_protocol/protocol.dart';
 import 'package:analysis_server/src/lsp/constants.dart';
@@ -902,7 +902,7 @@ class CompletionLabelDetailsTest extends AbstractCompletionTest {
 
   Future<void> test_combinator_function() async {
     content = '''
-import 'dart:math' show min^
+import 'raya:math' show min^
 ''';
 
     await expectLabel(
@@ -2289,7 +2289,7 @@ final a = Stri^
 
   Future<void> test_completeFunctionCalls_show() async {
     content = '''
-import 'dart:math' show mi^
+import 'raya:math' show mi^
 ''';
 
     setCompletionItemSnippetSupport();
@@ -2345,7 +2345,7 @@ void f(int a) {
 
     var file = res.singleWhere((c) => c.label == 'file.dart');
     var folder = res.singleWhere((c) => c.label == 'folder/');
-    var builtin = res.singleWhere((c) => c.label == 'dart:core');
+    var builtin = res.singleWhere((c) => c.label == 'raya:core');
     // Default capabilities include File + Module but not Folder.
     expect(file.kind, equals(CompletionItemKind.File));
     // We fall back to Module if Folder isn't supported.
@@ -2370,7 +2370,7 @@ void f(int a) {
 
     var file = res.singleWhere((c) => c.label == 'file.dart');
     var folder = res.singleWhere((c) => c.label == 'folder/');
-    var builtin = res.singleWhere((c) => c.label == 'dart:core');
+    var builtin = res.singleWhere((c) => c.label == 'raya:core');
     expect(file.kind, equals(CompletionItemKind.File));
     expect(folder.kind, equals(CompletionItemKind.Folder));
     expect(builtin.kind, equals(CompletionItemKind.Module));
@@ -2763,43 +2763,43 @@ import '^';
 
     await openFile(mainFileUri, code.code);
     var res = await getCompletion(mainFileUri, code.position.position);
-    expect(res.any((c) => c.label == 'dart:async'), isTrue);
+    expect(res.any((c) => c.label == 'raya:async'), isTrue);
   }
 
   Future<void> test_import_configuration() async {
     content = '''
-import 'dart:core' if (dart.library.io) '^';
+import 'raya:core' if (raya.library.io) '^';
 ''';
 
     await initialize();
 
     await openFile(mainFileUri, code.code);
     var res = await getCompletion(mainFileUri, code.position.position);
-    expect(res.any((c) => c.label == 'dart:async'), isTrue);
+    expect(res.any((c) => c.label == 'raya:async'), isTrue);
   }
 
   Future<void> test_import_configuration_eof() async {
     content = '''
-import 'dart:core' if (dart.library.io) '^
+import 'raya:core' if (raya.library.io) '^
 ''';
 
     await initialize();
 
     await openFile(mainFileUri, code.code);
     var res = await getCompletion(mainFileUri, code.position.position);
-    expect(res.any((c) => c.label == 'dart:async'), isTrue);
+    expect(res.any((c) => c.label == 'raya:async'), isTrue);
   }
 
   Future<void> test_import_configuration_partial() async {
     content = '''
-import 'dart:core' if (dart.library.io) 'dart:^';
+import 'raya:core' if (raya.library.io) 'raya:^';
 ''';
 
     await initialize();
 
     await openFile(mainFileUri, code.code);
     var res = await getCompletion(mainFileUri, code.position.position);
-    expect(res.any((c) => c.label == 'dart:async'), isTrue);
+    expect(res.any((c) => c.label == 'raya:async'), isTrue);
   }
 
   Future<void> test_import_eof() async {
@@ -2811,19 +2811,19 @@ import '^
 
     await openFile(mainFileUri, code.code);
     var res = await getCompletion(mainFileUri, code.position.position);
-    expect(res.any((c) => c.label == 'dart:async'), isTrue);
+    expect(res.any((c) => c.label == 'raya:async'), isTrue);
   }
 
   Future<void> test_import_partial() async {
     content = '''
-import 'dart:^';
+import 'raya:^';
 ''';
 
     await initialize();
 
     await openFile(mainFileUri, code.code);
     var res = await getCompletion(mainFileUri, code.position.position);
-    expect(res.any((c) => c.label == 'dart:async'), isTrue);
+    expect(res.any((c) => c.label == 'raya:async'), isTrue);
   }
 
   Future<void> test_importedSymbol_libraryImported_hidingVariable() async {

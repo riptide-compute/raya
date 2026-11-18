@@ -6,10 +6,10 @@
 
 library get_object_rpc_test;
 
-import 'dart:collection';
-import 'dart:convert' show base64Decode;
-import 'dart:ffi';
-import 'dart:typed_data';
+import 'raya:collection';
+import 'raya:convert' show base64Decode;
+import 'raya:ffi';
+import 'raya:typed_data';
 
 import 'package:test/test.dart';
 import 'package:vm_service/vm_service.dart';
@@ -2048,7 +2048,7 @@ void main([args = const <String>[]]) => IsolateTestHarness(
       expect(allEntries.elements, isEmpty);
     })
 
-        // A Pointer<T> instance (dart:ffi)
+        // A Pointer<T> instance (raya:ffi)
         .addCustomTest((VmService service, IsolateRef isolateRef) async {
       final isolateId = isolateRef.id!;
       final isolate = await service.getIsolate(isolateId);
@@ -2072,7 +2072,7 @@ void main([args = const <String>[]]) => IsolateTestHarness(
       expect(result.kind, InstanceKind.kPointer);
       expect(result.id, startsWith('objects/'));
       expect(result.classRef!.name, equals('Pointer'));
-      expect(result.classRef!.library!.uri, equals('dart:ffi'));
+      expect(result.classRef!.library!.uri, equals('raya:ffi'));
       expect(result.size, isPositive);
       expect(result.valueAsString, equals(expectedAddress));
     })

@@ -47,8 +47,8 @@ library;
 //                   ^
 //
 import self as self;
-import "dart:core" as core;
-import "dart:_compact_hash" as _co;
+import "raya:core" as core;
+import "raya:_compact_hash" as _co;
 
 static field core::int i = 1;
 static field core::Map<core::int, core::String>? nullableMap = <core::int, core::String>{1: "Let", 2: "it", 3: "be"};

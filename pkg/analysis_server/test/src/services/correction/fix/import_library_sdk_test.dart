@@ -32,7 +32,7 @@ void f() {
 }
 ''');
     await assertHasFix('''
-import 'dart:async' as prefix;
+import 'raya:async' as prefix;
 
 void f() {
   prefix.Completer? c;
@@ -55,7 +55,7 @@ void f() {
 }
 ''');
     await assertHasFix('''
-import 'dart:async' as prefix show Completer;
+import 'raya:async' as prefix show Completer;
 
 void f() {
   prefix.Completer? c;
@@ -109,7 +109,7 @@ class ImportLibrarySdkTest extends FixProcessorTest {
 
   Future<void> test_alreadyImported_sdk() async {
     await resolveTestCode('''
-import 'dart:collection' show HashMap;
+import 'raya:collection' show HashMap;
 void f() {
   HashMap? s = null;
   LinkedHashMap? f = null;
@@ -126,7 +126,7 @@ void f(p) {
 }
 ''');
     await assertHasFix('''
-import 'dart:collection';
+import 'raya:collection';
 
 void f(p) {
   p as HashMap;
@@ -146,7 +146,7 @@ void f(KeyEvent e) {}
 class MyCompleter extends Completer<String> {}
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 class MyCompleter extends Completer<String> {}
 ''');
@@ -157,7 +157,7 @@ class MyCompleter extends Completer<String> {}
 class MyCompleter implements Completer<String> {}
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 class MyCompleter implements Completer<String> {}
 ''');
@@ -172,7 +172,7 @@ class C {
 }
 ''');
     await assertHasFix('''
-import 'dart:collection';
+import 'raya:collection';
 
 class C {
   foo() {
@@ -192,7 +192,7 @@ class C {
 }
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 class C {
   foo() {
@@ -211,7 +211,7 @@ class C {
 }
 ''');
     await assertHasFix('''
-import 'dart:collection';
+import 'raya:collection';
 
 class C {
   foo() {
@@ -231,7 +231,7 @@ class C {
 }
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 class C {
   foo() {
@@ -248,7 +248,7 @@ void f() {
 }
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 void f() {
   Timer.run(null);
@@ -263,7 +263,7 @@ void f(p) {
 }
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 void f(p) {
   p is Completer;
@@ -279,7 +279,7 @@ void f() {
 }
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 void f() {
   var a = [Completer];
@@ -298,7 +298,7 @@ void f() {}
 ''');
     await assertHasFix(
       '''
-import 'dart:async';
+import 'raya:async';
 
 class MyAnnotation {
   const MyAnnotation(a, b);
@@ -320,7 +320,7 @@ void f() {
 }
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 void f() {
   Completer f = null;
@@ -336,7 +336,7 @@ void f() {
 }
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 void f() {
   Timer.run;
@@ -352,7 +352,7 @@ void f() {
 }
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 void f() {
   List<Completer> completers = [];
@@ -366,7 +366,7 @@ void f() {
 class MyCompleter with Completer<String> {}
 ''');
     await assertHasFix('''
-import 'dart:async';
+import 'raya:async';
 
 class MyCompleter with Completer<String> {}
 ''');
@@ -379,7 +379,7 @@ void f() {
 }
 ''');
     await assertHasFix('''
-import 'dart:math';
+import 'raya:math';
 
 void f() {
   print(pi);
@@ -394,7 +394,7 @@ void f() {
 }
 ''');
     await assertHasFix('''
-import 'dart:math';
+import 'raya:math';
 
 @pi
 void f() {
@@ -416,7 +416,7 @@ void f() {
 }
 ''');
     await assertHasFix('''
-import 'dart:async' show Completer;
+import 'raya:async' show Completer;
 
 void f() {
   Completer? c;

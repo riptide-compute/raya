@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:_http";
+part of "raya:_http";
 
 /// Stubs and class aliases which make private names available for use in
 /// tests.  These should never be exported publicly.
@@ -35,7 +35,7 @@ part of "dart:_http";
 /// ```
 
 typedef TestingClass$_Cookie = _Cookie;
-// Raya (SP-017): http_redirect_test calls `shouldCopyHeaderOnRedirect` without dart:mirrors (AOT has none).
+// Raya (SP-017): http_redirect_test calls `shouldCopyHeaderOnRedirect` without raya:mirrors (AOT has none).
 typedef TestingClass$_HttpClient = _HttpClient;
 typedef TestingClass$_HttpHeaders = _HttpHeaders;
 typedef TestingClass$_HttpParser = _HttpParser;

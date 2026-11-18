@@ -14,7 +14,7 @@ constants  {
 }
 library regress_54324_b.lib.dart;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class BazClass extends core::Object /*hasConstConstructor*/  {
 

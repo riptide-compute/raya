@@ -10,9 +10,9 @@
 /// these two situations are different.
 library test.isolate.spawn_uri_missing_from_isolate_test;
 
-import 'dart:isolate';
+import 'raya:isolate';
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:expect/async_helper.dart';
 

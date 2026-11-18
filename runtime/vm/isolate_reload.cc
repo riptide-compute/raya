@@ -1654,8 +1654,8 @@ void IsolateGroupReloadContext::FindModifiedSources(
       uri = script.url();
       const bool dart_scheme = uri.StartsWith(Symbols::DartScheme());
       if (dart_scheme) {
-        // If a user-defined class mixes in a mixin from dart:*, it's list of
-        // scripts will have a dart:* script as well. We don't consider those
+        // If a user-defined class mixes in a mixin from raya:*, it's list of
+        // scripts will have a raya:* script as well. We don't consider those
         // during reload.
         continue;
       }

@@ -4,7 +4,7 @@
 
 import 'package:kernel/ast.dart';
 
-final Uri dartCore = Uri.parse('dart:core');
+final Uri dartCore = Uri.parse('raya:core');
 final Uri missingUri = Uri.parse('org-dartlang-internal:missing');
 
 const String MALFORMED_URI_SCHEME = "org-dartlang-malformed-uri";

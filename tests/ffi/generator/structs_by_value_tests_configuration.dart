@@ -514,7 +514,7 @@ Return value split over FP and integer register in x64."""),
   FunctionType(struct9bytesInt.memberTypes, struct9bytesInt, """
 The minimum alignment of this struct is only 1 byte based on its fields.
 Test that the memory backing these structs is the right size and that
-dart:ffi trampolines do not write outside this size."""),
+raya:ffi trampolines do not write outside this size."""),
   FunctionType(struct9bytesInt2.memberTypes, struct9bytesInt2, """
 Return value in two integer registers on x64.
 With alignment rules taken into account size is 12 or 16 bytes."""),
@@ -535,7 +535,7 @@ on all ABIs."""),
   FunctionType(struct19bytesInt.memberTypes, struct19bytesInt, """
 The minimum alignment of this struct is only 1 byte based on its fields.
 Test that the memory backing these structs is the right size and that
-dart:ffi trampolines do not write outside this size."""),
+raya:ffi trampolines do not write outside this size."""),
   FunctionType(struct20bytesInt.memberTypes, struct20bytesInt, """
 Return value too big to go in cpu registers on arm64."""),
   FunctionType(struct20bytesFloat.memberTypes, struct20bytesFloat, """

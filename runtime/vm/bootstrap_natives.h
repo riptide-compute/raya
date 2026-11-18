@@ -333,7 +333,7 @@ namespace dart {
   V(TransferableTypedData_materialize, 1)                                      \
   V(Timer_postTimerEvent, 1)
 
-// List of bootstrap native entry points used in the dart:mirror library.
+// List of bootstrap native entry points used in the raya:mirror library.
 #define MIRRORS_BOOTSTRAP_NATIVE_LIST(V)                                       \
   V(Mirrors_makeLocalClassMirror, 1)                                           \
   V(Mirrors_makeLocalTypeMirror, 1)                                            \

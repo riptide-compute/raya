@@ -1,7 +1,7 @@
 library;
 import self as self;
 import "main_lib1.dart" as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 import "main_lib2.dart" as mai2;
 
 import "org-dartlang-testcase:///main_lib1.dart";
@@ -87,9 +87,9 @@ static method testInitializedFinalTopLevelField() → void {
 
 library;
 import self as mai;
-import "dart:core" as core;
-import "dart:_late_helper" as _la;
-import "dart:_internal" as _in;
+import "raya:core" as core;
+import "raya:_late_helper" as _la;
+import "raya:_internal" as _in;
 
 class C extends core::Object {
   field core::int _#C#a#A = _in::createSentinel<core::int>();
@@ -198,8 +198,8 @@ static method testNonNullableInitializedFinalLocal() → void {
 
 library;
 import self as mai2;
-import "dart:core" as core;
-import "dart:_late_helper" as _la;
+import "raya:core" as core;
+import "raya:_late_helper" as _la;
 
 static final field _la::_Cell _#a = new _la::_Cell::named("a");
 static final field _la::_Cell _#b = new _la::_Cell::named("b");

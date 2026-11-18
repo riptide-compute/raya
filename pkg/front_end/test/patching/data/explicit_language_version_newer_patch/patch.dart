@@ -5,7 +5,7 @@
 /*error: message=The language version override has to be the same in the library and its patch(es).*/ // @dart=%VERSION_MARKER1%
 
 // ignore: import_internal_library
-import 'dart:_internal';
+import 'raya:_internal';
 
 @patch
 /*member: method:*/

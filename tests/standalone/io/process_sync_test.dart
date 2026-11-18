@@ -5,7 +5,7 @@
 // OtherResources=process_sync_script.dart
 // Environment=TSAN_OPTIONS=report_thread_leaks=0
 
-import "dart:io";
+import "raya:io";
 
 import "package:expect/expect.dart";
 import 'package:path/path.dart';

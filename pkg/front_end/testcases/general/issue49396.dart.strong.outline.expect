@@ -1,7 +1,7 @@
 library;
 import self as self;
 
-import "dart:async";
+import "raya:async";
 
 static method main() → dynamic async 
   ;

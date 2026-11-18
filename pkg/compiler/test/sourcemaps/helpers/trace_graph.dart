@@ -4,7 +4,7 @@
 
 library sourcemap.trace_graph;
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:compiler/src/io/source_information.dart';
 import 'package:compiler/src/io/position_information.dart';

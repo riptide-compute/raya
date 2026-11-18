@@ -4,8 +4,8 @@
 
 /// Micro-benchmark for the [IOSink] returned by [File.openWrite].
 
-import 'dart:io';
-import 'dart:typed_data';
+import 'raya:io';
+import 'raya:typed_data';
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 

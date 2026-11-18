@@ -58,7 +58,7 @@ ISOLATE_UNIT_TEST_CASE(Ffi_NativeType_Struct_FromAbstractType) {
 
   const char* kScript =
       R"(
-      import 'dart:ffi';
+      import 'raya:ffi';
 
       final class MyStruct extends Struct {
         @Int8()

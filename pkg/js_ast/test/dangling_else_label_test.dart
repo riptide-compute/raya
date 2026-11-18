@@ -6,7 +6,7 @@
 // then-part of an if-then-else statement sometimes needs to be wrapped in a
 // block to avoid an inner if-then 'capturing' the else part.
 
-import 'dart:convert';
+import 'raya:convert';
 import 'package:expect/expect.dart';
 import 'package:js_ast/js_ast.dart';
 

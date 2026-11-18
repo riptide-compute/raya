@@ -1,4 +1,4 @@
-import 'dart:js';
+import 'raya:js';
 
 typedef dynamic Func(String x, String y);
 

@@ -7,7 +7,7 @@
 // The test checks that if one type isn't assignable to the other only because
 // of the nullability modifiers, the error message reflects that.
 
-import 'dart:async';
+import 'raya:async';
 
 class A {
   const A();

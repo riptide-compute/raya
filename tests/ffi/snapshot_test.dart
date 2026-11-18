@@ -5,8 +5,8 @@
 // Checks that the VM throws an appropriate exception when FFI objects are
 // passed between isolates.
 
-import 'dart:ffi';
-import 'dart:isolate';
+import 'raya:ffi';
+import 'raya:isolate';
 
 import 'package:expect/expect.dart';
 

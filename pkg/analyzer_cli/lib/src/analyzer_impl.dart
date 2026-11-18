@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:analyzer/dart/analysis/results.dart';
 import 'package:analyzer/dart/element/element.dart';
@@ -191,7 +191,7 @@ class AnalyzerImpl {
   /// Returns true if we want to report diagnostics for this library.
   bool _isAnalyzedLibrary(LibraryElement library) {
     var source = library.firstFragment.source;
-    if (source.uri.isScheme('dart')) {
+    if (source.uri.isScheme('raya')) {
       return false;
     } else if (source.uri.isScheme('package')) {
       if (_isPathInPubCache(source.fullName)) {

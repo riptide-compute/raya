@@ -7,7 +7,7 @@
 import 'package:expect/expect.dart';
 
 // ignore: import_internal_library
-import 'dart:_wasm';
+import 'raya:_wasm';
 
 void main() {
   final failures = <(String, Object, StackTrace)>[];

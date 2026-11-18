@@ -7,7 +7,7 @@ library;
 //                                          ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class A<X extends core::num> extends core::Object /*hasConstConstructor*/  {
   const constructor •({core::int? x = #C1, core::String? y = #C1, core::bool? z = #C1}) → self::A<self::A::X>

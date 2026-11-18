@@ -4,9 +4,9 @@
 
 library line_splitter_test;
 
-import 'dart:async';
-import 'dart:convert';
-import 'dart:math';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:math';
 
 import "package:expect/expect.dart";
 

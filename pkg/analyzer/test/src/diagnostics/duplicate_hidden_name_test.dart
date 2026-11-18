@@ -38,7 +38,7 @@ part 'b.dart';
 ''',
       b: r'''
 part of 'a.dart';
-export 'dart:math' hide pi, Random, pi;
+export 'raya:math' hide pi, Random, pi;
 //                                  ^^
 // [diag.duplicateHiddenName] Duplicate hidden name.
 ''',

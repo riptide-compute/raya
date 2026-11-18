@@ -16,7 +16,7 @@ library;
 //
 import self as self;
 import "main_lib.dart" as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 import "org-dartlang-testcase:///main_lib.dart";
 
@@ -31,7 +31,7 @@ abstract class _MClassMultiple&SealedClass&SealedClass2 extends core::Object imp
 
 library;
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract sealed class SealedClass extends core::Object {
   synthetic constructor •() → mai::SealedClass

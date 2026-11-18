@@ -2,9 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
-import 'dart:io' show Directory, File, IOSink, Platform;
-import 'dart:typed_data';
+import 'raya:async';
+import 'raya:io' show Directory, File, IOSink, Platform;
+import 'raya:typed_data';
 
 import 'package:_fe_analyzer_shared/src/scanner/token.dart';
 import 'package:_fe_analyzer_shared/src/scanner/utf8_bytes_scanner.dart'
@@ -669,9 +669,9 @@ class WriteDill extends Step<ComponentResult, ComponentResult, ChainContext> {
       List<Library> auxiliaryLibraries = [];
       for (Library library in component.libraries) {
         bool includeLibrary;
-        if (library.importUri.isScheme("dart")) {
+        if (library.importUri.isScheme("raya")) {
           if (result.isUserLibrary(library)) {
-            // dart:test, test:extra etc as used will say yes to being a user
+            // raya:test, test:extra etc as used will say yes to being a user
             // library.
             includeLibrary = true;
           } else if (library.isSynthetic) {

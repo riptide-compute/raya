@@ -19,7 +19,7 @@ class AvoidFutureOrVoidTest extends LintRuleTest {
 
   test_asExpression() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 var x = 1 as [!FutureOr<void>!];
 ''');
@@ -27,7 +27,7 @@ var x = 1 as [!FutureOr<void>!];
 
   test_castPattern() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 f() {
   // ignore: unnecessary_cast_pattern
@@ -39,7 +39,7 @@ f() {
 
   test_class_bound() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 class A<X extends [!FutureOr<void>!]> {}
 ''');
@@ -47,7 +47,7 @@ class A<X extends [!FutureOr<void>!]> {}
 
   test_enum_bound() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 enum E<X extends [!FutureOr<void>!]> {
   one;
@@ -57,7 +57,7 @@ enum E<X extends [!FutureOr<void>!]> {
 
   test_extension_bound() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 extension E<X extends [!FutureOr<void>!]> on X {}
 ''');
@@ -65,7 +65,7 @@ extension E<X extends [!FutureOr<void>!]> on X {}
 
   test_extensionOnClause() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 extension E on [!FutureOr<void>!] {}
 ''');
@@ -73,7 +73,7 @@ extension E on [!FutureOr<void>!] {}
 
   test_extensionType_bound() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 extension type E<X extends [!FutureOr<void>!]>(X x) {}
 ''');
@@ -81,7 +81,7 @@ extension type E<X extends [!FutureOr<void>!]>(X x) {}
 
   test_extensionType_representation() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 extension type E([!FutureOr<void>!] _) {}
 ''');
@@ -89,7 +89,7 @@ extension type E([!FutureOr<void>!] _) {}
 
   test_function_bound() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 void f<X extends [!FutureOr<void>!]>(List<X> x) {}
 ''');
@@ -97,7 +97,7 @@ void f<X extends [!FutureOr<void>!]>(List<X> x) {}
 
   test_functionTypedFormalParameter_bound() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 void f(g<X extends [!FutureOr<void>!]>(X x)) {}
 ''');
@@ -105,7 +105,7 @@ void f(g<X extends [!FutureOr<void>!]>(X x)) {}
 
   test_functionTypedFormalParameter_parameter1() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 void f(g([!FutureOr<void>!] x)) {}
 ''');
@@ -113,7 +113,7 @@ void f(g([!FutureOr<void>!] x)) {}
 
   test_functionTypedFormalParameter_parameter2() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 void f(g([[!FutureOr<void>!] x])) {}
 ''');
@@ -121,7 +121,7 @@ void f(g([[!FutureOr<void>!] x])) {}
 
   test_functionTypedFormalParameter_parameter3() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 void f(g({required [!FutureOr<void>!] name})) {}
 ''');
@@ -129,7 +129,7 @@ void f(g({required [!FutureOr<void>!] name})) {}
 
   test_functionTypedFormalParameter_return() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 void f(FutureOr<void> g()) {}
 ''');
@@ -137,7 +137,7 @@ void f(FutureOr<void> g()) {}
 
   test_isExpression() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 // ignore: unnecessary_type_check
 var x = 1 is [!FutureOr<void>!];
@@ -146,7 +146,7 @@ var x = 1 is [!FutureOr<void>!];
 
   test_mixin_bound() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 mixin A<X extends [!FutureOr<void>!]> {}
 ''');
@@ -154,7 +154,7 @@ mixin A<X extends [!FutureOr<void>!]> {}
 
   test_objectPattern() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 f(Object? x) {
   if (x case [!FutureOr<void>!]()) return;
@@ -164,7 +164,7 @@ f(Object? x) {
 
   test_oldTypeAlias_bound() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 typedef void F<X extends [!FutureOr<void>!]>(X arg);
 ''');
@@ -172,7 +172,7 @@ typedef void F<X extends [!FutureOr<void>!]>(X arg);
 
   test_oldTypeAlias_parameter() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 typedef void F(FutureOr<void> arg);
 ''');
@@ -180,7 +180,7 @@ typedef void F(FutureOr<void> arg);
 
   test_oldTypeAlias_return() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 typedef FutureOr<void> F();
 ''');
@@ -188,7 +188,7 @@ typedef FutureOr<void> F();
 
   test_typeAlias_body() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 typedef F = FutureOr<void>;
 ''');
@@ -196,7 +196,7 @@ typedef F = FutureOr<void>;
 
   test_typeAlias_body2() async {
     await assertNoDiagnostics(r'''
-import 'dart:async';
+import 'raya:async';
 
 typedef F = void Function(FutureOr<void>);
 ''');
@@ -204,7 +204,7 @@ typedef F = void Function(FutureOr<void>);
 
   test_typeAlias_bound() async {
     await assertDiagnosticsFromMarkup(r'''
-import 'dart:async';
+import 'raya:async';
 
 typedef F<X extends [!FutureOr<void>!]> = int;
 ''');

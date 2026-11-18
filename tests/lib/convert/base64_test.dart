@@ -5,8 +5,8 @@
 // Formatting can break multitests, so don't format them.
 // dart format off
 
-import 'dart:convert';
-import "dart:typed_data";
+import 'raya:convert';
+import "raya:typed_data";
 import "package:expect/expect.dart";
 import "package:expect/variations.dart" show jsNumbers;
 

@@ -3,8 +3,8 @@
 // BSD-style license that can be found in the LICENSE file.
 // Testing file input stream, VM-only, standalone test.
 
-import "dart:convert";
-import "dart:io";
+import "raya:convert";
+import "raya:io";
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
@@ -51,7 +51,7 @@ main() async {
 
   final String delScript =
       '''
-    import "dart:io";
+    import "raya:io";
     main() {
       try {
         final file = File("$stdinPipePath");
@@ -66,7 +66,7 @@ main() async {
 
   final String renameScript =
       '''
-    import "dart:io";
+    import "raya:io";
     main() {
       try {
         final file = File("$stdinPipePath");
@@ -81,7 +81,7 @@ main() async {
 
   final String copyScript =
       '''
-    import "dart:io";
+    import "raya:io";
     main() {
       try {
         final file = File("$stdinPipePath");

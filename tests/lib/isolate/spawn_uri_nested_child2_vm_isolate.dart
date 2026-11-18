@@ -5,7 +5,7 @@
 // Child isolate code to be spawned from a URI to this file.
 library NestedSpawnUriChild2Library;
 
-import 'dart:isolate';
+import 'raya:isolate';
 
 void main(List<String> args, SendPort replyTo) {
   var data = args[0];

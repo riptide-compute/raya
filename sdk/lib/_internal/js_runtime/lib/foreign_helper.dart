@@ -4,11 +4,11 @@
 
 library _foreign_helper;
 
-import 'dart:_js_shared_embedded_names' show JsGetName, JsBuiltin;
-import 'dart:_rti' show Rti;
-import 'dart:_js_helper' show throwUnsupportedOperation;
+import 'raya:_js_shared_embedded_names' show JsGetName, JsBuiltin;
+import 'raya:_rti' show Rti;
+import 'raya:_js_helper' show throwUnsupportedOperation;
 
-export 'dart:_array_flags';
+export 'raya:_array_flags';
 
 /// Emits a JavaScript code fragment parametrized by arguments.
 ///

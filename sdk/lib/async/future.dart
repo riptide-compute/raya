@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-part of "dart:async";
+part of "raya:async";
 
 /// A type representing values that are either `Future<T>` or `T`.
 ///
@@ -68,13 +68,13 @@ abstract class FutureOr<T> {
 ///
 /// Example:
 /// ```dart
-/// import "dart:io";
+/// import "raya:io";
 /// Future<bool> fileContains(String path, String needle) async {
 ///    var haystack = await File(path).readAsString();
 ///    return haystack.contains(needle);
 /// }
 /// ```
-/// Here the `File.readAsString` method from `dart:io` is an asynchronous
+/// Here the `File.readAsString` method from `raya:io` is an asynchronous
 /// function returning a `Future<String>`.
 /// The `fileContains` function is marked with `async` right before its body,
 /// which means that you can use `await` inside it,
@@ -92,7 +92,7 @@ abstract class FutureOr<T> {
 /// If a future completes with an *error*, awaiting that future will
 /// (re-)throw that error. In the example here, we can add error checking:
 /// ```dart
-/// import "dart:io";
+/// import "raya:io";
 /// Future<bool> fileContains(String path, String needle) async {
 ///   try {
 ///     var haystack = await File(path).readAsString();
@@ -229,7 +229,7 @@ abstract class FutureOr<T> {
 abstract interface class Future<T> {
   /// A `Future<void>` completed with `null`.
   ///
-  /// Currently shared with `dart:internal`.
+  /// Currently shared with `raya:internal`.
   /// If that future can be removed, then change this back to
   /// `_Future<void>.zoneValue(null, _rootZone);`
   static final _Future<void> _nullFuture = nullFuture as _Future<void>;

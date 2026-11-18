@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 typedef TA1 = self::A1;
 typedef TTA1 = self::A1;

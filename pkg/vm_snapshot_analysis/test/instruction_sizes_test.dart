@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:collection/collection.dart';
 import 'package:test/test.dart';
@@ -323,8 +323,8 @@ void main() async {
       await withSymbolSizes(testSource, (sizesJson) async {
         final json = await loadJson(File(sizesJson));
         final info = loadProgramInfoFromJson(json);
-        expect(info.root.children, contains('dart:core'));
-        expect(info.root.children, contains('dart:typed_data'));
+        expect(info.root.children, contains('raya:core'));
+        expect(info.root.children, contains('raya:typed_data'));
         expect(info.root.children, contains('package:input'));
 
         final inputLib = info.root.children['package:input']!
@@ -578,8 +578,8 @@ void main() async {
       await withV8Profile(testSource, (profileJson) async {
         final infoJson = await loadJson(File(profileJson));
         final info = loadProgramInfoFromJson(infoJson);
-        expect(info.root.children, contains('dart:core'));
-        expect(info.root.children, contains('dart:typed_data'));
+        expect(info.root.children, contains('raya:core'));
+        expect(info.root.children, contains('raya:typed_data'));
         expect(info.root.children, contains('package:input'));
 
         final inputLib = info.root.children['package:input']!

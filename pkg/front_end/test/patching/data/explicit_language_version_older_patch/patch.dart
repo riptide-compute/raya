@@ -6,7 +6,7 @@
 // @dart=%VERSION_MARKER0%
 
 // ignore: import_internal_library
-import 'dart:_internal';
+import 'raya:_internal';
 
 @patch
 /*member: method:*/

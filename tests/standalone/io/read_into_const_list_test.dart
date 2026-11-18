@@ -9,7 +9,7 @@
 
 import "package:expect/expect.dart";
 
-import "dart:io";
+import "raya:io";
 
 String getFilename(String path) {
   return Platform.script.resolve(path).toFilePath();

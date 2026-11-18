@@ -1,4 +1,4 @@
-import 'dart:math' show max;
+import 'raya:math' show max;
 
 import 'package:dart2js_tools/src/name_decoder.dart';
 import 'package:dart2js_tools/src/trace.dart';

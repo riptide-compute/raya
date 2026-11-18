@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'raya:async';
 
 method<T extends Class, S extends int>(Class c, int i, T t, S s) {}
 

@@ -4,13 +4,13 @@
 
 // ignore_for_file: avoid_function_literals_in_foreach_calls
 
-import 'dart:math' show Random;
+import 'raya:math' show Random;
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 import 'package:fixnum/fixnum.dart';
 
 import 'native_version_dummy.dart'
-    if (dart.library.js_interop) 'native_version_javascript.dart';
+    if (raya.library.js_interop) 'native_version_javascript.dart';
 
 // Benchmark BigInt and Int64 formatting and parsing.
 

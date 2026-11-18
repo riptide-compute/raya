@@ -141,13 +141,13 @@ class A {
 
   Future<void> test_imported_type() async {
     await resolveTestCode('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 class A {
   A(core.int ^p);
 }
 ''');
     await assertHasAssist('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 class A {
   core.int p;
 

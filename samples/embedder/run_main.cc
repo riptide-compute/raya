@@ -9,7 +9,7 @@
 
 Dart_Handle ToDartStringList(const std::vector<std::string>& values) {
   Dart_Handle core_library =
-      CheckError(Dart_LookupLibrary(Dart_NewStringFromCString("dart:core")));
+      CheckError(Dart_LookupLibrary(Dart_NewStringFromCString("raya:core")));
   Dart_Handle string_type = CheckError(Dart_GetNonNullableType(
       core_library, Dart_NewStringFromCString("String"), 0, nullptr));
   Dart_Handle filler = Dart_NewStringFromCString("");

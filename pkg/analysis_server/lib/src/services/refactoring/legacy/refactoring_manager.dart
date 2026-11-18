@@ -6,7 +6,7 @@
 // separate phrases.
 // ignore_for_file: non_constant_identifier_names
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:analysis_server/src/collections.dart';
 import 'package:analysis_server/src/legacy_analysis_server.dart';

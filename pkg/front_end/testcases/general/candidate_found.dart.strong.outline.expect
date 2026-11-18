@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Fisk extends core::Object {
   constructor •(core::int x) → self::Fisk

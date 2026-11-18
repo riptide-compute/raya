@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:async';
+import 'raya:async';
 
 typedef G<T> = dynamic Function<S extends T>(S);
 typedef H<T> = dynamic Function<S extends FutureOr<T>>(S, FutureOr<T>);

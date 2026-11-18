@@ -8,7 +8,7 @@ library;
 //                 ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 class Increment extends core::Object {
   late field core::int x;

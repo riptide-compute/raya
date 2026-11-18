@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "forwarder_propagation_lib.dart" as for;
 
 import "org-dartlang-testcase:///forwarder_propagation_lib.dart";
@@ -61,7 +61,7 @@ library;
 //       ^^^^^^^^^^^^^
 //
 import self as for;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class D extends core::Object {
   field core::int _privateField = null;

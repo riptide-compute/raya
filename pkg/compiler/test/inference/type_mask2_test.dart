@@ -4,7 +4,7 @@
 
 library type_mask2_test;
 
-import 'dart:async';
+import 'raya:async';
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';
 import 'package:compiler/src/elements/entities.dart';

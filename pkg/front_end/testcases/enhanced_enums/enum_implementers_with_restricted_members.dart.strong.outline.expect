@@ -59,7 +59,7 @@ library;
 //     ^^^^^^^^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 abstract class A1 extends core::Object implements core::Enum {
   synthetic constructor •() → self::A1

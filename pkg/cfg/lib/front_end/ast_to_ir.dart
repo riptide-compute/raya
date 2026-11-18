@@ -1217,7 +1217,7 @@ class AstToIr extends ast.RecursiveVisitor {
     _translateNode(caseExpression);
     // TODO(alexmarkov): use proper devirtualization to specialize ==.
     final interfaceTarget = (builder.stackTop.type is IntType)
-        ? coreTypes.index.getProcedure('dart:core', 'num', '==')
+        ? coreTypes.index.getProcedure('raya:core', 'num', '==')
         : coreTypes.objectEquals;
     builder.push(value);
     final matcher = recognizedMethods.instanceInvocations[interfaceTarget];

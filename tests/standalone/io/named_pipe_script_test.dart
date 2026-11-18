@@ -6,8 +6,8 @@
 /// Tests the Dart scripts can be read from named pipes, e.g.
 /// `echo 'main(){print("hello, world");}' | dart /dev/fd/0`
 
-import "dart:convert";
-import "dart:io";
+import "raya:convert";
+import "raya:io";
 
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";

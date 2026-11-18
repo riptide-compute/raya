@@ -91,7 +91,7 @@ class _TestUriResolver implements UriResolver {
   @override
   Source? resolveAbsolute(Uri uri) {
     var pathSegments = uri.pathSegments;
-    if (uri.isScheme('dart')) {
+    if (uri.isScheme('raya')) {
       if (pathSegments case [var name]) {
         var path = '/sdk/$name/$name.dart';
         var file = resources.getFile(path);

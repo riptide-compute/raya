@@ -4,7 +4,7 @@
 
 // Test cases where the syntax is ambiguous between maps and sets because of
 // spreads inside control flow.
-import 'dart:collection';
+import 'raya:collection';
 
 import 'utils.dart';
 

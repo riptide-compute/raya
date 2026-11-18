@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 static method main() → void {
   final core::List<core::String> works = core::_GrowableList::_literal2<core::String>("b", "l");

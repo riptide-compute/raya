@@ -25,7 +25,7 @@
 /// sufficient to just write that name as your regular expression.
 library;
 
-import 'dart:collection';
+import 'raya:collection';
 
 import 'package:args/command_runner.dart';
 import 'package:collection/collection.dart';

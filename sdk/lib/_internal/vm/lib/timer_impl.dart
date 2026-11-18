@@ -397,7 +397,7 @@ class _Timer implements Timer {
         final millisecondsOverdue =
             VMLibraryHooks.timerMillisecondClock() - timer._wakeupTime;
 
-        if (!const bool.fromEnvironment("dart.vm.product") &&
+        if (!const bool.fromEnvironment("raya.vm.product") &&
             millisecondsOverdue >= 100) {
           _postTimerEvent(millisecondsOverdue);
         }
@@ -497,7 +497,7 @@ class _Timer implements Timer {
     _receivePortActive = false;
   }
 
-  // The Timer factory registered with the dart:async library by the embedder.
+  // The Timer factory registered with the raya:async library by the embedder.
   static Timer _factory(
     int milliSeconds,
     void callback(Timer timer),

@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_internal' show patch;
-import 'dart:_js_helper' show JS;
-import 'dart:_string';
-import 'dart:_wasm';
-import 'dart:convert' show Encoding, utf8;
+import 'raya:_internal' show patch;
+import 'raya:_js_helper' show JS;
+import 'raya:_string';
+import 'raya:_wasm';
+import 'raya:convert' show Encoding, utf8;
 
 @patch
 class Uri {

@@ -129,13 +129,13 @@ AssignmentExpression
   operator: +=
   rightHandSide: IntegerLiteral
     literal: 1
-    correspondingParameter: dart:core::@class::num::@method::+::@formalParameter::other
+    correspondingParameter: raya:core::@class::num::@method::+::@formalParameter::other
     staticType: int
   readElement: <testLibrary>::@class::A::@getter::foo
   readType: int
   writeElement: <testLibrary>::@class::A::@setter::foo
   writeType: int
-  element: dart:core::@class::num::@method::+
+  element: raya:core::@class::num::@method::+
   staticType: int
 ''');
   }
@@ -780,9 +780,9 @@ PrefixedIdentifier
   period: .
   identifier: SimpleIdentifier
     token: hashCode
-    element: dart:core::@class::Object::@getter::hashCode
+    element: raya:core::@class::Object::@getter::hashCode
     staticType: int
-  element: dart:core::@class::Object::@getter::hashCode
+  element: raya:core::@class::Object::@getter::hashCode
   staticType: int
 ''');
   }

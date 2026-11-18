@@ -5,11 +5,11 @@
 /// This tests HTML validation and sanitization, which is very important
 /// for prevent XSS or other attacks. If you suppress this, or parts of it
 /// please make it a critical bug and bring it to the attention of the
-/// dart:html maintainers.
+/// raya:html maintainers.
 library node_validator_test;
 
-import 'dart:html';
-import 'dart:svg' as svg;
+import 'raya:html';
+import 'raya:svg' as svg;
 
 import 'package:expect/legacy/minitest.dart'; // ignore: deprecated_member_use_from_same_package
 

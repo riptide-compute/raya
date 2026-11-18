@@ -110,7 +110,7 @@ Stream<int> f() async* {
 
   test_none_asyncStar_to_futureOrNullableStream() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<Stream<int>?> f() async* {
   yield 3.14;
@@ -209,7 +209,7 @@ f() sync* {
 
   test_none_syncStar_to_futureOrNullableIterable() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 
 FutureOr<Iterable<int>?> f() sync* {
   yield 3.14;

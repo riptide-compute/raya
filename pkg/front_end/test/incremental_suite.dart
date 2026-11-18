@@ -2,10 +2,10 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:convert' show jsonDecode;
-import 'dart:developer' show debugger;
-import 'dart:io' show Directory, File;
-import 'dart:typed_data';
+import 'raya:convert' show jsonDecode;
+import 'raya:developer' show debugger;
+import 'raya:io' show Directory, File;
+import 'raya:typed_data';
 
 import 'package:_fe_analyzer_shared/src/messages/diagnostic_message.dart'
     show CfeDiagnosticMessage, getMessageCodeObject;
@@ -689,7 +689,7 @@ class Context extends ChainContext {
 
   final bool updateExpectations;
 
-  /// Add a debug break (via dart:developers `debugger()` call) after each
+  /// Add a debug break (via raya:developers `debugger()` call) after each
   /// iteration (or 'world run') when doing a "new world test".
   final bool breakBetween;
 
@@ -1184,7 +1184,7 @@ class NewWorldTest {
       Component component = compilerResult.component;
       StringBuffer sb = new StringBuffer();
       for (Library library in component.libraries) {
-        if (library.importUri.isScheme("dart")) continue;
+        if (library.importUri.isScheme("raya")) continue;
         sb.writeln("Library ${library.importUri}");
         for (Class c in library.classes) {
           sb.writeln("  - Class ${c.name}");
@@ -1778,7 +1778,7 @@ class NewWorldTest {
     if (world.neededDillLibraries != null) {
       List<Uri> actualContent = <Uri>[];
       for (Library lib in compilerResult.neededDillLibraries!) {
-        if (lib.importUri.isScheme("dart")) continue;
+        if (lib.importUri.isScheme("raya")) continue;
         actualContent.add(lib.importUri);
       }
 
@@ -2153,7 +2153,7 @@ class NewWorldTest {
     Component c = new Component();
     List<Uri> dartUris = <Uri>[];
     for (Library lib in component.libraries) {
-      if (lib.importUri.isScheme("dart")) {
+      if (lib.importUri.isScheme("raya")) {
         dartUris.add(lib.importUri);
       } else {
         if (lib.fileUri.isScheme("holePunch")) {
@@ -2172,7 +2172,7 @@ class NewWorldTest {
     addConstantCoverageToExpectation(
       component,
       s,
-      skipImportUri: (Uri? importUri) => importUri?.scheme == "dart",
+      skipImportUri: (Uri? importUri) => importUri?.scheme == "raya",
     );
 
     if (dartUris.isNotEmpty) {
@@ -2218,7 +2218,7 @@ class NewWorldTest {
     while (workList.isNotEmpty) {
       Library library = workList.removeLast();
       for (LibraryDependency dependency in library.dependencies) {
-        if (dependency.targetLibrary.importUri.isScheme("dart")) continue;
+        if (dependency.targetLibrary.importUri.isScheme("raya")) continue;
         if (libraries.add(dependency.targetLibrary)) {
           workList.add(dependency.targetLibrary);
           allLibraries.add(dependency.targetLibrary);
@@ -2238,7 +2238,7 @@ class NewWorldTest {
   int _countNonSyntheticPlatformLibraries(Component c) {
     int result = 0;
     for (Library lib in c.libraries) {
-      if (!lib.isSynthetic && lib.importUri.isScheme("dart")) result++;
+      if (!lib.isSynthetic && lib.importUri.isScheme("raya")) result++;
     }
     return result;
   }
@@ -3042,9 +3042,9 @@ class TestIncrementalCompiler extends IncrementalCompiler {
     // We should at least have the SDK builders available. Slight smoke test.
     if (!dillTargetForTesting!.loader.libraryImportUris
         .map((uri) => uri.toString())
-        .contains("dart:core")) {
+        .contains("raya:core")) {
       throw "Loaders builder should contain the sdk, "
-          "but didn't even contain dart:core.";
+          "but didn't even contain raya:core.";
     }
 
     if (simulateTransformer == true) {
@@ -3153,9 +3153,9 @@ class TestRecorderForTesting extends RecorderForTesting {
     // It should at least contain the sdk. Slight smoke test.
     if (!component.libraries
         .map((lib) => lib.importUri.toString())
-        .contains("dart:core")) {
+        .contains("raya:core")) {
       throw "Loaders builder should contain the sdk, "
-          "but didn't even contain dart:core.";
+          "but didn't even contain raya:core.";
     }
   }
 

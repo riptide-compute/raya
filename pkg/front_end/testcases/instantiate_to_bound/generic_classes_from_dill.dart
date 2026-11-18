@@ -5,7 +5,7 @@
 // This test checks that instantiate to bound provides missing type arguments to
 // raw interface types that refer to classes imported from compiled dill files.
 
-import 'dart:collection';
+import 'raya:collection';
 
 LinkedListEntry y = throw '';
 

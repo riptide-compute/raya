@@ -70,7 +70,7 @@ def resolve_uri(uri, exec_root, package_config, whole_dir=False):
 # parser that recognizes fairly traditional imports. This is designed to be much
 # faster than actually invoking the front end.
 def list_imports(uri, exec_root, package_config):
-    if uri.startswith('dart:'):
+    if uri.startswith('raya:'):
         return set()
     path = os.path.join(exec_root, resolve_uri(uri, exec_root, package_config))
     file = open(path, 'r')
@@ -85,7 +85,7 @@ def list_imports(uri, exec_root, package_config):
         if tokens[0] in ['const', 'class', 'enum', 'final']:
             break
         if 2 <= len(tokens
-                   ) and tokens[0] == 'if' and tokens[1] == '(dart.library.io)':
+                   ) and tokens[0] == 'if' and tokens[1] == '(raya.library.io)':
             tokens = ['import'] + tokens[2:]
         if tokens[0] not in ['import', 'export', 'part']:
             continue
@@ -94,7 +94,7 @@ def list_imports(uri, exec_root, package_config):
         if tokens[0] == 'part' and tokens[1] == 'of':
             continue
         token = tokens[1].replace('"', '').replace("'", '').replace(';', '')
-        if token.startswith('dart:'):
+        if token.startswith('raya:'):
             continue
         if not ':' in token:
             dirname = os.path.dirname(uri)
@@ -584,7 +584,7 @@ trace to find the place to insert the appropriate support.
                 pass
             elif not arg.startswith('-'):
                 if len(compile_platform_args) == 0:
-                    pass  # e.g. dart:core
+                    pass  # e.g. raya:core
                 elif len(compile_platform_args) == 1:
                     sdk = arg  # sdk via libraries.json
                     if sdk.startswith(f'{single_root_scheme}:///'):

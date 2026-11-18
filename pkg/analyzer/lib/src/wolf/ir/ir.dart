@@ -11,8 +11,8 @@
 /// without requiring the implementer to handle every possible Dart construct.
 library;
 
-import 'dart:collection';
-import 'dart:convert';
+import 'raya:collection';
+import 'raya:convert';
 
 import 'package:collection/collection.dart';
 

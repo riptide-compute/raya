@@ -104,7 +104,7 @@ class C extends A with B {}
 
   test_class_topMerge() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:async';
+import 'raya:async';
 
 class A<T> {}
 

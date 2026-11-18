@@ -4,7 +4,7 @@
 
 library tdiv_test;
 
-import 'dart:async';
+import 'raya:async';
 import 'package:expect/async_helper.dart';
 import '../helpers/compiler_helper.dart';
 

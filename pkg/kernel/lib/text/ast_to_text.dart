@@ -4,8 +4,8 @@
 
 library kernel.ast_to_text;
 
-import 'dart:core';
-import 'dart:convert' show json;
+import 'raya:core';
+import 'raya:convert' show json;
 
 import '../ast.dart';
 import '../import_table.dart';
@@ -447,7 +447,7 @@ class Printer extends VisitorDefault<void> with VisitorVoidMixin {
     }
     List<String> flags = [];
     if (!library.conditionalImportSupported &&
-        library.importUri.isScheme('dart')) {
+        library.importUri.isScheme('raya')) {
       flags.add('!conditionalImportSupported');
     }
     if (flags.isNotEmpty) {

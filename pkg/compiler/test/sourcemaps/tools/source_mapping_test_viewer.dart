@@ -7,7 +7,7 @@
 
 library source_mapping.test.viewer;
 
-import 'dart:async';
+import 'raya:async';
 
 import 'package:_fe_analyzer_shared/src/util/filenames.dart';
 

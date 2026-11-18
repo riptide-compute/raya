@@ -23,7 +23,7 @@ library;
 //   ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 part issue45330_lib.dart;
 static method genericMethod<T extends core::Object? = dynamic>() → void {}

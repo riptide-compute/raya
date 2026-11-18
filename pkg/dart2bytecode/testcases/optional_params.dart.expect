@@ -66,9 +66,9 @@ ConstantPool {
   [0] = ObjectRef 'default_a'
   [1] = ObjectRef 'default_b'
   [2] = ObjectRef 'x = '
-  [3] = DirectCall 'dart:core::_StringBase::_interpolate', ArgDesc num-args 1, num-type-args 0, names []
+  [3] = DirectCall 'raya:core::_StringBase::_interpolate', ArgDesc num-args 1, num-type-args 0, names []
   [4] = Reserved
-  [5] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [5] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [6] = Reserved
   [7] = ObjectRef 'a = '
   [8] = ObjectRef 'b = '
@@ -166,13 +166,13 @@ ConstantPool {
   [0] = ObjectRef 'a'
   [1] = ObjectRef const 42
   [2] = ObjectRef 'b'
-  [3] = ObjectRef const List<dart:core::String> ['default_b']
+  [3] = ObjectRef const List<raya:core::String> ['default_b']
   [4] = ObjectRef 'c'
   [5] = ObjectRef 'default_c'
   [6] = ObjectRef 'y = '
-  [7] = DirectCall 'dart:core::_StringBase::_interpolate', ArgDesc num-args 1, num-type-args 0, names []
+  [7] = DirectCall 'raya:core::_StringBase::_interpolate', ArgDesc num-args 1, num-type-args 0, names []
   [8] = Reserved
-  [9] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [9] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [10] = Reserved
   [11] = ObjectRef 'z = '
   [12] = ObjectRef 'a = '
@@ -182,8 +182,8 @@ ConstantPool {
 
 
 Function 'foo3', static, has-optional-named-params, reflectable, debuggable
-    type-params <'P' extends dart:core::Object? (default dynamic), 'Q' extends dart:core::Object? (default dynamic)>
-    parameters [dynamic 'z', dynamic 'y', dart:core::bool 'a', dart:core::Map < DART_SDK/pkg/dart2bytecode/testcases/optional_params.dart::foo3::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/optional_params.dart::foo3::TypeParam/1 > 'b'] (required: 2)
+    type-params <'P' extends raya:core::Object? (default dynamic), 'Q' extends raya:core::Object? (default dynamic)>
+    parameters [dynamic 'z', dynamic 'y', raya:core::bool 'a', raya:core::Map < DART_SDK/pkg/dart2bytecode/testcases/optional_params.dart::foo3::TypeParam/0, DART_SDK/pkg/dart2bytecode/testcases/optional_params.dart::foo3::TypeParam/1 > 'b'] (required: 2)
     parameter-flags [0, 1]
     return-type void
 
@@ -216,7 +216,7 @@ ConstantPool {
   [2] = ObjectRef 'b'
   [3] = ObjectRef null
   [4] = Type DART_SDK/pkg/dart2bytecode/testcases/optional_params.dart::foo3::TypeParam/0
-  [5] = DirectCall 'dart:core::print', ArgDesc num-args 1, num-type-args 0, names []
+  [5] = DirectCall 'raya:core::print', ArgDesc num-args 1, num-type-args 0, names []
   [6] = Reserved
 }
 

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:html';
+import 'raya:html';
 
 import 'package:js/js.dart';
 
@@ -19,7 +19,7 @@ class Container<T> {
 void main() {
   // Without erasure of types in constants, `T` above should be `JSClass`
   // instead of `JavaScriptObject`. This will trigger a type failure when we
-  // call `accept` with a `dart:html` object.
+  // call `accept` with a `raya:html` object.
   const container = Container<JSClass>();
   container.accept(window as JSClass);
 }

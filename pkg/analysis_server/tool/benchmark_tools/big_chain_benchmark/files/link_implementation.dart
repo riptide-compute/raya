@@ -4,7 +4,7 @@
 
 library _fe_analyzer_shared.util.link_implementation;
 
-import 'dart:collection' show IterableBase;
+import 'raya:collection' show IterableBase;
 
 import 'link.dart' show Link, LinkBuilder;
 

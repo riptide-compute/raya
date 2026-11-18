@@ -6,7 +6,7 @@
 
 import 'package:kernel/kernel.dart';
 
-import 'dart:io';
+import 'raya:io';
 
 /// Builds N copies of the AST for the given component.
 /// Pass --print-metrics to the Dart VM to measure the memory use.

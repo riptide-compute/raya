@@ -140,7 +140,7 @@ void main() {
       fileUri: new Uri.file('/a.dart'),
     );
     final Library libraryDart = new Library(
-      Uri.parse('dart:foo'),
+      Uri.parse('raya:foo'),
       fileUri: new Uri.file('/b.dart'),
     );
     final Library libraryUnrelated = new Library(

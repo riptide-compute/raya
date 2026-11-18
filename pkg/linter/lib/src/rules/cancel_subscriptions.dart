@@ -13,7 +13,7 @@ import '../diagnostic.dart' as diag;
 import '../extensions.dart';
 import '../util/leak_detector_visitor.dart';
 
-const _desc = r'Cancel instances of `dart:async` `StreamSubscription`.';
+const _desc = r'Cancel instances of `raya:async` `StreamSubscription`.';
 
 class CancelSubscriptions extends AnalysisRule {
   new() : super(name: LintNames.cancel_subscriptions, description: _desc);

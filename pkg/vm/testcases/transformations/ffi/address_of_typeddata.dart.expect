@@ -1,11 +1,11 @@
 library #lib;
 import self as self;
-import "dart:ffi" as ffi;
-import "dart:typed_data" as typ;
-import "dart:core" as core;
+import "raya:ffi" as ffi;
+import "raya:typed_data" as typ;
+import "raya:core" as core;
 
-import "dart:ffi";
-import "dart:typed_data";
+import "raya:ffi";
+import "raya:typed_data";
 
 static method main() → void {
   final ffi::Pointer<ffi::Int8> pointer = ffi::nullptr.{ffi::Pointer::cast}<ffi::Int8>(){() → ffi::Pointer<ffi::Int8>};

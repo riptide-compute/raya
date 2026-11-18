@@ -16,7 +16,7 @@ sources: |
   }
 definitions: ["x", "y"]
 # List<String>, int
-definition_types: ["dart:core", "List", "1", "1", "dart:core", "String", "1", "0", "dart:core", "int", "1", "0"]
+definition_types: ["raya:core", "List", "1", "1", "raya:core", "String", "1", "0", "raya:core", "int", "1", "0"]
 type_definitions: []
 type_bounds: []
 type_defaults: []

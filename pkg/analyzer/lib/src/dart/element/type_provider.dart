@@ -11,9 +11,9 @@ import 'package:analyzer/src/exception/exception.dart';
 import 'package:collection/collection.dart';
 
 const Map<String, Set<String>> _nonSubtypableClassMap = {
-  'dart:async': _nonSubtypableDartAsyncClassNames,
-  'dart:core': _nonSubtypableDartCoreClassNames,
-  'dart:typed_data': _nonSubtypableDartTypedDataClassNames,
+  'raya:async': _nonSubtypableDartAsyncClassNames,
+  'raya:core': _nonSubtypableDartCoreClassNames,
+  'raya:typed_data': _nonSubtypableDartTypedDataClassNames,
 };
 
 const Set<String> _nonSubtypableClassNames = {

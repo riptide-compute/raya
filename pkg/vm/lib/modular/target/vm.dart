@@ -14,13 +14,15 @@ import 'package:kernel/transformations/track_widget_constructor_locations.dart';
 import '../transformations/call_site_annotator.dart' as callSiteAnnotator;
 import '../transformations/deeply_immutable.dart' as deeply_immutable;
 // Raya (SP-002).
-import '../transformations/sc_value.dart' as sc_value;
+import '../transformations/raya_value.dart' as raya_value;
+import '../transformations/data_class.dart' as data_class;
+import '../transformations/data_json.dart' as data_json;
 // Raya (SP-007).
-import '../transformations/sc_loops.dart' as sc_loops;
+import '../transformations/raya_loops.dart' as raya_loops;
 // Raya (#2154).
-import '../transformations/sc_async_return.dart' as sc_async_return;
-import '../transformations/sc_string_interpolation.dart'
-    as sc_string_interpolation;
+import '../transformations/raya_async_return.dart' as raya_async_return;
+import '../transformations/raya_string_interpolation.dart'
+    as raya_string_interpolation;
 import '../transformations/lowering.dart'
     as lowering
     show transformLibraries, transformProcedure;
@@ -91,33 +93,33 @@ class VmTarget extends Target {
   // `runtime/vm/object_store.h`.
   @override
   List<String> get extraRequiredLibraries => const <String>[
-    'dart:async',
-    'dart:collection',
-    'dart:_compact_hash',
-    'dart:concurrent',
-    'dart:convert',
-    'dart:developer',
-    'dart:ffi',
-    'dart:_internal',
-    'dart:isolate',
-    'dart:math',
+    'raya:async',
+    'raya:collection',
+    'raya:_compact_hash',
+    'raya:concurrent',
+    'raya:convert',
+    'raya:developer',
+    'raya:ffi',
+    'raya:_internal',
+    'raya:isolate',
+    'raya:math',
 
-    // The library dart:mirrors may be ignored by the VM, e.g. when built in
+    // The library raya:mirrors may be ignored by the VM, e.g. when built in
     // PRODUCT mode.
-    'dart:mirrors',
+    'raya:mirrors',
 
-    'dart:typed_data',
-    'dart:_vm',
-    'dart:vmservice_io',
-    'dart:_vmservice',
-    'dart:_builtin',
-    'dart:nativewrappers',
-    'dart:io',
-    'dart:cli',
+    'raya:typed_data',
+    'raya:_vm',
+    'raya:vmservice_io',
+    'raya:_vmservice',
+    'raya:_builtin',
+    'raya:nativewrappers',
+    'raya:io',
+    'raya:cli',
   ];
 
   @override
-  bool mayDefineRestrictedType(Uri uri) => uri.isScheme('dart');
+  bool mayDefineRestrictedType(Uri uri) => uri.isScheme('raya');
 
   @override
   List<String> get extraRequiredLibrariesPlatform => const <String>[];
@@ -130,12 +132,12 @@ class VmTarget extends Target {
     // support patching fields.
     // See http://dartbug.com/32836 for the background.
     final Field host = coreTypes.index.getField(
-      'dart:typed_data',
+      'raya:typed_data',
       'Endian',
       'host',
     );
     final Field little = coreTypes.index.getField(
-      'dart:typed_data',
+      'raya:typed_data',
       'Endian',
       'little',
     );
@@ -176,12 +178,12 @@ class VmTarget extends Target {
 
   @override
   List<String> get extraIndexedLibraries => const <String>[
-    "dart:_compact_hash",
-    "dart:collection",
+    "raya:_compact_hash",
+    "raya:collection",
     // TODO(askesc): This is for the VM host endian optimization, which
     // could possibly be done more cleanly after the VM no longer supports
     // doing constant evaluation on its own. See http://dartbug.com/32836
-    "dart:typed_data",
+    "raya:typed_data",
   ];
 
   @override
@@ -260,35 +262,43 @@ class VmTarget extends Target {
     );
     logger?.call("Validated deeply immutable");
 
-    // Raya (SP-002): check @pragma('sc:value') classes, generate their
+    // Raya (SP-002): check @pragma('raya:value') classes, generate their
     // field-wise ==/hashCode, compile identical() on them as ==.
-    sc_value.transformLibraries(
+    raya_value.transformLibraries(
       libraries,
       coreTypes,
       hierarchy,
       diagnosticReporter,
     );
-    logger?.call("Transformed sc:value classes");
+    logger?.call("Transformed raya:value classes");
+
+    // Raya: data class ==/hashCode compare collections by content.
+    data_class.transformLibraries(libraries, coreTypes);
+    logger?.call("Transformed data class equality");
+
+    // Raya (SP-016): write the toJson/fromJson bodies of data classes.
+    data_json.transformLibraries(libraries, coreTypes);
+    logger?.call("Transformed data class JSON");
 
     // Raya (SP-007): for-in and forEach over typed-data lists become indexed
     // loops (no iterator, no boxed element). The upstream for-in lowering keeps
     // them when closure context lowering is on.
     if (!flags.isClosureContextLoweringEnabled) {
-      sc_loops.transformLibraries(libraries, coreTypes, hierarchy);
+      raya_loops.transformLibraries(libraries, coreTypes, hierarchy);
       logger?.call("Transformed sc loops");
     }
 
     // Raya (#2154): inside `try`, an async `return` awaits a returned future,
     // so the `try` sees its error and a `finally` runs after it.
-    sc_async_return.transformLibraries(libraries, coreTypes, hierarchy);
-    logger?.call("Transformed sc async returns");
+    raya_async_return.transformLibraries(libraries, coreTypes, hierarchy);
+    logger?.call("Transformed raya async returns");
 
     // Raya (#2154): each interpolated part is converted to a string before
     // the next part is evaluated.
-    sc_string_interpolation.transformLibraries(libraries, coreTypes, hierarchy);
-    logger?.call("Transformed sc string interpolations");
+    raya_string_interpolation.transformLibraries(libraries, coreTypes, hierarchy);
+    logger?.call("Transformed raya string interpolations");
 
-    bool productMode = environmentDefines!["dart.vm.product"] == "true";
+    bool productMode = environmentDefines!["raya.vm.product"] == "true";
     lowering.transformLibraries(
       libraries,
       coreTypes,
@@ -337,7 +347,7 @@ class VmTarget extends Target {
       }
     }
 
-    bool productMode = environmentDefines!["dart.vm.product"] == "true";
+    bool productMode = environmentDefines!["raya.vm.product"] == "true";
     lowering.transformProcedure(
       procedure,
       coreTypes,
@@ -503,7 +513,7 @@ class VmTarget extends Target {
   }
 
   // In addition to the default implementation, we allow VM tests to import
-  // private platform libraries - such as `dart:_internal` - for testing
+  // private platform libraries - such as `raya:_internal` - for testing
   // purposes.
   bool allowPlatformPrivateLibraryAccess(Uri importer, Uri imported) =>
       super.allowPlatformPrivateLibraryAccess(importer, imported) ||
@@ -524,7 +534,7 @@ class VmTarget extends Target {
   @override
   Class concreteListLiteralClass(CoreTypes coreTypes) {
     return _growableList ??= coreTypes.index.getClass(
-      'dart:core',
+      'raya:core',
       '_GrowableList',
     );
   }
@@ -532,33 +542,33 @@ class VmTarget extends Target {
   @override
   Class concreteConstListLiteralClass(CoreTypes coreTypes) {
     return _immutableList ??= coreTypes.index.getClass(
-      'dart:core',
+      'raya:core',
       '_ImmutableList',
     );
   }
 
   @override
   Class concreteMapLiteralClass(CoreTypes coreTypes) {
-    return _map ??= coreTypes.index.getClass('dart:_compact_hash', '_Map');
+    return _map ??= coreTypes.index.getClass('raya:_compact_hash', '_Map');
   }
 
   @override
   Class concreteConstMapLiteralClass(CoreTypes coreTypes) {
     return _constMap ??= coreTypes.index.getClass(
-      'dart:_compact_hash',
+      'raya:_compact_hash',
       '_ConstMap',
     );
   }
 
   @override
   Class concreteSetLiteralClass(CoreTypes coreTypes) {
-    return _set ??= coreTypes.index.getClass('dart:_compact_hash', '_Set');
+    return _set ??= coreTypes.index.getClass('raya:_compact_hash', '_Set');
   }
 
   @override
   Class concreteConstSetLiteralClass(CoreTypes coreTypes) {
     return _constSet ??= coreTypes.index.getClass(
-      'dart:_compact_hash',
+      'raya:_compact_hash',
       '_ConstSet',
     );
   }
@@ -569,7 +579,7 @@ class VmTarget extends Target {
     int numPositionalFields,
     List<String> namedFields,
   ) {
-    return _record ??= coreTypes.index.getClass('dart:core', '_Record');
+    return _record ??= coreTypes.index.getClass('raya:core', '_Record');
   }
 
   @override
@@ -580,7 +590,7 @@ class VmTarget extends Target {
     const int smiMax32 = (1 << smiBits32) - 1;
     if ((smiMin32 <= value) && (value <= smiMax32)) {
       // Value fits into Smi on all platforms.
-      return _smi ??= coreTypes.index.getClass('dart:core', '_Smi');
+      return _smi ??= coreTypes.index.getClass('raya:core', '_Smi');
     }
     // Otherwise, class could be either _Smi or _Mint depending on a platform.
     return null;
@@ -588,7 +598,7 @@ class VmTarget extends Target {
 
   @override
   Class concreteDoubleLiteralClass(CoreTypes coreTypes, double value) {
-    return _double ??= coreTypes.index.getClass('dart:core', '_Double');
+    return _double ??= coreTypes.index.getClass('raya:core', '_Double');
   }
 
   @override
@@ -597,20 +607,20 @@ class VmTarget extends Target {
     for (int i = 0; i < value.length; ++i) {
       if (value.codeUnitAt(i) > maxLatin1) {
         return _twoByteString ??= coreTypes.index.getClass(
-          'dart:core',
+          'raya:core',
           '_TwoByteString',
         );
       }
     }
     return _oneByteString ??= coreTypes.index.getClass(
-      'dart:core',
+      'raya:core',
       '_OneByteString',
     );
   }
 
   @override
   Class concreteClosureClass(CoreTypes coreTypes) {
-    return _closure ??= coreTypes.index.getClass('dart:core', '_Closure');
+    return _closure ??= coreTypes.index.getClass('raya:core', '_Closure');
   }
 
   @override
@@ -620,7 +630,7 @@ class VmTarget extends Target {
   @override
   Class? concreteSyncStarResultClass(CoreTypes coreTypes) {
     return _syncStarIterable ??= coreTypes.index.getClass(
-      'dart:async',
+      'raya:async',
       '_SyncStarIterable',
     );
   }
@@ -637,7 +647,7 @@ class VmTarget extends Target {
   Map<String, String> updateEnvironmentDefines(Map<String, String> map) {
     // TODO(alexmarkov): Call this from the front-end in order to have
     //  the same defines when compiling platform.
-    map['dart.isVM'] = 'true';
+    map['raya.isVM'] = 'true';
     return map;
   }
 

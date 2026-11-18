@@ -4,8 +4,8 @@
 
 import "package:expect/expect.dart";
 
-import 'dart:collection';
-import 'dart:convert' show json;
+import 'raya:collection';
+import 'raya:convert' show json;
 
 var baseMap = const {"x": 0, "y": 1};
 

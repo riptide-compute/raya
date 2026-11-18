@@ -2,11 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_internal';
-import 'dart:_js_helper';
-import 'dart:_js_types';
-import 'dart:_string';
-import 'dart:_wasm';
+import 'raya:_internal';
+import 'raya:_js_helper';
+import 'raya:_js_types';
+import 'raya:_string';
+import 'raya:_wasm';
 
 @patch
 class BoxedInt {

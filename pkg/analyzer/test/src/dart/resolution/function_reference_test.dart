@@ -56,7 +56,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: A<int> Function()
@@ -99,7 +99,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: A<int> Function()
@@ -140,7 +140,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -149,7 +149,7 @@ FunctionReference
 
   test_constructorReference_prefixed() async {
     var result = await resolveTestCodeWithDiagnostics('''
-import 'dart:async' as a;
+import 'raya:async' as a;
 var x = a.Future.delayed<int>;
 //                      ^^^^^
 // [diag.wrongNumberOfTypeArgumentsConstructor] The constructor 'a.Future.delayed' doesn't have type parameters.
@@ -165,21 +165,21 @@ FunctionReference
           period: .
           element: <testLibraryFragment>::@prefix::a
         name: Future
-        element: dart:async::@class::Future
+        element: raya:async::@class::Future
         type: null
       period: .
       name: SimpleIdentifier
         token: delayed
-        element: dart:async::@class::Future::@constructor::delayed
+        element: raya:async::@class::Future::@constructor::delayed
         staticType: null
-      element: dart:async::@class::Future::@constructor::delayed
+      element: raya:async::@class::Future::@constructor::delayed
     staticType: Future<T> Function<T>(Duration, [FutureOr<T> Function()?])
   typeArguments: TypeArgumentList
     leftBracket: <
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -209,7 +209,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -239,7 +239,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -282,7 +282,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -318,7 +318,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -361,7 +361,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -391,7 +391,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -432,7 +432,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -483,7 +483,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -515,7 +515,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -555,7 +555,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -608,7 +608,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -649,7 +649,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -702,7 +702,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -753,7 +753,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -785,7 +785,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -819,7 +819,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -855,7 +855,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -895,7 +895,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(dynamic, dynamic)
@@ -936,7 +936,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(String)
@@ -974,7 +974,7 @@ FunctionReference
     arguments
       NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
     rightBracket: >
   staticType: void Function(String)
@@ -1018,7 +1018,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -1062,7 +1062,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -1099,7 +1099,7 @@ ImplicitCallReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: <testLibrary>::@class::C::@method::call
@@ -1142,7 +1142,7 @@ ImplicitCallReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: <testLibrary>::@class::C::@method::call
@@ -1176,11 +1176,11 @@ ImplicitCallReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
       NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
     rightBracket: >
   element: <testLibrary>::@extension::E::@method::call
@@ -1261,7 +1261,7 @@ ImplicitCallReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: package:test/a.dart::@class::C::@method::call
@@ -1306,7 +1306,7 @@ ImplicitCallReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: package:test/a.dart::@class::C::@method::call
@@ -1348,7 +1348,7 @@ ImplicitCallReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: <testLibrary>::@class::C::@method::call
@@ -1391,7 +1391,7 @@ ImplicitCallReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: <testLibrary>::@class::C::@method::call
@@ -1430,7 +1430,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -1463,7 +1463,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -1497,7 +1497,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -1539,7 +1539,7 @@ FunctionReference
     arguments
       NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
     rightBracket: >
   staticType: InvalidType
@@ -1582,7 +1582,7 @@ FunctionReference
     arguments
       NamedType
         name: String
-        element: dart:core::@class::String
+        element: raya:core::@class::String
         type: String
     rightBracket: >
   staticType: InvalidType
@@ -1612,7 +1612,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -1655,7 +1655,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -1705,7 +1705,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -1749,7 +1749,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -1795,7 +1795,7 @@ FunctionReference
     arguments
       NamedType
         name: double
-        element: dart:core::@class::double
+        element: raya:core::@class::double
         type: double
     rightBracket: >
   staticType: InvalidType
@@ -1846,7 +1846,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -1902,7 +1902,7 @@ FunctionReference
           arguments
             NamedType
               name: int
-              element: dart:core::@class::int
+              element: raya:core::@class::int
               type: int
           rightBracket: >
         element: <testLibrary>::@typeAlias::Exactly
@@ -1958,7 +1958,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -1997,7 +1997,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -2035,7 +2035,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -2069,7 +2069,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -2110,7 +2110,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -2148,7 +2148,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -2189,7 +2189,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -2240,7 +2240,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -2291,7 +2291,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -2327,7 +2327,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -2365,7 +2365,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -2400,7 +2400,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -2457,7 +2457,7 @@ FunctionReference
           arguments
             NamedType
               name: int
-              element: dart:core::@class::int
+              element: raya:core::@class::int
               type: int
           rightBracket: >
         element: <testLibrary>::@typeAlias::Exactly
@@ -2500,7 +2500,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -2546,7 +2546,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function()
@@ -2592,7 +2592,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function()
@@ -2635,7 +2635,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function()
@@ -2670,7 +2670,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -2707,7 +2707,7 @@ MethodInvocation
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     staticType: void Function(int)
@@ -2754,7 +2754,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -2789,7 +2789,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -2823,7 +2823,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -2857,7 +2857,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -2893,7 +2893,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -2927,7 +2927,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -2959,7 +2959,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -3019,7 +3019,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -3047,7 +3047,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -3089,7 +3089,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -3133,7 +3133,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -3161,7 +3161,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -3187,7 +3187,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -3217,7 +3217,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -3247,7 +3247,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -3279,7 +3279,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function()
@@ -3345,7 +3345,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -3433,7 +3433,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -3473,7 +3473,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -3523,7 +3523,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -3573,7 +3573,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -3624,7 +3624,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -3665,7 +3665,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -3700,7 +3700,7 @@ ImplicitCallReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   element: <testLibrary>::@class::A::@method::call
@@ -3735,7 +3735,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(dynamic, dynamic)
@@ -3770,11 +3770,11 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(dynamic)
@@ -3804,7 +3804,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -3845,7 +3845,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -3889,7 +3889,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -3927,7 +3927,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -3956,7 +3956,7 @@ PropertyAccess
       arguments
         NamedType
           name: int
-          element: dart:core::@class::int
+          element: raya:core::@class::int
           type: int
       rightBracket: >
     staticType: void Function(int)
@@ -3995,7 +3995,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -4036,7 +4036,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)
@@ -4084,7 +4084,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -4120,7 +4120,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -4156,7 +4156,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -4184,7 +4184,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -4224,7 +4224,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -4263,7 +4263,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: InvalidType
@@ -4667,12 +4667,12 @@ FunctionReference
     index: IntegerLiteral
       literal: 0
       correspondingParameter: SubstitutedFormalParameterElementImpl
-        baseElement: dart:core::@class::List::@method::[]::@formalParameter::index
+        baseElement: raya:core::@class::List::@method::[]::@formalParameter::index
         substitution: {E: void Function<T>(T)}
       staticType: int
     rightBracket: ]
     element: SubstitutedMethodElementImpl
-      baseElement: dart:core::@class::List::@method::[]
+      baseElement: raya:core::@class::List::@method::[]
       substitution: {E: void Function<T>(T)}
     staticType: void Function<T>(T)
   staticType: void Function(int)
@@ -4901,7 +4901,7 @@ FunctionReference
     arguments
       NamedType
         name: int
-        element: dart:core::@class::int
+        element: raya:core::@class::int
         type: int
     rightBracket: >
   staticType: void Function(int)

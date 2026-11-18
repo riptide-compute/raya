@@ -5,9 +5,9 @@
 // Formatting can break multitests, so don't format them.
 // dart format off
 
-import 'dart:_js_helper';
-import 'dart:_foreign_helper';
-import 'dart:_js_embedded_names';
+import 'raya:_js_helper';
+import 'raya:_foreign_helper';
+import 'raya:_js_embedded_names';
 
 import 'package:expect/expect.dart';
 
@@ -15,7 +15,7 @@ main() {
   String currentScriptUrl = 'x/main.dart.js';
   String expectedPartUrl = 'x/part.js';
   // We make use of the multi-tests format to test multiple scenarios, that's
-  // because internally dart:_js_helper computes what the current script
+  // because internally raya:_js_helper computes what the current script
   // location is and caches the result in a final variable. As a result, we
   // can only set it once per test.
   currentScriptUrl = 'x/y/main.dart.js'; //# 01: ok

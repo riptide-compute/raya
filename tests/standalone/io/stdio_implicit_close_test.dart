@@ -7,7 +7,7 @@
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 
-import "dart:io";
+import "raya:io";
 import "../child_dart.dart";
 
 void test({required bool closeStdout, required bool closeStderr}) {

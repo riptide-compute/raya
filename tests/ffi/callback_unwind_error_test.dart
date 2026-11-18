@@ -4,8 +4,8 @@
 
 // SharedObjects=ffi_test_functions
 
-import "dart:ffi";
-import "dart:isolate";
+import "raya:ffi";
+import "raya:isolate";
 
 import "callback_tests_utils.dart";
 

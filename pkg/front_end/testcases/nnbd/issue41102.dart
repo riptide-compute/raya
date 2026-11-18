@@ -4,7 +4,7 @@
 
 // @dart=2.19
 
-import 'dart:async';
+import 'raya:async';
 
 void main() {}
 

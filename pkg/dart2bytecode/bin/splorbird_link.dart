@@ -13,7 +13,7 @@
 // (gen_kernel --no-aot, same Raya, same flags). Exit 0: patch written; 1: the
 // change needs a store release (the report says why); 2: bad usage.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:args/args.dart';
 import 'package:dart2bytecode/splorbird_link.dart';

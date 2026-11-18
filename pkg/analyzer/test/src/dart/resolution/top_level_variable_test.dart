@@ -133,9 +133,9 @@ VariableDeclaration
               period: .
               identifier: SimpleIdentifier
                 token: length
-                element: dart:core::@class::String::@getter::length
+                element: raya:core::@class::String::@getter::length
                 staticType: int
-              element: dart:core::@class::String::@getter::length
+              element: raya:core::@class::String::@getter::length
               staticType: int
           declaredFragment: <testLibraryFragment> null@null
             element: null@null

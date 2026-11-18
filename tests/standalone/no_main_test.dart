@@ -8,7 +8,7 @@
 // the runner calls a crash, and the AOT compiler reports a compile-time
 // error), so it was skipped; this checks the VM's actual behavior.
 
-import 'dart:io';
+import 'raya:io';
 
 import 'package:expect/expect.dart';
 

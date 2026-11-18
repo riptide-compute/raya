@@ -9,7 +9,7 @@ import "deferred_fail_and_retry_lib.dart" deferred as lib;
 import "package:expect/async_helper.dart";
 import "package:expect/expect.dart";
 
-import "dart:js" as js;
+import "raya:js" as js;
 
 main() {
   // We patch document.body.appendChild to change the script src on first

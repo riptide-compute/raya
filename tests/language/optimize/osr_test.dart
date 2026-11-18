@@ -4,7 +4,7 @@
 // VMOptions=--optimization-counter-threshold=20 --no-background-compilation
 // Test correct OSR (issue 16151).
 
-import "dart:collection";
+import "raya:collection";
 
 import "package:expect/expect.dart";
 

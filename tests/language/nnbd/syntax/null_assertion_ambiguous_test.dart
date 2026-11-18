@@ -4,7 +4,7 @@
 
 import 'package:expect/expect.dart';
 
-import 'dart:async';
+import 'raya:async';
 
 class C {
   C operator *(int? other) => this;

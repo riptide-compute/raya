@@ -6,7 +6,7 @@
 //
 // The FfiMemory benchmark tests accessing memory through TypedData.
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 import 'package:ffi/ffi.dart';

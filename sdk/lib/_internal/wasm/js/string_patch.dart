@@ -2,17 +2,17 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:_boxed_int';
-import 'dart:_error_utils';
-import 'dart:_internal' show EfficientLengthIterable, patch, unsafeCast;
-import 'dart:_js_helper' as js;
-import 'dart:_typed_data';
-import 'dart:_js_types';
-import 'dart:_list';
-import 'dart:_string';
-import 'dart:_wasm';
-import 'dart:js_interop';
-import 'dart:typed_data';
+import 'raya:_boxed_int';
+import 'raya:_error_utils';
+import 'raya:_internal' show EfficientLengthIterable, patch, unsafeCast;
+import 'raya:_js_helper' as js;
+import 'raya:_typed_data';
+import 'raya:_js_types';
+import 'raya:_list';
+import 'raya:_string';
+import 'raya:_wasm';
+import 'raya:js_interop';
+import 'raya:typed_data';
 
 @pragma('wasm:initialize-at-startup')
 const int _stringFromCharCodesSize = 512;

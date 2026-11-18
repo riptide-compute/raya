@@ -4,8 +4,8 @@
 
 import "native_testing.dart";
 
-import 'dart:_js_helper' show setNativeSubclassDispatchRecord;
-import 'dart:_interceptors'
+import 'raya:_js_helper' show setNativeSubclassDispatchRecord;
+import 'raya:_interceptors'
     show findInterceptorForType, findConstructorForNativeSubclassType;
 
 // Test for super access from classes that extend native classes.

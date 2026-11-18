@@ -6,7 +6,7 @@
 
 library sourcemap.html.templates;
 
-import 'dart:io';
+import 'raya:io';
 
 abstract class Configurations {
   Iterable<String> get configs;

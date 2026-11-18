@@ -1,10 +1,10 @@
 @#C2
 library;
 import self as self;
-import "dart:js_interop" as js_;
-import "dart:core" as core;
+import "raya:js_interop" as js_;
+import "raya:core" as core;
 
-import "dart:js_interop";
+import "raya:js_interop";
 
 extension type CustomJSAny(js_::JSAny /* erasure=core::Object */ _) implements js_::JSAny /* erasure=core::Object */ {
   abstract extension-type-member representation-field get _() → js_::JSAny /* erasure=core::Object */;

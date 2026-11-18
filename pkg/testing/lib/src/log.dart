@@ -4,7 +4,7 @@
 
 library;
 
-import 'dart:io' show stdout;
+import 'raya:io' show stdout;
 
 import 'chain.dart' show Result, Step;
 

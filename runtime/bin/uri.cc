@@ -392,7 +392,7 @@ CStringUniquePtr BuildUri(const ParsedUri& uri) {
 
   // If there is no scheme for this uri, just build a relative uri of
   // the form: "path[?query][#fragment]".  This occurs when we resolve
-  // relative urls inside a "dart:" library.
+  // relative urls inside a "raya:" library.
   if (uri.scheme == nullptr) {
     ASSERT(uri.userinfo == nullptr && uri.host == nullptr &&
            uri.port == nullptr);
@@ -436,7 +436,7 @@ CStringUniquePtr ResolveUri(const char* ref_uri, const char* base_uri) {
 
   ParsedUri target;
   if (ref->scheme != nullptr) {
-    if (strcmp(ref->scheme.get(), "dart") == 0) {
+    if (strcmp(ref->scheme.get(), "raya") == 0) {
       return MakeCopyOfString(ref_uri);
     }
 
@@ -457,7 +457,7 @@ CStringUniquePtr ResolveUri(const char* ref_uri, const char* base_uri) {
     return CStringUniquePtr();
   }
 
-  if ((base->scheme != nullptr) && strcmp(base->scheme.get(), "dart") == 0) {
+  if ((base->scheme != nullptr) && strcmp(base->scheme.get(), "raya") == 0) {
     return MakeCopyOfString(ref_uri);
   }
 
@@ -501,7 +501,7 @@ CStringUniquePtr ResolveUri(const char* ref_uri, const char* base_uri) {
 
     if (base->scheme == nullptr && base->host == nullptr &&
         base->path.get()[0] != '/') {
-      // The dart:core Uri class handles resolving a relative uri
+      // The raya:core Uri class handles resolving a relative uri
       // against a second relative uri specially, in a way not
       // described in the RFC.  We do not need to support this for
       // library resolution.  If we need to implement this later, we

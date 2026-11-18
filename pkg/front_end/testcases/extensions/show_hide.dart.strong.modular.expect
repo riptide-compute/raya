@@ -30,7 +30,7 @@ static method test() → dynamic {
 
 library;
 import self as sho;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension ShownExtension1 on core::String {
   static method staticMethod = sho::ShownExtension1|staticMethod;
@@ -43,7 +43,7 @@ static extension-member method HiddenExtension1|staticMethod() → void {}
 
 library;
 import self as sho2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 extension HiddenExtension2 on core::String {
   static method staticMethod = sho2::HiddenExtension2|staticMethod;

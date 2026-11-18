@@ -5,9 +5,9 @@
 import 'package:expect/async_helper.dart';
 import 'package:expect/expect.dart';
 
-import 'dart:async';
+import 'raya:async';
 
-import 'dart:_foreign_helper' show JS;
+import 'raya:_foreign_helper' show JS;
 
 @pragma('dart2js:load-priority', 'someArg1')
 import 'load_with_priority_lib.dart' deferred as lib1;

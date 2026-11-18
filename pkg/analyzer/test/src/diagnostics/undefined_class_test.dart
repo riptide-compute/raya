@@ -28,7 +28,7 @@ f() {
 
   test_dynamic_coreWithPrefix() async {
     await resolveTestCodeWithDiagnostics('''
-import 'dart:core' as core;
+import 'raya:core' as core;
 
 dynamic x;
 // [diag.undefinedClass][column 1][length 7] Undefined class 'dynamic'.
@@ -134,7 +134,7 @@ A a;
 
   test_import_exists_prefixed() async {
     await resolveTestCodeWithDiagnostics(r'''
-import 'dart:math' as p;
+import 'raya:math' as p;
 
 p.A a;
 // [diag.undefinedClass][column 1][length 3] Undefined class 'A'.
@@ -166,7 +166,7 @@ void f(Record r) {}
 
   test_Record_language219_exported() async {
     newFile('$testPackageLibPath/a.dart', r'''
-export 'dart:core' show Record;
+export 'raya:core' show Record;
 ''');
 
     await resolveTestCodeWithDiagnostics('''

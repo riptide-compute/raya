@@ -3,10 +3,10 @@
 // BSD-style license that can be found in the LICENSE file.
 
 // Warning: This file has to start up fast so we can't import lots of stuff.
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
+import 'raya:isolate';
 
 import 'test/utils/io_utils.dart';
 

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:analyzer/dart/analysis/declared_variables.dart';
 import 'package:analyzer/dart/analysis/features.dart';
@@ -521,10 +521,10 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_4 dart:core synthetic
+              library_4 raya:core synthetic
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -534,10 +534,10 @@ driver
           id: file_1
           kind: library_1
             libraryImports
-              library_4 dart:core synthetic
+              library_4 raya:core synthetic
             fileKinds: library_1
             cycle_1
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_1
               apiSignature_1
           unlinkedKey: k00
@@ -547,10 +547,10 @@ driver
           id: file_2
           kind: library_2
             libraryImports
-              library_4 dart:core synthetic
+              library_4 raya:core synthetic
             fileKinds: library_2
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_2
               apiSignature_2
           unlinkedKey: k00
@@ -560,10 +560,10 @@ driver
           id: file_3
           kind: library_3
             libraryImports
-              library_4 dart:core synthetic
+              library_4 raya:core synthetic
             fileKinds: library_3
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_3
               apiSignature_3
           unlinkedKey: k00
@@ -593,10 +593,10 @@ driver
           kind: library_10
             libraryImports
               library_1
-              library_4 dart:core synthetic
+              library_4 raya:core synthetic
             fileKinds: library_10
             cycle_5
-              dependencies: cycle_1 dart:core
+              dependencies: cycle_1 raya:core
               libraries: library_10
               apiSignature_4
           unlinkedKey: k01
@@ -606,10 +606,10 @@ driver
           id: file_1
           kind: library_1
             libraryImports
-              library_4 dart:core synthetic
+              library_4 raya:core synthetic
             fileKinds: library_1
             cycle_1
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_1
               apiSignature_1
               users: cycle_5
@@ -621,10 +621,10 @@ driver
           id: file_2
           kind: library_2
             libraryImports
-              library_4 dart:core synthetic
+              library_4 raya:core synthetic
             fileKinds: library_2
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_2
               apiSignature_2
           unlinkedKey: k00
@@ -634,10 +634,10 @@ driver
           id: file_3
           kind: library_3
             libraryImports
-              library_4 dart:core synthetic
+              library_4 raya:core synthetic
             fileKinds: library_3
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_3
               apiSignature_3
           unlinkedKey: k00
@@ -667,10 +667,10 @@ driver
           kind: library_10
             libraryImports
               library_11
-              library_4 dart:core synthetic
+              library_4 raya:core synthetic
             fileKinds: library_10
             cycle_6
-              dependencies: cycle_7 dart:core
+              dependencies: cycle_7 raya:core
               libraries: library_10
               apiSignature_5
           unlinkedKey: k01
@@ -681,10 +681,10 @@ driver
           kind: library_11
             libraryImports
               library_2
-              library_4 dart:core synthetic
+              library_4 raya:core synthetic
             fileKinds: library_11
             cycle_7
-              dependencies: cycle_2 dart:core
+              dependencies: cycle_2 raya:core
               libraries: library_11
               apiSignature_6
               users: cycle_6
@@ -696,10 +696,10 @@ driver
           id: file_2
           kind: library_2
             libraryImports
-              library_4 dart:core synthetic
+              library_4 raya:core synthetic
             fileKinds: library_2
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_2
               apiSignature_2
               users: cycle_7
@@ -711,10 +711,10 @@ driver
           id: file_3
           kind: library_3
             libraryImports
-              library_4 dart:core synthetic
+              library_4 raya:core synthetic
             fileKinds: library_3
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_3
               apiSignature_3
           unlinkedKey: k00
@@ -744,10 +744,10 @@ driver
           kind: library_10
             libraryImports
               library_12
-              library_4 dart:core synthetic
+              library_4 raya:core synthetic
             fileKinds: library_10
             cycle_8
-              dependencies: cycle_9 dart:core
+              dependencies: cycle_9 raya:core
               libraries: library_10
               apiSignature_7
           unlinkedKey: k01
@@ -757,12 +757,12 @@ driver
           id: file_1
           kind: library_12
             libraryImports
-              library_4 dart:core synthetic
+              library_4 raya:core synthetic
             libraryExports
               library_3
             fileKinds: library_12
             cycle_9
-              dependencies: cycle_3 dart:core
+              dependencies: cycle_3 raya:core
               libraries: library_12
               apiSignature_8
               users: cycle_8
@@ -774,10 +774,10 @@ driver
           id: file_2
           kind: library_2
             libraryImports
-              library_4 dart:core synthetic
+              library_4 raya:core synthetic
             fileKinds: library_2
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_2
               apiSignature_2
           unlinkedKey: k00
@@ -787,10 +787,10 @@ driver
           id: file_3
           kind: library_3
             libraryImports
-              library_4 dart:core synthetic
+              library_4 raya:core synthetic
             fileKinds: library_3
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_3
               apiSignature_3
               users: cycle_9
@@ -821,10 +821,10 @@ driver
           id: file_0
           kind: library_13
             libraryImports
-              library_4 dart:core synthetic
+              library_4 raya:core synthetic
             fileKinds: library_13
             cycle_10
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_13
               apiSignature_0
           unlinkedKey: k00
@@ -834,12 +834,12 @@ driver
           id: file_1
           kind: library_12
             libraryImports
-              library_4 dart:core synthetic
+              library_4 raya:core synthetic
             libraryExports
               library_3
             fileKinds: library_12
             cycle_9
-              dependencies: cycle_3 dart:core
+              dependencies: cycle_3 raya:core
               libraries: library_12
               apiSignature_8
           unlinkedKey: k03
@@ -849,10 +849,10 @@ driver
           id: file_2
           kind: library_2
             libraryImports
-              library_4 dart:core synthetic
+              library_4 raya:core synthetic
             fileKinds: library_2
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_2
               apiSignature_2
           unlinkedKey: k00
@@ -862,10 +862,10 @@ driver
           id: file_3
           kind: library_3
             libraryImports
-              library_4 dart:core synthetic
+              library_4 raya:core synthetic
             fileKinds: library_3
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_3
               apiSignature_3
               users: cycle_9
@@ -903,12 +903,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             libraryExports
               library_1
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0 library_1
               apiSignature_0
           referencingFiles: file_1
@@ -919,7 +919,7 @@ driver
           id: file_1
           kind: library_1
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             libraryExports
               library_0
             fileKinds: library_1
@@ -949,10 +949,10 @@ driver
           id: file_0
           kind: library_8
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_8
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_8
               apiSignature_1
               users: cycle_3
@@ -964,12 +964,12 @@ driver
           id: file_1
           kind: library_1
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             libraryExports
               library_8
             fileKinds: library_1
             cycle_3
-              dependencies: cycle_2 dart:core
+              dependencies: cycle_2 raya:core
               libraries: library_1
               apiSignature_2
           unlinkedKey: k01
@@ -1006,10 +1006,10 @@ driver
           kind: library_0
             libraryImports
               library_1
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0 library_1
               apiSignature_0
           referencingFiles: file_1
@@ -1021,7 +1021,7 @@ driver
           kind: library_1
             libraryImports
               library_0
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_1
             cycle_0
           referencingFiles: file_0
@@ -1049,10 +1049,10 @@ driver
           id: file_0
           kind: library_8
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_8
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_8
               apiSignature_1
               users: cycle_3
@@ -1065,10 +1065,10 @@ driver
           kind: library_1
             libraryImports
               library_8
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_1
             cycle_3
-              dependencies: cycle_2 dart:core
+              dependencies: cycle_2 raya:core
               libraries: library_1
               apiSignature_2
           unlinkedKey: k01
@@ -1133,10 +1133,10 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_1 dart:core synthetic
+              library_1 raya:core synthetic
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -1170,10 +1170,10 @@ driver
           kind: library_0
             name: L
             libraryImports
-              library_1 dart:core synthetic
+              library_1 raya:core synthetic
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -1184,26 +1184,26 @@ driver
   }
 
   test_newFile_library_dartCore() async {
-    var core = fsStateFor(testFile).getFileForUri(Uri.parse('dart:core'));
+    var core = fsStateFor(testFile).getFileForUri(Uri.parse('raya:core'));
 
     var coreKind = core.file.kind as LibraryFileKind;
     for (var import in coreKind.libraryImports) {
       if (import.isSyntheticDartCore) {
-        fail('dart:core should not import itself');
+        fail('raya:core should not import itself');
       }
     }
   }
 
   test_newFile_library_docImports() async {
     var a = newFile('$testPackageLibPath/a.dart', r'''
-/// @docImport 'dart:async';
-/// @docImport 'dart:math';
+/// @docImport 'raya:async';
+/// @docImport 'raya:math';
 library;
 ''');
 
     fileStateFor(a);
 
-    // Note, no dependencies on `dart:async` or `dart:math`.
+    // Note, no dependencies on `raya:async` or `raya:math`.
     // They don't affect the element model.
     assertDriverStateString(testFile, r'''
 driver
@@ -1220,13 +1220,13 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_1 dart:core synthetic
+              library_1 raya:core synthetic
             docLibraryImports
-              library_3 dart:async
-              library_6 dart:math
+              library_3 raya:async
+              library_6 raya:math
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -1238,8 +1238,8 @@ driver
 
   test_newFile_library_exports_dart() async {
     var a = newFile('$testPackageLibPath/a.dart', r'''
-export 'dart:async';
-export 'dart:math';
+export 'raya:async';
+export 'raya:math';
 ''');
 
     fileStateFor(a);
@@ -1259,13 +1259,13 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_1 dart:core synthetic
+              library_1 raya:core synthetic
             libraryExports
-              library_3 dart:async
-              library_6 dart:math
+              library_3 raya:async
+              library_6 raya:math
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -1297,12 +1297,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_1 dart:core synthetic
+              library_1 raya:core synthetic
             libraryExports
               library_0
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           referencingFiles: file_0
@@ -1320,7 +1320,7 @@ driver
     sdkSummaryFile = await writeSdkSummary();
 
     var a = newFile('$testPackageLibPath/a.dart', r'''
-export 'dart:async';
+export 'raya:async';
 export 'package:foo/foo.dart';
 export 'b.dart';
 ''');
@@ -1342,9 +1342,9 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              inSummary dart:core synthetic
+              inSummary raya:core synthetic
             libraryExports
-              inSummary dart:async
+              inSummary raya:async
               inSummary package:foo/foo.dart
               library_1
             fileKinds: library_0
@@ -1359,7 +1359,7 @@ driver
           id: file_1
           kind: library_1
             libraryImports
-              inSummary dart:core synthetic
+              inSummary raya:core synthetic
             fileKinds: library_1
             cycle_1
               dependencies: none
@@ -1409,7 +1409,7 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              inSummary dart:core synthetic
+              inSummary raya:core synthetic
             libraryExports
               inSummary package:foo/foo2.dart notLibrary
               library_1
@@ -1425,7 +1425,7 @@ driver
           id: file_1
           kind: library_1
             libraryImports
-              inSummary dart:core synthetic
+              inSummary raya:core synthetic
             fileKinds: library_1
             cycle_1
               dependencies: none
@@ -1464,12 +1464,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_1 dart:core synthetic
+              library_1 raya:core synthetic
             libraryExports
               uriStr: :net
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -1501,12 +1501,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_1 dart:core synthetic
+              library_1 raya:core synthetic
             libraryExports
               noUriStr
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -1538,12 +1538,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_1 dart:core synthetic
+              library_1 raya:core synthetic
             libraryExports
               uri: foo:bar
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -1576,10 +1576,10 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
               users: cycle_2
@@ -1591,10 +1591,10 @@ driver
           id: file_1
           kind: library_1
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             fileKinds: library_1
             cycle_1
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_1
               apiSignature_1
               users: cycle_2
@@ -1606,13 +1606,13 @@ driver
           id: file_2
           kind: library_2
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             libraryExports
               library_0
               library_1
             fileKinds: library_2
             cycle_2
-              dependencies: cycle_0 cycle_1 dart:core
+              dependencies: cycle_0 cycle_1 raya:core
               libraries: library_2
               apiSignature_2
           unlinkedKey: k01
@@ -1656,12 +1656,12 @@ driver
           id: file_1
           kind: library_1
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             libraryExports
               notLibrary file_0
             fileKinds: library_1
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_1
               apiSignature_0
           unlinkedKey: k01
@@ -1694,10 +1694,10 @@ driver
           kind: library_0
             libraryImports
               library_0
-              library_1 dart:core synthetic
+              library_1 raya:core synthetic
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           referencingFiles: file_0
@@ -1710,8 +1710,8 @@ driver
 
   test_newFile_library_imports_library_dart() async {
     var a = newFile('$testPackageLibPath/a.dart', r'''
-import 'dart:async';
-import 'dart:math';
+import 'raya:async';
+import 'raya:math';
 ''');
 
     fileStateFor(a);
@@ -1731,12 +1731,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_3 dart:async
-              library_6 dart:math
-              library_1 dart:core synthetic
+              library_3 raya:async
+              library_6 raya:math
+              library_1 raya:core synthetic
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -1748,8 +1748,8 @@ driver
 
   test_newFile_library_imports_library_dart_explicitDartCore() async {
     var a = newFile('$testPackageLibPath/a.dart', r'''
-import 'dart:core';
-import 'dart:math';
+import 'raya:core';
+import 'raya:math';
 ''');
 
     fileStateFor(a);
@@ -1769,11 +1769,11 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_1 dart:core
-              library_6 dart:math
+              library_1 raya:core
+              library_6 raya:math
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -1790,7 +1790,7 @@ driver
     sdkSummaryFile = await writeSdkSummary();
 
     var a = newFile('$testPackageLibPath/a.dart', r'''
-import 'dart:async';
+import 'raya:async';
 import 'package:foo/foo.dart';
 import 'b.dart';
 ''');
@@ -1812,10 +1812,10 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              inSummary dart:async
+              inSummary raya:async
               inSummary package:foo/foo.dart
               library_1
-              inSummary dart:core synthetic
+              inSummary raya:core synthetic
             fileKinds: library_0
             cycle_0
               dependencies: cycle_1
@@ -1828,7 +1828,7 @@ driver
           id: file_1
           kind: library_1
             libraryImports
-              inSummary dart:core synthetic
+              inSummary raya:core synthetic
             fileKinds: library_1
             cycle_1
               dependencies: none
@@ -1880,7 +1880,7 @@ driver
             libraryImports
               inSummary package:foo/foo2.dart notLibrary
               library_1
-              inSummary dart:core synthetic
+              inSummary raya:core synthetic
             fileKinds: library_0
             cycle_0
               dependencies: cycle_1
@@ -1893,7 +1893,7 @@ driver
           id: file_1
           kind: library_1
             libraryImports
-              inSummary dart:core synthetic
+              inSummary raya:core synthetic
             fileKinds: library_1
             cycle_1
               dependencies: none
@@ -1936,10 +1936,10 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
               users: cycle_2
@@ -1951,10 +1951,10 @@ driver
           id: file_1
           kind: library_1
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             fileKinds: library_1
             cycle_1
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_1
               apiSignature_1
               users: cycle_2
@@ -1968,10 +1968,10 @@ driver
             libraryImports
               library_0
               library_1
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             fileKinds: library_2
             cycle_2
-              dependencies: cycle_0 cycle_1 dart:core
+              dependencies: cycle_0 cycle_1 raya:core
               libraries: library_2
               apiSignature_2
           unlinkedKey: k01
@@ -2006,10 +2006,10 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
               users: cycle_1
@@ -2023,10 +2023,10 @@ driver
             libraryImports
               library_0
               library_0
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_1
             cycle_1
-              dependencies: cycle_0 dart:core
+              dependencies: cycle_0 raya:core
               libraries: library_1
               apiSignature_1
           unlinkedKey: k01
@@ -2059,10 +2059,10 @@ driver
           kind: library_0
             libraryImports
               uriStr: :net
-              library_1 dart:core synthetic
+              library_1 raya:core synthetic
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -2095,10 +2095,10 @@ driver
           kind: library_0
             libraryImports
               noUriStr
-              library_1 dart:core synthetic
+              library_1 raya:core synthetic
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -2131,10 +2131,10 @@ driver
           kind: library_0
             libraryImports
               uri: foo:bar
-              library_1 dart:core synthetic
+              library_1 raya:core synthetic
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -2179,10 +2179,10 @@ driver
           kind: library_1
             libraryImports
               notLibrary file_0
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_1
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_1
               apiSignature_0
           unlinkedKey: k01
@@ -2218,12 +2218,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               notPart file_1
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -2233,10 +2233,10 @@ driver
           id: file_1
           kind: library_1
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_1
             cycle_1
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_1
               apiSignature_1
           referencingFiles: file_0
@@ -2263,12 +2263,12 @@ driver
           id: file_0
           kind: library_8
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               notPart file_1
             fileKinds: library_8
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_8
               apiSignature_0
           unlinkedKey: k00
@@ -2278,10 +2278,10 @@ driver
           id: file_1
           kind: library_1
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_1
             cycle_1
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_1
               apiSignature_1
           referencingFiles: file_0
@@ -2314,12 +2314,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_1 dart:core synthetic
+              library_1 raya:core synthetic
             partIncludes
               notPart file_0
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           referencingFiles: file_0
@@ -2352,12 +2352,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_1 dart:core synthetic
+              library_1 raya:core synthetic
             partIncludes
               uri: da:
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -2389,12 +2389,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_1 dart:core synthetic
+              library_1 raya:core synthetic
             partIncludes
               noUri
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -2426,12 +2426,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_1 dart:core synthetic
+              library_1 raya:core synthetic
             partIncludes
               uri: foo:bar
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -2492,13 +2492,13 @@ driver
           id: file_2
           kind: library_2
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             partIncludes
               partOfUriKnown_0
               partOfUriKnown_1
             fileKinds: library_2 partOfUriKnown_0 partOfUriKnown_1
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_2
               apiSignature_0
           unlinkedKey: k02
@@ -2546,13 +2546,13 @@ driver
           id: file_2
           kind: library_2
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             partIncludes
               partOfUriKnown_9
               partOfUriKnown_1
             fileKinds: library_2 partOfUriKnown_9 partOfUriKnown_1
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_2
               apiSignature_1
           unlinkedKey: k02
@@ -2600,13 +2600,13 @@ driver
           id: file_2
           kind: library_2
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             partIncludes
               partOfUriKnown_9
               partOfUriKnown_10
             fileKinds: library_2 partOfUriKnown_9 partOfUriKnown_10
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_2
               apiSignature_2
           unlinkedKey: k02
@@ -2639,10 +2639,10 @@ driver
           kind: library_0
             name: my
             libraryImports
-              library_1 dart:core synthetic
+              library_1 raya:core synthetic
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -2672,10 +2672,10 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_1 dart:core synthetic
+              library_1 raya:core synthetic
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -2749,12 +2749,12 @@ driver
           kind: library_1
             name: my.lib
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfName_0
             fileKinds: library_1 partOfName_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_1
               apiSignature_0
           unlinkedKey: k01
@@ -2793,12 +2793,12 @@ driver
           kind: library_0
             name: my.lib
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               notPart file_1
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -2836,12 +2836,12 @@ driver
           kind: library_0
             name: my.lib
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               notPart file_1
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -2891,12 +2891,12 @@ driver
           kind: library_0
             name: my.lib
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfName_1
             fileKinds: library_0 partOfName_1
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -2949,12 +2949,12 @@ driver
           kind: library_0
             name: my.lib
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfName_1
             fileKinds: library_0 partOfName_1
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -2991,12 +2991,12 @@ driver
           kind: library_0
             name: my.lib
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfName_1
             fileKinds: library_0 partOfName_1
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -3007,12 +3007,12 @@ driver
           kind: library_8
             name: my.lib
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfName_1
             fileKinds: library_8 partOfName_1
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_8
               apiSignature_1
           unlinkedKey: k00
@@ -3048,12 +3048,12 @@ driver
           kind: library_0
             name: my.lib
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfName_1
             fileKinds: library_0 partOfName_1
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -3064,12 +3064,12 @@ driver
           kind: library_9
             name: my.lib
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfName_1
             fileKinds: library_9 partOfName_1
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_9
               apiSignature_1
           unlinkedKey: k00
@@ -3105,12 +3105,12 @@ driver
           kind: library_10
             name: my.lib
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfName_1
             fileKinds: library_10 partOfName_1
             cycle_4
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_10
               apiSignature_0
           unlinkedKey: k00
@@ -3121,12 +3121,12 @@ driver
           kind: library_9
             name: my.lib
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfName_1
             fileKinds: library_9 partOfName_1
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_9
               apiSignature_1
           unlinkedKey: k00
@@ -3162,10 +3162,10 @@ driver
           id: file_0
           kind: library_11
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_11
             cycle_5
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_11
               apiSignature_2
           unlinkedKey: k02
@@ -3176,12 +3176,12 @@ driver
           kind: library_9
             name: my.lib
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfName_1
             fileKinds: library_9 partOfName_1
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_9
               apiSignature_1
           unlinkedKey: k00
@@ -3217,10 +3217,10 @@ driver
           id: file_0
           kind: library_11
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_11
             cycle_5
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_11
               apiSignature_2
           unlinkedKey: k02
@@ -3230,10 +3230,10 @@ driver
           id: file_8
           kind: library_12
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_12
             cycle_6
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_12
               apiSignature_3
           unlinkedKey: k02
@@ -3270,10 +3270,10 @@ driver
           id: file_0
           kind: library_11
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_11
             cycle_5
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_11
               apiSignature_2
           unlinkedKey: k02
@@ -3284,12 +3284,12 @@ driver
           kind: library_13
             name: my.lib
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfName_1
             fileKinds: library_13 partOfName_1
             cycle_7
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_13
               apiSignature_1
           unlinkedKey: k00
@@ -3329,12 +3329,12 @@ driver
           kind: library_14
             name: my.lib
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfName_1
             fileKinds: library_14 partOfName_1
             cycle_8
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_14
               apiSignature_0
           unlinkedKey: k00
@@ -3345,12 +3345,12 @@ driver
           kind: library_13
             name: my.lib
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfName_1
             fileKinds: library_13 partOfName_1
             cycle_7
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_13
               apiSignature_1
           unlinkedKey: k00
@@ -3398,12 +3398,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               notPart file_1
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -3455,12 +3455,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             partIncludes
               notPart file_1
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -3520,12 +3520,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfUriKnown_1
             fileKinds: library_0 partOfUriKnown_1
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -3576,10 +3576,10 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -3621,12 +3621,12 @@ driver
           id: file_0
           kind: library_8
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfUriKnown_1
             fileKinds: library_8 partOfUriKnown_1
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_8
               apiSignature_1
           unlinkedKey: k02
@@ -3661,12 +3661,12 @@ driver
           id: file_0
           kind: library_8
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfUriKnown_9
             fileKinds: library_8 partOfUriKnown_9
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_8
               apiSignature_1
           unlinkedKey: k02
@@ -3718,12 +3718,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             partIncludes
               partOfUriKnown_2
             fileKinds: library_0 partOfUriKnown_2
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -3733,12 +3733,12 @@ driver
           id: file_1
           kind: library_1
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             partIncludes
               notPart file_2
             fileKinds: library_1
             cycle_1
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_1
               apiSignature_1
           unlinkedKey: k00
@@ -3870,12 +3870,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfUriKnown_1
             fileKinds: library_0 partOfUriKnown_1
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -3921,10 +3921,10 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -3957,10 +3957,10 @@ driver
           id: file_0
           kind: library_8
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_8
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_8
               apiSignature_0
           unlinkedKey: k00
@@ -4000,10 +4000,10 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -4051,12 +4051,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             partIncludes
               partOfUriKnown_1
             fileKinds: library_0 partOfUriKnown_1 partOfUriKnown_2
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -4115,10 +4115,10 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -4177,12 +4177,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             partIncludes
               partOfUriKnown_1
             fileKinds: library_0 partOfUriKnown_1
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -4239,12 +4239,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfUriKnown_1
             fileKinds: library_0 partOfUriKnown_1
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -4279,12 +4279,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfUriKnown_1
             fileKinds: library_0 partOfUriKnown_1
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -4294,12 +4294,12 @@ driver
           id: file_8
           kind: library_8
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               notPart file_1
             fileKinds: library_8
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_8
               apiSignature_1
           unlinkedKey: k00
@@ -4334,12 +4334,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfUriKnown_1
             fileKinds: library_0 partOfUriKnown_1
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -4349,12 +4349,12 @@ driver
           id: file_8
           kind: library_9
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               notPart file_1
             fileKinds: library_9
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_9
               apiSignature_1
           unlinkedKey: k00
@@ -4389,12 +4389,12 @@ driver
           id: file_0
           kind: library_10
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfUriKnown_1
             fileKinds: library_10 partOfUriKnown_1
             cycle_4
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_10
               apiSignature_0
           unlinkedKey: k00
@@ -4404,12 +4404,12 @@ driver
           id: file_8
           kind: library_9
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               notPart file_1
             fileKinds: library_9
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_9
               apiSignature_1
           unlinkedKey: k00
@@ -4446,10 +4446,10 @@ driver
           id: file_0
           kind: library_11
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_11
             cycle_5
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_11
               apiSignature_2
           unlinkedKey: k02
@@ -4459,12 +4459,12 @@ driver
           id: file_8
           kind: library_9
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               notPart file_1
             fileKinds: library_9
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_9
               apiSignature_1
           unlinkedKey: k00
@@ -4499,10 +4499,10 @@ driver
           id: file_0
           kind: library_11
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_11
             cycle_5
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_11
               apiSignature_2
           unlinkedKey: k02
@@ -4512,10 +4512,10 @@ driver
           id: file_8
           kind: library_12
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_12
             cycle_6
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_12
               apiSignature_3
           unlinkedKey: k02
@@ -4551,10 +4551,10 @@ driver
           id: file_0
           kind: library_11
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_11
             cycle_5
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_11
               apiSignature_2
           unlinkedKey: k02
@@ -4564,12 +4564,12 @@ driver
           id: file_8
           kind: library_13
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               notPart file_1
             fileKinds: library_13
             cycle_7
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_13
               apiSignature_1
           unlinkedKey: k00
@@ -4606,12 +4606,12 @@ driver
           id: file_0
           kind: library_14
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfUriKnown_1
             fileKinds: library_14 partOfUriKnown_1
             cycle_8
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_14
               apiSignature_0
           unlinkedKey: k00
@@ -4621,12 +4621,12 @@ driver
           id: file_8
           kind: library_13
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               notPart file_1
             fileKinds: library_13
             cycle_7
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_13
               apiSignature_1
           unlinkedKey: k00
@@ -4651,8 +4651,8 @@ part 'b.dart';
 ''');
 
     var b = newFile('$testPackageLibPath/b.dart', r'''
-/// @docImport 'dart:async';
-/// @docImport 'dart:math';
+/// @docImport 'raya:async';
+/// @docImport 'raya:math';
 part of 'a.dart';
 ''');
 
@@ -4673,12 +4673,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfUriKnown_1
             fileKinds: library_0 partOfUriKnown_1
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -4690,8 +4690,8 @@ driver
             uriFile: file_0
             library: library_0
             docLibraryImports
-              library_4 dart:async
-              library_7 dart:math
+              library_4 raya:async
+              library_7 raya:math
           referencingFiles: file_0
           unlinkedKey: k01
   libraryContext
@@ -4699,9 +4699,9 @@ driver
     elementFactory
 ''');
 
-    // Remove 'dart:math'.
+    // Remove 'raya:math'.
     modifyFile2(b, r'''
-/// @docImport 'dart:async';
+/// @docImport 'raya:async';
 part of 'a.dart';
 ''');
     fileStateFor(b).refresh();
@@ -4722,12 +4722,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfUriKnown_8
             fileKinds: library_0 partOfUriKnown_8
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -4739,7 +4739,7 @@ driver
             uriFile: file_0
             library: library_0
             docLibraryImports
-              library_4 dart:async
+              library_4 raya:async
           referencingFiles: file_0
           unlinkedKey: k02
   libraryContext
@@ -4750,13 +4750,13 @@ driver
 
   test_part_libraryExports() async {
     newFile('$testPackageLibPath/a.dart', r'''
-export 'dart:collection';
+export 'raya:collection';
 part 'b.dart';
 ''');
 
     var b = newFile('$testPackageLibPath/b.dart', r'''
 part of 'a.dart';
-export 'dart:async';
+export 'raya:async';
 ''');
 
     fileStateFor(b);
@@ -4776,14 +4776,14 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             libraryExports
-              library_6 dart:collection
+              library_6 raya:collection
             partIncludes
               partOfUriKnown_1
             fileKinds: library_0 partOfUriKnown_1
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -4795,7 +4795,7 @@ driver
             uriFile: file_0
             library: library_0
             libraryExports
-              library_4 dart:async
+              library_4 raya:async
           referencingFiles: file_0
           unlinkedKey: k01
   libraryContext
@@ -4803,11 +4803,11 @@ driver
     elementFactory
 ''');
 
-    // Add export 'dart:math'.
+    // Add export 'raya:math'.
     modifyFile2(b, r'''
 part of 'a.dart';
-export 'dart:async';
-export 'dart:math';
+export 'raya:async';
+export 'raya:math';
 ''');
     fileStateFor(b).refresh();
 
@@ -4827,14 +4827,14 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             libraryExports
-              library_6 dart:collection
+              library_6 raya:collection
             partIncludes
               partOfUriKnown_8
             fileKinds: library_0 partOfUriKnown_8
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_1
           unlinkedKey: k00
@@ -4846,8 +4846,8 @@ driver
             uriFile: file_0
             library: library_0
             libraryExports
-              library_4 dart:async
-              library_7 dart:math
+              library_4 raya:async
+              library_7 raya:math
           referencingFiles: file_0
           unlinkedKey: k02
   libraryContext
@@ -4855,10 +4855,10 @@ driver
     elementFactory
 ''');
 
-    // Remove import 'dart:math'.
+    // Remove import 'raya:math'.
     modifyFile2(b, r'''
 part of 'a.dart';
-export 'dart:async';
+export 'raya:async';
 ''');
     fileStateFor(b).refresh();
 
@@ -4878,14 +4878,14 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             libraryExports
-              library_6 dart:collection
+              library_6 raya:collection
             partIncludes
               partOfUriKnown_9
             fileKinds: library_0 partOfUriKnown_9
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -4897,7 +4897,7 @@ driver
             uriFile: file_0
             library: library_0
             libraryExports
-              library_4 dart:async
+              library_4 raya:async
           referencingFiles: file_0
           unlinkedKey: k01
   libraryContext
@@ -4908,7 +4908,7 @@ driver
 
   test_part_libraryExports_nestedPart() async {
     newFile('$testPackageLibPath/a.dart', r'''
-export 'dart:collection';
+export 'raya:collection';
 part 'b.dart';
 ''');
 
@@ -4919,7 +4919,7 @@ part 'c.dart';
 
     var c = newFile('$testPackageLibPath/c.dart', r'''
 part of 'b.dart';
-export 'dart:async';
+export 'raya:async';
 ''');
 
     fileStateFor(c);
@@ -4939,14 +4939,14 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             libraryExports
-              library_7 dart:collection
+              library_7 raya:collection
             partIncludes
               partOfUriKnown_1
             fileKinds: library_0 partOfUriKnown_1 partOfUriKnown_2
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -4969,7 +4969,7 @@ driver
             uriFile: file_1
             library: library_0
             libraryExports
-              library_5 dart:async
+              library_5 raya:async
           referencingFiles: file_1
           unlinkedKey: k02
   libraryContext
@@ -4977,11 +4977,11 @@ driver
     elementFactory
 ''');
 
-    // Add import 'dart:math'.
+    // Add import 'raya:math'.
     modifyFile2(c, r'''
 part of 'b.dart';
-export 'dart:async';
-export 'dart:math';
+export 'raya:async';
+export 'raya:math';
 ''');
     fileStateFor(c).refresh();
 
@@ -5001,14 +5001,14 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             libraryExports
-              library_7 dart:collection
+              library_7 raya:collection
             partIncludes
               partOfUriKnown_1
             fileKinds: library_0 partOfUriKnown_1 partOfUriKnown_9
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_1
           unlinkedKey: k00
@@ -5031,8 +5031,8 @@ driver
             uriFile: file_1
             library: library_0
             libraryExports
-              library_5 dart:async
-              library_8 dart:math
+              library_5 raya:async
+              library_8 raya:math
           referencingFiles: file_1
           unlinkedKey: k03
   libraryContext
@@ -5040,10 +5040,10 @@ driver
     elementFactory
 ''');
 
-    // Remove import 'dart:math'.
+    // Remove import 'raya:math'.
     modifyFile2(c, r'''
 part of 'b.dart';
-export 'dart:async';
+export 'raya:async';
 ''');
     fileStateFor(c).refresh();
 
@@ -5063,14 +5063,14 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             libraryExports
-              library_7 dart:collection
+              library_7 raya:collection
             partIncludes
               partOfUriKnown_1
             fileKinds: library_0 partOfUriKnown_1 partOfUriKnown_10
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -5093,7 +5093,7 @@ driver
             uriFile: file_1
             library: library_0
             libraryExports
-              library_5 dart:async
+              library_5 raya:async
           referencingFiles: file_1
           unlinkedKey: k02
   libraryContext
@@ -5104,13 +5104,13 @@ driver
 
   test_part_libraryImports() async {
     newFile('$testPackageLibPath/a.dart', r'''
-import 'dart:collection';
+import 'raya:collection';
 part 'b.dart';
 ''');
 
     var b = newFile('$testPackageLibPath/b.dart', r'''
 part of 'a.dart';
-import 'dart:async';
+import 'raya:async';
 ''');
 
     fileStateFor(b);
@@ -5130,13 +5130,13 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_6 dart:collection
-              library_2 dart:core synthetic
+              library_6 raya:collection
+              library_2 raya:core synthetic
             partIncludes
               partOfUriKnown_1
             fileKinds: library_0 partOfUriKnown_1
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -5148,7 +5148,7 @@ driver
             uriFile: file_0
             library: library_0
             libraryImports
-              library_4 dart:async
+              library_4 raya:async
           referencingFiles: file_0
           unlinkedKey: k01
   libraryContext
@@ -5156,11 +5156,11 @@ driver
     elementFactory
 ''');
 
-    // Add import 'dart:math'.
+    // Add import 'raya:math'.
     modifyFile2(b, r'''
 part of 'a.dart';
-import 'dart:async';
-import 'dart:math';
+import 'raya:async';
+import 'raya:math';
 ''');
     fileStateFor(b).refresh();
 
@@ -5180,13 +5180,13 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_6 dart:collection
-              library_2 dart:core synthetic
+              library_6 raya:collection
+              library_2 raya:core synthetic
             partIncludes
               partOfUriKnown_8
             fileKinds: library_0 partOfUriKnown_8
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_1
           unlinkedKey: k00
@@ -5198,8 +5198,8 @@ driver
             uriFile: file_0
             library: library_0
             libraryImports
-              library_4 dart:async
-              library_7 dart:math
+              library_4 raya:async
+              library_7 raya:math
           referencingFiles: file_0
           unlinkedKey: k02
   libraryContext
@@ -5207,10 +5207,10 @@ driver
     elementFactory
 ''');
 
-    // Remove import 'dart:math'.
+    // Remove import 'raya:math'.
     modifyFile2(b, r'''
 part of 'a.dart';
-import 'dart:async';
+import 'raya:async';
 ''');
     fileStateFor(b).refresh();
 
@@ -5230,13 +5230,13 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_6 dart:collection
-              library_2 dart:core synthetic
+              library_6 raya:collection
+              library_2 raya:core synthetic
             partIncludes
               partOfUriKnown_9
             fileKinds: library_0 partOfUriKnown_9
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -5248,7 +5248,7 @@ driver
             uriFile: file_0
             library: library_0
             libraryImports
-              library_4 dart:async
+              library_4 raya:async
           referencingFiles: file_0
           unlinkedKey: k01
   libraryContext
@@ -5259,7 +5259,7 @@ driver
 
   test_part_libraryImports_nestedPart() async {
     newFile('$testPackageLibPath/a.dart', r'''
-import 'dart:collection';
+import 'raya:collection';
 part 'b.dart';
 ''');
 
@@ -5270,7 +5270,7 @@ part 'c.dart';
 
     var c = newFile('$testPackageLibPath/c.dart', r'''
 part of 'b.dart';
-import 'dart:async';
+import 'raya:async';
 ''');
 
     fileStateFor(c);
@@ -5290,13 +5290,13 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_7 dart:collection
-              library_3 dart:core synthetic
+              library_7 raya:collection
+              library_3 raya:core synthetic
             partIncludes
               partOfUriKnown_1
             fileKinds: library_0 partOfUriKnown_1 partOfUriKnown_2
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -5319,7 +5319,7 @@ driver
             uriFile: file_1
             library: library_0
             libraryImports
-              library_5 dart:async
+              library_5 raya:async
           referencingFiles: file_1
           unlinkedKey: k02
   libraryContext
@@ -5327,11 +5327,11 @@ driver
     elementFactory
 ''');
 
-    // Add import 'dart:math'.
+    // Add import 'raya:math'.
     modifyFile2(c, r'''
 part of 'b.dart';
-import 'dart:async';
-import 'dart:math';
+import 'raya:async';
+import 'raya:math';
 ''');
     fileStateFor(c).refresh();
 
@@ -5351,13 +5351,13 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_7 dart:collection
-              library_3 dart:core synthetic
+              library_7 raya:collection
+              library_3 raya:core synthetic
             partIncludes
               partOfUriKnown_1
             fileKinds: library_0 partOfUriKnown_1 partOfUriKnown_9
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_1
           unlinkedKey: k00
@@ -5380,8 +5380,8 @@ driver
             uriFile: file_1
             library: library_0
             libraryImports
-              library_5 dart:async
-              library_8 dart:math
+              library_5 raya:async
+              library_8 raya:math
           referencingFiles: file_1
           unlinkedKey: k03
   libraryContext
@@ -5389,10 +5389,10 @@ driver
     elementFactory
 ''');
 
-    // Remove import 'dart:math'.
+    // Remove import 'raya:math'.
     modifyFile2(c, r'''
 part of 'b.dart';
-import 'dart:async';
+import 'raya:async';
 ''');
     fileStateFor(c).refresh();
 
@@ -5412,13 +5412,13 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_7 dart:collection
-              library_3 dart:core synthetic
+              library_7 raya:collection
+              library_3 raya:core synthetic
             partIncludes
               partOfUriKnown_1
             fileKinds: library_0 partOfUriKnown_1 partOfUriKnown_10
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -5441,7 +5441,7 @@ driver
             uriFile: file_1
             library: library_0
             libraryImports
-              library_5 dart:async
+              library_5 raya:async
           referencingFiles: file_1
           unlinkedKey: k02
   libraryContext
@@ -5462,7 +5462,7 @@ part 'c.dart';
 
     newFile('$testPackageLibPath/c.dart', r'''
 part of 'b.dart';
-import 'dart:io';
+import 'raya:io';
 ''');
 
     fileStateFor(a);
@@ -5482,12 +5482,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             partIncludes
               partOfUriKnown_1
             fileKinds: library_0 partOfUriKnown_1 partOfUriKnown_2
             cycle_0
-              dependencies: dart:core dart:io
+              dependencies: raya:core raya:io
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -5510,7 +5510,7 @@ driver
             uriFile: file_1
             library: library_0
             libraryImports
-              library_9 dart:io
+              library_9 raya:io
           referencingFiles: file_1
           unlinkedKey: k02
   libraryContext
@@ -5545,12 +5545,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             partIncludes
               partOfUriKnown_12
             fileKinds: library_0 partOfUriKnown_12 partOfUriKnown_2 partOfUriKnown_13
             cycle_5
-              dependencies: dart:core dart:io
+              dependencies: raya:core raya:io
               libraries: library_0
               apiSignature_1
           unlinkedKey: k00
@@ -5574,7 +5574,7 @@ driver
             uriFile: file_1
             library: library_0
             libraryImports
-              library_9 dart:io
+              library_9 raya:io
           referencingFiles: file_1
           unlinkedKey: k02
       /home/test/lib/d.dart
@@ -5613,12 +5613,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             partIncludes
               partOfUriKnown_14
             fileKinds: library_0 partOfUriKnown_14 partOfUriKnown_13
             cycle_6
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_2
           unlinkedKey: k00
@@ -5640,7 +5640,7 @@ driver
           kind: partOfUriKnown_2
             uriFile: file_1
             libraryImports
-              library_9 dart:io
+              library_9 raya:io
           unlinkedKey: k02
       /home/test/lib/d.dart
         uri: package:test/d.dart
@@ -5689,12 +5689,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             partIncludes
               partOfUriKnown_1
             fileKinds: library_0 partOfUriKnown_1
             cycle_0
-              dependencies: cycle_1 dart:core
+              dependencies: cycle_1 raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -5715,10 +5715,10 @@ driver
           id: file_2
           kind: library_2
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             fileKinds: library_2
             cycle_1
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_2
               apiSignature_1
               users: cycle_0
@@ -5751,12 +5751,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             partIncludes
               partOfUriKnown_1
             fileKinds: library_0 partOfUriKnown_1
             cycle_3
-              dependencies: cycle_4 dart:core
+              dependencies: cycle_4 raya:core
               libraries: library_0
               apiSignature_2
           unlinkedKey: k00
@@ -5777,10 +5777,10 @@ driver
           id: file_2
           kind: library_9
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             fileKinds: library_9
             cycle_4
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_9
               apiSignature_3
               users: cycle_3
@@ -5844,13 +5844,13 @@ driver
           kind: library_2
             name: my
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             partIncludes
               partOfName_0
               partOfName_1
             fileKinds: library_2 partOfName_0 partOfName_1
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_2
               apiSignature_0
           unlinkedKey: k01
@@ -5899,12 +5899,12 @@ driver
           kind: library_9
             name: my
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             partIncludes
               partOfName_1
             fileKinds: library_9 partOfName_1
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_9
               apiSignature_1
           unlinkedKey: k02
@@ -5964,13 +5964,13 @@ driver
           id: file_2
           kind: library_2
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             partIncludes
               partOfUriKnown_0
               partOfUriKnown_1
             fileKinds: library_2 partOfUriKnown_0 partOfUriKnown_1
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_2
               apiSignature_0
           unlinkedKey: k01
@@ -6018,12 +6018,12 @@ driver
           kind: library_9
             name: my
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             partIncludes
               partOfUriKnown_1
             fileKinds: library_9 partOfUriKnown_1
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_9
               apiSignature_1
           unlinkedKey: k02
@@ -6059,12 +6059,12 @@ driver
           kind: library_0
             name: my.lib
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               notPart file_1
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -6074,10 +6074,10 @@ driver
           id: file_1
           kind: library_1
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_1
             cycle_1
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_1
               apiSignature_1
           referencingFiles: file_0
@@ -6110,12 +6110,12 @@ driver
           kind: library_0
             name: my.lib
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfName_8
             fileKinds: library_0 partOfName_8
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_2
           unlinkedKey: k00
@@ -6157,10 +6157,10 @@ driver
           kind: library_0
             name: my
             libraryImports
-              library_1 dart:core synthetic
+              library_1 raya:core synthetic
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -6224,12 +6224,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               notPart file_1
             fileKinds: library_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -6240,10 +6240,10 @@ driver
           kind: library_1
             name: b
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_1
             cycle_1
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_1
               apiSignature_1
           referencingFiles: file_0
@@ -6275,12 +6275,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfUriKnown_8
             fileKinds: library_0 partOfUriKnown_8
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_2
           unlinkedKey: k00
@@ -6342,12 +6342,12 @@ driver
           kind: library_1
             name: my.lib
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfName_0
             fileKinds: library_1 partOfName_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_1
               apiSignature_0
           unlinkedKey: k01
@@ -6383,12 +6383,12 @@ driver
           kind: library_1
             name: my.lib
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfName_0
             fileKinds: library_1 partOfName_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_1
               apiSignature_0
           unlinkedKey: k01
@@ -6399,12 +6399,12 @@ driver
           kind: library_8
             name: my.lib
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfName_0
             fileKinds: library_8 partOfName_0
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_8
               apiSignature_1
           unlinkedKey: k01
@@ -6447,12 +6447,12 @@ class A2 {}
           kind: library_1
             name: my.lib
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfName_9
             fileKinds: library_1 partOfName_9
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_1
               apiSignature_2
           unlinkedKey: k01
@@ -6463,12 +6463,12 @@ class A2 {}
           kind: library_8
             name: my.lib
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfName_9
             fileKinds: library_8 partOfName_9
             cycle_4
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_8
               apiSignature_3
           unlinkedKey: k01
@@ -6509,12 +6509,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             partIncludes
               partOfUriKnown_1
             fileKinds: library_0 partOfUriKnown_1 partOfUriKnown_2
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -6564,12 +6564,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_3 dart:core synthetic
+              library_3 raya:core synthetic
             partIncludes
               partOfUriKnown_1
             fileKinds: library_0 partOfUriKnown_1 partOfUriKnown_9
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_1
           unlinkedKey: k00
@@ -6626,12 +6626,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfUriKnown_1
             fileKinds: library_0 partOfUriKnown_1
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_0
           unlinkedKey: k00
@@ -6672,12 +6672,12 @@ driver
           id: file_0
           kind: library_0
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               notPart file_1
             fileKinds: library_0
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_0
               apiSignature_1
           unlinkedKey: k00
@@ -6687,10 +6687,10 @@ driver
           id: file_1
           kind: library_8
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             fileKinds: library_8
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_8
               apiSignature_2
           referencingFiles: file_0
@@ -6740,12 +6740,12 @@ driver
           id: file_1
           kind: library_1
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfUriKnown_0
             fileKinds: library_1 partOfUriKnown_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_1
               apiSignature_0
           unlinkedKey: k01
@@ -6779,12 +6779,12 @@ driver
           id: file_1
           kind: library_1
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfUriKnown_0
             fileKinds: library_1 partOfUriKnown_0
             cycle_0
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_1
               apiSignature_0
           unlinkedKey: k01
@@ -6794,12 +6794,12 @@ driver
           id: file_8
           kind: library_8
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               notPart file_0
             fileKinds: library_8
             cycle_2
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_8
               apiSignature_1
           unlinkedKey: k01
@@ -6843,12 +6843,12 @@ driver
           id: file_1
           kind: library_1
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               partOfUriKnown_9
             fileKinds: library_1 partOfUriKnown_9
             cycle_3
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_1
               apiSignature_2
           unlinkedKey: k01
@@ -6858,12 +6858,12 @@ driver
           id: file_8
           kind: library_8
             libraryImports
-              library_2 dart:core synthetic
+              library_2 raya:core synthetic
             partIncludes
               notPart file_0
             fileKinds: library_8
             cycle_4
-              dependencies: dart:core
+              dependencies: raya:core
               libraries: library_8
               apiSignature_1
           unlinkedKey: k01

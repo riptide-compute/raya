@@ -4,7 +4,7 @@
 
 // ignore_for_file: camel_case_types
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 /// digest algorithm.
 final class EVP_MD extends Opaque {}

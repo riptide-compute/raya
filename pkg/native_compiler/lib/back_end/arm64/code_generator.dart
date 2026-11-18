@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-import 'dart:math' as math;
+import 'raya:math' as math;
 
 import 'package:cfg/ir/constant_value.dart';
 import 'package:cfg/ir/field.dart';
@@ -30,7 +30,7 @@ final class Arm64CodeGenerator extends CodeGenerator {
   late final CFunction _asyncStarStreamControllerAdd = functionRegistry
       .getFunction(
         GlobalContext.instance.coreTypes.index.getProcedure(
-          'dart:async',
+          'raya:async',
           '_AsyncStarStreamController',
           'add',
         ),
@@ -38,7 +38,7 @@ final class Arm64CodeGenerator extends CodeGenerator {
   late final CFunction _asyncStarStreamControllerAddStream = functionRegistry
       .getFunction(
         GlobalContext.instance.coreTypes.index.getProcedure(
-          'dart:async',
+          'raya:async',
           '_AsyncStarStreamController',
           'addStream',
         ),
@@ -46,7 +46,7 @@ final class Arm64CodeGenerator extends CodeGenerator {
 
   late final CField _syncStarIteratorCurrent = CField(
     GlobalContext.instance.coreTypes.index.getField(
-      'dart:async',
+      'raya:async',
       '_SyncStarIterator',
       '_current',
     ),
@@ -54,7 +54,7 @@ final class Arm64CodeGenerator extends CodeGenerator {
 
   late final CField _syncStarIteratorYieldStarIterable = CField(
     GlobalContext.instance.coreTypes.index.getField(
-      'dart:async',
+      'raya:async',
       '_SyncStarIterator',
       '_yieldStarIterable',
     ),

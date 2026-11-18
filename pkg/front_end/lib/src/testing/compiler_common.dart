@@ -5,7 +5,7 @@
 /// Common compiler options and helper functions used for testing.
 library front_end.testing.compiler_options_common;
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 import 'package:kernel/ast.dart' show Library, Component;
 
@@ -152,7 +152,7 @@ Uri _defaultDir = Uri.parse('${_testUriScheme}:///a/b/c/');
 Uri toTestUri(String relativePath) => _defaultDir.resolve(relativePath);
 
 /// Uri to a libraries specification file that purposely provides
-/// invalid Uris to dart:core and dart:async. Used by tests that want to ensure
+/// invalid Uris to raya:core and raya:async. Used by tests that want to ensure
 /// that the sdk libraries are not loaded from sources, but read from a .dill
 /// file.
 Uri invalidCoreLibsSpecUri = toTestUri('invalid_sdk_libraries.json');
@@ -169,7 +169,7 @@ String _invalidLibrariesSpec = '''
 ''';
 
 bool isDartCoreLibrary(Library lib) => isDartCore(lib.importUri);
-bool isDartCore(Uri uri) => uri.isScheme('dart') && uri.path == 'core';
+bool isDartCore(Uri uri) => uri.isScheme('raya') && uri.path == 'core';
 
 /// Find a library in [component] whose Uri ends with the given [suffix]
 Library findLibrary(Component component, String suffix) {

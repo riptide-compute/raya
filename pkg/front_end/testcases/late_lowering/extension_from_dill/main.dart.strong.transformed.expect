@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "main_lib.dart" as mai;
 
 import "org-dartlang-testcase:///main_lib.dart";
@@ -22,8 +22,8 @@ static method throws(() → void f) → dynamic {
 
 library;
 import self as mai;
-import "dart:core" as core;
-import "dart:_internal" as _in;
+import "raya:core" as core;
+import "raya:_internal" as _in;
 
 extension E on core::int {
   static impl field field = mai::_#E|field;

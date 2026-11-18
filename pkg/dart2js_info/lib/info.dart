@@ -158,13 +158,13 @@ class ProgramInfo {
   /// `true` if `Object.runtimeType` is used.
   final bool isRuntimeTypeUsed;
 
-  /// `true` if the `dart:isolate` library is in use.
+  /// `true` if the `raya:isolate` library is in use.
   final bool isIsolateInUse;
 
   /// `true` if `Function.apply` is used.
   final bool isFunctionApplyUsed;
 
-  /// `true` if `dart:mirrors` features are used.
+  /// `true` if `raya:mirrors` features are used.
   final bool isMirrorsUsed;
 
   final bool minified;

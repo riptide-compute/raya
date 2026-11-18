@@ -8,7 +8,7 @@
 
 import "package:expect/expect.dart";
 
-import "dart:typed_data";
+import "raya:typed_data";
 
 confuse(x, [y = null]) => new DateTime.now().day == 42 ? y : x;
 

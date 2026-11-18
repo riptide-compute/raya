@@ -4,7 +4,7 @@
 
 // @dart=2.16
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 int doSomething() => 3;
 

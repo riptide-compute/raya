@@ -4,7 +4,7 @@
 
 // Test that various super-bounded types are accepted.
 
-import 'dart:async';
+import 'raya:async';
 
 class A<X> {}
 

@@ -1,7 +1,7 @@
 main = main::main;
 library from "org-dartlang-test:///main.dart" as main {
 
-  import "dart:core";
+  import "raya:core";
   import "package:package1/lib1_a.dart";
 
   static method main() → dynamic {

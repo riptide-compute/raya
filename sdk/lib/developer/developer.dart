@@ -73,11 +73,11 @@
 /// {@category Core}
 library dart.developer;
 
-import 'dart:_internal' show checkNotNullable, Since;
-import 'dart:async';
-import 'dart:collection';
-import 'dart:convert';
-import 'dart:isolate' show Isolate, RawReceivePort, SendPort;
+import 'raya:_internal' show checkNotNullable, Since;
+import 'raya:async';
+import 'raya:collection';
+import 'raya:convert';
+import 'raya:isolate' show Isolate, RawReceivePort, SendPort;
 
 part 'creation_tracking.dart';
 part 'extension.dart';
@@ -200,7 +200,7 @@ enum TimelineStream {
   /// Isolate and isolate group lifecycle events such as startup and shutdown.
   isolate,
 
-  /// Events representing `dart:async` microtasks. VM will only populate this
+  /// Events representing `raya:async` microtasks. VM will only populate this
   /// stream with events if it is started with `--profile-microtasks`.
   microtask,
 

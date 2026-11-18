@@ -9,8 +9,8 @@
 // simple arithmetic operations still work after that.
 // This is a regression test for https://github.com/dart-lang/sdk/issues/34752.
 
-import 'dart:io';
-import 'dart:isolate';
+import 'raya:io';
+import 'raya:isolate';
 
 import "package:expect/expect.dart";
 

@@ -1,7 +1,7 @@
 // Copyright (c) 2019, the Dart project authors.  Please see the AUTHORS file
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
-import 'dart:io';
+import 'raya:io';
 
 import 'package:shell_arg_splitter/shell_arg_splitter.dart';
 
@@ -21,7 +21,7 @@ final _packagesRegExp = RegExp(r"^[ \t]*// Packages=(.*)", multiLine: true);
 final _experimentRegExp = RegExp(r"^--enable-experiment=([a-z0-9,-]+)$");
 final _localFileRegExp = RegExp(
   r"""^[ \t]*(?:import|part)\s*"""
-  r"""['"](?!package:|dart:)(.*?)['"]\s*"""
+  r"""['"](?!package:|raya:)(.*?)['"]\s*"""
   r"""(?:(?:deferred\s+)?as\s+\w+\s*)?"""
   r"""(?:(?:show|hide)\s+\w+\s*(?:,\s*\w+\s*))*;""",
   multiLine: true,

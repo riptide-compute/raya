@@ -7,7 +7,7 @@ import 'package:kernel/ast.dart';
 import 'package:kernel/transformations/track_widget_constructor_locations.dart';
 
 void main() {
-  final Uri developerUri = Uri.parse('dart:developer');
+  final Uri developerUri = Uri.parse('raya:developer');
   final Library developerLib = new Library(developerUri, fileUri: developerUri);
 
   final Class hasCreationLocationClass = new Class(
@@ -37,7 +37,7 @@ void main() {
   creationLocationClass.addConstructor(creationLocationConstructor);
   developerLib.addClass(creationLocationClass);
 
-  final Uri coreUri = Uri.parse('dart:core');
+  final Uri coreUri = Uri.parse('raya:core');
   final Library coreLib = new Library(coreUri, fileUri: coreUri);
   final Class pragmaClass = new Class(name: 'pragma', fileUri: coreUri);
   coreLib.addClass(pragmaClass);

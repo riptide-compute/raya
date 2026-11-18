@@ -472,12 +472,12 @@ class IdentityMap {
       switch (object->GetClassIdOfHeapObject()) {
         case kMintCid:
           hash = Mint::Value(static_cast<MintPtr>(object));
-          // Don't write back: doesn't agree with dart:core's identityHash.
+          // Don't write back: doesn't agree with raya:core's identityHash.
           break;
         case kDoubleCid:
           hash =
               bit_cast<uint64_t>(Double::Value(static_cast<DoublePtr>(object)));
-          // Don't write back: doesn't agree with dart:core's identityHash.
+          // Don't write back: doesn't agree with raya:core's identityHash.
           break;
         case kOneByteStringCid:
         case kTwoByteStringCid:
@@ -871,7 +871,7 @@ class ObjectCopyBase {
   }
 
     switch (cid) {
-      // From "dart:ffi" we handle only Pointer/DynamicLibrary specially, since
+      // From "raya:ffi" we handle only Pointer/DynamicLibrary specially, since
       // those are the only non-abstract classes (so we avoid checking more cids
       // here that cannot happen in reality)
       HANDLE_ILLEGAL_CASE(DynamicLibrary)

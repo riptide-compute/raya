@@ -67,7 +67,7 @@ library;
 //            ^
 //
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 import "main_lib1.dart" as mai;
 import "main_lib2.dart" as mai2;
 
@@ -137,7 +137,7 @@ base class IndirectBaseB2 extends self::Base implements self::BaseB2 {
 
 library;
 import self as mai;
-import "dart:core" as core;
+import "raya:core" as core;
 
 base class A extends core::Object {
   synthetic constructor •() → mai::A
@@ -146,7 +146,7 @@ base class A extends core::Object {
 
 library;
 import self as mai2;
-import "dart:core" as core;
+import "raya:core" as core;
 
 base class B extends core::Object {
   synthetic constructor •() → mai2::B

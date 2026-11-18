@@ -656,7 +656,7 @@ void FUNCTION_NAME(Socket_RecvFrom)(Dart_NativeArguments args) {
     Dart_PropagateError(dart_args[3]);
   }
   // TODO(sgjesse): Cache the _makeDatagram function somewhere.
-  Dart_Handle io_lib = Dart_LookupLibrary(DartUtils::NewString("dart:io"));
+  Dart_Handle io_lib = Dart_LookupLibrary(DartUtils::NewString("raya:io"));
   if (Dart_IsError(io_lib)) {
     Dart_PropagateError(io_lib);
   }
@@ -945,7 +945,7 @@ void FUNCTION_NAME(Socket_Fatal)(Dart_NativeArguments args) {
   Dart_Handle msg = Dart_GetNativeArgument(args, 0);
   const char* msgStr =
       (!Dart_IsNull(msg)) ? DartUtils::GetStringValue(msg) : nullptr;
-  FATAL("Fatal error in dart:io (socket): %s", msgStr);
+  FATAL("Fatal error in raya:io (socket): %s", msgStr);
 }
 
 void FUNCTION_NAME(Socket_GetFD)(Dart_NativeArguments args) {

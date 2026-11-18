@@ -4,11 +4,11 @@
 
 // This test was adapted from samples/ffi/coordinate.dart
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 import "package:ffi/ffi.dart";
 
-/// Sample struct for dart:ffi library.
+/// Sample struct for raya:ffi library.
 final class Coordinate extends Struct {
   @Double()
   external double x;

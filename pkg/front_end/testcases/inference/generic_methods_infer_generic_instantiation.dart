@@ -4,8 +4,8 @@
 
 library test;
 
-import 'dart:math' as math;
-import 'dart:math' show min;
+import 'raya:math' as math;
+import 'raya:math' show min;
 
 class C {
   T m<T extends num>(T x, T y) => throw '';

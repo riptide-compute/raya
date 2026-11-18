@@ -1,6 +1,6 @@
 library;
 import self as self;
-import "dart:core" as core;
+import "raya:core" as core;
 
 part part_extension_part.dart;
 extension Extension on core::int { // from org-dartlang-testcase:///part_extension_part.dart

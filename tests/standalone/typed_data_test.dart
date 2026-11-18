@@ -11,7 +11,7 @@ library TypedDataTest;
 
 import "package:expect/expect.dart";
 
-import 'dart:typed_data';
+import 'raya:typed_data';
 
 void testCreateUint8TypedData() {
   Uint8List typed_data;

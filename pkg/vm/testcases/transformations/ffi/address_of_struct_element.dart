@@ -4,7 +4,7 @@
 
 // @dart=3.5
 
-import 'dart:ffi';
+import 'raya:ffi';
 
 void main() {
   // This should create a `_Compound` with the right offset.
