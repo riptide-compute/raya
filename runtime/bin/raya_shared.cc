@@ -11,6 +11,8 @@
 // enters the isolate on the calling thread, runs the export and exits again.
 // Calls from different threads take turns (one mutex).
 
+#include <atomic>
+#include <cstdio>
 #include <mutex>
 
 #include "include/dart_api.h"
@@ -30,6 +32,29 @@ void* exports[kMaxExports] = {};
 std::once_flag started;
 std::recursive_mutex calls;
 int start_result = -1;
+
+// A shared library has no event loop, so nothing ran the isolate's messages: Finalizer callbacks (which a
+// garbage collection posts as messages), timers and microtasks never ran. Raytorch's GPU buffers are returned
+// to their pool by a Finalizer, so none ever was, and training leaked 150 MB a step until macOS killed it.
+// The VM now tells us when a message arrives, and the outermost call handles the waiting ones as it leaves.
+std::atomic<int64_t> pending_messages{0};
+void NotifyMessage(Dart_Isolate) {
+  pending_messages.fetch_add(1);
+}
+
+// Handles messages that arrived before this point (at most a bounded number per call, so a message that posts
+// another can't keep one call busy forever; the rest run when a later call leaves).
+void HandlePendingMessages() {
+  for (int i = 0; i < 256 && pending_messages.load() > 0; i++) {
+    pending_messages.fetch_sub(1);
+    Dart_EnterScope();
+    Dart_Handle result = Dart_HandleMessage();
+    if (Dart_IsError(result)) {
+      fprintf(stderr, "raya: unhandled error in a message handler: %s\n", Dart_GetError(result));
+    }
+    Dart_ExitScope();
+  }
+}
 }  // namespace
 
 extern "C" {
@@ -52,6 +77,12 @@ DART_EXPORT int raya_shared_start(const char* snapshot_path) {
     dart::bin::SetRayaSharedMode();
     dart::bin::main(2, argv);
     start_result = dart::bin::RayaSharedMainIsolate() != nullptr ? 0 : 1;
+    if (start_result == 0) {
+      const bool entered = Dart_CurrentIsolate() != nullptr;
+      if (!entered) Dart_EnterIsolate(dart::bin::RayaSharedMainIsolate());
+      Dart_SetMessageNotifyCallback(NotifyMessage);
+      if (!entered) Dart_ExitIsolate();
+    }
   });
   return start_result;
 }
@@ -73,6 +104,7 @@ DART_EXPORT void raya_enter() {
 
 DART_EXPORT void raya_leave(int was_entered) {
   if (!was_entered && Dart_CurrentIsolate() != nullptr) {
+    HandlePendingMessages();
     Dart_ExitIsolate();
   }
   calls.unlock();

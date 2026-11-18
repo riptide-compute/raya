@@ -1,0 +1,43 @@
+// Finalizer callbacks, timers and microtasks in a shared library. A shared library has no event loop of its
+// own; the runtime handles waiting messages when the outermost call leaves (raya_shared.cc). Without that,
+// none of these ever ran (Raytorch's GPU buffer pool, recycled by a Finalizer, leaked 150 MB a step).
+import 'raya:async';
+
+var finalized = 0;
+var microtasks = 0;
+var timers = 0;
+final _finalizer = Finalizer<int>((_) => finalized++);
+
+class Box {
+  Box(this.payload);
+  final List<int> payload;
+}
+
+/// Makes [n] finalizable objects, each holding some memory so collections happen, and drops them.
+@pragma('raya:export')
+int churn(int n) {
+  for (var i = 0; i < n; i++) {
+    final b = Box(List<int>.filled(4096, i));
+    _finalizer.attach(b, i);
+  }
+  return n;
+}
+
+@pragma('raya:export')
+int finalizedCount() => finalized;
+
+/// Schedules a microtask and a zero-delay timer; they run after this call returns.
+@pragma('raya:export')
+int schedule() {
+  scheduleMicrotask(() => microtasks++);
+  Timer(Duration.zero, () => timers++);
+  return 0;
+}
+
+@pragma('raya:export')
+int microtaskCount() => microtasks;
+
+@pragma('raya:export')
+int timerCount() => timers;
+
+void main() {}
