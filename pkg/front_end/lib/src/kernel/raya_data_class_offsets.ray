@@ -1,0 +1,115 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-004): `data class` offsets (#1419).
+// Raya is SplitClub's fork of the Dart SDK; see RAYA_PATCHES.md. Use of this
+// source code is governed by a BSD-style license that can be found in the
+// LICENSE file.
+//
+// The `data class` desugaring (pkg/_fe_analyzer_shared/lib/src/parser/
+// raya_data_class.ray) gives the tokens it synthesizes offsets past the end of
+// the file, unique per class, because the front end matches outline members
+// to their bodies by name and offset while it builds. Once the component is
+// built those offsets are no longer needed, but `Source.getLocation` rejects
+// them, and dart2js and dart2wasm ask for the location of every node they
+// emit a source-map entry or a span for. This pass clamps every offset past
+// the end of its file to the end of the file (`lineStarts.last`, the last
+// offset `getLocation` accepts), so diagnostics, stack traces and source maps
+// point at the end of the file. It clamps instead of using `noOffset` so the
+// verifier's checks for named members without an offset still pass.
+//
+// Run only for libraries with the `raya-data-classes` experiment enabled and
+// only on targets that ask for it (`Target.rayaClampSyntheticOffsets`); the VM
+// keeps the unique offsets (its AOT inliner sizes functions by their token
+// range, SP-007).
+
+import 'package:kernel/ast.ray';
+
+/// Clamps the out-of-range offsets of every node in [libraries] to the end of
+/// the node's file, looked up in [uriToSource]. Files without a known source
+/// are left alone.
+void clampRayaDataClassOffsets(
+  Iterable<Library> libraries,
+  Map<Uri, Source> uriToSource,
+) {
+  _OffsetClamper clamper = new _OffsetClamper(uriToSource);
+  for (Library library in libraries) {
+    library.accept(clamper);
+  }
+}
+
+class _OffsetClamper extends RecursiveVisitor {
+  final Map<Uri, Source> uriToSource;
+
+  /// The last valid offset in the file of the enclosing [FileUriNode], or
+  /// `null` if that file has no known line starts.
+  int? _limit;
+
+  new(this.uriToSource);
+
+  int _clamp(int offset) {
+    int? limit = _limit;
+    return limit != null && offset > limit ? limit : offset;
+  }
+
+  void _clampList(List<int> offsets) {
+    for (int i = 0; i < offsets.length; i++) {
+      int clamped = _clamp(offsets[i]);
+      if (clamped != offsets[i]) offsets[i] = clamped;
+    }
+  }
+
+  @override
+  void defaultTreeNode(TreeNode node) {
+    int? outerLimit = _limit;
+    if (node is FileUriNode) {
+      List<int>? lineStarts = uriToSource[node.fileUri]?.lineStarts;
+      _limit = lineStarts == null || lineStarts.isEmpty
+          ? null
+          : lineStarts.last;
+    }
+    if (_limit != null) _clampNode(node);
+    node.visitChildren(this);
+    _limit = outerLimit;
+  }
+
+  @override
+  void visitStructuralParameter(StructuralParameter node) {
+    node.fileOffset = _clamp(node.fileOffset);
+    node.visitChildren(this);
+  }
+
+  void _clampNode(TreeNode node) {
+    // `ExpressionStatement.fileOffset` is its expression's; setting it is a
+    // no-op, and the expression is clamped on its own.
+    node.fileOffset = _clamp(node.fileOffset);
+    switch (node) {
+      case Class():
+        node.startFileOffset = _clamp(node.startFileOffset);
+        node.fileEndOffset = _clamp(node.fileEndOffset);
+      case Constructor():
+        node.startFileOffset = _clamp(node.startFileOffset);
+        node.fileEndOffset = _clamp(node.fileEndOffset);
+      case Procedure():
+        node.fileStartOffset = _clamp(node.fileStartOffset);
+        node.fileEndOffset = _clamp(node.fileEndOffset);
+      case Member():
+        node.fileEndOffset = _clamp(node.fileEndOffset);
+      case FunctionNode():
+        node.fileEndOffset = _clamp(node.fileEndOffset);
+      case Block():
+        node.fileEndOffset = _clamp(node.fileEndOffset);
+      case AssertStatement():
+        node.conditionStartOffset = _clamp(node.conditionStartOffset);
+        node.conditionEndOffset = _clamp(node.conditionEndOffset);
+      case ForInStatement():
+        node.bodyOffset = _clamp(node.bodyOffset);
+      case Variable():
+        node.fileEqualsOffset = _clamp(node.fileEqualsOffset);
+      case PatternSwitchCase():
+        _clampList(node.caseOffsets);
+        List<int>? firstUses = node.jointVariableFirstUseOffsets;
+        if (firstUses != null) _clampList(firstUses);
+      case SwitchCase():
+        _clampList(node.expressionOffsets);
+      default:
+    }
+  }
+}
